@@ -1,0 +1,299 @@
+# Sid Meier's Civilization 4
+# Copyright Firaxis Games 2005
+#
+#
+# Slavery Rebellion component by Mexico
+# ver 0.1 
+# ver 0.2 (24.05.2006) - resolved bug when rebel unit is spawned on wrong place (ice/peak/ocean)
+# ver 0.2a (25.05.2006) - just only small update for plot validity checking (using API fuctions rather then directly checking for value)
+# ver 0.2b (25.05.2006) - ehm...typo error fixing in API  calling (i'm so tired..), reduced chance of rebellion to 7% (was 10%)
+#ver 0.2c (28.05.2006) - cities smaller than  pop 3 do not fall to rebellion,chance reduced to 5%
+#ver 0.2d (17.06.2006) - solved bug, when message about rebellion was showed for bad player, also solved bug, which generate python
+#                                         exception when player 0 was destroyed
+#ver 0.3 (30.11.2006) - execution moved to onCityDoTurn event, barbarian civ no more revolting,  reduced slavery rebelion possibility to 3%, use TXT_KEY_..... for message
+#ver 0.4 (5.12.2006) - used new API function CyUnit::setIgnoreObstacle(bool), so rebel units, still barbarian, ignore great wall
+#ver 0.5 (10.12.2006) - possibility to slavery revolt increased with classical democracy civic
+#ver 0.5a (11.12.2006) - added peasant revolt possibility (under serfdom civic) 2% possibility
+#ver 0.6 (march 2007) - lowered base chance to 2,5% (1,5%), used new unique revolting  units by Houman
+#ver 0.6a (6.3.2007) - some cleanup by Mexico (removed unused functions and lists)
+# wroted as part of Realism mod
+
+from CvPythonExtensions import *
+import CvUtil
+import PyHelpers
+import Popup as PyPopup
+import BugUtil
+
+
+## Globals
+
+localText = CyTranslator()
+gc = CyGlobalContext()
+PyInfo = PyHelpers.PyInfo
+PyPlayer = PyHelpers.PyPlayer
+gDistance = []
+
+
+## Slavery Rebellion
+def initDistanceLookup():
+	global gDistance
+	gDistance = [[0] * 11 for i in range(11)]
+	for iX in range(11):
+		for iY in range(11):
+			if iX in [0, 1] and iY in [0, 1]:
+				gDistance[iX][iY] = 1
+			else:
+				gDistance[iX][iY] = int((iX**2 + iY**2)**0.5 + (0.5**2 + 0.5**2)**0.5)
+
+
+def onCityDoTurn(argsList):
+	pCity, iPlayer = argsList
+	
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REBELLIONS):
+		return
+
+	pPlayer = gc.getPlayer(iPlayer)
+	# We don't want barbarians rebelling against barbarians
+	if (pPlayer.isBarbarian()):
+		return
+
+	# We can only spawn rebels if we are running Slavery or Serfdom
+	bSlavery = pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_SLAVERY"))
+	bSerfdom = pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_SERFDOM"))
+	if (not bSlavery and not bSerfdom):
+		return
+
+	# Find the barbarian player
+	iBarbPlayer = gc.getBARBARIAN_PLAYER()
+	if (iBarbPlayer <= 0):
+		return
+
+	pBarbPlayer = gc.getPlayer(iBarbPlayer)
+
+	# Determine the maximum number of units that would rebel in this city
+	iCityPopulation = pCity.getPopulation()
+	if (iCityPopulation < 3):
+		iMaxRebels = 1
+	else:
+		iMaxRebels = iCityPopulation
+
+	if (iMaxRebels == 0):
+		return
+
+	# Roll the dice to see if we have a rebellion on our hands
+	if (bSlavery):
+		iRebellionChance = 30 # Out of 1000 (1.0% chance with slavery)
+	else:
+		iRebellionChance = 15 # Out of 1000 (0.5% chance with serfdom)
+
+	iRand = gc.getGame().getSorenRandNum(3000, "Rebellion possibility")
+	if (iRand > iRebellionChance):
+		# Sorry kids, no rebellion today
+		return
+
+	# Create a list of surrounding plots
+	iMaxRadius = 3
+	iMinRadius = 2
+	surroundingPlots = []
+
+	global gDistance
+	if (len(gDistance) == 0):
+		initDistanceLookup()
+
+	pMap = gc.getMap()
+
+	iCityPlotX = pCity.getX()
+	iCityPlotY = pCity.getY()
+
+	iRange = (2 * iMaxRadius) + 1
+
+	for iRangeX in range(iRange):
+		for iRangeY in range(iRange):
+			iPlotX = iRangeX - iMaxRadius + iCityPlotX
+			iPlotY = iRangeY - iMaxRadius + iCityPlotY
+
+			iDistanceX = abs(iRangeX - iMaxRadius)
+			iDistanceY = abs(iRangeY - iMaxRadius)
+			iDistance = gDistance[iDistanceX][iDistanceY]
+
+			# Find valid plots of appropriate distance
+			if (pMap.isPlot(iPlotX, iPlotY) and (iMaxRadius >= iDistance) and (iDistance >= iMinRadius)):
+				pPlot = pMap.plot(iPlotX, iPlotY)
+				# Make sure they have same owner
+				if (pPlot.getOwner() == iPlayer):
+					# Make sure it's not a city
+					if (not pPlot.isCity()):
+						# Only land and hill plots are valid for spawning rebels
+						if (pPlot.isFlatlands() or pPlot.isHills()):
+							# Don't spawn on tiles with non-barbarian units already on them or on tiles with no reachable cities (usually small islands in the city radius)
+							iNumUnits = pPlot.getNumUnits()
+							bIsPlotFree = True
+							if (iNumUnits > 0):
+								for iUnit in range(iNumUnits):
+									pUnit = pPlot.getUnit(iUnit)
+									if (pUnit.getOwner() != iBarbPlayer):
+										bIsPlotFree = False
+										break
+							if pPlot.area().getNumCities() == 0:
+								bIsPlotFree = False
+							# If the plot is free then add it to the list
+							if bIsPlotFree:
+								surroundingPlots.append([iPlotX, iPlotY])
+
+	# If there are no unoccupied tiles around the city then we don't spawn any rebels
+	if (len(surroundingPlots) == 0):
+		BugUtil.debug("No free land around %s" %(pCity.getName()))
+		return
+
+	# Log the rebellion
+	szCityName = pCity.getName()
+	BugUtil.debug("Slavery/peasant rebellion in %s for player %d" %(szCityName,iPlayer))
+
+	# Spawn units
+	if (iMaxRebels > 1):
+		iNumRebels = 1 + gc.getGame().getSorenRandNum(iMaxRebels, "Number of extra units spawned by rebellion")
+	else:
+		iNumRebels = 1
+		
+	iRandPos = gc.getGame().getSorenRandNum(len(surroundingPlots), "Rebellion spawning plot")
+	(iSpawnPlotX, iSpawnPlotY) = surroundingPlots[iRandPos]
+	
+	
+	# Determine rebellion type
+	if (bSlavery):
+		iUnitType = selectSlaveRebel(pPlayer)
+		szRebellionMessage = localText.getText("TXT_KEY_SLAVERY_REBELLION_MESSAGE", (szCityName,))
+	else:
+		iUnitType = selectPeasantRebel(pPlayer)
+		szRebellionMessage = localText.getText("TXT_KEY_PEASANT_REBELLION_MESSAGE", (szCityName,))
+	
+	# Report the rebellion
+	CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), szRebellionMessage, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iUnitType).getButton(), gc.getInfoTypeForString("COLOR_RED"), iSpawnPlotX, iSpawnPlotY, true, true)
+	
+	# Determine unit AI
+	#iRandAttackCityAI = gc.getGame().getSorenRandNum(100, "Chance of UNITAI_ATTACK_CITY rebellion unit")
+	#if (iRandAttackCityAI > 10):
+	#	iUnitAI = UnitAITypes.UNITAI_ATTACK_CITY # 90% chance of attack city AI
+	#else:
+	#	iUnitAI = UnitAITypes.UNITAI_PILLAGE
+	
+	iUnitAI = UnitAITypes.UNITAI_ATTACK_CITY_LEMMING
+	
+	for iNum in range(iNumRebels):
+
+		# Spawn the rebel
+		pRebellionUnit = pBarbPlayer.initUnit(iUnitType, iSpawnPlotX, iSpawnPlotY, iUnitAI, DirectionTypes.NO_DIRECTION)
+
+		# The unit should not be able to move for a turn
+		pRebellionUnit.setImmobileTimer(2)
+
+		# The unit can ignore the great wall
+		pRebellionUnit.setIgnoreObstacle(true)
+
+		# Log the unit
+		BugUtil.debug("Spawned %s rebel unit near %s" %(pRebellionUnit.getName(), szCityName))
+
+
+def onCombatResult(argsList):
+	'Combat Result'
+	pWinningUnit, pLosingUnit = argsList
+
+	iWinner = pWinningUnit.getOwner()
+	pWinner = gc.getPlayer(iWinner)
+
+	# Winner must be running slavery
+	if pWinner.isCivic(gc.getInfoTypeForString("CIVIC_SLAVERY")):
+		# Losing unit must be a land unit
+		if (pLosingUnit.getDomainType() == gc.getInfoTypeForString("DOMAIN_LAND")):
+			# Losing unit must not be barbarian
+			#if (not pLosingUnit.isBarbarian()):
+			# Losing unit must be capturable
+			if (not pLosingUnit.isNoCapture()):
+				# Losing unit must not be captured normally
+				if (pLosingUnit.getCaptureUnitType(pWinner.getCivilizationType()) == UnitTypes.NO_UNIT):
+					# 3/4 chance of capturing a slave
+					iRand = gc.getGame().getSorenRandNum(100, "Capturing slave possibility")
+					if (iRand > 80):
+						iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE")
+						szMessage = localText.getText("TXT_KEY_SLAVE_CAPTURED_MESSAGE", ("", ))
+						CyInterface().addMessage(iWinner, true, gc.getEVENT_MESSAGE_TIME(), szMessage, "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iSlaveUnitType).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), pWinningUnit.getX(), pWinningUnit.getY(), true, true)
+						pWinner.initUnit(iSlaveUnitType, pWinningUnit.getX(), pWinningUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
+
+
+def onEndPlayerTurn(argsList):
+	'Called at the beginning of a players turn'
+	iGameTurn, iPlayer = argsList
+	pPlayer = gc.getPlayer(iPlayer)
+
+	if not pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_SLAVERY")):
+		if pPlayer.isAnarchy() == False:
+			# Change slaves to workers for human players
+			# Change slaves to revolting slaves for barbarians
+			# 50% possibility
+			# Added by Mexico 11.12.2006
+
+			unitList = PyPlayer(iPlayer).getUnitList()
+			iSlaveClass = gc.getInfoTypeForString("UNITCLASS_SLAVE")
+
+			if (pPlayer.isBarbarian()):
+				iReplacementUnitType = selectSlaveRebel(pPlayer)
+			else:
+				iReplacementUnitType = selectWorker(pPlayer)
+
+			# Make sure the unit type is valid (this civ may not have a unit of the desired unit class)
+			if (iReplacementUnitType != UnitTypes.NO_UNIT):
+				for pUnit in unitList:
+					if (pUnit.getUnitClassType() == iSlaveClass):
+						iRand = gc.getGame().getSorenRandNum(100, "Releasing slave")
+						if (iRand < 50):
+							# Report the new unit
+							szMessage = localText.getText("TXT_KEY_SLAVE_FREE_MESSAGE", ("",))
+							CyInterface().addMessage(iPlayer, false, gc.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_REVOLTEND", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iReplacementUnitType).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), pUnit.getX(), pUnit.getY(), true, true)
+
+							# Spawn the new unit
+							if (pPlayer.isBarbarian()):
+								pPlayer.initUnit(iReplacementUnitType, pUnit.getX(), pUnit.getY(), UnitAITypes.UNITAI_ATTACK,DirectionTypes.NO_DIRECTION)
+							elif (pPlayer.isHuman()):
+								pPlayer.initUnit(iReplacementUnitType, pUnit.getX(), pUnit.getY(), UnitAITypes.NO_UNITAI,DirectionTypes.NO_DIRECTION)
+							else:
+								pPlayer.initUnit(iReplacementUnitType, pUnit.getX(), pUnit.getY(), UnitAITypes.UNITAI_WORKER,DirectionTypes.NO_DIRECTION)
+
+						# Kill the old unit
+						pUnit.kill(False, 0)
+
+def selectSlaveRebel(pPlayer):
+	MedievalTech = gc.getInfoTypeForString("TECH_PEASANT_SERVITUDE")
+	RenaissanceTech = gc.getInfoTypeForString("TECH_FLINTLOCK_MUSKET")
+	IndustrialTech = gc.getInfoTypeForString("TECH_BREECH_LOADED_RIFLE")
+	ModernTech = gc.getInfoTypeForString("TECH_GLOBALIZATION")
+	if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech):
+		return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")	
+	elif gc.getTeam(pPlayer.getTeam()).isHasTech(IndustrialTech):	
+		return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL")
+	elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech):
+		return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN")
+	elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
+		return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES")
+	else:
+		return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES")
+
+def selectPeasantRebel(pPlayer):
+	MedievalTech = gc.getInfoTypeForString("TECH_PEASANT_SERVITUDE")
+	RenaissanceTech = gc.getInfoTypeForString("TECH_FLINTLOCK_MUSKET")
+	IndustrialTech = gc.getInfoTypeForString("TECH_BREECH_LOADED_RIFLE")
+	ModernTech = gc.getInfoTypeForString("TECH_GLOBALIZATION")
+	if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech):
+		return gc.getInfoTypeForString("UNIT_MODERN_PEASANT")
+	elif gc.getTeam(pPlayer.getTeam()).isHasTech(IndustrialTech):	
+		return gc.getInfoTypeForString("UNIT_PEASANT_INDUSTRIAL")
+	elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech):
+		return gc.getInfoTypeForString("UNIT_PEASANT_MUSKETMAN")
+	elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
+		return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_PEASANTS")
+	else:
+		return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_PEASANTS")
+
+
+def selectWorker(pPlayer):
+	iUnitClass = gc.getInfoTypeForString("UNITCLASS_WORKER")
+	return gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationUnits(iUnitClass)

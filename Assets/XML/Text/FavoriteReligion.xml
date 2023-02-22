@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Strategy -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_FAV_RELIGION</Tag>
+		<English>Favorite Religion</English>
+		<French>religion pr&#233;f&#233;r&#233;es</French>
+		<German>Bevorzugte Religion</German>
+		<Italian>Religione preferite</Italian>
+		<Spanish>religi&#243;n favoritos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_FAVORITE_RELIGION</Tag>
+		<English>%D1: "You have wisely chosen your Religion."</English>
+		<French>%D1: "You have wisely chosen your Religion.</French>
+		<German>%D1: "Ihr habt Eure Religion weise gewählt.</German>
+		<Italian>%D1: "You have wisely chosen your Religion.</Italian>
+		<Spanish>%D1: "You have wisely chosen your Religion.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DENIAL_FAVORITE_RELIGION</Tag>
+		<English>"We never give up our faith!"</English>
+		<French>"We never give up our faith!"</French>
+		<German>"Wir werden unseren Glauben niemals aufgeben!"</German>
+		<Italian>"We never give up our faith!"</Italian>
+		<Spanish>"We never give up our faith!"</Spanish>
+	</TEXT>
+</Civ4GameText>

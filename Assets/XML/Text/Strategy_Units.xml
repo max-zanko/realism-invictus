@@ -1,0 +1,2296 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by  () -->
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Strategy -->
+<!-- UNITINFO - STRATEGY -->
+<!-- Technologies should be colored COLOR_TECH_TEXT (example: [COLOR_TECH_TEXT]Bronze Working[COLOR_REVERT]) -->
+<!-- Unit should be colored COLOR_UNIT_TEXT (example: [COLOR_UNIT_TEXT]Archers[COLOR_REVERT]) -->
+<!-- Buildings should be colored COLOR_BUILDING_TEXT (example: [COLOR_BUILDING_TEXT]Theatre[COLOR_REVERT]) -->
+<!-- Projects should be colored COLOR_PROJECT_TEXT (example: [COLOR_PROJECT_TEXT]SS Engine[COLOR_REVERT]) -->
+<!-- Anything else official (that should be capitalized) should be colored COLOR_HIGHLIGHT_TEXT (example: [COLOR_HIGHLIGHT_TEXT]Trade Mission[COLOR_HIGHLIGHT_TEXT] or [COLOR_HIGHLIGHT_TEXT]Islam[COLOR_HIGHLIGHT_TEXT]) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ZOROASTRIAN_MISSIONARY_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French>Utilisez le missionnaire de propager le [COLOR_HIGHLIGHT_TEXT]Zoroastrisme[COLOR_REVERT] dans les villes alli&#233;es (ou les villes rivales avec lesquelles vous avez un accord de [COLOR_HIGHLIGHT_TEXT]libre passage[COLOR_REVERT]). Cela augmente vos revenus si vous avez construit le [COLOR_BUILDING_TEXT]Adur Burzen-Mihr[COLOR_REVERT].</French>
+		<German>Setzen Sie diesen Missionar ein, um in verb&#252;ndeten oder feindlichen St&#228;dten (mit [COLOR_HIGHLIGHT_TEXT]offenen Grenzen[COLOR_REVERT]) den [COLOR_HIGHLIGHT_TEXT]Zoroastrismus[COLOR_REVERT] zu verbreiten. Haben Sie den [COLOR_BUILDING_TEXT]Adur Burzen-Mihr[COLOR_REVERT], erh&#246;hen sich dadurch Ihre Einnahmen.</German>
+		<Italian>Usa questo missionario per diffondere il [COLOR_HIGHLIGHT_TEXT]Zoroastrismo[COLOR_REVERT] nelle citt&#224; amiche (o nelle citt&#224; rivali con le quali si ha [COLOR_HIGHLIGHT_TEXT]diritto di passaggio[COLOR_REVERT]). Aumentano le entrate se si possiede il [COLOR_BUILDING_TEXT]Adur Burzen-Mihr[COLOR_REVERT].</Italian>
+		<Spanish>Este misionero sirve para propagar el [COLOR_HIGHLIGHT_TEXT]Zoroastrismo[COLOR_REVERT] por ciudades amigas (o de civilizaciones rivales con las que se tenga una [COLOR_HIGHLIGHT_TEXT]Apertura de fronteras[COLOR_REVERT]). Eso aumentar&#225; los ingresos si se tiene el [COLOR_BUILDING_TEXT]Adur Burzen-Mihr[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AFRICAN_WARRIOR_STRATEGY</Tag>
+		<English>Build this melee combat unit for quick, early defense for your cities or as escorts for your defenseless [COLOR_UNIT_TEXT]Settlers[COLOR_REVERT]. This unit is cheap to produce but weak so you will want to make better units as soon as you are able.</English>
+		<French>Produisez cette unit&#233; de combat rapproch&#233; dans les premi&#232;res phases de jeu pour d&#233;fendre vos villes ou escorter vos [COLOR_UNIT_TEXT]colons[COLOR_REVERT]. Cette unit&#233; ne co&#251;te pas cher mais s'av&#232;re faible. Pensez donc &#224; produire des unit&#233;s plus r&#233;sistantes d&#232;s que vous en avez la possibilit&#233;.</French>
+		<German>Mit dieser Nahkampfeinheit k&#246;nnen Sie in der Fr&#252;hphase des Spiels St&#228;dte oder schutzlose [COLOR_UNIT_TEXT]Siedler[COLOR_REVERT] verteidigen. Die Einheit ist preiswert, aber &#228;u&#223;erst schwach. Bilden Sie daher schnellstm&#246;glich bessere Einheiten aus.</German>
+		<Italian>Realizza questa unit&#224; da combattimento corpo a corpo per una difesa rapida della citt&#224; o per scortare i tuoi [COLOR_UNIT_TEXT]coloni[COLOR_REVERT] indifesi all'inizio della partita. Questa unit&#224; &#232; economica da realizzare ma debole, perci&#242; farai meglio a realizzare unit&#224; migliori il prima possibile.</Italian>
+		<Spanish>Estas unidades de cuerpo a cuerpo son una defensa temprana de las ciudades, o una escolta para los [COLOR_UNIT_TEXT]Colonos[COLOR_REVERT] indefensos.   Son baratas de producir pero tambi&#233;n d&#233;biles, de modo que conviene crear mejores unidades en cuanto sea posible.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_RUSSIA_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]KA50[COLOR_REVERT] helicopter units are the most powerful ones of their type. Very fast and lethal against armoured units and submarines. The limitation of only one pilot results in much less withdrawal capability.</English>
+		<French>KA50 helicopter units are the most powerful ones of its type. Very fast and lethal against armoured units and submarines.  The limitation of only one pilot results in much less withdrawal capability.</French>
+		<German>KA50 Hubschrauber sind die st&#228;rksten dieses Typs. Sehr schnell und t&#246;dlich gegen gepanzerte Einheiten und Unterseeboote.  Tie Begrenzung auf nur einen Piloten f&#252;hrt zu einer niedrigeren R&#252;ckzugsm&#246;glichkeit.</German>
+		<Italian>KA50 helicopter units are the most powerful ones of its type. Very fast and lethal against armoured units and submarines.  The limitation of only one pilot results in much less withdrawal capability.</Italian>
+		<Spanish>KA50 helicopter units are the most powerful ones of its type. Very fast and lethal against armoured units and submarines.  The limitation of only one pilot results in much less withdrawal capability.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GUNSHIP_EAST_BLOC_STRATEGY</Tag>
+		<English>This helicopter unit is very fast and quite lethal against armoured units and submarines. They are slower than default Gunships but have better combat stats and can carry up to two foot soldiers.</English>
+		<French>This helicopter units are very fast and quite lethal against armoured units and submarines.  They are slower than Gunship but have better combat stats and can carry up to two foot soldiers.</French>
+		<German>Diese Hubschrauber sind sehr schnell und t&#246;dlich gegen gepanzerte Einheiten und Unterseebooten. Sie sind langsamer als Kampfhubschrauber, haben aber bessere Kampfwerte und k&#246;nnen bis zu zwei Fu&#223;einheiten aufnehmen.</German>
+		<Italian>This helicopter units are very fast and quite lethal against armoured units and submarines.  They are slower than Gunship but have better combat stats and can carry up to two foot soldiers.</Italian>
+		<Spanish>This helicopter units are very fast and quite lethal against armoured units and submarines.  They are slower than Gunship but have better combat stats and can carry up to two foot soldiers.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELI_TRANSPORT_TANK_EAST_BLOC_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Mi-26[COLOR_REVERT] was the first helicopter to operate with an eight-blade rotor. It is the heaviest and most powerful helicopter in production. It can carry up to 8 foot soldiers by higher speeds than the Chinook.</English>
+		<French>The Mi-26 was the first helicopter to operate with an eight-blade rotor. It is the heaviest and most powerful helicopter in production. It can carry up to 8 foot soldiers by higher speeds than the Chinook.</French>
+		<German>Der Mi-26 war der erste Hubschrauber mit einem 8-Blatt-Rotor. Er ist der st&#228;rkste und schwerste Hubschrauber, der produziert wird. Er kann bis zu acht Einheiten transportieren.</German>
+		<Italian>The Mi-26 was the first helicopter to operate with an eight-blade rotor. It is the heaviest and most powerful helicopter in production. It can carry up to 8 foot soldiers by higher speeds than the Chinook.</Italian>
+		<Spanish>The Mi-26 was the first helicopter to operate with an eight-blade rotor. It is the heaviest and most powerful helicopter in production. It can carry up to 8 foot soldiers by higher speeds than the Chinook.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELI_TRANSPORT_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Chinook[COLOR_REVERT] transport helicopters can transport up to 6 foot soldiers or 2 tanks/artillery. Depending on the type they are best camouflaged in Jungle/Forest or in the desert.</English>
+		<French>Chinook transport helicopters can transport up to 6 foot soldiers or 2 tanks/artillery. Depending on the type they are best camouflaged in Jungle/Forest or in the desert.</French>
+		<German>Chinook-Transport-Hubschrauber k&#246;nnen bis zu sechs Fu&#223;einheiten oder 2 motorisierte Einheiten transportieren.</German>
+		<Italian>Chinook transport helicopters can transport up to 6 foot soldiers or 2 tanks/artillery. Depending on the type they are best camouflaged in Jungle/Forest or in the desert.</Italian>
+		<Spanish>Chinook transport helicopters can transport up to 6 foot soldiers or 2 tanks/artillery. Depending on the type they are best camouflaged in Jungle/Forest or in the desert.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MULTIROLE_COMBAT_AICRAFT_FRANCE_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Mirage 2000[COLOR_REVERT] have greater range than regular [COLOR_UNIT_TEXT]Fighters[COLOR_REVERT], and they are superior at intercepting but have a lesser combat rate against enemy aircraft. However more range, higher bombardment and anti-ship missiles makes this unit an excellent one at a lower cost. This plane cannot be carried on an aircraft carrier. </English>
+		<French>[COLOR_UNIT_TEXT]Mirage 2000[COLOR_REVERT] have greater range than regular [COLOR_UNIT_TEXT]Fighters[COLOR_REVERT], and they are superior at intercepting but have a lesser combat rate against enemy aircraft. However more range, higher bombardment and anti-ship missiles makes this unit an excellent one at a lower cost. However this ship cannot be carried on carrier.</French>
+		<German>[COLOR_UNIT_TEXT]Mirage 2000[COLOR_REVERT] haben eine gr&#246;&#223;ere Reichweite als normale [COLOR_UNIT_TEXT]J&#228;ger[COLOR_REVERT], und sind beim Abfangen &#252;berlegen, haben aber einen geringeren Kampfwert gegen feindliche Flugzeuge. Diese Einheit kann nicht auf Flugzeugtr&#228;ger geladen werden.</German>
+		<Italian>[COLOR_UNIT_TEXT]Mirage 2000[COLOR_REVERT] have greater range than regular [COLOR_UNIT_TEXT]Fighters[COLOR_REVERT], and they are superior at intercepting but have a lesser combat rate against enemy aircraft. However more range, higher bombardment and anti-ship missiles makes this unit an excellent one at a lower cost. However this ship cannot be carried on carrier.</Italian>
+		<Spanish>[COLOR_UNIT_TEXT]Mirage 2000[COLOR_REVERT] have greater range than regular [COLOR_UNIT_TEXT]Fighters[COLOR_REVERT], and they are superior at intercepting but have a lesser combat rate against enemy aircraft. However more range, higher bombardment and anti-ship missiles makes this unit an excellent one at a lower cost. However this ship cannot be carried on carrier.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DIASPORA_MERCHANT_STRATEGY</Tag>
+		<English>Build [COLOR_UNIT_TEXT]Diaspora Merchants[COLOR_REVERT] to earn extra profit.</English>
+		<French>Construit un [COLOR_UNIT_TEXT]Espion Aman[COLOR_REVERT], peut explorer en territoire ennemi. Ils peuvent vol&#233;s des plans qui r&#233;v&#232;le toutes les villes.</French>
+		<German>Bilden Sie [COLOR_UNIT_TEXT]Spione[COLOR_REVERT] aus, um feindliche Gebiete zu erkunden. Sie k&#239;&#191;&#189;nen weiterhin Pl&#239;&#191;&#189;e stehlen und damit alle St&#239;&#191;&#189;te aufdecken.</German>
+		<Italian>Build [COLOR_UNIT_TEXT]Aman Spies[COLOR_REVERT] to explore anywhere even in enemy territory. They can also steal plans to reveal all cities.</Italian>
+		<Spanish>Build [COLOR_UNIT_TEXT]Aman Spies[COLOR_REVERT] to explore anywhere even in enemy territory. They can also steal plans to reveal all cities.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DASTUR_STRATEGY</Tag>
+		<English>Sacrifice the [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] to increase the culture (+150 points) of the city.</English>
+		<French>Sacrifiez le [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] augmente la culture (+80 points) de la ville.</French>
+		<German>Opfere den [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT], um die Kultur einer Stadt (+80 Punkte) zu erh&#239;&#191;&#189;en.</German>
+		<Italian>Sacrifice the [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] to increase the culture (+80 points) of the city.</Italian>
+		<Spanish>Sacrifice the [COLOR_UNIT_TEXT]Dastur[COLOR_REVERT] to increase the culture (+80 points) of the city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CHI_STRATEGY</Tag>
+		<English>Sacrifice the [COLOR_UNIT_TEXT]Chi Savant[COLOR_REVERT] to build the Feng Shui Academy (+1 health and happiness).</English>
+		<French>Sacrifiez le [COLOR_UNIT_TEXT]Savant Chi [COLOR_REVERT] pour construire l'Academie feng shui(+1 sant&#233; et bonheur).</French>
+		<German>Opfere den [COLOR_UNIT_TEXT]Chi Gelehrten[COLOR_REVERT], um die Feng Shui Akademie zu errichten (+1 Gesundheit und Zufriedenheit).</German>
+		<Italian>Sacrifice the [COLOR_UNIT_TEXT]Chi Savant[COLOR_REVERT] to build the feng shui academy (+1 health and happiness).</Italian>
+		<Spanish>Sacrifice the [COLOR_UNIT_TEXT]Chi Savant[COLOR_REVERT] to build the feng shui academy (+1 health and happiness).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GURU_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Guru[COLOR_REVERT] can hurry the production in a city by half of his production cost. Use him on small cities for faster production.</English>
+		<French>Le [COLOR_UNIT_TEXT]Gouru[COLOR_REVERT] peut accelerer la production dans une ville pour la moiti&#233; de son cout de production. Utilisez le sur de petites villes pour booster la production.</French>
+		<German>Der [COLOR_UNIT_TEXT]Guru[COLOR_REVERT] beschleunigt die Produktionn mit der H&#239;&#191;&#189;fte seiner Produktionskosten. Benutze ihn in kleinen St&#239;&#191;&#189;ten um dort die Produktion zu beschleunigen.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Guru[COLOR_REVERT] can hurry the production in a city by half of his production cost. Use him on small cities for faster production.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Guru[COLOR_REVERT] can hurry the production in a city by half of his production cost. Use him on small cities for faster production.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MUJAHID_STRATEGY</Tag>
+		<English>This is a slower version of an Improved Horseman but with collateral damage and a pair of free promotions. It can be only built under Islam. Recommended promotions: raider, flanking, combat.</English>
+		<French>Not translated</French>
+		<German>Not translated</German>
+		<Italian>Not translated</Italian>
+		<Spanish>Not translated</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ANSAR_WARRIOR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Ansar Warrior[COLOR_REVERT] is the Arabian replacement of the [COLOR_UNIT_TEXT]Mujahid[COLOR_REVERT]. Its cost is a bit lower.</English>
+		<French>Not translated</French>
+		<German>Not translated</German>
+		<Italian>Not translated</Italian>
+		<Spanish>Not translated</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CRUSADER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Crusaders[COLOR_REVERT] don't need any tech to build, only the Christianity state relgion. They always start with Holy War doctrine.</English>
+		<French>Les [COLOR_UNIT_TEXT]Crois&#233;[COLOR_REVERT] n'ont besoin d'aucune technologie pour etre construit, la religion d'&#233;tat chr&#233;tienne suffit. C'est l'une des unit&#233;s les plus puissantes au debut de l'&#232;re, ne peut etre mise &#224; niveau.</French>
+		<German>Der [COLOR_UNIT_TEXT]Kreuzritter[COLOR_REVERT] ben&#246;tigt keine Technologie, nur die christliche Staatsreligion. Er ist eine der st&#228;rksten Einheiten in
+bestimmten Epochen kann aber nicht modernisiert werden.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Crusader[COLOR_REVERT] don't need any tech to build, only the christian state relgion. He is one of the strongest units in certain eras but cant be upgrade.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Crusader[COLOR_REVERT] don't need any tech to build, only the christian state relgion. He is one of the strongest units in certain eras but cant be upgrade.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TANK_WW1_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Early Tank[COLOR_REVERT] is the first armoured unit in the game. It is strong against gunpowder units but slow and not a real match against the cavalry.</English>
+		<French>Le [COLOR_UNIT_TEXT]Early Tank[COLOR_REVERT] est la premiere unit&#233;s blind&#233; dans le jeu. Tr&#232;s puissante contre les unit&#233;s &#233;quip&#233; d'armes a feu mais moins utile contre la cavalerie.</French>
+		<German>Der [COLOR_UNIT_TEXT]Early Tank[COLOR_REVERT] ist die erste gepanzerte Einheit im Spiel. Besonders effektiv gegen Schie&#223;pulver-Einheiten aber noch anf&#228;llig gegen&#252;ber der Kavallerie.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Early Tank[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Italian>
+		<Spanish>TThe [COLOR_UNIT_TEXT]Early Tank[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TANK_WW1_AMERICA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Mark VIII Liberty[COLOR_REVERT] is the first armoured unit in the game. It is strong against gunpowder units but slow and not a real match against the cavalry.</English>
+		<French>Le [COLOR_UNIT_TEXT]T1 Cunningham[COLOR_REVERT] est la premiere unit&#233;s blind&#233; dans le jeu. Tr&#232;s puissante contre les unit&#233;s &#233;quip&#233; d'armes a feu mais moins utile contre la cavalerie.</French>
+		<German>Der [COLOR_UNIT_TEXT]T1 Cunningham[COLOR_REVERT] ist die erste gepanzerte Einheit im Spiel. Besonders effektiv gegen Schie&#223;pulver-Einheiten aber noch anf&#228;llig gegen&#252;ber der Kavallerie.</German>
+		<Italian>The [COLOR_UNIT_TEXT]T1 Cunningham[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Italian>
+		<Spanish>TThe [COLOR_UNIT_TEXT]T1 Cunningham[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TANK_WW1_ROME_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Fiat 2000[COLOR_REVERT] is the first armoured unit in the game. It is strong against gunpowder units but slow and not a real match against the cavalry.</English>
+		<French>Le [COLOR_UNIT_TEXT]Fiat 2000[COLOR_REVERT] est la premiere unit&#233;s blind&#233; dans le jeu. Tr&#232;s puissante contre les unit&#233;s &#233;quip&#233; d'armes a feu mais moins utile contre la cavalerie.</French>
+		<German>Der [COLOR_UNIT_TEXT]Fiat 2000[COLOR_REVERT] ist die erste gepanzerte Einheit im Spiel. Besonders effektiv gegen Schie&#223;pulver-Einheiten aber noch anf&#228;llig gegen&#252;ber der Kavallerie.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Fiat 2000[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Italian>
+		<Spanish>TThe [COLOR_UNIT_TEXT]Fiat 2000[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TANK_WW1_MARKV_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]MarkV[COLOR_REVERT] is the first armoured unit in the game. It is strong against gunpowder units but slow and not a real match against the cavalry.</English>
+		<French>Le [COLOR_UNIT_TEXT]MarkV[COLOR_REVERT] est la premiere unit&#233;s blind&#233; dans le jeu. Tr&#232;s puissante contre les unit&#233;s &#233;quip&#233; d'armes a feu mais moins utile contre la cavalerie.</French>
+		<German>Der [COLOR_UNIT_TEXT]MarkV Panzer[COLOR_REVERT] ist die erste gepanzerte Einheit im Spiel. Besonders effektiv gegen Schie&#223;pulver-Einheiten aber noch anf&#228;llig gegen&#252;ber der Kavallerie.</German>
+		<Italian>The [COLOR_UNIT_TEXT]MarkV[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Italian>
+		<Spanish>TThe [COLOR_UNIT_TEXT]MarkV[COLOR_REVERT] is the first armoured unit in the game. He is strong against gunpowder units but not a real match against the cavalry.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EARLY_FIGHTER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Biplane[COLOR_REVERT] is the first aircraft in the game. Not very strong but useful for scouting missions (and yes, some flavour units are technically monoplanes or triplanes).</English>
+		<French>Le [COLOR_UNIT_TEXT]Biplan[COLOR_REVERT] est la premier avion dans le jeu. Pas vraimment fort, il est utile contre les Scouts.</French>
+		<German>Der [COLOR_UNIT_TEXT]Doppeldecker[COLOR_REVERT] ist das erste Flugzeug im Spiel. Nicht besonders stark aber gut f&#252;r Aufkl&#228;rungsmissionen.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Biplane[COLOR_REVERT] is the first aircraft in the game. Not very strong but useful for scouting missions.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Biplane[COLOR_REVERT] is the first aircraft in the game. Not very strong but useful for scouting missions.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HYAPIST_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Warband[COLOR_REVERT] is a cheap unit that can be built with food.</English>
+		<French>The [COLOR_UNIT_TEXT]Shortswordsman[COLOR_REVERT] is a cheap unit that can be built with food.</French>
+		<German>The [COLOR_UNIT_TEXT]Shortswordsman[COLOR_REVERT] is a cheap unit that can be built with food.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Shortswordsman[COLOR_REVERT] is a cheap unit that can be built with food.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Shortswordsman[COLOR_REVERT] is a cheap unit that can be built with food.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BAZOOKA_STRATEGY</Tag>
+		<English>Build the [COLOR_UNIT_TEXT]Bazooka[COLOR_REVERT] to counter armoured units but give him a guard against infantry.</English>
+		<French>Construisez un [COLOR_UNIT_TEXT]Bazooka[COLOR_REVERT] contre les attaques de blind&#233;s mais proteg&#233;s-les contre l'infanterie.</French>
+		<German>Bauen Sie den [COLOR_UNIT_TEXT]Panzerfaustsch&#252;tzen[COLOR_REVERT] um ihn gegen gepanzerte Einheiten einzusetzen. Gegen Infanterie ben&#246;tigt er jedoch einen Geleitschutz.</German>
+		<Italian>Build the [COLOR_UNIT_TEXT]Bazooka[COLOR_REVERT] to counter armoured units but give him a guard against infantry.</Italian>
+		<Spanish>Build the [COLOR_UNIT_TEXT]Bazooka[COLOR_REVERT] to counter armoured units but give him a guard against infantry.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AEGIS_STRATEGY</Tag>
+		<English>Build the [COLOR_UNIT_TEXT]AEGIS Cruiser[COLOR_REVERT] to explore the oceans and to protect your cities against air bombardment.</English>
+		<French>Construisez le [COLOR_UNIT_TEXT]Croiseur AEGIS[COLOR_REVERT] pour explorer les oceans et proteger vos villes des bombardements a&#233;rien.</French>
+		<German>Bauen Sie den [COLOR_UNIT_TEXT]AEGIS Kreuzer[COLOR_REVERT] um die Weltmeere zu erforschen und Ihre St&#228;dte gegen Luftbombardierungen zu sch&#252;tzen.</German>
+		<Italian>Build the [COLOR_UNIT_TEXT]AEGIS Cruiser[COLOR_REVERT] to explore the oceans and to protect your cities against air bombardment.</Italian>
+		<Spanish>Build the [COLOR_UNIT_TEXT]AEGIS Cruiser[COLOR_REVERT] to explore the oceans and to protect your cities against air bombardment.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LINE_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Ship of the Line[COLOR_REVERT] is a stronger version of the frigate.</English>
+		<French>Le [COLOR_UNIT_TEXT]Vaisseau de Ligne[COLOR_REVERT]! est une version plus puissante de la fr&#233;gate.</French>
+		<German>Das [COLOR_UNIT_TEXT]Linienschiff[COLOR_REVERT] ist eine st&#228;rkere Variante der Fregatte.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Ship of the Line[COLOR_REVERT] is a stronger version of the frigate.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Ship of the Line[COLOR_REVERT] is a stronger version of the frigate.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PRIVATEER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Privateer[COLOR_REVERT] can't be destroyed in a battle, they will surrender if they lose the battle.</English>
+		<French>Le [COLOR_UNIT_TEXT]Privateer[COLOR_REVERT] ne peut etre detruit en combat, ils se rendent si ils perdent.</French>
+		<German>Der [COLOR_UNIT_TEXT]Freibeuter[COLOR_REVERT] kann nicht zerst&#246;rt werden, sie ergeben sich wenn sie den Kampf verlieren.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Privateer[COLOR_REVERT] can't be destroyed in a battle, they will surrender if they lose the battle.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Privateer[COLOR_REVERT] can't be destroyed in a battle, they will surrender if they lose the battle.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TREBUCHET_STRATEGY</Tag>
+		<English>Build this siege unit to help your troops attack cities. Use direct attacks carefully. Recommended promotions: siege bombardment, combat.</English>
+		<French>Utilisez le [COLOR_UNIT_TEXT]Trebuchet[COLOR_REVERT] pour bombarder une ville ou pour affaiblir les d&#233;fenses de la ville.</French>
+		<German>Benutze das [COLOR_UNIT_TEXT]Trebuchet[COLOR_REVERT] um St&#228;dte zu bombardieren oder die Stadtverteidiger zu schw&#228;chen.</German>
+		<Italian>Use the [COLOR_UNIT_TEXT]Trebuchet[COLOR_REVERT] to bombard a city or to weaken the city defender.</Italian>
+		<Spanish>Use the [COLOR_UNIT_TEXT]Trebuchet[COLOR_REVERT] to bombard a city or to weaken the city defender.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JETBOMBER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Strike Fighter[COLOR_REVERT] has no damage limit against ground units but is weak against other airplanes.</English>
+		<French>Le [COLOR_UNIT_TEXT]Strike Fighter[COLOR_REVERT] n'a pas de limite de dommage contre les unit&#233;s au sol mais il est faible contre d'autres avions.</French>
+		<German>Der [COLOR_UNIT_TEXT]Jagdbomber[COLOR_REVERT] besitzt kein Schadenslimit gegen Bodentruppen ist aber daf&#252;r schwach gegen andere Flugzeuge.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Strike Fighter[COLOR_REVERT] has no damage limit against ground units but is weak against other airplanes.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Strike Fighter[COLOR_REVERT] has no damage limit against ground units but is weak against other airplanes.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HORSE_COMPANION_STRATEGY</Tag>
+		<English>Build this charge mounted unit to strengthen your army in the field and to give your troops powerful mobility aid. Recommended promotions: flanking, combat.</English>
+		<French>La [COLOR_UNIT_TEXT]Cataphract[COLOR_REVERT] est une ancienne cavalerie. Plus rapide des unit&#233;s dans cette &#232;re mais tr&#232;s ch&#232;re.</French>
+		<German>Der [COLOR_UNIT_TEXT]Kataphrakt[COLOR_REVERT] ist eine antike Kavallerie. Schneller als andere Einheiten in der Epoche aber daf&#252;r teuer.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Cataphract[COLOR_REVERT] is a ancient cavalry. Faster then other units in this era but expensive.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Cataphract[COLOR_REVERT] is a ancient cavalry. Faster then other units in this era but expensive.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMMANDO_STRATEGY</Tag>
+		<English>With the [COLOR_UNIT_TEXT]Commando[COLOR_REVERT] appears a new generation of infantry in the battlefield. Faster, stronger and a challenge for every opponent.</English>
+		<French>Avec les [COLOR_UNIT_TEXT]Commandos[COLOR_REVERT] une nouvelles g&#233;n&#233;ration d'infanterie est apparu sur les champs de bataille. Rapide, puissante, elle est un d&#233;fi pour chaque adversaire .</French>
+		<German>Mit dem [COLOR_UNIT_TEXT]Kommando[COLOR_REVERT] erscheint eine neue Generation der Infanterie auf dem Schlachtfeld. Schneller, st&#228;rker und eine Herausforderung f&#252;r jeden Gegner.</German>
+		<Italian>With the [COLOR_UNIT_TEXT]Commando[COLOR_REVERT] appears a new generation of infantry in the battlefield. Faster, stronger and a challenge for every opponent.</Italian>
+		<Spanish>With the [COLOR_UNIT_TEXT]Commando[COLOR_REVERT] appears a new generation of infantry in the battlefield. Faster, stronger and a challenge for every opponent.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ZEPPELIN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Early Bomber[COLOR_REVERT] is the first unit capable of aerial bombardment. It has a short range and is vulnerable to interception.</English>
+		<French>Le [COLOR_UNIT_TEXT]Zeppelin[COLOR_REVERT] est une unit&#233;s volante pouvant bombarder les villes.</French>
+		<German>Der [COLOR_UNIT_TEXT]Zeppelin[COLOR_REVERT] ist ein Luftschiff das St&#228;dte bombardieren kann.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Zeppelin[COLOR_REVERT] is a airship that can bombard cities.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Zeppelin[COLOR_REVERT] is a airship that can bombard cities.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ZEPPELIN_WORLD_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Zeppelin[COLOR_REVERT] is an airship that can bombard cities. It is extremely vulnerable to interception, but has far greater range than all contemporary airplanes.</English>
+		<French>Le [COLOR_UNIT_TEXT]Zeppelin[COLOR_REVERT] est une unit&#233;s volante pouvant bombarder les villes.</French>
+		<German>Der [COLOR_UNIT_TEXT]Zeppelin[COLOR_REVERT] ist ein Luftschiff das St&#228;dte bombardieren kann.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Zeppelin[COLOR_REVERT] is a airship that can bombard cities.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Zeppelin[COLOR_REVERT] is a airship that can bombard cities.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INQUISITOR_STRATEGY</Tag>
+		<English>Use this remove a random non-state religion from a city. This prevents line of sight from opponents and reduces income from the religion's holy city building, if it exists. This will upset civs that run the removed religion.</English>
+		<French>Utilisez le missionnaire pour propager le [COLOR_HIGHLIGHT_TEXT]juda&#239;sme[COLOR_REVERT] dans les villes alli&#233;es (ou les villes rivales avec lesquelles vous avez un accord de [COLOR_HIGHLIGHT_TEXT]libre passage[COLOR_REVERT]). Cela augmente vos revenus si vous avez construit le [COLOR_BUILDING_TEXT]Temple de Salomon[COLOR_REVERT].</French>
+		<German>Setzen Sie diesen Missionar ein, um in verb&#252;ndeten oder feindlichen St&#228;dten (mit [COLOR_HIGHLIGHT_TEXT]offenen Grenzen[COLOR_REVERT]) das [COLOR_HIGHLIGHT_TEXT]Christentum[COLOR_REVERT] zu verbreiten. Haben Sie die [COLOR_BUILDING_TEXT]Geburtskirche[COLOR_REVERT], erh&#246;hen sich dadurch Ihre Einnahmen.</German>
+		<Italian>Usa questo missionario per diffondere il [COLOR_HIGHLIGHT_TEXT]Giudaismo[COLOR_REVERT] nelle citt&#224; amiche (o nelle citt&#224; rivali con le quali si ha [COLOR_HIGHLIGHT_TEXT]diritto di passaggio[COLOR_REVERT]). Aumentano le entrate se si possiede il [COLOR_BUILDING_TEXT]Tempio di Solomone[COLOR_REVERT].</Italian>
+		<Spanish>Este misionero sirve para propagar el [COLOR_HIGHLIGHT_TEXT]Juda&#237;smo[COLOR_REVERT] por ciudades amigas (o de civilizaciones rivales con las que se tenga una [COLOR_HIGHLIGHT_TEXT]Apertura de fronteras[COLOR_REVERT]). Eso aumentar&#225; los ingresos si se tiene el [COLOR_BUILDING_TEXT]Templo de Salom&#243;n[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ASSASSIN_STRATEGY</Tag>
+		<English>Send your assassins to strike at the heart of your enemies; hit them where they live, where they work, and where they sleep.</English>
+		<French>Envoyez vos assassins pour attaquer le coeur des villes ennemis; touchez les ou ils vivent, ou ils travails et ou ils dorment.</French>
+		<German>Senden Sie Ihre Attent&#228;ter aus um das Herz Ihrer Feinde zu treffen; Treffen Sie sie, wo sie leben, wo sie arbeiten und wo sie schlafen.</German>
+		<Italian>Send your assassins to strike at the heart of your enemies; hit them where they live, where they work, and where they sleep.</Italian>
+		<Spanish>Send your assassins to strike at the heart of your enemies; hit them where they live, where they work, and where they sleep.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INFORMANT_STRATEGY</Tag>
+		<English>Build an [COLOR_UNIT_TEXT]Informant[COLOR_REVERT] to explore enemy territory and investigate cities.</English>
+		<French>Construisez un [COLOR_UNIT_TEXT]Informateur[COLOR_REVERT] pour explorer le territoire ennemi et espionner leurs villes.</French>
+		<German>Baut einen [COLOR_UNIT_TEXT]Informanten[COLOR_REVERT]  um feindliches Gebiet zu erkunden, und St&#228;dte zu erforschen.</German>
+		<Italian>Build an [COLOR_UNIT_TEXT]Informant[COLOR_REVERT] to explore enemy territory and investigate cities.</Italian>
+		<Spanish>Build an [COLOR_UNIT_TEXT]Informant[COLOR_REVERT] to explore enemy territory and investigate cities.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_STRATEGY</Tag>
+		<English>Modern, tandem-seat, armoured and damage-resistant combat helicopter; is required to continue flying for 30 minutes after being hit by 12.7 mm bullets coming from anywhere in the lower hemisphere plus 20o; also survives 23 mm hits in many parts.</English>
+		<French>Modern, tandem-seat, armoured and damage-resistant combat helicopter; is required to continue flying for 30 minutes after being hit by 12.7 mm bullets coming from anywhere in the lower hemisphere plus 20o; also survives 23 mm hits in many parts.</French>
+		<German>Moderner, zweisitziger, gepanzerter und Schadensresistenter Kampfhubschrauber.</German>
+		<Italian>Modern, tandem-seat, armoured and damage-resistant combat helicopter; is required to continue flying for 30 minutes after being hit by 12.7 mm bullets coming from anywhere in the lower hemisphere plus 20o; also survives 23 mm hits in many parts.</Italian>
+		<Spanish>Modern, tandem-seat, armoured and damage-resistant combat helicopter; is required to continue flying for 30 minutes after being hit by 12.7 mm bullets coming from anywhere in the lower hemisphere plus 20o; also survives 23 mm hits in many parts.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARMORED_CAR_STRATEGY</Tag>
+		<English>An [COLOR_UNIT_TEXT]armoured Car[COLOR_REVERT] is an early and mobile armoured unit, coming to replace light cavalry on the battlefield.</English>
+		<French>Le moteur comme moyen de transport militaire!</French>
+		<German>Das gepanzerte Fahrzeug ist eine Transporteinheit und bringt Einheiten schneller zu oder hinter feindlichen Linien.</German>
+		<Italian>armoured Car is a land unit transport to bring units fast to or behind enemy lines!</Italian>
+		<Spanish>armoured Car is a land unit transport to bring units fast to or behind enemy lines!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_TANK_STRATEGY</Tag>
+		<English>Light tanks trade some firepower for a better mobility.</English>
+		<French>Achtung! Panzer!</French>
+		<German>Achtung! Panzer!</German>
+		<Italian>Achtung! Panzer!</Italian>
+		<Spanish>Achtung! Panzer!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IS2_STRATEGY</Tag>
+		<English>An awesome tank for your army!</English>
+		<French>Un canon de 122mm monstrueux, un chassis solide, un blindage &#233;norme! Le Joseph Staline 2.....</French>
+		<German>Ein gewaltiger Panzer f&#252;r Ihre Streitmacht!</German>
+		<Italian>An awesome Tank for your army!</Italian>
+		<Spanish>An awesome Tank for your army!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BUDDHIST_SIDDHA_JAPAN_STRATEGY</Tag>
+		<English>Japanese variety of Buddhist unique unit has a formidable combat power in addition to healing.</English>
+		<French>Ils soignent, prient et combattent! Ils sont les Moines Guerriers!</French>
+		<German>Heiler, M&#246;nch und Krieger in einer Person!</German>
+		<Italian>Healer, monk and warrior at the time!</Italian>
+		<Spanish>Healer, monk and warrior at the time!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SKIRMISHER_AZTEC_STRATEGY</Tag>
+		<English>Build this unit to counter melee units outside cities including slave revolts and to give your troops powerful recon aid. Recommended promotions: forward observers, camouflage, guerilla, woodsman.</English>
+		<French>Recommand&#233; pour repousser les ind&#233;sirables et la guerre irr&#233;guli&#232;re...</French>
+		<German>Suited to expel invaders or a guerilla warfare...</German>
+		<Italian>Suited to expel invaders or a guerilla warfare...</Italian>
+		<Spanish>Suited to expel invaders or a guerilla warfare...</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MERCHANTMAN_STRATEGY</Tag>
+		<English>The first ocean-going merchant ship.</English>
+		<French>La premier navire de commerce de haute mer...</French>
+		<German>The first ocean going merchant ship...</German>
+		<Italian>The first ocean going merchant ship...</Italian>
+		<Spanish>The first ocean going merchant ship...</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WAR_GALLEY_STRATEGY</Tag>
+		<English>War Galley is the most powerful warship you are able to build before gunpowder era.</English>
+		<French>Le Roi des Mers!</French>
+		<German>Be the King of seas!</German>
+		<Italian>Be the King of seas!</Italian>
+		<Spanish>Be the King of seas!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MERCHANTMAN_ENGLAND_STRATEGY</Tag>
+		<English>A strong and well protected merchant vessel.</English>
+		<French>Un navire de commerce s&#251;r, solide et fiable.</French>
+		<German>A strong and well protected merchant vessel</German>
+		<Italian>A strong and well protected merchant vessel</Italian>
+		<Spanish>A strong and well protected merchant vessel</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HEAVY_PRIVATEER_STRATEGY</Tag>
+		<English>Stronger than a Frigate, but weaker than a Ship of the Line. Can only be built when running Protectionism.</English>
+		<French>Stronger than a Frigate, but weaker than a Ship of the Line. The perfect privateer !</French>
+		<German>Stronger than a Frigate, but weaker than a Ship of the Line. The perfect privateer !</German>
+		<Italian>Stronger than a Frigate, but weaker than a Ship of the Line. The perfect privateer !</Italian>
+		<Spanish>Stronger than a Frigate, but weaker than a Ship of the Line. The perfect privateer !</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CRUISER_STRATEGY</Tag>
+		<English>A capital ship that is faster and cheaper, but not as powerful as a Battleship.</English>
+		<French>A la base de toutes les marines: les croiseurs...</French>
+		<German>The work horse of the seas.</German>
+		<Italian>The work horse of the seas.</Italian>
+		<Spanish>The work horse of the seas.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CORVETTE_STRATEGY</Tag>
+		<English>The cheapest and fastest military vessel of its generation.</English>
+		<French>La chasse aux sous-marins est ouverte!</French>
+		<German>Escort your convoys and hunt the subs...</German>
+		<Italian>Escort your convoys and hunt the subs...</Italian>
+		<Spanish>Escort your convoys and hunt the subs...</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GUNBOAT_AMERICA_STRATEGY</Tag>
+		<English>A fast and cheap vessels that is not recommended to engage capital ships in combat.</English>
+		<French>By all means, evade a naval blockade !</French>
+		<German>By all means, evade a naval blockade !</German>
+		<Italian>By all means, evade a naval blockade !</Italian>
+		<Spanish>By all means, evade a naval blockade !</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ECM_DESTROYER_STRATEGY</Tag>
+		<English>The ultimate in destroyer line, this ship has formidable anti-submarine and anti-air capabilities.</English>
+		<French>The guardian of your fleets.</French>
+		<German>The guardian of your fleets.</German>
+		<Italian>The guardian of your fleets.</Italian>
+		<Spanish>The guardian of your fleets.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STEALTH_CORVETTE_STRATEGY</Tag>
+		<English>The ultimate small ship. The most nimble vessel out there, but at a high price.</English>
+		<French>The top of the small ships. Very efficient but costly !</French>
+		<German>The top of the small ships. Very efficient but costly !</German>
+		<Italian>The top of the small ships. Very efficient but costly !</Italian>
+		<Spanish>The top of the small ships. Very efficient but costly !</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MBT_STRATEGY</Tag>
+		<English>Main Battle Tanks no longer need to choose between mobility and firepower, and thus they represent a definitive step up over both light and medium tanks.</English>
+		<French>Plus arm&#233;s et blind&#233;s que leur pr&#233;d&#233;cesseurs. Le blind&#233; typique.</French>
+		<German>Heaver armoured Tanks with HEAT ammunition to destroy the enemy's medium tanks.</German>
+		<Italian>Heaver armoured Tanks with HEAT ammunition to destroy the enemy's medium tanks.</Italian>
+		<Spanish>Heaver armoured Tanks with HEAT ammunition to destroy the enemy's medium tanks.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HORSEMAN_STRATEGY</Tag>
+		<English>Build this fast charge mounted unit to counter enemy raiders and scouts and to give your troops powerful mobility aid. Recommended promotions: flanking, blitz, speed.</English>
+		<French>Light Cavalry: useful as skirmisher, scout and raider.</French>
+		<German>Light Cavalry: useful as skirmisher, scout and raider.</German>
+		<Italian>Light Cavalry: useful as skirmisher, scout and raider.</Italian>
+		<Spanish>Light Cavalry: useful as skirmisher, scout and raider.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IMPROVED_HORSEMAN_STRATEGY</Tag>
+		<English>Build this fast charge mounted unit to counter enemy raiders and scouts and to give your troops powerful mobility aid. Recommended promotions: flanking, blitz, speed.</English>
+		<French>Light Cavalry: useful as skirmisher, scout and raider.</French>
+		<German>Light Cavalry: useful as skirmisher, scout and raider.</German>
+		<Italian>Light Cavalry: useful as skirmisher, scout and raider.</Italian>
+		<Spanish>Light Cavalry: useful as skirmisher, scout and raider.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GALLIOT_STRATEGY</Tag>
+		<English>A powerful coastal warship unmatched until frigates arrive.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BIOLOGICAL_WARFARE_MISSILE_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Biological Warfare Missiles[COLOR_REVERT] can attack enemy units in the field, causing collateral damage.  They receive a bonus against any unit that has exposed personnel.</English>
+		<French>Les [COLOR_UNIT_TEXT]Missiles de guerre biologique[COLOR_REVERT] peuvent attaquer les unit&#233;s ennemies sur le champ de bataille.</French>
+		<German>[COLOR_UNIT_TEXT]Biologische Sprengk&#246;pfe[COLOR_REVERT] erm&#246;glichen Angriffe auf feindliche Einheiten auf offenem Gel&#228;nde.</German>
+		<Italian>I [COLOR_UNIT_TEXT]Missili biologici[COLOR_REVERT] possono attaccare le unit&#224; nemiche sul campo.</Italian>
+		<Spanish>Los [COLOR_UNIT_TEXT]misiles de guerra biol&#243;gica[COLOR_REVERT] pueden atacar unidades enemigas en el campo de batalla.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUSSAR_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Hussars[COLOR_REVERT] are the best light horse units. They receive a strong attack bonus against heavy cavalry.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUSSAR_APACHE_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Redsleeves[COLOR_REVERT] can be devastating opponents. They receive a strong bonus against both heavy and light cavalries.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LEVY_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Levy[COLOR_REVERT] is a cheap unit. It receives no special bonuses but can be built with food.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LEVY_POLYNESIA_STRATEGY</Tag>
+		<English>This melee unit (the Polynesian replacement for the [COLOR_UNIT_TEXT]Levy[COLOR_REVERT]) is an excellent amphibious assault unit, with a small bonus against melee units.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GALLEY_POLYNESIA_STRATEGY</Tag>
+		<English>This naval unit (the Polynesian replacement for the [COLOR_UNIT_TEXT]Galley[COLOR_REVERT]) is an excellent primitive ship. Fast, the ship can carry up to two units and receive "Sentry I" free promo.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NETHERLANDS_OOSTINDIEVAARDER_STRATEGY</Tag>
+		<English>This impressive naval unit (the Dutch replacement for the [COLOR_UNIT_TEXT]Merchantman[COLOR_REVERT]) is the most powerful transport ship available until the introduction of the Paddlewheler.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FORAGER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Forager[COLOR_REVERT] is the most primitive worker. He can only build the Hunter and Gatherer Camps.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SLOOP_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Sloop[COLOR_REVERT] is a fast ship well-suited for patrol roles, but weaker than bigger vessels.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SLOOP_MIDDLE_EAST_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Xebec[COLOR_REVERT], the Mediterranean replacement for the [COLOR_UNIT_TEXT]Sloop[COLOR_REVERT] receives a free First Strike chance.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BARBARIAN_FORT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Tribal Fort[COLOR_REVERT] is an immobile barbarian and minor unit pre-placed on the world map to defend passes, gaps, cities and other strategic points. It can match nearly all pre-gunpowder units.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELI_TRANSPORT_EAST_BLOC_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Mil Mi-8[COLOR_REVERT] is a cheap multirole helicopter. A bit less powerful than its counterparts, its main advantage is to be able to act as a support gunship too.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTILLERY_BIG_BERTHA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Big Bertha[COLOR_REVERT] is a unique costly heavy howitzer. Despite a short range and a lack of manoeuvrability, Big Bertha is the perfect siege weapon: even the strongest fortifications will be doomed by the impressive shells.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HELEPOLIS_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Helepolis[COLOR_REVERT] is a unique Siege Tower. It is extremely powerful when attacking cities directly but bring catapults to weaken cities' defences. Recommended promotions: city raider, guerilla, combat.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_BOMBARD_STRATEGY</Tag>
+		<English>Build this siege unit to help your troops attack cities and to weaken enemy units with improved ranged bombardment. Recommended promotions: siege bombardment, combat.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HEAVY_TANK_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Super Heavy Tank[COLOR_REVERT] is a unique unit. No contemporary tank can compete with it in a duel despite some real weaknesses, such as its very low speed and an incredible weight than forbids crossing most brigdes.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HEAVY_TANK_ENGLAND_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Tortoise (A39)[COLOR_REVERT] is a unique English super heavy tank. No contemporary tank can compete with it in a duel despite some real weaknesses, such as its very low speed and an incredible weight than forbids crossing most brigdes.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HEAVY_TANK_FRANCE_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Char 2C[COLOR_REVERT] is a unique French super heavy tank. No contemporary tank can compete with it in a duel despite some real weaknesses, such as its very low speed and an incredible weight than forbids crossing most brigdes.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SANTA_ANNA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]armoured carrack "Santa Anna"[COLOR_REVERT] is a unique carrack. An impressive firepower and terrific armor make her the perfect shallow water carrack as well as a privateer hunter and a ground support ship.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SANTA_ANNA_JAPAN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]"Nihon Maru"[COLOR_REVERT] is a unique O-atakebune. An impressive firepower and terrific armor make her the perfect shallow water ship as well as a privateer hunter and a ground support ship.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SANTA_ANNA_CHINA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Treasure Ship[COLOR_REVERT] is a unique heavy junk. An impressive firepower and terrific armor make her the perfect shallow water ship as well as a privateer hunter and a ground support ship.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AMERICA_USMC_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]US Marine Corps[COLOR_REVERT] is a line of American National Units. Reflecting the unique structure of Marine Corps within the US military, it provides the Americans with units from WW1 era to modern day.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AMERICA_ALLIED_NATIVES_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Army Indian Scouts[COLOR_REVERT] is an American National Unit. Used wisely, this recon unit can be devastating ! It receives for free the promos "Camouflage" and "River Combat".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AMERICA_GATLING_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Gatling Gun[COLOR_REVERT] is an American National Unit. An early form of machine gun, it offers unmatched defensive support in its era. It receives for free the promos "Drill II" and "Pacification III".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARABS_MOBILE_GUARD_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Mobile Guard[COLOR_REVERT] is an Arab National Unit. A very mobile assault unit, it receives for free the promo "Mobility".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARABS_IRREGULAR_BEDOUIN_CAVALRY_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Irregular Cavalry[COLOR_REVERT] is an Arab National Unit. They are the desert skirmishers, raiders and scouts and receives for free the promos "Flanking I" and "Desert Combat II".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AZTEC_EAGLE_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Eagle Warrior[COLOR_REVERT] is an Aztec National Unit. A strong hand-to-hand warrior, it receives for free the promos "Combat I" and "Hit and run".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BABYLON_BOWMAN_2_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Bowman[COLOR_REVERT] is a Babylonian National Unit. This early archery unit receives major bonuses against melee units and while fighting in flood plains and deserts. It receives for free the promos "Desert Combat I" and "Shock I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BANTU_UNIQUE_ARCHER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Maasai Moran[COLOR_REVERT] is a quick and powerful raider. Able to strike deep into enemy territory, it receives the free promos "Raider" and "Commando".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BERBER_BARBARY_CORSAIR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Barbary Corsair[COLOR_REVERT] is a powerful Berber sloop like ship. It receives strong attack bonuses, as well as the free promos "Sentry" and "Leadership".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BERBER_FARFANES_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Farfanes[COLOR_REVERT] is a powerful assault unit. It receives strong attack bonuses, as well as the free promos "Mercenary" and "Leadership".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BLACK_GUARD_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Farfanes[COLOR_REVERT] upgrade to the [COLOR_UNIT_TEXT]Black Guard[COLOR_REVERT]. It is not particularly strong compared to regular Line Infantry, but gets "Leadership" and "Pacification II" promos.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CARTHAGE_BARBARY_PIRATE_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Barbary Pirate[COLOR_REVERT] is a powerful city raider. It receives a strong city attack bonus, as well as the free promo "Amphibious".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CELT_FIANNA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Fianna[COLOR_REVERT] is the perfect forest fighter. It receives the free promos "Woodsman II" and "Woodsman III".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOUTH_CHINA_FIRE_LANCER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Firelancer[COLOR_REVERT] is the first gunpowder unit of the world. The direct ancestor of the modern-day firearms and artillery. It receives the free promos "City Raider I" and "City Garrison I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IRON_PAGODA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Iron Pagoda Cavalry[COLOR_REVERT] is not only a powerful charge cavalry unit, but the only mounted unit that gets terrain defensive bonuses as well. It receives the free promos "Cover I" and "Flanking I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EGYPT_GALATIAN_MERCENARY_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Galatikoi Kleruchoi[COLOR_REVERT] is a powerful melee unit, that can outmatch even the heaviest infantries. It receives the free promos "Mercenary" and "Shock". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EGYPT_SHERDEN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Sherden Guard[COLOR_REVERT] is an attack-oriented melee unit that is especially adapt at taking enemy chariots out. It receives the free promos "Mercenary" and "Shock". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ENGLAND_MOW_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Man'o'War[COLOR_REVERT] is the master of the seas! It receives the free promos "Sailor Training" and "Drill I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ENGLAND_ROYAL_MARINES_STRATEGY</Tag>
+		<English>Assaulting cities and landing on foreign lands are their duties. The [COLOR_UNIT_TEXT]Royal Marines[COLOR_REVERT] receive the free promos "Amphibious" and "Urban Combat II".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FRANCE_FOREIGN_LEGION_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Foreign Legion[COLOR_REVERT] is a French National Unit. It receives the free promos "Lead by Warlord" and "March".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FRANCE_CAROLINGEAN_PALADIN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Carolingean Paladin[COLOR_REVERT] is a French National Unit. It receives the free promos "Combat I" and "Flanking I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GERMAN_FLAMETHROWER_STRATEGY</Tag>
+		<English>Cleaning a pillbox? The [COLOR_UNIT_TEXT]Flammenwerfer[COLOR_REVERT] is your solution! It receives the free promos "Pinch I" and "City Raider I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GERMAN_DOPPELSOLDNER_STRATEGY</Tag>
+		<English>The most powerful mercenaries of their time. The [COLOR_UNIT_TEXT]Doppelsoldner[COLOR_REVERT] receives the free promos "Mercenary" and "Shock".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUN_TARKAN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Tarkan[COLOR_REVERT] is a powerful raider that can strike deep into enemy territories. It receives the free promos "Commando" and "Raider".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUNGARY_HUSZAR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Huszar[COLOR_REVERT] is an excellent recon unit capable of scouting and attacking deep inside the enemy lines. It receives for free the promos "Commando" and "Sentry".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INCA_CANARI_GUARD_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Canari Guard[COLOR_REVERT] is an Incan National Unit. It receives for free the promos "Drill II" and "Hit and run".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INCA_CHASQUI_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Chasqui[COLOR_REVERT] is an Incan National Unit, great for both scouting and boosting productivity in cities. It receives for free the promos "Hit-and-run" and "March".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INDIA_WAR_ELEPHANT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Howdah[COLOR_REVERT] is an Indian War Elephant that needs no [COLOR_HIGHLIGHT_TEXT]Ivory[COLOR_REVERT] and no [COLOR_BUILDING_TEXT]Large Stable[COLOR_REVERT] to be built.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INDIA_SRENI_WARRIOR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Sreni Pattya Yoddaha[COLOR_REVERT] is a powerful mercenary that needs no resources. It receives for free the promos "Mercenary" and "Cover I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MUGHAL_SIEGE_ELEPHANT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Siege Howdah[COLOR_REVERT] is a Mughal National Unit. It receives for free the promos "Land Tactics" and "City Raider I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ISRAEL_ZEALOT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Zealot[COLOR_REVERT] is a strong, cheap and quickly built defensive unit. It receives for free the promotions "City Garrison I" and "City Garrison IV".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JAPAN_KENSEI_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Kensei[COLOR_REVERT] is one of the best melee units. It receives for free the promotion "Blitz".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JAPAN_WOKOU_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Wokou[COLOR_REVERT] is a powerful pirate. It receives for free the promotions "City Raider I" and "Amphibious".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KHMER_BALLISTA_ELEPHANT_2_STRATEGY</Tag>
+		<English>This powerful mounted unit([COLOR_UNIT_TEXT]Ballita Elephant[COLOR_REVERT]) will attack Mounted units in stack, before other units, meaning its major bonus against mounted bonus will never go waste.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOREA_KOBUKSON_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Kobukson[COLOR_REVERT] is a powerful coastal ship. It receives for free the promotions "Combat I" and "Drill I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HWARANG_KOREA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Hwarang[COLOR_REVERT] is a powerful archer unit. It receives for free the promotions "Patrols I" and "Drill IV".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MALI_TUAREG_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Tuareg Camel Rider[COLOR_REVERT] is a Malinese National Unit. It receives for free the promos "Desert Combat I" and "Desert Combat II".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MAYA_HOLKAN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Holkan[COLOR_REVERT] is the first Mayan National Unit.It receives for free the promos "Pacification I" and "Woodsman III".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MAYA_HORNET_THROWERS_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Hornet Throwers[COLOR_REVERT] is the second Mayan National Unit.It receives for free the promos "Drill II" and "Hit-and-run".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MONGOL_TREBUCHET_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Mobile Trebuchet[COLOR_REVERT] is a Mongol National Unit. It receives for free the promos "Engineer Corps" and "Siege Engineering III".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NUBIA_MEDJAY_ARCHER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Medjay[COLOR_REVERT] is a powerful archer. It receives the free promos "City Garrison I" and "Drill I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OTTOMAN_TIMARIOT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Timariot[COLOR_REVERT] is an Ottoman National Unit. It receives for free the promos "Raider" and "Flanking I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PERSIA_IMMORTAL_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Immortals[COLOR_REVERT] is a Persian National Unit. It receives for free the promos "March" and "Combat I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PERSIA_ARMOURED_WAR_ELEPHANT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Elephantes Kataphraktoi[COLOR_REVERT] is a Persian National Unit. It receives for free the promo "Cover".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ROME_SWISS_GUARD_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Swiss Guard[COLOR_REVERT] is a strong Roman defensive unit. It receives for free the promos "City Garrison I" and "City Garrison IV".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_POLAND_WINGED_HUSSAR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Winged Hussar[COLOR_REVERT] is a strong Polish mounted unit. It receives for free the promos "Flanking I" and "Pinch I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_RUSSIA_KATYUSHA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Katyusha[COLOR_REVERT] is a powerful Russian siege unit. It receives for free the promos "Siege Bombardment I" and "Siege Bombardment II".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_RUSSIA_GULYAY_GOROD_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Gulyay Gorod[COLOR_REVERT] is a Russian mobile fortress. It receives for free the promos "Siege Bombardment I" and "City Raider I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_RUSSIA_SMERCH_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]BM-30 Smerch[COLOR_REVERT] is a powerful Russian siege unit. It receives for free the promos "Siege Bombardment I" and "Siege Bombardment II".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SIBERIAN_CHIEFTAIN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Siberian Chieftain[COLOR_REVERT] is a Siberian National Unit. It receives for free the promos "City Raider I" and "Leadership".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SPAIN_TERCIO_STRATEGY</Tag>
+		<English>Spanish [COLOR_UNIT_TEXT]Tercio[COLOR_REVERT] combines the strength of Musketman and Pikeman. Excellent unit vs mounted units and also to some extend vs. Melee. It receives for free the promos "Formation I" and "Drill IV". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_VIKING_KAROLIN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Carolean[COLOR_REVERT] is a Viking National Unit. It receives for free the promos "Drill I" and "Pinch I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_VIKING_ARCHIPELAGO_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Skargardsflottan[COLOR_REVERT] is a Viking National Unit. It receives for free the promos "Gunboat", "Drill II" and "Expert Pilot".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IRREGULARS_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Irregulars[COLOR_REVERT] is a cheap and easy to build unit as it doesn't need any resources.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IRREGULARS_AMERICA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Minuteman[COLOR_REVERT] is an American Unit. It receives for free the promos "Land Tactics" and "Drill II".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CONSCRIPT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Conscript[COLOR_REVERT] is a cheap and easy to build modern like infantry unit as it doesn't need any resources.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PARAMILITARY_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Paramilitary[COLOR_REVERT] is a cheap and no resource needed unit. It's the most modern of this line.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ROME_BALLISTA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Ballista[COLOR_REVERT] is a strong Roman artillery unit. It receives for free the promos "Pacification I" and "Land Tactics".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PISTOLIER_STRATEGY</Tag>
+		<English>Build this ranged mounted unit to slaughter enemy armies without archery or gunpowder units and to give your troops a powerful recon aid. Recommended promotions: flanking, combat.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MEDIUM_CAVALRY_STRATEGY</Tag>
+		<English>Build this charge mounted unit to strengthen your army in the field, counter enemy light cavalry and to give your troops powerful mobility aid. Recommended promotions: flanking, combat.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_RAM_STRATEGY</Tag>
+		<English>Build this siege unit to help your troops attack cities. Use direct attacks carefully. Recommended promotions: siege bombardment, combat.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOREAN_HWACHA_STRATEGY</Tag>
+		<English>Unlike the [COLOR_UNIT_TEXT]Trebuchet[COLOR_REVERT], the [COLOR_UNIT_TEXT]Hwacha[COLOR_REVERT] can be a very effective field artillery.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BOMBARD_STRATEGY</Tag>
+		<English>Build this siege unit to help your troops attack cities and to weaken enemy units with ranged bombardment. Recommended promotions: siege bombardment, combat.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FUSILIER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Line Infantry[COLOR_REVERT] (or Fusilier) is the first modern infantry unit and the workhorse of all armies.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FUSILIER_ENGLAND_2_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Redcoat[COLOR_REVERT], the English replacement of the Line Infantry, gets bonuses against all kinds of mounted units.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SHOCK_TROOPS_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Shock Troops[COLOR_REVERT] gets bonuses against other infantry units as well as artillery.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FOOT_KNIGHT_STRATEGY</Tag>
+		<English>Even dismounted, the [COLOR_UNIT_TEXT]Foot Knight[COLOR_REVERT] stays an impressive opponent. He is the best infantry you can have until gunpowder.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MILITIA_STRATEGY</Tag>
+		<English>The Militia is a backbone of an early game military until bronze working. With proper promotions this unit can do many tasks ranging from border protection to city assaults.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CUIRASSIER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Cuirassier[COLOR_REVERT] is the first modern heavy cavalry using gunpowder. Very effective against outdated units.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SIDDHA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Siddha Monk[COLOR_REVERT] is the Buddhist special unit.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SKIRMISHER_STRATEGY</Tag>
+		<English>Build this unit to counter melee units outside cities including slave revolts and to give your troops powerful recon aid. Recommended promotions: forward observers, camouflage, guerilla, woodsman.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SLAVE_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Slave[COLOR_REVERT] is a low efficiency worker that can also be used to speed up your construction.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SPANISH_CONQUISTADOR_2_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Conquistador[COLOR_REVERT] is a very powerful Spanish National Unit. Opponent's low tech units aren't able to resist, even walled in cities. It receives for free the promos "Sentry I" and "March". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOLAR_CULT_MISSIONARY_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]). </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]). </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOLAR_CULT_MISSIONARY_MEDITERRANEAN_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Solar Cult (Sol Invictus)[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]). </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PERSIA_ZHAYEDAN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Zhayedan[COLOR_REVERT] is an elite Persian offensive heavy cavalry. It receives for free the promos "Combat I" and "March". Ancient [COLOR_UNIT_TEXT]Immortals[COLOR_REVERT] can be upgraded to [COLOR_UNIT_TEXT]Zhayedan[COLOR_REVERT]. </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BOMBER_TACTICAL_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Tactical Bomber[COLOR_REVERT] is a bomber aircraft with an intended primary role of tactical bombing-attacking tactical targets, such as enemy's troops and military equipment.This implies that either aircraft's range or ordnance is insufficient to use it effectively as a strategic bomber.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JETBOMBER_TACTICAL_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Tactical Jet Bomber[COLOR_REVERT] is a bomber aircraft with an intended primary role of tactical bombing-attacking tactical targets, such as enemy's troops and military equipment.This implies that either aircraft's range or ordnance is insufficient to use it effectively as a strategic bomber.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CLOSE_AIR_SUPPORT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Close Air Support[COLOR_REVERT] is a bomber aircraft with an intended primary role of tactical bombing-attacking tactical targets, such as enemy's troops and military equipment.This implies that either aircraft's range or ordnance is insufficient to use it effectively as a strategic bomber.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_UCAV_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]UCAV[COLOR_REVERT] is a modern cost-effective solution for close air support. While it lacks the range and evasion of an advanced bomber, it is much cheaper to build and maintain, and excellent as a tactical bomber.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ORTHODOX_MISSIONARY_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Orthodoxy[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JEWISH_MISSIONARY_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Judaism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French>Utilisez le missionnaire pour propager le [COLOR_HIGHLIGHT_TEXT]juda&#239;sme[COLOR_REVERT] dans les villes alli&#233;es (ou les villes rivales avec lesquelles vous avez un accord de [COLOR_HIGHLIGHT_TEXT]libre passage[COLOR_REVERT]). </French>
+		<German>Setzen Sie diesen Missionar ein, um in verb&#252;ndeten oder feindlichen St&#228;dten (mit [COLOR_HIGHLIGHT_TEXT]offenen Grenzen[COLOR_REVERT]) das [COLOR_HIGHLIGHT_TEXT]Christentum[COLOR_REVERT] zu verbreiten. </German>
+		<Italian>Usa questo missionario per diffondere il [COLOR_HIGHLIGHT_TEXT]Giudaismo[COLOR_REVERT] nelle citt&#224; amiche (o nelle citt&#224; rivali con le quali si ha [COLOR_HIGHLIGHT_TEXT]diritto di passaggio[COLOR_REVERT]). </Italian>
+		<Spanish>Este misionero sirve para propagar el [COLOR_HIGHLIGHT_TEXT]Juda&#237;smo[COLOR_REVERT] por ciudades amigas (o de civilizaciones rivales con las que se tenga una [COLOR_HIGHLIGHT_TEXT]Apertura de fronteras[COLOR_REVERT]). </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CHRISTIAN_MISSIONARY_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Christianity[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]). </English>
+		<French>Utilisez le missionnaire pour propager le [COLOR_HIGHLIGHT_TEXT]christianisme[COLOR_REVERT] dans les villes alli&#233;es (ou les villes rivales avec lesquelles vous avez un accord de [COLOR_HIGHLIGHT_TEXT]libre passage[COLOR_REVERT]). </French>
+		<German>Verbreitet den christlichen Glauben. </German>
+		<Italian>Usa questo missionario per diffondere il [COLOR_HIGHLIGHT_TEXT]Cristianesimo[COLOR_REVERT] nelle citt&#224; amiche (o nelle citt&#224; rivali con le quali si ha [COLOR_HIGHLIGHT_TEXT]diritto di passaggio[COLOR_REVERT]). </Italian>
+		<Spanish>Este misionero sirve para propagar el [COLOR_HIGHLIGHT_TEXT]Cristianismo[COLOR_REVERT] por ciudades amigas (o de civilizaciones rivales con las que se tenga una [COLOR_HIGHLIGHT_TEXT]Apertura de fronteras[COLOR_REVERT]). </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ISLAMIC_MISSIONARY_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Islam[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]). </English>
+		<French>Utilisez le missionnaire pour propager l'[COLOR_HIGHLIGHT_TEXT]islam[COLOR_REVERT] dans les villes alli&#233;es (ou les villes rivales avec lesquelles vous avez un accord de [COLOR_HIGHLIGHT_TEXT]libre passage[COLOR_REVERT]). </French>
+		<German>Setzen Sie diesen Missionar ein, um in verb&#252;ndeten oder feindlichen St&#228;dten (mit [COLOR_HIGHLIGHT_TEXT]offenen Grenzen[COLOR_REVERT]) den [COLOR_HIGHLIGHT_TEXT]Islam[COLOR_REVERT] zu verbreiten. </German>
+		<Italian>Usa questo missionario per diffondere l'[COLOR_HIGHLIGHT_TEXT]Islamismo[COLOR_REVERT] nelle citt&#224; amiche (o nelle citt&#224; rivali con le quali si ha [COLOR_HIGHLIGHT_TEXT]diritto di passaggio[COLOR_REVERT]). </Italian>
+		<Spanish>Este misionero sirve para propagar el [COLOR_HIGHLIGHT_TEXT]Islamismo[COLOR_REVERT] por ciudades amigas (o de civilizaciones rivales con las que se tenga una [COLOR_HIGHLIGHT_TEXT]Apertura de fronteras[COLOR_REVERT]). </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HINDU_MISSIONARY_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Hinduism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]). </English>
+		<French>Utilisez le missionnaire pour propager l'[COLOR_HIGHLIGHT_TEXT]hindouisme[COLOR_REVERT] dans les villes alli&#233;es (ou les villes rivales avec lesquelles vous avez un accord de [COLOR_HIGHLIGHT_TEXT]libre passage[COLOR_REVERT]). </French>
+		<German>Setzen Sie diesen Missionar ein, um in verb&#252;ndeten oder feindlichen St&#228;dten (mit [COLOR_HIGHLIGHT_TEXT]offenen Grenzen[COLOR_REVERT]) den [COLOR_HIGHLIGHT_TEXT]Hinduismus[COLOR_REVERT] zu verbreiten. </German>
+		<Italian>Usa questo missionario per diffondere l'[COLOR_HIGHLIGHT_TEXT]Induismo[COLOR_REVERT] nelle citt&#224; amiche (o nelle citt&#224; rivali con le quali si ha [COLOR_HIGHLIGHT_TEXT]diritto di passaggio[COLOR_REVERT]). </Italian>
+		<Spanish>Este misionero sirve para propagar el [COLOR_HIGHLIGHT_TEXT]Hinduismo[COLOR_REVERT] por ciudades amigas (o de civilizaciones rivales con las que se tenga una [COLOR_HIGHLIGHT_TEXT]Apertura de fronteras[COLOR_REVERT]). </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BUDDHIST_MISSIONARY_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Buddhism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]). </English>
+		<French>Utilisez le missionnaire pour propager le [COLOR_HIGHLIGHT_TEXT]bouddhisme[COLOR_REVERT] dans les villes alli&#233;es (ou les villes rivales avec lesquelles vous avez un accord de [COLOR_HIGHLIGHT_TEXT]libre passage[COLOR_REVERT]). </French>
+		<German>Setzen Sie diesen Missionar ein, um in verb&#252;ndeten oder feindlichen St&#228;dten (mit [COLOR_HIGHLIGHT_TEXT]offenen Grenzen[COLOR_REVERT]) den [COLOR_HIGHLIGHT_TEXT]Buddhismus[COLOR_REVERT] zu verbreiten. </German>
+		<Italian>Usa questo missionario per diffondere il [COLOR_HIGHLIGHT_TEXT]Buddismo[COLOR_REVERT] nelle citt&#224; amiche (o nelle citt&#224; rivali con le quali si ha [COLOR_HIGHLIGHT_TEXT]diritto di passaggio[COLOR_REVERT]). </Italian>
+		<Spanish>Este misionero sirve para propagar el [COLOR_HIGHLIGHT_TEXT]Budismo[COLOR_REVERT] por ciudades amigas (o de civilizaciones rivales con las que se tenga una [COLOR_HIGHLIGHT_TEXT]Apertura de fronteras[COLOR_REVERT]). </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TAOIST_MISSIONARY_STRATEGY</Tag>
+		<English>Use this missionary to actively spread [COLOR_HIGHLIGHT_TEXT]Taoism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]). </English>
+		<French>Utilisez le missionnaire pour propager le [COLOR_HIGHLIGHT_TEXT]tao&#239;sme[COLOR_REVERT] dans les villes alli&#233;es (ou les villes rivales avec lesquelles vous avez un accord de [COLOR_HIGHLIGHT_TEXT]libre passage[COLOR_REVERT]). </French>
+		<German>Setzen Sie diesen Missionar ein, um in verb&#252;ndeten oder feindlichen St&#228;dten (mit [COLOR_HIGHLIGHT_TEXT]offenen Grenzen[COLOR_REVERT]) den [COLOR_HIGHLIGHT_TEXT]Taoismus[COLOR_REVERT] zu verbreiten. </German>
+		<Italian>Usa questo missionario per diffondere il [COLOR_HIGHLIGHT_TEXT]Taoismo[COLOR_REVERT] nelle citt&#224; amiche (o nelle citt&#224; rivali con le quali si ha [COLOR_HIGHLIGHT_TEXT]diritto di passaggio[COLOR_REVERT]). </Italian>
+		<Spanish>Este misionero sirve para propagar el [COLOR_HIGHLIGHT_TEXT]Tao&#237;smo[COLOR_REVERT] por ciudades amigas (o de civilizaciones rivales con las que se tenga una [COLOR_HIGHLIGHT_TEXT]Apertura de fronteras[COLOR_REVERT]). </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ORTHODOX_BANNER_STRATEGY</Tag>
+		<English>The main goal of the [COLOR_HIGHLIGHT_TEXT]Khorugv Bearer[COLOR_REVERT] is to boost the friendly armies by displaying the power of God.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TANK_WW1_VIKING_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]LK II (Strv m/21)[COLOR_REVERT] is the first Viking armoured unit in the game.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TANK_WW1_FT17_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Renault FT-17[COLOR_REVERT] is a French built armoured unit. Used by various countries, it is one of the most famous WW1 tanks.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TANK_WW1_GERMAN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]A7V[COLOR_REVERT] is the first German armoured unit in the game.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TANK_WW1_FRANCE_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]St Chamond[COLOR_REVERT] is a French heavy early tank. It can be compared to a tracked land vessel.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TANK_WW1_RUSSIA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]T-18[COLOR_REVERT] is a Russian early tank built soon after WW1.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_STRATEGY</Tag>
+		<English>The main purpose of the [COLOR_UNIT_TEXT]Light Infantry[COLOR_REVERT] is to harass the heavier troops and siege units.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_WW1_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Mountain Infantry (WW1)[COLOR_REVERT] is a powerful specialized unit. It starts with the free promo "Guerilla III".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_WW2_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Mountain Infantry (WW2)[COLOR_REVERT] is a powerful specialized unit. It starts with the free promos "Guerilla III" and "Woodsman III".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_VIKING_BESERKER_STRATEGY_2</Tag>
+		<English>The [COLOR_UNIT_TEXT]Berserker[COLOR_REVERT] is a powerful Viking National Unit. It starts with the free promo "Amphibious" and is especially strong against melee and mounted units.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARMENIA_HEAVY_COMPANION_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Zrahakir Aspet[COLOR_REVERT] is a powerful Armenian National Unit. It starts with the free promos "Shock" and "Tactics".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARMENIA_NAKHARAR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Nakharar's[COLOR_REVERT] stats are otherwise identical to Armenian knights, but the unit provides Inspiration aid, like [COLOR_UNIT_TEXT]Zrahakir Aspet[COLOR_REVERT] that upgrades to it.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KNIGHT_TEMPLAR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Knight Templar[COLOR_REVERT] is a powerful European National Unit. It starts with the free promo "Shock" and "Combat I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_REALM_KNIGHT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Realm Host[COLOR_REVERT] is a powerful European National Unit. It starts with the free promo "Shock" and "Combat I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KNIGHT_HOSPITALIER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Knight Hospitaller[COLOR_REVERT] is a powerful European National Unit. It starts with the free promo "Combat I" and "Medic I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CHIVALRIC_KNIGHT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Chivalric Knight[COLOR_REVERT] is a powerful European National Unit. It starts with the free promo "Combat I" and "Formation I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FORTIFICATION_BOMBARD_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Fortress Mortar[COLOR_REVERT] provides a strong static city defense as well as some bombardement capacities against besiegers.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FORTIFICATION_CANNON_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Fortress Battery[COLOR_REVERT] provides a strong static city defense as well as some bombardement capacities against besiegers.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FORTIFICATION_ARTILLERY_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Emplaced Artillery[COLOR_REVERT] provides a strong static city defense as well as some bombardement capacities against besiegers.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FORTIFICATION_HEAVY_ARTILLERY_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Emplaced Heavy Battery[COLOR_REVERT] provides a strong static city defense as well as some bombardement capacities against besiegers.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DRAVIDIAN_ROMAN_MERCENARY_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Roman Mercenary[COLOR_REVERT] is a powerful Dravidian National Unit. It receives for free the promos "Mercenary" and "Shock". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DRAVIDIAN_ROCKET_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Mysorean Rocket[COLOR_REVERT] is a powerful Dravidian National Unit. It receives for free the promos "Drill II" and "Pinch". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_APACHE_RAIDERS_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Apache Raiders[COLOR_REVERT] is a powerful Apache National Unit. It can quickly be built thanks to food production and receives for free the promos "Camouflage" and "Drill II". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CHEROKEE_RAIDERS_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Cherokee Raiders[COLOR_REVERT] is a powerful Cherokee National Unit. It can quickly be built thanks to food production and receives for free the promos "Forward Observers" and "River Combat". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SIOUX_RAIDERS_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Sioux Raiders[COLOR_REVERT] is a powerful Sioux National Unit. It can quickly be built thanks to food production and receives for free the promos "Camouflage" and "Loose Formation". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DRAVIDIAN_AAIVU_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Aaivu[COLOR_REVERT] is a powerful Dravidian National Unit. It receives for free the promos "Combat I" and "Amphibious". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KATARA_WARRIOR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Katara Warrior[COLOR_REVERT] is a unique Indian and Dravidian unit. It can be built only if Hinduism is the State Religion and with an Hindu Temple. </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GOVERNEMENT_OFFICIAL_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Government Official[COLOR_REVERT] is a powerful unit that can quickly build various key buildings in your cities. </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CELTIC_CLANSMEN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Highland Clansmen[COLOR_REVERT]are a unique Celtic National Unit. It receives for free the promos "Shock I" and "Guerilla I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WAR_GALLEY_DRAVIDIAN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Dharani[COLOR_REVERT] is a flavor Dravidian [COLOR_UNIT_TEXT]War Galley[COLOR_REVERT]. She is able to deliver two FS before engaging combat.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOGGE_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Cog[COLOR_REVERT] is a medium size transport vessel mostly used during the middle age. </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOGGE_DRAVIDIAN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Patri[COLOR_REVERT] is a flavor Dravidian [COLOR_UNIT_TEXT]Cog[COLOR_REVERT]. This vessel can carry more load and is also lightly armored. </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INDIA_PATA_WARRIOR_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Patta Warrior[COLOR_REVERT] is a powerful Indian National Unit. It receives for free promos "Combat I" and "Formation I". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_THE_HORDE_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]The Horde[COLOR_REVERT] is a powerful Barbarian unit that can only be created by an event. Protect your cities, [COLOR_UNIT_TEXT]The Horde[COLOR_REVERT] likes razing them! </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PORTUGAL_BANDEIRANTES_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Bandeirantes[COLOR_REVERT] is a powerful Brazilian National Unit. It receives for free the promos "Hit and Run" and "Sentry I" and can also act as a settler. </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PORTUGAL_MARINES_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Regiment of the Navy[COLOR_REVERT] is a powerful Portuguese National Unit. It receives for free the promos "City Raider II" and "Amphibious". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EGYPT_SAQALIBA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Saqaliba[COLOR_REVERT] is a Egyptian melee unit that can outmatch most of the heaviest infantries. It receives free promos "Mercenary" and "Shock". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ZULU_SANGOMA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Sangoma[COLOR_REVERT] is a powerful Zulu National Unit. It receives free promos "Medic I" and "March". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ZULU_IMPI_STRATEGY_2</Tag>
+		<English>The [COLOR_UNIT_TEXT]Impi[COLOR_REVERT] is a powerful Zulu National Unit. It receives free promos "Tactics" and "Hit and run". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MONGOL_NAFFATUN_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Naffatun[COLOR_REVERT] is a powerful Mongol early [COLOR_UNIT_TEXT]Grenadier[COLOR_REVERT]. It receives free promos "Shock" and "Formation". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_POLAND_LISOWCZYK_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Lisowczyk[COLOR_REVERT] is a Polish National Unit. It ignores civilization borders and receives free promos "Leadership" and "Raider". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREECE_HYAPIST_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Hypaspistai[COLOR_REVERT] are a Greek National Unit. It receives free promotion "Shock I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREEK_PHALANX_2_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Homoioi[COLOR_REVERT] are a Greek National Unit. It receives free promotion "Land Tactics". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREECE_VESTIARITAI_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Vasilika Tagmata[COLOR_REVERT] is a Greek National Unit. It receives free promotion "Combat I". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREECE_VARANGIAN_GUARD_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Varangian Guard[COLOR_REVERT] is a Greek National Unit. It receives free promotion "Shock I". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_IRONCLAD_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Ironclad[COLOR_REVERT] is very slow and comparatively cheap, but powerful. It can bombard enemy city fortifications but traverses ocean spaces very slowly.</English>
+		<French>Le [COLOR_UNIT_TEXT]cuirass&#233; &#224; vapeur[COLOR_REVERT] est tr&#232;s lent, mais puissant. Il peut bombarder les fortifications des villes ennemies, mais ne peut pas naviguer en haute mer.</French>
+		<German>[COLOR_UNIT_TEXT]Panzerschiffe[COLOR_REVERT] sind langsam, aber &#228;u&#223;erst kampfstark. Sie nehmen K&#252;stenst&#228;dte unter Beschuss, k&#246;nnen aber nicht auf das offene Meer ausweichen.</German>
+		<Italian>La [COLOR_UNIT_TEXT]corazzata[COLOR_REVERT] &#232; una nave molto lenta, ma estremamente potente. Pu&#242; bombardare le fortificazioni delle citt&#224; nemiche ma non pu&#242; transitare sulle caselle oceaniche.</Italian>
+		<Spanish>El [COLOR_UNIT_TEXT]Buque blindado[COLOR_REVERT] es muy lento, aunque poderoso. Puede ca&#241;onear las fortificaciones de las ciudades enemigas, pero no puede entrar en las casillas de oc&#233;ano.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CHINA_TREASURE_SHIP_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Treasure Ship[COLOR_REVERT] is a Chinese National Unit. It receives free promotions "Sentry I" and "Flanking I". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TAIWAN_IRON_TROOP_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Iron Troop[COLOR_REVERT] is a Taiwanese National Unit. It receives free promotions "Mercenary" and "Combat I". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CHINA_CHOKONU_2_STRATEGY</Tag>
+		<English>This powerful archery unit gets collateral damage and strong bonus versus melee and light cavalry units. It also receives the free promotions "Drill II" and "City Garrison IV". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARMENIA_URARTU_GUARD_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Urartu Royal Guard[COLOR_REVERT] is an Armenian National Unit. It receives free promotions "Combat I" and "Shock I". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ETHIOPIA_MEHAL_SEFARI_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Mehal Sefari[COLOR_REVERT] is an Ethiopian National Unit. It receives free promotions "Pinch I" and "City Garrison IV". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ETHIOPIA_KEBUR_ZABAGNA_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Kebur Zabagna[COLOR_REVERT] is an Ethiopian National Unit. It receives free promotions "Pinch I" and "City Garrison IV". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MALI_AMAZON_DAHOMEY_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Dahomey Amazons[COLOR_REVERT] are a Malinese National Unit. It receives free promotions "Suppressive Fire" and "Hit and run". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JEWISH_REPRESENTATIVE_STRATEGY</Tag>
+		<English>Use this Representative to actively spread [COLOR_HIGHLIGHT_TEXT]Judaism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]). </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CHRISTIAN_REPRESENTATIVE_STRATEGY</Tag>
+		<English>Use this Representative to actively spread [COLOR_HIGHLIGHT_TEXT]Christianity[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ORTHODOX_REPRESENTATIVE_STRATEGY</Tag>
+		<English>Use this Representative to actively spread [COLOR_HIGHLIGHT_TEXT]Orthodox Christianity[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ISLAMIC_REPRESENTATIVE_STRATEGY</Tag>
+		<English>Use this Representative to actively spread [COLOR_HIGHLIGHT_TEXT]Islam[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HINDU_REPRESENTATIVE_STRATEGY</Tag>
+		<English>Use this Representative to actively spread [COLOR_HIGHLIGHT_TEXT]Hinduism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BUDDHIST_REPRESENTATIVE_STRATEGY</Tag>
+		<English>Use this Representative to actively spread [COLOR_HIGHLIGHT_TEXT]Buddhism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ZOROASTRIAN_REPRESENTATIVE_STRATEGY</Tag>
+		<English>Use this Representative to actively spread [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TAOIST_REPRESENTATIVE_STRATEGY</Tag>
+		<English>Use this Representative to actively spread [COLOR_HIGHLIGHT_TEXT]Taoism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOLAR_CULT_REPRESENTATIVE_STRATEGY</Tag>
+		<English>Use this Representative to actively spread the [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOLAR_CULT_REPRESENTATIVE_ATENISM_STRATEGY</Tag>
+		<English>Use this Representative to actively spread [COLOR_HIGHLIGHT_TEXT]Atenism[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOLAR_CULT_REPRESENTATIVE_MEDITERRANEAN_STRATEGY</Tag>
+		<English>Use this Representative to actively spread the cult of [COLOR_HIGHLIGHT_TEXT]Sol Invictus[COLOR_REVERT] in friendly cities (or rival cities with whom you have [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT]).</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AUSTRIA_GRENZER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Grenzer[COLOR_REVERT] is an Austrian National Unit. It receives the free promotions "Hit and run" and "Drill IV". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEXAS_VOLUNTEERS_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Texan Volunteers[COLOR_REVERT] are a Texan National Unit. It receives the free promotions "City Garrison IV" and "Drill II". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEXAS_RANGER_MOUNTED_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Texas Rangers[COLOR_REVERT] is a Texan National Unit. It receives the free promotions "Blitz" and "Tactics". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_UKRAINE_SERDYUK_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Serdyuk[COLOR_REVERT] is a Ukrainian National Unit. It receives the free promotions "Mercenary" and "Combat I". </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GUN_BATTERY_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Gun Battery[COLOR_REVERT] raises the standard of the siege units.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTILLERY_LIGHT_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Light Artillery[COLOR_REVERT] is the first mass produced gun that can easily accompany an army on the march.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTILLERY_HEAVY_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Heavy Artillery[COLOR_REVERT] is a typical late 19th century - earlier 20th century siege gun.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Self-propelled artillery[COLOR_REVERT] is the artillery piece designed to be used by infantry formations in field.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTILLERY_HEAVY_WW2_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Howitzer[COLOR_REVERT] is a typical 20th century siege gun.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PONTUS_THORAKITAI_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Thorakitai[COLOR_REVERT] is a Pontus National Unit. It receives for free the promotion "Loose Formation".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_VILLISTAS_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Llaneros[COLOR_REVERT] is a Gran Colombian National unit. It has the free promos "Formation" and "Commando".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HALYCH_VOLHYNIA_KINGS_RETINUE_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Ducal Retinue[COLOR_REVERT] is a Lithuanian National unit. It has the free promos "Combat I" and "Flanking I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUNGARY_FEKETE_SEREG_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Fekete Sereg[COLOR_REVERT] is a Hungarian National unit. It has the free promos "Mercenary" and "Leadership".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FINLAND_SISSI_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Sissi[COLOR_REVERT] is a powerful Finnish National unit. It has the free promos "Sentry I" and "March".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ETHIOPIAN_OROMO_WARRIOR_2_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Oromo Warrior[COLOR_REVERT] is a powerful Ethiopian National unit. It has the free promos "Drill II" and "Drill III".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SOUTH_CHINA_PEN_HUO_QI_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Pen Huo Qi[COLOR_REVERT] is a powerful, but costly, South Chinese National unit. It has the free promos "Land Tactics" and "Shock I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_VENICE_GALLIOT_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]War Galleass[COLOR_REVERT] is a powerful Venetian National unit. It provides the free promos "Combat I" and "Flanking I" and can sail in rival territories.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TRANSOXIANA_BACTRIAN_RIDER_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Bactrian Rider[COLOR_REVERT] is the early Transoxian National unit. It has the free promos "Formation I" and "Shock I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TRANSOXIANA_TURKOMAN_RAIDER_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Turkoman Raider[COLOR_REVERT] is the late Transoxian National unit. It has the free promos "Commando" and "Raider".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BARBARIAN_MODERN_GRENADIER_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Urban Fighter[COLOR_REVERT] is a Barbarian National Unit.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BARBARIAN_REBEL_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Guerrillero[COLOR_REVERT] is a Barbarian National Unit.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CARAVEL_BARBARIAN_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Buccaneer[COLOR_REVERT] is one of the numerous plagues of the sea.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AUSTRONESIA_OUTRIGGER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Outrigger[COLOR_REVERT] is a typical Austronesian primitive ship. It receives for free the promos "Sentry I" and "Flanking I" and is available very early.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AUSTRONESIA_PEPPER_FUSILIER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Prajurit Wirobrojo[COLOR_REVERT] is an Austronesian National Unit. It receives for free the promos "Pinch I" and "Patriotism".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_STRATEGY</Tag>
+		<English>Build this improved archery unit to defend cities and to counter ranged mounted units. With proper promotions it is also good against recon units. Recommended promotions: drill, city garrison, patrols.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MARINE_AMERICA_STRATEGY</Tag>
+		<English>Since America has a separate dedicated Marine unit lineup, this unit represents a US Army assault / fire support team instead and has a different set of bonuses compared to default units of the class.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SWORDSMAN_STRATEGY</Tag>
+		<English>Build this melee unit with high power to counter other melee units as it gets a bonus against them. Recommended promotions: shock, cover, combat.</English>
+		<French>Produisez cette puissante unit&#233; de combat rapproch&#233; dans les premi&#232;res phases de jeu lorsque vous voulez vous lancer &#224; l'attaque de villes ennemies.</French>
+		<German>Bilden Sie diese effektive Nahkampfeinheit aus, wenn Sie St&#228;dte attackieren m&#246;chten.</German>
+		<Italian>Dovresti realizzare questa potente unit&#224; iniziale da combattimento corpo a corpo per attaccare le citt&#224;.</Italian>
+		<Spanish>Estas poderosas unidades tempranas de cuerpo a cuerpo son &#250;tiles cuando se desea atacar ciudades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AXEMAN_STRATEGY</Tag>
+		<English>Build this melee unit when you want to attack cities. Recommended promotions: city raider, guerilla, combat.</English>
+		<French>Produisez cette unit&#233; de combat rapproch&#233; pour contrer d'autres unit&#233;s du m&#234;me type, car elle b&#233;n&#233;ficie alors d'un avantage par rapport &#224; son adversaire.</French>
+		<German>Diese Nahkampfeinheit ist vor allem im Kampf gegen andere Nahkampfeinheiten &#252;beraus effektiv.</German>
+		<Italian>Realizza questa unit&#224; da combattimento corpo a corpo per contrastare le altre unit&#224; da mischia, poich&#233; ottiene un aumento di forza contro di esse.</Italian>
+		<Spanish>Esta unidad de cuerpo a cuerpo sirve para contrarrestar a otras unidades de ese mismo tipo, pues obtiene una mejora contra ellas.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MACEMAN_STRATEGY</Tag>
+		<English>Build this melee unit when you want to attack cities. Recommended promotions: city raider, guerilla, combat.</English>
+		<French>Produisez cette unit&#233; de combat rapproch&#233; pour contrer d'autres unit&#233;s du m&#234;me type, car elle b&#233;n&#233;ficie alors d'un avantage sur ses adversaires.</French>
+		<German>Diese Nahkampfeinheit ist vor allem im Kampf gegen andere Nahkampfeinheiten &#252;beraus effektiv.</German>
+		<Italian>Realizza questa unit&#224; da combattimento corpo a corpo per contrastare le altre unit&#224; da mischia, poich&#233; ottiene un aumento di forza contro di esse.</Italian>
+		<Spanish>Esta unidad de cuerpo a cuerpo sirve para contrarrestar a otras unidades de ese mismo tipo, pues obtiene una mejora contra ellas. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SPEARMAN_STRATEGY</Tag>
+		<English>Build this melee unit to counter charge mounted units, to contest enemy melee units and to protect your recon units from archers' counterattacks. Recommended promotions: formation, shock, cover.</English>
+		<French>Produisez cette unit&#233; de combat rapproch&#233; primitive pour contrer un ennemi utilisant de nombreuses unit&#233;s mont&#233;es. </French>
+		<German>Bilden Sie diese fr&#252;he Nahkampfeinheit aus, um Gegnern mit zahlreichen berittenen Einheiten entgegenzutreten.</German>
+		<Italian>Realizza questa unit&#224; iniziale da combattimento corpo a corpo per contrastare le unit&#224; montate nemiche.</Italian>
+		<Spanish>Estas unidades tempranas de cuerpo a cuerpo sirven para contrarrestar a un enemigo que est&#233; creando muchas unidades montadas. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Tag>
+		<English>Build this melee unit with high power to counter charge mounted units and to defend cities. Recommended promotions: formation, city garrison, shock.</English>
+		<French>Cette unit&#233; de combat rapproch&#233; b&#233;n&#233;ficie d'un important bonus face aux unit&#233;s mont&#233;es ennemies. </French>
+		<German>Diese Nahkampfeinheit hat im Kampf gegen berittene Truppen einen gro&#223;en Bonus.</German>
+		<Italian>Questa unit&#224; da combattimento corpo a corpo ottiene un grosso bonus quando affronta unit&#224; montate.</Italian>
+		<Spanish>Esta unidad de cuerpo a cuerpo recibe una gran bonificaci&#243;n cuando lucha contra unidades montadas enemigas. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MUSKETMAN_STRATEGY</Tag>
+		<English>Build this unit to attack enemies in the field. Since it's gunpowder-based many promotions won't work against it. Recommended promotions: combat, patrols, guerilla.</English>
+		<French>Cette unit&#233; &#233;quip&#233;e d'une arme &#224; feu primitive ne n&#233;cessite aucune ressource particuli&#232;re et est particuli&#232;rement adapt&#233;e &#224; la d&#233;fense des villes. </French>
+		<German>F&#252;r die Ausbildung dieser fr&#252;hen Schie&#223;pulver-Einheit sind keine speziellen Ressourcen erforderlich. Die Einheit eignet sich perfekt f&#252;r die Verteidigung von St&#228;dten.</German>
+		<Italian>Questa unit&#224; con armi da fuoco non richiede risorse speciali ed &#232; particolarmente indicata per difendere le citt&#224;.</Italian>
+		<Spanish>Esta unidad temprana con armas de p&#243;lvora no requiere un recurso especial y defiende bien las ciudades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARCHER_STRATEGY</Tag>
+		<English>Build this early archery unit to defend cities and choke points. Recommended promotions: drill, city garrison, patrols.</English>
+		<French>Ce sont les plus primitives des unit&#233;s de combat &#224; distance. Elles disposent d'une premi&#232;re attaque. A utiliser pour la d&#233;fense des villes et des collines.</French>
+		<German>Diese primitive Fernwaffen-Einheit eignet sich hervorragend f&#252;r die Verteidigung Ihrer St&#228;dte. Sie hat eine Erstangriff-Chance und einen Defensivbonus in St&#228;dten und auf Anh&#246;hen.</German>
+		<Italian>Questa unit&#224; primitiva d'attacco a distanza &#232; un'ottima scelta iniziale per difendere le tue citt&#224; dagli attacchi. Ottiene una probabilit&#224; di attacco improvviso e un bonus difensivo sulle colline.</Italian>
+		<Spanish>Esta unidad primitiva de ataque a distancia es una buena elecci&#243;n temprana para defender las ciudades contra los ataques.  Tiene una probabilidad de ataque de iniciativa y bonificaciones defensivas en ciudades y colinas.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LONGBOWMAN_STRATEGY</Tag>
+		<English>Build this archery unit with high power to defend cities and to protect your army against ranged mounted units. Recommended promotions: drill, patrols, combat.</English>
+		<French>Cette puissante unit&#233; &#233;quip&#233;e d'un arc b&#233;n&#233;ficie d'un bonus pour la d&#233;fense des villes ou des collines. Produisez ces unit&#233;s pour remplacer vos [COLOR_UNIT_TEXT]archers[COLOR_REVERT] et [COLOR_UNIT_TEXT]tirailleurs[COLOR_REVERT] obsol&#232;tes.</French>
+		<German>Diese starken Bogensch&#252;tzen haben bei der Verteidigung von St&#228;dten oder H&#252;geln einen Bonus. Setzen Sie sie anstelle Ihrer veralteten [COLOR_UNIT_TEXT]Bogensch&#252;tzen[COLOR_REVERT] und [COLOR_UNIT_TEXT]Pl&#228;nkler[COLOR_REVERT] ein.</German>
+		<Italian>Questa forte unit&#224; d'attacco a distanza ottiene un bonus quando difende citt&#224; e colline. Realizzala per sostituire i tuoi [COLOR_UNIT_TEXT]arcieri[COLOR_REVERT] e i tuoi [COLOR_UNIT_TEXT]combattenti[COLOR_REVERT] obsoleti.</Italian>
+		<Spanish>Esta fuerte unidad con armas de proyectil recibe una bonificaci&#243;n cuando se defiende en ciudades o colinas.  Conviene construirla para reemplazar a los [COLOR_UNIT_TEXT]Arqueros[COLOR_REVERT] y [COLOR_UNIT_TEXT]Hostigadores[COLOR_REVERT] que se hayan quedado obsoletos.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EARLY_CROSSBOWMAN_STRATEGY</Tag>
+		<English>Build this archery unit to defend cities, to protect your army against mounted units and to slaughter unprotected melee units. Recommended promotions: shock, guerilla, patrols.</English>
+		<French>Cette puissante unit&#233; &#233;quip&#233;e d'un arc b&#233;n&#233;ficie d'un bonus contre les unit&#233;s de combat rapproch&#233;. A associer avec des [COLOR_UNIT_TEXT]piquiers[COLOR_REVERT] et des [COLOR_UNIT_TEXT]soldats avec masse[COLOR_REVERT] pour former une redoutable force polyvalente.</French>
+		<German>Armbrustsch&#252;tzen haben im Kampf gegen Nahkampfeinheiten einen Bonus. An der Seite von [COLOR_UNIT_TEXT]Pikenieren[COLOR_REVERT] und [COLOR_UNIT_TEXT]Streitkolbentr&#228;gern[COLOR_REVERT] bilden sie eine gef&#228;hrliche Streitmacht.</German>
+		<Italian>Una forte unit&#224; d'attacco a distanza che ottiene un bonus quando affronta unit&#224; da mischia. Affiancalo a [COLOR_UNIT_TEXT]picchieri[COLOR_REVERT] e [COLOR_UNIT_TEXT]soldati con mazza[COLOR_REVERT] per formare una pericolosa forza combinata.</Italian>
+		<Spanish>Una fuerte unidad con armas de proyectil que recibe una bonificaci&#243;n cuando lucha contra unidades de cuerpo a cuerpo. Conviene apilarlas con los [COLOR_UNIT_TEXT]Piqueros[COLOR_REVERT] y [COLOR_UNIT_TEXT]Maceros[COLOR_REVERT] para obtener una peligrosa fuerza combinada.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CROSSBOWMAN_STRATEGY</Tag>
+		<English>Build this archery unit to defend cities, to protect your army against mounted units and to slaughter unprotected melee units. Recommended promotions: shock, guerilla, patrols.</English>
+		<French>Cette puissante unit&#233; &#233;quip&#233;e d'un arc b&#233;n&#233;ficie d'un bonus contre les unit&#233;s de combat rapproch&#233;. A associer avec des [COLOR_UNIT_TEXT]piquiers[COLOR_REVERT] et des [COLOR_UNIT_TEXT]soldats avec masse[COLOR_REVERT] pour former une redoutable force polyvalente.</French>
+		<German>Armbrustsch&#252;tzen haben im Kampf gegen Nahkampfeinheiten einen Bonus. An der Seite von [COLOR_UNIT_TEXT]Pikenieren[COLOR_REVERT] und [COLOR_UNIT_TEXT]Streitkolbentr&#228;gern[COLOR_REVERT] bilden sie eine gef&#228;hrliche Streitmacht.</German>
+		<Italian>Una forte unit&#224; d'attacco a distanza che ottiene un bonus quando affronta unit&#224; da mischia. Affiancalo a [COLOR_UNIT_TEXT]picchieri[COLOR_REVERT] e [COLOR_UNIT_TEXT]soldati con mazza[COLOR_REVERT] per formare una pericolosa forza combinata.</Italian>
+		<Spanish>Una fuerte unidad con armas de proyectil que recibe una bonificaci&#243;n cuando lucha contra unidades de cuerpo a cuerpo. Conviene apilarlas con los [COLOR_UNIT_TEXT]Piqueros[COLOR_REVERT] y [COLOR_UNIT_TEXT]Maceros[COLOR_REVERT] para obtener una peligrosa fuerza combinada.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CHARIOT_STRATEGY</Tag>
+		<English>Build this early charge mounted unit to weaken enemy troops with collateral damage and to give your troops powerful mobility aid. Recommended promotions: flanking, combat.</English>
+		<French>Produisez cette unit&#233; mont&#233;e primitive lorsque le temps vous fait d&#233;faut, mais utilisez-la en attaque uniquement car elle ne dispose pas de bonus en d&#233;fense.</French>
+		<German>Bilden Sie diese primitiven berittenen Einheiten aus, wenn Sie schnell zuschlagen m&#246;chten. Angesichts der fehlenden Defensivboni sollten Sie allerdings immer in der Offensive bleiben.</German>
+		<Italian>L'unit&#224; montata pi&#249; primitiva; si muove pi&#249; velocemente dei soldati a piedi e ha la possibilit&#224; di ritirarsi dai combattimenti quando sta perdendo, ma non riceve bonus dal terreno durante la difesa.</Italian>
+		<Spanish>Esta unidad montada, la m&#225;s primitiva de su tipo, resulta &#250;til cuando es importante la velocidad, pero conviene mantenerla al ataque, ya que carece de bonificaciones defensivas.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HORSE_ARCHER_STRATEGY</Tag>
+		<English>Build this ranged mounted unit to attack charge mounted and melee units in the field and to give your troops powerful recon aid. Recommended promotions: flanking, patrols, combat.</English>
+		<French>Cette unit&#233; mont&#233;e est particuli&#232;rement efficace dans les premi&#232;res phases du jeu et s'av&#232;re tr&#232;s utile face &#224; un ennemi disposant de catapultes.</French>
+		<German>Diese berittene Einheit ist vor allem in der Fr&#252;hphase des Spiels &#228;u&#223;erst effektiv und eignet sich hervorragend f&#252;r Angriffe auf Katapulte.</German>
+		<Italian>Questa unit&#224; montata &#232; molto potente nella prima parte della partita ed &#232; particolarmente indicata per contrastare le catapulte.</Italian>
+		<Spanish>Esta unidad montada es muy poderosa al principio del juego, y sirve para contrarrestar a un enemigo que disponga de catapultas.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KNIGHT_STRATEGY</Tag>
+		<English>Build this charge mounted unit to strengthen your army in the field and to give your troops powerful mobility aid. Recommended promotions: flanking, combat.</English>
+		<French>Ce sont les unit&#233;s les plus puissantes du jeu avant l'invention de la poudre &#224; canon. Ils r&#232;gnent en ma&#238;tre sur le champ de bataille jusqu'&#224; l'apparition des [COLOR_UNIT_TEXT]grenadiers[COLOR_REVERT] et des [COLOR_UNIT_TEXT]canons[COLOR_REVERT].</French>
+		<German>Die st&#228;rkste Einheit des Spiels, bis die ersten [COLOR_UNIT_TEXT]Grenadiere[COLOR_REVERT] und [COLOR_UNIT_TEXT]Kanonen[COLOR_REVERT] eingesetzt werden.</German>
+		<Italian>Questa &#232; l'unit&#224; precedente alla polvere da sparo pi&#249; potente del gioco ed &#232; particolarmente efficace prima della comparsa di [COLOR_UNIT_TEXT]granatieri[COLOR_REVERT] e [COLOR_UNIT_TEXT]cannoni[COLOR_REVERT].</Italian>
+		<Spanish>&#201;sta es la unidad anterior a la p&#243;lvora m&#225;s poderosa del juego, y resulta muy eficaz hasta que empiezan a aparecer los [COLOR_UNIT_TEXT]Granaderos[COLOR_REVERT] y los [COLOR_UNIT_TEXT]Ca&#241;ones[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WAR_ELEPHANT_STRATEGY</Tag>
+		<English>Build this unique charge mounted unit to counter other charge mounted units, to strengthen your army in the field and to give your troops powerful mobility aid. Protect them against foot archers and horse archers. Recommended promotions: flanking, combat.</English>
+		<French>Cette puissante unit&#233; mont&#233;e est lente mais s'av&#232;re un adversaire redoutable pour les unit&#233;s telles que l'archer mont&#233;.</French>
+		<German>Diese m&#228;chtige fr&#252;he berittene Kampfeinheit ist eine langsame aber effektive Waffe gegen Berittene Bogensch&#252;tzen und &#228;hnliche Einheiten.</German>
+		<Italian>Questa potente unit&#224; montata iniziale &#232; lenta ma potente, ottima per contrastare le unit&#224; come gli arcieri a cavallo.</Italian>
+		<Spanish>Esta poderosa unidad montada temprana es m&#225;s lenta que otras unidades como los Arqueros a caballo, pero los contrarresta mucho mejor.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CATAPULT_STRATEGY</Tag>
+		<English>Build this siege unit to help your troops attack cities. It cannot do much harm in direct combat, but can bring down city defenses and provide useful aid.</English>
+		<French>Les [COLOR_UNIT_TEXT]catapultes[COLOR_REVERT] peuvent bombarder les fortifications des villes ennemies et ont la possibilit&#233; de rompre le combat. Lorsqu'elles attaquent une autre unit&#233;, elles peuvent provoquer des dommages collat&#233;raux aux unit&#233;s ennemies partageant la case de la cible.</French>
+		<German>[COLOR_UNIT_TEXT]Katapulte[COLOR_REVERT] nehmen feindliche Festungen unter Beschuss und k&#246;nnen sich aus aussichtslosen Schlachten zur&#252;ckziehen. Beim Angriff eines Katapults werden alle Einheiten auf dem Gel&#228;ndefeld des Ziels besch&#228;digt.</German>
+		<Italian>Una [COLOR_UNIT_TEXT]catapulta[COLOR_REVERT] pu&#242; bombardare le fortificazioni delle citt&#224; nemiche e ha l'abilit&#224; di ritirarsi dal combattimento quando sta perdendo. Quando attacca le altre unit&#224;, la catapulta pu&#242; causare danno supplementare a tutte le unit&#224; poste sulla stessa casella del bersaglio.</Italian>
+		<Spanish>La [COLOR_UNIT_TEXT]Catapulta[COLOR_REVERT] puede ca&#241;onear fortificaciones de ciudades enemigas y tiene la posibilidad de retirarse cuando est&#225; perdiendo un combate. Cuando ataca, inflige da&#241;os colaterales a las dem&#225;s unidades enemigas que compartan casilla con el objetivo.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SCOUT_STRATEGY</Tag>
+		<English>Build this recon unit when you want to explore new territory fast; it gets better results from Tribal Villages. Recommended promotions: forward observers, hit and run.</English>
+		<French>Produisez des [COLOR_UNIT_TEXT]&#233;claireurs[COLOR_REVERT] pour d&#233;couvrir rapidement les territoires inexplor&#233;s. Ils obtiennent de meilleurs r&#233;sultats aupr&#232;s des [COLOR_HIGHLIGHT_TEXT]villages tribaux[COLOR_REVERT]. Toutefois, ils ne peuvent pas attaquer d'autres unit&#233;s.</French>
+		<German>Bilden Sie [COLOR_UNIT_TEXT]Sp&#228;her[COLOR_REVERT] aus, wenn Sie unerforschte Gebiete erkunden m&#246;chten. In [COLOR_HIGHLIGHT_TEXT]Stammesd&#246;rfern[COLOR_REVERT] sind sie effektiver. Leider k&#246;nnen sie keine anderen Einheiten attackieren.</German>
+		<Italian>Realizza gli [COLOR_UNIT_TEXT]scout[COLOR_REVERT] quando vuoi esplorare del nuovo territorio; ottengono risultati migliori dai [COLOR_HIGHLIGHT_TEXT]villaggi tribali[COLOR_REVERT], ma non possono attaccare altre unit&#224;.</Italian>
+		<Spanish>Conviene crear [COLOR_UNIT_TEXT]Batidores[COLOR_REVERT] cuando se quiera explorar nuevo territorio, ya que obtienen mejores resultados de las [COLOR_HIGHLIGHT_TEXT]Aldeas tribales[COLOR_REVERT]. Sin embargo, no pueden atacar a las dem&#225;s unidades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EXPLORER_STRATEGY</Tag>
+		<English>Build this recon unit to strengthen your army in the field and to give your troops a powerful recon aid. Recommended promotions: forward observers, camouflage, guerilla, woodsman.</English>
+		<French>Produisez des [COLOR_UNIT_TEXT]explorateurs[COLOR_REVERT] pour explorer des territoires inconnus plus rapidement qu'avec des [COLOR_UNIT_TEXT]&#233;claireurs[COLOR_REVERT]. Ils obtiennent de meilleurs r&#233;sultats aupr&#232;s des [COLOR_HIGHLIGHT_TEXT]villages tribaux[COLOR_REVERT] et ne peuvent pas attaquer d'autre unit&#233;s.</French>
+		<German>Mit [COLOR_UNIT_TEXT]Kundschaftern[COLOR_REVERT] k&#246;nnen Sie unerforschte Gebiete schneller erkunden als mit [COLOR_UNIT_TEXT]Sp&#228;hern[COLOR_REVERT]. In [COLOR_HIGHLIGHT_TEXT]Stammesd&#246;rfern[COLOR_REVERT] sind sie effektiver. Leider k&#246;nnen sie keine anderen Einheiten attackieren.</German>
+		<Italian>Realizza gli [COLOR_UNIT_TEXT]esploratori[COLOR_REVERT] per esplorare rapidamente territori non rivendicati; ottengono risultati migliori dai [COLOR_HIGHLIGHT_TEXT]villaggi tribali[COLOR_REVERT], ma non possono attaccare altre unit&#224;.</Italian>
+		<Spanish>Los [COLOR_UNIT_TEXT]Exploradores[COLOR_REVERT] descubren el territorio inexplorado m&#225;s r&#225;pidamente que los [COLOR_UNIT_TEXT]Batidores[COLOR_REVERT], y obtienen mejores resultados de las [COLOR_HIGHLIGHT_TEXT]Aldeas tribales[COLOR_REVERT]. Sin embargo, no pueden atacar a las dem&#225;s unidades.</Spanish>
+	</TEXT>
+		<TEXT>
+		<Tag>TXT_KEY_UNIT_FLAK_STRATEGY</Tag>
+		<English>Build this first land anti-air unit to provide your armies with some anti-air protection.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FOREIGN_MUSKETMAN_STRATEGY</Tag>
+		<English>These units are functionally identical to default [COLOR_UNIT_TEXT]arquebusier[COLOR_REVERT], and can be built by a country that has acquired black powder resource, but doesn't have the prerequisite tech yet. They are limited in number.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FOREIGN_RIFLEMAN_STRATEGY</Tag>
+		<English>These units are functionally identical to default [COLOR_UNIT_TEXT]riflemen[COLOR_REVERT], and can be built by a country that has acquired firearms resource, but doesn't have the prerequisite tech yet. They are limited in number.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FOREIGN_INFANTRY_STRATEGY</Tag>
+		<English>These units are functionally identical to default [COLOR_UNIT_TEXT]infantry[COLOR_REVERT], and can be built by a country that has acquired semi-automatic firearms resource, but doesn't have the prerequisite tech yet. They are limited in number.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FOREIGN_MODERN_INFANTRY_STRATEGY</Tag>
+		<English>These units are functionally identical to default [COLOR_UNIT_TEXT]modern infantry[COLOR_REVERT], and can be built by a country that has acquired assault rifles resource, but doesn't have the prerequisite tech yet. They are limited in number.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Medium tanks[COLOR_REVERT] offer excellent striking power, but are less mobile than their light counterparts.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JOMSVIKING_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Jomsvikings[COLOR_REVERT] have excellent offensive capabilities, and are able to challenge other melee units outside cities.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GALLEY_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Sailboat[COLOR_REVERT] is the first seafaring vessel, capable of carrying units onboard.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TRIREME_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Galley[COLOR_REVERT] is the first purpose-built military vessel.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_PROPHET_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Great Prophets[COLOR_REVERT] allow you to immediately construct a religious [COLOR_BUILDING_TEXT]Shrine[COLOR_REVERT] and certain other religious wonders.</English>
+		<French>Les [COLOR_UNIT_TEXT]proph&#232;tes illustres[COLOR_REVERT] permettent de construire imm&#233;diatement un grand [COLOR_BUILDING_TEXT]sanctuaire[COLOR_REVERT] religieux.</French>
+		<German>[COLOR_UNIT_TEXT]Gro&#223;e Propheten[COLOR_REVERT] erm&#246;glichen Ihnen den sofortigen Bau eines [COLOR_BUILDING_TEXT]Schreins[COLOR_REVERT].</German>
+		<Italian>I [COLOR_UNIT_TEXT]Grandi Profeti[COLOR_REVERT] ti permettono di costruire immediatamente un [COLOR_BUILDING_TEXT]santuario[COLOR_REVERT] religioso.</Italian>
+		<Spanish>Los [COLOR_UNIT_TEXT]Grandes profetas[COLOR_REVERT] permiten construir un [COLOR_BUILDING_TEXT]Santuario[COLOR_REVERT] religioso.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_ARTIST_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Great Artists[COLOR_REVERT] can create a [COLOR_HIGHLIGHT_TEXT]Great Work of Art[COLOR_REVERT] which provides an excellent culture output and another minor effect.</English>
+		<French>Les [COLOR_UNIT_TEXT]artistes illustres[COLOR_REVERT] peuvent cr&#233;er un [COLOR_HIGHLIGHT_TEXT]chef d'oeuvre[COLOR_REVERT] qui am&#233;liore nettement la culture de la ville qui l'abrite.</French>
+		<German>[COLOR_UNIT_TEXT]Gro&#223;e K&#252;nstler[COLOR_REVERT] schaffen [COLOR_HIGHLIGHT_TEXT]Meisterwerke[COLOR_REVERT], die den kulturellen Wert der jeweiligen Stadt deutlich erh&#246;hen.</German>
+		<Italian>I [COLOR_UNIT_TEXT]Grandi Artisti[COLOR_REVERT] possono creare una [COLOR_HIGHLIGHT_TEXT]Grande opera[COLOR_REVERT], che fornisce una grande cultura alla citt&#224; che la ospita.</Italian>
+		<Spanish>Los [COLOR_UNIT_TEXT]Grandes artistas[COLOR_REVERT] pueden crear una [COLOR_HIGHLIGHT_TEXT]gran obra[COLOR_REVERT], potenciando enormemente la cultura de la ciudad que la acoja.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_SCIENTIST_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Great Scientists[COLOR_REVERT] can build an [COLOR_BUILDING_TEXT]Academy[COLOR_REVERT], which greatly increases a city's research, or a [COLOR_BUILDING_TEXT]Great Work of Science[COLOR_REVERT], providing even more research advantages, but eventually going obsolete.</English>
+		<French>Les [COLOR_UNIT_TEXT]savants illustres[COLOR_REVERT] peuvent construire une [COLOR_BUILDING_TEXT]Acad&#233;mie[COLOR_REVERT], ce qui am&#233;liore nettement les recherches de la ville.</French>
+		<German>[COLOR_UNIT_TEXT]Gro&#223;e Wissenschaftler[COLOR_REVERT] k&#246;nnen eine [COLOR_BUILDING_TEXT]Akademie[COLOR_REVERT] er&#246;ffnen, um die Forschungsprojekte einer Stadt zu beschleunigen.</German>
+		<Italian>I [COLOR_UNIT_TEXT]Grandi Scienziati[COLOR_REVERT] possono costruire l'[COLOR_BUILDING_TEXT]accademia[COLOR_REVERT], che aumenta enormemente la ricerca di una citt&#224;.</Italian>
+		<Spanish>Los [COLOR_UNIT_TEXT]Grandes cient&#237;ficos[COLOR_REVERT] pueden construir una [COLOR_BUILDING_TEXT]Academia[COLOR_REVERT], d&#225;ndole un gran impulso a la investigaci&#243;n en la ciudad.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_MERCHANT_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Great Merchants[COLOR_REVERT] can complete a [COLOR_HIGHLIGHT_TEXT]Trade Mission[COLOR_REVERT] in a foreign city which generates a lot of gold. Try to complete it in really far away cities. Alternatively, late in game they can be used to create [COLOR_BUILDING_TEXT]Enterprises[COLOR_REVERT], providing certain resources that are otherwise hard to come by.</English>
+		<French>Les [COLOR_UNIT_TEXT]marchands illustres[COLOR_REVERT] peuvent se charger d'une [COLOR_HIGHLIGHT_TEXT]mission commerciale[COLOR_REVERT] dans une ville &#233;trang&#232;re g&#233;n&#233;rant beaucoup d'or, l'id&#233;al &#233;tant de choisir des villes qui se trouvent le plus loin possible.</French>
+		<German>[COLOR_UNIT_TEXT]Gro&#223;e H&#228;ndler[COLOR_REVERT] gr&#252;nden in fremden L&#228;ndern [COLOR_HIGHLIGHT_TEXT]Handelsmissionen[COLOR_REVERT], um gro&#223;e Mengen an Gold zu erwirtschaften. Gr&#252;nden Sie Handelsmissionen in m&#246;glichst weit entfernten St&#228;dten.</German>
+		<Italian>I [COLOR_UNIT_TEXT]Grandi Mercanti[COLOR_REVERT] possono completare delle [COLOR_HIGHLIGHT_TEXT]Missioni commerciali[COLOR_REVERT] in una citt&#224; straniera per generare molto oro. Prova a realizzare queste imprese presso citt&#224; molto lontane.</Italian>
+		<Spanish>Los [COLOR_UNIT_TEXT]Grandes mercaderes[COLOR_REVERT] pueden llevar a cabo una [COLOR_HIGHLIGHT_TEXT]misi&#243;n comercial[COLOR_REVERT] en una ciudad extranjera, lo cual genera mucho oro. Intentad llevarla a cabo en ciudades muy lejanas.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_ENGINEER_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Great Engineers[COLOR_REVERT] can instantly complete a city's active production. Late in game, a Great Engineer can create a [COLOR_BUILDING_TEXT]Nuclear Research Facility[COLOR_REVERT].</English>
+		<French>Les [COLOR_UNIT_TEXT]ing&#233;nieurs illustres[COLOR_REVERT] peuvent achever instantan&#233;ment la production en cours d'une ville.</French>
+		<German>[COLOR_UNIT_TEXT]Gro&#223;e Ingenieure[COLOR_REVERT] stellen die aktuelle Produktion einer Stadt umgehend fertig.</German>
+		<Italian>I [COLOR_UNIT_TEXT]Grandi Ingegneri[COLOR_REVERT] possono completare istantaneamente la produzione attuale di una citt&#224;.</Italian>
+		<Spanish>Los [COLOR_UNIT_TEXT]Grandes ingenieros[COLOR_REVERT] pueden completar al instante la producci&#243;n en activo de una ciudad.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MECH_INFANTRY_STRATEGY</Tag>
+		<English>Unlike earlier motorized infantry, this unit is not only more mobile than its non-mechanized counterpart, but is also stronger in combat</English>
+		<French>C'est la plus puissante des unit&#233;s &#233;quip&#233;es d'armes &#224; feu. Elle se d&#233;place plus rapidement que les autres unit&#233;s d'infanterie et a la possibilit&#233; d'intercepter les avions ennemis. Elle b&#233;n&#233;ficie de la promotion [COLOR_HIGHLIGHT_TEXT]Marche[COLOR_REVERT] d&#232;s le d&#233;part.</French>
+		<German>Die st&#228;rkste Schie&#223;pulver-Einheit des Spiels. Die mechanisierte Infanterie ist schneller als normale Infanterieeinheiten und kann angreifende Flugzeuge abfangen. Startet mit der Bef&#246;rderung [COLOR_HIGHLIGHT_TEXT]Marschieren[COLOR_REVERT].</German>
+		<Italian>Questa &#232; l'unit&#224; equipaggiata con armi da fuoco pi&#249; potente. Si muove pi&#249; velocemente delle altre unit&#224; e ha la possibilit&#224; di intercettare gli aerei nemici. Inizia con la promozione [COLOR_HIGHLIGHT_TEXT]Marcia[COLOR_REVERT].</Italian>
+		<Spanish>&#201;sta es la unidad con armas de p&#243;lvora m&#225;s fuerte. Se mueve m&#225;s r&#225;pido que otras unidades de infanter&#237;a y tiene una probabilidad de interceptar aeronaves enemigas.  Empieza con el ascenso de [COLOR_HIGHLIGHT_TEXT]Marcha[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MOTORIZED_INFANTRY_STRATEGY</Tag>
+		<English>Higher mobility allows this unit to keep up with faster units in the field or quickly reinforce key positions.</English>
+		<French>C'est la plus puissante des unit&#233;s &#233;quip&#233;es d'armes &#224; feu. Elle se d&#233;place plus rapidement que les autres unit&#233;s d'infanterie et a la possibilit&#233; d'intercepter les avions ennemis. Elle b&#233;n&#233;ficie de la promotion [COLOR_HIGHLIGHT_TEXT]Marche[COLOR_REVERT] d&#232;s le d&#233;part.</French>
+		<German>Die st&#228;rkste Schie&#223;pulver-Einheit des Spiels. Die mechanisierte Infanterie ist schneller als normale Infanterieeinheiten und kann angreifende Flugzeuge abfangen. Startet mit der Bef&#246;rderung [COLOR_HIGHLIGHT_TEXT]Marschieren[COLOR_REVERT].</German>
+		<Italian>Questa &#232; l'unit&#224; equipaggiata con armi da fuoco pi&#249; potente. Si muove pi&#249; velocemente delle altre unit&#224; e ha la possibilit&#224; di intercettare gli aerei nemici. Inizia con la promozione [COLOR_HIGHLIGHT_TEXT]Marcia[COLOR_REVERT].</Italian>
+		<Spanish>&#201;sta es la unidad con armas de p&#243;lvora m&#225;s fuerte. Se mueve m&#225;s r&#225;pido que otras unidades de infanter&#237;a y tiene una probabilidad de interceptar aeronaves enemigas.  Empieza con el ascenso de [COLOR_HIGHLIGHT_TEXT]Marcha[COLOR_REVERT].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INFANTRY_STRATEGY</Tag>
+		<English>This modern unit is best suited for defending cities and holding key positions.</English>
+		<French>C'est la plus puissante des unit&#233;s &#233;quip&#233;es d'armes &#224; feu. Elle se d&#233;place plus rapidement que les autres unit&#233;s d'infanterie et a la possibilit&#233; d'intercepter les avions ennemis. Elle b&#233;n&#233;ficie de la promotion [COLOR_HIGHLIGHT_TEXT]Marche[COLOR_REVERT] d&#232;s le d&#233;part.</French>
+		<German>Die st&#228;rkste Schie&#223;pulver-Einheit des Spiels. Die mechanisierte Infanterie ist schneller als normale Infanterieeinheiten und kann angreifende Flugzeuge abfangen. Startet mit der Bef&#246;rderung [COLOR_HIGHLIGHT_TEXT]Marschieren[COLOR_REVERT].</German>
+		<Italian>Questa &#232; l'unit&#224; equipaggiata con armi da fuoco pi&#249; potente. Si muove pi&#249; velocemente delle altre unit&#224; e ha la possibilit&#224; di intercettare gli aerei nemici. Inizia con la promozione [COLOR_HIGHLIGHT_TEXT]Marcia[COLOR_REVERT].</Italian>
+		<Spanish>&#201;sta es la unidad con armas de p&#243;lvora m&#225;s fuerte. Se mueve m&#225;s r&#225;pido que otras unidades de infanter&#237;a y tiene una probabilidad de interceptar aeronaves enemigas.  Empieza con el ascenso de [COLOR_HIGHLIGHT_TEXT]Marcha[COLOR_REVERT].</Spanish>
+	</TEXT>
+</Civ4GameText>

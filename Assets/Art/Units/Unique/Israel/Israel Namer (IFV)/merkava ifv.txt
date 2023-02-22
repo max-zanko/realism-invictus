@@ -1,0 +1,6 @@
+Merkava Ifv
+
+Derivated from Sharick's Merkava model and texture.
+The turrets are from Snafusmith's Amx30.
+Thanks to Asioasioasio for his setting the texture and all his suggestions.
+KrugerPritz

@@ -1,0 +1,2764 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+  <!-- BEGIN: UNITCLASS_AMERICA_ONLY -->
+  	<TEXT>
+		<Tag>TXT_KEY_UNIT_AMERICA_USMC_WW1</Tag>
+		<English>US Marine Corps (WW1)</English>
+		<French>
+			<Text>US Marines</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>USMC (WW1)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>USMC</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>USMC</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AMERICA_USMC_WW2</Tag>
+		<English>US Marine Corps (WW2)</English>
+		<French>
+			<Text>US Marines</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>USMC (WW2)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>USMC</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>USMC</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AMERICA_USMC_COLD_WAR</Tag>
+		<English>US Marine Corps (Cold War)</English>
+		<French>
+			<Text>US Marines</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>USMC (Cold War)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>USMC</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>USMC</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AMERICA_USMC</Tag>
+		<English>US Marine Corps (Modern)</English>
+		<French>
+			<Text>US Marines</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Marinekorp der Vereinigten Staaten</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>USMC</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>USMC</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_AMERICA_ALLIED_NATIVES</Tag>
+    <English>Army Indian Scouts</English>
+    <French>
+      <Text>Eclaireurs Indiens</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Indianischer Sp&#228;her der US-Armee</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Army Indian Scouts</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Army Indian Scouts</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_AMERICA_GATLING</Tag>
+    <English>Gatling Gun</English>
+    <French>
+      <Text>Eclaireurs Indiens</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Gatling-Waffe</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Army Indian Scouts</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Army Indian Scouts</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_AMERICA_ONLY -->
+   <!-- BEGIN: UNITCLASS_APACHE_ONLY -->
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_APACHE_RAIDERS</Tag>
+    <English>Apache Raiders</English>
+    <French>
+      <Text>Pillards Apaches</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Apachen-R&#228;uber</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Apache Raiders</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Apache Raiders</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+   <!-- END:   UNITCLASS_APACHE_ONLY -->
+  <!-- BEGIN: UNITCLASS_ARABS_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ARABS_MOBILE_GUARD</Tag>
+    <English>Fursan</English>
+    <French>
+      <Text>Garde Mobile</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Fursan</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Mobile Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Mobile Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ARABS_IRREGULAR_BEDOUIN_CAVALRY</Tag>
+    <English>Irregular Cavalry</English>
+    <French>
+      <Text>Cavaliers Bedouins</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Irregul&#228;rer Kavallerist</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Irregular Cavalry</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Irregular Cavalry</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_ARABS_ONLY -->
+  <!-- BEGIN: UNITCLASS_ARMENIA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ARMENIA_HEAVY_COMPANION</Tag>
+    <English>Zrahakir Aspet</English>
+    <French>
+      <Text>Zrahakir Aspet</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Zrahakir Aspet</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Zrahakir Aspet</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Zrahakir Aspet</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ARMENIA_URARTU_GUARD</Tag>
+    <English>Urartu Royal Guard</English>
+    <French>
+      <Text>Urartu Royal Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Urart&#228;ische K&#246;nigswache</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Urartu Royal Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Urartu Royal Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_ARMENIA_ONLY -->
+  <!-- BEGIN: UNITCLASS_AUSTRIA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_AUSTRIA_GRENZER</Tag>
+    <English>Grenzer</English>
+    <French>
+      <Text>Grenzer</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Grenzer</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Grenzer</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Grenzer</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_AUSTRIA_ONLY -->
+  <!-- BEGIN: UNITCLASS_AUSTRONESIA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_AUSTRONESIA_OUTRIGGER</Tag>
+    <English>Outrigger</English>
+    <French>
+      <Text>Outrigger</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Auslegerkanu</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Outrigger</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Outrigger</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_AUSTRONESIA_PEPPER_FUSILIER</Tag>
+    <English>Prajurit Wirobrojo</English>
+    <French>
+      <Text>Prajurit Wirobrojo</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Prajurit Wirobrojo</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Prajurit Wirobrojo</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Prajurit Wirobrojo</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_AUSTRONESIA_ONLY -->
+  <!-- BEGIN: UNITCLASS_AZTEC_ONLY -->
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_AZTEC_JAGUAR</Tag>
+  </TEXT>
+  -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_AZTEC_EAGLE</Tag>
+    <English>Eagle Warrior</English>
+    <French>
+      <Text>Guerriers Aigle</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Adlerkrieger</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Eagle Warrior</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Eagle Warrior</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_AZTEC_ONLY -->
+  <!-- BEGIN:   UNITCLASS_BABYLON_ONLY -->
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_BABYLON_BOWMAN</Tag>
+  </TEXT> 
+  -->
+  <!-- END:   UNITCLASS_BABYLON_ONLY -->
+   <!-- BEGIN:   UNITCLASS_BANTU_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_BANTU_UNIQUE_ARCHER</Tag>
+    <English>Maasai Moran</English>
+    <French>
+      <Text>Maasai Warrior</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Maasaikrieger</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Maasai Warrior</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Maasai Warrior</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_BANTU_ONLY -->
+  <!-- BEGIN:   UNITCLASS_BERBER_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_BERBER_BARBARY_CORSAIR</Tag>
+    <English>Barbary Corsair</English>
+    <French>
+      <Text>Pirates Barbaresques</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Barbarischer Korsar</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Barbary Corsair</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Barbary Corsair</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_BERBER_FARFANES</Tag>
+    <English>Farfanes</English>
+    <French>
+      <Text>Farfanes</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Farfanes</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Farfanes</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Farfanes</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_BERBER_ONLY -->
+  <!-- BEGIN: UNITCLASS_CARTHAGE_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_CARTHAGE_BARBARY_PIRATE</Tag>
+    <English>Barbary Pirate</English>
+    <French>
+      <Text>Pirates</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Barbarischer Pirat</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Pirates</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Pirates</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_CARTHAGE_ONLY -->
+  <!-- BEGIN: UNITCLASS_CELT_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_CELT_FIANNA</Tag>
+    <English>Fianna</English>
+    <French>
+      <Text>Fianna</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Fianna</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Fianna</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Fianna</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_CELTIC_GALLIC_WARRIOR2</Tag>
+    <English>Gaesatae</English>
+    <French>
+      <Text>Gaesatae</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Gaesati</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Gaesatae</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Gaesatae</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_CELTIC_CLANSMEN</Tag>
+    <English>Highland Clansmen</English>
+    <French>
+      <Text>Clansmen</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Hochland-Stammesmitglied</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Clansmen</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Clansmen</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_CELT_ONLY -->
+   <!-- BEGIN: UNITCLASS_CHEROKEE_ONLY -->
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_CHEROKEE_RAIDERS</Tag>
+    <English>Cherokee Raiders</English>
+    <French>
+      <Text>Cherokee Raiders</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Cherokee-R&#228;uber</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Cherokee Raiders</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Cherokee Raiders</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+   <!-- END:   UNITCLASS_CHEROKEE_ONLY -->
+  <!-- BEGIN: UNITCLASS_CHINA_ONLY -->
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_CHINA_CHOKONU</Tag>
+  </TEXT>
+  -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_CHINA_TREASURE_SHIP</Tag>
+    <English>Treasure Ship</English>
+    <French>
+      <Text>Treasure Ship</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Schatzschiff</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Treasure Ship</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Treasure Ship</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_IRON_PAGODA</Tag>
+    <English>Iron Pagoda Cavalry</English>
+    <French>
+      <Text>Iron Pagoda Cavalry</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Eisenpagode-Kavallerist</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Iron Pagoda Cavalry</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Iron Pagoda Cavalry</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_CHINA_ONLY -->
+  <!-- BEGIN: UNITCLASS_DRAVIDIAN_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_DRAVIDIAN_ROMAN_MERCENARY</Tag>
+    <English>Yavana Mercenary</English>
+    <French>
+      <Text>Mercenaire Romain</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>R&#246;mischer S&#246;ldner</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Roman Mercenary</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Roman Mercenary</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_DRAVIDIAN_AAIVU</Tag>
+    <English>Aaivu</English>
+    <French>
+      <Text>Aaivu</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Aaivu</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Aaivu</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Aaivu</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_DRAVIDIAN_ROCKET</Tag>
+    <English>Mysorean Rocket</English>
+    <French>
+      <Text>Mysore Rocket</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Mysorische Rakete</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Mysore Rocket</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Mysore Rocket</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_DRAVIDIAN_ONLY -->
+  <!-- BEGIN: UNITCLASS_EGYPT_ONLY -->
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_EGYPT_WARCHARIOT</Tag>
+  </TEXT>
+  -->
+ <TEXT>
+    <Tag>TXT_KEY_UNIT_EGYPT_SHERDEN</Tag>
+    <English>Sherden Guard</English>
+    <French>
+      <Text>Galatikoi Kleruchoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Scherdengarde</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Galatikoi Kleruchoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Galatikoi Kleruchoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_EGYPT_GALATIAN_MERCENARY</Tag>
+    <English>Galatikoi Kleruchoi</English>
+    <French>
+      <Text>Galatikoi Kleruchoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Galatikoi Kleruchoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Galatikoi Kleruchoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Galatikoi Kleruchoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_EGYPT_SAQALIBA</Tag>
+    <English>Saqaliba</English>
+    <French>
+      <Text>Saqaliba</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Saqaliba</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Saqaliba</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Saqaliba</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_EGYPT_ONLY -->
+  <!-- BEGIN: UNITCLASS_ENGLAND_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ENGLAND_MOW</Tag>
+    <English>Man'o'War</English>
+    <French>
+      <Text>Vaisseau de Haut-Bord</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Man'o'War</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Man'o'War</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Man'o'War</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ENGLAND_ROYAL_MARINES</Tag>
+    <English>Royal Marines</English>
+    <French>
+      <Text>Royal Marines</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>K&#246;niglicher Marinesoldat</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Royal Marines</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Royal Marines</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_ENGLAND_ONLY -->
+  <!-- BEGIN: UNITCLASS_ETHIOPIA_ONLY -->
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ETHIOPIAN_OROMO_WARRIOR</Tag>
+  </TEXT> 
+  -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ETHIOPIA_MEHAL_SEFARI</Tag>
+    <English>Mehal Sefari</English>
+    <French>
+      <Text>Mehal Sefari</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Mehal Sefari</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Mehal Sefari</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Mehal Sefari</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ETHIOPIA_KEBUR_ZABAGNA</Tag>
+    <English>Kebur Zabagna</English>
+    <French>
+      <Text>Kebur Zabagna</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Kebur Zabagna</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Kebur Zabagna</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Kebur Zabagna</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_ETHIOPIA_ONLY -->
+  <!-- BEGIN: UNITCLASS_EUROPE_THE_CRUSADES_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_KNIGHT_TEMPLAR</Tag>
+    <English>Knights Templar</English>
+    <French>
+      <Text>Knights Templar</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Tempelritter</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Knights Templar</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Knights Templar</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_KNIGHT_HOSPITALIER</Tag>
+    <English>Knights Hospitaller</English>
+    <French>
+      <Text>Knights Hospitaller</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Hospitaliter</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Knights Hospitaller</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Knights Hospitaller</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_REALM_KNIGHT</Tag>
+    <English>Realm Host</English>
+    <French>
+      <Text>Realm Host</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Reichsritter</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Realm Host</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Realm Host</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_CHIVALRIC_KNIGHT</Tag>
+    <English>Chivalric Knights</English>
+    <French>
+      <Text>Chivalric Knights</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Eite-Ritter</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Chivalric Knights</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Chivalric Knights</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_EUROPE_THE_CRUSADES_ONLY -->
+   <!-- BEGIN: UNITCLASS_FINLAND_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_FINLAND_SISSI</Tag>
+    <English>Sissi</English>
+    <French>
+      <Text>Sissi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Sissi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Sissi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Sissi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_FINLAND_ONLY -->
+  <!-- BEGIN: UNITCLASS_FRANCE_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_FRANCE_FOREIGN_LEGION</Tag>
+    <English>Foreign Legion</English>
+    <French>
+      <Text>L&#233;gion Etrang&#232;re</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Fremdenlegionär</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Foreign Legion</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Foreign Legion</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_FRANCE_CAROLINGEAN_PALADIN</Tag>
+    <English>Carolingean Paladin</English>
+    <French>
+      <Text>Cavalerie Franque</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Karolinger Paladin</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Carolingean Paladin</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Carolingean Paladin</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_FRANCE_ONLY -->
+  <!-- BEGIN: UNITCLASS_GERMAN_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_GERMAN_FLAMETHROWER</Tag>
+    <English>Flammenwerfer</English>
+    <French>
+      <Text>Flammenwerfer</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Flammenwerfer</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Flammenwerfer</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Flammenwerfer</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_GERMAN_DOPPELSOLDNER</Tag>
+    <English>Doppelsoldner</English>
+    <French>
+      <Text>Lansquenets</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Doppels&#246;ldner</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Doppelsoldner</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Doppelsoldner</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_GERMAN_ONLY -->
+  <!-- BEGIN: UNITCLASS_GREECE_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_GREEK_PHALANX</Tag>
+    <English>Homoioi</English>
+    <French>
+      <Text>Homoioi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Homoioi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Homoioi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Homoioi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_GREECE_HYAPIST</Tag>
+    <English>Hypaspistai</English>
+    <French>
+      <Text>Hypaspistai</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Hypaspistes</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Hypaspistai</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Hypaspistai</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_GREECE_VESTIARITAI</Tag>
+    <English>Vasilika Tagmata</English>
+    <French>
+      <Text>Vasilika Tagmata</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Vasilika Tagmata</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Vasilika Tagmata</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Vasilika Tagmata</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_GREECE_VARANGIAN_GUARD</Tag>
+    <English>Varangian Guard</English>
+    <French>
+      <Text>Varangian Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>War&#228;gergarde</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Varangian Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Varangian Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_GREECE_ONLY -->
+   <!-- BEGIN: UNITCLASS_HALYCH_ONLY -->
+  <TEXT>
+		<Tag>TXT_KEY_UNIT_HALYCH_VOLHYNIA_KINGS_RETINUE</Tag>
+		<English>Ducal Retinue</English>
+		<French>
+			<Text>Ducal Retinue</Text>
+			<Gender>Male</Gender>
+		<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>K&#246;nigsgefolge</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Ducal Retinue</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Ducal Retinue</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+  <!-- END: UNITCLASS_HALYCH_ONLY -->
+  <!-- BEGIN: UNITCLASS_HUN_ONLY -->
+  <TEXT>
+		<Tag>TXT_KEY_UNIT_HUN_TARKAN</Tag>
+		<English>Tarkan</English>
+		<French>
+			<Text>Cavalerie Hunnique</Text>
+			<Gender>Male</Gender>
+		<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Tarkhan</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Tarkan</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Tarkan</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+  <!-- END: UNITCLASS_HUN_ONLY -->
+  <!-- BEGIN: UNITCLASS_HUNGARY_ONLY -->
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUNGARY_HUSZAR</Tag>
+		<English>Armoured Huszar</English>
+		<French>
+			<Text>Armoured Huszar</Text>
+			<Gender>Male</Gender>
+		<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gepanzerte Huszár</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Armoured Huszar</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Armoured Huszar</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HUNGARY_FEKETE_SEREG</Tag>
+		<English>Fekete Sereg</English>
+		<French>
+			<Text>Fekete Sereg</Text>
+			<Gender>Male</Gender>
+		<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Fekete Sereg</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Fekete Sereg</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Fekete Sereg</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+  <!-- END:   UNITCLASS_HUNGARY_ONLY -->
+  <!-- BEGIN: UNITCLASS_INCA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_INCA_CANARI_GUARD</Tag>
+    <English>Canari Guard</English>
+    <French>
+      <Text>Canari Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Ka&#241;ari-Wache</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Canari Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Canari Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_INCA_CHASQUI</Tag>
+    <English>Chasqui</English>
+    <French>
+      <Text>Chasqui</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Chaski</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Chasqui</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Chasqui</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_INCA_ONLY -->
+  <!-- BEGIN: UNITCLASS_INDIA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_INDIA_WAR_ELEPHANT</Tag>
+    <English>Armoured Howdah</English>
+    <French>
+      <Text>Howdah</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Kriegs-Howdah</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Howdah</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Howdah</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_INDIA_PATA_WARRIOR</Tag>
+    <English>Pata Warrior</English>
+    <French>
+      <Text>Pata Warrior</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Pata-Krieger</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Pata Warrior</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Pata Warrior</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_INDIA_SRENI_WARRIOR</Tag>
+    <English>Sreni Pattya Yoddaha</English>
+    <French>
+      <Text>Sreni Pattya Yoddaha</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Sreni Pattya Yoddaha</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Sreni Pattya Yoddaha</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Sreni Pattya Yoddaha</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_INDIA_ONLY -->
+   <!-- BEGIN: UNITCLASS_ISRAEL_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ISRAEL_ZEALOT</Tag>
+    <English>Zealot</English>
+    <French>
+      <Text>Z&#233;lote</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Zelot</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Zealot</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Zealot</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_ISRAEL_ONLY -->
+  <!-- BEGIN: UNITCLASS_JAPAN_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_JAPAN_KENSEI</Tag>
+    <English>Kensei</English>
+    <French>
+      <Text>Kensei</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Kensei</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Kensei</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Kensei</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_JAPAN_WOKOU</Tag>
+    <English>Wako</English>
+    <French>
+      <Text>Wako</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Wokou</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Wako</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Wako</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_JAPAN_ONLY -->
+  <!-- BEGIN:   UNITCLASS_KHMER_ONLY -->
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_KHMER_BALLISTA_ELEPHANT</Tag>
+  </TEXT> 
+  -->
+  <!-- END:   UNITCLASS_KHMER_ONLY -->
+  <!-- BEGIN: UNITCLASS_KOREA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_KOREA_KOBUKSON</Tag>
+    <English>Kobukson</English>
+    <French>
+      <Text>Kobukson</Text>
+      <Gender>Female</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Kobukson</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Kobukson</Text>
+      <Gender>Female</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Kobukson</Text>
+      <Gender>Female</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_HWARANG_KOREA</Tag>
+    <English>Hwarang</English>
+    <French>
+      <Text>Hwarang</Text>
+      <Gender>Female</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Hwarang</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Hwarang</Text>
+      <Gender>Female</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Hwarang</Text>
+      <Gender>Female</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_KOREA_ONLY -->
+  <!-- BEGIN: UNITCLASS_MALI_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_MALI_TUAREG</Tag>
+    <English>Tuareg Camel Rider</English>
+    <French>
+      <Text>Chamelier Touareg</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Tuareg Kamelreiter</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Tuareg Camel Rider</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Tuareg Camel Rider</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_MALI_AMAZON_DAHOMEY</Tag>
+    <English>Dahomey Amazons</English>
+    <French>
+      <Text>Dahomey Amazons</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Dahomey-Amazone</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Dahomey Amazons</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Dahomey Amazons</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_MALI_ONLY -->
+  <!-- BEGIN:   UNITCLASS_MAYA_ONLY -->
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_MAYA_HOLKAN</Tag>
+  </TEXT> 
+  --> 
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_MAYA_HORNET_THROWERS</Tag>
+    <English>Hornet Throwers</English>
+    <French>
+      <Text>Hornet Throwers</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Hornissenwerfer</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Hornet Throwers</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Hornet Throwers</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_MAYA_ONLY -->
+   <!-- BEGIN:   UNITCLASS_MEXICO_ONLY -->
+  <TEXT>
+		<Tag>TXT_KEY_UNIT_VILLISTAS</Tag>
+		<English>Llaneros</English>
+		<French>
+			<Text>Llaneros</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Llaneros</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Llaneros</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Llaneros</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<!-- END:   UNITCLASS_MEXICO_ONLY -->
+  <!-- BEGIN: UNITCLASS_MONGOL_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_MONGOL_TREBUCHET</Tag>
+    <English>Mobile Trebuchet</English>
+    <French>
+      <Text>Trebuchet Mobile</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Mobiler Trebuchet</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Mobile Trebuchet</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Mobile Trebuchet</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_MONGOL_NAFFATUN</Tag>
+    <English>Naffatun</English>
+    <French>
+      <Text>Naffatun</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Naffatun</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Naffatun</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Naffatun</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_MONGOL_ONLY -->
+  <!-- BEGIN:   UNITCLASS_MUGHAL_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_MUGHAL_SIEGE_ELEPHANT</Tag>
+    <English>Siege Howdah</English>
+    <French>
+      <Text>Howdah de Si&#232;ge</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Belagerungs-Howdah</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Siege Howdah</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Siege Howdah</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_MUGHAL_ONLY -->
+   <!-- BEGIN:   UNITCLASS_NETHERLANDS_ONLY -->
+  <TEXT>
+		<Tag>TXT_KEY_UNIT_NETHERLANDS_OOSTINDIEVAARDER</Tag>
+		<English>Dutch East Indiaman</English>
+		<French>
+			<Text>Dutch East Indiaman</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Ostindien-Kompanie</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Dutch East Indiaman</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Dutch East Indiaman</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<!-- END:   UNITCLASS_NETHERLANDS_ONLY -->
+  <!-- BEGIN:   UNITCLASS_NUBIA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_NUBIA_MEDJAY_ARCHER</Tag>
+    <English>Medjay Archer</English>
+    <French>
+      <Text>Archer Medjay</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Medjau-Bogensch&#252;tze</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Medjay Archer</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Medjay Archer</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_NUBIA_ONLY -->
+  <!-- BEGIN: UNITCLASS_OTTOMAN_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_OTTOMAN_TIMARIOT</Tag>
+    <English>Timariot</English>
+    <French>
+      <Text>Timariot</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Timariot</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Timariot</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Timariot</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_OTTOMAN_JANISSARY</Tag>
+  </TEXT> 
+  -->
+  <!-- END:   UNITCLASS_OTTOMAN_ONLY -->
+  <!-- BEGIN: UNITCLASS_PERSIA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_PERSIA_IMMORTAL</Tag>
+    <English>Immortal</English>
+    <French>
+      <Text>Immortel</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Unsterblicher</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Immortale:Immortali</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Inmortal:Inmortales</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_PERSIA_ARMOURED_WAR_ELEPHANT</Tag>
+    <English>Elephantes Kataphraktoi</English>
+    <French>
+      <Text>El&#233;phants Kataphraktoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Elephantes Kataphraktoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Elephantes Kataphraktoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Elephantes Kataphraktoi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_PERSIA_ZHAYEDAN</Tag>
+    <English>Zhayedan</English>
+    <French>
+      <Text>Zhayedan</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Zhayedan</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Zhayedan</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Zhayedan</Text>
+      <Gender>Male</Gender>
+      <Plural>0:1</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_PERSIA_ONLY -->
+  <!-- BEGIN: UNITCLASS_PONTUS_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_PONTUS_THORAKITAI</Tag>
+    <English>Thorakitai</English>
+    <French>
+      <Text>Thorakitai</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Thorakitai</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Thorakitai</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Thorakitai</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_PONTUS_ONLY -->
+  <!-- BEGIN: UNITCLASS_ROME_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ROME_SWISS_GUARD</Tag>
+    <English>Swiss Guard</English>
+    <French>
+      <Text>Gardes Suisses</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Schweizer Garde</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Swiss Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Swiss Guard</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ROME_BALLISTA</Tag>
+    <English>Ballista</English>
+    <French>
+      <Text>Ballistes</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Balliste</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Ballista</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Ballista</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_ROME_ONLY -->
+  <!-- BEGIN: UNITCLASS_POLAND_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_POLAND_WINGED_HUSSAR</Tag>
+    <English>Winged Hussar</English>
+    <French>
+      <Text>Hussards Ail&#233;s</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Fl&#252;gelhusar</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Winged Hussar</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Winged Hussar</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_POLAND_LISOWCZYK</Tag>
+    <English>Lisowczyk</English>
+    <French>
+      <Text>Lisowczyk</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Lisowczyk</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Lisowczyk</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Lisowczyk</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_POLAND_BALTIC_VYTIS</Tag>
+    <English>Baltic Vytis</English>
+    <French>
+      <Text>Baltic Vytis</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Baltischer Vytis</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Baltic Vytis</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Baltic Vytis</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_POLAND_ONLY -->
+   <!-- BEGIN: UNITCLASS_PORTUGAL_ONLY -->
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_PORTUGAL_BANDEIRANTES</Tag>
+    <English>Bandeirantes</English>
+    <French>
+      <Text>Bandeirantes</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Bandeirantes</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Bandeirantes</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Bandeirantes</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_PORTUGAL_MARINES</Tag>
+    <English>Regiment of the Navy</English>
+    <French>
+      <Text>Regiment of the Navy</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Regiment der Marine</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Regiment of the Navy</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Regiment of the Navy</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+   <!-- END:   UNITCLASS_PORTUGAL_ONLY -->
+  <!-- BEGIN: UNITCLASS_RUSSIA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_RUSSIA_KATYUSHA</Tag>
+    <English>BM-13 Katyusha</English>
+    <French>
+      <Text>Orgues de Staline</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Katjuscha</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Katyusha</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Katyusha</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_RUSSIA_GULYAY_GOROD</Tag>
+    <English>Gulyay Gorod</English>
+    <French>
+      <Text>Gulyay Gorod</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Gulyay-Gorod</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Gulyay Gorod</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Gulyay Gorod</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_RUSSIA_SMERCH</Tag>
+    <English>BM-30 Smerch</English>
+    <French>
+      <Text>BM-30 Smerch</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>BM-30 Smerch</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>BM-30 Smerch</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>BM-30 Smerch</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_RUSSIA_ONLY -->
+  <!-- BEGIN: UNITCLASS_SIBERIA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_SIBERIAN_CHIEFTAIN</Tag>
+    <English>Taiga Chieftain</English>
+    <French>
+      <Text>Chef de Clan Sib&#233;rien</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Siberischer H&#228;uptling</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Siberian Chieftain</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Siberian Chieftain</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_SIBERIA_ONLY -->
+  <!-- BEGIN: UNITCLASS_SIOUX_ONLY -->
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_SIOUX_RAIDERS</Tag>
+    <English>Sioux Raiders</English>
+    <French>
+      <Text>Sioux Raiders</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Sioux-R&#228;uber</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Sioux Raiders</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Sioux Raiders</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+   <!-- END:   UNITCLASS_SIOUX_ONLY -->
+    <!-- BEGIN: UNITCLASS_SOUTH_CHINA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_SOUTH_CHINA_FIRE_LANCER</Tag>
+    <English>Fire Lancer</English>
+    <French>
+      <Text>Fl&#232;ches &#224; feu</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Feuerlanzentr&#228;ger</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Fire Arrow</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Fire Arrow</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_TAIWAN_IRON_TROOP</Tag>
+    <English>Iron Troop</English>
+    <French>
+      <Text>Iron Troop</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Eiserner Truppier</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Iron Troop</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Iron Troop</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_SOUTH_CHINA_PEN_HUO_QI</Tag>
+    <English>Pen Huo Qi</English>
+    <French>
+      <Text>Pen Huo Qi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Pen Huo Qi</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Pen Huo Qi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Pen Huo Qi</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_SOUTH_CHINA_ONLY -->
+  <!-- BEGIN: UNITCLASS_SPAIN_ONLY -->
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_SPANISH_CONQUISTADOR</Tag>
+  </TEXT>
+  -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_SPAIN_TERCIO</Tag>
+    <English>Tercio</English>
+    <French>
+      <Text>Tercio</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Tercio</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Tercio</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Tercio</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_SPAIN_ONLY -->
+  <!-- BEGIN: UNITCLASS_TEXAS_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_TEXAS_VOLUNTEERS</Tag>
+    <English>Texan Volunteers</English>
+    <French>
+      <Text>Texan Volunteers</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Texanischer Freiwilliger</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Texan Volunteers</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Texan Volunteers</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_TEXAS_RANGER_MOUNTED</Tag>
+    <English>Texas Rangers</English>
+    <French>
+      <Text>Texas Rangers</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Texanischer Waldl&#228;ufer</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Texas Rangers</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Texas Rangers</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_TEXAS_ONLY -->
+  <!-- BEGIN: UNITCLASS_TRANSOXIANA_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_TRANSOXIANA_BACTRIAN_RIDER</Tag>
+    <English>Bactrian Rider</English>
+    <French>
+      <Text>Bactrian Rider</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Baktrischer R&#228;uber</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Bactrian Rider</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Bactrian Rider</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_TRANSOXIANA_TURKOMAN_RAIDER</Tag>
+    <English>Nogai Raider</English>
+    <French>
+      <Text>Nogai Raider</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Nogaischer R&#228;uber</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Nogai Raider</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Nogai Raider</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_TRANSOXIANA_ONLY -->
+  <!-- BEGIN: UNITCLASS_UKRAINE_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_UKRAINE_SERDYUK</Tag>
+    <English>Serdyuk</English>
+    <French>
+      <Text>Serdyuk</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Serdyuk</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Serdyuk</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Serdyuk</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_UKRAINE_ONLY -->
+   <!-- BEGIN: UNITCLASS_VENICE_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_VENICE_GALLIOT</Tag>
+    <English>War Galleass</English>
+    <French>
+      <Text>War Galleass</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Kriegs-Galeasse</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>War Galleass</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>War Galleass</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_VENICE_ONLY -->
+  <!-- BEGIN: UNITCLASS_VIKING_ONLY -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_VIKING_KAROLIN</Tag>
+    <English>Carolean</English>
+    <French>
+      <Text>Karolins</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Karoliner</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Karolin</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Karolin</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_VIKING_BESERKER</Tag>
+  </TEXT>
+  -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_VIKING_ARCHIPELAGO</Tag>
+    <English>Skargardsflottan</English>
+    <French>
+      <Text>Skargardsflottan</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Sch&#228;renflotte</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Skargardsflottan</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Skargardsflottan</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <!-- END:   UNITCLASS_VIKING_ONLY -->
+  <!-- BEGIN: UNITCLASS_ZULU_ONLY -->
+  <!--
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ZULU_IMPI</Tag>
+  </TEXT>
+  -->
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_ZULU_SANGOMA</Tag>
+    <English>Sangoma</English>
+    <French>
+      <Text>Sangoma</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Sangoma</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Sangoma</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Sangoma</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+	<!-- END:   UNITCLASS_ZULU_ONLY -->
+	<!-- BEGIN: UNITCLASS_BARBARIAN_ONLY -->
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BARBARIAN_FORT</Tag>
+		<English>Tribal Fort</English>
+		<French>
+			<Text>Fort Tribal</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Stammesfort</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Tribal Fort</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Tribal Fort</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BARBARIAN_MODERN_GRENADIER</Tag>
+		<English>Urban Fighter</English>
+		<French>
+			<Text>Grenadier Barbare</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>St&#228;dtischer K&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Barbarian Grenadier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Barbarian Grenadier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BARBARIAN_REBEL</Tag>
+		<English>Guerrillero</English>
+		<French>
+			<Text>Gu&#233;rillero</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Guerrilla-K&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Guerrillero</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Guerrillero</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_JOMSVIKING</Tag>
+		<English>Jomsviking</English>
+		<French>
+			<Text>Jomsviking</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Jomsviking</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Jomsviking</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Jomsviking</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KATARA_WARRIOR</Tag>
+		<English>Katara Warrior</English>
+		<French>
+			<Text>Katara Warrior</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Katara-Krieger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Katara Warrior</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Katara Warrior</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NAKHARAR_ARMENIA</Tag>
+		<English>Nakharar</English>
+		<French>
+			<Text>Nakharar</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Nakharar</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Nakharar</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Nakharar</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PALATINUS</Tag>
+		<English>Palatinus</English>
+		<French>
+			<Text>Palatinus</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Paladin</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Palatinus</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Palatinus</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+  <!-- END:   UNITCLASS_BARBARIAN_ONLY -->
+</Civ4GameText>

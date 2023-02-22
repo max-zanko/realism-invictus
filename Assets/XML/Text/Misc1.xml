@@ -1,0 +1,4291 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- $Id: CIV4GameTextInfos.xml,v 1.3 2006/01/13 06:38:24 kristine Exp $ -->
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Infos -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_DESPOTISM</Tag>
+		<English>U.N. Resolution A/RES/22 A (I) "International Covenant on Tribal Power" (Global Civic - Tribal Union)</English>
+		<French>U.N. Resolution (Global Civic - Despotism)</French>
+		<German>U.N. Resolution A/RES/22 A (I) "Internationales Abkommen f&#252;r uneingeschr&#228;nkte Macht des Herrschers" (Globale Staatsform - Stammesunion)</German>
+		<Italian>U.N. Resolution (Global Civic - Despotism)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Despotism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_AUTOCRACY</Tag>
+		<English>U.N. Resolution A/RES/2263 A (XXI) "Declaration of Autocrat rule" (Global Civic - Despotism)</English>
+		<French>R&#233;solution de l'ONU n&#176; 3312 (Doctrine mondiale - City States)</French>
+		<German>U.N. Resolution A/RES/2263 A (XXI) "Internationale Verpflichtung zu b&#252;rgelichen und politischen Rechten von freien St&#228;dten" (Globale Staatsform - Despotismus)</German>
+		<Italian>Risoluzione A/RES/2200 A (XXI) "Convenzione internazionale sui Diritti civili e politici" (Governo mondiale - Federalism)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 3312 de la ONU (principio mundial - Federalism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_REPUBLIC</Tag>
+		<English>U.N. Resolution A/RES/117 A (III) "Universal Declaration of Citizen Self-Determination Rights" (Global Civic - Republic)</English>
+		<French>U.N. Resolution (Global Civic - Plutocracy)</French>
+		<German>U.N. Resolution (Globale Staatsform - Plutocracy)</German>
+		<Italian>U.N. Resolution (Global Civic - Plutocracy)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Plutocracy)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_HEREDITARY_RULE</Tag>
+		<English>U.N. Resolution A/RES/220 A (XI) "International Covenant on Preservation of Royal Dynasties" (Global Civic - Monarchy)</English>
+		<French>U.N. Resolution (Global Civic - Hereditary Rule)</French>
+		<German>U.N. Resolution A/RES/220 A (XI) "Internationales Abkommen zur Wahrung der k&#246;niglichen Erbfolge" (Globale Staatsform - Erbrecht)</German>
+		<Italian>U.N. Resolution (Global Civic - Hereditary Rule)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Hereditary Rule)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_THEOCRACY</Tag>
+		<English>U.N. Resolution A/RES/36/54 "Declaration on the Supremacy of the Clergy" (Global Civic - Theocracy)</English>
+		<French>U.N. Resolution (Global Civic - Theocracy)</French>
+		<German>U.N. Resolution (Globale Staatsform - Theokratie)</German>
+		<Italian>U.N. Resolution (Global Civic - Theocracy)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Theocracy)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_DEMOCRACY</Tag>
+		<English>U.N. Resolution A/RES/117 A (III) "Universal Declaration of National Self-Determination Rights" (Global Civic - Democracy)</English>
+		<French>U.N. Resolution (Global Civic - Nationhood)</French>
+		<German>U.N. Resolution (Globale Staatsform - Demokratie)</German>
+		<Italian>U.N. Resolution (Global Civic - Nationhood)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Nationhood)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_DICTATORSHIP</Tag>
+		<English>U.N. Resolution A/RES/2400 A (XXII) "International Covenant on Abolition of All Civil and Political Rights" (Global Civic - Dictatorship)</English>
+		<French>U.N. Resolution (Global Civic - Dictatorship)</French>
+		<German>U.N. Resolution A/RES/2400 A (XXII) "Internationales Abkommen zur Aufhebung der B&#252;rgerrechte" (Globale Staatsform - Diktatur)</German>
+		<Italian>U.N. Resolution (Global Civic - Dictatorship)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Dictatorship)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_FEDERALISM</Tag>
+		<English>U.N. Resolution A/RES/2200 A (XXI) "International Covenant on Civil and Political Rights" (Global Civic - Federalism)</English>
+		<French>R&#233;solution de l'ONU n&#176; 3312 (Doctrine mondiale - Federalism)</French>
+		<German>U.N. Resolution A/RES/2200 A (XXI) "Internationale Verpflichtung zu b&#252;rgelichen und politischen Rechten" (Globale Staatsform - F&#246;deralismus)</German>
+		<Italian>Risoluzione A/RES/2200 A (XXI) "Convenzione internazionale sui Diritti civili e politici" (Governo mondiale - Federalism)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 3312 de la ONU (principio mundial - Federalism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_RULEOFFEAR</Tag>
+		<English>U.N. Resolution A/RES/7 A (III) "Might Makes Right" (Global Civic - Rule of fear)</English>
+		<French>U.N. Resolution (Global Civic - Rule of fear)</French>
+		<German>U.N. Resolution (Globale Staatsform - Schreckensherrschaft)</German>
+		<Italian>U.N. Resolution (Global Civic - Rule of fear)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Rule of fear)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_NOBILITY</Tag>
+		<English>U.N. Resolution A/RES/200 A (XII) "International Covenant on the Protection of Traditional Legal Systems" (Global Civic - Traditional Custom)</English>
+		<French>U.N. Resolution (Global Civic - Oligarchy)</French>
+		<German>U.N. Resolution A/RES/200 A (XII) "Internationales Abkommen f&#252;r die Einschr&#228;nkung der b&#252;rgerlichen und politischen Rechte der Armung und St&#228;rkung der Reichen" (Globale Staatsform - Traditionelle Sitten)</German>
+		<Italian>U.N. Resolution (Global Civic - Oligarchy)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Oligarchy)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CIVIL_SERVICE</Tag>
+		<English>U.N. Resolution A/RES/21725 A#3 12.423.5 (III/IIa/bis) "Universal Declaration of Regulation of Maintenance of Procedure on which all further Procedures for Establisment of Declarations, Acts, Resolutions etc. are henceforth to be based (see paragraphs 1.1, 1.2, 1.5-1.8, 1.11)" (Global Civic - Civil Service)</English>
+		<French>U.N. Resolution (Global Civic - Bureaucracy)</French>
+		<German>U.N. Resolution A/RES/21725 A #3 $12 Abs. 423 Sec. 5 (III/IIa/bis) "Allgemeiner Erkl&#228;rung f&#252;r die Regulation der Aufrechterhaltung von Verfahren, von denen sich alle weiteren Verfahren f&#252;r die Einrichtung von Erkl&#228;rungn, Gesetzen, Resolutionen, usw. von nun an abzuleiten haben. (siehe &#167;1, &#167;2.1, &#167;2.5-2.8, &#167;2.11, &#167;381.1b)" (Globale Staatsform - Öffentlicher Dienst)</German>
+		<Italian>U.N. Resolution (Global Civic - Bureaucracy)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Bureaucracy)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_BUREAUCRACY</Tag>
+		<English>U.N. Resolution A/RES/21725 A#3 12.423.5 (III/IIa/ter) "Universal Declaration of Regulation of Maintenance of Procedure on which all further Procedures for Establisment of Declarations, Acts, Resolutions etc. are henceforth to be based (see paragraphs 1.1, 1.2, 1.5-1.8, 1.11)" (Global Civic - Civil Service)</English>
+		<French>U.N. Resolution (Global Civic - Bureaucracy)</French>
+		<German>U.N. Resolution A/RES/21725 A #3 $12 Abs. 423 Sec. 5 (III/IIa/bis) "Allgemeiner Erkl&#228;rung f&#252;r die Regulation der Aufrechterhaltung von Verfahren, von denen sich alle weiteren Verfahren f&#252;r die Einrichtung von Erkl&#228;rungn, Gesetzen, Resolutionen, usw. von nun an abzuleiten haben. (siehe &#167;1, &#167;2.1, &#167;2.5-2.8, &#167;2.11, &#167;381.1b)" (Globale Staatsform - Bürokratie)</German>
+		<Italian>U.N. Resolution (Global Civic - Bureaucracy)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Bureaucracy)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_ARISTOCRACY</Tag>
+		<English>U.N. Resolution A/RES/147 A (III) "Universal Declaration of Aristocrats' Rights and Duties" (Global Civic - Feudal Aristocracy)</English>
+		<French>U.N. Resolution (Global Civic - Aristocracy)</French>
+		<German>U.N. Resolution (Globale Staatsform - Aristokratie)</German>
+		<Italian>U.N. Resolution (Global Civic - Aristocracy)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Aristocracy)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_PLUTOCRACY</Tag>
+		<English>U.N. Resolution A/RES/267 A (III) "Universal Declaration of Investor Rights" (Global Civic - Plutocracy)</English>
+		<French>U.N. Resolution (Global Civic - Parliamentarism)</French>
+		<German>U.N. Resolution A/RES/267 A (III) "Allgemeine Erkl&#228;rung f&#252;r b&#252;rgerliches Selbstbestimmungsrecht" (Globale Staatsform - Parlamentarismus)</German>
+		<Italian>U.N. Resolution (Global Civic - Parliamentarism)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Parliamentarism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_REPRESENTATION</Tag>
+		<English>U.N. Resolution A/RES/2100 A (XX) "Establishment of International Parliamentary Committee" (Global Civic - Representation)</English>
+		<French>U.N. Resolution (Global Civic - Representation)</French>
+		<German>U.N. Resolution A/RES/2100 A (XX)  "Internationales Abkommen f&#252;r parlamentarische Gremien" (Globale Staatsform - Repr&#228;sentation)</German>
+		<Italian>U.N. Resolution (Global Civic - Representation)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Representation)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_COLLECTIVISM</Tag>
+		<English>U.N. Resolution A/RES/207 A (III) "Declaration on State Control Policies enforcement" (Global Civic - Collectivism)</English>
+		<French>R&#233;solution de l'ONU n&#176; 3445 (Doctrine mondiale - Indentured Servitude)</French>
+		<German>U.N. Resolution A/RES/207 A (III) "Allgemeine Regulation von Zwangarbeitsverh&#228;ltnissen" (Globale Staatsform - Kollektivismus)</German>
+		<Italian>Risoluzione A/RES/217 A (III) "Dichiarazione universale dei Diritti Umani" (Governo mondiale - Social Justice)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 3445 de la ONU (principio mundial - Social Justice)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SOCIAL_JUSTICE</Tag>
+		<English>U.N. Resolution A/RES/217 A (III) "Universal Declaration of Human Rights" (Global Civic - Social Justice)</English>
+		<French>R&#233;solution de l'ONU n&#176; 3445 (Doctrine mondiale - Social Justice)</French>
+		<German>U.N. Resolution A/RES/217 A (III) "Allgemeine Erkl&#228;rung der Menschenrechte" (Globale Staatsform - Soziale Gerechtigkeit)</German>
+		<Italian>Risoluzione A/RES/217 A (III) "Dichiarazione universale dei Diritti Umani" (Governo mondiale - Social Justice)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 3445 de la ONU (principio mundial - Social Justice)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_TRIBALISM</Tag>
+		<English>U.N. Resolution A/RES/1106 A (XX) "International Convention on the Elimination of All Forms of Labor Relations" (Global Civic - Tribalism)</English>
+		<French>U.N. Resolution (Global Civic - Tribalism)</French>
+		<German>U.N. Resolution A/RES/1106 A (XX) "Internationales Abkommen zur Beseitung aller Formen von Arbeitsverh&#228;ltnissen" (Globale Staatsform - Stammessystem)</German>
+		<Italian>U.N. Resolution (Global Civic - Tribalism)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Tribalism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SLAVERY</Tag>
+		<English>U.N. Resolution A/RES/1406 A (XX) "International Convention on the Protection of Right to Own Personal Slaves" (Global Civic - Slavery)</English>
+		<French>U.N. Resolution (Global Civic - Slavery)</French>
+		<German>U.N. Resolution (Globale Staatsform - Sklaverei)</German>
+		<Italian>U.N. Resolution (Global Civic - Slavery)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Slavery)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SERFDOM</Tag>
+		<English>U.N. Resolution A/RES/1646 A (XX) "International Convention on the Status of Indentured Agricultural Workers" (Global Civic - Serfdom)</English>
+		<French>U.N. Resolution (Global Civic - Serfdom)</French>
+		<German>U.N. Resolution (Globale Staatsform - Leibeigenschaft)</German>
+		<Italian>U.N. Resolution (Global Civic - Serfdom)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Serfdom)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CASTE_SYSTEM</Tag>
+		<English>U.N. Resolution A/RES/1876 A (XX) "International Convention on the Elimination of All Forms of Unwanted Social Mobility" (Global Civic - Caste System)</English>
+		<French>U.N. Resolution (Global Civic - Caste System)</French>
+		<German>U.N. Resolution (Globale Staatsform - Kastensystem)</German>
+		<Italian>U.N. Resolution (Global Civic - Caste System)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Caste System)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_EMANCIPATION</Tag>
+		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on the Elimination of All Forms of Enforced Social Inequalities" (Global Civic - Free Commoners)</English>
+		<French>R&#233;solution de l'ONU n&#176; 743 (Doctrine mondiale - &#233;mancipation)</French>
+		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Freie Bürger)</German>
+		<Italian>Risoluzione A/RES/2106 A (XX) "Convenzione internazionale sull'Eliminazione di tutte le forme di Discriminazione razziale" (Governo mondiale - Emancipazione)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 743 de la ONU (principio mundial - Emancipaci&#243;n)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_PROLETARIAT</Tag>
+		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on the Etablishment of a Laborer Class" (Global Civic - Working Class)</English>
+		<French>R&#233;solution de l'ONU n&#176; 743 (Doctrine mondiale - &#233;mancipation)</French>
+		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Arbeiterklasse)</German>
+		<Italian>Risoluzione A/RES/2106 A (XX) "Convenzione internazionale sull'Eliminazione di tutte le forme di Discriminazione razziale" (Governo mondiale - Emancipazione)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 743 de la ONU (principio mundial - Emancipaci&#243;n)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_FORCED_LABOR</Tag>
+		<English>U.N. Resolution A/RES/2106 A (XX) "Declaration on the right to etablish Forced Labor" (Global Civic - Forced Labor)</English>
+		<French>R&#233;solution de l'ONU n&#176; 743 (Doctrine mondiale - &#233;mancipation)</French>
+		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Zwangsarbeit)</German>
+		<Italian>Risoluzione A/RES/2106 A (XX) "Convenzione internazionale sull'Eliminazione di tutte le forme di Discriminazione razziale" (Governo mondiale - Emancipazione)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 743 de la ONU (principio mundial - Emancipaci&#243;n)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LABOR_UNION</Tag>
+		<English>U.N. Resolution A/RES/2406 A (XX) "Establishment and Protection of Global Union Movement" (Global Civic - Labor Union)</English>
+		<French>U.N. Resolution (Global Civic - Caste System)</French>
+		<German>U.N. Resolution (Globale Staatsform - Gewerkschaft)</German>
+		<Italian>U.N. Resolution (Global Civic - Caste System)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Caste System)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_DECENTRALIZATION</Tag>
+		<English>U.N. Resolution A/RES/3255 (XXIX) "Ban on All Centralized Economic Regulation" (Global Civic - Agrarian Economy)</English>
+		<French>U.N. Resolution (Global Civic - Decentralization)</French>
+		<German>U.N. Resolution (Globale Staatsform - Agrarwirtschaft)</German>
+		<Italian>U.N. Resolution (Global Civic - Decentralization)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Decentralization)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_PASTORAL_NOMADISM</Tag>
+		<English>U.N. Resolution A/RES/3255 (XXIX) "Ban Agriculture, Install Pastoral Nomadism" (Global Civic - Pastoral Nomadism)</English>
+		<French>U.N. Resolution (Global Civic - Decentralization)</French>
+		<German>U.N. Resolution (Globale Staatsform - Pastoraler Nomadismus)</German>
+		<Italian>U.N. Resolution (Global Civic - Decentralization)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Decentralization)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_GUILD</Tag>
+		<English>U.N. Resolution A/RES/3234 (XXIX) "Charter of Economic Rights and Duties of Independent Guilds" (Global Civic - Guild Monopoly)</English>
+		<French>U.N. Resolution (Global Civic - Free Market)</French>
+		<German>U.N. Resolution (Globale Staatsform - Zunftwesen)</German>
+		<Italian>U.N. Resolution (Global Civic - Free Market)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Free Market)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_MERCHANT_PRINCES</Tag>
+		<English>U.N. Resolution A/RES/3264 (XXIX) "Charter of Economic Rights and Duties of Merchant Families" (Global Civic - Merchant Princes)</English>
+		<French>U.N. Resolution (Global Civic - Free Market)</French>
+		<German>U.N. Resolution (Globale Staatsform - Handelsfamilien)</German>
+		<Italian>U.N. Resolution (Global Civic - Free Market)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Free Market)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_MERCANTILISM</Tag>
+		<English>U.N. Resolution A/RES/3262 (XXIX) "Charter of Protection in Economic Life of Sovereign States"(Global Civic - Protectionism)</English>
+		<French>U.N. Resolution (Global Civic - Mercantalism)</French>
+		<German>U.N. Resolution (Globale Staatsform - Protektionismus)</German>
+		<Italian>U.N. Resolution (Global Civic - Mercantalism)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Mercantalism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_FREE_MARKET</Tag>
+		<English>U.N. Resolution A/RES/3246 (XXIX) "Establishment of World Trade Organization (WTO)" (Global Civic - Free Market)</English>
+		<French>U.N. Resolution (Global Civic - Free Market)</French>
+		<German>U.N. Resolution (Globale Staatsform - Freie Marktwirtschaft)</German>
+		<Italian>U.N. Resolution (Global Civic - Free Market)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Free Market)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_STATE_PROPERTY</Tag>
+		<English>U.N. Resolution A/RES/3275 (XXIX) "Declaration of Centralized and Planned Economy" (Global Civic - Planned Economy)</English>
+		<French>U.N. Resolution (Global Civic - State Property)</French>
+		<German>U.N. Resolution (Globale Staatsform - Planwirtschaft)</German>
+		<Italian>U.N. Resolution (Global Civic - State Property)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - State Property)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_WELFARE_STATE</Tag>
+		<English>"Social protection, free public schools and health care for all" (Global Civic - Welfare State)</English>
+		<French>R&#233;solution de l'ONU n&#176; 1190 (Doctrine mondiale - &#233;tat-providence)</French>
+		<German>U.N.-Resolution A/RES/1375 "Allgemeine Erkl&#228;rung zum Schutz Bed&#252;rftiger, staatlich finanziertem Schulwesen und allgemeinem Gesundheitswesen" (Globale Staatsform - Wohlfahrtsstaat)</German>
+		<Italian>"Social protection and health care for all" (Global Civic - welfare state)</Italian>
+		<Spanish>"Social protection and health care for all" (Global Civic - welfare state)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_PAGANISM</Tag>
+		<English>U.N. Resolution A/RES/36/51 "Declaration on the Elimination of All Forms of Organized Religious Belief" (Global Civic - Paganism)</English>
+		<French>U.N. Resolution (Global Civic - Paganism)</French>
+		<German>U.N. Resolution (Globale Staatsform - Heidentum)</German>
+		<Italian>U.N. Resolution (Global Civic - Paganism)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Paganism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_ANIMISM</Tag>
+		<English>U.N. Resolution A/RES/36/52 "Declaration on the Reverence of Earth Mother" (Global Civic - Animism)</English>
+		<French>U.N. Resolution (Global Civic - Animism)</French>
+		<German>U.N. Resolution (Globale Staatsform - Animismus)</German>
+		<Italian>U.N. Resolution (Global Civic - Animism)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Animism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CIVIL_RELIGION</Tag>
+		<English>U.N. Resolution A/RES/36/53 "Declaration on the Establishment and Protection of Organized Religious Belief" (Global Civic - Civil Religion)</English>
+		<French>U.N. Resolution (Global Civic - Civil Religion)</French>
+		<German>U.N. Resolution (Globale Staatsform - Zivilreligion)</German>
+		<Italian>U.N. Resolution (Global Civic - Civil Religion)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Civil Religion)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_MONASTICISM</Tag>
+		<English>U.N. Resolution A/RES/36/52.1 "Declaration on the Establishment and Protection of Monasteries and Missionaries" (Global Civic - Monasticism)</English>
+		<French>U.N. Resolution (Global Civic - Monasticism)</French>
+		<German>U.N. Resolution (Globale Staatsform - Mönchtum)</German>
+		<Italian>U.N. Resolution (Global Civic - Monasticism)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Monasticism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_MILITANCY</Tag>
+		<English>U.N. Resolution A/RES/36/52.2 "Declaration on the Elimination of All Forms of Heresy and Blasphemy" (Global Civic - Militancy)</English>
+		<French>U.N. Resolution (Global Civic - Militancy)</French>
+		<German>U.N. Resolution (Globale Staatsform - Militanz)</German>
+		<Italian>U.N. Resolution (Global Civic - Militancy)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Militancy)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_PACIFISM</Tag>
+		<English>U.N. Resolution A/RES/36/55 "Declaration on the Elimination of All Forms of Agression Inherent in Religion or Belief" (Global Civic - Pacifism)</English>
+		<French>U.N. Resolution (Global Civic - Pacifism)</French>
+		<German>U.N. Resolution (Globale Staatsform - Pazifismus)</German>
+		<Italian>U.N. Resolution (Global Civic - Pacifism)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Pacifism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_FREE_RELIGION</Tag>
+		<English>U.N. Resolution A/RES/36/55 "Declaration on the Elimination of All Forms of Intolerance and of Discrimination Based on Religion or Belief" (Global Civic - Free Religion)</English>
+		<French>R&#233;solution de l'ONU n&#176; 427 (Doctrine mondiale - libert&#233; de culte)</French>
+		<German>U.N. Resolution A/RES/36/55 "Erkl&#228;rung zur Beseitigung von allen Formen der religi&#246;sen Intoleranz und Diskiminierung" (Globale Staatsform - Religionsfreiheit)</German>
+		<Italian>Risoluzione A/RES/36/55 "Dichiarazione per l'eliminazione di tutte le forme di intolleranza e discriminazione per Religione e Fede" (Governo mondiale - Libert&#224; di religione)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 427 de la ONU (principio mundial - Libertad religiosa)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CULT_OF_PERSONNALITY</Tag>
+		<English>U.N. Resolution A/RES/36/57 "Declaration on the Highness of the Supreme Leader" (Global Civic - Cult of Personnality)</English>
+		<French>U.N. Resolution (Global Civic - Paganism)</French>
+		<German>U.N. Resolution (Globale Staatsform - Kult der Persönlichkeit)</German>
+		<Italian>U.N. Resolution (Global Civic - Paganism)</Italian>
+		<Spanish>U.N. Resolution (Global Civic - Paganism)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SECRETARY_GENERAL</Tag>
+		<English>U.N. Election (Secretary-General - Can Propose U.N. Resolutions)</English>
+		<French>Election ONU (Secr&#233;taire g&#233;n&#233;ral - peut proposer des r&#233;solutions de l'ONU)</French>
+		<German>U.N. Wahl (Generalsekret&#228;r - Kann U.N.-Resolutionen vorschlagen)</German>
+		<Italian>Elezione del Segretario generale</Italian>
+		<Spanish>Votaci&#243;n en la ONU (Secretario General - puede proponer resoluciones de la ONU)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SINGLE_CURRENCY</Tag>
+		<English>U.N. Resolution A/RES/3201 (S-VI)  "Establishment of International Monetary Fund" (+1 Trade Route ([ICON_TRADE]) in All Cities)</English>
+		<French>R&#233;solution de l'ONU n&#176; 104 (Monnaie unique - + route commerciale dans toutes les villes)</French>
+		<German>U.N. Resolution A/RES/3201 (S-VI) "Erkl&#228;hrung zur Einf&#252;hrung einer Einheitsw&#228;hrung" (+1 Handelsverbindung ([ICON_TRADE]) in allen St&#228;dten)</German>
+		<Italian>Risoluzione A/RES/3201 (S-VI) "Dichiarazione per la Creazione di un nuovo Ordine economico internazionale" (+1 per le rotte commerciali ([ICON_TRADE]) in tutte le citt&#224;)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 104 de la ONU (moneda &#250;nica - +1 ruta comercial en todas las ciudades)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_FREE_TRADE</Tag>
+		<English>U.N. Resolution A/RES/3281 (XXIX) "Establishment of World Trade Organization" (Trade Routes ([ICON_TRADE]) with All Foreign Cities)</English>
+		<French>R&#233;solution de l'ONU n&#176; 523 (March&#233;s ouverts - routes commerciales vers toutes les villes &#233;trang&#232;res)</French>
+		<German>U.N. Resolution  A/RES/3281 (XXIX) "Charter f&#252;r &#246;konomische Rechte und Z&#246;lle der Staaten" (Handelsverbindungen ([ICON_TRADE]) mit allen fremden St&#228;dten)</German>
+		<Italian>Risoluzione A/RES/3281 (XXIX) "Carta dei Diritti e Doveri economici degli Stati" (Rotte commerciali ([ICON_TRADE]) con tutte le citt&#224;)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 523 de la ONU (mercado libre - rutas comerciales con todas las ciudades extranjeras)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_NO_NUKES</Tag>
+		<English>U.N. Resolution A/RES/2373 (XXII) "Treaty on the Non-Proliferation of Nuclear Weapons" (Cannot Build Nuclear Weapons)</English>
+		<French>R&#233;solution de l'ONU n&#176; 1284 (Trait&#233; de non prolif&#233;ration des armes nucl&#233;aires - impossible de construire des armes nucl&#233;aires)</French>
+		<German>U.N. Resolution A/RES/2373 (XXII) "Vertrag &#252;ber die Nichtverbreitung von Kernwaffen" (Bau atomarer Waffen nicht m&#246;glich)</German>
+		<Italian>Risoluzione A/RES/2373 (XXII) "Trattato di Non-Proliferazione nucleare" (Non si possono costruire armi nucleari)</Italian>
+		<Spanish>Resoluci&#243;n n&#186; 1284 de la ONU (tratado de no proliferaci&#243;n de armas nucleares)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_BONUS_APPEARANCE</Tag>
+		<English>Reveals</English>
+		<French>Pour apparition</French>
+		<German>Enth&#252;llt</German>
+		<Italian>Per[NEWLINE]apparenza</Italian>
+		<Spanish>Para que aparezca</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_BONUS_TRADE</Tag>
+		<English>Enables</English>
+		<French>Pour commerce</French>
+		<German>Erlaubt</German>
+		<Italian>Per[NEWLINE]commerciare</Italian>
+		<Spanish>Para intercambiar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SCORE_BREAKDOWN_WITH_POSITIVE_MODIFIERS</Tag>
+		<English>%d1 from Population (%d2_pop/%d3_pop_max)[NEWLINE]%d4 from Land (%d5_land/%d6_land_max)[NEWLINE]%d7 from Technology (%d8_tech/%d9_tech_max)[NEWLINE]%d10 from Wonders (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]+%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Total Score = %d14[NEWLINE]Score by winning this turn = %d15</English>
+		<French>%d1 de la population (%d2_pop/%d3_pop_max)[NEWLINE]%d4 du territoire (%d5_land/%d6_land_max)[NEWLINE]%d7 des technologies (%d8_tech/%d9_tech_max)[NEWLINE]%d10 des Merveilles (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]+%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Score total = %d14[NEWLINE]Score si victoire ce tour = %d15</French>
+		<German>%d1 f&#252;r Bev&#246;lkerung (%d2_pop/%d3_pop_max)[NEWLINE]%d4 f&#252;r Land (%d5_land/%d6_land_max)[NEWLINE]%d7 f&#252;r Technologie (%d8_tech/%d9_tech_max)[NEWLINE]%d10 f&#252;r Wunder (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]+%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Gesamtpunkte = %d14[NEWLINE]Punkte f&#252;r Sieg in dieser Runde = %d15</German>
+		<Italian>%d1 dalla popolazione (%d2_pop/%d3_pop_max)[NEWLINE]%d4 dal territorio (%d5_land/%d6_land_max)[NEWLINE]%d7 dalla tecnologia (%d8_tech/%d9_tech_max)[NEWLINE]%d10 dalle Meraviglie (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]+%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Punteggio totale = %d14[NEWLINE]Punteggio vincendo durante questo turno = %d15</Italian>
+		<Spanish>%d1 por poblaci&#243;n (%d2_pop/%d3_pop_max)[NEWLINE]%d4 por territorio (%d5_land/%d6_land_max)[NEWLINE]%d7 por tecnolog&#237;a (%d8_tech/%d9_tech_max)[NEWLINE]%d10 por maravillas (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]+%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Puntuaci&#243;n total = %d14[NEWLINE]Puntuaci&#243;n por ganar este turno = %d15</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SCORE_BREAKDOWN_WITH_NEGATIVE_MODIFIERS</Tag>
+		<English>%d1 from Population (%d2_pop/%d3_pop_max)[NEWLINE]%d4 from Land (%d5_land/%d6_land_max)[NEWLINE]%d7 from Technology (%d8_tech/%d9_tech_max)[NEWLINE]%d10 from Wonders (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Total Score = %d14[NEWLINE]Score by winning this turn = %d15</English>
+		<French>%d1 de la population (%d2_pop/%d3_pop_max)[NEWLINE]%d4 du territoire (%d5_land/%d6_land_max)[NEWLINE]%d7 des technologies (%d8_tech/%d9_tech_max)[NEWLINE]%d10 des Merveilles (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Score total = %d14[NEWLINE]Score si victoire ce tour = %d15</French>
+		<German>%d1 f&#252;r Bev&#246;lkerung (%d2_pop/%d3_pop_max)[NEWLINE]%d4 f&#252;r Land (%d5_land/%d6_land_max)[NEWLINE]%d7 f&#252;r Technologie (%d8_tech/%d9_tech_max)[NEWLINE]%d10 f&#252;r Wunder (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Gesamtpunkte = %d14[NEWLINE]Punkte f&#252;r Sieg in dieser Runde = %d15</German>
+		<Italian>%d1 dalla popolazione (%d2_pop/%d3_pop_max)[NEWLINE]%d4 dal territorio (%d5_land/%d6_land_max)[NEWLINE]%d7 dalla tecnologia (%d8_tech/%d9_tech_max)[NEWLINE]%d10 dalle Meraviglie (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Punteggio totale = %d14[NEWLINE]Punteggio vincendo durante questo turno = %d15</Italian>
+		<Spanish>%d1 por poblaci&#243;n (%d2_pop/%d3_pop_max)[NEWLINE]%d4 por territorio (%d5_land/%d6_land_max)[NEWLINE]%d7 por tecnolog&#237;a (%d8_tech/%d9_tech_max)[NEWLINE]%d10 por maravillas (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Puntuaci&#243;n total = %d14[NEWLINE]Puntuaci&#243;n por ganar este turno = %d15</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FLAT_MOVEMENT</Tag>
+		<English>[ICON_BULLET]Flat movement (ignore terrain)</English>
+		<French>[ICON_BULLET]Survole le terrain</French>
+		<German>[ICON_BULLET] (ignoriert Gel&#228;nde)</German>
+		<Italian>[ICON_BULLET]Vola sul terreno</Italian>
+		<Spanish>[ICON_BULLET]Vuela por encima del terreno</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NO_TRANSPORT</Tag>
+		<English>[ICON_BULLET]Cannot Be Transported</English>
+		<French>[ICON_BULLET]Cannot Be Transported</French>
+		<German>[ICON_BULLET]Kann nicht transportiert werden</German>
+		<Italian>[ICON_BULLET]Cannot Be Transported</Italian>
+		<Spanish>[ICON_BULLET]Cannot Be Transported</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REPLACED_BY_UNIT</Tag>
+		<English>Replaced by [LINK=literal]%s1_default_unit[\LINK]</English>
+		<French>Replaced by [LINK=literal]%s1_default_unit[\LINK]</French>
+		<German>Ersetzt durch [LINK=literal]%s1_default_unit[\LINK]</German>
+		<Italian>Replaced by [LINK=literal]%s1_default_unit[\LINK]</Italian>
+		<Spanish>Replaced by [LINK=literal]%s1_default_unit[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FLYING</Tag>
+		<English>[ICON_BULLET]Can fly</English>
+		<French>[ICON_BULLET]Can fly</French>
+		<German>[ICON_BULLET]Fliegt</German>
+		<Italian>[ICON_BULLET]Can fly</Italian>
+		<Spanish>[ICON_BULLET]Can fly</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INTERCEPT_NONLETHAL</Tag>
+		<English>[ICON_BULLET]Intercepts Deal Up To %d1_Amount%% Damage</English>
+		<French>[ICON_BULLET]Intercepts Deal Up To %d1_Amount%% Damage</French>
+		<German>[ICON_BULLET]Abfangen verursacht bis zu %d1_Amount%% Schaden</German>
+		<Italian>[ICON_BULLET]Intercepts Deal Up To %d1_Amount%% Damage</Italian>
+		<Spanish>[ICON_BULLET]Intercepts Deal Up To %d1_Amount%% Damage</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INTERCEPT_LETHALITY</Tag>
+		<English>[ICON_BULLET]Intercepts Are Lethal (%d1_Amount%% Chance)</English>
+		<French>[ICON_BULLET]Intercepts Are Lethal (%d1_Amount%% Chance)</French>
+		<German>[ICON_BULLET]Abfangen ist t&#246;dlich (%d1_Amount%% Chance)</German>
+		<Italian>[ICON_BULLET]Intercepts Are Lethal (%d1_Amount%% Chance)</Italian>
+		<Spanish>[ICON_BULLET]Intercepts Are Lethal (%d1_Amount%% Chance)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SLAVERY_REBELLION_MESSAGE</Tag>
+		<English>Slaves in %s1_City are rebelling!</English>
+		<French>Slaves in %s1_City are rebelling!</French>
+		<German>Die Sklaven in %s1_City rebellieren!</German>
+		<Italian>Slaves in %s1_City are rebelling!</Italian>
+		<Spanish>Slaves in %s1_City are rebelling!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEASANT_REBELLION_MESSAGE</Tag>
+		<English>Peasants in %s1_City are rebelling!</English>
+		<French>Peasants in %s1_City are rebelling!</French>
+		<German>Bauern in %s1_City rebellieren!</German>
+		<Italian>Peasants in %s1_City are rebelling!</Italian>
+		<Spanish>Peasants in %s1_City are rebelling!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WE_LOVE_CONSUL</Tag>
+		<English>"We Love the Consul Day"</English>
+		<French>"We Love the Consul Day"</French>
+		<German>"Es lebe der Konsul Tag"</German>
+		<Italian>"We Love the Consul Day"</Italian>
+		<Spanish>"We Love the Consul Day"</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SLAVE_CAPTURED_MESSAGE</Tag>
+		<English>You captured a slave.</English>
+		<French>You captured a slave.</French>
+		<German>Ihr habt einen Sklaven eingefangen</German>
+		<Italian>You captured a slave.</Italian>
+		<Spanish>You captured a slave.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SLAVE_FREE_MESSAGE</Tag>
+		<English>Slaves in your empire are free!</English>
+		<French>Slaves in your empire are free!</French>
+		<German>Die Sklaven Ihres Imperiums sind frei!</German>
+		<Italian>Slaves in your empire are free!</Italian>
+		<Spanish>Slaves in your empire are free!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OR_REQUIRED_TO_TRAIN</Tag>
+		<English>[ICON_BULLET]Probably required to Train[SPACE]</English>
+		<French>[ICON_BULLET]Probably required to Train[SPACE]</French>
+		<German>[ICON_BULLET]wahrscheinlich ben&#246;tigt zum Trainieren[SPACE]</German>
+		<Italian>[ICON_BULLET]Probably required to Train[SPACE]</Italian>
+		<Spanish>[ICON_BULLET]Probably required to Train[SPACE]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BUILDING_REMOVED</Tag>
+		<English>%s1 removed from %s2</English>
+		<French>%s1 removed from %s2</French>
+		<German>%s1 entfernt aus %s2</German>
+		<Italian>%s1 removed from %s2</Italian>
+		<Spanish>%s1 removed from %s2</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TIMER</Tag>
+		<English>Lasts for %d1 turns. Will be removed from city after %d2 turn(s)</English>
+		<French>Lasts for %d1 turns. Will be removed from city after %d2 turn(s)</French>
+		<German>Halt %d1 Runden an. Wird nach %d2 Runde(n) aus der Stadt entfernt</German>
+		<Italian>Lasts for %d1 turns. Will be removed from city after %d2 turn(s)</Italian>
+		<Spanish>Lasts for %d1 turns. Will be removed from city after %d2 turn(s)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TIMER_THIS</Tag>
+		<English>Lasts for %d1 turns. Will be removed from city this turn</English>
+		<French>Lasts for %d1 turns. Will be removed from city this turn</French>
+		<German>Halt %d1 Runden an. Wird in dieser Runde aus der Stadt entfernt</German>
+		<Italian>Lasts for %d1 turns. Will be removed from city this turn</Italian>
+		<Spanish>Lasts for %d1 turns. Will be removed from city this turn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TIMER_PEDIA</Tag>
+		<English>Lasts for %d1 turns</English>
+		<French>Lasts for %d1 turns</French>
+		<German>wird nach %d1 Runde(n) aus der Stadt entfernt</German>
+		<Italian>Lasts for %d1 turns</Italian>
+		<Spanish>Lasts for %d1 turns</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_MOUNTED_LIGHT</Tag>
+		<English>Ranged Mounted Units</English>
+		<French>Ranged Mounted Units</French>
+		<German>Berittene Fernkämpfer</German>
+		<Italian>Ranged Mounted Units</Italian>
+		<Spanish>Ranged Mounted Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_MOUNTED</Tag>
+		<English>Charge Mounted Units</English>
+		<French>Charge Mounted Units</French>
+		<German>Berittene Nahkämpfer</German>
+		<Italian>Charge Mounted Units</Italian>
+		<Spanish>Charge Mounted Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_SAILING_SHIP</Tag>
+		<English>Sailing Units</English>
+		<French>Unit&#233;s Navires &#224; Voiles</French>
+		<German>Segelschiffe</German>
+		<Italian>Sailing Ships Units</Italian>
+		<Spanish>Sailing Ships Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_CRUISER</Tag>
+		<English>Cruiser Units</English>
+		<French>Croiseur</French>
+		<German>Kreuzer</German>
+		<Italian>Cruisers Units</Italian>
+		<Spanish>Cruisers Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_DESTROYER</Tag>
+		<English>Escort Units</English>
+		<French>Destroyers Units</French>
+		<German>Zerst&#246;rer</German>
+		<Italian>Destroyers Units</Italian>
+		<Spanish>Destroyers Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_TORPEDO_BOAT</Tag>
+		<English>Patrol Boat Units</English>
+		<French>Torpilleur</French>
+		<German>Torpedoboote</German>
+		<Italian>Torpedo Boats Units</Italian>
+		<Spanish>Torpedo Boats Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_CAPITAL_SHIP</Tag>
+		<English>Capital Ship Units</English>
+		<French>Navires capitaux</French>
+		<German>Gro&#223;kampfschiffe</German>
+		<Italian>Capital Ships Units</Italian>
+		<Spanish>Capital Ships Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_CARRIER</Tag>
+		<English>Aircraft Carrier Units</English>
+		<French>Unit&#233;s Porte-avions</French>
+		<German>Tr&#228;ger</German>
+		<Italian>Carrier Vessel Units</Italian>
+		<Spanish>Carrier Vessel Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_SUBMARINE</Tag>
+		<English>Submarine Units</English>
+		<French>Unit&#233;s Sous-marins</French>
+		<German>U-Boote</German>
+		<Italian>Submarine Units</Italian>
+		<Spanish>Submarine Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL</Tag>
+		<English>Transport Units</English>
+		<French>Unit&#233;s Navales</French>
+		<German>Transportschiffe</German>
+		<Italian>Naval Units</Italian>
+		<Spanish>Naval Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OBSOLETE_WITH</Tag>
+		<English>[COLOR_WARNING_TEXT]Obsolete with [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Obsolete with [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Veraltet mit [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Obsolete with [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Obsolete with [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COMBAT_DEFENSE</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Defense against %s2</English>
+		<French>[ICON_BULLET]%D1_Mod%% Defense against %s2</French>
+		<German>[ICON_BULLET]%D1_Mod%% Verteidigung gegen %s2</German>
+		<Italian>[ICON_BULLET]%D1_Mod%% Defense against %s2</Italian>
+		<Spanish>[ICON_BULLET]%D1_Mod%% Defense against %s2</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CLASS_DEFENSE</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Defense against %s2 (%s3)</English>
+		<French>[ICON_BULLET]%D1_Mod%% Defense against %s2 (%s3)</French>
+		<German>[ICON_BULLET]%D1_Mod%% Verteidigung gegen %s2 (%s3)</German>
+		<Italian>[ICON_BULLET]%D1_Mod%% Defense against %s2 (%s3)</Italian>
+		<Spanish>[ICON_BULLET]%D1_Mod%% Defense against %s2 (%s3)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_BUILDING_MOD</Tag>
+		<English>[ICON_BULLET]%D1_Bonus%% from City buildings</English>
+		<French>[ICON_BULLET]%D1_Bonus%% from City buildings</French>
+		<German>[ICON_BULLET]%D1_Bonus%% von Stadteinrichtungen</German>
+		<Italian>[ICON_BULLET]%D1_Bonus%% from City buildings</Italian>
+		<Spanish>[ICON_BULLET]%D1_Bonus%% from City buildings</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BUILD_KILL</Tag>
+		<English>[ICON_BULLET]%d1_kill%% chance that unit is "consumed" after improvement is built</English>
+		<French>[ICON_BULLET]%d1_kill%% chance that unit is "consumed" after improvement is built</French>
+		<German>[ICON_BULLET]%d1_kill%% Chance, dass die Einheit nach Bau einer Verbesserung "Verbraucht" wird</German>
+		<Italian>[ICON_BULLET]%d1_kill%% chance that unit is "consumed" after improvement is built</Italian>
+		<Spanish>[ICON_BULLET]%d1_kill%% chance that unit is "consumed" after improvement is built</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_UNIT_CONSUMED</Tag>
+		<English>Your %s1_unit died after improvement was built.</English>
+		<French>Your %s1_unit died after improvement was built.</French>
+		<German>Deine %s1_unit starb nachdem die Verbesserung gebaut wurde.</German>
+		<Italian>Your %s1_unit died after improvement was built.</Italian>
+		<Spanish>Your %s1_unit died after improvement was built.</Spanish>
+	</TEXT>
+	<!-- MOD - START - Unique Units -->
+	<TEXT>
+		<Tag>TXT_KEY_DISTINCTIVE_UNIT</Tag>
+		<English>Distinctive Unit for [LINK=literal]%s1_civ[\LINK]</English>
+		<German>Einzigartige Einheit für [LINK=literal]%s1_civ[\LINK]</German>
+	</TEXT>
+	<!-- MOD - END - Unique Units -->
+	<!-- MOD - START - Unique Buildings -->
+	<TEXT>
+		<Tag>TXT_KEY_DISTINCTIVE_BUILDING</Tag>
+		<English>Distinctive Building for [LINK=literal]%s1_civ[\LINK]</English>
+		<German>Einzigartiges Gebäude für [LINK=literal]%s1_civ[\LINK]</German>
+	</TEXT>
+	<!-- MOD - END - Unique Buildings -->
+	<!-- MOD - START - Unique Improvements -->
+	<TEXT>
+		<Tag>TXT_KEY_UNIQUE_IMPROVEMENTS</Tag>
+		<English>Unique Improvements</English>
+		<German>Einzigartige Verbesserungen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIQUE_IMPROVEMENTS_NO</Tag>
+		<English>No Unique Improvements</English>
+		<German>Keine einzigartigen Verbesserungen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIQUE_IMPROVEMENT_FOR</Tag>
+		<English>Unique Improvement for [LINK=literal]%s1_civ[\LINK]</English>
+		<German>Einzigartige Verbesserung für [LINK=literal]%s1_civ[\LINK]</German>
+	</TEXT>
+	<!-- MOD - END - Unique Improvements -->
+	<!-- MOD - START - Improved Civilopedia -->
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WITH_ROUTE</Tag>
+		<English>[ICON_BULLET]%D1_Change%F2_YieldIcon with [COLOR_HIGHLIGHT_TEXT]%s3_RouteName[COLOR_REVERT]</English>
+		<German>[ICON_BULLET]%D1_Change%F2_YieldIcon mit [COLOR_HIGHLIGHT_TEXT]%s3_RouteName[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_BECOMES_IMP</Tag>
+		<English>[ICON_BULLET]Becomes a [LINK=%s1_ImpType]%s2_ImpName[\LINK] in %d3_Num [NUM3:Turn:Turns]</English>
+		<French>[ICON_BULLET]Transformation en : [LINK=%s1_ImpType]%s2_ImpName[\LINK] dans %d3_Num [NUM3:tour:tours]</French>
+		<German>[ICON_BULLET]Wird in %d3_Num [NUM3:Runde:Runden] zur Modernisierung [LINK=%s1_ImpType]%s2_ImpName[\LINK]</German>
+		<Italian>[ICON_BULLET]Diventa [NUM2:un:una] [LINK=%s1_ImpType]%s2_ImpName[\LINK] in %d3_Num [NUM3:Turno:Turni]</Italian>
+		<Spanish>[ICON_BULLET]Se convierte en [LINK=%s1_ImpType]%s2_ImpName[\LINK] en %d3_Num [NUM3:turno:turnos]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EVOLVES</Tag>
+		<English>[ICON_BULLET]Becomes a [COLOR_HIGHLIGHT_TEXT][LINK=%s1_ImpType]%s2_ImpName[\LINK][COLOR_REVERT] in %d3_Num [NUM3:Turn:Turns]</English>
+		<French>[ICON_BULLET]Se transforme en : [COLOR_HIGHLIGHT_TEXT][LINK=%s1_ImpType]%s2_ImpName[\LINK][COLOR_REVERT] apr&#232;s %d3_Num [NUM3:tour:tours]</French>
+		<German>[ICON_BULLET]Wird in %d3_Num [NUM3:Runde:Runden] zu der Modernisierung [COLOR_HIGHLIGHT_TEXT][LINK=%s1_ImpType]%s2_ImpName[\LINK][COLOR_REVERT]</German>
+		<Italian>[ICON_BULLET]Diventa [NUM2:un:una] [COLOR_HIGHLIGHT_TEXT][LINK=%s1_ImpType]%s2_ImpName[\LINK][COLOR_REVERT] in %d3_Num [NUM3:Turno:Turni]</Italian>
+		<Spanish>[ICON_BULLET]Se convierte en [COLOR_HIGHLIGHT_TEXT][LINK=%s1_ImpType]%s2_ImpName[\LINK][COLOR_REVERT] en %d3_Num [NUM3:turno:turnos]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_VERSUS_TEXT</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% vs. [LINK=%s2_AgainstType]%s3_AgainstName[\LINK]</English>
+		<French>[ICON_BULLET]%D1_Mod%% contre [LINK=%s2_AgainstType]%s3_AgainstName[\LINK]</French>
+		<German>[ICON_BULLET]%D1_Mod%% gegen [LINK=%s2_AgainstType]%s3_AgainstName[\LINK]</German>
+		<Italian>[ICON_BULLET]%D1_Mod%% contro [LINK=%s2_AgainstType]%s3_AgainstName[\LINK]</Italian>
+		<Spanish>[ICON_BULLET]%D1_Mod%% contra [LINK=%s2_AgainstType]%s3_AgainstName[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MOD_VS_TYPE</Tag>
+		<!-- %s3_Type = TXT_KEY_UNITCOMBAT_ -->
+		<English>[ICON_BULLET]%D1_Change%% vs. [LINK=%s2_Type]%s3_Name[\LINK]</English>
+		<French>[ICON_BULLET]%D1_Change%% contre : [LINK=%s2_Type]%s3_Name[\LINK]</French>
+		<German>[ICON_BULLET]%D1_Change%% gegen [LINK=%s2_Type]%s3_Name[\LINK]</German>
+		<Italian>[ICON_BULLET]%D1_Change%% contro [LINK=%s2_Type]%s3:2_Name[\LINK]</Italian>
+		<Spanish>[ICON_BULLET]%D1_Change%% contra [LINK=%s2_Type]%s3:2_Name[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ATTACK_MOD_VS_CLASS</Tag>
+		<!-- %s2_Type = TXT_KEY_UNITCOMBAT_ -->
+		<English>[ICON_BULLET]%D1_Change%% Attack vs. [LINK=%s2_Type]%s3_Name[\LINK]</English>
+		<French>[ICON_BULLET]%D1_Change%% en attaque contre [LINK=%s2_Type]%s3_Name[\LINK]</French>
+		<German>[ICON_BULLET]%D1_Change%% Angriff gegen [LINK=%s2_Type]%s3_Name[\LINK]</German>
+		<Italian>[ICON_BULLET]%D1_Change%% di attacco contro [LINK=%s2_Type]%s3:2_Name[\LINK]</Italian>
+		<Spanish>[ICON_BULLET]%D1_Change%% al ataque contra [LINK=%s2_Type]%s3:2_Name[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DEFENSE_MOD_VS_CLASS</Tag>
+		<!-- %s2_Type = TXT_KEY_UNIT_ -->
+		<English>[ICON_BULLET]%D1_Change%% Defense vs. [LINK=%s2_Type]%s3_Name[\LINK]</English>
+		<French>[ICON_BULLET]%D1_Change%% en d&#233;fense contre [LINK=%s2_Type]%s3_Name[\LINK]</French>
+		<German>[ICON_BULLET]%D1_Change%% Verteidigung gegen [LINK=%s2_Type]%s3_Name[\LINK]</German>
+		<Italian>[ICON_BULLET]%D1_Change%% quando difende contro [LINK=%s2_Type]%s3:2_Name[\LINK]</Italian>
+		<Spanish>[ICON_BULLET]%D1_Change%% al defender contra [LINK=%s2_Type]%s3:2_Name[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PROVIDES</Tag>
+		<English>[ICON_BULLET]Provides %d1_Num [COLOR_HIGHLIGHT_TEXT][LINK=%s2_BonusType]%s3_BonusName[\LINK][COLOR_REVERT] (%F4_BonusIcon)</English>
+		<French>[ICON_BULLET]Fournit %d1_Num [COLOR_HIGHLIGHT_TEXT][LINK=%s2_BonusType]%s3_BonusName[\LINK][COLOR_REVERT] (%F4_BonusIcon)</French>
+		<German>[ICON_BULLET]Liefert %d1_Num des Bonusguts [COLOR_HIGHLIGHT_TEXT][LINK=%s2_BonusType]%s3_BonusName[\LINK][COLOR_REVERT] (%F4_BonusIcon)</German>
+		<Italian>[ICON_BULLET]Fornisce %d1_Num [COLOR_HIGHLIGHT_TEXT][LINK=%s2_BonusType]%s3_BonusName[\LINK][COLOR_REVERT] (%F4_BonusIcon)</Italian>
+		<Spanish>[ICON_BULLET]Da %d1_Num de [COLOR_HIGHLIGHT_TEXT][LINK=%s2_BonusType]%s3_BonusName[\LINK][COLOR_REVERT] (%F4_BonusIcon)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OBSOLETE_WITH</Tag>
+		<English>[COLOR_WARNING_TEXT]Obsolete with [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Obsol&#232;te avec : [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Veraltet durch die Technologie [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Diventa obsoleto con [NUM2:il:la:i:le] [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Caer&#225; en desuso con [NUM2:el:la:los:las] [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FREE_IN_CITY</Tag>
+		<!-- %s2_Name = TXT_KEY_BUILDING_ -->
+		<English>[ICON_BULLET]Free [COLOR_BUILDING_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] in Every City</English>
+		<French>[ICON_BULLET]1 [COLOR_BUILDING_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] dans chaque ville</French>
+		<German>[ICON_BULLET]Freies Geb&#228;ude [COLOR_BUILDING_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] in jeder Stadt</German>
+		<Italian>[ICON_BULLET][COLOR_BUILDING_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] [NUM1:gratuito:gratuita:gratuiti:gratuite] in ogni citt&#224;</Italian>
+		<Spanish>[ICON_BULLET][NUM2:Un:Una:Unos:Unas] [COLOR_BUILDING_TEXT][LINK=%s1_Type]%s2:1_Name[\LINK][COLOR_REVERT] gratis en todas las ciudades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FREE_PROMOTION</Tag>
+		<!-- %s2_Name = TXT_KEY_PROMOTION_ -->
+		<English>[ICON_BULLET]Free [COLOR_HIGHLIGHT_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] Promotion for Units Built in this City</English>
+		<French>[ICON_BULLET]Promotion gratuite [COLOR_HIGHLIGHT_TEXT]([LINK=%s1_Type]%s2_Name[\LINK])[COLOR_REVERT] pour les unit&#233;s construites dans cette ville</French>
+		<German>[ICON_BULLET]Freie Bef&#246;rderung zu [COLOR_HIGHLIGHT_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] f&#252;r die in dieser Stadt errichteten Einheiten</German>
+		<Italian>[ICON_BULLET]Promozione [COLOR_HIGHLIGHT_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] gratuita per le unit&#224; costruite in questa citt&#224;.</Italian>
+		<Spanish>[ICON_BULLET]Da gratis el ascenso de [COLOR_HIGHLIGHT_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] a las unidades construidas en esta ciudad</Spanish>
+	</TEXT>
+	<!-- MOD - END - Improved Civilopedia -->
+	<TEXT>
+		<Tag>TXT_KEY_GOODY_MILITIA</Tag>
+		<English>The villagers have provided you with a Militia!</English>
+		<French>Les villageois vous fournissent un guerrier !</French>
+		<German>Die Bewohner haben Euch einen Krieger zur Verf&#252;gung gestellt!</German>
+		<Italian>Gli abitanti del villaggio ti hanno donato un guerriero!</Italian>
+		<Spanish>Los aldeanos os han dado un guerrero.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_BREAK_ICE</Tag>
+		<English>Break [LINK=FEATURE_ICE]Ice[\LINK]</English>
+		<French>Break [LINK=FEATURE_ICE]Ice[\LINK]</French>
+		<German>[LINK=FEATURE_ICE]Eis[\LINK] brechen</German>
+		<Italian>Break [LINK=FEATURE_ICE]Ice[\LINK]</Italian>
+		<Spanish>Break [LINK=FEATURE_ICE]Ice[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_DRAIN_SWAMP</Tag>
+		<English>Drain Swamp</English>
+		<French>Drain Swamp</French>
+		<German>Moor Trocken legen</German>
+		<Italian>Drain Swamp</Italian>
+		<Spanish>Drain Swamp</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_AUTOBAHN</Tag>
+		<English>Build an Autobahn (route)</English>
+		<French>Build an Autobahn (route)</French>
+		<German>Autobahn bauen</German>
+		<Italian>Build an Autobahn (route)</Italian>
+		<Spanish>Build an Autobahn (route)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SETTLEMENT</Tag>
+		<English>Build a [LINK=IMPROVEMENT_SETTLEMENT]Settlement[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_SETTLEMENT]Settlement[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_SETTLEMENT]Siedlung[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_SETTLEMENT]Settlement[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_SETTLEMENT]Settlement[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SETTLEMENT</Tag>
+		<English>Settlement</English>
+		<French>
+			<Text>Settlement</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Siedlung</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Settlement</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Settlement</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SETTLEMENT_BERBER</Tag>
+		<English>Build a [LINK=IMPROVEMENT_SETTLEMENT_BERBER]Ksar[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_SETTLEMENT_BERBER]Ksar[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_SETTLEMENT_BERBER]Ksar[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_SETTLEMENT_BERBER]Ksar[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_SETTLEMENT_BERBER]Ksar[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SETTLEMENT_BERBER</Tag>
+		<English>Ksar</English>
+		<French>
+			<Text>Ksar</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Ksar</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Ksar</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Ksar</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SETTLEMENT_ARABIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_SETTLEMENT_ARABIA]Bedouin Camp[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_SETTLEMENT_ARABIA]Bedouin Camp[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_SETTLEMENT_ARABIA]Beduinenlager[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_SETTLEMENT_ARABIA]Bedouin Camp[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_SETTLEMENT_ARABIA]Bedouin Camp[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SETTLEMENT_ARABIA</Tag>
+		<English>Bedouin Camp</English>
+		<French>
+			<Text>Bedouin Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Beduinenlager</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Bedouin Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Bedouin Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CAMP_TIMBER</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CAMP_TIMBER]Logging Camp[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_CAMP_TIMBER]Logging Camp[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_CAMP_TIMBER]Holzfällerlager[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_CAMP_TIMBER]Logging Camp[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_CAMP_TIMBER]Logging Camp[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CAMP_TIMBER</Tag>
+		<English>Logging Camp</English>
+		<French>
+			<Text>Logging Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Holzfällerlager</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Logging Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Logging Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CAMP_IVORY</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CAMP_IVORY]Mahout's Camp[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_CAMP_IVORY]Mahout's Camp[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_CAMP_IVORY]Mahutlager[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_CAMP_IVORY]Mahout's Camp[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_CAMP_IVORY]Mahout's Camp[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CAMP_IVORY</Tag>
+		<English>Mahout Camp</English>
+		<French>
+			<Text>Mahout's Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Mahutlager</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Mahout's Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Mahout's Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CAMP_FUR</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CAMP_FUR]Trapper's Lodge[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_CAMP_FUR]Trapper's Lodge[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_CAMP_FUR]Fallenlegerhütte[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_CAMP_FUR]Trapper's Lodge[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_CAMP_FUR]Trapper's Lodge[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CAMP_FUR</Tag>
+		<English>Trapper Lodge</English>
+		<French>
+			<Text>Trapper's Lodge</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Fallenlegerhütte</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Trapper's Lodge</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Trapper's Lodge</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUNTER_GATHER_CAMP</Tag>
+		<English>Build a [LINK=IMPROVEMENT_HUNTER_GATHER_CAMP]Hunter-Gatherer's Camp[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_HUNTER_GATHER_CAMP]Hunter-Gatherer's Camp[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_HUNTER_GATHER_CAMP]Jäger-Sammler-Lager[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_HUNTER_GATHER_CAMP]Hunter-Gatherer's Camp[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_HUNTER_GATHER_CAMP]Hunter-Gatherer's Camp[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUNTER_GATHER_CAMP</Tag>
+		<English>Hunter-Gatherer Camp</English>
+		<French>
+			<Text>Hunter-Gatherer's Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Jäger-Sammler-Lager</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Hunter-Gatherer's Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Hunter-Gatherer's Camp</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUNTER_CAMP_RUSSIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_HUNTER_CAMP_RUSSIA]Lovischche[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_HUNTER_CAMP_RUSSIA]Lovischche[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_HUNTER_CAMP_RUSSIA]Lovischche[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_HUNTER_CAMP_RUSSIA]Lovischche[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_HUNTER_CAMP_RUSSIA]Lovischche[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUNTER_CAMP_RUSSIA</Tag>
+		<English>Lovischche</English>
+		<French>
+			<Text>Lovischche</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Lovischche</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Lovischche</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Lovischche</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PET_KOT_MAYA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PET_KOT_MAYA]Pet Kot[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_PET_KOT_MAYA]Pet Kot[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_PET_KOT_MAYA]Pet Kot[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_PET_KOT_MAYA]Pet Kot[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_PET_KOT_MAYA]Pet Kot[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PET_KOT_MAYA</Tag>
+		<English>Pet Kot</English>
+		<French>
+			<Text>Pet Kot</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Pet Kot</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Pet Kot</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Pet Kot</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WHEAT_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_WHEAT_CULTIVATION]Cultivate[\LINK] Wheat</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_WHEAT_CULTIVATION]Wheat Cultivation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_WHEAT_CULTIVATION]Weizen[\LINK] anbauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_WHEAT_CULTIVATION]Wheat Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_WHEAT_CULTIVATION]Wheat Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WHEAT_CULTIVATION</Tag>
+		<English>Wheat Cultivation</English>
+		<French>
+			<Text>Wheat Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Weizenanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Wheat Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Wheat Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_RICE_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_RICE_CULTIVATION]Cultivate[\LINK] Rice</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_RICE_CULTIVATION]Rice Cultivation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_RICE_CULTIVATION]Reis[\LINK] anbauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_RICE_CULTIVATION]Rice Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_RICE_CULTIVATION]Rice Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_RICE_CULTIVATION</Tag>
+		<English>Rice Cultivation</English>
+		<French>
+			<Text>Rice Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Reisanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Rice Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Rice Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CORN_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_CORN_CULTIVATION]Cultivate[\LINK] Corn</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_CORN_CULTIVATION]Corn Cultivation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_CORN_CULTIVATION]Mais[\LINK] anbauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_CORN_CULTIVATION]Corn Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_CORN_CULTIVATION]Corn Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CORN_CULTIVATION</Tag>
+		<English>Corn Cultivation</English>
+		<French>
+			<Text>Corn Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Maisanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Corn Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Corn Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_POTATO_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_POTATO_CULTIVATION]Cultivate[\LINK] Potato</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_POTATO_CULTIVATION]Potato Cultivation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_POTATO_CULTIVATION]Kartoffeln[\LINK] anbauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_POTATO_CULTIVATION]Potato Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_POTATO_CULTIVATION]Potato Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_POTATO_CULTIVATION</Tag>
+		<English>Potato Cultivation</English>
+		<French>
+			<Text>Potato Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kartoffelanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Potato Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Potato Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WINE_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_WINE_CULTIVATION]Cultivate[\LINK] Grapes</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_WINE_CULTIVATION]Wine Cultivation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_WINE_CULTIVATION]Wein[\LINK] anbauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_WINE_CULTIVATION]Wine Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_WINE_CULTIVATION]Wine Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WINE_CULTIVATION</Tag>
+		<English>Grape Cultivation</English>
+		<French>
+			<Text>Wine Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Weinanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Wine Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Wine Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_COFFEE_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_COFFEE_CULTIVATION]Cultivate[\LINK] Coffee</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_COFFEE_CULTIVATION]Coffee Cultivation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_COFFEE_CULTIVATION]Kaffee[\LINK] anbauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_COFFEE_CULTIVATION]Coffee Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_COFFEE_CULTIVATION]Coffee Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_COFFEE_CULTIVATION</Tag>
+		<English>Coffee Cultivation</English>
+		<French>
+			<Text>Coffee Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kaffeeanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Coffee Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Coffee Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SPICE_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_SPICE_CULTIVATION]Cultivate[\LINK] Pepper</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_SPICE_CULTIVATION]Spice Cultivation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>Build a [LINK=IMPROVEMENT_SPICE_CULTIVATION]Paprika[\LINK] anbauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_SPICE_CULTIVATION]Spice Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_SPICE_CULTIVATION]Spice Cultivation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SPICE_CULTIVATION</Tag>
+		<English>Paprikaanbau</English>
+		<French>
+			<Text>Spice Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Spice Cultivation</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Spice Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Spice Cultivation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_DYE_CULTIVATION</Tag>
+		<English>Build a [LINK=IMPROVEMENT_DYE_CULTIVATION]Dye Works[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_DYE_CULTIVATION]Dye Works[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_DYE_CULTIVATION]Färberei[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_DYE_CULTIVATION]Dye Works[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_DYE_CULTIVATION]Dye Works[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_DYE_CULTIVATION</Tag>
+		<English>Dye Works</English>
+		<French>
+			<Text>Dye Works</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Färberei</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Dye Works</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Dye Works</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CULTIVATION_SUCCESS</Tag>
+		<English>Your %s2 was successful, a new %s1 resource appeared!</English>
+		<French>Your %s2 was successful, a new %s1 resource appeared!</French>
+		<German>Ihr %s2 war erfolgreich, eine neue %s1 Ressource ist erschienen!</German>
+		<Italian>Your %s2 was successful, a new %s1 resource appeared!</Italian>
+		<Spanish>Your %s2 was successful, a new %s1 resource appeared!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FISHING_BOATS_VIKING</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FISHING_BOATS_VIKING]Fishing Vessel[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FISHING_BOATS_VIKING]Fishing Vessel[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FISHING_BOATS_VIKING]Fischereifahrzeug[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FISHING_BOATS_VIKING]Fishing Vessel[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FISHING_BOATS_VIKING]Fishing Vessel[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_BOATS_VIKING</Tag>
+		<English>Fishing Vessel</English>
+		<French>
+			<Text>Fishing Vessel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Fischereifahrzeug</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Fishing Vessel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Fishing Vessel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_FLOTILLA_VIKING</Tag>
+		<English>Fishing Flotilla</English>
+		<French>
+			<Text>Fishing Flotilla</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Fischerflottille</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Fishing Flotilla</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Fishing Flotilla</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_FLEET_VIKING</Tag>
+		<English>Fishing Fleet</English>
+		<French>
+			<Text>Fishing Fleet</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Fischereiflotte</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Fishing Fleet</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Fishing Fleet</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WHALING_BOATS_VIKING</Tag>
+		<English>Build a [LINK=IMPROVEMENT_WHALING_BOATS_VIKING]Whaling Vessel[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_WHALING_BOATS_VIKING]Whaling Vessel[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_WHALING_BOATS_VIKING]Walfangschiff[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_WHALING_BOATS_VIKING]Whaling Vessel[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_WHALING_BOATS_VIKING]Whaling Vessel[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WHALING_BOATS_VIKING</Tag>
+		<English>Whaling Vessel</English>
+		<French>
+			<Text>Whaling Vessel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Walfangschiff</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Whaling Vessel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Whaling Vessel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SLASH_AND_FIRE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_SLASH_AND_FIRE]Slash and Burn[\LINK] Farm</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_SLASH_AND_FIRE]Slash and fire[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_SLASH_AND_FIRE]Lagerfeuer[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_SLASH_AND_FIRE]Slash and fire[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_SLASH_AND_FIRE]Slash and fire[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SLASH_AND_FIRE</Tag>
+		<English>Slash and Burn Farm</English>
+		<French>
+			<Text>Slash and fire</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Lagerfeuer</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Slash and fire</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Slash and fire</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_INDIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_INDIA]Pancakrsti Field[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_INDIA]Pancakrsti Field[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FARM_INDIA]Pancakrsti Feld[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_INDIA]Pancakrsti Field[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_INDIA]Pancakrsti Field[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_INDIA</Tag>
+		<English>Pancakrsti Field</English>
+		<French>
+			<Text>Pancakrsti Field</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Pancakrsti Feld</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Pancakrsti Field</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Pancakrsti Field</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_SOUTH_CHINA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_SOUTH_CHINA]Wugu Farm[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_SOUTH_CHINA]Wugu Farm[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FARM_SOUTH_CHINA]Wugu Farm[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_SOUTH_CHINA]Wugu Farm[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_SOUTH_CHINA]Wugu Farm[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_SOUTH_CHINA</Tag>
+		<English>Wugu Farm</English>
+		<French>
+			<Text>Wugu Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Wugu Farm</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Wugu Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Wugu Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_TRANSOXIANA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_TRANSOXIANA]Silk Road Waystation[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_TRANSOXIANA]Silk Road Waystation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_PLANTATION_TRANSOXIANA]Seidenstra&#223;e Station[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_TRANSOXIANA]Silk Road Waystation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_TRANSOXIANA]Silk Road Waystation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_TRANSOXIANA1</Tag>
+		<English>Silk Road Waystation</English>
+		<French>
+			<Text>Silk Road Waystation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Seidenstra&#223;e Station</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Silk Road Waystation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Silk Road Waystation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_TRANSOXIANA2</Tag>
+		<English>Silk Road Trade Post</English>
+		<French>
+			<Text>Silk Road Trade Post</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Seidenstra&#223;e Handelsposten</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Silk Road Trade Post</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Silk Road Trade Post</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_TRANSOXIANA3</Tag>
+		<English>Silk Road Trading Town</English>
+		<French>
+			<Text>Silk Road Trading Town</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Seidenstra&#223;e Handelsstadt</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Silk Road Trading Town</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Silk Road Trading Town</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_KOREA</Tag>
+		<English>Build [LINK=IMPROVEMENT_FARM_KOREA]Communal Farming[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_KOREA]Communal Farming[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FARM_KOREA]Kollektive Landwirtschaft[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_KOREA]Communal Farming[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_KOREA]Communal Farming[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_KOREA</Tag>
+		<English>Communal Farming</English>
+		<French>
+			<Text>Communal Farming</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kollektive Landwirtschaft</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Communal Farming</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Communal Farming</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_POLAND</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_POLAND]Folwark[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_POLAND]Folwark[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FARM_POLAND]Folwark[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_POLAND]Folwark[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_POLAND]Folwark[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_POLAND</Tag>
+		<English>Folwark</English>
+		<French>
+			<Text>Folwark</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Folwark</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Folwark</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Folwark</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_EGYPT</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_EGYPT]Kemet Farm[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_EGYPT]Fertile Farm[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FARM_EGYPT]Fruchtbarer Bauernhof[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_EGYPT]Fertile Farm[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_EGYPT]Fertile Farm[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_EGYPT</Tag>
+		<English>Kemet Farm</English>
+		<French>
+			<Text>Fertile Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Fruchtbarer Bauernhof</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Fertile Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Fertile Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_SLAVE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_SLAVE]Slave Farm[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_SLAVE]Slave Farm[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FARM_SLAVE]Sklavenfarm[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_SLAVE]Slave Farm[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_SLAVE]Slave Farm[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_SLAVE</Tag>
+		<English>Slave Farm</English>
+		<French>
+			<Text>Slave Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Sklavenfarm</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Slave Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Slave Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_SLAVE_ROME</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_SLAVE_ROME]Latifundia[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_SLAVE_ROME]Latifundia[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FARM_SLAVE_ROME]Latifundien[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_SLAVE_ROME]Latifundia[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_SLAVE_ROME]Latifundia[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_SLAVE_ROME</Tag>
+		<English>Latifundia</English>
+		<French>
+			<Text>Latifundia</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Latifundien</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Latifundia</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Latifundia</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_MECHANIZED</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_MECHANIZED]Mechanized Farm[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_MECHANIZED]Mechanized Farm[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FARM_MECHANIZED]Mechanisierte Farm[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_MECHANIZED]Mechanized Farm[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FARM_MECHANIZED]Mechanized Farm[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_MECHANIZED</Tag>
+		<English>Mechanized Farm</English>
+		<French>
+			<Text>Mechanized Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Mechanisierte Farm</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Mechanized Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Mechanized Farm</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_INCAN_TERRACE</Tag>
+		<English>Build an [LINK=IMPROVEMENT_INCAN_TERRACE]Anden[\LINK]</English>
+		<French>
+			<Text>Build an [LINK=IMPROVEMENT_INCAN_TERRACE]Anden[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_INCAN_TERRACE]Anden[\LINK] bauen</German>
+		<Italian>
+			<Text>Build an [LINK=IMPROVEMENT_INCAN_TERRACE]Anden[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build an [LINK=IMPROVEMENT_INCAN_TERRACE]Anden[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_INCAN_TERRACE</Tag>
+		<English>Anden</English>
+		<French>
+			<Text>Anden</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Anden</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Anden</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Anden</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PASTURE_ARMENIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PASTURE_ARMENIA]Highland Pasture[\LINK]</English>
+		<French>
+			<Text>Build an [LINK=IMPROVEMENT_PASTURE_ARMENIA]Highland Pasture[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_PASTURE_ARMENIA]Hochlandweide[\LINK] errichten</German>
+		<Italian>
+			<Text>Build an [LINK=IMPROVEMENT_PASTURE_ARMENIA]Highland Pasture[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build an [LINK=IMPROVEMENT_PASTURE_ARMENIA]Highland Pasture[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PASTURE_ARMENIA</Tag>
+		<English>Highland Pasture</English>
+		<French>
+			<Text>Highland Pasture</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Hochlandweide</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Highland Pasture</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Highland Pasture</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CATTLE_RANCH</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CATTLE_RANCH]Ranch[\LINK]</English>
+		<French>
+			<Text>Build an [LINK=IMPROVEMENT_CATTLE_RANCH]Ranch[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_CATTLE_RANCH]Ranch[\LINK] errichten</German>
+		<Italian>
+			<Text>Build an [LINK=IMPROVEMENT_CATTLE_RANCH]Ranch[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build an [LINK=IMPROVEMENT_CATTLE_RANCH]Ranch[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CATTLE_RANCH</Tag>
+		<English>Ranch</English>
+		<French>
+			<Text>Ranch</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Ranch</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Ranch</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Ranch</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CHINESE_CANAL</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CHINESE_CANAL]Canal[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_CHINESE_CANAL]Canal[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_CHINESE_CANAL]Kanal[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_CHINESE_CANAL]Canal[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_CHINESE_CANAL]Canal[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CHINESE_CANAL</Tag>
+		<English>Canal</English>
+		<French>
+			<Text>Canal</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kanal</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Canal</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Canal</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_GRAZING_GROUND</Tag>
+		<English>Build a [LINK=IMPROVEMENT_GRAZING_GROUND]Grazing Ground[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_GRAZING_GROUND]Grazing Ground[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_GRAZING_GROUND]Weideland[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_GRAZING_GROUND]Grazing Ground[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_GRAZING_GROUND]Grazing Ground[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_GRAZING_GROUND</Tag>
+		<English>Grazing Ground</English>
+		<French>
+			<Text>Grazing Ground</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Weideland</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Grazing Ground</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Grazing Ground</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CATTLE_TREK</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CATTLE_TREK]Cattle Trek[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_CATTLE_TREK]Cattle Trek[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_CATTLE_TREK]Viehwanderung[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_CATTLE_TREK]Cattle Trek[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_CATTLE_TREK]Cattle Trek[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CATTLE_TREK</Tag>
+		<English>Cattle Trek</English>
+		<French>
+			<Text>Cattle Trek</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Viehwanderung</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Cattle Trek</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Cattle Trek</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CHINAMPA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CHINAMPA]Chinampa[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_CHINAMPA]Chinampa[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_CHINAMPA]Chinampa[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_CHINAMPA]Chinampa[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_CHINAMPA]Chinampa[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CHINAMPA</Tag>
+		<English>Chinampa</English>
+		<French>
+			<Text>Chinampa</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Chinampa</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Chinampa</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Chinampa</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HOTSPRINGS_PARK</Tag>
+		<English>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Hot Springs Park[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Hot Springs Park[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Hot-Springs-Park[\LINK]</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Hot Springs Park[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Hot Springs Park[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HOTSPRINGS_PARK_GERMANY</Tag>
+		<English>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Thermalbad[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Thermalbad[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Thermalbad[\LINK]</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Thermalbad[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Thermalbad[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HOTSPRINGS_PARK</Tag>
+		<English>Hot Springs Park</English>
+		<French>
+			<Text>Hot Springs Park</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Hot-Springs-Park</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Hot Springs Park</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Hot Springs Park</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HOTSPRINGS_PARK_GERMANY</Tag>
+		<English>Thermalbad</English>
+		<French>
+			<Text>Thermalbad</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Thermalbad</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Thermalbad</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Thermalbad</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WELL_GAS</Tag>
+		<English>Build a [LINK=IMPROVEMENT_WELL_GAS]Natural Gas Well[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_WELL_GAS]Well (Gas)[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>Build a [LINK=IMPROVEMENT_WELL_GAS]Gasaufbereitungsanlage[\LINK]</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_WELL_GAS]Well (Gas)[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_WELL_GAS]Well (Gas)[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WELL</Tag>
+		<English>Build a [LINK=IMPROVEMENT_WELL_GAS]Oil Well[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_WELL_GAS]Well (Gas)[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>Build a [LINK=IMPROVEMENT_WELL_GAS]Öl-Tiefpumpe[\LINK]</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_WELL_GAS]Well (Gas)[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_WELL_GAS]Well (Gas)[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WELL_GAS</Tag>
+		<English>Natural Gas Well</English>
+		<French>
+			<Text>Well (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gasaufbereitungsanlage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Well (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Well (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WELL</Tag>
+		<English>Oil Well</English>
+		<French>
+			<Text>Well (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Öl-Tiefpumpe</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Well (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Well (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_OFFSHORE_PLATFORM_GAS</Tag>
+		<English>Build a [LINK=IMPROVEMENT_OFFSHORE_PLATFORM_GAS]Offshore Gas Platform[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_OFFSHORE_PLATFORM_GAS]Offshore Platform (Gas)[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_OFFSHORE_PLATFORM_GAS]Bohrplattform[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_OFFSHORE_PLATFORM_GAS]Offshore Platform (Gas)[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_OFFSHORE_PLATFORM_GAS]Offshore Platform (Gas)[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_OFFSHORE_PLATFORM_GAS</Tag>
+		<English>Offshore Gas Platform</English>
+		<French>
+			<Text>Offshore Platform (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gas-Bohrplattform</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Offshore Platform (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Offshore Platform (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_OFFSHORE_PLATFORM</Tag>
+		<English>Offshore Oil Platform</English>
+		<French>
+			<Text>Offshore Platform (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Öl-Bohrplattform</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Offshore Platform (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Offshore Platform (Gas)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_MINE_SPAIN</Tag>
+		<English>Build a [LINK=IMPROVEMENT_MINE_SPAIN]Mineria[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_MINE_SPAIN]Mineria[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_MINE_SPAIN]Minergie[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_MINE_SPAIN]Mineria[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_MINE_SPAIN]Mineria[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_MINE_SPAIN</Tag>
+		<English>Mineria</English>
+		<French>
+			<Text>Mineria</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Minergie</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Mineria</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Mineria</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_MINE_PRECIOUS</Tag>
+		<English>Build a [LINK=IMPROVEMENT_MINE_PRECIOUS]Precious Mine[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_MINE_PRECIOUS]Precious Mine[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_MINE_PRECIOUS]Kostbares Bergwerk[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_MINE_PRECIOUS]Precious Mine[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_MINE_PRECIOUS]Precious Mine[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_MINE_PRECIOUS</Tag>
+		<English>Precious Mine</English>
+		<French>
+			<Text>Precious Mine</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Precious Mine</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Kostbares Bergwerk</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Precious Mine</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WINERY_FRANCE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_WINERY_FRANCE]Terroir Vineyard[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_WINERY_FRANCE]Terroir Vineyard[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_WINERY_FRANCE]Terroir-Weinberg[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_WINERY_FRANCE]Terroir Vineyard[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_WINERY_FRANCE]Terroir Vineyard[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WINERY_FRANCE</Tag>
+		<English>Terroir Vineyard</English>
+		<French>
+			<Text>Terroir Vineyard</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Terroir-Weinberg</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Terroir Vineyard</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Terroir Vineyard</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_QUARRY_SALT</Tag>
+		<English>Build a [LINK=IMPROVEMENT_QUARRY_SALT]Salt Pit[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_QUARRY_SALT]Salt Pit[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_QUARRY_SALT]Salzgrube[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_QUARRY_SALT]Salt Pit[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_QUARRY_SALT]Salt Pit[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_QUARRY_SALT</Tag>
+		<English>Salt Pit</English>
+		<French>
+			<Text>Salt Pit</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Salzgrube</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Salt Pit</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Salt Pit</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WATERMILL_GREECE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_WATERMILL_GREECE]Water Wheel[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_WATERMILL_GREECE]Water Wheel[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_WATERMILL_GREECE]Wasserrad[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_WATERMILL_GREECE]Water Wheel[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_WATERMILL_GREECE]Water Wheel[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_OLIVES</Tag>
+		<English>Plant an [LINK=IMPROVEMENT_WATERMILL_GREECE]Olive Grove[\LINK]</English>
+		<French>
+			<Text>Plant an [LINK=IMPROVEMENT_WATERMILL_GREECE]Olive Grove[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_WATERMILL_GREECE]Olivenhain[\LINK] pflanzen</German>
+		<Italian>
+			<Text>Plant an [LINK=IMPROVEMENT_WATERMILL_GREECE]Olive Grove[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Plant an [LINK=IMPROVEMENT_WATERMILL_GREECE]Olive Grove[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WATERMILL_GREECE</Tag>
+		<English>Water Wheel</English>
+		<French>
+			<Text>Water Wheel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Water Wheel</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Wasserrad</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Water Wheel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_INDUSTRIAL</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_INDUSTRIAL]Industrial Plantation[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_INDUSTRIAL]Industrial Plantation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_PLANTATION_INDUSTRIAL]Industrielle Plantage[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_INDUSTRIAL]Industrial Plantation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_INDUSTRIAL]Industrial Plantation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_INDUSTRIAL</Tag>
+		<English>Industrial Plantation</English>
+		<French>
+			<Text>Industrial Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Industrielle Plantage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Industrial Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Industrial Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_FOOD</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_FOOD]Food Crops Plantation[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_FOOD]Food Crops Plantation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_PLANTATION_FOOD]Food Crops Plantage[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_FOOD]Food Crops Plantation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_FOOD]Food Crops Plantation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_FOOD</Tag>
+		<English>Food Crops Plantation</English>
+		<French>
+			<Text>Food Crops Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Food Crops Plantage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Food Crops Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Food Crops Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HORSE_BREEDER</Tag>
+		<English>Build a [LINK=IMPROVEMENT_HORSE_BREEDER]Horse Breeder[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_HORSE_BREEDER]Horse Breeder[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_HORSE_BREEDER]Pferdezuchtfarm[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_HORSE_BREEDER]Horse Breeder[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_HORSE_BREEDER]Horse Breeder[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HORSE_BREEDER</Tag>
+		<English>Horse Breeder</English>
+		<French>
+			<Text>Horse Breeder</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Pferdezuchtfarm</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Horse Breeder</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Horse Breeder</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PANNING_SITE_LARGE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PANNING_SITE]Gold Panning Site (Large)[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_PANNING_SITE]Gold Panning Site (Large)[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_PANNING_SITE]Gold-Schwenk-Platz[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_PANNING_SITE]Gold Panning Site (Large)[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_PANNING_SITE]Gold Panning Site (Large)[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PANNING_SITE_LARGE</Tag>
+		<English>Gold Panning Site (Large)</English>
+		<French>
+			<Text>Gold Panning Site (Large)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gold-Schwenk-Platz (Groß)</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Gold Panning Site (Large)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Gold Panning Site (Large)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PANNING_SITE_SMALL</Tag>
+		<English>Gold Panning Site (Small)</English>
+		<French>
+			<Text>Gold Panning Site (Small)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gold-Schwenk-Platz (Klein)</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Gold Panning Site (Small)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Gold Panning Site (Small)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PANNING_SITE_DEPLETED</Tag>
+		<English>Gold Panning Site (Depleted)</English>
+		<French>
+			<Text>Gold Panning Site (Depleted)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gold-Schwenk-Platz (Aufgebraucht)</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Gold Panning Site (Depleted)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Gold Panning Site (Depleted)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_PERSIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_PERSIA]Commercial Plantation[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_PERSIA]Commercial Plantation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_PLANTATION_PERSIA]Kommerzielle Plantage[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_PERSIA]Commercial Plantation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_PERSIA]Commercial Plantation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_PERSIA</Tag>
+		<English>Commercial Plantation</English>
+		<French>
+			<Text>Commercial Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kommerzielle Plantage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Commercial Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Commercial Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_DRAVIDIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_DRAVIDIA]Pepper Plantation[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_DRAVIDIA]Pepper Plantation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_PLANTATION_DRAVIDIA]Paprika Plantage[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_DRAVIDIA]Pepper Plantation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_DRAVIDIA]Pepper Plantation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_DRAVIDIA</Tag>
+		<English>Pepper Plantation</English>
+		<French>
+			<Text>Pepper Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Paprika Plantage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Pepper Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Pepper Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_ETHIOPIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_ETHIOPIA]Coffee Plantation[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_ETHIOPIA]Coffee Plantation[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_PLANTATION_ETHIOPIA]Kaffee Plantage[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_ETHIOPIA]Coffee Plantation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_ETHIOPIA]Coffee Plantation[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_ETHIOPIA</Tag>
+		<English>Coffee Plantation</English>
+		<French>
+			<Text>Coffee Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kaffee Plantage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Coffee Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Coffee Plantation</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SHIPWRECK_ENGLAND</Tag>
+		<English>Recover [LINK=IMPROVEMENT_SHIPWRECK_ENGLAND]Flotsam[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_SHIPWRECK_ENGLAND]Shipwreck[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_SHIPWRECK_ENGLAND]Treibgut[\LINK] einsammeln</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_SHIPWRECK_ENGLAND]Shipwreck[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_SHIPWRECK_ENGLAND]Shipwreck[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SHIPWRECK_ENGLAND</Tag>
+		<English>Flotsam Recovery</English>
+		<French>
+			<Text>Shipwreck</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Treibgut</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Shipwreck</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Shipwreck</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FISHING_BOATS_JAPAN</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FISHING_BOATS_JAPAN]Traditional Fishing[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FISHING_BOATS_JAPAN]Traditional Fishing[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FISHING_BOATS_JAPAN]Traditionelles Fischerboot[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FISHING_BOATS_JAPAN]Traditional Fishing[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FISHING_BOATS_JAPAN]Traditional Fishing[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_BOATS_JAPAN</Tag>
+		<English>Traditional Fishing</English>
+		<French>
+			<Text>Traditional Fishing</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Traditionelles Fischerboot</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Traditional Fishing</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Traditional Fishing</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FISHING_BOATS_AUSTRONESIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FISHING_BOATS_AUSTRONESIA]Proa Fishing Boats[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FISHING_BOATS_AUSTRONESIA]Proa Fishing Boats[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FISHING_BOATS_AUSTRONESIA]Proa Fischerboot[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FISHING_BOATS_AUSTRONESIA]Proa Fishing Boats[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FISHING_BOATS_AUSTRONESIA]Proa Fishing Boats[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_BOATS_AUSTRONESIA</Tag>
+		<English>Proa Fishing Boats</English>
+		<French>
+			<Text>Proa Fishing Boats</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Proa Fischerboot</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Proa Fishing Boats</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Proa Fishing Boats</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TIMAR_OTTOMAN</Tag>
+		<English>Build a [LINK=IMPROVEMENT_TIMAR_OTTOMAN]Timar[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_TIMAR_OTTOMAN]Timar[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_TIMAR_OTTOMAN]Timar[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_TIMAR_OTTOMAN]Timar[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_TIMAR_OTTOMAN]Timar[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TIMAR_OTTOMAN</Tag>
+		<English>Timar</English>
+		<French>
+			<Text>Timar</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Timar</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Timar</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Timar</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FORTIFIED_MONASTERY_CELT</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FORTIFIED_MONASTERY_CELT]Fortified Monastery[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_FORTIFIED_MONASTERY_CELT]Fortified Monastery[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_FORTIFIED_MONASTERY_CELT]Befestigtes Kloster[\LINK] bauen</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_FORTIFIED_MONASTERY_CELT]Fortified Monastery[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_FORTIFIED_MONASTERY_CELT]Fortified Monastery[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FORTIFIED_MONASTERY_CELT</Tag>
+		<English>Fortified Monastery</English>
+		<French>
+			<Text>Fortified Monastery</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Befestigtes Kloster</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Fortified Monastery</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Fortified Monastery</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_CARTHAGE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_CARTHAGE]Trading Colony[\LINK]</English>
+		<French>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_CARTHAGE]Trading Colony[\LINK]</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>[LINK=IMPROVEMENT_PLANTATION_CARTHAGE]Handelskolonie[\LINK] errichten</German>
+		<Italian>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_CARTHAGE]Trading Colony[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Build a [LINK=IMPROVEMENT_PLANTATION_CARTHAGE]Trading Colony[\LINK]</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_CARTHAGE</Tag>
+		<English>Trading Colony</English>
+		<French>
+			<Text>Trading Colony</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Handelskolonie</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Trading Colony</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Trading Colony</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_REMOVE_SAVANNA</Tag>
+		<English>Clear a [LINK=FEATURE_SAVANNA]Savanna[\LINK]</English>
+		<French>Chop Down a [LINK=FEATURE_SAVANNA]Savanna[\LINK]</French>
+		<German>[LINK=FEATURE_SAVANNA]Savanne[\LINK] entfernen</German>
+		<Italian>Chop Down a [LINK=FEATURE_SAVANNA]Savanna[\LINK]</Italian>
+		<Spanish>Chop Down a [LINK=FEATURE_SAVANNA]Savanna[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_CONVERTER_ACTIVATED</Tag>
+		<English>[NUM2:A:Some] %s2_BuildingName in %s1_cityName started working thanks to a supply of %s3_BonusName.</English>
+		<French>[NUM2:A:Some] %s2_BuildingName in %s1_cityName started working thanks to a supply of %s3_BonusName.</French>
+		<German>[NUM2:A:Some] %s2_BuildingName in %s1_cityName fing an zu arbeiten dank einer Lieferung von %s3_BonusName.</German>
+		<Italian>[NUM2:A:Some] %s2_BuildingName in %s1_cityName started working thanks to a supply of %s3_BonusName.</Italian>
+		<Spanish>[NUM2:A:Some] %s2_BuildingName in %s1_cityName started working thanks to a supply of %s3_BonusName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_CONVERTER_DEACTIVATED</Tag>
+		<English>[NUM2:A:Some] %s2_BuildingName in %s1_cityName stopped working because of a %s3_BonusName shortage.</English>
+		<French>[NUM2:A:Some] %s2_BuildingName in %s1_cityName stopped working because of a %s3_BonusName shortage.</French>
+		<German>[NUM2:A:Some] %s2_BuildingName in %s1_cityName hörte auf zu arbeiten wegen eines Mangels an %s3_BonusName.</German>
+		<Italian>[NUM2:A:Some] %s2_BuildingName in %s1_cityName stopped working because of a %s3_BonusName shortage.</Italian>
+		<Spanish>[NUM2:A:Some] %s2_BuildingName in %s1_cityName stopped working because of a %s3_BonusName shortage.</Spanish>
+	</TEXT>
+	<!-- MOD - START - Era Effects -->
+	<TEXT>
+		<Tag>TXT_KEY_ERA_CHANGE</Tag>
+		<English>[ICON_BULLET]Entering this era brings %D1%F2 to all cities.</English>
+		<French>[ICON_BULLET]Entrer dans cette &#232;re g&#233;n&#232;re %D1%F2 dans toutes vos cit&#233;s.</French>
+		<German>[ICON_BULLET]Fortschreiten in dieses Zeitalter gibt %D1%F2 in jeder Stadt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_HAPPINESS</Tag>
+		<English>+%d1_Change[ICON_HAPPY]: "We celebrate a new era of progress and prosperity!"</English>
+		<French>+%d1_Change[ICON_HAPPY]: "Nous vivons une &#233;poque plus douce que nos anc&#234;tres !"</French>
+		<German>+%d1_Change[ICON_HAPPY]: "Wir leben in einer besseren Zeit als unsere Vorfahren!"</German>
+		<Italian>+%d1_Change[ICON_HAPPY]: "We live a sweeter era than our ancestors !"</Italian>
+		<Spanish>+%d1_Change [ICON_HAPPY]: "We live a sweeter era than our ancestors !"</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_ANGER</Tag>
+		<English>+%d1_Change[ICON_UNHAPPY]: "We have higher standards than our fathers!"</English>
+		<French>+%d1_Change[ICON_UNHAPPY]: "La vie &#233;tait plus agr&#233;able dans le temps !"</French>
+		<German>+%d1_Change[ICON_UNHAPPY]: "Unsere W&#252;nsche sind gr&#246;&#223;er als die unserer V&#228;ter!"</German>
+		<Italian>+%d1_Change[ICON_UNHAPPY]: "Life was more pleasant in older times !"</Italian>
+		<Spanish>+%d1_Change [ICON_UNHAPPY]: "Life was more pleasant in older times !"</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_SPLASH_HAPPINESS</Tag>
+		<English>[ICON_BULLET]Entering this era brings +%d1[ICON_HAPPY] to all of our cities.</English>
+		<French>[ICON_BULLET]Entrer dans cette &#232;re g&#233;n&#232;re +%d1[ICON_HAPPY] dans toutes vos cit&#233;s !</French>
+		<German>[ICON_BULLET]Fortschreiten in dieses Zeitalter gibt +%d1[ICON_HAPPY] in jeder Stadt!</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_SPLASH_ANGER</Tag>
+		<English>[ICON_BULLET]Entering this era brings +%d1[ICON_UNHAPPY] to all of our cities.</English>
+		<French>[ICON_BULLET]Entrer dans cette &#232;re g&#233;n&#232;re +%d1[ICON_UNHAPPY] dans toutes vos cit&#233;s.</French>
+		<German>[ICON_BULLET]Die Menschen werden anspruchsvoller. Fortschreiten in dieses Zeitalter f&#252;hrt zu +d1[ICON_UNHAPPY] in allen St&#228;dten.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_HEALTHINESS</Tag>
+		<English>+%d1_Change[ICON_HEALTHY]: "We are healthier thanks to our scientific advancements!"</English>
+		<German>+%d1_Change[ICON_HEALTHY]: "Wir leben gesünder dank unserer wissenschaftlichen Fortschritte!"</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_UNHEALTHINESS</Tag>
+		<English>+%d1_Change[ICON_UNHEALTHY]: "We are not as healthy as our rural ancestors!"</English>
+		<German>+%d1_Change[ICON_UNHEALTHY]: "Wir leben nicht so gesund wie unsere ländlichen Vorfahren!"</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_SPLASH_HEALTHINESS</Tag>
+		<English>[ICON_BULLET]Entering this era brings +%d1[ICON_HEALTHY] to all of our cities.</English>
+		<French>[ICON_BULLET]Entrer dans cette &#232;re g&#233;n&#232;re +%d1[ICON_HEALTHY] dans toutes vos cit&#233;s !</French>
+		<German>[ICON_BULLET]Fortschreiten in dieses Zeitalter gibt +%d1[ICON_HEALTHY] in jeder Stadt!</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_SPLASH_UNHEALTHINESS</Tag>
+		<English>[ICON_BULLET]Entering this era brings +%d1[ICON_UNHEALTHY] to all of our cities.</English>
+		<German>[ICON_BULLET]Fortschreiten in dieses Zeitalter gibt +%d1[ICON_UNHEALTHY] in jeder Stadt.</German>
+	</TEXT>
+	<!-- MOD - END - Era Effects -->
+	<!-- MOD - START - Advanced Building Prerequisites (Power) -->
+	<TEXT>
+		<Tag>TXT_KEY_REQUIRES_POWER</Tag>
+		<English>[COLOR_WARNING_TEXT]Requires Power[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Benötigt Energie[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REQUIRES_HOLY_CITY</Tag>
+		<English>[COLOR_WARNING_TEXT]Requires %F1_RelIcon Holy City[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Benötigt %F1_RelIcon Heilige Stadt[COLOR_REVERT]</German>
+	</TEXT>
+	<!-- MOD - END - Advanced Building Prerequisites (Power) -->
+	<TEXT>
+		<Tag>TXT_KEY_REQUIRES_SPECIFIC_STATE_RELIGION</Tag>
+		<English>[COLOR_WARNING_TEXT]Requires [LINK=literal]%s1_Name[\LINK] as State [ICON_RELIGION][COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Requires [LINK=literal]%s1_Name[\LINK] as State [ICON_RELIGION][COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Benötigt [LINK=literal]%s1_Name[\LINK] als Staatsreligion [ICON_RELIGION][COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Requires [LINK=literal]%s1_Name[\LINK] as State [ICON_RELIGION][COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Requires [LINK=literal]%s1_Name[\LINK] as State [ICON_RELIGION][COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_NO_HEALTH_FROM_BONUS</Tag>
+		<English>[ICON_BULLET]No [ICON_HEALTHY] from %s1, if adopted as State [ICON_RELIGION]</English>
+		<French>[ICON_BULLET][COLOR_WARNING_TEXT]Aucun [ICON_HEALTHY] de %s1, si [ICON_RELIGION] d'Etat[COLOR_REVERT]</French>
+		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Keine [ICON_HEALTHY] von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
+		<Italian>[ICON_BULLET][COLOR_WARNING_TEXT]No [ICON_HEALTHY] from %s1, if State [ICON_RELIGION][COLOR_REVERT]</Italian>
+		<Spanish>[ICON_BULLET][COLOR_WARNING_TEXT]No [ICON_HEALTHY] from %s1, if State [ICON_RELIGION][COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_NO_HAPPY_FROM_BONUS</Tag>
+		<English>[ICON_BULLET]No [ICON_HAPPY] from %s1, if adopted as State [ICON_RELIGION]</English>
+		<French>[ICON_BULLET][COLOR_WARNING_TEXT]Aucun [ICON_HAPPY] de %s1, si [ICON_RELIGION] d'Etat[COLOR_REVERT]</French>
+		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Keine [ICON_HAPPY] von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
+		<Italian>[ICON_BULLET][COLOR_WARNING_TEXT]No [ICON_HAPPY] from %s1, if State [ICON_RELIGION][COLOR_REVERT]</Italian>
+		<Spanish>[ICON_BULLET][COLOR_WARNING_TEXT]No [ICON_HAPPY] from %s1, if State [ICON_RELIGION][COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_NO_HEALTH_WITH_RELIGION</Tag>
+		<English>[ICON_BULLET]No [ICON_HEALTHY] from %s1if adopted as State [ICON_RELIGION]</English>
+		<French>[ICON_BULLET][COLOR_WARNING_TEXT]Aucun [ICON_HEALTHY] avec [ICON_RELIGION] d'Etat %s1[COLOR_REVERT]</French>
+		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Keine [ICON_HEALTHY] von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
+		<Italian>[ICON_BULLET][COLOR_WARNING_TEXT]No [ICON_HEALTHY] with %s1 State [ICON_RELIGION][COLOR_REVERT]</Italian>
+		<Spanish>[ICON_BULLET][COLOR_WARNING_TEXT]No [ICON_HEALTHY] with %s1 State [ICON_RELIGION][COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_NO_HAPPY_WITH_RELIGION</Tag>
+		<English>[ICON_BULLET]No [ICON_HAPPY] from %s1 if adopted as State [ICON_RELIGION]</English>
+		<French>[ICON_BULLET][COLOR_WARNING_TEXT]Aucun [ICON_HAPPY] avec [ICON_RELIGION] d'Etat %s1[COLOR_REVERT]</French>
+		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Keine [ICON_HAPPY] von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
+		<Italian>[ICON_BULLET][COLOR_WARNING_TEXT]No [ICON_HAPPY] with %s1 State [ICON_RELIGION][COLOR_REVERT]</Italian>
+		<Spanish>[ICON_BULLET][COLOR_WARNING_TEXT]No [ICON_HAPPY] with %s1 State [ICON_RELIGION][COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_FOURHUNDRED_HELP</Tag>
+		<English>This is the slowest game speed available and will have roughly 400 turns per era.</English>
+		<French>This is the slowest game speed available and will have roughly 400 turns per era.</French>
+		<German>Dies ist das langsamste Spieltempo und dauert etwa 400 Runden pro &#196;ra.</German>
+		<Italian>This is the slowest game speed available and will have roughly 400 turns per era.</Italian>
+		<Spanish>This is the slowest game speed available and will have roughly 400 turns per era.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_TWOHUNDRED_HELP</Tag>
+		<English>This speed extends the game to have roughly 200 turns per era.</English>
+		<French>This speed extends the game to have roughly 200 turns per era.</French>
+		<German>Dieses Spieltempo erh&#246;ht die Spieldauer auf etwa 200 Runden pro &#196;ra.</German>
+		<Italian>This speed extends the game to have roughly 200 turns per era.</Italian>
+		<Spanish>This speed extends the game to have roughly 200 turns per era.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_ONEHUNDRED_HELP</Tag>
+		<English>This is the default game speed with roughly 100 turns per era.</English>
+		<French>This is the default game speed with roughly 100 turns per era.</French>
+		<German>Dies ist das Standardspieltempo und dauert etwa 100 Runden pro &#196;ra.</German>
+		<Italian>This is the default game speed with roughly 100 turns per era.</Italian>
+		<Spanish>This is the default game speed with roughly 100 turns per era.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_FIFTY_HELP</Tag>
+		<English>This is the quickest game speed with roughly 50 turns per era.</English>
+		<French>This is the quickest game speed with roughly 50 turns per era.</French>
+		<German>Dies ist das schnellste Spieltempo und dauert etwa 50 Runden pro &#196;ra.</German>
+		<Italian>This is the quickest game speed with roughly 50 turns per era.</Italian>
+		<Spanish>This is the quickest game speed with roughly 50 turns per era.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_FOURHUNDRED</Tag>
+		<English>400 Turns per era</English>
+		<French>
+			<Text>400 Turns per era</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>400 Runden pro &#196;ra</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>400 Turns per era</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>400 Turns per era</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_TWOHUNDRED</Tag>
+		<English>200 turns per era</English>
+		<French>
+			<Text>200 turns per era</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>200 Runden pro &#196;ra</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>200 turns per era</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>200 turns per era</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_ONEHUNDRED</Tag>
+		<English>100 turns per era</English>
+		<French>
+			<Text>100 turns per era</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>100 Runden pro &#196;ra</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>100 turns per era</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>100 turns per era</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_FIFTY</Tag>
+		<English>50 turns per era</English>
+		<French>
+			<Text>50 turns per era</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>50 Runden pro &#196;ra</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>50 turns per era</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>50 turns per era</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_STACK_LIMIT</Tag>
+		<English>Tile Stack Limit</English>
+		<French>Tile Stack Limit</French>
+		<German>Feldstapelmaximum</German>
+		<Italian>Tile Stack Limit</Italian>
+		<Spanish>Tile Stack Limit</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_STACK_LIMIT_HELP</Tag>
+		<English>Enforce maximum number (default 8, 12 in cities) of military units per tile.</English>
+		<French>Enforce maximum number (default 8, 12 in cities) of military units per tile.</French>
+		<German>Aktiviert ein Maximum  (normal 8, 12 in St&#228;dten) an milit&#228;rischen Einheiten pro Feld.</German>
+		<Italian>Enforce maximum number (default 8, 12 in cities) of military units per tile.</Italian>
+		<Spanish>Enforce maximum number (default 8, 12 in cities) of military units per tile.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_LETHAL_AIR_STRIKE</Tag>
+		<English>Lethal Air Strikes vs Naval Units</English>
+		<French>Lethal Air Strikes vs Naval Units</French>
+		<German>T&#246;dliche Luftangriffe gegen Seeeinheiten</German>
+		<Italian>Lethal Air Strikes vs Naval Units</Italian>
+		<Spanish>Lethal Air Strikes vs Naval Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_LETHAL_AIR_STRIKE_HELP</Tag>
+		<English>Air strikes against naval units will be capable of destroying the unit.</English>
+		<French>Air strikes against naval units will be capable of destroying the unit.</French>
+		<German>Luftangriffe k&#246;nnen Seeeinheiten zerst&#246;ren.</German>
+		<Italian>Air strikes against naval units will be capable of destroying the unit.</Italian>
+		<Spanish>Air strikes against naval units will be capable of destroying the unit.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_MOVEMENT_SCALING</Tag>
+		<English>Naval movement and air range scale</English>
+		<French>Naval movement and air range scale</French>
+		<German>Skalierte Seebewegung und Luftreichweite</German>
+		<Italian>Naval movement and air range scale</Italian>
+		<Spanish>Naval movement and air range scale</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_MOVEMENT_SCALING_HELP</Tag>
+		<English>Enables increased movement for naval units and range for air units on larger maps.</English>
+		<French>Enables increased movement for naval units and range for air units on larger maps.</French>
+		<German>Erh&#246;ht die Bewegungsrate von Seeeiheiten und die Reichweite von Lufteinheiten auf gr&#246;&#223;eren Karten.</German>
+		<Italian>Enables increased movement for naval units and range for air units on larger maps.</Italian>
+		<Spanish>Enables increased movement for naval units and range for air units on larger maps.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_NUCLEAR_WASTE</Tag>
+		<English>Highly destructive nuclear weapons</English>
+		<French>Highly destructive nuclear weapons</French>
+		<German>Zerst&#246;rerische Nuklearwaffen</German>
+		<Italian>Highly destructive nuclear weapons</Italian>
+		<Spanish>Highly destructive nuclear weapons</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_NUCLEAR_WASTE_HELP</Tag>
+		<English>Increases destructiveness of nuclear weapons and fallout.</English>
+		<French>Increases destructiveness of nuclear weapons and fallout.</French>
+		<German>Erh&#246;ht die Zerst&#246;rungskraft von Nuklearwaffen und folgender Verschmutzung.</German>
+		<Italian>Increases destructiveness of nuclear weapons and fallout.</Italian>
+		<Spanish>Increases destructiveness of nuclear weapons and fallout.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_LIMIT_RELIGION</Tag>
+		<English>Limited Religion Founding</English>
+		<French>Limited Religion Founding</French>
+		<German>Begrenzte Religionsgr&#252;ndung</German>
+		<Italian>Limited Religion Founding</Italian>
+		<Spanish>Limited Religion Founding</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_LIMIT_RELIGION_HELP</Tag>
+		<English>Leaders without the Spiritual trait may not found multiple religions, if disabled religion founding techs are less expensive for spiritual leaders.</English>
+		<French>Leaders without the Spiritual trait may not found multiple religions, if disabled religion founding techs are less expensive for spiritual leaders.</French>
+		<German>Anf&#252;hrer ohne die Eigenschaft Spirituell k&#246;nnen nur eine Religion gr&#252;nden, falls diese Option deaktiviert ist, sind Gr&#252;ndungstechnologion f&#252;r spirituelle Anf&#252;hrer billiger.</German>
+		<Italian>Leaders without the Spiritual trait may not found multiple religions, if disabled religion founding techs are less expensive for spiritual leaders.</Italian>
+		<Spanish>Leaders without the Spiritual trait may not found multiple religions, if disabled religion founding techs are less expensive for spiritual leaders.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_AMPHIBIOUS_RESTRICTION</Tag>
+		<English>Restricted Amphibious Assaults</English>
+		<French>Restricted Amphibious Assaults</French>
+		<German>Beschr&#228;nkte amphibische Angriffe</German>
+		<Italian>Restricted Amphibious Assaults</Italian>
+		<Spanish>Restricted Amphibious Assaults</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_AMPHIBIOUS_RESTRICTION_HELP</Tag>
+		<English>If enabled, units without the Amphibious promotion may not unload into hostile territory from transports that have moved on the current turn.</English>
+		<French>If enabled, units without the Amphibious promotion may not unload into hostile territory from transports that have moved on the current turn.</French>
+		<German>Wenn diese Option aktiviert ist, dürfen Einheiten ohne die Amphibious-Beförderung nicht von Transporten, die sich in der aktuellen Runde bewegt haben, in feindliches Territorium entladen.</German>
+		<Italian>If enabled, units without the Amphibious promotion may not unload into hostile territory from transports that have moved on the current turn.</Italian>
+		<Spanish>If enabled, units without the Amphibious promotion may not unload into hostile territory from transports that have moved on the current turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_NEW_WORLD</Tag>
+		<English>New World</English>
+		<French>New World</French>
+		<German>Neue Welt</German>
+		<Italian>New World</Italian>
+		<Spanish>New World</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_NEW_WORLD_YES</Tag>
+		<English>Allowed</English>
+		<French>Allowed</French>
+		<German>Erlaubt</German>
+		<Italian>Allowed</Italian>
+		<Spanish>Allowed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_NEW_WORLD_NO</Tag>
+		<English>Discouraged</English>
+		<French>Discouraged</French>
+		<German>Vermeiden</German>
+		<Italian>Discouraged</Italian>
+		<Spanish>Discouraged</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_DEFAULT_BIOME</Tag>
+		<English>Default Biome</English>
+		<French>Default Biome</French>
+		<German>Standard Biome</German>
+		<Italian>Default Biome</Italian>
+		<Spanish>Default Biome</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_BIOME_NATURAL</Tag>
+		<English>Natural Settings</English>
+		<French>Natural Settings</French>
+		<German>Nat&#252;rliche Verteilung</German>
+		<Italian>Natural Settings</Italian>
+		<Spanish>Natural Settings</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_BIOME_TROPICAL</Tag>
+		<English>Tropical - Hot and Humid</English>
+		<French>Tropical - Hot and Humid</French>
+		<German>Tropisch - Warm und Feucht</German>
+		<Italian>Tropical - Hot and Humid</Italian>
+		<Spanish>Tropical - Hot and Humid</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_BIOME_ARID</Tag>
+		<English>Arid - Warm and Dry</English>
+		<French>Arid - Warm and Dry</French>
+		<German>Arid - Warm and Trocken</German>
+		<Italian>Arid - Warm and Dry</Italian>
+		<Spanish>Arid - Warm and Dry</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_BIOME_COOL</Tag>
+		<English>Cold - Cool and Dry</English>
+		<French>Cold - Cool and Dry</French>
+		<German>Kalt - K&#252;hl und Trocken</German>
+		<Italian>Cold - Cool and Dry</Italian>
+		<Spanish>Cold - Cool and Dry</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_SUPPRESS_PANGAEA</Tag>
+		<English>Pangaea Continents</English>
+		<French>Pangaea Continents</French>
+		<German>Pang&#228;akontinente</German>
+		<Italian>Pangaea Continents</Italian>
+		<Spanish>Pangaea Continents</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_SUPPRESS_PANGAEA_NO</Tag>
+		<English>Allowed</English>
+		<French>Allowed</French>
+		<German>Erlaubt</German>
+		<Italian>Allowed</Italian>
+		<Spanish>Allowed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_SUPPRESS_PANGAEA_YES</Tag>
+		<English>Suppressed</English>
+		<French>Suppressed</French>
+		<German>Unterdr&#252;ckt</German>
+		<Italian>Suppressed</Italian>
+		<Spanish>Suppressed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_LANDMASS_STYLE</Tag>
+		<English>Landmass Style</English>
+		<French>Landmass Style</French>
+		<German>Landmassenstil</German>
+		<Italian>Landmass Style</Italian>
+		<Spanish>Landmass Style</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_LANDMASS_NATURAL</Tag>
+		<English>Natural Continents</English>
+		<French>Natural Continents</French>
+		<German>Nat&#252;rliche Kontinente</German>
+		<Italian>Natural Continents</Italian>
+		<Spanish>Natural Continents</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_LANDMASS_PANGAEA</Tag>
+		<English>Pangaea</English>
+		<French>Pangaea</French>
+		<German>Pang&#228;a</German>
+		<Italian>Pangaea</Italian>
+		<Spanish>Pangaea</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_LANDMASS_TERRA</Tag>
+		<English>Terra Regions</English>
+		<French>Terra Regions</French>
+		<German>Terraregionen</German>
+		<Italian>Terra Regions</Italian>
+		<Spanish>Terra Regions</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_LANDMASS_EARTHLY</Tag>
+		<English>Earthlike Continents</English>
+		<French>Earthlike Continents</French>
+		<German>Erd&#228;hnliche Kontinente</German>
+		<Italian>Earthlike Continents</Italian>
+		<Spanish>Earthlike Continents</Spanish>
+	</TEXT>
+	<!-- MOD - START - Bonus Category for Globe View -->
+	<TEXT>
+		<Tag>TXT_KEY_GLOBELAYER_RESOURCES_STRATEGIC</Tag>
+		<English>Strategic</English>
+		<French>Strategic</French>
+		<German>Strategisch</German>
+		<Italian>Strategic</Italian>
+		<Spanish>Strategic</Spanish>
+	</TEXT>
+	<!-- MOD - END - Bonus Category for Globe View -->
+	<TEXT>
+		<Tag>TXT_KEY_UNREST_MESSAGE</Tag>
+		<English>Rioting broke out in %s1_City!</English>
+		<French>Rioting broke out in %s1_City!</French>
+		<German>In %s1_City begann der Aufruhr!</German>
+		<Italian>Rioting broke out in %s1_City!</Italian>
+		<Spanish>Rioting broke out in %s1_City!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNREST_END_MESSAGE</Tag>
+		<English>The unrest is over in %s1_City! The order is restored.</English>
+		<French>The unrest is over in %s1_City! The order is restored.</French>
+		<German>Unruhen sind in %s1_City vorbei! Die Ordnung wieder hergestellt.</German>
+		<Italian>The unrest is over in %s1_City! The order is restored.</Italian>
+		<Spanish>The unrest is over in %s1_City! The order is restored.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SUBJUGATION_END_MESSAGE</Tag>
+		<English>A permanent civil administration is established in %s1_City to replace the temporary one set up after conquest.</English>
+		<French>A permanent civil administration is established in %s1_City to replace the temporary one set up after conquest.</French>
+		<German>Eine permanente Zivilverwaltung wird in %s1_City eingerichtet, um die temporäre, die nach der Eroberung errichtet wurde, zu ersetzen.</German>
+		<Italian>A permanent civil administration is established in %s1_City to replace the temporary one set up after conquest.</Italian>
+		<Spanish>A permanent civil administration is established in %s1_City to replace the temporary one set up after conquest.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BRIBE_END_MESSAGE</Tag>
+		<English>The corrupt elites in %s1_City no longer feel they owe us any special allegiance from previous bribes.</English>
+		<French>The corrupt elites in %s1_City no longer feel they owe us any special allegiance from previous bribes.</French>
+		<German>Die korrupten Eliten in %s1_City haben nicht mehr das Gefühl, dass sie uns wegen früherer Bestechungen eine besondere Treue schulden.</German>
+		<Italian>The corrupt elites in %s1_City no longer feel they owe us any special allegiance from previous bribes.</Italian>
+		<Spanish>The corrupt elites in %s1_City no longer feel they owe us any special allegiance from previous bribes.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BRIBE_RIOT_MESSAGE</Tag>
+		<English>The bribes in %s1_City ultimately had no effect, as the rioting broke out again. Has their greed no limits?</English>
+		<French>The bribes in %s1_City ultimately had no effect, as the rioting broke out again. Has their greed no limits?</French>
+		<German>Die Bestechungsgelder in %s1_City hatten letztlich keine Wirkung, da die Krawalle wieder ausbrachen. Hat ihre Gier keine Grenzen?</German>
+		<Italian>The bribes in %s1_City ultimately had no effect, as the rioting broke out again. Has their greed no limits?</Italian>
+		<Spanish>The bribes in %s1_City ultimately had no effect, as the rioting broke out again. Has their greed no limits?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REPLACE_END_MESSAGE</Tag>
+		<English>The period of lenient governance in %s1_City is finally over. Production and gold penalties are removed.</English>
+		<French>The period of lenient governance in %s1_City is finally over. Production and gold penalties are removed.</French>
+		<German>Die Zeit der milden Regierungsführung in %s1_City ist endlich vorbei. Produktion- und Goldstrafen werden gestrichen.</German>
+		<Italian>The period of lenient governance in %s1_City is finally over. Production and gold penalties are removed.</Italian>
+		<Spanish>The period of lenient governance in %s1_City is finally over. Production and gold penalties are removed.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REPLACE_RIOT_MESSAGE</Tag>
+		<English>The new governor of %s1_City was ultimately not enough to win the citizens over, as the rioting broke out again. So much for being nice to them.</English>
+		<French>The new governor of %s1_City was ultimately not enough to win the citizens over, as the rioting broke out again. So much for being nice to them.</French>
+		<German>Der neue Gouverneur von %s1_City war letztlich nicht genug, um die Bürger zu überzeugen, da die Unruhen wieder ausbrachen. So viel, um nett zu ihnen zu sein.</German>
+		<Italian>The new governor of %s1_City was ultimately not enough to win the citizens over, as the rioting broke out again. So much for being nice to them.</Italian>
+		<Spanish>The new governor of %s1_City was ultimately not enough to win the citizens over, as the rioting broke out again. So much for being nice to them.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HARSH_END_MESSAGE</Tag>
+		<English>The people of %s1_City no longer live in fear.</English>
+		<French>The people of %s1_City no longer live in fear.</French>
+		<German>Die Leute von %s1_City leben nicht mehr in Angst.</German>
+		<Italian>The people of %s1_City no longer live in fear.</Italian>
+		<Spanish>The people of %s1_City no longer live in fear.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HARSH_RIOT_MESSAGE</Tag>
+		<English>The oppression unleashed on %s1_City seems to have backfired, as the rioting broke out again. Have they no regard for their own lives?</English>
+		<French>The oppression unleashed on %s1_City seems to have backfired, as the rioting broke out again. Have they no regard for their own lives?</French>
+		<German>Die Unterdrückung, die auf %s1_City entfesselt wurde, scheint nach hinten losgegangen zu sein, als die Unruhen wieder ausbrachen. Haben sie keine Rücksicht auf ihr eigenes Leben?</German>
+		<Italian>The oppression unleashed on %s1_City seems to have backfired, as the rioting broke out again. Have they no regard for their own lives?</Italian>
+		<Spanish>The oppression unleashed on %s1_City seems to have backfired, as the rioting broke out again. Have they no regard for their own lives?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SERMON_END_MESSAGE</Tag>
+		<English>The faithful of %s1_City have forgotten the lessons of the sermon.</English>
+		<French>The faithful of %s1_City have forgotten the lessons of the sermon.</French>
+		<German>Die Gläubigen von %s1_City haben die Lehren aus der Predigt vergessen.</German>
+		<Italian>The faithful of %s1_City have forgotten the lessons of the sermon.</Italian>
+		<Spanish>The faithful of %s1_City have forgotten the lessons of the sermon.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SERMON_RIOT_MESSAGE</Tag>
+		<English>The sermon in %s1_City failed to touch citizens' hearts, as the rioting broke out again. Do only infidels live there?</English>
+		<French>The sermon in %s1_City failed to touch citizens' hearts, as the rioting broke out again. Do only infidels live there?</French>
+		<German>Die Predigt in %s1_City konnte die Herzen der Bürger nicht berühren, da die Krawalle wieder ausbrachen. Leben dort nur Ungläubige?</German>
+		<Italian>The sermon in %s1_City failed to touch citizens' hearts, as the rioting broke out again. Do only infidels live there?</Italian>
+		<Spanish>The sermon in %s1_City failed to touch citizens' hearts, as the rioting broke out again. Do only infidels live there?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TAX_END_MESSAGE</Tag>
+		<English>The special tax arrangement for %s1_City has come to an end.</English>
+		<French>The special tax arrangement for %s1_City has come to an end.</French>
+		<German>Die spezielle Steuerregelung für %s1_City ist beendet.</German>
+		<Italian>The special tax arrangement for %s1_City has come to an end.</Italian>
+		<Spanish>The special tax arrangement for %s1_City has come to an end.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TAX_RIOT_MESSAGE</Tag>
+		<English>The tax break for %s1_City failed to pacify it, as the rioting broke out again. Are they trying to haggle for paying even less?</English>
+		<French>The tax break for %s1_City failed to pacify it, as the rioting broke out again. Are they trying to haggle for paying even less?</French>
+		<German>Die Steuererleichterung für %s1_City konnte es nicht beruhigen, da die Unruhen erneut ausbrachen. Versuchen sie zu feilschen um noch weniger zu bezahlen?</German>
+		<Italian>The tax break for %s1_City failed to pacify it, as the rioting broke out again. Are they trying to haggle for paying even less?</Italian>
+		<Spanish>The tax break for %s1_City failed to pacify it, as the rioting broke out again. Are they trying to haggle for paying even less?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MARTIAL_END_MESSAGE</Tag>
+		<English>The curfiew in %s1_City has been lifted.</English>
+		<French>The curfiew in %s1_City has been lifted.</French>
+		<German>Die Ausgangssperre in %s1_City wurde aufgehoben.</German>
+		<Italian>The curfiew in %s1_City has been lifted.</Italian>
+		<Spanish>The curfiew in %s1_City has been lifted.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MARTIAL_RIOT_MESSAGE</Tag>
+		<English>The curfew in %s1_City failed today, as the rioting broke out again. There will be consequences.</English>
+		<French>The curfew in %s1_City failed today, as the rioting broke out again. There will be consequences.</French>
+		<German>Die Ausgangssperre in %s1_City scheiterte heute, als die Unruhen wieder ausbrachen. Das wird Konsequenzen haben.</German>
+		<Italian>The curfew in %s1_City failed today, as the rioting broke out again. There will be consequences.</Italian>
+		<Spanish>The curfew in %s1_City failed today, as the rioting broke out again. There will be consequences.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ARRESTS_END_MESSAGE</Tag>
+		<English>The people in %s1_City no longer have a fear of our Secret Police.</English>
+		<French>The people in %s1_City no longer have a fear of our Secret Police.</French>
+		<German>Die Leute in %s1_City haben keine Angst mehr vor unserer Geheimpolizei.</German>
+		<Italian>The people in %s1_City no longer have a fear of our Secret Police.</Italian>
+		<Spanish>The people in %s1_City no longer have a fear of our Secret Police.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ARRESTS_RIOT_MESSAGE</Tag>
+		<English>Obviously, wrong people have been arrested in %s1_City, as the rioting broke out again. Someone is getting fired.</English>
+		<French>Obviously, wrong people have been arrested in %s1_City, as the rioting broke out again. Someone is getting fired.</French>
+		<German>Offensichtlich wurden in %s1_City falsche Leute verhaftet, als die Unruhen wieder ausbrachen. Jemand wird gefeuert.</German>
+		<Italian>Obviously, wrong people have been arrested in %s1_City, as the rioting broke out again. Someone is getting fired.</Italian>
+		<Spanish>Obviously, wrong people have been arrested in %s1_City, as the rioting broke out again. Someone is getting fired.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROPAGANDA_END_MESSAGE</Tag>
+		<English>The citizens of %s1_City have forgotten our propaganda slogans.</English>
+		<French>The citizens of %s1_City have forgotten our propaganda slogans.</French>
+		<German>Die Bürger von %s1_City haben unsere Propagandaslogans vergessen.</German>
+		<Italian>The citizens of %s1_City have forgotten our propaganda slogans.</Italian>
+		<Spanish>The citizens of %s1_City have forgotten our propaganda slogans.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROPAGANDA_RIOT_MESSAGE</Tag>
+		<English>The propaganda campaign in %s1_City was a miserable failure, as the rioting broke out again. This is what you get for choosing the lowest bidder.</English>
+		<French>The propaganda campaign in %s1_City was a miserable failure, as the rioting broke out again. This is what you get for choosing the lowest bidder.</French>
+		<German>Die Propagandakampagne in %s1_City war ein erbärmlicher Fehlschlag, als die Unruhen wieder ausbrachen. Das bekommen Sie, wenn Sie den günstigsten Bieter wählen.</German>
+		<Italian>The propaganda campaign in %s1_City was a miserable failure, as the rioting broke out again. This is what you get for choosing the lowest bidder.</Italian>
+		<Spanish>The propaganda campaign in %s1_City was a miserable failure, as the rioting broke out again. This is what you get for choosing the lowest bidder.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTONOMY_END_MESSAGE</Tag>
+		<English>The wide autonomy granted to %s1_City has been repealed.</English>
+		<French>The wide autonomy granted to %s1_City has been repealed.</French>
+		<German>Die große Autonomie, die %s1_City gewährt wurde, wurde aufgehoben.</German>
+		<Italian>The wide autonomy granted to %s1_City has been repealed.</Italian>
+		<Spanish>The wide autonomy granted to %s1_City has been repealed.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTONOMY_RIOT_MESSAGE</Tag>
+		<English>%s1_City just held an independence referendum, which the pro-independence party won and the rioting broke out again. When will this populist nonsense end?</English>
+		<French>%s1_City just held an independence referendum, which the pro-independence party won and the rioting broke out again. When will this populist nonsense end?</French>
+		<German>%s1_City hat gerade ein Unabhängigkeitsreferendum abgehalten, das von der Unabhängigkeitspartei gewonnen wurde und die Ausschreitungen erneut ausbrachen. Wann wird dieser populistische Unsinn enden?</German>
+		<Italian>%s1_City just held an independence referendum, which the pro-independence party won and the rioting broke out again. When will this populist nonsense end?</Italian>
+		<Spanish>%s1_City just held an independence referendum, which the pro-independence party won and the rioting broke out again. When will this populist nonsense end?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_SHOCK</Tag>
+		<English>The inhabitants of %s1_City doubt their beliefs upon hearing the news of %s2_Religion.</English>
+		<French>The inhabitants of %s1_City doubt their beliefs upon hearing the news of %s2_Religion.</French>
+		<German>e Einwohner von %s1_City bezweifeln ihren Glauben, als sie die Nachricht von %s2_Religion hören.</German>
+		<Italian>The inhabitants of %s1_City doubt their beliefs upon hearing the news of %s2_Religion.</Italian>
+		<Spanish>The inhabitants of %s1_City doubt their beliefs upon hearing the news of %s2_Religion.</Spanish>
+	</TEXT>
+		<TEXT>
+		<Tag>TXT_KEY_UNIT_INTERCEPT_AIRCRAFT</Tag>
+		<English>[ICON_BULLET]Can Intercept Aircraft (%d1_Amount%% Interception Power)</English>
+		<French>[ICON_BULLET]Peut intercepter des avions (%d1_Amount%% de chance)</French>
+		<German>[ICON_BULLET]Kann Luftfahrzeuge abfangen (Wahrscheinlichkeit: %d1_Amount%%)</German>
+		<Italian>[ICON_BULLET]Pu&#242; intercettare gli aerei (%d1_Amount%% di probabilit&#224;)</Italian>
+		<Spanish>[ICON_BULLET]Puede interceptar aeronaves (probabilidad del %d1_Amount%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EVADE_INTERCEPTION</Tag>
+		<English>[ICON_BULLET]Can Evade Interception (%d1_Amount%% Evasion Power)</English>
+		<French>[ICON_BULLET]Peut &#233;chapper &#224; une interception (%d1_Amount%% de chance)</French>
+		<German>[ICON_BULLET]Kann Abfangman&#246;ver abwehren (Wahrscheinlichkeit: %d1_Amount%%)</German>
+		<Italian>[ICON_BULLET]Pu&#242; evitare l'intercettazione (%d1_Amount%% di probabilit&#224;)</Italian>
+		<Spanish>[ICON_BULLET]Puede eludir la intercepci&#243;n (probabilidad del %d1_Amount%%)</Spanish>
+	</TEXT>
+</Civ4GameText>

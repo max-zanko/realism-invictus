@@ -1,0 +1,23 @@
+PolyCount for Israeli Cuirassier:
+1368
+
+Uses Cuirassier animations.
+
+Art/Units/Cuirassier/Cuirassier.kfm
+
+Transplanted from Capo's Israeli Musketman to the Cuirassier animation. No idea where the musketman came from; Capo may have made it.
+
+
+FULL CREDITS
+Concept: The Capo, possibly others
+Design: mechaerik, The Capo, possibly others
+
+
+
+
+
+MMMMM  EEEEE  CCCCC  HH HH  AAAAA  EEEEE  RRRRR  IIIII  K   K
+M M M  E      C      HH HH  AA AA  E      R   R    I    K  K
+M M M  EEEE   C      HHHHH  AAAAA  EEEE   RRRRR    I    KKK
+M M M  E      C      HH HH  AA AA  E      R  R     I    K  K
+M M M  EEEEE  CCCCC  HH HH  AA AA  EEEEE  R   R  IIIII  K   K

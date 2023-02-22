@@ -1,0 +1,16 @@
+PolyCount for Austrian Eisenritter:
+1303
+
+Uses Knight Animations:
+Art/Units/Knight/knight.kfm
+
+Made by taking the knight, giving him the Charlemagne Heavy Cavalry Horse, the Warlord's shield, and the Warlord's sword. 
+Then I replaced the knight with the Charlemagne Heavy Swordsman. I did none of the textures. 
+I did however, resize the 256x256 shield/sword texture to a more managable 128x128. 
+The original is included labeled as english_weapons256.dds, and can be used if you remove the 256 part of the name.
+
+
+Credits:
+Concept: mechaerik
+Design: mechaerik
+Textures: unknown (possibly Danrell)
