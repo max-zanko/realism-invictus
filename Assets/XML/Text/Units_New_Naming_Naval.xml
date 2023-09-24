@@ -1091,7 +1091,7 @@
   <!-- BEGIN: UNITCLASS_STEAMER -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_STEAMER</Tag>
-		<English>Freighter</English>
+		<English>Troopship</English>
 		<French>
 			<Text>Navire &#224; vapeur</Text>
 			<Gender>Male</Gender>

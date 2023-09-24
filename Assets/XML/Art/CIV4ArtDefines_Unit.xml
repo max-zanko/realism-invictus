@@ -47926,9 +47926,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/China/Type 96/Centurion.nif</NIF>
-			<KFM>Art/Units/Unique/Shared/LC_MBT_Early_Centurion/Centurion.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/China/Type 96/Centurion.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/China/Type 96/T72.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/T72/T72.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/China/Type 96/T72.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -48978,7 +48978,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/China/Type 99/Leopard2A5.nif</NIF>
 			<KFM>Art/Units/ModernArmor/ModernArmor.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/China/Type 99/Leopard2A5.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/China/Type 99/Leopard2A5_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -51224,7 +51224,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MODERN_GUNSHIP_RUSSIA</Type>
 			<Button>Art/Interface/Buttons/Units/modern_gunship_russia.dds</Button>
-			<fScale>0.4</fScale>
+			<fScale>0.5</fScale>
 			<fInterfaceScale>0.7</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -63816,7 +63816,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Russia/sukhoi_PAK_FA/JetFighter.nif</NIF>
 			<KFM>Art/Units/JetFighter/JetFighter.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Russia/sukhoi_PAK_FA/JetFighter_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Russia/sukhoi_PAK_FA/JetFighter.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/JetFighterShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -65357,7 +65357,7 @@
 			<Type>ART_DEF_UNIT_JETBOMBER</Type>
 			<Button>Art/Interface/Buttons/Units/strategic_jet_bomber.dds</Button>
 			<fScale>0.60</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/AB_Jet_Bomber_Strat_Late/b52.nif</NIF>
@@ -65386,7 +65386,7 @@
 			<Type>ART_DEF_UNIT_JETBOMBER_AMERICA</Type>
 			<Button>Art/Interface/Buttons/Units/strategic_jet_bomber_america (B52).dds</Button>
 			<fScale>0.60</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/AB_Jet_Bomber_Strat_Late_America/B52.nif</NIF>
@@ -65586,6 +65586,35 @@
 			<ActionSound>AS3D_UN_JET_COMMAND_PATROL</ActionSound>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_STEALTH_BOMBER_CHINA</Type>
+			<Button>Art/Interface/Buttons/Units/stealth_bomber_china.dds</Button>
+			<fScale>0.55</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/China/AB_Bomber_Adv_China/tu-160.nif</NIF>
+			<KFM>Art/Units/StealthBomber/StealthBomber.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/China/AB_Bomber_Adv_China/tu-160.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/StealthBomberShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.7</fShadowScale>
+			</ShadowDef>
+			<iDamageStates>4</iDamageStates>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bSmoothMove>1</bSmoothMove>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<PatrolSound>AS3D_UN_JET_PATROL</PatrolSound>
+			<SelectionSound>AS3D_UN_JET_COMMAND_PATROL</SelectionSound>
+			<ActionSound>AS3D_UN_JET_COMMAND_PATROL</ActionSound>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_STEALTH_BOMBER_RUSSIA</Type>
 			<Button>Art/Interface/Buttons/Units/stealth_bomber_russia (Tu160).dds</Button>
 			<fScale>0.55</fScale>
@@ -65730,6 +65759,35 @@
 			<SelectionSound>AS3D_UN_FIGHTER_COMMAND_PATROL</SelectionSound>
 			<ActionSound>AS3D_UN_FIGHTER_COMMAND_PATROL</ActionSound>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_UCAV_CHINA</Type>
+			<Button>Art/Interface/Buttons/Units/ucav_china.dds</Button>
+			<fScale>0.40</fScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/China/AB_UCAV_BZK-006/tu_95.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Tu-95/tu_95.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/China/AB_UCAV_BZK-006/tu_95.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/BomberShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.75</fShadowScale>
+			</ShadowDef>
+			<iDamageStates>4</iDamageStates>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bSmoothMove>1</bSmoothMove>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<PatrolSound>AS3D_UN_FIGHTER_PATROL</PatrolSound>
+			<SelectionSound>AS3D_UN_FIGHTER_COMMAND_PATROL</SelectionSound>
+			<ActionSound>AS3D_UN_FIGHTER_COMMAND_PATROL</ActionSound>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_STEALTH_BOMBER_UKRAINE</Type>
 			<Button>Art/Interface/Buttons/Units/stealth_bomber_russia (Tu160).dds</Button>
@@ -70550,13 +70608,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_STEAMER</Type>
 			<Button>Art/Interface/Buttons/Units/steamer.dds</Button>
-			<fScale>0.55</fScale>
-			<fInterfaceScale>1.3</fInterfaceScale>
+			<fScale>0.9</fScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/NT_Freighter/steamer.nif</NIF>
 			<KFM>Art/Units/Transport/Transport.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Default/NT_Freighter/steamer.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Default/NT_Freighter/steamer_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TransportShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -96188,6 +96246,39 @@
 				<AudioRunTypeEnd>ENDSTEP_TANK</AudioRunTypeEnd>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MOBILE_CHINA</Type>
+			<Button>Art/Interface/Buttons/Units/ifv.dds</Button>
+			<fScale>0.43</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/China/LI_Inf_IFV_China/MechanizedInfantry.nif</NIF>
+			<KFM>Art/Units/MechanizedInfantry/MechanizedInfantry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/China/LI_Inf_IFV_China/MechanizedInfantry_fx.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/MechInfantryShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<iDamageStates>4</iDamageStates>
+			<TrailDefinition>
+				<Texture>Art/Shared/tanktread.dds</Texture>
+				<fWidth>1.0</fWidth>
+				<fLength>180.0</fLength>
+				<fTaper>0.0</fTaper>
+				<fFadeStartTime>0.2</fFadeStartTime>
+				<fFadeFalloff>0.35</fFadeFalloff>
+			</TrailDefinition>
+			<fBattleDistance>0.5</fBattleDistance>
+			<fRangedDeathTime>0.12</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop>LOOPSTEP_TANK</AudioRunTypeLoop>
+				<AudioRunTypeEnd>ENDSTEP_TANK</AudioRunTypeEnd>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MOBILE_EAST_BLOC_DESERT</Type>
 			<Button>Art/Interface/Buttons/Units/infantry_mobile_east_bloc (BMP).dds</Button>

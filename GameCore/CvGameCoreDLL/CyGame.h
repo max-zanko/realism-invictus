@@ -166,6 +166,7 @@ public:
 	bool isSimultaneousTeamTurns();
 
 	bool isFinalInitialized();
+	void setScreenDimensions(int iWidth, int iHeight); // smcpoc	
 
 	// MOD - START - Inquisition
 	bool isRequireStateReligionForReligionRemoval() const;

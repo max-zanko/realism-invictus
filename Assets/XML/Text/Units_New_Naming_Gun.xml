@@ -7893,14 +7893,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_CHINESE</Tag>
-		<English>IFV (Type 86)</English>
+		<English>IFV (ZBD-04)</English>
 		<French>
 			<Text>VBCI Asiatique</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Fernost-Type 86 IFV</Text>
+			<Text>ZBD-04 IFV</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

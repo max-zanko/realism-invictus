@@ -668,6 +668,12 @@ bool CyGame::isFinalInitialized()
 	return m_pGame ? m_pGame->isFinalInitialized() : false;
 }
 
+// smcpoc:
+void CyGame::setScreenDimensions(int iWidth, int iHeight)
+{
+	m_pGame->setScreenDimensions(iWidth, iHeight);
+}
+
 // MOD - START - Inquisition
 bool CyGame::isRequireStateReligionForReligionRemoval() const
 {

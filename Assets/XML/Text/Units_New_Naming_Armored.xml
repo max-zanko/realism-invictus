@@ -4840,24 +4840,24 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_CHINA</Tag>
-		<English>Improved MBT (Type 96)</English>
+		<English>Improved MBT (Type 88)</English>
 		<French>
-			<Text>Type 96</Text>
+			<Text>Type 88</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Type 96</Text>
+			<Text>Type 88</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
 		<Italian>
-			<Text>Type 96</Text>
+			<Text>Type 88</Text>
 			<Gender>Male</Gender>
 			<Plural>0:0</Plural>
 		</Italian>
 		<Spanish>
-			<Text>Type 96</Text>
+			<Text>Type 88</Text>
 			<Gender>Male</Gender>
 			<Plural>0:0</Plural>
 		</Spanish>

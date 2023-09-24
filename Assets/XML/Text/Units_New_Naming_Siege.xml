@@ -2231,24 +2231,24 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_CHINA</Tag>
-		<English>Mobile Artillery (PLZ-05)</English>
+		<English>Mobile Artillery (PLZ-07)</English>
 		<French>
-			<Text>PLZ-05</Text>
+			<Text>PLZ-07</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>PLZ-05</Text>
+			<Text>PLZ-07</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
 		<Italian>
-			<Text>PLZ-05</Text>
+			<Text>PLZ-07</Text>
 			<Gender>Male</Gender>
 			<Plural>0:0</Plural>
 		</Italian>
 		<Spanish>
-			<Text>PLZ-05</Text>
+			<Text>PLZ-07</Text>
 			<Gender>Male</Gender>
 			<Plural>0:0</Plural>
 		</Spanish>

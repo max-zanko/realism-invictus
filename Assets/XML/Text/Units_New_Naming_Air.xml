@@ -8224,6 +8224,30 @@
 			<Plural>0:1</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STEALTH_BOMBER_CHINA</Tag>
+		<English>Advanced Bomber (Xian H-20)</English>
+		<French>
+			<Text>B-2 Spirit</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Stealth-Bomber (Xian H-20)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Bombardiere invisibile:Bombardieri invisibili</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Bombardero invisible:Bombarderos invisibles</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Spanish>
+	</TEXT>	
   	<TEXT>
 		<Tag>TXT_KEY_UNIT_STEALTH_BOMBER_RUSSIA</Tag>
 		<English>Advanced Bomber (Tu-160 Belyy Lebed)</English>
@@ -10370,27 +10394,51 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_UCAV_OKHOTNIK</Tag>
-		<English>UCAV (S-70 Okhotnik-B)</English>
+		<English>UCAV (Kronshtadt Orion)</English>
 		<French>
-			<Text>UCAV (S-70 Okhotnik-B)</Text>
+			<Text>UCAV (Kronshtadt Orion)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>UCAV (S-70 Okhotnik-B)</Text>
+			<Text>UCAV (Kronshtadt Orion)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
 		<Italian>
-			<Text>UCAV (S-70 Okhotnik-B)</Text>
+			<Text>UCAV (Kronshtadt Orion)</Text>
 			<Gender>Male</Gender>
 			<Plural>0:0</Plural>
 		</Italian>
 		<Spanish>
-			<Text>UCAV (S-70 Okhotnik-B)</Text>
+			<Text>UCAV (Kronshtadt Orion)</Text>
 			<Gender>Male</Gender>
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_UCAV_CHINA</Tag>
+		<English>UCAV (BZK-006)</English>
+		<French>
+			<Text>UCAV (BZK-006)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>UCAV (BZK-006)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>UCAV (BZK-006)</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>UCAV (BZK-006)</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<!-- END:   UNITCLASS_UCAV -->
 </Civ4GameText>

@@ -1072,7 +1072,7 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 	{
 		if (iTheirRoundDamage > 0)
 		{
-			int iExperience = attackXPValue();
+			int iExperience = std::max(1, attackXPValue());
 			iExperience = (iExperience * iOurStrength) / std::max(1, iTheirStrength);
 			iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
 			// MOD - START - Advanced Experience Limits
@@ -5167,7 +5167,7 @@ bool CvUnit::airBomb(int iX, int iY)
 				// < Air Combat Experience Start >
 				if(GC.getGameINLINE().isExperienceGainByDestroyingImprovements())
 				{
-					int iExperience = attackXPValue();
+					int iExperience = std::max(1, attackXPValue());
 					iExperience = (GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense()/iExperience)/2;
 					iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
 					changeExperience(iExperience, maxXPValue(), false, pPlot->getOwnerINLINE() == getOwnerINLINE(), !isBarbarian());
@@ -5202,7 +5202,7 @@ bool CvUnit::airBomb(int iX, int iY)
 
 					if(GC.getGameINLINE().isExperienceGainByDestroyingRoutes())
 					{
-						int iExperience = attackXPValue();
+						int iExperience = std::max(1, attackXPValue());
 						iExperience = (GC.getRouteInfo(pPlot->getRouteType()).getAirBombDefense()/iExperience)/2;
 						iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
 						changeExperience(iExperience, maxXPValue(), false, pPlot->getOwnerINLINE() == getOwnerINLINE(), !isBarbarian());

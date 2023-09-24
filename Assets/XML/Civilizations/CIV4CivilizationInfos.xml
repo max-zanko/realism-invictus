@@ -5072,6 +5072,14 @@
 					<UnitType>UNIT_CLOSE_AIR_SUPPORT_CHINA</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_STEALTH_BOMBER</UnitClassType>
+					<UnitType>UNIT_STEALTH_BOMBER_CHINA</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>UNIT_UCAV_CHINA</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_WW1_TANK</UnitClassType>
 					<UnitType>UNIT_TANK_WW1_CHINA</UnitType>
 				</Unit>

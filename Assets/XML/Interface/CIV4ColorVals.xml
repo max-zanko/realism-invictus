@@ -99,16 +99,16 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_YIELD_FOOD</Type>
-			<fRed>0.99</fRed>
-			<fGreen>0.58</fGreen>
-			<fBlue>0.16</fBlue>
+			<fRed>0.80</fRed>
+			<fGreen>0.46</fGreen>
+			<fBlue>0.13</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_YIELD_PRODUCTION</Type>
-			<fRed>0.44</fRed>
-			<fGreen>0.56</fGreen>
-			<fBlue>0.74</fBlue>
+			<fRed>0.35</fRed>
+			<fGreen>0.45</fGreen>
+			<fBlue>0.60</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>

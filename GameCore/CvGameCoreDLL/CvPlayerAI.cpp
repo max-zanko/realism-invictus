@@ -1824,39 +1824,43 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
 
 		// Reasons to always raze
 
-		if( 2*pCity->getCulture(pCity->getPreviousOwner()) > pCity->getCultureThreshold(GC.getGameINLINE().culturalVictoryCultureLevel()) )
+		if(GC.getGameINLINE().culturalVictoryValid())
 		{
-			CvCity* pLoopCity;
-			int iLoop;
-			int iHighCultureCount = 1;
-
-			for( pLoopCity = GET_PLAYER(pCity->getPreviousOwner()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(pCity->getPreviousOwner()).nextCity(&iLoop) )
+			if( 2*pCity->getCulture(pCity->getPreviousOwner()) > pCity->getCultureThreshold(GC.getGameINLINE().culturalVictoryCultureLevel()) )
 			{
-				if( 2*pLoopCity->getCulture(pCity->getPreviousOwner()) > pLoopCity->getCultureThreshold(GC.getGameINLINE().culturalVictoryCultureLevel()) )
+				CvCity* pLoopCity;
+				int iLoop;
+				int iHighCultureCount = 1;
+
+				for( pLoopCity = GET_PLAYER(pCity->getPreviousOwner()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(pCity->getPreviousOwner()).nextCity(&iLoop) )
 				{
-					iHighCultureCount++;
-					if( iHighCultureCount >= GC.getGameINLINE().culturalVictoryNumCultureCities() )
+					if( 2*pLoopCity->getCulture(pCity->getPreviousOwner()) > pLoopCity->getCultureThreshold(GC.getGameINLINE().culturalVictoryCultureLevel()) )
 					{
-						// Raze city enemy needs for cultural victory unless we greatly over power them
-						// MOD - START - AI Plays To Win
-						if (GC.getGameINLINE().isOption(GAMEOPTION_AI_PLAYS_TO_WIN))
+						iHighCultureCount++;
+						if( iHighCultureCount >= GC.getGameINLINE().culturalVictoryNumCultureCities() )
 						{
-							logBBAI("  Razing enemy cultural victory city");
-							bRaze = true;
-						}
-						else
-						{
-							if( gPlayerLogLevel >= 1 )
+							// Raze city enemy needs for cultural victory unless we greatly over power them
+							// MOD - START - AI Plays To Win
+							if (GC.getGameINLINE().isOption(GAMEOPTION_AI_PLAYS_TO_WIN))
 							{
-								logBBAI("      %S is an enemy cultural center", pCity->getName().GetCString() );
+								logBBAI("  Razing enemy cultural victory city");
+								bRaze = true;
 							}
-							iRazeValue += 60;
+							else
+							{
+								if( gPlayerLogLevel >= 1 )
+								{
+									logBBAI("      %S is an enemy cultural center", pCity->getName().GetCString() );
+								}
+								iRazeValue += 60;
+							}
+							// MOD - END - AI Plays To Win
 						}
-						// MOD - END - AI Plays To Win
 					}
 				}
 			}
-		}
+		}	
+		
 
 		if( !bRaze )
 		{

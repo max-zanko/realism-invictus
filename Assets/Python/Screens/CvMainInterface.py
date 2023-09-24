@@ -339,6 +339,8 @@ class CvMainInterface:
 			screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
 		self.xResolution = screen.getXResolution()
 		self.yResolution = screen.getYResolution()
+		# smcpoc: Inform DLL of screen res
+		gc.getGame().setScreenDimensions(self.xResolution, self.yResolution)
 		
 # BUG - Raw Yields - begin
 		global g_bYieldView
@@ -5576,10 +5578,10 @@ class CvMainInterface:
 
 				if (iEpidemicProbability > 0):
 					szName = "EpidemicIcon"
-					screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("EPIDEMIC_START").getPath(), 258, 133, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )
+					screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("EPIDEMIC_INTPOS").getPath(), 258, 133, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )
 				else:
 					szName = "EpidemicIcon"
-					screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("EPIDEMIC_END").getPath(), 258, 133, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )
+					screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("EPIDEMIC_INTNEG").getPath(), 258, 133, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )
 				screen.show( szName )
 
 				if (iEpidemicProbability > 0):

@@ -155,6 +155,9 @@ void CyGamePythonInterface()
 		.def("isSimultaneousTeamTurns", &CyGame::isSimultaneousTeamTurns, "bool ()")
 
 		.def("isFinalInitialized", &CyGame::isFinalInitialized, "bool () - Returns whether or not the game initialization process has ended (game has started)")
+		// smcpoc:
+		.def("setScreenDimensions", &CyGame::setScreenDimensions, "void (int iWidth, int iHeight)")		
+		
 		// MOD - START - Inquisition
 		.def("isRequireStateReligionForReligionRemoval", &CyGame::isRequireStateReligionForReligionRemoval, "bool ()")
 		.def("setRequireStateReligionForReligionRemoval", &CyGame::setRequireStateReligionForReligionRemoval, "void (bool)")

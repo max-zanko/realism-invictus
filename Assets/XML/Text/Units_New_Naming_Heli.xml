@@ -1068,24 +1068,24 @@
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_RUSSIA</Tag>
-    <English>Advanced Gunship (Kamov Ka-50)</English>
+    <English>Advanced Gunship (Kamov Ka-52)</English>
     <French>
-      <Text>Kamov Ka-50</Text>
+      <Text>Kamov Ka-52</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </French>
     <German>
-      <Text>Kamov Ka-50</Text>
+      <Text>Kamov Ka-52</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
     <Italian>
-      <Text>Kamov Ka-50</Text>
+      <Text>Kamov Ka-52</Text>
       <Gender>Male</Gender>
       <Plural>0:0</Plural>
     </Italian>
     <Spanish>
-      <Text>Kamov Ka-50</Text>
+      <Text>Kamov Ka-52</Text>
       <Gender>Male</Gender>
       <Plural>0:0</Plural>
     </Spanish>

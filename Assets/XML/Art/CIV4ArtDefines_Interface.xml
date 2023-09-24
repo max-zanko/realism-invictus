@@ -1713,6 +1713,14 @@
 			<Path>Art/Interface/Buttons/Epidemic/epidemicend.dds</Path>
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
+			<Type>EPIDEMIC_INTPOS</Type>
+			<Path>Art/Interface/Buttons/Epidemic/epidemicpositive1.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
+			<Type>EPIDEMIC_INTNEG</Type>
+			<Path>Art/Interface/Buttons/Epidemic/epidemicnegative1.dds</Path>
+		</InterfaceArtInfo>		
+		<InterfaceArtInfo>
 			<Type>EPIDEMIC_KILL</Type>
 			<Path>Art/Interface/Buttons/Epidemic/epidemicdie.dds</Path>
 		</InterfaceArtInfo>
