@@ -2,6 +2,30 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<!-- BEGIN: UNITCLASS_WARRIOR -->
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_WARRIOR_ASIAN</Tag>
+		<English>Warrior (Asian)</English>
+		<French>
+			<Text>Guerrier Nordique</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Asiatischer Krieger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Nordic</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Nordic</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_NORDIC_WARRIOR</Tag>
 		<English>Warrior (Nordic)</English>
 		<French>

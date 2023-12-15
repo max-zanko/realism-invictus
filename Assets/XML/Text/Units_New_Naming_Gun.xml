@@ -1181,14 +1181,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FUSILIER_KHMER</Tag>
-		<English>Line Infantry (Siamese)</English>
+		<English>Line Infantry (Oudong)</English>
 		<French>
 			<Text>Line Infantry Siamois</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Siamesischer Linieninfanterist</Text>
+			<Text>Oudong Linieninfanterist</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -8687,14 +8687,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GRENADIER_KHMER</Tag>
-		<English>Grenadier (Siamese)</English>
+		<English>Grenadier (Oudong)</English>
 		<French>
 			<Text>Grenadier Siamois</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Siamesischer</Text>
+			<Text>Oudong-Grenadier</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

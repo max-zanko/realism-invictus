@@ -2115,6 +2115,10 @@
 					<UnitType>UNIT_HYAPIST_KHMER</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+					<UnitType>UNIT_WARRIOR_ASIAN</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
 					<UnitType>UNIT_AXEMAN_KHMER</UnitType>
 				</Unit>
@@ -5700,6 +5704,10 @@
 					<UnitClassType>UNITCLASS_BUDDHIST_SIDDHA</UnitClassType>
 					<UnitType>UNIT_BUDDHIST_SIDDHA_CHINA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+					<UnitType>UNIT_WARRIOR_ASIAN</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
 					<UnitType>UNIT_AXEMAN_CHINA</UnitType>

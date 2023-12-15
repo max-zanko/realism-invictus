@@ -85,7 +85,7 @@ public:
 			hardcoded in the EXE. These go through a bunch of calculations,
 			only part of which I've located in the debugger. Essentially,
 			there appears to be an adjustment proportional to the screen height. */
-		PlotIndicatorSize ffBaseSize(42, 68);
+		PlotIndicatorSize ffBaseSize(48, 96);
 		bool bAdjustToFoV = true;
 		bool bAdjustToRes = false;
 	#ifdef BUG_OPTIONS

@@ -565,7 +565,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER</Type>
-			<Button>Art/Interface/Buttons/Units/Archer_barbarian.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Archer.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -637,7 +637,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_VIKING</Type>
-			<Button>Art/Interface/Buttons/Units/archer_europe.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_europe2.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -661,7 +661,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_VIKING_V2</Type>
-			<Button>Art/Interface/Buttons/Units/archer_europe.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_europe2.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -685,7 +685,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_VIKING_V3</Type>
-			<Button>Art/Interface/Buttons/Units/archer_europe.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_europe2.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -733,7 +733,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_LITHUANIA</Type>
-			<Button>Art/Interface/Buttons/Units/archer_europe.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_europe2.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -757,7 +757,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_ARMENIA</Type>
-			<Button>Art/Interface/Buttons/Units/archer_persian.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_armenia.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -781,7 +781,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_AUSTRONESIA</Type>
-			<Button>Art/Interface/Buttons/Units/archer_indian2.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_austronesia.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -829,7 +829,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_BERBER</Type>
-			<Button>Art/Interface/Buttons/Units/archer_africa_north.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_berber.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -853,7 +853,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_CARTHAGE</Type>
-			<Button>Art/Interface/Buttons/Units/archer_middle_east.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_carthage.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -1045,7 +1045,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_ENGLAND</Type>
-			<Button>Art/Interface/Buttons/Units/archer_europe.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_england.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -1069,7 +1069,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_ENGLAND_V2</Type>
-			<Button>Art/Interface/Buttons/Units/archer_europe.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_england.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -1093,7 +1093,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_ENGLAND_V3</Type>
-			<Button>Art/Interface/Buttons/Units/archer_europe.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_england.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -1141,7 +1141,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_FRANCE</Type>
-			<Button>Art/Interface/Buttons/Units/archer_europe.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_france.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -1261,7 +1261,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_INCAN</Type>
-			<Button>Art/Interface/Buttons/Units/archer_native.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_inca.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -1381,7 +1381,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_MAYA</Type>
-			<Button>Art/Interface/Buttons/Units/archer_native.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_maya.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -1549,7 +1549,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_ROMAN</Type>
-			<Button>Art/Interface/Buttons/Units/archer_hellenistic.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_rome.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -1693,7 +1693,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_SPAIN</Type>
-			<Button>Art/Interface/Buttons/Units/archer_europe.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_spain.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -1813,7 +1813,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_PONTUS</Type>
-			<Button>Art/Interface/Buttons/Units/archer_persian.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_armenia.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -1861,7 +1861,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_ABORIGINE</Type>
-			<Button>Art/Interface/Buttons/Units/archer_africa_south.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_polynesia.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -2005,7 +2005,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_HAIDA_INUIT</Type>
-			<Button>Art/Interface/Buttons/Units/archer_native_north.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_inuit.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -2077,7 +2077,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_ISRAEL</Type>
-			<Button>Art/Interface/Buttons/Units/archer_middle_east.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_barbarian.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -2101,7 +2101,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_KHMER</Type>
-			<Button>Art/Interface/Buttons/Units/archer_indian2.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_khmer.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -2125,7 +2125,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_PATAGONIA</Type>
-			<Button>Art/Interface/Buttons/Units/archer_native.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_inuit.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -2149,7 +2149,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARCHER_POLYNESIA</Type>
-			<Button>Art/Interface/Buttons/Units/archer_native.dds</Button>
+			<Button>Art/Interface/Buttons/Units/archer_polynesia.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>

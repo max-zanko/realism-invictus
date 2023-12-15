@@ -5152,7 +5152,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 
 				if (eConscript != NO_UNIT)
 				{
-					iValue += iGlobalWarConscript * iNumCities * 3;
+					iValue += iGlobalWarConscript * iNumCities * 6;
 				}
 			}
 			// MOD - END - Wartime Conscription
@@ -5731,8 +5731,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 						BuildingTypes eCivBuilding = (BuildingTypes)GC.getCivilizationInfo(kOwner.getCivilizationType()).getCivilizationBuildings(kBuilding.getBuildingYieldChangeBuildingClass(iMem));
 						if (eCivBuilding != NO_BUILDING)
 						{
-							iRawYieldValue += kBuilding.getBuildingYieldChangeValue(iMem) * getNumActiveBuilding(eCivBuilding) * 2;
-							iRawYieldValue += kBuilding.getBuildingYieldChangeValue(iMem) * kOwner.getNumCities() * 2;
+							iRawYieldValue += kBuilding.getBuildingYieldChangeValue(iMem) * getNumActiveBuilding(eCivBuilding) * 6;
 						}
 					}
 				}

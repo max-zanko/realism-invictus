@@ -3133,7 +3133,7 @@ int CvTeam::getResearchCost(TechTypes eTech, bool bGlobalModifiers, bool bTeamSi
 	}
 	else
 	{
-		iCost *= 130;
+		iCost *= 100 + (kHandicap.getPerCityResearchCostModifier() * (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities()));
 		iCost /= 100;
 	}
 	// MOD - END - Per City Research Cost
@@ -3146,6 +3146,11 @@ int CvTeam::getResearchCost(TechTypes eTech, bool bGlobalModifiers, bool bTeamSi
 		if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_PER_CITY_RESEARCH_COST))
 		{
 			iCost *= 100 + (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getPerCityResearchCostModifier() * getNumCities());
+			iCost /= 100;
+		}
+		else
+		{
+			iCost *= 100 + (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getPerCityResearchCostModifier() * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities());
 			iCost /= 100;
 		}
 

@@ -4756,6 +4756,10 @@
 					<UnitType>UNIT_BUDDHIST_SIDDHA_CHINA</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+					<UnitType>UNIT_WARRIOR_ASIAN</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
 					<UnitType>UNIT_AXEMAN_CHINA</UnitType>
 				</Unit>
@@ -11603,6 +11607,10 @@
 					<UnitType>UNIT_WORKER_JAPAN</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+					<UnitType>UNIT_WARRIOR_ASIAN</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_SKIRMISHER</UnitClassType>
 					<UnitType>UNIT_SKIRMISHER_ASIAN</UnitType>
 				</Unit>
@@ -12268,6 +12276,10 @@
 					<UnitClassType>UNITCLASS_KOREA_ONLY_2</UnitClassType>
 					<UnitType>UNIT_HWARANG_KOREA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+					<UnitType>UNIT_WARRIOR_ASIAN</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_ARCHER</UnitClassType>
 					<UnitType>UNIT_CHOSON_ARCHER</UnitType>
@@ -18042,6 +18054,10 @@
 					<UnitClassType>UNITCLASS_BUDDHIST_SIDDHA</UnitClassType>
 					<UnitType>UNIT_BUDDHIST_SIDDHA_CHINA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+					<UnitType>UNIT_WARRIOR_ASIAN</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
 					<UnitType>UNIT_AXEMAN_CHINA</UnitType>
