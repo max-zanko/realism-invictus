@@ -16,7 +16,7 @@
 			<iFreeUnits>1</iFreeUnits>
 			<iSpreadFactor>10</iSpreadFactor>
 			<GlobalReligionCommerces>
-				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
+				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 			</GlobalReligionCommerces>
@@ -47,7 +47,7 @@
 			<iFreeUnits>1</iFreeUnits>
 			<iSpreadFactor>20</iSpreadFactor>
 			<GlobalReligionCommerces>
-				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
+				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 			</GlobalReligionCommerces>
@@ -78,7 +78,7 @@
 			<iFreeUnits>5</iFreeUnits>
 			<iSpreadFactor>18</iSpreadFactor>
 			<GlobalReligionCommerces>
-				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
+				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 			</GlobalReligionCommerces>
@@ -109,7 +109,7 @@
 			<iFreeUnits>0</iFreeUnits>
 			<iSpreadFactor>12</iSpreadFactor>
 			<GlobalReligionCommerces>
-				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
+				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 			</GlobalReligionCommerces>
@@ -140,7 +140,7 @@
 			<iFreeUnits>0</iFreeUnits>
 			<iSpreadFactor>12</iSpreadFactor>
 			<GlobalReligionCommerces>
-				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
+				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 			</GlobalReligionCommerces>
@@ -171,7 +171,7 @@
 			<iFreeUnits>0</iFreeUnits>
 			<iSpreadFactor>12</iSpreadFactor>
 			<GlobalReligionCommerces>
-				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
+				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 			</GlobalReligionCommerces>
@@ -202,7 +202,7 @@
 			<iFreeUnits>0</iFreeUnits>
 			<iSpreadFactor>16</iSpreadFactor>
 			<GlobalReligionCommerces>
-				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
+				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 			</GlobalReligionCommerces>
@@ -233,7 +233,7 @@
 			<iFreeUnits>1</iFreeUnits>
 			<iSpreadFactor>12</iSpreadFactor>
 			<GlobalReligionCommerces>
-				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
+				<iGlobalReligionCommerce>1</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 				<iGlobalReligionCommerce>0</iGlobalReligionCommerce>
 			</GlobalReligionCommerces>

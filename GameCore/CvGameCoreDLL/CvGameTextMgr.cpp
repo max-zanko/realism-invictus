@@ -12264,8 +12264,10 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 
 	if (kBuilding.getGlobalReligionCommerce() != NO_RELIGION)
 	{
-		szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_PER_CITY_WITH", GC.getReligionInfo((ReligionTypes) kBuilding.getGlobalReligionCommerce()).getChar());
-		setCommerceChangeHelp(szBuffer, L"", L"", szFirstBuffer, GC.getReligionInfo((ReligionTypes) kBuilding.getGlobalReligionCommerce()).getGlobalReligionCommerceArray());
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_GOLD_PER_GLOBAL", (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6)));
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_RELIGION_PERCENTAGE_WITH", GC.getReligionInfo((ReligionTypes) kBuilding.getGlobalReligionCommerce()).getChar()));
+	
 	}
 
 	if (NO_CORPORATION != kBuilding.getFoundsCorporation())

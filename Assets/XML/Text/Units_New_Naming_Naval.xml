@@ -1116,125 +1116,29 @@
   <!-- END:   UNITCLASS_STEAMER -->
   <!-- BEGIN: UNITCLASS_TRANSPORT -->
  	<TEXT>
-		<Tag>TXT_KEY_UNIT_TRANSPORT_AMERICA</Tag>
-		<English>Transport (Liberty Ship)</English>
+		<Tag>TXT_KEY_UNIT_AAS</Tag>
+		<English>Amphibious Transport Dock</English>
 		<French>
-			<Text>Liberty Ship</Text>
+			<Text>Amphibious Transport Dock</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Liberty-Frachter</Text>
+			<Text>Amphibisches Transportdock</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
 		<Italian>
-			<Text>Liberty Ship</Text>
+			<Text>Amphibious Transport Dock</Text>
 			<Gender>Male</Gender>
 			<Plural>0:0</Plural>
 		</Italian>
 		<Spanish>
-			<Text>Liberty Ship</Text>
+			<Text>Amphibious Transport Dock</Text>
 			<Gender>Male</Gender>
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_TRANSPORT_ENGLAND</Tag>
-		<English>Transport (British)</English>
-		<French>
-			<Text>HMS Transport</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
-		<German>
-			<Text>HMS-Landungsboot</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-		<Italian>
-			<Text>HMS Transport</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>HMS Transport</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_TRANSPORT_GERMAN</Tag>
-		<English>Transport (German)</English>
-		<French>
-			<Text>Transportschiffe</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
-		<German>
-			<Text>Deutsches Landungsboot</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-		<Italian>
-			<Text>Transportschiffe</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Transportschiffe</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_TRANSPORT_JAPAN</Tag>
-		<English>Transport (Japanese)</English>
-		<French>
-			<Text>IJN Transport</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
-		<German>
-			<Text>Landungsboot der Kaiserlich Japanischen Marine</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-		<Italian>
-			<Text>IJN Transport</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>IJN Transport</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_TRANSPORT_RUSSIA</Tag>
-		<English>Transport (Russian)</English>
-		<French>
-			<Text>Russian Transport</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
-		<German>
-			<Text>Russisches Landungsboot</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-		<Italian>
-			<Text>Russian Transport</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Russian Transport</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
-	</TEXT> 
   <!-- END:   UNITCLASS_TRANSPORT -->
   <!-- BEGIN: UNITCLASS_TRIREME -->
 	<TEXT>

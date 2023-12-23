@@ -988,4 +988,20 @@
     <Italian>Order the air unit to bomb the city, improvement or route in the selected tile</Italian>
     <Spanish>Order the air unit to bomb the city, improvement or route in the selected tile</Spanish>
   </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GOLD_PER_GLOBAL</Tag>
+		<English>[SPACE]Up to %d1[ICON_GOLD] per turn (based on map size)</English>
+		<French>[SPACE]par ville avec : %F1_RelIcon</French>
+		<German>[SPACE]pro Stadt mit der Religion %F1_RelIcon</German>
+		<Italian>[SPACE]per una citt&#224; con %F1_RelIcon</Italian>
+		<Spanish>[SPACE]por cada ciudad con %F1_RelIcon</Spanish>
+	</TEXT>   
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_RELIGION_PERCENTAGE_WITH</Tag>
+		<English>[SPACE]from world % of %F1_RelIcon</English>
+		<French>[SPACE]par ville avec : %F1_RelIcon</French>
+		<German>[SPACE]pro Stadt mit der Religion %F1_RelIcon</German>
+		<Italian>[SPACE]per una citt&#224; con %F1_RelIcon</Italian>
+		<Spanish>[SPACE]por cada ciudad con %F1_RelIcon</Spanish>
+	</TEXT>  
 </Civ4GameText>

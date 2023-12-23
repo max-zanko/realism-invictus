@@ -7764,7 +7764,7 @@ void CvPlayerAI::AI_updateAttitudeCache(PlayerTypes ePlayer)
 	int iOurScore = g.getPlayerScore(getID());
 	m_abTheyFarAhead[ePlayer] = (iTheirScore * 10 > iOurScore * 15);
 	m_abTheyBarelyAhead[ePlayer] = (iTheirScore > iOurScore &&
-			iTheirScore - iOurScore < 25); // </advc.130c>
+			(iTheirScore - iOurScore < 25 || iTheirScore * 10 < iOurScore * 11)); // </advc.130c>
 	// <advc.sha> Now computed in subroutines
 	int iAttitude = AI_getFirstImpressionAttitude(ePlayer);
 	iAttitude += AI_getTeamSizeAttitude(ePlayer);
@@ -7773,9 +7773,9 @@ void CvPlayerAI::AI_updateAttitudeCache(PlayerTypes ePlayer)
 	// </advc.sha>
 	/*  advc.130c: Disable rank bonus for civs in the bottom half of the leaderboard.
 		Caveat in case this code fragment is re-activated: ranks start at 0. */
-	/*if ((GC.getGame().getPlayerRank(getID()) >= (GC.getGame().getCivPlayersEverAlive() / 2)) &&
-		  (GC.getGame().getPlayerRank(ePlayer) >= (GC.getGame().getCivPlayersEverAlive() / 2)))
-		iAttitude++;*/
+	if ((GC.getGame().getPlayerRank(getID()) >= (GC.getGameINLINE().countCivPlayersAlive() / 2)) &&
+		  (GC.getGame().getPlayerRank(ePlayer) >= (GC.getGameINLINE().countCivPlayersAlive() / 2)))
+		iAttitude++;
 	iAttitude += AI_getCloseBordersAttitude(ePlayer);
 	iAttitude += AI_getPeaceAttitude(ePlayer);
 	iAttitude += AI_getSameReligionAttitude(ePlayer);

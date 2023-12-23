@@ -3,6 +3,7 @@ bLoadSpecial=1
 Version=11
 BeginGame
 	Era=ERA_ANCIENT
+	Speed=GAMESPEED_REALISM
 	Calendar=CALENDAR_DEFAULT
 	Option=GAMEOPTION_NO_TECH_TRADING
 	Option=GAMEOPTION_PERMANENT_ALLIANCES
@@ -17,6 +18,7 @@ BeginGame
 	Victory=VICTORY_SPACE_RACE
 	Victory=VICTORY_DIPLOMATIC
 	GameTurn=0
+	MaxTurns=2200
 	MaxCityElimination=0
 	NumAdvancedStartPoints=1440
 	TargetScore=0
@@ -80,7 +82,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=11, (Saladin)
+	TeamID=11, (Umar ibn al-Khattab)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -185,7 +187,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=32, (Francisco Morazan)
+	TeamID=32, (Oz Beg Khan)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -422,7 +424,7 @@ BeginTeam
 	ContactWithTeam=8, (Elizabeth I)
 	ContactWithTeam=9, (Gustav II Adolf)
 	ContactWithTeam=10, (Louis XIV)
-	ContactWithTeam=11, (Saladin)
+	ContactWithTeam=11, (Umar ibn al-Khattab)
 	ContactWithTeam=12, (Genghis Khan)
 	ContactWithTeam=13, (Ivan III)
 	ContactWithTeam=14, (Bilge Khagan)
@@ -443,7 +445,7 @@ BeginTeam
 	ContactWithTeam=29, (Akbar I)
 	ContactWithTeam=30, (David)
 	ContactWithTeam=31, (Frederick II Hohenzollern)
-	ContactWithTeam=32, (Francisco Morazan)
+	ContactWithTeam=32, (Oz Beg Khan)
 	ContactWithTeam=33, ()
 	ContactWithTeam=34, ()
 	ContactWithTeam=35, ()
@@ -499,7 +501,7 @@ BeginTeam
 	AtWar=8, (Elizabeth I)
 	AtWar=9, (Gustav II Adolf)
 	AtWar=10, (Louis XIV)
-	AtWar=11, (Saladin)
+	AtWar=11, (Umar ibn al-Khattab)
 	AtWar=12, (Genghis Khan)
 	AtWar=13, (Ivan III)
 	AtWar=14, (Bilge Khagan)
@@ -520,7 +522,7 @@ BeginTeam
 	AtWar=29, (Akbar I)
 	AtWar=30, (David)
 	AtWar=31, (Frederick II Hohenzollern)
-	AtWar=32, (Francisco Morazan)
+	AtWar=32, (Oz Beg Khan)
 	AtWar=33, ()
 	AtWar=34, ()
 	AtWar=35, ()
@@ -1288,7 +1290,7 @@ BeginPlayer
 	LeaderType=LEADER_GUSTAV_ADOLF_II
 	LeaderName=Gustav II Adolf
 	CivDesc=Norse Tribes
-	CivShortDesc=Scandinavia Tribes
+	CivShortDesc=Scandinavia
 	CivAdjective=Norse
 	FlagDecal=Art/Interface/TeamColor/viking_tri.dds
 	WhiteFlag=1
@@ -1366,7 +1368,7 @@ BeginPlayer
 	LeaderType=LEADER_GENGHIS_KHAN
 	LeaderName=Genghis Khan
 	CivDesc=Mongolian Tribes
-	CivShortDesc=Mongolia Tribes
+	CivShortDesc=Mongolia
 	CivAdjective=Mongolian
 	FlagDecal=Art/Interface/TeamColor/Mongolia_tri.dds
 	WhiteFlag=1
@@ -1444,7 +1446,7 @@ BeginPlayer
 	LeaderType=LEADER_CARLOS
 	LeaderName=Carlos V
 	CivDesc=Iberian Tribes
-	CivShortDesc=Iberia Tribes
+	CivShortDesc=Iberia
 	CivAdjective=Iberian
 	FlagDecal=Art/Interface/TeamColor/Spain_tri.dds
 	WhiteFlag=1
@@ -1548,7 +1550,7 @@ BeginPlayer
 	LeaderType=LEADER_YUSUF_IBN_TASHFIN
 	LeaderName=Yusuf ibn Tashfin
 	CivDesc=Berber Tribes
-	CivShortDesc=Berbers Tribes
+	CivShortDesc=Berbers
 	CivAdjective=Berber
 	FlagDecal=Art/Interface/TeamColor/Berber_tri.dds
 	WhiteFlag=1
@@ -1574,7 +1576,7 @@ BeginPlayer
 	LeaderType=LEADER_JOHAN_DE_WITT
 	LeaderName=Jan de Witt
 	CivDesc=Dutch Tribes
-	CivShortDesc=Netherlands Tribes
+	CivShortDesc=Netherlands
 	CivAdjective=Dutch
 	FlagDecal=Art/Interface/TeamColor/Netherlands_def.dds
 	WhiteFlag=1
@@ -1601,7 +1603,7 @@ BeginPlayer
 	LeaderType=LEADER_BRIAN_BORU
 	LeaderName=Brian Boru
 	CivDesc=Celtic Tribes
-	CivShortDesc=Celtia Tribes
+	CivShortDesc=Celtia
 	CivAdjective=Celtic
 	FlagDecal=Art/Interface/TeamColor/celts_tri.dds
 	WhiteFlag=1
@@ -1627,7 +1629,7 @@ BeginPlayer
 	LeaderType=LEADER_HAMMURABI
 	LeaderName=Hammurabi
 	CivDesc=Mesopotamian Tribes
-	CivShortDesc=Babylon Tribes
+	CivShortDesc=Babylon
 	CivAdjective=Mesopotamian
 	FlagDecal=Art/Interface/TeamColor/Babylon_tri.dds
 	WhiteFlag=1
@@ -1653,7 +1655,7 @@ BeginPlayer
 	LeaderType=LEADER_MANNERHEIM
 	LeaderName=Mannerheim
 	CivDesc=Finnish Tribes
-	CivShortDesc=Finland Tribes
+	CivShortDesc=Finland
 	CivAdjective=Finnish
 	FlagDecal=Art/Interface/TeamColor/finland_tri.dds
 	WhiteFlag=1
@@ -1679,7 +1681,7 @@ BeginPlayer
 	LeaderType=LEADER_MITHRIDATES_VI_EUPATOR
 	LeaderName=Mithridates VI Eupator
 	CivDesc=Pontic Tribes
-	CivShortDesc=Pontus Tribes
+	CivShortDesc=Pontus
 	CivAdjective=Pontic
 	FlagDecal=Art/Interface/TeamColor/pontus_def.dds
 	WhiteFlag=1
@@ -1705,7 +1707,7 @@ BeginPlayer
 	LeaderType=LEADER_JOAO
 	LeaderName=Joao II
 	CivDesc=Portuguese Tribes
-	CivShortDesc=Portugal Tribes
+	CivShortDesc=Portugal
 	CivAdjective=Portuguese
 	FlagDecal=Art/Interface/TeamColor/Portugal_anc.dds
 	WhiteFlag=1
@@ -1757,7 +1759,7 @@ BeginPlayer
 	LeaderType=LEADER_BOHDAN_KHMELNYTSKY
 	LeaderName=Bohdan Khmelnytsky
 	CivDesc=Ukrainian Tribes
-	CivShortDesc=Ukraine Tribes
+	CivShortDesc=Ukraine
 	CivAdjective=Ukrainian
 	FlagDecal=Art/Interface/TeamColor/ukraine_tri.dds
 	WhiteFlag=1
@@ -1809,7 +1811,7 @@ BeginPlayer
 	LeaderType=LEADER_AKBAR
 	LeaderName=TXT_KEY_LEADER_AKBAR
 	CivDesc=Mughal Tribes
-	CivShortDesc=Mughalistan Tribes
+	CivShortDesc=Mughalistan
 	CivAdjective=Mughal
 	FlagDecal=Art/Interface/TeamColor/Mughal_tri.dds
 	WhiteFlag=1
@@ -1835,7 +1837,7 @@ BeginPlayer
 	LeaderType=LEADER_DAVID
 	LeaderName=David
 	CivDesc=Israeli Tribes
-	CivShortDesc=Israel Tribes
+	CivShortDesc=Israel
 	CivAdjective=Israeli
 	FlagDecal=Art/Interface/TeamColor/Israel_tri.dds
 	WhiteFlag=1
@@ -1886,9 +1888,9 @@ BeginPlayer
 	Team=32
 	LeaderType=LEADER_OZ_BEG_KHAN
 	LeaderName=TXT_KEY_LEADER_OZ_BEG_KHAN
-	CivDesc=TXT_KEY_CIV_TARTAR_DESC
-	CivShortDesc=TXT_KEY_CIV_TARTAR_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_TARTAR_ADJECTIVE
+	CivDesc=Tartar Tribes
+	CivShortDesc=Tataria
+	CivAdjective=Tartar
 	FlagDecal=Art/Interface/TeamColor/tatar_def.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_TARTAR
@@ -5010,7 +5012,6 @@ BeginPlot
 	isNOfRiver
 	RiverWEDirection=3
 	isWOfRiver
-	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=25,
@@ -5480,7 +5481,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=38
-	BonusType=BONUS_MARBLE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	TeamReveal=25,
@@ -5488,7 +5488,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=7,y=39
-	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=25,
@@ -5999,6 +5998,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_CELT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=8,y=46
@@ -6496,7 +6502,6 @@ BeginPlot
 	x=9,y=47
 	RiverNSDirection=0
 	isWOfRiver
-	BonusType=BONUS_SILVER
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
@@ -6917,7 +6922,6 @@ BeginPlot
 	x=10,y=39
 	isNOfRiver
 	RiverWEDirection=3
-	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=15,
@@ -8343,6 +8347,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_CELT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 	TeamReveal=15,
 EndPlot
 BeginPlot
@@ -8363,6 +8374,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_CELT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=13,y=45
@@ -9403,7 +9421,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=15,y=67
-	BonusType=BONUS_POTATO
+	FeatureType=FERTILE_SOIL_GRASS, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -10125,6 +10143,13 @@ BeginPlot
 	x=17,y=26
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_BERBER, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=17,y=27
@@ -10828,7 +10853,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=18,y=68
-	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	FeatureType=FERTILE_SOIL_GRASS, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=21,
@@ -11170,6 +11195,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_CELT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=19,y=46
@@ -11619,6 +11651,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_CELT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=20,y=44
@@ -12489,6 +12528,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=22,y=36
+	BonusType=BONUS_FISH
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 EndPlot
@@ -14641,7 +14681,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=26,y=61
-	BonusType=BONUS_MARBLE
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
@@ -14675,7 +14714,6 @@ BeginPlot
 	x=26,y=65
 	RiverNSDirection=0
 	isWOfRiver
-	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -15069,6 +15107,7 @@ BeginPlot
 	x=27,y=52
 	RiverNSDirection=0
 	isWOfRiver
+	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=10,
@@ -15673,7 +15712,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=28,y=61
-	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=8,
@@ -17025,11 +17063,11 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_COMPOSITE_BOWMAN_ROME, UnitOwner=77, (Barbarian)
+		UnitType=UNIT_AXEMAN_GREECE, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
+		UnitAIType=UNITAI_ATTACK_CITY
 	EndUnit
 	BeginCity
 		CityOwner=77, (Barbarian)
@@ -17408,6 +17446,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_BERBER, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=32,y=22
@@ -18042,13 +18087,6 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	BeginUnit
-		UnitType=UNIT_SWORDSMAN_SPAIN, UnitOwner=77, (Barbarian)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_BARBARIAN
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK
-	EndUnit
 EndPlot
 BeginPlot
 	x=33,y=34
@@ -18066,13 +18104,6 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_SWORDSMAN_SPAIN, UnitOwner=77, (Barbarian)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_BARBARIAN
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK
-	EndUnit
 EndPlot
 BeginPlot
 	x=33,y=36
@@ -18551,13 +18582,6 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	BeginUnit
-		UnitType=UNIT_ARCHER_SPAIN, UnitOwner=77, (Barbarian)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_BARBARIAN
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
 EndPlot
 BeginPlot
 	x=34,y=33
@@ -18594,13 +18618,6 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	BeginUnit
-		UnitType=UNIT_SWORDSMAN_SPAIN, UnitOwner=77, (Barbarian)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_BARBARIAN
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK
-	EndUnit
 EndPlot
 BeginPlot
 	x=34,y=38
@@ -22951,6 +22968,13 @@ BeginPlot
 	x=43,y=11
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_BERBER, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=43,y=12
@@ -24245,6 +24269,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_GERMAN, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=45,y=50
@@ -25266,6 +25297,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_GERMAN, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=47,y=53
@@ -26180,6 +26218,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_GERMAN, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=49,y=41
@@ -26783,7 +26828,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=50,y=48
-	BonusType=BONUS_COW
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=17,
@@ -26794,6 +26838,7 @@ BeginPlot
 	isNOfRiver
 	RiverWEDirection=3
 	isWOfRiver
+	BonusType=BONUS_COW
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -30228,6 +30273,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_HYAPIST_NORDIC, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=56,y=81
@@ -30344,13 +30396,6 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_AXEMAN_GREECE, UnitOwner=77, (Barbarian)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_BARBARIAN
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_CITY
-	EndUnit
 EndPlot
 BeginPlot
 	x=57,y=20
@@ -30360,13 +30405,6 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	BeginUnit
-		UnitType=UNIT_CROSSBOWMAN_GREECE, UnitOwner=77, (Barbarian)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_BARBARIAN
-		FacingDirection=4
-		UnitAIType=UNITAI_COUNTER
-	EndUnit
 EndPlot
 BeginPlot
 	x=57,y=21
@@ -30698,6 +30736,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_NORDIC, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=57,y=66
@@ -33212,6 +33257,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_PONTUS, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=62,y=36
@@ -33916,6 +33968,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_NORDIC, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=63,y=65
@@ -38324,13 +38383,6 @@ BeginPlot
 	x=72,y=19
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_AXEMAN_GREECE, UnitOwner=77, (Barbarian)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_BARBARIAN
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK_CITY
-	EndUnit
 EndPlot
 BeginPlot
 	x=72,y=20
@@ -38821,9 +38873,8 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=73,y=12
-	BonusType=BONUS_LEMON
-	TerrainType=TERRAIN_PLAINS
-	PlotType=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
 EndPlot
 BeginPlot
 	x=73,y=13
@@ -38943,7 +38994,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=73,y=34
-	BonusType=BONUS_SILVER
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -39052,6 +39102,7 @@ BeginPlot
 	isNOfRiver
 	RiverWEDirection=1
 	isWOfRiver
+	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
@@ -39835,6 +39886,7 @@ BeginPlot
 	x=75,y=9
 	RiverNSDirection=2
 	isWOfRiver
+	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	Player77Culture=2, (Barbarian)
@@ -39857,7 +39909,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=75,y=13
-	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 EndPlot
@@ -40344,6 +40395,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_ARABIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=76,y=9
@@ -41536,6 +41594,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_BABYLON, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=78,y=28
@@ -41961,12 +42026,11 @@ BeginPlot
 	isNOfRiver
 	RiverWEDirection=3
 	isWOfRiver
-	TerrainType=TERRAIN_PLAINS
+	TerrainType=TERRAIN_DESERT
 	PlotType=1
 EndPlot
 BeginPlot
 	x=79,y=12
-	BonusType=BONUS_GOLD
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
 	TeamReveal=30,
@@ -42193,6 +42257,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_STEPPE, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=79,y=45
@@ -43031,7 +43102,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=81,y=9
-	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 EndPlot
@@ -43645,6 +43715,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_BABYLON, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=82,y=26
@@ -43708,6 +43785,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_ARMENIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=82,y=35
@@ -44104,6 +44188,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_ARABIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=83,y=18
@@ -44168,7 +44259,6 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=83,y=28
-	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -45085,7 +45175,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_ARCHER_ARABIA, UnitOwner=11, (Saladin)
+		UnitType=UNIT_ARCHER_ARABIA, UnitOwner=11, (Umar ibn al-Khattab)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -45093,7 +45183,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_ARABIAN_SETTLER, UnitOwner=11, (Saladin)
+		UnitType=UNIT_ARABIAN_SETTLER, UnitOwner=11, (Umar ibn al-Khattab)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -45599,7 +45689,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=86,y=0
-	FeatureType=FERTILE_SOIL_GRASS, FeatureVariety=0
+	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=11,
@@ -46668,6 +46758,13 @@ BeginPlot
 	x=88,y=12
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_HYAPIST_ARABIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=88,y=13
@@ -47025,7 +47122,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_ARCHER_MONGOL, UnitOwner=32, (Francisco Morazan)
+		UnitType=UNIT_ARCHER_MONGOL, UnitOwner=32, (Oz Beg Khan)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -47033,7 +47130,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=32, (Francisco Morazan)
+		UnitType=UNIT_SETTLER, UnitOwner=32, (Oz Beg Khan)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -48721,6 +48818,13 @@ BeginPlot
 	x=92,y=10
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_HYAPIST_ARABIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=92,y=11
@@ -49360,6 +49464,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_BABYLON, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=93,y=29
@@ -49428,6 +49539,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_ARMENIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=93,y=39
@@ -50386,6 +50504,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_ARMENIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=95,y=36
@@ -68206,6 +68331,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_HYAPIST_INDIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=132,y=4
@@ -68287,6 +68419,7 @@ BeginPlot
 	x=132,y=13
 	RiverNSDirection=2
 	isWOfRiver
+	BonusType=BONUS_GEMS
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 EndPlot
@@ -69820,6 +69953,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_INDIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=135,y=16
@@ -70305,6 +70445,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_INDIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=136,y=18
@@ -71822,6 +71969,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_HYAPIST_INDIA, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BARBARIAN
+		FacingDirection=4
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
 EndPlot
 BeginPlot
 	x=139,y=25
@@ -72180,7 +72334,6 @@ BeginPlot
 	isNOfRiver
 	RiverWEDirection=3
 	isWOfRiver
-	BonusType=BONUS_MARBLE
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
@@ -72656,7 +72809,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=141,y=0
-	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=3,
@@ -73163,7 +73316,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=142,y=0
-	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=3,
@@ -73179,7 +73332,6 @@ BeginPlot
 	x=142,y=2
 	isNOfRiver
 	RiverWEDirection=3
-	BonusType=BONUS_GEMS
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
@@ -73703,7 +73855,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=143,y=1
-	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=3,
@@ -74257,14 +74409,13 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=144,y=1
-	BonusType=BONUS_HORSE
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=3,
 EndPlot
 BeginPlot
 	x=144,y=2
-	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=3,
@@ -74801,13 +74952,13 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=145,y=2
-	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 EndPlot
 BeginPlot
 	x=145,y=3
-	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 EndPlot

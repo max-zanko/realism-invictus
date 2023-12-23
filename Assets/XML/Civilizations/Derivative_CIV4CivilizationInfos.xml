@@ -431,10 +431,6 @@
 					<UnitClassType>UNITCLASS_PREDREADNOUGHT</UnitClassType>
 					<UnitType>UNIT_PREDREADNOUGHT_AUSTRIA</UnitType>
 				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
-					<UnitType>UNIT_TRANSPORT_GERMAN</UnitType>
-				</Unit>
 				<!-- END:AUSTRIAN (RENAISSANCE - LATER) + GERMANIC (WHEN NEEDED) UNITS -->
 			</Units>
 			<FreeUnitClasses>
@@ -6741,10 +6737,6 @@
 					<UnitType>UNIT_UCAV_REAPER</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
-					<UnitType>UNIT_TRANSPORT_AMERICA</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_IRONCLAD_FRIGATE</UnitClassType>
 					<UnitType>UNIT_IRONCLAD_FRIGATE_TEXAS</UnitType>
 				</Unit>
@@ -7240,10 +7232,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_SUBMARINE</UnitClassType>
 					<UnitType>UNIT_SUBMARINE_RUSSIA</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
-					<UnitType>UNIT_TRANSPORT_RUSSIA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_EARLY_FIGHTER</UnitClassType>

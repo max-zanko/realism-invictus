@@ -556,10 +556,6 @@
 					<UnitType>UNIT_PADDLEWHEELER_AMERICA</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
-					<UnitType>UNIT_TRANSPORT_AMERICA</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_GALLEY</UnitClassType>
 					<UnitType>UNIT_GALLEY_NORDIC</UnitType>
 				</Unit>
@@ -6987,10 +6983,6 @@
 					<UnitType>UNIT_CARRIER_ENGLAND</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
-					<UnitType>UNIT_TRANSPORT_ENGLAND</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_ZEPPELIN</UnitClassType>
 					<UnitType>UNIT_ZEPPELIN_ENGLAND</UnitType>
 				</Unit>
@@ -8961,10 +8953,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_ATTACK_SUBMARINE</UnitClassType>
 					<UnitType>UNIT_ATTACK_SUBMARINE_GERMAN</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
-					<UnitType>UNIT_TRANSPORT_GERMAN</UnitType>
 				</Unit>
 			</Units>
 			<FreeUnitClasses>
@@ -11917,10 +11905,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_SUBMARINE</UnitClassType>
 					<UnitType>UNIT_SUBMARINE_JAPAN</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
-					<UnitType>UNIT_TRANSPORT_JAPAN</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_LIGHT_INFANTRY</UnitClassType>
@@ -16664,10 +16648,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_NUCLEAR_SUBMARINE</UnitClassType>
 					<UnitType>UNIT_NUCLEAR_SUBMARINE_RUSSIA</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_TRANSPORT</UnitClassType>
-					<UnitType>UNIT_TRANSPORT_RUSSIA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_EARLY_FIGHTER</UnitClassType>

@@ -2293,4 +2293,12 @@ bestimmten Epochen kann aber nicht modernisiert werden.</German>
 		<Italian>Questa &#232; l'unit&#224; equipaggiata con armi da fuoco pi&#249; potente. Si muove pi&#249; velocemente delle altre unit&#224; e ha la possibilit&#224; di intercettare gli aerei nemici. Inizia con la promozione [COLOR_HIGHLIGHT_TEXT]Marcia[COLOR_REVERT].</Italian>
 		<Spanish>&#201;sta es la unidad con armas de p&#243;lvora m&#225;s fuerte. Se mueve m&#225;s r&#225;pido que otras unidades de infanter&#237;a y tiene una probabilidad de interceptar aeronaves enemigas.  Empieza con el ascenso de [COLOR_HIGHLIGHT_TEXT]Marcha[COLOR_REVERT].</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TRANSPORT_STRATEGY</Tag>
+		<English>While late-game naval [COLOR_UNIT_TEXT]Transport[COLOR_REVERT] units may have different sizes and speeds, they are all able to cross ocean tiles and are extremely vulnerable to planes and modern warships.</English>
+		<French>Le [COLOR_UNIT_TEXT]transport[COLOR_REVERT] est un cargo pouvant transporter 4 unit&#233;s et naviguer en haute mer, mais reste extr&#234;mement vuln&#233;rable face aux avions et aux navires de guerre modernes.</French>
+		<German>[COLOR_UNIT_TEXT]Transportschiffe[COLOR_REVERT] sind Frachter, die bis zu 4 Einheiten transportieren und auch das offene Meer befahren k&#246;nnen. Flugzeugen und modernen Kriegsschiffen haben sie allerdings nur wenig entgegenzusetzen.</German>
+		<Italian>Il [COLOR_UNIT_TEXT]trasporto[COLOR_REVERT] &#232; una nave mercantile. Pu&#242; trasportare fino a quattro unit&#224; e pu&#242; transitare sulle caselle oceaniche, ma &#232; estremamente vulnerabile agli attacchi di aerei e navi da guerra moderne.</Italian>
+		<Spanish>El [COLOR_UNIT_TEXT]Transporte[COLOR_REVERT] es un barco de carga. Puede llevar hasta cuatro unidades y entrar en las casillas de oc&#233;ano, pero es muy vulnerable a los aviones y a los barcos de guerra modernos.</Spanish>
+	</TEXT>	
 </Civ4GameText>

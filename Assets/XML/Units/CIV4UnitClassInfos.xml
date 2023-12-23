@@ -2516,6 +2516,21 @@
 			<DetrimentTypes/>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_AAS</Type>
+			<Description>TXT_KEY_UNIT_AAS</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<iRoleCostModifier>500</iRoleCostModifier>
+			<DefaultUnit>UNIT_AAS</DefaultUnit>
+			<Roles>
+				<Role>UNITROLE_SEA_TRANSPORT</Role>
+			</Roles>
+			<AidTypes/>
+			<DetrimentTypes/>
+		</UnitClassInfo>		
+		<UnitClassInfo>
 			<Type>UNITCLASS_PRIVATEER</Type>
 			<Description>TXT_KEY_UNIT_PRIVATEER</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>

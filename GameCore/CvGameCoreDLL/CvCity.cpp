@@ -11338,7 +11338,7 @@ int CvCity::getBuildingCommerceByBuilding(CommerceTypes eIndex, BuildingTypes eB
 
 				if (GC.getBuildingInfo(eBuilding).getGlobalReligionCommerce() != NO_RELIGION)
 				{
-					iCommerce += (GC.getReligionInfo((ReligionTypes)(GC.getBuildingInfo(eBuilding).getGlobalReligionCommerce())).getGlobalReligionCommerce(eIndex) * GC.getGameINLINE().countReligionLevels((ReligionTypes)(GC.getBuildingInfo(eBuilding).getGlobalReligionCommerce()))) * getNumActiveBuilding(eBuilding);
+					iCommerce += (GC.getReligionInfo((ReligionTypes)(GC.getBuildingInfo(eBuilding).getGlobalReligionCommerce())).getGlobalReligionCommerce(eIndex) * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6 * GC.getGameINLINE().calculateReligionPercent((ReligionTypes)(kBuilding.getGlobalReligionCommerce())) / 100 * getNumActiveBuilding(eBuilding));
 				}
 
 				if (GC.getBuildingInfo(eBuilding).getGlobalCorporationCommerce() != NO_CORPORATION)
@@ -11536,7 +11536,7 @@ int CvCity::getAdditionalBaseCommerceRateByBuildingImpl(CommerceTypes eIndex, Bu
 			}
 			if (kReplacedBuilding.getGlobalReligionCommerce() != NO_RELIGION)
 			{
-				iExtraRate -= GC.getReligionInfo((ReligionTypes)(kReplacedBuilding.getGlobalReligionCommerce())).getGlobalReligionCommerce(eIndex) * GC.getGameINLINE().countReligionLevels((ReligionTypes)(kReplacedBuilding.getGlobalReligionCommerce())) * iNumBuildings;
+				iExtraRate -= GC.getReligionInfo((ReligionTypes)(kReplacedBuilding.getGlobalReligionCommerce())).getGlobalReligionCommerce(eIndex) * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6 * GC.getGameINLINE().calculateReligionPercent((ReligionTypes)(kReplacedBuilding.getGlobalReligionCommerce())) / 100 * iNumBuildings;
 			}
 			if (kReplacedBuilding.getGlobalCorporationCommerce() != NO_CORPORATION)
 			{
@@ -11620,7 +11620,7 @@ int CvCity::getAdditionalBaseCommerceRateByBuildingImpl(CommerceTypes eIndex, Bu
 	}
 	if (kBuilding.getGlobalReligionCommerce() != NO_RELIGION)
 	{
-		iExtraRate += GC.getReligionInfo((ReligionTypes)(kBuilding.getGlobalReligionCommerce())).getGlobalReligionCommerce(eIndex) * GC.getGameINLINE().countReligionLevels((ReligionTypes)(kBuilding.getGlobalReligionCommerce()));
+		iExtraRate += GC.getReligionInfo((ReligionTypes)(kBuilding.getGlobalReligionCommerce())).getGlobalReligionCommerce(eIndex) * GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6 * GC.getGameINLINE().calculateReligionPercent((ReligionTypes)(kBuilding.getGlobalReligionCommerce())) / 100;
 	}
 	if (kBuilding.getGlobalCorporationCommerce() != NO_CORPORATION)
 	{
