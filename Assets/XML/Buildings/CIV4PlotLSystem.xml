@@ -5814,6 +5814,66 @@
 		</ArtRef>
 		<ArtRef Name="art:silk_crop">
 			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::2x2_01_Silk_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:silk_crop</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:silk_crop">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::2x2_01_Silk_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:silk_crop</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>
+		<ArtRef Name="art:silk_crop">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::2x2_01_Silk_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:silk_crop</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:silk_crop">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::2x2_01_Silk_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:silk_crop</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>
+		<ArtRef Name="art:silk_crop">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::2x2_01_Silk_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:silk_crop</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:silk_crop">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::2x2_01_Silk_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:silk_crop</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>		
+		<ArtRef Name="art:silk_crop">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::2x2_01_Silk_Worked</Attribute>
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
 			<Attribute Class="Bonus">BONUS_SILK</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
@@ -5869,6 +5929,54 @@
 			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
 			<Scale>0.8</Scale>
 		</ArtRef>
+		<ArtRef Name="art:SILK_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:SILK_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:SILK_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:SILK_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:SILK_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:SILK_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>		
 		<ArtRef Name="art:SILK_PLANTATION_RACK">
 			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Silk/Silk_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -5943,6 +6051,87 @@
 			<Scale>0.6</Scale>
 			<Rotate>+45</Rotate>
 		</ArtRef>
+		<ArtRef Name="art:dye_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::2x2_01_Dye_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:dye_crop</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:dye_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::2x2_01_Dye_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:dye_crop</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:dye_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::2x2_01_Dye_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:dye_crop</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:dye_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::2x2_01_Dye_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:dye_crop</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:dye_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::2x2_01_Dye_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:dye_crop</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:dye_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::2x2_01_Dye_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:dye_crop</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>		
 		<ArtRef Name="art:dye_crop">
 			<!-- when worked by plantation -->
 			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::2x2_01_Dye_Worked</Attribute>
@@ -6027,6 +6216,54 @@
 			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
 			<Scale>0.8</Scale>
 		</ArtRef>
+		<ArtRef Name="art:DYE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:DYE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:DYE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:DYE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:DYE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:DYE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>		
 		<ArtRef Name="art:DYE_PLANTATION_RACK">
 			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Dye/Dye_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -6170,6 +6407,81 @@
 		<ArtRef Name="art:spice_crop">
 			<!-- when worked by plantation -->
 			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::2x2_01_Spice_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:Spice_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::2x2_01_Spice_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:spice_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::2x2_01_Spice_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:Spice_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::2x2_01_Spice_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:spice_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::2x2_01_Spice_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:Spice_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::2x2_01_Spice_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>		
+		<ArtRef Name="art:spice_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::2x2_01_Spice_Worked</Attribute>
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_DRAVIDIA</Attribute>
 			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
@@ -6271,6 +6583,54 @@
 			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
 			<Scale>0.8</Scale>
 		</ArtRef>
+		<ArtRef Name="art:SPICE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:SPICE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:SPICE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:SPICE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:SPICE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:SPICE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>		
 		<ArtRef Name="art:SPICE_PLANTATION_RACK">
 			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Spices/Spices_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_DRAVIDIA</Attribute>
@@ -6388,7 +6748,7 @@
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
 			<Scale>0.8</Scale>
 			<Rotate>+45</Rotate>
 		</ArtRef>
@@ -6401,10 +6761,85 @@
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
 			<Scale>0.6</Scale>
 			<Rotate>+45</Rotate>
 		</ArtRef>
+		<ArtRef Name="art:cofwe_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::2x2_01_Cofwe_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:Cofwe_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::2x2_01_Cofwe_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:cofwe_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::2x2_01_Cofwe_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:Cofwe_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::2x2_01_Cofwe_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:cofwe_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::2x2_01_Cofwe_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:Cofwe_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::2x2_01_Cofwe_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>		
 		<ArtRef Name="art:cofwe_crop">
 			<!-- when worked by plantation -->
 			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::2x2_01_Cofwe_Worked</Attribute>
@@ -6413,7 +6848,7 @@
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
 			<Scale>0.8</Scale>
 			<Rotate>+45</Rotate>
 		</ArtRef>
@@ -6426,7 +6861,7 @@
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
 			<Scale>0.6</Scale>
 			<Rotate>+45</Rotate>
 		</ArtRef>
@@ -6438,7 +6873,7 @@
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
 			<Scale>0.8</Scale>
 			<Rotate>+45</Rotate>
 		</ArtRef>
@@ -6451,7 +6886,7 @@
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
 			<Scale>0.6</Scale>
 			<Rotate>+45</Rotate>
 		</ArtRef>
@@ -6463,7 +6898,7 @@
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
 			<Scale>0.8</Scale>
 			<Rotate>+45</Rotate>
 		</ArtRef>
@@ -6476,7 +6911,7 @@
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
 			<Scale>0.6</Scale>
 			<Rotate>+45</Rotate>
 		</ArtRef>
@@ -6488,7 +6923,7 @@
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bBonusImprovedOnly:0</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:spice_crop</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:Cofwe_crop</Attribute>
 			<Scale>0.8</Scale>
 			<Rotate>+45</Rotate>
 		</ArtRef>
@@ -6509,6 +6944,54 @@
 			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
 			<Scale>0.8</Scale>
 		</ArtRef>
+		<ArtRef Name="art:COFWE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:COFWE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:COFWE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:COFWE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:COFWE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:COFWE_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>		
 		<ArtRef Name="art:COFWE_PLANTATION_RACK">
 			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Coffee/Cofwes_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -6611,40 +7094,6 @@
 			<Attribute Class="Scalar">szBatchGroup:lemqe_crop</Attribute>
 			<Scale>0.8</Scale>
 			<Rotate>+45</Rotate>
-		</ArtRef>
-		<!-- Lemon improvement crap -->
-		<ArtRef Name="art:LEMON_PLANTATION_RACK">
-			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Lemon/Lemqes_LSystem.nif::1x3_01_Rack_NotWorked</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_FOOD</Attribute>
-			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
-			<Attribute Class="Bonus">BONUS_LEMON</Attribute>
-			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
-			<Scale>0.8</Scale>
-		</ArtRef>
-		<ArtRef Name="art:LEMQE_PLANTATION_RACK">
-			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Lemon/Lemqes_LSystem.nif::1x3_01_Rack_Worked</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_FOOD</Attribute>
-			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
-			<Attribute Class="Bonus">BONUS_LEMON</Attribute>
-			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
-			<Scale>0.8</Scale>
-		</ArtRef>
-		<ArtRef Name="art:LEMON_PLANTATION_GRINDER">
-			<!-- worked pool -->
-			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Lemon/Lemqes_Grinder_Worked.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Terrain/Resources/Lemon/Lemqes_Grinder_Worked.kfm</Attribute>
-			<Attribute Class="Scalar">iPlayAnimationID:0</Attribute>
-			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
-			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
-			<Attribute Class="Scalar">bCutTrees:1</Attribute>
-			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-		</ArtRef>
-		<ArtRef Name="art:LEMQE_PLANTATION_GRINDER">
-			<!-- unworked pool -->
-			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Lemon/Lemqes_LSystem.nif::1x2_01_Grinder_NotWorked</Attribute>
-			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
-			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
-			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 		</ArtRef>
 		<!-- TIMBER crops -->
 		<ArtRef Name="art:olives_crop">
@@ -6787,6 +7236,81 @@
 		<ArtRef Name="art:tobacco_crop">
 			<!-- when worked by plantation -->
 			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::2x2_01_Tobacco_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:tobacco_crop</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:Tobacco_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::2x2_01_Tobacco_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:tobacco_crop</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:tobacco_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::2x2_01_Tobacco_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:tobacco_crop</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:Tobacco_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::2x2_01_Tobacco_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:tobacco_crop</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:tobacco_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::2x2_01_Tobacco_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:tobacco_crop</Attribute>
+			<Scale>0.8</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>
+		<ArtRef Name="art:Tobacco_crop">
+			<!-- when improved but not worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::2x2_01_Tobacco_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:0</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">bBonusWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:tobacco_crop</Attribute>
+			<Scale>0.6</Scale>
+			<Rotate>+45</Rotate>
+		</ArtRef>		
+		<ArtRef Name="art:tobacco_crop">
+			<!-- when worked by plantation -->
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::2x2_01_Tobacco_Worked</Attribute>
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
 			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
@@ -6863,6 +7387,54 @@
 			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
 			<Scale>0.8</Scale>
 		</ArtRef>
+		<ArtRef Name="art:TOBACCO_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:TOBACCO_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:TOBACCO_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:TOBACCO_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:TOBACCO_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::1x3_01_Rack_NotWorked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
+		<ArtRef Name="art:TOBACCO_PLANTATION_RACK">
+			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::1x3_01_Rack_Worked</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>		
 		<ArtRef Name="art:TOBACCO_PLANTATION_RACK">
 			<Attribute Class="Scalar">NIF:Art/Terrain/Resources/Tobacco/Tobacco.nif::1x3_01_Rack_NotWorked</Attribute>
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -7074,7 +7646,8 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation.kfm</Attribute>
-			<Scale>0.9</Scale>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Scale>0.9</Scale>		
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION</Attribute>
@@ -7084,7 +7657,9 @@
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Ind.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-13</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION</Attribute>
@@ -7094,8 +7669,40 @@
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Modern.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-13</Translate>				
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_SILK,!BONUS_DYE,!BONUS_SUGAR,!BONUS_SPICES,!BONUS_COTTON,!BONUS_CANNABIS,!BONUS_COFFEE,!BONUS_LEMON</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_SILK,!BONUS_DYE,!BONUS_SUGAR,!BONUS_SPICES,!BONUS_COTTON,!BONUS_CANNABIS,!BONUS_COFFEE,!BONUS_LEMON</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_SILK,!BONUS_DYE,!BONUS_SUGAR,!BONUS_SPICES,!BONUS_COTTON,!BONUS_CANNABIS,!BONUS_COFFEE,!BONUS_LEMON</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>		
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_INDUSTRIAL">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_INDUSTRIAL</Attribute>
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_SILK,!BONUS_DYE,!BONUS_SUGAR,!BONUS_SPICES,!BONUS_COTTON,!BONUS_CANNABIS,!BONUS_COFFEE,!BONUS_LEMON</Attribute>
@@ -7104,6 +7711,7 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_INDUSTRIAL">
@@ -7114,7 +7722,9 @@
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Ind.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_INDUSTRIAL">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_INDUSTRIAL</Attribute>
@@ -7124,7 +7734,9 @@
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Modern.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_FOOD">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_FOOD</Attribute>
@@ -7134,6 +7746,7 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_FOOD">
@@ -7144,7 +7757,9 @@
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Ind.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_FOOD">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_FOOD</Attribute>
@@ -7154,7 +7769,9 @@
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Modern.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_DRAVIDIA">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_DRAVIDIA</Attribute>
@@ -7164,6 +7781,7 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Dravidian_pepper/plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_DRAVIDIA">
@@ -7174,7 +7792,9 @@
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Ind.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_DRAVIDIA">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_DRAVIDIA</Attribute>
@@ -7184,7 +7804,9 @@
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Modern.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -7194,6 +7816,7 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Persia_Caravan/plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
@@ -7204,7 +7827,9 @@
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Ind.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -7214,7 +7839,9 @@
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Modern.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_CARTHAGE</Attribute>
@@ -7224,6 +7851,7 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Carthage_Plantation/plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
@@ -7234,7 +7862,9 @@
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Ind.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_CARTHAGE</Attribute>
@@ -7244,7 +7874,9 @@
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Modern.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_ETHIOPIA">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_ETHIOPIA</Attribute>
@@ -7254,7 +7886,9 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Ethiopia_Plantation/plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_ETHIOPIA">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_ETHIOPIA</Attribute>
@@ -7264,7 +7898,9 @@
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Ind.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_ETHIOPIA">
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_ETHIOPIA</Attribute>
@@ -7274,7 +7910,9 @@
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation/Plantation_Modern.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation/Plantation_Modern.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<!-- SILK -->
 		<ArtRef Name="art:silk_crop">
@@ -7302,6 +7940,51 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<!-- ancient worked silk plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_SPINNER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<!-- ancient worked silk plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_SPINNER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<!-- ancient worked silk plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_SPINNER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>		
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- ancient worked silk plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -7348,6 +8031,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- modern worked silk plantation -->
@@ -7363,6 +8047,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- modern worked silk plantation -->
@@ -7378,6 +8063,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- modern worked silk plantation -->
@@ -7393,6 +8079,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- modern worked silk plantation -->
@@ -7408,6 +8095,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- modern worked silk plantation -->
@@ -7423,6 +8111,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- unworked ancient silk plantation -->
@@ -7440,6 +8129,51 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<!-- unworked ancient silk plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">iCropArea:10</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_SPINNER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<!-- unworked ancient silk plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">iCropArea:10</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_SPINNER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<!-- unworked ancient silk plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_SILK</Attribute>
+			<Attribute Class="Scalar">iCropArea:10</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_SPINNER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SILK_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>		
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked ancient silk plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -7486,6 +8220,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- unworked modern silk plantation -->
@@ -7501,6 +8236,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked modern silk plantation -->
@@ -7516,6 +8252,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked modern silk plantation -->
@@ -7531,6 +8268,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- unworked modern silk plantation -->
@@ -7546,6 +8284,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- unworked modern silk plantation -->
@@ -7561,6 +8300,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:BONUS_SILK">
 			<Attribute Class="Bonus">BONUS_SILK</Attribute>
@@ -7587,6 +8327,54 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<!-- worked ancient dye plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">iCropArea:24</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_POOL</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<!-- worked ancient dye plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">iCropArea:24</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_POOL</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<!-- worked ancient dye plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">iCropArea:24</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_POOL</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>		
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked ancient dye plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -7633,6 +8421,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- worked modern dye plantation -->
@@ -7648,6 +8437,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked modern dye plantation -->
@@ -7663,6 +8453,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked modern dye plantation -->
@@ -7678,6 +8469,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- worked modern dye plantation -->
@@ -7693,6 +8485,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- worked modern dye plantation -->
@@ -7708,6 +8501,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- unworked ancient dye plantation -->
@@ -7725,6 +8519,51 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<!-- unworked ancient dye plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">iCropArea:10</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_POOL</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<!-- unworked ancient dye plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">iCropArea:10</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_POOL</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<!-- unworked ancient dye plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_DYE</Attribute>
+			<Attribute Class="Scalar">iCropArea:10</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_POOL</Attribute>
+			<Attribute Class="Scalar">szExtra:art:DYE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>		
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked ancient dye plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -7771,6 +8610,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- unworked modern dye plantation -->
@@ -7786,6 +8626,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked modern dye plantation -->
@@ -7801,6 +8642,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked modern dye plantation -->
@@ -7816,6 +8658,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- unworked modern dye plantation -->
@@ -7831,6 +8674,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- unworked modern dye plantation -->
@@ -7846,6 +8690,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:BONUS_DYE">
 			<!-- unworked dye -->
@@ -7901,6 +8746,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_INDUSTRIAL">
 			<!-- worked modern cannabis plantation -->
@@ -7916,6 +8762,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_INDUSTRIAL">
 			<!-- unworked ancient cannabis plantation -->
@@ -7947,6 +8794,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_INDUSTRIAL">
 			<!-- unworked modern cannabis plantation -->
@@ -7962,6 +8810,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:BONUS_CANNABIS">
 			<!-- unworked cannabis -->
@@ -8004,6 +8853,54 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<!-- worked ancient spices plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<!-- worked ancient spices plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<!-- worked ancient spices plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>		
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked ancient spices plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -8070,6 +8967,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- worked ancient spices plantation -->
@@ -8086,6 +8984,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_DRAVIDIA">
 			<!-- worked ancient spices plantation -->
@@ -8102,6 +9001,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_DRAVIDIA">
 			<!-- worked ancient spices plantation -->
@@ -8118,6 +9018,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked ancient spices plantation -->
@@ -8134,6 +9035,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked ancient spices plantation -->
@@ -8150,6 +9052,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- worked ancient spices plantation -->
@@ -8166,6 +9069,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- worked ancient spices plantation -->
@@ -8182,6 +9086,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- unworked ancient spices plantation -->
@@ -8200,6 +9105,54 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<!-- unworked ancient spices plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">iCropArea:8</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Scale>0.75</Scale>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<!-- unworked ancient spices plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">iCropArea:8</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Scale>0.75</Scale>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<!-- unworked ancient spices plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_SPICES</Attribute>
+			<Attribute Class="Scalar">iCropArea:8</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:SPICE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Scale>0.75</Scale>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>		
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_DRAVIDIA">
 			<!-- unworked ancient spices plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_DRAVIDIA</Attribute>
@@ -8266,6 +9219,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- unworked modern spices plantation -->
@@ -8282,6 +9236,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_DRAVIDIA">
 			<!-- unworked modern spices plantation -->
@@ -8298,6 +9253,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked modern spices plantation -->
@@ -8314,6 +9270,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- unworked modern spices plantation -->
@@ -8330,6 +9287,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:BONUS_SPICES">
 			<!-- unworked spice -->
@@ -8428,6 +9386,54 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<!-- worked ancient coffee plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<!-- worked ancient coffee plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<!-- worked ancient coffee plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>		
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked ancient coffee plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -8494,6 +9500,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked ancient coffee plantation -->
@@ -8510,6 +9517,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- worked ancient coffee plantation -->
@@ -8526,6 +9534,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_ETHIOPIA">
 			<!-- worked ancient coffee plantation -->
@@ -8542,6 +9551,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- worked ancient coffee plantation -->
@@ -8558,6 +9568,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked ancient coffee plantation -->
@@ -8574,6 +9585,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- worked ancient coffee plantation -->
@@ -8590,6 +9602,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_ETHIOPIA">
 			<!-- worked ancient coffee plantation -->
@@ -8606,6 +9619,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- unworked ancient coffee plantation -->
@@ -8617,13 +9631,61 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation_Plain/Plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
-			<Scale>0.9</Scale>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.9</Scale>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<!-- unworked ancient coffee plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">iCropArea:8</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<!-- unworked ancient coffee plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">iCropArea:8</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>			
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<!-- unworked ancient coffee plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_COFFEE</Attribute>
+			<Attribute Class="Scalar">iCropArea:8</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_GRINDER</Attribute>
+			<Attribute Class="Scalar">szExtra:art:COFWE_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>			
+		</ArtRef>		
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked ancient coffee plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -8706,6 +9768,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- unworked modern coffee plantation -->
@@ -8722,6 +9785,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_ETHIOPIA">
 			<!-- unworked modern coffee plantation -->
@@ -8738,6 +9802,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- unworked modern coffee plantation -->
@@ -8754,6 +9819,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked modern coffee plantation -->
@@ -8770,6 +9836,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- unworked modern coffee plantation -->
@@ -8786,6 +9853,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_ETHIOPIA">
 			<!-- unworked modern coffee plantation -->
@@ -8802,6 +9870,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:BONUS_COFFEE">
 			<!-- unworked coffee -->
@@ -8832,8 +9901,6 @@
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_FOOD</Attribute>
 			<Attribute Class="Bonus">BONUS_LEMON</Attribute>
 			<Attribute Class="Scalar">iCropArea:16</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_GRINDER</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_RACK</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation_Plain/Plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
@@ -8849,8 +9916,6 @@
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_FOOD</Attribute>
 			<Attribute Class="Bonus">BONUS_LEMON</Attribute>
 			<Attribute Class="Scalar">iCropArea:16</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_GRINDER</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_RACK</Attribute>
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation_Plain/Plantation_Ind.nif</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -8859,14 +9924,13 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_FOOD">
 			<!-- worked ancient lemon plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_FOOD</Attribute>
 			<Attribute Class="Bonus">BONUS_LEMON</Attribute>
 			<Attribute Class="Scalar">iCropArea:16</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_GRINDER</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_RACK</Attribute>
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation_Plain/Plantation_Modern.nif</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -8875,14 +9939,13 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_FOOD">
 			<!-- unworked ancient lemon plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_FOOD</Attribute>
 			<Attribute Class="Bonus">BONUS_LEMON</Attribute>
 			<Attribute Class="Scalar">iCropArea:8</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_GRINDER</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_RACK</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation_Plain/Plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
@@ -8898,8 +9961,6 @@
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_FOOD</Attribute>
 			<Attribute Class="Bonus">BONUS_LEMON</Attribute>
 			<Attribute Class="Scalar">iCropArea:8</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_GRINDER</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_RACK</Attribute>
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation_Plain/Plantation_Ind.nif</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -8908,14 +9969,13 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_FOOD">
 			<!-- unworked modern lemon plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_FOOD</Attribute>
 			<Attribute Class="Bonus">BONUS_LEMON</Attribute>
 			<Attribute Class="Scalar">iCropArea:8</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_GRINDER</Attribute>
-			<Attribute Class="Scalar">szExtra:art:LEMQE_PLANTATION_RACK</Attribute>
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation_Plain/Plantation_Modern.nif</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -8924,6 +9984,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:BONUS_LEMON">
 			<!-- unworked lemon -->
@@ -8956,13 +10017,15 @@
 			<Attribute Class="Scalar">iCropArea:16</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Logging/Logging.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Lumbermill/Lumbermill.kfm</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Camp/Camp.kfm</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.8</Scale>
+			<Translate>-8,0</Translate>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_CAMP_TIMBER">
 			<!-- worked ancient olives plantation -->
@@ -8978,6 +10041,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.8</Scale>
+			<Translate>-7,-1</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_CAMP_TIMBER">
 			<!-- unworked ancient olives plantation -->
@@ -8986,13 +10050,15 @@
 			<Attribute Class="Scalar">iCropArea:16</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Logging/Logging.nif</Attribute>
-			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Lumbermill/Lumbermill.kfm</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Camp/Camp.kfm</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Scale>0.8</Scale>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
+			<Translate>-8,0</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_CAMP_TIMBER">
 			<!-- unworked modern olives plantation -->
@@ -9008,6 +10074,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.8</Scale>
+			<Translate>-7,-1</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:BONUS_TIMBER">
 			<!-- unworked olives -->
@@ -9064,6 +10131,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_INDUSTRIAL">
 			<!-- worked ancient cotton plantation -->
@@ -9079,6 +10147,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_INDUSTRIAL">
 			<!-- unworked ancient cotton plantation -->
@@ -9090,6 +10159,7 @@
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Plantation_Plain/Plantation.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
@@ -9125,6 +10195,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:BONUS_COTTON">
 			<!-- unworked cotton -->
@@ -9166,6 +10237,51 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<!-- worked ancient tobacco plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:TOBACCO_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<!-- worked ancient tobacco plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:TOBACCO_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<!-- worked ancient tobacco plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">iCropArea:16</Attribute>
+			<Attribute Class="Scalar">szExtra:art:TOBACCO_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.75</Scale>
+		</ArtRef>				
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked ancient tobacco plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -9212,6 +10328,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>				
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked ancient tobacco plantation -->
@@ -9227,6 +10344,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>				
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_CARTHAGE">
 			<!-- worked ancient tobacco plantation -->
@@ -9242,6 +10360,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION">
 			<!-- worked ancient tobacco plantation -->
@@ -9257,6 +10376,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- worked ancient tobacco plantation -->
@@ -9304,6 +10424,51 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA1">
+			<!-- unworked ancient tobacco plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">iCropArea:8</Attribute>
+			<Attribute Class="Scalar">szExtra:art:TOBACCO_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Scale>0.75</Scale>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA2">
+			<!-- unworked ancient tobacco plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">iCropArea:8</Attribute>
+			<Attribute Class="Scalar">szExtra:art:TOBACCO_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Scale>0.75</Scale>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_TRANSOXIANA3">
+			<!-- unworked ancient tobacco plantation -->
+			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+			<Attribute Class="Bonus">BONUS_TOBACCO</Attribute>
+			<Attribute Class="Scalar">iCropArea:8</Attribute>
+			<Attribute Class="Scalar">szExtra:art:TOBACCO_PLANTATION_RACK</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Plantation_Plain/Plantation.kfm</Attribute>
+			<Scale>0.75</Scale>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
+			<Attribute Class="Scalar">bImprovementWorkedOnly:0</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>		
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked ancient tobacco plantation -->
 			<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
@@ -9350,6 +10515,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked modern tobacco plantation -->
@@ -9395,6 +10561,7 @@
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_PERSIA">
 			<!-- unworked modern tobacco plantation -->
@@ -9480,6 +10647,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_FOOD">
 			<!-- worked modern sugar plantation -->
@@ -9495,6 +10663,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_FOOD">
 			<!-- unworked ancient sugar plantation -->
@@ -9526,6 +10695,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_PLANTATION_FOOD">
 			<!-- unworked modern sugar plantation -->
@@ -9541,6 +10711,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.9</Scale>
+			<Translate>5,-9</Translate>			
 		</ArtRef>
 		<ArtRef Name="goal:BONUS_SUGAR">
 			<!-- unworked sugar -->
@@ -9832,12 +11003,14 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>-1,-1</Translate>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/an_eu_farm03.nif</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Scale>0.5</Scale>
+			<Translate>-1,0</Translate>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/med_eu_farm02.nif</Attribute>
@@ -9845,6 +11018,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>-1,-1</Translate>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/med_eu_farm03.nif</Attribute>
@@ -9852,6 +11026,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>-1,0</Translate>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/base_farm_ind_2.nif</Attribute>
@@ -9859,6 +11034,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>-3,-1</Translate>				
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/base_farm_ind_3.nif</Attribute>
@@ -9866,6 +11042,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>-3,1</Translate>				
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_MECH1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm_mech/mech_farm_2.nif</Attribute>
@@ -9873,6 +11050,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>-3,1</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_MECH2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm_mech/mech_farm_2.nif</Attribute>
@@ -9880,6 +11058,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>-3,1</Translate>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_MECH1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm02.nif</Attribute>
@@ -9887,6 +11066,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>-2,3</Translate>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_MECH2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm03.nif</Attribute>
@@ -9894,41 +11074,47 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>-2,3</Translate>
 		</ArtRef>
-		<ArtRef Name="art:IMPROVEMENT_FARM_MECH2">
+		<ArtRef Name="art:IMPROVEMENT_FARM_MECH3">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm/mod_eu_farm04.nif</Attribute>
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>-5,-2</Translate>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_SLAVE1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm_slave/slave1.nif</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Scale>0.25</Scale>
+			<Scale>0.3</Scale>
+			<Translate>-1,-1</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_SLAVE2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm_slave/slave2.nif</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Scale>0.25</Scale>
+			<Scale>0.3</Scale>
+			<Translate>-1,0</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_SLAVE_ROME1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm_slave_rome/slave1.nif</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Scale>0.25</Scale>
+			<Scale>0.4</Scale>
+			<Translate>-3,-1</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_SLAVE_ROME2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Farm_slave_rome/slave2.nif</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Scale>0.25</Scale>
+			<Scale>0.4</Scale>
+			<Translate>-3,0</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_EGYPT1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Egypt_Farm/slave1.nif</Attribute>
@@ -9936,6 +11122,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.4</Scale>
+			<Translate>-2,-1</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_EGYPT2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Egypt_Farm/slave2.nif</Attribute>
@@ -9943,20 +11130,23 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.4</Scale>
+			<Translate>-1,1</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_POLAND1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Folwark/med_eu_farm02.nif</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Scale>0.2</Scale>
+			<Scale>0.25</Scale>
+			<Translate>-2,0</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_POLAND2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Folwark/med_eu_farm03.nif</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Scale>0.2</Scale>
+			<Scale>0.25</Scale>
+			<Translate>-2,1</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_KOREA1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Korea_farm/med_eu_farm02.nif</Attribute>
@@ -9964,6 +11154,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.15</Scale>
+			<Translate>-1,2</Translate>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_KOREA2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Korea_farm/med_eu_farm03.nif</Attribute>
@@ -9971,6 +11162,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.15</Scale>
+			<Translate>-2,-2</Translate>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_KOREA3">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Korea_farm/med_eu_farm04.nif</Attribute>
@@ -9978,6 +11170,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.15</Scale>
+			<Translate>-1,2</Translate>
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_INDIA1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/India_farm/slave1.nif</Attribute>
@@ -9985,6 +11178,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.5</Scale>
+			<Translate>-2,-1</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_INDIA2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/India_farm/slave2.nif</Attribute>
@@ -9992,6 +11186,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.5</Scale>
+			<Translate>-1,1</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_SOUTH_CHINA1">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/China_farm/slave1.nif</Attribute>
@@ -9999,6 +11194,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.5</Scale>
+			<Translate>-2,-1</Translate>			
 		</ArtRef>
 		<ArtRef Name="art:IMPROVEMENT_FARM_SOUTH_CHINA2">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/China_farm/slave2.nif</Attribute>
@@ -10006,6 +11202,7 @@
 			<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Scale>0.5</Scale>
+			<Translate>-2,0</Translate>			
 		</ArtRef>
 	</LNode>
 	<LNode Name="Leaf_Farm_4x4">
@@ -10067,7 +11264,7 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Scale>0.5</Scale>
+			<Scale>0.85</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_SLAVE_ROME">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
@@ -10081,7 +11278,7 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Scale>0.5</Scale>
+			<Scale>0.85</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_SLAVE_ROME">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
@@ -10093,7 +11290,7 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Rotate>-45</Rotate>
-			<Scale>0.5</Scale>
+			<Scale>0.85</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
@@ -10107,6 +11304,7 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,90,180,270</Attribute>
 			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM">
@@ -10121,6 +11319,7 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Rotation">0,90,180,270</Attribute>
 			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM">
@@ -10463,6 +11662,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH2</Attribute>
+			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH3</Attribute>			
 			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -10478,6 +11678,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH2</Attribute>
+			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH3</Attribute>			
 			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
@@ -10493,6 +11694,7 @@
 			<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH2</Attribute>
+			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH3</Attribute>			
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
@@ -11758,6 +12960,30 @@
 		<To Name="GLeaf_4x2"/>
 	</LProduction>
 	<LProduction From="Node_4x2" Name="P4x2_B">
+		<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA1</Attribute>
+		<Attribute Class="Bonus">BONUS_SILK</Attribute>
+		<Attribute Class="RegionTest">0</Attribute>
+		<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+		<To Name="BLeaf_4x2"/>
+		<To Name="GLeaf_4x2"/>
+	</LProduction>
+	<LProduction From="Node_4x2" Name="P4x2_B">
+		<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA2</Attribute>
+		<Attribute Class="Bonus">BONUS_SILK</Attribute>
+		<Attribute Class="RegionTest">0</Attribute>
+		<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+		<To Name="BLeaf_4x2"/>
+		<To Name="GLeaf_4x2"/>
+	</LProduction>
+	<LProduction From="Node_4x2" Name="P4x2_B">
+		<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
+		<Attribute Class="Bonus">BONUS_SILK</Attribute>
+		<Attribute Class="RegionTest">0</Attribute>
+		<Attribute Class="Scalar">bExtraGoalOnly:1</Attribute>
+		<To Name="BLeaf_4x2"/>
+		<To Name="GLeaf_4x2"/>
+	</LProduction>	
+	<LProduction From="Node_4x2" Name="P4x2_B">
 		<Attribute Class="Improvement">IMPROVEMENT_PLANTATION_PERSIA</Attribute>
 		<Attribute Class="Bonus">BONUS_SILK</Attribute>
 		<Attribute Class="RegionTest">0</Attribute>
@@ -11828,13 +13054,6 @@
 	</LProduction>
 	<!-- 3x2 node ***************************** -->
 	<LProduction From="Node_3x2">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_CHINESE_CANAL</Attribute>
-		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CORN</Attribute>
-		<Attribute Class="RegionTest">0</Attribute>
-		<To Name="GLeaf_3x2"/>
-		<To Name="BLeaf_3x2"/>
-	</LProduction>
-	<LProduction From="Node_3x2">
 		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_FARM,!IMPROVEMENT_FARM_EGYPT,!IMPROVEMENT_FARM_POLAND,!IMPROVEMENT_FARM_KOREA,!IMPROVEMENT_FARM_INDIA,!IMPROVEMENT_FARM_SOUTH_CHINA,!IMPROVEMENT_FARM_SLAVE,!IMPROVEMENT_FARM_SLAVE_ROME,!IMPROVEMENT_FARM_MECHANIZED</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CORN</Attribute>
 		<Attribute Class="RegionTest">0</Attribute>
@@ -11860,7 +13079,7 @@
 		</To>
 	</LProduction>
 	<LProduction From="Node_3x2">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_FARM_EGYPT,!IMPROVEMENT_FARM_POLAND,!IMPROVEMENT_FARM_KOREA,!IMPROVEMENT_FARM_INDIA,!IMPROVEMENT_FARM_SOUTH_CHINA,!IMPROVEMENT_WINERY,!IMPROVEMENT_WINERY_FRANCE,!IMPROVEMENT_PLANTATION,!IMPROVEMENT_PLANTATION_PERSIA,!IMPROVEMENT_PLANTATION_CARTHAGE,!IMPROVEMENT_PLANTATION_ETHIOPIA,!IMPROVEMENT_PLANTATION_DRAVIDIA,!IMPROVEMENT_OLIVES</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_FARM_EGYPT,!IMPROVEMENT_FARM_POLAND,!IMPROVEMENT_FARM_KOREA,!IMPROVEMENT_FARM_INDIA,!IMPROVEMENT_FARM_SOUTH_CHINA,!IMPROVEMENT_WINERY,!IMPROVEMENT_WINERY_FRANCE,!IMPROVEMENT_PLANTATION,!IMPROVEMENT_PLANTATION_PERSIA,!IMPROVEMENT_PLANTATION_CARTHAGE,!IMPROVEMENT_PLANTATION_ETHIOPIA,!IMPROVEMENT_PLANTATION_DRAVIDIA,!IMPROVEMENT_OLIVES,!IMPROVEMENT_PLANTATION_TRANSOXIANA1,!IMPROVEMENT_PLANTATION_TRANSOXIANA2,!IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
 		<Attribute Class="RegionTest">0</Attribute>
 		<To Name="Node_2x1">
 			<Translate>-1,0</Translate>
@@ -11872,7 +13091,7 @@
 	</LProduction>
 	<LProduction From="Node_3x2">
 		<Attribute Class="RegionTest">0</Attribute>
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_FARM_EGYPT,!IMPROVEMENT_FARM_POLAND,!IMPROVEMENT_FARM_KOREA,!IMPROVEMENT_FARM_INDIA,!IMPROVEMENT_FARM_SOUTH_CHINA,!IMPROVEMENT_WINERY,!IMPROVEMENT_WINERY_FRANCE,!IMPROVEMENT_PLANTATION,!IMPROVEMENT_PLANTATION_PERSIA,!IMPROVEMENT_PLANTATION_CARTHAGE,!IMPROVEMENT_PLANTATION_ETHIOPIA,!IMPROVEMENT_PLANTATION_DRAVIDIA,!IMPROVEMENT_OLIVES</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_FARM,!IMPROVEMENT_FARM_EGYPT,!IMPROVEMENT_FARM_POLAND,!IMPROVEMENT_FARM_KOREA,!IMPROVEMENT_FARM_INDIA,!IMPROVEMENT_FARM_SOUTH_CHINA,!IMPROVEMENT_WINERY,!IMPROVEMENT_WINERY_FRANCE,!IMPROVEMENT_PLANTATION,!IMPROVEMENT_PLANTATION_PERSIA,!IMPROVEMENT_PLANTATION_CARTHAGE,!IMPROVEMENT_PLANTATION_ETHIOPIA,!IMPROVEMENT_PLANTATION_DRAVIDIA,!IMPROVEMENT_OLIVES,!IMPROVEMENT_PLANTATION_TRANSOXIANA1,!IMPROVEMENT_PLANTATION_TRANSOXIANA2,!IMPROVEMENT_PLANTATION_TRANSOXIANA3</Attribute>
 		<To Name="Node_2x2">
 			<Translate>-0.5,0</Translate>
 		</To>
