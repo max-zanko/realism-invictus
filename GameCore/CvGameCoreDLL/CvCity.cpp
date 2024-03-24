@@ -16437,7 +16437,7 @@ bool CvCity::doCheckProduction()
 		{
 			eUpgradeUnit = allUpgradesAvailable((UnitTypes)iI);
 
-			if (eUpgradeUnit != NO_UNIT)
+			if ((eUpgradeUnit != NO_UNIT) && (!GC.getUnitInfo((UnitTypes)iI).isIgnoreUpgrades()))
 			{
 				FAssertMsg(eUpgradeUnit != iI, "eUpgradeUnit is expected to be different from iI");
 				iUpgradeProduction = getUnitProduction((UnitTypes)iI);

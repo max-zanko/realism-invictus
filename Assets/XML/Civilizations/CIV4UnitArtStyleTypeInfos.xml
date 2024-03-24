@@ -192,6 +192,14 @@
 						<LateArtDefineTag>ART_DEF_UNIT_GALLEY_ASIAN</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GALLEY_ASIAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_WW1_INFANTRY</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_ORIENT</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_ORIENT</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_ORIENT</MiddleArtDefineTag>
+					</UnitMeshGroup>
 				</StyleUnit>				
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>

@@ -1133,6 +1133,14 @@
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_AQUEDUCT_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Aqueduct[COLOR_REVERT] improves a city's health, reduces epidemic chances and is required to build the [COLOR_BUILDING_TEXT]Baths[COLOR_REVERT].</English>
+		<French>L'[COLOR_BUILDING_TEXT]aqueduc[COLOR_REVERT] am&#233;liore la sant&#233; des citoyens et est n&#233;cessaire pour construire les [COLOR_BUILDING_TEXT]Jardins suspendus[COLOR_REVERT]. Construisez des [COLOR_BUILDING_TEXT]aqueducs[COLOR_REVERT] dans les villes qui ont besoin de croissance ou quand la populace commence &#224; en r&#233;clamer un.</French>
+		<German>Das [COLOR_BUILDING_TEXT]Aqu&#228;dukt[COLOR_REVERT] verbessert die Gesundheit einer Stadt. Gleichzeitig ist es die Voraussetzung f&#252;r den Bau der [COLOR_BUILDING_TEXT]H&#228;ngenden G&#228;rten[COLOR_REVERT]. Errichten Sie [COLOR_BUILDING_TEXT]Aqu&#228;dukte[COLOR_REVERT], wenn Sie eine Stadt vergr&#246;&#223;ern m&#246;chten oder die Bev&#246;lkerung danach verlangt.</German>
+		<Italian>L'[COLOR_BUILDING_TEXT]acquedotto[COLOR_REVERT] aumenta la salute della citt&#224; ed &#232; necessario per la costruzione della Meraviglia [COLOR_BUILDING_TEXT]Giardini Pensili[COLOR_REVERT]. Costruisci l'[COLOR_BUILDING_TEXT]acquedotto[COLOR_REVERT] quando vuoi sviluppare una citt&#224; o quando la popolazione inizia a richiederlo.</Italian>
+		<Spanish>El [COLOR_BUILDING_TEXT]Acueducto[COLOR_REVERT] mejora la salud de la ciudad y es necesario para construir la maravilla de los [COLOR_BUILDING_TEXT]Jardines Colgantes[COLOR_REVERT]. Conviene construir [COLOR_BUILDING_TEXT]Acueductos[COLOR_REVERT] cuando se quiera que una ciudad crezca o cuando el populacho lo empiece a pedir a gritos.</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MILITARY_AIRPORT_STRATEGY</Tag>
 		<English>A city with an [COLOR_BUILDING_TEXT]Airbase[COLOR_REVERT] can airlift one unit per turn to any of your other cities. [COLOR_UNIT_TEXT]Helicopters[COLOR_REVERT] receive 2 free xp.</English>
 		<French> Not translated. </French>
@@ -1902,7 +1910,7 @@
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_BUILDING_SAUNA_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Sauna[COLOR_REVERT] is the Finnish replacement for the [COLOR_BUILDING_TEXT]Bath[COLOR_REVERT]. It doesn't require an Aqueduct to be built, is never obsolete and is very cheap. It also provides a small culture bonus.</English>
+		<English>The [COLOR_BUILDING_TEXT]Sauna[COLOR_REVERT] is the Finnish replacement for the [COLOR_BUILDING_TEXT]Bath[COLOR_REVERT]. It doesn't require an Aqueduct to be built, is never obsolete and is very cheap. It also provides a happiness bonus.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>

@@ -396,7 +396,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_23</Tag>
-		<English>Each religion except for Solar Cult also has a unique unit associated with it - for example, Islam has mujaheedin, powerful and quick cavalry units.</English>
+		<English>Each religion except for Solar Cult also has a unique unit associated with it - for example, Islam has Mujahideen, powerful and quick cavalry units.</English>
 		<French>Ne combattez jamais des armes &#224; feu avec des &#233;p&#233;es.</French>
 		<German>Kommen Sie nie mit einem Schwert zu einer Schie&#223;erei.</German>
 		<Italian>Mai portare una spada in uno scontro a fuoco.</Italian>
@@ -412,7 +412,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_25</Tag>
-		<English>Remember that Civil Religion, Monasticism and especially Militancy generate unrest from non-state religions present in the city. If you consider sticking to Militancy, you might want to use inquisitors to remove non-state religions from your cities.</English>
+		<English>Remember that Civil Religion and especially Militancy generate unrest from non-state religions present in the city. If you consider sticking to Militancy, you might want to use inquisitors to remove non-state religions from your cities.</English>
 		<French>Si vous choisissez d'avoir une religion d'&#233;tat, faites tout ce qui est en votre pouvoir pour qu'elle se propage &#224; toutes vos villes. La plupart des doctrines religieuses ne sont possibles que dans les villes ayant adopt&#233; votre religion d'&#233;tat.</French>
 		<German>Haben Sie eine Staatsreligion, sollten Sie daf&#252;r sorgen, dass diese in allen St&#228;dten Einzug h&#228;lt. &#220;berdies funktionieren religi&#246;se Staatsformen nur in St&#228;dten mit Staatsreligion.</German>
 		<Italian>Se possiedi una religione ufficiale, assicurati che si diffonda in tutte le tue citt&#224;. La maggior parte delle forme di governo religiose funzionano solamente nelle citt&#224; dove &#232; presente la religione ufficiale.</Italian>
@@ -564,7 +564,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_44</Tag>
-		<English>If no more than half of starting amount of civs (rounded down) remain alive and independent, and one player is at least 50% ahead of everyone else in score, a powerful separatism reduction kicks in for everyone, increasing for each additional civ under that number. It may go away if the difference in score drops under 25% or the number of civs increases back over the limit.</English>
+		<English>If no more than half the starting amount of civs (rounded down) remain alive and independent, and one player is at least 50% ahead of everyone else in score, a powerful separatism reduction kicks in for everyone, increasing for each additional civ under that number. It may go away if the difference in score drops under 25% or the number of civs increases back over the limit.</English>
 		<French>Ne n&#233;gligez pas vos forces a&#233;riennes ! Au bout du compte, la seule fa&#231;on de stopper les attaques a&#233;riennes de votre ennemi est de vous assurer le contr&#244;le des cieux (si vous tombez &#224; court de p&#233;trole, vous risquez de vous retrouver dans une situation difficile !).</French>
 		<German>Vernachl&#228;ssigen Sie Ihre Luftwaffe nicht! Schlie&#223;lich k&#246;nnen Sie feindliche Luftangriffe nur verhindern, wenn Sie selbst &#252;ber die Lufthoheit verf&#252;gen! Haben Sie kein &#214;l mehr, stecken Sie daher in ernsthaften Schwierigkeiten.</German>
 		<Italian>Non trascurare le forze aeree! In ultima analisi, l'unico modo per fermare gli attacchi aerei nemici &#232; quello di controllare per primi i cieli (se ti manca il petrolio per&#242;, potresti trovarti in guai seri!)</Italian>
@@ -740,7 +740,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_22</Tag>
-		<English>Arquebusiers have poor defense, and should normally be supported by some melee unit, like pikemen.</English>
+		<English>Arquebusiers, unlike archery units, don't have defensive bonuses outside cities, and should normally be supported by some melee unit, like pikemen.</English>
 		<French>Appuyez sur [F11] pour passer rapidement &#224; la vue du Globe.</French>
 		<German>Dr&#252;cken Sie [F11], um zur Welt-Ansicht zu wechseln.</German>
 		<Italian>Premi [F11] per attivare/disattivare la visuale globale...</Italian>
@@ -804,7 +804,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_30</Tag>
-		<English>Missionaries for early religions may require later techs to be constructed. This means that they won't be available to you immediately after you founded that religion.</English>
+		<English>Missionaries for early religions require later techs to be constructed. This means that they may not be available to you immediately after you founded that religion.</English>
 		<French>Appuyez sur [PAUSE] pour interrompre le chronom&#232;tre de tour.</French>
 		<German>Dr&#252;cken Sie [PAUSE], um den Runden-Timer anzuhalten.</German>
 		<Italian>Premi [PAUSA] per interrompere il timer del turno...</Italian>
@@ -1180,7 +1180,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_52</Tag>
-		<English>Great Shrines in Realism Invictus no longer provide +1 gold per city following a religion. Instead they provide a flat amount of gold.</English>
+		<English>Great Shrines in Realism Invictus no longer provide +1 gold per city following a religion. Instead they provide gold based on the percentage of world population that follows said religion, based on the map size, but roughly 1 gold per 2-3%.</English>
 		<French>Si vous d&#233;pensez plus de points d'espionnage qu'un de vos adversaires, vos missions contre lui vous co&#251;teront moins cher. Chaque point d&#233;pens&#233; dans le jeu est totalis&#233;, alors si vous avez un rival acharn&#233; qui d&#233;pense plus de points d'espionnage que vous, vous avez int&#233;r&#234;t &#224; augmenter vos d&#233;penses d'espionnage.</French>
 		<German>Wenn Sie mehr Spionagepunkte als eine gegnerische Zivilisation einsetzen, sinken die Kosten f&#252;r die Durchf&#252;hrung Ihrer Missionen gegen diese Nation. Jeder Punkt, den Sie im Laufe des Spiels einsetzen, wird in der Gesamtsumme addiert. Wenn Sie also feststellen, dass ein erbitterter Rivale mehr Spionagepunkte investiert als Sie selbst, w&#228;re es klug, Ihre eigenen Spionageinvestitionen zu erh&#246;hen.</German>
 		<Italian>Se spendi un maggior numero di punti spionaggio di un avversario, le tue missioni nei suoi confronti diventeranno pi&#249; economiche. Ogni punto che spendi durante la partita viene aggiunto a questo totale, perci&#242; se vedi un avversario che ti surclassa in punti spionaggio, &#232; una mossa saggia aumentare la spesa in questo senso.</Italian>

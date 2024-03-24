@@ -2792,24 +2792,24 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_THERMALBAD_GIEBEL</Tag>
-		<English>Greek Thermae</English>
+		<English>Balaneia</English>
 		<French>
-			<Text>Greek Thermae</Text>
+			<Text>Balaneia</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Griechische Therme</Text>
+			<Text>Balaneia</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
 		<Italian>
-			<Text>Greek Thermae</Text>
+			<Text>Balaneia</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</Italian>
 		<Spanish>
-			<Text>Greek Thermae</Text>
+			<Text>Balaneia</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</Spanish>
@@ -2888,14 +2888,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BATH_EUROPE</Tag>
-		<English>European Bath</English>
+		<English>Bath House</English>
 		<French>
 			<Text>Bains Europ&#233;en</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Europ&#228;isches Badehaus</Text>
+			<Text>Badehaus</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
