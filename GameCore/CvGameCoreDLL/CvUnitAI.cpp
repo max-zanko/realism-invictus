@@ -13313,7 +13313,10 @@ bool CvUnitAI::AI_heal(int iDamagePercent, int iMaxPath)
 		for (unsigned int iI = 0; iI < aeDamagedUnits.size(); iI++)
 		{
 			CvUnit* pUnitToHeal = aeDamagedUnits[iI];
-			pUnitToHeal->joinGroup(NULL);
+			if (pGroup->getNumUnits() > 2)
+			{
+				pUnitToHeal->joinGroup(NULL);
+			}
 			pUnitToHeal->getGroup()->pushMission(MISSION_HEAL, -1, -1, 0, false, false, MISSIONAI_HEAL);
 
 			// note, removing the head unit from a group will force the group to be completely split if non-human
@@ -25625,6 +25628,11 @@ int CvUnitAI::AI_getWeightedOdds(CvPlot* pPlot, bool bPotentialEnemy)
 		int iDefenders = pPlot->getNumVisiblePotentialEnemyDefenders(pAttacker);
 		iAdjustedOdds *= 2 + getGroup()->getNumUnits();
 		iAdjustedOdds /= 3 + std::min(iDefenders/2, getGroup()->getNumUnits());
+	}
+	
+	if (pDefender->isAlwaysHostile(pPlot) && getDomainType() == DOMAIN_SEA && pPlot->getNumVisiblePotentialEnemyDefenders(pAttacker) < pPlot->getNumUnits())
+	{
+		return 0;
 	}
 
 	return range(iAdjustedOdds, 1, 99);

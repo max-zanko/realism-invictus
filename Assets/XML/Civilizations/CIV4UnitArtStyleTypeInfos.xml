@@ -287,6 +287,14 @@
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
+					<UnitType>UNIT_SWORDSMAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SWORDSMAN_AFRICAN_EARLY</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_SWORDSMAN_AFRICAN_EARLY</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_SWORDSMAN_AFRICAN_EARLY</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>				
+				<StyleUnit>
 					<UnitType>UNIT_SHOCK_TROOPS</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SHOCK_TROOPS_AFRICA</EarlyArtDefineTag>

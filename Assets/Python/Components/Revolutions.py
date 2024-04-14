@@ -426,6 +426,8 @@ class Revolutions:
 				
 		pPlayer.acquireCity(pCity, False, False)
 		pCity1 = pCityPlot.getPlotCity()
+		if pPlayer.getNumCities() == 1:
+			pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_PALACE"), 1)
 		pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_SUBJUGATION"), 1)
 		pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_RIOTS"), 0)
 		pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_UNREST"), 0)

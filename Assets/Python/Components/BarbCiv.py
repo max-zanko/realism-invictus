@@ -234,7 +234,11 @@ class BarbCiv:
 #			if pCity.area().getID() == sortList[0][0]:
 			name = pPlayer.getNewCityName()
 			giftCity.GetCy().setName(name,true)
+			pCityPlot = giftCity.GetCy().plot()
 			pPlayer.acquireCity( giftCity.GetCy(), False, True )
+			pCity1 = pCityPlot.getPlotCity()
+			if pPlayer.getNumCities() == 1:
+				pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_PALACE"), 1)
 #		(pCity, iter) = pBarbPlayer.nextCity(iter, False)
 
 		iStartGold = pPlayer.getNumCities()*100
