@@ -9347,6 +9347,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 					UnitClassTypes  eAttackerUnitClassType = pAttacker->getUnitClassType();
 
 					int iTempModifier = 0;
+					int iCityAdjustedModifier = 100 * (GC.getMAX_CITY_DEFENSE_DAMAGE() - pCity->getDefenseDamage()) / std::max(1,GC.getMAX_CITY_DEFENSE_DAMAGE());					
 
 					if (eAttackerUnitCombatType != NO_UNITCOMBAT)
 					{
@@ -9354,6 +9355,8 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 					}
 
 					iTempModifier += pCity->getUnitClassDefenseModifier(eAttackerUnitClassType);
+					// Defensive buildings are only effective proportional to their health					
+					iTempModifier = iTempModifier * iCityAdjustedModifier / 100;
 
 					iModifier += iTempModifier;
 					if (pCombatDetails != NULL)

@@ -145,7 +145,16 @@
 			<iObsoleteSafeBombardDefense>0</iObsoleteSafeBombardDefense>
 			<iAllCityDefense>0</iAllCityDefense>
 			<iEspionageDefense>0</iEspionageDefense>
-			<UnitCombatDefenses/>
+			<UnitCombatDefenses>
+				<UnitCombatDefense>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iDefenseBonus>50</iDefenseBonus>
+				</UnitCombatDefense>
+				<UnitCombatDefense>
+					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
+					<iDefenseBonus>50</iDefenseBonus>
+				</UnitCombatDefense>
+			</UnitCombatDefenses>
 			<iAsset>1</iAsset>
 			<iPower>2</iPower>
 			<fVisibilityPriority>1.0</fVisibilityPriority>
@@ -349,11 +358,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>100</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>100</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -564,11 +573,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>25</iDefenseBonus>
+					<iDefenseBonus>150</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>25</iDefenseBonus>
+					<iDefenseBonus>150</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -778,11 +787,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>100</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>100</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -989,11 +998,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>25</iDefenseBonus>
+					<iDefenseBonus>150</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>25</iDefenseBonus>
+					<iDefenseBonus>150</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -1205,11 +1214,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -1442,11 +1451,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -1679,11 +1688,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -1916,11 +1925,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>25</iDefenseBonus>
+					<iDefenseBonus>100</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>25</iDefenseBonus>
+					<iDefenseBonus>100</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -2158,11 +2167,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -2405,11 +2414,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -2650,11 +2659,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -2882,11 +2891,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>100</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>
@@ -3132,11 +3141,11 @@
 			<UnitCombatDefenses>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>100</iDefenseBonus>
 				</UnitCombatDefense>
 				<UnitCombatDefense>
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
-					<iDefenseBonus>15</iDefenseBonus>
+					<iDefenseBonus>50</iDefenseBonus>
 				</UnitCombatDefense>
 			</UnitCombatDefenses>
 			<UnitClassDefenses/>

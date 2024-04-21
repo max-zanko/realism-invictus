@@ -1929,7 +1929,7 @@
   <!-- BEGIN: UNITCLASS_LIGHT_INFANTRY -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY</Tag>
-		<English>Light Infantry (Light Infantry)</English>
+		<English>Light Infantry</English>
 		<French>
 			<Text>Light Infantry</Text>
 			<Gender>Male</Gender>
@@ -2337,7 +2337,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_SOUTH_AMERICA</Tag>
-		<English>Light Infantry (Allied Tribal Scouts)</English>
+		<English>Light Infantry (Emboscador)</English>
 		<French>
 			<Text>Infanteria ligera</Text>
 			<Gender>Male</Gender>

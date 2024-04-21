@@ -1308,8 +1308,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>15</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -1572,8 +1572,8 @@
 			<iCollateralDamage>30</iCollateralDamage>
 			<iCollateralDamageLimit>25</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -1828,8 +1828,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -2283,8 +2283,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -4304,8 +4304,8 @@
 			<iCollateralDamage>0</iCollateralDamage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -5197,8 +5197,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MECHANICAL_WEAPONS</TechType>
-				<TechType>TECH_ARCHERY</TechType>
+				<TechType>TECH_SIEGECRAFT</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -5255,18 +5254,8 @@
 			<TerrainDefenses/>
 			<FeatureAttacks/>
 			<FeatureDefenses/>
-			<UnitClassAttackMods>
-				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType>
-					<iUnitClassMod>25</iUnitClassMod>
-				</UnitClassAttackMod>
-			</UnitClassAttackMods>
-			<UnitClassDefenseMods>
-				<UnitClassDefenseMod>
-					<UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType>
-					<iUnitClassMod>25</iUnitClassMod>
-				</UnitClassDefenseMod>
-			</UnitClassDefenseMods>
+			<UnitClassAttackMods/>
+			<UnitClassDefenseMods/>			
 			<UnitCombatAttackMods>
 				<UnitCombatAttackMod>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
@@ -5512,8 +5501,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>0</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -5981,8 +5970,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -6660,8 +6649,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -9193,8 +9182,8 @@
 			<iCollateralDamage>30</iCollateralDamage>
 			<iCollateralDamageLimit>25</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -10823,8 +10812,8 @@
 			<iCollateralDamage>30</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -13370,8 +13359,8 @@
 			<iCollateralDamage>30</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -15233,8 +15222,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -15471,8 +15460,8 @@
 			<iCollateralDamage>0</iCollateralDamage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-20</iCityAttack>
+			<iCityDefense>-20</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -15723,8 +15712,8 @@
 			<iCollateralDamage>0</iCollateralDamage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-20</iCityAttack>
+			<iCityDefense>-20</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -17975,8 +17964,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -18218,8 +18207,8 @@
 			<iCollateralDamage>0</iCollateralDamage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -20355,8 +20344,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -20607,8 +20596,8 @@
 			<iCollateralDamage>30</iCollateralDamage>
 			<iCollateralDamageLimit>30</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -22419,8 +22408,8 @@
 			<iCollateralDamage>0</iCollateralDamage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>-25</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -23102,8 +23091,8 @@
 			<iCollateralDamage>0</iCollateralDamage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>-50</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -23528,8 +23517,8 @@
 			<iCollateralDamage>0</iCollateralDamage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>-50</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -23791,8 +23780,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -24041,8 +24030,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -24295,8 +24284,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -24540,8 +24529,8 @@
 			<iCollateralDamage>25</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>0</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -24782,8 +24771,8 @@
 			<iCollateralDamage>30</iCollateralDamage>
 			<iCollateralDamageLimit>20</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>-50</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -25243,8 +25232,8 @@
 			<iCollateralDamage>50</iCollateralDamage>
 			<iCollateralDamageLimit>25</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>3</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>-25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>10</iHillsAttack>
 			<iHillsDefense>10</iHillsDefense>
@@ -26159,8 +26148,8 @@
 			<iCollateralDamage>0</iCollateralDamage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
-			<iCityAttack>-40</iCityAttack>
-			<iCityDefense>-40</iCityDefense>
+			<iCityAttack>0</iCityAttack>
+			<iCityDefense>-50</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>

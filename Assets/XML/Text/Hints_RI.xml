@@ -652,7 +652,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_11</Tag>
-		<English>Both light and heavy cavalry have a large penalty for assaulting a city with city walls. This penalty is negated only if city defence has been reduced to zero.</English>
+		<English>City walls and other defensive buildings provide a large defensive bonus against cavalry, which is reduced in proportion to the buildings' health, down to zero when the city defense is reduced to zero.</English>
 		<French>Pour d&#233;charger des unit&#233;s d'un transport, s&#233;lectionnez-le et cliquez avec le bouton droit sur une case de terrain adjacente.</French>
 		<German>Haben Sie ein Transportschiff ausgew&#228;hlt, gehen alle Einheiten nach einem Rechtsklick auf ein angrenzendes Gel&#228;ndefeld automatisch von Bord.</German>
 		<Italian>Quando hai selezionato un mezzo di trasporto, clicca con il pulsante destro del mouse su una casella adiacente per sbarcare automaticamente le unit&#224; a bordo...</Italian>

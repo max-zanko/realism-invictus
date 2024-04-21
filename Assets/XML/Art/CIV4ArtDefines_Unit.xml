@@ -8132,7 +8132,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LI_Light_America/jaeger.nif</NIF>
 			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/America/LI_Light_America/jaeger_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/America/LI_Light_America/jaeger.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -55420,7 +55420,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ottoman/Akinci/pistolier_fx.nif</NIF>
+			<NIF>Art/Units/Unique/Ottoman/Akinci/pistolier.nif</NIF>
 			<KFM>Art/Units/Unique/Russia/Cossack/RussianCossack.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ottoman/Akinci/pistolier_fx.nif</SHADERNIF>
 			<ShadowDef>

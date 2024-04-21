@@ -4837,7 +4837,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_SPAIN</Tag>
-		<English>Semi-modern Infantry (Spanish)</English>
+		<English>Semi-modern Infantry (Spain)</English>
 		<French>
 			<Text>Semi-modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -5823,7 +5823,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_INFANTRY_SPAIN</Tag>
-		<English>Modern Infantry (Spanish)</English>
+		<English>Modern Infantry (Spain)</English>
 		<French>
 			<Text>Modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -7387,7 +7387,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MECHANIZED_INFANTRY_SPAIN</Tag>
-		<English>Mech. Infantry (Spanish)</English>
+		<English>Mech. Infantry (Spain)</English>
 		<French>
 			<Text>Infanter&#237;a Mecanizada</Text>
 			<Gender>Male</Gender>

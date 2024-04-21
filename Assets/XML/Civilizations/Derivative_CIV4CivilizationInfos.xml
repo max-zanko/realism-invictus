@@ -1517,6 +1517,10 @@
 					<UnitType>UNIT_LIGHT_INFANTRY_SOUTH_AMERICA</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_MARINE</UnitClassType>
+					<UnitType>UNIT_MARINE_EAST_BLOC</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_LIGHT_TANK</UnitClassType>
 					<UnitType>UNIT_LIGHT_TANK_AMERICA_3</UnitType>
 				</Unit>

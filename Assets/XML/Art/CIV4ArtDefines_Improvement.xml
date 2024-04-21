@@ -75,7 +75,7 @@
 		  <fScale>0.4</fScale>
 		  <fInterfaceScale>2.2</fInterfaceScale>
 		  <NIF>Art/Structures/Improvements/Farm_slash/camp.nif</NIF>
-		 <KFM>Art/Structures/Improvements/Camp/Camp.kfm</KFM>
+		  <KFM>Art/Structures/Improvements/Camp/Camp.kfm</KFM>
 		  <Button>Art/Interface/Buttons/Improvements/Farm_burn.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>

@@ -742,6 +742,66 @@
 			<Scale>0.75</Scale>
 		</ArtRef>-->
 		<ArtRef Name="art:building">
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/zulu_cattle_trek/Native_pasture.nif</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_CATTLE_TREK</Attribute>
+			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Attribute Class="Scalar">bForceGround:1</Attribute>
+			<Attribute Class="Rotation">0,90,180,270</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>
+		<ArtRef Name="art:building">
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/zulu_cattle_trek/Native_pasture1.nif</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_CATTLE_TREK</Attribute>
+			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Attribute Class="Scalar">bForceGround:1</Attribute>
+			<Attribute Class="Rotation">0,90,180,270</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>	
+		<ArtRef Name="art:building">
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/zulu_cattle_trek/Native_pasture2.nif</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_CATTLE_TREK</Attribute>
+			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Attribute Class="Scalar">bForceGround:1</Attribute>
+			<Attribute Class="Rotation">0,90,180,270</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>		
+		<ArtRef Name="art:building">
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/zulu_cattle_trek/Native_pasture3.nif</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_CATTLE_TREK</Attribute>
+			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Attribute Class="Scalar">bForceGround:1</Attribute>
+			<Attribute Class="Rotation">0,90,180,270</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>			
+		<ArtRef Name="art:building">
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/zulu_cattle_trek/Native_pasture4.nif</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_CATTLE_TREK</Attribute>
+			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Attribute Class="Scalar">bForceGround:1</Attribute>
+			<Attribute Class="Rotation">0,90,180,270</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>	
+		<ArtRef Name="art:building">
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/zulu_cattle_trek/Native_pasture5.nif</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_CATTLE_TREK</Attribute>
+			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
+			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
+			<Attribute Class="Scalar">bForceGround:1</Attribute>
+			<Attribute Class="Rotation">0,90,180,270</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>			
+		<ArtRef Name="art:building">
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/grazing_ground_mongol/Native_pasture.nif</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
 			<Attribute Class="Improvement">IMPROVEMENT_GRAZING_GROUND</Attribute>
@@ -4946,6 +5006,14 @@
 			<Attribute Class="Scalar">fCenterCut:90</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_CATTLE_TREK">
+			<Attribute Class="Scalar">bPlace:0</Attribute>
+			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL</Attribute>
+			<Attribute Class="Scalar">iCropArea:25</Attribute>
+			<Attribute Class="Scalar">bCutTrees:1</Attribute>
+			<Attribute Class="Scalar">fCenterCut:90</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+		</ArtRef>		
 	</LNode>
 	<!-- ******************************************************************************************** -->
 	<!-- BLeaf 2x1                                                  Tests against roads,rivers,cities -->
@@ -11903,7 +11971,7 @@
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Rotation">0,10,20,30</Attribute>
 			<Scale>0.4</Scale>
-		</ArtRef>
+		</ArtRef>	
 		<!-- mine -->
 		<ArtRef Name="goal:IMPROVEMENT_FORTIFIED_MONASTERY_CELT">
 			<Attribute Class="Improvement">IMPROVEMENT_FORTIFIED_MONASTERY_CELT</Attribute>
@@ -12220,7 +12288,7 @@
 	<!-- *************************************************************************** -->
 	<!-- ERA WATERWORKED START -->
 	<LProduction From="PLOT_ROOT">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_WATER_WORKED,!IMPROVEMENT_DEPLETED_LAND,!IMPROVEMENT_MINE,!IMPROVEMENT_MINE_PRECIOUS,!IMPROVEMENT_WELL,!IMPROVEMENT_WORKSHOP,!IMPROVEMENT_LUMBERMILL,!IMPROVEMENT_PASTURE,!IMPROVEMENT_QUARRY,!IMPROVEMENT_WHALING_BOATS,!IMPROVEMENT_WINDMILL,!IMPROVEMENT_TIMAR_OTTOMAN,!IMPROVEMENT_FISHING_BOATS,!IMPROVEMENT_FISHING_BOATS_JAPAN,!IMPROVEMENT_FISHING_BOATS_AUSTRONESIA,!IMPROVEMENT_FISHING_BOATS_VIKING,!IMPROVEMENT_FISHING_FLOTILLA_VIKING,!IMPROVEMENT_FISHING_FLEET_VIKING,!IMPROVEMENT_CHINAMPA,!IMPROVEMENT_FORTIFIED_MONASTERY_CELT,!IMPROVEMENT_SLASH_AND_FIRE</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_WATER_WORKED,!IMPROVEMENT_DEPLETED_LAND,!IMPROVEMENT_MINE,!IMPROVEMENT_MINE_PRECIOUS,!IMPROVEMENT_WELL,!IMPROVEMENT_WORKSHOP,!IMPROVEMENT_LUMBERMILL,!IMPROVEMENT_PASTURE,!IMPROVEMENT_QUARRY,!IMPROVEMENT_WHALING_BOATS,!IMPROVEMENT_WINDMILL,!IMPROVEMENT_TIMAR_OTTOMAN,!IMPROVEMENT_FISHING_BOATS,!IMPROVEMENT_FISHING_BOATS_JAPAN,!IMPROVEMENT_FISHING_BOATS_AUSTRONESIA,!IMPROVEMENT_FISHING_BOATS_VIKING,!IMPROVEMENT_FISHING_FLOTILLA_VIKING,!IMPROVEMENT_FISHING_FLEET_VIKING,!IMPROVEMENT_CHINAMPA,!IMPROVEMENT_FORTIFIED_MONASTERY_CELT,!IMPROVEMENT_FORTIFIED_MONASTERY_CELT</Attribute>
 		<To Name="Node_24x24"/>
 	</LProduction>
 	<!-- *************************************************************************** -->
@@ -13102,13 +13170,13 @@
 	</LProduction>
 	<!-- 2x2 node ***************************** -->
 	<LProduction From="Node_2x2">
-		<Attribute Class="Improvement">IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_CHINESE_CANAL,!IMPROVEMENT_GRAZING_GROUND</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_CHINESE_CANAL,!IMPROVEMENT_GRAZING_GROUND,!IMPROVEMENT_CATTLE_TREK</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CORN</Attribute>
 		<To Name="GLeaf_2x2"/>
 		<To Name="BLeaf_2x2"/>
 	</LProduction>
 	<LProduction From="Node_2x2">
-		<Attribute Class="Improvement">IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_CHINESE_CANAL,!IMPROVEMENT_GRAZING_GROUND</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_CHINESE_CANAL,!IMPROVEMENT_GRAZING_GROUND,!IMPROVEMENT_CATTLE_TREK</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CORN</Attribute>
 		<To Name="GLeaf_2x2"/>
 		<To Name="BLeaf_2x1"/>
@@ -13145,7 +13213,7 @@
 		<To Name="BLeaf_2x2"/>
 	</LProduction>
 	<LProduction From="Node_2x2">
-		<Attribute Class="Improvement">IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_WINERY,!IMPROVEMENT_WINERY_FRANCE,!IMPROVEMENT_CHINESE_CANAL,!IMPROVEMENT_GRAZING_GROUND</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_WINERY,!IMPROVEMENT_WINERY_FRANCE,!IMPROVEMENT_CHINESE_CANAL,!IMPROVEMENT_GRAZING_GROUND,!IMPROVEMENT_CATTLE_TREK</Attribute>
 		<To Name="GLeaf_2x2"/>
 		<To Name="BLeaf_2x2">
 			<Translate>0,0</Translate>
@@ -13164,7 +13232,7 @@
 		</To>
 	</LProduction>
 	<LProduction From="Node_1x1">
-		<Attribute Class="Improvement">IMPROVEMENT_CHINESE_CANAL,IMPROVEMENT_GRAZING_GROUND</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_CHINESE_CANAL,IMPROVEMENT_GRAZING_GROUND,IMPROVEMENT_CATTLE_TREK</Attribute>
 		<To Name="GLeaf_2x2">
 		</To>
 	</LProduction>
@@ -13222,7 +13290,7 @@
 	<!-- Productions generated by LSysTool follow -->
 	<!-- input=PlotBuilder_Productions/12x12_01.bmp -->
 	<LProduction From="Node_24x24">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_GRAZING_GROUND,!IMPROVEMENT_CHINESE_CANAL,!IMPROVEMENT_FARM,!IMPROVEMENT_FARM_EGYPT,!IMPROVEMENT_FARM_POLAND,!IMPROVEMENT_FARM_KOREA,!IMPROVEMENT_FARM_INDIA,!IMPROVEMENT_FARM_SOUTH_CHINA,!IMPROVEMENT_FARM_SLAVE,!IMPROVEMENT_FARM_SLAVE_ROME,!IMPROVEMENT_FARM_MECHANIZED</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_GRAZING_GROUND,!IMPROVEMENT_CATTLE_TREK,!IMPROVEMENT_CHINESE_CANAL,!IMPROVEMENT_FARM,!IMPROVEMENT_FARM_EGYPT,!IMPROVEMENT_FARM_POLAND,!IMPROVEMENT_FARM_KOREA,!IMPROVEMENT_FARM_INDIA,!IMPROVEMENT_FARM_SOUTH_CHINA,!IMPROVEMENT_FARM_SLAVE,!IMPROVEMENT_FARM_SLAVE_ROME,!IMPROVEMENT_FARM_MECHANIZED</Attribute>
 		<To Name="Node_12x12">
 			<Translate>-6.000000,-6.000000</Translate>
 		</To>
@@ -13401,7 +13469,7 @@
 		</To>
 	</LProduction>
 	<LProduction From="Node_24x24">
-		<Attribute Class="Improvement">IMPROVEMENT_CHINESE_CANAL,IMPROVEMENT_GRAZING_GROUND</Attribute>
+		<Attribute Class="Improvement">IMPROVEMENT_CHINESE_CANAL,IMPROVEMENT_GRAZING_GROUND,IMPROVEMENT_CATTLE_TREK</Attribute>
 		<Attribute Class="RegionTest">0</Attribute>
 		<To Name="Node_1x1">
 			<Translate>-3.500000,3.500000</Translate>

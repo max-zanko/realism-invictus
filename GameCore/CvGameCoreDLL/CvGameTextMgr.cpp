@@ -4263,6 +4263,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					UnitClassTypes  eAttackerUnitClassType = pAttacker->getUnitClassType();
 
 					iModifier = 0;
+					int iCityAdjustedModifier = 100 * (GC.getMAX_CITY_DEFENSE_DAMAGE() - pCity->getDefenseDamage()) / std::max(1,GC.getMAX_CITY_DEFENSE_DAMAGE());						
 
 					if (eAttackerUnitCombatType != NO_UNITCOMBAT)
 					{
@@ -4270,6 +4271,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 					}
 
 					iModifier += pCity->getUnitClassDefenseModifier(eAttackerUnitClassType);
+					iModifier = iModifier * iCityAdjustedModifier / 100;				
 
 					if (iModifier != 0)
 					{
@@ -4755,6 +4757,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				UnitClassTypes  eAttackerUnitClassType = pAttacker->getUnitClassType();
 
 				iModifier = 0;
+				int iCityAdjustedModifier = 100 * (GC.getMAX_CITY_DEFENSE_DAMAGE() - pCity->getDefenseDamage()) / std::max(1,GC.getMAX_CITY_DEFENSE_DAMAGE());					
 
 				if (eAttackerUnitCombatType != NO_UNITCOMBAT)
 				{
@@ -4762,6 +4765,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				}
 
 				iModifier += pCity->getUnitClassDefenseModifier(eAttackerUnitClassType);
+				iModifier = iModifier * iCityAdjustedModifier / 100;		
 
 				if (iModifier != 0)
 				{
