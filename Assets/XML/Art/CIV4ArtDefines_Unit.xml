@@ -19119,7 +19119,7 @@
 			<Type>ART_DEF_UNIT_LATE_SWORDSMAN_CELT</Type>
 			<Button>Art/Interface/Buttons/Units/late_swordsman_celt.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Celt/celt_late_swordsman/CelticFootKnightfinal.nif</NIF>
@@ -22044,6 +22044,54 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_PIKEMAN_HUNGARY1</Type>
+			<Button>Art/Interface/Buttons/Units/Pikeman.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/hungarian_pikeman/hungarypikeman1.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_pikeman/hungarypikeman1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_PIKEMAN_HUNGARY2</Type>
+			<Button>Art/Interface/Buttons/Units/Pikeman.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/hungarian_pikeman/hungarypikeman2.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_pikeman/hungarypikeman2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PIKEMAN_INCA</Type>
 			<Button>Art/Interface/Buttons/Units/pikeman_inca.dds</Button>
 			<fScale>0.44</fScale>
@@ -23843,6 +23891,54 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MACEMAN_HUNGARY1</Type>
+			<Button>Art/Interface/Buttons/Units/Maceman.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/hungarian_heavy_footman/hungaryhvyfootman1.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_heavy_footman/hungaryhvyfootman1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MACEMAN_HUNGARY2</Type>
+			<Button>Art/Interface/Buttons/Units/Maceman.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/hungarian_heavy_footman/hungaryhvyfootman2.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_heavy_footman/hungaryhvyfootman2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MACEMAN_INCA</Type>
 			<Button>Art/Interface/Buttons/Units/maceman_inca.dds</Button>
@@ -35594,6 +35690,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_WW1_CAVALRY_HUNGARY</Type>
+			<Button>Art/Interface/Buttons/Units/cavalry_ww1.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/LC_Cavalry_Late_Hungary/Austria.nif</NIF>
+			<KFM>Art/Units/Cavalry/Cavalry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/LC_Cavalry_Late_Hungary/Austria_fx.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WW1_CAVALRY_FINLAND</Type>
 			<Button>Art/Interface/Buttons/Units/cavalry_ww1.dds</Button>
@@ -89029,7 +89149,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Hungary/hungarian_fusilier/redcoat2.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_fusilier/redcoat2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_fusilier/redcoat2_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91948,6 +92068,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_WW1_INFANTRY_HUNGARY</Type>
+			<Button>Art/Interface/Buttons/Units/infantry_ww1.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/LI_Inf_WW1_Hungary/InfantryAustria.nif</NIF>
+			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/LI_Inf_WW1_Hungary/InfantryAustria_fx.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.9</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WW1_INFANTRY_PORTUGAL</Type>
 			<Button>Art/Interface/Buttons/Units/infantry_ww1.dds</Button>
@@ -97107,7 +97251,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LI_Irr/redcoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Default/LI_Irr/redcoat_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97131,7 +97275,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LI_Irr/redcoat1.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Default/LI_Irr/redcoat_fx1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97155,7 +97299,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LI_Irr/redcoat2.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Default/LI_Irr/redcoat_fx2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97179,7 +97323,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LI_Irr_Mideast/redcoat2.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LI_Irr_Mideast/redcoat2_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97203,7 +97347,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LI_Irr_Mideast/redcoat3.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LI_Irr_Mideast/redcoat3_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97227,7 +97371,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LI_Irr_Mideast/redcoat4.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LI_Irr_Mideast/redcoat4_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97251,7 +97395,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LI_Irr_America/RedCoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/America/LI_Irr_America/RedCoat_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97275,7 +97419,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Inca/Inca_irregular/Imperial_Musketman.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Inca/Inca_irregular/Imperial_Musketman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97299,7 +97443,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Barbarian/Barb_Irregulars/RedCoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Barbarian/Barb_Irregulars/RedCoat_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97323,7 +97467,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Barbarian/Barb_Irregulars/RedCoat1.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Barbarian/Barb_Irregulars/RedCoat1_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97347,7 +97491,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Barbarian/Barb_Irregulars/RedCoat2.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Barbarian/Barb_Irregulars/RedCoat2_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97371,7 +97515,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Europe/LI_Irr_Euro/redcoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Europe/LI_Irr_Euro/redcoat_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97395,7 +97539,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Europe/LI_Irr_Euro/redcoat1.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Europe/LI_Irr_Euro/redcoat_fx1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97419,7 +97563,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Europe/LI_Irr_Euro/redcoat2.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Europe/LI_Irr_Euro/redcoat_fx2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97443,7 +97587,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia irregulars/PolygarLevy.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia irregulars/PolygarLevy_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97467,8 +97611,8 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LI_Irr_Latin/Imperial_Musketman.nif</NIF>
-			<KFM>Art/Units/Unique/Animations/Imperial_musketman/Imperial_Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Shared/LI_Irr_Latin/Imperial_Musketman.nif</SHADERNIF>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Shared/LI_Irr_Latin/Imperial_Musketman_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -97491,7 +97635,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ethiopia/irregulars_ethiopia/redcoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ethiopia/irregulars_ethiopia/redcoat.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97515,7 +97659,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LI_Irr_Africa/redcoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Irr_Africa/redcoat.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97539,7 +97683,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LI_Irr_Africa/redcoat1.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Irr_Africa/redcoat1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97563,7 +97707,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LI_Irr_Africa/redcoat2.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Irr_Africa/redcoat2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97587,7 +97731,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dravidia/Madras Polygar (irregular)/PolygarLevy.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Dravidia/Madras Polygar (irregular)/PolygarLevy.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97611,7 +97755,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Russia/irregulars_Russia/redcoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Russia/irregulars_Russia/redcoat.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97635,7 +97779,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LI_Irr_Bashibouzouk/redcoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Shared/LI_Irr_Bashibouzouk/redcoat_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97659,7 +97803,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LI_Irr_Bashibouzouk/redcoat1.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Shared/LI_Irr_Bashibouzouk/redcoat1_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97683,7 +97827,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LI_Irr_Bashibouzouk/redcoat2.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Shared/LI_Irr_Bashibouzouk/redcoat2_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97707,7 +97851,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/irregulars_Landsturm/Landsturm.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/German/irregulars_Landsturm/Landsturm.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97731,7 +97875,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/irregulars_Landsturm/Landsturm_v1.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/German/irregulars_Landsturm/Landsturm_v1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97755,7 +97899,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/irregulars_Landsturm/Landsturm_v2.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/German/irregulars_Landsturm/Landsturm_v2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97779,7 +97923,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Greece/greek_irregular/redcoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Greece/greek_irregular/redcoat_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97803,7 +97947,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/India/Princely State Levy (irregular)/fusilier.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/India/Princely State Levy (irregular)/fusilier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97827,7 +97971,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Japan/teppo peasant/redcoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Japan/teppo peasant/redcoat.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97851,7 +97995,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Roman/irregular_roman/rifleman.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Roman/irregular_roman/rifleman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97875,7 +98019,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dutch/Dutch_irregulars/Imperial_Musketman.nif</NIF>
-			<KFM>Art/Units/Unique/Animations/Imperial_musketman/Imperial_Musketman.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Dutch/Dutch_irregulars/Imperial_Musketman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -97899,7 +98043,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ukraine/Golota (Irregular, Janissary anims)/Imperial_Musketman.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ukraine/Golota (Irregular, Janissary anims)/Imperial_Musketman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102455,15 +102599,15 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_SHOCK_TROOPS_AUSTRIA_1</Type>
+			<Type>ART_DEF_UNIT_SHOCK_TROOPS_AUSTRIA_2</Type>
 			<Button>Art/Interface/Buttons/Units/stormtrooper.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Austria/Shock Troop Austria/Modern Grenadier Austria/austriagrenadier_fx.nif</NIF>
-			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/Shock Troop Austria/Modern Grenadier Austria/austriagrenadier_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Austria/Shock Troop Austria/AustriaStorm.nif</NIF>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Austria/Shock Troop Austria/AustriaStorm_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -102479,15 +102623,15 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_SHOCK_TROOPS_AUSTRIA_2</Type>
+			<Type>ART_DEF_UNIT_SHOCK_TROOPS_HUNGARY</Type>
 			<Button>Art/Interface/Buttons/Units/stormtrooper.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Austria/Shock Troop Austria/Storm Austria/AustriaStorm.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/Shock Troop Austria/Storm Austria/AustriaStorm_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Hungary/LI_Stormtroop_Hungary/AustriaStorm.nif</NIF>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/LI_Stormtroop_Hungary/AustriaStorm_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -102501,7 +102645,7 @@
 				<AudioRunTypeLoop/>
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
-		</UnitArtInfo>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MARINE</Type>
 			<Button>Art/Interface/Buttons/Units/Marine.dds</Button>

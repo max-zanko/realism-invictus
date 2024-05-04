@@ -374,7 +374,7 @@ class MapConstants :
 		#The first category replaces Jungle tiles, and the last category represents summer melting.
 		self.HotMarshPercent  = 0.04
 		self.MidMarshPercent  = self.HotMarshPercent * 2.0
-		self.ColdMarshPercent = self.MidMarshPercent * 0.25
+		self.ColdMarshPercent = self.MidMarshPercent * 0
 
 		#Chance Mushrooms will appear. A tile must be either Grassland, or Tundra with Grassland rainfall,
 		#and not already have been given a Marsh.
@@ -704,7 +704,7 @@ class MapConstants :
 		
 		#What temperature will be considered cold enough to be ice. Temperatures range
 		#from coldest 0.0 to hottest 1.0.
-		self.SnowTemp = .30
+		self.SnowTemp = .25
 
 		#What temperature will be considered cold enough to be tundra. Temperatures range
 		#from coldest 0.0 to hottest 1.0.

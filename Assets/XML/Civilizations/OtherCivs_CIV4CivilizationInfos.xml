@@ -9042,7 +9042,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_SWORDSMAN</UnitClassType>
-					<UnitType>UNIT_SWORDSMAN_HUN</UnitType>
+					<UnitType>UNIT_SWORDSMAN_MONGOL</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_LATE_SWORDSMAN</UnitClassType>
@@ -16493,10 +16493,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_MARINE</UnitClassType>
 					<UnitType>UNIT_MARINE_EAST_BLOC</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_LATE_SWORDSMAN</UnitClassType>
-					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType>

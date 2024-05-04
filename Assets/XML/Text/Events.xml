@@ -7028,7 +7028,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_BRIBE</Tag>
-		<English>[ICON_BULLET]Subtract %d1[ICON_GOLD] from your treasury. Riots will still begin, but the bribe will lower separatism by -20% for 50 turns (requires Republic or Democracy).</English>
+		<English>[ICON_BULLET]Subtract %d1[ICON_GOLD] from your treasury. Riots will still begin, but the bribe will lower separatism by -20% for 50 turns (requires Republic, Confederation or Democracy).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_REPLACE</Tag>
@@ -7056,11 +7056,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_PROPAGANDA</Tag>
-		<English>[ICON_BULLET]Conduct a massive propaganda campaign in favor of the central government for a lump sum of [ICON_GOLD]. Riots will still begin but the city will have -25% sepratism for 50 turns (requires Dictatorship, Democracy or Federalism).</English>
+		<English>[ICON_BULLET]Conduct a massive propaganda campaign in favor of the central government for a lump sum of [ICON_GOLD]. Riots will still begin but the city will have -25% sepratism for 50 turns (requires Dictatorship or Democracy).</English>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_AUTONOMY</Tag>
-		<English>[ICON_BULLET]Grant the region a wide autonomy. Riots will still begin, and the city will get -10%[ICON_GOLD] and -10%[ICON_PRODUCTION] but also -30% sepratism for 50 turns (requires Federalism)</English>
+		<English>[ICON_BULLET]Grant the region a wide autonomy. Riots will still begin, and the city will get -10%[ICON_GOLD] and -10%[ICON_PRODUCTION] but also -30% sepratism for 50 turns (requires Democracy)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_CLASSICAL_DISASTER</Tag>

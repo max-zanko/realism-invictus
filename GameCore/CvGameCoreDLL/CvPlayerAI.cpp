@@ -6678,7 +6678,7 @@ int CvPlayerAI::AI_techUnitValue(TechTypes eTech, int iPathLength, bool& bEnable
 		// MOD - END - Unique Units
 		{
 			//UU
-			iTotalUnitValue += 600;
+			iTotalUnitValue += 2000;
 		}
 
 		// MOD - START - Advanced Unit Prerequisites (Tech)

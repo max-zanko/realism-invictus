@@ -190,6 +190,9 @@ class PyDirectedAcyclicGraph(object):
 				del(graph[element])
 		#CvUtil.pyPrint("2:\n" + str(graph))
 		
+## Platy Fix ##
+		if len(graph) == 0: return
+## Platy Fix ##		
 		#split the graph into several disconnected graphs, filling out the rest of the data structure as we go
 		mGraphIndex = 0
 		while (len(self.mGraphs) > mGraphIndex):
@@ -199,51 +202,39 @@ class PyDirectedAcyclicGraph(object):
 			
 			#Pick a "random" element and mark it as order 0, then make all its successors higher and predecessors lower
 			#We can fix that to the range (0..depth) in a moment, and we've already marked everything that's connected
-			element = mGraph.graph.iterkeys().next()
-			mGraph.graph[element].x = 0
+			unit = mGraph.graph.iterkeys().next()
+			mGraph.graph[unit].x = 0
 			map = {}
-			map[0] = set([element])
-			for iterlimit in range(10):
-				for level in range(min(map.keys()), max(map.keys())+1):
-					for element in map[level].copy():
-						node = mGraph.graph[element]
-						if (node.x != level):
-							continue
-						if (self.getElementType(element) in self.splitOutgoing):
-							continue
+			map[0] = set([unit])
+## Platy Fix ##
+			bDone = False
+			while not bDone:
+				bDone = True
+				for level in xrange(min(map.keys()), max(map.keys())+1):
+					for unit in map[level].copy():
+						node = mGraph.graph[unit]
+						if node.x != level: continue
 						for u in node.connectsTo:
-							if (not mGraph.graph.has_key(u)):
-								for i in range(mGraphIndex - 1, -1, -1):
-									if (self.mGraphs[i].graph.has_key(u)):
-										mGraph.graph[u] = Node()
-										mGraph.graph[u].connectsFrom = self.mGraphs[i].graph[u].connectsFrom.copy()
-										mGraph.graph[u].connectsTo = self.mGraphs[i].graph[u].connectsTo.copy()
-										break
 							nodeB = mGraph.graph[u]
 							nodeB.x = level + 1
 							if (not map.has_key(nodeB.x)):
 								map[nodeB.x] = set()
-							map[nodeB.x].add(u)
-				for level in range (max(map.keys()), min(map.keys()) - 1, -1):
-					for element in map[level].copy():
-						node = mGraph.graph[element]
-						if (node.x != level):
-							continue
-						if (self.getElementType(element) in self.splitIncoming):
-							continue
+							if not u in map[nodeB.x]:
+								map[nodeB.x].add(u)
+								bDone = False
+				for level in xrange (max(map.keys()), min(map.keys()) - 1, -1):
+					for unit in map[level].copy():
+						node = mGraph.graph[unit]
+						if node.x != level: continue
 						for u in node.connectsFrom:
-							if (not mGraph.graph.has_key(u)):
-								for i in range(mGraphIndex - 1, -1, -1):
-									if (self.mGraphs[i].graph.has_key(u)):
-										mGraph.graph[u] = Node()
-										mGraph.graph[u].connectsFrom = self.mGraphs[i].graph[u].connectsFrom.copy()
-										mGraph.graph[u].connectsTo = self.mGraphs[i].graph[u].connectsTo.copy()
-										break
 							nodeB = mGraph.graph[u]
 							nodeB.x = level - 1
 							if (not map.has_key(nodeB.x)):
 								map[nodeB.x] = set()
-							map[nodeB.x].add(u)
+							if not u in map[nodeB.x]:
+								map[nodeB.x].add(u)
+								bDone = False
+## Platy Fix ##
 			highOrder = max(map.keys())
 			lowOrder = min(map.keys())
 			map = 0
@@ -282,8 +273,12 @@ class PyDirectedAcyclicGraph(object):
 				for elementB in nodeA.connectsTo.copy():
 					nodeB = mGraph.graph[elementB]
 					if (nodeB.x - nodeA.x > 1):
-						nodeA.connectsTo.remove(elementB)
-						nodeB.connectsFrom.remove(elementA)
+## Platy Fix ##
+						if elementB in nodeA.connectsTo:
+							nodeA.connectsTo.remove(elementB)
+						if elementA in nodeB.connectsFrom:
+							nodeB.connectsFrom.remove(elementA)
+## Platy Fix ##
 						n = nodeA.x + 1
 						nodeA1 = nodeA # original node A
 # Begin Promotions Graph fix for Warlords by Gaurav
@@ -324,7 +319,7 @@ class PyDirectedAcyclicGraph(object):
 			#layer i-1, then work back from the other end.  Repeat until no changes are made
 			
 			doneA = False
-			iterlimit = 8
+			iterlimit = 10
 			while (not doneA and iterlimit > 0):
 				doneA = True
 				iterlimit -= 1

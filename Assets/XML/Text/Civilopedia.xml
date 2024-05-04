@@ -659,6 +659,6 @@
 	<!-- MOD - END - Bonus Converters -->
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_CONQUEST_PROB</Tag>
-		<English>Has %d1% chance to be destroyed on city conquest</English>
+		<English>%d1% chance to be destroyed on conquest</English>
 	</TEXT>
 </Civ4GameText>

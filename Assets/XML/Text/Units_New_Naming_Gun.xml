@@ -3248,6 +3248,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW1_INFANTRY_HUNGARY</Tag>
+		<English>Trench Infantry (Nemzeti Hadsereg)</English>
+		<French>
+			<Text>Trench Infantry</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Honved-Grabensch&#252;tze</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Trench Infantry</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Trench Infantry</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW1_INFANTRY_AUSTRONESIA</Tag>
 		<English>Trench Infantry (Austronesia)</English>
 		<French>
@@ -9503,6 +9527,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SHOCK_TROOPS_HUNGARY</Tag>
+		<English>Shock Troop (Nemzeti Hadsereg)</English>
+		<French>
+			<Text>Shock Troops</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Honved-Sto&#223;truppier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Shock Troops</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Shock Troops</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SHOCK_TROOPS_ENGLAND</Tag>
 		<English>Shock Troop (Assault Pioneer)</English>

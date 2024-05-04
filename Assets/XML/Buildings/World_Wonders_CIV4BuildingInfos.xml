@@ -17039,12 +17039,7 @@
 			<UnitCombatHealRateChanges/>
 			<BuildingHappinessChanges/>
 			<GlobalSpecialistYieldChanges/>
-			<GlobalSpecialistCommerceChanges/>
-			<GlobalBuildingYieldChanges/>
-			<GlobalBuildingCommerceChanges/>
-			<GlobalImprovementYieldChanges/>
-			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges>
+			<GlobalSpecialistCommerceChanges>
 				<SpecialistCommerceChange>
 					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 					<CommerceChanges>
@@ -17063,7 +17058,12 @@
 						<iCommerce>0</iCommerce>
 					</CommerceChanges>
 				</SpecialistCommerceChange>
-			</SpecialistCommerceChanges>
+			</GlobalSpecialistCommerceChanges>
+			<GlobalBuildingYieldChanges/>
+			<GlobalBuildingCommerceChanges/>
+			<GlobalImprovementYieldChanges/>
+			<SpecialistYieldChanges/>
+			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>

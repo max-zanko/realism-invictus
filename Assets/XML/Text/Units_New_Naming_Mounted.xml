@@ -5028,6 +5028,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW1_CAVALRY_HUNGARY</Tag>
+		<English>Modern Cavalry (Nemzeti Hadsereg)</English>
+		<French>
+			<Text>K.u.K</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Honved-Dragoner</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>K.u.K</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>K.u.K</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW1_CAVALRY_CARTHAGE</Tag>
 		<English>Modern Cavalry (Maghrebi Spahi)</English>
 		<French>
