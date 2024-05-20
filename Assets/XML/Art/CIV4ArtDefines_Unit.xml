@@ -8413,7 +8413,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LIGHT_INFANTRY_SOUTH_AMERICA</Type>
-			<Button>Art/Interface/Buttons/Units/light_infantry.dds</Button>
+			<Button>Art/Interface/Buttons/Units/light_infantry_latin.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -8435,6 +8435,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_LIGHT_INFANTRY_MAYA</Type>
+			<Button>Art/Interface/Buttons/Units/light_infantry_maya.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Maya/LI_Light_Maya/musketman.nif</NIF>
+			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Maya/LI_Light_Maya/musketman.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LIGHT_INFANTRY_ASIA</Type>
 			<Button>Art/Interface/Buttons/Units/light_infantry.dds</Button>
@@ -8795,6 +8819,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_LIGHT_INFANTRY_WW1_GERMANY</Type>
+			<Button>Art/Interface/Buttons/Units/light_infantry_ww1.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/German/LI_Mount_WW1_Germany/mountaineer.nif</NIF>
+			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/German/LI_Mount_WW1_Germany/mountaineer.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LIGHT_INFANTRY_WW1_GREECE</Type>
 			<Button>Art/Interface/Buttons/Units/light_infantry_ww1.dds</Button>
@@ -35645,7 +35693,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WW1_CAVALRY_VIKING</Type>
 			<Button>Art/Interface/Buttons/Units/cavalry_ww1.dds</Button>
-			<fScale>0.44</fScale>
+			<fScale>0.42</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -35717,7 +35765,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WW1_CAVALRY_FINLAND</Type>
 			<Button>Art/Interface/Buttons/Units/cavalry_ww1.dds</Button>
-			<fScale>0.44</fScale>
+			<fScale>0.42</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -65882,7 +65930,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_UCAV_CHINA</Type>
 			<Button>Art/Interface/Buttons/Units/ucav_china.dds</Button>
-			<fScale>0.40</fScale>
+			<fScale>0.37</fScale>
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -92243,9 +92291,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Infantry/Infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Infantry/Infantry_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Default/LI_Inf_WW2/NextWar_Automaton.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Default/LI_Inf_WW2/NextWar_Automaton.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -92268,7 +92316,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LI_Inf_WW2_America/Infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/America/LI_Inf_WW2_America/Infantry_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92292,7 +92340,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LI_Inf_WW2_Mideast/mideast_inf.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LI_Inf_WW2_Mideast/mideast_inf.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92316,7 +92364,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian infantry/russian_ad_infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Armenia/Armenian infantry/russian_ad_infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92340,7 +92388,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92364,7 +92412,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Infantry_Aztec/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Aztec/Infantry_Aztec/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92388,7 +92436,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/China/Infantry_chinese/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/China/Infantry_chinese/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92412,7 +92460,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/Infantry_British/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/England/Infantry_British/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92436,7 +92484,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LI_Inf_WW2_Africa/african_infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Inf_WW2_Africa/african_infantry_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92460,7 +92508,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LI_Inf_WW2_France/Infantry_fx.nif</NIF>
-			<KFM>Art/Units/infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/French/LI_Inf_WW2_France/Infantry_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92484,7 +92532,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/infantry/infantry.nif</NIF>
-			<KFM>Art/Units/infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/German/infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92508,7 +92556,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Greece/Greece_WW2_inf/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Greece/Greece_WW2_inf/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92532,7 +92580,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Hungary/hungarian_infantry/hun_inf.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_infantry/hun_inf.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92556,7 +92604,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Inca/peru_infantry/infantry_fx.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Inca/peru_infantry/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92580,7 +92628,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/India/India_Infantry/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/India/India_Infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92604,7 +92652,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Japan/Infantry_Japan/Infantry_Japan.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Japan/Infantry_Japan/Infantry_Japan.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92628,7 +92676,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Korea/Infantry_korea/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Korea/Infantry_korea/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92652,7 +92700,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Mongol/WW2_Inf_mongol/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Mongol/WW2_Inf_mongol/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92676,7 +92724,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ottoman/Infantry_Ottoman/ottoman_ad_infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ottoman/Infantry_Ottoman/ottoman_ad_infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92700,7 +92748,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Poland/InfantryPoland/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Poland/InfantryPoland/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92724,7 +92772,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Lithuania/Infantry/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Lithuania/Infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92748,7 +92796,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Roman/Infantry_Italy/Infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Roman/Infantry_Italy/Infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92772,7 +92820,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Russia/Infantry_Russian/russian_ad_infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Russia/Infantry_Russian/russian_ad_infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92796,7 +92844,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/South China/Infantry south china/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/South China/Infantry south china/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92820,7 +92868,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Spain/Infantry_WW2_rifle/infantry_fx.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Spain/Infantry_WW2_rifle/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92844,7 +92892,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Transoxiana/Transoxiana_Infantry/Infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Transoxiana/Transoxiana_Infantry/Infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92868,7 +92916,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/Infantry_Viking/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Viking/Infantry_Viking/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92892,7 +92940,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Finland/infantry finland/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Finland/infantry finland/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92916,7 +92964,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dutch/WW2_inf_dutch/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Dutch/WW2_inf_dutch/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92940,7 +92988,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Portugal/Infantry_portugal/infantry_fx.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Portugal/Infantry_portugal/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92964,7 +93012,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Brazil/Brazil_Infantry/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Brazil/Brazil_Infantry/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -92988,7 +93036,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Israel/Israel Infantry/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Israel/Israel Infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94644,7 +94692,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Infantry/Infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Infantry/Infantry_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94668,7 +94716,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LI_Inf_WW2_America/Infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/America/LI_Inf_WW2_America/Infantry_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94692,7 +94740,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Korea/Infantry_korea/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Korea/Infantry_korea/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94716,7 +94764,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LI_Inf_WW2_Mideast/mideast_inf.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LI_Inf_WW2_Mideast/mideast_inf.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94740,7 +94788,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian infantry/russian_ad_infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Armenia/Armenian infantry/russian_ad_infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94764,7 +94812,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry_fx.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94788,7 +94836,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Infantry_Aztec/infantry_fx.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Aztec/Infantry_Aztec/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94812,7 +94860,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/China/Infantry_chinese/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/China/Infantry_chinese/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94836,7 +94884,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/Infantry_British/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/England/Infantry_British/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94860,7 +94908,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LI_Inf_WW2_Africa/african_infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Inf_WW2_Africa/african_infantry_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94884,7 +94932,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LI_Inf_WW2_France/Infantry_fx.nif</NIF>
-			<KFM>Art/Units/infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/French/LI_Inf_WW2_France/Infantry_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94908,7 +94956,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/infantry/infantry.nif</NIF>
-			<KFM>Art/Units/infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/German/infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94932,7 +94980,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Greece/Greece_WW2_inf/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Greece/Greece_WW2_inf/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94956,7 +95004,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Hungary/hungarian_infantry/hun_inf.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_infantry/hun_inf.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -94980,7 +95028,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Inca/peru_infantry/infantry_fx.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Inca/peru_infantry/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95004,7 +95052,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/India/India_Infantry/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/India/India_Infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95028,7 +95076,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Japan/Infantry_Japan/Infantry_Japan.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Japan/Infantry_Japan/Infantry_Japan.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95052,7 +95100,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Mongol/WW2_Inf_mongol/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Mongol/WW2_Inf_mongol/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95076,7 +95124,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ottoman/Infantry_Ottoman/ottoman_ad_infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ottoman/Infantry_Ottoman/ottoman_ad_infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95100,7 +95148,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Poland/InfantryPoland/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Poland/InfantryPoland/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95124,7 +95172,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Lithuania/Infantry/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Lithuania/Infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95148,7 +95196,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Roman/Infantry_Italy/Infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Roman/Infantry_Italy/Infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95172,7 +95220,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Russia/Infantry_Russian/russian_ad_infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Russia/Infantry_Russian/russian_ad_infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95196,7 +95244,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Transoxiana/Transoxiana_Infantry/Infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Transoxiana/Transoxiana_Infantry/Infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95220,7 +95268,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/South China/Infantry south china/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/South China/Infantry south china/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95244,7 +95292,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Spain/Infantry_WW2_rifle/infantry_fx.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Spain/Infantry_WW2_rifle/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95268,7 +95316,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/Infantry_Viking/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Viking/Infantry_Viking/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95292,7 +95340,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Finland/infantry finland/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Finland/infantry finland/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95316,7 +95364,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dutch/WW2_inf_dutch/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Dutch/WW2_inf_dutch/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95340,7 +95388,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Brazil/Brazil_Infantry/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Brazil/Brazil_Infantry/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95364,7 +95412,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Portugal/Infantry_portugal/infantry_fx.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Portugal/Infantry_portugal/infantry_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -95388,7 +95436,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Israel/Israel Infantry/infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Israel/Israel Infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102653,9 +102701,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Marine/Marines.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
-			<SHADERNIF>Art/Units/Marine/Marines_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Default/LI_Marine/Marines.nif</NIF>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Default/LI_Marine/Marines_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -102678,7 +102726,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LI_Marine_America/marines.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/America/LI_Marine_America/marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102726,7 +102774,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Malay Assualt Troop/MalayAssualtTroop.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Austronesia/Malay Assualt Troop/MalayAssualtTroop.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102750,7 +102798,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_LatinAmerica/LI_Marine_LatAm/Marines.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_LatinAmerica/LI_Marine_LatAm/Marines_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102774,7 +102822,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Europe/LI_Marine_Euro/Marines.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Europe/LI_Marine_Euro/Marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102798,7 +102846,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LI_Marine_Mideast/Marines.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LI_Marine_Mideast/Marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102822,7 +102870,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/England_Marine/Marines2.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/England/England_Marine/Marines2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102846,8 +102894,8 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LI_Marine_Africa/africanmoderninfantry.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Marine_Africa/africanmoderninfantry_FX.nif</SHADERNIF>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Marine_Africa/africanmoderninfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -102894,7 +102942,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Hungary/hungarian_smg_marine/marines_fx.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_smg_marine/marines_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102918,7 +102966,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/India/India_Marine/Marines.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/India/India_Marine/Marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102942,7 +102990,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Japan/Nihon_Marine/Marines2.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Japan/Nihon_Marine/Marines2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -102990,7 +103038,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/LI_Marine_Orient/marines.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LI_Marine_Orient/marines_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -103014,7 +103062,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Poland/MarinePoland/marines_fx.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Poland/MarinePoland/marines_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -103038,7 +103086,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/South China/expeditionary/marine.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/South China/expeditionary/marine_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -103062,7 +103110,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Roman/Bersaglieri_marines/Bersaglieri.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Roman/Bersaglieri_marines/Bersaglieri.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -103086,7 +103134,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Russia/Russian_Marines/marines.nif</NIF>
-			<KFM>Art/Units/Marine/marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Russia/Russian_Marines/marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -103110,7 +103158,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Spain/Spanish_Marines/Marines2.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Spain/Spanish_Marines/Marines2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -103134,7 +103182,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/Viking_Marine/Marines2.nif</NIF>
-			<KFM>Art/Units/Marine/Marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Viking/Viking_Marine/Marines2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -103158,7 +103206,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ukraine/Marines/marines.nif</NIF>
-			<KFM>Art/Units/Marine/marines.kfm</KFM>
+			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ukraine/Marines/marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -103198,6 +103246,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_PARATROOPER_ASIA</Type>
+			<Button>Art/Interface/Buttons/Units/Paratrooper.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Artstyle_Orient/LI_Para_Orient/Paratrooper.nif</NIF>
+			<KFM>Art/Units/Paratrooper/Paratrooper.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LI_Para_Orient/Paratrooper.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>Bip01 Neck</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PARATROOPER_AMERICA</Type>
 			<Button>Art/Interface/Buttons/Units/Paratrooper.dds</Button>
@@ -103318,6 +103390,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_PARATROOPER_JAPAN</Type>
+			<Button>Art/Interface/Buttons/Units/Paratrooper.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Japan/LI_Para_Japan/Paratrooper.nif</NIF>
+			<KFM>Art/Units/Paratrooper/Paratrooper.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Japan/LI_Para_Japan/Paratrooper.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>Bip01 Neck</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PARATROOPER_ROME</Type>
 			<Button>Art/Interface/Buttons/Units/Paratrooper.dds</Button>
@@ -106582,5 +106678,101 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MORTAR</Type>
+			<Button>Art/Interface/Buttons/Units/mortar.dds</Button>
+			<fScale>0.46</fScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Default/LS_Mortar/Mortar2.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Mortar/Cannon_Ancient_Chinese.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Default/LS_Mortar/Mortar2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.8</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MORTAR_AFRICA</Type>
+			<Button>Art/Interface/Buttons/Units/mortar.dds</Button>
+			<fScale>0.46</fScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Artstyle_African/LS_Mortar_Africa/Mortar2.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Mortar/Cannon_Ancient_Chinese.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LS_Mortar_Africa/Mortar2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.8</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MORTAR_MIDEAST</Type>
+			<Button>Art/Interface/Buttons/Units/mortar.dds</Button>
+			<fScale>0.46</fScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Artstyle_Mideast/LS_Mortar_Mideast/Mortar2.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Mortar/Cannon_Ancient_Chinese.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LS_Mortar_Mideast/Mortar2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.8</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MORTAR_ORIENT</Type>
+			<Button>Art/Interface/Buttons/Units/mortar.dds</Button>
+			<fScale>0.46</fScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Artstyle_Orient/LS_Mortar_Orient/Mortar2.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Mortar/Cannon_Ancient_Chinese.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LS_Mortar_Orient/Mortar2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.8</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>			
 	</UnitArtInfos>
 </Civ4ArtDefines>

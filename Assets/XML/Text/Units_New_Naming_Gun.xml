@@ -10107,7 +10107,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MARINE_RUSSIA</Tag>
-		<English>Marine (Russian Naval Infantry)</English>
+		<English>Marine (Naval Infantry)</English>
 		<French>
 			<Text>Russian Naval Infantry</Text>
 			<Gender>Male</Gender>
@@ -14471,6 +14471,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PARATROOPER_JAPAN</Tag>
+		<English>Paratrooper (Rikusentai)</English>
+		<French>
+			<Text>Airborne Division</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Rikusentai-Fallschirmj&#228;ger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Airborne Division</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Airborne Division</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PARATROOPER_ENGLAND</Tag>
 		<English>Paratrooper (Air Assault)</English>

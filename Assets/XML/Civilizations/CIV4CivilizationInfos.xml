@@ -8775,6 +8775,10 @@
 					<UnitType>UNIT_MARINE_GERMAN</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_LIGHT_INFANTRY_WW1</UnitClassType>
+					<UnitType>UNIT_LIGHT_INFANTRY_WW1_GERMANY</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_LIGHT_INFANTRY_WW2</UnitClassType>
 					<UnitType>UNIT_LIGHT_INFANTRY_WW2_GERMAN</UnitType>
 				</Unit>
@@ -11783,6 +11787,10 @@
 					<UnitType>UNIT_AT_INFANTRY_JAPAN</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_PARATROOPER</UnitClassType>
+					<UnitType>UNIT_PARATROOPER_JAPAN</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_MARINE</UnitClassType>
 					<UnitType>UNIT_MARINE_JAPAN</UnitType>
 				</Unit>
@@ -12786,7 +12794,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_LIGHT_INFANTRY</UnitClassType>
-					<UnitType>UNIT_LIGHT_INFANTRY_SOUTH_AMERICA</UnitType>
+					<UnitType>UNIT_LIGHT_INFANTRY_MAYA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>

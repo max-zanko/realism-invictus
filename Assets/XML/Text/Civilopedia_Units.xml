@@ -7692,6 +7692,14 @@ France created its own mountain corps in the late 19th century in order to oppos
 		<Spanish>[TAB]Not translated.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_WW1_GERMANY_PEDIA</Tag>
+		<English>[TAB] The Alpenkorps was a provisional mountain formation of division size formed by the Imperial German Army during World War I. It was considered by the Allies to be one of the best in the German Army. After experiencing considerable difficulties in fighting the French Chasseurs Alpins in the Vosges Mountains during the Battle of the Frontiers, the German Army determined to create its own specialized mountain units. The Alpenkorps was dissolved after the end of hostilities, but the traditions of its constituent regular units were carried on in the Reichswehr and then the Wehrmacht. The Edelweiss became the symbol of the German Gebirgsjäger. Although the Bundeswehr does not formally carry the traditions of any pre-1945 units, the Gebirgsjäger continued to wear the Edelweiss cap badge and informally maintain the traditions of the Alpenkorps. - Wikipedia</English>
+		<French>[TAB] - Wikipedia</French>
+		<German>[TAB] - Wikipedia</German>
+		<Italian>[TAB]Not translated.</Italian>
+		<Spanish>[TAB]Not translated.</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_WW1_GREECE_PEDIA</Tag>
 		<English>[TAB] The Evzones is the name of several historical elite light infantry and mountain units of the Greek Army. 	- Wikipedia</English>
 		<French>[TAB] - Wikipedia</French>
@@ -7898,6 +7906,14 @@ The battle cry of Maratha Light Infantry is, Bol Shri Chattrapati Shivaji Mahara
 		<Italian>[TAB]Not translated.</Italian>
 		<Spanish>[TAB]Not translated.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_MAYA_PEDIA</Tag>
+		<English>[TAB] In 1850, the Maya of the south east were inspired to continue the struggle by the apparition of the "Talking Cross". This apparition, believed to be a way in which God communicated with the Maya, dictated that the War continue. Chan Santa Cruz (Small Holy Cross) became the religious and political center of the Maya resistance and the rebellion came to be infused with religious significance. Chan Santa Cruz also became the name of the largest of the independent Maya states, as well as the name of the capital town. The followers of the Cross were known as "Cruzob". The government of Yucatán first declared the war over in 1855, but hopes for peace were premature. There were regular skirmishes, and occasional deadly major assaults into each other's territory, by both sides. - Wikipedia</English>
+		<French>[TAB] - Wikipedia</French>
+		<German>[TAB] - Wikipedia</German>
+		<Italian>[TAB]Not translated.</Italian>
+		<Spanish>[TAB]Not translated.</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_HUNGARY_PEDIA</Tag>
 		<English>[TAB] The Pandurs were any of several military units beginning with Trenck's Pandurs, Habsburg Monarchy military unit established in 1741, fighting in the War of the Austrian Succession and the Silesian Wars. Others to follow included Vladimirescu's Pandurs, militia established by Tudor Vladimirescu in the Wallachian uprising of 1821, Pandurs (Croatian Military Frontier), frontier guard infantry deployed in the Croatian Military Frontier in late 18th century, Pandurs (Kingdom of Dalmatia), frontier guard infantry deployed in the Kingdom of Dalmatia in the 19th century. - Wikipedia</English>
@@ -10030,4 +10046,16 @@ Once admitted, the Jomsvikings required adherence to a strict code of conduct in
 		<Italian>[TAB]Not translated.</Italian>
 		<Spanish>[TAB]Not translated.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MORTAR_PEDIA</Tag>
+		<English>[TAB] A mortar is today usually a simple, lightweight, man-portable, muzzle-loaded cannon, consisting of a smooth-bore (although some models use a rifled barrel) metal tube fixed to a base plate (to spread out the recoil) with a lightweight bipod mount and a sight. Mortars are typically used as indirect fire weapons for close fire support with a variety of ammunition. Historically mortars were heavy siege artillery. Mortars launch explosive shells (technically called bombs) in high-arching ballistic trajectories. 
+
+[TAB] While mortars have been used for hundreds of years, it was not until the Stokes mortar was devised by Sir Wilfred Stokes in 1915 during the First World War that the modern mortar transportable by one person was born. Most modern mortar systems consist of four main components: a barrel, a base plate, a bipod and a sight. The modern mortar is a muzzle-loaded weapon and relatively simple to operate. It consists of a barrel into which the gunners drop a mortar round. When the round reaches the base of the barrel it hits a fixed firing pin that fires the round. The barrel is generally set at an angle of between 45 and 85 degrees (800 to 1500 mils), with the higher angle producing a shorter horizontal trajectory.
+
+[TAB] Modern mortars and their ammunition are generally much smaller and lighter than long range artillery, such as field guns and howitzers, which allows light (60 mm (2.4 in)) and medium (81 mm (3.2 in)/82 mm (3.2 in)) mortars to be considered light weapons; i.e. capable of transport by personnel without vehicle assistance. Insurgent groups often use improvised, or "homemade" mortars to attack fortified military installations or terrorise civilians. They are usually constructed from heavy steel piping mounted on a steel frame. These weapons may fire standard mortar rounds, purpose-made shells, repurposed gas cylinders filled with explosives and shrapnel, or any other type of improvised explosive, incendiary or chemical munitions. - Wikipedia</English>
+		<French>[TAB] - Wikipedia</French>
+		<German>[TAB] - Wikipedia</German>
+		<Italian>[TAB]Not translated.</Italian>
+		<Spanish>[TAB]Not translated.</Spanish>
+	</TEXT>	
 </Civ4GameText>

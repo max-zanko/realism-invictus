@@ -50238,7 +50238,7 @@
 			<CivicOption>NONE</CivicOption>
 			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
-			<iHurryAngerModifier>0</iHurryAngerModifier>
+			<iHurryAngerModifier>-50</iHurryAngerModifier>
 			<bUniqueBuilding>0</bUniqueBuilding>
 			<bMilitaryDiscipline>0</bMilitaryDiscipline>
 			<bBorderObstacle>0</bBorderObstacle>

@@ -200,6 +200,22 @@
 						<LateArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_ORIENT</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_ORIENT</MiddleArtDefineTag>
 					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MORTAR</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MORTAR_ORIENT</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_MORTAR_ORIENT</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_MORTAR_ORIENT</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_PARATROOPER</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_PARATROOPER_ASIA</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_PARATROOPER_ASIA</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_PARATROOPER_ASIA</MiddleArtDefineTag>
+					</UnitMeshGroup>
 				</StyleUnit>				
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
@@ -838,6 +854,14 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MORTAR</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MORTAR_AFRICA</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_MORTAR_AFRICA</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_MORTAR_AFRICA</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>					
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -1074,6 +1098,14 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_ME</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MORTAR</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MORTAR_MIDEAST</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_MORTAR_MIDEAST</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_MORTAR_MIDEAST</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>					
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>

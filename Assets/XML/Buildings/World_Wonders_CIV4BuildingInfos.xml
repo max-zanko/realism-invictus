@@ -18040,8 +18040,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_MAUSOLEUM</ArtDefineTag>
 			<MovieDefineTag>ART_DEF_MOVIE_MAUSOLEUM</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_RITUAL</TechType>
-				<TechType>TECH_ARCHITECTURE</TechType>
+				<TechType>TECH_AESTHETICS</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>
@@ -18066,7 +18065,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
-			<ObsoleteTech>TECH_CHURCH_ARCHITECTURE</ObsoleteTech>
+			<ObsoleteTech>TECH_FINE_ARTS</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>

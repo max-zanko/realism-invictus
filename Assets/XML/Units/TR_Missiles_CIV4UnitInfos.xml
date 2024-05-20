@@ -88,7 +88,9 @@
 			<PrereqTechs>
 				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses/>
+			<PrereqAndBonuses>
+				<BonusType>BONUS_MISSILES</BonusType>
+			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
@@ -152,7 +154,7 @@
 			<DomainMods/>
 			<BonusProductionModifiers>
 				 <BonusProductionModifier>
-					<BonusType>BONUS_MISSILES</BonusType>
+					<BonusType>BONUS_MICROCHIPS</BonusType>
 					<iProductonModifier>75</iProductonModifier>
 				 </BonusProductionModifier>
 			</BonusProductionModifiers>

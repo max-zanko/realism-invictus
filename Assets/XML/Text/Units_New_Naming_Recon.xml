@@ -2240,6 +2240,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_MAYA</Tag>
+		<English>Light Infantry (Cruzob)</English>
+		<French>
+			<Text>Cruzob</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Cruzob-Infanterist</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Cruzob</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Cruzob</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_JAPAN</Tag>
 		<English>Light Infantry (Kiheitai)</English>
 		<French>
@@ -2601,6 +2625,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_WW1_GERMANY</Tag>
+		<English>Mountain Infantry (Alpenkorps - WW1)</English>
+		<French>
+			<Text>Alpenkorps (WW1)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Deutscher Alpenj&#228;ger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Alpenkorps (WW1)</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Alpenkorps (WW1)</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_WW1_GREECE</Tag>
 		<English>Mountain Infantry (Evzone - WW1)</English>

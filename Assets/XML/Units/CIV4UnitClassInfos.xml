@@ -2013,7 +2013,7 @@
 				<AidType>AID_SIEGE</AidType>
 			</AidTypes>
 			<DetrimentTypes/>
-		</UnitClassInfo>
+		</UnitClassInfo>		
 		<UnitClassInfo>
 			<Type>UNITCLASS_ARTILLERY</Type>
 			<Description>TXT_KEY_UNIT_ARTILLERY</Description>
@@ -2031,6 +2031,23 @@
 			</AidTypes>
 			<DetrimentTypes/>
 		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_MORTAR</Type>
+			<Description>TXT_KEY_UNIT_MORTAR</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<DefaultUnit>UNIT_MORTAR</DefaultUnit>
+			<Roles>
+				<Role>UNITROLE_ARTILLERY</Role>
+			</Roles>
+			<AidTypes>
+				<AidType>AID_SIEGE</AidType>
+			</AidTypes>
+			<DetrimentTypes/>
+		</UnitClassInfo>		
 		<UnitClassInfo>
 			<Type>UNITCLASS_ARTILLERY_LIGHT</Type>
 			<Description>TXT_KEY_UNIT_ARTILLERY_LIGHT</Description>
