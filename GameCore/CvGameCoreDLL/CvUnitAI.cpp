@@ -2359,6 +2359,9 @@ void CvUnitAI::AI_attackMove()
 	{
 		if (bDanger && plot()->isCity())
 		{
+			if (AI_rangeAttack())
+				return;		
+			
 			if (AI_leaveAttack(2, 55, 105))
 				return;
 		}
@@ -3467,6 +3470,9 @@ void CvUnitAI::AI_attackCityMove()
 				// K-Mod
 				if (AI_leaveAttack(1, 51, 100))
 					return;
+				
+				if (AI_rangeAttack())
+					return;		
 
 				if (AI_defendTeritory(70, iMoveFlags, 3))
 					return;
@@ -3793,7 +3799,7 @@ void CvUnitAI::AI_attackCityLemmingMove()
 		return;
 	} 
 
-	if (AI_cityAttack(1, 40)) 
+	if (AI_cityAttack(1, 20)) 
 	{ 
 		return;
 	} 
@@ -3848,6 +3854,11 @@ void CvUnitAI::AI_collateralMove()
 	}
 	// MOD - END - Non-Collateral Siege AI
 	// K-Mod end
+
+	if (AI_rangeAttack())
+	{
+		return;
+	}	
 	
 	if (AI_leaveAttack(1, 30, 100)) // was 20
 	{
@@ -4171,6 +4182,11 @@ void CvUnitAI::AI_reserveMove()
 	if (AI_guardCityOnlyDefender())
 		return;
 	// K-Mod end
+	
+	if (AI_rangeAttack())
+	{
+		return;
+	}	
 
 	bool bDanger = (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 3));
 
@@ -4368,6 +4384,11 @@ void CvUnitAI::AI_counterMove()
 		{
 			return;
 		}
+	}
+
+	if (AI_rangeAttack())
+	{
+		return;
 	}
 
 	// K-Mod
@@ -16070,8 +16091,14 @@ CvCity* CvUnitAI::AI_pickTargetCity(int iFlags, int iMaxPathTurns, bool bHuntBar
 								int iOffenceEnRoute = kOwner.AI_cityTargetStrengthByPath(pLoopCity, getGroup(), iPathTurns);
 								if (pLoopCity->isVisible(getTeam(), false))
 								{
-									iEnemyDefence = kOwner.AI_localDefenceStrength(pLoopCity->plot(), NO_TEAM, DOMAIN_LAND, true, iPathTurns > 1 ? 2 : 0);
-
+									if (GET_PLAYER(pLoopCity->getOwnerINLINE()).isBarbarian())
+									{
+										iEnemyDefence = kOwner.AI_localDefenceStrength(pLoopCity->plot(), NO_TEAM, DOMAIN_LAND, true, 0); //Barbarians won't shift around their city defenses
+									}	
+									else 
+									{
+										iEnemyDefence = kOwner.AI_localDefenceStrength(pLoopCity->plot(), NO_TEAM, DOMAIN_LAND, true, iPathTurns > 1 ? 2 : 0);
+									}
 									if (iPathTurns > 2)
 									{
 										int iAttackRatio = ((GC.getMAX_CITY_DEFENSE_DAMAGE()-pLoopCity->getDefenseDamage()) * GC.getBBAI_SKIP_BOMBARD_BASE_STACK_RATIO() + pLoopCity->getDefenseDamage() * GC.getBBAI_SKIP_BOMBARD_MIN_STACK_RATIO()) / std::max(1, GC.getMAX_CITY_DEFENSE_DAMAGE());
@@ -16681,11 +16708,12 @@ CvPlot* CvUnitAI::AI_rangeStrikeTargetPlot(int iSearchRange) const
 					if (!atPlot(pLoopPlot) && canRangeStrikeAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 					{
 						int iValue = GET_PLAYER(getOwnerINLINE()).AI_localDefenceStrength(plot(), NO_TEAM, DOMAIN_LAND, 0);
+						iValue += 1000;
 
 						if (pLoopPlot->isEnemyCity(*this))
 						{
 							// Always prefer to target cities
-							iValue += 100;
+							iValue += 1000;
 						}
 
 						if (iValue > iBestValue)
@@ -26860,6 +26888,11 @@ void CvUnitAI::AI_cityDefense()
 {
 
 	if (AI_returnToBorders())
+	{
+		return;
+	}
+
+	if (AI_rangeAttack())
 	{
 		return;
 	}

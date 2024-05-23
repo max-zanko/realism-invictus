@@ -44046,6 +44046,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_FLANKING1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		FacingDirection=4
 		UnitAIType=UNITAI_ASSAULT_SEA
 	EndUnit
@@ -45400,6 +45402,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_FLANKING1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		FacingDirection=4
 		UnitAIType=UNITAI_ASSAULT_SEA
 	EndUnit

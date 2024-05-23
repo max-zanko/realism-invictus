@@ -28588,7 +28588,7 @@
 			<ProducesBonuses>
 				<ProducesBonus>
 					<BonusType>BONUS_NUCLEAR_FUEL</BonusType>
-					<iBonusAmount>1</iBonusAmount>
+					<iBonusAmount>3</iBonusAmount>
 				</ProducesBonus>
 			</ProducesBonuses>
 			<FreeBuilding>NONE</FreeBuilding>
@@ -31432,6 +31432,12 @@
 			<PowerBonus>BONUS_NUCLEAR_FUEL</PowerBonus>
 			<FreeBonus>NONE</FreeBonus>
 			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<ConsumesBonuses>
+				<ConsumesBonus>
+					<BonusType>BONUS_NUCLEAR_FUEL</BonusType>
+					<iBonusAmount>1</iBonusAmount>
+				</ConsumesBonus>
+			</ConsumesBonuses>			
 			<FreeBuilding>NONE</FreeBuilding>
 			<FreePromotion>NONE</FreePromotion>
 			<CivicOption>NONE</CivicOption>
@@ -63872,6 +63878,12 @@
 			<PowerBonus>BONUS_NATURAL_GAS</PowerBonus>
 			<FreeBonus>NONE</FreeBonus>
 			<iNumFreeBonuses>0</iNumFreeBonuses>
+			<ConsumesBonuses>
+				<ConsumesBonus>
+					<BonusType>BONUS_NATURAL_GAS</BonusType>
+					<iBonusAmount>1</iBonusAmount>
+				</ConsumesBonus>
+			</ConsumesBonuses>			
 			<FreeBuilding>NONE</FreeBuilding>
 			<FreePromotion>NONE</FreePromotion>
 			<CivicOption>NONE</CivicOption>
@@ -64113,7 +64125,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>90</iMaxLatitude>
+			<iMaxLatitude>60</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>

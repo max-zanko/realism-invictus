@@ -1553,7 +1553,7 @@ dVarietyNames = {
 'VARIETY_GIANNITSA'			:[("Giannitsa", 'DEFAULT'), ("Yenice-i Vardar", 'CIVILIZATION_OTTOMAN')],
 'VARIETY_GIBRALTAR'			:[("Gibraltar", 'DEFAULT'), ("Jabal Tariq", 'CIVILIZATION_ARABIA'), ("Jabal Tariq", 'CIVILIZATION_BERBER'), ("Mons Calpe", 'CIVILIZATION_ROME')],
 'VARIETY_GIMHAE'			:[("Gimhae", 'DEFAULT'), ("Kinkai", 'CIVILIZATION_JAPAN')],
-'VARIETY_GLASGOW'			:[("Glasgow", 'DEFAULT'), ("Dal Riata", 'CIVILIZATION_BARBARIAN')],
+'VARIETY_GLASGOW'			:[("Glasgow", 'DEFAULT'), ("Dal Riata", 'CIVILIZATION_BARBARIAN'), ("Glas Caomh", 'LEADER_BRIAN_BORU'), ("Cathures", 'LEADER_BRENNUS'), ("Cathures", 'LEADER_VERCINGETORIX')],
 'VARIETY_GLOGOW'			:[("Glogow", 'DEFAULT'), ("Glogau", 'CIVILIZATION_GERMANY'), ("Glogovia", 'CIVILIZATION_ROME')],
 'VARIETY_GLOUCESTER'		:[("Gloucester", 'DEFAULT'), ("Glouvia", 'CIVILIZATION_CELT'), ("Glevum", 'CIVILIZATION_ROME')],
 'VARIETY_GLUCKSTADT'		:[("Gluckstadt", 'DEFAULT'), ("Lykstad", 'CIVILIZATION_VIKING')],

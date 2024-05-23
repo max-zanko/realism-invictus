@@ -3476,7 +3476,7 @@
 			<LSystem>LSYSTEM_REAPER</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
+			<fInterfaceScale>2.0</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/reaper_sandclock/deathw_sandclock.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/wraith.dds</Button>

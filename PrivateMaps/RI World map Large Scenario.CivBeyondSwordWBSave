@@ -5168,6 +5168,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -6752,6 +6754,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -7088,6 +7092,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -7140,6 +7146,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -7904,6 +7912,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -8864,6 +8874,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -8959,6 +8971,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -9279,6 +9293,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -9293,6 +9309,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -10253,6 +10271,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -10774,6 +10794,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -10838,6 +10860,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -11175,6 +11199,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -11189,6 +11215,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -11693,6 +11721,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -12593,6 +12623,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -12605,6 +12637,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -13114,6 +13148,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -13160,6 +13196,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -13208,6 +13246,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -13472,6 +13512,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -13997,6 +14039,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -14367,6 +14411,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_DETRIMENT_FEAR
 		PromotionType=PROMOTION_BARBARIAN
@@ -14506,6 +14552,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -14840,6 +14888,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -14853,6 +14903,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -14974,6 +15026,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -15048,6 +15102,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -15788,6 +15844,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -15800,6 +15858,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -15988,6 +16048,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -16181,6 +16243,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -16208,6 +16272,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_DETRIMENT_FEAR
 		PromotionType=PROMOTION_BARBARIAN
@@ -16352,6 +16418,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -16485,6 +16553,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -16751,6 +16821,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -17095,6 +17167,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -17222,6 +17296,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -17331,6 +17407,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -17766,6 +17844,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -17780,6 +17860,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -17922,6 +18004,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -17934,6 +18018,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -17998,6 +18084,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -18410,6 +18498,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -18422,6 +18512,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -18902,6 +18994,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -18914,6 +19008,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -19184,6 +19280,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -19219,6 +19317,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -19370,6 +19470,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -19540,6 +19642,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -19919,6 +20023,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -19970,6 +20076,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -19982,6 +20090,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -20908,6 +21018,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -21273,6 +21385,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -21703,6 +21817,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -22059,6 +22175,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -22480,6 +22598,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -22885,6 +23005,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -26524,6 +26646,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -27441,6 +27565,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -28623,6 +28749,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -29528,6 +29656,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -29542,6 +29672,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -31102,6 +31234,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -31116,6 +31250,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -31611,6 +31747,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -31625,6 +31763,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -31639,6 +31779,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -31881,6 +32023,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -31893,6 +32037,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -31950,6 +32096,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -33036,6 +33184,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -34766,6 +34916,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -34780,6 +34932,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -34967,6 +35121,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -35327,6 +35483,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -35341,6 +35499,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -36293,6 +36453,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -36783,6 +36945,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -37967,6 +38131,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -40643,6 +40809,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -40655,6 +40823,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -40732,6 +40902,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -41056,6 +41228,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_RANGED1
 		PromotionType=PROMOTION_BARBARIAN
@@ -44203,6 +44377,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -44574,6 +44750,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT2
 		PromotionType=PROMOTION_AID_MORALE
@@ -44586,6 +44764,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_ASSAULT2
@@ -44657,6 +44837,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -44786,6 +44968,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -46364,6 +46548,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -46489,6 +46675,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -47132,6 +47320,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -47189,6 +47379,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -47201,6 +47393,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -48191,6 +48385,8 @@ BeginPlot
 		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -48252,6 +48448,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -48366,6 +48564,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -50018,6 +50218,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -50300,6 +50502,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -50312,6 +50516,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -50347,6 +50553,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -50359,6 +50567,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -50885,6 +51095,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -50897,6 +51109,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -51825,6 +52039,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -51837,6 +52053,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -52051,6 +52269,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -52159,6 +52379,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -52330,6 +52552,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -52587,6 +52811,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -52639,6 +52865,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -52845,6 +53073,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -52857,6 +53087,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -53772,6 +54004,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT2
 		PromotionType=PROMOTION_AID_MORALE
@@ -53784,6 +54018,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_ASSAULT2
@@ -54798,6 +55034,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -54932,6 +55170,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -55086,6 +55326,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
@@ -56195,6 +56437,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -56627,6 +56871,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -57251,6 +57497,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -57263,6 +57511,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_MORALE
@@ -57403,6 +57653,8 @@ BeginPlot
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
@@ -58620,6 +58872,8 @@ BeginPlot
 		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=30, (Kamehameha I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP

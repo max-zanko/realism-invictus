@@ -3054,7 +3054,7 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 			}
 			else if (pLoopPlot->isWater() && !bIsCoastal && pLoopPlot->calculateBestNatureYield(YIELD_FOOD, getTeam()) <= 1)
 			{
-				iBadTile++;
+				iBadTile += 2;
 			}
 			else if (pLoopPlot->isOwned())
 			{

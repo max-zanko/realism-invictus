@@ -26836,6 +26836,14 @@
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 				<FreePromotion>
+					<PromotionType>PROMOTION_SENTRY2</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_SENTRY3</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>				
+				<FreePromotion>
 					<PromotionType>PROMOTION_LEADERSHIP</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
