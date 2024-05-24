@@ -3192,7 +3192,7 @@
 			<iCost>1150</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<Era>ERA_MEDIEVAL</Era>
+			<Era>ERA_RENAISSANCE</Era>
 			<FirstFreeUnitClass>NONE</FirstFreeUnitClass>
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
@@ -5971,6 +5971,7 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_TELEVISION</PrereqTech>
+				<PrereqTech>TECH_JET_ENGINE</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_GLOBALIZATION_QUOTE</Quote>
 			<Sound>AS2D_TECH_Globalization</Sound>
@@ -7801,7 +7802,7 @@
 			<iCost>150</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<Era>ERA_CLASSICAL</Era>
+			<Era>ERA_ANCIENT</Era>
 			<FirstFreeUnitClass>NONE</FirstFreeUnitClass>
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
@@ -8271,7 +8272,7 @@
 			<iCost>240</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<Era>ERA_ANCIENT</Era>
+			<Era>ERA_CLASSICAL</Era>
 			<FirstFreeUnitClass>NONE</FirstFreeUnitClass>
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
@@ -10911,7 +10912,7 @@
 			<iCost>270</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<Era>ERA_ANCIENT</Era>
+			<Era>ERA_CLASSICAL</Era>
 			<FirstFreeUnitClass>NONE</FirstFreeUnitClass>
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
@@ -12560,7 +12561,7 @@
 				<PrereqTech>TECH_ROCKET_PROJECTILE</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_MODERN_PHYSICS</PrereqTech>
+				<PrereqTech>TECH_RADAR</PrereqTech>
 				<PrereqTech>TECH_ELECTRONICS</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_ROCKET_SCIENCE_QUOTE</Quote>

@@ -13317,8 +13317,26 @@
 					<iTerrainDefense>25</iTerrainDefense>
 				</TerrainDefense>
 			</TerrainDefenses>
-			<FeatureAttacks/>
-			<FeatureDefenses/>
+			<FeatureAttacks>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ISLAND</FeatureType>
+					<iFeatureAttack>25</iFeatureAttack>
+				</FeatureAttack>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ISLAND_NORTH</FeatureType>
+					<iFeatureAttack>25</iFeatureAttack>
+				</FeatureAttack>
+			</FeatureAttacks>
+			<FeatureDefenses>
+				<FeatureDefense>
+					<FeatureType>FEATURE_ISLAND</FeatureType>
+					<iFeatureDefense>25</iFeatureDefense>
+				</FeatureDefense>
+				<FeatureDefense>
+					<FeatureType>FEATURE_ISLAND_NORTH</FeatureType>
+					<iFeatureDefense>25</iFeatureDefense>
+				</FeatureDefense>
+			</FeatureDefenses>
 			<UnitCombatMods/>
 			<DomainMods/>
 			<TerrainDoubleMoves/>
@@ -21057,7 +21075,16 @@
 				</TerrainAttack>
 			</TerrainAttacks>
 			<TerrainDefenses/>
-			<FeatureAttacks/>
+			<FeatureAttacks>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ISLAND</FeatureType>
+					<iFeatureAttack>20</iFeatureAttack>
+				</FeatureAttack>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ISLAND_NORTH</FeatureType>
+					<iFeatureAttack>20</iFeatureAttack>
+				</FeatureAttack>
+			</FeatureAttacks>
 			<FeatureDefenses/>
 			<UnitCombatMods/>
 			<DomainMods/>
@@ -21135,7 +21162,16 @@
 				</TerrainAttack>
 			</TerrainAttacks>
 			<TerrainDefenses/>
-			<FeatureAttacks/>
+			<FeatureAttacks>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ISLAND</FeatureType>
+					<iFeatureAttack>20</iFeatureAttack>
+				</FeatureAttack>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ISLAND_NORTH</FeatureType>
+					<iFeatureAttack>20</iFeatureAttack>
+				</FeatureAttack>
+			</FeatureAttacks>
 			<FeatureDefenses/>
 			<UnitCombatMods/>
 			<DomainMods/>
@@ -21213,7 +21249,16 @@
 				</TerrainAttack>
 			</TerrainAttacks>
 			<TerrainDefenses/>
-			<FeatureAttacks/>
+			<FeatureAttacks>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ISLAND</FeatureType>
+					<iFeatureAttack>20</iFeatureAttack>
+				</FeatureAttack>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ISLAND_NORTH</FeatureType>
+					<iFeatureAttack>20</iFeatureAttack>
+				</FeatureAttack>
+			</FeatureAttacks>
 			<FeatureDefenses/>
 			<UnitCombatMods/>
 			<DomainMods/>

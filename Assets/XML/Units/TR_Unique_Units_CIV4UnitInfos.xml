@@ -481,7 +481,7 @@
 			<Strategy>TXT_KEY_UNIT_AMERICA_USMC_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>
@@ -710,7 +710,7 @@
 			<Strategy>TXT_KEY_UNIT_AMERICA_USMC_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>
@@ -939,7 +939,7 @@
 			<Strategy>TXT_KEY_UNIT_AMERICA_USMC_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>
@@ -2117,7 +2117,7 @@
 			<Strategy>TXT_KEY_UNIT_ARMENIA_NAKHARAR_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>
@@ -4889,7 +4889,7 @@
 			<Strategy>TXT_KEY_UNIT_CELTIC_CLANSMEN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>
@@ -6968,7 +6968,7 @@
 			<Strategy>TXT_KEY_UNIT_EGYPT_SAQALIBA_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>
@@ -10217,7 +10217,7 @@
 			<Strategy>TXT_KEY_UNIT_GREECE_VESTIARITAI_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>
@@ -10429,7 +10429,7 @@
 			<Strategy>TXT_KEY_UNIT_GREECE_VARANGIAN_GUARD_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>
@@ -15065,7 +15065,7 @@
 			<Strategy>TXT_KEY_UNIT_PERSIA_ZHAYEDAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
-			<bUniqueUnit>0</bUniqueUnit>
+			<bUniqueUnit>1</bUniqueUnit>
 			<bFood>0</bFood>
 			<bNoBadGoodies>0</bNoBadGoodies>
 			<bOnlyDefensive>0</bOnlyDefensive>

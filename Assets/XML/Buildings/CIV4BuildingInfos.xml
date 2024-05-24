@@ -31399,9 +31399,7 @@
 			</PrereqAndTechs>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>
-			<PrereqOrBonuses>
-				<BonusType>BONUS_NUCLEAR_FUEL</BonusType>
-			</PrereqOrBonuses>
+			<PrereqOrBonuses/>
 			<PrereqGlobalBuildings/>
 			<PrereqAndBuildings>
 				<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
@@ -31423,7 +31421,7 @@
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
-			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
+			<ObsoleteBuildingClass>BUILDINGCLASS_SOLAR_PLANT</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
@@ -64076,7 +64074,7 @@
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
-			<ObsoleteBuildingClass>BUILDINGCLASS_HYDRO_PLANT</ObsoleteBuildingClass>
+			<ObsoleteBuildingClass/>
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>

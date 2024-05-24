@@ -1550,6 +1550,14 @@ bestimmten Epochen kann aber nicht modernisiert werden.</German>
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOGGE_BARBARIAN_STRATEGY</Tag>
+		<English>The unique barbarian [COLOR_UNIT_TEXT]Cog[COLOR_REVERT] is able to enter ocean tiles, unlike its regular counterparts. </English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOGGE_DRAVIDIAN_STRATEGY</Tag>
 		<English>The [COLOR_UNIT_TEXT]Patri[COLOR_REVERT] is a flavor Dravidian [COLOR_UNIT_TEXT]Cog[COLOR_REVERT]. This vessel can carry more load and is also lightly armored. </English>
 		<French> Not translated. </French>

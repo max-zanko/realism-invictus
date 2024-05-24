@@ -2870,6 +2870,22 @@
 		<Spanish/>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CIV_INCA_AND_ADJ</Tag>
+		<English>Andean</English>
+		<French/>
+		<German>Anden</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_INCA_AND_SHORT</Tag>
+		<English>Andes</English>
+		<French/>
+		<German>Anden</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_CIV_INCA_COM_DESC</Tag>
 		<English>Shining Path</English>
 		<French/>
@@ -2909,6 +2925,14 @@
 		<Italian/>
 		<Spanish/>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_INCA_MOD_FED_DESC</Tag>
+		<English>Andean Community</English>
+		<French/>
+		<German>Andengemeinschaft</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_CIV_JAPAN_TRI_DESC</Tag>
 		<English>Yayoi Tribes</English>
