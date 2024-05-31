@@ -26,7 +26,6 @@ BeginGame
 	Victory=VICTORY_CONQUEST
 	Victory=VICTORY_DOMINATION
 	Victory=VICTORY_CULTURAL
-	Victory=VICTORY_DIPLOMATIC
 	GameTurn=1
 	MaxTurns=350
 	MaxCityElimination=0

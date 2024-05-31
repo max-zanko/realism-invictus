@@ -11280,6 +11280,10 @@
 					<UnitType>UNIT_EARLY_JET_FIGHTER_INCA</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_JET_FIGHTER</UnitClassType>
+					<UnitType>UNIT_JET_FIGHTER_INCA</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_AIR_SUPERIORITY</UnitClassType>
 					<UnitType>UNIT_AIR_SUPERIORITY_INCA</UnitType>
 				</Unit>
@@ -18647,6 +18651,10 @@
 					<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
 					<UnitType>UNIT_AXEMAN_SPAIN</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_MACEMAN</UnitClassType>
+					<UnitType>UNIT_MACEMAN_SPAIN</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
 					<UnitType>UNIT_SPEARMAN_SPAIN</UnitType>

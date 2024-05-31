@@ -7805,6 +7805,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_MACEMAN_SPAIN</Tag>
+		<English>Man-at-Arms (Aragon)</English>
+		<French>
+			<Text>Tartar Heavy</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Aragonischer Schwertk&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Tartar Heavy</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Tartar Heavy</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACEMAN_TRANSOXIANA</Tag>
 		<English>Man-at-Arms (Arbat)</English>
 		<French>

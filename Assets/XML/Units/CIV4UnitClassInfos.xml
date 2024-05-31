@@ -2550,9 +2550,9 @@
 		<UnitClassInfo>
 			<Type>UNITCLASS_PRIVATEER</Type>
 			<Description>TXT_KEY_UNIT_PRIVATEER</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxGlobalInstances>12</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>4</iMaxPlayerInstances>
+			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
 			<DefaultUnit>UNIT_PRIVATEER</DefaultUnit>
@@ -2567,9 +2567,9 @@
 		<UnitClassInfo>
 			<Type>UNITCLASS_HEAVY_PRIVATEER</Type>
 			<Description>TXT_KEY_UNIT_HEAVY_PRIVATEER</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxGlobalInstances>12</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
 			<DefaultUnit>UNIT_HEAVY_PRIVATEER</DefaultUnit>

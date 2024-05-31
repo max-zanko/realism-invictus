@@ -1943,6 +1943,7 @@ public:
 	bool isNoCorporations() const;				// Exposed to Python
 	bool isNoForeignCorporations() const;				// Exposed to Python
 	bool isStateReligion() const;				// Exposed to Python
+	bool isCommunist() const;					
 	bool isNoNonStateReligionSpread() const;				// Exposed to Python
 	// MOD - START - Holy City Migration
 	bool isCanAcquireHolyCityWithoutStateReligion() const; // Exposed to Python
@@ -2095,6 +2096,7 @@ protected:
 	bool m_bNoCorporations;
 	bool m_bNoForeignCorporations;
 	bool m_bStateReligion;
+	bool m_bCommunist;	
 	bool m_bNoNonStateReligionSpread;
 	// MOD - START - Holy City Migration
 	bool m_bCanAcquireHolyCityWithoutStateReligion;
@@ -5152,6 +5154,9 @@ public:
 	int getDifferentReligionAttitudeChange() const;				// Exposed to Python
 	int getDifferentReligionAttitudeDivisor() const;				// Exposed to Python
 	int getDifferentReligionAttitudeChangeLimit() const;				// Exposed to Python
+	int getDifferentIdeologyAttitudeChange() const;				
+	int getDifferentIdeologyAttitudeDivisor() const;				
+	int getDifferentIdeologyAttitudeChangeLimit() const;				
 	int getBonusTradeAttitudeDivisor() const;				// Exposed to Python
 	int getBonusTradeAttitudeChangeLimit() const;				// Exposed to Python
 	int getOpenBordersAttitudeDivisor() const;				// Exposed to Python
@@ -5285,6 +5290,9 @@ protected:
 	int m_iDifferentReligionAttitudeChange;
 	int m_iDifferentReligionAttitudeDivisor;
 	int m_iDifferentReligionAttitudeChangeLimit;
+	int m_iDifferentIdeologyAttitudeChange;
+	int m_iDifferentIdeologyAttitudeDivisor;
+	int m_iDifferentIdeologyAttitudeChangeLimit;	
 	int m_iBonusTradeAttitudeDivisor;
 	int m_iBonusTradeAttitudeChangeLimit;
 	int m_iOpenBordersAttitudeDivisor;

@@ -18286,6 +18286,25 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			szBreakdown.append(szTempBuffer);
 			iTotal += iAttitudeChange;
 		}
+		
+		iAttitudeChange = kPlayer.AI_getCommunistAttitude(eTargetPlayer);
+		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+		{
+			if (kPlayer.isCommunist())
+			{
+				szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_DIFFERENT_IDEOLOGY_USCOM", iAttitudeChange).GetCString());
+				szBreakdown.append(NEWLINE);
+				szBreakdown.append(szTempBuffer);
+				iTotal += iAttitudeChange;
+			}
+			else
+			{
+				szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_DIFFERENT_IDEOLOGY_THEMCOM", iAttitudeChange).GetCString());
+				szBreakdown.append(NEWLINE);
+				szBreakdown.append(szTempBuffer);
+				iTotal += iAttitudeChange;
+			}				
+		}		
 
 		iAttitudeChange = kPlayer.AI_getBonusTradeAttitude(eTargetPlayer);
 		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))

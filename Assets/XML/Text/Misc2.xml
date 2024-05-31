@@ -1004,4 +1004,20 @@
 		<Italian>[SPACE]per una citt&#224; con %F1_RelIcon</Italian>
 		<Spanish>[SPACE]por cada ciudad con %F1_RelIcon</Spanish>
 	</TEXT>  
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DIFFERENT_IDEOLOGY_THEMCOM</Tag>
+		<English>%D1: "You are an enemy of the free world."</English>
+		<French>%D1 : "Les &#233;v&#233;nements pass&#233;s prouvent qu'on peut vous faire confiance."</French>
+		<German>%D1: "Sie sind Feinde der freien Welt."</German>
+		<Italian>%D1: "Gli eventi passati hanno unito i nostri popoli."</Italian>
+		<Spanish>%D1: "Los acontecimientos pasados nos han demostrado vuestra bondad."</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DIFFERENT_IDEOLOGY_USCOM</Tag>
+		<English>%D1: "You are an enemy of the working class."</English>
+		<French>%D1 : "Les &#233;v&#233;nements pass&#233;s prouvent qu'on peut vous faire confiance."</French>
+		<German>%D1: "Sie sind Feinde der Arbeiterklasse."</German>
+		<Italian>%D1: "Gli eventi passati hanno unito i nostri popoli."</Italian>
+		<Spanish>%D1: "Los acontecimientos pasados nos han demostrado vuestra bondad."</Spanish>
+	</TEXT>		
 </Civ4GameText>

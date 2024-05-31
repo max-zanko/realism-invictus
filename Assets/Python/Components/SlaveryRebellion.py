@@ -104,6 +104,7 @@ def onCityDoTurn(argsList):
 
 	iCityPlotX = pCity.getX()
 	iCityPlotY = pCity.getY()
+	pCityPlot = pMap.plot(iCityPlotX, iCityPlotY)
 
 	iRange = (2 * iMaxRadius) + 1
 
@@ -121,24 +122,26 @@ def onCityDoTurn(argsList):
 				pPlot = pMap.plot(iPlotX, iPlotY)
 				# Make sure they have same owner
 				if (pPlot.getOwner() == iPlayer):
-					# Make sure it's not a city
-					if (not pPlot.isCity()):
-						# Only land and hill plots are valid for spawning rebels
-						if (pPlot.isFlatlands() or pPlot.isHills()):
-							# Don't spawn on tiles with non-barbarian units already on them or on tiles with no reachable cities (usually small islands in the city radius)
-							iNumUnits = pPlot.getNumUnits()
-							bIsPlotFree = True
-							if (iNumUnits > 0):
-								for iUnit in range(iNumUnits):
-									pUnit = pPlot.getUnit(iUnit)
-									if (pUnit.getOwner() != iBarbPlayer):
-										bIsPlotFree = False
-										break
-							if pPlot.area().getNumCities() == 0:
-								bIsPlotFree = False
-							# If the plot is free then add it to the list
-							if bIsPlotFree:
-								surroundingPlots.append([iPlotX, iPlotY])
+					# Make sure you can reach the revolt target
+					if (pPlot.getArea() == pCityPlot.getArea()):
+						# Make sure it's not a city
+						if (not pPlot.isCity()):
+							# Only land and hill plots are valid for spawning rebels
+							if (pPlot.isFlatlands() or pPlot.isHills()):
+								# Don't spawn on tiles with non-barbarian units already on them or on tiles with no reachable cities (usually small islands in the city radius)
+								iNumUnits = pPlot.getNumUnits()
+								bIsPlotFree = True
+								if (iNumUnits > 0):
+									for iUnit in range(iNumUnits):
+										pUnit = pPlot.getUnit(iUnit)
+										if (pUnit.getOwner() != iBarbPlayer):
+											bIsPlotFree = False
+											break
+								if pPlot.area().getNumCities() == 0:
+									bIsPlotFree = False
+								# If the plot is free then add it to the list
+								if bIsPlotFree:
+									surroundingPlots.append([iPlotX, iPlotY])
 
 	# If there are no unoccupied tiles around the city then we don't spawn any rebels
 	if (len(surroundingPlots) == 0):

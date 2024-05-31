@@ -271,6 +271,7 @@
 			<Type>IMPROVEMENT_FARM</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_FARM_HELP</Help>
 			<ImprovementClassType>IMPROVEMENTCLASS_FARM</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM</ArtDefineTag>
 			<PrereqNatureYields>
@@ -415,6 +416,7 @@
 			<Type>IMPROVEMENT_FARM_SOUTH_CHINA</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM_SOUTH_CHINA</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_SOUTH_CHINA_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_FARM_HELP</Help>
 			<ImprovementClassType>IMPROVEMENTCLASS_FARM</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM_SOUTH_CHINA</ArtDefineTag>
 			<PrereqNatureYields>
@@ -575,6 +577,7 @@
 			<Type>IMPROVEMENT_FARM_KOREA</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM_KOREA</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_FARM_HELP</Help>
 			<ImprovementClassType>IMPROVEMENTCLASS_FARM</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM_KOREA</ArtDefineTag>
 			<PrereqNatureYields>
@@ -719,6 +722,7 @@
 			<Type>IMPROVEMENT_FARM_INDIA</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM_INDIA</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_INDIA_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_FARM_HELP</Help>
 			<ImprovementClassType>IMPROVEMENTCLASS_FARM</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM_INDIA</ArtDefineTag>
 			<PrereqNatureYields>
@@ -863,6 +867,7 @@
 			<Type>IMPROVEMENT_FARM_POLAND</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM_POLAND</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_POLAND_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_FARM_HELP</Help>
 			<ImprovementClassType>IMPROVEMENTCLASS_FARM</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM_POLAND</ArtDefineTag>
 			<PrereqNatureYields>
@@ -1098,6 +1103,7 @@
 			<Type>IMPROVEMENT_FARM_SLAVE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM_SLAVE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_FARM_HELP</Help>
 			<ImprovementClassType>IMPROVEMENTCLASS_FARM</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM_SLAVE</ArtDefineTag>
 			<PrereqNatureYields>
@@ -1233,6 +1239,7 @@
 			<Type>IMPROVEMENT_FARM_SLAVE_ROME</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM_SLAVE_ROME</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_SLAVE_ROME_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_FARM_HELP</Help>
 			<ImprovementClassType>IMPROVEMENTCLASS_FARM</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM_SLAVE_ROME</ArtDefineTag>
 			<PrereqNatureYields>
@@ -1384,6 +1391,7 @@
 			<Type>IMPROVEMENT_FARM_MECHANIZED</Type>
 			<Description>TXT_KEY_IMPROVEMENT_FARM_MECHANIZED</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_FARM_HELP</Help>
 			<ImprovementClassType>IMPROVEMENTCLASS_FARM</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FARM_MECHANIZED</ArtDefineTag>
 			<PrereqNatureYields>
@@ -8644,6 +8652,7 @@
 			<Type>IMPROVEMENT_WHEAT_CULTIVATION</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WHEAT_CULTIVATION</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WHEAT_CULTIVATION_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_WHEAT_CULTIVATION</ArtDefineTag>
 			<PrereqNatureYields/>
@@ -8721,6 +8730,7 @@
 			<Type>IMPROVEMENT_CORN_CULTIVATION</Type>
 			<Description>TXT_KEY_IMPROVEMENT_CORN_CULTIVATION</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_CORN_CULTIVATION_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CORN_CULTIVATION</ArtDefineTag>
 			<PrereqNatureYields/>
@@ -8798,6 +8808,7 @@
 			<Type>IMPROVEMENT_RICE_CULTIVATION</Type>
 			<Description>TXT_KEY_IMPROVEMENT_RICE_CULTIVATION</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_RICE_CULTIVATION_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_RICE_CULTIVATION</ArtDefineTag>
 			<PrereqNatureYields/>
@@ -8875,6 +8886,7 @@
 			<Type>IMPROVEMENT_POTATO_CULTIVATION</Type>
 			<Description>TXT_KEY_IMPROVEMENT_POTATO_CULTIVATION</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_POTATO_CULTIVATION_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_POTATO_CULTIVATION</ArtDefineTag>
 			<PrereqNatureYields/>
@@ -8952,6 +8964,7 @@
 			<Type>IMPROVEMENT_WINE_CULTIVATION</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WINE_CULTIVATION</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WINE_CULTIVATION_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_WINE_CULTIVATION</ArtDefineTag>
 			<PrereqNatureYields/>
@@ -9029,6 +9042,7 @@
 			<Type>IMPROVEMENT_SPICE_CULTIVATION</Type>
 			<Description>TXT_KEY_IMPROVEMENT_SPICE_CULTIVATION</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_SPICE_CULTIVATION_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_SPICE_CULTIVATION</ArtDefineTag>
 			<PrereqNatureYields/>
@@ -9110,6 +9124,7 @@
 			<Type>IMPROVEMENT_COFFEE_CULTIVATION</Type>
 			<Description>TXT_KEY_IMPROVEMENT_COFFEE_CULTIVATION</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_COFFEE_CULTIVATION_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_COFFEE_CULTIVATION</ArtDefineTag>
 			<PrereqNatureYields/>
@@ -9187,6 +9202,7 @@
 			<Type>IMPROVEMENT_DYE_CULTIVATION</Type>
 			<Description>TXT_KEY_IMPROVEMENT_DYE_CULTIVATION</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_DYE_CULTIVATION_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_DYE_CULTIVATION</ArtDefineTag>
 			<PrereqNatureYields/>

@@ -7050,6 +7050,7 @@
 			<Description>TXT_KEY_UNIT_KOGGE_BARBARIAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_KOGGE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_KOGGE_BARBARIAN_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_KOGGE_BARBARIAN_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>

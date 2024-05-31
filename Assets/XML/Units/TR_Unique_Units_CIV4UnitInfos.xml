@@ -16093,9 +16093,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MATHEMATICS</TechType>
-				<TechType>TECH_ARCHERY</TechType>
-				<TechType>TECH_WEAPON_SMITHING</TechType>
+				<TechType>TECH_SIEGECRAFT</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16170,7 +16168,7 @@
 			<DomainMods/>
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
-			<iBombardRate>0</iBombardRate>
+			<iBombardRate>8</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
 			<DomainCargo>NONE</DomainCargo>
 			<iCargo>0</iCargo>

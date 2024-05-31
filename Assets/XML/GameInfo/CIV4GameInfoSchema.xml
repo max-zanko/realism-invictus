@@ -735,6 +735,7 @@
 	<ElementType name="bNoForeignCorporations" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iCivicPercentAnger" content="textOnly" dt:type="int"/>
 	<ElementType name="bStateReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bCommunist" content="textOnly" dt:type="boolean"/>	
 	<ElementType name="bNoNonStateReligionSpread" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iStateReligionHappiness" content="textOnly" dt:type="int"/>
 	<ElementType name="iNonStateReligionHappiness" content="textOnly" dt:type="int"/>
@@ -919,6 +920,7 @@
 		<element type="bNoForeignCorporations"/>
 		<element type="iCivicPercentAnger"/>
 		<element type="bStateReligion"/>
+		<element type="bCommunist"/>		
 		<element type="bNoNonStateReligionSpread"/>
 		<element type="iStateReligionHappiness"/>
 		<element type="iNonStateReligionHappiness"/>

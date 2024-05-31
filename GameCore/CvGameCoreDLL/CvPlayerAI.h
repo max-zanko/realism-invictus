@@ -178,6 +178,8 @@ public:
 	int AI_getRivalVassalAttitude(PlayerTypes ePlayer) const;
 	int AI_getShareWarAttitude(PlayerTypes ePlayer) const;
 	int AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const;
+	bool isIdeologicalEnemy(PlayerTypes ePlayer) const;	
+	int AI_getCommunistAttitude(PlayerTypes ePlayer) const;	
 	// MOD - END - Favorite Religion
 	int AI_getFavoriteReligionAttitude(PlayerTypes ePlayer) const;
 	// MOD - END - Favorite Religion
@@ -328,6 +330,9 @@ public:
 
 	int AI_getDifferentReligionCounter(PlayerTypes eIndex) const;
 	void AI_changeDifferentReligionCounter(PlayerTypes eIndex, int iChange);
+	
+	int AI_getDifferentIdeologyCounter(PlayerTypes eIndex) const;
+	void AI_changeDifferentIdeologyCounter(PlayerTypes eIndex, int iChange);	
 
 	int AI_getFavoriteCivicCounter(PlayerTypes eIndex) const;
 	void AI_changeFavoriteCivicCounter(PlayerTypes eIndex, int iChange);
@@ -556,6 +561,7 @@ protected:
 	int *m_aiNumAIUnits;
 	int* m_aiSameReligionCounter;
 	int* m_aiDifferentReligionCounter;
+	int* m_aiDifferentIdeologyCounter;	
 	int* m_aiFavoriteCivicCounter;
 	// MOD - START - Favorite Religion
 	int* m_aiFavoriteReligionCounter;

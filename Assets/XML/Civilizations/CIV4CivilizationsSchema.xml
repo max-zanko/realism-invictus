@@ -61,6 +61,9 @@
 	<ElementType name="iDifferentReligionAttitudeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iDifferentReligionAttitudeDivisor" content="textOnly" dt:type="int"/>
 	<ElementType name="iDifferentReligionAttitudeChangeLimit" content="textOnly" dt:type="int"/>
+	<ElementType name="iDifferentIdeologyAttitudeChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iDifferentIdeologyAttitudeDivisor" content="textOnly" dt:type="int"/>
+	<ElementType name="iDifferentIdeologyAttitudeChangeLimit" content="textOnly" dt:type="int"/>	
 	<ElementType name="iBonusTradeAttitudeDivisor" content="textOnly" dt:type="int"/>
 	<ElementType name="iBonusTradeAttitudeChangeLimit" content="textOnly" dt:type="int"/>
 	<ElementType name="iOpenBordersAttitudeDivisor" content="textOnly" dt:type="int"/>
@@ -268,6 +271,9 @@
 		<element type="iDifferentReligionAttitudeChange"/>
 		<element type="iDifferentReligionAttitudeDivisor"/>
 		<element type="iDifferentReligionAttitudeChangeLimit"/>
+		<element type="iDifferentIdeologyAttitudeChange"/>
+		<element type="iDifferentIdeologyAttitudeDivisor"/>
+		<element type="iDifferentIdeologyAttitudeChangeLimit"/>		
 		<element type="iBonusTradeAttitudeDivisor"/>
 		<element type="iBonusTradeAttitudeChangeLimit"/>
 		<element type="iOpenBordersAttitudeDivisor"/>

@@ -4167,6 +4167,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_JET_FIGHTER_INCA</Tag>
+		<English>Supersonic Fighter (Mirage 5)</English>
+		<French>
+			<Text>Mirage 5</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Mirage 5</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Mirage 5</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Mirage 5</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_JET_FIGHTER_ZULU</Tag>
 		<English>Supersonic Fighter (Mirage IIIEZ)</English>
 		<French>

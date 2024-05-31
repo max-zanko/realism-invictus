@@ -2163,7 +2163,6 @@
 			<AndPreReqs>
 				<PrereqTech>TECH_ALCHEMY_ASTROLOGY</PrereqTech>
 				<PrereqTech>TECH_GUILDS</PrereqTech>
-				<PrereqTech>TECH_COAL_MINING</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_BLACK_POWDER_QUOTE</Quote>
 			<Sound>AS2D_TECH_BlackPowder</Sound>
@@ -6490,11 +6489,11 @@
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
-					<iFlavor>1</iFlavor>
+					<iFlavor>6</iFlavor>
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
-					<iFlavor>5</iFlavor>
+					<iFlavor>6</iFlavor>
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_SCIENCE</FlavorType>
@@ -8713,6 +8712,7 @@
 			<AndPreReqs>
 				<PrereqTech>TECH_ARQUEBUS</PrereqTech>
 				<PrereqTech>TECH_ADMINISTRATION</PrereqTech>
+				<PrereqTech>TECH_COAL_MINING</PrereqTech>				
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_METALLURGY_QUOTE</Quote>
 			<Sound>AS2D_TECH_Metallurgy</Sound>

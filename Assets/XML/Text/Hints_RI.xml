@@ -244,7 +244,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_4</Tag>
-		<English>Remember that any time you can benefit from Tech Transfer through Open Borders, so can the other civ. Don't sign Open Borders with civs you wouldn't like to "feed your techs" to.</English>
+		<English>Any time you can benefit from Tech Transfer through Open Borders, so can the other civ. Don't sign Open Borders with civs you wouldn't like to "feed your techs" to.</English>
 		<French>Prot&#233;gez vos unit&#233;s exp&#233;riment&#233;es ! Une unit&#233; de v&#233;t&#233;rans aux armes d&#233;pass&#233;es peut souvent vaincre une unit&#233; plus moderne et mieux &#233;quip&#233;e.</French>
 		<German>Sch&#252;tzen Sie Ihre erfahrenen Einheiten! Ein Veteran kann unerfahrene Einheiten trotz ihrer moderneren Ausr&#252;stung auch mit veralteten Waffen schlagen.</German>
 		<Italian>Proteggi sempre le tue unit&#224; pi&#249; esperte! Un'unit&#224; veterana equipaggiata con armamento obsoleto spesso pu&#242; sconfiggere una unit&#224; inesperta dotata di equipaggiamento migliore.</Italian>
@@ -252,7 +252,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_5</Tag>
-		<English>Realism: Invictus has a stack aid system - if you stack several units together, each of them will get a stack aid bonus according to their types.</English>
+		<English>Realism: Invictus has a stack aid system - if you stack several units together, each of them will get a stack aid bonus according to their types, proportional to the combined strength of the respective units.</English>
 		<French>Une nouvelle doctrine n'est pas toujours meilleure ! N'en changez pas automatiquement ! Prenez le temps de la r&#233;flexion et &#233;valuez vos besoins et priorit&#233;s.</French>
 		<German>Neue Staatsformen sind nicht zwingend besser. &#196;ndern Sie die Staatsform erst, wenn Sie die Vor- und Nachteile eines Wechsels gegeneinander abgewogen haben.</German>
 		<Italian>Una nuova forma di governo non &#232; sempre e necessariamente la migliore! Valuta e considera bene bisogni e priorit&#224; del tuo impero.</Italian>
@@ -276,7 +276,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_8</Tag>
-		<English>In Realism: Invictus you may only build temples, monasteries and cathedrals of your state religion. This also means that you can't build any while running Free Religion or Cult of Personality! To compensate that, Free Religion gets its own set of religious buildings.</English>
+		<English>In Realism: Invictus you may only build temples, monasteries and cathedrals of your state religion. This also means that you can't build any while running Free Religion or Cult of Personality! To compensate for that, Free Religion gets its own set of religious buildings.</English>
 		<French>Ne baissez jamais les bras face &#224; un grand nombre d'unit&#233;s empil&#233;es. Les catapultes ne font peut-&#234;tre pas le poids face &#224; la cavalerie, mais vous pouvez quand m&#234;me lui infliger de s&#233;rieux d&#233;g&#226;ts si vous en avez suffisamment.</French>
 		<German>Verzweifeln Sie angesichts gro&#223;er Feindverb&#228;nde nicht. Katapulte richten zwar nichts gegen die Kavallerie aus, k&#246;nnen feindlichen Truppen aber schwere Sch&#228;den zuf&#252;gen.</German>
 		<Italian>Non spaventarti davanti a un gran numero di unit&#224;. Le catapulte non possono battere la cavalleria, ma infliggono comunque ingenti danni.</Italian>
@@ -436,7 +436,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_28</Tag>
-		<English>Unlike original Civ 4, you can build as many Limited Buildings (National Wonders) per city as you like - and there are many more to choose from.</English>
+		<English>Unlike vanilla Civ 4, you can build as many Limited Buildings (National Wonders) per city as you like - and there are many more to choose from.</English>
 		<French>N'oubliez pas que le nombre de merveilles nationales est limit&#233; &#224; 2 par ville. Planifiez votre production : ne construisez pas l'Epop&#233;e h&#233;ro&#239;que et l'Epop&#233;e nationale dans une ville o&#249; vous aurez un jour besoin d'une usine sid&#233;rurgique !</French>
 		<German>Denken Sie daran, dass Sie in jeder Stadt nur zwei Nationale Wunder bauen k&#246;nnen. Planen Sie also voraus! Bauen Sie kein Helden- und Nationalepos, wenn Sie eines Tages die Eisenverarbeitung in einer Stadt etablieren m&#246;chten!</German>
 		<Italian>Ricorda che puoi costruire solamente due Meraviglie Nazionali per citt&#224;: pianifica, non realizzare un Poema Epico o Poema Patriottico nel luogo in cui un giorno vorrai costruire una Ferriera!</Italian>
@@ -452,7 +452,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_30</Tag>
-		<English>Several World Wonders can only be built under certain civics and will only provide benefits as long as you employ those civics. Examples include the Big Ben, the Colosseum and the Motherland Calls statue.</English>
+		<English>Several World Wonders can only be built under certain civics and will only provide benefits as long as you employ those civics. Examples include the Big Ben, the Colosseum and the Motherland Calls Statue.</English>
 		<French>Apprenez &#224; conna&#238;tre les resources de votre adversaire ! Si vous voyez que le Projet Manhattan a &#233;t&#233; achev&#233;, il est essentiel de savoir qui poss&#232;de l'uranium n&#233;cessaire &#224; la fabrication d'armes nucl&#233;aires.</French>
 		<German>Informieren Sie sich &#252;ber die resourcen Ihres Gegners. Hat er das Manhattan Project fertig gestellt, m&#252;ssen Sie unbedingt in Erfahrung bringen, ob er auch das f&#252;r den Bau von Atomwaffen erforderliche Uran besitzt!</German>
 		<Italian>Conosci le risorse dei tuoi avversari. Se vedi completato il Manhattan Project, &#232; vitale sapere da chi ci si deve guardare.</Italian>
@@ -1324,7 +1324,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_72</Tag>
-		<English>Tech costs increase with the number of cities you have. The exact increase per city depends on the size of the map (this feature can be turned off in Custom Game options).</English>
+		<English>Tech costs increase linearly with the number of cities you have. The exact increase per city depends on the size of the map (this feature can be turned off in Custom Game options).</English>
 		<French>Tech costs increase with the number of cities you have. The exact increase per city depends on the size of the map.</French>
 		<German>Tech costs increase with the number of cities you have. The exact increase per city depends on the size of the map.</German>
 		<Italian>Tech costs increase with the number of cities you have. The exact increase per city depends on the size of the map.</Italian>

@@ -72,6 +72,7 @@ CvPlayerAI::CvPlayerAI()
 	m_aiNumAIUnits = new int[NUM_UNITAI_TYPES];
 	m_aiSameReligionCounter = new int[MAX_PLAYERS];
 	m_aiDifferentReligionCounter = new int[MAX_PLAYERS];
+	m_aiDifferentIdeologyCounter = new int[MAX_PLAYERS];	
 	m_aiFavoriteCivicCounter = new int[MAX_PLAYERS];
 	// MOD - START - Favorite Religion
 	m_aiFavoriteReligionCounter = new int[MAX_PLAYERS];
@@ -123,6 +124,7 @@ CvPlayerAI::~CvPlayerAI()
 	SAFE_DELETE_ARRAY(m_aiNumAIUnits);
 	SAFE_DELETE_ARRAY(m_aiSameReligionCounter);
 	SAFE_DELETE_ARRAY(m_aiDifferentReligionCounter);
+	SAFE_DELETE_ARRAY(m_aiDifferentIdeologyCounter);	
 	SAFE_DELETE_ARRAY(m_aiFavoriteCivicCounter);
 	// MOD - START - Favorite Religion
 	SAFE_DELETE_ARRAY(m_aiFavoriteReligionCounter);
@@ -226,6 +228,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	{
 		m_aiSameReligionCounter[iI] = 0;
 		m_aiDifferentReligionCounter[iI] = 0;
+		m_aiDifferentIdeologyCounter[iI] = 0;		
 		m_aiFavoriteCivicCounter[iI] = 0;
 		// MOD - START - Favorite Religion
 		m_aiFavoriteReligionCounter[iI] = 0;
@@ -258,6 +261,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 			CvPlayerAI& kLoopPlayer = GET_PLAYER(eLoopPlayer);
 			kLoopPlayer.m_aiSameReligionCounter[getID()] = 0;
 			kLoopPlayer.m_aiDifferentReligionCounter[getID()] = 0;
+			kLoopPlayer.m_aiDifferentIdeologyCounter[getID()] = 0;			
 			kLoopPlayer.m_aiFavoriteCivicCounter[getID()] = 0;
 			// MOD - START - Favorite Religion
 			kLoopPlayer.m_aiFavoriteReligionCounter[getID()] = 0;
@@ -7780,6 +7784,7 @@ void CvPlayerAI::AI_updateAttitudeCache(PlayerTypes ePlayer)
 	iAttitude += AI_getPeaceAttitude(ePlayer);
 	iAttitude += AI_getSameReligionAttitude(ePlayer);
 	iAttitude += AI_getDifferentReligionAttitude(ePlayer);
+	iAttitude += AI_getCommunistAttitude(ePlayer);	
 	iAttitude += AI_getBonusTradeAttitude(ePlayer);
 	iAttitude += AI_getOpenBordersAttitude(ePlayer);
 	iAttitude += AI_getDefensivePactAttitude(ePlayer);
@@ -8191,6 +8196,54 @@ int CvPlayerAI::AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const
 	return iAttitude;
 }
 
+bool CvPlayerAI::isIdeologicalEnemy(PlayerTypes ePlayer) const
+{
+	bool bCommieUs = false;
+	bool bCommieThem = false;
+	int iI;
+	
+	for (iI = 0; iI < GC.getNumCivicInfos(); iI++)
+		{
+			if (GC.getCivicInfo((CivicTypes)iI).isCommunist())
+			{
+				if (GET_PLAYER(ePlayer).isCivic((CivicTypes)iI))
+				{
+					bCommieThem = true;
+				}
+				if (isCivic((CivicTypes)iI))
+				{
+					bCommieUs = true;
+				}
+			}
+		}
+		
+	if (bCommieUs != bCommieThem)
+	{
+		return true;
+	}		
+	
+	return false;
+}
+
+int CvPlayerAI::AI_getCommunistAttitude(PlayerTypes ePlayer) const
+{
+	int iAttitudeChange;
+
+	int iAttitude;
+		
+	if (isIdeologicalEnemy(ePlayer))
+	{
+		iAttitude += GC.getLeaderHeadInfo(getPersonalityType()).getDifferentIdeologyAttitudeChange();
+
+		if (GC.getLeaderHeadInfo(getPersonalityType()).getDifferentIdeologyAttitudeDivisor() != 0)
+		{
+			iAttitudeChange = (AI_getDifferentIdeologyCounter(ePlayer) / GC.getLeaderHeadInfo(getPersonalityType()).getDifferentIdeologyAttitudeDivisor());
+			iAttitude += range(iAttitudeChange, -(abs(GC.getLeaderHeadInfo(getPersonalityType()).getDifferentIdeologyAttitudeChangeLimit())), abs(GC.getLeaderHeadInfo(getPersonalityType()).getDifferentIdeologyAttitudeChangeLimit()));
+		}
+	}
+
+	return iAttitude;
+}
 
 // MOD - START - Favorite Religion
 int CvPlayerAI::AI_getFavoriteReligionAttitude(PlayerTypes ePlayer) const
@@ -16805,6 +16858,22 @@ void CvPlayerAI::AI_changeDifferentReligionCounter(PlayerTypes eIndex, int iChan
 	FAssert(AI_getDifferentReligionCounter(eIndex) >= 0);
 }
 
+int CvPlayerAI::AI_getDifferentIdeologyCounter(PlayerTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_PLAYERS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_aiDifferentIdeologyCounter[eIndex];
+}
+
+
+void CvPlayerAI::AI_changeDifferentIdeologyCounter(PlayerTypes eIndex, int iChange)
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_PLAYERS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	m_aiDifferentIdeologyCounter[eIndex] = (m_aiDifferentIdeologyCounter[eIndex] + iChange);
+	FAssert(m_aiDifferentIdeologyCounter(eIndex) >= 0);
+}
+
 
 int CvPlayerAI::AI_getFavoriteCivicCounter(PlayerTypes eIndex) const
 {
@@ -17205,6 +17274,18 @@ void CvPlayerAI::AI_doCounter()
 						if (AI_getDifferentReligionCounter((PlayerTypes)iI) > 0)
 						{
 							AI_changeDifferentReligionCounter(((PlayerTypes)iI), -1);
+						}
+					}
+					
+					if (isIdeologicalEnemy((PlayerTypes)iI)) 
+					{
+						AI_changeDifferentIdeologyCounter(((PlayerTypes)iI), 1);
+					}
+					else
+					{
+						if (AI_getDifferentIdeologyCounter((PlayerTypes)iI) > 0)
+						{
+							AI_changeDifferentIdeologyCounter(((PlayerTypes)iI), -1);
 						}
 					}
 
@@ -19788,6 +19869,7 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 
 	pStream->Read(MAX_PLAYERS, m_aiSameReligionCounter);
 	pStream->Read(MAX_PLAYERS, m_aiDifferentReligionCounter);
+	pStream->Read(MAX_PLAYERS, m_aiDifferentIdeologyCounter);	
 	pStream->Read(MAX_PLAYERS, m_aiFavoriteCivicCounter);
 	// MOD - START - Favorite Religion
 	pStream->Read(MAX_PLAYERS, m_aiFavoriteReligionCounter);
@@ -19903,6 +19985,7 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	pStream->Write(NUM_UNITAI_TYPES, m_aiNumAIUnits);
 	pStream->Write(MAX_PLAYERS, m_aiSameReligionCounter);
 	pStream->Write(MAX_PLAYERS, m_aiDifferentReligionCounter);
+	pStream->Write(MAX_PLAYERS, m_aiDifferentIdeologyCounter);	
 	pStream->Write(MAX_PLAYERS, m_aiFavoriteCivicCounter);
 	// MOD - START - Favorite Religion
 	pStream->Write(MAX_PLAYERS, m_aiFavoriteReligionCounter);

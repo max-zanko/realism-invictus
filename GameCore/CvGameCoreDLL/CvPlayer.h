@@ -830,7 +830,9 @@ public:
 	DllExport void setStartTime(uint uiStartTime);
 	DllExport uint getTotalTimePlayed() const;																																// Exposed to Python			  
 																																																			
-	bool isMinorCiv() const;																																									// Exposed to Python			
+	bool isMinorCiv() const;	
+	bool isCommunist() const;
+																																								// Exposed to Python			
 																																																			
 	DllExport bool isAlive() const;																																						// Exposed to Python			
 	DllExport bool isEverAlive() const;																																				// Exposed to Python			

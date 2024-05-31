@@ -12791,6 +12791,23 @@ bool CvPlayer::isMinorCiv() const
 	return GC.getInitCore().getMinorNationCiv(m_eID);
 }
 
+bool CvPlayer::isCommunist() const
+{
+	int iI;
+	
+	for (iI = 0; iI < GC.getNumCivicInfos(); iI++)
+		{
+			if (GC.getCivicInfo((CivicTypes)iI).isCommunist())
+			{
+				if (isCivic((CivicTypes)iI))
+				{
+					return true;
+				}
+			}
+		}
+		
+	return false;	
+}
 
 bool CvPlayer::isAlive() const
 {

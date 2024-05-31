@@ -41,6 +41,7 @@
 		<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
 		<FlavorType>FLAVOR_MONARCHY</FlavorType>
 		<FlavorType>FLAVOR_REPUBLIC</FlavorType>
+		<FlavorType>FLAVOR_LEFTIST</FlavorType>		
 	</FlavorTypes>
 	<ArtStyleTypes>
 		<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>

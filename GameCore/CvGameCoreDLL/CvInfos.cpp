@@ -8339,6 +8339,11 @@ bool CvCivicInfo::isStateReligion() const
 	return m_bStateReligion;
 }
 
+bool CvCivicInfo::isCommunist() const
+{
+	return m_bCommunist;
+}
+
 bool CvCivicInfo::isNoNonStateReligionSpread() const
 {
 	return m_bNoNonStateReligionSpread;
@@ -8716,6 +8721,7 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bNoCorporations);
 	stream->Read(&m_bNoForeignCorporations);
 	stream->Read(&m_bStateReligion);
+	stream->Read(&m_bCommunist);	
 	stream->Read(&m_bNoNonStateReligionSpread);
 	// MOD - START - Holy City Migration
 	stream->Read(&m_bCanAcquireHolyCityWithoutStateReligion);
@@ -8976,6 +8982,7 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bNoCorporations);
 	stream->Write(m_bNoForeignCorporations);
 	stream->Write(m_bStateReligion);
+	stream->Write(m_bCommunist);	
 	stream->Write(m_bNoNonStateReligionSpread);
 	// MOD - START - Holy City Migration
 	stream->Write(m_bCanAcquireHolyCityWithoutStateReligion);
@@ -9145,6 +9152,7 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bNoForeignCorporations, "bNoForeignCorporations");
 	pXML->GetChildXmlValByName(&m_iCivicPercentAnger, "iCivicPercentAnger");
 	pXML->GetChildXmlValByName(&m_bStateReligion, "bStateReligion");
+	pXML->GetChildXmlValByName(&m_bCommunist, "bCommunist");	
 	pXML->GetChildXmlValByName(&m_bNoNonStateReligionSpread, "bNoNonStateReligionSpread");
 	// MOD - START - Holy City Migration
 	pXML->GetChildXmlValByName(&m_bCanAcquireHolyCityWithoutStateReligion, "bCanAcquireHolyCityWithoutStateReligion");
@@ -21564,6 +21572,9 @@ m_iSameReligionAttitudeChangeLimit(0),
 m_iDifferentReligionAttitudeChange(0),
 m_iDifferentReligionAttitudeDivisor(0),
 m_iDifferentReligionAttitudeChangeLimit(0),
+m_iDifferentIdeologyAttitudeChange(0),
+m_iDifferentIdeologyAttitudeDivisor(0),
+m_iDifferentIdeologyAttitudeChangeLimit(0),
 m_iBonusTradeAttitudeDivisor(0),
 m_iBonusTradeAttitudeChangeLimit(0),
 m_iOpenBordersAttitudeDivisor(0),
@@ -21894,6 +21905,21 @@ int CvLeaderHeadInfo::getDifferentReligionAttitudeDivisor() const
 int CvLeaderHeadInfo::getDifferentReligionAttitudeChangeLimit() const
 {
 	return m_iDifferentReligionAttitudeChangeLimit;
+}
+
+int CvLeaderHeadInfo::getDifferentIdeologyAttitudeChange() const
+{
+	return m_iDifferentIdeologyAttitudeChange;
+}
+
+int CvLeaderHeadInfo::getDifferentIdeologyAttitudeDivisor() const
+{
+	return m_iDifferentIdeologyAttitudeDivisor;
+}
+
+int CvLeaderHeadInfo::getDifferentIdeologyAttitudeChangeLimit() const
+{
+	return m_iDifferentIdeologyAttitudeChangeLimit;
 }
 
 int CvLeaderHeadInfo::getBonusTradeAttitudeDivisor() const
@@ -22302,6 +22328,9 @@ void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iDifferentReligionAttitudeChange);
 	stream->Read(&m_iDifferentReligionAttitudeDivisor);
 	stream->Read(&m_iDifferentReligionAttitudeChangeLimit);
+	stream->Read(&m_iDifferentIdeologyAttitudeChange);
+	stream->Read(&m_iDifferentIdeologyAttitudeDivisor);
+	stream->Read(&m_iDifferentIdeologyAttitudeChangeLimit);	
 	stream->Read(&m_iBonusTradeAttitudeDivisor);
 	stream->Read(&m_iBonusTradeAttitudeChangeLimit);
 	stream->Read(&m_iOpenBordersAttitudeDivisor);
@@ -22469,6 +22498,9 @@ void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iDifferentReligionAttitudeChange);
 	stream->Write(m_iDifferentReligionAttitudeDivisor);
 	stream->Write(m_iDifferentReligionAttitudeChangeLimit);
+	stream->Write(m_iDifferentIdeologyAttitudeChange);
+	stream->Write(m_iDifferentIdeologyAttitudeDivisor);
+	stream->Write(m_iDifferentIdeologyAttitudeChangeLimit);	
 	stream->Write(m_iBonusTradeAttitudeDivisor);
 	stream->Write(m_iBonusTradeAttitudeChangeLimit);
 	stream->Write(m_iOpenBordersAttitudeDivisor);
@@ -22601,6 +22633,9 @@ bool CvLeaderHeadInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iDifferentReligionAttitudeChange, "iDifferentReligionAttitudeChange");
 	pXML->GetChildXmlValByName(&m_iDifferentReligionAttitudeDivisor, "iDifferentReligionAttitudeDivisor");
 	pXML->GetChildXmlValByName(&m_iDifferentReligionAttitudeChangeLimit, "iDifferentReligionAttitudeChangeLimit");
+	pXML->GetChildXmlValByName(&m_iDifferentIdeologyAttitudeChange, "iDifferentReligionAttitudeChange");
+	pXML->GetChildXmlValByName(&m_iDifferentIdeologyAttitudeDivisor, "iDifferentReligionAttitudeDivisor");
+	pXML->GetChildXmlValByName(&m_iDifferentIdeologyAttitudeChangeLimit, "iDifferentReligionAttitudeChangeLimit");	
 	pXML->GetChildXmlValByName(&m_iBonusTradeAttitudeDivisor, "iBonusTradeAttitudeDivisor");
 	pXML->GetChildXmlValByName(&m_iBonusTradeAttitudeChangeLimit, "iBonusTradeAttitudeChangeLimit");
 	pXML->GetChildXmlValByName(&m_iOpenBordersAttitudeDivisor, "iOpenBordersAttitudeDivisor");

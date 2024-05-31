@@ -261,6 +261,13 @@ class CvPediaLeader(CvPediaPage.CvPediaPage):
 		elif info.getDifferentReligionAttitudeChange() < 1:
 			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Does not care about leaders following a different state religion" + "</font>"
 			
+		if info.getDifferentIdeologyAttitudeChangeLimit() == 1:
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Hates leaders following a different ideology" + "</font>"
+		elif info.getDifferentIdeologyAttitudeChangeLimit() == 3:
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Dislikes leaders following a different ideology" + "</font>"
+		elif info.getDifferentIdeologyAttitudeChangeLimit() == 5:
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Pragmatic towards leaders following a different ideology" + "</font>"			
+			
 		if info.getFavoriteCivicAttitudeChangeLimit() < 2:
 			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Cares very little for other leaders running favorite civic" + "</font>"
 		elif info.getFavoriteCivicAttitudeChangeLimit() < 3:
@@ -484,6 +491,15 @@ class CvPediaLeader(CvPediaPage.CvPediaPage):
 			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors espionage-oriented civics, techs and buildings" + "</font>"
 		elif info.getFlavorValue(7) > 1:
 			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Favors espionage-oriented civics, techs and buildings" + "</font>"
+			
+		if info.getFlavorValue(10) == 5:
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Devout communist" + "</font>"
+		elif info.getFlavorValue(10) == 2:
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Left-leaning economically" + "</font>"
+		elif info.getFlavorValue(10) == -2:
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Right-leaning economically" + "</font>"	
+		elif info.getFlavorValue(10) == -5:
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Staunch anti-communist" + "</font>"						
  
 		screen.addMultilineText(self.record(self.AI_TEXT_ID), szSpecialText, self.AI_PANEL_X+5, self.AI_PANEL_Y+30, self.AI_PANEL_W-10, self.AI_PANEL_H-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 		

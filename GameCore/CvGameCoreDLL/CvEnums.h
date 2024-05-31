@@ -791,6 +791,7 @@ enum FlavorTypes						// Exposed to Python
 	FLAVOR_ESPIONAGE,
 	FLAVOR_MONARCHY,
 	FLAVOR_REPUBLIC,
+	FLAVOR_LEFTIST,	
 	// K-Mod end
 };
 
