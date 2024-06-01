@@ -8229,7 +8229,7 @@ int CvPlayerAI::AI_getCommunistAttitude(PlayerTypes ePlayer) const
 {
 	int iAttitudeChange;
 
-	int iAttitude;
+	int iAttitude = 0;
 		
 	if (isIdeologicalEnemy(ePlayer))
 	{
@@ -16871,7 +16871,7 @@ void CvPlayerAI::AI_changeDifferentIdeologyCounter(PlayerTypes eIndex, int iChan
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < MAX_PLAYERS, "eIndex is expected to be within maximum bounds (invalid Index)");
 	m_aiDifferentIdeologyCounter[eIndex] = (m_aiDifferentIdeologyCounter[eIndex] + iChange);
-	FAssert(m_aiDifferentIdeologyCounter(eIndex) >= 0);
+	FAssert(AI_getDifferentIdeologyCounter(eIndex) >= 0);
 }
 
 
