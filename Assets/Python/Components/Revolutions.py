@@ -353,6 +353,7 @@ class Revolutions:
 	def doRevolutions(self, pCity, iOldPlayer, iNewPlayer):
 		pPlayer = gc.getPlayer(iNewPlayer)
 		pOldPlayer = gc.getPlayer(iOldPlayer)
+		pTeam = gc.getTeam(pPlayer.getTeam())
 		pNewTeam = gc.getTeam(pPlayer.getTeam())
 		bCameBack = false
 
@@ -531,6 +532,14 @@ class Revolutions:
 					pCity1.changeConscriptAngerTimer(-pCity1.getConscriptAngerTimer())
 			else: 
 				print "Unexpected C++ thingie would be here"
+				
+		for iTeamX in xrange(gc.getMAX_CIV_TEAMS()):
+			if pTeam.getWarWeariness(iTeamX) > 0:
+				pTeam.setWarWeariness(iTeamX, 0) ## 			The war weariness of the civ that just had a major revolt set to 0 to prevent death spirals		
+
+		if not pOldPlayer.isHuman():
+			if pOldPlayer.getPower() > pPlayer.getPower() * 1.2:
+				gc.getTeam(pOldPlayer.getTeam()).declareWar(pPlayer.getTeam(), false, WarPlanTypes.WARPLAN_LIMITED) ## 			If AI is reasonably sure it can conquer the rebel cities back, it will declare war
 
 	def interfaceScreen(self):
 		screen = CyGInterfaceScreen("RevolutionTracker", CvScreenEnums.REVOLUTION_SCREEN)

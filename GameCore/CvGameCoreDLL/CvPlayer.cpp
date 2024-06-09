@@ -9071,7 +9071,7 @@ void CvPlayer::updateInflationRate() // K-Mod
 	// K-Mod. Advance the effective turn proportionally with total techs discovered;
 	// so that games which lots of tech trading will still have a reasonable inflation rate.
 	// Note. This is an experimental change. I might have to revise it in the future.
-	{
+/* 	{
 		PROFILE("tech inflation");
 		long iPotentialTech = 0;
 		long iCurrentTech = 0;
@@ -9093,7 +9093,7 @@ void CvPlayer::updateInflationRate() // K-Mod
 		}
 		iTurns += (std::max(1L,iCurrentTech))*GC.getGameINLINE().getEstimateEndTurn()*4/(3*std::max(1L, iPotentialTech)); // based on full tech at 3/4 of max time.
 		iTurns /= 2;
-	}
+	} */
 	// K-Mod end
 
 	iTurns += GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getInflationOffset();
@@ -9124,7 +9124,7 @@ void CvPlayer::updateInflationRate() // K-Mod
 	iInflationPerTurnTimes10000 /= 100;
 
 	// Keep up to second order terms in binomial series
-	int iRatePercent = (iTurns * iInflationPerTurnTimes10000) / 100;
+	long int iRatePercent = (iTurns * iInflationPerTurnTimes10000) / 100;
 	iRatePercent += (iTurns * (iTurns - 1) * iInflationPerTurnTimes10000 * iInflationPerTurnTimes10000) / 2000000;
 
 	FAssert(iRatePercent >= 0);

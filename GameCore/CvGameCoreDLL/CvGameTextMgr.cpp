@@ -21014,6 +21014,11 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 	BuildingTypes eRiot = (BuildingTypes)GC.getInfoTypeForString("BUILDING_UNREST");
 	int iSeparatism = pCity->getCitySeparatism();
 
+	if (iSeparatism < -100)
+	{
+		szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(SEPARATISM_GREEN_CHAR)));
+	}
+
 	if ((iSeparatism > 0) && (iSeparatism < 10) && (pCity->getNumRealBuilding(eRiot) < 1))
 	{
 		szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(SEPARATISM_YELLOW_CHAR)));

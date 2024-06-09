@@ -5688,5 +5688,18 @@
 			</AidTypes>
 			<DetrimentTypes/>
 		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_ICEBREAKER_WORLD</Type>
+			<Description>TXT_KEY_UNIT_ICEBREAKER</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<iRoleCostModifier>750</iRoleCostModifier>
+			<DefaultUnit>UNIT_ICEBREAKER</DefaultUnit>
+			<Roles/>
+			<AidTypes/>
+			<DetrimentTypes/>
+		</UnitClassInfo>		
 	</UnitClassInfos>
 </Civ4UnitClassInfos>

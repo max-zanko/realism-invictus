@@ -246,15 +246,7 @@ void KmodPathFinder::SetSettings(const CvPathSettings& new_settings)
 		}
 		else
 		{
-			if (settings.pGroup->getDomainType() == DOMAIN_SEA)
-			{
-				// this assume there are no sea-roads, or promotions to reduce sea movement cost.
-				settings.iHeuristicWeight = GC.getMOVE_DENOMINATOR();
-			}
-			else
-			{
-				settings.iHeuristicWeight = MinimumStepCost(settings.pGroup->baseMoves());
-			}
+			settings.iHeuristicWeight = MinimumStepCost(settings.pGroup->baseMoves());
 		}
 	}
 }

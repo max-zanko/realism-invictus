@@ -11025,6 +11025,7 @@ int CvPlayerAI::AI_improvementVal(ImprovementTypes eImprovement, const CvCity* p
 
 	int iAccessibility = 0;
 	int iBestFeatureValue = 0; // O(100)
+	
 	const CvImprovementInfo& kBuildImprovement = GC.getImprovementInfo(eImprovement);
 	{
 		// iAccessibility represents the number of this improvement we expect to have per city.

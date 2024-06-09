@@ -7985,6 +7985,13 @@ int CvCityAI::AI_clearFeatureValue(int iIndex)
 			iValue += 400;
 		}
 	}
+	
+	// We always want to clear ice if that's an option
+	
+	if (pPlot->isWater())
+	{
+		iValue += -10000; 
+	}
 
 	return -iValue;
 }
@@ -8743,6 +8750,24 @@ int CvCityAI::AI_getImprovementValue(CvPlot* pPlot, ImprovementTypes eImprovemen
 			{
 				iValue /= 4;	//Greatly prefer builds which are legal.
 			}
+			const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);	
+			const CvImprovementInfo& kPlotImprovement = GC.getImprovementInfo(pPlot->getImprovementType());			
+			ImprovementClassTypes eImprovementClass = (ImprovementClassTypes)kImprovement.getImprovementClassType();
+			ImprovementClassTypes ePlotImprovementClass = (ImprovementClassTypes)kPlotImprovement.getImprovementClassType();			
+			if (eImprovementClass != NO_IMPROVEMENTCLASS && ePlotImprovementClass != NO_IMPROVEMENTCLASS)
+			{
+				int iYieldDiff = 0;
+				int iYieldDiffOld = 0;
+				for (YieldTypes i = (YieldTypes)0; i < NUM_YIELD_TYPES; i=(YieldTypes)(i+1))
+				{		
+					iYieldDiff += pPlot->calculateImprovementYieldChange(eImprovement, i, getOwnerINLINE(), false, false, this);
+					iYieldDiffOld += pPlot->calculateImprovementYieldChange(pPlot->getImprovementType(), i, getOwnerINLINE(), false, false, this);
+				}	
+				if (iYieldDiffOld - iYieldDiff > 5)
+				{
+					iValue = -500; // if the yield difference between two farms is more than 5, don't even consider the inferior one
+				}
+			}
 		}
 		// K-Mod. Feature value. (moved from the 'no improvement' block above.)
 		if (pPlot->getFeatureType() != NO_FEATURE && eBestTempBuild != NO_BUILD && GC.getBuildInfo(eBestTempBuild).isFeatureRemove(pPlot->getFeatureType()))
@@ -9061,31 +9086,34 @@ void CvCityAI::AI_updateBestBuild()
 
 				if (NULL != pLoopPlot && pLoopPlot->getWorkingCity() == this)
 				{
-					// K-Mod. If the new improvement will upgrade over time, then don't mark it as being low-priority. We want to build it sooner rather than later.
-					if (m_aeBestBuild[iI] != NO_BUILD && GC.getBuildInfo(m_aeBestBuild[iI]).getImprovement() != NO_IMPROVEMENT &&
-						GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo(m_aeBestBuild[iI]).getImprovement()).getImprovementUpgrade() == NO_IMPROVEMENT)
+					if (!pLoopPlot->isWater())
 					{
-						if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT)
+						// K-Mod. If the new improvement will upgrade over time, then don't mark it as being low-priority. We want to build it sooner rather than later.
+						if (m_aeBestBuild[iI] != NO_BUILD && GC.getBuildInfo(m_aeBestBuild[iI]).getImprovement() != NO_IMPROVEMENT &&
+							GC.getImprovementInfo((ImprovementTypes)GC.getBuildInfo(m_aeBestBuild[iI]).getImprovement()).getImprovementUpgrade() == NO_IMPROVEMENT)
 						{
-							if (!pLoopPlot->isBeingWorked() && aiValues[iI] <= iBestUnworkedPlotValue && aiValues[iI] < 400) // was 500. (reduced due to some rescaling)
+							if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT)
 							{
-								m_aiBestBuildValue[iI] = 1;
+								if (!pLoopPlot->isBeingWorked() && aiValues[iI] <= iBestUnworkedPlotValue && aiValues[iI] < 400) // was 500. (reduced due to some rescaling)
+								{
+									m_aiBestBuildValue[iI] = 1;
+								}
 							}
-						}
-						else
-						{
-							for (int iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+							else
 							{
-								aiYields[iJ] = pLoopPlot->getYield((YieldTypes)iJ);
-							}
+								for (int iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+								{
+									aiYields[iJ] = pLoopPlot->getYield((YieldTypes)iJ);
+								}
 
-							int iValue = AI_yieldValue(aiYields, 0, false, false, true, true, iGrowthValue);
-							if (iValue > aiValues[iI])
-							{
-								m_aiBestBuildValue[iI] = 1;
+								int iValue = AI_yieldValue(aiYields, 0, false, false, true, true, iGrowthValue);
+								if (iValue > aiValues[iI])
+								{
+									m_aiBestBuildValue[iI] = 1;
+								}
 							}
 						}
-					}
+					}	
 				}
 			}
 		}
@@ -11784,6 +11812,10 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 		iClearValue_wYield -= kFeatureInfo.getYieldChange(YIELD_FOOD) * 100 * iFoodPriority / 100;
 		iClearValue_wYield -= kFeatureInfo.getYieldChange(YIELD_PRODUCTION) * 80 * iProductionPriority / 100; // was 60
 		iClearValue_wYield -= kFeatureInfo.getYieldChange(YIELD_COMMERCE) * 40 * iCommercePriority / 100;
+		if (pPlot->isWater())
+		{
+			iClearValue_wYield += 1000;
+		}
 	}
 
 	if (!bHasBonusImprovement)
@@ -11882,6 +11914,27 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 		ImprovementTypes eImprovement = ((ImprovementTypes)iI);
 		BuildTypes eBestTempBuild;
 		int iValue = AI_getImprovementValue(pPlot, eImprovement, iFoodPriority, iProductionPriority, iCommercePriority, iDesiredFoodChange, iClearFeatureValue, bEmphasizeIrrigation, &eBestTempBuild);
+		if (pPlot->getImprovementType() != NO_IMPROVEMENT)
+		{
+			const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);	
+			const CvImprovementInfo& kPlotImprovement = GC.getImprovementInfo(pPlot->getImprovementType());			
+			ImprovementClassTypes eImprovementClass = (ImprovementClassTypes)kImprovement.getImprovementClassType();
+			ImprovementClassTypes ePlotImprovementClass = (ImprovementClassTypes)kPlotImprovement.getImprovementClassType();			
+			if (eImprovementClass != NO_IMPROVEMENTCLASS && ePlotImprovementClass != NO_IMPROVEMENTCLASS)
+			{
+				int iYieldDiff = 0;
+				int iYieldDiffOld = 0;
+				for (YieldTypes i = (YieldTypes)0; i < NUM_YIELD_TYPES; i=(YieldTypes)(i+1))
+				{		
+					iYieldDiff += pPlot->calculateImprovementYieldChange(eImprovement, i, getOwnerINLINE(), false, false, this);
+					iYieldDiffOld += pPlot->calculateImprovementYieldChange(pPlot->getImprovementType(), i, getOwnerINLINE(), false, false, this);
+				}	
+				if (iYieldDiffOld - iYieldDiff > 3)
+				{
+					iValue = -1000; // if the yield difference between two farms is more than 5, don't even consider the inferior one
+				}
+			}
+		}	
 		if (iValue > iBestValue)
 		{
 			iBestValue = iValue;
@@ -11919,6 +11972,11 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 								int iValue = iClearValue_wYield;
 								CvCity* pCity;
 								iValue += (pPlot->getFeatureProduction(eBuild, getTeam(), &pCity) * 5); // was * 10
+
+								if (pPlot->isWater())
+								{
+									iValue += 1000;
+								}
 
 								iValue *= 400;
 								iValue /= std::max(1, (GC.getBuildInfo(eBuild).getFeatureTime(pPlot->getFeatureType()) + 100));

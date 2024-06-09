@@ -3799,7 +3799,7 @@ void CvUnitAI::AI_attackCityLemmingMove()
 		return;
 	} 
 
-	if (AI_cityAttack(1, 20)) 
+	if (AI_cityAttack(1, 0)) 
 	{ 
 		return;
 	} 
@@ -20345,11 +20345,28 @@ bool CvUnitAI::AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity)
 			if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
 				continue;
 
+  			if (pLoopPlot->getFeatureType() != NO_FEATURE && pLoopPlot->isWater())
+				{
+					if (GC.getFeatureInfo(pLoopPlot->getFeatureType()).getGrowthProbability() > 0)
+					{
+						FAssertMsg(pLoopPlot->isWater(), "Water tile evaluated");
+						if (canBuild(pLoopPlot, (BuildTypes)GC.getInfoTypeForString("BUILD_BREAK_ICE")))
+							{
+							FAssertMsg(canBuild(pLoopPlot, (BuildTypes)GC.getInfoTypeForString("BUILD_BREAK_ICE")), "Water tile evaluated, can build!");	
+							eBestBuild = (BuildTypes)GC.getInfoTypeForString("BUILD_BREAK_ICE");
+							getGroup()->pushMission(MISSION_MOVE_TO, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pLoopPlot);
+							getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, true, false, MISSIONAI_BUILD, pLoopPlot); 
+							continue;
+							}
+					}
+				}				
+			// Means you're an icebreaker and you just found your life's purpose  
+
 			if (pIgnoreCity != NULL && pCity == pIgnoreCity)
 				continue;
 
 			if (!AI_plotValid(pLoopPlot))
-				continue;
+				continue;			
 
 			int iIndex = pCity->getCityPlotIndex(pLoopPlot);
 			if (iIndex == CITY_HOME_PLOT || pCity->AI_getBestBuild(iIndex) == NO_BUILD)

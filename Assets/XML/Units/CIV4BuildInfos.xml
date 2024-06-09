@@ -2859,7 +2859,7 @@
 			<FeatureStructs>
 				<FeatureStruct>
 					<FeatureType>FEATURE_ICE</FeatureType>
-					<PrereqTech>TECH_COMBUSTION</PrereqTech>
+					<PrereqTech>TECH_NUCLEAR_POWER</PrereqTech>
 					<iTime>300</iTime>
 					<iProduction>0</iProduction>
 					<bRemove>1</bRemove>
