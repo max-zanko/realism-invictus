@@ -17061,7 +17061,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_GENERIC</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_GENERIC_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_GENERIC</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -17681,7 +17682,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_AMERICA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_AMERICA_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_AMERICA</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -17889,7 +17891,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_FRANCE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_FRANCE_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_FRANCE</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18097,7 +18100,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SPAIN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SPAIN_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SPAIN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19137,7 +19141,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ARMENIA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ARMENIA_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ARMENIA</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19969,7 +19974,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ENGLAND</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ENGLAND_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ENGLAND</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20178,6 +20184,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_HUNGARY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_HUNGARY_LATE</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21214,7 +21221,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_PORTUGAL</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_PORTUGAL_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_PORTUGAL</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21419,6 +21427,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_UKRAINE_VOLHYNIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_UKRAINE_VOLHYNIA_LATE</LateArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
