@@ -4815,14 +4815,9 @@
 			<Scale>0.9</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_REAPER">
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
-			<Scale>2.0</Scale>
-		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_REAPER">
-			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/reaper_sandclock/epidemic_modern.nif</Attribute>
-			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
-			<Scale>2.0</Scale>
-		</ArtRef>		
+			<Scale>3.0</Scale>
+			<Attribute Class="Scalar">szSpecialLayout:CityCenter</Attribute>
+		</ArtRef>	
 		<ArtRef Name="building:LSYSTEM_CANCER">
 			<Scale>1.8</Scale>
 		</ArtRef>

@@ -19766,7 +19766,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SOUTH_AMERICA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SPAIN_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SOUTH_AMERICA</LateArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20600,7 +20601,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_INDIA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_INDIA_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_INDIA</LateArtDefineTag>						
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20808,7 +20810,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_MAYA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SPAIN_EARLY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_MAYA</LateArtDefineTag>						
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
