@@ -69,8 +69,8 @@ class BugScoreOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addIntDropdown(screen, centerL, centerR, "Scores__MaxPlayers", True, "LAYOUT_LEFT")
 		self.addIntDropdown(screen, centerL, centerR, "Scores__LineHeight", True, "LAYOUT_LEFT")
 		#Platy Scoreboard
-		screen.attachHSeparator(column, column + "platy")
-		left, space, center, right = self.addMultiColumnLayout(screen, column, 4, "platy")
-		self.addCheckbox(screen, left, "Scores__Platy")
+		#screen.attachHSeparator(column, column + "platy")
+		#left, space, center, right = self.addMultiColumnLayout(screen, column, 4, "platy")
+		#self.addCheckbox(screen, left, "Scores__Platy")
 		#self.addCheckbox(screen, right, "Scores__Platy")
 	        #Platy Scoreboard

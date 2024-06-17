@@ -1369,6 +1369,7 @@ public:
 	bool isLineOfSight() const;			// Exposed to Python
 	bool isHiddenNationality() const;			// Exposed to Python
 	bool isAlwaysHostile() const;			// Exposed to Python
+	bool isStrategic() const;	
 	bool isNoRevealMap() const;			// Exposed to Python
 	// MOD - START - Inquisition
 	bool isRemoveNonStateReligion() const;			// Exposed to Python
@@ -1637,6 +1638,7 @@ protected:
 	bool m_bLineOfSight;
 	bool m_bHiddenNationality;
 	bool m_bAlwaysHostile;
+	bool m_bStrategic;	
 	bool m_bNoRevealMap;
 	int m_iLeaderPromotion;
 	// MOD - START - Inquisition
@@ -2522,6 +2524,7 @@ public:
 	// MOD - START - Great Works
 	bool isGreatWork() const; // Exposed to Python
 	// MOD - START - Great Works
+	bool isIgnoreWorks() const; 
 	// MOD - START - Military Disciplines
 	bool isMilitaryDiscipline() const; // Exposed to Python
 	bool isMilitaryDoctrine() const; // Exposed to Python
@@ -2961,6 +2964,7 @@ protected:
 	// MOD - START - Unique Buildings
 	bool m_bUniqueBuilding;
 	// MOD - END - Unique Buildings
+	bool m_bIgnoreWorks;	
 	// MOD - START - Military Disciplines
 	bool m_bMilitaryDiscipline;
 	// MOD - END - Military Disciplines

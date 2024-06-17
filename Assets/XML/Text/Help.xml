@@ -95,7 +95,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EIFFEL_HELP</Tag>
-		<English>[ICON_BULLET]When built, boosts relations will all civilizations by +2</English>
+		<English>[ICON_BULLET]When built, boosts relations with all civilizations by +2</English>
 		<French>[ICON_BULLET]Merveille nationale (limite : %d1_Num)</French>
 		<German>[ICON_BULLET]Erhöht nach dem Bau die Beziehungen zu allen Zivilisationen um +2</German>
 		<Italian>[ICON_BULLET]Meraviglia Nazionale (%d1_Num [NUM1:permessa:permesse])</Italian>
@@ -112,25 +112,41 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOGGE_BARBARIAN_HELP</Tag>
 		<English>[ICON_BULLET]Can enter ocean tiles</English>
-		<French>[ICON_BULLET]Merveille nationale (limite : %d1_Num)</French>
+		<French>[ICON_BULLET]Can enter ocean tiles</French>
 		<German>[ICON_BULLET]Kann Meeresplättchen betreten</German>
-		<Italian>[ICON_BULLET]Meraviglia Nazionale (%d1_Num [NUM1:permessa:permesse])</Italian>
-		<Spanish>[ICON_BULLET]Maravilla nacional (%d1_Num [NUM1:permitida:permitidas])</Spanish>
+		<Italian>[ICON_BULLET]Can enter ocean tiles</Italian>
+		<Spanish>[ICON_BULLET]Can enter ocean tiles</Spanish>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_FARM_HELP</Tag>
 		<English>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</English>
-		<French>[ICON_BULLET]Merveille nationale (limite : %d1_Num)</French>
+		<French>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</French>
 		<German>[ICON_BULLET]Kann auf jeder flachen Fliese gebaut werden und erzeugt mindestens 1 [ICON_FOOD]</German>
-		<Italian>[ICON_BULLET]Meraviglia Nazionale (%d1_Num [NUM1:permessa:permesse])</Italian>
-		<Spanish>[ICON_BULLET]Maravilla nacional (%d1_Num [NUM1:permitida:permitidas])</Spanish>
+		<Italian>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</Italian>
+		<Spanish>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Tag>
 		<English>[ICON_BULLET]Replaces fertile soil with the relevant resource</English>
-		<French>[ICON_BULLET]Merveille nationale (limite : %d1_Num)</French>
+		<French>[ICON_BULLET]Replaces fertile soil with the relevant resource</French>
 		<German>[ICON_BULLET]Ersetzt fruchtbaren Boden durch die entsprechende Ressource</German>
-		<Italian>[ICON_BULLET]Meraviglia Nazionale (%d1_Num [NUM1:permessa:permesse])</Italian>
-		<Spanish>[ICON_BULLET]Maravilla nacional (%d1_Num [NUM1:permitida:permitidas])</Spanish>
+		<Italian>[ICON_BULLET]Replaces fertile soil with the relevant resource</Italian>
+		<Spanish>[ICON_BULLET]Replaces fertile soil with the relevant resource</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PENALTY_HELP</Tag>
+		<English>[ICON_BULLET]Removed after the first combat victory</English>
+		<French>[ICON_BULLET]Removed after the first combat victory</French>
+		<German>[ICON_BULLET]Nach dem ersten Kampfsieg entfernt</German>
+		<Italian>[ICON_BULLET]Removed after the first combat victory</Italian>
+		<Spanish>[ICON_BULLET]Removed after the first combat victory</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MIT'A_HELP</Tag>
+		<English>[ICON_BULLET]Can be built by [LINK=UNIT_INCA_CHASQUI]Chasqui[\LINK]</English>
+		<French>[ICON_BULLET]Can be built by Chasqui</French>
+		<German>[ICON_BULLET]Kann von [LINK=UNIT_INCA_CHASQUI]Chasqui[\LINK] gebaut werden</German>
+		<Italian>[ICON_BULLET]Can be built by Chasqui</Italian>
+		<Spanish>[ICON_BULLET]Can be built by Chasqui</Spanish>
 	</TEXT>		
 </Civ4GameText>

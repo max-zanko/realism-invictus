@@ -3834,7 +3834,8 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 				int iProximity = 0;
 
 				int iLoop;
-				for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+				// f1rpo (bugfix): Go through kLoopPlayer's cities, not this player's.
+				for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
 				{
 					if (i == getID())
 					{
@@ -4478,7 +4479,8 @@ bool CvPlayerAI::AI_getAnyPlotDanger(CvPlot* pPlot, int iRange, bool bTestMoves,
 							{
 								if (!(pLoopUnit->isInvisible(eTeam, false)))
 								{
-								    if (pLoopUnit->canMoveOrAttackInto(pPlot))
+								    if (pLoopUnit->canMoveOrAttackInto(pPlot,
+										false, false)) // f1rpo (advc.001k)
 								    {
                                         if (!bTestMoves)
                                         {
@@ -4612,7 +4614,8 @@ int CvPlayerAI::AI_getPlotDanger(CvPlot* pPlot, int iRange, bool bTestMoves) con
 							{
 								if (!(pLoopUnit->isInvisible(eTeam, false)))
 								{
-								    if (pLoopUnit->canMoveOrAttackInto(pPlot))
+								    if (pLoopUnit->canMoveOrAttackInto(pPlot,
+										false, false)) // f1rpo (advc.001k)
 								    {
                                         if (!bTestMoves)
                                         {
@@ -5800,7 +5803,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 
 
 	/* ------------------ Building Value  ------------------ */
-	bool bEnablesWonder;
+	bool bEnablesWonder /* f1rpo: */ = false;
 	iValue += AI_techBuildingValue(eTech, bAsync, bEnablesWonder); // changed by K-Mod
 	iValue -= AI_obsoleteBuildingPenalty(eTech, bAsync); // K-Mod!
 
@@ -6485,6 +6488,7 @@ int CvPlayerAI::AI_techBuildingValue(TechTypes eTech, bool bConstCache, bool& bE
 {
 	PROFILE_FUNC();
 	FAssertMsg(!isAnarchy(), "AI_techBuildingValue should not be used while in anarchy. Results will be inaccurate.");
+	bEnablesWonder = false; // f1rpo (bugfix): Don't rely on caller to initialize this	
 
 	const CvTechInfo& kTech = GC.getTechInfo(eTech);
 	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
@@ -10456,7 +10460,7 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 					if (iUnitValue > 0)
 					{
 						// devalue the unit if we wouldn't be able to build it anyway
-						if (canTrain(eLoopUnit))
+						if (canTrain(eLoopUnit, /* f1rpo (bugfix): */ true))
 						{
 							// is it a water unit and no coastal cities or our coastal city cannot build because its obsolete
 							if ((kLoopUnit.getDomainType() == DOMAIN_SEA && (pCoastalCity == NULL || pCoastalCity->allUpgradesAvailable(eLoopUnit) != NO_UNIT)) ||
@@ -10616,8 +10620,10 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 						// MOD - END - Advanced Building Prerequisites (Civic)
 
 						//check if function call is cached
-						bool bCanConstruct = canConstruct(eLoopBuilding, false, /*bTestVisible*/ true, /*bIgnoreCost*/ true);
-						
+						bool bCanConstruct = canConstruct(eLoopBuilding,
+								true, // f1rpo: bugfix (though it doesn't really make a difference)
+								/*bTestVisible=*/true, /*bIgnoreCost=*/true);
+
 						// bCanNeverBuild when true is accurate, it may be false in some cases where we will never be able to build 
 						// MOD - START - Advanced Building Prerequisites (Civic)
 						//bool bCanNeverBuild = (bHasTechForBuilding && !bCanConstruct && !bIsStateReligion);
@@ -10695,7 +10701,7 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 						// project worthless
 						iTempValue = 0;
 					}
-					else if (canCreate(eProject))
+					else if (canCreate(eProject /*f1rpo (bugfix): */, true))
 					{
 						iTempValue *= 2;
 					}
@@ -11361,7 +11367,12 @@ int CvPlayerAI::AI_cityTradeVal(CvCity* pCity) const
 	iValue += pCity->getPopulation()*20 + pCity->getHighestPopulation()*30; // K-Mod
 
 	iValue += (pCity->getCultureLevel() * 200);
-	iValue += 200 * pCity->getCultureLevel() * pCity->getCulture(getID()) / std::max(1, pCity->getCulture(pCity->getOwnerINLINE())); // K-Mod
+	{
+		int iTotalCityCulture = pCity->getCulture(pCity->getOwnerINLINE())
+				// f1rpo (bugfix): So that at most 200*CultureLevel gets added below
+				+ pCity->getCulture(getID());
+		iValue += 200 * pCity->getCultureLevel() * pCity->getCulture(getID()) / std::max(1, iTotalCityCulture); // K-Mod
+	}
 
 	//iValue += (((((pCity->getPopulation() * 50) + GC.getGameINLINE().getElapsedGameTurns() + 100) * 4) * pCity->plot()->calculateCulturePercent(pCity->getOwnerINLINE())) / 100);
 	// K-Mod
@@ -11554,9 +11565,12 @@ int CvPlayerAI::AI_stopTradingTradeVal(TeamTypes eTradeTeam, PlayerTypes ePlayer
 
 	for(pLoopDeal = GC.getGameINLINE().firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = GC.getGameINLINE().nextDeal(&iLoop))
 	{
-		if (pLoopDeal->isCancelable(getID()) && !(pLoopDeal->isPeaceDeal()))
+		// f1rpo (bugfix): ePlayer is the one who stops trading
+		if (pLoopDeal->isCancelable(/*getID()*/ ePlayer) && !(pLoopDeal->isPeaceDeal()))
 		{
-			if (GET_PLAYER(pLoopDeal->getFirstPlayer()).getTeam() == GET_PLAYER(ePlayer).getTeam())
+			if (GET_PLAYER(pLoopDeal->getFirstPlayer()).getTeam() == GET_PLAYER(ePlayer).getTeam()
+				// f1rpo (bugfix): Don't count all deals of ePlayer - just those with eTradeTeam
+				&& GET_PLAYER(pLoopDeal->getSecondPlayer()).getTeam() == eTradeTeam)
 			{
 				if (pLoopDeal->getLengthSecondTrades() > 0)
 				{
@@ -11564,7 +11578,9 @@ int CvPlayerAI::AI_stopTradingTradeVal(TeamTypes eTradeTeam, PlayerTypes ePlayer
 				}
 			}
 
-			if (GET_PLAYER(pLoopDeal->getSecondPlayer()).getTeam() == GET_PLAYER(ePlayer).getTeam())
+			if (GET_PLAYER(pLoopDeal->getSecondPlayer()).getTeam() == GET_PLAYER(ePlayer).getTeam()
+				// f1rpo (bugfix):
+				&& GET_PLAYER(pLoopDeal->getFirstPlayer()).getTeam() == eTradeTeam)
 			{
 				if (pLoopDeal->getLengthFirstTrades() > 0)
 				{
@@ -11664,12 +11680,15 @@ int CvPlayerAI::AI_civicTradeVal(CivicTypes eCivic, PlayerTypes ePlayer) const
 
 	eBestCivic = GET_PLAYER(ePlayer).AI_bestCivic((CivicOptionTypes)(GC.getCivicInfo(eCivic).getCivicOptionType()));
 
-	if (eBestCivic != NO_CIVIC)
+	if (eBestCivic != NO_CIVIC && eBestCivic != eCivic)
 	{
-		if (eBestCivic != eCivic)
-		{
-			iValue += std::max(0, ((GET_PLAYER(ePlayer).AI_civicValue(eBestCivic) - GET_PLAYER(ePlayer).AI_civicValue(eCivic)) * 2));
-		}
+		iValue += std::max(0, 2 *
+				/*	f1rpo: AI_civicValue is at a scale of 1 commerce per turn.
+					ePlayer will have to run the new civic for longer than 2 turns ...
+					2*MIN_REVOLUTION_TURNS is consistent with code at the end of AI_doCivics. */
+				GC.getDefineINT("MIN_REVOLUTION_TURNS") *
+				(GET_PLAYER(ePlayer).AI_civicValue(eBestCivic)
+				- GET_PLAYER(ePlayer).AI_civicValue(eCivic)));
 	}
 
 	if (GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isVassal(getTeam()))
@@ -16540,7 +16559,9 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 		// K-Mod (I didn't comment that line out, btw.)
 		const TeamTypes eTeam = GET_PLAYER(eTargetPlayer).getTeam();
 		const int iEra = getCurrentEra();
-		int iCounterValue = 5 + 3*iEra + (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3 || AI_VICTORY_SPACE3) ? 20 : 0);
+		int iCounterValue = 5 + 3*iEra
+				// f1rpo (bugfix): was a logical ||
+				+ (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3 | AI_VICTORY_SPACE3) ? 20 : 0);
 		// this is pretty bogus. I'll try to come up with something better some other time.
 		iCounterValue *= 50*iEra*(iEra+1)/2 + GET_TEAM(eTeam).getEspionagePointsAgainstTeam(getTeam());
 		iCounterValue /= std::max(1, 50*iEra*(iEra+1) + GET_TEAM(getTeam()).getEspionagePointsAgainstTeam(eTeam))/2;
@@ -17968,7 +17989,15 @@ void CvPlayerAI::AI_doCivics()
 			int iBestValue;
 			CivicTypes eNewCivic = AI_bestCivic((CivicOptionTypes)iI, &iBestValue);
 
+			//int iTestAnarchy = getCivicAnarchyLength(&aeBestCivic[0]);
+			// <f1rpo> Temporary switch - to compute anarchy length accurately.
+			CivicTypes eOtherCivic = aeBestCivic[iI];
+			if(eOtherCivic == eNewCivic) // Not necessary, but might as well.
+				continue;
+			aeBestCivic[iI] = eNewCivic;
 			int iTestAnarchy = getCivicAnarchyLength(&aeBestCivic[0]);
+			aeBestCivic[iI] = eOtherCivic;
+			// </f1rpo>			
 			// using ~30 percent as a rough estimate of revolution cost, and low threshold regardless of anarchy just for a bit of inertia.
 			// reduced threshold if we are already going to have a revolution.
 			int iThreshold = (iTestAnarchy > iAnarchyLength ? (!bFirstPass | bWantSwitch ? 20 : 30) : 5);
@@ -26185,7 +26214,8 @@ bool CvPlayerAI::AI_isPlotThreatened(CvPlot* pPlot, int iRange, bool bTestMoves)
 						CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
 						if (pLoopUnit->isEnemy(getTeam()) && pLoopUnit->canAttack() && !pLoopUnit->isInvisible(getTeam(), false))
 						{
-							if (pLoopUnit->canMoveOrAttackInto(pPlot))
+							if (pLoopUnit->canMoveOrAttackInto(pPlot,
+								false, false)) // f1rpo (advc.001k)
 							{
 								int iPathTurns = 0;
 								if (bTestMoves)

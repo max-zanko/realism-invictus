@@ -5967,7 +5967,8 @@ int CvCity::cultureGarrison(PlayerTypes ePlayer) const
 		pLoopUnit = ::getUnit(pUnitNode->m_data);
 		pUnitNode = plot()->nextUnitNode(pUnitNode);
 
-		iGarrison += pLoopUnit->getUnitInfo().getCultureGarrisonValue();
+		if (pLoopUnit->getTeam() == getTeam()) // f1rpo
+			iGarrison += pLoopUnit->getUnitInfo().getCultureGarrisonValue();
 	}
 
 	if (atWar(GET_PLAYER(ePlayer).getTeam(), getTeam()))
@@ -19439,6 +19440,9 @@ PlayerTypes CvCity::getLiberationPlayer(bool bConquest) const
 			continue;
 
 		if (!kLoopPlayer.canReceiveTradeCity())
+			continue;
+
+		if (!isEverOwned(kLoopPlayer.getID()))
 			continue;
 
 		CvCity* pCapital = kLoopPlayer.getCapitalCity();

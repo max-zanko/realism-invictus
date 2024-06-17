@@ -1823,7 +1823,10 @@ class CvSignDesc:
 			f.write("\tplayerType=%d, (%s)\n" %(sign.getPlayerType(), gc.getPlayer(sign.getPlayerType()).getName().encode(fileencoding)))
 		else:
 			f.write("\tplayerType=%d, (%s)\n" %(sign.getPlayerType(), gc.getPlayer(gc.getBARBARIAN_PLAYER()).getName().encode(fileencoding)))
-		f.write("\tcaption=%s\n" %(sign.getCaption(),))
+		uCaption = sign.getCaption()
+		# f1rpo: Strip non-ascii
+		uCaption = uCaption.encode('ascii', 'ignore').decode()
+		f.write("\tcaption=%s\n" %(uCaption,))
 		f.write("EndSign\n")
 
 	def read(self, f):

@@ -4288,4 +4288,12 @@
 		<Italian>[ICON_BULLET]Pu&#242; evitare l'intercettazione (%d1_Amount%% di probabilit&#224;)</Italian>
 		<Spanish>[ICON_BULLET]Puede eludir la intercepci&#243;n (probabilidad del %d1_Amount%%)</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STRATEGIC</Tag>
+		<English>[ICON_BULLET]Strategic bomber</English>
+		<French>[ICON_BULLET]Strategic bomber</French>
+		<German>[ICON_BULLET]Strategischer Bomber</German>
+		<Italian>[ICON_BULLET]Strategic bomber</Italian>
+		<Spanish>[ICON_BULLET]Strategic bomber</Spanish>
+	</TEXT>	
 </Civ4GameText>

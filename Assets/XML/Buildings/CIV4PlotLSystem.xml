@@ -13466,7 +13466,7 @@
 		<To Name="Node_2x2">
 			<Translate>-10.000000,10.000000</Translate>
 			<Scale>2</Scale>
-		</To>
+		</To>		
 	</LProduction>
 	<LProduction From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_CHINESE_CANAL,IMPROVEMENT_GRAZING_GROUND,IMPROVEMENT_CATTLE_TREK</Attribute>

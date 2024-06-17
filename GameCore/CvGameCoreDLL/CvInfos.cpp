@@ -4751,6 +4751,7 @@ m_bSuicide(false),
 m_bLineOfSight(false),
 m_bHiddenNationality(false),
 m_bAlwaysHostile(false),
+m_bStrategic(false),
 m_bNoRevealMap(false),
 m_iLeaderPromotion(NO_PROMOTION),
 // MOD - START - Inquisition
@@ -5615,6 +5616,11 @@ bool CvUnitInfo::isAlwaysHostile() const
 	return m_bAlwaysHostile;
 }
 
+bool CvUnitInfo::isStrategic() const
+{
+	return m_bStrategic;
+}
+
 bool CvUnitInfo::isNoRevealMap() const
 {
 	return m_bNoRevealMap;
@@ -6330,6 +6336,7 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bLineOfSight);
 	stream->Read(&m_bHiddenNationality);
 	stream->Read(&m_bAlwaysHostile);
+	stream->Read(&m_bStrategic);	
 	stream->Read(&m_bNoRevealMap);
 	// MOD - START - Inquisition
 	stream->Read(&m_bRemoveNonStateReligion);
@@ -6809,6 +6816,7 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bLineOfSight);
 	stream->Write(m_bHiddenNationality);
 	stream->Write(m_bAlwaysHostile);
+	stream->Write(m_bStrategic);	
 	stream->Write(m_bNoRevealMap);
 	// MOD - START - Inquisition
 	stream->Write(m_bRemoveNonStateReligion);
@@ -7071,6 +7079,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bLineOfSight,"bLineOfSight",false);
 	pXML->GetChildXmlValByName(&m_bHiddenNationality,"bHiddenNationality",false);
 	pXML->GetChildXmlValByName(&m_bAlwaysHostile,"bAlwaysHostile",false);
+	pXML->GetChildXmlValByName(&m_bStrategic,"bStrategic",false);	
 	pXML->GetChildXmlValByName(&m_bNoRevealMap,"bNoRevealMap",false);
 	// MOD - START - Inquisition
 	pXML->GetChildXmlValByName(&m_bRemoveNonStateReligion,"bRemoveNonStateReligion",false);
@@ -10124,6 +10133,7 @@ m_fVisibilityPriority(0.0f),
 // MOD - START - Unique Buildings
 m_bUniqueBuilding(false),
 // MOD - END - Unique Buildings
+m_bIgnoreWorks(false),
 // MOD - START - Military Disciplines
 m_bMilitaryDiscipline(false),
 // MOD - END - Military Disciplines
@@ -11146,10 +11156,20 @@ bool CvBuildingInfo::isGreatWork() const
 	{
 		return false;
 	}
+	
+	if (isIgnoreWorks())
+	{
+		return false;
+	}
 
 	return true;
 }
 // MOD - END - Great Works
+
+bool CvBuildingInfo::isIgnoreWorks() const
+{
+	return m_bIgnoreWorks;
+}
 
 // MOD - START - Military Disciplines
 bool CvBuildingInfo::isMilitaryDiscipline() const
@@ -12662,6 +12682,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	// MOD - START - Unique Buildings
 	stream->Read(&m_bUniqueBuilding);
 	// MOD - END - Unique Buildings
+	stream->Read(&m_bIgnoreWorks);	
 	// MOD - START - Military Disciplines
 	stream->Read(&m_bMilitaryDiscipline);
 	// MOD - END - Military Disciplines
@@ -13418,6 +13439,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	// MOD - START - Unique Buildings
 	stream->Write(m_bUniqueBuilding);
 	// MOD - END - Unique Buildings
+	stream->Write(m_bIgnoreWorks);	
 	// MOD - START - Military Disciplines
 	stream->Write(m_bMilitaryDiscipline);
 	// MOD - END - Military Disciplines
@@ -13945,6 +13967,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - START - Unique Buildings
 	pXML->GetChildXmlValByName(&m_bUniqueBuilding, "bUniqueBuilding");
 	// MOD - END - Unique Buildings
+	pXML->GetChildXmlValByName(&m_bIgnoreWorks, "bIgnoreWorks");	
 	// MOD - START - Military Disciplines
 	pXML->GetChildXmlValByName(&m_bMilitaryDiscipline, "bMilitaryDiscipline");
 	// MOD - END - Military Disciplines

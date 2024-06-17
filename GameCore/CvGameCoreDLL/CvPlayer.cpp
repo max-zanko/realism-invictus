@@ -10014,11 +10014,11 @@ bool CvPlayer::canConvert(ReligionTypes eReligion) const
 }
 
 
-void CvPlayer::convert(ReligionTypes eReligion)
+void CvPlayer::convert(ReligionTypes eReligion, /* f1rpo: */ bool bForce)
 {
 	int iAnarchyLength;
 
-	if (!canConvert(eReligion))
+	if (!canConvert(eReligion) /* f1rpo: */ && !bForce)
 	{
 		return;
 	}
@@ -22473,7 +22473,8 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 				{
 					if (kTrigger.getBuildingRequired(i) != NO_BUILDINGCLASS)
 					{
-						iNumBuildings += getBuildingClassCount((BuildingClassTypes)kTrigger.getBuildingRequired(i));
+						iNumBuildings += kLoopPlayer. // f1rpo (bugfix): was this->
+								getBuildingClassCount((BuildingClassTypes)kTrigger.getBuildingRequired(i));
 					}
 				}
 			}
@@ -23029,6 +23030,10 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 		if (kEvent.getEspionagePoints() != 0)
 		{
 			GET_TEAM(getTeam()).changeEspionagePointsAgainstTeam(GET_PLAYER(pTriggeredData->m_eOtherPlayer).getTeam(), kEvent.getEspionagePoints());
+		// <f1rpo> bugfix
+			if (kEvent.getEspionagePoints() > 0)
+				GET_TEAM(getTeam()).changeEspionagePointsEver(kEvent.getEspionagePoints());
+			// </f1rpo>			
 		}
 	}
 

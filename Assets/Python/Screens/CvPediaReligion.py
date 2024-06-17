@@ -138,7 +138,7 @@ class CvPediaReligion(CvPediaPage.CvPediaPage):
 			
 			if (eLoopBuilding != -1):
 				pLoopBuilding = gc.getBuildingInfo(eLoopBuilding)
-				if (pLoopBuilding.getPrereqReligion() == self.eReligion):
+				if (pLoopBuilding.getPrereqReligion() == self.eReligion) or (pLoopBuilding.getHolyCity() == self.eReligion):
 					screen.attachImageButton(self.BUILDING_PANEL_ID, "", pLoopBuilding.getButton(), self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, False)
 	
 	"""

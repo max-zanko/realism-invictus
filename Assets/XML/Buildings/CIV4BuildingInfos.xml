@@ -20772,8 +20772,9 @@
 			<Type>BUILDING_MIT'A</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>TXT_KEY_BUILDING_MIT'A</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MIT'A_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_BUILDING_MIT'A_PEDIA</Civilopedia>			
 			<Strategy>TXT_KEY_BUILDING_MIT'A_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_MIT'A_HELP</Help>			
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_MIT'A</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -20816,6 +20817,7 @@
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
 			<iHurryAngerModifier>0</iHurryAngerModifier>
 			<bUniqueBuilding>0</bUniqueBuilding>
+			<bIgnoreWorks>1</bIgnoreWorks>			
 			<bMilitaryDiscipline>0</bMilitaryDiscipline>
 			<bBorderObstacle>0</bBorderObstacle>
 			<bTeamShare>0</bTeamShare>

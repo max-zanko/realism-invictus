@@ -1416,7 +1416,7 @@
 			</TriggerTexts>
 			<bSinglePlayer>1</bSinglePlayer>
 			<iPercentGamesActive>70</iPercentGamesActive>
-			<iWeight>300</iWeight>
+			<iWeight>100</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<Civic>NONE</Civic>
@@ -1475,7 +1475,7 @@
 			<bOtherPlayerHasOtherReligion>0</bOtherPlayerHasOtherReligion>
 			<bOtherPlayerAI>0</bOtherPlayerAI>
 			<iOtherPlayerShareBorders>1</iOtherPlayerShareBorders>
-			<OtherPlayerHasTech>TECH_FLIGHT</OtherPlayerHasTech>
+			<OtherPlayerHasTech>TECH_JET_ENGINE</OtherPlayerHasTech>
 			<bPickCity>1</bPickCity>
 			<bPickOtherPlayerCity>1</bPickOtherPlayerCity>
 			<bShowPlot>1</bShowPlot>

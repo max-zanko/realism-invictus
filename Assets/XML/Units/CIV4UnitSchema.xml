@@ -203,6 +203,7 @@
 	<ElementType name="bLineOfSight" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bHiddenNationality" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAlwaysHostile" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bStrategic" content="textOnly" dt:type="boolean"/>	
 	<ElementType name="UnitClassUpgradeType" content="textOnly"/>
 	<ElementType name="bUnitClassUpgrade" content="textOnly" dt:type="boolean"/>
 	<ElementType name="UnitClassUpgrade" content="eltOnly">
@@ -700,6 +701,7 @@
 		<element type="bLineOfSight" minOccurs="0"/>
 		<element type="bHiddenNationality"/>
 		<element type="bAlwaysHostile"/>
+		<element type="bStrategic" minOccurs="0"/>		
 		<!-- MOD - START - Inquisition -->
 		<element type="bRemoveNonStateReligion" minOccurs="0"/>
 		<!-- MOD - END - Inquisition -->

@@ -1936,8 +1936,13 @@ int CvTeamAI::AI_endWarVal(TeamTypes eTeam) const
 	int iOurPower = std::max(1, getPower(true));
 	int iTheirPower = std::max(1, kWarTeam.getDefensivePower(getID()));
 
-	iValue *= iTheirPower + 10;
-	iValue /= std::max(1, iOurPower + iTheirPower + 10);
+
+	{	// f1rpo (based on Kek-Mod): The multiplication can overflow
+		long long lValue = iValue;
+		lValue *= iTheirPower + 10;
+		lValue /= iOurPower + iTheirPower + 10;
+		iValue = static_cast<int>(lValue); // f1rpo
+	}
 
 	WarPlanTypes eWarPlan = AI_getWarPlan(eTeam);
 
@@ -3718,7 +3723,12 @@ DenialTypes CvTeamAI::AI_makePeaceTrade(TeamTypes ePeaceTeam, TeamTypes eTeam) c
 	if (AI_refusePeace(ePeaceTeam))
 		return DENIAL_VICTORY;
 
-	if (!GET_PLAYER(getLeaderID()).canContactAndTalk(GET_TEAM(ePeaceTeam).getLeaderID()) || GET_TEAM(ePeaceTeam).AI_refusePeace(getID()))
+	if (!GET_PLAYER(getLeaderID()).canContactAndTalk(GET_TEAM(ePeaceTeam).getLeaderID()))
+	{
+		// f1rpo: CONTACT_THEM isn't helpful if they're not willing to talk
+		return DENIAL_RECENT_CANCEL;
+	}
+	if (GET_TEAM(ePeaceTeam).AI_refusePeace(getID()))
 		return DENIAL_CONTACT_THEM;
 	// K-Mod end
 

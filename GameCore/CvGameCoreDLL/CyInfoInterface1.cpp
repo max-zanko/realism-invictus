@@ -483,6 +483,7 @@ void CyInfoPythonInterface1()
 		.def("isLineOfSight", &CvUnitInfo::isLineOfSight, "bool ()")
 		.def("isHiddenNationality", &CvUnitInfo::isHiddenNationality, "bool ()")
 		.def("isAlwaysHostile", &CvUnitInfo::isAlwaysHostile, "bool ()")
+		.def("isStrategic", &CvUnitInfo::isStrategic, "bool ()")		
 		// MOD - START - Inquisition
 		.def("isRemoveNonStateReligion", &CvUnitInfo::isRemoveNonStateReligion, "bool ()")
 		// MOD - END - Inquisition

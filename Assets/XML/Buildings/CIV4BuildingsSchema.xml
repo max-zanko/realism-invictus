@@ -232,6 +232,7 @@
 	<!-- MOD - START - Unique Buildings -->
 	<ElementType name="bUniqueBuilding" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Unique Buildings -->
+	<ElementType name="bIgnoreWorks" content="textOnly" dt:type="boolean"/>	
 	<!-- MOD - START - Military Disciplines -->
 	<ElementType name="bMilitaryDiscipline" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Military Disciplines -->
@@ -627,6 +628,7 @@
 		<!-- MOD - START - Unique Buildings -->
 		<element type="bUniqueBuilding"/>
 		<!-- MOD - END - Unique Buildings -->
+		<element type="bIgnoreWorks" minOccurs="0"/>		
 		<!-- MOD - START - Military Disciplines -->
 		<element type="bMilitaryDiscipline"/>
 		<!-- MOD - END - Military Disciplines -->

@@ -26809,6 +26809,7 @@
 		<PromotionInfo>
 			<Type>PROMOTION_PENALTY</Type>
 			<Description>TXT_KEY_PROMOTION_PENALTY</Description>
+			<Help>TXT_KEY_PROMOTION_PENALTY_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<LayerAnimationPath>NONE</LayerAnimationPath>
 			<PromotionPrereq>NONE</PromotionPrereq>
