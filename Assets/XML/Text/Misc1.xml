@@ -4296,4 +4296,20 @@
 		<Italian>[ICON_BULLET]Strategic bomber</Italian>
 		<Spanish>[ICON_BULLET]Strategic bomber</Spanish>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BOMB_RATE</Tag>
+		<English>[ICON_BULLET]Can Bomb City Defenses (-%d1_Mod%%/Turn)</English>
+		<French>[ICON_BULLET]Peut d&#233;truire les am&#233;nagements et bombarder les d&#233;fenses des villes (-%d1_Mod%%/tour)</French>
+		<German>[ICON_BULLET]Kann Stadtverteidigungen bombardieren (-%d1_Mod%%/Runde)</German>
+		<Italian>[ICON_BULLET]Pu&#242; distruggere i miglioramenti delle caselle e bombardare le difese cittadine (-%d1_Mod%%/turno)</Italian>
+		<Spanish>[ICON_BULLET]Puede destruir las mejoras de las casillas y bombardear las defensas de las ciudades (-%d1_Mod%%/turno)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BOMB_STRATEGIC_RATE</Tag>
+		<English>[ICON_BULLET]Can Destroy Routes, Tile Improvements and Bomb City Defenses (-%d1_Mod%%/Turn)</English>
+		<French>[ICON_BULLET]Peut d&#233;truire les am&#233;nagements et bombarder les d&#233;fenses des villes (-%d1_Mod%%/tour)</French>
+		<German>[ICON_BULLET]Kann Gel&#228;ndefeld-Modernisierungen zerst&#246;ren und Stadtverteidigungen bombardieren (-%d1_Mod%%/Runde)</German>
+		<Italian>[ICON_BULLET]Pu&#242; distruggere i miglioramenti delle caselle e bombardare le difese cittadine (-%d1_Mod%%/turno)</Italian>
+		<Spanish>[ICON_BULLET]Puede destruir las mejoras de las casillas y bombardear las defensas de las ciudades (-%d1_Mod%%/turno)</Spanish>
+	</TEXT>		
 </Civ4GameText>

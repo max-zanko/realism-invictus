@@ -827,7 +827,7 @@ public:
 	bool willRevealByMove(const CvPlot* pPlot) const;
 
 	bool isAlwaysHostile(const CvPlot* pPlot) const;
-
+	bool isStrategic() const;
 	bool verifyStackValid();
 
 	DllExport const CvArtInfoUnit* getArtInfo(int i, EraTypes eEra) const;										// Exposed to Python

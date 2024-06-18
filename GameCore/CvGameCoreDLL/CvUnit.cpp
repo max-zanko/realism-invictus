@@ -4835,7 +4835,7 @@ bool CvUnit::canRecon(const CvPlot* pPlot) const
 		return false;
 	}
 	
-	if (m_pUnitInfo->isStrategic())
+	if (isStrategic())
 	{
 		return false;
 	}	
@@ -5074,34 +5074,44 @@ bool CvUnit::canAirBombAt(const CvPlot* pPlot, int iX, int iY) const
 			return false;
 		} */
 		// K-Mod. Don't allow the player to bomb improvements that they don't know exist.
-		if (!m_pUnitInfo->isStrategic())
+		if (!isStrategic())
 		{
 			return false;
 		}
 			
+		bool bImprovement = false;
+		bool bRoute = false;
+			
 		ImprovementTypes eActualImprovement = pTargetPlot->getImprovementType();
 		ImprovementTypes eRevealedImprovement = pTargetPlot->getRevealedImprovementType(getTeam(), false);
 
-		if (eActualImprovement == NO_IMPROVEMENT || eRevealedImprovement == NO_IMPROVEMENT)
-			return false;
+		if (eActualImprovement != NO_IMPROVEMENT && eRevealedImprovement != NO_IMPROVEMENT)
+		{
+			bImprovement = true;
+			
+			if (GC.getImprovementInfo(eActualImprovement).isPermanent() || GC.getImprovementInfo(eRevealedImprovement).isPermanent())
+				bImprovement = false;
 
-		if (GC.getImprovementInfo(eActualImprovement).isPermanent() || GC.getImprovementInfo(eRevealedImprovement).isPermanent())
-			return false;
-
-		if (GC.getImprovementInfo(eActualImprovement).getAirBombDefense() == -1 || GC.getImprovementInfo(eRevealedImprovement).getAirBombDefense() == -1)
-			return false;
+			if (GC.getImprovementInfo(eActualImprovement).getAirBombDefense() == -1 || GC.getImprovementInfo(eRevealedImprovement).getAirBombDefense() == -1)
+				bImprovement = false;
+		}	
 		// K-Mod end
 
 		if(GC.getGameINLINE().isRouteDestructionThroughAirBombs())
 		{
-			if (pTargetPlot->getRouteType() != NO_ROUTE && GC.getRouteInfo(pTargetPlot->getRouteType()).getAirBombDefense() == -1)
+			if (pTargetPlot->getRouteType() != NO_ROUTE)
 			{
-				return false;
+				bRoute = true;
+				if (GC.getRouteInfo(pTargetPlot->getRouteType()).getAirBombDefense() == -1)
+					bRoute = false;
 			}
 		}
-
+		
+		if (bImprovement || bRoute)
+			return true;
+		else
+			return false;
 	}
-
 	return true;
 }
 
@@ -5123,11 +5133,6 @@ bool CvUnit::airBomb(int iX, int iY)
 	{
 		getGroup()->groupDeclareWar(pPlot, true);
 	} */ // Disabled by K-Mod
-
-	if (!isEnemy(pPlot->getTeam()))
-	{
-		return false;
-	}
 
 	// < Air Combat Experience Start >
 	if (!isEnemy(pPlot->getTeam()) && !GC.getGameINLINE().isBombNoMansLand())
@@ -5154,6 +5159,21 @@ bool CvUnit::airBomb(int iX, int iY)
 		szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_DEFENSES_REDUCED_TO", getNameKey(), pCity->getNameKey(), pCity->getDefenseModifier(false));
 		gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());
 
+		if (isStrategic())
+		{
+			int iCityPop = pCity->getPopulation();
+			if (iCityPop + GC.getGameINLINE().getSorenRandNum(iCityPop,"Random chance for citizens to die") > 10)
+			{
+				pCity->setPopulation(std::max(5,iCityPop-1));
+				
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_POP_REDUCED_TO", pCity->getNameKey(), pCity->getPopulation(), getNameKey());
+				gDLL->getInterfaceIFace()->addHumanMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+
+				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_POP_REDUCED_TO", getNameKey(), pCity->getNameKey(), pCity->getPopulation());
+				gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE());				
+			}
+		}
+		
 		// < Air Combat Experience Start >
 		if(GC.getGameINLINE().isExperienceGainByAttackingCities())
 		{
@@ -15331,6 +15351,11 @@ bool CvUnit::isAlwaysHostile(const CvPlot* pPlot) const
 	}
 
 	return true;
+}
+
+bool CvUnit::isStrategic() const
+{
+	return m_pUnitInfo->isStrategic();
 }
 
 bool CvUnit::verifyStackValid()

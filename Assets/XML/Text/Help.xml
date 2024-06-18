@@ -148,5 +148,13 @@
 		<German>[ICON_BULLET]Kann von [LINK=UNIT_INCA_CHASQUI]Chasqui[\LINK] gebaut werden</German>
 		<Italian>[ICON_BULLET]Can be built by Chasqui</Italian>
 		<Spanish>[ICON_BULLET]Can be built by Chasqui</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STRATEGIC_HELP</Tag>
+		<English>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</English>
+		<French>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</French>
+		<German>[ICON_BULLET]Kann keine Aufklärungsmissionen durchführen[NEWLINE][ICON_BULLET]Kann die Bevölkerung reduzieren (bis ein Minimum von 5), wenn Städte bombardiert werden</German>
+		<Italian>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</Italian>
+		<Spanish>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</Spanish>
 	</TEXT>		
 </Civ4GameText>

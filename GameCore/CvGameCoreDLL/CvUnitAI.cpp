@@ -23422,6 +23422,7 @@ bool CvUnitAI::AI_airBombPlots()
 					if (canAirBombAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
 					{
 						iValue = 0;
+						iValue += GC.getGameINLINE().getSorenRandNum(3, "AI Air Bomb");
 
 						if (pLoopPlot->getBonusType(pLoopPlot->getTeam()) != NO_BONUS)
 						{

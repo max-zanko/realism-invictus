@@ -9367,6 +9367,9 @@ bool CvCity::isBombardable(const CvUnit* pUnit) const
 	{
 		return false;
 	}
+	
+	if (pUnit->isStrategic())
+		return (getPopulation() > 5);
 
 	return (getDefenseModifier(false) > 0);
 }
