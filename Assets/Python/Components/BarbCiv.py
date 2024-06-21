@@ -17,7 +17,7 @@ class BarbCiv:
 		self.iRagingMultiplier	= 2	## Increased Chance for Raging Barbs
 		self.iTechPercent		= 25	## 25% Progress Per Team with Tech
 		self.iExtraBuildings		= 2	## Extra Buildings Per City, increased with Era
-		self.iNumDefender		= 1	## Number of Free Defenders per City
+		self.iNumDefender		= 2	## Number of Free Defenders per City
 		self.iNumWorker		= 0	## Number of Free Workers per City
 		self.iNumSettler		= 0	## Number of Free Settlers per City
 		self.iPopulationBoost	= 0	## Number of Extra Population per City
@@ -57,7 +57,27 @@ class BarbCiv:
 				if self.SETTLE_REMOTE == False:
 					barbCityRemove = []
 					for i in range(0,len(barbCityList)) :
+						ix = barbCityList[i].getX()
+						iy = barbCityList[i].getY()
 						if barbCityList[i].GetCy().area().getNumCities() == barbCityList[i].GetCy().area().getCitiesPerPlayer(iBarbPlayer):
+							barbCityRemove.append(barbCityList[i])
+							continue 
+							# Check if there are other civs' units right next to barbarian city
+						bUnderSiege = False 
+						for jX in range (ix-1, ix+1):
+							for jX in range (iy-1, ix-1):
+								if gc.getMap().isPlot(jX, jX):
+									pPlot = gc.getMap().plot(jX, jX)
+									if (not pPlot.isCity()):
+										if (pPlot.isFlatlands() or pPlot.isHills()):
+											iNumUnits = pPlot.getNumUnits()
+											if (iNumUnits > 0):
+												for iUnit in range(iNumUnits):
+													pUnit = pPlot.getUnit(iUnit)
+													if (pUnit.getOwner() != iBarbPlayer):
+														bUnderSiege = True
+														break
+						if bUnderSiege == True:
 							barbCityRemove.append(barbCityList[i])
 					for j in range(0,len(barbCityRemove)):		
 						barbCityList.remove(barbCityRemove[j])
@@ -105,7 +125,7 @@ class BarbCiv:
 				# Change by gamespeed
 				gsm = (661.0)/(CyGame().getMaxTurns() + 1.0)
 				# Odds of barb city settling down go up by era
-				eraMod = gc.getActivePlayer().getCurrentEra() - CyGame().getStartEra()/2.0
+				eraMod = CyGame().getCurrentEra() - CyGame().getStartEra()/2.0
 				if( eraMod < .5 ) :
 					eraMod = .5
 
@@ -320,7 +340,18 @@ class BarbCiv:
 			pCity.changeCulture(iGaining, iCulture1, True)
 			
 			pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_ENTHUSIASM"), 1)
-			
+			if pCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_PALACE")) > 0:
+				if pTeam.isHasTech(gc.getInfoTypeForString("TECH_BRONZE_WORKING")):
+					pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_LOCAL_BRONZE"), 1)
+				if pTeam.isHasTech(gc.getInfoTypeForString("TECH_IRON_WORKING")):
+					pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_LOCAL_IRON"), 1)
+				if pTeam.isHasTech(gc.getInfoTypeForString("TECH_HORSEBACK_RIDING")):
+					pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_LOCAL_HORSES"), 1)					
+				if pTeam.isHasTech(gc.getInfoTypeForString("TECH_COAL_MINING")):
+					pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_LOCAL_COAL"), 1)		
+				if pTeam.isHasTech(gc.getInfoTypeForString("TECH_ALCHEMY_ASTROLOGY")):
+					pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_LOCAL_SULFUR"), 1)						
+					
 			for i in xrange(pPlayer.getCurrentEra() + self.iExtraBuildings + iCapitalBonus):
 				RandBuilding = []
 				for iBuildingClass in xrange(gc.getNumBuildingClassInfos()):
@@ -351,8 +382,20 @@ class BarbCiv:
 						if( (iBestDefender == UnitTypes.NO_UNIT) or gc.getUnitInfo(unitID).getCombat() >= gc.getUnitInfo(iBestDefender).getCombat() ) :
 							if( unitID == gc.getCivilizationInfo( pPlayer.getCivilizationType() ).getCivilizationUnits(unitClass) ) :
 								iBestDefender = unitID
-			for i in xrange(self.iNumDefender + iCapitalBonus):
+			for i in xrange((self.iNumDefender / 2) + iCapitalBonus):
 				if( not iBestDefender == UnitTypes.NO_UNIT ) : pNewUnit = pPlayer.initUnit(iBestDefender, pCity.getX(), pCity.getY(), UnitAITypes.UNITAI_CITY_DEFENSE, DirectionTypes.NO_DIRECTION)
+				
+			iBestAttacker = UnitTypes.NO_UNIT
+			for unitID in range(0,gc.getNumUnitInfos()) :
+				if( pCity.canTrain(unitID,False,False) and gc.getUnitInfo(unitID).getDomainType() == DomainTypes.DOMAIN_LAND ): 
+					unitClass = gc.getUnitInfo(unitID).getUnitClassType()
+					if ( gc.getUnitInfo(unitID).getDefaultUnitAIType() == UnitAITypes.UNITAI_ATTACK_CITY ):
+						if( (iBestAttacker == UnitTypes.NO_UNIT) or gc.getUnitInfo(unitID).getCombat() >= gc.getUnitInfo(iBestAttacker).getCombat() ) :
+							if( unitID == gc.getCivilizationInfo( pPlayer.getCivilizationType() ).getCivilizationUnits(unitClass) ) :
+								iBestAttacker = unitID
+			for i in xrange((self.iNumDefender / 2) + iCapitalBonus):
+				if( not iBestAttacker == UnitTypes.NO_UNIT ) : pNewUnit = pPlayer.initUnit(iBestAttacker, pCity.getX(), pCity.getY(), UnitAITypes.UNITAI_ATTACK_CITY, DirectionTypes.NO_DIRECTION)
+				
 			pCity.changePopulation(max(0, (self.iPopulationBoost + iCapitalBonus)))
 			(pCity, iter) = pPlayer.nextCity(iter, False)
 			

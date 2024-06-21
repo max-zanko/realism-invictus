@@ -4544,6 +4544,30 @@
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_LOCAL_COAL</Type>
+			<Description>TXT_KEY_BUILDING_LOCAL_COAL</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_LOCAL_COAL</DefaultBuilding>
+			<VictoryThresholds/>
+		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_LOCAL_SULFUR</Type>
+			<Description>TXT_KEY_BUILDING_LOCAL_SULFUR</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_LOCAL_SULFUR</DefaultBuilding>
+			<VictoryThresholds/>
+		</BuildingClassInfo>		
+		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_ORTHODOX_TEMPLE</Type>
 			<Description>TXT_KEY_BUILDING_ORTHODOX_TEMPLE</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>

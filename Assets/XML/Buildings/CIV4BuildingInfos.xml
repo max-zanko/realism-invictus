@@ -26525,7 +26525,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
-			<ObsoleteTech>NONE</ObsoleteTech>
+			<ObsoleteTech>TECH_BESSEMER_CONVERTER</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>

@@ -20394,6 +20394,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_TURKEY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_TURKEY_LATE</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

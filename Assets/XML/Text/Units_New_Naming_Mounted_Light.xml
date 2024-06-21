@@ -2485,7 +2485,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUSSAR_ALGONQUIN</Tag>
-		<English>Hussar (Anishinabe)</English>
+		<English>Native Cavalry (Anishinabe)</English>
 		<French>
 			<Text>Anishinabe Light Cavalry</Text>
 			<Gender>Male</Gender>
@@ -2533,7 +2533,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUSSAR_APACHE</Tag>
-		<English>Hussar (Redsleeves)</English>
+		<English>Native Cavalry (Redsleeves)</English>
 		<French>
 			<Text>Redsleeves</Text>
 			<Gender>Male</Gender>
@@ -2989,7 +2989,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUSSAR_IROQUOIS</Tag>
-		<English>Hussar (Tuscarora)</English>
+		<English>Native Cavalry (Tuscarora)</English>
 		<French>
 			<Text>Tuscarora Light Cavalry</Text>
 			<Gender>Male</Gender>
@@ -3109,7 +3109,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUSSAR_NATIVE_NORTH</Tag>
-		<English>Hussar (Tribal)</English>
+		<English>Native Cavalry (Tribal)</English>
 		<French>
 			<Text>Tribal Light Cavalry</Text>
 			<Gender>Male</Gender>
@@ -3133,7 +3133,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUSSAR_NATIVE_SOUTH</Tag>
-		<English>Hussar (Native)</English>
+		<English>Native Cavalry</English>
 		<French>
 			<Text>Native</Text>
 			<Gender>Male</Gender>
@@ -3229,7 +3229,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUSSAR_SIOUX</Tag>
-		<English>Hussar (Lakota)</English>
+		<English>Native Cavalry (Lakota)</English>
 		<French>
 			<Text>Lakota Light Cavalry</Text>
 			<Gender>Male</Gender>

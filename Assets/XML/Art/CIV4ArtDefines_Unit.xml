@@ -8292,6 +8292,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_LIGHT_INFANTRY_TURKEY_LATE</Type>
+			<Button>Art/Interface/Buttons/Units/light_infantry_india.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Ottoman/Panduk_late/jaeger.nif</NIF>
+			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Ottoman/Panduk_late/jaeger.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LIGHT_INFANTRY_FRANCE_EARLY</Type>
 			<Button>Art/Interface/Buttons/Units/light_infantry.dds</Button>
 			<fScale>0.44</fScale>
@@ -56438,7 +56462,7 @@
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
+			<bActAsRanged>1</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
@@ -56477,7 +56501,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/austronesia/Javanese Cavalry Sword (Dutch Early 19th Century)/JavaneseCavalrySwordDutch2.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/austronesia/Javanese Cavalry Sword (Dutch Early 19th Century)/JavaneseCavalrySwordDutch2_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -56496,12 +56520,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HUSSAR_ARMENIA</Type>
 			<Button>Art/Interface/Buttons/Units/hussar_central_asia.dds</Button>
-			<fScale>0.35</fScale>
-			<fInterfaceScale>1.05</fInterfaceScale>
+			<fScale>0.38</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenia_Hussar/MamlukSwordCavalryVestwSleeves.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Hussar/MamlukSwordCavalryVestwSleeves_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -56520,12 +56544,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HUSSAR_BABYLON</Type>
 			<Button>Art/Interface/Buttons/Units/hussar_central_asia.dds</Button>
-			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.38</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Babylon_Hussar/MiddleEasternHussar.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Babylon/Babylon_Hussar/MiddleEasternHussar_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -56544,12 +56568,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HUSSAR_ETHIOPIA</Type>
 			<Button>Art/Interface/Buttons/Units/hussar_african.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.38</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ethiopia/Ethiopia_Hussar/MamlukSwordCavalryVestwSleeves.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ethiopia/Ethiopia_Hussar/MamlukSwordCavalryVestwSleeves.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -56597,7 +56621,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Carthage/Carthage Hussar/MiddleEasternHussar.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Carthage/Carthage Hussar/MiddleEasternHussar.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
@@ -56606,7 +56630,7 @@
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
+			<bActAsRanged>1</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
@@ -56616,12 +56640,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HUSSAR_DRAVIDIAN</Type>
 			<Button>Art/Interface/Buttons/Units/hussar_asia.dds</Button>
-			<fScale>0.35</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fScale>0.38</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dravidia/Madras Light Cavalry/MadrasLightCavalry1850s.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Dravidia/Madras Light Cavalry/MadrasLightCavalry1850s.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
@@ -56640,12 +56664,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HUSSAR_EGYPT</Type>
 			<Button>Art/Interface/Buttons/Units/hussar_middle_east.dds</Button>
-			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.38</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Egypt/Mamluk Hussar/MamlukSwordCavalryVestwSleeves.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Egypt/Mamluk Hussar/MamlukSwordCavalryVestwSleeves.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
@@ -56654,7 +56678,7 @@
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
+			<bActAsRanged>1</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
@@ -56678,7 +56702,7 @@
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
+			<bActAsRanged>1</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
@@ -56688,8 +56712,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HUSSAR_FRANCE</Type>
 			<Button>Art/Interface/Buttons/Units/hussar_france.dds</Button>
-			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.38</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LC_Hussar_France/Veteran_Dragoon.nif</NIF>
@@ -56702,7 +56726,7 @@
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
+			<bActAsRanged>1</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
@@ -56736,12 +56760,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HUSSAR_INCA</Type>
 			<Button>Art/Interface/Buttons/Units/hussar.dds</Button>
-			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.38</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Inca/peru_hussar/hussar.nif</NIF>
-			<KFM>Art/Units/Unique/Russia/Cossack/RussianCossack.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Inca/peru_hussar/hussar.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
@@ -56765,7 +56789,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/India/Sepoy Hussar/SepoyEarlyCavalrySword.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/India/Sepoy Hussar/SepoyEarlyCavalrySword.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
@@ -56774,7 +56798,7 @@
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
+			<bActAsRanged>1</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
@@ -56783,7 +56807,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HUSSAR_JAPAN</Type>
-			<Button>Art/Interface/Buttons/Units/hussar.dds</Button>
+			<Button>Art/Interface/Buttons/Units/hussar_meso_america.dds</Button>
 			<fScale>0.38</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -57005,7 +57029,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Transoxiana/Transoxian Hussar/Horseman.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Transoxiana/Transoxian Hussar/Horseman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>

@@ -1454,6 +1454,10 @@
 					<TerrainType>TERRAIN_TUNDRA</TerrainType>
 					<bTerrain>1</bTerrain>
 				</TerrainBoolean>
+				<TerrainBoolean>
+					<TerrainType>TERRAIN_DESERT</TerrainType>
+					<bTerrain>1</bTerrain>
+				</TerrainBoolean>				
 			</TerrainBooleans>
 			<FeatureBooleans>
 				<FeatureBoolean>
@@ -2895,7 +2899,7 @@
 			<ArtDefineTag>ART_DEF_BONUS_BRONZE</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
 			<TechCityTrade>NONE</TechCityTrade>
-			<TechObsolete>NONE</TechObsolete>
+			<TechObsolete>TECH_BESSEMER_CONVERTER</TechObsolete>
 			<YieldChanges/>
 			<iAITradeModifier>10</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>

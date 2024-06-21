@@ -10508,6 +10508,7 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 				}
 			}
 
+			bool bReligious = false;
 			for (int iRel = 0; iRel < kBonus.getNumRelatedBuildingClasses(); iRel++)
 			{
 				BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBonus.getRelatedBuildingClasses(iRel);
@@ -10559,7 +10560,11 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 					// MOD - START - Building Bonus Happiness
 					if (kLoopBuilding.getBonusHappinessChanges(eBonus) > 0)
 					{
-						iTempValue += (kLoopBuilding.getBonusHappinessChanges(eBonus) * 50);
+						if (bReligious == false)
+							iTempValue += (kLoopBuilding.getBonusHappinessChanges(eBonus) * 50);
+							
+						if (kLoopBuilding.isInactiveWithoutPrereqStateReligion() || (kLoopBuilding.isPrereqNoReligion()))
+							bReligious = true;
 					}
 					// MOD - END - Building Bonus Happiness
 
@@ -10786,7 +10791,7 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 int CvPlayerAI::AI_corporationBonusVal(BonusTypes eBonus) const
 {
 	int iValue = 0;
-	int iCityCount = getNumCities();
+/* 	int iCityCount = getNumCities();
 	iCityCount += iCityCount / 6 + 1;
 
 	for (int iCorporation = 0; iCorporation < GC.getNumCorporationInfos(); ++iCorporation)
@@ -10821,14 +10826,14 @@ int CvPlayerAI::AI_corporationBonusVal(BonusTypes eBonus) const
 						{
 							iBonusValue += (1000 * iCorpCount * AI_baseBonusVal((BonusTypes)kCorp.getBonusProduced())) / (10 * iCityCount);
 					}
-					}*/
+					}
 				}
 			}
 		}
 	}
 
 	iValue /= 100;	//percent
-	iValue /= 10;	//match AI_baseBonusVal
+	iValue /= 10;	//match AI_baseBonusVal */
 
 	return iValue;
 }

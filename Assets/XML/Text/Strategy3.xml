@@ -2334,7 +2334,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LOCAL_STRATEGY</Tag>
-		<English>City States are notoriously good at getting important resources from [COLOR_BUILDING_TEXT]local[COLOR_REVERT] sources. This ability is available only for City States and only on World Map.</English>
+		<English>Newborn nations are notoriously good at getting important resources from [COLOR_BUILDING_TEXT]local[COLOR_REVERT] sources. This ability is available for new civilizations formed either by [COLOR_HIGHLIGHT_TEXT]settling barbarians[COLOR_REVERT] or by breaking away in a [COLOR_HIGHLIGHT_TEXT]revolution[COLOR_REVERT].</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>

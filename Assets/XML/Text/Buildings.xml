@@ -7119,7 +7119,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Kupferschmied</Text>
+			<Text>Lokale Kupferquellen</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -7143,7 +7143,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Pferdezuchtanstalt</Text>
+			<Text>Lokale Pferdezüchter</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -7167,7 +7167,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Eisenschmiede</Text>
+			<Text>Lokale Eisenminen</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -7182,6 +7182,54 @@
 			<Plural>0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LOCAL_COAL</Tag>
+		<English>Local Coal Mines</English>
+		<French>
+			<Text>Local Coal Mines</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Lokale Kohlebergwerke</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Local Coal Mines</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Local Coal Mines</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LOCAL_SULFUR</Tag>
+		<English>Local Sulfur Sources</English>
+		<French>
+			<Text>Local Sulfur Sources</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Lokale Schwefelquellen</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Local Sulfur Sources</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Local Sulfur Sources</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ORTHODOX_MONASTERY</Tag>
 		<English>Orthodox Monastery</English>

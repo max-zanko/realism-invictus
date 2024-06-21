@@ -3735,7 +3735,7 @@ Opposite the Great Goddess's altar is the Plaza of the Moon. The Plaza contains 
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LOCAL_PEDIA</Tag>
-		<English>[TAB] City States on the World Map have access to local sources of strategic resources.</English>
+		<English>[TAB] When a new civilization appears on the map through one of the gameplay mechanics, they are provided access to local sources of certain strategic resources.</English>
 		<French>[TAB] xxx (Wikipedia)</French>
 		<German>[TAB] xxx (Wikipedia)</German>
 		<Italian>[TAB] xxx (Wikipedia)</Italian>

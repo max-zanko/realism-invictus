@@ -4799,9 +4799,9 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Bronzeforge/Bronzeshop.nif</NIF>
+			<NIF>Art/Structures/Buildings/goods/goods2.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/bronzesmith.dds</Button>
+			<Button>Art/Interface/Buttons/Buildings/local_copper.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_LOCAL_HORSES</Type>
@@ -4811,7 +4811,7 @@
 			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Stable/Stable.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Barracks.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,7,1</Button>
+			<Button>Art/Interface/Buttons/Buildings/local_horse.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_LOCAL_IRON</Type>
@@ -4819,10 +4819,30 @@
 			<bAnimated>0</bAnimated>
 			<fScale>1.05</fScale>
 			<fInterfaceScale>0.7</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/blast/blast.nif</NIF>
+			<NIF>Art/Structures/Buildings/goods/goods2.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Forge.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,9</Button>
+			<Button>Art/Interface/Buttons/Buildings/local_iron.dds</Button>
 		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_LOCAL_COAL</Type>
+			<LSystem>NONE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/goods/goods2.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/local_coal.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_LOCAL_SULFUR</Type>
+			<LSystem>NONE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/goods/goods2.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/local_sulfur.dds</Button>
+		</BuildingArtInfo>		
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_ORTHODOX_TEMPLE</Type>
 			<LSystem>LSYSTEM_2x2</LSystem>
