@@ -4304,6 +4304,17 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Scale>2.0</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_MANUFACTORY">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_EGYPT,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_AFRICAN,!ARTSTYLE_INDIA</Attribute>		
+			<Scale>1.0</Scale>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_MANUFACTORY">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/manufactory/ts_s_gov_mid.nif</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_AFRICAN,ARTSTYLE_INDIA</Attribute>			
+			<Scale>1.0</Scale>
+			<Attribute Class="Rotation">0,180</Attribute>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_TRADEPOST">
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/trading post/fest_mid_tentbig.nif</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_GRECO_ROMAN,!ARTSTYLE_SOUTH_EUROPEAN,!ARTSTYLE_EGYPT,!ARTSTYLE_ASIAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_AFRICAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA</Attribute>
@@ -5855,10 +5866,6 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_ROCKET_ASSEMBLY_PLANT">
 			<Scale>1.0</Scale>
-		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_MANUFACTORY">
-			<Scale>1.0</Scale>
-			<Attribute Class="Rotation">0,180</Attribute>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_JEWEL">
 			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_INDIA,!ARTSTYLE_EGYPT,!ARTSTYLE_SOUTH_EUROPEAN,!ARTSTYLE_GRECO_ROMAN</Attribute>

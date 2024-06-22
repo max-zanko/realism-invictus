@@ -68,19 +68,35 @@ class CvEspionageAdvisor:
 			return
 		screen.setRenderInterfaceOnly(True);
 		screen.showScreen( PopupStates.POPUPSTATE_IMMEDIATE, False)
+		
+		self.H_SCREEN = screen.getYResolution() - 140
+		if self.H_SCREEN > screen.getXResolution(): self.H_SCREEN = screen.getXResolution() - 50
+		if self.H_SCREEN > 1200: self.H_SCREEN = 1000
+		if self.H_SCREEN < 768: self.H_SCREEN = 768
+		self.Y_SCREEN = (self.H_SCREEN / 2) + 12
+		self.W_SCREEN = screen.getXResolution() - 140
+		self.X_SCREEN = (screen.getXResolution() - 24) / 2
+
+		if self.W_SCREEN < 1201:
+			self.W_SCREEN = screen.getXResolution()	
+		if self.W_SCREEN > 1600:
+			self.W_SCREEN = 1600
+		
+		self.X_EXIT = self.W_SCREEN - 30
+		self.Y_EXIT = self.H_SCREEN - 42
 
 		# Set the background and exit button, and show the screen
-		screen.setDimensions(screen.centerX(0), screen.centerY(0), self.W_SCREEN, self.H_SCREEN)
+		screen.setDimensions((screen.getXResolution() - self.W_SCREEN)/2, (screen.getYResolution()-self.H_SCREEN)/2, self.W_SCREEN, self.H_SCREEN)
 
 		screen.addDDSGFC(self.BACKGROUND_ID, ArtFileMgr.getInterfaceArtInfo("SCREEN_BG_OPAQUE").getPath(), 0, 0, self.W_SCREEN, self.H_SCREEN, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.addPanel( "TechTopPanel", u"", u"", True, False, 0, 0, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_TOPBAR )
-		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, 713, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
+		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, self.H_SCREEN - 55, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
 
 		screen.showWindowBackground(False)
 		screen.setText(self.EXIT_ID, "Background", u"<font=4>" + localText.getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, self.X_EXIT, self.Y_EXIT, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 
 		# Header...
-		screen.setLabel(self.WIDGET_HEADER, "Background", u"<font=4b>" + localText.getText("TXT_KEY_ESPIONAGE_SCREEN", ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.X_SCREEN, self.Y_TITLE, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel(self.WIDGET_HEADER, "Background", u"<font=4b>" + localText.getText("TXT_KEY_ESPIONAGE_SCREEN", ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution() - self.W_SCREEN - 140, self.Y_TITLE, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		if (CyGame().isDebugMode()):
 			self.iDebugDropdownID = 554
@@ -108,7 +124,7 @@ class CvEspionageAdvisor:
 		self.X_LEFT_PANE = 25
 		self.Y_LEFT_PANE = 70
 		self.W_LEFT_PANE = 420
-		self.H_LEFT_PANE = 620
+		self.H_LEFT_PANE = self.H_SCREEN - 148
 
 		self.szLeftPaneWidget = "LeftPane"
 		screen.addPanel( self.szLeftPaneWidget, "", "", true, true,
@@ -117,7 +133,7 @@ class CvEspionageAdvisor:
 		self.X_SCROLL = self.X_LEFT_PANE + 20
 		self.Y_SCROLL= 90
 		self.W_SCROLL= 380
-		self.H_SCROLL= 580
+		self.H_SCROLL= self.H_SCREEN - 188
 
 		self.szScrollPanel = "ScrollPanel"
 		screen.addPanel( self.szScrollPanel, "", "", true, true,
@@ -149,7 +165,7 @@ class CvEspionageAdvisor:
 
 		self.X_TOTAL_PANE = self.X_LEFT_PANE + self.W_LEFT_PANE + 20
 		self.Y_TOTAL_PANE = self.Y_LEFT_PANE
-		self.W_TOTAL_PANE = 550
+		self.W_TOTAL_PANE = self.W_SCREEN - 474
 		self.H_TOTAL_PANE = 60
 
 		self.szTotalPaneWidget = "TotalPane"
@@ -177,17 +193,17 @@ class CvEspionageAdvisor:
 
 		self.X_CITY_LIST = self.X_RIGHT_PANE + 40
 		self.Y_CITY_LIST = self.Y_RIGHT_PANE + 60
-		self.W_CITY_LIST = 160
+		self.W_CITY_LIST = 160 + (self.W_TOTAL_PANE - 550) / 3
 		self.H_CITY_LIST = self.H_RIGHT_PANE - 90
 
 		self.X_EFFECTS_LIST = self.X_CITY_LIST + self.W_CITY_LIST + 20
 		self.Y_EFFECTS_LIST = self.Y_CITY_LIST
-		self.W_EFFECTS_LIST = 210
+		self.W_EFFECTS_LIST = self.W_SCREEN - 814 - (self.W_TOTAL_PANE - 550) / 2 + (self.W_TOTAL_PANE - 550) / 12
 		self.H_EFFECTS_LIST = (self.H_CITY_LIST / 3) - 50
 
 		self.X_EFFECTS_COSTS_LIST = self.X_EFFECTS_LIST + self.W_EFFECTS_LIST + 10
 		self.Y_EFFECTS_COSTS_LIST = self.Y_EFFECTS_LIST
-		self.W_EFFECTS_COSTS_LIST = 60
+		self.W_EFFECTS_COSTS_LIST = 60 + (self.W_TOTAL_PANE - 550) / 12
 		self.H_EFFECTS_COSTS_LIST = self.H_EFFECTS_LIST
 
 		self.X_MISSIONS_LIST = self.X_CITY_LIST + self.W_CITY_LIST + 20

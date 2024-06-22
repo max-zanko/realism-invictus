@@ -41991,7 +41991,7 @@
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<PrereqAndTechs>
 				<TechType>TECH_CONSUMERISM</TechType>
-				<TechType>TECH_JET_ENGINE</TechType>
+				<TechType>TECH_JET_PROPULSION</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>

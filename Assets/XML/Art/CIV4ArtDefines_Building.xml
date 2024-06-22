@@ -3738,7 +3738,7 @@
 			<LSystem>LSYSTEM_MANUFACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.4</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/manufactory/ts_s_gov.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/manufactory.dds</Button>
@@ -3948,7 +3948,7 @@
 			<LSystem>LSYSTEM_RETAIL</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Retail/ts_f_2sha.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Retail.dds</Button>
