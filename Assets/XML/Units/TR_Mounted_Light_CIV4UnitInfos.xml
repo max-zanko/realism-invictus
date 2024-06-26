@@ -17,7 +17,7 @@
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
-			<SeeInvisible>INVISIBLE_SPY</SeeInvisible>
+			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_HORSE_ARCHER</Description>
 			<Civilopedia>TXT_KEY_UNIT_HORSE_ARCHER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_HORSE_ARCHER_STRATEGY</Strategy>

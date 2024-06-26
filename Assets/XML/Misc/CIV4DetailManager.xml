@@ -75,9 +75,9 @@
 	<Fader>
 		<Name>CITYBILLBOARD_SCALE</Name>
 		<!-- changes the size of the billboards based on the camera distance -->
-		<Key>700,	 1.3</Key>
+		<Key>700,	 1.4</Key>
 		<Key>2500,   1.1</Key>
-		<Key>6000,   0.9</Key>
+		<Key>6000,   0.7</Key>
 	</Fader>
 	<Fader>
 		<Name>CITYBILLBOARD_HEIGHT</Name>
@@ -131,24 +131,24 @@
 	<Fader>
 		<Name>CITY_LAYOUT_NODE_WATERINESS</Name>
 		<!-- roughly speaking, the percent of area allowed to be in-water for a node to finalize -->
-		<Value>0.5</Value>
+		<Value>0.1</Value>
 	</Fader>
 	<Fader>
 		<Name>CITY_LAYOUT_PRODUCTION_WATERINESS</Name>
 		<!-- the percent of area in a production allowed for it to be finalized -->
-		<Value>0.5</Value>
+		<Value>0.1</Value>
 	</Fader>
 	<Fader>
 		<Name>CITY_LAYOUT_COAST_FINDER_RADIUS</Name>
-		<Value>1.5</Value>
+		<Value>2.5</Value>
 	</Fader>
 	<Fader>
 		<Name>CITY_LAYOUT_COAST_FINDER_DENSITY</Name>
-		<Value>20</Value>
+		<Value>25</Value>
 	</Fader>
 	<Fader>
 		<Name>CITY_LAYOUT_COAST_FINDER_FILTER_SIZE</Name>
-		<Value>40</Value>
+		<Value>50</Value>
 	</Fader>
 	<Fader>
 		<Name>CITY_LAYOUT_COAST_FINDER_NOISE</Name>

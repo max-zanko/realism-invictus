@@ -1019,8 +1019,8 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 
 		int iStrengthFactor = ((iOurFirepower + iTheirFirepower + 1) / 2);
 
-		int iTheirInterception = std::max((pInterceptor->maxInterceptionProbability()/5),2*GC.getDefineINT("MIN_INTERCEPTION_DAMAGE"));
-		int iOurInterception = std::max((maxInterceptionProbability()/5),2*GC.getDefineINT("MIN_INTERCEPTION_DAMAGE"));
+		int iTheirInterception = std::max(((pInterceptor->maxInterceptionProbability() - evasionProbability())/5),2*GC.getDefineINT("MIN_INTERCEPTION_DAMAGE"));
+		int iOurInterception = std::max(((maxInterceptionProbability() - pInterceptor->evasionProbability())/5),2*GC.getDefineINT("MIN_INTERCEPTION_DAMAGE"));
 
 		iOurRoundDamage = std::max(1, ((iBaseDamage * (iTheirFirepower + iStrengthFactor) * iTheirInterception) / ((iOurFirepower + iStrengthFactor) * 100)));
 		iTheirRoundDamage = std::max(1, ((iBaseDamage * (iOurFirepower + iStrengthFactor) * iOurInterception) / ((iTheirFirepower + iStrengthFactor) * 100)));
@@ -1029,8 +1029,8 @@ void CvUnit::resolveAirCombat(CvUnit* pInterceptor, CvPlot* pPlot, CvAirMissionD
 	}
 	else
 	{
-		iOurRoundDamage = (pInterceptor->currInterceptionProbability() * GC.getDefineINT("MAX_INTERCEPTION_DAMAGE")) / 100;
-		iTheirRoundDamage = (currInterceptionProbability() * GC.getDefineINT("MAX_INTERCEPTION_DAMAGE")) / 100;
+		iOurRoundDamage = ((pInterceptor->currInterceptionProbability() - evasionProbability()) * GC.getDefineINT("MAX_INTERCEPTION_DAMAGE")) / 100;
+		iTheirRoundDamage = (currInterceptionProbability() * GC.getDefineINT("MAX_INTERCEPTION_DAMAGE")) / 500;
 		if (getDomainType() == DOMAIN_AIR)
 		{
 			iTheirRoundDamage = std::max(GC.getDefineINT("MIN_INTERCEPTION_DAMAGE"), iTheirRoundDamage);

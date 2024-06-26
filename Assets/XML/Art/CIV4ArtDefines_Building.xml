@@ -590,7 +590,7 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_DRYDOCK</Type>
-			<LSystem>LSYSTEM_COAST</LSystem>
+			<LSystem>LSYSTEM_DRYDOCK</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>3.0</fInterfaceScale>
@@ -2940,7 +2940,7 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_SHIPYARD</Type>
-			<LSystem>LSYSTEM_COAST</LSystem>
+			<LSystem>LSYSTEM_SHIPYARD</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.6</fScale>
 			<fInterfaceScale>0.5</fInterfaceScale>
