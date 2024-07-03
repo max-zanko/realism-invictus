@@ -180570,7 +180570,7 @@
 			<iConquestVictoryWeight>10</iConquestVictoryWeight>
 			<iDominationVictoryWeight>10</iDominationVictoryWeight>
 			<iDiplomacyVictoryWeight>10</iDiplomacyVictoryWeight>
-			<iMaxWarRand>100</iMaxWarRand>
+			<iMaxWarRand>400</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>60</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>40</iMaxWarDistantPowerRatio>
 			<iMaxWarMinAdjacentLandPercent>1</iMaxWarMinAdjacentLandPercent>

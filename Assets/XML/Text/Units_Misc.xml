@@ -1208,7 +1208,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_REVOLTING_PEASANT</Tag>
-		<English>Revolting Peasants</English>
+		<English>Rebel Peasants (Warband)</English>
 		<French>
 			<Text>Revolting Peasants</Text>
 			<Gender>Male</Gender>
@@ -1231,8 +1231,104 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_PEASANT_MED</Tag>
+		<English>Rebel Peasants (Levy)</English>
+		<French>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Aufst&#228;ndischer Bauer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_PEASANT_REN</Tag>
+		<English>Rebel Peasants (Irregulars)</English>
+		<French>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Aufst&#228;ndischer Bauer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_PEASANT_IND</Tag>
+		<English>Rebel Peasants (Conscript)</English>
+		<French>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Aufst&#228;ndischer Bauer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_PEASANT_MOD</Tag>
+		<English>Rebel Peasants (Paramilitary)</English>
+		<French>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Aufst&#228;ndischer Bauer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Revolting Peasants</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_REVOLTING_SLAVE</Tag>
-		<English>Revolting Slaves</English>
+		<English>Rebel Slaves (Warband)</English>
 		<French>
 			<Text>Revolting Slaves</Text>
 			<Gender>Male</Gender>
@@ -1254,6 +1350,102 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_SLAVE_MED</Tag>
+		<English>Rebel Slaves (Levy)</English>
+		<French>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Revoltierender Sklave</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_SLAVE_REN</Tag>
+		<English>Rebel Slaves (Irregulars)</English>
+		<French>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Revoltierender Sklave</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_SLAVE_IND</Tag>
+		<English>Rebel Slaves (Conscript)</English>
+		<French>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Revoltierender Sklave</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_SLAVE_MOD</Tag>
+		<English>Rebel Slaves (Paramilitary)</English>
+		<French>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Revoltierender Sklave</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Revolting Slaves</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SIBERIANTIGER</Tag>
 		<English>Siberian Tiger</English>

@@ -6671,7 +6671,7 @@ void CvPlot::updateWorkingCity()
 
 	pOldWorkingCity = getWorkingCity();
 
-	if (pOldWorkingCity != pBestCity)
+	if (pOldWorkingCity != pBestCity || (pOldWorkingCity == NULL && m_workingCity.iID != -1))
 	{
 		if (pOldWorkingCity != NULL)
 		{

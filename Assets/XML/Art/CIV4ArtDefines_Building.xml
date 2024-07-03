@@ -322,7 +322,7 @@
 			<LSystem>LSYSTEM_BARRACKS</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.10</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Barracks/Barracks.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Barracks.dds,Art/Interface/Buttons/Buildings_Atlas.dds,6,1</Button>
@@ -553,7 +553,7 @@
 			<LSystem>LSYSTEM_RIVER</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>15.0</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/River_dock/river_dock1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/river_port.dds</Button>
@@ -573,7 +573,7 @@
 			<LSystem>LSYSTEM_TOLLHOUSE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/toll_house/guild_tower.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/toll_house.dds</Button>
@@ -753,7 +753,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.6</fScale>
-			<fInterfaceScale>1.6</fInterfaceScale>
+			<fInterfaceScale>1.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/War_eagle_pole/totem03.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/War_eagle_pole.dds</Button>
@@ -773,7 +773,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.6</fScale>
-			<fInterfaceScale>1.6</fInterfaceScale>
+			<fInterfaceScale>1.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Totem_pole/totem03.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Totem_pole.dds</Button>
@@ -993,7 +993,7 @@
 			<LSystem>LSYSTEM_2x3</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.7</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/stadium_modern/veterans04.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/stadium.dds</Button>
@@ -1033,7 +1033,7 @@
 			<LSystem>LSYSTEM_BROADCAST_TOWER</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.3</fInterfaceScale>
+			<fInterfaceScale>0.27</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/BroadcastTower/BroadcastTower.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/BroadcastTower.dds,Art/Interface/Buttons/Buildings_Atlas.dds,8,1</Button>
@@ -1283,7 +1283,7 @@
 			<LSystem>LSYSTEM_CHRISTIAN_CATHEDRAL</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.50</fScale>
-			<fInterfaceScale>0.65</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Kathedrale/kathedrale.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Cathedral_Christian.dds,Art/Interface/Buttons/Buildings_Atlas.dds,7,13</Button>
@@ -3106,7 +3106,7 @@
 			<LSystem>LSYSTEM_GAS_PLANT</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
+			<fInterfaceScale>0.35</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/gasplant/gasplant.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/gas_plant.dds</Button>
@@ -3346,7 +3346,7 @@
 			<LSystem>LSYSTEM_CINEMA</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>2.8</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cinema/Cinema.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/bt_cinema.dds</Button>
@@ -3376,7 +3376,7 @@
 			<LSystem>LSYSTEM_NEWSPAPER</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.5</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Newspaper/newspaper2.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/newspaper.dds</Button>
@@ -3566,7 +3566,7 @@
 			<LSystem>LSYSTEM_CITY_CLOCK</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/city_clock/kroepcke_uhr.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/cityclock.dds</Button>
@@ -3748,7 +3748,7 @@
 			<LSystem>LSYSTEM_FURNITURE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Furniture_Factory/cannon_forge.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/furniture.dds</Button>
@@ -3758,7 +3758,7 @@
 			<LSystem>LSYSTEM_POWDER_MILL</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.7</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Powder_Mill/west_war_college.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/powder_mill.dds</Button>
@@ -3768,7 +3768,7 @@
 			<LSystem>LSYSTEM_FIREARMS_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Firearms_Factory/Ammunition_Factory.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/firearms1.dds</Button>
@@ -3808,7 +3808,7 @@
 			<LSystem>LSYSTEM_FERTILIZER_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Fertilizer_Factory/plastic_plant.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/fertilizer.dds</Button>
@@ -3848,7 +3848,7 @@
 			<LSystem>LSYSTEM_CHEMICAL_PLANT</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Chemical_Plant/Chemical_Plant.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/chemical_plant.dds</Button>
@@ -3858,7 +3858,7 @@
 			<LSystem>LSYSTEM_ELECTRONICS_FACILITY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.9</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Electronics_Facility/mins_07.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/electronics.dds</Button>
@@ -3868,7 +3868,7 @@
 			<LSystem>LSYSTEM_CONSUMER_INDUSTRY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.7</fScale>
-			<fInterfaceScale>0.55</fInterfaceScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Consumer_Industry/min_03.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/consumer.dds</Button>
@@ -3908,7 +3908,7 @@
 			<LSystem>LSYSTEM_CANNED_FOOD_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.65</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Canned_Food/Food_Plant.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/food_plant.dds</Button>
@@ -3918,7 +3918,7 @@
 			<LSystem>LSYSTEM_CANNED_FOOD_FACTORY2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.65</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Canned_Food2/Food_Plant.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/food_plant.dds</Button>
@@ -3928,7 +3928,7 @@
 			<LSystem>LSYSTEM_CANNED_FOOD_FACTORY3</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.65</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Canned_Food3/Food_Plant.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/food_plant.dds</Button>
@@ -3938,7 +3938,7 @@
 			<LSystem>LSYSTEM_CANNED_FOOD_FACTORY4</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.65</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Canned_Food4/Food_Plant.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/food_plant.dds</Button>
@@ -3958,7 +3958,7 @@
 			<LSystem>LSYSTEM_INTENSIVE_FARMING</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
+			<fInterfaceScale>0.35</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Intensive_farming/ts_s_tav.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Intensive.dds</Button>
@@ -4008,7 +4008,7 @@
 			<LSystem>LSYSTEM_FASHION</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.6</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
+			<fInterfaceScale>0.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Democratic_Central/Democratic_Central.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Riksbank.dds</Button>
@@ -4058,7 +4058,7 @@
 			<LSystem>LSYSTEM_BLAST</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.6</fScale>
-			<fInterfaceScale>0.55</fInterfaceScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/blast/modblast.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/blast.dds</Button>
@@ -4468,7 +4468,7 @@
 			<LSystem>LSYSTEM_NAVAL_WORKSHOP</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.00</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Naval/NavalManufacture.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/naval.dds</Button>
@@ -4768,7 +4768,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>9.00</fScale>
-			<fInterfaceScale>1.4</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Banya/banya1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/banya.dds</Button>
@@ -4938,7 +4938,7 @@
 			<LSystem>LSYSTEM_4x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.5</fScale>
-			<fInterfaceScale>1.5</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Souk/arab_col.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/souk.dds</Button>
@@ -5128,7 +5128,7 @@
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.2</fScale>
-			<fInterfaceScale>7.5</fInterfaceScale>
+			<fInterfaceScale>7.0</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Atenist Great Temple/egy_temple3.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/btn_aten_great_temple.dds</Button>
@@ -5368,7 +5368,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Austrian_Concert_hall/concert_hall.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/concert_hall_button.dds</Button>
@@ -5398,7 +5398,7 @@
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>10.0</fScale>
-			<fInterfaceScale>0.85</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cossack_polk/cossack_polk.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/cossack_polk.dds</Button>
@@ -5518,7 +5518,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>20.0</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>1.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/venice custom house/venice_house.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/venice custom house.dds</Button>
@@ -5598,7 +5598,7 @@
 			<LSystem>LSYSTEM_ROMAN_FORUM</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Roman Forum/Forum.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Market.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,4,3</Button>
@@ -6593,7 +6593,7 @@
 			<LSystem>LSYSTEM_PERSIAN_TEMPLE</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>5.8</fScale>
-			<fInterfaceScale>0.08</fInterfaceScale>
+			<fInterfaceScale>0.07</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/Persian_temple/pavillon.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/bouton_kiosk.dds</Button>
@@ -6690,10 +6690,10 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_NUBIAN_TEMPLE</Type>
-			<LSystem>LSYSTEM_3x2</LSystem>
+			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>1</bAnimated>
-			<fScale>0.25</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fScale>0.4</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/nubian_pyramid/NubianPyramid.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/nubian_pyramid.dds</Button>

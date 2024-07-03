@@ -156,5 +156,13 @@
 		<German>[ICON_BULLET]Kann keine Aufklärungsmissionen durchführen[NEWLINE][ICON_BULLET]Kann die Bevölkerung reduzieren (bis ein Minimum von 5), wenn Städte bombardiert werden</German>
 		<Italian>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</Italian>
 		<Spanish>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_HELP</Tag>
+		<English>[ICON_BULLET]The strength of spawning revolters equals that of the current irregular unit the relevant civilization is able to build</English>
+		<French>[ICON_BULLET]The strength of spawning revolters equals that of the current irregular unit the relevant civilization is able to build</French>
+		<German>[ICON_BULLET]Die Stärke der entstehenden Revolten entspricht der Stärke der aktuellen irregulären Einheit, die die jeweilige Zivilisation aufbauen kann</German>
+		<Italian>[ICON_BULLET]The strength of spawning revolters equals that of the current irregular unit the relevant civilization is able to build</Italian>
+		<Spanish>[ICON_BULLET]The strength of spawning revolters equals that of the current irregular unit the relevant civilization is able to build</Spanish>
 	</TEXT>		
 </Civ4GameText>

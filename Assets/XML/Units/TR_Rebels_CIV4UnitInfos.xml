@@ -8,7 +8,7 @@
 <Civ4UnitInfos xmlns="x-schema:CIV4UnitSchema.xml">
 	<UnitInfos>
 		<UnitInfo>
-			<Class>UNITCLASS_WARRIOR</Class>
+			<Class>UNITCLASS_HYAPIST</Class>
 			<Type>UNIT_ANCIENT_UPRISING_SLAVES</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -21,6 +21,7 @@
 			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_SLAVE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_WARRIOR_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -60,11 +61,11 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_AXEMAN</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_LEVY</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_SPEARMAN</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_SWORDSMAN</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -217,7 +218,7 @@
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_AXEMAN</Class>
+			<Class>UNITCLASS_LEVY</Class>
 			<Type>UNIT_MEDIEVAL_UPRISING_SLAVES</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -227,9 +228,10 @@
 			<DefaultUnitAI>UNITAI_ATTACK_CITY_LEMMING</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE</Description>
+			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE_MED</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_SLAVE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_WARRIOR_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -269,11 +271,7 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_AXEMAN</UnitClassUpgradeType>
-					<bUnitClassUpgrade>1</bUnitClassUpgrade>
-				</UnitClassUpgrade>
-				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_SPEARMAN</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_IRREGULARS</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -416,7 +414,7 @@
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_MUSKETMAN</Class>
+			<Class>UNITCLASS_IRREGULARS</Class>
 			<Type>UNIT_SLAVE_MUSKETMAN</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -426,9 +424,10 @@
 			<DefaultUnitAI>UNITAI_ATTACK_CITY_LEMMING</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE</Description>
+			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE_REN</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_SLAVE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MUSKETMAN_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -468,7 +467,11 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_RIFLEMAN</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_FUSILIER</UnitClassUpgradeType>
+					<bUnitClassUpgrade>1</bUnitClassUpgrade>
+				</UnitClassUpgrade>
+				<UnitClassUpgrade>
+					<UnitClassUpgradeType>UNITCLASS_CONSCRIPT</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -498,12 +501,8 @@
 			<PrereqCivic>NONE</PrereqCivic>
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_ARQUEBUS</TechType>
-			</PrereqTechs>
-			<PrereqAndBonuses>
-				<BonusType>BONUS_SALTPETER</BonusType>
-			</PrereqAndBonuses>
+			<PrereqTechs/>
+			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
@@ -612,7 +611,7 @@
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_FUSILIER</Class>
+			<Class>UNITCLASS_CONSCRIPT</Class>
 			<Type>UNIT_SLAVE_INDUSTRIAL</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -622,9 +621,10 @@
 			<DefaultUnitAI>UNITAI_ATTACK_CITY_LEMMING</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE</Description>
+			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE_IND</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_SLAVE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FUSILIER_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -664,7 +664,11 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_INFANTRY</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_WW1_INFANTRY</UnitClassUpgradeType>
+					<bUnitClassUpgrade>1</bUnitClassUpgrade>
+				</UnitClassUpgrade>
+				<UnitClassUpgrade>
+					<UnitClassUpgradeType>UNITCLASS_PARAMILITARY</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -694,13 +698,8 @@
 			<PrereqCivic>NONE</PrereqCivic>
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
-			</PrereqTechs>
-			<PrereqAndBonuses>
-				<BonusType>BONUS_SALTPETER</BonusType>
-			</PrereqAndBonuses>
+			<PrereqTechs/>
+			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
@@ -810,7 +809,7 @@
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_MARINE</Class>
+			<Class>UNITCLASS_PARAMILITARY</Class>
 			<Type>UNIT_MODERN_SLAVE</Type>
 			<UniqueNames/>
 			<Special>SPECIALUNIT_INFANTRY</Special>
@@ -820,9 +819,10 @@
 			<DefaultUnitAI>UNITAI_ATTACK_CITY_LEMMING</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE</Description>
+			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE_MOD</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_SLAVE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MARINE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -862,7 +862,7 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_MECHANIZED_INFANTRY</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_MODERN_INFANTRY</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -892,10 +892,7 @@
 			<PrereqCivic>NONE</PrereqCivic>
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_REPEATING_RIFLES</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -1005,7 +1002,7 @@
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_WARRIOR</Class>
+			<Class>UNITCLASS_HYAPIST</Class>
 			<Type>UNIT_ANCIENT_UPRISING_PEASANTS</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -1018,6 +1015,7 @@
 			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_PEASANT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_WARRIOR_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -1057,11 +1055,11 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_AXEMAN</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_LEVY</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_SPEARMAN</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_SWORDSMAN</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -1122,7 +1120,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>3</iCombat>
+			<iCombat>4</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -1204,7 +1202,7 @@
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_AXEMAN</Class>
+			<Class>UNITCLASS_LEVY</Class>
 			<Type>UNIT_MEDIEVAL_UPRISING_PEASANTS</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -1214,9 +1212,10 @@
 			<DefaultUnitAI>UNITAI_ATTACK_CITY_LEMMING</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT</Description>
+			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT_MED</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_PEASANT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_WARRIOR_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -1256,11 +1255,7 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_AXEMAN</UnitClassUpgradeType>
-					<bUnitClassUpgrade>1</bUnitClassUpgrade>
-				</UnitClassUpgrade>
-				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_SPEARMAN</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_IRREGULARS</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -1403,7 +1398,7 @@
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_MUSKETMAN</Class>
+			<Class>UNITCLASS_IRREGULARS</Class>
 			<Type>UNIT_PEASANT_MUSKETMAN</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -1413,9 +1408,10 @@
 			<DefaultUnitAI>UNITAI_ATTACK_CITY_LEMMING</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT</Description>
+			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT_REN</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_PEASANT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MUSKETMAN_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -1455,7 +1451,11 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_RIFLEMAN</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_FUSILIER</UnitClassUpgradeType>
+					<bUnitClassUpgrade>1</bUnitClassUpgrade>
+				</UnitClassUpgrade>
+				<UnitClassUpgrade>
+					<UnitClassUpgradeType>UNITCLASS_CONSCRIPT</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -1485,12 +1485,8 @@
 			<PrereqCivic>NONE</PrereqCivic>
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_ARQUEBUS</TechType>
-			</PrereqTechs>
-			<PrereqAndBonuses>
-				<BonusType>BONUS_SALTPETER</BonusType>
-			</PrereqAndBonuses>
+			<PrereqTechs/>
+			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
@@ -1599,7 +1595,7 @@
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_FUSILIER</Class>
+			<Class>UNITCLASS_CONSCRIPT</Class>
 			<Type>UNIT_PEASANT_INDUSTRIAL</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
@@ -1609,9 +1605,10 @@
 			<DefaultUnitAI>UNITAI_ATTACK_CITY_LEMMING</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT</Description>
+			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT_IND</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_PEASANT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FUSILIER_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -1651,7 +1648,11 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_INFANTRY</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_WW1_INFANTRY</UnitClassUpgradeType>
+					<bUnitClassUpgrade>1</bUnitClassUpgrade>
+				</UnitClassUpgrade>
+				<UnitClassUpgrade>
+					<UnitClassUpgradeType>UNITCLASS_PARAMILITARY</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -1681,13 +1682,8 @@
 			<PrereqCivic>NONE</PrereqCivic>
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
-			</PrereqTechs>
-			<PrereqAndBonuses>
-				<BonusType>BONUS_SALTPETER</BonusType>
-			</PrereqAndBonuses>
+			<PrereqTechs/>
+			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
@@ -1797,7 +1793,7 @@
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<UnitInfo>
-			<Class>UNITCLASS_MARINE</Class>
+			<Class>UNITCLASS_PARAMILITARY</Class>
 			<Type>UNIT_MODERN_PEASANT</Type>
 			<UniqueNames/>
 			<Special>SPECIALUNIT_INFANTRY</Special>
@@ -1807,9 +1803,10 @@
 			<DefaultUnitAI>UNITAI_ATTACK_CITY_LEMMING</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT</Description>
+			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT_MOD</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_PEASANT_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MARINE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -1849,7 +1846,7 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_MECHANIZED_INFANTRY</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_MODERN_INFANTRY</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -1879,10 +1876,7 @@
 			<PrereqCivic>NONE</PrereqCivic>
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_REPEATING_RIFLES</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>

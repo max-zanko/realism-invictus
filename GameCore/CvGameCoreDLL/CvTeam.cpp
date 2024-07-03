@@ -4708,19 +4708,20 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 				}				
 			}
 //Cancel deals between the master and the vassal
+			m_bCapitulated = false;
             int iLoop;
             CLLNode<TradeData>* pNode;
 
             //Loop through all deals
             for (CvDeal* pLoopDeal = GC.getGameINLINE().firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = GC.getGameINLINE().nextDeal(&iLoop))
             {
-                //Cancel all deals between the master and the vassal, which belong to the same team except the vassal deal itself, as it is already being cancelled
-                if ((GET_PLAYER(pLoopDeal->getFirstPlayer()).getTeam() == getID()) || (GET_PLAYER(pLoopDeal->getSecondPlayer()).getTeam() == getID()))
+                //Cancel all resource/gold trade deals
+                if (((GET_PLAYER(pLoopDeal->getFirstPlayer()).getTeam() == getID()) && (GET_PLAYER(pLoopDeal->getSecondPlayer()).getTeam() != NULL)) || ((GET_PLAYER(pLoopDeal->getFirstPlayer()).getTeam() != NULL) && (GET_PLAYER(pLoopDeal->getSecondPlayer()).getTeam() == getID())))
                 {
                     if (pLoopDeal->getFirstTrades() != NULL)
                     {
                         for (pNode = pLoopDeal->getFirstTrades()->head(); pNode; pNode = pLoopDeal->getFirstTrades()->next(pNode)) {
-                            if (pNode->m_data.m_eItemType != TRADE_VASSAL)
+                            if ((pNode->m_data.m_eItemType == TRADE_RESOURCES) || (pNode->m_data.m_eItemType == TRADE_GOLD_PER_TURN))
                             {
                                 pLoopDeal->kill();
                             }
@@ -4729,8 +4730,9 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 
                     if (pLoopDeal->getSecondTrades() != NULL)
                     {
-                        for (pNode = pLoopDeal->getSecondTrades()->head(); pNode; pNode = pLoopDeal->getSecondTrades()->next(pNode)) {
-                            if (pNode->m_data.m_eItemType != TRADE_VASSAL)
+                        for (pNode = pLoopDeal->getSecondTrades()->head(); pNode; pNode = pLoopDeal->getSecondTrades()->next(pNode)) 
+						{
+                            if ((pNode->m_data.m_eItemType == TRADE_RESOURCES) || (pNode->m_data.m_eItemType == TRADE_GOLD_PER_TURN))
                             {
                                 pLoopDeal->kill();
                             }
@@ -4738,7 +4740,6 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
                     }
                 }
             }
-			m_bCapitulated = false;
 		}
 
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)

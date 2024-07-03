@@ -6131,6 +6131,9 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 				iTempValue += ((kBuilding.getGlobalCommerceModifier(iI) * iNumCities) / 4);
 				if ((CommerceTypes)iI == COMMERCE_CULTURE && bIsLimitedWonder)
 					iTempValue += ((kBuilding.getGlobalCommerceModifier(iI) * iNumCities) * 2);
+				if (findBaseYieldRateRank(YIELD_PRODUCTION) > 2 )
+					iTempValue -= ((kBuilding.getGlobalCommerceModifier(iI) * iNumCities) * findBaseYieldRateRank(YIELD_PRODUCTION)); // We don't want less productive cities occupied with global modifier stuff when there are better cities for that
+					
 				// iTempValue += ((kBuilding.getSpecialistExtraCommerce(iI) * kOwner.getTotalPopulation()) / 3); // moved up (K-Mod)
 
 				/* original bts code

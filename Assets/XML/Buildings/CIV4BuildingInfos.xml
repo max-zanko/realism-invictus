@@ -6495,6 +6495,10 @@
 					<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
 					<iExperience>1</iExperience>
 				</UnitCombatFreeExperience>
+				<UnitCombatFreeExperience>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iExperience>2</iExperience>
+				</UnitCombatFreeExperience>				
 			</UnitCombatFreeExperiences>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
@@ -6719,6 +6723,10 @@
 					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
 					<iExperience>2</iExperience>
 				</UnitCombatFreeExperience>
+				<UnitCombatFreeExperience>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iExperience>2</iExperience>
+				</UnitCombatFreeExperience>				
 			</UnitCombatFreeExperiences>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
@@ -6931,6 +6939,10 @@
 					<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
 					<iExperience>1</iExperience>
 				</UnitCombatFreeExperience>
+				<UnitCombatFreeExperience>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iExperience>2</iExperience>
+				</UnitCombatFreeExperience>				
 			</UnitCombatFreeExperiences>
 						<DomainFreeExperiences>
 				<DomainFreeExperience>
@@ -7165,6 +7177,10 @@
 					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
 					<iExperience>2</iExperience>
 				</UnitCombatFreeExperience>
+				<UnitCombatFreeExperience>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iExperience>2</iExperience>
+				</UnitCombatFreeExperience>				
 			</UnitCombatFreeExperiences>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
@@ -7377,6 +7393,10 @@
 					<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
 					<iExperience>1</iExperience>
 				</UnitCombatFreeExperience>
+				<UnitCombatFreeExperience>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iExperience>2</iExperience>
+				</UnitCombatFreeExperience>				
 			</UnitCombatFreeExperiences>
 			<DomainFreeExperiences>
 				<DomainFreeExperience>
@@ -7465,9 +7485,9 @@
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
-			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
+			<ObsoleteBuildingClass>BUILDING_ARSENAL</ObsoleteBuildingClass>
 			<ObsoleteTech>TECH_MILITARY_INDUSTRY</ObsoleteTech>
-			<DiscontinueTech>NONE</DiscontinueTech>
+			<DiscontinueTech>TECH_BLACK_POWDER</DiscontinueTech>
 			<ProductionTraits>
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_CONQUEROR</ProductionTraitType>
@@ -7717,7 +7737,7 @@
 			<bNukeImmune>0</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>2000</iCost>
+			<iCost>1500</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -7813,10 +7833,6 @@
 			<UnitCombatFreeExperiences>
 				<UnitCombatFreeExperience>
 					<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
-					<iExperience>2</iExperience>
-				</UnitCombatFreeExperience>
-				<UnitCombatFreeExperience>
-					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
 					<iExperience>2</iExperience>
 				</UnitCombatFreeExperience>
 			</UnitCombatFreeExperiences>

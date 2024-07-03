@@ -267,13 +267,15 @@ def onEndPlayerTurn(argsList):
 def selectSlaveRebel(pPlayer):
 	MedievalTech = gc.getInfoTypeForString("TECH_PEASANT_SERVITUDE")
 	RenaissanceTech = gc.getInfoTypeForString("TECH_FLINTLOCK_MUSKET")
-	IndustrialTech = gc.getInfoTypeForString("TECH_BREECH_LOADED_RIFLE")
+	RenaissanceTech2 = gc.getInfoTypeForString("TECH_ADMINISTRATION")	
+	IndustrialTech = gc.getInfoTypeForString("TECH_MASS_CONSCRIPTION")
 	ModernTech = gc.getInfoTypeForString("TECH_GLOBALIZATION")
-	if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech):
+	ModernTech2 = gc.getInfoTypeForString("TECH_ROCKET_PROJECTILE")		
+	if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech2):
 		return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")	
 	elif gc.getTeam(pPlayer.getTeam()).isHasTech(IndustrialTech):	
 		return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL")
-	elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech):
+	elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech2):
 		return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN")
 	elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
 		return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES")
@@ -283,13 +285,15 @@ def selectSlaveRebel(pPlayer):
 def selectPeasantRebel(pPlayer):
 	MedievalTech = gc.getInfoTypeForString("TECH_PEASANT_SERVITUDE")
 	RenaissanceTech = gc.getInfoTypeForString("TECH_FLINTLOCK_MUSKET")
-	IndustrialTech = gc.getInfoTypeForString("TECH_BREECH_LOADED_RIFLE")
+	RenaissanceTech2 = gc.getInfoTypeForString("TECH_ADMINISTRATION")	
+	IndustrialTech = gc.getInfoTypeForString("TECH_MASS_CONSCRIPTION")
 	ModernTech = gc.getInfoTypeForString("TECH_GLOBALIZATION")
-	if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech):
+	ModernTech2 = gc.getInfoTypeForString("TECH_ROCKET_PROJECTILE")	
+	if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech2):
 		return gc.getInfoTypeForString("UNIT_MODERN_PEASANT")
 	elif gc.getTeam(pPlayer.getTeam()).isHasTech(IndustrialTech):	
 		return gc.getInfoTypeForString("UNIT_PEASANT_INDUSTRIAL")
-	elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech):
+	elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech2):
 		return gc.getInfoTypeForString("UNIT_PEASANT_MUSKETMAN")
 	elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
 		return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_PEASANTS")
