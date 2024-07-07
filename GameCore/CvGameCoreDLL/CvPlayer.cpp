@@ -27299,7 +27299,7 @@ void CvPlayer::changeRevModifierEndOfHistory(int iChange)
 
 void CvPlayer::calculateRevModifierEndOfHistory()
 {
-	int iInitPlayers = std::ceil((float)(GC.getGameINLINE().getInitialNumPlayers()));
+	int iInitPlayers = GC.getGameINLINE().getInitialNumPlayers();
 	if ((iInitPlayers > 1) && (getCurrentEra() > 2) && (GC.getGameINLINE().countFreeTeamsAlive() <= (iInitPlayers / 2)))
 	{
 		int iI;

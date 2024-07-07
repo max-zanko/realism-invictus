@@ -222,7 +222,7 @@
 			<LSystem>LSYSTEM_PALACE_GERMAN</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.2</fInterfaceScale>
+			<fInterfaceScale>0.25</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/palace/reichstag.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Reichstag_button.dds</Button>
@@ -2273,7 +2273,7 @@
 			<LSystem>LSYSTEM_GREAT_ZIMBABWE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
+			<fInterfaceScale>0.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/great_zimbabwe/great_zimbabwe.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/bt_great_zimbabwe.dds</Button>
@@ -2293,7 +2293,7 @@
 			<LSystem>LSYSTEM_NYLIBRARY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.2</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/NYLibrary/NYpl.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/bt_NYLibrary.dds</Button>
@@ -2443,7 +2443,7 @@
 			<LSystem>LSYSTEM_BRANDEBURG</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.80</fScale>
-			<fInterfaceScale>2.5</fInterfaceScale>
+			<fInterfaceScale>2.0</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Brandeburg/BrandenburgerTor.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Brandeburg.dds</Button>
@@ -3968,7 +3968,7 @@
 			<LSystem>LSYSTEM_PATENT_BUREAU</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.3</fInterfaceScale>
+			<fInterfaceScale>0.25</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Patent_Bureau/ts_church.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/TechTree/patent2.dds</Button>
@@ -4798,7 +4798,7 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/goods/goods2.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/local_copper.dds</Button>
@@ -4818,7 +4818,7 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.05</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/goods/goods2.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/local_iron.dds</Button>
@@ -4828,7 +4828,7 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.05</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/goods/goods2.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/local_coal.dds</Button>
@@ -4838,7 +4838,7 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.05</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/goods/goods2.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/local_sulfur.dds</Button>
@@ -4968,7 +4968,7 @@
 			<LSystem>LSYSTEM_2x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>2.80</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/torre_belem/navalacademy.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/belem_tower.dds</Button>
@@ -5045,9 +5045,9 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HERMITAGE_GOL_GUMBAZ</Type>
-			<LSystem>LSYSTEM_2x2</LSystem>
+			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>1.0</fScale>
+			<fScale>2.5</fScale>
 			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/gol gumbaz/gol_gumbaz.nif</NIF>
 			<KFM/>
@@ -5058,7 +5058,7 @@
 			<LSystem>LSYSTEM_HOLY_PLACE_SHAH_NAME</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>1.2</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/shah_name/memorial.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/shahname.dds</Button>
@@ -5749,8 +5749,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Artwork/Canvas1_clas.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Art eras/art_classical_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5759,8 +5759,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Artwork/Canvas1_med.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Art eras/art_medieval_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5769,8 +5769,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Artwork/Canvas1_ren.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Art eras/art_renaissance_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5779,8 +5779,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Artwork/Canvas1_bar.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Art eras/art_baroque_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5789,8 +5789,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Artwork/Canvas1_rom.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Art eras/art_romanticism_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5799,8 +5799,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Artwork/Canvas1_rea.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Art eras/art_realism_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5809,8 +5809,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Artwork/Canvas1_imp.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Art eras/art_impressionism_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5819,8 +5819,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Artwork/Canvas1_post.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Art eras/art_postimpressionism_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5829,8 +5829,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Artwork/Canvas1_pop.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Art eras/art_mass_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5839,8 +5839,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Artwork/Canvas1_con.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Art eras/art_contemporary_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5849,10 +5849,10 @@
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_GREAT_WORK_CYRUS_CYLINDER</Type>
 			<LSystem>NONE</LSystem>
-			<bAnimated>0</bAnimated>
+			<bAnimated>1</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/Stamp_cyrus.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_cyrus_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5861,8 +5861,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_aga.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_agamemnon_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5871,8 +5871,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_nefer.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_nefertiti_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5881,8 +5881,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_san.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_rock_art_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5891,8 +5891,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_sun.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_sun_gate_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5901,8 +5901,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_ajanta.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_ajanta_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5911,8 +5911,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_nata.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_shiva_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5921,8 +5921,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_disco.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_discobolus_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5931,8 +5931,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_river.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_along_the_river_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5941,8 +5941,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_wayang.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_wayang_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5951,8 +5951,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_kells.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_kells_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5961,8 +5961,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_blue.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_blue_quran_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5971,8 +5971,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/Canvas1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_khachkar_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5981,8 +5981,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_khachkar.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_luck_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5991,8 +5991,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_nights.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_arabian_nights_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6001,8 +6001,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_David.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_david_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6011,8 +6011,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_tea.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_tea_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6021,8 +6021,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_melen.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_durer_melancholie_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6031,8 +6031,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_borgia.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_codex_borgia_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6041,8 +6041,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_voynich.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_voynich_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6051,8 +6051,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_brand.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_brandenburg_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6061,8 +6061,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_hamlet.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_hamlet_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6071,8 +6071,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_breda.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_breda_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6081,8 +6081,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_koh.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_koh-i-noor_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6091,8 +6091,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_strad.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_stradivari.dds</Button>
 		</BuildingArtInfo>
@@ -6101,8 +6101,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_fuji.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_fuji_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6111,8 +6111,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_liberty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_liberty_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6121,8 +6121,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_nibel.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_nibelungen_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6131,8 +6131,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_rime.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_ancient_mariner_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6141,8 +6141,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_quo.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_quo_vadis_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6151,8 +6151,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_crime.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_crime_and_punishment_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6161,8 +6161,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_gothic.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_american_gothic_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6171,8 +6171,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_hombre.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_hombre_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6181,8 +6181,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_tosca.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_tosca_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6191,8 +6191,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_rashomon.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_rashomon_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6201,8 +6201,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_lazare.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_saint_lazare_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6211,8 +6211,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_klimt.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_death_and_life_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6221,8 +6221,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_thinker.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_thinker_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6231,8 +6231,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_mort.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_mort_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6241,8 +6241,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_dragon.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_sonata_cycle_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6251,8 +6251,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_square.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_black_square_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6261,8 +6261,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_moulin.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_moulin_rouge_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6271,8 +6271,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_guernica.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_guernica_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6281,8 +6281,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_scream.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_scream_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6291,8 +6291,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_persist.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_persistence_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6301,8 +6301,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_potemkin.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_potemkin_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6311,8 +6311,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_who.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_doctor_who_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6321,8 +6321,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_seven.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_seven_samurai_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6331,8 +6331,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_mickey.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_mickey_mouse_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6341,8 +6341,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_reggae.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_reggae_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6351,8 +6351,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_starwars.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_star_wars_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6361,8 +6361,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_tank.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_tank_man_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6371,8 +6371,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_solitude.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_my_name_is_red_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6381,8 +6381,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_wall.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_the_wall_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6391,8 +6391,8 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artwork/Canvas1.nif</NIF>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_minecraft.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_minecraft_bt.dds</Button>
 		</BuildingArtInfo>

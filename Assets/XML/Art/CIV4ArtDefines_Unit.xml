@@ -77315,13 +77315,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_DREADNOUGHT_FRANCE</Type>
 			<Button>Art/Interface/Buttons/Units/dreadnought_ww1.dds</Button>
-			<fScale>0.75</fScale>
+			<fScale>0.9</fScale>
 			<fInterfaceScale>0.6</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/French/NM_BB_WW1_France/ww1_bb_fr.nif</NIF>
-			<KFM>Art/Units/Unique/French/NM_BB_WW1_France/ww1_bb_fr.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/French/NM_BB_WW1_France/ww1_bb_fr.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/French/NM_BB_WW1_France/Courbet.nif</NIF>
+			<KFM>Art/Units/Unique/Default/NM_BB_WW1/destroyer.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/French/NM_BB_WW1_France/Courbet.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

@@ -8316,7 +8316,7 @@ int CvPlayerAI::AI_getFirstImpressionAttitude(PlayerTypes ePlayer) const
 				GC.getLeaderHeadInfo(kPlayer.getPersonalityType()).
 				getWarmongerRespect());
 		personalityModifier += iRespectModifier * 0.75;
-		iAttitude += personalityModifier;
+		iAttitude += (int)personalityModifier;
 		// </advc.130b>
 	}
 	return iAttitude;
@@ -8344,14 +8344,17 @@ int CvPlayerAI::AI_getRankDifferenceAttitude(PlayerTypes ePlayer) const
 	double maxRankDifference = g.countCivPlayersEverAlive() - 1;
 	int iBase = 0;
 	double multiplier = 0;
+	
+	int iTheirScore = g.getPlayerScore(ePlayer);
+	int iOurScore = g.getPlayerScore(getID());
+
 	// If we're ranked worse than they are:
 	if(iRankDifference > 0)
 	{
 		iBase = lh.getWorseRankDifferenceAttitudeChange();
 		/*  Want multiplier to be 1 when the rank difference is 35% of CivPlayersEverAlive,
 			and near 0 when greater than 50% of CivPlayersEverAlive. */
-		multiplier = 1 - (2.0 * std::abs(
-				iRankDifference - 0.35 * maxRankDifference) / maxRankDifference);
+		multiplier = 1 - (20 * std::abs(iTheirScore / 5 - iOurScore / 4) / iTheirScore);
 		if(multiplier < 0)
 			multiplier = 0;
 	}

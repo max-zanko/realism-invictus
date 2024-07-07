@@ -59909,7 +59909,7 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 		</BuildingInfo>
-		<BuildingInfo>
+<!-- 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_PHARMA_COMPANY</BuildingClass>
 			<Type>BUILDING_PHARMA_COMPANY_ISRAEL</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
@@ -60132,7 +60132,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-		</BuildingInfo>
+		</BuildingInfo> -->
 		<!-- PHARMACEUTICAL COMPANY - END -->
 		<!-- CINEMA COMPANY - START -->
 		<BuildingInfo>

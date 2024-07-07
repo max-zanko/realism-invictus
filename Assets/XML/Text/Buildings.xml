@@ -9272,24 +9272,24 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HERMITAGE_GOL_GUMBAZ</Tag>
-		<English>Gol Gumbaz</English>
+		<English>Charminar</English>
 		<French>
-			<Text>Gol Gumbaz</Text>
+			<Text>Charminar</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Gol Gumbaz</Text>
+			<Text>Charminar</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
 		<Italian>
-			<Text>Gol Gumbaz</Text>
+			<Text>Charminar</Text>
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</Italian>
 		<Spanish>
-			<Text>Gol Gumbaz</Text>
+			<Text>Charminar</Text>
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</Spanish>

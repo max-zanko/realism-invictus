@@ -7485,7 +7485,7 @@
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
-			<ObsoleteBuildingClass>BUILDING_ARSENAL</ObsoleteBuildingClass>
+			<ObsoleteBuildingClass>BUILDINGCLASS_ARSENAL</ObsoleteBuildingClass>
 			<ObsoleteTech>TECH_MILITARY_INDUSTRY</ObsoleteTech>
 			<DiscontinueTech>TECH_BLACK_POWDER</DiscontinueTech>
 			<ProductionTraits>

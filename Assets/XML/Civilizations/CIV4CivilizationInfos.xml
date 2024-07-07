@@ -2503,10 +2503,6 @@
 					<BuildingType>BUILDING_MESO_PAGAN_TEMPLE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
-					<BuildingType>BUILDING_CHAPULTEPEC</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_BATH</BuildingClassType>
 					<BuildingType>BUILDING_BATH_SOUTH_AMERIKA</BuildingType>
 				</Building>
@@ -4205,10 +4201,6 @@
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClassType>
 					<BuildingType>BUILDING_CELTIC_TEMPLE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
-					<BuildingType>BUILDING_GOETHEANUM</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
