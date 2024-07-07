@@ -5972,7 +5972,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
 			<fInterfaceScale>0.4</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/GWArt/Canvas1.nif</NIF>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_khachkar.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_khachkar_bt.dds</Button>
 		</BuildingArtInfo>
@@ -5982,7 +5982,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
 			<fInterfaceScale>0.4</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/GWArt/stamp_khachkar.nif</NIF>
+			<NIF>Art/Structures/Buildings/GWArt/stamp_luck.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_luck_bt.dds</Button>
 		</BuildingArtInfo>
