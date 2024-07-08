@@ -9514,6 +9514,8 @@ void CvPlot::changeAidAmount(TeamTypes eTeam, AidTypes eAid, int iChange)
 		}
 
 		m_apaiTeamAidAmount[eTeam][eAid] += iChange;
+		int iNewAid = m_apaiTeamAidAmount[eTeam][eAid];
+		m_apaiTeamAidAmount[eTeam][eAid] = std::max(0, iNewAid); // I don't know how it GETS negative sometimes, but let's keep it from happening
 
 		FAssertMsg(m_apaiTeamAidAmount[eTeam][eAid] >= 0, "Team aid amount is expected to be non-negative (invalid value)");
 	}

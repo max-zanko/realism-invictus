@@ -6218,10 +6218,13 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 					for (PlayerTypes i = (PlayerTypes)0; !bNeighbouringReligions && i < MAX_CIV_PLAYERS; i = (PlayerTypes)(i+1))
 					{
 						const CvPlayer& kLoopPlayer = GET_PLAYER(i);
-						if (kLoopPlayer.isAlive() && kTeam.isHasMet(kLoopPlayer.getTeam()) &&
-							kLoopPlayer.getStateReligion() != NO_RELIGION && kTeam.AI_hasSharedPrimaryArea(kLoopPlayer.getTeam()))
+						if (getTeam() != kLoopPlayer.getTeam())
 						{
-							bNeighbouringReligions = true;
+							if (kLoopPlayer.isAlive() && kTeam.isHasMet(kLoopPlayer.getTeam()) &&
+								kLoopPlayer.getStateReligion() != NO_RELIGION && kTeam.AI_hasSharedPrimaryArea(kLoopPlayer.getTeam()))
+							{
+								bNeighbouringReligions = true;
+							}
 						}
 					}
 					if (!bNeighbouringReligions)
@@ -8345,8 +8348,8 @@ int CvPlayerAI::AI_getRankDifferenceAttitude(PlayerTypes ePlayer) const
 	int iBase = 0;
 	double multiplier = 0;
 	
-	int iTheirScore = g.getPlayerScore(ePlayer);
-	int iOurScore = g.getPlayerScore(getID());
+	int iTheirScore = std::max(1, g.getPlayerScore(ePlayer));
+	int iOurScore = std::max(1, g.getPlayerScore(getID()));
 
 	// If we're ranked worse than they are:
 	if(iRankDifference > 0)
@@ -8365,7 +8368,8 @@ int CvPlayerAI::AI_getRankDifferenceAttitude(PlayerTypes ePlayer) const
 		iBase = lh.getBetterRankDifferenceAttitudeChange();
 		multiplier = -iRankDifference / maxRankDifference;
 	}
-	int r = iBase * multiplier;
+	double iFinal = iBase * multiplier;
+	int r = (int) iFinal;
 	// Don't hate them if they're still in the first era
 	if(r < 0 && (GET_PLAYER(ePlayer).getCurrentEra() <= g.getStartEra() ||
 			/*  nor if the score difference is small (otherwise attitude
