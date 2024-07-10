@@ -7771,7 +7771,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ottoman/PiriReis/Turk_Explorer.nif</NIF>
-			<KFM>Art/Units/Unique/Japan/Samurai/JapaneseSamurai.kfm</KFM>
+			<KFM>Art/Units/Explorer/Explorer.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ottoman/PiriReis/Turk_Explorer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>

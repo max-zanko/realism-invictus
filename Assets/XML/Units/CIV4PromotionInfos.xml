@@ -18230,7 +18230,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Crowded.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/Crowded_1.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_LAND2</Type>
@@ -18335,7 +18335,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Crowded.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/Crowded_2.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_LAND3</Type>
@@ -18440,7 +18440,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Crowded.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/Crowded_3.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_LAND4</Type>
@@ -18545,7 +18545,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Crowded.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/Crowded_4.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_LAND5</Type>
@@ -18650,7 +18650,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Crowded.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/Crowded_5.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_LAND6</Type>
@@ -18755,7 +18755,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/Crowded.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/Crowded_6.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_CITY1</Type>
@@ -18860,7 +18860,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/congestion_city.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/congestion_city_1.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_CITY2</Type>
@@ -18965,7 +18965,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/congestion_city.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/congestion_city_2.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_CITY3</Type>
@@ -19070,7 +19070,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/congestion_city.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/congestion_city_3.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_CITY4</Type>
@@ -19175,7 +19175,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/congestion_city.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/congestion_city_4.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_CITY5</Type>
@@ -19280,7 +19280,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/congestion_city.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/congestion_city_5.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_CONGESTED_CITY6</Type>
@@ -19385,7 +19385,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/congestion_city.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/congestion_city_6.dds</Button>
 		</PromotionInfo>
 		<!-- TRADITION PROMOS -->
 		<PromotionInfo>
@@ -26246,7 +26246,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Promotions/fear.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/barbarian.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_PIRACY0</Type>

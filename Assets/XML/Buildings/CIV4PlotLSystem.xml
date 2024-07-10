@@ -11287,7 +11287,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11301,7 +11301,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11317,7 +11317,7 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE2</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Rotate>-45</Rotate>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_SLAVE_ROME">
@@ -11327,7 +11327,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE_ROME1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE_ROME2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11341,7 +11341,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE_ROME1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE_ROME2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11357,7 +11357,7 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE_ROME2</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Rotate>-45</Rotate>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>			
 			<Scale>0.85</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM">
@@ -11367,7 +11367,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11382,7 +11382,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11399,7 +11399,6 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Rotate>-45</Rotate>
 			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_EGYPT">
@@ -11408,7 +11407,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_EGYPT1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_EGYPT2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11421,7 +11420,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_EGYPT1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_EGYPT2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11446,7 +11445,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_POLAND1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_POLAND2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11459,7 +11458,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_POLAND1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_POLAND2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11475,7 +11474,6 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Rotate>-45</Rotate>
 			<Scale>0.2</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_KOREA">
@@ -11485,7 +11483,7 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_KOREA1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_KOREA2</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_KOREA3</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11499,7 +11497,7 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_KOREA1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_KOREA2</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_KOREA3</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11524,7 +11522,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_INDIA1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_INDIA2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11537,7 +11535,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_INDIA1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_INDIA2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11552,7 +11550,7 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_INDIA2</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Rotate>-45</Rotate>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_SOUTH_CHINA">
@@ -11561,7 +11559,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SOUTH_CHINA1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SOUTH_CHINA2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11574,7 +11572,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SOUTH_CHINA1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SOUTH_CHINA2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11589,7 +11587,7 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SOUTH_CHINA2</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
-			<Rotate>-45</Rotate>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.5</Scale>
 		</ArtRef>
 		<!-- medieval farms -->
@@ -11600,7 +11598,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/med_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11615,7 +11613,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/med_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11633,7 +11631,7 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Rotate>-45</Rotate>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.25</Scale>
 		</ArtRef>
 		<!-- industrial/modern/future farms -->
@@ -11644,7 +11642,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11659,7 +11657,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11677,7 +11675,7 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Rotate>-45</Rotate>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.25</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_MECHANIZED">
@@ -11687,7 +11685,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11702,7 +11700,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11720,7 +11718,7 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Rotate>-45</Rotate>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.25</Scale>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_MECHANIZED">
@@ -11731,7 +11729,7 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH2</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH3</Attribute>			
-			<Attribute Class="Scalar">iCropAreaMultiplier:12</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11747,7 +11745,7 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH2</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH3</Attribute>			
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11766,14 +11764,14 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
-			<Rotate>-45</Rotate>
+			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.25</Scale>
 		</ArtRef>
 		<!--- corn crop -->
 		<ArtRef Name="goal:BONUS_CORN">
 			<Attribute Class="Bonus">BONUS_CORN</Attribute>
 			<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_CHINESE_CANAL</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:10</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:6</Attribute>
 			<Attribute Class="Scalar">bPlace:0</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Attribute Class="Scalar">bIsPartOfBonus:1</Attribute>
@@ -12458,224 +12456,224 @@
 		<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,3</Translate>
+			<Translate>4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,3</Translate>
+			<Translate>-4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,-3</Translate>
+			<Translate>-4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,-3</Translate>
+			<Translate>4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SLAVE</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,3</Translate>
+			<Translate>4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SLAVE</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,3</Translate>
+			<Translate>-4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SLAVE</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,-3</Translate>
+			<Translate>-4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SLAVE</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,-3</Translate>
+			<Translate>4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SLAVE_ROME</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,3</Translate>
+			<Translate>4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SLAVE_ROME</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,3</Translate>
+			<Translate>-4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SLAVE_ROME</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,-3</Translate>
+			<Translate>-4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SLAVE_ROME</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,-3</Translate>
+			<Translate>4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_EGYPT</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,3</Translate>
+			<Translate>4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_EGYPT</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,3</Translate>
+			<Translate>-4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_EGYPT</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,-3</Translate>
+			<Translate>-4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_EGYPT</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,-3</Translate>
+			<Translate>4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_POLAND</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,3</Translate>
+			<Translate>4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_POLAND</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,3</Translate>
+			<Translate>-4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_POLAND</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,-3</Translate>
+			<Translate>-4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_POLAND</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,-3</Translate>
+			<Translate>4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_KOREA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,3</Translate>
+			<Translate>4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_KOREA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,3</Translate>
+			<Translate>-4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_KOREA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,-3</Translate>
+			<Translate>-4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_KOREA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,-3</Translate>
+			<Translate>4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_INDIA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,3</Translate>
+			<Translate>4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_INDIA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,3</Translate>
+			<Translate>-4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_INDIA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,-3</Translate>
+			<Translate>-4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_INDIA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,-3</Translate>
+			<Translate>4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SOUTH_CHINA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,3</Translate>
+			<Translate>4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SOUTH_CHINA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,3</Translate>
+			<Translate>-4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SOUTH_CHINA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,-3</Translate>
+			<Translate>-4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_SOUTH_CHINA</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,-3</Translate>
+			<Translate>4,-10</Translate>
 		</To>
 	</LProduction>
 	<!-- SPECIAL Rice & wheat farm:			Place a farm in the top-right of the plot -->
@@ -12683,28 +12681,28 @@
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_MECHANIZED</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,3</Translate>
+			<Translate>4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_MECHANIZED</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,3</Translate>
+			<Translate>-4,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_MECHANIZED</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-3,-3</Translate>
+			<Translate>-4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_MECHANIZED</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>3,-3</Translate>
+			<Translate>4,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction From="GNode_4x4">
