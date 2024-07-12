@@ -2324,5 +2324,13 @@ bestimmten Epochen kann aber nicht modernisiert werden.</German>
 		<German>[COLOR_UNIT_TEXT]SR-71 Blackbird[COLOR_REVERT] ist ein unbewaffnetes Aufklärungsflugzeug mit großer Reichweite, das kaum abzufangen ist.</German>
 		<Italian>Il [COLOR_UNIT_TEXT]trasporto[COLOR_REVERT] &#232; una nave mercantile. Pu&#242; trasportare fino a quattro unit&#224; e pu&#242; transitare sulle caselle oceaniche, ma &#232; estremamente vulnerabile agli attacchi di aerei e navi da guerra moderne.</Italian>
 		<Spanish>El [COLOR_UNIT_TEXT]Transporte[COLOR_REVERT] es un barco de carga. Puede llevar hasta cuatro unidades y entrar en las casillas de oc&#233;ano, pero es muy vulnerable a los aviones y a los barcos de guerra modernos.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MORTAR_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Mortar[COLOR_REVERT] is a modern siege unit that does not require any resources to build; it is normally outclassed by other siege units when you have resources to construct them.</English>
+		<French>C'est la plus puissante des unit&#233;s &#233;quip&#233;es d'armes &#224; feu. Elle se d&#233;place plus rapidement que les autres unit&#233;s d'infanterie et a la possibilit&#233; d'intercepter les avions ennemis. Elle b&#233;n&#233;ficie de la promotion [COLOR_HIGHLIGHT_TEXT]Marche[COLOR_REVERT] d&#232;s le d&#233;part.</French>
+		<German>[COLOR_UNIT_TEXT]Mörser[COLOR_REVERT] ist eine moderne Belagerungseinheit, für deren Bau keine Ressourcen erforderlich sind. Normalerweise ist es anderen Belagerungseinheiten überlegen, wenn Sie über Ressourcen verfügen, um sie zu bauen.</German>
+		<Italian>Questa &#232; l'unit&#224; equipaggiata con armi da fuoco pi&#249; potente. Si muove pi&#249; velocemente delle altre unit&#224; e ha la possibilit&#224; di intercettare gli aerei nemici. Inizia con la promozione [COLOR_HIGHLIGHT_TEXT]Marcia[COLOR_REVERT].</Italian>
+		<Spanish>&#201;sta es la unidad con armas de p&#243;lvora m&#225;s fuerte. Se mueve m&#225;s r&#225;pido que otras unidades de infanter&#237;a y tiene una probabilidad de interceptar aeronaves enemigas.  Empieza con el ascenso de [COLOR_HIGHLIGHT_TEXT]Marcha[COLOR_REVERT].</Spanish>
 	</TEXT>	
 </Civ4GameText>
