@@ -923,6 +923,18 @@ class CvMainInterface:
 		
 		self.MINI_MAP_DISPLAY_LEFT = self.MINI_MAP_PANEL_X + 6
 		self.MINI_MAP_DISPLAY_RIGHT = self.MINI_MAP_PANEL_X + self.MINI_MAP_PANEL_W - 6
+
+		map = CyMap()
+		iMap_W = map.getGridWidth()
+		iMap_H = map.getGridHeight()
+
+		iMinimapWidth = self.MINI_MAP_PANEL_H / iMap_H * iMap_W
+		if (iMinimapWidth < (self.MINI_MAP_DISPLAY_RIGHT - self.MINI_MAP_DISPLAY_LEFT)):
+			iAdjust = self.MINI_MAP_DISPLAY_RIGHT - self.MINI_MAP_DISPLAY_LEFT - iMinimapWidth
+			self.MINI_MAP_DISPLAY_LEFT += iAdjust
+			self.MINI_MAP_PANEL_W -= iAdjust
+			self.MINI_MAP_PANEL_X += iAdjust
+		
 		if self.SCREEN_W > 1440:
 			self.MINI_MAP_DISPLAY_TOP = self.MINI_MAP_PANEL_Y + 23
 		else:

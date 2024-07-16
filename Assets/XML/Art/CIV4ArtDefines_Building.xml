@@ -6583,7 +6583,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>0.4</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/Ovoo/Altar of Khaine2.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/ovoo.dds</Button>

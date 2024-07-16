@@ -39513,7 +39513,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -39579,12 +39578,16 @@
 			<BonusProductionModifiers>
 				<BonusProductionModifier>
 					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
+					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
 				<BonusProductionModifier>
 					<BonusType>BONUS_NAVAL</BonusType>
 					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_BRONZE</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>				
 			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>6</iBombardRate>
@@ -39716,7 +39719,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -39782,12 +39784,16 @@
 			<BonusProductionModifiers>
 				<BonusProductionModifier>
 					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
+					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
 				<BonusProductionModifier>
 					<BonusType>BONUS_NAVAL</BonusType>
 					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_BRONZE</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
 			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>6</iBombardRate>
@@ -39919,7 +39925,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -39995,12 +40000,16 @@
 			<BonusProductionModifiers>
 				<BonusProductionModifier>
 					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
+					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
 				<BonusProductionModifier>
 					<BonusType>BONUS_NAVAL</BonusType>
 					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_BRONZE</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
 			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>6</iBombardRate>
@@ -40143,7 +40152,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -40209,12 +40217,16 @@
 			<BonusProductionModifiers>
 				<BonusProductionModifier>
 					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
+					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
 				<BonusProductionModifier>
 					<BonusType>BONUS_NAVAL</BonusType>
 					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_BRONZE</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
 			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>6</iBombardRate>
@@ -40357,7 +40369,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -40423,12 +40434,16 @@
 			<BonusProductionModifiers>
 				<BonusProductionModifier>
 					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
+					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
 				<BonusProductionModifier>
 					<BonusType>BONUS_NAVAL</BonusType>
 					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_BRONZE</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
 			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>6</iBombardRate>
@@ -40560,7 +40575,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -40626,12 +40640,16 @@
 			<BonusProductionModifiers>
 				<BonusProductionModifier>
 					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
+					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
 				<BonusProductionModifier>
 					<BonusType>BONUS_NAVAL</BonusType>
 					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_BRONZE</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
 			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>6</iBombardRate>
@@ -40763,7 +40781,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -40829,12 +40846,16 @@
 			<BonusProductionModifiers>
 				<BonusProductionModifier>
 					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
+					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
 				<BonusProductionModifier>
 					<BonusType>BONUS_NAVAL</BonusType>
 					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_BRONZE</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
 			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>6</iBombardRate>
@@ -40984,7 +41005,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -41050,12 +41070,16 @@
 			<BonusProductionModifiers>
 				<BonusProductionModifier>
 					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
+					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
 				<BonusProductionModifier>
 					<BonusType>BONUS_NAVAL</BonusType>
 					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_BRONZE</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
 			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>6</iBombardRate>
@@ -41201,7 +41225,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -41267,12 +41290,16 @@
 			<BonusProductionModifiers>
 				<BonusProductionModifier>
 					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
+					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
 				<BonusProductionModifier>
 					<BonusType>BONUS_NAVAL</BonusType>
 					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_BRONZE</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
 			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>6</iBombardRate>
@@ -41405,7 +41432,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -41471,12 +41497,16 @@
 			<BonusProductionModifiers>
 				<BonusProductionModifier>
 					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
+					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
 				<BonusProductionModifier>
 					<BonusType>BONUS_NAVAL</BonusType>
 					<iProductonModifier>25</iProductonModifier>
 				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_BRONZE</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
 			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>6</iBombardRate>
@@ -41675,7 +41705,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_STEEL</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -41870,7 +41905,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_STEEL</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -42065,7 +42105,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_STEEL</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -42260,7 +42305,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_STEEL</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -42459,7 +42509,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -42676,7 +42731,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -42897,7 +42957,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -43104,7 +43169,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -43321,7 +43391,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -43524,7 +43599,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -43754,7 +43834,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -43961,7 +44046,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -44182,7 +44272,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -44384,7 +44479,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>
@@ -44589,7 +44689,12 @@
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
-			<BonusProductionModifiers/>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_ARTILLERY</BonusType>
+					<iProductonModifier>25</iProductonModifier>
+				</BonusProductionModifier>					
+			</BonusProductionModifiers>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>10</iBombardRate>
 			<SpecialCargo>NONE</SpecialCargo>

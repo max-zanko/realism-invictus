@@ -28247,7 +28247,7 @@
 			<Type>UNIT_SLAVE</Type>
 			<UniqueNames/>
 			<Special>NONE</Special>
-			<Capture>UNITCLASS_SLAVE</Capture>
+			<Capture>NONE</Capture>
 			<Combat>NONE</Combat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ENGINEER</DefaultUnitAI>

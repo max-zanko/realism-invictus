@@ -898,6 +898,12 @@ class CvMilitaryAdvisor:
 			self.W_MAP = (self.H_MAP_MAX * iMap_W) / iMap_H
 			self.H_MAP = self.H_MAP_MAX
 			
+			if iMap_H > iMap_W:
+				iNewMapW = self.H_MAP
+				self.W_TEXT += (iNewMapW - self.W_MAP) - 536
+				self.X_TEXT += (iNewMapW - self.W_MAP)
+				self.W_MAP = iNewMapW
+			
 		self.Y_GREAT_GENERAL_BAR = self.Y_MAP + self.H_MAP + 5			
 
 		self.X_GREAT_GENERAL_BAR = self.X_MAP + 50
