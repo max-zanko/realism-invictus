@@ -814,7 +814,7 @@
 	<!-- MOD - START - Fresh Water Aquifers -->
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PROVIDES_FRESH_WATER</Tag>
-		<English>[NEWLINE][ICON_BULLET]Provides a source of fresh water</English>
+		<English>[NEWLINE][ICON_BULLET]Provides a source of Fresh Water</English>
 		<German>[NEWLINE][ICON_BULLET]Stellt eine Frischwasserquelle zur Verf&#252;gung</German>
 	</TEXT>
 	<!-- MOD - END - Fresh Water Aquifers -->
@@ -1019,5 +1019,21 @@
 		<German>%D1: "Sie sind Feinde der Arbeiterklasse."</German>
 		<Italian>%D1: "Gli eventi passati hanno unito i nostri popoli."</Italian>
 		<Spanish>%D1: "Los acontecimientos pasados nos han demostrado vuestra bondad."</Spanish>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_RIVER</Tag>
+		<English>[NEWLINE][ICON_BULLET]Requires River</English>
+		<French>[NEWLINE][ICON_BULLET]Requires River</French>
+		<German>[NEWLINE][ICON_BULLET]Erfordert Fluss</German>
+		<Italian>[NEWLINE][ICON_BULLET]Requires River</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Requires River</Spanish>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_WATER</Tag>
+		<English>[NEWLINE][ICON_BULLET]Requires Coast</English>
+		<French>[NEWLINE][ICON_BULLET]Requires Coast</French>
+		<German>[NEWLINE][ICON_BULLET]Erfordert Küste</German>
+		<Italian>[NEWLINE][ICON_BULLET]Requires Coast</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Requires Coast</Spanish>
 	</TEXT>		
 </Civ4GameText>

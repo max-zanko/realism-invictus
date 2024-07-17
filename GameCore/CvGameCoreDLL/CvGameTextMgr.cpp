@@ -12307,6 +12307,16 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	}
 	// MOD - END - Fresh Water Aquifers
 
+	if (kBuilding.isRiver())
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_RIVER"));
+	}
+	
+	if (kBuilding.isWater())
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_WATER"));
+	}	
+
 	if (kBuilding.getNoBonus() != NO_BONUS)
 	{
 		CvBonusInfo& kNoBonus = GC.getBonusInfo((BonusTypes) kBuilding.getNoBonus());

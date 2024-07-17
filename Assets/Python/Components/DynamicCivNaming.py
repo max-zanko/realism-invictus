@@ -2036,17 +2036,17 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],
-	"CIVILIZATION_BRAZIL":[	[["CIVIC_DICTATORSHIP"],
+	"CIVILIZATION_BRAZIL":[		[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
+
+							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],		
 	
 							[["ERA_INDUSTRIAL"],
 							["", "", "", "", "", "mod", "1"]],		
 	
 							[["CIVIC_DESPOTISM"],							
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
@@ -2096,7 +2096,7 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],
-	"CIVILIZATION_HALYCH_VOLHYNIA":[		[["CIVIC_STATE_PROPERTY"],
+	"CIVILIZATION_HALYCH_VOLHYNIA":[	[["CIVIC_STATE_PROPERTY"],
 							["", "TXT_KEY_CIV_HALYCH_COM_DESC", "", "KEY_SHORT", "KEY_ADJ", "com", "1"]],		
 							
 							[["ERA_INDUSTRIAL"],
@@ -2129,14 +2129,14 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],
-	"CIVILIZATION_ISRAEL":[				[["ERA_INDUSTRIAL"],
+	"CIVILIZATION_ISRAEL":[		[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],		
+	
+							[["ERA_INDUSTRIAL"],
 							["", "", "", "", "", "mod", "1"]],	
 
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
@@ -2219,14 +2219,14 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],		
-	"CIVILIZATION_MUGHAL":[				[["ERA_INDUSTRIAL"],
+	"CIVILIZATION_MUGHAL":[		[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],			
+							
+							[["ERA_INDUSTRIAL"],
 							["", "", "", "", "", "mod", "1"]],		
 	
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
@@ -2249,7 +2249,10 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],	
-	"CIVILIZATION_NETHERLANDS":[				[["ERA_INDUSTRIAL"],
+	"CIVILIZATION_NETHERLANDS":[	[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
+
+							[["ERA_INDUSTRIAL"],
 							["", "", "", "", "", "ind", "1"]],	
 
 							[["ERA_RENAISSANCE"],
@@ -2257,9 +2260,6 @@ Dynamic ={
 	
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
@@ -2282,7 +2282,10 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],				
-	"CIVILIZATION_NUBIA":[				[["ERA_MODERN"],
+	"CIVILIZATION_NUBIA":[		[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
+
+							[["ERA_MODERN"],
 							["", "", "", "", "", "mod", "1"]],
 							
 							[["ERA_INDUSTRIAL"],
@@ -2293,9 +2296,6 @@ Dynamic ={
 	
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
@@ -2318,14 +2318,15 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],					
-	"CIVILIZATION_PONTUS":[				[["ERA_INDUSTRIAL"],
+	"CIVILIZATION_PONTUS":[		[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
+
+							[["ERA_INDUSTRIAL"],
 							["", "", "", "", "", "mod", "1"]],							
 	
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
 							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
@@ -2348,7 +2349,10 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],			
-	"CIVILIZATION_PORTUGAL":[		[["CIVIC_DICTATORSHIP"],
+	"CIVILIZATION_PORTUGAL":[		[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
+
+							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],	
 							
 							[["ERA_INDUSTRIAL"],
@@ -2365,9 +2369,6 @@ Dynamic ={
 	
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
@@ -2387,14 +2388,14 @@ Dynamic ={
 							[["CIVIC_DEMOCRACY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],	
-	"CIVILIZATION_TAIWAN":[				[["ERA_INDUSTRIAL"],
+	"CIVILIZATION_TAIWAN":[		[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
+
+							[["ERA_INDUSTRIAL"],
 							["", "", "", "", "", "alt", "1"]],
 	
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
@@ -2417,14 +2418,14 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],				
-	"CIVILIZATION_TARTAR":[				[["ERA_INDUSTRIAL"],
+	"CIVILIZATION_TARTAR":[			[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
+
+							[["ERA_INDUSTRIAL"],
 							["", "", "", "", "", "mod", "1"]],							
 	
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
@@ -2447,14 +2448,14 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],	
-	"CIVILIZATION_TEXAS":[				[["ERA_INDUSTRIAL"],
+	"CIVILIZATION_TEXAS":[			[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
+
+							[["ERA_INDUSTRIAL"],
 							["", "", "", "", "", "mod", "1"]],		
 	
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
@@ -2510,14 +2511,14 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 				],	
-	"CIVILIZATION_VENICE":[				[["ERA_INDUSTRIAL"],
+	"CIVILIZATION_VENICE":[			[["CIVIC_STATE_PROPERTY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
+
+							[["ERA_INDUSTRIAL"],
 							["", "", "", "", "", "mod", "1"]],
 	
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],

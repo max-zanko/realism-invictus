@@ -3,6 +3,7 @@ bLoadSpecial=1
 Version=11
 BeginGame
 	Era=ERA_ANCIENT
+	Speed=GAMESPEED_REALISM
 	Calendar=CALENDAR_DEFAULT
 	Option=GAMEOPTION_FLIPPING_AFTER_CONQUEST
 	Option=GAMEOPTION_RAGING_BARBARIANS
@@ -22,6 +23,7 @@ BeginGame
 	Victory=VICTORY_SPACE_RACE
 	Victory=VICTORY_DIPLOMATIC
 	GameTurn=0
+	MaxTurns=2200
 	MaxCityElimination=0
 	NumAdvancedStartPoints=1440
 	TargetScore=0
@@ -90,7 +92,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=12, (Ahmad al-Mansur)
+	TeamID=12, (Askia Muhammad I)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -215,7 +217,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=37, ()
+	TeamID=37, (Pedro II)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -428,7 +430,7 @@ BeginTeam
 	ContactWithTeam=9, (Carlos III)
 	ContactWithTeam=10, (Pope Alexander VI Borgia)
 	ContactWithTeam=11, (Philip II Augustus)
-	ContactWithTeam=12, (Ahmad al-Mansur)
+	ContactWithTeam=12, (Askia Muhammad I)
 	ContactWithTeam=13, (Ioannis Metaxas)
 	ContactWithTeam=14, (Alexander II the Liberator)
 	ContactWithTeam=15, (Ming Yongle)
@@ -453,7 +455,7 @@ BeginTeam
 	ContactWithTeam=34, (Spearthrower Owl)
 	ContactWithTeam=35, (Bela IV)
 	ContactWithTeam=36, (Abdelkader El-Djezairi)
-	ContactWithTeam=37, ()
+	ContactWithTeam=37, (Pedro II)
 	ContactWithTeam=38, ()
 	ContactWithTeam=39, ()
 	ContactWithTeam=40, ()
@@ -505,7 +507,7 @@ BeginTeam
 	AtWar=9, (Carlos III)
 	AtWar=10, (Pope Alexander VI Borgia)
 	AtWar=11, (Philip II Augustus)
-	AtWar=12, (Ahmad al-Mansur)
+	AtWar=12, (Askia Muhammad I)
 	AtWar=13, (Ioannis Metaxas)
 	AtWar=14, (Alexander II the Liberator)
 	AtWar=15, (Ming Yongle)
@@ -530,7 +532,7 @@ BeginTeam
 	AtWar=34, (Spearthrower Owl)
 	AtWar=35, (Bela IV)
 	AtWar=36, (Abdelkader El-Djezairi)
-	AtWar=37, ()
+	AtWar=37, (Pedro II)
 	AtWar=38, ()
 	AtWar=39, ()
 	AtWar=40, ()
@@ -576,10 +578,10 @@ BeginPlayer
 	Team=0
 	LeaderType=LEADER_THEODORE_ROOSEVELT
 	LeaderName=TXT_KEY_LEADER_THEODORE_ROOSEVELT
-	CivDesc=TXT_KEY_CIV_AMERICA_DESC
-	CivShortDesc=TXT_KEY_CIV_AMERICA_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_AMERICA_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/America.dds
+	CivDesc=Vinlander Settlers
+	CivShortDesc=Vinlanders
+	CivAdjective=Vinlander
+	FlagDecal=Art/Interface/TeamColor/America_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_AMERICA
 	Color=PLAYERCOLOR_BLUE
@@ -607,10 +609,10 @@ BeginPlayer
 	Team=1
 	LeaderType=LEADER_MINAMOTO_NO_YORITOMO
 	LeaderName=TXT_KEY_LEADER_MINAMOTO_NO_YORITOMO
-	CivDesc=TXT_KEY_CIV_JAPAN_DESC
-	CivShortDesc=TXT_KEY_CIV_JAPAN_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_JAPAN_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/Japan.dds
+	CivDesc=Yayoi Tribes
+	CivShortDesc=Yayoi
+	CivAdjective=Yayoi
+	FlagDecal=Art/Interface/TeamColor/Japan_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_JAPAN
 	Color=PLAYERCOLOR_DARK_PINK
@@ -633,10 +635,10 @@ BeginPlayer
 	Team=2
 	LeaderType=LEADER_TLACAELEL
 	LeaderName=TXT_KEY_LEADER_TLACAELEL
-	CivDesc=TXT_KEY_CIV_AZTEC_DESC
-	CivShortDesc=TXT_KEY_CIV_AZTEC_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_AZTEC_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/aztec.dds
+	CivDesc=Nahua Tribes
+	CivShortDesc=Nahuas
+	CivAdjective=Nahua
+	FlagDecal=Art/Interface/TeamColor/aztec_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_AZTEC
 	Color=PLAYERCOLOR_GREEN
@@ -659,10 +661,10 @@ BeginPlayer
 	Team=3
 	LeaderType=LEADER_TUPAC_AMARU_II
 	LeaderName=TXT_KEY_LEADER_TUPAC_AMARU_II
-	CivDesc=TXT_KEY_CIV_INCA_DESC
-	CivShortDesc=TXT_KEY_CIV_INCA_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_INCA_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/inca.dds
+	CivDesc=Quechua Tribes
+	CivShortDesc=Quechuas
+	CivAdjective=Quechua
+	FlagDecal=Art/Interface/TeamColor/inca_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_INCA
 	Color=PLAYERCOLOR_INCA
@@ -685,10 +687,10 @@ BeginPlayer
 	Team=4
 	LeaderType=LEADER_CYRUS
 	LeaderName=TXT_KEY_LEADER_CYRUS
-	CivDesc=TXT_KEY_CIV_PERSIA_DESC
-	CivShortDesc=TXT_KEY_CIV_PERSIA_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_PERSIA_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/Persia.dds
+	CivDesc=Proto-Iranian Tribes
+	CivShortDesc=Proto-Iranians
+	CivAdjective=Proto-Iranian
+	FlagDecal=Art/Interface/TeamColor/Persia_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_PERSIA
 	Color=PLAYERCOLOR_PERSIA
@@ -711,10 +713,10 @@ BeginPlayer
 	Team=5
 	LeaderType=LEADER_ALFRED_THE_GREAT
 	LeaderName=TXT_KEY_LEADER_ALFRED_THE_GREAT
-	CivDesc=TXT_KEY_CIV_ENGLAND_DESC
-	CivShortDesc=TXT_KEY_CIV_ENGLAND_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_ENGLAND_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/England.dds
+	CivDesc=Anglo-Saxon Tribes
+	CivShortDesc=Anglo-Saxons
+	CivAdjective=Anglo-Saxon
+	FlagDecal=Art/Interface/TeamColor/England_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_ENGLAND
 	Color=PLAYERCOLOR_RED
@@ -737,10 +739,10 @@ BeginPlayer
 	Team=6
 	LeaderType=LEADER_PRITHVIRAJ_CHAUHAN
 	LeaderName=TXT_KEY_LEADER_PRITHVIRAJ_CHAUHAN
-	CivDesc=TXT_KEY_CIV_INDIA_DESC
-	CivShortDesc=TXT_KEY_CIV_INDIA_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_INDIA_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/India.dds
+	CivDesc=Indo-Aryan Tribes
+	CivShortDesc=Indo-Aryans
+	CivAdjective=Indo-Aryan
+	FlagDecal=Art/Interface/TeamColor/India_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_INDIA
 	Color=PLAYERCOLOR_ORANGE
@@ -763,10 +765,10 @@ BeginPlayer
 	Team=7
 	LeaderType=LEADER_MANDUKHAI_KHATUN
 	LeaderName=TXT_KEY_LEADER_MANDUKHAI_KHATUN
-	CivDesc=TXT_KEY_CIV_MONGOL_DESC
-	CivShortDesc=TXT_KEY_CIV_MONGOL_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_MONGOL_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/Mongolia.dds
+	CivDesc=Mongolian Tribes
+	CivShortDesc=Mongolia
+	CivAdjective=Mongolian
+	FlagDecal=Art/Interface/TeamColor/Mongolia_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_MONGOL
 	Color=PLAYERCOLOR_BROWN
@@ -789,10 +791,10 @@ BeginPlayer
 	Team=8
 	LeaderType=LEADER_GAMAL_ABDEL_NASSER
 	LeaderName=TXT_KEY_LEADER_GAMAL_ABDEL_NASSER
-	CivDesc=TXT_KEY_CIV_EGYPT_DESC
-	CivShortDesc=TXT_KEY_CIV_EGYPT_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_EGYPT_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/egypt.dds
+	CivDesc=Kemetic Tribes
+	CivShortDesc=Egypt
+	CivAdjective=Egyptian
+	FlagDecal=Art/Interface/TeamColor/egypt_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_EGYPT
 	Color=PLAYERCOLOR_LIGHT_YELLOW
@@ -815,10 +817,10 @@ BeginPlayer
 	Team=9
 	LeaderType=LEADER_CHARLES_III_SPAIN
 	LeaderName=TXT_KEY_LEADER_CHARLES_III_SPAIN
-	CivDesc=TXT_KEY_CIV_SPAIN_DESC
-	CivShortDesc=TXT_KEY_CIV_SPAIN_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_SPAIN_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/Spain.dds
+	CivDesc=Iberian Tribes
+	CivShortDesc=Iberia
+	CivAdjective=Iberian
+	FlagDecal=Art/Interface/TeamColor/Spain_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_SPAIN
 	Color=PLAYERCOLOR_YELLOW
@@ -841,10 +843,10 @@ BeginPlayer
 	Team=10
 	LeaderType=LEADER_POPE_ALEXANDER_BORGIA
 	LeaderName=TXT_KEY_LEADER_POPE_ALEXANDER_BORGIA
-	CivDesc=TXT_KEY_CIV_ROME_DESC
-	CivShortDesc=TXT_KEY_CIV_ROME_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_ROME_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/Rome.dds
+	CivDesc=Latin Tribes
+	CivShortDesc=Latins
+	CivAdjective=Latin
+	FlagDecal=Art/Interface/TeamColor/Rome_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_ROME
 	Color=PLAYERCOLOR_DARK_RED
@@ -867,10 +869,10 @@ BeginPlayer
 	Team=11
 	LeaderType=LEADER_PHILIP_II_AUGUSTUS
 	LeaderName=TXT_KEY_LEADER_PHILIP_II_AUGUSTUS
-	CivDesc=TXT_KEY_CIV_FRANCE_DESC
-	CivShortDesc=TXT_KEY_CIV_FRANCE_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_FRANCE_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/France.dds
+	CivDesc=Frankish Tribes
+	CivShortDesc=Franks
+	CivAdjective=Frankish
+	FlagDecal=Art/Interface/TeamColor/France_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_FRANCE
 	Color=PLAYERCOLOR_DARK_BLUE
@@ -891,12 +893,12 @@ BeginPlayer
 EndPlayer
 BeginPlayer
 	Team=12
-	LeaderType=LEADER_AHMAD_AL_MANSUR
-	LeaderName=TXT_KEY_LEADER_AHMAD_AL_MANSUR
-	CivDesc=TXT_KEY_CIV_MALI_DESC
-	CivShortDesc=TXT_KEY_CIV_MALI_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_MALI_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/mali.dds
+	LeaderType=LEADER_ASKIA
+	LeaderName=TXT_KEY_LEADER_ASKIA
+	CivDesc=Mandinka Tribes
+	CivShortDesc=Mandinka
+	CivAdjective=Mandinka
+	FlagDecal=Art/Interface/TeamColor/mali_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_MALI
 	Color=PLAYERCOLOR_PEACH
@@ -919,10 +921,10 @@ BeginPlayer
 	Team=13
 	LeaderType=LEADER_IOANNIS_METAXAS
 	LeaderName=TXT_KEY_LEADER_IOANNIS_METAXAS
-	CivDesc=TXT_KEY_CIV_GREECE_DESC
-	CivShortDesc=TXT_KEY_CIV_GREECE_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_GREECE_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/Greece.dds
+	CivDesc=Achaean Tribes
+	CivShortDesc=Achaeans
+	CivAdjective=Achaean
+	FlagDecal=Art/Interface/TeamColor/Greece_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_GREECE
 	Color=PLAYERCOLOR_DARK_PURPLE
@@ -945,10 +947,10 @@ BeginPlayer
 	Team=14
 	LeaderType=LEADER_ALEXANDERII
 	LeaderName=TXT_KEY_LEADER_ALEXANDERII
-	CivDesc=TXT_KEY_CIV_RUSSIA_DESC
-	CivShortDesc=TXT_KEY_CIV_RUSSIA_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_RUSSIA_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/Russia.dds
+	CivDesc=East Slavic Tribes
+	CivShortDesc=East Slavs
+	CivAdjective=East Slavic
+	FlagDecal=Art/Interface/TeamColor/Russia_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_RUSSIA
 	Color=PLAYERCOLOR_DARK_YELLOW
@@ -971,10 +973,10 @@ BeginPlayer
 	Team=15
 	LeaderType=LEADER_MING_YONGLE
 	LeaderName=TXT_KEY_LEADER_MING_YONGLE
-	CivDesc=TXT_KEY_CIV_CHINA_DESC
-	CivShortDesc=TXT_KEY_CIV_CHINA_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_CHINA_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/FlagDECAL_North_Wei.dds
+	CivDesc=Xia Tribes
+	CivShortDesc=Xia
+	CivAdjective=Xia
+	FlagDecal=Art/Interface/TeamColor/China_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_CHINA
 	Color=PLAYERCOLOR_DARK_CYAN
@@ -998,10 +1000,10 @@ BeginPlayer
 	Team=16
 	LeaderType=LEADER_KONRAD_ADENAUER
 	LeaderName=TXT_KEY_LEADER_KONRAD_ADENAUER
-	CivDesc=TXT_KEY_CIV_GERMANY_DESC
-	CivShortDesc=TXT_KEY_CIV_GERMANY_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_GERMANY_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/Germany.dds
+	CivDesc=Germanic Tribes
+	CivShortDesc=Germany
+	CivAdjective=Germanic
+	FlagDecal=Art/Interface/TeamColor/Germany_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_GERMANY
 	Color=PLAYERCOLOR_LIGHT_BLUE
@@ -1024,10 +1026,10 @@ BeginPlayer
 	Team=17
 	LeaderType=LEADER_BILQUIS
 	LeaderName=TXT_KEY_LEADER_BILQUIS
-	CivDesc=TXT_KEY_CIV_ARABIA_DESC
-	CivShortDesc=TXT_KEY_CIV_ARABIA_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_ARABIA_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/Arabia.dds
+	CivDesc=Bedouin Tribes
+	CivShortDesc=Bedouins
+	CivAdjective=Bedouin
+	FlagDecal=Art/Interface/TeamColor/Arabia_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_ARABIA
 	Color=PLAYERCOLOR_DARK_GREEN
@@ -1051,10 +1053,10 @@ BeginPlayer
 	Team=18
 	LeaderType=LEADER_CETSHWAYO
 	LeaderName=TXT_KEY_LEADER_CETSHWAYO
-	CivDesc=Zulu Empire
-	CivShortDesc=Zululand
-	CivAdjective=Zulu
-	FlagDecal=Art/Interface/TeamColor/zulu.dds
+	CivDesc=Nguni Tribes
+	CivShortDesc=Nguni
+	CivAdjective=Nguni
+	FlagDecal=Art/Interface/TeamColor/zulu_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_ZULU
 	Color=PLAYERCOLOR_LIGHT_ORANGE
@@ -1077,11 +1079,11 @@ BeginPlayer
 	Team=19
 	LeaderType=LEADER_MENTEWAB
 	LeaderName=TXT_KEY_LEADER_MENTEWAB
-	CivDesc=Ethiopian Empire
-	CivShortDesc=Ethiopia
-	CivAdjective=Ethiopian
-	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Ethiopia.dds
-	WhiteFlag=0
+	CivDesc=Amharic Tribes
+	CivShortDesc=Amhara
+	CivAdjective=Amharic
+	FlagDecal=Art/Interface/TeamColor/Ethiopia_tri.dds
+	WhiteFlag=1
 	CivType=CIVILIZATION_ETHIOPIA
 	Color=PLAYERCOLOR_MIDDLE_GREEN
 	ArtStyle=ARTSTYLE_AFRICAN
@@ -1103,10 +1105,10 @@ BeginPlayer
 	Team=20
 	LeaderType=LEADER_KRISHNA_RAJA_WADIYAR_IV
 	LeaderName=TXT_KEY_LEADER_KRISHNA_RAJA_WADIYAR_IV
-	CivDesc=Dravidian Empire
+	CivDesc=Dravidian Tribes
 	CivShortDesc=Dravida
 	CivAdjective=Dravidian
-	FlagDecal=Art/Interface/TeamColor/dravidia.dds
+	FlagDecal=Art/Interface/TeamColor/dravidia_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_DRAVIDIAN
 	Color=PLAYERCOLOR_DARK_LEMON
@@ -1129,10 +1131,10 @@ BeginPlayer
 	Team=21
 	LeaderType=LEADER_SULTAN_AGUNG
 	LeaderName=TXT_KEY_LEADER_SULTAN_AGUNG
-	CivDesc=TXT_KEY_CIV_AUSTRONESIA_DESC
-	CivShortDesc=TXT_KEY_CIV_AUSTRONESIA_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_AUSTRONESIA_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/austronesia_flag.dds
+	CivDesc=Austronesian Tribes
+	CivShortDesc=Austronesia
+	CivAdjective=Austronesian
+	FlagDecal=Art/Interface/TeamColor/austronesia_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_AUSTRONESIA
 	Color=PLAYERCOLOR_AUSTRONESIA
@@ -1155,10 +1157,10 @@ BeginPlayer
 	Team=22
 	LeaderType=LEADER_ALP_ARSLAN
 	LeaderName=TXT_KEY_LEADER_ALP_ARSLAN
-	CivDesc=Turkish Empire
-	CivShortDesc=Turks
-	CivAdjective=Turkish
-	FlagDecal=Art/Interface/TeamColor/turkey.dds
+	CivDesc=Turkic Tribes
+	CivShortDesc=Turk
+	CivAdjective=Turkic
+	FlagDecal=Art/Interface/TeamColor/turkey_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_OTTOMAN
 	Color=PLAYERCOLOR_LIGHT_GREEN
@@ -1181,10 +1183,10 @@ BeginPlayer
 	Team=23
 	LeaderType=LEADER_CHARLES_XIV_JOHN
 	LeaderName=TXT_KEY_LEADER_CHARLES_XIV_JOHN
-	CivDesc=Scandinavian Empire
+	CivDesc=Norse Tribes
 	CivShortDesc=Scandinavia
-	CivAdjective=Scandinavian
-	FlagDecal=Art/Interface/TeamColor/viking.dds
+	CivAdjective=Norse
+	FlagDecal=Art/Interface/TeamColor/viking_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_VIKING
 	Color=PLAYERCOLOR_VIKING
@@ -1207,10 +1209,10 @@ BeginPlayer
 	Team=24
 	LeaderType=LEADER_STEFEN_BATHORY
 	LeaderName=TXT_KEY_LEADER_STEFEN_BATHORY
-	CivDesc=Polish Empire
-	CivShortDesc=Poland
-	CivAdjective=Polish
-	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Poland.dds
+	CivDesc=West Slavic Tribes
+	CivShortDesc=West Slavs
+	CivAdjective=West Slavic
+	FlagDecal=Art/Interface/TeamColor/Poland_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_POLAND
 	Color=PLAYERCOLOR_POLAND
@@ -1233,10 +1235,10 @@ BeginPlayer
 	Team=25
 	LeaderType=LEADER_TIRIDATES_I
 	LeaderName=TXT_KEY_LEADER_TIRIDATES_I
-	CivDesc=Armenian Empire
-	CivShortDesc=Armenia
-	CivAdjective=Armenian
-	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Armenia.dds
+	CivDesc=Nairi Tribes
+	CivShortDesc=Nairi
+	CivAdjective=Nairi
+	FlagDecal=Art/Interface/TeamColor/Armenia_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_ARMENIA
 	Color=PLAYERCOLOR_ARMENIAN_RED
@@ -1259,10 +1261,10 @@ BeginPlayer
 	Team=26
 	LeaderType=LEADER_HABIB_BOURGUIBA
 	LeaderName=TXT_KEY_LEADER_HABIB_BOURGUIBA
-	CivDesc=Carthaginian Empire
-	CivShortDesc=Carthage
-	CivAdjective=Carthaginian
-	FlagDecal=Art/Interface/TeamColor/carthage.dds
+	CivDesc=Punic Tribes
+	CivShortDesc=Punics
+	CivAdjective=Punic
+	FlagDecal=Art/Interface/TeamColor/carthage_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_CARTHAGE
 	Color=PLAYERCOLOR_PINK
@@ -1285,10 +1287,10 @@ BeginPlayer
 	Team=27
 	LeaderType=LEADER_MITHRIDATES_I_PARTHIA
 	LeaderName=TXT_KEY_LEADER_MITHRIDATES_I_PARTHIA
-	CivDesc=TXT_KEY_CIV_TRANSOXIANA_DESC
-	CivShortDesc=TXT_KEY_CIV_SHORT_TRANSOXIANA_DESC
-	CivAdjective=TXT_KEY_CIV_TRANSOXIANA_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/transoxiana.dds
+	CivDesc=Tocharian Tribes
+	CivShortDesc=Tocharians
+	CivAdjective=Tocharian
+	FlagDecal=Art/Interface/TeamColor/transoxiana_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_TRANSOXIANA
 	Color=PLAYERCOLOR_TRANSOXIANA
@@ -1311,10 +1313,10 @@ BeginPlayer
 	Team=28
 	LeaderType=LEADER_KOXINGA
 	LeaderName=TXT_KEY_LEADER_KOXINGA
-	CivDesc=TXT_KEY_CIV_TAIWAN_DESC
-	CivShortDesc=TXT_KEY_CIV_TAIWAN_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_TAIWAN_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Taiwan.dds
+	CivDesc=Taiwanese Tribes
+	CivShortDesc=Taiwan
+	CivAdjective=Taiwanese
+	FlagDecal=Art/Interface/TeamColor/Taiwan_def.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_TAIWAN
 	Color=PLAYERCOLOR_DARK_INDIGO_AND_WHITE
@@ -1338,10 +1340,10 @@ BeginPlayer
 	Team=29
 	LeaderType=LEADER_GOJONG
 	LeaderName=TXT_KEY_LEADER_GOJONG
-	CivDesc=Choson Empire
-	CivShortDesc=Choson
-	CivAdjective=Choson
-	FlagDecal=Art/Interface/TeamColor/korea.dds
+	CivDesc=Mumun Tribes
+	CivShortDesc=Mumun
+	CivAdjective=Mumun
+	FlagDecal=Art/Interface/TeamColor/korea_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_KOREA
 	Color=PLAYERCOLOR_PURPLE
@@ -1364,10 +1366,10 @@ BeginPlayer
 	Team=30
 	LeaderType=LEADER_SONG_HUIZONG
 	LeaderName=TXT_KEY_LEADER_SONG_HUIZONG
-	CivDesc=South Chinese Empire
-	CivShortDesc=South China
-	CivAdjective=South Chinese
-	FlagDecal=Art/Interface/TeamColor/FlagDECAL_South_Wu.dds
+	CivDesc=Yue Tribes
+	CivShortDesc=Yue
+	CivAdjective=Yue
+	FlagDecal=Art/Interface/TeamColor/South_China_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_SOUTH_CHINA
 	Color=PLAYERCOLOR_SOUTH_CHINA
@@ -1390,10 +1392,10 @@ BeginPlayer
 	Team=31
 	LeaderType=LEADER_JAMES_IV_SCOTLAND
 	LeaderName=TXT_KEY_LEADER_JAMES_IV_SCOTLAND
-	CivDesc=TXT_KEY_CIV_CELT_DESC
-	CivShortDesc=TXT_KEY_CIV_CELT_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_CELT_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/celtia.dds
+	CivDesc=Celtic Tribes
+	CivShortDesc=Celtia
+	CivAdjective=Celtic
+	FlagDecal=Art/Interface/TeamColor/celts_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_CELT
 	Color=PLAYERCOLOR_LIGHT_GRAY
@@ -1417,10 +1419,10 @@ BeginPlayer
 	Team=32
 	LeaderType=LEADER_BOHDAN_KHMELNYTSKY
 	LeaderName=TXT_KEY_LEADER_BOHDAN_KHMELNYTSKY
-	CivDesc=TXT_KEY_CIV_UKRAINE_DESC
-	CivShortDesc=TXT_KEY_CIV_UKRAINE_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_UKRAINE_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/ukraine.dds
+	CivDesc=Ukrainian Tribes
+	CivShortDesc=Ukraine
+	CivAdjective=Ukrainian
+	FlagDecal=Art/Interface/TeamColor/ukraine_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_UKRAINE
 	Color=PLAYERCOLOR_UKRAINE
@@ -1443,10 +1445,10 @@ BeginPlayer
 	Team=33
 	LeaderType=LEADER_AKBAR
 	LeaderName=TXT_KEY_LEADER_AKBAR
-	CivDesc=TXT_KEY_CIV_MUGHAL_DESC
-	CivShortDesc=TXT_KEY_CIV_MUGHAL_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_MUGHAL_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/mughal.dds
+	CivDesc=Mughal Tribes
+	CivShortDesc=Mughalistan
+	CivAdjective=Mughal
+	FlagDecal=Art/Interface/TeamColor/Mughal_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_MUGHAL
 	Color=PLAYERCOLOR_CULTURE_STORED_AND_WHITE
@@ -1469,11 +1471,11 @@ BeginPlayer
 	Team=34
 	LeaderType=LEADER_SPEARTHROWER_OWL
 	LeaderName=TXT_KEY_LEADER_SPEARTHROWER_OWL
-	CivDesc=TXT_KEY_CIV_MAYA_DESC
-	CivShortDesc=TXT_KEY_CIV_MAYA_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_MAYA_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Maya.dds
-	WhiteFlag=0
+	CivDesc=Maya Tribes
+	CivShortDesc=Maya
+	CivAdjective=Maya
+	FlagDecal=Art/Interface/TeamColor/Maya_tri.dds
+	WhiteFlag=1
 	CivType=CIVILIZATION_MAYA
 	Color=PLAYERCOLOR_MIDDLE_CYAN
 	ArtStyle=ARTSTYLE_MESOAMERICA
@@ -1494,10 +1496,10 @@ BeginPlayer
 	Team=35
 	LeaderType=LEADER_BELA_IV
 	LeaderName=TXT_KEY_LEADER_BELA_IV
-	CivDesc=TXT_KEY_CIV_HUNGARY_DESC
-	CivShortDesc=TXT_KEY_CIV_HUNGARY_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_HUNGARY_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/FlagDecal_Hungary.dds
+	CivDesc=Magyar Tribes
+	CivShortDesc=Magyars
+	CivAdjective=Magyar
+	FlagDecal=Art/Interface/TeamColor/Hungary_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_HUNGARY
 	Color=PLAYERCOLOR_HUNGARY
@@ -1519,11 +1521,11 @@ BeginPlayer
 	Team=36
 	LeaderType=LEADER_ABDELKADER
 	LeaderName=TXT_KEY_LEADER_ABDELKADER
-	CivDesc=TXT_KEY_CIV_BERBER_DESC
-	CivShortDesc=TXT_KEY_CIV_BERBER_SHORT_DESC
-	CivAdjective=TXT_KEY_CIV_BERBER_ADJECTIVE
-	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Berber.dds
-	WhiteFlag=0
+	CivDesc=Berber Tribes
+	CivShortDesc=Berbers
+	CivAdjective=Berber
+	FlagDecal=Art/Interface/TeamColor/Berber_tri.dds
+	WhiteFlag=1
 	CivType=CIVILIZATION_BERBER
 	Color=PLAYERCOLOR_BERBER
 	ArtStyle=ARTSTYLE_MIDDLE_EAST
@@ -1542,6 +1544,26 @@ BeginPlayer
 EndPlayer
 BeginPlayer
 	Team=37
+	LeaderType=LEADER_DOM_PEDRO
+	LeaderName=TXT_KEY_LEADER_DOM_PEDRO
+	CivDesc=Amazonian Tribes
+	CivShortDesc=Brazil
+	CivAdjective=Brazilian
+	FlagDecal=Art/Interface/TeamColor/Brazil_tri.dds
+	WhiteFlag=1
+	CivType=CIVILIZATION_BRAZIL
+	Color=PLAYERCOLOR_BRAZIL
+	ArtStyle=ARTSTYLE_SOUTH_AMERICA
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=0
+	StartingEra=ERA_ANCIENT
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_RULEOFFEAR
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -44473,21 +44495,25 @@ BeginPlot
 	x=85,y=35
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=85,y=36
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=85,y=37
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=85,y=38
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=85,y=39
@@ -44957,13 +44983,6 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_SCOUT_AFRICA, UnitOwner=18, (Cetshwayo)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT2
-		FacingDirection=4
-		UnitAIType=UNITAI_EXPLORE
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_ZULU_WARRIOR, UnitOwner=18, (Cetshwayo)
 		Level=1, Experience=0
 		FacingDirection=4
@@ -45033,21 +45052,47 @@ BeginPlot
 	BonusType=BONUS_ALUMINUM
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=86,y=36
 	TerrainType=TERRAIN_COAST
 	PlotType=3
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=86,y=37
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_WARRIOR, UnitOwner=37, (Pedro II)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_POOR_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WARRIOR, UnitOwner=37, (Pedro II)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_POOR_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SETTLER, UnitOwner=37, (Pedro II)
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_SETTLE
+	EndUnit
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=86,y=38
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=86,y=39
@@ -45592,22 +45637,26 @@ BeginPlot
 	x=87,y=35
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=87,y=36
 	TerrainType=TERRAIN_COAST
 	PlotType=3
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=87,y=37
 	TerrainType=TERRAIN_PLAINS
-	PlotType=2
+	PlotType=1
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=87,y=38
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_PLAINS
-	PlotType=2
+	PlotType=1
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=87,y=39
@@ -45668,20 +45717,13 @@ BeginPlot
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_SCOUT_AFRICA, UnitOwner=12, (Ahmad al-Mansur)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT2
-		FacingDirection=4
-		UnitAIType=UNITAI_EXPLORE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_MALI_WARRIOR, UnitOwner=12, (Ahmad al-Mansur)
+		UnitType=UNIT_MALI_WARRIOR, UnitOwner=12, (Askia Muhammad I)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_AFRICAN_SETTLER, UnitOwner=12, (Ahmad al-Mansur)
+		UnitType=UNIT_AFRICAN_SETTLER, UnitOwner=12, (Askia Muhammad I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -46179,16 +46221,19 @@ BeginPlot
 	x=88,y=35
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=88,y=36
+	BonusType=BONUS_COW
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	TeamReveal=37,
 EndPlot
 BeginPlot
 	x=88,y=37
 	TerrainType=TERRAIN_PLAINS
-	PlotType=2
+	PlotType=1
 EndPlot
 BeginPlot
 	x=88,y=38
@@ -58814,6 +58859,7 @@ BeginPlot
 	BeginUnit
 		UnitType=UNIT_WARRIOR_TURK, UnitOwner=22, (Alp Arslan)
 		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_RAIDER1
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
@@ -60109,6 +60155,7 @@ BeginPlot
 	BeginUnit
 		UnitType=UNIT_NORDIC_WARRIOR, UnitOwner=24, (Stephen Bathory)
 		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_RAIDER1
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
@@ -64677,13 +64724,6 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_SCOUT_ASIAN, UnitOwner=1, (Minamoto no Yoritomo)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT2
-		FacingDirection=4
-		UnitAIType=UNITAI_EXPLORE
-	EndUnit
 	BeginUnit
 		UnitType=UNIT_WARRIOR, UnitOwner=1, (Minamoto no Yoritomo)
 		Level=1, Experience=0
@@ -76048,13 +76088,6 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_SCOUT_ASIAN, UnitOwner=29, (Gojong)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT2
-		FacingDirection=4
-		UnitAIType=UNITAI_EXPLORE
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_WARRIOR, UnitOwner=29, (Gojong)
 		Level=1, Experience=0
 		FacingDirection=4
@@ -82456,13 +82489,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_SCOUT_ASIAN, UnitOwner=15, (Ming Yongle)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT2
-		FacingDirection=4
-		UnitAIType=UNITAI_EXPLORE
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_WARRIOR, UnitOwner=15, (Ming Yongle)
 		Level=1, Experience=0
 		FacingDirection=4
@@ -83937,13 +83963,6 @@ BeginPlot
 	x=156,y=54
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	BeginUnit
-		UnitType=UNIT_SCOUT_ASIAN, UnitOwner=30, (Song Huizong)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT2
-		FacingDirection=4
-		UnitAIType=UNITAI_EXPLORE
-	EndUnit
 	BeginUnit
 		UnitType=UNIT_WARRIOR, UnitOwner=30, (Song Huizong)
 		Level=1, Experience=0
@@ -88732,13 +88751,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_SCOUT_ASIAN, UnitOwner=28, (Koxinga)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT2
-		FacingDirection=4
-		UnitAIType=UNITAI_EXPLORE
-	EndUnit
-	BeginUnit
 		UnitType=UNIT_WARRIOR, UnitOwner=28, (Koxinga)
 		Level=1, Experience=0
 		FacingDirection=4
@@ -91411,54 +91423,54 @@ EndPlot
 BeginSign
 	plotX=127
 	plotY=55
-	playerType=-1
+	playerType=-1, (Barbarian)
 	caption=Paleothetys Ocean
 EndSign
 BeginSign
 	plotX=131
 	plotY=34
-	playerType=-1
+	playerType=-1, (Barbarian)
 	caption=Tethys Ocean
 EndSign
 BeginSign
 	plotX=13
 	plotY=74
-	playerType=-1
+	playerType=-1, (Barbarian)
 	caption=Panthalassic Ocean
 EndSign
 BeginSign
 	plotX=13
 	plotY=56
-	playerType=-1
+	playerType=-1, (Barbarian)
 	caption=Panthalassic Ocean
 EndSign
 BeginSign
 	plotX=13
 	plotY=19
-	playerType=-1
+	playerType=-1, (Barbarian)
 	caption=Panthalassic Ocean
 EndSign
 BeginSign
 	plotX=88
 	plotY=42
-	playerType=-1
+	playerType=-1, (Barbarian)
 	caption=Gondwana
 EndSign
 BeginSign
 	plotX=77
 	plotY=70
-	playerType=-1
+	playerType=-1, (Barbarian)
 	caption=Laurasia
 EndSign
 BeginSign
 	plotX=105
 	plotY=57
-	playerType=-1
+	playerType=-1, (Barbarian)
 	caption=Tethys Seaway
 EndSign
 BeginSign
 	plotX=82
 	plotY=63
-	playerType=-1
+	playerType=-1, (Barbarian)
 	caption=Pangean Mountains
 EndSign
