@@ -1321,6 +1321,19 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 	int iDefenderOdds;
 
 	getDefenderCombatValues(*pDefender, pPlot, iAttackerStrength, iAttackerFirepower, iDefenderOdds, iDefenderStrength, iAttackerDamage, iDefenderDamage, &cdDefenderDetails);
+	
+	if (iDefenderOdds > 950)
+	{
+		int iProbNudge = (25 - std::abs(975 - iDefenderOdds))/2;
+		iDefenderOdds += iProbNudge;
+	}
+	
+	if (iDefenderOdds < 50)
+	{
+		int iProbNudge = std::abs(25 - iDefenderOdds)/2;
+		iDefenderOdds -= iProbNudge;
+	}	
+	
 	int iAttackerKillOdds = iDefenderOdds * (100 - withdrawalProbability()) / 100;
 
 	if (isHuman() || pDefender->isHuman())

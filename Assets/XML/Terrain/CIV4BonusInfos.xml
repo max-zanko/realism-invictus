@@ -630,7 +630,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
-			<iEpidemicModifier>-5</iEpidemicModifier>
+			<iEpidemicModifier>-10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>4</iPlacementOrder>
 			<iConstAppearance>50</iConstAppearance>
@@ -688,7 +688,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>1</iHealth>
-			<iEpidemicModifier>-5</iEpidemicModifier>
+			<iEpidemicModifier>-10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>6</iPlacementOrder>
 			<iConstAppearance>50</iConstAppearance>
@@ -800,7 +800,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>4</iPlacementOrder>
 			<iConstAppearance>50</iConstAppearance>
@@ -872,7 +872,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>1</iHealth>
-			<iEpidemicModifier>-5</iEpidemicModifier>
+			<iEpidemicModifier>-10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>6</iPlacementOrder>
 			<iConstAppearance>50</iConstAppearance>
@@ -930,7 +930,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>4</iPlacementOrder>
 			<iConstAppearance>50</iConstAppearance>
@@ -1001,7 +1001,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>1</iHealth>
-			<iEpidemicModifier>-5</iEpidemicModifier>
+			<iEpidemicModifier>-10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>6</iPlacementOrder>
 			<iConstAppearance>50</iConstAppearance>
@@ -1193,7 +1193,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>4</iPlacementOrder>
 			<iConstAppearance>50</iConstAppearance>
@@ -1886,7 +1886,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
-			<iEpidemicModifier>-5</iEpidemicModifier>
+			<iEpidemicModifier>-10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>5</iPlacementOrder>
 			<iConstAppearance>50</iConstAppearance>
@@ -2188,7 +2188,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
-			<iEpidemicModifier>-5</iEpidemicModifier>
+			<iEpidemicModifier>-10</iEpidemicModifier>
 			<iHappiness>1</iHappiness>
 			<iPlacementOrder>4</iPlacementOrder>
 			<iConstAppearance>40</iConstAppearance>
@@ -2250,7 +2250,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>0</iHealth>
-			<iEpidemicModifier>-5</iEpidemicModifier>
+			<iEpidemicModifier>-10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>5</iPlacementOrder>
 			<iConstAppearance>40</iConstAppearance>
@@ -2658,7 +2658,7 @@
 			<iAITradeModifier>0</iAITradeModifier>
 			<iAIObjective>0</iAIObjective>
 			<iHealth>1</iHealth>
-			<iEpidemicModifier>-5</iEpidemicModifier>
+			<iEpidemicModifier>-10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>-1</iPlacementOrder>
 			<iConstAppearance>0</iConstAppearance>

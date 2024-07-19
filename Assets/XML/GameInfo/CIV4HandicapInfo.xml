@@ -29,7 +29,7 @@
 			<iCivicUpkeepPercent>50</iCivicUpkeepPercent>
 			<iInflationPercent>60</iInflationPercent>
 			<iMetricChangePercent>60</iMetricChangePercent>
-			<iEpidemicBaseRate>-30</iEpidemicBaseRate>
+			<iEpidemicBaseRate>-20</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
 			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
@@ -325,7 +325,7 @@
 			<iCivicUpkeepPercent>90</iCivicUpkeepPercent>
 			<iInflationPercent>95</iInflationPercent>
 			<iMetricChangePercent>95</iMetricChangePercent>
-			<iEpidemicBaseRate>0</iEpidemicBaseRate>
+			<iEpidemicBaseRate>-10</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
 			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
@@ -418,7 +418,7 @@
 			<iCivicUpkeepPercent>95</iCivicUpkeepPercent>
 			<iInflationPercent>100</iInflationPercent>
 			<iMetricChangePercent>100</iMetricChangePercent>
-			<iEpidemicBaseRate>10</iEpidemicBaseRate>
+			<iEpidemicBaseRate>0</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
 			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
@@ -516,7 +516,7 @@
 			<iCivicUpkeepPercent>100</iCivicUpkeepPercent>
 			<iInflationPercent>100</iInflationPercent>
 			<iMetricChangePercent>100</iMetricChangePercent>
-			<iEpidemicBaseRate>20</iEpidemicBaseRate>
+			<iEpidemicBaseRate>0</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
 			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
@@ -618,7 +618,7 @@
 			<iCivicUpkeepPercent>100</iCivicUpkeepPercent>
 			<iInflationPercent>100</iInflationPercent>
 			<iMetricChangePercent>100</iMetricChangePercent>
-			<iEpidemicBaseRate>30</iEpidemicBaseRate>
+			<iEpidemicBaseRate>10</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
 			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
@@ -724,7 +724,7 @@
 			<iCivicUpkeepPercent>100</iCivicUpkeepPercent>
 			<iInflationPercent>100</iInflationPercent>
 			<iMetricChangePercent>100</iMetricChangePercent>
-			<iEpidemicBaseRate>40</iEpidemicBaseRate>
+			<iEpidemicBaseRate>10</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
 			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
@@ -830,7 +830,7 @@
 			<iCivicUpkeepPercent>100</iCivicUpkeepPercent>
 			<iInflationPercent>100</iInflationPercent>
 			<iMetricChangePercent>100</iMetricChangePercent>
-			<iEpidemicBaseRate>50</iEpidemicBaseRate>
+			<iEpidemicBaseRate>20</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
 			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>

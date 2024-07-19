@@ -4134,6 +4134,10 @@
 					<UnitType>UNIT_CHARIOT_DUTCH</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_HORSE_COMPANION</UnitClassType>
+					<UnitType>UNIT_HORSE_COMPANION_CELT</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_MEDIUM_CAVALRY</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>

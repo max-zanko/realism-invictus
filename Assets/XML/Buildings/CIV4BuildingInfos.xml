@@ -13937,7 +13937,7 @@
 			<iHealth>2</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
-			<iEpidemicModifier>-25</iEpidemicModifier>
+			<iEpidemicModifier>-30</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
 			<iGlobalHappiness>0</iGlobalHappiness>
@@ -14141,7 +14141,7 @@
 			<iHealth>2</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
-			<iEpidemicModifier>-25</iEpidemicModifier>
+			<iEpidemicModifier>-30</iEpidemicModifier>
 			<iHappiness>1</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
 			<iGlobalHappiness>0</iGlobalHappiness>

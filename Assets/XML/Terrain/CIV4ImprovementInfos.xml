@@ -1063,7 +1063,7 @@
 			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>5</iPillageGold>
-			<iEpidemicModifier>-5</iEpidemicModifier>
+			<iEpidemicModifier>-10</iEpidemicModifier>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids/>
 			<FeatureMakesValids>
@@ -2211,7 +2211,7 @@
 			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>10</iPillageGold>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>0</iEpidemicModifier>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids/>
 			<FeatureMakesValids/>
@@ -2414,7 +2414,7 @@
 			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>15</iPillageGold>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>0</iEpidemicModifier>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids/>
 			<FeatureMakesValids/>
@@ -2543,7 +2543,7 @@
 			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>15</iPillageGold>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>0</iEpidemicModifier>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids/>
 			<FeatureMakesValids/>
@@ -4479,7 +4479,7 @@
 			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>5</iPillageGold>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>0</iEpidemicModifier>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids/>
 			<FeatureMakesValids/>
@@ -4613,7 +4613,7 @@
 			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>5</iPillageGold>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>0</iEpidemicModifier>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids/>
 			<FeatureMakesValids/>
@@ -4704,7 +4704,7 @@
 			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>5</iPillageGold>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>10</iEpidemicModifier>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids/>
 			<FeatureMakesValids/>
@@ -4827,7 +4827,7 @@
 			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>1</iHappiness>
 			<iPillageGold>5</iPillageGold>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>10</iEpidemicModifier>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids/>
 			<FeatureMakesValids/>
@@ -4914,7 +4914,7 @@
 			<iDefenseModifier>0</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>5</iPillageGold>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>10</iEpidemicModifier>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids/>
 			<FeatureMakesValids/>
@@ -5918,7 +5918,7 @@
 			<iDefenseModifier>15</iDefenseModifier>
 			<iHappiness>0</iHappiness>
 			<iPillageGold>20</iPillageGold>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>10</iEpidemicModifier>
 			<bOutsideBorders>0</bOutsideBorders>
 			<TerrainMakesValids/>
 			<FeatureMakesValids/>

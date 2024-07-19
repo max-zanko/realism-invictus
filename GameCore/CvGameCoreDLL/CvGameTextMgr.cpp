@@ -506,7 +506,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	{
 		iSum = iSum + iTemp;
 		iCount++;
-		szTempBuffer.Format(L"%+.2f", iTemp*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iTemp*100/iRandBase);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_BASE_RATE", szTempBuffer.GetCString()));
 	}
 
@@ -517,7 +517,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	{
 		iSum = iSum + iTemp;
 		iCount++;
-		szTempBuffer.Format(L"%+.2f", iTemp*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iTemp*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_POPULATION_RATE", szTempBuffer.GetCString()));
 	}
@@ -530,7 +530,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	{
 		iSum = iSum + iTemp;
 		iCount++;
-		szTempBuffer.Format(L"%+.2f", iTemp*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iTemp*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_UNHEALTH_RATE", szTempBuffer.GetCString()));
 	}
@@ -549,7 +549,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	{
 		iSum = iSum + iTemp;
 		iCount++;
-		szTempBuffer.Format(L"%+.2f", iTemp*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iTemp*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_BUILDINGS_MODIFIER", szTempBuffer.GetCString()));
 	}
@@ -572,7 +572,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	{
 		iSum = iSum + iTemp;
 		iCount++;
-		szTempBuffer.Format(L"%+.2f", iTemp*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iTemp*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_TERRAIN_MODIFIER", szTempBuffer.GetCString()));
 	}
@@ -595,7 +595,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	{
 		iSum = iSum + iTemp;
 		iCount++;
-		szTempBuffer.Format(L"%+.2f", iTemp*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iTemp*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_IMPROVEMENT_MODIFIER", szTempBuffer.GetCString()));
 	}
@@ -613,7 +613,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	{
 		iSum = iSum + iTemp;
 		iCount++;
-		szTempBuffer.Format(L"%+.2f", iTemp*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iTemp*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_BONUS_MODIFIER", szTempBuffer.GetCString()));
 	}
@@ -624,7 +624,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	{
 		iSum = iSum + iTemp;
 		iCount++;
-		szTempBuffer.Format(L"%+.2f", iTemp*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iTemp*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_PLAYER_MODIFIER", szTempBuffer.GetCString()));
 	}
@@ -647,7 +647,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	{
 		iSum = iSum + iTemp;
 		iCount++;
-		szTempBuffer.Format(L"%+.2f", iTemp*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iTemp*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_TRADE_MODIFIER", szTempBuffer.GetCString()));
 	}
@@ -668,7 +668,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	{
 		iSum = iSum + iTemp;
 		iCount++;
-		szTempBuffer.Format(L"%+.2f", iTemp*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iTemp*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_OTHER_MODIFIER", szTempBuffer.GetCString()));
 	}
@@ -676,12 +676,48 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	// total value of the above modifiers
 	if (iCount != 0)
 	{
-		szTempBuffer.Format(L"%+.2f", iSum*100.0/iRandBase);
+		szTempBuffer.Format(L"%d", iSum*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_TOTAL_MODIFIERS", szTempBuffer.GetCString()));
 	}
 
+	if ((iCount != 0) && (GC.getDefineINT("EPIDEMIC_RANDOM_ROUND") == 2))
+	{
+
+		float y = 2 * (float)iSum / 10;
+		float iProb = 0;
+		
+		if (y < 0) 
+		{
+			iProb = 0;
+		} 
+		else if (y <= 100) 
+		{
+			iProb = (y * y + 2 * y + 1) / 204;
+		} 
+		else if (y <= 200) 
+		{
+			iProb = (1 - ((201 - y) * (201 - y) / 20402)) * 100;
+		} 
+		else 
+		{
+			iProb = 100;
+		}
+		
+		szTempBuffer.Format(L"%.2f", iProb);
+		szBuffer.append(NEWLINE);
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_PROBABILITY", szTempBuffer.GetCString()));
+	}
+
+	if ((iCount != 0) && (GC.getDefineINT("EPIDEMIC_RANDOM_ROUND") == 1))
+	{
+		szTempBuffer.Format(L"%+.1f", iSum*100.0/iRandBase);
+		szBuffer.append(NEWLINE);
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_PROBABILITY", szTempBuffer.GetCString()));		
+	}
 	return;
 }
 // MOD - END - Epidemics
@@ -6818,7 +6854,7 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 		// Epidemic system by Mexico
 		if (kTrait.getGlobalEpidemicModifier() != 0)
 		{
-			szTempBuffer.Format(L"%+.2f", (kTrait.getGlobalEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+			szTempBuffer.Format(L"%+d", (kTrait.getGlobalEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
 			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_GLOBAL_EPIDEMIC_MODIFIER", szTempBuffer.GetCString()));
 		}
 		// MOD - END - Epidemics
@@ -8860,7 +8896,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 	if (kCivic.getGlobalEpidemicModifier() != 0)
 	{
 		CvWString szTempBuffer;
-		szTempBuffer.Format(L"%+.2f", (kCivic.getGlobalEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (kCivic.getGlobalEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
 		szHelpText.append(NEWLINE);
 		szHelpText.append(gDLL->getText("TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER", szTempBuffer.GetCString()));
 	}
@@ -12809,14 +12845,14 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	// Epidemic system by Mexico
 	if (kBuilding.getEpidemicModifier() != 0)
 	{
-		szTempBuffer.Format(L"%+.2f", (kBuilding.getEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (kBuilding.getEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_CITY_EPIDEMIC_MODIFIER", szTempBuffer.GetCString()));
 	}
 
 	if (kBuilding.getGlobalEpidemicModifier() != 0)
 	{
-		szTempBuffer.Format(L"%+.2f", (kBuilding.getGlobalEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (kBuilding.getGlobalEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER", szTempBuffer.GetCString()));
 	}
@@ -14601,7 +14637,7 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 	// Epidemic system by Mexico
 	if (kProject.getGlobalEpidemicModifier() != 0)
 	{
-		szTempBuffer.Format(L"%+.2f", (kProject.getGlobalEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (kProject.getGlobalEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER", szTempBuffer.GetCString()));
 	}
@@ -16168,7 +16204,7 @@ void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, b
 		// Epidemic system by Mexico
 		if (kBonus.getEpidemicModifier() != 0)
 		{
-			szTempBuffer.Format(L"%+.2f", (kBonus.getEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+			szTempBuffer.Format(L"%+d", (kBonus.getEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_BONUS_EPIDEMIC_MODIFIER", szTempBuffer.GetCString()));
 
@@ -17038,7 +17074,7 @@ void CvGameTextMgr::buildEpidemicGlobalModifierString(CvWStringBuffer &szBuffer,
 		}
 		
 		CvWString szTempBuffer;
-		szTempBuffer.Format(L"%+.2f", (GC.getTechInfo(eTech).getGlobalEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (GC.getTechInfo(eTech).getGlobalEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
 		szBuffer.append(gDLL->getText("TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER", szTempBuffer.GetCString()));
 	}
 }
@@ -18097,7 +18133,7 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		// Epidemic system by Mexico
 		if (kImprovement.getEpidemicModifier() != 0)
 		{
-			szTempBuffer.Format(L"%+.2f", (kImprovement.getEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+			szTempBuffer.Format(L"%+d", (kImprovement.getEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_EPIDEMIC_MODIFIER", szTempBuffer.GetCString()));
 		}
@@ -18806,7 +18842,7 @@ void CvGameTextMgr::setFeatureHelp(CvWStringBuffer &szBuffer, FeatureTypes eFeat
 	if (feature.getEpidemicModifier() != 0)
 	{
 		CvWString szTempBuffer;
-		szTempBuffer.Format(L"%+.2f", (feature.getEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		szTempBuffer.Format(L"%+d", (feature.getEpidemicModifier() * 100.0f) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
 		szBuffer.append(gDLL->getText("TXT_KEY_FEATURE_EPIDEMIC", szTempBuffer.GetCString()));
 	}
 	// MOD - END - Epidemics
@@ -19077,19 +19113,19 @@ void CvGameTextMgr::setHandicapHelp(CvWStringBuffer &szBuffer, HandicapTypes eHa
 	// MOD - START - Epidemics
 	const int iRandBase = GC.getDefineINT("EPIDEMIC_RAND_BASE");
 
-	szTemp.Format(L"%.2f", (kHandicap.getEpidemicBaseRate() * 100.0f) / iRandBase);
+	szTemp.Format(L"%d", (kHandicap.getEpidemicBaseRate() * 100.0f) / iRandBase);
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_HANDICAP_EPIDEMIC_BASE_RATE", szTemp.GetCString()));
 
-	szTemp.Format(L"%.2f", (kHandicap.getEpidemicPopulationRate() * 100.0f) / iRandBase);
+	szTemp.Format(L"%d", (kHandicap.getEpidemicPopulationRate() * 100.0f) / iRandBase);
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_HANDICAP_EPIDEMIC_POPULATION_RATE", szTemp.GetCString()));
 
-	szTemp.Format(L"%.2f", (kHandicap.getEpidemicUnhealthRate() * 100.0f) / iRandBase);
+	szTemp.Format(L"%d", (kHandicap.getEpidemicUnhealthRate() * 100.0f) / iRandBase);
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_HANDICAP_EPIDEMIC_UNHEALTH_RATE", szTemp.GetCString()));
 
-	szTemp.Format(L"%.2f", (kHandicap.getEpidemicTradeRouteRate() * 100.0f) / iRandBase);
+	szTemp.Format(L"%d", (kHandicap.getEpidemicTradeRouteRate() * 100.0f) / iRandBase);
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_HANDICAP_EPIDEMIC_TRADE_ROUTE_RATE", szTemp.GetCString()));
 	// MOD - END - Epidemics
