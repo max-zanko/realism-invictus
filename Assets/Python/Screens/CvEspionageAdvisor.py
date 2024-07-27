@@ -131,9 +131,9 @@ class CvEspionageAdvisor:
 			self.X_LEFT_PANE, self.Y_LEFT_PANE, self.W_LEFT_PANE, self.H_LEFT_PANE, PanelStyles.PANEL_STYLE_MAIN )
 
 		self.X_SCROLL = self.X_LEFT_PANE + 20
-		self.Y_SCROLL= 90
-		self.W_SCROLL= 380
-		self.H_SCROLL= self.H_SCREEN - 188
+		self.Y_SCROLL = 90
+		self.W_SCROLL = 380
+		self.H_SCROLL = self.H_SCREEN - 188
 
 		self.szScrollPanel = "ScrollPanel"
 		screen.addPanel( self.szScrollPanel, "", "", true, true,
@@ -286,8 +286,12 @@ class CvEspionageAdvisor:
 				szName = "LeaderImage%d" %(iPlayerID)
 				self.aszLeaderImages.append(szName)
 
-				screen.addCheckBoxGFCAt(attach, szName, gc.getLeaderHeadInfo(gc.getPlayer(iPlayerID).getLeaderType()).getButton(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
-					iX +21 , iY - 11, 32, 32, WidgetTypes.WIDGET_GENERAL, self.iLeaderImagesID, iPlayerID, ButtonStyles.BUTTON_STYLE_LABEL, False)
+				if (self.H_SCREEN > 800):
+					screen.addCheckBoxGFCAt(attach, szName, gc.getLeaderHeadInfo(gc.getPlayer(iPlayerID).getLeaderType()).getButton(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+					iX + 5 , iY - 11, 48, 48, WidgetTypes.WIDGET_GENERAL, self.iLeaderImagesID, iPlayerID, ButtonStyles.BUTTON_STYLE_LABEL, False)
+				else: 
+					screen.addCheckBoxGFCAt(attach, szName, gc.getLeaderHeadInfo(gc.getPlayer(iPlayerID).getLeaderType()).getButton(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
+					iX + 21 , iY - 11, 32, 32, WidgetTypes.WIDGET_GENERAL, self.iLeaderImagesID, iPlayerID, ButtonStyles.BUTTON_STYLE_LABEL, False)					
 				if (self.iTargetPlayer == iPlayerID):
 					screen.setState(szName, true)
 
