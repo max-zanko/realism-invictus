@@ -14989,6 +14989,46 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	iValue += (GC.getCivicInfo(eCivic).getAIWeight() * iCities);
 
 	// K-Mod: civic anger is counted somewhere else
+
+	if (kCivic.isCommunist())
+	{
+		for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+			CvTeam& kLoopTeam = GET_TEAM(kLoopPlayer.getTeam());
+			if (kLoopPlayer.isAlive())
+			{
+				if (kLoopTeam.isHasMet(getTeam()))
+				{
+					// Vassals of communist overlords will always be communist and vice versa
+					if (kTeam.isVassal(kLoopPlayer.getTeam()))
+					{
+						if (kLoopPlayer.isCommunist())
+						{
+							iValue += 1000;
+						}
+						else
+						{
+							iValue -= 1000;
+						}
+					}
+					// We don't want to spoil relations with our good friends
+					if (AI_getAttitude((PlayerTypes)iI) == ATTITUDE_FRIENDLY )
+					{
+						if (kLoopPlayer.isCommunist())
+						{
+							iValue += 100;
+						}
+						else
+						{
+							iValue -= 100;
+						}
+					}
+				}
+			}
+		}
+	}
+
 	//iValue += (getCivicPercentAnger(eCivic) / 10);
 
 	iValue += -(GC.getCivicInfo(eCivic).getAnarchyLength() * iCities);

@@ -2518,6 +2518,12 @@ public:
 	float getVisibilityPriority() const;
 
 	bool isTeamShare() const;				// Exposed to Python
+
+	// MOD - START - Congestion
+	int getInsideCityCongestionThresholdChange() const;
+	int getOutsideCityCongestionThresholdChange() const;
+	// MOD - END - Congestion
+
 	// MOD - START - Unique Buildings
 	bool isUniqueBuilding() const; // Exposed to Python
 	// MOD - END - Unique Buildings
@@ -2961,6 +2967,11 @@ protected:
 
 	float m_fVisibilityPriority;
 
+// MOD - START - Congestion
+	int m_iInsideCityCongestionThresholdChange;
+	int m_iOutsideCityCongestionThresholdChange;
+// MOD - END - Congestion
+	
 	// MOD - START - Unique Buildings
 	bool m_bUniqueBuilding;
 	// MOD - END - Unique Buildings

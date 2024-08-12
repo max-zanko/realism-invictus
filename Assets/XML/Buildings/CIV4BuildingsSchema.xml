@@ -236,6 +236,8 @@
 	<!-- MOD - START - Military Disciplines -->
 	<ElementType name="bMilitaryDiscipline" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Military Disciplines -->
+	<ElementType name="iInsideCityCongestionThresholdChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iOutsideCityCongestionThresholdChange" content="textOnly" dt:type="int"/>		
 	<ElementType name="bBorderObstacle" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iYield" content="textOnly" dt:type="int"/>
 	<ElementType name="SeaPlotYieldChanges" content="eltOnly">
@@ -632,6 +634,8 @@
 		<!-- MOD - START - Military Disciplines -->
 		<element type="bMilitaryDiscipline"/>
 		<!-- MOD - END - Military Disciplines -->
+		<element type="iInsideCityCongestionThresholdChange" minOccurs="0"/>	
+		<element type="iOutsideCityCongestionThresholdChange" minOccurs="0"/>			
 		<element type="bBorderObstacle"/>
 		<element type="bTeamShare"/>
 		<element type="bWater"/>

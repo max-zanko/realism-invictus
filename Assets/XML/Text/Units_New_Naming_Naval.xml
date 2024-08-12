@@ -6219,30 +6219,6 @@
 			<Plural>0</Plural>
 		</Spanish>
 	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_ICEBREAKER</Tag>
-		<English>Nuclear Icebreaker</English>
-		<French>
-			<Text>Nuclear Icebreaker</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
-		<German>
-			<Text>Nuklearer Eisbrecher</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-		<Italian>
-			<Text>Nuclear Icebreaker</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Nuclear Icebreaker</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
-	</TEXT> 	
   <!-- END:   UNITCLASS_ARTILLERY -->
   <!-- BEGIN: UNITCLASS_GUN_BATTERY -->
 

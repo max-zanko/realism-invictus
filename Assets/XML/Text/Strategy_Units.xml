@@ -2311,9 +2311,9 @@ bestimmten Epochen kann aber nicht modernisiert werden.</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ICEBREAKER_STRATEGY</Tag>
-		<English>Der [COLOR_UNIT_TEXT]nukleare Eisbrecher[COLOR_REVERT] can traverse sea ice and break it within the civilization borders for other ships to follow.</English>
+		<English>The [COLOR_UNIT_TEXT]Nuclear Icebreaker[COLOR_REVERT] can traverse sea ice and break it within the civilization borders for other ships to follow.</English>
 		<French>Le [COLOR_UNIT_TEXT]transport[COLOR_REVERT] est un cargo pouvant transporter 4 unit&#233;s et naviguer en haute mer, mais reste extr&#234;mement vuln&#233;rable face aux avions et aux navires de guerre modernes.</French>
-		<German>[COLOR_UNIT_TEXT]Transportschiffe[COLOR_REVERT] kann Meereis durchqueren und es innerhalb der Zivilisationsgrenzen aufbrechen, damit andere Schiffe ihm folgen können.</German>
+		<German>Der [COLOR_UNIT_TEXT]nukleare Eisbrecher[COLOR_REVERT] kann Meereis durchqueren und es innerhalb der Zivilisationsgrenzen aufbrechen, damit andere Schiffe ihm folgen können.</German>
 		<Italian>Il [COLOR_UNIT_TEXT]trasporto[COLOR_REVERT] &#232; una nave mercantile. Pu&#242; trasportare fino a quattro unit&#224; e pu&#242; transitare sulle caselle oceaniche, ma &#232; estremamente vulnerabile agli attacchi di aerei e navi da guerra moderne.</Italian>
 		<Spanish>El [COLOR_UNIT_TEXT]Transporte[COLOR_REVERT] es un barco de carga. Puede llevar hasta cuatro unidades y entrar en las casillas de oc&#233;ano, pero es muy vulnerable a los aviones y a los barcos de guerra modernos.</Spanish>
 	</TEXT>

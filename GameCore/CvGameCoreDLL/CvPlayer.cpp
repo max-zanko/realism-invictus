@@ -8373,6 +8373,11 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pAr
 	pArea->changeCleanPowerCount(getTeam(), ((GC.getBuildingInfo(eBuilding).isAreaCleanPower()) ? iChange : 0));
 	pArea->changeBorderObstacleCount(getTeam(), ((GC.getBuildingInfo(eBuilding).isAreaBorderObstacle()) ? iChange : 0));
 
+	// MOD - START - Congestion
+	changeInsideCityCongestionThreshold(GC.getBuildingInfo(eBuilding).getInsideCityCongestionThresholdChange());
+	changeOutsideCityCongestionThreshold(GC.getBuildingInfo(eBuilding).getOutsideCityCongestionThresholdChange());
+	// MOD - END - Congestion
+	
 	for (int iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
 		changeSeaPlotYield(((YieldTypes)iI), (GC.getBuildingInfo(eBuilding).getGlobalSeaPlotYieldChange(iI) * iChange));

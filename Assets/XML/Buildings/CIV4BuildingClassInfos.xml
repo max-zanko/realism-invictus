@@ -2982,15 +2982,15 @@
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
-			<Type>BUILDINGCLASS_ARTOFWAR</Type>
-			<Description>TXT_KEY_BUILDING_ARTOFWAR</Description>
+			<Type>BUILDINGCLASS_ARGEBAM</Type>
+			<Description>TXT_KEY_BUILDING_ARGEBAM</Description>
 			<iMaxGlobalInstances>1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iExtraPlayerInstances>0</iExtraPlayerInstances>
 			<bNoLimit>0</bNoLimit>
 			<bMonument>0</bMonument>
-			<DefaultBuilding>BUILDING_ARTOFWAR</DefaultBuilding>
+			<DefaultBuilding>BUILDING_ARGEBAM</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
@@ -3341,6 +3341,18 @@
 			<DefaultBuilding>BUILDING_IMPERIAL</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_DOCTRINE_ARTOFWAR</Type>
+			<Description>TXT_KEY_BUILDING_ARTOFWAR</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>1</bMonument>
+			<DefaultBuilding>BUILDING_ARTOFWAR</DefaultBuilding>
+			<VictoryThresholds/>
+		</BuildingClassInfo>		
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_DOCTRINE_IMPERIAL_EFFECT</Type>
 			<Description>TXT_KEY_BUILDING_IMPERIAL_EFFECT</Description>

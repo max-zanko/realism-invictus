@@ -294,7 +294,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -343,6 +343,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -1464,7 +1468,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -1513,6 +1517,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -2649,7 +2657,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -2698,6 +2706,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -3848,7 +3860,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -3897,6 +3909,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -5009,7 +5025,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -5058,6 +5074,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -6198,7 +6218,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -6247,6 +6267,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -8051,7 +8075,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -8100,6 +8124,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -9630,7 +9658,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -9679,6 +9707,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -10799,7 +10831,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -10848,6 +10880,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -12015,7 +12051,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -12064,6 +12100,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -13177,7 +13217,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -13226,6 +13266,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -14373,7 +14417,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -14422,6 +14466,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -15567,7 +15615,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -15616,6 +15664,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -17952,7 +18004,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_ARTOFWAR</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARGEBAM</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -18045,6 +18097,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_DOCTRINE_IMPERIAL</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_DOCTRINE_ARTOFWAR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>

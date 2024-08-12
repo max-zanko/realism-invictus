@@ -4312,4 +4312,20 @@
 		<Italian>[ICON_BULLET]Pu&#242; distruggere i miglioramenti delle caselle e bombardare le difese cittadine (-%d1_Mod%%/turno)</Italian>
 		<Spanish>[ICON_BULLET]Puede destruir las mejoras de las casillas y bombardear las defensas de las ciudades (-%d1_Mod%%/turno)</Spanish>
 	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COLLATERAL_DAMAGE</Tag>
+		<English>[ICON_BULLET]Causes Collateral Damage (max. %d1%%, %d2 targets)</English>
+		<French>[ICON_BULLET]Provoque des dommages collat&#233;raux (max. %d1%%, %d2 targets)</French>
+		<German>[ICON_BULLET]Verursacht Kollateralschaden (max. %d1%%, %d2 Ziele)</German>
+		<Italian>[ICON_BULLET]Provoca danni collaterali (max. %d1%%, %d2 targets)</Italian>
+		<Spanish>[ICON_BULLET]Inflige da&#241;os colaterales (max. %d1%%, %d2 targets)</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COLLATERAL_DAMAGE_SINGLE</Tag>
+		<English>[ICON_BULLET]Causes Collateral Damage (max. %d1%%, single target)</English>
+		<French>[ICON_BULLET]Provoque des dommages collat&#233;raux (max. %d1%%, %d2 targets)</French>
+		<German>[ICON_BULLET]Verursacht Kollateralschaden (max. %d1%%, einzelnes Ziel)</German>
+		<Italian>[ICON_BULLET]Provoca danni collaterali (max. %d1%%, %d2 targets)</Italian>
+		<Spanish>[ICON_BULLET]Inflige da&#241;os colaterales (max. %d1%%, %d2 targets)</Spanish>
+	</TEXT>	
 </Civ4GameText>

@@ -44,6 +44,22 @@
 					type="string" default="DEFAULT"/>
 			<option id="Combat_SIEGE" key="CombatSIEGE" 
 					type="string" default="DEFAULT"/>
+			<option id="Combat_MOUNTED_LIGHT" key="CombatMOUNTED_LIGHT" 
+					type="string" default="DEFAULT"/>		
+			<option id="Combat_NAVAL_SAILING_SHIP" key="CombatNAVAL_SAILING_SHIP" 
+					type="string" default="DEFAULT"/>		
+			<option id="Combat_NAVAL_TORPEDO_BOAT" key="CombatNAVAL_TORPEDO_BOAT" 
+					type="string" default="DEFAULT"/>	
+			<option id="Combat_NAVAL_DESTROYER" key="CombatNAVAL_DESTROYER" 
+					type="string" default="DEFAULT"/>	
+			<option id="Combat_NAVAL_CRUISER" key="CombatNAVAL_CRUISER" 
+					type="string" default="DEFAULT"/>	
+			<option id="Combat_NAVAL_CAPITAL_SHIP" key="CombatNAVAL_CAPITAL_SHIP" 
+					type="string" default="DEFAULT"/>	
+			<option id="Combat_NAVAL_CARRIER" key="CombatNAVAL_CARRIER" 
+					type="string" default="DEFAULT"/>				
+			<option id="Combat_NAVAL_SUBMARINE" key="CombatNAVAL_SUBMARINE" 
+					type="string" default="DEFAULT"/>						
 			<accessor get="getByCombatType" set="setByCombatType" 
 					  args="combatType" id="Combat_%s"/>
 		</section>

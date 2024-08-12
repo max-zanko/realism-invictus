@@ -10464,29 +10464,5 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>	
-	<!-- END:   UNITCLASS_UCAV -->
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_BLACKBIRD</Tag>
-		<English>SR-71 Blackbird</English>
-		<French>
-			<Text>SR-71 Blackbird</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
-		<German>
-			<Text>SR-71 Blackbird</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-		<Italian>
-			<Text>SR-71 Blackbird</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>SR-71 Blackbird</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
-	</TEXT>		
+	<!-- END:   UNITCLASS_UCAV -->		
 </Civ4GameText>

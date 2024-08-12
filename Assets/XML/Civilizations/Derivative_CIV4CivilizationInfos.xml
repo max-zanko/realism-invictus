@@ -7290,6 +7290,10 @@
 					<UnitType>UNIT_LIGHT_INFANTRY_UKRAINE_VOLHYNIA</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_MORTAR</UnitClassType>
+					<UnitType>UNIT_MORTAR_RUSSIA</UnitType>
+				</Unit>					
+				<Unit>
 					<UnitClassType>UNITCLASS_ARMORED_CAR_WW1</UnitClassType>
 					<UnitType>UNIT_ARMORED_CAR_WW1_RUSSIA</UnitType>
 				</Unit>

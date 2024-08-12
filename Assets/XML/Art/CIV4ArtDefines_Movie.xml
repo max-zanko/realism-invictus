@@ -222,7 +222,7 @@
 		</MovieArtInfo>
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_ARTOFWAR</Type>
-			<Path>Art/Movies/artofwar.bik</Path>
+			<Path>Art/Movies/artofwar.dds</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
@@ -232,7 +232,7 @@
 		</MovieArtInfo>
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_COPERNICUS</Type>
-			<Path>Art/Movies/copernicus.bik</Path>
+			<Path>Art/Movies/uraniborg.bik</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
@@ -1188,7 +1188,12 @@
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_MOAI</Type>
 			<Path>Art/Movies/moai.bik</Path>
-			<KFM>None</KFM>
+			<KFM>None</KFM>			
 		</MovieArtInfo>
+		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_ARGEBAM</Type>
+			<Path>Art/Movies/argebam.bik</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
 	</MovieArtInfos>
 </Civ4ArtDefines>

@@ -67,12 +67,12 @@ def getGridSize(argsList):
 	# Reduce grid sizes by one level.
 	grid_sizes = {
 		WorldSizeTypes.WORLDSIZE_DUEL:		(8,5),
-		WorldSizeTypes.WORLDSIZE_TINY:		(10,6),
-		WorldSizeTypes.WORLDSIZE_SMALL:		(14,8),
+		WorldSizeTypes.WORLDSIZE_TINY:		(9,6),
+		WorldSizeTypes.WORLDSIZE_SMALL:		(12,8),
 		WorldSizeTypes.WORLDSIZE_STANDARD:	(18,12),
-		WorldSizeTypes.WORLDSIZE_LARGE:		(24,14),
-		WorldSizeTypes.WORLDSIZE_HUGE:		(28,18),
-		WorldSizeTypes.WORLDSIZE_GIANT:		(36,22)
+		WorldSizeTypes.WORLDSIZE_LARGE:		(21,14),
+		WorldSizeTypes.WORLDSIZE_HUGE:		(27,18),
+		WorldSizeTypes.WORLDSIZE_GIANT:		(33,22)
 	}
 
 	if (argsList[0] == -1): # (-1,) is passed to function on loads

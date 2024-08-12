@@ -68357,6 +68357,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -68662,6 +68666,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -68979,6 +68987,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -69281,6 +69293,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -69595,6 +69611,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -69902,6 +69922,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -70206,6 +70230,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -70521,6 +70549,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -70826,6 +70858,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -71137,6 +71173,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -71438,6 +71478,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -71746,6 +71790,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -72064,6 +72112,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -72371,6 +72423,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -72694,6 +72750,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -73005,6 +73065,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -73326,6 +73390,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -73632,6 +73700,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -73946,6 +74018,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -74252,6 +74328,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -74564,6 +74644,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -74868,6 +74952,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -75176,6 +75264,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -75476,6 +75568,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -75786,6 +75882,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -76100,6 +76200,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -76406,6 +76510,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -76717,6 +76825,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -77040,6 +77152,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -77358,6 +77474,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -77667,6 +77787,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -77973,6 +78097,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -78291,6 +78419,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -78600,6 +78732,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -78917,6 +79053,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -79220,6 +79360,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -79527,6 +79671,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -79829,6 +79977,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -80141,6 +80293,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -80444,6 +80600,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -80754,6 +80914,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -81060,6 +81224,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -81379,6 +81547,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -81680,6 +81852,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -81992,6 +82168,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -82300,6 +82480,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -82602,6 +82786,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -83305,6 +83493,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -83808,6 +84000,10 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_COASTAL</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -84120,6 +84316,10 @@
 				</Building>
 				<Building>
 					<BuildingType>BUILDING_IMPERIAL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_ARTOFWAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>

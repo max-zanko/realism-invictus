@@ -3432,7 +3432,7 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_JAIL">
 			<Attribute Class="Rotation">0,180</Attribute>
-			<Scale>1.5</Scale>
+			<Scale>1.2</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_BARTER">
 			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT,!ARTSTYLE_AFRICAN,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_ASIAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_BARBARIAN,!ARTSTYLE_EUROPEAN,!ARTSTYLE_RUSSIAN,!ARTSTYLE_INDIA,!ARTSTYLE_NATIVE</Attribute>
@@ -3472,7 +3472,7 @@
 		<ArtRef Name="building:LSYSTEM_TAILOR">			
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/tailor/Textile_Mill.nif</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
-			<Scale>0.4</Scale>
+			<Scale>0.3</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_NATIONAL_EPIC">
 			<Attribute Class="Rotation">0,180</Attribute>
@@ -4471,23 +4471,23 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CEMENT">
 			<Scale>1.70</Scale>
-		</ArtRef>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_FENGSHUI">
 			<Scale>1.10</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CARAVANHOUSE">
 			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_GRECO_ROMAN,!ARTSTYLE_SOUTH_EUROPEAN,!ARTSTYLE_AFRICAN,!ARTSTYLE_EGYPT,!ARTSTYLE_EUROPEAN,!ARTSTYLE_RUSSIAN,!ARTSTYLE_MAGYAR</Attribute>
-			<Scale>1.2</Scale>
+			<Scale>1.3</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CARAVANHOUSE">
 			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN,ARTSTYLE_SOUTH_EUROPEAN</Attribute>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/caravanhouse/caravanroman.nif</Attribute>
-			<Scale>1.2</Scale>
+			<Scale>1.3</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CARAVANHOUSE">
 			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN,ARTSTYLE_EGYPT</Attribute>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/caravanhouse/caravanhouse_afr.nif</Attribute>
-			<Scale>1.2</Scale>
+			<Scale>1.3</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CARAVANHOUSE">
 			<Attribute Class="ArtStyle">ARTSTYLE_EUROPEAN,ARTSTYLE_RUSSIAN,ARTSTYLE_MAGYAR</Attribute>
@@ -5428,7 +5428,7 @@
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Barracks/Barracks_ind.nif</Attribute>
 			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Rotation">0,180</Attribute>
-			<Scale>1.15</Scale>
+			<Scale>1.0</Scale>
 		</ArtRef>
 				<ArtRef Name="building:LSYSTEM_BARRACKS">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
@@ -5815,7 +5815,7 @@
 			<Scale>1.10</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_FURNITURE_FACTORY">
-			<Scale>1.1</Scale>
+			<Scale>1.0</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CANNED_FOOD_FACTORY">
 			<Scale>1.0</Scale>
@@ -6053,6 +6053,9 @@
 			<Attribute Class="Rotation">90,270</Attribute>
 			<Scale>1.0</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_COPERNICUS">
+			<Scale>2.0</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_SIEGE_WORKSHOP">
 			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_ALL</Attribute>
@@ -6098,7 +6101,7 @@
 			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA</Attribute>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/windmill/windmill_meso.nif</Attribute>
 			<Scale>2.2</Scale>
-		</ArtRef>
+		</ArtRef>	
 		<ArtRef Name="building:LSYSTEM_TAVERN">
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Tavern/Tavern_barb.nif</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
@@ -6379,7 +6382,7 @@
 		<ArtRef Name="building:LSYSTEM_CASTLE">
 			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/castleeuropa/castle.nif</Attribute>
-			<Scale>1.05</Scale>
+			<Scale>0.9</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CASTLE">
 			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN,ARTSTYLE_GRECO_ROMAN</Attribute>
@@ -6485,9 +6488,6 @@
 		<ArtRef Name="building:LSYSTEM_SPANISH_CITADEL">
 			<Scale>1.2</Scale>
 		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_COPERNICUS">
-			<Scale>1.6</Scale>
-		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_FUSIONPLANT">
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>2.5</Scale>
@@ -6583,6 +6583,11 @@
 			<Attribute Class="Rotation">0,90,180</Attribute>
 			<Scale>1.66</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_CEMENT">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Cement/cement4.nif</Attribute>
+			<Attribute Class="Era">ERA_INDUSTRIAL</Attribute>		
+			<Scale>4.70</Scale>
+		</ArtRef>			
 		<ArtRef Name="building:LSYSTEM_PYRAMID">
 			<Scale>2.75</Scale>
 		</ArtRef>
@@ -6595,10 +6600,38 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Scale>1.35</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_ARGEBAM">
+			<Scale>2.2</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_FORTIFICATION">
 			<Scale>1.25</Scale>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_AFRICAN,!ARTSTYLE_EGYPT,!ARTSTYLE_INDIA,!ARTSTYLE_MIDDLE_EAST</Attribute>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FORTIFICATION">
+			<Scale>4.25</Scale>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Fortification/fort_african_2.nif</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FORTIFICATION">
+			<Scale>4.25</Scale>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Fortification/fort_asian_2.nif</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FORTIFICATION">
+			<Scale>4.25</Scale>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Fortification/fort_india_2.nif</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FORTIFICATION">
+			<Scale>4.25</Scale>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Fortification/fort2.nif</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT,ARTSTYLE_MIDDLE_EAST</Attribute>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_FORTIFICATION">
 			<Scale>1.25</Scale>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Fortification/Ind_fort.nif</Attribute>
@@ -7154,13 +7187,11 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_DRYDOCK">
 			<Attribute Class="Scalar">bNoWaterTest:1</Attribute>
-			<!-- this bypasses water testing -->
 			<Attribute Class="Scalar">szSpecialLayout:Coast</Attribute>
 			<Attribute Class="Scalar">bHasNoShadow:1</Attribute>
 			<Attribute Class="Scalar">bUseCostAligner:1</Attribute>
 			<Attribute Class="Scalar">fAlignerBoxSize:10</Attribute>
-			<Attribute Class="Scalar">fPushX:0</Attribute>
-			<!-- To debug the placement of the alignpoints, set next line to 0.0 -->
+			<Attribute Class="Scalar">fPushX:25</Attribute>
 			<Attribute Class="Scalar">fAlignerOverride:-1.0</Attribute>
 			<Attribute Class="ScalarList">lAlignerPointsX: -5, -5, -5, -5, -5, -3, -3, -3, -3, -3, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 5, 5, 5, 5, 5</Attribute>
 			<Attribute Class="ScalarList">lAlignerPointsY: -6, -3, 0, 3, 6, -6, -3, 0, 3, 6, -6, -3, 0, 3, 6, -6, -3, 0, 3, 6, -6, -3, 0, 3, 6, -6, -3, 0, 3, 6</Attribute>
@@ -7204,7 +7235,7 @@
 			<Attribute Class="ScalarList">lAlignerPointsWeight: 1, 2, 3, 2, 1, 2, 4, 6, 4, 2, 3, 6, 9, 6, 3, 3, 6, 9, 6, 3, 2, 4, 6, 4, 2, 1, 2, 3, 2, 1</Attribute>
 			<Attribute Class="Scalar">bForceWaterHeight:1</Attribute>
 			<Rotate>-45</Rotate>
-			<Scale>2.0</Scale>
+			<Scale>1.7</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_VI_SHIPYARD">
 			<Attribute Class="Scalar">bNoWaterTest:1</Attribute>
@@ -7489,17 +7520,42 @@
 	<LProduction From="Node_4x4">
 		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
 		<To Name="Leaf_4x4"/>
+		<ArtRef Name="decoration:an_city_lot.nif::4x4">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Scale>0.5</Scale>
+		</ArtRef>
+		<ArtRef Name="decoration:all_city_lot_4x4.nif">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Scale>0.5</Scale>
+		</ArtRef>
+		<ArtRef Name="decoration:med_city_lot.nif::4x4">
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Scale>0.4</Scale>
+		</ArtRef>		
+		<ArtRef Name="decoration:ren_city_lot.nif::4x4">
+			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>
+		<ArtRef Name="decoration:mod_city_lot.nif::4x4">
+			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
 	</LProduction>
 	<!-- 4x2 node ***************************** -->
 	<LProduction From="Node_4x2">
-		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
 		<To Name="Leaf_4x2"/>
 		<ArtRef Name="decoration:an_city_lot.nif::4x2">
 			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="decoration:all_city_lot_4x2.nif">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
+		<ArtRef Name="decoration:med_city_lot.nif::4x2">
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Scale>0.4</Scale>
+		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::4x2">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
 			<Scale>0.6</Scale>
@@ -7572,17 +7628,42 @@
 	<LProduction From="Node_3x3">
 		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
 		<To Name="Leaf_3x3"/>
+		<ArtRef Name="decoration:an_city_lot.nif::3x3">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Scale>0.5</Scale>
+		</ArtRef>
+		<ArtRef Name="decoration:all_city_lot_3x3.nif">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Scale>0.5</Scale>
+		</ArtRef>
+		<ArtRef Name="decoration:med_city_lot.nif::3x3">
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Scale>0.4</Scale>
+		</ArtRef>		
+		<ArtRef Name="decoration:ren_city_lot.nif::3x3">
+			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>
+		<ArtRef Name="decoration:mod_city_lot.nif::3x3">
+			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
+			<Scale>0.8</Scale>
+		</ArtRef>
 	</LProduction>
 	<!-- 3x2 node ***************************** -->
 	<LProduction From="Node_3x2">
-		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
 		<To Name="Leaf_3x2"/>
 		<ArtRef Name="decoration:an_city_lot.nif::3x2">
 			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="decoration:all_city_lot_3x2.nif">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
+		<ArtRef Name="decoration:med_city_lot.nif::3x2">
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Scale>0.4</Scale>
+		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::3x2">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
 			<Scale>0.6</Scale>
@@ -7628,10 +7709,6 @@
 		</To>
 	</LProduction>
 	<LProduction From="Node_4x1">
-	<ArtRef Name="decoration:an_city_lot.nif::4x1">
-			<Attribute Class="Era">ERA_ANCIENT</Attribute>
-		</ArtRef>
-		<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
 		<To Name="Leaf_1x1">
 			<Translate>-1.5,0</Translate>
 		</To>
@@ -7641,9 +7718,18 @@
 		<To Name="Leaf_1x1">
 			<Translate>1.5,0</Translate>
 		</To>
-		<ArtRef Name="decoration:all_city_lot_4x1.nif">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+		<ArtRef Name="decoration:an_city_lot.nif::4x1">
+			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
+		<ArtRef Name="decoration:all_city_lot_4x1.nif">
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Scale>0.5</Scale>
+		</ArtRef>
+		<ArtRef Name="decoration:med_city_lot.nif::4x1">
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Scale>0.4</Scale>
+		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::4x1">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
 			<Scale>0.6</Scale>
@@ -7701,11 +7787,17 @@
 			<Translate>0.5,0</Translate>
 		</To>
 		<ArtRef Name="decoration:all_city_lot_3x1.nif">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
-				<ArtRef Name="decoration:an_city_lot.nif::3x1">
+		<ArtRef Name="decoration:an_city_lot.nif::3x1">
 			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
+		<ArtRef Name="decoration:med_city_lot.nif::3x1">
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Scale>0.4</Scale>
+		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::3x1">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
 			<Scale>0.6</Scale>
@@ -7723,11 +7815,17 @@
 			<Translate>-0.5,0</Translate>
 		</To>
 		<ArtRef Name="decoration:all_city_lot_3x1.nif">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="decoration:an_city_lot.nif::3x1">
 			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
+		<ArtRef Name="decoration:med_city_lot.nif::3x1">
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Scale>0.5</Scale>
+		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::3x1">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
 			<Scale>0.6</Scale>
@@ -7744,10 +7842,16 @@
 		</To>
 		<ArtRef Name="decoration:an_city_lot.nif::2x2">
 			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="decoration:all_city_lot_2x2.nif">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
+		<ArtRef Name="decoration:med_city_lot.nif::2x2">
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Scale>0.4</Scale>
+		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::2x2">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
 			<Scale>0.6</Scale>
@@ -7812,10 +7916,15 @@
 		</To>
 		<ArtRef Name="decoration:an_city_lot.nif::2x1">
 			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="decoration:all_city_lot_2x1.nif">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
 		</ArtRef>
+		<ArtRef Name="decoration:med_city_lot.nif::2x1">
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Scale>0.4</Scale>
+		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::2x1">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
 			<Scale>0.6</Scale>
@@ -7831,30 +7940,15 @@
 		</To>
 		<ArtRef Name="decoration:an_city_lot.nif::2x1">
 			<Attribute Class="Era">ERA_ANCIENT</Attribute>
+			<Scale>0.5</Scale>
 		</ArtRef>
 		<ArtRef Name="decoration:all_city_lot_2x1.nif">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
+			<Attribute Class="Era">ERA_CLASSICAL</Attribute>
 		</ArtRef>
-		<ArtRef Name="decoration:ren_city_lot.nif::2x1">
-			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
-			<Scale>0.6</Scale>
-		</ArtRef>
-		<ArtRef Name="decoration:mod_city_lot.nif::2x1">
-			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
-			<Scale>0.8</Scale>
-		</ArtRef>
-	</LProduction>
-	<LProduction From="Node_2x1">
-		<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
-		<To Name="Leaf_2x1">
-			<Translate>0,0</Translate>
-		</To>
-		<ArtRef Name="decoration:an_city_lot.nif::2x1">
-			<Attribute Class="Era">ERA_ANCIENT</Attribute>
-		</ArtRef>
-		<ArtRef Name="decoration:all_city_lot_2x1.nif">
-			<Attribute Class="Era">ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
-		</ArtRef>
+		<ArtRef Name="decoration:med_city_lot.nif::2x1">
+			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
+			<Scale>0.5</Scale>
+		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::2x1">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
 			<Scale>0.6</Scale>

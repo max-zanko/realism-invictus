@@ -4901,6 +4901,30 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 			iValue += (-(kBuilding.getGlobalHurryModifier()) * 2);
 
 			iValue += (kBuilding.getGlobalFreeExperience() * iNumCities * ((iHasMetCount > 0) ? 6 : 3));
+			
+	
+			// MOD - START - Congestion
+			if (kBuilding.getInsideCityCongestionThresholdChange() != 0 || kBuilding.getOutsideCityCongestionThresholdChange() != 0)
+			{
+				int iUrbanValue = kBuilding.getInsideCityCongestionThresholdChange();
+				int iNumMilitaryUnits = GET_PLAYER(getOwnerINLINE()).getNumMilitaryUnits();
+				int iCities = GET_PLAYER(getOwnerINLINE()).getNumCities();
+				bool bWarPlan = (GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0);
+				iUrbanValue *= iNumMilitaryUnits;
+				iUrbanValue *= 30;
+				iUrbanValue /= std::max(1, iCities);
+				iUrbanValue /= (bWarPlan ? 2 : 3);3;
+
+
+				int iExtraUnits = std::max(0, iNumMilitaryUnits - iCities);
+
+				int iRuralValue = kBuilding.getOutsideCityCongestionThresholdChange();
+				iRuralValue *= iExtraUnits * iExtraUnits;
+				iRuralValue /= (bWarPlan ? 30 : 45);
+
+				iValue += (iUrbanValue + iRuralValue) / 2;
+			}
+			// MOD - END - Congestion			
 
 			/* original bts code. (moved to where the rest of foodKept is valued)
 			if (bCanPopRush)
@@ -6644,7 +6668,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 	}
 	*/
 	// MOD - END - Debugging
-
+	
 	return iValue;
 }
 

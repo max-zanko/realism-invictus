@@ -1633,6 +1633,10 @@
 					<UnitType>UNIT_GRENADIER_ARMENIA</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_MARINE</UnitClassType>
+					<UnitType>UNIT_MARINE_ARMENIA</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_EXPLORER</UnitClassType>
 					<UnitType>UNIT_EXPLORER_ARMENIA</UnitType>
 				</Unit>
@@ -1752,6 +1756,10 @@
 					<UnitClassType>UNITCLASS_FLAK</UnitClassType>
 					<UnitType>UNIT_FLAK_RUSSIA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_MORTAR</UnitClassType>
+					<UnitType>UNIT_MORTAR_RUSSIA</UnitType>
+				</Unit>					
 				<Unit>
 					<UnitClassType>UNITCLASS_ARTILLERY_HEAVY_WW2</UnitClassType>
 					<UnitType>UNIT_ARTILLERY_HEAVY_WW2_RUSSIA</UnitType>
@@ -2720,6 +2728,10 @@
 					<UnitClassType>UNITCLASS_CANNON</UnitClassType>
 					<UnitType>UNIT_CANNON_AZTEC</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_GUN_BATTERY</UnitClassType>
+					<UnitType>UNIT_GUN_BATTERY_AZTEC</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_ARTILLERY_HEAVY_WW2</UnitClassType>
 					<UnitType>UNIT_ARTILLERY_HEAVY_WW2_ARMENIA</UnitType>
@@ -8226,6 +8238,10 @@
 					<UnitType>UNIT_FRANCE_FOREIGN_LEGION</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_MORTAR</UnitClassType>
+					<UnitType>UNIT_MORTAR_FRANCE</UnitType>
+				</Unit>					
+				<Unit>
 					<UnitClassType>UNITCLASS_MACHINE_GUN_EARLY</UnitClassType>
 					<UnitType>UNIT_MACHINE_GUN_EARLY_FRANCE</UnitType>
 				</Unit>
@@ -8743,6 +8759,10 @@
 					<UnitType>UNIT_CATAPULT_GERMAN</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CANNON</UnitClassType>
+					<UnitType>UNIT_CANNON_GERMANY</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_GUN_BATTERY</UnitClassType>
 					<UnitType>UNIT_GUN_BATTERY_GERMAN</UnitType>
 				</Unit>
@@ -8887,6 +8907,10 @@
 					<UnitType>UNIT_MARINE_GERMAN</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_LIGHT_INFANTRY</UnitClassType>
+					<UnitType>UNIT_LIGHT_INFANTRY_GERMAN</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_LIGHT_INFANTRY_WW1</UnitClassType>
 					<UnitType>UNIT_LIGHT_INFANTRY_WW1_GERMANY</UnitType>
 				</Unit>				
@@ -8902,6 +8926,10 @@
 					<UnitClassType>UNITCLASS_GERMAN_ONLY</UnitClassType>
 					<UnitType>UNIT_GERMAN_FLAMETHROWER</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_MORTAR</UnitClassType>
+					<UnitType>UNIT_MORTAR_GERMAN</UnitType>
+				</Unit>					
 				<Unit>
 					<UnitClassType>UNITCLASS_MACHINE_GUN_EARLY</UnitClassType>
 					<UnitType>UNIT_MACHINE_GUN_EARLY_GERMANY</UnitType>
@@ -10743,6 +10771,10 @@
 					<UnitClassType>UNITCLASS_COMBAT_ENGINEER</UnitClassType>
 					<UnitType>UNIT_COMBAT_ENGINEER_WEST_BLOC</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_CANNON</UnitClassType>
+					<UnitType>UNIT_CANNON_HUNGARY</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_ARTILLERY</UnitClassType>
 					<UnitType>UNIT_ARTILLERY_HUNGARY</UnitType>
@@ -13093,6 +13125,10 @@
 					<UnitType>UNIT_CANNON_AZTEC</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_GUN_BATTERY</UnitClassType>
+					<UnitType>UNIT_GUN_BATTERY_AZTEC</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_IRREGULARS</UnitClassType>
 					<UnitType>UNIT_IRREGULARS_HISPANIC</UnitType>
 				</Unit>
@@ -15409,6 +15445,10 @@
 					<UnitType>UNIT_MODERN_ARMOR_POLAND</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_BOMBARD</UnitClassType>
+					<UnitType>UNIT_BOMBARD_POLAND</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_CANNON</UnitClassType>
 					<UnitType>UNIT_CANNON_POLAND</UnitType>
 				</Unit>
@@ -16654,6 +16694,10 @@
 					<UnitType>UNIT_MOTORIZED_INFANTRY_RUSSIA</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_MORTAR</UnitClassType>
+					<UnitType>UNIT_MORTAR_RUSSIA</UnitType>
+				</Unit>					
+				<Unit>
 					<UnitClassType>UNITCLASS_BAZOOKA</UnitClassType>
 					<UnitType>UNIT_BAZOOKA_RUSSIA</UnitType>
 				</Unit>
@@ -16777,6 +16821,10 @@
 					<UnitClassType>UNITCLASS_RUSSIA_ONLY_2</UnitClassType>
 					<UnitType>UNIT_RUSSIA_GULYAY_GOROD</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_CANNON</UnitClassType>
+					<UnitType>UNIT_CANNON_RUSSIA</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_GUN_BATTERY</UnitClassType>
 					<UnitType>UNIT_GUN_BATTERY_RUSSIA</UnitType>

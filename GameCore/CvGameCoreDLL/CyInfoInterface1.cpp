@@ -899,6 +899,11 @@ void CyInfoPythonInterface1()
 		.def("getNumRelatedBuildingClasses", &CvBuildingInfo::getNumRelatedBuildingClasses, "int ()")
 		// MOD - END - Relation Caching
 
+		// MOD - START - Congestion
+		.def("getInsideCityCongestionThresholdChange", &CvBuildingInfo::getInsideCityCongestionThresholdChange, "int ()")
+		.def("getOutsideCityCongestionThresholdChange", &CvBuildingInfo::getOutsideCityCongestionThresholdChange, "int ()")
+		// MOD - END - Congestion
+		
 		// MOD - START - civ unique building
 		.def("isUniqueBuilding", &CvBuildingInfo::isUniqueBuilding, "bool ()")
 		// MOD - END - civ unique building

@@ -10130,6 +10130,9 @@ m_iNumRelatedUnitClasses(0),
 m_iNumRelatedBuildingClasses(0),
 // MOD - END - Relation Caching
 m_fVisibilityPriority(0.0f),
+
+m_iInsideCityCongestionThresholdChange(0),
+m_iOutsideCityCongestionThresholdChange(0),	
 // MOD - START - Unique Buildings
 m_bUniqueBuilding(false),
 // MOD - END - Unique Buildings
@@ -11126,6 +11129,18 @@ float CvBuildingInfo::getVisibilityPriority() const
 {
 	return m_fVisibilityPriority;
 }
+
+// MOD - START - Congestion
+int CvBuildingInfo::getInsideCityCongestionThresholdChange() const
+{
+	return m_iInsideCityCongestionThresholdChange;
+}
+
+int CvBuildingInfo::getOutsideCityCongestionThresholdChange() const
+{
+	return m_iOutsideCityCongestionThresholdChange;
+}
+// MOD - END - Congestion
 
 // MOD - START - Unique Buildings
 bool CvBuildingInfo::isUniqueBuilding() const
@@ -12678,7 +12693,10 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iVoteSourceType);
 
 	stream->Read(&m_fVisibilityPriority);
-
+// MOD - START - Congestion
+	stream->Read(&m_iInsideCityCongestionThresholdChange);
+	stream->Read(&m_iOutsideCityCongestionThresholdChange);
+// MOD - END - Congestion
 	// MOD - START - Unique Buildings
 	stream->Read(&m_bUniqueBuilding);
 	// MOD - END - Unique Buildings
@@ -13435,7 +13453,8 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iVoteSourceType);
 
 	stream->Write(m_fVisibilityPriority);
-
+	stream->Write(m_iInsideCityCongestionThresholdChange);
+	stream->Write(m_iOutsideCityCongestionThresholdChange);
 	// MOD - START - Unique Buildings
 	stream->Write(m_bUniqueBuilding);
 	// MOD - END - Unique Buildings
@@ -13964,6 +13983,8 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	m_iVoteSourceType = pXML->FindInInfoClass(szTextVal);
 
 	pXML->GetChildXmlValByName(&m_iGreatPeopleRateChange, "iGreatPeopleRateChange");
+	pXML->GetChildXmlValByName(&m_iInsideCityCongestionThresholdChange, "iInsideCityCongestionThresholdChange");
+	pXML->GetChildXmlValByName(&m_iOutsideCityCongestionThresholdChange, "iOutsideCityCongestionThresholdChange");	
 	// MOD - START - Unique Buildings
 	pXML->GetChildXmlValByName(&m_bUniqueBuilding, "bUniqueBuilding");
 	// MOD - END - Unique Buildings

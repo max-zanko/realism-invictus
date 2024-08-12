@@ -1952,6 +1952,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_GERMAN</Tag>
+		<English>Light Infantry (Jaeger)</English>
+		<French>
+			<Text>Light Infantry</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Jäger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Light Infantry</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Light Infantry</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_AFRO_MIDDLE_EAST</Tag>
 		<English>Light Infantry (Jezailchi)</English>
 		<French>

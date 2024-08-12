@@ -1565,7 +1565,12 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			szString.append(NEWLINE);
 			if (pUnit->getExtraCollateralDamage() == 0)
 			{
-				szString.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE", ( 100 * pUnit->getUnitInfo().getCollateralDamageLimit() / GC.getMAX_HIT_POINTS())));
+				int iCollateralPercentage = 100 * pUnit->getUnitInfo().getCollateralDamageLimit() / GC.getMAX_HIT_POINTS();
+				int iCollateralUnits = pUnit->getUnitInfo().getCollateralDamageMaxUnits();
+				if (iCollateralUnits == 1)
+					szString.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE_SINGLE", iCollateralUnits, iCollateralPercentage));
+				else
+					szString.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE", iCollateralUnits, iCollateralPercentage));
 			}
 			else
 			{
@@ -10771,7 +10776,12 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	if (kUnit.getCollateralDamage() > 0)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE", ( 100 * kUnit.getCollateralDamageLimit() / GC.getMAX_HIT_POINTS())));
+		int iCollateralPercentage = 100 * kUnit.getCollateralDamageLimit() / GC.getMAX_HIT_POINTS();
+		int iCollateralUnits = kUnit.getCollateralDamageMaxUnits();
+		if (iCollateralUnits == 1)
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE_SINGLE", iCollateralPercentage));
+		else
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE", iCollateralPercentage, iCollateralUnits));
 	}
 
 	// MOD - START - Relation Caching
@@ -12205,6 +12215,31 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			}
 		}
 	}
+
+	// MOD - START - Congestion
+	if (kBuilding.getInsideCityCongestionThresholdChange() == kBuilding.getOutsideCityCongestionThresholdChange())
+	{
+		if (kBuilding.getInsideCityCongestionThresholdChange() != 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_CONGESTION_THRESHOLD_CHANGE", kBuilding.getInsideCityCongestionThresholdChange()));
+		}
+	}
+	else
+	{
+		if (kBuilding.getInsideCityCongestionThresholdChange() != 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_CONGESTION_INSIDE_CITY_THRESHOLD_CHANGE", kBuilding.getInsideCityCongestionThresholdChange()));
+		}
+
+		if (kBuilding.getOutsideCityCongestionThresholdChange() != 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_CONGESTION_OUTSIDE_CITY_THRESHOLD_CHANGE", kBuilding.getOutsideCityCongestionThresholdChange()));
+		}
+	}
+	// MOD - END - Congestion
 
 	// MOD - START - Unique Buildings
 	if (kBuilding.isUniqueBuilding())

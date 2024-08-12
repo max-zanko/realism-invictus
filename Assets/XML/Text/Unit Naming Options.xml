@@ -152,7 +152,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_MOUNTED_TEXT</Tag>
-		<English>Naming Convention: Combat[MOUNTED]</English>
+		<English>Naming Convention: Combat[CHARGE MOUNTED]</English>
 		<French>Convention des Noms: Combat[MOUNTED]</French>
 		<German>Benennungsregel: Kampf[BERITTEN]</German>
 		<Italian>- per le Unità di Combattimento a Cavallo</Italian>
@@ -230,4 +230,132 @@
 		<Italian>Inserisci la tua convenzione di denominazione personalizzata per le Unità di Combattimento da Assedio ('Combat[SIEGE]').</Italian>
 		<Spanish>Introducir la convención de nombrado para unidades de asedio.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_MOUNTED_LIGHT_TEXT</Tag>
+		<English>Naming Convention: Combat[RANGED MOUNTED]</English>
+		<French>Convention des Noms: Combat[SIEGE]</French>
+		<German>Benennungsregel: Kampf[BELAGERUNG]</German>
+		<Italian>- per le Unità di Combattimento da Assedio</Italian>
+		<Spanish>Convención de Nombrado (Asedio)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_MOUNTED_LIGHT_HOVER</Tag>
+		<English>Enter the user defined naming convention for combat units 'RANGED MOUNTED'.</English>
+		<French>Entrez la convention des noms pour les unités 'SIEGE'.</French>
+		<German>Eingabe der benutzerdefinierten Benennungsregel für Belagerungswaffen</German>
+		<Italian>Inserisci la tua convenzione di denominazione personalizzata per le Unità di Combattimento da Assedio ('Combat[SIEGE]').</Italian>
+		<Spanish>Introducir la convención de nombrado para unidades de asedio.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_TORPEDO_BOAT_TEXT</Tag>
+		<English>Naming Convention: Combat[TORPEDO BOAT]</English>
+		<French>Convention des Noms: Combat[SIEGE]</French>
+		<German>Benennungsregel: Kampf[BELAGERUNG]</German>
+		<Italian>- per le Unità di Combattimento da Assedio</Italian>
+		<Spanish>Convención de Nombrado (Asedio)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_TORPEDO_BOAT_HOVER</Tag>
+		<English>Enter the user defined naming convention for combat units 'TORPEDO BOAT'.</English>
+		<French>Entrez la convention des noms pour les unités 'SIEGE'.</French>
+		<German>Eingabe der benutzerdefinierten Benennungsregel für Belagerungswaffen</German>
+		<Italian>Inserisci la tua convenzione di denominazione personalizzata per le Unità di Combattimento da Assedio ('Combat[SIEGE]').</Italian>
+		<Spanish>Introducir la convención de nombrado para unidades de asedio.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_DESTROYER_TEXT</Tag>
+		<English>Naming Convention: Combat[DESTROYER]</English>
+		<French>Convention des Noms: Combat[SIEGE]</French>
+		<German>Benennungsregel: Kampf[BELAGERUNG]</German>
+		<Italian>- per le Unità di Combattimento da Assedio</Italian>
+		<Spanish>Convención de Nombrado (Asedio)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_DESTROYER_HOVER</Tag>
+		<English>Enter the user defined naming convention for combat units 'DESTROYER'.</English>
+		<French>Entrez la convention des noms pour les unités 'SIEGE'.</French>
+		<German>Eingabe der benutzerdefinierten Benennungsregel für Belagerungswaffen</German>
+		<Italian>Inserisci la tua convenzione di denominazione personalizzata per le Unità di Combattimento da Assedio ('Combat[SIEGE]').</Italian>
+		<Spanish>Introducir la convención de nombrado para unidades de asedio.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_CRUISER_TEXT</Tag>
+		<English>Naming Convention: Combat[CRUISER]</English>
+		<French>Convention des Noms: Combat[SIEGE]</French>
+		<German>Benennungsregel: Kampf[BELAGERUNG]</German>
+		<Italian>- per le Unità di Combattimento da Assedio</Italian>
+		<Spanish>Convención de Nombrado (Asedio)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_CRUISER_HOVER</Tag>
+		<English>Enter the user defined naming convention for combat units 'CRUISER'.</English>
+		<French>Entrez la convention des noms pour les unités 'SIEGE'.</French>
+		<German>Eingabe der benutzerdefinierten Benennungsregel für Belagerungswaffen</German>
+		<Italian>Inserisci la tua convenzione di denominazione personalizzata per le Unità di Combattimento da Assedio ('Combat[SIEGE]').</Italian>
+		<Spanish>Introducir la convención de nombrado para unidades de asedio.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_CAPITAL_SHIP_TEXT</Tag>
+		<English>Naming Convention: Combat[CAPITAL SHIP]</English>
+		<French>Convention des Noms: Combat[SIEGE]</French>
+		<German>Benennungsregel: Kampf[BELAGERUNG]</German>
+		<Italian>- per le Unità di Combattimento da Assedio</Italian>
+		<Spanish>Convención de Nombrado (Asedio)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_CAPITAL_SHIP_HOVER</Tag>
+		<English>Enter the user defined naming convention for combat units 'CAPITAL SHIP'.</English>
+		<French>Entrez la convention des noms pour les unités 'SIEGE'.</French>
+		<German>Eingabe der benutzerdefinierten Benennungsregel für Belagerungswaffen</German>
+		<Italian>Inserisci la tua convenzione di denominazione personalizzata per le Unità di Combattimento da Assedio ('Combat[SIEGE]').</Italian>
+		<Spanish>Introducir la convención de nombrado para unidades de asedio.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_CARRIER_TEXT</Tag>
+		<English>Naming Convention: Combat[CARRIER]</English>
+		<French>Convention des Noms: Combat[SIEGE]</French>
+		<German>Benennungsregel: Kampf[BELAGERUNG]</German>
+		<Italian>- per le Unità di Combattimento da Assedio</Italian>
+		<Spanish>Convención de Nombrado (Asedio)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_CARRIER_HOVER</Tag>
+		<English>Enter the user defined naming convention for combat units 'CARRIER'.</English>
+		<French>Entrez la convention des noms pour les unités 'SIEGE'.</French>
+		<German>Eingabe der benutzerdefinierten Benennungsregel für Belagerungswaffen</German>
+		<Italian>Inserisci la tua convenzione di denominazione personalizzata per le Unità di Combattimento da Assedio ('Combat[SIEGE]').</Italian>
+		<Spanish>Introducir la convención de nombrado para unidades de asedio.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_SUBMARINE_TEXT</Tag>
+		<English>Naming Convention: Combat[SUBMARINE]</English>
+		<French>Convention des Noms: Combat[SIEGE]</French>
+		<German>Benennungsregel: Kampf[BELAGERUNG]</German>
+		<Italian>- per le Unità di Combattimento da Assedio</Italian>
+		<Spanish>Convención de Nombrado (Asedio)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_SUBMARINE_HOVER</Tag>
+		<English>Enter the user defined naming convention for combat units 'SUBMARINE'.</English>
+		<French>Entrez la convention des noms pour les unités 'SIEGE'.</French>
+		<German>Eingabe der benutzerdefinierten Benennungsregel für Belagerungswaffen</German>
+		<Italian>Inserisci la tua convenzione di denominazione personalizzata per le Unità di Combattimento da Assedio ('Combat[SIEGE]').</Italian>
+		<Spanish>Introducir la convención de nombrado para unidades de asedio.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_SAILING_SHIP_TEXT</Tag>
+		<English>Naming Convention: Combat[SAILING SHIP]</English>
+		<French>Convention des Noms: Combat[SIEGE]</French>
+		<German>Benennungsregel: Kampf[BELAGERUNG]</German>
+		<Italian>- per le Unità di Combattimento da Assedio</Italian>
+		<Spanish>Convención de Nombrado (Asedio)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_UNITNAMING__COMBAT_NAVAL_SAILING_SHIP_HOVER</Tag>
+		<English>Enter the user defined naming convention for combat units 'SAILING SHIP'.</English>
+		<French>Entrez la convention des noms pour les unités 'SIEGE'.</French>
+		<German>Eingabe der benutzerdefinierten Benennungsregel für Belagerungswaffen</German>
+		<Italian>Inserisci la tua convenzione di denominazione personalizzata per le Unità di Combattimento da Assedio ('Combat[SIEGE]').</Italian>
+		<Spanish>Introducir la convención de nombrado para unidades de asedio.</Spanish>
+	</TEXT>	
 </Civ4GameText>

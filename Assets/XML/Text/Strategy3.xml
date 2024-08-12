@@ -3153,6 +3153,16 @@ Imperial Glory provides unique upgrades to melee units.</English>
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DOCTRINE_ARTOFWAR_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		
+Art of War provides +1 to both rural and urban logistics.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_ATTRITION_STRATEGY</Tag>
 		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 		
@@ -3468,4 +3478,12 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<Italian>L'[COLOR_BUILDING_TEXT]ikhanda[COLOR_REVERT], l'equivalente zulu delle [COLOR_BUILDING_TEXT]caserme[COLOR_REVERT], fornisce esperienza extra alle truppe costruite nella citt&#224; e diminuisce i costi di mantenimento della citt&#224;.</Italian>
 		<Spanish>Las [COLOR_BUILDING_TEXT]Ikhandas[COLOR_REVERT], los equivalentes zul&#250;es de los [COLOR_BUILDING_TEXT]Cuarteles[COLOR_REVERT], otorgan puntos de experiencia a las tropas creadas en las ciudades donde est&#233;n y reducen los costes de mantenimiento de esas ciudades.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_KREMLIN_EFFECT_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Arg-e Bam[COLOR_REVERT] increases the urban logistics by 2 and provides a major defensive bonus.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>	
 </Civ4GameText>

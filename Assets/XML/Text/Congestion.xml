@@ -89,6 +89,18 @@
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change to Rural Logistics</English>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CONGESTION_THRESHOLD_CHANGE</Tag>
+		<English>[ICON_BULLET]%D1_Change to Logistics</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CONGESTION_INSIDE_CITY_THRESHOLD_CHANGE</Tag>
+		<English>[ICON_BULLET]%D1_Change to Urban Logistics</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CONGESTION_OUTSIDE_CITY_THRESHOLD_CHANGE</Tag>
+		<English>[ICON_BULLET]%D1_Change to Rural Logistics</English>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_THRESHOLD_CHANGE</Tag>
 		<English>[ICON_BULLET]%D1_Change to Logistics</English>
 	</TEXT>

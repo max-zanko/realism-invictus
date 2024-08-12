@@ -2962,11 +2962,11 @@
 			<Type>ART_DEF_BUILDING_COPERNICUS</Type>
 			<LSystem>LSYSTEM_COPERNICUS</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>1.4</fScale>
+			<fScale>2.4</fScale>
 			<fInterfaceScale>0.8</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Copernicus/Copernicus.nif</NIF>
+			<NIF>Art/Structures/Buildings/Uraniborg/uraniborg2.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Copernicus.dds</Button>
+			<Button>Art/Interface/Buttons/Buildings/uraniborg.dds</Button>
 		</BuildingArtInfo>
 		<!--
 		<BuildingArtInfo>
@@ -8289,5 +8289,15 @@
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/court.dds</Button>
 		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_ARGEBAM</Type>
+			<LSystem>LSYSTEM_ARGEBAM</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.6</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Argebam/argebam_lod1b.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/argebam.dds</Button>
+		</BuildingArtInfo>		
 	</BuildingArtInfos>
 </Civ4ArtDefines>

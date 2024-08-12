@@ -416,14 +416,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_COPERNICUS</Tag>
-		<English>Copernicus' Observatory</English>
+		<English>Uraniborg</English>
 		<French>
 			<Text>Observatoire Copernic</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Kopernikusturm</Text>
+			<Text>Uraniborg</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -440,14 +440,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ARTOFWAR</Tag>
-		<English>Art of War</English>
+		<English>Doctrine - Art of War</English>
 		<French>
 			<Text>l'Art de la Guerre</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Die Kunst des Krieges</Text>
+			<Text>Doktrin - Die Kunst des Krieges</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -462,6 +462,30 @@
 			<Plural>0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ARGEBAM</Tag>
+		<English>Arg-e Bam</English>
+		<French>
+			<Text>Arg-e Bam</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Arg-e Bam</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Arg-e Bam</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Arg-e Bam</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LEONARDO</Tag>
 		<English>Leonardo's Workshop</English>

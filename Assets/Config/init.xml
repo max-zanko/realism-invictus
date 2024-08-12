@@ -141,9 +141,9 @@
 	<load mod="Reminder"/>  <!-- requires Autolog -->
 	<load mod="Civ4lerts"/>
 	<load mod="MoreCiv4lerts"/>
-	<!--
+
 	<load mod="Unit Naming"/>
-	-->
+
 	<load mod="FavoriteCivicDetector"/>
 	<load mod="EventSigns"/>
 	<load mod="Strategy Overlay"/>
@@ -195,9 +195,9 @@
 		<!-- END Color Era Mod -->
 		<tab module="BugPleOptionsTab"/>
 		<tab module="BugACOOptionsTab"/>
-		<!--
+		
 		<tab module="BugUnitNameOptionsTab"/>
-		-->
+		
 		
 		<tab module="BugAutologOptionsTab"/>
 		

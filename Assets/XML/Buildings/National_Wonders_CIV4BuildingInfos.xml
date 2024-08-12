@@ -33927,7 +33927,7 @@
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
-			<iEpidemicModifier>-5</iEpidemicModifier>
+			<iEpidemicModifier>-10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
 			<iGlobalHappiness>0</iGlobalHappiness>
@@ -46768,6 +46768,8 @@
 			<iHurryAngerModifier>0</iHurryAngerModifier>
 			<bUniqueBuilding>0</bUniqueBuilding>
 			<bMilitaryDiscipline>0</bMilitaryDiscipline>
+			<iInsideCityCongestionThresholdChange>5</iInsideCityCongestionThresholdChange>
+			<iOutsideCityCongestionThresholdChange>5</iOutsideCityCongestionThresholdChange>			
 			<bBorderObstacle>0</bBorderObstacle>
 			<bTeamShare>0</bTeamShare>
 			<bWater>0</bWater>

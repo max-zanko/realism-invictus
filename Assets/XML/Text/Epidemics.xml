@@ -212,7 +212,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_BASE_RATE</Tag>
-		<English>%s1 base rate</English>
+		<English>%s1 [ICON_EPIDEMIC] base rate</English>
 		<French>%s1%% comme chance de base.</French>
 		<German>%s1%% als Grundwahrscheinlichkeit</German>
 		<Italian>%s1%% base chance</Italian>
@@ -220,7 +220,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_UNHEALTH_RATE</Tag>
-		<English>%s1 from unhealthiness</English>
+		<English>%s1 [ICON_EPIDEMIC] from unhealthiness</English>
 		<French>%s1%% par l'hygiène. </French>
 		<German>%s1%% durch Krankheiten</German>
 		<Italian>%s1%% from unhealthiness</Italian>
@@ -228,7 +228,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_BUILDINGS_MODIFIER</Tag>
-		<English>%s1 from buildings</English>
+		<English>%s1 [ICON_EPIDEMIC] from buildings</English>
 		<French>%s1%% grâce aux bâtiments.</French>
 		<German>%s1%% durch Gebäude</German>
 		<Italian>%s1%% from buildings</Italian>
@@ -236,7 +236,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_TERRAIN_MODIFIER</Tag>
-		<English>%s1 from terrain features</English>
+		<English>%s1 [ICON_EPIDEMIC] from terrain features</English>
 		<French>%s1%% par les terrains.</French>
 		<German>%s1%% durch Geländeeigenschaften</German>
 		<Italian>%s1%% from terrain features</Italian>
@@ -244,7 +244,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_PLAYER_MODIFIER</Tag>
-		<English>%s1 from global modifiers</English>
+		<English>%s1 [ICON_EPIDEMIC] from global modifiers</English>
 		<French>%s1%% grâce aux modificateurs globaux.</French>
 		<German>%s1%% durch globale Einflüsse</German>
 		<Italian>%s1%% from global modifiers</Italian>
@@ -252,7 +252,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_TRADE_MODIFIER</Tag>
-		<English>%s1 from infected trade routes</English>
+		<English>%s1 [ICON_EPIDEMIC] from infected trade routes</English>
 		<French>%s1%% depuis les cités voisines infectées.</French>
 		<German>%s1%% durch die Verbindung mit befallenen Städten</German>
 		<Italian>%s1%% from infected trade routes</Italian>
@@ -260,7 +260,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_OTHER_MODIFIER</Tag>
-		<English>%s1 from other modifiers</English>
+		<English>%s1 [ICON_EPIDEMIC] from other modifiers</English>
 		<French>%s1%% des autres modificateurs.</French>
 		<German>%s1%% durch andere Einflüsse</German>
 		<Italian>%s1%% from other modifiers</Italian>
@@ -268,7 +268,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_POPULATION_RATE</Tag>
-		<English>%s1 from population</English>
+		<English>%s1 [ICON_EPIDEMIC] from population</English>
 		<French>%s1%% from population</French>
 		<German>%s1%% durch Bevölkerung</German>
 		<Italian>%s1%% from population</Italian>
@@ -276,7 +276,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_IMPROVEMENT_MODIFIER</Tag>
-		<English>%s1 from improvements</English>
+		<English>%s1 [ICON_EPIDEMIC] from improvements</English>
 		<French>%s1%% from improvements</French>
 		<German>%s1%% durch Verbesserungen</German>
 		<Italian>%s1%% from improvements</Italian>
@@ -284,7 +284,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_BONUS_MODIFIER</Tag>
-		<English>%s1 from resources</English>
+		<English>%s1 [ICON_EPIDEMIC] from resources</English>
 		<French>%s1%% from resources</French>
 		<German>%s1%% durch Ressourcen</German>
 		<Italian>%s1%% from resources</Italian>
@@ -292,7 +292,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_TOTAL_MODIFIERS</Tag>
-		<English>Total rate: %s1</English>
+		<English>Total rate: %s1 [ICON_EPIDEMIC]</English>
 		<French>Total value: %s1%%</French>
 		<German>Gesamtwert der Modifikatoren: %s1%%</German>
 		<Italian>Total value: %s1%%</Italian>
