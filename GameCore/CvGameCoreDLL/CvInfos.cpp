@@ -4606,6 +4606,9 @@ std::wstring CvActionInfo::getHotKeyDescription() const
 //
 //------------------------------------------------------------------------------------------------------
 CvUnitInfo::CvUnitInfo() :
+// Dale - FE: Fighters START
+m_bDCMFighterEngage(0),
+// Dale - FE: Fighters END
 m_iAIWeight(0),
 m_iProductionCost(0),
 m_iHurryCostModifier(0),
@@ -4911,6 +4914,13 @@ CvUnitInfo::~CvUnitInfo()
 	SAFE_DELETE_ARRAY(m_paszMiddleArtDefineTags);
 	SAFE_DELETE_ARRAY(m_paszUnitNames);
 }
+
+// Dale - FE: Fighters START
+bool CvUnitInfo::getDCMFighterEngage() const
+{
+	return m_bDCMFighterEngage;
+}
+// Dale - FE: Fighters END
 
 int CvUnitInfo::getAIWeight() const
 {
@@ -6185,7 +6195,9 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 
 	uint uiFlag=0;
 	stream->Read(&uiFlag);	// flags for expansion
-
+	// Dale - FE: Fighters START
+	stream->Read(&m_bDCMFighterEngage);
+	// Dale - FE: Fighters END
 	stream->Read(&m_iAIWeight);
 	stream->Read(&m_iProductionCost);
 	stream->Read(&m_iHurryCostModifier);
@@ -6672,7 +6684,9 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 
 	uint uiFlag=0;
 	stream->Write(uiFlag);		// flag for expansion
-
+	// Dale - FE: Fighters START
+	stream->Write(m_bDCMFighterEngage);
+	// Dale - FE: Fighters END
 	stream->Write(m_iAIWeight);
 	stream->Write(m_iProductionCost);
 	stream->Write(m_iHurryCostModifier);
@@ -7324,7 +7338,9 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	m_iLeaderPromotion = pXML->FindInInfoClass(szTextVal);
 
 	pXML->GetChildXmlValByName(&m_iLeaderExperience, "iLeaderExperience");
-
+	// Dale - FE: Fighters START
+	pXML->GetChildXmlValByName(&m_bDCMFighterEngage, "bDCMFighterEngage");
+	// Dale - FE: Fighters END
 	updateArtDefineButton();
 
 	return true;

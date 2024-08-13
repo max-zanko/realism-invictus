@@ -1975,7 +1975,19 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 				szString.append(gDLL->getText("TXT_KEY_UNIT_BOMBARD_RATE", ((pUnit->bombardRate() * 100) / GC.getMAX_CITY_DEFENSE_DAMAGE())));
 			}
 		}
-
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+		// Dale - FE: Fighters START
+		if (GC.getUnitInfo(pUnit->getUnitType()).getDCMFighterEngage())
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_IS_FIGHTER_ENGAGE"));
+		}
+		// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/
 		if (pUnit->isSpy())
 		{
 			szString.append(NEWLINE);
@@ -11147,6 +11159,22 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	}
 
 	bFirst = true;
+	
+/************************************************************************************************/
+/* DCM									   START				04/19/09            Johny Smith */
+/************************************************************************************************/
+
+
+	// Dale - FE: Fighters START
+	if (GC.getUnitInfo(eUnit).getDCMFighterEngage())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_IS_FIGHTER_ENGAGE"));
+	}
+	// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/	
 
 	// MOD - START - Relation Caching
 	for (int iRel = 0; iRel < kUnit.getNumRelatedPromotions(); iRel++)

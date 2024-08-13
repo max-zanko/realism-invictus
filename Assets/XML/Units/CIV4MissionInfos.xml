@@ -1044,5 +1044,17 @@
 			<Button>Art/Interface/Buttons/Actions/incite_revolt.dds</Button>
 		</MissionInfo>
 		-->
+		<MissionInfo>
+			<Type>MISSION_FENGAGE</Type>
+			<Description>TXT_KEY_MISSION_FENGAGE</Description>
+			<Help>TXT_KEY_MISSION_FENGAGE_HELP</Help>
+			<Waypoint>NONE</Waypoint>
+			<EntityEventType>ENTITY_EVENT_AIRSTRIKE</EntityEventType>
+			<iTime>20</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>1</bSound>
+			<Button>Art/Interface/Buttons/Actions/fengage.dds</Button>
+		</MissionInfo>		
 	</MissionInfos>
 </Civ4MissionInfos>

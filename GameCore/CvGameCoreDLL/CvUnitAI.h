@@ -197,6 +197,9 @@ protected:
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
+// Dale - FE: Fighters START
+	bool AI_fighterEngage();
+// Dale - FE: Fighters END
 	// MOD - START - Ranged Strike AI
 	CvPlot* AI_rangeStrikeTargetPlot(int iSearchRange) const;
 	bool AI_rangeAttack(int iFlags = 0, bool bAppend = false, bool bManual = false, MissionAITypes eMissionAI = NO_MISSIONAI, CvPlot* pMissionAIPlot = NULL, CvUnit* pMissionAIUnit = NULL);

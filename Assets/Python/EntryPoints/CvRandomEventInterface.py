@@ -4685,3 +4685,24 @@ def canTriggerSerfRevolt(argsList):
 	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REBELLIONS):
 		return true
 	return false
+	
+def canTriggerMongolConquest(argsList):
+	kTriggeredData = argsList[0]
+
+	destPlayer = gc.getPlayer(kTriggeredData.eOtherPlayer)
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+
+	if ((player.getCivilizationType() == gc.getInfoTypeForString("CIVILIZATION_KOREA")) and (gc.getMap().getMapScriptName().endswith("Crusades Scenario.CivBeyondSwordWBSave"))):
+		if not player.isHuman():
+			if destPlayer.getCivilizationType() == gc.getInfoTypeForString("CIVILIZATION_MONGOL"):
+				return true
+	return false	
+	
+def applyMongolConquest(argsList):
+	kTriggeredData = argsList[1]
+
+	destPlayer = gc.getPlayer(kTriggeredData.eOtherPlayer)
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	
+	gc.getTeam(player.getTeam()).makePeace(destPlayer.getTeam())
+	gc.getTeam(player.getTeam()).setVassal(destPlayer.getTeam(), true, true)

@@ -7152,5 +7152,15 @@
 		<English>Does this stand for a planet united or a planet subjugated?</English>
 		
 	</TEXT>
-
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_MONGOL</Tag>
+		<English>We can't hope to resist the Mongol hordes!</English>
+		
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENTTRIGGER_MONGOL</Tag>
+		<English>Koreans have capitulated before the Mongol invaders!</English>
+		
+	</TEXT>	
+	
 </Civ4GameText>

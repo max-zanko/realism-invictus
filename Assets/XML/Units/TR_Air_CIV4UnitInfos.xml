@@ -200,6 +200,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -390,6 +391,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -580,6 +582,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -770,6 +773,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -960,6 +964,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -1150,6 +1155,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -1340,6 +1346,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -1530,6 +1537,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -1720,6 +1728,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -1910,6 +1919,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -2100,6 +2110,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -2290,6 +2301,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -2480,6 +2492,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -2670,6 +2683,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -2860,6 +2874,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -3050,6 +3065,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -3240,6 +3256,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -3430,6 +3447,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -3620,6 +3638,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -3810,6 +3829,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -4000,6 +4020,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -4190,6 +4211,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -4380,6 +4402,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -4570,6 +4593,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -4760,6 +4784,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -4950,6 +4975,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -5140,6 +5166,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -5330,6 +5357,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -5520,6 +5548,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -5710,6 +5739,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -5900,6 +5930,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -6090,6 +6121,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -6280,6 +6312,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -6470,6 +6503,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -6660,6 +6694,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -6850,6 +6885,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -7040,6 +7076,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -7230,6 +7267,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_FIGHTER</Class>
@@ -7420,6 +7458,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV EARLY FIGHTER - START -->
 		<UnitInfo>
@@ -7611,6 +7650,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV EARLY FIGHTER - END -->
 		<!-- OTHER CIV EARLY FIGHTER - START -->
@@ -7822,6 +7862,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -8030,6 +8071,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -8238,6 +8280,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -8446,6 +8489,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -8654,6 +8698,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -8862,6 +8907,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -9070,6 +9116,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -9278,6 +9325,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -9486,6 +9534,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -9694,6 +9743,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -9902,6 +9952,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -10110,6 +10161,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -10318,6 +10370,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -10526,6 +10579,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -10734,6 +10788,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -10942,6 +10997,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -11150,6 +11206,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -11358,6 +11415,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -11574,6 +11632,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -11790,6 +11849,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -11998,6 +12058,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -12206,6 +12267,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -12414,6 +12476,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -12622,6 +12685,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -12830,6 +12894,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -13038,6 +13103,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -13246,6 +13312,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -13454,6 +13521,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -13662,6 +13730,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -13870,6 +13939,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -14078,6 +14148,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -14286,6 +14357,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -14494,6 +14566,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -14702,6 +14775,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -14910,6 +14984,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -15118,6 +15193,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -15326,6 +15402,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -15534,6 +15611,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -15742,6 +15820,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -15950,6 +16029,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV FIGHTER - START -->
 		<UnitInfo>
@@ -16159,6 +16239,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_FIGHTER</Class>
@@ -16367,6 +16448,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV FIGHTER - END -->
 		<!-- OTHER CIV FIGHTER - START -->
@@ -16585,6 +16667,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- OTHER CIV FIGHTER - END -->
 		<UnitInfo>
@@ -16811,6 +16894,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -17036,6 +17120,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -17261,6 +17346,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -17486,6 +17572,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -17711,6 +17798,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -17936,6 +18024,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -18161,6 +18250,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -18386,6 +18476,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -18611,6 +18702,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -18836,6 +18928,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -19061,6 +19154,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -19286,6 +19380,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -19511,6 +19606,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -19736,6 +19832,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -19961,6 +20058,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -20186,6 +20284,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -20411,6 +20510,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -20636,6 +20736,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -20861,6 +20962,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -21086,6 +21188,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -21311,6 +21414,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -21536,6 +21640,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -21761,6 +21866,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -21986,6 +22092,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -22211,6 +22318,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -22436,6 +22544,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -22661,6 +22770,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -22886,6 +22996,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -23103,6 +23214,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -23328,6 +23440,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -23553,6 +23666,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -23778,6 +23892,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -24003,6 +24118,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -24228,6 +24344,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -24453,6 +24570,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -24678,6 +24796,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -24903,6 +25022,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -25128,6 +25248,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -25353,6 +25474,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -25578,6 +25700,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -25803,6 +25926,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -26028,6 +26152,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -26253,6 +26378,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_EARLY_JET_FIGHTER</Class>
@@ -26478,6 +26604,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV EARLY JET FIGHTER - START -->
 		<!-- DERIVATIVE CIV EARLY JET FIGHTER - END -->
@@ -26732,6 +26859,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -26982,6 +27110,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -27232,6 +27361,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -27482,6 +27612,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -27732,6 +27863,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -27982,6 +28114,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -28232,6 +28365,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -28482,6 +28616,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -28732,6 +28867,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -28982,6 +29118,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -29232,6 +29369,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -29482,6 +29620,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -29732,6 +29871,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -29982,6 +30122,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -30232,7 +30373,8 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
-		</UnitInfo>		
+			<bDCMFighterEngage>1</bDCMFighterEngage>
+		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
 			<Type>UNIT_JET_FIGHTER_ZULU</Type>
@@ -30482,6 +30624,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -30732,6 +30875,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -30982,6 +31126,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -31232,6 +31377,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -31482,6 +31628,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -31732,6 +31879,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -31982,6 +32130,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -32232,6 +32381,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -32482,6 +32632,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -32732,6 +32883,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -32982,6 +33134,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -33232,6 +33385,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -33482,6 +33636,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -33732,6 +33887,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -33982,6 +34138,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -34232,6 +34389,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -34482,6 +34640,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -34732,6 +34891,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -34982,6 +35142,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -35232,6 +35393,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -35482,6 +35644,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -35732,6 +35895,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -35982,6 +36146,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -36232,6 +36397,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV JET FIGHTER - START -->
 		<UnitInfo>
@@ -36483,6 +36649,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -36733,6 +36900,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -36983,6 +37151,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JET_FIGHTER</Class>
@@ -37233,6 +37402,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV JET FIGHTER - END -->
 		<!-- OTHER CIV JET FIGHTER - START -->
@@ -37485,6 +37655,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- OTHER CIV JET FIGHTER - END -->
 		<UnitInfo>
@@ -37749,6 +37920,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -38012,6 +38184,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -38275,6 +38448,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -38538,6 +38712,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -38801,6 +38976,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -39064,6 +39240,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -39327,6 +39504,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -39590,6 +39768,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -39853,6 +40032,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -40116,6 +40296,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -40379,6 +40560,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -40642,6 +40824,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -40905,6 +41088,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -41168,6 +41352,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -41431,6 +41616,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -41694,6 +41880,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -41957,6 +42144,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -42220,6 +42408,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -42483,6 +42672,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -42746,6 +42936,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -43009,6 +43200,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -43272,6 +43464,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -43535,6 +43728,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -43798,6 +43992,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -44061,6 +44256,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -44324,6 +44520,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -44587,6 +44784,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</Class>
@@ -44850,6 +45048,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV MULTIROLE FIGHTER - START -->
 		<!-- DERIVATIVE CIV MULTIROLE FIGHTER - END -->
@@ -45116,6 +45315,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- OTHER CIV MULTIROLE FIGHTER - END -->
 		<UnitInfo>
@@ -45376,6 +45576,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -45635,6 +45836,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -45894,6 +46096,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -46153,6 +46356,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -46412,6 +46616,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -46671,6 +46876,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -46930,6 +47136,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -47189,6 +47396,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -47448,6 +47656,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -47707,6 +47916,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -47966,6 +48176,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -48225,6 +48436,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -48484,6 +48696,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -48743,6 +48956,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -49002,6 +49216,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -49261,6 +49476,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -49520,6 +49736,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -49779,6 +49996,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -50038,6 +50256,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -50297,6 +50516,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -50556,6 +50776,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -50815,6 +51036,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -51074,6 +51296,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -51333,6 +51556,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -51592,6 +51816,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -51851,6 +52076,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AIR_SUPERIORITY</Class>
@@ -52110,6 +52336,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV AIR SUPERIORITY FIGHTER - START -->
 		<UnitInfo>
@@ -52370,6 +52597,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV AIR SUPERIORITY FIGHTER - END -->
 		<!-- OTHER CIV AIR SUPERIORITY FIGHTER - START -->
@@ -52631,6 +52859,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- OTHER CIV AIR SUPERIORITY FIGHTER - END -->
 		<UnitInfo>
@@ -52900,6 +53129,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -53168,6 +53398,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -53436,6 +53667,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -53704,6 +53936,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -53972,6 +54205,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -54240,6 +54474,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -54508,6 +54743,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -54776,6 +55012,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -55044,6 +55281,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -55312,6 +55550,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -55580,6 +55819,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ADVANCED_COMBAT_AICRAFT</Class>
@@ -55848,6 +56088,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV ADVANCED COMBAT AIRCRAFT - START -->
 		<UnitInfo>
@@ -56117,6 +56358,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>1</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV ADVANCED COMBAT AIRCRAFT - END -->
 		<!-- OTHER CIV ADVANCED COMBAT AIRCRAFT - START -->
@@ -56314,6 +56556,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -56505,6 +56748,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -56696,6 +56940,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -56887,6 +57132,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -57078,6 +57324,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -57269,6 +57516,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -57460,6 +57708,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -57651,6 +57900,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -57842,6 +58092,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -58033,6 +58284,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -58224,6 +58476,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -58415,6 +58668,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -58606,6 +58860,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -58797,6 +59052,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -58988,6 +59244,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -59179,6 +59436,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -59370,6 +59628,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -59561,6 +59820,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_ZEPPELIN</Class>
@@ -59752,6 +60012,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV ZEPPELIN - START -->
 		<!-- DERIVATIVE CIV ZEPPELIN - END -->
@@ -59945,6 +60206,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -59960,7 +60222,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_AMERICA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -60134,6 +60396,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -60149,7 +60412,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_AUSTRONESIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_JAPAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -60318,6 +60581,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -60333,7 +60597,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_CHINA</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_CHINA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -60507,6 +60771,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -60522,7 +60787,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_EGYPT</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_LANCASTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -60696,6 +60961,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -60711,7 +60977,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_LANCASTER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -60885,6 +61151,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -60900,7 +61167,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_FRANCE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -61074,6 +61341,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -61089,7 +61357,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_FINLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_FINLAND_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -61263,6 +61531,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -61278,7 +61547,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_GERMAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_H111_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -61452,6 +61721,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -61467,7 +61737,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_BABYLON</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_H111_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -61641,6 +61911,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -61656,7 +61927,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_HUNGARY</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_H111_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -61830,6 +62101,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -61845,7 +62117,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_TURKEY</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_H111_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -62019,6 +62291,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -62034,7 +62307,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_JAPAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_JAPAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -62203,6 +62476,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -62218,7 +62492,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_POLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_POLAND_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -62392,6 +62666,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -62407,7 +62682,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_ROME</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_SM79_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -62576,6 +62851,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -62591,7 +62867,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_RUSSIA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -62765,6 +63041,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -62780,7 +63057,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_SPAIN</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_SM79_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -62949,6 +63226,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -62964,7 +63242,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_VIKING</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_VIKING_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -63138,6 +63416,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -63153,7 +63432,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_ZULU</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_ZULU_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -63327,6 +63606,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV BOMBER - START -->
 		<UnitInfo>
@@ -63343,7 +63623,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_DUTCH</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_DUTCH_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -63517,6 +63797,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -63532,7 +63813,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_PORTUGAL</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_B24_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -63706,6 +63987,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV BOMBER - END -->
 		<!-- OTHER CIV BOMBER - START -->
@@ -63723,7 +64005,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_BRAZIL</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_AMERICA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -63897,6 +64179,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -63912,7 +64195,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_ISRAEL</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_AMERICA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -64086,6 +64369,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER</Class>
@@ -64101,7 +64385,7 @@
 			<Description>TXT_KEY_UNIT_BOMBER_MUGHAL</Description>
 			<Civilopedia>TXT_KEY_UNIT_BOMBER_MUGHAL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -64275,6 +64559,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- OTHER CIV BOMBER - END -->
 		<UnitInfo>
@@ -64291,7 +64576,7 @@
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -64466,6 +64751,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_IMPROVED_BOMBER</Class>
@@ -64481,7 +64767,7 @@
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_AMERICA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -64656,6 +64942,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_IMPROVED_BOMBER</Class>
@@ -64671,7 +64958,7 @@
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_CHINA</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_CHINA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -64846,6 +65133,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_IMPROVED_BOMBER</Class>
@@ -64861,7 +65149,7 @@
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_EGYPT</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_TU16_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -65036,6 +65324,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_IMPROVED_BOMBER</Class>
@@ -65051,7 +65340,7 @@
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_ENGLAND_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_JETBOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -65226,6 +65515,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_IMPROVED_BOMBER</Class>
@@ -65241,7 +65531,7 @@
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_FRANCE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -65416,6 +65706,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_IMPROVED_BOMBER</Class>
@@ -65431,7 +65722,7 @@
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_POLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_POLAND_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -65606,6 +65897,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_IMPROVED_BOMBER</Class>
@@ -65621,7 +65913,7 @@
 			<Description>TXT_KEY_UNIT_IMPROVED_BOMBER_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_IMPROVED_BOMBER_TU16_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -65796,6 +66088,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV IMPROVED BOMBER - START -->
 		<!-- DERIVATIVE CIV IMPROVED BOMBER - END -->
@@ -65815,7 +66108,7 @@
 			<Description>TXT_KEY_UNIT_JETBOMBER</Description>
 			<Civilopedia>TXT_KEY_UNIT_JETBOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_JETBOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -66000,6 +66293,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER</Class>
@@ -66015,7 +66309,7 @@
 			<Description>TXT_KEY_UNIT_JETBOMBER_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_JETBOMBER_AMERICA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_JETBOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -66200,6 +66494,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER</Class>
@@ -66215,7 +66510,7 @@
 			<Description>TXT_KEY_UNIT_JETBOMBER_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_JETBOMBER_ENGLAND_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_JETBOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -66400,6 +66695,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER</Class>
@@ -66415,7 +66711,7 @@
 			<Description>TXT_KEY_UNIT_JETBOMBER_INDIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_JETBOMBER_TU95_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_JETBOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -66600,6 +66896,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER</Class>
@@ -66615,7 +66912,7 @@
 			<Description>TXT_KEY_UNIT_JETBOMBER_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_JETBOMBER_TU95_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_JETBOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -66800,6 +67097,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV JET BOMBER - START -->
 		<!-- DERIVATIVE CIV JET BOMBER - END -->
@@ -66819,7 +67117,7 @@
 			<Description>TXT_KEY_UNIT_STEALTH_BOMBER</Description>
 			<Civilopedia>TXT_KEY_UNIT_STEALTH_BOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_STEALTH_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -66992,6 +67290,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_STEALTH_BOMBER</Class>
@@ -67007,7 +67306,7 @@
 			<Description>TXT_KEY_UNIT_STEALTH_BOMBER_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_STEALTH_BOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_STEALTH_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -67180,6 +67479,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_STEALTH_BOMBER</Class>
@@ -67195,7 +67495,7 @@
 			<Description>TXT_KEY_UNIT_STEALTH_BOMBER_CHINA</Description>
 			<Civilopedia>TXT_KEY_UNIT_STEALTH_BOMBER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_STEALTH_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -67368,7 +67668,8 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
-		</UnitInfo>		
+			<bDCMFighterEngage>0</bDCMFighterEngage>
+		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_STEALTH_BOMBER</Class>
 			<Type>UNIT_STEALTH_BOMBER_RUSSIA</Type>
@@ -67383,7 +67684,7 @@
 			<Description>TXT_KEY_UNIT_STEALTH_BOMBER_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_STEALTH_BOMBER_RUSSIA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_STEALTH_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -67556,6 +67857,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV STEALTH BOMBER - START -->
 		<UnitInfo>
@@ -67572,7 +67874,7 @@
 			<Description>TXT_KEY_UNIT_STEALTH_BOMBER_UKRAINE</Description>
 			<Civilopedia>TXT_KEY_UNIT_STEALTH_BOMBER_RUSSIA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_STEALTH_BOMBER_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>			
+			<Help>TXT_KEY_UNIT_STRATEGIC_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -67745,6 +68047,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV STEALTH BOMBER - END -->
 		<!-- OTHER CIV STEALTH BOMBER - START -->
@@ -67933,6 +68236,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -68115,6 +68419,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -68297,6 +68602,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -68479,6 +68785,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -68661,6 +68968,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -68843,6 +69151,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -69025,6 +69334,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -69221,6 +69531,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -69417,6 +69728,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -69613,6 +69925,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -69795,6 +70108,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -69977,6 +70291,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -70159,6 +70474,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -70341,6 +70657,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -70523,6 +70840,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -70705,6 +71023,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -70887,6 +71206,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -71078,6 +71398,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -71260,6 +71581,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -71442,6 +71764,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -71624,6 +71947,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -71806,6 +72130,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -71988,6 +72313,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -72170,6 +72496,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -72352,6 +72679,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -72534,6 +72862,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -72716,6 +73045,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -72898,6 +73228,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -73090,6 +73421,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -73272,6 +73604,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -73454,6 +73787,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -73636,6 +73970,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_BOMBER_TACTICAL</Class>
@@ -73818,6 +74153,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV TACTICAL BOMBER - START -->
 		<UnitInfo>
@@ -74001,6 +74337,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV TACTICAL BOMBER - END -->
 		<!-- OTHER CIV TACTICAL BOMBER - START -->
@@ -74187,6 +74524,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -74370,6 +74708,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -74553,6 +74892,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -74736,6 +75076,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -74919,6 +75260,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -75102,6 +75444,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -75285,6 +75628,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -75468,6 +75812,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -75651,6 +75996,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -75834,6 +76180,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -76017,6 +76364,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -76200,6 +76548,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -76383,6 +76732,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -76566,6 +76916,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -76749,6 +77100,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -76932,6 +77284,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -77115,6 +77468,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -77298,6 +77652,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -77481,6 +77836,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -77664,6 +78020,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -77847,6 +78204,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -78030,6 +78388,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -78213,6 +78572,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -78396,6 +78756,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -78579,6 +78940,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -78762,6 +79124,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -78945,6 +79308,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_JETBOMBER_TACTICAL</Class>
@@ -79128,6 +79492,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV JETBOMBER TACTICAL - START -->
 		<!-- DERIVATIVE CIV JETBOMBER TACTICAL - END -->
@@ -79325,6 +79690,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -79518,6 +79884,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -79711,6 +80078,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -79904,6 +80272,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -80097,6 +80466,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -80290,6 +80660,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -80483,6 +80854,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -80676,6 +81048,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -80869,6 +81242,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -81062,6 +81436,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -81255,6 +81630,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -81452,6 +81828,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -81649,6 +82026,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -81846,6 +82224,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -82039,6 +82418,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -82232,6 +82612,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -82425,6 +82806,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -82618,6 +83000,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -82811,6 +83194,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_CLOSE_AIR_SUPPORT</Class>
@@ -83004,6 +83388,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<!-- DERIVATIVE CIV CLOSE AIR SUPPORT - START -->
 		<!-- DERIVATIVE CIV CLOSE AIR SUPPORT - END -->
@@ -83192,6 +83577,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_UCAV</Class>
@@ -83377,6 +83763,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_UCAV</Class>
@@ -83562,6 +83949,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_UCAV</Class>
@@ -83747,6 +84135,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bDCMFighterEngage>0</bDCMFighterEngage>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_UCAV</Class>
@@ -83932,7 +84321,8 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
-		</UnitInfo>		
+			<bDCMFighterEngage>0</bDCMFighterEngage>
+		</UnitInfo>
 		<!-- UCAV - END -->
 	</UnitInfos>
 </Civ4UnitInfos>

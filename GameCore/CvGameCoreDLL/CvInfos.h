@@ -1377,7 +1377,12 @@ public:
 	// MOD - START - Player Build Caching
 	bool isBuilder() const; // Exposed to Python
 	// MOD - END - Player Build Caching
-
+	// Dale - FE: Fighters START
+	bool getDCMFighterEngage() const;
+protected:
+	bool m_bDCMFighterEngage;
+public:
+	// Dale - FE: Fighters END
 	float getUnitMaxSpeed() const;					// Exposed to Python
 	float getUnitPadTime() const;					// Exposed to Python
 

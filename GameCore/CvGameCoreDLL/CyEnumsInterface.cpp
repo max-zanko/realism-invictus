@@ -160,6 +160,7 @@ void CyEnumsPythonInterface()
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 		// MOD - END - Advanced Automations
+		.value("INTERFACEMODE_FENGAGE", INTERFACEMODE_FENGAGE)		
 		.value("NUM_INTERFACEMODE_TYPES", NUM_INTERFACEMODE_TYPES)
 		;
 
@@ -1219,6 +1220,7 @@ void CyEnumsPythonInterface()
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 		// MOD - END - Advanced Automations
+		.value("MISSION_FENGAGE", MISSION_FENGAGE)		
 		.value("NUM_MISSION_TYPES", NUM_MISSION_TYPES )
 		;
 

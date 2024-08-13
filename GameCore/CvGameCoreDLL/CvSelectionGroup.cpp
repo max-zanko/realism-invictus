@@ -690,6 +690,9 @@ CvPlot* CvSelectionGroup::lastMissionPlot()
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 		// MOD - END - Advanced Automations
+		// Dale - FE: Fighters START
+		case MISSION_FENGAGE:
+		// Dale - FE: Fighters END		
 			break;
 
 		default:
@@ -1314,7 +1317,15 @@ void CvSelectionGroup::startMission()
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 					// MOD - END - Advanced Automations
-
+				// Dale - FE: Fighters START
+				case MISSION_FENGAGE:
+					if (pLoopUnit->fighterEngage(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
+					{
+						bAction = true;
+					}
+					break;
+				// Dale - FE: Fighters END
+				
 				default:
 					FAssert(false);
 					break;
@@ -1611,6 +1622,9 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 				// MOD - END - Advanced Automations
+				// Dale - FE: Fighters START
+				case MISSION_FENGAGE:
+				// Dale - FE: Fighters END				
 					break;
 
 				case MISSION_BUILD:
@@ -2117,6 +2131,15 @@ bool CvSelectionGroup::canDoInterfaceMode(InterfaceModeTypes eInterfaceMode)
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 		// MOD - END - Advanced Automations
+		// Dale - FE: Fighters START
+		case INTERFACEMODE_FENGAGE:
+			//if (pLoopUnit->canFEngage(pLoopUnit->plot()) && GC.isDCM_FIGHTER_ENGAGE())
+			if (pLoopUnit->canFEngage(pLoopUnit->plot()))
+			{
+				return true;
+			}
+			break;
+		// Dale - FE: Fighters END		
 		}
 
 		pUnitNode = nextUnitNode(pUnitNode);
@@ -2240,6 +2263,18 @@ bool CvSelectionGroup::canDoInterfaceModeAt(InterfaceModeTypes eInterfaceMode, C
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 		// MOD - END - Advanced Automations
+		// Dale - FE: Fighters START
+		case INTERFACEMODE_FENGAGE:
+			if (pLoopUnit != NULL)
+			{
+				//if(GC.isDCM_FIGHTER_ENGAGE())
+				if (pLoopUnit->canFEngageAt(pLoopUnit->plot(), pPlot->getX_INLINE(), pPlot->getY_INLINE()))
+				{
+					return true;
+				}
+			}
+			break;
+		// Dale - FE: Fighters END		
 		default:
 			return true;
 			break;
@@ -4419,7 +4454,14 @@ bool CvSelectionGroup::canDoMission(int iMission, int iData1, int iData2, int iF
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 		// MOD - END - Advanced Automations
-
+		// Dale - FE: Fighters START
+		case MISSION_FENGAGE:
+			if ((pLoopUnit->canFEngageAt(pPlot, iData1, iData2)) && (pLoopUnit->canMove()))
+			{
+				return true;
+			}
+			break;
+		// Dale - FE: Fighters END		
 		default:
 			FAssert(false);
 			break;

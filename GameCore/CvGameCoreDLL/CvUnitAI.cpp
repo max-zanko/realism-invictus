@@ -9940,6 +9940,13 @@ void CvUnitAI::AI_attackAirMove()
 		return;
 	} */
 	// K-Mod
+	// Dale - FE: Fighters START
+	if (AI_fighterEngage())
+	{
+		return;
+	}
+	// Dale - FE: Fighters END	
+	
 	if (AI_airStrike())
 	{
 		return;
@@ -10036,6 +10043,10 @@ void CvUnitAI::AI_defenseAirMove()
 
 	if (iEnemyOffense > (getDamage() == 0 ? iOurDefense/3 : iOurDefense))
 	{
+		if (AI_fighterEngage())
+		{
+			return;
+		}
 		// Attack the invaders!
 		if (AI_defendBaseAirStrike())
 		{
@@ -10060,6 +10071,13 @@ void CvUnitAI::AI_defenseAirMove()
 	bool bDefensive = area()->getAreaAIType(getTeam()) == AREAAI_DEFENSIVE;
 	bool bOffensive = area()->getAreaAIType(getTeam()) == AREAAI_OFFENSIVE;
 	bool bTriedAirStrike = false;
+	
+	// Dale - FE: Fighters START
+	if (AI_fighterEngage())
+	{
+		return;
+	}
+	// Dale - FE: Fighters END
 
 	if (!bTriedAirStrike && GC.getGameINLINE().getSorenRandNum(3, "AI_defenseAirMove airstrike") <= (bOffensive ? 1 : 0) - (bDefensive ? 1 : 0))
 	{
@@ -10174,6 +10192,12 @@ void CvUnitAI::AI_carrierAirMove()
 				return;
 			}
 		}
+		// Dale - FE: Fighters START
+		if (AI_fighterEngage())
+		{
+			return;
+		}
+		// Dale - FE: Fighters END		
 		if (AI_airStrike())
 		{
 			return;
@@ -10290,6 +10314,12 @@ void CvUnitAI::AI_missileAirMove()
 			}
 		} */
 		// K-Mod
+		// Dale - FE: Fighters START
+		if (AI_fighterEngage())
+		{
+			return;
+		}
+		// Dale - FE: Fighters END		
 		if (AI_airStrike())
 		{
 			return;
@@ -10304,6 +10334,13 @@ void CvUnitAI::AI_missileAirMove()
 		getGroup()->pushMission(MISSION_SKIP);
 		return;
 	}
+	
+	// Dale - FE: Fighters START
+	if (AI_fighterEngage())
+	{
+		return;
+	}
+	// Dale - FE: Fighters END	
 	
 	if (AI_airStrike())
 	{
@@ -27764,3 +27801,92 @@ bool CvUnitAI::AI_protectTarget(CvUnit* pTarget)
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 // MOD - END - Advanced Automations
+// Dale - FE: Fighters START
+bool CvUnitAI::AI_fighterEngage()
+{
+	PROFILE_FUNC();
+	CvPlot* pLoopPlot;
+	CvPlot* pBestPlot;
+	CvUnit* pDefender;
+	CvUnit* pLoopUnit;
+	int iSearchRange;
+	int iPotentialAttackers;
+	int iValue;
+	int iDamage;
+	int iBestValue;
+	int iDX, iDY;
+	CLLNode<IDInfo>* pUnitNode;
+	int iCount;
+
+	if (!canFEngage(plot()))
+	{
+		return false;
+	}
+	if (currFirepower(NULL, NULL) <= 0)
+	{
+		return false;
+	}
+	if (GC.getGameINLINE().getSorenRandNum(10, "Randomness") < 5)
+	{
+		return false;
+	}
+
+	iSearchRange = airRange();
+	iBestValue = 0;
+	pBestPlot = NULL;
+	for (iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
+	{
+		for (iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
+		{
+			pLoopPlot	= plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL)
+			{
+				if (canFEngageAt(plot(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()))
+				{
+					iValue = 0;
+					iCount = 0;
+					pUnitNode = pLoopPlot->headUnitNode();
+					while (pUnitNode != NULL)
+					{
+						pDefender = ::getUnit(pUnitNode->m_data);
+						pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+						pLoopUnit = ::getUnit(pUnitNode->m_data);
+						if (pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+						{
+							if (pDefender->getDomainType() == DOMAIN_AIR)
+							{
+								iCount++;
+							}
+						}
+					}
+					iPotentialAttackers = iCount;
+					iValue += iCount;
+					if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
+					{
+						pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+						iDamage = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));
+						iValue += (iDamage * pLoopPlot->getNumVisibleEnemyDefenders(this));
+					}
+					iValue *= GC.getGameINLINE().getSorenRandNum(5, "AI FEngage");
+					if (iValue > iBestValue)
+					{
+//							for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
+//							{
+//								gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, true, GC.getDefineINT("EVENT_MESSAGE_TIME"), "Got here!", "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE());
+//							}
+						iBestValue = iValue;
+						pBestPlot = pLoopPlot;
+						FAssert(!atPlot(pBestPlot));
+					}
+				}
+			}
+		}
+	}
+	if (pBestPlot != NULL)
+	{
+		getGroup()->pushMission(MISSION_FENGAGE, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+		return true;
+	}
+	return false;
+}
+// Dale - FE: Fighters START

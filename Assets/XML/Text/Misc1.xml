@@ -4328,4 +4328,67 @@
 		<Italian>[ICON_BULLET]Provoca danni collaterali (max. %d1%%, %d2 targets)</Italian>
 		<Spanish>[ICON_BULLET]Inflige da&#241;os colaterales (max. %d1%%, %d2 targets)</Spanish>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_FENGAGE</Tag>
+		<English>Air Superiority</English>
+		<French>Fighter Engagement</French>
+		<German>Jägereinsatz</German>
+		<Italian>Ingaggio</Italian>
+		<Spanish>Superioridad Aérea</Spanish>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_FENGAGE_PEDIA</Tag>
+		<English>[H1]Air Superiority[\H1][PARAGRAPH:2]Air Superiority allows fighters to attack enemy fighters in the air.[PARAGRAPH:2]</English>
+		<French>[H1]Fighter Engagement[\H1][PARAGRAPH:2]Fighter Engagement allows fighters to attack enemy fighters in the air or on the ground.[PARAGRAPH:2]</French>
+		<German>[H1]]Jägereinsatz[\H1][PARAGRAPH:2]Jägereinsatz ermöglicht es Jägern, feindliche Jäger in der Luft oder am Boden anzugreifen.[PARAGRAPH:2]</German>
+		<Italian>[H1]Ingaggio[\H1][PARAGRAPH:2]&quot;Ingaggio&quot; consente alle unità aeree da caccia di attaccare i caccia nemici a terra o in volo.[PARAGRAPH:2]</Italian>
+		<Spanish>[H1]Superioridad Aérea[\H1][PARAGRAPH:2]La Superioridad Aérea permite a los cazas atacar cazas enemigos tanto en tierra como en el aire.[PARAGRAPH:2]</Spanish>
+		<Finnish>[H1]Fighter Engagement[\H1][PARAGRAPH:2]Fighter Engagement allows fighters to attack enemy fighters in the air or on the ground.[PARAGRAPH:2]</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE</Tag>
+		<English>Air Superiority</English>
+		<French>Fighter Engagement</French>
+		<German>Jägereinsatz</German>
+		<Italian>Ingaggio</Italian>
+		<Spanish>Superioridad Aérea</Spanish>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE</Tag>
+		<English>Air Superiority</English>
+		<French>Fighter Engagement</French>
+		<German>Jägereinsatz</German>
+		<Italian>Ingaggio</Italian>
+		<Spanish>Superioridad Aérea</Spanish>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE_HELP</Tag>
+		<English>&quot;Air Superiority&quot; allows fighters to attack enemy fighters in the air.</English>
+		<French>&quot;Fighter Engagement&quot; allows fighters to attack enemy fighters in the air or on the ground.</French>
+		<German>&quot;Jägereinsatz&quot; ermöglicht es Jägern, feindliche Jäger in der Luft oder am Boden anzugreifen</German>
+		<Italian>&quot;Ingaggio&quot; consente alle unità aeree da caccia di attaccare i caccia nemici a terra o in volo.</Italian>
+		<Spanish>&quot;Superioridad Aérea&quot; permite a los cazas atacar cazas enemigos tanto en tierra como en el aire.</Spanish>
+		<Finnish>&quot;Fighter Engagement&quot; allows fighters to attack enemy fighters in the air or on the ground.</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_FENGAGE</Tag>
+		<English>Air Superiority</English>
+		<French>Fighter Engagement</French>
+		<German>Jägereinsatz</German>
+		<Italian>Ingaggio</Italian>
+		<Spanish>Superioridad Aérea</Spanish>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_FENGAGE_HELP</Tag>
+		<English>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</English>
+		<French>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</French>
+		<German>Wählen Sie eine Jägereinheit, wählen Sie die Jägereinsatzmission und anschließend die feindliche Einheit, die angegriffen werden soll.</German>
+		<Italian>Seleziona una unità da caccia, seleziona la missione &quot;Ingaggio&quot; e infine selezione l'unità nemica da attaccare.</Italian>
+		<Spanish>Escoge un caza, selecciona la misión Superioridad Aérea y luego selecciona al caza enemigo a atacar.</Spanish>
+		<Finnish>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</Finnish>
+	</TEXT>	
 </Civ4GameText>

@@ -851,6 +851,12 @@ public:
 	DllExport void getLayerAnimationPaths(std::vector<AnimationPathTypes>& aAnimationPaths) const;
 	DllExport int getSelectionSoundScript() const;
 
+// Dale - FE: Fighters START
+	bool canFEngage(const CvPlot* pPlot) const;
+	bool canFEngageAt(const CvPlot* pPlot, int iX, int iY) const;
+	bool fighterEngage(int iX, int iY);
+// Dale - FE: Fighters END
+
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
 

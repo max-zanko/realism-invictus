@@ -8936,6 +8936,9 @@ BuildTypes CvUnit::getBuildType() const
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 		// MOD - END - Advanced Automations
+		// Dale - FE: Fighters START
+		case MISSION_FENGAGE:
+		// Dale - FE: Fighters END		
 
 			break;
 
@@ -16042,3 +16045,195 @@ void CvUnit::waitForTech(int iFlag, int eTech)
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 // MOD - END - Advanced Automations
+
+// Dale - FE: Fighters START
+bool CvUnit::canFEngage(const CvPlot* pPlot) const
+{
+
+	if (!GC.getUnitInfo(getUnitType()).getDCMFighterEngage())
+	{
+		return false;
+	}
+	if (getDomainType() != DOMAIN_AIR)
+	{
+		return false;
+	}
+	if (isMadeAttack())
+	{
+		return false;
+	}
+//	if (isCargo())
+//	{
+//		return false;
+//	}
+	return true;
+}
+
+bool CvUnit::canFEngageAt(const CvPlot* pPlot, int iX, int iY) const
+{
+	CvPlot* pTargetPlot;
+	int iI, iLoop;
+	CvUnit* pLoopUnit;
+	if (!canFEngage(pPlot))
+	{
+		return false;
+	}
+
+	if(iX < 0 || iY < 0)
+	{
+		return false;
+	}
+	pTargetPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+
+	if (plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()) > airRange())
+	{
+		return false;
+	}
+	if (!pTargetPlot->isVisible(getTeam(), false))
+	{
+		return false;
+	}
+	if (pTargetPlot->isOwned())
+	{
+		if(pTargetPlot->getTeam() != getTeam())
+		{
+			if (!atWar(pTargetPlot->getTeam(), getTeam()))
+			{
+				return false;
+			}
+		}
+	}
+	for (iI = 0; iI < MAX_PLAYERS; ++iI)
+	{
+		if (atWar(GET_PLAYER((PlayerTypes)iI).getTeam(), getTeam()))
+		{
+			for(pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
+			{
+				if (pLoopUnit->plot() == pTargetPlot)
+				{
+					if (pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+					{
+						if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+						{
+							return true;
+						}
+					}
+				}
+			}
+		}
+	}
+	return false;
+}
+
+bool CvUnit::fighterEngage(int iX, int iY)
+{
+	CvPlot* pPlot;
+	CvWString szBuffer;
+	CvUnit* pDefender = NULL;
+	CvUnit* pLoopUnit;
+	CLLNode<IDInfo>* pUnitNode;
+	int iCount;
+	bool bTarget = false;
+	if (!canFEngageAt(plot(), iX, iY))
+	{
+		return false;
+	}
+	pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (interceptTest(pPlot))
+	{
+		return true;
+	}
+	iCount = 0;
+	pDefender = NULL;
+	pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+		{
+			if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+			{
+				iCount++;
+			}
+		}
+	}
+	iCount = (GC.getGameINLINE().getSorenRandNum(iCount, "Choose plane") + 1);
+	pUnitNode = pPlot->headUnitNode();
+	while (iCount > 0)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit->getGroup()->getActivityType() == ACTIVITY_INTERCEPT)
+		{
+			if (pLoopUnit->getDomainType() == DOMAIN_AIR)
+			{
+				iCount--;
+				pDefender = pLoopUnit;
+			}
+		}
+	}
+	if (pDefender != NULL)
+	{
+		CvAirMissionDefinition kAirMission;
+		kAirMission.setMissionType(MISSION_AIRSTRIKE);
+		kAirMission.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kAirMission.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
+		resolveAirCombat(pDefender, pPlot, kAirMission);
+		if (pPlot->isActiveVisible(false))
+		{
+			kAirMission.setPlot(pPlot);
+			kAirMission.setMissionTime(GC.getMissionInfo(MISSION_AIRSTRIKE).getTime() * gDLL->getSecsPerTurn());
+			setCombatTimer(GC.getMissionInfo(MISSION_AIRSTRIKE).getTime());
+			GC.getGameINLINE().incrementTurnTimer(getCombatTimer());
+			gDLL->getEntityIFace()->AddMission(&kAirMission);
+		}
+		if (isDead())
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", getNameKey(), pDefender->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+		else if (kAirMission.getDamage(BATTLE_UNIT_ATTACKER) > 0)
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_HURT_ENEMY_AIR", pDefender->getNameKey(), getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)), getVisualCivAdjective(pDefender->getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIR_UNIT_HURT", getNameKey(), pDefender->getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)));
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+		if (pDefender->isDead())
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", getNameKey(), pDefender->getNameKey(), pDefender->getVisualCivAdjective(getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", pDefender->getNameKey(), getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+		else if (kAirMission.getDamage(BATTLE_UNIT_DEFENDER) > 0)
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DAMAGED_ENEMY_AIR", getNameKey(), pDefender->getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)), pDefender->getVisualCivAdjective(getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_DAMAGED", pDefender->getNameKey(), getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)));
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+		if (0 == kAirMission.getDamage(BATTLE_UNIT_ATTACKER) + kAirMission.getDamage(BATTLE_UNIT_DEFENDER))
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ABORTED_ENEMY_AIR", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
+			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			
+			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_ABORTED", getNameKey(), pDefender->getNameKey());
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		}
+	}
+	setMadeAttack(true);
+	changeMoves(GC.getMOVE_DENOMINATOR());
+	return true;
+}
+// Dale - FE: Fighters END
+/************************************************************************************************/
+/* DCM                                     END                                                  */
+/************************************************************************************************/

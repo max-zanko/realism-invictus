@@ -630,6 +630,7 @@
 	<ElementType name="LeaderPromotion" content="textOnly"/>
 	<ElementType name="iLeaderExperience" content="textOnly" dt:type="int"/>
 	<!-- MOD - START - Advanced Prerequisites -->
+	<ElementType name="bDCMFighterEngage" content="textOnly" dt:type="int"/>	
 	<ElementType name="PrereqCivic" content="textOnly"/>
 	<ElementType name="PrereqAndBuildings" content="eltOnly">
 		<element type="BuildingClassType" minOccurs="0" maxOccurs="*"/>
@@ -840,6 +841,7 @@
 		<element type="FreePromotions"/>
 		<element type="LeaderPromotion"/>
 		<element type="iLeaderExperience"/>
+		<element type="bDCMFighterEngage" minOccurs="0"/>		
 		<element type="iOrderPriority" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="UnitInfos" content="eltOnly">

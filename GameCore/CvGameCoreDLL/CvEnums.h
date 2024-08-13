@@ -254,6 +254,7 @@ enum InterfaceModeTypes			// Exposed to Python
 /* Advanced Automations                                                                         */
 /************************************************************************************************/
 	INTERFACEMODE_SHADOW_UNIT,
+	INTERFACEMODE_FENGAGE,	
 /************************************************************************************************/
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
@@ -1628,6 +1629,7 @@ enum MissionTypes				// Exposed to Python
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 	// MOD - END - Advanced Automations
+	MISSION_FENGAGE,	
 #ifdef _USRDLL
 	NUM_MISSION_TYPES
 #endif
