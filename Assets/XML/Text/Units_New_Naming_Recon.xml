@@ -50,6 +50,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_SCOUT_FILIPINO</Tag>
+		<English>Scout (Aeta)</English>
+		<French>
+			<Text>Scout Africain</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Aeta-Sp&#228;her</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>African</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>African</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_SCOUT_APACHE</Tag>
 		<English>Scout (Tracker)</English>
 		<French>
@@ -675,6 +699,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SKIRMISHER_FILIPINO</Tag>
+		<English>Skirmisher (Ilongot)</English>
+		<French>
+			<Text>Spear-thrower</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Ilongot-Speerwerfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Spear-thrower</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Spear-thrower</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SKIRMISHER_AFRICAN</Tag>
 		<English>Skirmisher (Cushitic)</English>
@@ -1687,7 +1735,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EXPLORER_AUSTRONESIA</Tag>
-		<English>Explorer (Mataram)</English>
+		<English>Explorer (Southeast Asia)</English>
 		<French>
 			<Text>Mataram</Text>
 			<Gender>Male</Gender>
@@ -1975,6 +2023,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_FILIPINO</Tag>
+		<English>Light Infantry (Tagalog)</English>
+		<French>
+			<Text>Light Infantry</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Tagalog-Jäger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Light Infantry</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Light Infantry</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_AFRO_MIDDLE_EAST</Tag>
 		<English>Light Infantry (Jezailchi)</English>

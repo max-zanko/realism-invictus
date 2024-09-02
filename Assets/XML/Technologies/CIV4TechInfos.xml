@@ -10665,7 +10665,6 @@
 				<PrereqTech>TECH_WATER_PUMP</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_GUILDS</PrereqTech>
 				<PrereqTech>TECH_LITERATURE</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_PAPER_QUOTE</Quote>

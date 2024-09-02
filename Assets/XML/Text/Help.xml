@@ -126,6 +126,14 @@
 		<Spanish>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</Spanish>
 	</TEXT>	
 	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_COTTAGE_HELP</Tag>
+		<English>[ICON_BULLET]Can be built on any tile producing at least 1 [ICON_FOOD]</English>
+		<French>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</French>
+		<German>[ICON_BULLET]Kann auf jeder Fliese gebaut werden und erzeugt mindestens 1 [ICON_FOOD]</German>
+		<Italian>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</Italian>
+		<Spanish>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</Spanish>
+	</TEXT>		
+	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Tag>
 		<English>[ICON_BULLET]Replaces fertile soil with the relevant resource</English>
 		<French>[ICON_BULLET]Replaces fertile soil with the relevant resource</French>

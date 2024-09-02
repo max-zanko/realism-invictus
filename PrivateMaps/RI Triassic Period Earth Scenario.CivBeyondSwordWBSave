@@ -1313,18 +1313,18 @@ BeginPlayer
 	Team=28
 	LeaderType=LEADER_KOXINGA
 	LeaderName=TXT_KEY_LEADER_KOXINGA
-	CivDesc=Taiwanese Tribes
-	CivShortDesc=Taiwan
-	CivAdjective=Taiwanese
+	CivDesc=Filipino Tribes
+	CivShortDesc=Philippines
+	CivAdjective=Filipino
 	FlagDecal=Art/Interface/TeamColor/Taiwan_def.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_TAIWAN
 	Color=PLAYERCOLOR_DARK_INDIGO_AND_WHITE
-	ArtStyle=ARTSTYLE_ASIAN
+	ArtStyle=ARTSTYLE_INDIA
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=165, StartingY=75
+	StartingX=168, StartingY=77
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -1333,7 +1333,6 @@ BeginPlayer
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
 	Handicap=HANDICAP_NOBLE
-	CoastalTradeRoute=1
 	HandicapScoreModifier=0
 EndPlayer
 BeginPlayer
@@ -64725,7 +64724,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=1, (Minamoto no Yoritomo)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=1, (Minamoto no Yoritomo)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
@@ -76088,7 +76087,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=29, (Gojong)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=29, (Gojong)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
@@ -82489,7 +82488,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=15, (Ming Yongle)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=15, (Ming Yongle)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
@@ -83964,7 +83963,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=30, (Song Huizong)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=30, (Song Huizong)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
@@ -88226,28 +88225,24 @@ BeginPlot
 	FeatureType=FEATURE_ISLAND, FeatureVariety=0
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=164,y=74
 	BonusType=BONUS_IRON
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=164,y=75
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=164,y=76
 	BonusType=BONUS_SUGAR
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=164,y=77
@@ -88737,39 +88732,23 @@ BeginPlot
 	x=165,y=73
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=165,y=74
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=165,y=75
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=28, (Koxinga)
-		Level=1, Experience=0
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_FAREAST_SETTLER, UnitOwner=28, (Koxinga)
-		Level=1, Experience=0
-		FacingDirection=4
-		UnitAIType=UNITAI_SETTLE
-	EndUnit
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=165,y=76
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=165,y=77
@@ -89268,26 +89247,22 @@ BeginPlot
 	BonusType=BONUS_FISH
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=166,y=74
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=166,y=75
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=166,y=76
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=166,y=77
@@ -89787,26 +89762,22 @@ BeginPlot
 	x=167,y=73
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=167,y=74
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=167,y=75
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=167,y=76
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	TeamReveal=28,
 EndPlot
 BeginPlot
 	x=167,y=77
@@ -90317,6 +90288,18 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	BeginUnit
+		UnitType=UNIT_WARRIOR_FILIPINO, UnitOwner=28, (Koxinga)
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_FAREAST_SETTLER, UnitOwner=28, (Koxinga)
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_SETTLE
+	EndUnit	
 EndPlot
 BeginPlot
 	x=168,y=78

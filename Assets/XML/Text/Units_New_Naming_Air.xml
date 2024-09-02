@@ -2699,6 +2699,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_EARLY_JET_FIGHTER_FILIPINO</Tag>
+		<English>Jet Fighter (F-86D)</English>
+		<French>
+			<Text>F-86 Sabre</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>F-86D</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>F-86 Sabre</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>F-86 Sabre</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_JET_FIGHTER_MUGHAL</Tag>
 		<English>Jet Fighter (Canadair CL-13B Sabre)</English>
 		<French>

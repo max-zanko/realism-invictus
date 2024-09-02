@@ -2998,7 +2998,8 @@ def canApplySportsLeagueDone3(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iZeus = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_STATUE_OF_ZEUS')
+	iZeusClass = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_STATUE_OF_ZEUS')
+	iZeus = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iZeusClass)	
 
 	(loopCity, iter) = player.firstCity(false)
 	while(loopCity):

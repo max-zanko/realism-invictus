@@ -79,7 +79,7 @@ dLeaderCities = {
 								("Menuaini", 5, "-1"), ("Delibala", 5, "-1"), ("Ushnu", 5, "-1"), ("Tashtepe", 5, "-1"), ("Arzashkun", 4, "-1"), ("Manazkert", 4, "VARIETY_MANZIKERT"), ("Ardini", 4, "-1"), ("Horom", 4, "-1"), ("Kelashin", 4, "-1"), 
 								("Sugunia", 3, "-1"), ("Gilzan", 3, "-1"), ("Izirtu", 3, "-1"), ("Yeraskh", 3, "-1"), ("Kef Kalesi", 3, "-1"), ("Sardurikhinili", 3, "-1")],
 'LEADER_THOROS_II'			: [("Sis", 9, "-1"), ("Ayas", 8, "VARIETY_AYAS"), ("Korykos", 8, "VARIETY_KORYKOS"), ("Msis", 8, "VARIETY_MSIS"), ("Tarson", 7, "VARIETY_TARSUS"), ("Hromkla", 7, "VARIETY_HROMKLA"), ("Anazarva", 6, "VARIETY_HITTITE"), 
-								("Vahka", 6, "VARIETY_VAHKA"), ("Kovara", 6, "VARIETY_KOVARA"), ("Sarvandikar", 6, "-1"), ("Kuklak", 6, "VARIETY_KUKLAK"), ("T‛il Hamtun", 6, "VARIETY_HAMTUN"), ("Hadjin", 6, "VARIETY_HADJIN"), 
+								("Vahka", 6, "VARIETY_VAHKA"), ("Kovara", 6, "VARIETY_KOVARA"), ("Sarvandikar", 6, "-1"), ("Kuklak", 6, "VARIETY_KUKLAK"), ("T'il Hamtun", 6, "VARIETY_HAMTUN"), ("Hadjin", 6, "VARIETY_HADJIN"), 
 								("Seleukeia Trachea", 5, "VARIETY_SELEUKEIA"), ("Lampron", 5, "-1"), ("Baberon", 5, "VARIETY_BABERON"), ("Aintab", 4, "VARIETY_AINTAB"), ("Alexandretta", 3, "VARIETY_ALEXANDRETTA"), ("Anamur", 3, "-1"), 
 								("Mersin", 3, "VARIETY_MERSIN"), ("Pozanti", 3, "VARIETY_POZANTI"), ("Adana", 3, "-1"), ("Tyana", 3, "-1"), ("Ulnia", 3, "VARIETY_ULNIA")],
 'LEADER_TIGRANES'			: [("Tigranakert", 9, "-1"), ("Artashat", 8, "VARIETY_ARTASHAT"), ("Armavir", 8, "VARIETY_ARMAVIR"), ("Yervandashat", 8, "-1"), ("Karkatiokert", 7, "VARIETY_KARKATIOKERT"), ("Tarson", 7, "VARIETY_TARSUS"), 
@@ -1166,8 +1166,8 @@ dLeaderCities = {
 								("Ukek", 7, "-1"), ("Qirim", 7, "-1"), ("Chimgi-Tura", 7, "-1"), ("Bilyar", 7, "-1"), ("Mokhshi", 7, "-1"), ("Derbent", 7, "VARIETY_DERBENT"), ("Bashkort", 7, "VARIETY_UFA"), ("Majar", 7, "-1"), ("Saray-Juk", 7, "-1"), ("Sighnaq", 7, "-1"), 
 								("Juketau", 7, "-1"), ("Kyrk-Or", 7, "-1")],									
 # Taiwan
-'LEADER_KOXINGA'			: [("Dong Dou", 10, "-1"), ("Cheng Tian", 9, "-1"), ("Tian Xing", 9, "-1"), ("Wan Nian", 9, "-1"), ("An Ping", 8, "-1"), ("Zhen Bei", 8, "-1"), ("Wu Ding", 8, "-1"), ("Yong Kang", 8, "-1"), ("Chang Xing", 8, "-1"), 
-								("Gui Ren", 8, "-1"), ("Bao Da", 8, "-1"), ("Gan Hua", 8, "-1"), ("Wen Xian", 8, "-1"), ("Ren He", 8, "-1"), ("Xin Hua", 8, "-1"), ("Yi Ren", 8, "-1"), ("Chong De", 8, "-1"), ("Wei Xin", 8, "-1"), ("Jia Xiang", 8, "-1")],	
+'LEADER_KOXINGA'			: [("Malolos", 10, "-1"), ("Manila", 9, "-1"), ("Angeles", 8, "-1"), ("San Isidro", 8, "-1"), ("Cabanatuan", 8, "-1"), ("Bamban", 8, "-1"), ("Tarlac", 8, "-1"), ("Bayombong", 8, "-1"), ("Bayambang", 8, "-1"), 
+								("Lubuagan", 8, "-1"), ("Palanan", 8, "-1"), ("Iloilo", 7, "-1"), ("Cebu", 7, "-1"), ("Legazpi", 6, "-1"), ("Malobon", 6, "-1"), ("Cavite", 6, "-1"), ("Naga", 6, "-1"), ("Dagupan", 6, "-1"), ("Batangas", 8, "-1")],	
 # Texas
 'LEADER_SAM_HOUSTON'		: [("Austin", 10, "-1"), ("Galveston", 9, "-1"), ("San Antonio", 9, "VARIETY_SANANTONIO"), ("Houston", 8, "-1"), ("Marshall", 8, "-1"), ("New Braunfels", 8, "-1"), ("Victoria", 7, "-1"), 	("Fredericksburg", 7, "-1"), ("Corpus Christi", 7, "-1"), 
 								("Nacogdoches", 6, "-1"), ("Castroville", 6, "-1"), ("Eagle Pass", 6, "-1"), ("Indianola", 6, "-1"), ("Richmond", 6, "-1"), ("Rusk", 6, "-1")],	
@@ -1586,7 +1586,7 @@ dVarietyNames = {
 'VARIETY_HAMBURG'			:[("Hamburg", 'DEFAULT'), ("Hambourg", 'CIVILIZATION_FRANCE'), ("Treva", 'CIVILIZATION_ROME')],
 'VARIETY_HAMHUNG'			:[("Hamhung", 'DEFAULT'), ("Kanko", 'CIVILIZATION_JAPAN')],
 'VARIETY_HAMI'				:[("Hami", 'DEFAULT'), ("Qomul", 'CIVILIZATION_MONGOL')],
-'VARIETY_HAMTUN'			:[("T‛il Hamtun", 'DEFAULT'), ("Tall Hamdun", 'CIVILIZATION_ARABIA'), ("Toprakkale", 'CIVILIZATION_OTTOMAN')],
+'VARIETY_HAMTUN'			:[("T'il Hamtun", 'DEFAULT'), ("Tall Hamdun", 'CIVILIZATION_ARABIA'), ("Toprakkale", 'CIVILIZATION_OTTOMAN')],
 'VARIETY_HANGZHOU'			:[("Hangzhou", 'DEFAULT'), ("Kuishu", 'CIVILIZATION_JAPAN'), ("Hangju", 'CIVILIZATION_KOREA'), ("Quinsai", 'CIVILIZATION_MONGOL')],
 'VARIETY_HANNOVER'			:[("Hannover", 'DEFAULT'), ("Hanovre", 'CIVILIZATION_FRANCE')],
 'VARIETY_HANOI'				:[("Hanoi", 'DEFAULT'), ("Lac Viet", 'CIVILIZATION_BARBARIAN'), ("Jiaozhi", 'CIVILIZATION_CHINA'), ("Jiaozhi", 'CIVILIZATION_SOUTH_CHINA')],

@@ -2222,6 +2222,14 @@ bestimmten Epochen kann aber nicht modernisiert werden.</German>
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_FILIPINO_KALINGA_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Kalinga[COLOR_REVERT] can move quickly through difficult terrain and are devastating against other recon units.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_GALLEY_STRATEGY</Tag>
 		<English>[COLOR_UNIT_TEXT]Sailboat[COLOR_REVERT] is the first seafaring vessel, capable of carrying units onboard.</English>
 		<French> Not translated. </French>

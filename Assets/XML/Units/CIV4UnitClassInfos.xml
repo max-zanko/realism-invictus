@@ -5621,6 +5621,23 @@
 			<DetrimentTypes/>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_FILIPINO_ONLY</Type>
+			<Description>TXT_KEY_UNIT_FILIPINO_KALINGA</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>6</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<iRoleCostModifier>0</iRoleCostModifier>
+			<DefaultUnit>NONE</DefaultUnit>
+			<Roles/>
+			<AidTypes>
+				<AidType>AID_RECON</AidType>
+			</AidTypes>
+			<DetrimentTypes>
+				<DetrimentType>DETRIMENT_FEAR</DetrimentType>
+			</DetrimentTypes>
+		</UnitClassInfo>		
+		<UnitClassInfo>
 			<Type>UNITCLASS_NETHERLANDS_ONLY</Type>
 			<Description>TXT_KEY_UNIT_NETHERLANDS_OOSTINDIEVAARDER</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>

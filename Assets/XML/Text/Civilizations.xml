@@ -1330,38 +1330,32 @@ The Yeniseians were followed by the Uralic Samoyedes, who came from the northern
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_TAIWAN_DESC</Tag>
-		<English>Taiwanese Empire</English>
+		<English>Filipino Empire</English>
 		<French>Taiwanese Empire</French>
-		<German>Taiwanisches Reich</German>
+		<German>Philippinisches Reich</German>
 		<Italian>Taiwanese Empire</Italian>
 		<Spanish>Taiwanese Empire</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_TAIWAN_SHORT_DESC</Tag>
-		<English>Taiwan</English>
+		<English>Philippines</English>
 		<French>Taiwan</French>
-		<German>Taiwan</German>
+		<German>Philippinen</German>
 		<Italian>Taiwan</Italian>
 		<Spanish>Taiwan</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_TAIWAN_ADJECTIVE</Tag>
-		<English>Taiwanese</English>
+		<English>Filipino</English>
 		<French>Taiwanese</French>
-		<German>Taiwanisch</German>
+		<German>Philippinisch</German>
 		<Italian>Taiwanese</Italian>
 		<Spanish>Taiwanese</Spanish>
 	</TEXT>
 	<TEXT><Tag>TXT_KEY_CIV_TAIWAN_PEDIA</Tag>
-		<English>[TAB]Taiwan, officially the Republic of China, is a state in East Asia. Originally based in mainland China, the Republic of China now governs the island of Taiwan (formerly known as Formosa), which forms over 99% of its current territory, as well as Penghu, Kinmen, Matsu, and other minor islands. Neighboring states include the People's Republic of China to the west, Japan to the east and northeast, and the Philippines to the south. Taipei is the capital city and economic and cultural centre of the country, and New Taipei is the most populous city.
-
-The earliest evidence of inhabitation of Taiwan dates back to the late Paleolithic era. The island of Taiwan was mainly inhabited by Taiwanese aborigines before being colonized in the 17th century by the Dutch and the Spanish Empire. The first Han Chinese polity on Taiwan began when Koxinga's troops defeated Dutch forces and established the Kingdom of Tungning. The island was subsequently ruled by the Qing Dynasty after the kingdom's defeat in the Battle of Penghu in 1683, a period that lasted for over 200 years. Following Japan's victory over the Qing Dynasty in the first Sino-Japanese war, Taiwan was ceded to Japan under the Treaty of Shimonoseki in 1895.
-
-The Republic of China was established in mainland China in 1912 and governed varying amounts of the mainland until 1949. At the end of World War II, Japan surrendered Taiwan and associated islands to ROC forces. When Communist forces took control of mainland China and founded the People's Republic of China (PRC) in 1949, the ROC government moved to Taiwan. Since the founding of the PRC, international recognition of the ROC has gradually eroded as most countries switched recognition to the PRC. In 1971, the PRC assumed China's seat at the United Nations. Only 23 states now recognize the ROC as a sovereign state and maintain formal diplomatic relations with it.
-
-The ROC government still officially claims to represent all of "China", in a definition including Taiwan, via the ROC Constitution but has not made retaking the mainland a political goal since 1992. However, the government's stance on whether "retaking" or "reuniting" with China is desired or whether Taiwan and China are separate countries or are regions of one country depends on the which administration is in power. Meanwhile, the PRC also officially asserts itself to be the sole legal representation of China and actively claims Taiwan to be under its sovereignty, denying the status and existence of ROC as a sovereign state. It has not renounced the use of force as a response to any formal declaration of Taiwanese independence, or if it deems peaceful reunification no longer possible. Cross-strait relations between Taiwan and China as well as issues of national identity within the country are important factors in Taiwanese politics and a cause of social and political division among political parties and their respective supporters.
-
-In the 1980s and early 1990s, Taiwan evolved into a multi-party democracy with universal suffrage. Building on the infrastructure and education improvements initiated during the Japanese era, Taiwan has experienced rapid economic growth and industrialization during the latter half of the 20th century and is now an advanced industrial economy. It is one of the Four Asian Tigers and a member of the WTO and APEC. The 19th-largest economy in the world, its advanced technology industry plays a key role in the global economy. Taiwan is ranked highly in terms of freedom of the press, health care, public education, economic freedom, and human development. - Wikipedia</English>
+		<English>[TAB]The Philippines, officially the Republic of the Philippines, is an archipelagic country in Southeast Asia. In the western Pacific Ocean, it consists of 7,641 islands, with a total area of 300,000 square kilometers, which are broadly categorized in three main geographical divisions from north to south: Luzon, Visayas, and Mindanao. The Philippines is bounded by the South China Sea to the west, the Philippine Sea to the east, and the Celebes Sea to the south. It shares maritime borders with Taiwan to the north, Japan to the northeast, Palau to the east and southeast, Indonesia to the south, Malaysia to the southwest, Vietnam to the west, and China to the northwest. It is the world's twelfth-most-populous country, with diverse ethnicities and cultures. Manila is the country's capital, and its most populated city is Quezon City. Both are within Metro Manila. 
+		
+		Negritos, the archipelago's earliest inhabitants, were followed by waves of Austronesian peoples. The adoption of animism, Hinduism with Buddhist influence, and Islam established island-kingdoms ruled by datus, rajas, and sultans. Extensive overseas trade with neighbors such as the late Tang or Song empire brought Chinese people to the archipelago as well, which would also gradually settle in and intermix over the centuries. The arrival of Ferdinand Magellan, a Portuguese explorer leading a fleet for Castile, marked the beginning of Spanish colonization. In 1543, Spanish explorer Ruy López de Villalobos named the archipelago Las Islas Filipinas in honor of King Philip II of Castile. Spanish colonization via New Spain, beginning in 1565, led to the Philippines becoming ruled by the Crown of Castile, as part of the Spanish Empire, for more than 300 years. Catholic Christianity became the dominant religion, and Manila became the western hub of trans-Pacific trade. Hispanic immigrants from Latin America and Iberia would also selectively colonize. The Philippine Revolution began in 1896, and became entwined with the 1898 Spanish-American War. Spain ceded the territory to the United States, and Filipino revolutionaries declared the First Philippine Republic. The ensuing Philippine-American War ended with the United States controlling the territory until the Japanese invasion of the islands during World War II. After the United States retook the Philippines from the Japanese, the Philippines became independent in 1946. The country has had a tumultuous experience with democracy, which included the overthrow of a decades-long dictatorship in a nonviolent revolution. - Wikipedia</English>
 		<French>[TAB]</French>
 		<German>[TAB]</German>
 		<Italian>[TAB]</Italian>
@@ -1392,13 +1386,11 @@ In the 1980s and early 1990s, Taiwan evolved into a multi-party democracy with u
 		<Spanish>Tartar</Spanish>
 	</TEXT>
 	<TEXT><Tag>TXT_KEY_CIV_TARTAR_PEDIA</Tag>
-		<English>[TAB]The Tatars originated with the Tatar confederation in the north-eastern Gobi desert in the 5th century. After subjugation in the 9th century by the Khitans, they migrated southward. In the 13th century Mongol Empire, they were subjugated under Genghis Khan and reassigned once again particularly by his son Jochi. Under the leadership of his grandson Batu Khan, they moved westwards, forming part of the Golden Horde which dominated the Eurasian steppe during the 14th and 15th centuries. In Europe, they were assimilated by the local populations or their name spread to the conquered peoples: Kipchaks, Kimaks and others; and elsewhere with Uralic-speaking peoples, as well as with remnants of the ancient Greek colonies in the Crimea and Caucasians in the Caucasus.
+		<English>[TAB]The Tatars, formerly also spelled Tartars, is an umbrella term for different Turkic ethnic groups bearing the name "Tatar" across Eastern Europe and Asia. Initially, the ethnonym Tatar possibly referred to the Tatar confederation. That confederation was eventually incorporated into the Mongol Empire when Genghis Khan unified the various steppe tribes. Historically, the term Tatars (or Tartars) was applied to anyone originating from the vast Northern and Central Asian landmass then known as Tartary, a term which was also conflated with the Mongol Empire itself. More recently, however, the term has come to refer more narrowly to related ethnic groups who refer to themselves as Tatars or who speak languages that are commonly referred to as Tatar.
 
-Siberian Tatars are survivors of the Turkic population of the Ural-Altaic region, mixed to some extent with the speakers of Uralic languages, as well as with Mongols.
+The largest group amongst the Tatars by far are the Volga Tatars, native to the Volga-Ural region (Tatarstan and Bashkortostan) of European Russia, who for this reason are often also known as "Tatars" in Russian. They compose 53% of the population in Tatarstan. Their language is known as the Tatar language. As of 2010, there were an estimated 5.3 million ethnic Tatars in Russia.
 
-The three ethnic descendants of the 13th-century westward migration are Volga Tatars, Lipka Tatars and Crimean Tatars, most of whom adopted Islam in the medieval period.
-
-In appearance, Tatars range from Mongoloid to Caucasoid, with several various phenotypical intermediates.  - Wikipedia</English>
+While also speaking languages belonging to different Kipchak sub-groups, genetic studies have shown that the three main groups of Tatars (Volga, Crimean, Siberian) do not have common ancestors and, thus, their formation occurred independently of one another. However, it is possible that all Tatar groups have at least partially the same origin, mainly from the times of the Golden Horde. - Wikipedia</English>
 		<French>[TAB]</French>
 		<German>[TAB]</German>
 		<Italian>[TAB]</Italian>

@@ -50,6 +50,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_MUSKETMAN_FILIPINO</Tag>
+		<English>Arquebusier (Luzon)</English>
+		<French>
+			<Text>Musketman</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Luzon Musketier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Musketman</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Musketman</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_MUSKETMAN_BRAZIL</Tag>
 		<English>Arquebusier (Colonial)</English>
 		<French>
@@ -1083,6 +1107,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FUSILIER_FILIPINO</Tag>
+		<English>Line Infantry (Luzon)</English>
+		<French>
+			<Text>Mysore</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Luzon-Linieninfanterist</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Mysore</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Mysore</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FUSILIER_PORTUGAL</Tag>
 		<English>Line Infantry (Portuguese)</English>
@@ -2141,6 +2189,30 @@
 			<Plural>0:1</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_RIFLEMAN_FILIPINO</Tag>
+		<English>Rifleman (Katipunero)</English>
+		<French>
+			<Text>Aceh</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Katipunero Gewehrschütze</Text>
+			<Gender>male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Aceh</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Aceh</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_PERSIA</Tag>
 		<English>Rifleman (Qajar)</English>
@@ -4837,7 +4909,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_FRANCE</Tag>
-		<English>Semi-modern Infantry (French)</English>
+		<English>Semi-modern Infantry (France)</English>
 		<French>
 			<Text>Semi-modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -4885,7 +4957,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_RUSSIA</Tag>
-		<English>Semi-modern Infantry (Soviet)</English>
+		<English>Semi-modern Infantry (Soviet Union)</English>
 		<French>
 			<Text>Semi-modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -4909,7 +4981,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_ARMENIA</Tag>
-		<English>Semi-modern Infantry (Armenia)</English>
+		<English>Semi-modern Infantry (Caucasus)</English>
 		<French>
 			<Text>Semi-modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -4957,7 +5029,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_GERMAN</Tag>
-		<English>Semi-modern Infantry (German)</English>
+		<English>Semi-modern Infantry (Germany)</English>
 		<French>
 			<Text>Semi-modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -5029,7 +5101,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_MONGOL</Tag>
-		<English>Semi-modern Infantry (Mongol)</English>
+		<English>Semi-modern Infantry (Mongolia)</English>
 		<French>
 			<Text>Semi-modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -5077,7 +5149,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_AFRICAN</Tag>
-		<English>Semi-modern Infantry (African)</English>
+		<English>Semi-modern Infantry (Africa)</English>
 		<French>
 			<Text>Semi-modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -5535,7 +5607,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_INFANTRY_AFRICA</Tag>
-		<English>Modern Infantry (African)</English>
+		<English>Modern Infantry (Africa)</English>
 		<French>
 			<Text>Modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -5967,7 +6039,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_INFANTRY_FRANCE</Tag>
-		<English>Modern Infantry (French)</English>
+		<English>Modern Infantry (France)</English>
 		<French>
 			<Text>Modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -6039,7 +6111,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_INFANTRY_OTTOMAN</Tag>
-		<English>Modern Infantry (Turk)</English>
+		<English>Modern Infantry (Turkey)</English>
 		<French>
 			<Text>Modern Infantry</Text>
 			<Gender>Male</Gender>
@@ -6089,7 +6161,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOTORIZED_INFANTRY_AFRICA</Tag>
-		<English>Motorized Infantry (African)</English>
+		<English>Motorized Infantry (Africa)</English>
 		<French>
 			<Text>Infanterie Motoris&#233;e Africaine</Text>
 			<Gender>Male</Gender>
@@ -6137,7 +6209,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOTORIZED_INFANTRY_ARMENIA</Tag>
-		<English>Motorized Infantry (Armenia)</English>
+		<English>Motorized Infantry (Caucasus)</English>
 		<French>
 			<Text>Infanterie Motoris&#233;e Russe</Text>
 			<Gender>Male</Gender>
@@ -6257,7 +6329,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOTORIZED_INFANTRY_DUTCH</Tag>
-		<English>Motorized Infantry (Dutch)</English>
+		<English>Motorized Infantry (Netherlands)</English>
 		<French>
 			<Text>Motorized Infantry (Dutch)</Text>
 			<Gender>Male</Gender>
@@ -6329,7 +6401,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOTORIZED_INFANTRY_FRANCE</Tag>
-		<English>Motorized Infantry (French)</English>
+		<English>Motorized Infantry (France)</English>
 		<French>
 			<Text>Infanterie Motoris&#233;e</Text>
 			<Gender>Male</Gender>
@@ -6665,7 +6737,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOTORIZED_INFANTRY_PORTUGAL</Tag>
-		<English>Motorized Infantry (Portuguese)</English>
+		<English>Motorized Infantry (Portugal)</English>
 		<French>
 			<Text>Infantaria motorizada</Text>
 			<Gender>Male</Gender>
@@ -6737,7 +6809,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOTORIZED_INFANTRY_SPAIN</Tag>
-		<English>Motorized Infantry (Spanish)</English>
+		<English>Motorized Infantry (Spain)</English>
 		<French>
 			<Text>Infanterie Motoris&#233;e</Text>
 			<Gender>Male</Gender>
@@ -6761,7 +6833,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOTORIZED_INFANTRY_TRANSOXIANA</Tag>
-		<English>Motorized Infantry (Afghan)</English>
+		<English>Motorized Infantry (Afghanistan)</English>
 		<French>
 			<Text>Infanterie Motoris&#233;e Chinoise</Text>
 			<Gender>Male</Gender>
@@ -6785,7 +6857,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOTORIZED_INFANTRY_VIKING</Tag>
-		<English>Motorized Infantry (Nordic)</English>
+		<English>Motorized Infantry (Scandinavia)</English>
 		<French>
 			<Text>Motorized Infantry (Sweden)</Text>
 			<Gender>Male</Gender>
@@ -6835,7 +6907,7 @@
   <!-- BEGIN: UNITCLASS_MECH_INF -->
  	<TEXT>
 		<Tag>TXT_KEY_UNIT_RUSSIAN_MECHANIZED_INFANTRY</Tag>
-		<English>Mech. Infantry (Soviet) </English>
+		<English>Mech. Infantry (Soviet Union) </English>
 		<French>
 			<Text>Infanterie M&#233;canis&#233;e Russe</Text>
 			<Gender>Male</Gender>
@@ -6859,7 +6931,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MECHANIZED_INFANTRY_ARMENIA</Tag>
-		<English>Mech. Infantry (Armenia) </English>
+		<English>Mech. Infantry (Caucasus) </English>
 		<French>
 			<Text>Infanterie M&#233;canis&#233;e Russe</Text>
 			<Gender>Male</Gender>
@@ -7387,7 +7459,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MECHANIZED_INFANTRY_FRANCE</Tag>
-		<English>Mech. Infantry (French)</English>
+		<English>Mech. Infantry (France)</English>
 		<French>
 			<Text>Infanterie m&#233;canis&#233;e</Text>
 			<Gender>Male</Gender>
@@ -7435,7 +7507,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MECHANIZED_INFANTRY_MONGOL</Tag>
-		<English>Mech. Infantry (Mongol)</English>
+		<English>Mech. Infantry (Mongolia)</English>
 		<French>
 			<Text>Armoured Cavalry</Text>
 			<Gender>Male</Gender>
@@ -7653,9 +7725,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_AFRICA</Tag>
-		<English>IFV (African)</English>
+		<English>IFV (Africa)</English>
 		<French>
-			<Text>VBCI (African)</Text>
+			<Text>VBCI (Africa)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
@@ -7725,7 +7797,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_UKRAINE</Tag>
-		<English>IFV (BMP-3M - Ukraine)</English>
+		<English>IFV (M2A2 Bradley)</English>
 		<French>
 			<Text>VBCI Russe</Text>
 			<Gender>Male</Gender>
@@ -8517,6 +8589,30 @@
 			<Plural>0:1</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GRENADIER_FILIPINO</Tag>
+		<English>Grenadier (Kapampangan)</English>
+		<French>
+			<Text>Banten</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kapampangan-Grenadier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Banten</Text>
+			<Gender>Female</Gender>
+			<Plural>0:1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Banten</Text>
+			<Gender>Male</Gender>
+			<Plural>0:1</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GRENADIER_ARMENIA</Tag>
 		<English>Grenadier (Highland)</English>

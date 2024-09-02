@@ -2760,5 +2760,29 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FILIPINO_KALINGA</Tag>
+		<English>Kalinga</English>
+		<French>
+			<Text>Kalinga</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kalinga</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Kalinga</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Kalinga</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>		
   <!-- END:   UNITCLASS_BARBARIAN_ONLY -->
 </Civ4GameText>

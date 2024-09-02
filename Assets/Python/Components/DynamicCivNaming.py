@@ -2395,7 +2395,7 @@ Dynamic ={
 							["", "", "", "", "", "alt", "1"]],
 	
 							[["CIVIC_DESPOTISM"],							
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
 
 							[["CIVIC_AUTOCRACY"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],

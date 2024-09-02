@@ -5771,6 +5771,7 @@
 			<Type>IMPROVEMENT_COTTAGE</Type>
 			<Description>TXT_KEY_IMPROVEMENT_COTTAGE</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_COTTAGE_PEDIA</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_COTTAGE_HELP</Help>
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_COTTAGE</ArtDefineTag>
 			<PrereqNatureYields>

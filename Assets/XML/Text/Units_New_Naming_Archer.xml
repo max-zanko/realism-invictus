@@ -73,6 +73,30 @@
       <Plural>0:0</Plural>
     </Spanish>
   </TEXT>
+   <TEXT>
+    <Tag>TXT_KEY_UNIT_ARCHER_FILIPINO</Tag>
+    <English>Archer (Ilongot)</English>
+    <French>
+      <Text>Baltic</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Ilongot-Bogensch&#252;tze</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Baltic</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Baltic</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT> 
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_POLYNESIA</Tag>
     <English>Archer (Melanesian)</English>
@@ -1300,6 +1324,30 @@
     </Spanish>
   </TEXT>
   <TEXT>
+    <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_FILIPINO</Tag>
+    <English>Composite Bowman (Sambal)</English>
+    <French>
+      <Text>African</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Sambal-Bogensch&#252;tze</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>African</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>African</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </Spanish>
+  </TEXT>  
+  <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_WESTERN</Tag>
     <English>Composite Bowman (Western)</English>
     <French>
@@ -2247,6 +2295,30 @@
     </French>
     <German>
       <Text>Majapahit-Bogensch&#252;tze</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Majapahitan Bowman</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Majapahitan Bowman</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_LONGBOWMAN_FILIPINO</Tag>
+    <English>Longbowman (Maharlika)</English>
+    <French>
+      <Text>Majapahitan Bowman</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Maharlika-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -3465,6 +3537,30 @@
       <Plural>0:0</Plural>
     </Spanish>
   </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_CROSSBOWMAN_FILIPINO</Tag>
+    <English>Crossbowman (Tagalog)</English>
+    <French>
+      <Text>Malaccan</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Tagalog-Armbrustsch&#252;tze</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Malaccan</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Malaccan</Text>
+      <Gender>Male</Gender>
+      <Plural>0:0</Plural>
+    </Spanish>
+  </TEXT>  
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_VIKING</Tag>
     <English>Crossbowman (Nordic)</English>

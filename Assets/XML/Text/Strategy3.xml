@@ -3479,8 +3479,16 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<Spanish>Las [COLOR_BUILDING_TEXT]Ikhandas[COLOR_REVERT], los equivalentes zul&#250;es de los [COLOR_BUILDING_TEXT]Cuarteles[COLOR_REVERT], otorgan puntos de experiencia a las tropas creadas en las ciudades donde est&#233;n y reducen los costes de mantenimiento de esas ciudades.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_KREMLIN_EFFECT_STRATEGY</Tag>
+		<Tag>TXT_KEY_BUILDING_ARGEBAM_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Arg-e Bam[COLOR_REVERT] increases the urban logistics by 2 and provides a major defensive bonus.</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DOCK_FILIPINO_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Pearl Diver[COLOR_REVERT] provides additional commerce to fishing boats and +1 happiness with pearls.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>

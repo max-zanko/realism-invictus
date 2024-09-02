@@ -26,6 +26,30 @@
 		</Spanish>
 	</TEXT>	
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_WARRIOR_FILIPINO</Tag>
+		<English>Warrior (Ifugao)</English>
+		<French>
+			<Text>Guerrier Nordique</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Ifugao-Krieger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Nordic</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Nordic</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>		
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_NORDIC_WARRIOR</Tag>
 		<English>Warrior (Nordic)</English>
 		<French>
@@ -842,6 +866,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MILITIA_FILIPINO</Tag>
+		<English>Militia (Ifugao)</English>
+		<French>
+			<Text>Cuatopilli</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Ifugao-Miliz</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Cuatopilli</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Cuatopilli</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MONGOL_MILITIA</Tag>
 		<English>Militia (Steppe)</English>
@@ -1755,6 +1803,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SPEARMAN_FILIPINO</Tag>
+		<English>Spearman (Tagalog)</English>
+		<French>
+			<Text>Oceanian</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Tagalog-Speerk&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Oceanian</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Oceanian</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPEARMAN_ALGONQUIN</Tag>
 		<English>Spearman (Huron)</English>
@@ -3121,7 +3193,7 @@
 		</Spanish>
 	</TEXT>
 	<!-- BEGIN: UNITCLASS_WARRIOR -->
-		<TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_PIKEMAN_ALGONQUIN</Tag>
 		<English>Heavy Spearman (Cree)</English>
 		<French>
@@ -3145,6 +3217,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+		<TEXT>
+		<Tag>TXT_KEY_UNIT_PIKEMAN_FILIPINO</Tag>
+		<English>Heavy Spearman (Moro)</English>
+		<French>
+			<Text>Cree Heavy Spearman</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Moro-Spie&#223;k&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Cree Heavy Spearman</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Cree Heavy Spearman</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PIKEMAN_ARAB</Tag>
 		<English>Heavy Spearman (Saracen)</English>
@@ -3195,14 +3291,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PIKEMAN_AUSTRONESIA</Tag>
-		<English>Heavy Spearman (Majapahitan)</English>
+		<English>Pikeman (Aceh)</English>
 		<French>
 			<Text>Majapahitan Heavy Spearman</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Majapahit-Speerk&#228;mpfer</Text>
+			<Text>Aceh Pikenier</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -4395,6 +4491,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_HYAPIST_FILIPINO</Tag>
+		<English>Warband (Visayas)</English>
+		<French>
+			<Text>Nulla nulla</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Visayas-K&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Nulla nulla</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Nulla nulla</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_HYAPIST_AFRICA</Tag>
 		<English>Warband (African)</English>
 		<French>
@@ -5235,7 +5355,7 @@
 		</Spanish>
 	</TEXT>
 	<!-- BEGIN: UNITCLASS_AXEMAN -->
-		<TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_AXEMAN_ABORIGINE</Tag>
 		<English>Axeman (Clubman)</English>
 		<French>
@@ -5259,6 +5379,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AXEMAN_FILIPINO</Tag>
+		<English>Axeman (Bontoc)</English>
+		<French>
+			<Text>Oceanian</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Bontoc-Axtk&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Oceanian</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Oceanian</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AXEMAN_ALGONQUIN</Tag>
 		<English>Axeman (Huron Brave)</English>
@@ -6604,7 +6748,7 @@
 			<Plural>0</Plural>
 		</Spanish>
 	</TEXT>
-		<TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACEMAN_ABORIGINE</Tag>
 		<English>Man-at-Arms (Elite Warrior)</English>
 		<French>
@@ -6628,6 +6772,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MACEMAN_FILIPINO</Tag>
+		<English>Man-at-Arms (Moro)</English>
+		<French>
+			<Text>Oceanian Elite Warrior</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Moro-Krieger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Oceanian Elite Warrior</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Oceanian Elite Warrior</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACEMAN_ALGONQUIN</Tag>
 		<English>Man-at-Arms (Cree Landkeeper)</English>
@@ -6702,14 +6870,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACEMAN_AUSTRONESIA</Tag>
-		<English>Man-at-Arms (Majapahitan)</English>
+		<English>Man-at-Arms (Aceh)</English>
 		<French>
 			<Text>Majapahitan</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Majapahit-Lakai</Text>
+			<Text>Aceh-Lakai</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -7974,6 +8142,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_SWORDSMAN_FILIPINO</Tag>
+		<English>Swordsman (Gadding)</English>
+		<French>
+			<Text>Ep&#233;iste</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gadding Schwertk&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Swordsman</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Swordsman</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_SWORDSMAN_ARMENIA</Tag>
 		<English>Swordsman (Azat)</English>
 		<French>
@@ -9031,6 +9223,30 @@
 		</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_LATE_SWORDSMAN_FILIPINO</Tag>
+		<English>Medieval Swordsman (Tagalog Noble)</English>
+		<French>
+			<Text>Cilician Sergeant</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Tagalog Edler Schwertk&#228;mpfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Cilician Sergeant</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Cilician Sergeant</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_SWORDSMAN_AUSTRONESIA</Tag>
 		<English>Medieval Swordsman (Majapahitan)</English>
 		<French>
@@ -9823,6 +10039,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FOOT_KNIGHT_FILIPINO</Tag>
+		<English>Foot Knight (Datu)</English>
+		<French>
+			<Text>Samurai</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Datu</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Samurai</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Samurai</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_JAPAN_SAMURAI</Tag>
 		<English>Foot Knight (Samurai)</English>

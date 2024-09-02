@@ -929,11 +929,12 @@ class CvMainInterface:
 		iMap_H = map.getGridHeight()
 
 		iMinimapWidth = self.MINI_MAP_PANEL_H / iMap_H * iMap_W
+		self.MINI_MAP_ADJUST = 0
 		if (iMinimapWidth < (self.MINI_MAP_DISPLAY_RIGHT - self.MINI_MAP_DISPLAY_LEFT)):
-			iAdjust = self.MINI_MAP_DISPLAY_RIGHT - self.MINI_MAP_DISPLAY_LEFT - iMinimapWidth
-			self.MINI_MAP_DISPLAY_LEFT += iAdjust
-			self.MINI_MAP_PANEL_W -= iAdjust
-			self.MINI_MAP_PANEL_X += iAdjust
+			self.MINI_MAP_ADJUST = self.MINI_MAP_DISPLAY_RIGHT - self.MINI_MAP_DISPLAY_LEFT - iMinimapWidth
+			self.MINI_MAP_DISPLAY_LEFT += self.MINI_MAP_ADJUST
+			self.MINI_MAP_PANEL_W -= self.MINI_MAP_ADJUST
+			self.MINI_MAP_PANEL_X += self.MINI_MAP_ADJUST
 		
 		if self.SCREEN_W > 1440:
 			self.MINI_MAP_DISPLAY_TOP = self.MINI_MAP_PANEL_Y + 23
@@ -943,44 +944,51 @@ class CvMainInterface:
 		
 		self.CIVILIZATION_FLAG_ID = "CivilizationFlag"
 		if self.SCREEN_W > 1440:
-			self.CIVILIZATION_FLAG_X = self.SCREEN_W - 569
+			self.CIVILIZATION_FLAG_X = self.SCREEN_W - 569 + self.MINI_MAP_ADJUST
 			self.CIVILIZATION_FLAG_Y = self.SCREEN_H - 175 # Was 138
 			self.CIVILIZATION_FLAG_W = 95
 			self.CIVILIZATION_FLAG_H = 350
 		else:
-			self.CIVILIZATION_FLAG_X = self.SCREEN_W - 288
+			self.CIVILIZATION_FLAG_X = self.SCREEN_W - 288 + self.MINI_MAP_ADJUST
 			self.CIVILIZATION_FLAG_Y = self.SCREEN_H - 158 # Was 138
 			self.CIVILIZATION_FLAG_W = 68
 			self.CIVILIZATION_FLAG_H = 250	
 		
 		self.CITY_SCROLL_MINUS_ID = "CityScrollMinus"
-		self.CITY_SCROLL_MINUS_X = 274
+		self.CITY_SCROLL_MINUS_X = 274 - self.MINI_MAP_ADJUST
 		self.CITY_SCROLL_MINUS_Y = 32
 		self.CITY_SCROLL_MINUS_W = 32
 		self.CITY_SCROLL_MINUS_H = 32
 		
 		self.CITY_SCROLL_PLUS_ID = "CityScrollPlus"
-		self.CITY_SCROLL_PLUS_X = 288
+		self.CITY_SCROLL_PLUS_X = 288 - self.MINI_MAP_ADJUST
 		self.CITY_SCROLL_PLUS_Y = 32
 		self.CITY_SCROLL_PLUS_W = 32
 		self.CITY_SCROLL_PLUS_H = 32
 		
+		self.MAIN_BOTTOM_RIGHT_BG_X += self.MINI_MAP_ADJUST
+		self.MAIN_BOTTOM_RIGHT_BG_W -= self.MINI_MAP_ADJUST	
+		self.MAIN_BOTTOM_CENTER_BG_W += self.MINI_MAP_ADJUST	
+		self.MAIN_MULTILIST_W += self.MINI_MAP_ADJUST		
+		self.CITY_MULTILIST_W += self.MINI_MAP_ADJUST	
+		self.END_TURN_BUTTON_X += self.MINI_MAP_ADJUST			
+		
 		self.MAIN_CITY_SCROLL_MINUS_ID = "MainCityScrollMinus"
 		if self.SCREEN_W > 1440:
-			self.MAIN_CITY_SCROLL_MINUS_X = self.SCREEN_W - 547
+			self.MAIN_CITY_SCROLL_MINUS_X = self.SCREEN_W - 547 + self.MINI_MAP_ADJUST
 			self.MAIN_CITY_SCROLL_MINUS_Y = self.SCREEN_H - 197 # Was 165
 		else:
-			self.MAIN_CITY_SCROLL_MINUS_X = self.SCREEN_W - 275
+			self.MAIN_CITY_SCROLL_MINUS_X = self.SCREEN_W - 275 + self.MINI_MAP_ADJUST
 			self.MAIN_CITY_SCROLL_MINUS_Y = self.SCREEN_H - 185 # Was 165
 		self.MAIN_CITY_SCROLL_MINUS_W = 32
 		self.MAIN_CITY_SCROLL_MINUS_H = 32
 		
 		self.MAIN_CITY_SCROLL_PLUS_ID = "MainCityScrollPlus"
 		if self.SCREEN_W > 1440:
-			self.MAIN_CITY_SCROLL_PLUS_X = self.SCREEN_W - 526
+			self.MAIN_CITY_SCROLL_PLUS_X = self.SCREEN_W - 526 + self.MINI_MAP_ADJUST
 			self.MAIN_CITY_SCROLL_PLUS_Y = self.SCREEN_H - 197 # Was 165
 		else:
-			self.MAIN_CITY_SCROLL_PLUS_X = self.SCREEN_W - 255
+			self.MAIN_CITY_SCROLL_PLUS_X = self.SCREEN_W - 255 + self.MINI_MAP_ADJUST
 			self.MAIN_CITY_SCROLL_PLUS_Y = self.SCREEN_H - 185 # Was 165
 		self.MAIN_CITY_SCROLL_PLUS_W = 32
 		self.MAIN_CITY_SCROLL_PLUS_H = 32
@@ -2874,9 +2882,9 @@ class CvMainInterface:
 
 			if ((pHeadSelectedCity.getOwner() == gc.getGame().getActivePlayer()) or gc.getGame().isDebugMode()):
 				if self.SCREEN_W > 1440:
-					iBtnX = xResolution - 550
+					iBtnX = xResolution - 550 + self.MINI_MAP_ADJUST
 				else:
-					iBtnX = xResolution - 284
+					iBtnX = xResolution - 284 + self.MINI_MAP_ADJUST
 				iBtnY = yResolution - 177
 				iBtnW = 64
 				iBtnH = 30
@@ -2888,9 +2896,9 @@ class CvMainInterface:
 				#screen.hide( "Liberate" )
 				
 				if self.SCREEN_W > 1440:
-					iBtnSX = xResolution - 550
+					iBtnSX = xResolution - 550 + self.MINI_MAP_ADJUST
 				else:
-					iBtnSX = xResolution - 284
+					iBtnSX = xResolution - 284 + self.MINI_MAP_ADJUST
 				
 				iBtnX = iBtnSX
 

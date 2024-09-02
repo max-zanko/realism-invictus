@@ -4304,6 +4304,16 @@
 			<Button>Art/Interface/Buttons/Buildings/docks.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_PEARL</Type>
+			<LSystem>LSYSTEM_PEARL</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.75</fScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/pearl/dock.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/pearl.dds</Button>
+		</BuildingArtInfo>		
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_FISHERY</Type>
 			<LSystem>LSYSTEM_COAST</LSystem>
 			<bAnimated>0</bAnimated>
