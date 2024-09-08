@@ -2251,6 +2251,42 @@ bool CvTeam::canSignDefensivePact(TeamTypes eTeam)
 		}
 	}
 
+	// MOD - START - Better Nukes
+	int iOurNukesAvailable = 0;
+	int iOurNukesUsed = 0;
+	int iTheirNukesUsed = 0;
+
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			if (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+			{
+				iOurNukesAvailable += GET_PLAYER((PlayerTypes)iI).AI_totalUnitAIs(UNITAI_ICBM);
+				iOurNukesUsed += GET_PLAYER((PlayerTypes)iI).getNukesUsed();
+			}
+			else if (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
+			{
+				iTheirNukesUsed += GET_PLAYER((PlayerTypes)iI).getNukesUsed();
+			}
+		}
+	}
+
+	if (iOurNukesUsed == 0 && iOurNukesAvailable == 0 && iTheirNukesUsed > 0)
+	{
+#if 0
+		logBBAI("      Team %d (%S) blocked any warplan with team %d with nuclear veto, they used %d nukes so far while we used 0", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eTeam, iTheirNukesUsed);
+#endif
+		return false;
+	}
+	else
+	{
+#if 0
+		logBBAI("      Team %d (%S) DID NOT block any warplan with team %d with nuclear veto, they used %d nukes so far while we used %d and we have %d available", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eTeam, iTheirNukesUsed, iOurNukesUsed, iOurNukesAvailable);
+#endif
+	}
+	// MOD - END - Better Nukes
+
 	return true;
 }
 

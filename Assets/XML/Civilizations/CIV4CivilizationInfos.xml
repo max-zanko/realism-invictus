@@ -20260,6 +20260,10 @@
 					<UnitType>UNIT_BOMBARD_OTTOMAN</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_CANNON</UnitClassType>
+					<UnitType>UNIT_CANNON_TURK</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_ARTILLERY</UnitClassType>
 					<UnitType>UNIT_ARTILLERY_OTTOMAN</UnitType>
 				</Unit>

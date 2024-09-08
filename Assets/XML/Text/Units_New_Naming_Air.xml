@@ -994,14 +994,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FIGHTER_CHINA</Tag>
-		<English>Fighter (La-9)</English>
+		<English>Fighter (Chu XP-0)</English>
 		<French>
 			<Text>La-9</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Lawotschkin La-9</Text>
+			<Text>Chu XP-0</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1354,14 +1354,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FIGHTER_SOUTH_CHINA</Tag>
-		<English>Fighter (P-40 Tomahawk)</English>
+		<English>Fighter (Chu AFAMF XP-0)</English>
 		<French>
 			<Text>P-40 Tomahawk</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Curtiss P-40 Warhawk</Text>
+			<Text>Chu AFAMF XP-0</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

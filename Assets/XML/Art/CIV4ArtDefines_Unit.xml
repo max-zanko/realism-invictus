@@ -37970,7 +37970,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_AMERICA</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -37994,7 +37994,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_ASIA</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38018,7 +38018,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_AUSTRONESIA</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38042,7 +38042,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_CARTHAGE</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.44</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38066,7 +38066,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_CHINA</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38090,7 +38090,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_ENGLAND</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38122,7 +38122,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_FRANCE</Type>
 			<Button>Art/Interface/Buttons/Units/bombard_france.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38154,7 +38154,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KOREAN_HWACHA</Type>
 			<Button>Art/Interface/Buttons/Units/Hwacha.dds</Button>
-			<fScale>0.50</fScale>
+			<fScale>0.55</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38188,12 +38188,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_OTTOMAN</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.27</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ottoman/Bombard_Ottoman/BombardB.nif</NIF>
-			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ottoman/Bombard_Ottoman/BombardB.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -38212,7 +38212,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_POLAND</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38244,7 +38244,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_RUSSIA</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38276,7 +38276,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_SPAIN</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38308,7 +38308,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_UKRAINE_VOLHYNIA</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.53</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -38344,9 +38344,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Cannon/Cannon.nif</NIF>
+			<NIF>Art/Units/Unique/Default/LS_Cannon/Cannon.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Cannon/Cannon_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Default/LS_Cannon/Cannon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -38410,7 +38410,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Cannon/MysoreCannon.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Cannon/MysoreCannon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Cannon/MysoreCannon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -38985,6 +38985,38 @@
 				<AudioRunTypeEnd>ENDSTEP_WHEELS</AudioRunTypeEnd>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_CANNON_TURK</Type>
+			<Button>Art/Interface/Buttons/Units/Cannon.dds</Button>
+			<fScale>0.53</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Ottoman/LS_Cannon_Turk/AcehOttomanCannon.nif</NIF>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Ottoman/LS_Cannon_Turk/AcehOttomanCannon.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
+				<ShadowAttachNode/>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<TrailDefinition>
+				<Texture>Art/Shared/wheeltread.dds</Texture>
+				<fWidth>1.0</fWidth>
+				<fLength>180.0</fLength>
+				<fTaper>0.0</fTaper>
+				<fFadeStartTime>0.2</fFadeStartTime>
+				<fFadeFalloff>0.35</fFadeFalloff>
+			</TrailDefinition>
+			<fBattleDistance>0.5</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop>LOOPSTEP_WHEELS</AudioRunTypeLoop>
+				<AudioRunTypeEnd>ENDSTEP_WHEELS</AudioRunTypeEnd>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CANNON_VIKING</Type>
 			<Button>Art/Interface/Buttons/Units/Cannon.dds</Button>
@@ -60301,7 +60333,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_FIGHTER_SOUTH_CHINA</Type>
-			<Button>Art/Interface/Buttons/Units/fighter_brazil.dds</Button>
+			<Button>Art/Interface/Buttons/Units/fighter.dds</Button>
 			<fScale>0.5</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -92856,6 +92888,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_WW1_INFANTRY_FILIPINO</Type>
+			<Button>Art/Interface/Buttons/Units/infantry_ww1.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Philippines/LI_Inf_WW1_Filipino/KNILInfantryNative1912.nif</NIF>
+			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Philippines/LI_Inf_WW1_Filipino/KNILInfantryNative1912_fx.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.9</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WW1_INFANTRY_CARTHAGE</Type>
 			<Button>Art/Interface/Buttons/Units/infantry_ww1_algeria.dds</Button>
 			<fScale>0.44</fScale>
@@ -93767,6 +93823,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_INFANTRY_FILIPINO</Type>
+			<Button>Art/Interface/Buttons/Units/Infantry_ww2.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Philippines/LI_Inf_WW2_Filipino/infantry.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Philippines/LI_Inf_WW2_Filipino/infantry.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.9</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_INFANTRY_AZTEC</Type>
 			<Button>Art/Interface/Buttons/Units/Infantry_ww2.dds</Button>

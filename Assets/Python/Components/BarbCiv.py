@@ -23,7 +23,7 @@ class BarbCiv:
 		self.iPopulationBoost	= 0	## Number of Extra Population per City
 		self.iCapitalBonus		= 1	## Number of Extra XXX in Capital
 		self.iFreeCulture		= 100 ## Amount of free culture per city the new civ gets
-		self.iModifier			= 0.5 ## percentage modifier for barb settle chance 
+		self.iModifier			= 0.25 ## percentage modifier for barb settle chance 
 		self.iWorker		= gc.getInfoTypeForString("UNITCLASS_WORKER")
 		self.iSettler		= gc.getInfoTypeForString("UNITCLASS_SETTLER")
 		self.cityRadius =  15 ## for new barbarian settles, this is the maximum distance from the capital for other cities to join in
@@ -74,7 +74,7 @@ class BarbCiv:
 											if (iNumUnits > 0):
 												for iUnit in range(iNumUnits):
 													pUnit = pPlot.getUnit(iUnit)
-													if (pUnit.getOwner() != iBarbPlayer):
+													if (pUnit.getOwner() != iBarbPlayer) and (pUnit.canAttack()):
 														bUnderSiege = True
 														break
 						if bUnderSiege == True:
@@ -231,7 +231,7 @@ class BarbCiv:
 		pPlayer = gc.getPlayer(iPlayer)
 		iTeam = pPlayer.getTeam()
 		pTeam = gc.getTeam(iTeam)
-		areas = []
+#		areas = []
 #		sortList = []
 
 #		for i in range(CyMap().getIndexAfterLastArea()) :
@@ -259,6 +259,7 @@ class BarbCiv:
 			pCity1 = pCityPlot.getPlotCity()
 			if pPlayer.getNumCities() == 1:
 				pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_PALACE"), 1)
+				pHomeArea = pCity1.area()
 #		(pCity, iter) = pBarbPlayer.nextCity(iter, False)
 
 		iStartGold = pPlayer.getNumCities()*100
@@ -305,14 +306,22 @@ class BarbCiv:
 			if pTeam.isHasTech(iTech): continue
 			if pPlayer.canEverResearch(iTech):
 				iCost = pTeam.getResearchCost(iTech)
+				iHas = 0
+				iHasnot = 0
 				if gc.getTeam(gc.getBARBARIAN_TEAM()).isHasTech(iTech):
 					pTeam.changeResearchProgress(iTech, iCost - pTeam.getResearchProgress(iTech), iPlayer)
 					continue
 				for iTeamX in xrange(gc.getMAX_CIV_TEAMS()):
 					pTeamX = gc.getTeam(iTeamX)
-					if pTeamX.isAlive() and pTeamX.isHasTech(iTech):
-						iChange = min((self.iTechPercent * iCost / 100), (iCost - pTeam.getResearchProgress(iTech)))
-						pTeam.changeResearchProgress(iTech, iChange, iPlayer)
+					if pTeamX.isAlive():
+						if pTeamX.countNumCitiesByArea(pHomeArea) > 0:
+							if pTeamX.isHasTech(iTech):
+								iHas += 1
+							else:
+								iHasnot += 1
+				if (iHas >= iHasnot) and (iHas > 0):
+					iChange = iCost - pTeam.getResearchProgress(iTech)
+					pTeam.changeResearchProgress(iTech, iChange, iPlayer)
 	
 		## Grant Culture, Buildings and Units ##
 		(pCity, iter) = pPlayer.firstCity(False)

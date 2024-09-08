@@ -1034,6 +1034,10 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iOutsideCityCongestionThreshold = 0;
 	// MOD - END - Congestion
 
+	// MOD - START - Better Nukes
+	m_iNukesUsed = 0;
+	// MOD - END - Better Nukes
+
 	m_bAlive = false;
 	m_bEverAlive = false;
 	m_bTurnActive = false;
@@ -21226,6 +21230,10 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iInsideCityCongestionThreshold);
 	pStream->Read(&m_iOutsideCityCongestionThreshold);
 	// MOD - END - Congestion
+
+	// MOD - START - Better Nukes
+	pStream->Read(&m_iNukesUsed);
+	// MOD - END - Better Nukes
 }
 
 //
@@ -21788,6 +21796,10 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iInsideCityCongestionThreshold);
 	pStream->Write(m_iOutsideCityCongestionThreshold);
 	// MOD - END - Congestion
+
+	// MOD - START - Better Nukes
+	pStream->Write(m_iNukesUsed);
+	// MOD - END - Better Nukes
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)
@@ -27184,6 +27196,19 @@ void CvPlayer::changeOutsideCityCongestionThreshold(int iChange)
 	}
 }
 // MOD - END - Congestion
+
+
+// MOD - START - Better Nukes
+int CvPlayer::getNukesUsed() const
+{
+	return m_iNukesUsed;
+}
+
+void CvPlayer::changeNukesUsed(int iChange)
+{
+	m_iNukesUsed += iChange;
+}
+// MOD - END - Better Nukes
 
 // MOD - START - RI Revolution
 int CvPlayer::getRevModifier() const

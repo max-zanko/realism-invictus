@@ -3615,6 +3615,10 @@
 					<UnitType>UNIT_HUSSAR_FILIPINO</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_WW1_CAVALRY</UnitClassType>
+					<UnitType>UNIT_WW1_CAVALRY_FILIPINO</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_MUSKETMAN</UnitClassType>
 					<UnitType>UNIT_MUSKETMAN_FILIPINO</UnitType>
 				</Unit>
@@ -3626,7 +3630,7 @@
 					<UnitClassType>UNITCLASS_RIFLEMAN</UnitClassType>
 					<UnitType>UNIT_RIFLEMAN_FILIPINO</UnitType>
 				</Unit>
-<!--				<Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_WW1_INFANTRY</UnitClassType>
 					<UnitType>UNIT_WW1_INFANTRY_FILIPINO</UnitType>
 				</Unit>
@@ -3634,7 +3638,7 @@
 					<UnitClassType>UNITCLASS_INFANTRY</UnitClassType>
 					<UnitType>UNIT_INFANTRY_FILIPINO</UnitType>
 				</Unit>
-				<Unit>
+<!--				<Unit>
 					<UnitClassType>UNITCLASS_MOTORIZED_INFANTRY</UnitClassType>
 					<UnitType>UNIT_MOTORIZED_INFANTRY_FILIPINO</UnitType>
 				</Unit>

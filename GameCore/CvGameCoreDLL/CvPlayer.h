@@ -564,6 +564,11 @@ public:
 	void changeOutsideCityCongestionThreshold(int iChange);
 	// MOD - END - Congestion
 
+	// MOD - START - Better Nukes
+	int getNukesUsed() const;
+	void changeNukesUsed(int iChange);
+	// MOD - END - Better Nukes
+
 	// MOD - START - RI Revolution	
 	int getRevModifier() const;
 	void changeRevModifier(int iChange);
@@ -1584,6 +1589,10 @@ protected:
 	int m_iInsideCityCongestionThreshold;
 	int m_iOutsideCityCongestionThreshold;
 	// MOD - END - Congestion
+
+	// MOD - START - Better Nukes
+	int m_iNukesUsed;
+	// MOD - END - Better Nukes
 
 	uint m_uiStartTime;  // XXX save these?
 

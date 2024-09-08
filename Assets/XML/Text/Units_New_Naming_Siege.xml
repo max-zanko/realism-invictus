@@ -319,14 +319,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_OTTOMAN</Tag>
-		<English>Bombard (Top&#231;u Ocagi)</English>
+		<English>Bombard (Kale-Kob)</English>
 		<French>
 			<Text>Top&#231;u Ocagi</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Top&#231;u Ocagi</Text>
+			<Text>Kale-Kob</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1039,6 +1039,30 @@
 			<Plural>0:0</Plural>
 		</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CANNON_TURK</Tag>
+		<English>Cannon (Topçu)</English>
+		<French>
+			<Text>Ca&#241;&#243;n</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Turkishe Kanone</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Ca&#241;&#243;n</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Ca&#241;&#243;n</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_VIKING</Tag>
 		<English>Cannon (Leather Gun)</English>

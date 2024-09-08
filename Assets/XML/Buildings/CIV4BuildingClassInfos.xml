@@ -4279,7 +4279,7 @@
 			<DefaultBuilding>BUILDING_ENLIGHTENED_ABSOLUTISM</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>
-		<!--<BuildingClassInfo>
+		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_CONSTITUTIONAL_MONARCHY</Type>
 			<Description>TXT_KEY_BUILDING_CONSTITUTIONAL_MONARCHY</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -4290,7 +4290,7 @@
 			<bMonument>0</bMonument>
 			<DefaultBuilding>BUILDING_CONSTITUTIONAL_MONARCHY</DefaultBuilding>
 			<VictoryThresholds/>
-		</BuildingClassInfo>-->
+		</BuildingClassInfo>
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_HOLY_PLACE_ORTHODOX_MOUNT_ATHOS</Type>
 			<Description>TXT_KEY_BUILDING_HOLY_PLACE_ORTHODOX_MOUNT_ATHOS</Description>

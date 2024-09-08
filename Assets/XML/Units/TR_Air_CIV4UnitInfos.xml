@@ -14998,7 +14998,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_FIGHTER_SOUTH_CHINA</Description>
-			<Civilopedia>TXT_KEY_UNIT_FIGHTER_SOUTH_CHINA_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_FIGHTER_CHINA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FIGHTER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>

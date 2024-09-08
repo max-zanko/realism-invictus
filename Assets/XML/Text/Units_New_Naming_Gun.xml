@@ -3345,9 +3345,9 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW1_INFANTRY_AUSTRONESIA</Tag>
-		<English>Trench Infantry (Austronesia)</English>
+		<English>Trench Infantry (Indonesia)</English>
 		<French>
-			<Text>Trench Infantry (Austronesia)</Text>
+			<Text>Trench Infantry (Indonesia)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</French>
@@ -3357,7 +3357,31 @@
 			<Plural>0</Plural>
 		</German>
 		<Italian>
-			<Text>Trench Infantry (Austronesia)</Text>
+			<Text>Trench Infantry (Indonesia)</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Trench Infantry (Indonesia)</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WW1_INFANTRY_FILIPINO</Tag>
+		<English>Trench Infantry (Katipunan)</English>
+		<French>
+			<Text>Trench Infantry (Katipunan)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Katipunan Grabensch&#252;tze</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Trench Infantry (Katipunan)</Text>
 			<Gender>Male</Gender>
 			<Plural>0:0</Plural>
 		</Italian>
@@ -3366,7 +3390,7 @@
 			<Gender>Male</Gender>
 			<Plural>0:0</Plural>
 		</Spanish>
-	</TEXT>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WW1_INFANTRY_BRAZIL</Tag>
 		<English>Trench Infantry (Brazilian)</English>
@@ -4147,6 +4171,30 @@
 		</French>
 		<German>
 			<Text>Indonesischer Infanterist</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Indonesian</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Indonesian</Text>
+			<Gender>Male</Gender>
+			<Plural>0:0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INFANTRY_FILIPINO</Tag>
+		<English>Infantry (Filipino)</English>
+		<French>
+			<Text>Indonesian</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Philippinischer Infanterist</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

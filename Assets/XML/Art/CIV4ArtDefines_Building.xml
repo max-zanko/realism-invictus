@@ -2209,16 +2209,6 @@
 			<Button>Art/Interface/Buttons/Buildings/bt_Tokyo_NM.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_CHAPULTEPEC</Type>
-			<LSystem>LSYSTEM_CHAPULTEPEC</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.0</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/chapultepec/chapultepec.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/bt_chapultepec.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HIMMELSTEMPEL</Type>
 			<LSystem>LSYSTEM_HIMMELSTEMPEL</LSystem>
 			<bAnimated>0</bAnimated>
@@ -2257,16 +2247,6 @@
 			<NIF>Art/Structures/Buildings/Oxford university hungary/mta.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/oxforduniveristy hungary.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_GOETHEANUM</Type>
-			<LSystem>LSYSTEM_GOETHEANUM</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.5</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Goetheanum/goetheanum.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/bt_goetheanum.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_GREAT_ZIMBABWE</Type>

@@ -4365,6 +4365,15 @@
 		<Finnish>Fighter Engagement</Finnish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_IS_FIGHTER_ENGAGE</Tag>
+		<English>Can be used for Air Superiority</English>
+		<French>Fighter Engagement</French>
+		<German>Kann Jägereinsatz durchführen</German>
+		<Italian>Ingaggio</Italian>
+		<Spanish>Superioridad Aérea</Spanish>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE_HELP</Tag>
 		<English>&quot;Air Superiority&quot; allows fighters to attack enemy fighters in the air.</English>
 		<French>&quot;Fighter Engagement&quot; allows fighters to attack enemy fighters in the air or on the ground.</French>

@@ -1361,6 +1361,15 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 
 	if (bBomb) // K-Mod
 	{
+		// MOD - START - Better Nukes
+		PlayerTypes owner = pNukeUnit->getOwnerINLINE();
+		
+		if (owner != NO_PLAYER)
+		{
+			GET_PLAYER(owner).changeNukesUsed(1);
+		}
+		// MOD - END - Better Nukes
+
 		GC.getGameINLINE().changeNukesExploded(1);
 		CvEventReporter::getInstance().nukeExplosion(this, pNukeUnit);
 	}
