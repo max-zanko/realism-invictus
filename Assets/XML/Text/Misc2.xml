@@ -5,166 +5,166 @@
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_REVOLUTIONS</Tag>
 		<English>No Revolutions</English>
-		<German>Keine Revolutionen</German>
+    <German>Keine Revolutionen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_REVOLUTIONS_HELP</Tag>
 		<English>Separatism will not be tracked and cities cannot revolt from separatism</English>
-		<German>Der Separatismus wird nicht verfolgt und St&#228;dte k&#246;nnen sich nicht vom Separatismus auflehnen</German>
+    <German>Der Separatismus wird nicht verfolgt und St&#228;dte k&#246;nnen sich nicht vom Separatismus auflehnen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_BARBARIAN_CIV</Tag>
 		<English>No Barbarian Civs</English>
-		<German>Keine barbarischen Zivilisationen</German>
+    <German>Keine barbarischen Zivilisationen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_BARBARIAN_CIV_HELP</Tag>
 		<English>Barbarians will not settle down to form civilizations</English>
-		<German>Barbaren werden sich nicht niederlassen, um Zivilisationen zu bilden</German>
+    <German>Barbaren werden sich nicht niederlassen, um Zivilisationen zu bilden</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_TECH_TRANSFER</Tag>
 		<English>No Technology Transfer</English>
-		<German>Kein Technologietransfer</German>
+    <German>Kein Technologietransfer</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_TECH_TRANSFER_HELP</Tag>
 		<English>Technologies will not be transferred with open borders</English>
-		<German>Technologien werden nicht &#252;ber Offene Grenzen verbreitet</German>
+    <German>Technologien werden nicht &#252;ber Offene Grenzen verbreitet</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_CITY_NAMING</Tag>
 		<English>No Dynamic City Naming</English>
-		<German>Keine dynamische Stadtbenennung</German>
+    <German>Keine dynamische Stadtbenennung</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_CITY_NAMING_HELP</Tag>
 		<English>There will be no leader-specific city names, and civilizations will not be renaming cities they take</English>
-		<German>Es wird keine f&#252;hrerspezifischen St&#228;dtenamen geben, und Zivilisationen werden die St&#228;dte, die sie einnehmen, nicht umbenennen</German>
+    <German>Es wird keine f&#252;hrerspezifischen St&#228;dtenamen geben, und Zivilisationen werden die St&#228;dte, die sie einnehmen, nicht umbenennen</German>
 	</TEXT>
 	<!-- MOD - START - Per City Research Cost -->
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_PER_CITY_RESEARCH_COST</Tag>
 		<English>No Per-City Research Cost</English>
-		<German>Keine Pro-STadt Forschungskosten</German>
+    <German>Keine Pro-STadt Forschungskosten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_PER_CITY_RESEARCH_COST_HELP</Tag>
 		<English>Technology costs will not increase as a team builds more cities</English>
-		<German>Forschungskosten werden nicht erh&#246;ht, wenn ein Team mehr St&#228;dte baut</German>
+    <German>Forschungskosten werden nicht erh&#246;ht, wenn ein Team mehr St&#228;dte baut</German>
 	</TEXT>
 	<!-- MOD - END - Per City Research Cost -->
 	<!-- MOD - START - Optional Unit Cost Scaling -->
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_UNIT_COST_SCALING</Tag>
 		<English>No Unit Cost Scaling</English>
-		<German>Keine Einheitenkosten Skalierung</German>
+    <German>Keine Einheitenkosten Skalierung</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_UNIT_COST_SCALING_HELP</Tag>
 		<English>The cost of units within a class or role will not increase as more are produced</English>
-		<German>Die Einheitenkosten innerhalb einer Klasse oder Rolle werden nicht erh&#246;ht, wenn mehr davon produziert werden</German>
+    <German>Die Einheitenkosten innerhalb einer Klasse oder Rolle werden nicht erh&#246;ht, wenn mehr davon produziert werden</German>
 	</TEXT>
 	<!-- MOD - END - Optional Unit Cost Scaling -->
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_HOLY_CITY_MIGRATION</Tag>
 		<English>Holy City Migration</English>
-		<German>Heilige Stadt Verlegung</German>
+    <German>Heilige Stadt Verlegung</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_HOLY_CITY_MIGRATION_HELP</Tag>
 		<English>Holy cities will migrate to more suitable homelands</English>
-		<German>Heilige St&#228;dte werden zu geeigneteren L&#228;ndern verlegt</German>
+    <German>Heilige St&#228;dte werden zu geeigneteren L&#228;ndern verlegt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_RELIGION_SHOCK</Tag>
 		<English>No Religion Shock</English>
-		<German>Kein Religionsschock</German>
+    <German>Kein Religionsschock</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_RELIGION_SHOCK_HELP</Tag>
 		<English>Founding a religion does not wipe out earlier religions around it</English>
-		<German>Die Gr&#252;ndung einer Religion l&#246;scht fr&#252;here Religionen nicht</German>
+    <German>Die Gr&#252;ndung einer Religion l&#246;scht fr&#252;here Religionen nicht</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_REBELLIONS</Tag>
 		<English>No Slave/Serf Rebellions</English>
-		<German>Keine Sklaven- / Serbenaufst&#228;nde</German>
+    <German>Keine Sklaven- / Serbenaufst&#228;nde</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_REBELLIONS_HELP</Tag>
 		<English>Under civic of Slavery and Serfdom, no hostile rebel units will spawn</English>
-		<German>Unter Sklaverei und Leibeigenschaft werden keine feindlichen Rebelleneinheiten erscheinen</German>
+    <German>Unter Sklaverei und Leibeigenschaft werden keine feindlichen Rebelleneinheiten erscheinen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_DYNAMIC_CIV_NAMES</Tag>
 		<English>No Dynamic Civ Name Changes</English>
-		<German>Keine dynamischen &#196;nderungen des Civ-Namens</German>
+    <German>Keine dynamischen &#196;nderungen des Civ-Namens</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_DYNAMIC_CIV_NAMES_HELP</Tag>
 		<English>Civ names will not change dynamically based on their civics and other factors</English>
-		<German>Zivilisationsnamen &#228;ndern sich nicht dynamisch basierend auf ihrer Zivilisation und anderen Faktoren</German>
+    <German>Zivilisationsnamen &#228;ndern sich nicht dynamisch basierend auf ihrer Zivilisation und anderen Faktoren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_DYNAMIC_CIV_FLAGS</Tag>
 		<English>No Dynamic Civ Flag Changes</English>
-		<German>Keine dynamischen &#196;nderungen der Staatsflagge</German>
+    <German>Keine dynamischen &#196;nderungen der Staatsflagge</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_DYNAMIC_CIV_FLAGS_HELP</Tag>
 		<English>Civ flags will not change dynamically based on their civics and other factors</English>
-		<German>Staatsb&#252;rgerkennzeichen &#228;ndern sich nicht dynamisch basierend auf ihrer Staatsb&#252;rgerkunde und anderen Faktoren</German>
+    <German>Staatsb&#252;rgerkennzeichen &#228;ndern sich nicht dynamisch basierend auf ihrer Staatsb&#252;rgerkunde und anderen Faktoren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_PROTECT_VALUABLE_UNITS</Tag>
 		<English>Protect Valuable Units</English>
-		<German>Wertvolle Einheiten besch&#252;tzen</German>
+    <German>Wertvolle Einheiten besch&#252;tzen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_PROTECT_VALUABLE_UNITS_HELP</Tag>
 		<English>Valuable units will be witheld from combat when they are badly damaged</English>
-		<German>Wertvolle Einheiten werden werden vor dem Kampf zur&#252;ckgehalten, wenn sie stark besch&#228;digt sind</German>
+    <German>Wertvolle Einheiten werden werden vor dem Kampf zur&#252;ckgehalten, wenn sie stark besch&#228;digt sind</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_AI_PLAYS_TO_WIN</Tag>
 		<English>AI Plays To Win</English>
-		<German>KI spielt, um zu gewinnen</German>
+    <German>KI spielt, um zu gewinnen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_AI_PLAYS_TO_WIN_HELP</Tag>
 		<English>AI plays with an understanding of victory conditions and strategies</English>
-		<German>Die KI spielt mit einem Verst&#228;ndnis von Siegbedingungen und Strategien</German>
+    <German>Die KI spielt mit einem Verst&#228;ndnis von Siegbedingungen und Strategien</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_AHEAD</Tag>
 		<English>No Ahead of Time Technology Cost Adjustment</English>
-		<German>Keine vorzeitige Anpassung der Technologiekosten</German>
+    <German>Keine vorzeitige Anpassung der Technologiekosten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_AHEAD_HELP</Tag>
 		<English>The cost of technologies will not be adjusted depending on in-game calendar date</English>
-		<German>Die Kosten f&#252;r Technologien werden nicht abhängig vom Kalenderdatum im Spiel angepasst</German>
+    <German>Die Kosten f&#252;r Technologien werden nicht abhängig vom Kalenderdatum im Spiel angepasst</German>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_IDW</Tag>
 		<English>Influence-Driven War</English>
-		<German>Einflussgetriebener Krieg</German>
+    <German>Einflussgetriebener Krieg</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_IDW_HELP</Tag>
 		<English>Combat wins result in culture shifts; defenceless cities with high culture have a chance to spawn irregulars to defend them</English>
-		<German>Kampfsiege f&#252;hren zu kulturellen Veränderungen; wehrlose St&#228;dte mit hoher Kultur haben die Chance, Freisch&#228;rler zu spawnen, um sie zu verteidigen</German>
+    <German>Kampfsiege f&#252;hren zu kulturellen Veränderungen; wehrlose St&#228;dte mit hoher Kultur haben die Chance, Freisch&#228;rler zu spawnen, um sie zu verteidigen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GRAPHICOPTION_GRAPHICAL_PAGING</Tag>
 		<English>Graphical Paging</English>
-		<German>Grafiken auslagern</German>
+    <German>Grafiken auslagern</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GRAPHICOPTION_GRAPHICAL_PAGING_HELP</Tag>
 		<English>Decreases memory pressure by paging out offscreen graphics</English>
-		<German>Verringert den Arbeitsspeicherdruck, indem Offscreen-Grafiken ausgelagert werden</German>
+    <German>Verringert den Arbeitsspeicherdruck, indem Offscreen-Grafiken ausgelagert werden</German>
 	</TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_OPEN_BORDERS_FREE_CITY_COMMERCE</Tag>
@@ -495,20 +495,20 @@
 	<TEXT>
 		<Tag>TXT_KEY_ALL_CIVILIZATIONS</Tag>
 		<English>All Civilizations</English>
-		<German>Alle Zivilsationen</German>
+    <German>Alle Zivilsationen</German>
 	</TEXT>
 	<!-- MOD - END - Tech Graph -->
 	<TEXT>
 		<Tag>TXT_KEY_TECH_DISCONTINUES</Tag>
 		<!-- s1_Name = Building Name -->
 		<English>[COLOR_WARNING_TEXT]Discontinues [LINK=literal]%s1_Name[\LINK][COLOR_REVERT]</English>
-		<German>[COLOR_WARNING_TEXT]Unterbricht [LINK=literal]%s1_Name[\LINK][COLOR_REVERT]</German>
+    <German>[COLOR_WARNING_TEXT]Unterbricht [LINK=literal]%s1_Name[\LINK][COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_DISCONTINUES_NO_LINK</Tag>
 		<!-- s1_Name = Building Name -->
 		<English>[COLOR_WARNING_TEXT]Discontinues %s1_Name[COLOR_REVERT]</English>
-		<German>[COLOR_WARNING_TEXT]Unterbricht %s1_Name[COLOR_REVERT]</German>
+    <German>[COLOR_WARNING_TEXT]Unterbricht %s1_Name[COLOR_REVERT]</German>
 	</TEXT>
   <TEXT>
     <Tag>TXT_KEY_BUILDING_DISCONTINUED_WITH</Tag>
@@ -520,81 +520,56 @@
     <Tag>TXT_KEY_BUILDING_OBSOLETES</Tag>
     <!-- s1_Name = Building Name -->
     <English>[COLOR_WARNING_TEXT]Obsoletes [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</English>
-    <French>[COLOR_WARNING_TEXT]Rend la technologie "[LINK=%s1_Type]%s2_Name[\LINK]" obsol&#232;te[COLOR_REVERT]</French>
-    <German>[COLOR_WARNING_TEXT]Veraltet: [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</German>
-    <Italian>[COLOR_WARNING_TEXT][LINK=%s1_Type]%s2_Name[\LINK] [NUM2:diventa obsoleto:diventa obsoleta:diventano obsolete:diventano obsolete][COLOR_REVERT]</Italian>
-    <Spanish>[COLOR_WARNING_TEXT]Deja [NUM2:obsoleto:obsoleta:obsoletos:obsoletas] [LINK=%s1_Type]%s2:2_Name[\LINK][COLOR_REVERT]</Spanish>
-  </TEXT>
+    <German>[COLOR_WARNING_TEXT]Veraltet: [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</German></TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OBSOLETE</Tag>
 		<English>[COLOR_WARNING_TEXT]Obsolete[COLOR_REVERT]</English>
-		<German>[COLOR_WARNING_TEXT]Veraltet[COLOR_REVERT]</German>
+    <German>[COLOR_WARNING_TEXT]Veraltet[COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DISABLED</Tag>
 		<English>[COLOR_WARNING_TEXT]Disabled[COLOR_REVERT]</English>
-		<French>[COLOR_WARNING_TEXT]Disabled[COLOR_REVERT]</French>
 		<German>[COLOR_WARNING_TEXT]Deaktiviert[COLOR_REVERT]</German>
-		<Italian>[COLOR_WARNING_TEXT]Disabled[COLOR_REVERT]</Italian>
-		<Spanish>[COLOR_WARNING_TEXT]Disabled[COLOR_REVERT]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_INACTIVE</Tag>
 		<English>[COLOR_WARNING_TEXT]Inactive[COLOR_REVERT]</English>
-		<French>[COLOR_WARNING_TEXT]Inactive[COLOR_REVERT]</French>
 		<German>[COLOR_WARNING_TEXT]Inaktiv[COLOR_REVERT]</German>
-		<Italian>[COLOR_WARNING_TEXT]Inactive[COLOR_REVERT]</Italian>
-		<Spanish>[COLOR_WARNING_TEXT]Inactive[COLOR_REVERT]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONSUMES</Tag>
 		<English>Requires[SPACE]</English>
-		<French>Consumes[SPACE]</French>
 		<German>Verbraucht[SPACE]</German>
-		<Italian>Consumes[SPACE]</Italian>
-		<Spanish>Consumes[SPACE]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PRODUCES</Tag>
 		<English>Produces[SPACE]</English>
-		<French>Produces[SPACE]</French>
 		<German>Produziert[SPACE]</German>
-		<Italian>Produces[SPACE]</Italian>
-		<Spanish>Produces[SPACE]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AVAILABLE</Tag>
 		<English>available</English>
-		<French>available</French>
 		<German>verf&#252;gbar</German>
-		<Italian>available</Italian>
-		<Spanish>available</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WORKER_SPEED_MODIFIER_FASTER</Tag>
 		<English>[ICON_BULLET]Workers Build Improvements %d1_Mod%% Faster</English>
-		<French>[ICON_BULLET]Vitesse de construction des am&#233;nagements : %d1_Mod%%</French>
 		<German>[ICON_BULLET]Bautrupps errichten Modernisierungen %d1_Mod%% schneller</German>
-		<Italian>[ICON_BULLET]I lavoratori costruiscono i miglioramenti il %d1_Mod%% pi&#249; rapidamente</Italian>
-		<Spanish>[ICON_BULLET]Los trabajadores construyen mejoras un %d1_Mod%% m&#225;s r&#225;pido</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WORKER_SPEED_MODIFIER_SLOWER</Tag>
 		<English>[ICON_BULLET]Workers Build Improvements %d1_Mod%% Slower</English>
-		<German>[ICON_BULLET]Arbeiter bauen Modernisierungen %d1_Mod%% langsamer</German>
+    <German>[ICON_BULLET]Arbeiter bauen Modernisierungen %d1_Mod%% langsamer</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PRODUCTION_MODIFIER_FASTER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%d1%% Faster Production of[SPACE]</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]Production %d1%% plus rapide de :[SPACE]</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%d1%% schnellere Produktion f&#252;r:[SPACE]</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]Produzione pi&#249; veloce del %d1%% per[SPACE]</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]Acelera un %d1%% la producci&#243;n de[SPACE]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PRODUCTION_MODIFIER_SLOWER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%d1%% Slower Production of[SPACE]</English>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%d1%% Langsamere Produktion f&#252;r:[SPACE]</German>
+    <German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%d1%% Langsamere Produktion f&#252;r:[SPACE]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WORLD_SIZE_DIMENSIONS</Tag>
@@ -603,49 +578,49 @@
 	<TEXT>
 		<Tag>TXT_KEY_RESEARCH_PERCENT</Tag>
 		<English>[ICON_BULLET]%d1_Percent%% research costs</English>
-		<German>[ICON_BULLET]%d1_Percent%% Forschungskosten</German>
+    <German>[ICON_BULLET]%d1_Percent%% Forschungskosten</German>
 	</TEXT>
 	<!-- MOD - START - Per City Research Cost -->
 	<TEXT>
 		<Tag>TXT_KEY_PER_CITY_RESEARCH_COST_MODIFIER</Tag>
 		<English>[ICON_BULLET]%d1_Modifier%% increased research cost per city</English>
-		<German>[ICON_BULLET]%d1_Modifier%% erh&#246;ht Forschungskosten pro Stadt</German>
+    <German>[ICON_BULLET]%d1_Modifier%% erh&#246;ht Forschungskosten pro Stadt</German>
 	</TEXT>
 	<!-- MOD - END - Per City Research Cost -->
 	<TEXT>
 		<Tag>TXT_KEY_TRADE_PROFIT_PERCENT</Tag>
 		<English>[ICON_BULLET]%d1_Percent%% trade profit</English>
-		<German>[ICON_BULLET]%d1_Percent%%Handelsgewinn</German>
+    <German>[ICON_BULLET]%d1_Percent%%Handelsgewinn</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_STARTING_FREE_UNITS</Tag>
 		<English>[ICON_BULLET]Free support for %d1_Units units</English>
-		<German>[ICON_BULLET]Freie Unterhaltskosten f&#252;r %d1_Units Einheiten</German>
+    <German>[ICON_BULLET]Freie Unterhaltskosten f&#252;r %d1_Units Einheiten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COST_PERCENT</Tag>
 		<English>[ICON_BULLET]%d1_Percent%% maintenance costs from units</English>
-		<German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten von Einheiten</German>
+    <German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten von Einheiten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_DISTANCE_MAINT_PERCENT</Tag>
 		<English>[ICON_BULLET]%d1_Percent%% maintenance costs from distance to palace</English>
-		<German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten wegen Entfernung zum Palast</German>
+    <German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten wegen Entfernung zum Palast</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_NUM_CITIES_MAINT_PERCENT</Tag>
 		<English>[ICON_BULLET]%d1_Percent%% maintenance costs from number of cities</English>
-		<German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten wegen Anzahl der St&#228;dte</German>
+    <German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten wegen Anzahl der St&#228;dte</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COLONY_MAINT_PERCENT</Tag>
 		<English>[ICON_BULLET]%d1_Percent%% colony maintenance costs</English>
-		<German>[ICON_BULLET]%d1_Percent%% Kolonie Unterhaltskosten</German>
+    <German>[ICON_BULLET]%d1_Percent%% Kolonie Unterhaltskosten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_UPKEEP_PERCENT</Tag>
 		<English>[ICON_BULLET]%d1_Percent%% maintenance costs from civics</English>
-		<German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten durch B&#252;rger</German>
+    <German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten durch B&#252;rger</German>
 	</TEXT>
   <TEXT>
     <Tag>TXT_KEY_INFLATION_PERCENT</Tag>
@@ -730,135 +705,108 @@
 	<TEXT>
 		<Tag>TXT_KEY_WAR_WEARINESS_MOD</Tag>
 		<English>[ICON_BULLET]%D1_WarWearMod%% War [ICON_UNHAPPY]</English>
-		<French>[ICON_BULLET]%D1_WarWearMod%% [ICON_UNHAPPY] d&#251; &#224; la guerre</French>
 		<German>[ICON_BULLET]%D1_WarWearMod%% [ICON_UNHAPPY] wegen Krieg</German>
-		<Italian>[ICON_BULLET]%D1_WarWearMod%% di [ICON_UNHAPPY] per la guerra</Italian>
-		<Spanish>[ICON_BULLET]%D1_WarWearMod%% al [ICON_UNHAPPY] b&#233;lico</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AI_WAR_WEARINESS_MOD</Tag>
 		<English>[ICON_BULLET]%D1_WarWearMod%% AI War [ICON_UNHAPPY]</English>
-		<German>[ICON_BULLET]%D1_WarWearMod%% KI Krieg [ICON_UNHAPPY]</German>
+    <German>[ICON_BULLET]%D1_WarWearMod%% KI Krieg [ICON_UNHAPPY]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_AI_ERA_MOD</Tag>
 		<English>[ICON_BULLET]%D1_EraMod%% AI costs per era</English>
-		<German>[ICON_BULLET]%D1_EraMod%% KI Kosten pro &#196;ra</German>
+    <German>[ICON_BULLET]%D1_EraMod%% KI Kosten pro &#196;ra</German>
 	</TEXT>
 	<!-- MOD - START - Unit Attack Defense mod -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ATTACK_MOD_VS_COMBAT</Tag>
 		<!-- %s2_Type = TXT_KEY_UNITCOMBAT_ -->
 		<English>[ICON_BULLET]%D1_Change%% Attack vs. [LINK=%s2_Type]%s3_Name[\LINK]</English>
-		<French>[ICON_BULLET]%D1_Change%% en attaque contre [LINK=%s2_Type]%s3_Name[\LINK]</French>
 		<German>[ICON_BULLET]%D1_Change%% Angriff gegen Einheit [LINK=%s2_Type]%s3_Name[\LINK]</German>
-		<Italian>[ICON_BULLET]%D1_Change%% di attacco contro [LINK=%s2_Type]%s3:2_Name[\LINK]</Italian>
-		<Spanish>[ICON_BULLET]%D1_Change%% al ataque contra [LINK=%s2_Type]%s3:2_Name[\LINK]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DEFENSE_MOD_VS_COMBAT</Tag>
 		<!-- %s2_Type = TXT_KEY_UNIT_ -->
 		<English>[ICON_BULLET]%D1_Change%% Defense vs. [LINK=%s2_Type]%s3_Name[\LINK]</English>
-		<French>[ICON_BULLET]%D1_Change%% en d&#233;fense contre [LINK=%s2_Type]%s3_Name[\LINK]</French>
 		<German>[ICON_BULLET]%D1_Change%% Verteidigung gegen [LINK=%s2_Type]%s3_Name[\LINK]</German>
-		<Italian>[ICON_BULLET]%D1_Change%% quando difende contro [LINK=%s2_Type]%s3:2_Name[\LINK]</Italian>
-		<Spanish>[ICON_BULLET]%D1_Change%% al defender contra [LINK=%s2_Type]%s3:2_Name[\LINK]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMBAT_MESSAGE_COMBAT_DEFENSE</Tag>
 		<English>(Combat Defense: %D1%%)</English>
-		<French>(D&#233;fense Combat : %D1%%)</French>
 		<German>(Verteidigung Kampf: %D1%%)</German>
-		<Italian>(Difesa Combattimento: %D1%%)</Italian>
-		<Spanish>(Combate de defensa: %D1%%)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMBAT_MESSAGE_COMBAT_ATTACK</Tag>
 		<English>(Combat Attack: %D1%%)</English>
-		<French>(Attaque Combat : %D1%%)</French>
 		<German>(Angriff Kampf: %D1%%)</German>
-		<Italian>(Attacco Combattimento: %D1%%)</Italian>
-		<Spanish>(Combate de ataque: %D1%%)</Spanish>
 	</TEXT>
 	<!-- MOD - END - Unit Attack Defense mod -->
 	<!-- MOD - START - Advanced Experience Limits -->
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_EXTRA_BARBARIAN_XP_VALUE_TEXT</Tag>
 		<English>[ICON_BULLET]Can gain %d1_Change additional experience points from Barbarians</English>
-		<German>[ICON_BULLET]Kann %d1_Change zus&#228;tzliche Erfahrungspunkte von Barbaren erhalten</German>
+    <German>[ICON_BULLET]Kann %d1_Change zus&#228;tzliche Erfahrungspunkte von Barbaren erhalten</German>
 	</TEXT>
 	<!-- MOD - END - Advanced Experience Limits -->
 	<!-- MOD - START - Unit Roles -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ROLE_COST_MOD</Tag>
 		<English>Each Unit in Play Increases Role Costs by %d1%%</English>
-		<German>Jede Einheit im Spiel erh&#246;ht die Rollenkosten um %d1%%</German>
+    <German>Jede Einheit im Spiel erh&#246;ht die Rollenkosten um %d1%%</German>
 	</TEXT>
 	<!-- MOD - END - Unit Roles -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_GP_BORN</Tag>
 		<English>%s2_CityName is now home to %s1_GPName!</English>
-		<French>Naissance de %s1_GPName &#224; %s2_CityName !</French>
 		<German>Die Gro&#223;e Pers&#246;nlichkeit %s1_GPName wurde in %s2_CityName geboren!</German>
-		<Italian>%s1_GPName &#232; nato a %s2_CityName!</Italian>
-		<Spanish>%s1_GPName ha nacido en %s2_CityName.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_GP_BORN_SOMEWHERE</Tag>
 		<English>A faraway city became the home of %s1_GPName!</English>
-		<French>Naissance de %s1_GPName dans un pays lointain !</French>
 		<German>Die Gro&#223;e Pers&#246;nlichkeit %s1_GPName wurde in einem fernen Land geboren!</German>
-		<Italian>%s1_GPName &#232; [NUM1:nato:nata] in una terra lontana!</Italian>
-		<Spanish>%s1_GPName ha nacido en una tierra muy lejana.</Spanish>
 	</TEXT>
 	<!-- MOD - START - Fresh Water Aquifers -->
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PROVIDES_FRESH_WATER</Tag>
 		<English>[NEWLINE][ICON_BULLET]Provides a source of Fresh Water</English>
-		<German>[NEWLINE][ICON_BULLET]Stellt eine Frischwasserquelle zur Verf&#252;gung</German>
+    <German>[NEWLINE][ICON_BULLET]Stellt eine Frischwasserquelle zur Verf&#252;gung</German>
 	</TEXT>
 	<!-- MOD - END - Fresh Water Aquifers -->
 	<!-- MOD - START - Advanced Yield and Commerce Effects -->
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES</Tag>
 		<English>[SPACE]to [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in All Cities</English>
-		<German>[SPACE]zu [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in allen St&#228;dten</German>
+    <German>[SPACE]zu [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in allen St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FROM_SOURCE</Tag>
 		<English>[SPACE]to [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT]</English>
-		<German>[SPACE]zu [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT]</German>
+    <German>[SPACE]zu [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FROM_BUILDING</Tag>
 		<English>[SPACE]from [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT]</English>
-		<German>[SPACE]von [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT]</German>
+    <German>[SPACE]von [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FROM_BUILDING_ALL_CITIES</Tag>
 		<English>[SPACE]from [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in All Cities</English>
-		<German>[SPACE]von [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in allen St&#228;dten</German>
+    <German>[SPACE]von [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in allen St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_YIELD_CHANGE_FROM</Tag>
 		<English>[ICON_BULLET]%D1_Change%F2_Icon from[SPACE]</English>
-		<French>[ICON_BULLET]%D1_Change%F2_Icon :[SPACE]</French>
 		<German>[ICON_BULLET]%D1_Change%F2_Icon durch die Modernisierung[SPACE]</German>
-		<Italian>[ICON_BULLET]%D1_Change%F2_Icon da[SPACE]</Italian>
-		<Spanish>[ICON_BULLET]%D1_Change %F2_Icon por[SPACE]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COMMERCE_CHANGE_FROM</Tag>
 		<English>[ICON_BULLET]%D1_Change%F2_Icon from[SPACE]</English>
-		<French>[ICON_BULLET]%D1_Change%F2_Icon :[SPACE]</French>
 		<German>[ICON_BULLET]%D1_Change%F2_Icon durch die Modernisierung[SPACE]</German>
-		<Italian>[ICON_BULLET]%D1_Change%F2_Icon da[SPACE]</Italian>
-		<Spanish>[ICON_BULLET]%D1_Change %F2_Icon por[SPACE]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ALL_CITIES</Tag>
 		<English>[SPACE](All Cities)</English>
-		<German>[SPACE](Alle St&#228;dte)</German>
+    <German>[SPACE](Alle St&#228;dte)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_TECH_EFFECT</Tag>
@@ -879,7 +827,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES</Tag>
 		<English>[COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] (All Cities)</English>
-		<German>[COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] (Alle St&#228;dte)</German>
+    <German>[COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] (Alle St&#228;dte)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ROUTE_EFFECT</Tag>
@@ -888,152 +836,117 @@
 	<TEXT>
 		<Tag>TXT_KEY_MISC_WITH_IRRIGATION_QUALIFIER</Tag>
 		<English>(with Irrigation)</English>
-		<German>(mit Bew&#228;sserung)</German>
+    <German>(mit Bew&#228;sserung)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_WITH_IRRIGATION_WITH_TECH</Tag>
 		<English>[SPACE]with Irrigation and [LINK=%s1_TechType][COLOR_TECH_TEXT]%s2_TechName[COLOR_REVERT][\LINK]</English>
-		<German>[SPACE]mit Bew&#228;sserung und [LINK=%s1_TechType][COLOR_TECH_TEXT]%s2_TechName[COLOR_REVERT][\LINK]</German>
+    <German>[SPACE]mit Bew&#228;sserung und [LINK=%s1_TechType][COLOR_TECH_TEXT]%s2_TechName[COLOR_REVERT][\LINK]</German>
 	</TEXT>
 	<!-- MOD - END - Advanced Yield and Commerce Effects -->
 	<!-- MOD - START - Unlimited Conscription -->
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_UNLIMITED_CONSCRIPTION_ALL_CITIES</Tag>
 		<English>[ICON_BULLET]Can draft an unlimited number of units</English>
-		<German>[ICON_BULLET]Kann eine unbegrenzte Anzahl von Einheiten erstellen</German>
+    <German>[ICON_BULLET]Kann eine unbegrenzte Anzahl von Einheiten erstellen</German>
 	</TEXT>
 	<!-- MOD - END - Unlimited Conscription -->
 	<!-- MOD - START - Wartime Conscription -->
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WARTIME_CONSCRIPTION</Tag>
 		<English>[ICON_BULLET]Conscripts %d1 [NUM1:unit:units] upon declaration of war</English>
-		<German>[ICON_BULLET]%d1 [NUM1:unit:units] nach Kriegserkl&#228;rung einberufen</German>
+    <German>[ICON_BULLET]%d1 [NUM1:unit:units] nach Kriegserkl&#228;rung einberufen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WARTIME_CONSCRIPTION_ALL_CITIES</Tag>
 		<English>[ICON_BULLET]Conscripts %d1 [NUM1:unit:units] in all cities upon declaration of war</English>
-		<German>[ICON_BULLET]%d1 [NUM1:unit:units] in allen St&#228;dten nach Kriegserkl&#228;rung einberufen</German>
+    <German>[ICON_BULLET]%d1 [NUM1:unit:units] in allen St&#228;dten nach Kriegserkl&#228;rung einberufen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_OUR_UNITS_CONSCRIPTED_FOR_WAR</Tag>
 		<English>Our people have heard the call of the motherland! %d1_UnitsConscripted [NUM1:unit has:units have] been drafted for our war with %s2_EnemyTeamName!</English>
-		<German>Unsere Leute haben den Ruf des Mutterlandes geh&#246;rt! %d1_UnitsConscripted [NUM1:unit has:units have] wurden f&#252;r unseren Krieg mit %s2_EnemyTeamName entworfen!</German>
+    <German>Unsere Leute haben den Ruf des Mutterlandes geh&#246;rt! %d1_UnitsConscripted [NUM1:unit has:units have] wurden f&#252;r unseren Krieg mit %s2_EnemyTeamName entworfen!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ENEMY_UNITS_CONSCRIPTED_FOR_WAR</Tag>
 		<English>The %s1_EnemyCivAdjective people have rallied troops for their war with us!</English>
-		<German>Die %s1_EnemyCivAdjective Leute haben Truppen f&#252;r ihren Krieg mit uns gesammelt!</German>
+    <German>Die %s1_EnemyCivAdjective Leute haben Truppen f&#252;r ihren Krieg mit uns gesammelt!</German>
 	</TEXT>
 	<!-- MOD - END - Wartime Conscription -->
 	<!-- MOD - START - Feature Damage Immunity -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_FEATURE_DAMAGE_IMMUNITY</Tag>
 		<English>[ICON_BULLET]Immune to damage from</English>
-		<German>[ICON_BULLET]Immun gegen Schaden von</German>
+    <German>[ICON_BULLET]Immun gegen Schaden von</German>
 	</TEXT>
 	<!-- MOD - END - Feature Damage Immunity -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_CIV_DESTROYED</Tag>
 		<English>The %s1_CivAdj civilization has been conquered!!</English>
-		<French>Les %s1_CivAdj est &#233;t&#233; conquis!!</French>
 		<German>Die %s1:3_CivAdj Zivilisation wurde erobert!!</German>
-		<Italian>La civilt&#224; %s1:4_CivAdj &#232; stato conquistata!!</Italian>
-		<Spanish>&#161;La civilizaci&#243;n %s1:2_CivAdj ha sido conquistada!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ANGER_OCCUPIED</Tag>
 		<English>+%d1_Change[ICON_UNHAPPY]: "We resent being ruled by a foreign culture."</English>
-		<French>+%d1_Change[ICON_UNHAPPY] : "Nous refusons d'&#234;tre gouvern&#233;s par une culture &#233;trang&#232;re."</French>
 		<German>+%d1_Change[ICON_UNHAPPY]: "Wir lehnen es ab, von einer fremden Kultur beherrscht zu werden."</German>
-		<Italian>+%d1_Change[ICON_UNHAPPY]: "Rifiutiamo di essere governati da una cultura straniera."</Italian>
-		<Spanish>+%d1_Change [ICON_UNHAPPY]: "Rehusamos de estar gobernados por una cultura extra&#241;a."</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_EXCLUSIVE</Tag>
 		<English>[COLOR_WARNING_TEXT]Only one [LINK=literal]%s1_Special[\LINK] per city[COLOR_REVERT]</English>
-		<French>[COLOR_WARNING_TEXT]Obsol&#232;te avec : [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</French>
 		<German>[COLOR_WARNING_TEXT]Veraltet durch die Technologie [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</German>
-		<Italian>[COLOR_WARNING_TEXT]Diventa obsoleto con [NUM1:il:la:i:le] [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</Italian>
-		<Spanish>[COLOR_WARNING_TEXT]Caer&#225; en desuso con [NUM1:el:la:los:las] [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</Spanish>
 	</TEXT>
 	  <TEXT>
     <Tag>TXT_KEY_MISC_YOU_UNIT_DESTROYED_ROUTE</Tag>
     <English>Your %s1_UnitName has destroyed a %s2_RouteName!</English>
-    <French>Votre %s1_UnitName a d&#233;truit 1 %s2_RouteName !</French>
-    <German>Eure Einheit %s1_UnitName hat eine Modernisierung %s2_RouteName zerst&#246;rt!</German>
-    <Italian>La tua unit&#224; %s1_UnitName ha distrutto [NUM2:un:una] %s2_RouteName!</Italian>
-    <Spanish>[NUM1:Vuestro:Vuestra:Vuestros:Vuestras] %s1_UnitName [NUM1:ha:ha:han:han] destruido [NUM2:un:una:unos:unas] %s2_RouteName.</Spanish>
-  </TEXT>
+    <German>Eure Einheit %s1_UnitName hat eine Modernisierung %s2_RouteName zerst&#246;rt!</German></TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_YOU_ROUTE_WAS_DESTROYED</Tag>
     <English>A %s1_RouteName has been destroyed by a %s3_civ_adjective %s2_UnitName!</English>
-    <French>Destruction de 1 %s1_RouteName - %s2_UnitName (%s3_civ_adjective) !</French>
-    <German>Eine Modernisierung %s1_RouteName wurde zerst&#246;rt - %s2_UnitName (%s3_civ_adjective)!</German>
-    <Italian>[NUM1:Un:Una] %s1_RouteName &#232; [NUM1:stato distrutto:stata distrutta] - %s2_UnitName (%s3_civ_adjective)!</Italian>
-    <Spanish>[NUM1:Un:Una:Unos:Unas] %s1_RouteName [NUM1:ha sido destruido:ha sido destruida:han sido destruidos:han sido destruidas] - %s2_UnitName (%s3_civ_adjective).</Spanish>
-  </TEXT>
+    <German>Eine Modernisierung %s1_RouteName wurde zerst&#246;rt - %s2_UnitName (%s3_civ_adjective)!</German></TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_ROUTE</Tag>
     <English>Your %s1_UnitName has failed to destroy the %s2_RouteName!</English>
-    <French>Votre unit&#233; (%s1_UnitName) n'a pas pu d&#233;truire 1 %s2_RouteName !</French>
-    <German>Eurer Einheit %s1_UnitName ist es nicht gelungen, die Modernisierung %s2_RouteName zu zerst&#246;ren!</German>
-    <Italian>[NUM1:Il tuo: La tua: I tuoi: Le tue] %s1_UnitName non sono riusciti a distruggere %s2_RouteName!</Italian>
-    <Spanish>[NUM1:Vuestro:Vuestra:Vuestros:Vuestras] %s1_UnitName no [NUM1:ha:ha:han:han] conseguido destruir [NUM2:un:una:unos:unas] %s2_RouteName.</Spanish>
-  </TEXT>
+    <German>Eurer Einheit %s1_UnitName ist es nicht gelungen, die Modernisierung %s2_RouteName zu zerst&#246;ren!</German></TEXT>
   <TEXT>
     <Tag>TXT_KEY_INTERFACEMODE_AIRBOMB_HELP</Tag>
     <English>Order the air unit to bomb the city, improvement or route in the selected tile</English>
-    <French>Order the air unit to bomb the city, improvement or route in the selected tile</French>
-    <German>Order the air unit to bomb the city, improvement or route in the selected tile</German>
-    <Italian>Order the air unit to bomb the city, improvement or route in the selected tile</Italian>
-    <Spanish>Order the air unit to bomb the city, improvement or route in the selected tile</Spanish>
-  </TEXT>
+    <German>Order the air unit to bomb the city, improvement or route in the selected tile</German></TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_MISC_ENEMY_POP_REDUCED_TO</Tag>
+    <English>Our %s1 reduced the population of %s2 to %d1</English>
+    <German>Unser %s1 hat die Bevölkerung von %s2 auf %d1 reduziert</German></TEXT> 
+  <TEXT>
+    <Tag>TXT_KEY_MISC_YOU_POP_REDUCED_TO</Tag>
+    <English>The population of %s1 was reduced to %d1 by enemy %s2!</English>
+    <German>Die Bevölkerung von %s1 wurde durch feindliche %s2 auf %d1 reduziert!</German></TEXT>  
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GOLD_PER_GLOBAL</Tag>
 		<English>[SPACE]Up to %d1[ICON_GOLD] per turn (based on map size)</English>
-		<French>[SPACE]par ville avec : %F1_RelIcon</French>
 		<German>[SPACE]pro Stadt mit der Religion %F1_RelIcon</German>
-		<Italian>[SPACE]per una citt&#224; con %F1_RelIcon</Italian>
-		<Spanish>[SPACE]por cada ciudad con %F1_RelIcon</Spanish>
 	</TEXT>   
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RELIGION_PERCENTAGE_WITH</Tag>
 		<English>[SPACE]from world % of %F1_RelIcon</English>
-		<French>[SPACE]par ville avec : %F1_RelIcon</French>
 		<German>[SPACE]pro Stadt mit der Religion %F1_RelIcon</German>
-		<Italian>[SPACE]per una citt&#224; con %F1_RelIcon</Italian>
-		<Spanish>[SPACE]por cada ciudad con %F1_RelIcon</Spanish>
 	</TEXT>  
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_DIFFERENT_IDEOLOGY_THEMCOM</Tag>
 		<English>%D1: "You are an enemy of the free world."</English>
-		<French>%D1 : "Les &#233;v&#233;nements pass&#233;s prouvent qu'on peut vous faire confiance."</French>
 		<German>%D1: "Sie sind Feinde der freien Welt."</German>
-		<Italian>%D1: "Gli eventi passati hanno unito i nostri popoli."</Italian>
-		<Spanish>%D1: "Los acontecimientos pasados nos han demostrado vuestra bondad."</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_DIFFERENT_IDEOLOGY_USCOM</Tag>
 		<English>%D1: "You are an enemy of the working class."</English>
-		<French>%D1 : "Les &#233;v&#233;nements pass&#233;s prouvent qu'on peut vous faire confiance."</French>
 		<German>%D1: "Sie sind Feinde der Arbeiterklasse."</German>
-		<Italian>%D1: "Gli eventi passati hanno unito i nostri popoli."</Italian>
-		<Spanish>%D1: "Los acontecimientos pasados nos han demostrado vuestra bondad."</Spanish>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REQUIRES_RIVER</Tag>
 		<English>[NEWLINE][ICON_BULLET]Requires River</English>
-		<French>[NEWLINE][ICON_BULLET]Requires River</French>
 		<German>[NEWLINE][ICON_BULLET]Erfordert Fluss</German>
-		<Italian>[NEWLINE][ICON_BULLET]Requires River</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]Requires River</Spanish>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REQUIRES_WATER</Tag>
 		<English>[NEWLINE][ICON_BULLET]Requires Coast</English>
-		<French>[NEWLINE][ICON_BULLET]Requires Coast</French>
 		<German>[NEWLINE][ICON_BULLET]Erfordert Küste</German>
-		<Italian>[NEWLINE][ICON_BULLET]Requires Coast</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]Requires Coast</Spanish>
 	</TEXT>		
 </Civ4GameText>

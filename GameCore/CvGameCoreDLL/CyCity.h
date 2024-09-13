@@ -191,7 +191,7 @@ public:
 	int getSpecialistPopulation();
 	int getNumGreatPeople();
 	int getBaseGreatPeopleRate();
-	int getGreatPeopleRate();
+	long getGreatPeopleRate();
 	int getTotalGreatPeopleRateModifier();
 	void changeBaseGreatPeopleRate(int iChange);
 	int getGreatPeopleRateModifier();

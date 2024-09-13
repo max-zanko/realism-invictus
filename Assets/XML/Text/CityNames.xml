@@ -6,5178 +6,2697 @@
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_CITY_RENAMED</Tag>
 		<English>The city of %s1 is now known as %s2.</English>
-		<French>The city of %s1 is now known as %s2.</French>
 		<German>The city of %s1 is now known as %s2.</German>
-		<Italian>The city of %s1 is now known as %s2.</Italian>
-		<Spanish>The city of %s1 is now known as %s2.</Spanish>
 	</TEXT>
 	<!-- Dynamic City Names -->
 	<!-- START:ARAWAK -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BORIKEN</Tag>
 		<English>Boriken</English>
-		<French>
-			<Text>Boriken</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Boriken</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Boriken</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Boriken</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CUBANACAN</Tag>
 		<English>Cubanacan</English>
-		<French>
-			<Text>Cubanacan</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Cubanacan</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Cubanacan</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Cubanacan</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_HAITI</Tag>
 		<English>Haiti</English>
-		<French>
-			<Text>Haiti</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Haiti</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Haiti</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Haiti</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KISKEYA</Tag>
 		<English>Kiskeya</English>
-		<French>
-			<Text>Kiskeya</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kiskeya</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kiskeya</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kiskeya</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JAMAICA</Tag>
 		<English>Jamaica</English>
-		<French>
-			<Text>Jamaica</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Jamaica</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Jamaica</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Jamaica</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ARAKAKA</Tag>
 		<English>Arakaka</English>
-		<French>
-			<Text>Arakaka</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Arakaka</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Arakaka</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Arakaka</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_IMATAKA</Tag>
 		<English>Imataka</English>
-		<French>
-			<Text>Imataka</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Imataka</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Imataka</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Imataka</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GUANABA</Tag>
 		<English>Guanaba</English>
-		<French>
-			<Text>Guanaba</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Guanaba</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Guanaba</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Guanaba</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LIGUANEA</Tag>
 		<English>Liguanea</English>
-		<French>
-			<Text>Liguanea</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Liguanea</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Liguanea</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Liguanea</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AMAKURA</Tag>
 		<English>Amakura</English>
-		<French>
-			<Text>Amakura</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Amakura</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Amakura</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Amakura</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_IERE</Tag>
 		<English>Iere</English>
-		<French>
-			<Text>Iere</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Iere</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Iere</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Iere</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MALLIOUHANA</Tag>
 		<English>Malliouhana</English>
-		<French>
-			<Text>Malliouhana</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Malliouhana</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Malliouhana</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Malliouhana</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ALOI</Tag>
 		<English>Aloi</English>
-		<French>
-			<Text>Aloi</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Aloi</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Aloi</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Aloi</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OCANMANRU</Tag>
 		<English>Ocanmanru</English>
-		<French>
-			<Text>Ocanmanru</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ocanmanru</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ocanmanru</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ocanmanru</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LIAMUGUA</Tag>
 		<English>Liamugua</English>
-		<French>
-			<Text>Liamugua</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Liamugua</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Liamugua</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Liamugua</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ATABEI</Tag>
 		<English>Atabei</English>
-		<French>
-			<Text>Atabei</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Atabei</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Atabei</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Atabei</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WAITUKUBULI</Tag>
 		<English>Waitukubuli</English>
-		<French>
-			<Text>Waitukubuli</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Waitukubuli</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Waitukubuli</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Waitukubuli</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ICHIROUGANAIM</Tag>
 		<English>Ichirouganaim</English>
-		<French>
-			<Text>Ichirouganaim</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ichirouganaim</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ichirouganaim</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ichirouganaim</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KALAOUCERA</Tag>
 		<English>Kalaoucera</English>
-		<French>
-			<Text>Kalaoucera</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kalaoucera</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kalaoucera</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kalaoucera</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OUALICHE</Tag>
 		<English>Oualiche</English>
-		<French>
-			<Text>Oualiche</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Oualiche</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Oualiche</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Oualiche</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TOULOUKAERA</Tag>
 		<English>Touloukaera</English>
-		<French>
-			<Text>Touloukaera</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Touloukaera</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Touloukaera</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Touloukaera</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_IYANOLA</Tag>
 		<English>Iyanola</English>
-		<French>
-			<Text>Iyanola</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Iyanola</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Iyanola</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Iyanola</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OUALIE</Tag>
 		<English>Oualie</English>
-		<French>
-			<Text>Oualie</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Oualie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Oualie</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Oualie</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_HAIROUN</Tag>
 		<English>Hairoun</English>
-		<French>
-			<Text>Hairoun</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Hairoun</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Hairoun</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Hairoun</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WADADLI</Tag>
 		<English>Wadadli</English>
-		<French>
-			<Text>Wadadli</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Wadadli</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Wadadli</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Wadadli</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:ARAWAK -->
 	<!-- START:ARMENIA -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_YEREVAN</Tag>
 		<English>Yerevan</English>
-		<French>Yerevan</French>
 		<German>Yerevan</German>
-		<Italian>Yerevan</Italian>
-		<Spanish>Yerevan</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SHIRAK</Tag>
 		<English>Shirak</English>
-		<French>Shirak</French>
 		<German>Shirak</German>
-		<Italian>Shirak</Italian>
-		<Spanish>Shirak</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ARMAVIR</Tag>
 		<English>Armavir</English>
-		<French>Armavir</French>
 		<German>Armavir</German>
-		<Italian>Armavir</Italian>
-		<Spanish>Armavir</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LORI</Tag>
 		<English>Lori</English>
-		<French>Lori</French>
 		<German>Lori</German>
-		<Italian>Lori</Italian>
-		<Spanish>Lori</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ARARAT</Tag>
 		<English>Ararat</English>
-		<French>Ararat</French>
 		<German>Ararat</German>
-		<Italian>Ararat</Italian>
-		<Spanish>Ararat</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KOTAYK</Tag>
 		<English>Kotayk</English>
-		<French>Kotayk</French>
 		<German>Kotayk</German>
-		<Italian>Kotayk</Italian>
-		<Spanish>Kotayk</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GEGHARKUNIK</Tag>
 		<English>Gegharkunik</English>
-		<French>Gegharkunik</French>
 		<German>Gegharkunik</German>
-		<Italian>Gegharkunik</Italian>
-		<Spanish>Gegharkunik</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SYUNIK</Tag>
 		<English>Syunik</English>
-		<French>Syunik</French>
 		<German>Syunik</German>
-		<Italian>Syunik</Italian>
-		<Spanish>Syunik</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ARAGATSOTN</Tag>
 		<English>Aragatsotn</English>
-		<French>Aragatsotn</French>
 		<German>Aragatsotn</German>
-		<Italian>Aragatsotn</Italian>
-		<Spanish>Aragatsotn</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TAVUSH</Tag>
 		<English>Tavush</English>
-		<French>Tavush</French>
 		<German>Tavush</German>
-		<Italian>Tavush</Italian>
-		<Spanish>Tavush</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BAYOTS_DZOR</Tag>
 		<English>Bayots Dzor</English>
-		<French>Bayots Dzor</French>
 		<German>Bayots Dzor</German>
-		<Italian>Bayots Dzor</Italian>
-		<Spanish>Bayots Dzor</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ARTASHAT</Tag>
 		<English>Artashat</English>
-		<French>Artashat</French>
 		<German>Artashat</German>
-		<Italian>Artashat</Italian>
-		<Spanish>Artashat</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TIGRANAKERT</Tag>
 		<English>Tigranakert</English>
-		<French>Tigranakert</French>
 		<German>Tigranakert</German>
-		<Italian>Tigranakert</Italian>
-		<Spanish>Tigranakert</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_VAGHARSHAPAT</Tag>
 		<English>Vagharshapat</English>
-		<French>Vagharshapat</French>
 		<German>Vagharshapat</German>
-		<Italian>Vagharshapat</Italian>
-		<Spanish>Vagharshapat</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DVIN</Tag>
 		<English>Dvin</English>
-		<French>Dvin</French>
 		<German>Dvin</German>
-		<Italian>Dvin</Italian>
-		<Spanish>Dvin</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BAGARAN</Tag>
 		<English>Bagaran</English>
-		<French>Bagaran</French>
 		<German>Bagaran</German>
-		<Italian>Bagaran</Italian>
-		<Spanish>Bagaran</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KARS</Tag>
 		<English>Kars</English>
-		<French>Kars</French>
 		<German>Kars</German>
-		<Italian>Kars</Italian>
-		<Spanish>Kars</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ANI</Tag>
 		<English>Ani</English>
-		<French>Ani</French>
 		<German>Ani</German>
-		<Italian>Ani</Italian>
-		<Spanish>Ani</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SIS</Tag>
 		<English>Sis</English>
-		<French>Sis</French>
 		<German>Sis</German>
-		<Italian>Sis</Italian>
-		<Spanish>Sis</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_YERVANDASHAT</Tag>
 		<English>Yervandashat</English>
-		<French>Yervandashat</French>
 		<German>Yervandashat</German>
-		<Italian>Yervandashat</Italian>
-		<Spanish>Yervandashat</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_NAKHIJEVAN</Tag>
 		<English>Nakhijevan</English>
-		<French>Nakhijevan</French>
 		<German>Nakhijevan</German>
-		<Italian>Nakhijevan</Italian>
-		<Spanish>Nakhijevan</Spanish>
 	</TEXT>
 	<!-- END:ARMENIA -->
 	<!-- START:AUSTRIA -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WIEN</Tag>
 		<English>Wien</English>
-		<French>
-			<Text>Wien</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Wien</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Wien</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Wien</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GRAZ</Tag>
 		<English>Graz</English>
-		<French>
-			<Text>Graz</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Graz</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Graz</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Graz</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LINZ</Tag>
 		<English>Linz</English>
-		<French>
-			<Text>Linz</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Linz</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Linz</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Linz</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SALZBURG</Tag>
 		<English>Salzburg</English>
-		<French>
-			<Text>Salzburg</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Salzburg</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Salzburg</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Salzburg</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_INNSBRUCK</Tag>
 		<English>Innsbruck</English>
-		<French>
-			<Text>Innsbruck</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Innsbruck</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Innsbruck</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Innsbruck</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KLAGENFURT</Tag>
 		<English>Klagenfurt</English>
-		<French>
-			<Text>Klagenfurt</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Klagenfurt</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Klagenfurt</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Klagenfurt</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_VILLACH</Tag>
 		<English>Villach</English>
-		<French>
-			<Text>Villach</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Villach</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Linz7</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Villach</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WELS</Tag>
 		<English>Wels</English>
-		<French>
-			<Text>Wels</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Wels</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Wels</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Wels</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SANKTPOLTEN</Tag>
 		<English>Sanktpolten</English>
-		<French>
-			<Text>Sanktpolten</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Sanktpolten</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Sanktpolten</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Sanktpolten</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DORNBIRN</Tag>
 		<English>Dornbirn</English>
-		<French>
-			<Text>Dornbirn</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Dornbirn</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Dornbirn</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Dornbirn</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_STEYR</Tag>
 		<English>Steyr</English>
-		<French>
-			<Text>Steyr</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Steyr</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Steyr</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Steyr</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WIENERNEUSTADT</Tag>
 		<English>Wienerneustadt</English>
-		<French>
-			<Text>Wienerneustadt</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Wienerneustadt</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Wienerneustadt</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Wienerneustadt</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_FELDKIRCH</Tag>
 		<English>Feldkirch</English>
-		<French>
-			<Text>Feldkirch</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Feldkirch</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Feldkirch</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Feldkirch</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BREGENZ</Tag>
 		<English>Bregenz</English>
-		<French>
-			<Text>Bregenz</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Bregenz</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Bregenz</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Bregenz</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KLOSTERNEUBURG</Tag>
 		<English>Klosterneuburg</English>
-		<French>
-			<Text>Klosterneuburg</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Klosterneuburg</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Klosterneuburg</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Klosterneuburg</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WOLFSBERG</Tag>
 		<English>Wolfsberg</English>
-		<French>
-			<Text>Wolfsberg</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Wolfsberg</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Wolfsberg</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Wolfsberg</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LEOBEN</Tag>
 		<English>Leoben</English>
-		<French>
-			<Text>Leoben</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leoben</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leoben</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leoben</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BADEN</Tag>
 		<English>Baden</English>
-		<French>
-			<Text>Baden</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Baden</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Baden</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Baden</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TRAUN</Tag>
 		<English>Traun</English>
-		<French>
-			<Text>Traun</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Traun</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Traun</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Traun</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ANDERDONAU</Tag>
 		<English>Anderdonau</English>
-		<French>
-			<Text>Anderdonau</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Anderdonau</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Anderdonau</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Anderdonau</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KREMS</Tag>
 		<English>Krems</English>
-		<French>
-			<Text>Krems</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Krems</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Krems</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Krems</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LEONDING</Tag>
 		<English>Leonding</English>
-		<French>
-			<Text>Leonding</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leonding</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leonding</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leonding</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AMSTETTEN</Tag>
 		<English>Amstetten</English>
-		<French>
-			<Text>Amstetten</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Amstetten</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Amstetten</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Amstetten</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KAPFENBERG</Tag>
 		<English>Kapfenberg</English>
-		<French>
-			<Text>Kapfenberg</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kapfenberg</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kapfenberg</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kapfenberg</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:AUSTRIA -->
 	<!-- START:AUSTRONESIA -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JAKARTA</Tag>
 		<English>Jakarta</English>
-		<French>
-			<Text>Jakarta</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Jakarta</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Jakarta</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Jakarta</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MAJAPAHIT</Tag>
 		<English>Majapahit</English>
-		<French>
-			<Text>Majapahit</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Majapahit</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Majapahit</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Majapahit</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PALEMBANG</Tag>
 		<English>Palembang</English>
-		<French>
-			<Text>Palembang</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Palembang</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Palembang</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Palembang</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SURABAYA</Tag>
 		<English>Surabaya</English>
-		<French>
-			<Text>Surabaya</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Surabaya</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Surabaya</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Surabaya</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MAKASSAR</Tag>
 		<English>Makassar</English>
-		<French>
-			<Text>Makassar</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Makassar</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Makassar</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Makassar</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MALANG</Tag>
 		<English>Malang</English>
-		<French>
-			<Text>Malang</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Malang</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Malang</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Malang</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SURAKARTA</Tag>
 		<English>Surakarta</English>
-		<French>
-			<Text>Surakarta</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Surakarta</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Surakarta</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Surakarta</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MALACCA</Tag>
 		<English>Malacca</English>
-		<French>
-			<Text>Malacca</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Malacca</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Malacca</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Malacca</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SAMARINDA</Tag>
 		<English>Samarinda</English>
-		<French>
-			<Text>Samarinda</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Samarinda</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Samarinda</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Samarinda</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MEDAN</Tag>
 		<English>Medan</English>
-		<French>
-			<Text>Medan</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Medan</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Medan</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Medan</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ACEH</Tag>
 		<English>Aceh</English>
-		<French>
-			<Text>Aceh</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Aceh</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Aceh</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Aceh</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SINGAPORE</Tag>
 		<English>Singapore</English>
-		<French>
-			<Text>Singapore</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Singapore</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Singapore</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Singapore</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BANDUNG</Tag>
 		<English>Bandung</English>
-		<French>
-			<Text>Bandung</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Bandung</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Bandung</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Bandung</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SEMARANG</Tag>
 		<English>Semarang</English>
-		<French>
-			<Text>Semarang</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Semarang</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Semarang</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Semarang</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BANTAM</Tag>
 		<English>Bantam</English>
-		<French>
-			<Text>Bantam</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Bantam</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Bantam</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Bantam</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TERNATE</Tag>
 		<English>Ternate</English>
-		<French>
-			<Text>Ternate</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ternate</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ternate</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ternate</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:AUSTRONESIA -->
 	<!-- START:BERBER -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_RABAT</Tag>
 		<English>Rabat</English>
-		<French>Rabat</French>
 		<German>Rabat</German>
-		<Italian>Rabat</Italian>
-		<Spanish>Rabat</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_FES</Tag>
 		<English>Fes</English>
-		<French>Fes</French>
 		<German>Fes</German>
-		<Italian>Fes</Italian>
-		<Spanish>Fes</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SIDI_IFNI</Tag>
 		<English>Sidi Ifni</English>
-		<French>Sidi Ifni</French>
 		<German>Sidi Ifni</German>
-		<Italian>Sidi Ifni</Italian>
-		<Spanish>Sidi Ifni</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ESSAOUIRA</Tag>
 		<English>Essaouira</English>
-		<French>Essaouira</French>
 		<German>Essaouira</German>
-		<Italian>Essaouira</Italian>
-		<Spanish>Essaouira</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TIZI_OUZOU</Tag>
 		<English>Tizi Ouzou</English>
-		<French>Tizi Ouzou</French>
 		<German>Tizi Ouzou</German>
-		<Italian>Tizi Ouzou</Italian>
-		<Spanish>Tizi Ouzou</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JIJEL</Tag>
 		<English>Jijel</English>
-		<French>Jijel</French>
 		<German>Jijel</German>
-		<Italian>Jijel</Italian>
-		<Spanish>Jijel</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SIJILMASA</Tag>
 		<English>Sijilmasa</English>
-		<French>Sijilmasa</French>
 		<German>Sijilmasa</German>
-		<Italian>Sijilmasa</Italian>
-		<Spanish>Sijilmasa</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TAMDOULT</Tag>
 		<English>Tamdoult</English>
-		<French>Tamdoult</French>
 		<German>Tamdoult</German>
-		<Italian>Tamdoult</Italian>
-		<Spanish>Tamdoult</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CIRTA</Tag>
 		<English>Cirta</English>
-		<French>Cirta</French>
 		<German>Cirta</German>
-		<Italian>Cirta</Italian>
-		<Spanish>Cirta</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AGADIR</Tag>
 		<English>Agadir</English>
-		<French>Agadir</French>
 		<German>Agadir</German>
-		<Italian>Agadir</Italian>
-		<Spanish>Agadir</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MARRAKECH</Tag>
 		<English>Marrakech</English>
-		<French>Marrakech</French>
 		<German>Marrakech</German>
-		<Italian>Marrakech</Italian>
-		<Spanish>Marrakech</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_RUSSICADA</Tag>
 		<English>Russicada</English>
-		<French>Russicada</French>
 		<German>Russicada</German>
-		<Italian>Russicada</Italian>
-		<Spanish>Russicada</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OUJDA</Tag>
 		<English>Oujda</English>
-		<French>Oujda</French>
 		<German>Oujda</German>
-		<Italian>Oujda</Italian>
-		<Spanish>Oujda</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BISKRA</Tag>
 		<English>Biskra</English>
-		<French>Biskra</French>
 		<German>Biskra</German>
-		<Italian>Biskra</Italian>
-		<Spanish>Biskra</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MEKNES</Tag>
 		<English>Meknes</English>
-		<French>Meknes</French>
 		<German>Meknes</German>
-		<Italian>Meknes</Italian>
-		<Spanish>Meknes</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OUARZAZATE</Tag>
 		<English>Ouarzazate</English>
-		<French>Ouarzazate</French>
 		<German>Ouarzazate</German>
-		<Italian>Ouarzazate</Italian>
-		<Spanish>Ouarzazate</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BEJAIA</Tag>
 		<English>Beja&#239;a</English>
-		<French>Beja&#239;a</French>
 		<German>Beja&#239;a</German>
-		<Italian>Beja&#239;a</Italian>
-		<Spanish>Beja&#239;a</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TLEMCEN</Tag>
 		<English>Tlemcen</English>
-		<French>Tlemcen</French>
 		<German>Tlemcen</German>
-		<Italian>Tlemcen</Italian>
-		<Spanish>Tlemcen</Spanish>
 	</TEXT>
 	<!-- END:BERBER -->
 	<!-- START:FINLAND -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_HELSINKI</Tag>
 		<English>Helsinki</English>
-		<French>Helsinki</French>
 		<German>Helsinki</German>
-		<Italian>Helsinki</Italian>
-		<Spanish>Helsinki</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TAMPERE</Tag>
 		<English>Tampere</English>
-		<French>Tampere</French>
 		<German>Tampere</German>
-		<Italian>Tampere</Italian>
-		<Spanish>Tampere</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TURKU</Tag>
 		<English>Turku</English>
-		<French>Turku</French>
 		<German>Turku</German>
-		<Italian>Turku</Italian>
-		<Spanish>Turku</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OULU</Tag>
 		<English>Oulu</English>
-		<French>Oulu</French>
 		<German>Oulu</German>
-		<Italian>Oulu</Italian>
-		<Spanish>Oulu</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JYVASKYLA</Tag>
 		<English>Jyvaskyla</English>
-		<French>Jyvaskyla</French>
 		<German>Jyvaskyla</German>
-		<Italian>Jyvaskyla</Italian>
-		<Spanish>Jyvaskyla</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LAHTI</Tag>
 		<English>Lahti</English>
-		<French>Lahti</French>
 		<German>Lahti</German>
-		<Italian>Lahti</Italian>
-		<Spanish>Lahti</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KUOPIO</Tag>
 		<English>Kuopio</English>
-		<French>Kuopio</French>
 		<German>Kuopio</German>
-		<Italian>Kuopio</Italian>
-		<Spanish>Kuopio</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PORI</Tag>
 		<English>Pori</English>
-		<French>Pori</French>
 		<German>Pori</German>
-		<Italian>Pori</Italian>
-		<Spanish>Pori</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JOENSUU</Tag>
 		<English>Joensuu</English>
-		<French>Joensuu</French>
 		<German>Joensuu</German>
-		<Italian>Joensuu</Italian>
-		<Spanish>Joensuu</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LAPPEENRANTA</Tag>
 		<English>Lappeenranta</English>
-		<French>Lappeenranta</French>
 		<German>Lappeenranta</German>
-		<Italian>Lappeenranta</Italian>
-		<Spanish>Lappeenranta</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_HAMEENLINNA</Tag>
 		<English>Hameenlinna</English>
-		<French>Hameenlinna</French>
 		<German>Hameenlinna</German>
-		<Italian>Hameenlinna</Italian>
-		<Spanish>Hameenlinna</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ROVANIEMI</Tag>
 		<English>Rovaniemi</English>
-		<French>Rovaniemi</French>
 		<German>Rovaniemi</German>
-		<Italian>Rovaniemi</Italian>
-		<Spanish>Rovaniemi</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LAPPEENRANTA</Tag>
 		<English>Lappeenranta</English>
-		<French>Lappeenranta</French>
 		<German>Lappeenranta</German>
-		<Italian>Lappeenranta</Italian>
-		<Spanish>Lappeenranta</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_VAASA</Tag>
 		<English>Vaasa</English>
-		<French>Vaasa</French>
 		<German>Vaasa</German>
-		<Italian>Vaasa</Italian>
-		<Spanish>Vaasa</Spanish>
 	</TEXT>
 	<!-- END:FINLAND -->
 	<!-- START:HALYCH-VOLHYNIA -->
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_HALYCH</Tag>
 			<English>Halych</English>
-			<French>Halych</French>
 			<German>Halych</German>
-			<Italian>Halych</Italian>
-			<Spanish>Halych</Spanish>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_VOLODYMYR</Tag>
 			<English>Volodymyr</English>
-			<French>Volodymyr</French>
 			<German>Volodymyr</German>
-			<Italian>Volodymyr</Italian>
-			<Spanish>Volodymyr</Spanish>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_PINSK</Tag>
 			<English>Pinsk</English>
-			<French>Pinsk</French>
 			<German>Pinsk</German>
-			<Italian>Pinsk</Italian>
-			<Spanish>Pinsk</Spanish>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_TUROV</Tag>
 			<English>Turov</English>
-			<French>Turov</French>
 			<German>Turov</German>
-			<Italian>Turov</Italian>
-			<Spanish>Turov</Spanish>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_HORODOK</Tag>
 			<English>Horodok</English>
-			<French>Horodok</French>
 			<German>Horodok</German>
-			<Italian>Horodok</Italian>
-			<Spanish>Horodok</Spanish>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_PEREMYSHL</Tag>
 			<English>Peremyshl</English>
-			<French>Peremyshl</French>
 			<German>Peremyshl</German>
-			<Italian>Peremyshl</Italian>
-			<Spanish>Peremyshl</Spanish>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_VASYLIV</Tag>
 			<English>Vasyliv</English>
-			<French>Vasyliv</French>
 			<German>Vasyliv</German>
-			<Italian>Vasyliv</Italian>
-			<Spanish>Vasyliv</Spanish>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_LUTSK</Tag>
 			<English>Lutsk</English>
-			<French>Lutsk</French>
 			<German>Lutsk</German>
-			<Italian>Lutsk</Italian>
-			<Spanish>Lutsk</Spanish>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_KHOLM</Tag>
 			<English>Kholm</English>
-			<French>Kholm</French>
 			<German>Kholm</German>
-			<Italian>Kholm</Italian>
-			<Spanish>Kholm</Spanish>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_TEREBOVL</Tag>
 			<English>Terebovl</English>
-			<French>Terebovl</French>
 			<German>Terebovl</German>
-			<Italian>Terebovl</Italian>
-			<Spanish>Terebovl</Spanish>
     </TEXT>
 	<!-- END:HALYCH-VOLHYNIA -->
 	<!-- START:HUNGARY -->
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_BUDAPEST</Tag>
 			<English>Budapest</English>
-			<French>Budapest</French>
 			<German>Budapest</German>
-			<Italian>Budapest</Italian>
-			<Spanish>Budapest</Spanish>
     </TEXT>
     <TEXT> 
         <Tag>TXT_KEY_CITY_NAME_Esztergom</Tag>
 			<English>Esztergom</English>
-			<French>Esztergom</French>
 			<German>Esztergom</German>
-			<Italian>Esztergom</Italian>
-			<Spanish>Esztergom</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Szekesfehervar</Tag>
 			<English>Sz&#233;kesfeh&#233;rv&#225;r</English>
-			<French>Sz&#233;kesfeh&#233;rv&#225;r</French>
 			<German>Sz&#233;kesfeh&#233;rv&#225;r</German>
-			<Italian>Sz&#233;kesfeh&#233;rv&#225;r</Italian>
-			<Spanish>Sz&#233;kesfeh&#233;rv&#225;r</Spanish>
     </TEXT>
 	<TEXT>
         <Tag>TXT_KEY_CITY_NAME_Debrecen</Tag>
 			<English>Debrecen</English>
-			<French>Debrecen</French>
 			<German>Debrecen</German>
-			<Italian>Debrecen</Italian>
-			<Spanish>Debrecen</Spanish>
     </TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Miskolc</Tag>
 			<English>Miskolc</English>
-			<French>Miskolc</French>
 			<German>Miskolc</German>
-			<Italian>Miskolc</Italian>
-			<Spanish>Miskolc</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Szeged</Tag>
 			<English>Szeged</English>
-			<French>Szeged</French>
 			<German>Szeged</German>
-			<Italian>Szeged</Italian>
-			<Spanish>Szeged</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Pecs</Tag>
 			<English>P&#233;cs</English>
-			<French>P&#233;cs</French>
 			<German>P&#233;cs</German>
-			<Italian>P&#233;cs</Italian>
-			<Spanish>P&#233;cs</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Gyor</Tag>
 			<English>Gy&#245;r</English>
-			<French>Gy&#245;r</French>
 			<German>Gy&#245;r</German>
-			<Italian>Gy&#245;r</Italian>
-			<Spanish>Gy&#245;r</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Nyiregyhaza</Tag>
 			<English>Ny&#237;regyh&#225;za</English>
-			<French>Ny&#237;regyh&#225;za</French>
 			<German>Ny&#237;regyh&#225;za</German>
-			<Italian>Ny&#237;regyh&#225;za</Italian>
-			<Spanish>Ny&#237;regyh&#225;za</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Kecskemet</Tag>
 			<English>Kecskem&#233;t</English>
-			<French>Kecskem&#233;t</French>
 			<German>Kecskem&#233;t</German>
-			<Italian>Kecskem&#233;t</Italian>
-			<Spanish>Kecskem&#233;t</Spanish>
     </TEXT>
     <TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Szombathely</Tag>
 			<English>Szombathely</English>
-			<French>Szombathely</French>
 			<German>Szombathely</German>
-			<Italian>Szombathely</Italian>
-			<Spanish>Szombathely</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Szolnok</Tag>
 			<English>Szolnok</English>
-			<French>Szolnok</French>
 			<German>Szolnok</German>
-			<Italian>Szolnok</Italian>
-			<Spanish>Szolnok</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Tatabanya</Tag>
 			<English>Tatab&#225;nya</English>
-			<French>Tatab&#225;nya</French>
 			<German>Tatab&#225;nya</German>
-			<Italian>Tatab&#225;nya</Italian>
-			<Spanish>Tatab&#225;nya</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Kaposvar</Tag>
 			<English>Kaposv&#225;r</English>
-			<French>Kaposv&#225;r</French>
 			<German>Kaposv&#225;r</German>
-			<Italian>Kaposv&#225;r</Italian>
-			<Spanish>Kaposv&#225;r</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Bekescsaba</Tag>
 			<English>B&#233;k&#233;scsaba</English>
-			<French>B&#233;k&#233;scsaba</French>
 			<German>B&#233;k&#233;scsaba</German>
-			<Italian>B&#233;k&#233;scsaba</Italian>
-			<Spanish>B&#233;k&#233;scsaba</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Veszprem</Tag>
 			<English>Veszpr&#233;m</English>
-			<French>Veszpr&#233;m</French>
 			<German>Veszpr&#233;m</German>
-			<Italian>Veszpr&#233;m</Italian>
-			<Spanish>Veszpr&#233;m</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Zalaegerszeg</Tag>
 			<English>Zalaegerszeg</English>
-			<French>Zalaegerszeg</French>
 			<German>Zalaegerszeg</German>
-			<Italian>Zalaegerszeg</Italian>
-			<Spanish>Zalaegerszeg</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Erd</Tag>
 			<English>&#201;rd</English>
-			<French>&#201;rd</French>
 			<German>&#201;rd</German>
-			<Italian>&#201;rd</Italian>
-			<Spanish>&#201;rd</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Eger</Tag>
 			<English>Eger</English>
-			<French>Eger</French>
 			<German>Eger</German>
-			<Italian>Eger</Italian>
-			<Spanish>Eger</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Sopron</Tag>
 			<English>Sopron</English>
-			<French>Sopron</French>
 			<German>Sopron</German>
-			<Italian>Sopron</Italian>
-			<Spanish>Sopron</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Dunaujvaros</Tag>
 			<English>Duna&#250;jv&#225;ros</English>
-			<French>Duna&#250;jv&#225;ros</French>
 			<German>Duna&#250;jv&#225;ros</German>
-			<Italian>Duna&#250;jv&#225;ros</Italian>
-			<Spanish>Duna&#250;jv&#225;ros</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Nagykanizsa</Tag>
 			<English>Nagykanizsa</English>
-			<French>Nagykanizsa</French>
 			<German>Nagykanizsa</German>
-			<Italian>Nagykanizsa</Italian>
-			<Spanish>Nagykanizsa</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Hodmezovasarhely</Tag>
 			<English>H&#243;dmez&#245;v&#225;s&#225;rhely</English>
-			<French>H&#243;dmez&#245;v&#225;s&#225;rhely</French>
 			<German>H&#243;dmez&#245;v&#225;s&#225;rhely</German>
-			<Italian>H&#243;dmez&#245;v&#225;s&#225;rhely</Italian>
-			<Spanish>H&#243;dmez&#245;v&#225;s&#225;rhely</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Salgotarjan</Tag>
 			<English>Salg&#243;tarj&#225;n</English>
-			<French>Salg&#243;tarj&#225;n</French>
 			<German>Salg&#243;tarj&#225;n</German>
-			<Italian>Salg&#243;tarj&#225;n</Italian>
-			<Spanish>Salg&#243;tarj&#225;n</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Baja</Tag>
 			<English>Baja</English>
-			<French>Baja</French>
 			<German>Baja</German>
-			<Italian>Baja</Italian>
-			<Spanish>Baja</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Cegled</Tag>
 			<English>Cegl&#233;d</English>
-			<French>Cegl&#233;d</French>
 			<German>Cegl&#233;d</German>
-			<Italian>Cegl&#233;d</Italian>
-			<Spanish>Cegl&#233;d</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Ozd</Tag>
 			<English>&#211;zd</English>
-			<French>&#211;zd</French>
 			<German>&#211;zd</German>
-			<Italian>&#211;zd</Italian>
-			<Spanish>&#211;zd</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Szekszard</Tag>
 			<English>Szeksz&#225;rd</English>
-			<French>Szeksz&#225;rd</French>
 			<German>Szeksz&#225;rd</German>
-			<Italian>Szeksz&#225;rd</Italian>
-			<Spanish>Szeksz&#225;rd</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Vac</Tag>
 			<English>V&#225;c</English>
-			<French>V&#225;c</French>
 			<German>V&#225;c</German>
-			<Italian>V&#225;c</Italian>
-			<Spanish>V&#225;c</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Papa</Tag>
 			<English>P&#225;pa</English>
-			<French>P&#225;pa</French>
 			<German>P&#225;pa</German>
-			<Italian>P&#225;pa</Italian>
-			<Spanish>P&#225;pa</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Gyongyos</Tag>
 			<English>Gy&#246;ngy&#246;s</English>
-			<French>Gy&#246;ngy&#246;s</French>
 			<German>Gy&#246;ngy&#246;s</German>
-			<Italian>Gy&#246;ngy&#246;s</Italian>
-			<Spanish>Gy&#246;ngy&#246;s</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Gyula</Tag>
 			<English>Gyula</English>
-			<French>Gyula</French>
 			<German>Gyula</German>
-			<Italian>Gyula</Italian>
-			<Spanish>Gyula</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Kiskunfelegyhaza</Tag>
 			<English>Kiskunf&#233;legyh&#225;za</English>
-			<French>Kiskunf&#233;legyh&#225;za</French>
 			<German>Kiskunf&#233;legyh&#225;za</German>
-			<Italian>Kiskunf&#233;legyh&#225;za</Italian>
-			<Spanish>Kiskunf&#233;legyh&#225;za</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Hajduboszormeny</Tag>
 			<English>Hajd&#250;b&#246;sz&#246;rm&#233;ny</English>
-			<French>Hajd&#250;b&#246;sz&#246;rm&#233;ny</French>
 			<German>Hajd&#250;b&#246;sz&#246;rm&#233;ny</German>
-			<Italian>Hajd&#250;b&#246;sz&#246;rm&#233;ny</Italian>
-			<Spanish>Hajd&#250;b&#246;sz&#246;rm&#233;ny</Spanish>
     </TEXT>
      <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Kazincbarcika</Tag>
 			<English>Kazincbarcika</English>
-			<French>Kazincbarcika</French>
 			<German>Kazincbarcika</German>
-			<Italian>Kazincbarcika</Italian>
-			<Spanish>Kazincbarcika</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Godollo</Tag>
 			<English>G&#246;d&#246;ll&#245;</English>
-			<French>G&#246;d&#246;ll&#245;</French>
 			<German>G&#246;d&#246;ll&#245;</German>
-			<Italian>G&#246;d&#246;ll&#245;</Italian>
-			<Spanish>G&#246;d&#246;ll&#245;</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Ajka</Tag>
 			<English>Ajka</English>
-			<French>Ajka</French>
 			<German>Ajka</German>
-			<Italian>Ajka</Italian>
-			<Spanish>Ajka</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Oroshaza</Tag>
 			<English>Orosh&#225;za</English>
-			<French>Orosh&#225;za</French>
 			<German>Orosh&#225;za</German>
-			<Italian>Orosh&#225;za</Italian>
-			<Spanish>Orosh&#225;za</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Szentes</Tag>
 			<English>Szentes</English>
-			<French>Szentes</French>
 			<German>Szentes</German>
-			<Italian>Szentes</Italian>
-			<Spanish>Szentes</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Mosonmagyarovar</Tag>
 			<English>Mosonmagyar&#243;v&#225;r</English>
-			<French>Mosonmagyar&#243;v&#225;r</French>
 			<German>Mosonmagyar&#243;v&#225;r</German>
-			<Italian>Mosonmagyar&#243;v&#225;r</Italian>
-			<Spanish>Mosonmagyar&#243;v&#225;r</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Dunakeszi</Tag>
 			<English>Dunakeszi</English>
-			<French>Dunakeszi</French>
 			<German>Dunakeszi</German>
-			<Italian>Dunakeszi</Italian>
-			<Spanish>Dunakeszi</Spanish>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Kiskunhalas</Tag>
 			<English>Kiskunhalas</English>
-			<French>Kiskunhalas</French>
 			<German>Kiskunhalas</German>
-			<Italian>Kiskunhalas</Italian>
-			<Spanish>Kiskunhalas</Spanish>
     </TEXT>
 	<!-- END:HUNGARY -->
 	<!-- START:HUN -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TAPIOMARTON</Tag>
 		<English>Tapiomarton</English>
-		<French>Tapiomarton</French>
 		<German>Tapiomarton</German>
-		<Italian>Tapiomarton</Italian>
-		<Spanish>Tapiomarton</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Segedin</Tag>
 		<English>Segedin</English>
-		<French>Segedin</French>
 		<German>Segedin</German>
-		<Italian>Segedin</Italian>
-		<Spanish>Segedin</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Turuk</Tag>
 		<English>Turuk</English>
-		<French>Turuk</French>
 		<German>Turuk</German>
-		<Italian>Turuk</Italian>
-		<Spanish>Turuk</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Hunuk</Tag>
 		<English>Hunuk</English>
-		<French>Hunuk</French>
 		<German>Hunuk</German>
-		<Italian>Hunuk</Italian>
-		<Spanish>Hunuk</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Akatziruk</Tag>
 		<English>Akatziruk</English>
-		<French>Akatziruk</French>
 		<German>Akatziruk</German>
-		<Italian>Akatziruk</Italian>
-		<Spanish>Akatziruk</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Kutrigur</Tag>
 		<English>Kutrigur</English>
-		<French>Kutrigur</French>
 		<German>Kutrigur</German>
-		<Italian>Kutrigur</Italian>
-		<Spanish>Kutrigur</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Sabir</Tag>
 		<English>Sabir</English>
-		<French>Sabir</French>
 		<German>Sabir</German>
-		<Italian>Sabir</Italian>
-		<Spanish>Sabir</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Utigur</Tag>
 		<English>Utigur</English>
-		<French>Utigur</French>
 		<German>Utigur</German>
-		<Italian>Utigur</Italian>
-		<Spanish>Utigur</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Suvar</Tag>
 		<English>Suvar</English>
-		<French>Suvar</French>
 		<German>Suvar</German>
-		<Italian>Suvar</Italian>
-		<Spanish>Suvar</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Kevi</Tag>
 		<English>Kevi</English>
-		<French>Kevi</French>
 		<German>Kevi</German>
-		<Italian>Kevi</Italian>
-		<Spanish>Kevi</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Antes</Tag>
 		<English>Antes</English>
-		<French>Antes</French>
 		<German>Antes</German>
-		<Italian>Antes</Italian>
-		<Spanish>Antes</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Sklavenir</Tag>
 		<English>Sklavenir</English>
-		<French>Sklavenir</French>
 		<German>Sklavenir</German>
-		<Italian>Sklavenir</Italian>
-		<Spanish>Sklavenir</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Bastarnuk</Tag>
 		<English>Bastarnuk</English>
-		<French>Bastarnuk</French>
 		<German>Bastarnuk</German>
-		<Italian>Bastarnuk</Italian>
-		<Spanish>Bastarnuk</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Suebir</Tag>
 		<English>Suebir</English>
-		<French>Suebir</French>
 		<German>Suebir</German>
-		<Italian>Suebir</Italian>
-		<Spanish>Suebir</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Aduni</Tag>
 		<English>Aduni</English>
-		<French>Aduni</French>
 		<German>Aduni</German>
-		<Italian>Aduni</Italian>
-		<Spanish>Aduni</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Jegi</Tag>
 		<English>Jegi</English>
-		<French>Jegi</French>
 		<German>Jegi</German>
-		<Italian>Jegi</Italian>
-		<Spanish>Jegi</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Egerseg</Tag>
 		<English>Egerseg</English>
-		<French>Egerseg</French>
 		<German>Egerseg</German>
-		<Italian>Egerseg</Italian>
-		<Spanish>Egerseg</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Telikhi</Tag>
 		<English>Telikhi</English>
-		<French>Telikhi</French>
 		<German>Telikhi</German>
-		<Italian>Telikhi</Italian>
-		<Spanish>Telikhi</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Laiduni</Tag>
 		<English>Laiduni</English>
-		<French>Laiduni</French>
 		<German>Laiduni</German>
-		<Italian>Laiduni</Italian>
-		<Spanish>Laiduni</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Bastetir</Tag>
 		<English>Bastetir</English>
-		<French>Bastetir</French>
 		<German>Bastetir</German>
-		<Italian>Bastetir</Italian>
-		<Spanish>Bastetir</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Tesongadi</Tag>
 		<English>Tesongadi</English>
-		<French>Tesongadi</French>
 		<German>Tesongadi</German>
-		<Italian>Tesongadi</Italian>
-		<Spanish>Tesongadi</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Dorgathegi</Tag>
 		<English>Dorgathegi</English>
-		<French>Dorgathegi</French>
 		<German>Dorgathegi</German>
-		<Italian>Dorgathegi</Italian>
-		<Spanish>Dorgathegi</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Khalatir</Tag>
 		<English>Khalatir</English>
-		<French>Khalatir</French>
 		<German>Khalatir</German>
-		<Italian>Khalatir</Italian>
-		<Spanish>Khalatir</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Suchongadi</Tag>
 		<English>Suchongadi</English>
-		<French>Suchongadi</French>
 		<German>Suchongadi</German>
-		<Italian>Suchongadi</Italian>
-		<Spanish>Suchongadi</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_Livi</Tag>
 		<English>Livi</English>
-		<French>Livi</French>
 		<German>Livi</German>
-		<Italian>Livi</Italian>
-		<Spanish>Livi</Spanish>
 	</TEXT>
 	<!-- END:HUN -->
 	<!-- START:ISRAEL -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JERUSALEM</Tag>
 		<English>Jerusalem</English>
-		<French>Jerusalem</French>
 		<German>Jerusalem</German>
-		<Italian>Jerusalem</Italian>
-		<Spanish>Jerusalem</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_HEBRON</Tag>
 		<English>Hebron</English>
-		<French>Hebron</French>
 		<German>Hebron</German>
-		<Italian>Hebron</Italian>
-		<Spanish>Hebron</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BEERSHEBA</Tag>
 		<English>Beersheba</English>
-		<French>Beersheba</French>
 		<German>Beersheba</German>
-		<Italian>Beersheba</Italian>
-		<Spanish>Beersheba</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BETHEL</Tag>
 		<English>Bethel</English>
-		<French>Bethel</French>
 		<German>Bethel</German>
-		<Italian>Bethel</Italian>
-		<Spanish>Bethel</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DAN</Tag>
 		<English>Dan</English>
-		<French>Dan</French>
 		<German>Dan</German>
-		<Italian>Dan</Italian>
-		<Spanish>Dan</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_EZION_GEBER</Tag>
 		<English>Ezion Geber</English>
-		<French>Ezion Geber</French>
 		<German>Ezion Geber</German>
-		<Italian>Ezion Geber</Italian>
-		<Spanish>Ezion Geber</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ELATH</Tag>
 		<English>Elath</English>
-		<French>Elath</French>
 		<German>Elath</German>
-		<Italian>Elath</Italian>
-		<Spanish>Elath</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DOTHAN</Tag>
 		<English>Dothan</English>
-		<French>Dothan</French>
 		<German>Dothan</German>
-		<Italian>Dothan</Italian>
-		<Spanish>Dothan</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DOR</Tag>
 		<English>Dor</English>
-		<French>Dor</French>
 		<German>Dor</German>
-		<Italian>Dor</Italian>
-		<Spanish>Dor</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KADESH_BARNEA</Tag>
 		<English>Kadesh Barnea</English>
-		<French>Kadesh Barnea</French>
 		<German>Kadesh Barnea</German>
-		<Italian>Kadesh Barnea</Italian>
-		<Spanish>Kadesh Barnea</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BETHLEHEM</Tag>
 		<English>Bethlehem</English>
-		<French>Bethlehem</French>
 		<German>Bethlehem</German>
-		<Italian>Bethlehem</Italian>
-		<Spanish>Bethlehem</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AROER</Tag>
 		<English>Aroer</English>
-		<French>Aroer</French>
 		<German>Aroer</German>
-		<Italian>Aroer</Italian>
-		<Spanish>Aroer</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DIBON</Tag>
 		<English>Dibon</English>
-		<French>Dibon</French>
 		<German>Dibon</German>
-		<Italian>Dibon</Italian>
-		<Spanish>Dibon</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MEDEBA</Tag>
 		<English>Medeba</English>
-		<French>Medeba</French>
 		<German>Medeba</German>
-		<Italian>Medeba</Italian>
-		<Spanish>Medeba</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SAMARIA</Tag>
 		<English>Samaria</English>
-		<French>Samaria</French>
 		<German>Samaria</German>
-		<Italian>Samaria</Italian>
-		<Spanish>Samaria</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MEGIDDO</Tag>
 		<English>Megiddo</English>
-		<French>Megiddo</French>
 		<German>Megiddo</German>
-		<Italian>Megiddo</Italian>
-		<Spanish>Megiddo</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GOLAN</Tag>
 		<English>Golan</English>
-		<French>Golan</French>
 		<German>Golan</German>
-		<Italian>Golan</Italian>
-		<Spanish>Golan</Spanish>
 	</TEXT>
 	<!-- END:ISRAEL -->
 		<!-- START:BRAZIL -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BRASILIA</Tag>
 		<English>Brasilia</English>
-		<French>Brasilia</French>
 		<German>Brasilia</German>
-		<Italian>Brasilia</Italian>
-		<Spanish>Brasilia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SAO_PAULO</Tag>
 		<English>Sao Paulo</English>
-		<French>Sao Paulo</French>
 		<German>Sao Paulo</German>
-		<Italian>Sao Paulo</Italian>
-		<Spanish>Sao Paulo</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SALVADOR</Tag>
 		<English>Salvador</English>
-		<French>Salvador</French>
 		<German>Salvador</German>
-		<Italian>Salvador</Italian>
-		<Spanish>Salvador</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_FORTALEZA</Tag>
 		<English>Fortaleza</English>
-		<French>Fortaleza</French>
 		<German>Fortaleza</German>
-		<Italian>Fortaleza</Italian>
-		<Spanish>Fortaleza</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BELO_HORIZONTE</Tag>
 		<English>Belo Horizonte</English>
-		<French>Belo Horizonte</French>
 		<German>Belo Horizonte</German>
-		<Italian>Belo Horizonte</Italian>
-		<Spanish>Belo Horizonte</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MANAUS</Tag>
 		<English>Manaus</English>
-		<French>Manaus</French>
 		<German>Manaus</German>
-		<Italian>Manaus</Italian>
-		<Spanish>Manaus</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CURITIBA</Tag>
 		<English>Curitiba</English>
-		<French>Curitiba</French>
 		<German>Curitiba</German>
-		<Italian>Curitiba</Italian>
-		<Spanish>Curitiba</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_RECIFE</Tag>
 		<English>Recife</English>
-		<French>Recife</French>
 		<German>Recife</German>
-		<Italian>Recife</Italian>
-		<Spanish>Recife</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GOIANIA</Tag>
 		<English>Goiania</English>
-		<French>Goiania</French>
 		<German>Goiania</German>
-		<Italian>Goiania</Italian>
-		<Spanish>Goiania</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BELEM_BRZ</Tag>
 		<English>Belem</English>
-		<French>Belem</French>
 		<German>Belem</German>
-		<Italian>Belem</Italian>
-		<Spanish>Belem</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PORTO_ALEGRE</Tag>
 		<English>Porto Alegre</English>
-		<French>Porto Alegre</French>
 		<German>Porto Alegre</German>
-		<Italian>Porto Alegre</Italian>
-		<Spanish>Porto Alegre</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GUARULHOS</Tag>
 		<English>Guarulhos</English>
-		<French>Guarulhos</French>
 		<German>Guarulhos</German>
-		<Italian>Guarulhos</Italian>
-		<Spanish>Guarulhos</Spanish>
 	</TEXT>
 	<!-- END:BRAZIL -->
 	<!-- START:LITHUANIA -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_VILNIUS</Tag>
 		<English>Vilnius</English>
-		<French>Vilnius</French>
 		<German>Vilnius</German>
-		<Italian>Vilnius</Italian>
-		<Spanish>Vilnius</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KAUNAS</Tag>
 		<English>Kaunas</English>
-		<French>Kaunas</French>
 		<German>Kaunas</German>
-		<Italian>Kaunas</Italian>
-		<Spanish>Kaunas</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KLAIPEDA</Tag>
 		<English>Klaipeda</English>
-		<French>Klaipeda</French>
 		<German>Klaipeda</German>
-		<Italian>Klaipeda</Italian>
-		<Spanish>Klaipeda</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SIAULIAI</Tag>
 		<English>Siauliai</English>
-		<French>Siauliai</French>
 		<German>Siauliai</German>
-		<Italian>Siauliai</Italian>
-		<Spanish>Siauliai</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PANEVEZYS</Tag>
 		<English>Panevezys</English>
-		<French>Panevezys</French>
 		<German>Panevezys</German>
-		<Italian>Panevezys</Italian>
-		<Spanish>Panevezys</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ALYTUS</Tag>
 		<English>Alytus</English>
-		<French>Alytus</French>
 		<German>Alytus</German>
-		<Italian>Alytus</Italian>
-		<Spanish>Alytus</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MARIJAMPOLE</Tag>
 		<English>Marijampole</English>
-		<French>Marijampole</French>
 		<German>Marijampole</German>
-		<Italian>Marijampole</Italian>
-		<Spanish>Marijampole</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MAZEIKIAI</Tag>
 		<English>Mazeikiai</English>
-		<French>Mazeikiai</French>
 		<German>Mazeikiai</German>
-		<Italian>Mazeikiai</Italian>
-		<Spanish>Mazeikiai</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JONAVA</Tag>
 		<English>Jonava</English>
-		<French>Jonava</French>
 		<German>Jonava</German>
-		<Italian>Jonava</Italian>
-		<Spanish>Jonava</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_UTENA</Tag>
 		<English>Utena</English>
-		<French>Utena</French>
 		<German>Utena</German>
-		<Italian>Utena</Italian>
-		<Spanish>Utena</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KEDAINIAI</Tag>
 		<English>Kedainiai</English>
-		<French>Kedainiai</French>
 		<German>Kedainiai</German>
-		<Italian>Kedainiai</Italian>
-		<Spanish>Kedainiai</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TELSIAI</Tag>
 		<English>Telsiai</English>
-		<French>Telsiai</French>
 		<German>Telsiai</German>
-		<Italian>Telsiai</Italian>
-		<Spanish>Telsiai</Spanish>
 	</TEXT>
 	<!-- END:LITHUANIA -->
 		<!-- START:MEXICO -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BOGOTA</Tag>
 		<English>Bogota</English>
-		<French>Bogota</French>
 		<German>Bogota</German>
-		<Italian>Bogota</Italian>
-		<Spanish>Bogota</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MEDELLIN</Tag>
 		<English>Medellin</English>
-		<French>Medellin</French>
 		<German>Medellin</German>
-		<Italian>Medellin</Italian>
-		<Spanish>Medellin</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CALI</Tag>
 		<English>Cali</English>
-		<French>Cali</French>
 		<German>Cali</German>
-		<Italian>Cali</Italian>
-		<Spanish>Cali</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BARRANQUILLA</Tag>
 		<English>Barranquilla</English>
-		<French>Barranquilla</French>
 		<German>Barranquilla</German>
-		<Italian>Barranquilla</Italian>
-		<Spanish>Barranquilla</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CARTAGENA</Tag>
 		<English>Cartagena</English>
-		<French>Cartagena</French>
 		<German>Cartagena</German>
-		<Italian>Cartagena</Italian>
-		<Spanish>Cartagena</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CUCUTA</Tag>
 		<English>Cucuta</English>
-		<French>Cucuta</French>
 		<German>Cucuta</German>
-		<Italian>Cucuta</Italian>
-		<Spanish>Cucuta</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BUCARAMANGA</Tag>
 		<English>Bucaramanga</English>
-		<French>Bucaramanga</French>
 		<German>Bucaramanga</German>
-		<Italian>Bucaramanga</Italian>
-		<Spanish>Bucaramanga</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SOACHA</Tag>
 		<English>Soacha</English>
-		<French>Soacha</French>
 		<German>Soacha</German>
-		<Italian>Soacha</Italian>
-		<Spanish>Soacha</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_IBAGUE</Tag>
 		<English>Ibague</English>
-		<French>Ibague</French>
 		<German>Ibague</German>
-		<Italian>Ibague</Italian>
-		<Spanish>Ibague</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SOLEDAD</Tag>
 		<English>Soledad</English>
-		<French>Soledad</French>
 		<German>Soledad</German>
-		<Italian>Soledad</Italian>
-		<Spanish>Soledad</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PEREIRA</Tag>
 		<English>Pereira</English>
-		<French>Pereira</French>
 		<German>Pereira</German>
-		<Italian>Pereira</Italian>
-		<Spanish>Pereira</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SANTA_MARTA</Tag>
 		<English>Santa Marta</English>
-		<French>Santa Marta</French>
 		<German>Santa Marta</German>
-		<Italian>Santa Marta</Italian>
-		<Spanish>Santa Marta</Spanish>
 	</TEXT>
 	<!-- END:MEXICO -->
 	<!-- START:MUGHAL -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KABUL</Tag>
 		<English>Kabul</English>
-		<French>Kabul</French>
 		<German>Kabul</German>
-		<Italian>Kabul</Italian>
-		<Spanish>Kabul</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KANDAHAR</Tag>
 		<English>Kandahar</English>
-		<French>Kandahar</French>
 		<German>Kandahar</German>
-		<Italian>Kandahar</Italian>
-		<Spanish>Kandahar</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PANIPAT</Tag>
 		<English>Panipat</English>
-		<French>Panipat</French>
 		<German>Panipat</German>
-		<Italian>Panipat</Italian>
-		<Spanish>Panipat</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AURANGABAD</Tag>
 		<English>Aurangabad</English>
-		<French>Aurangabad</French>
 		<German>Aurangabad</German>
-		<Italian>Aurangabad</Italian>
-		<Spanish>Aurangabad</Spanish>
 	</TEXT>
 	<!-- END:MUGHAL -->
 	<!-- START:POLAND -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KRAKOW</Tag>
 		<English>Krakow</English>
-		<French>Krak&#243;w</French>
 		<German>Krakow</German>
-		<Italian>Krak&#243;w</Italian>
-		<Spanish>Krakow</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WARSZAWA</Tag>
 		<English>Warsaw</English>
-		<French>Warszawa</French>
 		<German>Warsaw</German>
-		<Italian>Warszawa</Italian>
-		<Spanish>Warsaw</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LODZ</Tag>
 		<English>Lodz</English>
-		<French>&#212;&#243;d&#233;</French>
 		<German>Lodz</German>
-		<Italian>&#212;&#243;d&#233;</Italian>
-		<Spanish>Lodz</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WROCLAW</Tag>
 		<English>Wroclaw</English>
-		<French>Wroc&#244;aw</French>
 		<German>Wroclaw</German>
-		<Italian>Wroc&#244;aw</Italian>
-		<Spanish>Wroclaw</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_POZNAN</Tag>
 		<English>Poznan</English>
-		<French>Pozna&#241;</French>
 		<German>Poznan</German>
-		<Italian>Pozna&#241;</Italian>
-		<Spanish>Poznan</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GDANSK</Tag>
 		<English>Gdansk</English>
-		<French>Gda&#241;sk</French>
 		<German>Gdansk</German>
-		<Italian>Gda&#241;sk</Italian>
-		<Spanish>Gdansk</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SZCZECIN</Tag>
 		<English>Szczecin</English>
-		<French>Szczecin</French>
 		<German>Szczecin</German>
-		<Italian>Szczecin</Italian>
-		<Spanish>Szczecin</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BYDGOSZCZ</Tag>
 		<English>Bydgoszcz</English>
-		<French>Bydgoszcz</French>
 		<German>Bydgoszcz</German>
-		<Italian>Bydgoszcz</Italian>
-		<Spanish>Bydgoszcz</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LUBLIN</Tag>
 		<English>Lublin</English>
-		<French>Lublin</French>
 		<German>Lublin</German>
-		<Italian>Lublin</Italian>
-		<Spanish>Lublin</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KATOWICE</Tag>
 		<English>Katowice</English>
-		<French>Katowice</French>
 		<German>Katowice</German>
-		<Italian>Katowice</Italian>
-		<Spanish>Katowice</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BIALYSTOK</Tag>
 		<English>Bialystok</English>
-		<French>Bia&#244;ystok</French>
 		<German>Bialystok</German>
-		<Italian>Bia&#244;ystok</Italian>
-		<Spanish>Bialystok</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GDYNIA</Tag>
 		<English>Gdynia</English>
-		<French>Gdynia</French>
 		<German>Gdynia</German>
-		<Italian>Gdynia</Italian>
-		<Spanish>Gdynia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CZESTOCHOWA</Tag>
 		<English>Czestochowa</English>
-		<French>Cz&#234;stochowa</French>
 		<German>Czestochowa</German>
-		<Italian>Cz&#234;stochowa</Italian>
-		<Spanish>Czestochowa</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_RADOM</Tag>
 		<English>Radom</English>
-		<French>Radom</French>
 		<German>Radom</German>
-		<Italian>Radom</Italian>
-		<Spanish>Radom</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SOSNOWIEC</Tag>
 		<English>Sosnowiec</English>
-		<French>Sosnowiec</French>
 		<German>Sosnowiec</German>
-		<Italian>Sosnowiec</Italian>
-		<Spanish>Sosnowiec</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KIELCE</Tag>
 		<English>Kielce</English>
-		<French>Kielce</French>
 		<German>Kielce</German>
-		<Italian>Kielce</Italian>
-		<Spanish>Kielce</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TORUN</Tag>
 		<English>Torun</English>
-		<French>Toru&#241;</French>
 		<German>Torun</German>
-		<Italian>Toru&#241;</Italian>
-		<Spanish>Torun</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GLIWICE</Tag>
 		<English>Gliwice</English>
-		<French>Gliwice</French>
 		<German>Gliwice</German>
-		<Italian>Gliwice</Italian>
-		<Spanish>Gliwice</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ZABRZE</Tag>
 		<English>Zabrze</English>
-		<French>Zabrze</French>
 		<German>Zabrze</German>
-		<Italian>Zabrze</Italian>
-		<Spanish>Zabrze</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BYTOM</Tag>
 		<English>Bytom</English>
-		<French>Bytom</French>
 		<German>Bytom</German>
-		<Italian>Bytom</Italian>
-		<Spanish>Bytom</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BIELSKO_BIALA</Tag>
 		<English>Bielsko-Biala</English>
-		<French>Bielsko-Bia&#244;a</French>
 		<German>Bielsko-Biala</German>
-		<Italian>Bielsko-Bia&#244;a</Italian>
-		<Spanish>Bielsko-Biala</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OLSZTYN</Tag>
 		<English>Olsztyn</English>
-		<French>Olsztyn</French>
 		<German>Olsztyn</German>
-		<Italian>Olsztyn</Italian>
-		<Spanish>Olsztyn</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_RZESZOW</Tag>
 		<English>Rzeszow</English>
-		<French>Rzesz&#243;w</French>
 		<German>Rzeszow</German>
-		<Italian>Rzesz&#243;w</Italian>
-		<Spanish>Rzeszow</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_RUDA_SLASKA</Tag>
 		<English>Ruda Slaska</English>
-		<French>Ruda &#196;l&#225;ska</French>
 		<German>Ruda Slaska</German>
-		<Italian>Ruda &#196;l&#225;ska</Italian>
-		<Spanish>Ruda Slaska</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_RYBNIK</Tag>
 		<English>Rybnik</English>
-		<French>Rybnik</French>
 		<German>Rybnik</German>
-		<Italian>Rybnik</Italian>
-		<Spanish>Rybnik</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TYCHY</Tag>
 		<English>Tychy</English>
-		<French>Tychy</French>
 		<German>Tychy</German>
-		<Italian>Tychy</Italian>
-		<Spanish>Tychy</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DABROWA_GORNICZA</Tag>
 		<English>Dabrowa Gornicza</English>
-		<French>D&#225;browa G&#243;rnicza</French>
 		<German>Dabrowa Gornicza</German>
-		<Italian>D&#225;browa G&#243;rnicza</Italian>
-		<Spanish>Dabrowa Gornicza</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OPOLE</Tag>
 		<English>Opole</English>
-		<French>Opole</French>
 		<German>Opole</German>
-		<Italian>Opole</Italian>
-		<Spanish>Opole</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PLOCK</Tag>
 		<English>Plock</English>
-		<French>P&#244;ock</French>
 		<German>Plock</German>
-		<Italian>P&#244;ock</Italian>
-		<Spanish>Plock</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ELBLAG</Tag>
 		<English>Elblag</English>
-		<French>Elbl&#225;g</French>
 		<German>Elblag</German>
-		<Italian>Elbl&#225;g</Italian>
-		<Spanish>Elblag</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WALBRZYCH</Tag>
 		<English>Walbrzych</English>
-		<French>Wa&#244;brzych</French>
 		<German>Walbrzych</German>
-		<Italian>Wa&#244;brzych</Italian>
-		<Spanish>Walbrzych</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GORZOW_WIELKOPOLSKI</Tag>
 		<English>Gorzow Wielkopolski</English>
-		<French>Gorz&#243;w Wielkopolski</French>
 		<German>Gorzow Wielkopolski</German>
-		<Italian>Gorz&#243;w Wielkopolski</Italian>
-		<Spanish>Gorzow Wielkopolski</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WLOCLAWEK</Tag>
 		<English>Wloclawek</English>
-		<French>W&#244;oc&#244;awek</French>
 		<German>Wloclawek</German>
-		<Italian>W&#244;oc&#244;awek</Italian>
-		<Spanish>Wloclawek</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ZIELONA_GORA</Tag>
 		<English>Zielona Gora</English>
-		<French>Zielona G&#243;ra</French>
 		<German>Zielona Gora</German>
-		<Italian>Zielona G&#243;ra</Italian>
-		<Spanish>Zielona Gora</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TARNOW</Tag>
 		<English>Tarnow</English>
-		<French>Tarn&#243;w</French>
 		<German>Tarnow</German>
-		<Italian>Tarn&#243;w</Italian>
-		<Spanish>Tarnow</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CHORZOW</Tag>
 		<English>Chorzow</English>
-		<French>Chorz&#243;w</French>
 		<German>Chorzow</German>
-		<Italian>Chorz&#243;w</Italian>
-		<Spanish>Chorzow</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KALISZ</Tag>
 		<English>Kalisz</English>
-		<French>Kalisz</French>
 		<German>Kalisz</German>
-		<Italian>Kalisz</Italian>
-		<Spanish>Kalisz</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KOSZALIN</Tag>
 		<English>Koszalin</English>
-		<French>Koszalin</French>
 		<German>Koszalin</German>
-		<Italian>Koszalin</Italian>
-		<Spanish>Koszalin</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LEGNICA</Tag>
 		<English>Legnica</English>
-		<French>Legnica</French>
 		<German>Legnica</German>
-		<Italian>Legnica</Italian>
-		<Spanish>Legnica</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GRUDZIADZ</Tag>
 		<English>Grudziadz</English>
-		<French>Grudzi&#225;dz</French>
 		<German>Grudziadz</German>
-		<Italian>Grudzi&#225;dz</Italian>
-		<Spanish>Grudziadz</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SLUPSK</Tag>
 		<English>Slupsk</English>
-		<French>S&#244;upsk</French>
 		<German>Slupsk</German>
-		<Italian>S&#244;upsk</Italian>
-		<Spanish>Slupsk</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JAWORZNO</Tag>
 		<English>Jaworzno</English>
-		<French>Jaworzno</French>
 		<German>Jaworzno</German>
-		<Italian>Jaworzno</Italian>
-		<Spanish>Jaworzno</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JASTRZEBIE_ZDROJ</Tag>
 		<English>Jastrzebie Zdroj</English>
-		<French>Jastrz&#234;bie Zdr&#243;j</French>
 		<German>Jastrzebie Zdroj</German>
-		<Italian>Jastrz&#234;bie Zdr&#243;j</Italian>
-		<Spanish>Jastrzebie Zdroj</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JELENIA_GORA</Tag>
 		<English>Jelenia Gora</English>
-		<French>Jelenia G&#243;ra</French>
 		<German>Jelenia Gora</German>
-		<Italian>Jelenia G&#243;ra</Italian>
-		<Spanish>Jelenia Gora</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_NOWY_SACZ</Tag>
 		<English>Nowy Sacz</English>
-		<French>Nowy S&#225;cz</French>
 		<German>Nowy Sacz</German>
-		<Italian>Nowy S&#225;cz</Italian>
-		<Spanish>Nowy Sacz</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KONIN</Tag>
 		<English>Konin</English>
-		<French>Konin</French>
 		<German>Konin</German>
-		<Italian>Konin</Italian>
-		<Spanish>Konin</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PIOTRKOW_TRYBUNALSKI</Tag>
 		<English>Piotrkow Trybunalski</English>
-		<French>Piotrk&#243;w Trybunalski</French>
 		<German>Piotrkow Trybunalski</German>
-		<Italian>Piotrk&#243;w Trybunalski</Italian>
-		<Spanish>Piotrkow Trybunalski</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_INOWROCLAW</Tag>
 		<English>Inowroclaw</English>
-		<French>Inowroc&#244;aw</French>
 		<German>Inowroclaw</German>
-		<Italian>Inowroc&#244;aw</Italian>
-		<Spanish>Inowroclaw</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LUBIN</Tag>
 		<English>Lubin</English>
-		<French>Lubin</French>
 		<German>Lubin</German>
-		<Italian>Lubin</Italian>
-		<Spanish>Lubin</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SIEDLCE</Tag>
 		<English>Siedlce</English>
-		<French>Siedlce</French>
 		<German>Siedlce</German>
-		<Italian>Siedlce</Italian>
-		<Spanish>Siedlce</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MYSLOWICE</Tag>
 		<English>Myslowice</English>
-		<French>Mys&#244;owice</French>
 		<German>Myslowice</German>
-		<Italian>Mys&#244;owice</Italian>
-		<Spanish>Myslowice</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PILA</Tag>
 		<English>Pila</English>
-		<French>Pi&#244;a</French>
 		<German>Pila</German>
-		<Italian>Pi&#244;a</Italian>
-		<Spanish>Pila</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OSTROWIEC_SWIETOKRZYSKI</Tag>
 		<English>Ostrowiec Swietokrzyski</English>
-		<French>Ostrowiec &#196;wi&#234;tokrzyski</French>
 		<German>Ostrowiec Swietokrzyski</German>
-		<Italian>Ostrowiec &#196;wi&#234;tokrzyski</Italian>
-		<Spanish>Ostrowiec Swietokrzyski</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OSTROW_WIELKOPOLSKI</Tag>
 		<English>Ostrow Wielkopolski</English>
-		<French>Ostr&#243;w Wielkopolski</French>
 		<German>Ostrow Wielkopolski</German>
-		<Italian>Ostr&#243;w Wielkopolski</Italian>
-		<Spanish>Ostrow Wielkopolski</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CHELM</Tag>
 		<English>Chelm</English>
-		<French>Che&#244;m</French>
 		<German>Chelm</German>
-		<Italian>Che&#244;m</Italian>
-		<Spanish>Chelm</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SIEMIANOWICE_SLASKIE</Tag>
 		<English>Siemianowice Slaskie</English>
-		<French>Siemianowice &#196;l&#225;skie</French>
 		<German>Siemianowice Slaskie</German>
-		<Italian>Siemianowice &#196;l&#225;skie</Italian>
-		<Spanish>Siemianowice Slaskie</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GLOGOW</Tag>
 		<English>Glogow</English>
-		<French>Glog&#243;w</French>
 		<German>Glogow</German>
-		<Italian>Glog&#243;w</Italian>
-		<Spanish>Glogow</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_STARGARD_SZCZECINSKI</Tag>
 		<English>Stargard Szczecinski</English>
-		<French>Stargard Szczeci&#241;ski</French>
 		<German>Stargard Szczecinski</German>
-		<Italian>Stargard Szczeci&#241;ski</Italian>
-		<Spanish>Stargard Szczecinski</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PABIANICE</Tag>
 		<English>Pabianice</English>
-		<French>Pabianice</French>
 		<German>Pabianice</German>
-		<Italian>Pabianice</Italian>
-		<Spanish>Pabianice</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GNIEZNO</Tag>
 		<English>Gniezno</English>
-		<French>Gniezno</French>
 		<German>Gniezno</German>
-		<Italian>Gniezno</Italian>
-		<Spanish>Gniezno</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SUWALKI</Tag>
 		<English>Suwalki</English>
-		<French>Suwa&#244;ki</French>
 		<German>Suwalki</German>
-		<Italian>Suwa&#244;ki</Italian>
-		<Spanish>Suwalki</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PRZEMYSL</Tag>
 		<English>Przemysl</English>
-		<French>Przemy&#228;l</French>
 		<German>Przemysl</German>
-		<Italian>Przemy&#228;l</Italian>
-		<Spanish>Przemysl</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TOMASZOW_MAZOWIECKI</Tag>
 		<English>Tomaszow Mazowiecki</English>
-		<French>Tomasz&#243;w Mazowiecki</French>
 		<German>Tomaszow Mazowiecki</German>
-		<Italian>Tomasz&#243;w Mazowiecki</Italian>
-		<Spanish>Tomaszow Mazowiecki</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ZAMOSC</Tag>
 		<English>Zamosc</English>
-		<French>Zamo&#228;&#226;</French>
 		<German>Zamosc</German>
-		<Italian>Zamo&#228;&#226;</Italian>
-		<Spanish>Zamosc</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_STALOWA_WOLA</Tag>
 		<English>Stalowa Wola</English>
-		<French>Stalowa Wola</French>
 		<German>Stalowa Wola</German>
-		<Italian>Stalowa Wola</Italian>
-		<Spanish>Stalowa Wola</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KEDZIERZYN_KOZLE</Tag>
 		<English>Kedzierzyn Kozle</English>
-		<French>K&#234;dzierzyn Ko&#233;le</French>
 		<German>Kedzierzyn Kozle</German>
-		<Italian>K&#234;dzierzyn Ko&#233;le</Italian>
-		<Spanish>Kedzierzyn Kozle</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LESZNO</Tag>
 		<English>Leszno</English>
-		<French>Leszno</French>
 		<German>Leszno</German>
-		<Italian>Leszno</Italian>
-		<Spanish>Leszno</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ZORY</Tag>
 		<English>Zory</English>
-		<French>&#203;ory</French>
 		<German>Zory</German>
-		<Italian>&#203;ory</Italian>
-		<Spanish>Zory</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LOMZA</Tag>
 		<English>Lomza</English>
-		<French>&#212;om&#235;a</French>
 		<German>Lomza</German>
-		<Italian>&#212;om&#235;a</Italian>
-		<Spanish>Lomza</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BELCHATOW</Tag>
 		<English>Belchatow</English>
-		<French>Be&#244;chat&#243;w</French>
 		<German>Belchatow</German>
-		<Italian>Be&#244;chat&#243;w</Italian>
-		<Spanish>Belchatow</Spanish>
 	</TEXT>
 	<!-- END:POLAND -->
 	<!-- START:PONTUS -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AMASIA</Tag>
 		<English>Amasia</English>
-		<French>Amasia</French>
 		<German>Amasia</German>
-		<Italian>Amasia</Italian>
-		<Spanish>Amasia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SINOPE</Tag>
 		<English>Sinope</English>
-		<French>Sinope</French>
 		<German>Sinope</German>
-		<Italian>Sinope</Italian>
-		<Spanish>Sinope</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_COTYORA</Tag>
 		<English>Cotyora</English>
-		<French>Cotyora</French>
 		<German>Cotyora</German>
-		<Italian>Cotyora</Italian>
-		<Spanish>Cotyora</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TRAPEZUS</Tag>
 		<English>Trapezus</English>
-		<French>Trapezus</French>
 		<German>Trapezus</German>
-		<Italian>Trapezus</Italian>
-		<Spanish>Trapezus</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PHARNACIA</Tag>
 		<English>Pharnacia</English>
-		<French>Pharnacia</French>
 		<German>Pharnacia</German>
-		<Italian>Pharnacia</Italian>
-		<Spanish>Pharnacia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CHERSONESUS</Tag>
 		<English>Chersonesus</English>
-		<French>Chersonesus</French>
 		<German>Chersonesus</German>
-		<Italian>Chersonesus</Italian>
-		<Spanish>Chersonesus</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PANTICAPAEUM</Tag>
 		<English>Panticapapeum</English>
-		<French>Panticapapeum</French>
 		<German>Panticapapeum</German>
-		<Italian>Panticapapeum</Italian>
-		<Spanish>Panticapapeum</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OLBIA</Tag>
 		<English>Olbia</English>
-		<French>Olbia</French>
 		<German>Olbia</German>
-		<Italian>Olbia</Italian>
-		<Spanish>Olbia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AMASTRIS</Tag>
 		<English>Amastris</English>
-		<French>Amastris</French>
 		<German>Amastris</German>
-		<Italian>Amastris</Italian>
-		<Spanish>Amastris</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PHASIS</Tag>
 		<English>Phasis</English>
-		<French>Phasis</French>
 		<German>Phasis</German>
-		<Italian>Phasis</Italian>
-		<Spanish>Phasis</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DIOSCURIAS</Tag>
 		<English>Dioscurias</English>
-		<French>Dioscurias</French>
 		<German>Dioscurias</German>
-		<Italian>Dioscurias</Italian>
-		<Spanish>Dioscurias</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ODESSUS</Tag>
 		<English>Odessus</English>
-		<French>Odessus</French>
 		<German>Odessus</German>
-		<Italian>Odessus</Italian>
-		<Spanish>Odessus</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TIUM</Tag>
 		<English>Tium</English>
-		<French>Tium</French>
 		<German>Tium</German>
-		<Italian>Tium</Italian>
-		<Spanish>Tium</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MELITENE</Tag>
 		<English>Melitene</English>
-		<French>Melitene</French>
 		<German>Melitene</German>
-		<Italian>Melitene</Italian>
-		<Spanish>Melitene</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ANCYRA</Tag>
 		<English>Ancyra</English>
-		<French>Ancyra</French>
 		<German>Ancyra</German>
-		<Italian>Ancyra</Italian>
-		<Spanish>Ancyra</Spanish>
 	</TEXT>
 	<!-- END:PONTUS -->
 	<!-- START:TAIWAN -->
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_TAIPEI</Tag>
-		<English>Taipei</English>
-		<French>Taipei</French>
-		<German>Taipei</German>
-		<Italian>Taipei</Italian>
-		<Spanish>Taipei</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_MANILA</Tag>
+		<English>Manila</English>
+		<German>Manila</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_TAINAN</Tag>
-		<English>Tainan</English>
-		<French>Tainan</French>
-		<German>Tainan</German>
-		<Italian>Tainan</Italian>
-		<Spanish>Tainan</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_QUEZON</Tag>
+		<English>Quezon City</English>
+		<German>Quezon City</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_KAOHSIUNG</Tag>
-		<English>Kaohsiung</English>
-		<French>Kaohsiung</French>
-		<German>Kaohsiung</German>
-		<Italian>Kaohsiung</Italian>
-		<Spanish>Kaohsiung</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_DAVAO</Tag>
+		<English>Davao City</English>
+		<German>Davao City</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_TAICHUNG</Tag>
-		<English>Taichung</English>
-		<French>Taichung</French>
-		<German>Taichung</German>
-		<Italian>Taichung</Italian>
-		<Spanish>Taichung</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_CALOOCAN</Tag>
+		<English>Caloocan</English>
+		<German>Caloocan</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_KEELUNG</Tag>
-		<English>Keelung</English>
-		<French>Keelung</French>
-		<German>Keelung</German>
-		<Italian>Keelung</Italian>
-		<Spanish>Keelung</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_ZAMBOANGA</Tag>
+		<English>Zamboanga City</English>
+		<German>Zamboanga City</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_HSINCHU</Tag>
-		<English>Hsinchu</English>
-		<French>Hsinchu</French>
-		<German>Hsinchu</German>
-		<Italian>Hsinchu</Italian>
-		<Spanish>Hsinchu</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_CEBU</Tag>
+		<English>Cebu City</English>
+		<German>Cebu City</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_CHIAYI</Tag>
-		<English>Chiayi</English>
-		<French>Chiayi</French>
-		<German>Chiayi</German>
-		<Italian>Chiayi</Italian>
-		<Spanish>Chiayi</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_ANTIPOLO</Tag>
+		<English>Antipolo</English>
+		<German>Antipolo</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_HUALIEN</Tag>
-		<English>Hualien</English>
-		<French>Hualien</French>
-		<German>Hualien</German>
-		<Italian>Hualien</Italian>
-		<Spanish>Hualien</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_TAGUIG</Tag>
+		<English>Taguig</English>
+		<German>Taguig</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_YILIAN</Tag>
-		<English>Yilian</English>
-		<French>Yilian</French>
-		<German>Yilian</German>
-		<Italian>Yilian</Italian>
-		<Spanish>Yilian</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_PASIG</Tag>
+		<English>Pasig</English>
+		<German>Pasig</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_YUNLIN</Tag>
-		<English>Yunlin</English>
-		<French>Yunlin</French>
-		<German>Yunlin</German>
-		<Italian>Yunlin</Italian>
-		<Spanish>Yunlin</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_CAGAYAN</Tag>
+		<English>Cagayan de Oro</English>
+		<German>Cagayan de Oro</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_TAOYUAN</Tag>
-		<English>Taoyuan</English>
-		<French>Taoyuan</French>
-		<German>Taoyuan</German>
-		<Italian>Taoyuan</Italian>
-		<Spanish>Taoyuan</Spanish>
+		<Tag>TXT_KEY_CITY_NAME_VALENZUELA</Tag>
+		<English>Valenzuela</English>
+		<German>Valenzuela</German>
 	</TEXT>
 	<!-- END:TAIWAN -->
 	<!-- START:TARTAR -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ASTRAKHAN</Tag>
 		<English>Astrakhan</English>
-		<French>Astrakhan</French>
 		<German>Astrakhan</German>
-		<Italian>Astrakhan</Italian>
-		<Spanish>Astrakhan</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AZOV</Tag>
 		<English>Azov</English>
-		<French>Azov</French>
 		<German>Azov</German>
-		<Italian>Azov</Italian>
-		<Spanish>Azov</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_URGENCH</Tag>
 		<English>Urgench</English>
-		<French>Urgench</French>
 		<German>Urgench</German>
-		<Italian>Urgench</Italian>
-		<Spanish>Urgench</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BOLGHAR</Tag>
 		<English>Bolghar</English>
-		<French>Bolghar</French>
 		<German>Bolghar</German>
-		<Italian>Bolghar</Italian>
-		<Spanish>Bolghar</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_QASHLIQ</Tag>
 		<English>Qashliq</English>
-		<French>Qashliq</French>
 		<German>Qashliq</German>
-		<Italian>Qashliq</Italian>
-		<Spanish>Qashliq</Spanish>
 	</TEXT>
 	<!-- END:TARTAR -->
 	<!-- START:TEXAS -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AUSTIN</Tag>
 		<English>Austin</English>
-		<French>Austin</French>
 		<German>Austin</German>
-		<Italian>Austin</Italian>
-		<Spanish>Austin</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_FORT_WORTH</Tag>
 		<English>Fort Worth</English>
-		<French>Fort Worth</French>
 		<German>Fort Worth</German>
-		<Italian>Fort Worth</Italian>
-		<Spanish>Fort Worth</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_EL_PASO</Tag>
 		<English>El Paso</English>
-		<French>El Paso</French>
 		<German>El Paso</German>
-		<Italian>El Paso</Italian>
-		<Spanish>El Paso</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CORPUS_CHRISTI</Tag>
 		<English>Corpus Christi</English>
-		<French>Corpus Christi</French>
 		<German>Corpus Christi</German>
-		<Italian>Corpus Christi</Italian>
-		<Spanish>Corpus Christi</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ABILENE</Tag>
 		<English>Abilene</English>
-		<French>Abilene</French>
 		<German>Abilene</German>
-		<Italian>Abilene</Italian>
-		<Spanish>Abilene</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AMARILLO</Tag>
 		<English>Amarillo</English>
-		<French>Amarillo</French>
 		<German>Amarillo</German>
-		<Italian>Amarillo</Italian>
-		<Spanish>Amarillo</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WACO</Tag>
 		<English>Waco</English>
-		<French>Waco</French>
 		<German>Waco</German>
-		<Italian>Waco</Italian>
-		<Spanish>Waco</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LUBBOCK</Tag>
 		<English>Lubbock</English>
-		<French>Lubbock</French>
 		<German>Lubbock</German>
-		<Italian>Lubbock</Italian>
-		<Spanish>Lubbock</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BROWNSVILLE</Tag>
 		<English>Brownsville</English>
-		<French>Brownsville</French>
 		<German>Brownsville</German>
-		<Italian>Brownsville</Italian>
-		<Spanish>Brownsville</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LAREDO</Tag>
 		<English>Laredo</English>
-		<French>Laredo</French>
 		<German>Laredo</German>
-		<Italian>Laredo</Italian>
-		<Spanish>Laredo</Spanish>
 	</TEXT>
 	<!-- END:TEXAS -->
 	<!-- START:TRANSOXIANA -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SAMARKAND</Tag>
 		<English>Samarkand</English>
-		<French>Samarkand</French>
 		<German>Samarkand</German>
-		<Italian>Samarkand</Italian>
-		<Spanish>Samarkand</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BUKHARA</Tag>
 		<English>Bukhara</English>
-		<French>Bukhara</French>
 		<German>Bukhara</German>
-		<Italian>Bukhara</Italian>
-		<Spanish>Bukhara</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MERV</Tag>
 		<English>Merv</English>
-		<French>Merv</French>
 		<German>Merv</German>
-		<Italian>Merv</Italian>
-		<Spanish>Merv</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TASHKENT</Tag>
 		<English>Tashkent</English>
-		<French>Tashkent</French>
 		<German>Tashkent</German>
-		<Italian>Tashkent</Italian>
-		<Spanish>Tashkent</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KHIVA</Tag>
 		<English>Khiva</English>
-		<French>Khiva</French>
 		<German>Khiva</German>
-		<Italian>Khiva</Italian>
-		<Spanish>Khiva</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KOKAND</Tag>
 		<English>Kokand</English>
-		<French>Kokand</French>
 		<German>Kokand</German>
-		<Italian>Kokand</Italian>
-		<Spanish>Kokand</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_FERGANA</Tag>
 		<English>Fergana</English>
-		<French>Fergana</French>
 		<German>Fergana</German>
-		<Italian>Fergana</Italian>
-		<Spanish>Fergana</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SHARISABZ</Tag>
 		<English>Sharisabz</English>
-		<French>Sharisabz</French>
 		<German>Sharisabz</German>
-		<Italian>Sharisabz</Italian>
-		<Spanish>Sharisabz</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GURGANJ</Tag>
 		<English>Gurganj</English>
-		<French>Gurganj</French>
 		<German>Gurganj</German>
-		<Italian>Gurganj</Italian>
-		<Spanish>Gurganj</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_URGENCH</Tag>
 		<English>Urgench</English>
-		<French>Urgench</French>
 		<German>Urgench</German>
-		<Italian>Urgench</Italian>
-		<Spanish>Urgench</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JIZZAKH</Tag>
 		<English>Jizzakh</English>
-		<French>Jizzakh</French>
 		<German>Jizzakh</German>
-		<Italian>Jizzakh</Italian>
-		<Spanish>Jizzakh</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KHUJAND</Tag>
 		<English>Khujand</English>
-		<French>Khujand</French>
 		<German>Khujand</German>
-		<Italian>Khujand</Italian>
-		<Spanish>Khujand</Spanish>
 	</TEXT>
 	<!-- END:TRANSOXIANA -->
 	<!-- START:TUPI -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TUPINAMBE</Tag>
 		<English>Tupinambe</English>
-		<French>
-			<Text>Tupinambe</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Tupinambe</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Tupinambe</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Tupinambe</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KOCAMA</Tag>
 		<English>Kocama</English>
-		<French>
-			<Text>Kocama</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kocama</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kocama</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kocama</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SATERE_MAWE</Tag>
 		<English>Satere Mawe</English>
-		<French>
-			<Text>Satere Mawe</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Satere Mawe</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Satere Mawe</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Satere Mawe</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CINTA_LARGA</Tag>
 		<English>Cinta Larga</English>
-		<French>
-			<Text>Cinta Larga</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Cinta Larga</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Cinta Larga</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Cinta Larga</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PAITER</Tag>
 		<English>Paiter</English>
-		<French>
-			<Text>Paiter</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Paiter</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Paiter</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Paiter</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TEMBE</Tag>
 		<English>Tembe</English>
-		<French>
-			<Text>Tembe</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Tembe</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Tembe</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Tembe</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PARAKANA</Tag>
 		<English>Parakana</English>
-		<French>
-			<Text>Parakana</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Parakana</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Parakana</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Parakana</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KAAPOR</Tag>
 		<English>Kaapor</English>
-		<French>
-			<Text>Kaapor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kaapor</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kaapor</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kaapor</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_XIPAYA</Tag>
 		<English>Xipaya</English>
-		<French>
-			<Text>Xipaya</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Xipaya</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Xipaya</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Xipaya</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TAPIRAPE</Tag>
 		<English>Tapirape</English>
-		<French>
-			<Text>Tapirape</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Tapirape</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Tapirape</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Tapirape</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GAVIAO</Tag>
 		<English>Gaviao</English>
-		<French>
-			<Text>Gaviao</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Gaviao</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Gaviao</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Gaviao</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ZORO</Tag>
 		<English>Zoro</English>
-		<French>
-			<Text>Zoro</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Zoro</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Zoro</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Zoro</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TUPARI</Tag>
 		<English>Tupari</English>
-		<French>
-			<Text>Tupari</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Tupari</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Tupari</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Tupari</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KAMAIURA</Tag>
 		<English>Kamaiura</English>
-		<French>
-			<Text>Kamaiura</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kamaiura</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kamaiura</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kamaiura</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GUAJA</Tag>
 		<English>Guaja</English>
-		<French>
-			<Text>Guaja</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Guaja</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Guaja</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Guaja</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KARITIANA</Tag>
 		<English>Karitiana</English>
-		<French>
-			<Text>Karitiana</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Karitiana</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Karitiana</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Karitiana</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AKUARWA</Tag>
 		<English>Akuarwa</English>
-		<French>
-			<Text>Akuarwa</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Akuarwa</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Akuarwa</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Akuarwa</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_YUDJA</Tag>
 		<English>Yudja</English>
-		<French>
-			<Text>Yudja</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Yudja</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Yudja</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Yudja</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ARAWETE</Tag>
 		<English>Arawete</English>
-		<French>
-			<Text>Arawete</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Arawete</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Arawete</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Arawete</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MACURAP</Tag>
 		<English>Macurap</English>
-		<French>
-			<Text>Macurap</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Macurap</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Macurap</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Macurap</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_AMANAYE</Tag>
 		<English>Amanaye</English>
-		<French>
-			<Text>Amanaye</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Amanaye</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Amanaye</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Amanaye</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_APIAKA</Tag>
 		<English>Apiaka</English>
-		<French>
-			<Text>Apiaka</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Apiaka</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Apiaka</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Apiaka</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SURUI</Tag>
 		<English>Surui</English>
-		<French>
-			<Text>Surui</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Surui</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Surui</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Surui</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KARO</Tag>
 		<English>Karo</English>
-		<French>
-			<Text>Karo</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Karo</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Karo</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Karo</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KAMBEBA</Tag>
 		<English>Kambeba</English>
-		<French>
-			<Text>Kambeba</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kambeba</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kambeba</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kambeba</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PARINTINTIN</Tag>
 		<English>Parintintin</English>
-		<French>
-			<Text>Parintintin</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Parintintin</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Parintintin</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Parintintin</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ZOE</Tag>
 		<English>Zoe</English>
-		<French>
-			<Text>Zoe</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Zoe</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Zoe</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Zoe</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GUARANI</Tag>
 		<English>Guarani</English>
-		<French>
-			<Text>Guarani</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Guarani</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Guarani</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Guarani</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:TUPI -->
 	<!-- START:UKRAINE -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KIEV</Tag>
 		<English>Kiev</English>
-		<French>Kiev</French>
 		<German>Kiev</German>
-		<Italian>Kiev</Italian>
-		<Spanish>Kiev</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KHARKIV</Tag>
 		<English>Kharkiv</English>
-		<French>Kharkiv</French>
 		<German>Kharkiv</German>
-		<Italian>Kharkiv</Italian>
-		<Spanish>Kharkiv</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ODESSA</Tag>
 		<English>Odessa</English>
-		<French>Odessa</French>
 		<German>Odessa</German>
-		<Italian>Odessa</Italian>
-		<Spanish>Odessa</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DNIPROPETROVSK</Tag>
 		<English>Dnipropetrovsk</English>
-		<French>Dnipropetrovsk</French>
 		<German>Dnipropetrovsk</German>
-		<Italian>Dnipropetrovsk</Italian>
-		<Spanish>Dnipropetrovsk</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DONETSK</Tag>
 		<English>Donetsk</English>
-		<French>Donetsk</French>
 		<German>Donetsk</German>
-		<Italian>Donetsk</Italian>
-		<Spanish>Donetsk</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ZAPORIZHIA</Tag>
 		<English>Zaporizhia</English>
-		<French>Zaporizhia</French>
 		<German>Zaporizhia</German>
-		<Italian>Zaporizhia</Italian>
-		<Spanish>Zaporizhia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LVIV</Tag>
 		<English>Lviv</English>
-		<French>Lviv</French>
 		<German>Lviv</German>
-		<Italian>Lviv</Italian>
-		<Spanish>Lviv</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KRYVYI_RIH</Tag>
 		<English>Kryvyi Rih</English>
-		<French>Kryvyi Rih</French>
 		<German>Kryvyi Rih</German>
-		<Italian>Kryvyi Rih</Italian>
-		<Spanish>Kryvyi Rih</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MYKOLAIV</Tag>
 		<English>Mykolaiv</English>
-		<French>Mykolaiv</French>
 		<German>Mykolaiv</German>
-		<Italian>Mykolaiv</Italian>
-		<Spanish>Mykolaiv</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MARIUPOL</Tag>
 		<English>Mariupol</English>
-		<French>Mariupol</French>
 		<German>Mariupol</German>
-		<Italian>Mariupol</Italian>
-		<Spanish>Mariupol</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LUHANSK</Tag>
 		<English>Luhansk</English>
-		<French>Luhansk</French>
 		<German>Luhansk</German>
-		<Italian>Luhansk</Italian>
-		<Spanish>Luhansk</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MAKIIVKA</Tag>
 		<English>Makiivka</English>
-		<French>Makiivka</French>
 		<German>Makiivka</German>
-		<Italian>Makiivka</Italian>
-		<Spanish>Makiivka</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_VINNITSIA</Tag>
 		<English>Vinnytsia</English>
-		<French>Vinnytsia</French>
 		<German>Vinnytsia</German>
-		<Italian>Vinnytsia</Italian>
-		<Spanish>Vinnytsia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SIMFEROPOL</Tag>
 		<English>Simferopol</English>
-		<French>Simferopol</French>
 		<German>Simferopol</German>
-		<Italian>Simferopol</Italian>
-		<Spanish>Simferopol</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SEVASTOPOL</Tag>
 		<English>Sevastopol</English>
-		<French>Sevastopol</French>
 		<German>Sevastopol</German>
-		<Italian>Sevastopol</Italian>
-		<Spanish>Sevastopol</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KHERSON</Tag>
 		<English>Kherson</English>
-		<French>Kherson</French>
 		<German>Kherson</German>
-		<Italian>Kherson</Italian>
-		<Spanish>Kherson</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_POLTAVA</Tag>
 		<English>Poltava</English>
-		<French>Poltava</French>
 		<German>Poltava</German>
-		<Italian>Poltava</Italian>
-		<Spanish>Poltava</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CHERNIHIV</Tag>
 		<English>Chernihiv</English>
-		<French>Chernihiv</French>
 		<German>Chernihiv</German>
-		<Italian>Chernihiv</Italian>
-		<Spanish>Chernihiv</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CHERKASY</Tag>
 		<English>Cherkasy</English>
-		<French>Cherkasy</French>
 		<German>Cherkasy</German>
-		<Italian>Cherkasy</Italian>
-		<Spanish>Cherkasy</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SUMY</Tag>
 		<English>Sumy</English>
-		<French>Sumy</French>
 		<German>Sumy</German>
-		<Italian>Sumy</Italian>
-		<Spanish>Sumy</Spanish>
 	</TEXT>
 	<!-- END:UKRAINE -->
 	<!-- START:VENICE -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_VENICE</Tag>
 		<English>Venice</English>
-		<French>Venice</French>
 		<German>Venice</German>
-		<Italian>Venice</Italian>
-		<Spanish>Venice</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LIDO</Tag>
 		<English>Lido</English>
-		<French>Lido</French>
 		<German>Lido</German>
-		<Italian>Lido</Italian>
-		<Spanish>Lido</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TREVISO</Tag>
 		<English>Treviso</English>
-		<French>Treviso</French>
 		<German>Treviso</German>
-		<Italian>Treviso</Italian>
-		<Spanish>Treviso</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_VERONA</Tag>
 		<English>Verona</English>
-		<French>Verona</French>
 		<German>Verona</German>
-		<Italian>Verona</Italian>
-		<Spanish>Verona</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BRESCIA</Tag>
 		<English>Brescia</English>
-		<French>Brescia</French>
 		<German>Brescia</German>
-		<Italian>Brescia</Italian>
-		<Spanish>Brescia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BERGAMO</Tag>
 		<English>Bergamo</English>
-		<French>Bergamo</French>
 		<German>Bergamo</German>
-		<Italian>Bergamo</Italian>
-		<Spanish>Bergamo</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_ZADAR</Tag>
 		<English>Zadar</English>
-		<French>Zadar</French>
 		<German>Zadar</German>
-		<Italian>Zadar</Italian>
-		<Spanish>Zadar</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CEPHALONIA</Tag>
 		<English>Cephalonia</English>
-		<French>Cephalonia</French>
 		<German>Cephalonia</German>
-		<Italian>Cephalonia</Italian>
-		<Spanish>Cephalonia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_METHONE</Tag>
 		<English>Methone</English>
-		<French>Methone</French>
 		<German>Methone</German>
-		<Italian>Methone</Italian>
-		<Spanish>Methone</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CANDIA</Tag>
 		<English>Candia</English>
-		<French>Candia</French>
 		<German>Candia</German>
-		<Italian>Candia</Italian>
-		<Spanish>Candia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_HERAKLION</Tag>
 		<English>Heraklion</English>
-		<French>Heraklion</French>
 		<German>Heraklion</German>
-		<Italian>Heraklion</Italian>
-		<Spanish>Heraklion</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_NAXOS</Tag>
 		<English>Naxos</English>
-		<French>Naxos</French>
 		<German>Naxos</German>
-		<Italian>Naxos</Italian>
-		<Spanish>Naxos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CHALKIS</Tag>
 		<English>Chalkis</English>
-		<French>Chalkis</French>
 		<German>Chalkis</German>
-		<Italian>Chalkis</Italian>
-		<Spanish>Chalkis</Spanish>
 	</TEXT>
 	<!-- END:VENICE -->
 	<!-- START:BARBARIAN -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BANU_HILAL</Tag>
 		<English>Banu Hilal</English>
-		<French>Banu Hilal</French>
 		<German>Banu Hilal</German>
-		<Italian>Banu Hilal</Italian>
-		<Spanish>Banu Hilal</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BASHKIR</Tag>
 		<English>Bashkir</English>
-		<French>Bashkir</French>
 		<German>Bashkir</German>
-		<Italian>Bashkir</Italian>
-		<Spanish>Bashkir</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_BURYAT</Tag>
 		<English>Buryat</English>
-		<French>Buryat</French>
 		<German>Buryat</German>
-		<Italian>Buryat</Italian>
-		<Spanish>Buryat</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CHUKCHI</Tag>
 		<English>Chukchi</English>
-		<French>Chukchi</French>
 		<German>Chukchi</German>
-		<Italian>Chukchi</Italian>
-		<Spanish>Chukchi</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_FRISIANS</Tag>
 		<English>Frisians</English>
-		<French>Frisians</French>
 		<German>Frisians</German>
-		<Italian>Frisians</Italian>
-		<Spanish>Frisians</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_HYKSOS</Tag>
 		<English>Hyksos</English>
-		<French>Hyksos</French>
 		<German>Hyksos</German>
-		<Italian>Hyksos</Italian>
-		<Spanish>Hyksos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KAMCHADAL</Tag>
 		<English>Kamchadal</English>
-		<French>Kamchadal</French>
 		<German>Kamchadal</German>
-		<Italian>Kamchadal</Italian>
-		<Spanish>Kamchadal</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KIPCHAK</Tag>
 		<English>Kipchak</English>
-		<French>Kipchak</French>
 		<German>Kipchak</German>
-		<Italian>Kipchak</Italian>
-		<Spanish>Kipchak</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LOMBARDS</Tag>
 		<English>Lombards</English>
-		<French>Lombards</French>
 		<German>Lombards</German>
-		<Italian>Lombards</Italian>
-		<Spanish>Lombards</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MANCHU</Tag>
 		<English>Manchu</English>
-		<French>Manchu</French>
 		<German>Manchu</German>
-		<Italian>Manchu</Italian>
-		<Spanish>Manchu</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_MAORI</Tag>
 		<English>Maori</English>
-		<French>Maori</French>
 		<German>Maori</German>
-		<Italian>Maori</Italian>
-		<Spanish>Maori</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_NOGAI</Tag>
 		<English>Nogai</English>
-		<French>Nogai</French>
 		<German>Nogai</German>
-		<Italian>Nogai</Italian>
-		<Spanish>Nogai</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_PECHENEG</Tag>
 		<English>Pecheneg</English>
-		<French>Pecheneg</French>
 		<German>Pecheneg</German>
-		<Italian>Pecheneg</Italian>
-		<Spanish>Pecheneg</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SEMINOLE</Tag>
 		<English>Seminole</English>
-		<French>Seminole</French>
 		<German>Seminole</German>
-		<Italian>Seminole</Italian>
-		<Spanish>Seminole</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SHAWNEE</Tag>
 		<English>Shawnee</English>
-		<French>Shawnee</French>
 		<German>Shawnee</German>
-		<Italian>Shawnee</Italian>
-		<Spanish>Shawnee</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_SHOSHONE</Tag>
 		<English>Shoshone</English>
-		<French>Shoshone</French>
 		<German>Shoshone</German>
-		<Italian>Shoshone</Italian>
-		<Spanish>Shoshone</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TURKOMAN</Tag>
 		<English>Turkoman</English>
-		<French>Turkoman</French>
 		<German>Turkoman</German>
-		<Italian>Turkoman</Italian>
-		<Spanish>Turkoman</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WAMPANOAG</Tag>
 		<English>Wampanoag</English>
-		<French>Wampanoag</French>
 		<German>Wampanoag</German>
-		<Italian>Wampanoag</Italian>
-		<Spanish>Wampanoag</Spanish>
 	</TEXT>
 	<!-- END:BARBARIAN -->
 </Civ4GameText>

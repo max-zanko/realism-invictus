@@ -5027,12 +5027,12 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 			// K-Mod... here's some code like the specialist value function. Kind of long, but much better.
 			{
 				int iTempValue = 100 * kBuilding.getGreatPeopleRateChange() * 2 * 4; // everything seems to be x4 around here
-				int iCityRate = getGreatPeopleRate();
+				int iCityRate = getGreatPeopleRate() / 100;
 				int iHighestRate = 0;
 				int iLoop;
 				for( CvCity* pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop) )
 				{
-					int x = pLoopCity->getGreatPeopleRate();
+					int x = pLoopCity->getGreatPeopleRate() / 100;
 					if (x > iHighestRate)
 						iHighestRate = x;
 				}
@@ -11487,12 +11487,12 @@ int CvCityAI::AI_jobChangeValue(std::pair<bool, int> new_job, std::pair<bool, in
 			// Scale based on how often this city will actually get a great person.
 			if (!AI_isEmphasizeGreatPeople())
 			{
-				int iCityRate = getGreatPeopleRate() + iGPPGained - iGPPLost;
+				int iCityRate = (getGreatPeopleRate() / 100) + iGPPGained - iGPPLost;
 				int iHighestRate = 0;
 				int iLoop;
 				for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
 				{
-					iHighestRate = std::max(iHighestRate, pLoopCity->getGreatPeopleRate());
+					iHighestRate = std::max(iHighestRate, (int(pLoopCity->getGreatPeopleRate()/100)));
 				}
 				if (iHighestRate > iCityRate)
 				{

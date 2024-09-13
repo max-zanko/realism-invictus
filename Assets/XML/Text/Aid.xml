@@ -5,161 +5,101 @@
   <TEXT>
     <Tag>TXT_KEY_PROVIDES_AID</Tag>
     <English>[ICON_BULLET]Provides %s1_aid_list</English>
-    <French>[ICON_BULLET]Provides %s1_aid_list</French>
     <German>[ICON_BULLET]Leistet %s1_aid_list</German>
-    <Italian>[ICON_BULLET]Provides %s1_aid_list</Italian>
-    <Spanish>[ICON_BULLET]Provides %s1_aid_list</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_SUPPLIED_BY</Tag>
     <English>Supplied By</English>
-    <French>Supplied By</French>
     <German>Unterstützung durch</German>
-    <Italian>Supplied By</Italian>
-    <Spanish>Supplied By</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_AFFECTS_ADJACENT</Tag>
     <English>Affects adjacent tiles</English>
-    <French>Affects adjacent tiles</French>
     <German>Unterstüzt angrenzende Felder</German>
-    <Italian>Affects adjacent tiles</Italian>
-    <Spanish>Affects adjacent tiles</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_AFFECTS_RANGE</Tag>
     <English>Affects tiles within a range of %d1</English>
-    <French>Affects tiles within a range of %d1</French>
     <German>Unterstützt Felder im Abstand von %d1</German>
-    <Italian>Affects tiles within a range of %d1</Italian>
-    <Spanish>Affects tiles within a range of %d1</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_COASTAL_ONLY</Tag>
     <English>Only supplied to coastal tiles</English>
-    <French>Only supplied to coastal tiles</French>
     <German>Unterstüzt nur Küstenfelder</German>
-    <Italian>Only supplied to coastal tiles</Italian>
-    <Spanish>Only supplied to coastal tiles</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_RECON</Tag>
     <English>Recon Aid</English>
-    <French>Recon Aid</French>
     <German>Aufklärungsunterstützung</German>
-    <Italian>Recon Aid</Italian>
-    <Spanish>Recon Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_ASSAULT</Tag>
     <English>Assault Aid</English>
-    <French>Assault Aid</French>
     <German>Angriffsunterstützung</German>
-    <Italian>Assault Aid</Italian>
-    <Spanish>Assault Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_RANGED</Tag>
     <English>Ranged Aid</English>
-    <French>Ranged Aid</French>
     <German>Fernkampfunterstützung</German>
-    <Italian>Ranged Aid</Italian>
-    <Spanish>Ranged Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_MOBILITY</Tag>
     <English>Mobility Aid</English>
-    <French>Mobility Aid</French>
     <German>Mobilitätsunterstützung</German>
-    <Italian>Mobility Aid</Italian>
-    <Spanish>Mobility Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_BREAKTHROUGH</Tag>
     <English>Breakthrough Aid</English>
-    <French>Breakthrough Aid</French>
     <German>Durchbruchsunterstützung</German>
-    <Italian>Breakthrough Aid</Italian>
-    <Spanish>Breakthrough Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_COMBINED_ARMS</Tag>
     <English>Combined Arms Aid</English>
-    <French>Combined Arms Aid</French>
     <German>Kombinierte Waffenunterstützung</German>
-    <Italian>Combined Arms Aid</Italian>
-    <Spanish>Combined Arms Aid</Spanish>
   </TEXT>
    <TEXT>
     <Tag>TXT_KEY_AID_INFANTRY_SUPPORT</Tag>
     <English>Infantry Support Aid</English>
-    <French>Infantry Support Aid</French>
     <German>Infanterieunterstützung</German>
-    <Italian>Infantry Support Aid</Italian>
-    <Spanish>Infantry Support Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_ANTI_TANK_GUN</Tag>
     <English>Anti-tank Gun Aid</English>
-    <French>Anti-tank Gun Aid</French>
     <German>Panzerabwehrkanonenunterstützung</German>
-    <Italian>Anti-tank Gun Aid</Italian>
-    <Spanish>Anti-tank Gun Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_ASW</Tag>
     <English>ASW Aid</English>
-    <French>ASW Aid</French>
     <German>U-Jagd-Unterstützung</German>
-    <Italian>ASW Aid</Italian>
-    <Spanish>ASW Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_SIEGE</Tag>
     <English>Siege Aid</English>
-    <French>Siege Aid</French>
     <German>Belagerungsunterstützung</German>
-    <Italian>Siege Aid</Italian>
-    <Spanish>Siege Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_FORT</Tag>
     <English>Fort Aid</English>
-    <French>Fort Aid</French>
     <German>Festungsunterstützung</German>
-    <Italian>Fort Aid</Italian>
-    <Spanish>Fort Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_INSPIRATION</Tag>
     <English>Inspiration</English>
-    <French>Inspiration</French>
     <German>Inspiration</German>
-    <Italian>Inspiration</Italian>
-    <Spanish>Inspiration</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_CARRIER</Tag>
     <English>Carrier Aid</English>
-    <French>Carrier Aid</French>
     <German>Trägerunterstützung</German>
-    <Italian>Carrier Aid</Italian>
-    <Spanish>Carrier Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_CAPITAL_SHIP</Tag>
     <English>Capital Ship Aid</English>
-    <French>Capital Ship Aid</French>
     <German>Kampfschiffunterstützung</German>
-    <Italian>Capital Ship Aid</Italian>
-    <Spanish>Capital Ship Aid</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_AID_DESTROYER</Tag>
     <English>Destroyer Aid</English>
-    <French>Destroyer Aid</French>
     <German>Zerstörerunterstützung</German>
-    <Italian>Destroyer Aid</Italian>
-    <Spanish>Destroyer Aid</Spanish>
   </TEXT>
 </Civ4GameText>

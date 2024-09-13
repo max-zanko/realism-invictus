@@ -154,6 +154,7 @@
 	<ElementType name="Special" content="textOnly"/>
 	<ElementType name="Capture" content="textOnly"/>
 	<ElementType name="Combat" content="textOnly"/>
+	<ElementType name="PromoCombat" content="textOnly"/>	
 	<ElementType name="Domain" content="textOnly"/>
 	<ElementType name="DefaultUnitAI" content="textOnly"/>
 	<ElementType name="Invisible" content="textOnly"/>
@@ -649,6 +650,7 @@
 		<element type="Special"/>
 		<element type="Capture"/>
 		<element type="Combat"/>
+		<element type="PromoCombat" minOccurs="0"/>		
 		<element type="Domain"/>
 		<element type="DefaultUnitAI"/>
 		<element type="Invisible"/>

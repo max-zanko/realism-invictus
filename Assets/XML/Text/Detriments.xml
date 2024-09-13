@@ -5,81 +5,51 @@
   <TEXT>
     <Tag>TXT_KEY_INFLICTS_DETRIMENTS</Tag>
     <English>[ICON_BULLET]Inflicts %s1_detriment_list</English>
-    <French>[ICON_BULLET]Inflicts %s1_detriment_list</French>
     <German>[ICON_BULLET]Verursacht %s1_detriment_list</German>
-    <Italian>[ICON_BULLET]Inflicts %s1_detriment_list</Italian>
-    <Spanish>[ICON_BULLET]Inflicts %s1_detriment_list</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_INFLICTED_BY</Tag>
     <English>Inflicted By</English>
-    <French>Inflicted By</French>
     <German>Verursacht durch</German>
-    <Italian>Inflicted By</Italian>
-    <Spanish>Inflicted By</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_AFFECTS_ADJACENT</Tag>
     <English>Affects adjacent tiles</English>
-    <French>Affects adjacent tiles</French>
     <German>Betrifft angrenzende Felder</German>
-    <Italian>Affects adjacent tiles</Italian>
-    <Spanish>Affects adjacent tiles</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_AFFECTS_RANGE</Tag>
     <English>Affects tiles within a range of %d1</English>
-    <French>Affects tiles within a range of %d1</French>
     <German>Betrifft Felder im Abstand von %d1</German>
-    <Italian>Affects tiles within a range of %d1</Italian>
-    <Spanish>Affects tiles within a range of %d1</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_COASTAL_ONLY</Tag>
     <English>Only affects coastal tiles</English>
-    <French>Only affects coastal tiles</French>
     <German>Betrifft nur Küstenfelder</German>
-    <Italian>Only affects coastal tiles</Italian>
-    <Spanish>Only affects coastal tiles</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_FEAR</Tag>
     <English>Fear</English>
-    <French>Fear</French>
     <German>Angst</German>
-    <Italian>Fear</Italian>
-    <Spanish>Fear</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_ELEPHANT</Tag>
     <English>Fear of Elephants</English>
-    <French>Fear of Elephants</French>
     <German>Angst vor Elefanten</German>
-    <Italian>Fear of Elephants</Italian>
-    <Spanish>Fear of Elephants</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_SHORE1</Tag>
     <English>Shore Bombardment I</English>
-    <French>Shore Bombardment I</French>
     <German>Küsten Bombadierung I</German>
-    <Italian>Shore Bombardment I</Italian>
-    <Spanish>Shore Bombardment I</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_SHORE2</Tag>
     <English>Shore Bombardment II</English>
-    <French>Shore Bombardment II</French>
     <German>Küsten Bombadierung II</German>
-    <Italian>Shore Bombardment II</Italian>
-    <Spanish>Shore Bombardment II</Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_SHORE3</Tag>
     <English>Shore Bombardment III</English>
-    <French>Shore Bombardment III</French>
     <German>Küsten Bombadierung III</German>
-    <Italian>Shore Bombardment III</Italian>
-    <Spanish>Shore Bombardment III</Spanish>
   </TEXT>
 </Civ4GameText>

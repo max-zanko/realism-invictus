@@ -487,6 +487,11 @@ int /*UnitCombatTypes*/ CyUnit::getUnitCombatType()
 	return m_pUnit ? (int) m_pUnit->getUnitCombatType() : (int) NO_UNITCOMBAT;
 }
 
+int /*UnitCombatTypes*/ CyUnit::getUnitPromoType()
+{
+	return m_pUnit ? (int) m_pUnit->getUnitPromoType() : (int) NO_UNITCOMBAT;
+}
+
 int /*DomainTypes*/ CyUnit::getDomainType()
 {
 	return m_pUnit ? (int) m_pUnit->getDomainType() : (int) NO_DOMAIN;

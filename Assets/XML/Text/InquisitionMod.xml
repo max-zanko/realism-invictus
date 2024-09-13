@@ -5,236 +5,102 @@
 <!-- -->
 <!-- Game Text Objects -->
 <Civ4GameText xmlns="http://www.firaxis.com">
-
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CAN_REMOVE_NON_STATE_RELIGIONS</Tag>
 		<English>[ICON_BULLET]Can remove non-state religions</English>
-		<French>[ICON_BULLET]Can remove non-state religions</French>
 		<German>[ICON_BULLET]Kann Religionen, die nicht Staatsreligion sind, entfernen</German>
-		<Italian>[ICON_BULLET]Can remove non-state religions</Italian>
-		<Spanish>[ICON_BULLET]Can remove non-state religions</Spanish>
 	</TEXT>
-
-
 	<TEXT>
 		<Tag>TXT_KEY_MISC_FAILED_TO_REMOVE_RELIGION</Tag>
 		<English>Your %s1_UnitName has failed to remove %F2_RelIcon from %s3_CityName!!!</English>
-		<French>Your %s1_UnitName has failed to remove %F2_RelIcon from %s3_CityName!!!</French>
 		<German>Ihr %s1_UnitName konnte %F2_RelIcon nicht aus %s3_CityName entfernen!!!</German>
-		<Italian>Your %s1_UnitName has failed to remove %F2_RelIcon from %s3_CityName!!!</Italian>
-		<Spanish>Your %s1_UnitName has failed to remove %F2_RelIcon from %s3_CityName!!!</Spanish>
 	</TEXT>
-
 	<TEXT>
 		<Tag>TXT_KEY_MISC_REMOVED_RELIGION</Tag>
 		<English>Your %s1_UnitName removed %F2_RelIcon from %s3_CityName!!!</English>
-		<French>Your %s1_UnitName removed %F2_RelIcon from %s3_CityName!!!</French>
 		<German>Ihr %s1_UnitName hat %F2_RelIcon aus %s3_CityName vertrieben!!!</German>
-		<Italian>Your %s1_UnitName removed %F2_RelIcon from %s3_CityName!!!</Italian>
-		<Spanish>Your %s1_UnitName removed %F2_RelIcon from %s3_CityName!!!</Spanish>
 	</TEXT>
-
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_REMOVE_RELIGION_HELP</Tag>
 		<English>This order will consume the [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] unit but removes a religion from the target city.</English>
-		<French>This order will consume the [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] unit but removes a religion from the target city.</French>
 		<German>Dieser Befehl wird die Einheit [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] auflösen, aber die ausgewählte Religion aus der Stadt entfernen.</German>
-		<Italian>This order will consume the [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] unit but removes a religion from the target city.</Italian>
-		<Spanish>This order will consume the [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] unit but removes a religion from the target city.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_REMOVE_RELIGION</Tag>
 		<English>Remove Religion</English>
-		<French>Remove Religion</French>
 		<German>Entferne Religion</German>
-		<Italian>Remove Religion</Italian>
-		<Spanish>Remove Religion</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MEMORY_REMOVED_RELIGION_FROM_CITY</Tag>
 		<English>"You removed a religion from one of our cities"</English>
-		<French>"You removed a religion from one of our cities"</French>
 		<German>"Sie haben eine Religion aus einer Ihrer Städte vertrieben"</German>
-		<Italian>"You removed a religion from one of our cities"</Italian>
-		<Spanish>"You removed a religion from one of our cities"</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MEMORY_REMOVED_STATE_RELIGION</Tag>
 		<English>"You removed our state religion from a city"</English>
-		<French>"You removed our state religion from a city"</French>
 		<German>"Sie haben Ihre Staatsreligion aus einer Ihrer Städte vertrieben"</German>
-		<Italian>"You removed our state religion from a city"</Italian>
-		<Spanish>"You removed our state religion from a city"</Spanish>
 	</TEXT>
-
-
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_JEWISH_INQUISITOR</Tag>
 		<English>Jewish Inquisitor</English>
-		<French>
-			<Text>Jewish Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Inquisitor (jüdisch)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Jewish Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Jewish Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
-
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHRISTIAN_INQUISITOR</Tag>
 		<English>Christian Inquisitor</English>
-		<French>
-			<Text>Christian Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Inquisitor (christlich)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Christian Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Christian Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ISLAMIC_INQUISITOR</Tag>
 		<English>Islamic Inquisitor</English>
-		<French>
-			<Text>Islamic Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Inquisitor (islamisch)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Islamic Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Islamic Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HINDU_INQUISITOR</Tag>
 		<English>Hindu Inquisitor</English>
-		<French>
-			<Text>Hindu Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Inquisitor (hinduistisch)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Hindu Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Hindu Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BUDDHIST_INQUISITOR</Tag>
 		<English>Buddhist Inquisitor</English>
-		<French>
-			<Text>Buddhist Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Inquisitor (buddhistisch)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Buddhist Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Buddhist Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CONFUCIAN_INQUISITOR</Tag>
 		<English>Confucian Inquisitor</English>
-		<French>
-			<Text>Confucian Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Inquisitor (konfuzianisch)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Confucian Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Confucian Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TAOIST_INQUISITOR</Tag>
 		<English>Taoist Inquisitor</English>
-		<French>
-			<Text>Taoist Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Inquisitor (taoistisch)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Taoist Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Taoist Inquisitor</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>	
 </Civ4GameText>

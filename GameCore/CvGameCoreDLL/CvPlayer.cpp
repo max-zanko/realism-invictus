@@ -8001,7 +8001,7 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 	UnitClassTypes eUnitClass = (UnitClassTypes)kUnitInfo.getUnitClassType();
 	FAssert(NO_UNITCLASS != eUnitClass);
 
-	int iProductionNeeded = kUnitInfo.getProductionCost();
+	long iProductionNeeded = kUnitInfo.getProductionCost();
 
 	// MOD - START - Unit Roles
 	iProductionNeeded *= 10000 + getProductionCostScalingModifier(eUnit);
@@ -8052,7 +8052,7 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 		}
 	}
 
-	return std::max(1, iProductionNeeded);
+	return std::max(1, int(iProductionNeeded));
 }
 
 
@@ -8143,7 +8143,7 @@ int CvPlayer::getProductionNeeded(ProjectTypes eProject) const
 }
 
 // MOD - START - Unit Roles
-int CvPlayer::getProductionCostScalingModifier(UnitTypes eUnit) const
+long CvPlayer::getProductionCostScalingModifier(UnitTypes eUnit) const
 {
 	// MOD - START - Optional Unit Cost Scaling
 	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_UNIT_COST_SCALING))
@@ -8156,11 +8156,11 @@ int CvPlayer::getProductionCostScalingModifier(UnitTypes eUnit) const
 	FAssert(NO_UNITCLASS != eUnitClass);
 	CvUnitClassInfo& kUnitClass = GC.getUnitClassInfo(eUnitClass);
 
-	int iProductionModifier = getUnitClassCount(eUnitClass) * kUnitClass.getInstanceCostModifier() * 100; // 10000 == 100%
+	long iProductionModifier = getUnitClassCount(eUnitClass) * kUnitClass.getInstanceCostModifier() * 100; // 10000 == 100%
 
 	if (kUnitClass.getNumRoles() > 0)
 	{
-		int iAvgRoleCostModifier = 0;
+		long iAvgRoleCostModifier = 0;
 		for (int iMem = 0; iMem < kUnitClass.getNumRoles(); iMem++)
 		{
 			UnitRoleTypes eUnitRole = (UnitRoleTypes)kUnitClass.getRoles(iMem);

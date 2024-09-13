@@ -14440,7 +14440,6 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_ABSOLUTISM</TechType>
 				<TechType>TECH_ARQUEBUS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>

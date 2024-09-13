@@ -3085,4 +3085,12 @@
 		<Italian>Total Inflation</Italian>
 		<Spanish>Total Inflation</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_GREATPEOPLE_FINAL</Tag>
+		<English>Final Great Person Rate = +%s1[ICON_GREATPEOPLE]</English>
+		<French>Taux final Personnage illustre = +%s1[ICON_GREATPEOPLE]</French>
+		<German>Endg&#252;ltiger Wert f&#252;r Gro&#223;e Pers&#246;nlichkeiten = +%s1[ICON_GREATPEOPLE]</German>
+		<Italian>Ritmo finale dei Grandi Personaggi = +%s1[ICON_GREATPEOPLE]</Italian>
+		<Spanish>Tasa final de grandes personajes = +%s1[ICON_GREATPEOPLE]</Spanish>
+	</TEXT>	
 </Civ4GameText>

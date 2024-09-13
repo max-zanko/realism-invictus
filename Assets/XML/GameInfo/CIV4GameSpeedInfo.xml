@@ -27,7 +27,7 @@
 			<iUnitHurryPercent>150</iUnitHurryPercent>
 			<iUnitTradePercent>150</iUnitTradePercent>
 			<iUnitGreatWorkPercent>150</iUnitGreatWorkPercent>
-			<iGoldenAgePercent>150</iGoldenAgePercent>
+			<iGoldenAgePercent>300</iGoldenAgePercent>
 			<iHurryPercent>100</iHurryPercent>
 			<iHurryConscriptAngerPercent>150</iHurryConscriptAngerPercent>
 			<iInflationPercent>9</iInflationPercent>
@@ -98,7 +98,7 @@
 			<iUnitHurryPercent>225</iUnitHurryPercent>
 			<iUnitTradePercent>225</iUnitTradePercent>
 			<iUnitGreatWorkPercent>225</iUnitGreatWorkPercent>
-			<iGoldenAgePercent>225</iGoldenAgePercent>
+			<iGoldenAgePercent>450</iGoldenAgePercent>
 			<iHurryPercent>100</iHurryPercent>
 			<iHurryConscriptAngerPercent>225</iHurryConscriptAngerPercent>
 			<iInflationPercent>7</iInflationPercent>
@@ -165,7 +165,7 @@
 			<iUnitHurryPercent>115</iUnitHurryPercent>
 			<iUnitTradePercent>115</iUnitTradePercent>
 			<iUnitGreatWorkPercent>115</iUnitGreatWorkPercent>
-			<iGoldenAgePercent>115</iGoldenAgePercent>
+			<iGoldenAgePercent>200</iGoldenAgePercent>
 			<iHurryPercent>100</iHurryPercent>
 			<iHurryConscriptAngerPercent>100</iHurryConscriptAngerPercent>
 			<iInflationPercent>16</iInflationPercent>
@@ -236,7 +236,7 @@
 			<iUnitHurryPercent>75</iUnitHurryPercent>
 			<iUnitTradePercent>75</iUnitTradePercent>
 			<iUnitGreatWorkPercent>75</iUnitGreatWorkPercent>
-			<iGoldenAgePercent>75</iGoldenAgePercent>
+			<iGoldenAgePercent>150</iGoldenAgePercent>
 			<iHurryPercent>100</iHurryPercent>
 			<iHurryConscriptAngerPercent>75</iHurryConscriptAngerPercent>
 			<iInflationPercent>28</iInflationPercent>
@@ -307,7 +307,7 @@
 			<iUnitHurryPercent>30</iUnitHurryPercent>
 			<iUnitTradePercent>30</iUnitTradePercent>
 			<iUnitGreatWorkPercent>30</iUnitGreatWorkPercent>
-			<iGoldenAgePercent>30</iGoldenAgePercent>
+			<iGoldenAgePercent>60</iGoldenAgePercent>
 			<iHurryPercent>100</iHurryPercent>
 			<iHurryConscriptAngerPercent>30</iHurryConscriptAngerPercent>
 			<iInflationPercent>42</iInflationPercent>

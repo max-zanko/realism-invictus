@@ -138,6 +138,7 @@ public:
 	int /*SpecialUnitTypes*/ getSpecialUnitType();													 
 	int /*UnitTypes*/ getCaptureUnitType(int /*CivilizationTypes*/ eCivilization);
 	int /*UnitCombatTypes*/ getUnitCombatType();
+	int /*UnitCombatTypes*/ getUnitPromoType();	
 	int /*DomainTypes*/ getDomainType();
 	int /*InvisibleTypes*/ getInvisibleType();
 	int getNumSeeInvisibleTypes();

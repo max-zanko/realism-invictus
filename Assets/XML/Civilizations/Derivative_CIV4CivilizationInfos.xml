@@ -3359,17 +3359,17 @@
 			<bAIPlayable>0</bAIPlayable>
 			<bDerivative>1</bDerivative>
 			<Cities>
-				<City>TXT_KEY_CITY_NAME_TAIPEI</City>
-				<City>TXT_KEY_CITY_NAME_TAINAN</City>
-				<City>TXT_KEY_CITY_NAME_KAOHSIUNG</City>
-				<City>TXT_KEY_CITY_NAME_TAICHUNG</City>
-				<City>TXT_KEY_CITY_NAME_KEELUNG</City>
-				<City>TXT_KEY_CITY_NAME_HSINCHU</City>
-				<City>TXT_KEY_CITY_NAME_CHIAYI</City>
-				<City>TXT_KEY_CITY_NAME_HUALIEN</City>
-				<City>TXT_KEY_CITY_NAME_YILIAN</City>
-				<City>TXT_KEY_CITY_NAME_YUNLIN</City>
-				<City>TXT_KEY_CITY_NAME_TAOYUAN</City>
+				<City>TXT_KEY_CITY_NAME_MANILA</City>
+				<City>TXT_KEY_CITY_NAME_QUEZON</City>
+				<City>TXT_KEY_CITY_NAME_DAVAO</City>
+				<City>TXT_KEY_CITY_NAME_CALOOCAN</City>
+				<City>TXT_KEY_CITY_NAME_ZAMBOANGA</City>
+				<City>TXT_KEY_CITY_NAME_CEBU</City>
+				<City>TXT_KEY_CITY_NAME_ANTIPOLO</City>
+				<City>TXT_KEY_CITY_NAME_TAGUIG</City>
+				<City>TXT_KEY_CITY_NAME_PASIG</City>
+				<City>TXT_KEY_CITY_NAME_CAGAYAN</City>
+				<City>TXT_KEY_CITY_NAME_VALENZUELA</City>
 			</Cities>
 			<Buildings>
 				<Building>

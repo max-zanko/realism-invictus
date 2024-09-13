@@ -7,1496 +7,566 @@
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_EAST_BLOC</Tag>
     <English>Gunship (Mil Mi-24 E)</English>
-    <French>
-      <Text>Mil Mi-24 E</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-24 E</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-24 E</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-24 E</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_UKRAINE</Tag>
     <English>Gunship (Mil Mi-24 RCh)</English>
-    <French>
-      <Text>Mil Mi-24 RCh</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-24 RCh</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-24 RCh</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-24 RCh</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_TRANSOXIANA</Tag>
     <English>Gunship (Mil Mi-24 P)</English>
-    <French>
-      <Text>Mil Mi-24 P</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-24 P</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-24 P</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-24 P</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_AUSTRONESIA</Tag>
     <English>Gunship (Mil Mi-35 P)</English>
-    <French>
-      <Text>Mil Mi-35 P</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-35 P</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-35 P</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-35 P</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_MALI</Tag>
     <English>Gunship (Mil Mi-35 M)</English>
-    <French>
-      <Text>Mil Mi-35 M</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-35 M</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-35 M</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-35 M</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_INCA</Tag>
     <English>Gunship (Mil Mi-25)</English>
-    <French>
-      <Text>Mil Mi-25</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-25</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-25</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-25</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_ARMENIA</Tag>
     <English>Gunship (Mil Mi-24 K)</English>
-    <French>
-      <Text>Mil Mi-24 K</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-24 K</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-24 K</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-24 K</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_HUNGARY</Tag>
     <English>Gunship (Mil Mi-24 Csorike)</English>
-    <French>
-      <Text>Mil Mi-24 E</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-24 Hind Csorike</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-24 E</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-24 E</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_POLAND</Tag>
     <English>Gunship (Mil Mi-24 W)</English>
-    <French>
-      <Text>Mil Mi-24 W</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-24 W</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-24 W</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-24 W</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_INDIA</Tag>
     <English>Gunship (Mil Mi-35)</English>
-    <French>
-      <Text>Mil Mi-35</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-35</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-35</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-35</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_CARTHAGE</Tag>
     <English>Gunship (Mil Mi-24 SuperHind)</English>
-    <French>
-      <Text>Mil Mi-24 SuperHind</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mi-24 Super Hind</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-24 SuperHind</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-24 SuperHind</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_MONGOL</Tag>
     <English>Gunship (Mil Mi-24 V)</English>
-    <French>
-      <Text>Mil Mi-24 V</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-24 V</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-24 V</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-24 V</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_ETHIOPIA</Tag>
     <English>Gunship (Mil Mi-24 D)</English>
-    <French>
-      <Text>Mil Mi-24 D</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-24 D</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-24 D</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-24 D</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_RUSSIA</Tag>
     <English>Gunship (Mil Mi-24 PN)</English>
-    <French>
-      <Text>Mil Mi-24 PN</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-24 PN</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-24 PN</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-24 PN</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_FRANCE</Tag>
     <English>Gunship (A&#233;rospatiale Gazelle)</English>
-    <French>
-      <Text>A&#233;rospatiale Gazelle</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>A&#233;rospatiale Gazelle</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>A&#233;rospatiale Gazelle</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>A&#233;rospatiale Gazelle</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_EGYPT</Tag>
     <English>Gunship (ABHCO Gazelle)</English>
-    <French>
-      <Text>ABHCO Gazelle</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>ABHCO Gazelle</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>ABHCO Gazelle</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>ABHCO Gazelle</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_BERBER</Tag>
     <English>Gunship (A&#233;rospatiale Gazelle SA342)</English>
-    <French>
-      <Text>A&#233;rospatiale Gazelle SA342</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>A&#233;rospatiale Gazelle SA342</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>A&#233;rospatiale Gazelle SA342</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>A&#233;rospatiale Gazelle SA342</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_CELT</Tag>
     <English>Gunship (A&#233;rospatiale Gazelle SA342L)</English>
-    <French>
-      <Text>A&#233;rospatiale Gazelle SA342L</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>A&#233;rospatiale Gazelle SA342L</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>A&#233;rospatiale Gazelle SA342L</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>A&#233;rospatiale Gazelle SA342L</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_CHINA</Tag>
     <English>Gunship (Harbin Z-9)</English>
-    <French>
-      <Text>Harbin Z-9</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Harbin Z-9</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Harbin Z-9</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Harbin Z-9</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_ENGLAND</Tag>
     <English>Gunship (Westland Gazelle)</English>
-    <French>
-      <Text>Westland Gazelle</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Westland Gazelle</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Westland Gazelle</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Westland Gazelle</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_BABYLON</Tag>
     <English>Gunship (A&#233;rospatiale Gazelle SA342K)</English>
-    <French>
-      <Text>A&#233;rospatiale Gazelle SA342K</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>A&#233;rospatiale Gazelle SA342K</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>A&#233;rospatiale Gazelle SA342K</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>A&#233;rospatiale Gazelle SA342K</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_BRAZIL</Tag>
     <English>Gunship (Westland Lynx Mk.21)</English>
-    <French>
-      <Text>Westland Lynx Mk.21</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Westland Lynx Mk.21</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Westland Lynx Mk.21</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Westland Lynx Mk.21</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_ZULU</Tag>
     <English>Gunship (Westland Lynx Mk.64)</English>
-    <French>
-      <Text>Westland Lynx Mk.64</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Westland Lynx Mk.64</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Westland Lynx Mk.64</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Westland Lynx Mk.64</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_KOREA</Tag>
     <English>Gunship (Westland Lynx Mk.99)</English>
-    <French>
-      <Text>Westland Lynx Mk.99</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Westland Lynx Mk.99</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Westland Lynx Mk.99</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Westland Lynx Mk.99</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_GERMANY</Tag>
     <English>Gunship (Westland Lynx Mk.88A)</English>
-    <French>
-      <Text>Westland Lynx Mk.88A</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Westland Lynx Mk.88A</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Westland Lynx Mk.88A</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Westland Lynx Mk.88A</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_MUGHAL</Tag>
     <English>Gunship (Westland Lynx HAS.3)</English>
-    <French>
-      <Text>Westland Lynx HAS.3</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Westland Lynx HAS.3</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Westland Lynx HAS.3</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Westland Lynx HAS.3</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_PERSIA</Tag>
     <English>Gunship (AH-1J International)</English>
-    <French>
-      <Text>AH-1J International</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-1J International</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-1J International</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-1J International</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_ISRAEL</Tag>
     <English>Gunship (AH-1 Tzefa)</English>
-    <French>
-      <Text>AH-1 Tzefa</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-1 Tzefa</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-1 Tzefa</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-1 Tzefa</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_JAPAN</Tag>
     <English>Gunship (AH-1S Cobra)</English>
-    <French>
-      <Text>AH-1S Cobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-1S Cobra</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-1S Cobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-1S Cobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_SPAIN</Tag>
     <English>Gunship (Z-14 HueyCobra)</English>
-    <French>
-      <Text>Z-14 HueyCobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Z-14 HueyCobra</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Z-14 HueyCobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Z-14 HueyCobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_TURKEY</Tag>
     <English>Gunship (AH-1W Cobra)</English>
-    <French>
-      <Text>AH-1W Cobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-1W Cobra</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-1W Cobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-1W Cobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GUNSHIP_WEST_BLOC</Tag>
     <English>Gunship (AH-1 Cobra)</English>
-    <French>
-      <Text>AH-1 Cobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-1 Cobra</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-1 Cobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-1 Cobra</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <!-- END:   UNITCLASS_GUNSHIP -->
     <!-- BEGIN: UNITCLASS_HELI_TRANSPORT -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT</Tag>
     <English>Transport Helicopter - Infantry</English>
-    <French>
-      <Text>H&#233;licopt&#232;re (Infanterie)</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Chinook (Infanterie)</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Elicottero (Infantry):Elicotteri (Infantry)</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Helic_ptero (Infantry):Helic_pteros (Infantry)</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
    <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT_KHMER</Tag>
     <English>Transport Helicopter - Infantry (Mil Mi-8/17-1V)</English>
-    <French>
-      <Text>Mil Mi-8/17-1V</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-8/17-1V</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-8/17-1V</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-8/17-1V</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
    <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT_EGYPT</Tag>
     <English>Transport Helicopter - Infantry (Mil Mi-8TS)</English>
-    <French>
-      <Text>Mil Mi-8TS</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-8TS</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-8TS</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-8TS</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT_BABYLON</Tag>
     <English>Transport Helicopter - Infantry (Mil Mi-8T)</English>
-    <French>
-      <Text>Mil Mi-8T</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-8T</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-8T</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-8T</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT_AZTEC</Tag>
     <English>Transport Helicopter - Infantry (Mil Mi-8MTV-1s)</English>
-    <French>
-      <Text>Mil Mi-8MTV-1s</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-8MTV-1s</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-8MTV-1s</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-8MTV-1s</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT_INDIA</Tag>
     <English>Transport Helicopter - Infantry (Mil Mi-8TBK)</English>
-    <French>
-      <Text>Mil Mi-8TBK</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-8TBK</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-8TBK</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-8TBK</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT_RUSSIA</Tag>
     <English>Transport Helicopter - Infantry (Mil Mi-8TV)</English>
-    <French>
-      <Text>Mil Mi-8TV</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-8TV</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-8TV</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-8TV</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT_UKRAINE</Tag>
     <English>Transport Helicopter - Infantry (Mil Mi-8TV - Ukraine)</English>
-    <French>
-      <Text>Mil Mi-8TV</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-8TV</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-8TV</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-8TV</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <!-- END:   UNITCLASS_HELI_TRANSPORT -->
     <!-- BEGIN: UNITCLASS_HELI_TRANSPORT2 -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT_TANK</Tag>
     <English>Transport Helicopter - Tanks</English>
-    <French>
-      <Text>H&#233;licopt&#232;re (Transport Louurd)</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Chinook (Maschinerie)</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Elicottero (Infantry):Elicotteri (Machinery)</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Helic_ptero (Infantry):Helic_pteros (Machinery)</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT_TANK_RUSSIA</Tag>
     <English>Transport Helicopter - Tanks (Mil Mi-26)</English>
-    <French>
-      <Text>Mil Mi-26</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-26</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-26</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-26</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_HELI_TRANSPORT_TANK_EAST_BLOC</Tag>
     <English>Transport Helicopter - Tanks (Mil Mi-26T)</English>
-    <French>
-      <Text>Mil Mi-26T</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mil Mi-26T</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mil Mi-26T</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mil Mi-26T</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <!-- END:   UNITCLASS_HELI_TRANSPORT2 -->
     <!-- BEGIN: UNITCLASS_MODERN_GUNSHIP -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP</Tag>
     <English>Advanced Gunship</English>
-    <French>
-      <Text>Advanced Gunship</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Erdkampfhubschrauber</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Advanced Gunship</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Advanced Gunship</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_RUSSIA</Tag>
     <English>Advanced Gunship (Kamov Ka-52)</English>
-    <French>
-      <Text>Kamov Ka-52</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Kamov Ka-52</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Kamov Ka-52</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Kamov Ka-52</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA</Tag>
     <English>Advanced Gunship (AH-64 Apache)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-64 Apache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_CHINA</Tag>
     <English>Advanced Gunship (CAIC Z-10)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>CAIC Z-10</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_ENGLAND</Tag>
     <English>Advanced Gunship (Westland WAH-64)</English>
-    <French>
-      <Text>Westland WAH-64</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Westland WAH-64</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Westland WAH-64</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Westland WAH-64</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_GREECE</Tag>
     <English>Advanced Gunship (AH-64 Apache - Greece)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-64 Apache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_JAPAN</Tag>
     <English>Advanced Gunship (AH-64 Apache - Japan)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-64 Apache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_ISRAEL</Tag>
     <English>Advanced Gunship (AH-64 Apache - Israel)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-64 Apache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_ARABIA</Tag>
     <English>Advanced Gunship (AH-64 Apache - UAE)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-64 Apache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_AUSTRONESIA</Tag>
     <English>Advanced Gunship (AH-64 Apache - Indonesia)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-64 Apache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_DUTCH</Tag>
     <English>Advanced Gunship (AH-64 Apache - Netherlands)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-64 Apache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_INDIA</Tag>
     <English>Advanced Gunship (AH-64 Apache - India)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-64 Apache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_KOREA</Tag>
     <English>Advanced Gunship (AH-64 Apache - Korea)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-64 Apache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_SOUTH_CHINA</Tag>
     <English>Advanced Gunship (AH-64 Apache - Taiwan)</English>
-    <French>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AH-64 Apache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>AH-64 Apache</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_TURKEY</Tag>
     <English>Advanced Gunship (T-129 ATAK)</English>
-    <French>
-      <Text>T-129 ATAK</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>T-129 ATAK</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>T-129 ATAK</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>T-129 ATAK</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_WEST_EUROPE</Tag>
     <English>Advanced Gunship (Eurocopter Tiger)</English>
-    <French>
-      <Text>Eurocopter Tigre</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Eurocopter Tiger</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Eurocopter Tiger</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Eurocopter Tiger</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_GERMAN</Tag>
     <English>Advanced Gunship (Eurocopter Tiger - German)</English>
-    <French>
-      <Text>Eurocopter Tigre</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Eurocopter Tiger</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Eurocopter Tiger</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Eurocopter Tiger</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_ZULU</Tag>
     <English>Advanced Gunship (Denel Rooivalk)</English>
-    <French>
-      <Text>Denel Rooivalk</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Denel Rooivalk</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Denel Rooivalk</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Denel Rooivalk</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_MODERN_GUNSHIP_ROME</Tag>
     <English>Advanced Gunship (A129 Mangusta)</English>
-    <French>
-      <Text>A129 Mangusta</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>A129 Mangusta</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>A129 Mangusta</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>A129 Mangusta</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <!-- END:   UNITCLASS_MODERN_GUNSHIP -->
 </Civ4GameText>

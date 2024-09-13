@@ -1348,6 +1348,7 @@
 			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
+				<AidType>AID_RECON</AidType>
 				<AidType>AID_INFANTRY_SUPPORT</AidType>
 			</AidTypes>
 			<DetrimentTypes/>
@@ -1748,7 +1749,7 @@
 			<iRoleCostModifier>1500</iRoleCostModifier>
 			<DefaultUnit>UNIT_ARMORED_CAR_WW1</DefaultUnit>
 			<Roles>
-				<Role>UNITROLE_ARMORED</Role>
+				<Role>UNITROLE_MOUNTED</Role>
 				<Role>UNITROLE_LIGHT_CAVALRY</Role>
 			</Roles>
 			<AidTypes>
@@ -1767,7 +1768,7 @@
 			<iRoleCostModifier>1500</iRoleCostModifier>
 			<DefaultUnit>UNIT_LIGHT_TANK</DefaultUnit>
 			<Roles>
-				<Role>UNITROLE_ARMORED</Role>
+				<Role>UNITROLE_MOUNTED</Role>
 				<Role>UNITROLE_LIGHT_CAVALRY</Role>
 			</Roles>
 			<AidTypes>
@@ -1786,7 +1787,7 @@
 			<iRoleCostModifier>1500</iRoleCostModifier>
 			<DefaultUnit>UNIT_LATE_LIGHT_TANK</DefaultUnit>
 			<Roles>
-				<Role>UNITROLE_ARMORED</Role>
+				<Role>UNITROLE_MOUNTED</Role>
 				<Role>UNITROLE_LIGHT_CAVALRY</Role>
 			</Roles>
 			<AidTypes>
@@ -1805,7 +1806,7 @@
 			<iRoleCostModifier>1500</iRoleCostModifier>
 			<DefaultUnit>UNIT_TANK_WW1</DefaultUnit>
 			<Roles>
-				<Role>UNITROLE_ARMORED</Role>
+				<Role>UNITROLE_MOUNTED</Role>
 				<Role>UNITROLE_HEAVY_CAVALRY</Role>
 			</Roles>
 			<AidTypes>
@@ -1824,7 +1825,7 @@
 			<iRoleCostModifier>1500</iRoleCostModifier>
 			<DefaultUnit>UNIT_EARLY_MEDIUM_TANK</DefaultUnit>
 			<Roles>
-				<Role>UNITROLE_ARMORED</Role>
+				<Role>UNITROLE_MOUNTED</Role>
 				<Role>UNITROLE_HEAVY_CAVALRY</Role>
 			</Roles>
 			<AidTypes>
@@ -1843,7 +1844,7 @@
 			<iRoleCostModifier>1500</iRoleCostModifier>
 			<DefaultUnit>UNIT_MEDIUM_TANK</DefaultUnit>
 			<Roles>
-				<Role>UNITROLE_ARMORED</Role>
+				<Role>UNITROLE_MOUNTED</Role>
 				<Role>UNITROLE_HEAVY_CAVALRY</Role>
 			</Roles>
 			<AidTypes>
@@ -1862,7 +1863,7 @@
 			<iRoleCostModifier>1500</iRoleCostModifier>
 			<DefaultUnit>UNIT_MBT</DefaultUnit>
 			<Roles>
-				<Role>UNITROLE_ARMORED</Role>
+				<Role>UNITROLE_MOUNTED</Role>
 				<Role>UNITROLE_HEAVY_CAVALRY</Role>
 				<Role>UNITROLE_LIGHT_CAVALRY</Role>
 			</Roles>
@@ -1882,7 +1883,7 @@
 			<iRoleCostModifier>1500</iRoleCostModifier>
 			<DefaultUnit>UNIT_IMPROVED_MBT</DefaultUnit>
 			<Roles>
-				<Role>UNITROLE_ARMORED</Role>
+				<Role>UNITROLE_MOUNTED</Role>
 				<Role>UNITROLE_HEAVY_CAVALRY</Role>
 				<Role>UNITROLE_LIGHT_CAVALRY</Role>
 			</Roles>
@@ -1902,7 +1903,7 @@
 			<iRoleCostModifier>1500</iRoleCostModifier>
 			<DefaultUnit>UNIT_MODERN_ARMOR</DefaultUnit>
 			<Roles>
-				<Role>UNITROLE_ARMORED</Role>
+				<Role>UNITROLE_MOUNTED</Role>
 				<Role>UNITROLE_HEAVY_CAVALRY</Role>
 				<Role>UNITROLE_LIGHT_CAVALRY</Role>
 			</Roles>
@@ -5661,10 +5662,11 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>750</iRoleCostModifier>
+			<iRoleCostModifier>500</iRoleCostModifier>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
+				<Role>UNITROLE_OFFENSIVE</Role>
 			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
@@ -5678,10 +5680,11 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>750</iRoleCostModifier>
+			<iRoleCostModifier>500</iRoleCostModifier>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
+				<Role>UNITROLE_OFFENSIVE</Role>
 			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
@@ -5695,10 +5698,11 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>750</iRoleCostModifier>
+			<iRoleCostModifier>500</iRoleCostModifier>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
+				<Role>UNITROLE_OFFENSIVE</Role>
 			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>

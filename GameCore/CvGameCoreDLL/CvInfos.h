@@ -1268,6 +1268,7 @@ public:
 	int getSpecialUnitType() const;						// Exposed to Python
 	int getUnitCaptureClassType() const;			// Exposed to Python
 	int getUnitCombatType() const;						// Exposed to Python
+	int getUnitPromoType() const;	
 	int getDomainType() const;								// Exposed to Python
 	int getDefaultUnitAIType() const;					// Exposed to Python
 	int getInvisibleType() const;							// Exposed to Python
@@ -1544,6 +1545,7 @@ protected:
 	int m_iSpecialUnitType;
 	int m_iUnitCaptureClassType;
 	int m_iUnitCombatType;
+	int m_iUnitPromoCombatType;	
 	int m_iDomainType;
 	int m_iDefaultUnitAIType;
 	int m_iInvisibleType;

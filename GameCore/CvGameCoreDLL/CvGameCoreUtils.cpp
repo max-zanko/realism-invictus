@@ -326,7 +326,7 @@ bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader)
 		return false;
 	}
 
-	if (!(kPromotion.getUnitCombat(kUnit.getUnitCombatType())))
+	if (!(kPromotion.getUnitCombat(kUnit.getUnitCombatType())) && !(kPromotion.getUnitCombat(kUnit.getUnitPromoType())))
 	{
 		return false;
 	}

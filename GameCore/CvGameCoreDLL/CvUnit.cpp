@@ -8744,6 +8744,10 @@ UnitCombatTypes CvUnit::getUnitCombatType() const
 	return ((UnitCombatTypes)(m_pUnitInfo->getUnitCombatType()));
 }
 
+UnitCombatTypes CvUnit::getUnitPromoType() const
+{
+	return ((UnitCombatTypes)(m_pUnitInfo->getUnitPromoType()));
+}
 
 DomainTypes CvUnit::getDomainType() const
 {

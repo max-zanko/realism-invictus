@@ -8,169 +8,111 @@
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_WARLORD_HELP</Tag>
 		<English>Suitable difficulty level for beginning players.</English>
-		<French>Suitable difficulty level for beginning players.</French>
 		<German>Geeigneter Schwierigkeitsgrad für beginnende Spieler.</German>
-		<Italian>Suitable difficulty level for beginning players.</Italian>
-		<Spanish>Suitable difficulty level for beginning players.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_TITAN_HELP</Tag>
 		<English>All the difficulty of Diety but AI spawns with one settler instead of two.</English>
-		<French>All the difficulty of Diety but AI spawns with one settler instead of two.</French>
 		<German>Selbe Schwierigkeit wie Gottheit, aber KI fängt mit einem Siedler statt zwei an.</German>
-		<Italian>All the difficulty of Diety but AI spawns with one settler instead of two.</Italian>
-		<Spanish>All the difficulty of Diety but AI spawns with one settler instead of two.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BARBARIAN_BUILDING_1_HELP</Tag>
 		<English>[ICON_BULLET]+1 Base Strength for Melee Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Archer Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Recon Units Built in this City.</English>
-		<French>[ICON_BULLET]+1 Base Strength for Melee Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Archer Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Recon Units Built in this City.</French>
 		<German>[ICON_BULLET]+1 Basisstärke für Nahkampfeinheiten, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisstärke für Bogenschützen, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisstärke für Aufklärungseinheiten, die in dieser Stadt gebaut wurden.</German>
-		<Italian>[ICON_BULLET]+1 Base Strength for Melee Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Archer Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Recon Units Built in this City.</Italian>
-		<Spanish>[ICON_BULLET]+1 Base Strength for Melee Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Archer Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Recon Units Built in this City.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BARBARIAN_BUILDING_2_HELP</Tag>
 		<English>[ICON_BULLET]+1 Base Strength for Mounted Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Mounted Light Units Built in this City.</English>
-		<French>[ICON_BULLET]+1 Base Strength for Mounted Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Mounted Light Units Built in this City.</French>
 		<German>[ICON_BULLET]+1 Basisstärke für berittene Einheiten, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisstärke für leichtgepanzerte berittene Einheiten, die in dieser Stadt gebaut wurden.</German>
-		<Italian>[ICON_BULLET]+1 Base Strength for Mounted Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Mounted Light Units Built in this City.</Italian>
-		<Spanish>[ICON_BULLET]+1 Base Strength for Mounted Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Mounted Light Units Built in this City.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BARBARIAN_BUILDING_3_HELP</Tag>
 		<English>[ICON_BULLET]Builds 2 similar Melee Combat Units simultaneously[NEWLINE][ICON_BULLET]Experience is split equally.</English>
-		<French>[ICON_BULLET]Builds 2 similar Melee Combat Units simultaneously[NEWLINE][ICON_BULLET]Experience is split equally.</French>
 		<German>[ICON_BULLET]Builds 2 similar Melee Combat Units simultaneously[NEWLINE][ICON_BULLET]Experience is split equally.</German>
-		<Italian>[ICON_BULLET]Builds 2 similar Melee Combat Units simultaneously[NEWLINE][ICON_BULLET]Experience is split equally.</Italian>
-		<Spanish>[ICON_BULLET]Builds 2 similar Melee Combat Units simultaneously[NEWLINE][ICON_BULLET]Experience is split equally.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_WORLD_NACIONAL_WONDERS</Tag>
 		<English>[ICON_STAR] World Wonder [ICON_SILVER_STAR] National Wonder</English>
-		<French>[ICON_STAR] World Wonder [ICON_SILVER_STAR] National Wonder</French>
 		<German>[ICON_STAR] Weltwunder [ICON_SILVER_STAR] Nationales Wunder</German>
-		<Italian>[ICON_STAR] World Wonder [ICON_SILVER_STAR] National Wonder</Italian>
-		<Spanish>[ICON_STAR] World Wonder [ICON_SILVER_STAR] National Wonder</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_HURRY_PRODUCTION_HELP</Tag>
 		<English>This order will hurry production on the city's current effort. It consumes the unit.</English>
-		<French>Acc&#233;l&#233;rer la production en cours de la ville, ce qui d&#233;truit le personnage illustre.</French>
 		<German>Opfern Sie die Gro&#223;e Pers&#246;nlichkeit, um die aktuelle Produktion der Stadt zu beschleunigen.</German>
-		<Italian>Con questo ordine, la produzione attuale di una citt&#224; viene accelerata. L'unit&#224; viene sacrificata nel procedimento.</Italian>
-		<Spanish>El gran personaje acelera la producci&#243;n que la ciudad est&#233; llevando a cabo, consumi&#233;ndose en el proceso.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATIONAL_WONDER_ALLOWED</Tag>
 		<English>[ICON_BULLET]Limited Building (%d1_Num Allowed)</English>
-		<French>[ICON_BULLET]Merveille nationale (limite : %d1_Num)</French>
 		<German>[ICON_BULLET]Nationales Wunder (%d1_Num zul&#228;ssig)</German>
-		<Italian>[ICON_BULLET]Meraviglia Nazionale (%d1_Num [NUM1:permessa:permesse])</Italian>
-		<Spanish>[ICON_BULLET]Maravilla nacional (%d1_Num [NUM1:permitida:permitidas])</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATIONAL_WONDER_LEFT</Tag>
 		<English>[SPACE](Limited Building: %d1_Num Left)</English>
-		<French>[SPACE](Merveille nationale : reste %d1_Num)</French>
 		<German>[SPACE](Nationales Wunder: %d1_Num &#252;brig)</German>
-		<Italian>[SPACE](Meraviglia Nazionale: %d1_Num [NUM1:rimasta:rimaste])</Italian>
-		<Spanish>[SPACE](Maravilla nacional: %d1_Num [NUM1:restante:restantes])</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_TRANS3_HELP</Tag>
 		<English>[ICON_BULLET]Provides +1 free specialist with [COLOR_BUILDING_TEXT]Caravanserai[COLOR_REVERT]</English>
-		<French>[ICON_BULLET]Merveille nationale (limite : %d1_Num)</French>
 		<German>[ICON_BULLET]Bietet +1 kostenlosen Spezialisten für [COLOR_BUILDING_TEXT]Caravanserai[COLOR_REVERT]</German>
-		<Italian>[ICON_BULLET]Meraviglia Nazionale (%d1_Num [NUM1:permessa:permesse])</Italian>
-		<Spanish>[ICON_BULLET]Maravilla nacional (%d1_Num [NUM1:permitida:permitidas])</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CARAVEL_SPAIN_HELP</Tag>
 		<English>[ICON_BULLET]Unlike regular carracks, can transport all kinds of units</English>
-		<French>[ICON_BULLET]Merveille nationale (limite : %d1_Num)</French>
 		<German>[ICON_BULLET]Im Gegensatz zu normalen Carracks können alle Arten von Einheiten transportiert werden</German>
-		<Italian>[ICON_BULLET]Meraviglia Nazionale (%d1_Num [NUM1:permessa:permesse])</Italian>
-		<Spanish>[ICON_BULLET]Maravilla nacional (%d1_Num [NUM1:permitida:permitidas])</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EIFFEL_HELP</Tag>
 		<English>[ICON_BULLET]When built, boosts relations with all civilizations by +2</English>
-		<French>[ICON_BULLET]Merveille nationale (limite : %d1_Num)</French>
 		<German>[ICON_BULLET]Erhöht nach dem Bau die Beziehungen zu allen Zivilisationen um +2</German>
-		<Italian>[ICON_BULLET]Meraviglia Nazionale (%d1_Num [NUM1:permessa:permesse])</Italian>
-		<Spanish>[ICON_BULLET]Maravilla nacional (%d1_Num [NUM1:permitida:permitidas])</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_STATE_PROPERTY_HELP</Tag>
 		<English>[ICON_BULLET]Mutually decreases relations with civilizations not running this civic</English>
-		<French>[ICON_BULLET]Merveille nationale (limite : %d1_Num)</French>
 		<German>[ICON_BULLET]Verringert die Beziehungen zu Zivilisationen, die diese Zivilgesellschaft nicht betreiben</German>
-		<Italian>[ICON_BULLET]Meraviglia Nazionale (%d1_Num [NUM1:permessa:permesse])</Italian>
-		<Spanish>[ICON_BULLET]Maravilla nacional (%d1_Num [NUM1:permitida:permitidas])</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOGGE_BARBARIAN_HELP</Tag>
 		<English>[ICON_BULLET]Can enter ocean tiles</English>
-		<French>[ICON_BULLET]Can enter ocean tiles</French>
 		<German>[ICON_BULLET]Kann Meeresplättchen betreten</German>
-		<Italian>[ICON_BULLET]Can enter ocean tiles</Italian>
-		<Spanish>[ICON_BULLET]Can enter ocean tiles</Spanish>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_FARM_HELP</Tag>
 		<English>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</English>
-		<French>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</French>
 		<German>[ICON_BULLET]Kann auf jeder flachen Fliese gebaut werden und erzeugt mindestens 1 [ICON_FOOD]</German>
-		<Italian>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</Italian>
-		<Spanish>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_COTTAGE_HELP</Tag>
 		<English>[ICON_BULLET]Can be built on any tile producing at least 1 [ICON_FOOD]</English>
-		<French>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</French>
 		<German>[ICON_BULLET]Kann auf jeder Fliese gebaut werden und erzeugt mindestens 1 [ICON_FOOD]</German>
-		<Italian>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</Italian>
-		<Spanish>[ICON_BULLET]Can be built on any flat tile producing at least 1 [ICON_FOOD]</Spanish>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Tag>
 		<English>[ICON_BULLET]Replaces fertile soil with the relevant resource</English>
-		<French>[ICON_BULLET]Replaces fertile soil with the relevant resource</French>
 		<German>[ICON_BULLET]Ersetzt fruchtbaren Boden durch die entsprechende Ressource</German>
-		<Italian>[ICON_BULLET]Replaces fertile soil with the relevant resource</Italian>
-		<Spanish>[ICON_BULLET]Replaces fertile soil with the relevant resource</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_PENALTY_HELP</Tag>
 		<English>[ICON_BULLET]Removed after the first combat victory</English>
-		<French>[ICON_BULLET]Removed after the first combat victory</French>
 		<German>[ICON_BULLET]Nach dem ersten Kampfsieg entfernt</German>
-		<Italian>[ICON_BULLET]Removed after the first combat victory</Italian>
-		<Spanish>[ICON_BULLET]Removed after the first combat victory</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MIT'A_HELP</Tag>
 		<English>[ICON_BULLET]Can be built by [LINK=UNIT_INCA_CHASQUI]Chasqui[\LINK]</English>
-		<French>[ICON_BULLET]Can be built by Chasqui</French>
 		<German>[ICON_BULLET]Kann von [LINK=UNIT_INCA_CHASQUI]Chasqui[\LINK] gebaut werden</German>
-		<Italian>[ICON_BULLET]Can be built by Chasqui</Italian>
-		<Spanish>[ICON_BULLET]Can be built by Chasqui</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_STRATEGIC_HELP</Tag>
 		<English>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</English>
-		<French>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</French>
 		<German>[ICON_BULLET]Kann keine Aufklärungsmissionen durchführen[NEWLINE][ICON_BULLET]Kann die Bevölkerung reduzieren (bis ein Minimum von 5), wenn Städte bombardiert werden</German>
-		<Italian>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</Italian>
-		<Spanish>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_REVOLTING_HELP</Tag>
 		<English>[ICON_BULLET]The strength of spawning revolters equals that of the current irregular unit the relevant civilization is able to build</English>
-		<French>[ICON_BULLET]The strength of spawning revolters equals that of the current irregular unit the relevant civilization is able to build</French>
 		<German>[ICON_BULLET]Die Stärke der entstehenden Revolten entspricht der Stärke der aktuellen irregulären Einheit, die die jeweilige Zivilisation aufbauen kann</German>
-		<Italian>[ICON_BULLET]The strength of spawning revolters equals that of the current irregular unit the relevant civilization is able to build</Italian>
-		<Spanish>[ICON_BULLET]The strength of spawning revolters equals that of the current irregular unit the relevant civilization is able to build</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMMANDO_HELP</Tag>
+		<English>[ICON_BULLET]Can get promotions of both recon and gunpowder units</English>
+		<German>[ICON_BULLET]Kann sowohl für Aufklärungs- als auch für Schießpulvereinheiten befördert werden</German>
 	</TEXT>		
 </Civ4GameText>

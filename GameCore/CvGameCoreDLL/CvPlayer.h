@@ -300,7 +300,7 @@ public:
 	DllExport int getProductionNeeded(ProjectTypes eProject) const;																							// Exposed to Python
 	int getProductionModifier(UnitTypes eUnit) const;
 	// MOD - START - Unit Roles
-	int getProductionCostScalingModifier(UnitTypes eUnit) const;
+	long getProductionCostScalingModifier(UnitTypes eUnit) const;
 	// MOD - END - Unit Roles
 	int getProductionModifier(BuildingTypes eBuilding) const;
 	int getProductionModifier(ProjectTypes eProject) const;
@@ -1525,7 +1525,7 @@ protected:
 	int m_iDistanceMaintenanceModifier;
 	int m_iNumCitiesMaintenanceModifier;
 	int m_iCorporationMaintenanceModifier;
-	int m_iTotalMaintenance;
+	long m_iTotalMaintenance;
 	int m_iUpkeepModifier;
 	int m_iLevelExperienceModifier;
 	int m_iExtraHealth;

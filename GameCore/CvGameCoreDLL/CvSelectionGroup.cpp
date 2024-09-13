@@ -1728,12 +1728,16 @@ bool CvSelectionGroup::continueMission_bulk(int iSteps)
 
 			case MISSION_SHADOW:
 			case MISSION_WAIT_FOR_TECH:
+			// Dale - FE: Fighters START
+			case MISSION_FENGAGE:
+			// Dale - FE: Fighters END	
 				bDone = true;
 				break;
 /************************************************************************************************/
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 			// MOD - END - Advanced Automations
+
 			case MISSION_BUILD:
 				// XXX what happens if two separate worker groups are both building the mine...
 				/*if (plot()->getBuildType() != ((BuildTypes)(headMissionQueueNode()->m_data.iData1)))

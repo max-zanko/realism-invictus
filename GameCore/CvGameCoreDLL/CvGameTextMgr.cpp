@@ -6757,7 +6757,7 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 		}
 	}
 
-	iRate = pCity->getGreatPeopleRate();
+	iRate = pCity->getGreatPeopleRate() / 100;
 
 	if (iRate != 0)
 	{
@@ -11834,7 +11834,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 		}
 
 		// MOD - START - Unit Roles
-		int iCostScalingModifier = GET_PLAYER(ePlayer).getProductionCostScalingModifier(eUnit) / 100;
+		long iCostScalingModifier = GET_PLAYER(ePlayer).getProductionCostScalingModifier(eUnit) / 100;
 		if (iCostScalingModifier != 0)
 		{
 			szTempBuffer.Format(L" (+%d%%)", iCostScalingModifier);
@@ -20823,9 +20823,9 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 
 		if (iGPPLeft > 0)
 		{
-			int iTurnsLeft = iGPPLeft / city.getGreatPeopleRate();
+			int iTurnsLeft = iGPPLeft * 100 / city.getGreatPeopleRate();
 
-			if (iTurnsLeft * city.getGreatPeopleRate() <  iGPPLeft)
+			if (iTurnsLeft * city.getGreatPeopleRate() / 100 <  iGPPLeft)
 			{
 				iTurnsLeft++;
 			}
@@ -20980,11 +20980,14 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 		}
 	}
 
-	int iModGreatPeople = (iModifier * city.getBaseGreatPeopleRate()) / 100;
+	int fModGreatPeople = (iModifier * city.getBaseGreatPeopleRate());
 
-	FAssertMsg(iModGreatPeople == city.getGreatPeopleRate(), "Great person rate does not match actual value");
+	FAssertMsg(fModGreatPeople == city.getGreatPeopleRate(), "Great person rate does not match actual value");
 
-	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_GREATPEOPLE_FINAL", iModGreatPeople));
+	CvWString szGP = CvWString::format(L"%d.%02d", fModGreatPeople/100, fModGreatPeople%100);
+	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_GREATPEOPLE_FINAL", szGP.GetCString()));
+
+	//szBuffer.append(CvWString::format(L"%f",gDLL->getText("TXT_KEY_MISC_HELP_GREATPEOPLE_FINAL", fModGreatPeople));
 	//szBuffer.append(NEWLINE);
 // BUG - Building Additional Great People - start
 	if (bBuildingAdditionalGreatPeople && city.getOwnerINLINE() == GC.getGame().getActivePlayer())

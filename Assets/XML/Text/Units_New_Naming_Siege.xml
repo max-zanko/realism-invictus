@@ -4,3022 +4,1147 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_RAM</Tag>
 		<English>Battering Ram</English>
-		<French>
-			<Text>B&#233;lier</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Rammbock</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ram</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ram</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_RAM_BARBARIAN</Tag>
 		<English>Battering Ram (Primitive)</English>
-		<French>
-			<Text>B&#233;lier</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Primitiver Rammbock</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ram</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ram</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_RAM -->
   <!-- BEGIN: UNITCLASS_CATAPULT -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CATAPULT_CHINA</Tag>
 		<English>Catapult (Hu Dun Pao)</English>
-		<French>
-			<Text>Hu Dun Pao</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Hu Dun Pao</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Hu Dun Pao</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Hu Dun Pao</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CATAPULT_GERMAN</Tag>
 		<English>Catapult (Mangonel)</English>
-		<French>
-			<Text>Mangonel</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mangonel</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mangonel</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mangonel</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CATAPULT_ROME</Tag>
 		<English>Catapult (Onager)</English>
-		<French>
-			<Text>Onager</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Onager</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Onager</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Onager</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_CATAPULT -->
   <!-- BEGIN: UNITCLASS_BOMBARD -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD</Tag>
 		<English>Bombard</English>
-		<French>
-			<Text>Bombarde</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Bombarde</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Bombard</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Bombard</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_AMERICA</Tag>
 		<English>Bombard (New World Culverin)</English>
-		<French>
-			<Text>New World Bombarde</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Neue Welt Feldschlange</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>New World Bombard</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>New World Bombard</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_ASIA</Tag>
 		<English>Bombard (Asian)</English>
-		<French>
-			<Text>Asian Bombard</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Asiatische Bombarde</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Asian Bombard</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Asian Bombard</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_AUSTRONESIA</Tag>
 		<English>Bombard (Lantaka)</English>
-		<French>
-			<Text>Lantaka</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Lantaka</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Lantaka</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Lantaka</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_CARTHAGE</Tag>
 		<English>Bombard (Siege Mortar)</English>
-		<French>
-			<Text>Siege Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Bronze-M&#246;rser</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Siege Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Siege Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_CHINA</Tag>
 		<English>Bombard (Huochong)</English>
-		<French>
-			<Text>Huochong</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Huochong</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Huochong</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Huochong</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_ENGLAND</Tag>
 		<English>Bombard (Ribauldequin)</English>
-		<French>
-			<Text>Ribauldequin</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ribauldequin</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ribauldequin</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ribauldequin</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_FRANCE</Tag>
 		<English>Bombard (Veuglaire)</English>
-		<French>
-			<Text>Veuglaire</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Veuglaire</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Veuglaire</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Veuglaire</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_OTTOMAN</Tag>
 		<English>Bombard (Kale-Kob)</English>
-		<French>
-			<Text>Top&#231;u Ocagi</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kale-Kob</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Top&#231;u Ocagi</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Top&#231;u Ocagi</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_POLAND</Tag>
 		<English>Bombard (Foglerz)</English>
-		<French>
-			<Text>Pischal</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Russische Bombarde</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Pischal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Pischal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_RUSSIA</Tag>
 		<English>Bombard (Pischal)</English>
-		<French>
-			<Text>Pischal</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Russische Bombarde</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Pischal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Pischal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_SPAIN</Tag>
 		<English>Bombard (Culverin)</English>
-		<French>
-			<Text>Culverin</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Feldschlange</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Culverin</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Culverin</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_UKRAINE_VOLHYNIA</Tag>
 		<English>Bombard (Pushkar)</English>
-		<French>
-			<Text>Pushkar</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ukrainische Bombarde</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Pushkar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Pushkar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_BOMBARD -->
   <!-- BEGIN: UNITCLASS_CANNON -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_ARAB</Tag>
 		<English>Cannon (Najd)</English>
-		<French>
-			<Text>Canon Arabe</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Nadschd-Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Arabian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Arabian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_ASIA</Tag>
 		<English>Cannon (Asian)</English>
-		<French>
-			<Text>Asian</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Asiatische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Asian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Asian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_AUSTRIA</Tag>
 		<English>Cannon (Feldkanone)</English>
-		<French>
-			<Text>Kanone</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>&#214;sterreichische Feldkanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kanone</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kanone</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_AUSTRONESIA</Tag>
 		<English>Cannon (Mataram)</English>
-		<French>
-			<Text>Mataram</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mataram-Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mataram</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mataram</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_AZTEC</Tag>
 		<English>Cannon (Mexican)</English>
-		<French>
-			<Text>Mexican</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mexikanische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mexican</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mexican</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_BERBER</Tag>
 		<English>Cannon (Moorish)</English>
-		<French>
-			<Text>Moorish</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Maurische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Moorish</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Moorish</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_CHINA</Tag>
 		<English>Cannon (Wankouchong)</English>
-		<French>
-			<Text>Canon Chinois</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Wankouchong</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Chinese</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Chinese</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_DRAVIDIAN</Tag>
 		<English>Cannon (Mysore)</English>
-		<French>
-			<Text>Mysore</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mysore-Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mysore</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mysore</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_DUTCH</Tag>
 		<English>Cannon (Koninklijk Kanon)</English>
-		<French>
-			<Text>Koninklijk Kanon</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Niederl&#228;ndische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Koninklijk Kanon</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Koninklijk Kanon</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_EGYPT</Tag>
 		<English>Cannon (Mamluk)</English>
-		<French>
-			<Text>Egyptian</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mamlukische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Egyptian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Egyptian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_ENGLAND</Tag>
 		<English>Cannon (Royal)</English>
-		<French>
-			<Text>Royal</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Englische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Royal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Royal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_ETHIOPIA</Tag>
 		<English>Cannon (Ras)</English>
-		<French>
-			<Text>Ras</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ras-Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ras</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ras</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_FRANCE</Tag>
 		<English>Cannon (Keller)</English>
-		<French>
-			<Text>Keller</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Keller-Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Keller</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Keller</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_GERMANY</Tag>
 		<English>Cannon (Prussian)</English>
-		<French>
-			<Text>Keller</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Preu&#223;ische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Keller</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Keller</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_HUNGARY</Tag>
 		<English>Cannon (Hungary)</English>
-		<French>
-			<Text>Keller</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ungarn-Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Keller</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Keller</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_INDIA</Tag>
 		<English>Cannon (Sepoy)</English>
-		<French>
-			<Text>Sepoy</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Sepoy-Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Sepoy</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Sepoy</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_KHMER</Tag>
 		<English>Cannon (Siamese)</English>
-		<French>
-			<Text>Siamese</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Siamesisches Feldgesch&#252;tz</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Siamese</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Siamese</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_KOREA</Tag>
 		<English>Cannon (Hwapo)</English>
-		<French>
-			<Text>Korean</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Hwapo</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Korean</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Korean</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_MALI</Tag>
 		<English>Cannon (Toucouleur)</English>
-		<French>
-			<Text>Toucouleur</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Tukulor-Feldgesch&#252;tz</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Toucouleur</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Toucouleur</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_MUGHAL</Tag>
 		<English>Cannon (Mughal)</English>
-		<French>
-			<Text>Mughal</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mughalische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mughal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mughal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_PERSIA</Tag>
 		<English>Cannon (Dragon Gun)</English>
-		<French>
-			<Text>Persian</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Persische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Persian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Persian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_POLAND</Tag>
 		<English>Cannon (Armata)</English>
-		<French>
-			<Text>Polish</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Polnische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Polish</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Polish</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_PORTUGAL</Tag>
 		<English>Cannon (Canh&#227;o)</English>
-		<French>
-			<Text>Canh&#227;o</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Portugisisches Feldgesch&#252;tz</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Canh&#227;o</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Canh&#227;o</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_RUSSIA</Tag>
 		<English>Cannon (Petrine)</English>
-		<French>
-			<Text>Polish</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Russische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Polish</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Polish</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_SPAIN</Tag>
 		<English>Cannon (Ca&#241;&#243;n)</English>
-		<French>
-			<Text>Ca&#241;&#243;n</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Spanische Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ca&#241;&#243;n</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ca&#241;&#243;n</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_TURK</Tag>
 		<English>Cannon (Topçu)</English>
-		<French>
-			<Text>Ca&#241;&#243;n</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Turkishe Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ca&#241;&#243;n</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ca&#241;&#243;n</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_VIKING</Tag>
 		<English>Cannon (Leather Gun)</English>
-		<French>
-			<Text>Demi-culverin</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Lederkanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Demi-culverin</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Demi-culverin</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CANNON_ZULU</Tag>
 		<English>Cannon (Griqua)</English>
-		<French>
-			<Text>Canon Zoulou</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Griqua-kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Zulu</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Zulu</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_CANNON -->
   <!-- BEGIN: UNITCLASS_GUN_BATTERY -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY</Tag>
 		<English>Grand Battery</English>
-		<French>
-			<Text>Gun Battery</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Gun Battery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Gun Battery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_AFRICA</Tag>
 		<English>Grand Battery (African)</English>
-		<French>
-			<Text>African</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Afrikanische Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>African</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>African</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_AMERICA</Tag>
 		<English>Grand Battery (Union)</English>
-		<French>
-			<Text>Union</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kanonenbatterie der Union</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Union</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Union</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_AZTEC</Tag>
 		<English>Grand Battery (Mexican)</English>
-		<French>
-			<Text>Union</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kanonenbatterie der Mexico</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Union</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Union</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_AUSTRIA</Tag>
 		<English>Grand Battery (K.u.K)</English>
-		<French>
-			<Text>Austrian</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>K.u.k.-Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Austrian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Austrian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_AUSTRONESIA</Tag>
 		<English>Grand Battery (Javanese)</English>
-		<French>
-			<Text>Javanese</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Javanesische Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Javanese</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Javanese</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_DRAVIDIAN</Tag>
 		<English>Grand Battery (Mysore)</English>
-		<French>
-			<Text>Mysore</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mysore-Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mysore</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mysore</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_INDIA</Tag>
 		<English>Grand Battery (Sepoy)</English>
-		<French>
-			<Text>Mysore</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mysore-Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mysore</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mysore</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_ENGLAND</Tag>
 		<English>Grand Battery (Royal)</English>
-		<French>
-			<Text>Royal</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Englische Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Royal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Royal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_FRANCE</Tag>
 		<English>Grand Battery (Gribeauval)</English>
-		<French>
-			<Text>Batterie</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Gribeauval System-Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Batterie</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Batterie</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_GERMAN</Tag>
 		<English>Grand Battery (Prussian)</English>
-		<French>
-			<Text>Prussian</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Preu&#223;ische Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Prussian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Prussian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_PERSIA</Tag>
 		<English>Grand Battery (Dragon)</English>
-		<French>
-			<Text>Dragon</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Persische Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Dragon</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Dragon</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_PORTUGAL</Tag>
 		<English>Grand Battery (Bataria)</English>
-		<French>
-			<Text>Bataria</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Portugisische Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Bataria</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Bataria</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_ROME</Tag>
 		<English>Grand Battery (Cisalpine)</English>
-		<French>
-			<Text>Cannone</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Italienische Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Cannone</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Cannone</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_RUSSIA</Tag>
 		<English>Grand Battery (Licorne)</English>
-		<French>
-			<Text>Licorne</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Licorne-Batterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Licorne</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Licorne</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_VIKING</Tag>
 		<English>Grand Battery (Nordic)</English>
-		<French>
-			<Text>Nordic</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Nordische Kanonenbatterie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Nordic</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Nordic</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_GUN_BATTERY -->
   <!-- BEGIN: UNITCLASS_ARTILLERY -->
   	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY</Tag>
 		<English>Rifled Cannon</English>
-		<French>
-			<Text>African</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>African</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>African</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_AFRICA</Tag>
 		<English>Rifled Cannon (African)</English>
-		<French>
-			<Text>African</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Afrikanische Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>African</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>African</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_AMERICA</Tag>
 		<English>Rifled Cannon (Union)</English>
-		<French>
-			<Text>Union</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Unionskanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Union</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Union</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_AUSTRONESIA</Tag>
 		<English>Rifled Cannon (Aceh)</English>
-		<French>
-			<Text>Artillerie</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Aceh-Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Artillerie</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Artillerie</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_ENGLAND</Tag>
 		<English>Rifled Cannon (Royal)</English>
-		<French>
-			<Text>Royal</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Englische k&#246;nigliche Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Royal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Royal</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_FRANCE</Tag>
 		<English>Rifled Cannon (Reffye)</English>
-		<French>
-			<Text>Artillerie</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Franz&#246;sische Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Artillerie</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Artillerie</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_GERMAN</Tag>
 		<English>Rifled Cannon (Krupp)</English>
-		<French>
-			<Text>Kanone</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Deutsche Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kanone</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kanone</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_HUNGARY</Tag>
 		<English>Rifled Cannon (Agy&#250;)</English>
-		<French>
-			<Text>Agy&#250;</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ungarische Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Agy&#250;</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Agy&#250;</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_JAPAN</Tag>
 		<English>Rifled Cannon (IJA)</English>
-		<French>
-			<Text>IJA</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Artillerie der Kaiserlich Japanischen Armee</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>IJA</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>IJA</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_OTTOMAN</Tag>
 		<English>Rifled Cannon (Ottoman)</English>
-		<French>
-			<Text>Ottoman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Osmanische Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ottoman</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ottoman</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_RUSSIA</Tag>
 		<English>Rifled Cannon (Russian)</English>
-		<French>
-			<Text>Russian</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Russische Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Russian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Russian</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_ARTILLERY -->
   <!-- BEGIN: UNITCLASS_ARTILLERY_LIGHT -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_LIGHT</Tag>
 		<English>Light Artillery</English>
-		<French>
-			<Text>Light Artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leichte Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Light Artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Light Artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_LIGHT_ENGLAND</Tag>
 		<English>Light Artillery (QF 15-pounder)</English>
-		<French>
-			<Text>QF 15-pounder</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>QF 15-Pf&#252;nder</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>QF 15-pounder</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>QF 15-pounder</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_LIGHT_FRANCE</Tag>
 		<English>Light Artillery (75mm Gun)</English>
-		<French>
-			<Text>75 mm Gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>75 mm-Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>75 mm Gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>75 mm Gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_LIGHT_GERMAN</Tag>
 		<English>Light Artillery (7.7cm FK 96 n.A.)</English>
-		<French>
-			<Text>Feldartillerie</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Feldartillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Feldartillerie</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Feldartillerie</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_LIGHT_RUSSIA</Tag>
 		<English>Light Artillery (76mm Gun)</English>
-		<French>
-			<Text>76 mm Gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>76 mm-Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>76 mm Gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>76 mm Gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_ARTILLERY_LIGHT -->
   <!-- BEGIN: UNITCLASS_ARTILLERY_HEAVY -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_HEAVY</Tag>
 		<English>Heavy Artillery</English>
-		<French>
-			<Text>Heavy Artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Schwere Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Heavy Artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Heavy Artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_HEAVY_ENGLAND</Tag>
 		<English>Heavy Artillery (6-inch Siege Gun)</English>
-		<French>
-			<Text>6-inch siege gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M1904-Belagerungskanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>6-inch siege gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>6-inch siege gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_HEAVY_FRANCE</Tag>
 		<English>Heavy Artillery (155mm Howitzer)</English>
-		<French>
-			<Text>155 mm Howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>155-mm-Haubitze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>155 mm Howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>155 mm Howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_HEAVY_GERMANY</Tag>
 		<English>Heavy Artillery (21cm M&#246;rser 16)</English>
-		<French>
-			<Text>21 cm M&#246;rser 16</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>21-cm-M&#246;rser 16</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>21 cm M&#246;rser 16</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>21 cm M&#246;rser 16</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_ARTILLERY_HEAVY -->
   <!-- BEGIN: UNITCLASS_ARTILLERY_HEAVY_WW2 -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_HEAVY_WW2</Tag>
 		<English>Howitzer</English>
-		<French>
-			<Text>Howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Haubitze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_HEAVY_WW2_ARMENIA</Tag>
 		<English>Howitzer (M114 155mm)</English>
-		<French>
-			<Text>M114 155 mm howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M114-Kanonenhaubitze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M114 155 mm howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M114 155 mm howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_HEAVY_WW2_ENGLAND</Tag>
 		<English>Howitzer (25-pounder)</English>
-		<French>
-			<Text>Howitzer 25-pounder</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ordnance QF 25-Pf&#252;nder</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Howitzer 25-pounder</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Howitzer 25-pounder</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA</Tag>
 		<English>Howitzer (M-30)</English>
-		<French>
-			<Text>M-30 Howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M-30-Kanonenhaubitze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M-30 Howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M-30 Howitzer</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_ARTILLERY_HEAVY_WW2 -->
   <!-- BEGIN: UNITCLASS_ARTILLERY_SELF_PROPELLED_WW2 -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2</Tag>
 		<English>Self-Propelled Artillery</English>
-		<French>
-			<Text>Self-propelled artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerartillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Self-propelled artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Self-propelled artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2_AMERICA</Tag>
 		<English>Self-Propelled Artillery (M7 Priest)</English>
-		<French>
-			<Text>M7 Priest</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M7 Priest</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M7 Priest</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M7 Priest</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2_ENGLAND</Tag>
 		<English>Self-Propelled Artillery (Bishop)</English>
-		<French>
-			<Text>Bishop</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Bishop</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Bishop</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Bishop</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2_FRANCE</Tag>
 		<English>Self-Propelled Artillery (Lorraine 37L)</English>
-		<French>
-			<Text>Lorraine 37L</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Lorraine 37L</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Lorraine 37L</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Lorraine 37L</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2_GERMAN</Tag>
 		<English>Self-Propelled Artillery (Wespe)</English>
-		<French>
-			<Text>Wespe</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerhaubitze Wespe</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Wespe</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Wespe</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2_JAPAN</Tag>
 		<English>Self-Propelled Artillery (Type 4 Ho-Ro)</English>
-		<French>
-			<Text>Type 4 Ho-Ro</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Typ 4 Ho-Ro</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 4 Ho-Ro</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 4 Ho-Ro</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2_POLAND</Tag>
 		<English>Self-Propelled Artillery (SU-76)</English>
-		<French>
-			<Text>SU-76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>SU-76</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>SU-76</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>SU-76</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2_ROME</Tag>
 		<English>Self-Propelled Artillery (Semovente 75/18)</English>
-		<French>
-			<Text>Semovente 75/18</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Semovente 75/18</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Semovente 75/18</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Semovente 75/18</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2_RUSSIA</Tag>
 		<English>Self-Propelled Artillery (SU-76M)</English>
-		<French>
-			<Text>SU-76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>SU-76M</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>SU-76</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>SU-76</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARTILLERY_SELF_PROPELLED_WW2_VIKING</Tag>
 		<English>Self-Propelled Artillery (Sav m/43)</English>
-		<French>
-			<Text>Sav m/43</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Sav m/43</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Sav m/43</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Sav m/43</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_ARTILLERY_SELF_PROPELLED_WW2 -->
   <!-- BEGIN: UNITCLASS_MOBILE_ARTILLERY -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_ARABIA</Tag>
 		<English>Mobile Artillery (M 109A6)</English>
-		<French>
-			<Text>M 109A6</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M109A6</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M 109A6</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M 109A6</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_CARTHAGE</Tag>
 		<English>Mobile Artillery (2S1 Gvozdika - Algeria)</English>
-		<French>
-			<Text>2S1 Gvozdika (Carthage)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>2S1 Gvozdika</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>2S1 Gvozdika (Carthage)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>2S1 Gvozdika (Carthage)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_CHINA</Tag>
 		<English>Mobile Artillery (PLZ-07)</English>
-		<French>
-			<Text>PLZ-07</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>PLZ-07</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>PLZ-07</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>PLZ-07</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_DUTCH</Tag>
 		<English>Mobile Artillery (M 109A2/90)</English>
-		<French>
-			<Text>M 109A2/90</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M109A2/90</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M 109A2/90</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M 109A2/90</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_EGYPT</Tag>
 		<English>Mobile Artillery (M 109A2/5)</English>
-		<French>
-			<Text>M 109A2/5</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M109A2/5</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M 109A2/5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M 109A2/5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_ETHIOPIA</Tag>
 		<English>Mobile Artillery (2S1 Gvozdika - Ethiopia)</English>
-		<French>
-			<Text>2S1 Gvozdika (Ethiopia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>2S1 Gvozdika</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>2S1 Gvozdika (Ethiopia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>2S1 Gvozdika (Ethiopia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_FRANCE</Tag>
 		<English>Mobile Artillery (GCT 155mm AuF1)</English>
-		<French>
-			<Text>GCT 155mm AuF1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>GCT 155mm AuF1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>GCT 155mm AuF1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>GCT 155mm AuF1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_GERMAN</Tag>
 		<English>Mobile Artillery (Panzerhaubitze 2000)</English>
-		<French>
-			<Text>Panzerhaubitze 2000</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerhaubitze 2000</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Panzerhaubitze 2000</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Panzerhaubitze 2000</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_GREECE</Tag>
 		<English>Mobile Artillery (M 109A3GEA2)</English>
-		<French>
-			<Text>M 109A3GEA2</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M109A3GEA2</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M 109A3GEA2</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M 109A3GEA2</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_HUNGARY</Tag>
 		<English>Mobile Artillery (2S1 Gvozgyika)</English>
-		<French>
-			<Text>2S1 Gvozdika (Hungary)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>2S1 Gvozdika</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>2S1 Gvozdika (Hungary)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>2S1 Gvozdika (Hungary)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_INCA</Tag>
 		<English>Mobile Artillery (M 109A1)</English>
-		<French>
-			<Text>M 109A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M109A1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M 109A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M 109A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_ISRAEL</Tag>
 		<English>Mobile Artillery (M 109A5)</English>
-		<French>
-			<Text>M 109A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M109A5</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M 109A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M 109A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_KOREA</Tag>
 		<English>Mobile Artillery (K55A1)</English>
-		<French>
-			<Text>K55A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>K55A1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>K55A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>K55A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_MONGOL</Tag>
 		<English>Mobile Artillery (2S1 Gvozdika - Mongol)</English>
-		<French>
-			<Text>2S1 Gvozdika (Mongol)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>2S1 Gvozdika</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>2S1 Gvozdika (Mongol)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>2S1 Gvozdika (Mongol)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_PERSIA</Tag>
 		<English>Mobile Artillery (Raad-1)</English>
-		<French>
-			<Text>Raad-1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Raad-1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Raad-1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Raad-1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_POLAND</Tag>
 		<English>Mobile Artillery (2S1M Gozdzik)</English>
-		<French>
-			<Text>2S1M Gozdzik</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>2S1M Gozdzik</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>2S1M Gozdzik</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>2S1M Gozdzik</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_PORTUGAL</Tag>
 		<English>Mobile Artillery (M 109A1/3)</English>
-		<French>
-			<Text>M 109A1/3</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M109A1/3</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M 109A1/3</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M 109A1/3</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_RUSSIA</Tag>
 		<English>Mobile Artillery (2S19 Msta-S)</English>
-		<French>
-			<Text>2S1 Gvozdika (Russia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>2S19 Msta-S</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>2S1 Gvozdika (Russia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>2S1 Gvozdika (Russia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_SPAIN</Tag>
 		<English>Mobile Artillery (M 109A3/5)</English>
-		<French>
-			<Text>M 109A3/5</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M109A3/5</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M 109A3/5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M 109A3/5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_UKRAINE</Tag>
 		<English>Mobile Artillery (2S1 Gvozdika - Ukraine)</English>
-		<French>
-			<Text>2S1 Gvozdika (Ukraine)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>2S1 Gvozdika</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>2S1 Gvozdika (Ukraine)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>2S1 Gvozdika (Ukraine)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARTILLERY_USA</Tag>
 		<English>Mobile Artillery (M 109A6 Paladin)</English>
-		<French>
-			<Text>M 109A6 Paladin</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M109A6 Paladin</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M 109A6 Paladin</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M 109A6 Paladin</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
   <!-- END:   UNITCLASS_MOBILE_ARTILLERY -->
   	<TEXT>
 		<Tag>TXT_KEY_UNIT_FORTIFICATION_ARTILLERY</Tag>
 		<English>Emplaced Artillery</English>
-		<French>
-			<Text>Emplaced Artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Befestigte Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Emplaced Artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Emplaced Artillery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FORTIFICATION_BOMBARD</Tag>
 		<English>Emplaced Cannon</English>
-		<French>
-			<Text>Fortress Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Befestigte Bombarde</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Fortress Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Fortress Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FORTIFICATION_CANNON</Tag>
 		<English>Emplaced Battery</English>
-		<French>
-			<Text>Fortress Battery</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Befestigte Kanone</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Fortress Battery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Fortress Battery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FORTIFICATION_HEAVY_ARTILLERY</Tag>
 		<English>Emplaced Missile Artillery</English>
-		<French>
-			<Text>Emplaced Heavy Battery</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Befestigte schwere Artillerie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Emplaced Heavy Battery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Emplaced Heavy Battery</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MORTAR</Tag>
 		<English>Mortar</English>
-		<French>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Minenwerfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MORTAR_GERMAN</Tag>
 		<English>Mortar (Heer)</English>
-		<French>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Heer-Minenwerfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MORTAR_FRANCE</Tag>
 		<English>Mortar (Lance-Mine)</English>
-		<French>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Franz&#246;sische-Minenwerfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MORTAR_RUSSIA</Tag>
 		<English>Mortar (Minomet)</English>
-		<French>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Soviet-Minenwerfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mortar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>		
 </Civ4GameText>

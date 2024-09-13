@@ -1827,6 +1827,14 @@ void CvUnitAI::AI_workerMove()
 	{
 		if (kOwner.AI_isPlotThreatened(plot(), 2))
 		{
+			if (m_pUnitInfo->getBaseHurry() > 0) // XXX if it's too dangerous outside to have slaves work improvements, use them to rush buildings
+			{
+				if (AI_greatPersonMove())
+				{
+					return;
+				}
+			}
+			
 			if (AI_retreatToCity()) // XXX maybe not do this??? could be working productively somewhere else...
 			{
 				return;
@@ -2067,6 +2075,14 @@ void CvUnitAI::AI_workerMove()
 			{
 				return;
 			}
+		}
+	}
+
+	if (m_pUnitInfo->getBaseHurry() > 0) // XXX before building routes everywhere with slaves check if there are buildings we can rush
+	{
+		if (AI_greatPersonMove())
+		{
+			return;
 		}
 	}
 
@@ -5886,6 +5902,11 @@ void CvUnitAI::AI_engineerMove()
 			return;
 		}
 	}
+	
+	if (m_pUnitInfo->getWorkRate() > 0)
+	{
+		AI_workerMove();	
+	}
 
 	if (AI_retreatToCity())
 	{
@@ -6019,32 +6040,44 @@ bool CvUnitAI::AI_greatPersonMove()
 
 							if (pLoopCity->getProductionBuilding() == eBuilding)
 							{
-								iProgress += iProductionRate * iPathTurns;
-							}
-
-							FAssert(iHurryProduction > 0);
-							int iFraction = 100 * std::min(iHurryProduction, iCost-iProgress) / std::max(1, iCost);
-
-							if (iFraction > 40) // arbitary, and somewhat unneccessary.
-							{
-								FAssert(iFraction <= 100);
-								int iValue = pLoopCity->AI_buildingValue(eBuilding) * 25 * iFraction / 100;
-
-								if (iProgress + iHurryProduction < iCost)
+								if (bCanWork)
 								{
-									// decrease the value, because we might still miss out!
-									FAssert(iProductionRate > 0 || pLoopCity->isDisorder());
-									iValue *= 12;
-									iValue /= 12 + std::min(30, pLoopCity->getProductionTurnsLeft(iCost, iProgress, iProductionRate, iProductionRate));
-								}
-
-								if (iValue > iBestValue || (iValue == iBestValue && iPathTurns < iBestPathTurns))
-								{
+									int iValue = pLoopCity->AI_buildingValue(eBuilding);
 									iBestValue = iValue;
 									pBestPlot = getPathEndTurnPlot();
 									iBestPathTurns = iPathTurns;
 									eBestBuilding = eBuilding;
 									eBestSpecialist = NO_SPECIALIST;
+								}
+								iProgress += iProductionRate * iPathTurns;
+							}
+
+							if (!bCanWork)
+							{
+								FAssert(iHurryProduction > 0);
+								int iFraction = 100 * std::min(iHurryProduction, iCost-iProgress) / std::max(1, iCost);
+
+								if (iFraction > 10) // arbitary, and somewhat unneccessary.
+								{
+									FAssert(iFraction <= 100);
+									int iValue = pLoopCity->AI_buildingValue(eBuilding) * 25 * iFraction / 100;
+
+									if (iProgress + iHurryProduction < iCost)
+									{
+										// decrease the value, because we might still miss out!
+										FAssert(iProductionRate > 0 || pLoopCity->isDisorder());
+										iValue *= 12;
+										iValue /= 12 + std::min(30, pLoopCity->getProductionTurnsLeft(iCost, iProgress, iProductionRate, iProductionRate));
+									}
+
+									if (iValue > iBestValue || (iValue == iBestValue && iPathTurns < iBestPathTurns))
+									{
+										iBestValue = iValue;
+										pBestPlot = getPathEndTurnPlot();
+										iBestPathTurns = iPathTurns;
+										eBestBuilding = eBuilding;
+										eBestSpecialist = NO_SPECIALIST;
+									}
 								}
 							}
 						}
@@ -6099,6 +6132,7 @@ bool CvUnitAI::AI_greatPersonMove()
 	// To give this estimate, I'm going to do a rough personality-based calculation of how many turns to count.
 	// Note that "iBestValue" is roughly 100x commerce per turn for our best join or build mission.
 	// Also note that the commerce per turn is likely to increase as we improve our city infrastructure and so on.
+
 	int iSlowValue = iBestValue;
 	if (iSlowValue > 0)
 	{
@@ -6134,7 +6168,11 @@ bool CvUnitAI::AI_greatPersonMove()
 		}
 		//if (gUnitLogLevel > 2) logBBAI("    %S GP slow modifier: %d, value: %d", GET_PLAYER(getOwnerINLINE()).getCivilizationDescription(0), range(30 + iModifier/2, 20, 80), iSlowValue);
 		iSlowValue *= (75 + kPlayer.AI_getStrategyRand(6) % 51);
-		iSlowValue /= 100;
+		iSlowValue /= 100;	
+		if (bCanWork)
+		{
+			iSlowValue = iBestValue;
+		}				
 		missions.push_back(std::pair<int, int>(iSlowValue, GP_SLOW));
 	}
 

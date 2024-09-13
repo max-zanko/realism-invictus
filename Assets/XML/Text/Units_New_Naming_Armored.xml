@@ -4,6719 +4,2534 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1</Tag>
 		<English>Armoured Car</English>
-		<French>
-			<Text>V&#233;hicule de Reconnaissance</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Reconnaissance Car</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Reconnaissance Car</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_UNIT_EHRHARDT</Tag>
 		<English>Armoured Car (Ehrhardt)</English>
-		<French>
-			<Text>Ehrhardt E-V/4</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerkraftwagen Ehrhardt</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ehrhardt E-V/4</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ehrhardt E-V/4</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EHRHARDT_LITHUANIA</Tag>
 		<English>Armoured Car (Ehrhardt E-V/4)</English>
-		<French>
-			<Text>Ehrhardt E-V/4</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ehrhardt E-V/4</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ehrhardt E-V/4</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ehrhardt E-V/4</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_ARABIA</Tag>
 		<English>Armoured Car (Rolls-Royce Silver Ghost)</English>
-		<French>
-			<Text>Armoured Rolls-Royce Silver Ghost</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Gepanzerte Rolls-Royce Silver Ghost</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Armoured Rolls-Royce Silver Ghost</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Armoured Rolls-Royce Silver Ghost</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_ARMENIA</Tag>
 		<English>Armoured Car (Mgebrov-White)</English>
-		<French>
-			<Text>Mgebrov-White</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mgebrov-White-Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mgebrov-White</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mgebrov-White</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_CELT</Tag>
 		<English>Armoured Car (Rolls-Royce)</English>
-		<French>
-			<Text>Rolls-Royce</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Rolls-Royce-Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Rolls-Royce</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Rolls-Royce</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_ENGLAND</Tag>
 		<English>Armoured Car (Rolls-Royce 1920 Pattern)</English>
-		<French>
-			<Text>Rolls-Royce 1920 Pattern</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Rolls-Royce 1920 Pattern</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Rolls-Royce 1920 Pattern</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Rolls-Royce 1920 Pattern</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_FRANCE</Tag>
 		<English>Armoured Car (Charron)</English>
-		<French>
-			<Text>Voiture Blind&#233;e</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Charron</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Armoured Car</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Armoured Car</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_HUNGARY</Tag>
 		<English>Armoured Car (Lancia 1Z)</English>
-		<French>
-			<Text>Lancia 1Z</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Lancia 1Z</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Lancia 1Z</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Lancia 1Z</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_JAPAN</Tag>
 		<English>Armoured Car (Chiyoda Type 92 Au Gata)</English>
-		<French>
-			<Text>Chiyoda Type 92 Au Gata</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Chiyoda Type 92 Au Gata</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Chiyoda Type 92 Au Gata</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Chiyoda Type 92 Au Gata</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_MONGOL</Tag>
 		<English>Armoured Car (Austin)</English>
-		<French>
-			<Text>Austin</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Austin Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Austin</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Austin</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_POLAND</Tag>
 		<English>Armoured Car (Ford FT-B)</English>
-		<French>
-			<Text>Ford FT-B</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Ford FT-B</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Ford FT-B</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Ford FT-B</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_ROME</Tag>
 		<English>Armoured Car (Lancia 1Z/1ZM)</English>
-		<French>
-			<Text>Lancia 1Z/1ZM</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Lancia 1Z/1ZM</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Lancia 1Z/1ZM</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Lancia 1Z/1ZM</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_RUSSIA</Tag>
 		<English>Armoured Car (Russobalt)</English>
-		<French>
-			<Text>Russian Rec. Car</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Russo-Balt-Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Russian Rec. Car</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Russian Rec. Car</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_SPAIN</Tag>
 		<English>Armoured Car (Bilbao)</English>
-		<French>
-			<Text>Bilbao</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Bilbao Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Bilbao</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Bilbao</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_TRANSOXIANA</Tag>
 		<English>Armoured Car (Lancia 1ZM)</English>
-		<French>
-			<Text>Lancia 1ZM</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Lancia 1ZM Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Lancia 1ZM</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Lancia 1ZM</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMORED_CAR_WW1_UKRAINE</Tag>
 		<English>Armoured Car (Austin-Putilov)</English>
-		<French>
-			<Text>Austin-Putilov</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Austin-Putilov Sp&#228;hpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Austin-Putilov</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Austin-Putilov</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- BEGIN: UNITCLASS_WW1_TANK -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1</Tag>
 		<English>Early Tank</English>
-		<French>
-			<Text>Early Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Früher Panzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Early Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Early Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_AMERICA</Tag>
 		<English>Early Tank (Mark VIII Liberty)</English>
-		<French>
-			<Text>T1 Cunningham</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mark VIII</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T1 Cunningham</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T1 Cunningham</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_ETHIOPIA</Tag>
 		<English>Early Tank (Fiat 3000)</English>
-		<French>
-			<Text>Fiat 3000</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Fiat 3000</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Fiat 3000</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Fiat 3000</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_HUNGARY</Tag>
 		<English>Early Tank (Lk II Vontato)</English>
-		<French>
-			<Text>Lk II Vontato</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Lk II Vontato</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Lk II Vontato</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Lk II Vontato</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_VIKING</Tag>
 		<English>Early Tank (Stridsvagn m/21)</English>
-		<French>
-			<Text>Stridsvagn m/21</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Stridsvagn m/21</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Stridsvagn m/21</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Stridsvagn m/21</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_RUSSIA</Tag>
 		<English>Early Tank (T-18)</English>
-		<French>
-			<Text>T-18</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-18</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-18</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-18</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_MARKV</Tag>
 		<English>Early Tank (Mark V)</English>
-		<French>
-			<Text>Mark V</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mark V</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Carro armato Mark V:Carri armati Mark V</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Tanque Mark V:Tanques Mark V</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_ROME</Tag>
 		<English>Early Tank (Fiat 2000)</English>
-		<French>
-			<Text>Fiat 2000</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Fiat 2000</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Fiat 2000</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Fiat 2000</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_FT17</Tag>
 		<English>Early Tank (Renault FT-17)</English>
-		<French>
-			<Text>Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault FT-17</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Renault FT17:Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Renault FT17:Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_SOUTH_CHINA</Tag>
 		<English>Early Tank (Renault FT-17 - Kuomintang)</English>
-		<French>
-			<Text>Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault FT-17</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Renault FT17:Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Renault FT17:Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_BRAZIL</Tag>
 		<English>Early Tank (Renault FT-17 - Brazil)</English>
-		<French>
-			<Text>Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault FT-17</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Renault FT17:Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Renault FT17:Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_LITHUANIA</Tag>
 		<English>Early Tank (Renault FT-17 - Lithuania)</English>
-		<French>
-			<Text>Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault FT-17</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Renault FT17:Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Renault FT17:Renault FT-17</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_ARMENIA</Tag>
 		<English>Early Tank (Russkiy Reno)</English>
-		<French>
-			<Text>Russkiy Reno</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Russkiy Reno</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Russkiy Reno:Russkiy Reno</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Russkiy Reno:Russkiy Reno</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_CHINA</Tag>
 		<English>Early Tank (Renault FT-17 - Fengtian)</English>
-		<French>
-			<Text>Renault FT-17 (Fengtian)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault FT-17 (Fengtian)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Renault FT-17 (Fengtian):Renault FT-17 (Fengtian)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Renault FT-17 (Fengtian):Renault FT-17 (Fengtian)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_FINLAND</Tag>
 		<English>Early Tank (Renault FT-17 - Finland)</English>
-		<French>
-			<Text>Renault FT-17 (Finland)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault FT-17 (Finland)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Renault FT-17 (Finland):Renault FT-17 (Finland)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Renault FT-17 (Finland):Renault FT-17 (Finland)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_JAPAN</Tag>
 		<English>Early Tank (FT-Ko)</English>
-		<French>
-			<Text>FT-Ko</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>FT-Ko</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>FT-Ko:FT-Ko</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>FT-Ko:FT-Ko</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_TURKEY</Tag>
 		<English>Early Tank (Renault FT-17 - Turkey)</English>
-		<French>
-			<Text>Renault FT-17 (Turkey)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault FT-17 (Turkey)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Renault FT-17 (Turkey):Renault FT-17 (Turkey)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Renault FT-17 (Turkey):Renault FT-17 (Turkey)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_TRANSOXIANA</Tag>
 		<English>Early Tank (Renault FT-17 - Afghanistan)</English>
-		<French>
-			<Text>Renault FT-17 (Afghanistan)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault FT-17 (Afghanistan)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Renault FT-17 (Afghanistan):Renault FT-17 (Afghanistan)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Renault FT-17 (Afghanistan):Renault FT-17 (Afghanistan)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_SPAIN</Tag>
 		<English>Early Tank (Modelo Trubia Serie A)</English>
-		<French>
-			<Text>Modelo Trubia Serie A</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Modelo Trubia Serie A</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Modelo Trubia Serie A</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Modelo Trubia Serie A</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_POLAND</Tag>
 		<English>Early Tank (Renault FT-17 - Poland)</English>
-		<French>
-			<Text>Renault FT-17 (Poland)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault FT-17</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Renault FT-17 (Poland)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Renault FT-17 (Poland)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_GERMAN</Tag>
 		<English>Early Tank (A7V)</English>
-		<French>
-			<Text>A7V</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>A7V</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>A7V:A7V</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>A7V:A7V</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TANK_WW1_FRANCE</Tag>
 		<English>Early Tank (St. Chamond)</English>
-		<French>
-			<Text>St. Chamond Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Saint-Chamond</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>St. Chamond Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>St. Chamond Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:   UNITCLASS_WW1_TANK -->
 <!-- BEGIN: UNITCLASS_LIGHT_TANK -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK</Tag>
 		<English>Light Tank</English>
-		<French>
-			<Text>Char Leger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leichter Panzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Light Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Light Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_PORTUGAL</Tag>
 		<English>Light Tank (Vickers 6-ton)</English>
-		<French>
-			<Text>Vickers 6-ton</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Vickers 6-ton</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Vickers 6-ton</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Vickers 6-ton</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_DUTCH</Tag>
 		<English>Light Tank (Vickers M1936)</English>
-		<French>
-			<Text>Vickers M1936</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Vickers M1936</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Vickers M1936</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Vickers M1936</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_LITHUANIA</Tag>
 		<English>Light Tank (Vickers M1937)</English>
-		<French>
-			<Text>Vickers M1937</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Vickers M1937</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Vickers M1937</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Vickers M1937</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_ETHIOPIA</Tag>
 		<English>Light Tank (AH-IVb)</English>
-		<French>
-			<Text>AH-IVb</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>AH-IVb</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>AH-IVb</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>AH-IVb</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_EGYPT</Tag>
 		<English>Light Tank (Vickers MK VIB)</English>
-		<French>
-			<Text>Vickers MK VIB</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Vickers MK VIB</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Vickers MK VIB</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Vickers MK VIB</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_ENGLAND</Tag>
 		<English>Light Tank (Vickers MK VI)</English>
-		<French>
-			<Text>Vickers MK VI</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Vickers MK VI</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Vickers MK VI</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Vickers MK VI</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_ISRAEL</Tag>
 		<English>Light Tank (Hotchkiss H35)</English>
-		<French>
-			<Text>Hotchkiss H35</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Hotchkiss H35</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Hotchkiss H35</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Hotchkiss H35</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_CELT</Tag>
 		<English>Light Tank (Landsverk L-60)</English>
-		<French>
-			<Text>Landsverk L-60</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Landsverk L-60</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Landsverk L-60</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Landsverk L-60</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_POLAND</Tag>
 		<English>Light Tank (7TP)</English>
-		<French>
-			<Text>Tank 7TP</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>7TP</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Tank 7TP</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Tank 7TP</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_JAPAN</Tag>
 		<English>Light Tank (Type 95 Ha-Go)</English>
-		<French>
-			<Text>Type 95 Ha-Go</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 95 Ha-Go</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 95 Ha-Go</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 95 Ha-Go</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_AUSTRONESIA</Tag>
 		<English>Light Tank (Type 95 Ha-Go - Indonesia)</English>
-		<French>
-			<Text>Type 95 Ha-Go</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 95 Ha-Go</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 95 Ha-Go</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 95 Ha-Go</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_VIKING</Tag>
 		<English>Light Tank (Stridsvagn m/37)</English>
-		<French>
-			<Text>Stridsvagn m/37</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Stridsvagn m/37</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Stridsvagn m/37</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Stridsvagn m/37</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_ROME</Tag>
 		<English>Light Tank (Fiat L6/40)</English>
-		<French>
-			<Text>Fiat L6/40 </Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Fiat L6/40</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Fiat L6/40 Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Fiat L6/40 Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_AMERICA</Tag>
 		<English>Light Tank (Stuart Mk.III)</English>
-		<French>
-			<Text>Stuart Mk.III</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Stuart Mk.III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Stuart Mk.III</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Stuart Mk.III</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_AMERICA_2</Tag>
 		<English>Light Tank (M3A1 Stuart)</English>
-		<French>
-			<Text>M3A1 Stuart</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M3A1 Stuart</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M3A1 Stuart</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M3A1 Stuart</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_AMERICA_3</Tag>
 		<English>Light Tank (M3 Stuart)</English>
-		<French>
-			<Text>M3 Stuart</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M3 Stuart</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M3 Stuart</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M3 Stuart</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_ARABIA</Tag>
 		<English>Light Tank (Renault R35)</English>
-		<French>
-			<Text>M3A1 (Arabia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault R35</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M3A1 (Arabia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M3A1 (Arabia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_CHINA</Tag>
 		<English>Light Tank (T-26)</English>
-		<French>
-			<Text>T-26</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-26</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-26</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-26</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_SOUTH_CHINA</Tag>
 		<English>Light Tank (T-26 - Kuomintang)</English>
-		<French>
-			<Text>T-26</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-26</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-26</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-26</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_FINLAND</Tag>
 		<English>Light Tank (T-26C)</English>
-		<French>
-			<Text>T-26C</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-26C</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-26C</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-26C</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_TRANSOXIANA</Tag>
 		<English>Light Tank (T-26 mod. 1931)</English>
-		<French>
-			<Text>T-26 mod. 1931</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-26 mod. 1931</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-26 mod. 1931</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-26 mod. 1931</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_TURKEY</Tag>
 		<English>Light Tank (T-26 mod. 1933)</English>
-		<French>
-			<Text>T-26 mod. 1933</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-26 mod. 1933</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-26 mod. 1933</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-26 mod. 1933</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_SPAIN</Tag>
 		<English>Light Tank (Verdeja No.1)</English>
-		<French>
-			<Text>Verdeja No.1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Verdeja No.1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Verdeja No.1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Verdeja No.1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_FRANCE</Tag>
 		<English>Light Tank (Renault R40)</English>
-		<French>
-			<Text>Renault R-35</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Renault R40</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Renault R-35</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Renault R-35</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_GERMAN</Tag>
 		<English>Light Tank (Pz.I)</English>
-		<French>
-			<Text>Pz. Kpfwg.  I</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerkampfwagen I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Pz. Kpfwg.  I</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Pz. Kpfwg.  I</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_RUSSIA</Tag>
 		<English>Light Tank (BT-7)</English>
-		<French>
-			<Text>BT-7</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>BT-7</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>BT-7</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>BT-7</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_GREECE</Tag>
 		<English>Light Tank (Vickers E)</English>
-		<French>
-			<Text>Vickers E</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Vickers Mark E</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Vickers E</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Vickers E</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_MONGOL</Tag>
 		<English>Light Tank (BT-2)</English>
-		<French>
-			<Text>BT-2 (Mongol)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>BT-2</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>BT-2 (Mongol)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>BT-2 (Mongol)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_INCA</Tag>
 		<English>Light Tank (LTP)</English>
-		<French>
-			<Text>LTP</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>LTP</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>LTP</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>LTP</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_PERSIA</Tag>
 		<English>Light Tank (CKD TNHP)</English>
-		<French>
-			<Text>CKD TNHP</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>CKD TNHP</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>CKD TNHP</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>CKD TNHP</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LIGHT_TANK_HUNGARY</Tag>
 		<English>Light Tank (38M Toldi)</English>
-		<French>
-			<Text>Toldi Light Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>38M Toldi</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Toldi Light Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Toldi Light Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:   UNITCLASS_LIGHT_TANK -->
 	<!-- BEGIN: UNITCLASS_LATE_LIGHT_TANK -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_HUNGARY</Tag>
 		<English>Improved Light Tank (42M Toldi IIa)</English>
-		<French>
-			<Text>42M Toldi IIa</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>42M Toldi IIa</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>42M Toldi IIa</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>42M Toldi IIa</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_CHINA</Tag>
 		<English>Improved Light Tank (Type 63)</English>
-		<French>
-			<Text>Type 63</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 63</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 63</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 63</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_EGYPT</Tag>
 		<English>Improved Light Tank (PT-76B - Egypt)</English>
-		<French>
-			<Text>PT-76B (Egypt)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>PT-76B (Egypt)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>PT-76B (Egypt)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>PT-76B (Egypt)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_FINLAND</Tag>
 		<English>Improved Light Tank (PT-76B - Finland)</English>
-		<French>
-			<Text>PT-76B (Finland)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>PT-76B (Finland)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>PT-76B (Finland)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>PT-76B (Finland)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_MALI</Tag>
 		<English>Improved Light Tank (PT-76 - Mali)</English>
-		<French>
-			<Text>PT-76 (Mali)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>PT-76 (Mali)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>PT-76 (Mali)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>PT-76 (Mali)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_MAYA</Tag>
 		<English>Improved Light Tank (PT-76 - Nicaragua)</English>
-		<French>
-			<Text>PT-76 (Nicaragua)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>PT-76 (Nicaragua)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>PT-76 (Nicaragua)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>PT-76 (Nicaragua)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_TRANSOXIANA</Tag>
 		<English>Improved Light Tank (PT-76 - Afghanistan)</English>
-		<French>
-			<Text>PT-76 (Afghanistan)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>PT-76 (Afghanistan)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>PT-76 (Afghanistan)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>PT-76 (Afghanistan)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_UKRAINE</Tag>
 		<English>Improved Light Tank (PT-76B - Ukraine)</English>
-		<French>
-			<Text>PT-76B (Ukraine)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>PT-76B (Ukraine)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>PT-76B (Ukraine)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>PT-76B (Ukraine)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK</Tag>
 		<English>Improved Light Tank</English>
-		<French>
-			<Text>Improved Light Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Moderner leichter Panzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Improved Light Tank</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Improved Light Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_AXIS_GENERIC</Tag>
 		<English>Improved Light Tank (PzKpfw 38(t) Ausf. G)</English>
-		<French>
-			<Text>LT-38 (Improved)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Verbesserter LT-38</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>LT-38 (Improved)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>LT-38 (Improved)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_FRANCE</Tag>
 		<English>Improved Light Tank (AMX-13)</English>
-		<French>
-			<Text>AMX-13</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>AMX-13</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>AMX-13</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>AMX-13</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_DUTCH</Tag>
 		<English>Improved Light Tank (AMX-13 PRLTTK)</English>
-		<French>
-			<Text>AMX-13 PRLTTK</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>AMX-13 PRLTTK</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>AMX-13 PRLTTK</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>AMX-13 PRLTTK</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_BERBER</Tag>
 		<English>Improved Light Tank (AMX-13D)</English>
-		<French>
-			<Text>AMX-13</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>AMX-13D</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>AMX-13</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>AMX-13</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_ROME</Tag>
 		<English>Improved Light Tank (Carro Celere Sahariano)</English>
-		<French>
-			<Text>Carro Celere Sahariano</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Carro Celere Sahariano</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Carro Celere Sahariano</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Carro Celere Sahariano</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_AMERICA</Tag>
 		<English>Improved Light Tank (M24 Chaffee)</English>
-		<French>
-			<Text>M24 Chaffee</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 Chaffee</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 Chaffee</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 Chaffee</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_ARABIA</Tag>
 		<English>Improved Light Tank (M24 - Arabia)</English>
-		<French>
-			<Text>M24 (Arabia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 (Arabia)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 (Arabia)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 (Arabia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_AUSTRIA</Tag>
 		<English>Improved Light Tank (M24 - Austria)</English>
-		<French>
-			<Text>M24 (Austria)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 (Austria)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 (Austria)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 (Austria)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_ETHIOPIA</Tag>
 		<English>Improved Light Tank (M24 - Ethiopia)</English>
-		<French>
-			<Text>M24 (Ethiopia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 (Ethiopia)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 (Ethiopia)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 (Ethiopia)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_GREECE</Tag>
 		<English>Improved Light Tank (M24 - Greece)</English>
-		<French>
-			<Text>M24 (Greece)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 (Greece)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 (Greece)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 (Greece)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_KOREA</Tag>
 		<English>Improved Light Tank (M24 - Korea)</English>
-		<French>
-			<Text>M24 (Korea)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 (Korea)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 (Korea)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 (Korea)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_PERSIA</Tag>
 		<English>Improved Light Tank (M24 - Iran)</English>
-		<French>
-			<Text>M24 (Iran)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 (Iran)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 (Iran)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 (Iran)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_PORTUGAL</Tag>
 		<English>Improved Light Tank (M24 - Portugal)</English>
-		<French>
-			<Text>M24 (Portugal)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 (Portugal)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 (Portugal)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 (Portugal)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_SOUTH_CHINA</Tag>
 		<English>Improved Light Tank (M24 - Taiwan)</English>
-		<French>
-			<Text>M24 (Taiwan)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 (Taiwan)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 (Taiwan)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 (Taiwan)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_SPAIN</Tag>
 		<English>Improved Light Tank (M24 - Spain)</English>
-		<French>
-			<Text>M24 (Spain)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 (Spain)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 (Spain)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 (Spain)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_TURK</Tag>
 		<English>Improved Light Tank (M24 - Turkey)</English>
-		<French>
-			<Text>M24 (Turkey)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M24 (Turkey)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M24 (Turkey)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M24 (Turkey)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_INDIA</Tag>
 		<English>Improved Light Tank (AMX-13/75)</English>
-		<French>
-			<Text>AMX-13/75</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>AMX-13/75</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>AMX-13/75</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>AMX-13/75</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_VIKING</Tag>
 		<English>Improved Light Tank (Stridsvagn m/40)</English>
-		<French>
-			<Text>Stridsvagn m/40</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Stridsvagn m/40</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Stridsvagn m/40</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Stridsvagn m/40</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_ENGLAND</Tag>
 		<English>Improved Light Tank (A17 Tetrach)</English>
-		<French>
-			<Text>Tetrach (A17)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Tetrach (A17)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Tetrach (A17)</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Tetrach (A17)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_JAPAN</Tag>
 		<English>Improved Light Tank (Type 4 Ke-Nu)</English>
-		<French>
-			<Text>Type 4 Ke-Nu</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 4 Ke-Nu</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 4 Ke-Nu</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 4 Ke-Nu</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_AUSTRONESIA</Tag>
 		<English>Improved Light Tank (Type 4 Ke-Nu - Indonesia)</English>
-		<French>
-			<Text>Type 4 Ke-Nu</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 4 Ke-Nu</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 4 Ke-Nu</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 4 Ke-Nu</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_POLAND</Tag>
 		<English>Improved Light Tank (T-70M)</English>
-		<French>
-			<Text>T-70M</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-70M</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-70M</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-70M</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_RUSSIA</Tag>
 		<English>Improved Light Tank (T-70A)</English>
-		<French>
-			<Text>T-70A</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-70A</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-70A</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-70A</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_MONGOL</Tag>
 		<English>Improved Light Tank (T-70)</English>
-		<French>
-			<Text>T-70</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-70</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-70</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-70</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_GERMAN</Tag>
 		<English>Improved Light Tank (Pz.II Ausf L "Luchs")</English>
-		<French>
-			<Text>Pz. Kpfwg. II</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerkampfwagen II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Pz. Kpfwg. II</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Pz. Kpfwg. II</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:   UNITCLASS_LATE_LIGHT_TANK -->
 		<!-- BEGIN: UNITCLASS_EARLY_MEDIUM_TANK -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK</Tag>
 		<English>Medium Tank</English>
-		<French>
-			<Text>Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mittelschwerer Panzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_CELT</Tag>
 		<English>Medium Tank (Vickers Mk.D)</English>
-		<French>
-			<Text>Vickers Mk.D</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Vickers Mk.D</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Vickers Mk.D</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Vickers Mk.D</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_SPAIN</Tag>
 		<English>Medium Tank (Verdeja No.2)</English>
-		<French>
-			<Text>Verdeja No.2</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Verdeja No.2</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Verdeja No.2</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Verdeja No.2</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_EGYPT</Tag>
 		<English>Medium Tank (Matilda II)</English>
-		<French>
-			<Text>Matilda II</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Matilda II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Matilda II</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Matilda II</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_DUTCH</Tag>
 		<English>Medium Tank (MTLS-1GI4)</English>
-		<French>
-			<Text>MTLS-1GI4</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>MTLS-1GI4</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>MTLS-1GI4</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>MTLS-1GI4</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_GREECE</Tag>
 		<English>Medium Tank (Vickers Mk.II)</English>
-		<French>
-			<Text>Vickers Mk.II</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Vickers Mk.II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Vickers Mk.II</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Vickers Mk.II</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_VIKING</Tag>
 		<English>Medium Tank (Stridsvagn m/41)</English>
-		<French>
-			<Text>Stridsvagn m/41</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Stridsvagn m/41</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Stridsvagn m/41</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Stridsvagn m/41</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_CHINA</Tag>
 		<English>Medium Tank (Type 97 Chi-Ha - PLA)</English>
-		<French>
-			<Text>Early Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Typ 97 Chi-Ha</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Early Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Early Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_SOUTH_CHINA</Tag>
 		<English>Medium Tank (Type 97 Chi-Ha - Kuomintang)</English>
-		<French>
-			<Text>Early Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Typ 97 Chi-Ha</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Early Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Early Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_POLAND</Tag>
 		<English>Medium Tank (10TP)</English>
-		<French>
-			<Text>10TP</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>10TP</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>10TP</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>10TP</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_HUNGARY</Tag>
 		<English>Medium Tank (40M Tur&#225;n I)</English>
-		<French>
-			<Text>40M Tur&#225;n I</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>40M Turán I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>40M Tur&#225;n I</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>40M Tur&#225;n I</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_AMERICA</Tag>
 		<English>Medium Tank (M3A1 Grant)</English>
-		<French>
-			<Text>M3A1 Grant</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M3A1 Grant</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M3A1 Grant</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M3A1 Grant</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_BRAZIL</Tag>
 		<English>Medium Tank (M3 Lee)</English>
-		<French>
-			<Text>M3 Lee</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M3 Lee</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M3 Lee</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M3 Lee</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_ROME</Tag>
 		<English>Medium Tank (Fiat M11/39)</English>
-		<French>
-			<Text>Fiat M11/39</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Fiat M11/39</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Fiat M11/39</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Fiat M11/39</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_JAPAN</Tag>
 		<English>Medium Tank (Type 97 Chi-Ha)</English>
-		<French>
-			<Text>Type 97 Chi-Ha</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 97 Chi-Ha</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 97 Chi-Ha</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 97 Chi-Ha</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_AUSTRONESIA</Tag>
 		<English>Medium Tank (Type 97 Chi-Ha - Indonesia)</English>
-		<French>
-			<Text>Type 97 Chi-Ha</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 97 Chi-Ha</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 97 Chi-Ha</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 97 Chi-Ha</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_GERMAN</Tag>
 		<English>Medium Tank (Pz.III)</English>
-		<French>
-			<Text>Pz.Kpfw. III</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerkampfwagen III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Pz.Kpfw. III</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Pz.Kpfw. III</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_TURKEY</Tag>
 		<English>Medium Tank (Pz.III Ausf.J/H)</English>
-		<French>
-			<Text>Pz.Kpfw. III Ausf.J/H</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerkampfwagen III Ausf.J/H</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Pz.Kpfw. III Ausf.J/H</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Pz.Kpfw. III Ausf.J/H</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_FRANCE</Tag>
 		<English>Medium Tank (Somua S-35)</English>
-		<French>
-			<Text>Somua S-35</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Somua S-35</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Somua S-35</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Somua S-35</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_ENGLAND</Tag>
 		<English>Medium Tank (Mk VI Crusader)</English>
-		<French>
-			<Text>Mk VI Crusader (A15)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>A15 Crusader</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mk VI Crusader (A15)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mk VI Crusader (A15)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_INDIA</Tag>
 		<English>Medium Tank (Churchill IV)</English>
-		<French>
-			<Text>Churchill IV (A22)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Churchill IV</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Churchill IV (A22)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Churchill IV (A22)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_RUSSIA</Tag>
 		<English>Medium Tank (T-28)</English>
-		<French>
-			<Text>T-28</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-28</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-28</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-28</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_FINLAND</Tag>
 		<English>Medium Tank (T-28 Postivaunu)</English>
-		<French>
-			<Text>T-28 Postivaunu</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-28 Postivaunu</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-28 Postivaunu</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-28 Postivaunu</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_T3476</Tag>
 		<English>Medium Tank (T-34/76)</English>
-		<French>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-34/76</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_CARTHAGE</Tag>
 		<English>Medium Tank (T-34/76 - Tunis)</English>
-		<French>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-34/76</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_MONGOL</Tag>
 		<English>Medium Tank (T-34/76 - Mongol)</English>
-		<French>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-34/76</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_MALI</Tag>
 		<English>Medium Tank (T-34/76 - Mali)</English>
-		<French>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-34/76</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-34/76</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:   UNITCLASS_EARLY_MEDIUM_TANK -->
 		<!-- BEGIN: UNITCLASS_MEDIUM_TANK -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK</Tag>
 		<English>Improved Medium Tank</English>
-		<French>
-			<Text>Improved Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Verbesserter mittelschwerer Panzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Improved Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Improved Medium Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_GREECE</Tag>
 		<English>Improved Medium Tank (Centaur)</English>
-		<French>
-			<Text>Centaur (A27L)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Centaur (A27L)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Centaur (A27L)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Centaur (A27L)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_ISRAEL</Tag>
 		<English>Improved Medium Tank (M50 Super Sherman)</English>
-		<French>
-			<Text>M50 Super Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M50 Super Sherman</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M50 Super Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M50 Super Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_VIKING</Tag>
 		<English>Improved Medium Tank (Stridsvagn m/42)</English>
-		<French>
-			<Text>Stridsvagn m/42</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Stridsvagn m/42</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Stridsvagn m/42</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Stridsvagn m/42</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_CELT</Tag>
 		<English>Improved Medium Tank (A34 Comet)</English>
-		<French>
-			<Text>A34 Comet</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>A34 Comet</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>A34 Comet</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>A34 Comet</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_FINLAND</Tag>
 		<English>Improved Medium Tank (Comet Mk I)</English>
-		<French>
-			<Text>Comet Mk I</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Comet Mk I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Comet Mk I</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Comet Mk I</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_CHINA</Tag>
 		<English>Improved Medium Tank (Type 58)</English>
-		<French>
-			<Text>Type 58</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 58</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 58</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 58</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_ZULU</Tag>
 		<English>Improved Medium Tank (Comet Mk IB)</English>
-		<French>
-			<Text>Comet Mk IB</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Comet Mk IB</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Comet Mk IB</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Comet Mk IB</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_JAPAN</Tag>
 		<English>Improved Medium Tank (Type 4 Chi-To)</English>
-		<French>
-			<Text>Type 4 Chi-To</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 4 Chi-To</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 4 Chi-To</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 4 Chi-To</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_AUSTRONESIA</Tag>
 		<English>Improved Medium Tank (Type 4 Chi-To - Indonesia)</English>
-		<French>
-			<Text>Type 4 Chi-To</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 4 Chi-To</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 4 Chi-To</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 4 Chi-To</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_ROME</Tag>
 		<English>Improved Medium Tank (Carro Armato P 40)</English>
-		<French>
-			<Text>Carro Armato P 40</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Carro Armato P 40</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Carro Armato P 40</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Carro Armato P 40</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_GERMAN</Tag>
 		<English>Improved Medium Tank (Pz.V Panther)</English>
-		<French>
-			<Text>Pz.V Panther</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerkampfwagen V Panther</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Pz.V Panther</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Pz.V Panther</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_HUNGARY</Tag>
 		<English>Improved Medium Tank (44M Tas)</English>
-		<French>
-			<Text>44M Tas</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>44M Tas</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>44M Tas</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>44M Tas</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_OTTOMAN</Tag>
 		<English>Improved Medium Tank (Pz.IV Ausf F2)</English>
-		<French>
-			<Text>Pz.Kpfw. IV Ausf F2</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerkampfwagen IV Ausführung F2</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Pz.Kpfw. IV Ausf F2</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Pz.Kpfw. IV Ausf F2</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_SPAIN</Tag>
 		<English>Improved Medium Tank (Pz.IV Ausf H)</English>
-		<French>
-			<Text>Pz.Kpfw. IV Ausf H</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Panzerkampfwagen IV Ausführung H</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Pz.Kpfw. IV Ausf H</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Pz.Kpfw. IV Ausf H</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_ENGLAND</Tag>
 		<English>Improved Medium Tank (Cromwell)</English>
-		<French>
-			<Text>Cromwell (A27M)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Mk VIII A 27M Cromwell</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Cromwell (A27M)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Cromwell (A27M)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_AMERICA</Tag>
 		<English>Improved Medium Tank (M4A3 Sherman)</English>
-		<French>
-			<Text>M4A3 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M4A3 Sherman</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M4A3 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M4A3 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_PERSIA</Tag>
 		<English>Improved Medium Tank (M4 Sherman)</English>
-		<French>
-			<Text>M4 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M4 Sherman</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M4 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M4 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_SOUTH_CHINA</Tag>
 		<English>Improved Medium Tank (M4A4 Sherman V)</English>
-		<French>
-			<Text>M4A4 Sherman V</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M4A4 Sherman V</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M4A4 Sherman V</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M4A4 Sherman V</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_INDIA</Tag>
 		<English>Improved Medium Tank (M4A4 Sherman VA)</English>
-		<French>
-			<Text>M4A4 Sherman VA</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M4A4 Sherman VA</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M4A4 Sherman VA</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M4A4 Sherman VA</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_MUGHAL</Tag>
 		<English>Improved Medium Tank (M4A1 Sherman)</English>
-		<French>
-			<Text>M4A1 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M4A1 Sherman</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M4A1 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M4A1 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_EGYPT</Tag>
 		<English>Improved Medium Tank (M4A2 Sherman)</English>
-		<French>
-			<Text>M4A2 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M4A2 Sherman</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M4A2 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M4A2 Sherman</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_FRANCE</Tag>
 		<English>Improved Medium Tank (ARL 44)</English>
-		<French>
-			<Text>ARL 44</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>ARL 44</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>ARL 44</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>ARL 44</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_RUSSIA</Tag>
 		<English>Improved Medium Tank (T-34-85)</English>
-		<French>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-34/85</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_EAST_BLOC</Tag>
 		<English>Improved Medium Tank (T-34/85)</English>
-		<French>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-34/85</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_POLAND</Tag>
 		<English>Improved Medium Tank (T-34/85M1)</English>
-		<French>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-34/85M1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_BABYLON</Tag>
 		<English>Improved Medium Tank (T-34/85 - Iraq)</English>
-		<French>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-34/85</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_ETHIOPIA</Tag>
 		<English>Improved Medium Tank (T-34/85 - Ethiopia)</English>
-		<French>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-34/85</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-34/85</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:   UNITCLASS_MEDIUM_TANK -->
 		<!-- BEGIN: UNITCLASS_MBT -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT</Tag>
 		<English>MBT (Main Battle Tank)</English>
-		<French>
-			<Text>Main Battle Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Einfacher Kampfpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Main Battle Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Main Battle Tank</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_ENGLAND</Tag>
 		<English>MBT (Centurion)</English>
-		<French>
-			<Text>Centurion</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>MBT "Centurion"</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Centurion</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Centurion</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_FRANCE</Tag>
 		<English>MBT (AMX-50)</English>
-		<French>
-			<Text>AMX-50</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>AMX-50</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>AMX-50</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>AMX-50</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_VIKING</Tag>
 		<English>MBT (Stridsvagn 81)</English>
-		<French>
-			<Text>Stridsvagn 81</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Stridsvagn 81</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Stridsvagn 81</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Stridsvagn 81</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_ALLIED</Tag>
 		<English>MBT (M47/48 Patton)</English>
-		<French>
-			<Text>M47/48 Patton</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M47/48 Patton</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M47/48 Patton</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M47/48 Patton</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_AMERICA</Tag>
 		<English>MBT (M48 Patton)</English>
-		<French>
-			<Text>M48 Patton</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M48 Patton</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M48 Patton</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M48 Patton</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_ARABIA</Tag>
 		<English>MBT (M47)</English>
-		<French>
-			<Text>M47</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M47</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M47</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M47</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_AUSTRIA</Tag>
 		<English>MBT (Kampfpanzer M47)</English>
-		<French>
-			<Text>Kampfpanzer M47</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kampfpanzer M47</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kampfpanzer M47</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kampfpanzer M47</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_BERBER</Tag>
 		<English>MBT (M48A3)</English>
-		<French>
-			<Text>M48A3</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M48A3</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M48A3</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M48A3</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_GERMANY</Tag>
 		<English>MBT (Kampfpanzer M48A2C)</English>
-		<French>
-			<Text>Kampfpanzer M48A2C</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kampfpanzer M48A2C</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Kampfpanzer M48A2C</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Kampfpanzer M48A2C</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_GREECE</Tag>
 		<English>MBT (M48A5 MOLF)</English>
-		<French>
-			<Text>M48A5 MOLF</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M48A5 MOLF</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M48A5 MOLF</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M48A5 MOLF</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_ISRAEL</Tag>
 		<English>MBT (E-48)</English>
-		<French>
-			<Text>E-48</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>E-48</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>E-48</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>E-48</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_KOREA</Tag>
 		<English>MBT (M48A3K)</English>
-		<French>
-			<Text>M48A3K</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M48A3K</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M48A3K</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M48A3K</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_TURKEY</Tag>
 		<English>MBT (M48A5T1)</English>
-		<French>
-			<Text>M48A5T1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M48A5T1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M48A5T1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M48A5T1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_PORTUGAL</Tag>
 		<English>MBT (M48A5)</English>
-		<French>
-			<Text>M48A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M48A5</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M48A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M48A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_ROME</Tag>
 		<English>MBT (Carro Armato M47)</English>
-		<French>
-			<Text>Carro Armato M47</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Carro Armato M47</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Carro Armato M47</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Carro Armato M47</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_SOUTH_CHINA</Tag>
 		<English>MBT (CM-11)</English>
-		<French>
-			<Text>CM-11</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>CM-11</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>CM-11</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>CM-11</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_SPAIN</Tag>
 		<English>MBT (M48A5E)</English>
-		<French>
-			<Text>M48A5E</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M48A5E</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M48A5E</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M48A5E</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_RUSSIA</Tag>
 		<English>MBT (T-64)</English>
-		<French>
-			<Text>T-64</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-64</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-64</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-64</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_TRANSOXIANA</Tag>
 		<English>MBT (T-64B)</English>
-		<French>
-			<Text>T-64B</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-64B</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-64B</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-64B</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_MONGOL</Tag>
 		<English>MBT (T-54/55)</English>
-		<French>
-			<Text>T-54/55</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-54/55</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-54/55</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-54/55</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_FINLAND</Tag>
 		<English>MBT (T-55 MK)</English>
-		<French>
-			<Text>T-55 MK</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-55 MK</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-55 MK</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-55 MK</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_MAYA</Tag>
 		<English>MBT (T-55 M)</English>
-		<French>
-			<Text>T-55 M</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-55 M</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-55 M</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-55 M</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_INCA</Tag>
 		<English>MBT (Tifon-2)</English>
-		<French>
-			<Text>Tifon-2</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Tifon-2</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Tifon-2</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Tifon-2</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_JAPAN</Tag>
 		<English>MBT (Type 61)</English>
-		<French>
-			<Text>MBT Type 61</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Typ 61</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>MBT Type 61</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>MBT Type 61</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_MALI</Tag>
 		<English>MBT (T-54)</English>
-		<French>
-			<Text>T-54</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-54</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-54</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-54</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_POLAND</Tag>
 		<English>MBT (T-55AM Merida)</English>
-		<French>
-			<Text>T-55AM Merida</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-55AM Merida</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-55AM Merida</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-55AM Merida</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_ARMENIA</Tag>
 		<English>MBT (T-55 AK)</English>
-		<French>
-			<Text>T-55 AK</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-55 AK</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-55 AK</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-55 AK</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_ETHIOPIA</Tag>
 		<English>MBT (T-55 M-1)</English>
-		<French>
-			<Text>T-55 M-1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-55 M-1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-55 M-1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-55 M-1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_HUNGARY</Tag>
 		<English>MBT (T-55 A(M))</English>
-		<French>
-			<Text>T-55 A(M)</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-55 A(M)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-55 A(M)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-55 A(M)</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_UKRAINE</Tag>
 		<English>MBT (T-55 AGM)</English>
-		<French>
-			<Text>T-55 AGM</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-55 AGM</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-55 AGM</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-55 AGM</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_CHINA</Tag>
 		<English>MBT (Type 59)</English>
-		<French>
-			<Text>Type 59</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 59</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 59</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 59</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_PERSIA</Tag>
 		<English>MBT (Safir 74)</English>
-		<French>
-			<Text>Safir 74</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Safir 74</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Safir 74</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Safir 74</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_ARABIA</Tag>
 		<English>MBT (T-54/55)</English>
-		<French>
-			<Text>T-54/55</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-54/55</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-54/55</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-54/55</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_BABYLON</Tag>
 		<English>MBT (T-55 Enigma)</English>
-		<French>
-			<Text>T-55 Enigma</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-55 Enigma</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-55 Enigma</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-55 Enigma</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_MUGHAL</Tag>
 		<English>MBT (Al Zarrar)</English>
-		<French>
-			<Text>Al Zarrar</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Al-Zarrar</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Al Zarrar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Al Zarrar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_CARTHAGE</Tag>
 		<English>MBT (T-54/55 modified)</English>
-		<French>
-			<Text>T-54/55 modified</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Modifizierter T-54/55</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-54/55 modified</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-54/55 modified</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_EGYPT</Tag>
 		<English>MBT (T-55E Ramses II)</English>
-		<French>
-			<Text>T-55E</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-55E Ramses II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-55E</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-55E</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:   UNITCLASS_MBT -->
 		<!-- BEGIN: UNITCLASS_IMPROVED_MBT -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT</Tag>
 		<English>Improved MBT</English>
-		<French>
-			<Text>Improved MBT</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Verbesserter Kampfpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Improved MBT</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Improved MBT</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_VIKING</Tag>
 		<English>Improved MBT (Stridsvagn 103)</English>
-		<French>
-			<Text>Improved MBT</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Stridsvagn 103</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Improved MBT</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Improved MBT</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_ISRAEL</Tag>
 		<English>Improved MBT (Magach 7)</English>
-		<French>
-			<Text>Magach 7</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Magach 7</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Magach 7</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Magach 7</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_CHINA</Tag>
 		<English>Improved MBT (Type 88)</English>
-		<French>
-			<Text>Type 88</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 88</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 88</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 88</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_MUGHAL</Tag>
 		<English>Improved MBT (Al Khalid)</English>
-		<French>
-			<Text>Al Khalid</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Al-Khalid</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Al Khalid</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Al Khalid</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_POLAND</Tag>
 		<English>Improved MBT (T-72M1D)</English>
-		<French>
-			<Text>T-72M1D</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-72M1D</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-72M1D</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-72M1D</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_FINLAND</Tag>
 		<English>Improved MBT (T-72M)</English>
-		<French>
-			<Text>T-72M</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-72M</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-72M</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-72M</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_BABYLON</Tag>
 		<English>Improved MBT (T-72 Asad Babil)</English>
-		<French>
-			<Text>T-72 Asad Babil</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-72 Asad Babil</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-72 Asad Babil</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-72 Asad Babil</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_ARMENIA</Tag>
 		<English>Improved MBT (T-72AV)</English>
-		<French>
-			<Text>T-72AV</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-72AV</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-72AV</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-72AV</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_INDIA</Tag>
 		<English>Improved MBT (T-72 Ajeya)</English>
-		<French>
-			<Text>T-72 Ajeya</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-72 Ajeya</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-72 Ajeya</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-72 Ajeya</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_MAYA</Tag>
 		<English>Improved MBT (T-72B)</English>
-		<French>
-			<Text>T-72B</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-72B</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-72B</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-72B</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_ETHIOPIA</Tag>
 		<English>Improved MBT (T-72UA1)</English>
-		<French>
-			<Text>T-72UA1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-72UA1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-72UA1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-72UA1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_HUNGARY</Tag>
 		<English>Improved MBT (T-72M1)</English>
-		<French>
-			<Text>T-72M1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-72M1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-72M1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-72M1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_MONGOL</Tag>
 		<English>Improved MBT (T-72)</English>
-		<French>
-			<Text>T-72</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-72</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-72</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-72</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_TRANSOXIANA</Tag>
 		<English>Improved MBT (T-72A)</English>
-		<French>
-			<Text>T-72A</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-72A</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-72A</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-72A</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_ENGLAND</Tag>
 		<English>Improved MBT (Chieftain Mk 10)</English>
-		<French>
-			<Text>Chieftain Mk 10</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Chieftain Mk 10</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Chieftain Mk 10</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Chieftain Mk 10</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_FRANCE</Tag>
 		<English>Improved MBT (AMX-30)</English>
-		<French>
-			<Text>AMX-30</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>AMX-30</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>AMX-30</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>AMX-30</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_ARAB</Tag>
 		<English>Improved MBT (AMX-30S)</English>
-		<French>
-			<Text>AMX-30</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>AMX-30S</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>AMX-30</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>AMX-30</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_JAPAN</Tag>
 		<English>Improved MBT (Type 74)</English>
-		<French>
-			<Text>MBT Type 74</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Type 74</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>MBT Type 74</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>MBT Type 74</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_GERMAN</Tag>
 		<English>Improved MBT (Leopard 1A5)</English>
-		<French>
-			<Text>Leopard 1A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 1A5</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 1A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 1A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_GREECE</Tag>
 		<English>Improved MBT (Leopard 1A3 GR)</English>
-		<French>
-			<Text>Leopard 1A3 GR</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 1A3 GR</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 1A3 GR</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 1A3 GR</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_TURKEY</Tag>
 		<English>Improved MBT (Leopard 1T Volkan)</English>
-		<French>
-			<Text>Leopard 1T Volkan</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 1T Volkan</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 1T Volkan</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 1T Volkan</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_ROME</Tag>
 		<English>Improved MBT (Leopard 1A2/5)</English>
-		<French>
-			<Text>Leopard 1A2/5</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 1A2/5</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 1A2/5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 1A2/5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_DUTCH</Tag>
 		<English>Improved MBT (Leopard 1A2)</English>
-		<French>
-			<Text>Leopard 1A2</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 1A2</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 1A2</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 1A2</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_AMERICA</Tag>
 		<English>Improved MBT (M60 Patton)</English>
-		<French>
-			<Text>M60 Patton</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M60 Patton</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M60 Patton</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M60 Patton</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_AUSTRIA</Tag>
 		<English>Improved MBT (M60A1)</English>
-		<French>
-			<Text>M60A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M60A1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M60A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M60A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_BERBER</Tag>
 		<English>Improved MBT (M60A3TTS)</English>
-		<French>
-			<Text>M60A3TTS</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M60A3TTS</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M60A3TTS</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M60A3TTS</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_OTTOMAN</Tag>
 		<English>Improved MBT (M60T Sabra)</English>
-		<French>
-			<Text>M60T Sabra</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M60T Sabra</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M60T Sabra</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M60T Sabra</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_EGYPT</Tag>
 		<English>Improved MBT (M60A3)</English>
-		<French>
-			<Text>M60A3</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>M60A3</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>M60A3</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>M60A3</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_INCA</Tag>
 		<English>Improved MBT (Tanque Argentino Mediano)</English>
-		<French>
-			<Text>Tanque Argentino Mediano</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Tanque Argentino Mediano</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Tanque Argentino Mediano</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Tanque Argentino Mediano</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_PERSIA</Tag>
 		<English>Improved MBT (Zulfiqar)</English>
-		<French>
-			<Text>Zulfiqar</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Zulfiqar</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Zulfiqar</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Zulfiqar</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_RUSSIA</Tag>
 		<English>Improved MBT (T-80 A)</English>
-		<French>
-			<Text>T-80 A</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-80 A</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-80 A</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-80 A</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_KOREA</Tag>
 		<English>Improved MBT (T-80U)</English>
-		<French>
-			<Text>T-80U</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-80U</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-80U</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-80U</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_UKRAINE</Tag>
 		<English>Improved MBT (T-84 Oplot-M)</English>
-		<French>
-			<Text>T-84 Oplot-M</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-84 Oplot-M</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-84 Oplot-M</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-84 Oplot-M</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:   UNITCLASS_IMPROVED_MBT -->
 		<!-- BEGIN: UNITCLASS_MODERN_ARMOR -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR</Tag>
 		<English>Modern MBT</English>
-		<French>
-			<Text>Blind&#233; moderne</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Kampfpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Unit&#224; corazzata:Unit&#224; corazzate</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Blindado moderno:Blindados modernos</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_KOREA</Tag>
 		<English>Modern MBT (K2 Black Panther)</English>
-		<French>
-			<Text>K2 Black Panther</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>K2 Schwarzer Panther</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>K2 Black Panther:K2 Black Panther</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>K2 Black Panther:K2 Black Panther</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_BRAZIL</Tag>
 		<English>Modern MBT (EE-T1 Os&#243;rio)</English>
-		<French>
-			<Text>EE-T1 Os&#243;rio</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>EE-T1 Os&#243;rio</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>EE-T1 Os&#243;rio</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>EE-T1 Os&#243;rio</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_GERMAN</Tag>
 		<English>Modern MBT (Leopard 2A7)</English>
-		<French>
-			<Text>Leopard 2A7</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 2A7</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2A7:Leopard 2A7</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2A7:Leopard 2A7</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_VIKING</Tag>
 		<English>Modern MBT (Stridsvagn 122)</English>
-		<French>
-			<Text>Leopard 2A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Stridsvagn 122</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2A5:Leopard 2A5</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2A5:Leopard 2A5</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_SPAIN</Tag>
 		<English>Modern MBT (Leopard 2E)</English>
-		<French>
-			<Text>Leopard 2E</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 2E</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2E</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2E</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_GREECE</Tag>
 		<English>Modern MBT (Leopard 2 HEL)</English>
-		<French>
-			<Text>Leopard 2 HEL</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 2 HEL</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2 HEL</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2 HEL</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_HUNGARY</Tag>
 		<English>Modern MBT (Leopard 2A7+)</English>
-		<French>
-			<Text>Leopard 2A7+</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 2A7+</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2A7+</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2A7+</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_ZULU</Tag>
 		<English>Modern MBT (Oliphant)</English>
-		<French>
-			<Text>Oliphant</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Olifant</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Oliphant</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Oliphant</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_AMERICA</Tag>
 		<English>Modern MBT (Abrams M1A1)</English>
-		<French>
-			<Text>Abrams M1A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Abrams M1A1</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Abrams M1A1:Abraham M1A1</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Abrams M1A1:Abraham M1A1</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_CHINA</Tag>
 		<English>Modern MBT (Type 99)</English>
-		<French>
-			<Text>Type 99</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Typ 99</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 99:Type 99</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 99:Type 99</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_MUGHAL</Tag>
 		<English>Modern MBT (Al Hyder)</English>
-		<French>
-			<Text>Al Hyder</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Al Hider</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Al Hyder</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Al Hyder</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_FRANCE</Tag>
 		<English>Modern MBT (AMX-56 Leclerc)</English>
-		<French>
-			<Text>AMX-56 Leclerc</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>AMX-56 Leclerc</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>AMX-56 Leclerc</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>AMX-56 Leclerc</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_ROME</Tag>
 		<English>Modern MBT (C1 Ariete)</English>
-		<French>
-			<Text>C1 Ariete</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>C1 Ariete</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>C1 Ariete</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>C1 Ariete</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_RUSSIA</Tag>
 		<English>Modern MBT (T-90A)</English>
-		<French>
-			<Text>T-90A</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-90A</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-90A</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-90A</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_ARMENIA</Tag>
 		<English>Modern MBT (T-90S)</English>
-		<French>
-			<Text>T-90S</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-90S</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-90S</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-90S</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_CARTHAGE</Tag>
 		<English>Modern MBT (T-90SA)</English>
-		<French>
-			<Text>T-90SA</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-90SA</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-90SA</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-90SA</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_INDIA</Tag>
 		<English>Modern MBT (T-90 Bhishma)</English>
-		<French>
-			<Text>T-90 Bhishma</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>T-90 Bhishma</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>T-90 Bhishma</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>T-90 Bhishma</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_JAPAN</Tag>
 		<English>Modern MBT (Type 90)</English>
-		<French>
-			<Text>MBT Type 90</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>MBT Typ 90</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>MBT Type 90</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>MBT Type 90</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_POLAND</Tag>
 		<English>Modern MBT (Leopard 2PL)</English>
-		<French>
-			<Text>Leopard 2PL</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 2PL</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2PL</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2PL</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_ISRAEL</Tag>
 		<English>Modern MBT (Merkava)</English>
-		<French>
-			<Text>Merkava MBT</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Merkava</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Merkava MBT</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Merkava MBT</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_ENGLAND</Tag>
 		<English>Modern MBT (Challenger II)</English>
-		<French>
-			<Text>Challenger II</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Challenger II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Challenger II</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Challenger II</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_AUSTRONESIA</Tag>
 		<English>Modern MBT (Leopard 2RI)</English>
-		<French>
-			<Text>Leopard 2RI</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 2RI</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2RI</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2RI</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_AUSTRIA</Tag>
 		<English>Modern MBT (Leopard 2A4)</English>
-		<French>
-			<Text>Leopard 2A4</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 2A4</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2A4</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2A4</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_DUTCH</Tag>
 		<English>Modern MBT (Leopard 2A6NL)</English>
-		<French>
-			<Text>Leopard 2A6NL</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 2A6NL</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2A6NL</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2A6NL</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_PORTUGAL</Tag>
 		<English>Modern MBT (Leopard 2A6)</English>
-		<French>
-			<Text>Leopard 2A6</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 2A6</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2A6</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2A6</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_TURKEY</Tag>
 		<English>Modern MBT (Altay)</English>
-		<French>
-			<Text>Altay MBT</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Altay MBT</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Altay MBT</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Altay MBT</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MODERN_ARMOR_FINLAND</Tag>
 		<English>Modern MBT (Leopard 2A4FIN)</English>
-		<French>
-			<Text>Leopard 2A4FIN</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Leopard 2A4FIN</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Leopard 2A4FIN</Text>
-			<Gender>Female</Gender>
-			<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Leopard 2A4FIN</Text>
-			<Gender>Male</Gender>
-			<Plural>0:1</Plural>
-		</Spanish>
 	</TEXT>
 	<!-- END:   UNITCLASS_MODERN_ARMOR -->
 	<!-- BEGIN:   UNITCLASS_FLAK -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK</Tag>
 		<English>Mobile AA</English>
-		<French>
-			<Text>AA Halftrack</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Flugabwehrpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>AA Halftrack</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>AA Halftrack</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_ENGLAND</Tag>
 		<English>Mobile AA (Crusader III AA)</English>
-		<French>
-			<Text>Crusader III AA</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Crusader III AA</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Crusader III AA</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Crusader III AA</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_FRANCE</Tag>
 		<English>Mobile AA (25 mm Hotchkiss AA Gun)</English>
-		<French>
-			<Text>25 mm Hotchkiss AA Gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Hotchkiss 25-mm-Flugabwehrpanzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>25 mm Hotchkiss AA Gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>25 mm Hotchkiss AA Gun</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_GERMANY</Tag>
 		<English>Mobile AA (Flakpanzer IV Wirbelwind)</English>
-		<French>
-			<Text>Flakpanzer IV Wirbelwind</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Flakpanzer IV</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Flakpanzer IV Wirbelwind</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Flakpanzer IV Wirbelwind</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_HUNGARY</Tag>
 		<English>Mobile AA (40M Nimrod)</English>
-		<French>
-			<Text>40M Nimrod</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>40M Nimrod</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>40M Nimrod</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>40M Nimrod</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_JAPAN</Tag>
 		<English>Mobile AA (Type 98 Ko-Hi)</English>
-		<French>
-			<Text>Type 98 Ko-Hi</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Typ 98 20-mm-Flak-Halbkettenfahrzeug</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Type 98 Ko-Hi</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Type 98 Ko-Hi</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_ROME</Tag>
 		<English>Mobile AA (Autocannone da 90/53)</English>
-		<French>
-			<Text>Autocannone da 90/53</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Semovente 90/53</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Autocannone da 90/53</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Autocannone da 90/53</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_RUSSIA</Tag>
 		<English>Mobile AA (ZSU-37)</English>
-		<French>
-			<Text>ZSU-37</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>ZSU-37</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>ZSU-37</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>ZSU-37</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FLAK_VIKING</Tag>
 		<English>Mobile AA (Landsverk L-62)</English>
-		<French>
-			<Text>Landsverk L-62</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Landsverk L-62</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Landsverk L-62</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Landsverk L-62</Text>
-			<Gender>Male</Gender>
-			<Plural>0:0</Plural>
-		</Spanish>
 	</TEXT>	
 	<!-- END:   UNITCLASS_FLAK -->
 	<!-- BEGIN:   UNITCLASS_EARLY_SAM -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_SAM</Tag>
 		<English>Mobile SAM</English>
-		<French>
-			<Text>SAM Mobile</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>FlaRak-Startfahrzeug</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mobile SAM</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Movil SAM</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_SAM_AMERICA</Tag>
 		<English>Mobile SAM (MIM-72 Chaparral)</English>
-		<French>
-			<Text>MIM-72 Chaparral</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>MIM-72 Chaparral</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>MIM-72 Chaparral</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>MIM-72 Chaparral</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_SAM_CHINA</Tag>
 		<English>Mobile SAM (HQ-61)</English>
-		<French>
-			<Text>HQ-61</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>HQ-61</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>HQ-61</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>HQ-61</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_SAM_RUSSIA</Tag>
 		<English>Mobile SAM (S-125 Pechora)</English>
-		<French>
-			<Text>S-125 Pechora</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>S-125 Pechora</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>S-125 Pechora</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>S-125 Pechora</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>	
 	<!-- END:   UNITCLASS_EARLY_SAM -->
 	<!-- BEGIN:   UNITCLASS_ADVANCED_SAM -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILESAM</Tag>
 		<English>Advanced SAM</English>
-		<French>
-			<Text>SAM Mobile</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>Verbessertes FlaRak-Startfahrzeug</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>Mobile SAM</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Movil SAM</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILESAM_AMERICA</Tag>
 		<English>Advanced SAM (MIM-104 Patriot)</English>
-		<French>
-			<Text>SAM Mobile</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>MIM-104 Patriot</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>MIM-104 Patriot</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>MIM-104 Patriot</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILESAM_CHINA</Tag>
 		<English>Advanced SAM (HQ-9)</English>
-		<French>
-			<Text>HQ-9</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>HQ-9</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>HQ-9</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>HQ-9</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILESAM_PATRIOT</Tag>
 		<English>Advanced SAM (MIM-104 PAC-2)</English>
-		<French>
-			<Text>MIM-104 PAC-2</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>MIM-104 PAC-2</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>MIM-104 PAC-2</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>MIM-104 PAC-2</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILESAM_RUSSIA</Tag>
 		<English>Advanced SAM (S-400 Triumf)</English>
-		<French>
-			<Text>S-400 Triumf</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>S-400 Triumf</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>S-400 Triumf</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>S-400 Triumf</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILESAM_S300</Tag>
 		<English>Advanced SAM (S-300)</English>
-		<French>
-			<Text>S-300</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
 		<German>
 			<Text>S-300</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-		<Italian>
-			<Text>S-300</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>S-300</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
 	</TEXT>	
 	<!-- END:   UNITCLASS_ADVANCED_SAM -->
 </Civ4GameText>

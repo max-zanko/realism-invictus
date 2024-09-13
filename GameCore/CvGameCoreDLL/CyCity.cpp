@@ -798,9 +798,9 @@ int CyCity::getBaseGreatPeopleRate()
 	return m_pCity ? m_pCity->getBaseGreatPeopleRate() : -1;
 }
 
-int CyCity::getGreatPeopleRate()
+long CyCity::getGreatPeopleRate()
 {
-	return m_pCity ? m_pCity->getGreatPeopleRate() : -1;
+	return m_pCity ? m_pCity->getGreatPeopleRate() / 100 : -1;
 }
 
 int CyCity::getTotalGreatPeopleRateModifier()

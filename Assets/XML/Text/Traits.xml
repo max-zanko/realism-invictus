@@ -5,168 +5,111 @@
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FREE_XP</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_UnitName Receive %D2_Change Experience Points</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]Ces unit&#233;s (%s1_UnitName) b&#233;n&#233;ficient de %D2_Change EXP</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_UnitName erhalten %D2_Change Erfahrungspunkte</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]Le %s1:2_UnitName ricevono %D2_Change [NUM1:punto esperienza:punti esperienza]</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_UnitName [NUM1:nuevo:nueva:nuevos:nuevas] recibe %D2_Change [NUM1:punto de experiencia:puntos de experiencia]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MILITARY_PRODUCTION_MODIFIER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Mod%% Military Unit Production</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Mod%% de production d'unit&#233;s militaires</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Mod%% Produktion von Militäreinheiten</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Mod%% Military Unit Production</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Mod%% Military Unit Production</Spanish>
 	</TEXT>
 	<!-- MOD - START - Trait Coast Trade Routes -->
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_COASTAL_TRADE_ROUTES</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change Trade Routes in All Coastal Cities</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change Routes commerciales dans toutes les villes c&#244;ti&#232;res</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change Handelswege in allen K&#252;stenst&#228;dten</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change rotte commerciali in tutte le citt&#224; costiere</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change rutas comerciales en todas las ciudades costeras</Spanish>
 	</TEXT>
 	<!-- MOD - END - Trait Coast Trade Routes -->
 	<!-- MOD - START - Trait City Yield Bonuses -->
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CITY_YIELD_BONUSES</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%F2_yield on city plot</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%F2_yield on city plot</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%F2_yield auf Stadtfeld</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%F2_yield on city plot</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%F2_yield on city plot</Spanish>
 	</TEXT>
 	<!-- MOD - END - Trait City Yield Bonuses -->
 	<!-- MOD - START - Trait Attitude Modifier -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_TRAIT</Tag>
 		<English>%D1: "We find you really charming" (from traits)</English>
-		<French>%D1 from traits</French>
 		<German>%D1: "Wir finden Sie sehr charmant" (aus Merkmalen)</German>
-		<Italian>%D1 from traits</Italian>
-		<Spanish>%D1 from traits</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_TRAIT_NEG</Tag>
 		<English>%D1: "We find you really hard to deal with" (from traits)</English>
-		<French>%D1 from traits</French>
 		<German>%D1: "Wir finden es sehr schwer, mit Ihnen umzugehen" (aus Merkmalen)</German>
-		<Italian>%D1 from traits</Italian>
-		<Spanish>%D1 from traits</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_ATTITUDE</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1 to diplomatic relations</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1 to diplomatic relations</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1 zu diplomatischen Beziehungen</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1 to diplomatic relations</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1 to diplomatic relations</Spanish>
 	</TEXT>
 	<!-- MOD - END - Trait Attitude Modifier -->
 		<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_FIRST_IMPRESSION</Tag>
 		<English>%D1: "A first impression is a lasting one."</English>
-		<French>%D1: "C'est la premi&#232;re impression qui compte."</French>
 		<German>%D1: "Der erste Eindruck z&#228;hlt."</German>
-		<Italian>%D1: "La prima impressione &#232; quella che conta."</Italian>
-		<Spanish>%D1: "La primera impresi&#243;n es la que cuenta."</Spanish>
 	</TEXT>
 	<!-- advc.sha: Removed the déjà from French translation. -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_TEAM_SIZE</Tag>
 		<English>%D1: "Your team is too big."</English>
-		<French>%D1: "Votre &#233;quipe est trop grande."</French>
 		<German>%D1: "Euer Team ist zu groß."</German>
-		<Italian>%D1: "La tua squadra &#232; troppo grande."</Italian>
-		<Spanish>%D1: "Tu equipo es demasiado grande."</Spanish>
 	</TEXT>
 	<!-- advc.sha: Text was "Your small civilization is no threat to us".
 		 A bit misleading; it's not a matter of size. -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_BETTER_RANK</Tag>
 		<English>%D1: "You're hardly a threat to us."</English>
-		<French>%D1: "Vous ne nous posez aucune menace."</French>
 		<German>%D1: "Ihr seid kaum eine Bedrohung f&#252;r uns."</German>
-		<Italian>%D1: "Non ci ponete alcuna minaccia."</Italian>
-		<Spanish>%D1: "No supon&#233;is ninguna amenaza para nosotros."</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GOOD_ATTITUDE_TOWARDS</Tag>
 		<English>%s1_attitude ([COLOR_POSITIVE_TEXT]+%d2[COLOR_REVERT]) towards %s3_leader</English>
-		<French>%s1_attitude ([COLOR_POSITIVE_TEXT]+%d2[COLOR_REVERT]) envers %s3_leader</French>
 		<German>%s1_attitude ([COLOR_POSITIVE_TEXT]+%d2[COLOR_REVERT]) gegen&#252;ber %s3_leader</German>
-		<Italian>%s1_attitude ([COLOR_POSITIVE_TEXT]+%d2[COLOR_REVERT]) confronti di %s3_leader</Italian>
-		<Spanish>Actitud hacia %s3_leader: %s1_attitude ([COLOR_POSITIVE_TEXT]+%d2[COLOR_REVERT])</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BAD_ATTITUDE_TOWARDS</Tag>
 		<English>%s1_attitude ([COLOR_WARNING_TEXT]%d2[COLOR_REVERT]) towards %s3_leader</English>
-		<French>%s1_attitude ([COLOR_WARNING_TEXT]%d2[COLOR_REVERT]) envers %s3_leader</French>
 		<German>%s1_attitude ([COLOR_WARNING_TEXT]%d2[COLOR_REVERT]) gegen&#252;ber %s3_leader</German>
-		<Italian>%s1_attitude ([COLOR_WARNING_TEXT]%d2[COLOR_REVERT]) confronti di %s3_leader</Italian>
-		<Spanish>Actitud hacia %s3_leader: %s1_attitude ([COLOR_WARNING_TEXT]%d2[COLOR_REVERT])</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POSITIVE_NEUTRAL_ATTITUDE_TOWARDS</Tag>
 		<English>%s1_attitude (+%d2) towards %s3_leader</English>
-		<French>%s1_attitude (+%d2) envers %s3_leader</French>
 		<German>%s1_attitude (+%d2) gegen&#252;ber %s3_leader</German>
-		<Italian>%s1_attitude (+%d2) confronti di %s3_leader</Italian>
-		<Spanish>Actitud hacia %s3_leader: %s1_attitude (+%d2)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_NEGATIVE_NEUTRAL_ATTITUDE_TOWARDS</Tag>
 		<English>%s1_attitude (%d2) towards %s3_leader</English>
-		<French>%s1_attitude (%d2) envers %s3_leader</French>
 		<German>%s1_attitude (%d2) gegen&#252;ber %s3_leader</German>
-		<Italian>%s1_attitude (%d2) confronti di %s3_leader</Italian>
-		<Spanish>Actitud hacia %s3_leader: %s1_attitude (%d2)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ZERO_ATTITUDE_TOWARDS</Tag>
 		<English>%s1_attitude (+/- 0) towards %s2_leader</English>
-		<French>%s1_attitude (+/- 0) envers %s2_leader</French>
 		<German>%s1_attitude (+/- 0) gegen&#252;ber %s2_leader</German>
-		<Italian>%s1_attitude (+/- 0) confronti di %s2_leader</Italian>
-		<Spanish>Actitud hacia %s3_leader: %s1_attitude (+/- 0)</Spanish>
 	</TEXT>
 	<!-- advc.sha: Works differently in AdvCiv, and "we feel threatened by
 		 your large civ" no longer fits well. -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_WORSE_RANK</Tag>
 		<English>%D1: "You're getting ahead of us."</English>
-		<French>%D1: "Vous &#234;tes en train de nous d&#233;passer."</French>
 		<German>%D1: "Ihr seid dabei uns zu &#252;berfl&#252;geln."</German>
-		<Italian>%D1: "Ci state scavalcando."</Italian>
-		<Spanish>%D1: "Nos est&#225;is aventajando."</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_LOST_WAR</Tag>
 		<English>%D1: "The war is going badly for us."</English>
-		<French>%D1: "Nous perdons la guerre."</French>
 		<German>%D1: "Dieser Krieg verl&#228;uft ung&#252;nstig f&#252;r uns."</German>
-		<Italian>%D1: "La guerra sta andando male per noi."</Italian>
-		<Spanish>%D1: "Nos va mal en esta guerra."</Spanish>
 	</TEXT>
 	<!-- MOD - START - Trait Upgrade Modifier -->
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_UPGRADE_MODIFIER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% cost for unit upgrade</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% cost for unit upgrade</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% Einheiten-Modernisierungskosten</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% cost for unit upgrade</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% cost for unit upgrade</Spanish>
 	</TEXT>
 	<!-- MOD - END - Trait Upgrade Modifier -->
 	<!-- MOD - START - Trait Golden Age Modifier -->
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GOLDEN_AGE_MODIFIER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to Golden Age length</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to Golden Age length</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% zur Länge des Goldenen Zeitalters</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to Golden Age length</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to Golden Age length</Spanish>
 	</TEXT>
 	<!-- MOD - END - Trait Golden Age Modifier -->
 	<!-- MOD - START - Trait Worker Speed Modifier -->
@@ -180,28 +123,19 @@
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_TRADE_ROUTE_MODIFIER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to trade route income</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to trade route income</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% zum Einkommen durch Handelswege</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to trade route income</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to trade route income</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FOREIGN_TRADE_ROUTE_MODIFIER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to foreign trade route income</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to foreign trade route income</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% zum Einkommen durch Außenhandelswege</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to foreign trade route income</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to foreign trade route income</Spanish>
 	</TEXT>
 	<!-- MOD - END - Trait Trade Modifier -->
 	<!-- MOD - START - Trait UnitClass enabled (no prereq Civic) -->
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_UNITCLASS_WITHOUT_CIVIC</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]Enables %s1_Unit without prerequisite Civics</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]Enables %s1_Unit without prerequisite Civics</French>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]Enables %s1_Unit ohne Voraussetzung der Staatsbürgerschaft</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]Enables %s1_Unit without prerequisite Civics</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]Enables %s1_Unit without prerequisite Civics</Spanish>
 	</TEXT>
 	<!-- MOD - END - Trait UnitClass enabled (no prereq Civic) -->
 </Civ4GameText>

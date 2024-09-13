@@ -6293,6 +6293,10 @@
 					<UnitType>UNIT_LIGHT_INFANTRY_AFRO_MIDDLE_EAST</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_COMMANDO</UnitClassType>
+					<UnitType>UNIT_COMMANDO_MIDDLE_EAST</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_MACHINE_GUN</UnitClassType>
 					<UnitType>UNIT_MACHINE_GUN_MIDDLE_EAST</UnitType>
 				</Unit>

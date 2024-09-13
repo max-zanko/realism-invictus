@@ -7,46 +7,31 @@
 		<!--  parameters : s1 = Religion Name, s2 = City Name -->
 		<Tag>TXT_KEY_RM_RELIGION_BANISHED</Tag>
 		<English>The religion [COLOR_CYAN]%s1[COLOR_REVERT] in [COLOR_CYAN]%s2[COLOR_REVERT] has been banished by a dominant religion!</English>
-		<French>La religion [COLOR_CYAN]%s1[COLOR_REVERT] dans [COLOR_CYAN]%s2[COLOR_REVERT] a ete banni par une religion dominante!</French>
 		<German>Die Religion [COLOR_CYAN]%s1[COLOR_REVERT] in [COLOR_CYAN]%s2[COLOR_REVERT] wurde von einer dominanten Religion vertrieben!</German>
-		<Italian>The religion [COLOR_CYAN]%s1[COLOR_REVERT] in [COLOR_CYAN]%s2[COLOR_REVERT] has been banished by a dominant religion!</Italian>
-		<Spanish>The religion [COLOR_CYAN]%s1[COLOR_REVERT] in [COLOR_CYAN]%s2[COLOR_REVERT] has been banished by a dominant religion!</Spanish>
 	</TEXT>
 	<TEXT>
 		<!--  parameters : s1 = Religion Name, s2 = City Name -->
 		<Tag>TXT_KEY_RM_HOLY_CITY_BANISHED</Tag>
 		<English>The religion [COLOR_CYAN]%s1[COLOR_REVERT] has lost its holy city in [COLOR_CYAN]%s2[COLOR_REVERT]!</English>
-		<French>La religion [COLOR_CYAN]%s1[COLOR_REVERT] a perdu sa ville sainte dans [COLOR_CYAN]%s2[COLOR_REVERT]!</French>
 		<German>Die Religion [COLOR_CYAN]%s1[COLOR_REVERT] hat ihre Heilige Stadt in [COLOR_CYAN]%s2[COLOR_REVERT] verloren!</German>
-		<Italian>The religion [COLOR_CYAN]%s1[COLOR_REVERT] has lost its holy city in [COLOR_CYAN]%s2[COLOR_REVERT]!</Italian>
-		<Spanish>The religion [COLOR_CYAN]%s1[COLOR_REVERT] has lost its holy city in [COLOR_CYAN]%s2[COLOR_REVERT]!</Spanish>
 	</TEXT>
 	<TEXT>
 		<!--  parameters : s1 = Religion Name -->
 		<Tag>TXT_KEY_RM_HOLY_CITY_BANISHED_UNKNOWN</Tag>
 		<English>The religion [COLOR_CYAN]%s1[COLOR_REVERT] has lost its holy city somewhere in a foreign country!</English>
-		<French>La religion [COLOR_CYAN]%s1[COLOR_REVERT] a perdu sa ville sainte quelque part dans un pays &#233;tranger !</French>
 		<German>Die Religion [COLOR_CYAN]%s1[COLOR_REVERT] hat ihre Heilige Stadt verloren, irgendwo in einem fernen Land!</German>
-		<Italian>The religion [COLOR_CYAN]%s1[COLOR_REVERT] has lost its holy city somewhere in a foreign country!</Italian>
-		<Spanish>The religion [COLOR_CYAN]%s1[COLOR_REVERT] has lost its holy city somewhere in a foreign country!</Spanish>
 	</TEXT>
 	<TEXT>
 		<!--  parameters : s1 = City Names, 2 = Religion Name  -->
 		<Tag>TXT_KEY_RM_HOLYCITY_RESPAWN</Tag>
 		<English>The city of [COLOR_CYAN]%s1[COLOR_REVERT] became the new Holy City of the religion [COLOR_CYAN]%s2[COLOR_REVERT]!</English>
-		<French>La ville [COLOR_CYAN]%s1[COLOR_REVERT] est devenue la nouvelle ville sainte de la religion [COLOR_CYAN]%s2[COLOR_REVERT]!</French>
 		<German>Die Stadt [COLOR_CYAN]%s1[COLOR_REVERT] wurde zur neuen Heilgen Stadt der Religion [COLOR_CYAN]%s2[COLOR_REVERT] erklärt!</German>
-		<Italian>The city of [COLOR_CYAN]%s1[COLOR_REVERT] became the new Holy City of the religion [COLOR_CYAN]%s2[COLOR_REVERT]!</Italian>
-		<Spanish>The city of [COLOR_CYAN]%s1[COLOR_REVERT] became the new Holy City of the religion [COLOR_CYAN]%s2[COLOR_REVERT]!</Spanish>
 	</TEXT>
 	<TEXT>
 		<!--  parameters : s1 = Religion Name  -->
 		<Tag>TXT_KEY_RM_HOLYCITY_RESPAWN_UNKNOWN</Tag>
 		<English>A city in a foreign country has been declared to be the new Holy City of the religion [COLOR_CYAN]%s1[COLOR_REVERT]!</English>
-		<French>Une ville dans un pays &#233;tranger a &#233;t&#233; choisi pour &#234;tre la nouvelle ville sainte de la religion [COLOR_CYAN]%s1[COLOR_REVERT]!</French>
 		<German>In einem fernen Land wurde eine Stadt zur neuen Heilgen Stadt der Religion [COLOR_CYAN]%s1[COLOR_REVERT] ernannt!</German>
-		<Italian>A city in a foreign country has been declared to be the new Holy City of the religion [COLOR_CYAN]%s1[COLOR_REVERT]!</Italian>
-		<Spanish>A city in a foreign country has been declared to be the new Holy City of the religion [COLOR_CYAN]%s1[COLOR_REVERT]!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_HOLY_CITY_INFLUENCE</Tag>

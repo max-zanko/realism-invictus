@@ -371,7 +371,7 @@ public:
 	void changeNumGreatPeople(int iChange);															
 
 	int getBaseGreatPeopleRate() const;																		// Exposed to Python
-	int getGreatPeopleRate() const;																				// Exposed to Python
+	long getGreatPeopleRate() const;																				// Exposed to Python
 	int getTotalGreatPeopleRateModifier() const;													// Exposed to Python
 	void changeBaseGreatPeopleRate(int iChange);										// Exposed to Python
 
@@ -1332,7 +1332,7 @@ protected:
 	int m_iNumGreatPeople;
 	int m_iBaseGreatPeopleRate;
 	int m_iGreatPeopleRateModifier;
-	int m_iGreatPeopleProgress;
+	long m_iGreatPeopleProgress;
 	int m_iNumWorldWonders;
 	int m_iNumTeamWonders;
 	int m_iNumNationalWonders;

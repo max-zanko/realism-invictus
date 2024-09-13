@@ -124527,6 +124527,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -124534,6 +124535,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -124740,6 +124742,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -124747,6 +124750,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_MIDDLE_EAST</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -124953,6 +124957,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -124960,6 +124965,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_SOUTH_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -125166,6 +125172,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -125173,6 +125180,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_BRAZIL</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -125379,6 +125387,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -125386,6 +125395,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_ENGLAND_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -125592,6 +125602,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -125599,6 +125610,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_FRANCE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -125805,6 +125817,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -125812,6 +125825,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_GERMAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_GERMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -126018,6 +126032,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -126025,6 +126040,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_INDIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_INDIA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -126231,6 +126247,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -126238,6 +126255,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_ROME</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_ROME_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -126444,6 +126462,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -126451,6 +126470,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_RUSSIA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -126658,6 +126678,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -126665,6 +126686,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_UKRAINE</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_UKRAINE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -126873,6 +126895,7 @@
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_RECON</Combat>
+			<PromoCombat>UNITCOMBAT_GUN</PromoCombat>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -126880,6 +126903,7 @@
 			<Description>TXT_KEY_UNIT_COMMANDO_ISRAEL</Description>
 			<Civilopedia>TXT_KEY_UNIT_COMMANDO_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COMMANDO_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_COMMANDO_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>

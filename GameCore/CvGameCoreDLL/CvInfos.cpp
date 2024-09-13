@@ -4662,6 +4662,7 @@ m_iUnitClassType(NO_UNITCLASS),
 m_iSpecialUnitType(NO_SPECIALUNIT),
 m_iUnitCaptureClassType(NO_UNITCLASS),
 m_iUnitCombatType(NO_UNITCOMBAT),
+m_iUnitPromoCombatType(NO_UNITCOMBAT),
 m_iDomainType(NO_DOMAIN),
 m_iDefaultUnitAIType(NO_UNITAI),
 m_iInvisibleType(NO_INVISIBLE),
@@ -5203,6 +5204,11 @@ int CvUnitInfo::getUnitCaptureClassType() const
 int CvUnitInfo::getUnitCombatType() const
 {
 	return m_iUnitCombatType;
+}
+
+int CvUnitInfo::getUnitPromoType() const
+{
+	return m_iUnitPromoCombatType;
 }
 
 int CvUnitInfo::getDomainType() const
@@ -6251,6 +6257,7 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iSpecialUnitType);
 	stream->Read(&m_iUnitCaptureClassType);
 	stream->Read(&m_iUnitCombatType);
+	stream->Read(&m_iUnitPromoCombatType);	
 	stream->Read(&m_iDomainType);
 	stream->Read(&m_iDefaultUnitAIType);
 	stream->Read(&m_iInvisibleType);
@@ -6740,6 +6747,7 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iSpecialUnitType);
 	stream->Write(m_iUnitCaptureClassType);
 	stream->Write(m_iUnitCombatType);
+	stream->Write(m_iUnitPromoCombatType);	
 	stream->Write(m_iDomainType);
 	stream->Write(m_iDefaultUnitAIType);
 	stream->Write(m_iInvisibleType);
@@ -7024,6 +7032,9 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(szTextVal, "Combat");
 	m_iUnitCombatType = pXML->FindInInfoClass(szTextVal);
+	
+	pXML->GetChildXmlValByName(szTextVal, "PromoCombat");
+	m_iUnitPromoCombatType = pXML->FindInInfoClass(szTextVal);	
 
 	pXML->GetChildXmlValByName(szTextVal, "Domain");
 	m_iDomainType = pXML->FindInInfoClass(szTextVal);

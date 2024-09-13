@@ -4,4570 +4,1720 @@
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_BARBARIAN</Tag>
     <English>Archer (Savage)</English>
-    <French>
-      <Text>Barbarian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Wilder Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Barbarian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Barbarian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_HAIDA_INUIT</Tag>
     <English>Archer (Inuit Bowman)</English>
-    <French>
-      <Text>Inuit Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Inuit-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Inuit Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Inuit Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_LITHUANIA</Tag>
     <English>Archer (Baltic)</English>
-    <French>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Baltischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
    <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_FILIPINO</Tag>
     <English>Archer (Ilongot)</English>
-    <French>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Ilongot-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT> 
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_POLYNESIA</Tag>
     <English>Archer (Melanesian)</English>
-    <French>
-      <Text>Melanesian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Melanesischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Melanesian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Melanesian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_ARMENIA</Tag>
     <English>Archer (Azaku Netadzik)</English>
-    <French>
-      <Text>Azaku Netadzik</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Azaku Netadzik</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Azaku Netadzik</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Azaku Netadzik</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_ISRAEL</Tag>
     <English>Archer (Judean)</English>
-    <French>
-      <Text>Judean</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Jud&#228;ischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Judean</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Judean</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_MAYA</Tag>
     <English>Archer (Mayapan)</English>
-    <French>
-      <Text>Mayapan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mayapanischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mayapan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mayapan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_SIBERIA</Tag>
     <English>Archer (Ayat)</English>
-    <French>
-      <Text>Siberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Sibirischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Siberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Siberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_ETHIOPIA</Tag>
     <English>Archer (Axumite)</English>
-    <French>
-      <Text>Axumite</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Aksumitischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Axumite</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Axumite</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_BABYLON</Tag>
     <English>Archer (Akkadian)</English>
-    <French>
-      <Text>Akkadian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Akkadischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Akkadian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Akkadian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_KHMER</Tag>
     <English>Archer (Khmer Loeu)</English>
-    <French>
-      <Text>Khmer Loeu</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Khmer Loeu-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Khmer Loeu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Khmer Loeu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_AUSTRONESIA</Tag>
     <English>Archer (Sunda)</English>
-    <French>
-      <Text>Austronesian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Sundanesischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Austronesian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Austronesian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_TUPI</Tag>
     <English>Archer (Amazonian)</English>
-    <French>
-      <Text>Tupi</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Amazonas-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Tupi</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Tupi</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_ARAWAK</Tag>
     <English>Archer (Taino)</English>
-    <French>
-      <Text>Taino</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Ta&#237;no-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Taino</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Taino</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_PATAGONIA</Tag>
     <English>Archer (Tehuelche)</English>
-    <French>
-      <Text>Tehuelche</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Tehuelche-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Tehuelche</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Tehuelche</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_NATIVE_NORTH</Tag>
     <English>Archer (Tribal)</English>
-    <French>
-      <Text>Tribal</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Stammesbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Tribal</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Tribal</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_ALGONQUIN</Tag>
     <English>Archer (Micmacs)</English>
-    <French>
-      <Text>Micmacs</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mi'kmaq-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Micmacs</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Micmacs</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_APACHE</Tag>
     <English>Archer (Jicarilla)</English>
-    <French>
-      <Text>Jicarilla</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Jicarilla-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Jicarilla</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Jicarilla</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_CHEROKEE</Tag>
     <English>Archer (Anikawi)</English>
-    <French>
-      <Text>Anikawi</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>AniKawi-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Anikawi</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Anikawi</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_ABORIGINE</Tag>
     <English>Archer (Oceanian)</English>
-    <French>
-      <Text>Oceanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Ozeanischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Oceanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Oceanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_BANTU</Tag>
     <English>Archer (Luba)</English>
-    <French>
-      <Text>Luba</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Baluba-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Luba</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Luba</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_MALI</Tag>
     <English>Archer (Manden)</English>
-    <French>
-      <Text>Manden</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Manden-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Manden</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Manden</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_ZULU</Tag>
     <English>Archer (Xhosa)</English>
-    <French>
-      <Text>Zulu</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Xhosa-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Zulu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Zulu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_SPAIN</Tag>
     <English>Archer (Celtiberian)</English>
-    <French>
-      <Text>Celtiberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Keltiberischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Celtiberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Celtiberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_PORTUGAL</Tag>
     <English>Archer (Lusitanian)</English>
-    <French>
-      <Text>Lusitanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Lusitanischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Lusitanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Lusitanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_INCAN</Tag>
     <English>Archer (Andean)</English>
-    <French>
-      <Text>Andean</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Anden-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Andean</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Andean</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_GREECE</Tag>
     <English>Archer (Toxotes)</English>
-    <French>
-      <Text>City Militia</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Toxotes-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>City Militia</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>City Militia</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_ROMAN</Tag>
     <English>Archer (Polybian Sagittarii)</English>
-    <French>
-      <Text>Polybian Sagittarii</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Polybischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Polybian Sagittarii</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Polybian Sagittarii</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_POLAND</Tag>
     <English>Archer (Lucznik)</English>
-    <French>
-      <Text>Polish</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Polnischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Polish</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Polish</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_FRANCE</Tag>
     <English>Archer (Frankish)</English>
-    <French>
-      <Text>Gallic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Fr&#228;nkischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Gallic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Gallic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_ENGLAND</Tag>
     <English>Archer (Ceorl)</English>
-    <French>
-      <Text>Brigantes</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Ceorl-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Brigantes</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Brigantes</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_GERMAN</Tag>
     <English>Archer (Germanic)</English>
-    <French>
-      <Text>Germanic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Germanischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Germanic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Germanic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_VIKING</Tag>
     <English>Archer (Nordic)</English>
-    <French>
-      <Text>Nordic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Nordischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Nordic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Nordic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_JAPAN</Tag>
     <English>Archer (Jomon)</English>
-    <French>
-      <Text>Jomon</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Jomon-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Jomon</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Jomon</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_RUSSIAN_ARCHER</Tag>
     <English>Archer (Slavic)</English>
-    <French>
-      <Text>Slavic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Slawischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Slavic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Slavic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_PERSIAN</Tag>
     <English>Archer (Thanvabara)</English>
-    <French>
-      <Text>Thanvabara</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Thanvabara</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Thanvabara</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Thanvabara</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_PONTUS</Tag>
     <English>Archer (Laz)</English>
-    <French>
-      <Text>Laz</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Lasischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Laz</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Laz</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_MONGOL</Tag>
     <English>Archer (Steppe)</English>
-    <French>
-      <Text>Archer des Steppes</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Steppenbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Steppe</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Steppe</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_HUN</Tag>
     <English>Archer (Nomadic)</English>
-    <French>
-      <Text>Nomadic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Nomadischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Nomadic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Nomadic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_OTTOMAN</Tag>
     <English>Archer (Turkic)</English>
-    <French>
-      <Text>Archer Turc</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>T&#252;rkischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_INDIAN_ARCHER</Tag>
     <English>Archer (Patiyodha)</English>
-    <French>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Indischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_DRAVIDIAN</Tag>
     <English>Archer (Tamil Patiyodha)</English>
-    <French>
-      <Text>Patiyodha Tamoul</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Dravidischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_CELTIC</Tag>
     <English>Archer (Sotaroas)</English>
-    <French>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Sotaroas</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_DUTCH</Tag>
     <English>Archer (Belgae Sotaroas)</English>
-    <French>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Belgae-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_EGYPTIAN</Tag>
     <English>Archer (Nile)</English>
-    <French>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Nilbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_NUBIA</Tag>
     <English>Archer (Kermanite)</English>
-    <French>
-      <Text>Kermanite</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Nubischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Kermanite</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Kermanite</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_BERBER</Tag>
     <English>Archer (Garamantian)</English>
-    <French>
-      <Text>Garamantian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Garamantischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Garamantian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Garamantian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_ARABIA</Tag>
     <English>Archer (Semitic)</English>
-    <French>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Semitischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CHOSON_ARCHER</Tag>
     <English>Archer (Samhan)</English>
-    <French>
-      <Text>Archer Hwarang</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Samhan-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Choson</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Choson</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CHINESE_ARCHER</Tag>
     <English>Archer (Chinese)</English>
-    <French>
-      <Text>Archer Asiatique</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Asiatischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Asian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Asian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_NATIVE_ARCHER</Tag>
     <English>Archer (Tlahhuitolli)</English>
-    <French>
-      <Text>Tlahhuitolli</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Tlahhuitolli-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Tlahhuitolli</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Tlahhuitolli</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_CARTHAGE</Tag>
     <English>Archer (Libyan)</English>
-    <French>
-      <Text>Lybian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Lybischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Lybian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Lybian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <!-- END:   UNITCLASS_ARCHER -->
  <!-- BEGIN: UNITCLASS_COMPOSITE_BOWMAN -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN</Tag>
     <English>Composite Bowman</English>
-    <French>
-      <Text>Composite</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Kompositbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Composite</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Composite</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_AFRICAN</Tag>
     <English>Composite Bowman (African)</English>
-    <French>
-      <Text>African</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Afrikanischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>African</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>African</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_FILIPINO</Tag>
     <English>Composite Bowman (Sambal)</English>
-    <French>
-      <Text>African</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Sambal-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>African</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>African</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>  
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_WESTERN</Tag>
     <English>Composite Bowman (Western)</English>
-    <French>
-      <Text>Western</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Western-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Western</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Western</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_LITHUANIA</Tag>
     <English>Composite Bowman (Baltic)</English>
-    <French>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Baltischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_ARABIA</Tag>
     <English>Composite Bowman (Bedouin)</English>
-    <French>
-      <Text>Bedouin</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Beduinischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Bedouin</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Bedouin</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_ARMENIA</Tag>
     <English>Composite Bowman (Cilician)</English>
-    <French>
-      <Text>Cilician</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Kilikischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Cilician</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Cilician</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_AUSTRONESIA</Tag>
     <English>Composite Bowman (Srivijayan)</English>
-    <French>
-      <Text>Srivijayan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Srivijayanischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Srivijayan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Srivijayan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_AZTEC</Tag>
     <English>Composite Bowman (Yaomitl)</English>
-    <French>
-      <Text>Yaomitl</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Yaomitl-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Yaomitl</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Yaomitl</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_BERBER</Tag>
     <English>Composite Bowman (Numidian)</English>
-    <French>
-      <Text>Numidian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Numidischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Numidian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Numidian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_CARTHAGE</Tag>
     <English>Composite Bowman (Libyan)</English>
-    <French>
-      <Text>Libyan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Karthagischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Libyan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Libyan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_CHINA</Tag>
     <English>Composite Bowman (Sanguo)</English>
-    <French>
-      <Text>Sanguo</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Sanguozhi-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Sanguo</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Sanguo</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_DRAVIDIA</Tag>
     <English>Composite Bowman (Tamil)</English>
-    <French>
-      <Text>Tamil</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Tamilischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Tamil</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Tamil</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_EGYPT</Tag>
     <English>Composite Bowman (Nile)</English>
-    <French>
-      <Text>Nile</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>&#196;gyptischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Nile</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Nile</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_ENGLAND</Tag>
     <English>Composite Bowman (Anglo-Saxon)</English>
-    <French>
-      <Text>Saxon</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Kompositbogensch&#252;tze (England)</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Saxon</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Saxon</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_ETHIOPIA</Tag>
     <English>Composite Bowman (Axumite)</English>
-    <French>
-      <Text>Axumite</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>&#196;thiopischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Axumite</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Axumite</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_FRANCE</Tag>
     <English>Composite Bowman (Frankish)</English>
-    <French>
-      <Text>Frankish</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Fr&#228;nkischer Kompositogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Frankish</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Frankish</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_GERMANY</Tag>
     <English>Composite Bowman (Saxon)</English>
-    <French>
-      <Text>Bogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Germanischer Kompositbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Bogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Bogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_GREECE</Tag>
     <English>Composite Bowman (Psiloi)</English>
-    <French>
-      <Text>Greek Longbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Psiloi</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Greek Longbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Greek Longbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_INCA</Tag>
     <English>Composite Bowman (Antisuyu)</English>
-    <French>
-      <Text>Antisuyu</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Anti Suyu-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Antisuyu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Antisuyu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_INDIA</Tag>
     <English>Composite Bowman (Rajput)</English>
-    <French>
-      <Text>Rajput</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Rajputischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Rajput</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Rajput</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_JAPAN</Tag>
     <English>Composite Bowman (Hankyu)</English>
-    <French>
-      <Text>Hankyu</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Hankyu-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Hankyu</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Hankyu</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_KOREA</Tag>
     <English>Composite Bowman (Gakgung)</English>
-    <French>
-      <Text>Silla</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Gak Gung-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Silla</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Silla</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_MALI</Tag>
     <English>Composite Bowman (Bambara)</English>
-    <French>
-      <Text>Bambara</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Bambarischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Bambara</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Bambara</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_PERSIA</Tag>
     <English>Composite Bowman (Kamandaran)</English>
-    <French>
-      <Text>Kamandaran</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Sassanidischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Kamandaran</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Kamandaran</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_ROME</Tag>
     <English>Composite Bowman (Auxilia)</English>
-    <French>
-      <Text>Auxilia</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Auxiliarbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Auxilia</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Auxilia</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_RUSSIA</Tag>
     <English>Composite Bowman (Rus)</English>
-    <French>
-      <Text>Rus'</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Russischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Rus'</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Rus'</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_SPAIN</Tag>
     <English>Composite Bowman (Asturian)</English>
-    <French>
-      <Text>Asturian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Asturischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Asturian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Asturian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_TRANSOXIANA</Tag>
     <English>Composite Bowman (Sogdian)</English>
-    <French>
-      <Text>Sogdian Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Sogdischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Sogdian Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Sogdian Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_OTTOMAN</Tag>
     <English>Composite Bowman (Seljuk)</English>
-    <French>
-      <Text>Seljuk</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Seldschukischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Seljuk</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Seljuk</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_VIKING</Tag>
     <English>Composite Bowman (Nordic)</English>
-    <French>
-      <Text>Nordic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Wikingischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Nordic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Nordic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_ZULU</Tag>
     <English>Composite Bowman (Xhosa)</English>
-    <French>
-      <Text>Nguni</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Zulunesischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Nguni</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Nguni</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_BABYLON</Tag>
     <English>Composite Bowman (Abbasid)</English>
-    <French>
-      <Text>Abbasid</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Abbasidischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Abbasid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Abbasid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_VOLHYNIA</Tag>
     <English>Composite Bowman (Ruthenian)</English>
-    <French>
-      <Text>Ruthenian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Ruthenischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Ruthenian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Ruthenian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_MUGHAL</Tag>
     <English>Composite Bowman (Mughal)</English>
-    <French>
-      <Text>Mughal</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mogulischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mughal</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mughal</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_TARTAR</Tag>
     <English>Composite Bowman (Bulgar)</English>
-    <French>
-      <Text>Tatar</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Tatarischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Tatar</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Tatar</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_HUN</Tag>
     <English>Composite Bowman (Nomadic)</English>
-    <French>
-      <Text>Nomadic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Nomadischer Kompositbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Nomadic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Nomadic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_HUNGARY</Tag>
     <English>Composite Bowman (Onogur)</English>
-    <French>
-      <Text>Onogur</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Onogurischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Onogur</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Onogur</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_KHMER</Tag>
     <English>Composite Bowman (Khmer Loeu)</English>
-    <French>
-      <Text>Khmer Loeu</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Khmer LoeuKompositbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Khmer Loeu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Khmer Loeu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_MAYA</Tag>
     <English>Composite Bowman (Aguatecan)</English>
-    <French>
-      <Text>Aguatecan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Aguateca-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Aguatecan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Aguatecan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_SIBERIA</Tag>
     <English>Composite Bowman (Kyrgyz)</English>
-    <French>
-      <Text>Siberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Kirgisistanischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Siberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Siberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_COMPOSITE_BOWMAN_BARBARIAN</Tag>
     <English>Composite Bowman (Savage)</English>
-    <French>
-      <Text>Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Brutaler Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <!-- END: UNITCLASS_COMPOSITE_BOWMAN -->
    <!-- BEGIN: UNITCLASS_LONGBOWMAN -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_AUSTRONESIA</Tag>
     <English>Longbowman (Majapahit)</English>
-    <French>
-      <Text>Majapahitan Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Majapahit-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Majapahitan Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Majapahitan Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_FILIPINO</Tag>
     <English>Longbowman (Maharlika)</English>
-    <French>
-      <Text>Majapahitan Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Maharlika-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Majapahitan Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Majapahitan Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
    <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_ABORIGINE</Tag>
     <English>Longbowman (Oceanian)</English>
-    <French>
-      <Text>Oceanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Ozeanischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Oceanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Oceanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_AZTEC</Tag>
     <English>Longbowman (Cuextecatl)</English>
-    <French>
-      <Text>Cuextecatl</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Cuextecatl</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Cuextecatl</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Cuextecatl</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_BARBARIAN</Tag>
     <English>Longbowman (Outlaw)</English>
-    <French>
-      <Text>Warden</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Barbarischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Warden</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Warden</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_ISRAEL</Tag>
     <English>Composite Bowman (Hasmonean)</English>
-    <French>
-      <Text>Hasmonean Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Jud&#228;ischer Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Hasmonean Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Hasmonean Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_NUBIA</Tag>
     <English>Longbowman (Makurian)</English>
-    <French>
-      <Text>Makurian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Makuria-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Makurian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Makurian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_ETHIOPIA</Tag>
     <English>Longbowman (Abyssinian)</English>
-    <French>
-      <Text>Abyssinian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Abessinischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Abyssinian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Abyssinian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_HUNGARY</Tag>
     <English>Longbowman (Magyar)</English>
-    <French>
-      <Text>Magyar</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Magyarischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Magyar</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Magyar</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_DUTCH</Tag>
     <English>Longbowman (Lotharingian)</English>
-    <French>
-      <Text>Lotharingian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Lothringischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Lotharingian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Lotharingian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_POLYNESIA</Tag>
     <English>Longbowman (Melanesian)</English>
-    <French>
-      <Text>Melanesian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Melanesischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Melanesian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Melanesian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_NATIVE_SOUTH</Tag>
     <English>Longbowman (Native)</English>
-    <French>
-      <Text>Native</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Indigener Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Native</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Native</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_NATIVE_NORTH</Tag>
     <English>Longbowman (Tribal)</English>
-    <French>
-      <Text>Tribal</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Stammeslangbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Tribal</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Tribal</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_ALGONQUIN</Tag>
     <English>Longbowman (Abenaki)</English>
-    <French>
-      <Text>Abenaki</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Abenakischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Abenaki</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Abenaki</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_APACHE</Tag>
     <English>Longbowman (Jicarilla)</English>
-    <French>
-      <Text>Jicarilla</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Jicarilla-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Jicarilla</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Jicarilla</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_IROQUOIS</Tag>
     <English>Longbowman (Mohawk)</English>
-    <French>
-      <Text>Mohawk</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mohaw-kLangbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mohawk</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mohawk</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_SIOUX</Tag>
     <English>Longbowman (Nakota)</English>
-    <French>
-      <Text>Nakota</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Dakota-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Nakota</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Nakota</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_BANTU</Tag>
     <English>Longbowman (Swahili)</English>
-    <French>
-      <Text>Swahili</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Swahili-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Swahili</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Swahili</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_POLAND</Tag>
     <English>Longbowman (Lucznik Wyborowy)</English>
-    <French>
-      <Text>Polish</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Polnischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Polish</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Polish</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_CELT</Tag>
     <English>Longbowman (Gaelic)</English>
-    <French>
-      <Text>Celtic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>G&#228;lischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Celtic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Celtic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_VIKING</Tag>
     <English>Longbowman (Nordic)</English>
-    <French>
-      <Text>Viking</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Nordischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Viking</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Viking</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_FRANCE</Tag>
     <English>Longbowman (Garrison Archer)</English>
-    <French>
-      <Text>Garrison Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Garnison-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Garrison Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Garrison Archer</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_KOREA</Tag>
     <English>Longbowman (Myeonggung)</English>
-    <French>
-      <Text>Myeonggung</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Koreanischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>CMyeonggung</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>CMyeonggung</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_GERMAN</Tag>
     <English>Longbowman (Longbowman)</English>
-    <French>
-      <Text>Archer Long Allemand</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Germanischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>German</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>German</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_RUSSIA</Tag>
     <English>Longbowman (Strelok)</English>
-    <French>
-      <Text>Archer Long Russe</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Russischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Russian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Russian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_UKRAINE_VOLHYNIA</Tag>
     <English>Longbowman (Ruthenian)</English>
-    <French>
-      <Text>Ruthenian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Ruthenischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Ruthenian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Ruthenian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_OTTOMAN</Tag>
     <English>Longbowman (Ottoman)</English>
-    <French>
-      <Text>Archer Long Turc</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Osmanischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Turkish</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Turkish</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_MUGHAL</Tag>
     <English>Longbowman (Mughal)</English>
-    <French>
-      <Text>Archer Long Moghol</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mugalischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mughal</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mughal</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_CARTHAGE</Tag>
     <English>Longbowman (Hafsid)</English>
-    <French>
-      <Text>Hafsid</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Hafsidischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Hafsid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Hafsid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_BERBER</Tag>
     <English>Longbowman (Marinid)</English>
-    <French>
-      <Text>Marinid</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Merinidischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Marinid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Marinid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_INDIA</Tag>
     <English>Longbowman (Rajput)</English>
-    <French>
-      <Text>Archer Long</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Rajputischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Longbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Longbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_DRAVIDIAN</Tag>
     <English>Longbowman (Vijayanagara)</English>
-    <French>
-      <Text>Vijayanagara</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Vijayanagara-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Vijayanagara</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Vijayanagara</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_PERSIAN</Tag>
     <English>Longbowman (Ghaznavid)</English>
-    <French>
-      <Text>Archer Long</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Ghaznawidischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Longbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text></Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_SPANISH_LONGBOWMAN</Tag>
     <English>Longbowman (Iberian)</English>
-    <French>
-      <Text>Archer Long Iberique</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Iberischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Iberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Iberian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_PORTUGAL</Tag>
     <English>Longbowman (Lusitanian)</English>
-    <French>
-      <Text>Lusitanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Lusitanischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Lusitanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Lusitanian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_ENGLISH_LONGBOWMAN</Tag>
     <English>Longbowman (Welsh)</English>
-    <French>
-      <Text>Archer long Gallois</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Walisischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Arciere con arco lungo inglese:Arcieri con arco lungo inglese</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Saetero ingles:Saeteros ingles</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_ROMAN</Tag>
     <English>Longbowman (Sagittarii)</English>
-    <French>
-      <Text>Archer Long</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Sagittarii</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Longbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Longbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_CHINA</Tag>
     <English>Longbowman (Yuan)</English>
-    <French>
-      <Text>Yuan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Yuan-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Yuan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Yuan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_MONGOL</Tag>
     <English>Longbowman (Steppe)</English>
-    <French>
-      <Text>Archer Composite des Steppes</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Steppenlangbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Steppe Composite Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Steppe Composite Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_TARTAR</Tag>
     <English>Longbowman (Tatar)</English>
-    <French>
-      <Text>Tartar Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Tatarischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Tartar Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Tartar Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_TRANSOXIANA</Tag>
     <English>Longbowman (Timurid)</English>
-    <French>
-      <Text>Timurid Composite Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Timuridischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Timurid Composite Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Timurid Composite Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_EGYPT</Tag>
     <English>Longbowman (Mamluk)</English>
-    <French>
-      <Text>Mamluk Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mamlukischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mamluk Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mamluk Bowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_ARABIA</Tag>
     <English>Longbowman (Desert)</English>
-    <French>
-      <Text>Archer long</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>W&#252;sten-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Arciere con arco lungo: Arcieri con arco lungo</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Saetero:Saeteros</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_SAMURAI_LONGBOWMAN</Tag>
     <English>Longbowman (Yumi Samurai)</English>
-    <French>
-      <Text>Yumi Samurai</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Kyudo-Sch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Yumi Samurai</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Yumi Samurai</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_AFRICAN_LONGBOWMAN</Tag>
     <English>Longbowman (Xhosa)</English>
-    <French>
-      <Text>Archer long Africain</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Afrikanischer Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>African</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>African</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_MALI</Tag>
     <English>Longbowman (Fulani)</English>
-    <French>
-      <Text>Fulani</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Fulani-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Fulani</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Fulani</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_INCA</Tag>
     <English>Longbowman (Antisuyu)</English>
-    <French>
-      <Text>Antisuyu</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Antisuyu-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Antisuyu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Antisuyu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_MAYA</Tag>
     <English>Longbowman (Aguatecan)</English>
-    <French>
-      <Text>Aguatecan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Aguateca-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Aguatecan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Aguatecan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <!-- END:   UNITCLASS_LONGBOWMAN -->
   <!-- BEGIN: UNITCLASS_EARLY_CROSSBOWMAN -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_EARLY_CROSSBOWMAN</Tag>
     <English>Early Crossbowman</English>
-    <French>
-      <Text>Early Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Fr&#252;her Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Early Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Early Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_EARLY_CROSSBOWMAN_GREECE</Tag>
     <English>Early Crossbowman (Gastraphetes)</English>
-    <French>
-      <Text>Early Tzangrophoros</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Gastraphetes-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Early Tzangrophoros</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Early Tzangrophoros</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_EARLY_CROSSBOWMAN_SOUTH_CHINA</Tag>
     <English>Early Crossbowman (Sanguo)</English>
-    <French>
-      <Text>Sanguo Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Sanguo-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Sanguo Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Sanguo Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <!-- END: UNITCLASS_EARLY_CROSSBOWMAN -->
   <!-- BEGIN: UNITCLASS_CROSSBOWMAN -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_AUSTRONESIA</Tag>
     <English>Crossbowman (Malaccan)</English>
-    <French>
-      <Text>Malaccan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Malakka-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Malaccan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Malaccan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_FILIPINO</Tag>
     <English>Crossbowman (Tagalog)</English>
-    <French>
-      <Text>Malaccan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Tagalog-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Malaccan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Malaccan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>  
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_VIKING</Tag>
     <English>Crossbowman (Nordic)</English>
-    <French>
-      <Text>Nordic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Nordischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Nordic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Nordic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_AZTEC</Tag>
     <English>Crossbowman (Mico Tlahuitolli)</English>
-    <French>
-      <Text>Arbal&#233;trier Azt&#232;que</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Tlahuitolli-Sch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Aztec</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Aztec</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_ISRAEL</Tag>
     <English>Crossbowman (Judean)</English>
-    <French>
-      <Text>Judean</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Jud&#228;ischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Judean</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Judean</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_ETHIOPIA</Tag>
     <English>Crossbowman (Abyssinian)</English>
-    <French>
-      <Text>Abyssinian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Abessinischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Abyssinian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Abyssinian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_MAYA</Tag>
     <English>Crossbowman (Aguatecan)</English>
-    <French>
-      <Text>Aguatecan</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Aguateca-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Aguatecan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Aguatecan</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_HUNGARY</Tag>
     <English>Crossbowman (Magyar)</English>
-    <French>
-      <Text>Magyar</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Magyarischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Magyar</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Magyar</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_KHMER</Tag>
     <English>Crossbowman (Khmer Loeu)</English>
-    <French>
-      <Text>Khmer Loeu</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Khmer Loeu-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Khmer Loeu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Khmer Loeu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_DUTCH</Tag>
     <English>Crossbowman (Lotharingian)</English>
-    <French>
-      <Text>Lotharingian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Lotharingianischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Lotharingian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Lotharingian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_SPAIN</Tag>
     <English>Crossbowman (Ballestero)</English>
-    <French>
-      <Text>Ballestero</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Spanischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Ballestero</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Ballestero</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_PORTUGAL</Tag>
     <English>Crossbowman (Besteiro)</English>
-    <French>
-      <Text>Besteiro</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Portugisischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Besteiro</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Besteiro</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_POLAND</Tag>
     <English>Crossbowman (Kusznik)</English>
-    <French>
-      <Text>Polish</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Polnischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Polish</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Polish</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_PERSIA</Tag>
     <English>Crossbowman (Samanid)</English>
-    <French>
-      <Text>Sassanid</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Samanidischr Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Sassanid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Sassanid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_RUSSIA</Tag>
     <English>Crossbowman (Samostrel Militia)</English>
-    <French>
-      <Text>Samostrel militia</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Russischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Samostrel militia</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Samostrel militia</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_UKRAINE_VOLHYNIA</Tag>
     <English>Crossbowman (Ruthenian)</English>
-    <French>
-      <Text>Ruthenian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Ruthenischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Ruthenian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Ruthenian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_HALYCH_VOLHYNIA</Tag>
     <English>Crossbowman (Baltic)</English>
-    <French>
-      <Text>Halych</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Baltischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Baltic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_ENGLAND</Tag>
     <English>Crossbowman (Anglo-Norman)</English>
-    <French>
-      <Text>English</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Anglonormannischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>English</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Italian>
-    <Spanish>
-      <Text>English</Text>
-      <Gender>Male</Gender>
-      <Plural>0:1</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_CELT</Tag>
     <English>Crossbowman (Pictish)</English>
-    <French>
-      <Text>Celtic</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Pictischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Celtic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Celtic</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_KOREA</Tag>
     <English>Crossbowman (Choson)</English>
-    <French>
-      <Text>Choson</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Joseon-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Choson</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Choson</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_GREECE</Tag>
     <English>Crossbowman (Tzangrophoros)</English>
-    <French>
-      <Text>Greek</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Griechischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Greek</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Greek</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_GENOESE_CROSSBOWMAN</Tag>
     <English>Crossbowman (Genoese)</English>
-    <French>
-      <Text>Mercenary</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Genua-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mercenary</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mercenary</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_ARMENIA</Tag>
     <English>Crossbowman (Sergeant)</English>
-    <French>
-      <Text>Sergeant</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Armenischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Sergeant</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Sergeant</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_GERMAN</Tag>
     <English>Crossbowman (Armbrustsch&#252;tze)</English>
-    <French>
-      <Text>German</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Germanischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>German</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>German</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_INCAN</Tag>
     <English>Crossbowman (Andean)</English>
-    <French>
-      <Text>Arbal&#233;trier Andin</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Anden-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Andean</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Andean</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_ARABIA</Tag>
     <English>Crossbowman (Qaws Ferengi)</English>
-    <French>
-      <Text>Arbal&#233;trier Arabe</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Qaws Ferengi-Sch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Arabian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Arabian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_VENICE</Tag>
     <English>Crossbowman (Arsenalotti)</English>
-    <French>
-      <Text>Arsenalotti</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Arsenalotti Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Arsenalotti</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Arsenalotti</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_BABYLON</Tag>
     <English>Crossbowman (Abbassid)</English>
-    <French>
-      <Text>Abbassid</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Abbasidischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Abbassid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Abbassid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_MONGOL</Tag>
     <English>Crossbowman (Steppe)</English>
-    <French>
-      <Text>Arbal&#233;trier Mongol</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mongolischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mongol</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mongol</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_TARTAR</Tag>
     <English>Crossbowman (Tatar)</English>
-    <French>
-      <Text>Tartar</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Tatarischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Tartar</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Tartar</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_TRANSOXIANA</Tag>
     <English>Crossbowman (Timurid)</English>
-    <French>
-      <Text>Timurid</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Timuridischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Timurid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Timurid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_HUN</Tag>
     <English>Crossbowman (Nomadic)</English>
-    <French>
-      <Text>Arbal&#233;trier Mongol</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Nomadischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mongol</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mongol</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_OTTOMAN</Tag>
     <English>Crossbowman (Ottoman)</English>
-    <French>
-      <Text>Arbal&#233;trier Turc</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Osmanischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Turkish</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Turkish</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_MUGHAL</Tag>
     <English>Crossbowman (Mughal)</English>
-    <French>
-      <Text>Arbal&#233;trier Moghol</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Mugalischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Mughal</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Mughal</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_ZULU</Tag>
     <English>Crossbowman (Xhosa)</English>
-    <French>
-      <Text>Arbal&#233;trier Zoulou</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Xhosa-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Zulu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Zulu</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_CARTHAGE</Tag>
     <English>Crossbowman (Hafsid)</English>
-    <French>
-      <Text>Hafsid</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Hafsidischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Hafsid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Hafsid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_BERBER</Tag>
     <English>Crossbowman (Marinid)</English>
-    <French>
-      <Text>Marinid</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Merinidischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Marinid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Marinid</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_MALI</Tag>
     <English>Crossbowman (Songhai)</English>
-    <French>
-      <Text>Songhai</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Songhai-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Songhai</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Songhai</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_EGYPT</Tag>
     <English>Crossbowman (Marine)</English>
-    <French>
-      <Text>Arbal&#233;trier</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>&#196;gyptischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_NUBIA</Tag>
     <English>Crossbowman (Makurian)</English>
-    <French>
-      <Text>Makurian</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Makuria-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Makurian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Makurian</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_INDIA</Tag>
     <English>Crossbowman (Rajput)</English>
-    <French>
-      <Text>Arbaletrier</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Rajputischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_DRAVIDIAN</Tag>
     <English>Crossbowman (Chola)</English>
-    <French>
-      <Text>Arbaletrier</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Chola-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Crossbowman</Text>
-      <Gender>Male</Gender>
-      <Plural>0:0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_JAP_CROSSBOWMAN</Tag>
     <English>Crossbowman (Ashigaru)</English>
-    <French>
-      <Text>Arbal&#233;tier Ashigaru</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Ashigaru-Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Crossbow Ashigaru</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Crossbow Ashigaru</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_CROSSBOWMAN_CHINA</Tag>
     <English>Crossbowman (Chinese)</English>
-    <French>
-      <Text>Arbal&#233;tier Ashigaru</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </French>
     <German>
       <Text>Asiatischer Armbrustsch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
-    <Italian>
-      <Text>Crossbow Ashigaru</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Italian>
-    <Spanish>
-      <Text>Crossbow Ashigaru</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </Spanish>
   </TEXT>
   <!-- END:   UNITCLASS_CROSSBOWMAN -->
 </Civ4GameText>

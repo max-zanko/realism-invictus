@@ -6720,14 +6720,14 @@ int CvCity::getBaseGreatPeopleRate() const
 }
 
 
-int CvCity::getGreatPeopleRate() const
+long CvCity::getGreatPeopleRate() const
 {
 	if (isDisorder())
 	{
 		return 0;
 	}
 
-	return ((getBaseGreatPeopleRate() * getTotalGreatPeopleRateModifier()) / 100);
+	return ((getBaseGreatPeopleRate() * getTotalGreatPeopleRateModifier()));
 }
 
 
@@ -6884,7 +6884,7 @@ int CvCity::getAdditionalBaseGreatPeopleRateBySpecialist(SpecialistTypes eSpecia
 
 int CvCity::getGreatPeopleProgress() const
 {
-	return m_iGreatPeopleProgress;
+	return (m_iGreatPeopleProgress / 100);
 }
 
 
@@ -7010,8 +7010,8 @@ void CvCity::updateMaintenance()
 {
 	PROFILE_FUNC();
 
-	int iOldMaintenance;
-	int iNewMaintenance;
+	long iOldMaintenance;
+	long iNewMaintenance;
 
 	iOldMaintenance = getMaintenanceTimes100();
 
