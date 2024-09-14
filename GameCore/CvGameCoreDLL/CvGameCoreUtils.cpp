@@ -326,9 +326,12 @@ bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader)
 		return false;
 	}
 
-	if (!(kPromotion.getUnitCombat(kUnit.getUnitCombatType())) && !(kPromotion.getUnitCombat(kUnit.getUnitPromoType())))
+	if (!(kPromotion.getUnitCombat(kUnit.getUnitCombatType()))) 
 	{
-		return false;
+		if ((kUnit.getUnitPromoType() == NO_UNITCOMBAT) || !(kPromotion.getUnitCombat(kUnit.getUnitPromoType())))
+		{
+			return false;
+		}	
 	}
 
 	if (kUnit.isOnlyDefensive())
