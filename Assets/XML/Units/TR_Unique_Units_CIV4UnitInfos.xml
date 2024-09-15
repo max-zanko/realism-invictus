@@ -4616,7 +4616,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CELTIC_GALLIC_WARRIOR2</Description>
 			<Civilopedia>TXT_KEY_UNIT_CELTIC_GALLIC_WARRIOR2_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CELTIC_GALLIC_WARRIOR_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_CELT_GAESATAE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>1</bUniqueUnit>

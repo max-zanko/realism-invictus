@@ -39,7 +39,7 @@
 	</Define>
 	<Define>
 		<DefineName>MAX_YIELD_STACK</DefineName>
-		<iDefineIntVal>15</iDefineIntVal><!-- original value was 5 -->
+		<iDefineIntVal>20</iDefineIntVal><!-- original value was 5 -->
 	</Define>
 	<Define>
 		<DefineName>FROZEN_TERRAIN</DefineName>

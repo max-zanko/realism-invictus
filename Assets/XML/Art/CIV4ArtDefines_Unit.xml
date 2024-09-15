@@ -98477,9 +98477,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Roman/Mechanized_Infantry_DARDO/BMP.nif</NIF>
-			<KFM>Art/Units/Unique/Roman/Mechanized_Infantry_DARDO/BMP.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Roman/Mechanized_Infantry_DARDO/BMP.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Roman/Mechanized_Infantry_DARDO/mechanizedinfantry.nif</NIF>
+			<KFM>Art/Units/MechanizedInfantry/MechanizedInfantry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Roman/Mechanized_Infantry_DARDO/mechanizedinfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/MechInfantryShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

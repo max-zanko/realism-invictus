@@ -440,9 +440,14 @@ bestimmten Epochen kann aber nicht modernisiert werden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CELT_FIANNA_STRATEGY</Tag>
-		<English>The [COLOR_UNIT_TEXT]Fianna[COLOR_REVERT] is the perfect forest fighter. It receives the free promos "Woodsman II" and "Woodsman III".</English>
+		<English>The [COLOR_UNIT_TEXT]Fianna[COLOR_REVERT] are the perfect forest fighters. It receives the free promos "Woodsman II" and "Woodsman III".</English>
 		<German> Not translated. </German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_CELT_GAESATAE_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Gaesatae[COLOR_REVERT] are dangerous offensive melee warriors, able to take out enemy melee units from stacks in field. They receive the free promos "Guerilla I" and "Shock".</English>
+		<German> Not translated. </German>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SOUTH_CHINA_FIRE_LANCER_STRATEGY</Tag>
 		<English>The [COLOR_UNIT_TEXT]Firelancer[COLOR_REVERT] is the first gunpowder unit of the world. The direct ancestor of the modern-day firearms and artillery. It receives the free promos "City Raider I" and "City Garrison I".</English>

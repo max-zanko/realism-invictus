@@ -40351,7 +40351,6 @@
 			</PrereqAndTechs>
 			<PrereqAndCivics>
 				<CivicType>CIVIC_HEREDITARY_RULE</CivicType>
-				<CivicType>CIVIC_REPRESENTATION</CivicType>
 			</PrereqAndCivics>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
