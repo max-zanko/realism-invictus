@@ -11327,11 +11327,19 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 			if ((AI_getUnitAIType() == UNITAI_ATTACK) ||
 				(AI_getUnitAIType() == UNITAI_COUNTER))
 			{
-				iValue += (iTemp / 4);
+				if (plot()->getTerrainType() == eLoopTerrain)
+				{
+					iValue += (iTemp / 3);
+				}
+			// This is very crude, but only value terrain attack promo if standing on said terrain - then there is at least a realistic chance you'll get to use it in this terrain
+				else
+				{
+					iValue += (iTemp / 64);
+				}
 			}
 			else
 			{
-				iValue += (iTemp / 16);
+				iValue += (iTemp / 64);
 			}
 		}
 
@@ -11341,11 +11349,12 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 			iExtra =  getExtraTerrainDefensePercent(eLoopTerrain);
 			iTemp *= (100 + iExtra);
 			iTemp /= 100;
-			if (AI_getUnitAIType() == UNITAI_COUNTER)
+			if ((AI_getUnitAIType() == UNITAI_CITY_DEFENSE) || (AI_getUnitAIType() == UNITAI_CITY_SPECIAL) || (AI_getUnitAIType() == UNITAI_FORTIFICATION))
+			// Terrain defense promotion should only be valuable to units that are expected to stay on the tile with said terrain 
 			{
 				if (plot()->getTerrainType() == eLoopTerrain)
 				{
-					iValue += (iTemp / 4);
+					iValue += (iTemp);
 				}
 				else
 				{
@@ -11354,7 +11363,7 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 			}
 			else
 			{
-				iValue += (iTemp / 16);
+				iValue += (iTemp / 64);
 			}
 		}
 
@@ -11380,62 +11389,66 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 		FeatureTypes eLoopFeature = (FeatureTypes)kPromotion.getRelatedFeatures(iRel);
 
 		iTemp = kPromotion.getFeatureAttackPercent(eLoopFeature);
-		if (iTemp != 0)
+		if (GC.getFeatureInfo(eLoopFeature).isTerrain(plot()->getTerrainType()))
+		// If the feature is possible on the plot we're currently standing on - should be all coastal for water units (if we're standing on the ocean, we're oceangoing and thus less likely to be fighting on shore tiles/features anyway), most plots for forest except when we're in the desert/ice, should significantly limit the usefulness of jungle bonus (to grassland tiles only) and limit desert-only features to units that actually found themselves in the desert 
 		{
-			iExtra = getExtraFeatureAttackPercent(eLoopFeature);
-			iTemp *= (100 + iExtra * 2);
-			iTemp /= 100;
-			if ((AI_getUnitAIType() == UNITAI_ATTACK) ||
-				(AI_getUnitAIType() == UNITAI_COUNTER))
+			if (iTemp != 0)
 			{
-				iValue += (iTemp / 4);
-			}
-			else
-			{
-				iValue += (iTemp / 16);
-			}
-		}
-
-		iTemp = kPromotion.getFeatureDefensePercent(eLoopFeature);
-		if (iTemp > 0)
-		{
-			iExtra = getExtraFeatureDefensePercent(eLoopFeature);
-			iTemp *= (100 + iExtra * 2);
-			iTemp /= 100;
-			
-			if (!noDefensiveBonus())
-			{
-				if (AI_getUnitAIType() == UNITAI_COUNTER)
+				iExtra = getExtraFeatureAttackPercent(eLoopFeature);
+				iTemp *= (100 + iExtra * 2);
+				iTemp /= 100;
+				if ((AI_getUnitAIType() == UNITAI_ATTACK) ||
+					(AI_getUnitAIType() == UNITAI_COUNTER))
 				{
-					if (plot()->getFeatureType() == eLoopFeature)
-					{
-						iValue += (iTemp / 4);
-					}
-					else
-					{
-						iValue++;
-					}
+					iValue += (iTemp / 3);
 				}
 				else
 				{
-					iValue += (iTemp / 16);
+					iValue += (iTemp / 12);
+				}
+			}	
+
+			iTemp = kPromotion.getFeatureDefensePercent(eLoopFeature);
+			if (iTemp > 0)
+			{
+				iExtra = getExtraFeatureDefensePercent(eLoopFeature);
+				iTemp *= (100 + iExtra * 2);
+				iTemp /= 100;
+				
+				if (!noDefensiveBonus())
+				{
+					if (AI_getUnitAIType() == UNITAI_COUNTER)
+					{
+						if (plot()->getFeatureType() == eLoopFeature)
+						{
+							iValue += (iTemp / 3);
+						}
+						else
+						{
+							iValue++;
+						}
+					}
+					else
+					{
+						iValue += (iTemp / 16);
+					}
 				}
 			}
-		}
 
-		if (kPromotion.getFeatureDoubleMove(eLoopFeature))
-		{
-			if (AI_getUnitAIType() == UNITAI_EXPLORE)
+			if (kPromotion.getFeatureDoubleMove(eLoopFeature))
 			{
-				iValue += 20;
-			}
-			else if ((AI_getUnitAIType() == UNITAI_ATTACK) || (AI_getUnitAIType() == UNITAI_PILLAGE))
-			{
-				iValue += 10;
-			}
-			else
-			{
-			    iValue += 1;
+				if (AI_getUnitAIType() == UNITAI_EXPLORE)
+				{
+					iValue += 20;
+				}
+				else if ((AI_getUnitAIType() == UNITAI_ATTACK) || (AI_getUnitAIType() == UNITAI_PILLAGE))
+				{
+					iValue += 10;
+				}
+				else
+				{
+					iValue += 1;
+				}
 			}
 		}
 
@@ -23860,6 +23873,7 @@ bool CvUnitAI::AI_nuke()
 	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 	const CvTeamAI& kTeam = GET_TEAM(kOwner.getTeam());
 
+	/*
 	bool bDanger = kOwner.AI_getAnyPlotDanger(plot(), 2); // consider changing this to something smarter
 	int iWarRating = kTeam.AI_getWarSuccessRating();
 	// iBaseWeight is the civ-independant part of the weight for civilian damage evaluation
@@ -23877,6 +23891,34 @@ bool CvUnitAI::AI_nuke()
 	iBestValue /= std::max(1, 2 * kOwner.getNumNukeUnits() + (bDanger ? 2 : 1) * kOwner.getNumCities());
 	iBestValue *= 150 + iWarRating;
 	iBestValue /= 150;
+	*/
+
+	// MOD - START - Better Nukes
+	CvPlot* pBestTarget = 0;
+
+	int iWarRating = kTeam.AI_getWarSuccessRating();
+	bool bDanger = kOwner.AI_getAnyPlotDanger(plot(), 2);
+	bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) || 
+				      kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
+
+	int iBaseWeight = 10;
+	iBaseWeight += GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 20 : 0;
+	iBaseWeight += bAggresive ? 20 : 0;
+	iBaseWeight += std::max(0, -iWarRating);
+	iBaseWeight -= std::max(0, iWarRating - 40); // Prevent complete desctruction
+
+	int iBestValue = std::max(0, 8 * getUnitInfo().getProductionCost());
+	iBestValue += bDanger || bAggresive ? 0 : 1000;
+	iBestValue *= 120 + std::max(-100, iWarRating * 3);
+	iBestValue /= 120;
+
+#if BETTER_NUKES_LOGS
+	logBBAI("      ======================================");
+	logBBAI("      Finding suitable target for nuclear strike...");
+	logBBAI("      iWarRating = %d, bDanger = %d, iBaseWeight = %d, iBestValue = %d", iWarRating, (int)bDanger, iBaseWeight, iBestValue);
+	logBBAI("      ======================================");
+#endif
+	// MOD - END - Better Nukes
 
 	for (PlayerTypes i = (PlayerTypes)0; i < MAX_CIV_PLAYERS; i = (PlayerTypes)(i+1))
 	{
@@ -23906,9 +23948,19 @@ bool CvUnitAI::AI_nuke()
 
 	if (pBestTarget)
 	{
+#if BETTER_NUKES_LOGS
+		logBBAI("      Nuclear target accepted! iBestValue = %d, X = %d, Y = %d", iBestValue, pBestTarget->getX_INLINE(), pBestTarget->getY_INLINE());
+#endif
+
 		FAssert(canNukeAt(plot(), pBestTarget->getX_INLINE(), pBestTarget->getY_INLINE()));
 		getGroup()->pushMission(MISSION_NUKE, pBestTarget->getX_INLINE(), pBestTarget->getY_INLINE());
 		return true;
+	}
+	else
+	{
+#if BETTER_NUKES_LOGS
+		logBBAI("      No suitable targets for nuclear strike! iBestValue = %d", iBestValue);
+#endif
 	}
 
 	return false;
@@ -23919,18 +23971,52 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 {
 	PROFILE_FUNC();
 
-	int iThresholdValue = 60 + std::max(0, 3 * getUnitInfo().getProductionCost());
-	if (!GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), DANGER_RANGE))
-		iThresholdValue = iThresholdValue * 3/2;
+
+	// int iThresholdValue = 60 + std::max(0, 3 * getUnitInfo().getProductionCost());
+	// if (!GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), DANGER_RANGE))
+	// 	iThresholdValue = iThresholdValue * 3/2;
+
+	// MOD - START - Better Nukes
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	const CvTeamAI& kTeam = GET_TEAM(kOwner.getTeam());
+
+	int iWarRating = kTeam.AI_getWarSuccessRating();
+	bool bDanger = kOwner.AI_getAnyPlotDanger(plot(), 2);
+	bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) || 
+				      kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
+
+	int iThresholdValue = std::max(0, 12 * getUnitInfo().getProductionCost());
+	iThresholdValue += bDanger || bAggresive ? 0 : 1000;
+	iThresholdValue *= 120 + std::max(-100, iWarRating * 3);
+	iThresholdValue /= 120;
+
+#if BETTER_NUKES_LOGS
+	logBBAI("      ======================================");
+	logBBAI("      Finding suitable target for tactical nuclear strike...");
+	logBBAI("      iWarRating = %d, bDanger = %d, iThresholdValue = %d", iWarRating, (int)bDanger, iThresholdValue);
+	logBBAI("      ======================================");
+#endif
+	// MOD - END - Better Nukes
 
 	CvPlot* pTargetPlot = 0;
 	int iNukeValue = AI_nukeValue(plot(), iRange, pTargetPlot);
 	if (iNukeValue > iThresholdValue)
 	{
+#if BETTER_NUKES_LOGS
+		logBBAI("      Tactical nuclear target accepted! iNukeValue = %d, X = %d, Y = %d", iNukeValue, pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE());
+#endif
+
 		FAssert(pTargetPlot && canNukeAt(plot(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE()));
 		getGroup()->pushMission(MISSION_NUKE, pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE());
 		return true;
 	}
+	else
+	{
+#if BETTER_NUKES_LOGS
+		logBBAI("      No suitable targets for tactical nuclear strike! iBestValue = %d", iNukeValue);
+#endif
+	}
+
 	return false;
 }
 
@@ -25551,11 +25637,77 @@ int CvUnitAI::AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBest
 				}
 			}
 
+			/*
 			if (bValid && iTargetValue > iBestValue)
 			{
 				pBestTarget = pLoopTarget;
 				iBestValue = iTargetValue;
 			}
+			*/
+
+			// MOD - START - Better Nukes
+			if (bValid)
+			{
+				CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+				bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) ||
+									kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
+				int iWarRatingThreshold = bAggresive ? -10 : -30;
+				int iWarRating = GET_TEAM(kOwner.getTeam()).AI_getWarSuccessRating();
+				int iWarRatingScaled = std::min(40, std::max(0, iWarRating - iWarRatingThreshold));
+				bool bPreventStrike = false;
+
+				// Sometimes AI nukes its own territory with a direct neighbourhood of enemy city, 
+				// as long as they didn't strike us first we try to not do it too
+				for (int jX = -nukeRange(); !bPreventStrike && jX <= nukeRange(); jX++)
+				{
+					for (int jY = -nukeRange(); !bPreventStrike && jY <= nukeRange(); jY++)
+					{
+						CvPlot* pLoopPlot = plotXY(pLoopTarget, jX, jY);
+						if (!pLoopPlot)
+							continue;
+
+						if (pLoopPlot->getOwnerINLINE() != NO_PLAYER)
+						{
+							CvPlayerAI& kLoopPlayer = GET_PLAYER(pLoopPlot->getOwnerINLINE());
+							if (kLoopPlayer.getID() != kOwner.getID())
+							{
+								int iNuclearWeaponsUsed =
+									kOwner.AI_getMemoryCount(kLoopPlayer.getID(), MEMORY_NUKED_US) +
+									kOwner.AI_getMemoryCount(kLoopPlayer.getID(), MEMORY_NUKED_FRIEND) +
+									kLoopPlayer.AI_getMemoryCount(kOwner.getID(), MEMORY_NUKED_US) +
+									kLoopPlayer.AI_getMemoryCount(kOwner.getID(), MEMORY_NUKED_FRIEND);
+
+								if (iNuclearWeaponsUsed == 0 && kLoopPlayer.getNukesUsed() < 3)
+								{
+									bPreventStrike = true;
+								}
+							}
+						}
+					}
+				}
+
+#if BETTER_NUKES_LOGS
+				logBBAI("      First nuclear strike parameters: bAggresive = %d, bPreventStrike = %d, iWarRatingThreshold = %d, iWarRating = %d, iWarRatingScaled %d", 
+								(int)bAggresive, (int)bPreventStrike, iWarRatingThreshold, iWarRating, iWarRatingScaled);
+#endif
+
+				// Try to not use nuclear weapon first unless the situation gets bad or the enemy is known from using it too much, scale iTargetValue with war rating
+				if (bPreventStrike && iWarRating > iWarRatingThreshold)
+				{
+					iTargetValue /= iWarRatingScaled;
+#if BETTER_NUKES_LOGS
+					logBBAI("      We are not going to start nuclear war first, iTargetValue divided by %d to %d", iWarRatingScaled, iTargetValue);
+#endif
+				}
+
+				if (iTargetValue > iBestValue)
+				{
+					pBestTarget = pLoopTarget;
+					iBestValue = iTargetValue;
+				}
+			}
+			// MOD - END - Better Nukes
 		}
 	}
 	return iBestValue / 100;

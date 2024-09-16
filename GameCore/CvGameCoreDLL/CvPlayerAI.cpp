@@ -13689,6 +13689,17 @@ int CvPlayerAI::AI_nukeWeight() const
 		iNukeWeight = iNukeWeight*4/3;
 	}
 
+	// MOD - START - Better Nukes
+	if (GET_TEAM(getTeam()).AI_getWarSuccessRating() < 0)
+	{
+		// More nuclear weapon when we're losing the war is going to be useful
+		iNukeWeight *= 3;
+#ifdef BETTER_NUKES_LOGS
+		logBBAI("      Increasing demand for nuclear weapon because of losing war, iNukeWeight = %d", iNukeWeight);
+#endif
+	}
+	// MOD - END - Better Nukes
+
 	return iNukeWeight;
 }
 

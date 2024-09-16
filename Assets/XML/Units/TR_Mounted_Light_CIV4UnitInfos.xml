@@ -2824,15 +2824,18 @@
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_RUSSIAN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_RUSSIAN_EARLY</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_RUSSIAN</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_RUSSIAN_V1</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_RUSSIAN_EARLY</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_RUSSIAN_V1</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_RUSSIAN_V2</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_RUSSIAN_EARLY</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_RUSSIAN_V2</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

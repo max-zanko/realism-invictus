@@ -5314,6 +5314,10 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 						}
 					}
 					// MOD - END - Fortification Units
+					else if  (kLoopUnit.getDefaultUnitAIType() == UNITAI_ICBM)
+					{
+						iValue += kOwner.AI_nukeWeight();
+					}					
 					else if (kOwner.AI_totalAreaUnitAIs(area(), ((UnitAITypes)(kLoopUnit.getDefaultUnitAIType()))) == 0)
 					{
 						iValue += iNumCitiesInArea;
