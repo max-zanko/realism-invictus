@@ -203,6 +203,9 @@ def onCombatResult(argsList):
 
 	iWinner = pWinningUnit.getOwner()
 	pWinner = gc.getPlayer(iWinner)
+	iLoser = pLosingUnit.getOwner()
+	pLoser = gc.getPlayer(iLoser)
+	pLoserCiv = pLoser.getCivilizationType()
 
 	# Winner must be running slavery
 	if pWinner.isCivic(gc.getInfoTypeForString("CIVIC_SLAVERY")):
@@ -217,7 +220,20 @@ def onCombatResult(argsList):
 					# 3/4 chance of capturing a slave
 					iRand = gc.getGame().getSorenRandNum(100, "Capturing slave possibility")
 					if (iRand > 80):
-						iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE")
+						if gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 7:
+							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_AFRICAN")
+						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 0 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 5 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 6 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 8 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 14:
+							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_EUROPEAN")	
+						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 1 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 13:
+							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_ASIAN")
+						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 2 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 3 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 12:
+							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_NEWWORLD")	
+						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 9:
+							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_SLAVIC")		
+						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 11:
+							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_INDIA")								
+						else: 
+							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE")
 						szMessage = localText.getText("TXT_KEY_SLAVE_CAPTURED_MESSAGE", ("", ))
 						CyInterface().addMessage(iWinner, true, gc.getEVENT_MESSAGE_TIME(), szMessage, "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iSlaveUnitType).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), pWinningUnit.getX(), pWinningUnit.getY(), true, true)
 						pWinner.initUnit(iSlaveUnitType, pWinningUnit.getX(), pWinningUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)

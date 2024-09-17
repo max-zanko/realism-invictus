@@ -1833,6 +1833,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_HYAPIST_FRENCH</Tag>
+		<English>Warband (Frankish)</English>
+		<German>
+			<Text>Frankischer Krieger</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_HYAPIST_GERMAN</Tag>
 		<English>Warband (Germanic)</English>
 		<German>

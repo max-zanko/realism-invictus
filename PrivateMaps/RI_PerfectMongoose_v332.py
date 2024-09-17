@@ -278,7 +278,7 @@ class MapConstants:
 		#break up any pangea-like continents. Setting this variable to True will allow
 		#pangeas to sometimes occur and should be greatly favored by any dinosaurs
 		#that might be living on this planet at the time.
-		self.AllowPangeas  = False
+		self.AllowPangeas = False
 
 		#This variable can be used to turn off 'New world' logic and place starting positions
 		#anywhere in the world. For some mods, a new world doesn't make sense.
@@ -287,7 +287,7 @@ class MapConstants:
 		#Percent of land vs. water
 		#LM - Exact Real Earth Value is 0.2889. Actual generated results are in the 24-31% range
 		#depending on map size, meteors, and which landmass generator was selected.
-		self.landPercent   = 0.32
+		self.landPercent   = 0.4
 
 		#Percentage of land squares high enough to be Hills or Peaks.
 		self.HillPercent   = 0.33
@@ -296,10 +296,10 @@ class MapConstants:
 		self.PeakPercent = 0.12
 
 		#Percentage of land squares cold enough to be Ice.
-		self.IcePercent        = 0.1
+		self.IcePercent        = 0.05
 
 		#Percentage of land squares cold enough to be Ice or Permafrost.
-		self.PermafrostPercent = 0.1 + self.IcePercent
+		self.PermafrostPercent = 0.05 + self.IcePercent
 
 		#Percentage of land squares cold enough to be Ice, Permafrost, or Tundra.
 		self.TundraPercent     = 0.1 + self.PermafrostPercent
@@ -592,10 +592,10 @@ class MapConstants:
 		self.upLiftExponent  = 4
 		self.polarRainBoost  = 0.0
 
-		self.northAttenuationFactor = 0.0
-		self.northAttenuationRange  = 0.0 #percent of the map height.
-		self.southAttenuationFactor = 0.0
-		self.southAttenuationRange  = 0.0 
+		self.northAttenuationFactor = 0.5
+		self.northAttenuationRange  = 0.05 #percent of the map height.
+		self.southAttenuationFactor = 0.5
+		self.southAttenuationRange  = 0.05
 
 		# east west attenuation may be desired for flat maps.
 		self.eastAttenuationFactor = 0.0
@@ -635,7 +635,7 @@ class MapConstants:
 		#Scales the heuristic for random midpoint displacement. A higher number
 		#will create more noise(bumpy), a smaller number will make less
 		#noise(smooth).
-		self.hmNoiseLevel = 2.0
+		self.hmNoiseLevel = 1.5
 
 		#Number of tectonic plates
 		#self.hmNumberOfPlates = int(float(self.hmWidth * self.hmHeight) * 0.0016)
@@ -643,7 +643,7 @@ class MapConstants:
 		self.hmNumberOfPlates = int(round(math.sqrt(self.hmWidth * self.hmHeight) / 8))
 
 		#Influence of the plate map, or how much of it is added to the height map.
-		self.plateMapScale = 1.1
+		self.plateMapScale = 1.4
 
 		#Minimun distance from one plate seed to another
 		self.minSeedRange = 15
@@ -657,13 +657,13 @@ class MapConstants:
 		self.plateGrowthChanceY = 0.5
 
 		#This sets the amount that tectonic plates differ in altitude.
-		self.plateStagger = 0.1
+		self.plateStagger = 0.2
 
 		#This sets the max amount a plate can be staggered up to on the heightmap
 		self.plateStaggerRange = 1.0
 
 		#This is the chance for a plate to sink into the water when it is on map edge
-		self.chanceForWaterEdgePlate = 0.45
+		self.chanceForWaterEdgePlate = 0.8
 
 		#This is the frequency of the cosine ripple near plate boundaries.
 		self.rippleFrequency = 0.5
@@ -676,7 +676,7 @@ class MapConstants:
 
 		#Filter size for altitude smoothing and distance finding. Must be
 		#odd number
-		self.distanceFilterSize = 11
+		self.distanceFilterSize = 13
 
 		#It is necessary to eliminate small inland lakes during the initial
 		#heightmap generation. Keep in mind this number is in relation to

@@ -594,9 +594,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FLINTLOCK_MUSKET</Tag>
-		<English>Flintlock Musket</English>
+		<English>Flintlock</English>
 		<German>
-			<Text>Steinschloss-Muskete</Text>
+			<Text>Steinschloss</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>

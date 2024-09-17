@@ -88,7 +88,7 @@
 			<Type>TECH_ADMINISTRATION</Type>
 			<Description>TXT_KEY_TECH_ADMINISTRATION</Description>
 			<Civilopedia>TXT_KEY_TECH_ADMINISTRATION_PEDIA</Civilopedia>
-			<Help/>
+			<Help>TXT_KEY_TECH_ADMINISTRATION_HELP</Help>
 			<Strategy>TXT_KEY_TECH_ADMINISTRATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<iAIWeight>0</iAIWeight>
@@ -5443,7 +5443,7 @@
 			<Type>TECH_FLINTLOCK_MUSKET</Type>
 			<Description>TXT_KEY_TECH_FLINTLOCK_MUSKET</Description>
 			<Civilopedia>TXT_KEY_TECH_FLINTLOCK_MUSKET_PEDIA</Civilopedia>
-			<Help/>
+			<Help>TXT_KEY_TECH_FLINTLOCK_MUSKET_HELP</Help>
 			<Strategy>TXT_KEY_TECH_FLINTLOCK_MUSKET_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
@@ -5903,7 +5903,7 @@
 			<Type>TECH_GLOBALIZATION</Type>
 			<Description>TXT_KEY_TECH_GLOBALIZATION</Description>
 			<Civilopedia>TXT_KEY_TECH_GLOBALIZATION_PEDIA</Civilopedia>
-			<Help/>
+			<Help>TXT_KEY_TECH_GLOBALIZATION_HELP</Help>
 			<Strategy>TXT_KEY_TECH_GLOBALIZATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<iAIWeight>0</iAIWeight>
@@ -7644,7 +7644,7 @@
 			<Type>TECH_MASS_CONSCRIPTION</Type>
 			<Description>TXT_KEY_TECH_MASS_CONSCRIPTION</Description>
 			<Civilopedia>TXT_KEY_TECH_MASS_CONSCRIPTION_PEDIA</Civilopedia>
-			<Help/>
+			<Help>TXT_KEY_TECH_MASS_CONSCRIPTION_HELP</Help>
 			<Strategy>TXT_KEY_TECH_MASS_CONSCRIPTION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
@@ -10753,7 +10753,7 @@
 			<Type>TECH_PEASANT_SERVITUDE</Type>
 			<Description>TXT_KEY_TECH_PEASANT_SERVITUDE</Description>
 			<Civilopedia>TXT_KEY_TECH_PEASANT_SERVITUDE_PEDIA</Civilopedia>
-			<Help/>
+			<Help>TXT_KEY_TECH_PEASANT_SERVITUDE_HELP</Help>
 			<Strategy>TXT_KEY_TECH_PEASANT_SERVITUDE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<iAIWeight>0</iAIWeight>
@@ -12428,7 +12428,7 @@
 			<Type>TECH_ROCKET_PROJECTILE</Type>
 			<Description>TXT_KEY_TECH_ROCKET_PROJECTILE</Description>
 			<Civilopedia>TXT_KEY_TECH_ROCKET_PROJECTILE_PEDIA</Civilopedia>
-			<Help/>
+			<Help>TXT_KEY_TECH_ROCKET_PROJECTILE_HELP</Help>
 			<Strategy>TXT_KEY_TECH_ROCKET_PROJECTILE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>

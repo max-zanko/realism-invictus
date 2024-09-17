@@ -13,6 +13,7 @@
 	<ElementType name="Description" content="textOnly"/>
 	<ElementType name="Civilopedia" content="textOnly"/>
 	<ElementType name="Help" content="textOnly"/>
+	<ElementType name="bGraphicalOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Strategy" content="textOnly"/>
 	<ElementType name="iTime" content="textOnly" dt:type="int"/>
 	<ElementType name="bKill" content="textOnly" dt:type="boolean"/>
@@ -658,6 +659,7 @@
 		<element type="Description"/>
 		<element type="Civilopedia"/>
 		<element type="Strategy"/>
+		<element type="bGraphicalOnly" minOccurs="0"/>
 		<element type="Help" minOccurs="0"/>
 		<element type="Advisor"/>
 		<element type="bIgnoreUpgrades" minOccurs="0"/>

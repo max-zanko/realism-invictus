@@ -20,7 +20,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_SLAVE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_WARRIOR_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HYAPIST_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -230,7 +230,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE_MED</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_SLAVE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_WARRIOR_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_LEVY_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -426,7 +426,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE_REN</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_SLAVE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MUSKETMAN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IRREGULARS_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -623,7 +623,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE_IND</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_SLAVE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FUSILIER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_CONSCRIPT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -821,7 +821,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE_MOD</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_SLAVE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PARAMILITARY_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -1014,7 +1014,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_PEASANT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_WARRIOR_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HYAPIST_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -1214,7 +1214,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT_MED</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_PEASANT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_WARRIOR_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_LEVY_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -1410,7 +1410,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT_REN</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_PEASANT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MUSKETMAN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IRREGULARS_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -1607,7 +1607,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT_IND</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_PEASANT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_FUSILIER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_CONSCRIPT_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -1805,7 +1805,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT_MOD</Description>
 			<Civilopedia>TXT_KEY_UNIT_REVOLTING_PEASANT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PARAMILITARY_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_REVOLTING_HELP</Help>			
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
