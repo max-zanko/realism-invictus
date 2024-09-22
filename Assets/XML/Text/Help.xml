@@ -144,5 +144,25 @@
 		<Tag>TXT_KEY_TECH_ROCKET_PROJECTILE_HELP</Tag>
 		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebel slaves and serfs will have 20[ICON_STRENGTH] (if Globalization is also known)[COLOR_REVERT]</English>
 		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebellensklaven und Leibeigene haben 20[ICON_STRENGTH] (sofern auch die Globalisierung bekannt ist)[COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MANOR_HELP</Tag>
+		<English>[ICON_BULLET]0.5% chance of [COLOR_NEGATIVE_TEXT]peasant rebellion[COLOR_REVERT] per turn</English>
+		<German>[ICON_BULLET]0,5% Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Bauernaufstand[COLOR_REVERT] pro Runde</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SLAVE_MARKET_HELP</Tag>
+		<English>[ICON_BULLET]+0.5% (total 1%) chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn</English>
+		<German>[ICON_BULLET]+0,5% (insgesamt 1%) Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COLOSSEUM1_HELP</Tag>
+		<English>[ICON_BULLET]Double chance of capturing a Slave in combat</English>
+		<German>[ICON_BULLET]Doppelte Chance, einen Sklaven im Kampf zu fangen</German>
 	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SLAVERY_HELP</Tag>
+		<English>[ICON_BULLET]20% chance of capturing a Slave in combat[NEWLINE][ICON_BULLET]0.5% chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn per city</English>
+		<German>[ICON_BULLET]20% Chance, einen Sklaven im Kampf zu fangen[NEWLINE][ICON_BULLET]0,5% Chance auf einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde pro Stadt</German>
+	</TEXT>	
 </Civ4GameText>

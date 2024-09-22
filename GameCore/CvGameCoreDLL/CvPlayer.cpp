@@ -157,6 +157,16 @@ CvPlayer::CvPlayer()
 /*************************************************************************************************/
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/
+
+	int m_iSlaveAfrican = 0; // Slavery tracker
+	int m_iSlaveAsian = 0; // Slavery tracker	
+	int m_iSlaveEuropean = 0; // Slavery tracker
+	int m_iSlaveIndian = 0; // Slavery tracker
+	int m_iSlaveMid = 0; // Slavery tracker	
+	int m_iSlaveNewworld = 0; // Slavery tracker	
+	int m_iSlaveSlavic = 0; // Slavery tracker	
+	
+	
 	m_bDisableHuman = false; // bbai
 	m_iChoosingFreeTechCount = 0; // K-Mod
 
@@ -1073,6 +1083,15 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 /*************************************************************************************************/
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/
+
+	m_iSlaveAfrican = 0; 
+	m_iSlaveAsian = 0; 
+	m_iSlaveEuropean = 0; 
+	m_iSlaveIndian = 0; 
+	m_iSlaveMid = 0;
+	m_iSlaveNewworld = 0;
+	m_iSlaveSlavic = 0;
+
 	// MOD - START - City Messages
 	m_bCityMessagesDirty = false;
 	// MOD - END - City Messages
@@ -20752,6 +20771,14 @@ void CvPlayer::read(FDataStreamBase* pStream)
 /*************************************************************************************************/
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/
+
+	pStream->Read(&m_iSlaveAfrican);
+	pStream->Read(&m_iSlaveAsian);
+	pStream->Read(&m_iSlaveEuropean);
+	pStream->Read(&m_iSlaveIndian);
+	pStream->Read(&m_iSlaveMid);
+	pStream->Read(&m_iSlaveNewworld);
+	pStream->Read(&m_iSlaveSlavic);
 	
 	// MOD - START - City Messages
 	pStream->Read(&m_bCityMessagesDirty);
@@ -21391,7 +21418,15 @@ void CvPlayer::write(FDataStreamBase* pStream)
 /*************************************************************************************************/
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/
-	
+
+	pStream->Write(m_iSlaveAfrican);
+	pStream->Write(m_iSlaveAsian);
+	pStream->Write(m_iSlaveEuropean);
+	pStream->Write(m_iSlaveIndian);
+	pStream->Write(m_iSlaveMid);
+	pStream->Write(m_iSlaveNewworld);
+	pStream->Write(m_iSlaveSlavic);
+		
 	// MOD - START - City Messages
 	pStream->Write(m_bCityMessagesDirty);
 	// MOD - END - City Messages
@@ -27391,3 +27426,73 @@ void CvPlayer::calculateRevModifierWarExhaustion()
 }
 
 // MOD - END - RI Revolution
+
+int CvPlayer::getSlaveAfrican() const
+{
+	return m_iSlaveAfrican;
+}
+
+void CvPlayer::incrementSlaveAfrican()
+{
+		m_iSlaveAfrican++;
+}
+
+int CvPlayer::getSlaveAsian() const
+{
+	return m_iSlaveAsian;
+}
+
+void CvPlayer::incrementSlaveAsian()
+{
+		m_iSlaveAsian++;
+}
+
+int CvPlayer::getSlaveEuropean() const
+{
+	return m_iSlaveEuropean;
+}
+
+void CvPlayer::incrementSlaveEuropean()
+{
+		m_iSlaveEuropean++;
+}
+
+int CvPlayer::getSlaveIndian() const
+{
+	return m_iSlaveIndian;
+}
+
+void CvPlayer::incrementSlaveIndian()
+{
+		m_iSlaveIndian++;
+}
+
+int CvPlayer::getSlaveMid() const
+{
+	return m_iSlaveMid;
+}
+
+void CvPlayer::incrementSlaveMid()
+{
+		m_iSlaveMid++;
+}
+
+int CvPlayer::getSlaveNewworld() const
+{
+	return m_iSlaveNewworld;
+}
+
+void CvPlayer::incrementSlaveNewworld()
+{
+		m_iSlaveNewworld++;
+}
+
+int CvPlayer::getSlaveSlavic() const
+{
+	return m_iSlaveSlavic;
+}
+
+void CvPlayer::incrementSlaveSlavic()
+{
+		m_iSlaveSlavic++;
+}

@@ -587,6 +587,21 @@ public:
 	void calculateRevModifierWarExhaustion();
 	// MOD - END - RI Revolution
 
+	int getSlaveAfrican() const;
+	void incrementSlaveAfrican();
+	int getSlaveAsian() const;
+	void incrementSlaveAsian();
+	int getSlaveEuropean() const;
+	void incrementSlaveEuropean();
+	int getSlaveIndian() const;
+	void incrementSlaveIndian();
+	int getSlaveMid() const;
+	void incrementSlaveMid();
+	int getSlaveNewworld() const;
+	void incrementSlaveNewworld();
+	int getSlaveSlavic() const;
+	void incrementSlaveSlavic();
+
 	int getFeatureProductionModifier() const;																															// Exposed to Python
 	void changeFeatureProductionModifier(int iChange);
 
@@ -1643,6 +1658,14 @@ protected:
 /*************************************************************************************************/
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/
+
+	int m_iSlaveAfrican; 
+	int m_iSlaveAsian; 
+	int m_iSlaveEuropean; 
+	int m_iSlaveIndian; 
+	int m_iSlaveMid;
+	int m_iSlaveNewworld;
+	int m_iSlaveSlavic;
 	
 	PlayerTypes m_eID;
 	LeaderHeadTypes m_ePersonalityType;

@@ -163,7 +163,7 @@
 			<Help>TXT_KEY_WORLD_HUGE_HELP</Help>
 			<iDefaultPlayers>15</iDefaultPlayers>
 			<iUnitNameModifier>0</iUnitNameModifier>
-			<iTargetNumCities>6</iTargetNumCities>
+			<iTargetNumCities>7</iTargetNumCities>
 			<iNumFreeBuildingBonuses>7</iNumFreeBuildingBonuses>
 			<iBuildingClassPrereqModifier>75</iBuildingClassPrereqModifier>
 			<iMaxConscriptModifier>75</iMaxConscriptModifier>

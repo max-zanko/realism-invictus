@@ -23912,7 +23912,7 @@ bool CvUnitAI::AI_nuke()
 	iBestValue *= 120 + std::max(-100, iWarRating * 3);
 	iBestValue /= 120;
 
-#if BETTER_NUKES_LOGS
+#ifdef BETTER_NUKES_LOGS
 	logBBAI("      ======================================");
 	logBBAI("      Finding suitable target for nuclear strike...");
 	logBBAI("      iWarRating = %d, bDanger = %d, iBaseWeight = %d, iBestValue = %d", iWarRating, (int)bDanger, iBaseWeight, iBestValue);
@@ -23948,7 +23948,7 @@ bool CvUnitAI::AI_nuke()
 
 	if (pBestTarget)
 	{
-#if BETTER_NUKES_LOGS
+#ifdef BETTER_NUKES_LOGS
 		logBBAI("      Nuclear target accepted! iBestValue = %d, X = %d, Y = %d", iBestValue, pBestTarget->getX_INLINE(), pBestTarget->getY_INLINE());
 #endif
 
@@ -23958,7 +23958,7 @@ bool CvUnitAI::AI_nuke()
 	}
 	else
 	{
-#if BETTER_NUKES_LOGS
+#ifdef BETTER_NUKES_LOGS
 		logBBAI("      No suitable targets for nuclear strike! iBestValue = %d", iBestValue);
 #endif
 	}
@@ -23985,12 +23985,12 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 	bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) || 
 				      kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
 
-	int iThresholdValue = std::max(0, 12 * getUnitInfo().getProductionCost());
+	int iThresholdValue = std::max(0, 10 * getUnitInfo().getProductionCost());
 	iThresholdValue += bDanger || bAggresive ? 0 : 1000;
 	iThresholdValue *= 120 + std::max(-100, iWarRating * 3);
 	iThresholdValue /= 120;
 
-#if BETTER_NUKES_LOGS
+#ifdef BETTER_NUKES_LOGS
 	logBBAI("      ======================================");
 	logBBAI("      Finding suitable target for tactical nuclear strike...");
 	logBBAI("      iWarRating = %d, bDanger = %d, iThresholdValue = %d", iWarRating, (int)bDanger, iThresholdValue);
@@ -24002,7 +24002,7 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 	int iNukeValue = AI_nukeValue(plot(), iRange, pTargetPlot);
 	if (iNukeValue > iThresholdValue)
 	{
-#if BETTER_NUKES_LOGS
+#ifdef BETTER_NUKES_LOGS
 		logBBAI("      Tactical nuclear target accepted! iNukeValue = %d, X = %d, Y = %d", iNukeValue, pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE());
 #endif
 
@@ -24012,7 +24012,7 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 	}
 	else
 	{
-#if BETTER_NUKES_LOGS
+#ifdef BETTER_NUKES_LOGS
 		logBBAI("      No suitable targets for tactical nuclear strike! iBestValue = %d", iNukeValue);
 #endif
 	}
@@ -25651,8 +25651,8 @@ int CvUnitAI::AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBest
 				CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 
 				bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) ||
-									kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
-				int iWarRatingThreshold = bAggresive ? -10 : -30;
+								  kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
+				int iWarRatingThreshold = bAggresive ? -15 : -30;
 				int iWarRating = GET_TEAM(kOwner.getTeam()).AI_getWarSuccessRating();
 				int iWarRatingScaled = std::min(40, std::max(0, iWarRating - iWarRatingThreshold));
 				bool bPreventStrike = false;
@@ -25678,16 +25678,40 @@ int CvUnitAI::AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBest
 									kLoopPlayer.AI_getMemoryCount(kOwner.getID(), MEMORY_NUKED_US) +
 									kLoopPlayer.AI_getMemoryCount(kOwner.getID(), MEMORY_NUKED_FRIEND);
 
-								if (iNuclearWeaponsUsed == 0 && kLoopPlayer.getNukesUsed() < 3)
+								if (iNuclearWeaponsUsed == 0 && kLoopPlayer.getNukesUsed() < 8)
 								{
 									bPreventStrike = true;
+									break;
+								}
+							}
+						}
+
+						CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+						while (pUnitNode)
+						{
+							CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+							pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+
+							CvPlayerAI& kUnitOwner = GET_PLAYER(pLoopUnit->getOwnerINLINE());
+							if (kUnitOwner.getID() != kOwner.getID())
+							{
+								int iNuclearWeaponsUsed =
+									kOwner.AI_getMemoryCount(kUnitOwner.getID(), MEMORY_NUKED_US) +
+									kOwner.AI_getMemoryCount(kUnitOwner.getID(), MEMORY_NUKED_FRIEND) +
+									kUnitOwner.AI_getMemoryCount(kOwner.getID(), MEMORY_NUKED_US) +
+									kUnitOwner.AI_getMemoryCount(kOwner.getID(), MEMORY_NUKED_FRIEND);
+
+								if (iNuclearWeaponsUsed == 0 && kUnitOwner.getNukesUsed() < 8)
+								{
+									bPreventStrike = true;
+									break;
 								}
 							}
 						}
 					}
 				}
 
-#if BETTER_NUKES_LOGS
+#ifdef BETTER_NUKES_LOGS
 				logBBAI("      First nuclear strike parameters: bAggresive = %d, bPreventStrike = %d, iWarRatingThreshold = %d, iWarRating = %d, iWarRatingScaled %d", 
 								(int)bAggresive, (int)bPreventStrike, iWarRatingThreshold, iWarRating, iWarRatingScaled);
 #endif
@@ -25696,7 +25720,7 @@ int CvUnitAI::AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBest
 				if (bPreventStrike && iWarRating > iWarRatingThreshold)
 				{
 					iTargetValue /= iWarRatingScaled;
-#if BETTER_NUKES_LOGS
+#ifdef BETTER_NUKES_LOGS
 					logBBAI("      We are not going to start nuclear war first, iTargetValue divided by %d to %d", iWarRatingScaled, iTargetValue);
 #endif
 				}

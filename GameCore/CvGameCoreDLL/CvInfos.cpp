@@ -26,7 +26,10 @@
 //
 //------------------------------------------------------------------------------------------------------
 CvInfoBase::CvInfoBase() :
-m_bGraphicalOnly(false)
+m_bGraphicalOnly(false),
+// MOD - START - Rebellion Help
+m_bRebellionRelated(false)
+// MOD - END - Rebellion Help
 {
 }
 
@@ -46,6 +49,7 @@ void CvInfoBase::read(FDataStreamBase* pStream)
 	reset();
 
 	pStream->Read(&m_bGraphicalOnly);
+	pStream->Read(&m_bRebellionRelated);	
 	pStream->ReadString(m_szType);
 	pStream->ReadString(m_szCivilopediaKey);
 	pStream->ReadString(m_szHelpKey);
@@ -57,6 +61,7 @@ void CvInfoBase::read(FDataStreamBase* pStream)
 void CvInfoBase::write(FDataStreamBase* pStream)
 {
 	pStream->Write(m_bGraphicalOnly);
+	pStream->Write(m_bRebellionRelated);	
 	pStream->WriteString(m_szType);
 	pStream->WriteString(m_szCivilopediaKey);
 	pStream->WriteString(m_szHelpKey);
@@ -79,6 +84,13 @@ bool CvInfoBase::isGraphicalOnly() const
 {
 	return m_bGraphicalOnly;
 }
+
+// MOD - START - Rebellion Help
+bool CvInfoBase::isRebellionRelated() const
+{
+	return m_bRebellionRelated;
+}
+// MOD - END - Rebellion Help
 
 const TCHAR* CvInfoBase::getType() const
 {
@@ -139,6 +151,14 @@ const wchar* CvInfoBase::getCivilopedia() const
 
 const wchar* CvInfoBase::getHelp() const
 {
+// MOD - START - Rebellion Help
+	if ((GC.getGameINLINE().isOption(GAMEOPTION_NO_REBELLIONS) && (m_bRebellionRelated == true)))
+	{
+		m_szCachedHelp.clear();
+		return m_szCachedHelp;
+	}	
+// MOD - END - Rebellion Help		
+		
 	if (m_szCachedHelp.empty())
 	{
 		m_szCachedHelp = gDLL->getText(m_szHelpKey);
@@ -197,6 +217,9 @@ bool CvInfoBase::read(CvXMLLoadUtility* pXML)
 
 	// GRAPHICAL ONLY
 	pXML->GetChildXmlValByName(&m_bGraphicalOnly, "bGraphicalOnly");
+
+	
+	pXML->GetChildXmlValByName(&m_bRebellionRelated, "bRebellionRelated");
 
 	// TYPE
 	pXML->GetChildXmlValByName(m_szType, "Type");
@@ -1771,7 +1794,7 @@ void CvTechInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bRepeat);
 	stream->Read(&m_bTrade);
 	stream->Read(&m_bDisable);
-	stream->Read(&m_bGoodyTech);
+	stream->Read(&m_bGoodyTech);	
 	stream->Read(&m_bExtraWaterSeeFrom);
 	stream->Read(&m_bMapCentering);
 	stream->Read(&m_bMapVisible);
@@ -6204,6 +6227,12 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	// Dale - FE: Fighters START
 	stream->Read(&m_bDCMFighterEngage);
 	// Dale - FE: Fighters END
+	
+	if ((GC.getGameINLINE().isOption(GAMEOPTION_NO_REBELLIONS) && (m_bRebellionRelated)))
+	{
+		m_bGraphicalOnly = true;  // don't show in Civilopedia rebel units if rebellions are turned off
+	}	
+	
 	stream->Read(&m_iAIWeight);
 	stream->Read(&m_iProductionCost);
 	stream->Read(&m_iHurryCostModifier);
@@ -8752,7 +8781,7 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bMilitaryFoodProduction);
 	//stream->Read(&m_bNoUnhealthyPopulation);
 	stream->Read(&m_iUnhealthyPopulationModifier); // K-Mod
-	stream->Read(&m_bBuildingOnlyHealthy);
+	stream->Read(&m_bBuildingOnlyHealthy);	
 	stream->Read(&m_bNoForeignTrade);
 	stream->Read(&m_bNoCorporations);
 	stream->Read(&m_bNoForeignCorporations);
@@ -9013,7 +9042,7 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bMilitaryFoodProduction);
 	//stream->Write(m_bNoUnhealthyPopulation);
 	stream->Write(m_iUnhealthyPopulationModifier); // K-Mod
-	stream->Write(m_bBuildingOnlyHealthy);
+	stream->Write(m_bBuildingOnlyHealthy);	
 	stream->Write(m_bNoForeignTrade);
 	stream->Write(m_bNoCorporations);
 	stream->Write(m_bNoForeignCorporations);
@@ -9178,7 +9207,7 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iMaxConscript, "iMaxConscript");
 	//pXML->GetChildXmlValByName(&m_bNoUnhealthyPopulation, "bNoUnhealthyPopulation");
 	pXML->GetChildXmlValByName(&m_iUnhealthyPopulationModifier, "iUnhealthyPopulationModifier"); // K-Mod
-	pXML->GetChildXmlValByName(&m_bBuildingOnlyHealthy, "bBuildingOnlyHealthy");
+	pXML->GetChildXmlValByName(&m_bBuildingOnlyHealthy, "bBuildingOnlyHealthy");	
 	pXML->GetChildXmlValByName(&m_iLargestCityHappiness, "iLargestCityHappiness");
 	pXML->GetChildXmlValByName(&m_iWarWearinessModifier, "iWarWearinessModifier");
 	pXML->GetChildXmlValByName(&m_iFreeSpecialist, "iFreeSpecialist");
@@ -14018,7 +14047,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bIgnoreWorks, "bIgnoreWorks");	
 	// MOD - START - Military Disciplines
 	pXML->GetChildXmlValByName(&m_bMilitaryDiscipline, "bMilitaryDiscipline");
-	// MOD - END - Military Disciplines
+	// MOD - END - Military Disciplines	
 	pXML->GetChildXmlValByName(&m_bTeamShare, "bTeamShare");
 	pXML->GetChildXmlValByName(&m_bWater, "bWater");
 	pXML->GetChildXmlValByName(&m_bRiver, "bRiver");

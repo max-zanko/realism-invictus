@@ -268,7 +268,7 @@ class CvCustomizableDomesticAdvisor:
 				("LIBERATE",				35,		"int",	None,					None,					0,									self.canLiberate,						None,						"self.fistIcon"),
 				("LOCATION_X",				50,		"int",	CyCity.getX,			None,					0,									None,									None,						"u\"X\""),
 				("LOCATION_Y",				50,		"int",	CyCity.getY,			None,					0,									None,									None,						"u\"Y\""),
-				("MAINTENANCE",				30,		"int",	CyCity.getMaintenance,	None,					0,									None,									None,						"self.redGoldIcon"),
+				("MAINTENANCE", 			30, 	"int", 	None, 					None, 					0, 									self.calculateMaintenance, 				None, 						"self.redGoldIcon"),
 				("NRANK_BASE_COMMERCE",		42,		"int",	None,					CyCity.findBaseYieldRateRank, YieldTypes.YIELD_COMMERCE,	None,									None,						"u\"B\" + self.commerceIcon + u\"n\""),
 				("NRANK_BASE_FOOD",			42,		"int",	None,					CyCity.findBaseYieldRateRank, YieldTypes.YIELD_FOOD,		None,									None,						"u\"B\" + self.foodIcon + u\"n\""),
 				("NRANK_BASE_PRODUCTION",	42,		"int",	None,					CyCity.findBaseYieldRateRank, YieldTypes.YIELD_PRODUCTION,	None,									None,						"u\"B\" + self.hammerIcon + u\"n\""),
@@ -1312,7 +1312,8 @@ class CvCustomizableDomesticAdvisor:
 		return unicode(city.getCurrentProductionDifference (True, False))
 
 	def calculateMaintenance (self, city, szKey, arg):
-		return unicode(city.getMaintenance())
+		iMaintenance = city.getMaintenanceTimes100() * (100 + gc.getPlayer(city.getOwner()).getInflationRate()) / 100 # K-Mod
+		return unicode(iMaintenance / 100)
 
 	def calculateTrade (self, city, szKey, arg):
 		"""arg: None to sum all, 'D' to count domestic, 'F' to count foreign."""

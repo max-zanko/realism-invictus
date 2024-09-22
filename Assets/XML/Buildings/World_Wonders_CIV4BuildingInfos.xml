@@ -12168,6 +12168,8 @@
 			<Description>TXT_KEY_BUILDING_COLOSSEUM1</Description>
 			<Civilopedia>TXT_KEY_BUILDING_COLOSSEUM1_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_COLOSSEUM_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_COLOSSEUM1_HELP</Help>		
+			<bRebellionRelated>1</bRebellionRelated>				
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_COLOSSEUM1</ArtDefineTag>
 			<MovieDefineTag>ART_DEF_MOVIE_COLOSSEUM1</MovieDefineTag>

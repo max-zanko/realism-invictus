@@ -5179,7 +5179,7 @@ bool CvUnit::airBomb(int iX, int iY)
 			{
 				pCity->setPopulation(std::max(5,iCityPop-1));
 				
-				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_POP_REDUCED_TO", pCity->getNameKey(), pCity->getPopulation(), getNameKey());
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_POP_REDUCED_TO", getNameKey(), pCity->getNameKey(), pCity->getPopulation());
 				gDLL->getInterfaceIFace()->addHumanMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 
 				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_POP_REDUCED_TO", getNameKey(), pCity->getNameKey(), pCity->getPopulation());

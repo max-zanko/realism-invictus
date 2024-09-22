@@ -48,6 +48,7 @@
 	<ElementType name="Description" content="textOnly"/>
 	<ElementType name="Civilopedia" content="textOnly"/>
 	<ElementType name="Help" content="textOnly"/>
+	<ElementType name="bRebellionRelated" content="textOnly" dt:type="boolean"/>	
 	<ElementType name="Strategy" content="textOnly"/>
 	<ElementType name="Advisor" content="textOnly"/>
 	<ElementType name="ArtDefineTag" content="textOnly"/>
@@ -576,6 +577,7 @@
 		<element type="Civilopedia"/>
 		<element type="Strategy"/>
 		<element type="Help" minOccurs="0"/>
+		<element type="bRebellionRelated" minOccurs="0"/>
 		<element type="Advisor"/>
 		<element type="ArtDefineTag"/>
 		<element type="MovieDefineTag"/>

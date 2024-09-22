@@ -603,7 +603,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_PESTILENCE_1</Tag>
 		<English>A plague of locusts have swarmed over a Pasture near %s2_city, destroying all the livestock there.</English>
-		<German>Das Weideland in der N&#228;he der Stadt %s_city ist einer Heuschreckenplage zum Opfer gefallen, die den gesamten Viehbestand vernichtet hat.</German>
+		<German>Das Weideland in der N&#228;he der Stadt %s2_city ist einer Heuschreckenplage zum Opfer gefallen, die den gesamten Viehbestand vernichtet hat.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_PESTILENCE_2</Tag>
@@ -613,12 +613,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_PESTILENCE_3</Tag>
 		<English>Massive colonies of termites have overrun and destroyed some of our agriculture near %s2_city.</English>
-		<German>Riesige Termitenkolonien sind &#252;ber einen Teil unseres Ackerlandes nahe %s_city hergefallen und haben es zerst&#246;rt.</German>
+		<German>Riesige Termitenkolonien sind &#252;ber einen Teil unseres Ackerlandes nahe %s2_city hergefallen und haben es zerst&#246;rt.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_PESTILENCE_4</Tag>
 		<English>A plague of locusts have swarmed over a Plantation near %s2_city, destroying all the crops there.</English>
-		<German>Auf einer Plantage in der N&#228;he von %s_city hat es eine Heuschreckenplage gegeben. S&#228;mtliches dort angebautes Getreide wurde vernichtet.</German>
+		<German>Auf einer Plantage in der N&#228;he von %s2_city hat es eine Heuschreckenplage gegeben. S&#228;mtliches dort angebautes Getreide wurde vernichtet.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_PESTILENCE_5</Tag>
@@ -953,7 +953,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_LOOTERS_OTHER_4</Tag>
 		<English>We have identified %s1_civ_adjective agents who are systematically and actively aggravating the situation in %s4_city!</English>
-		<German>Wir haben %s1:3_civ_adjective Spione entlarvt, die die Lage in %s_city systematisch und aktiv versch&#228;rft haben!</German>
+		<German>Wir haben %s1:3_civ_adjective Spione entlarvt, die die Lage in %s2_city systematisch und aktiv versch&#228;rft haben!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_LOOTERS_3_HELP</Tag>

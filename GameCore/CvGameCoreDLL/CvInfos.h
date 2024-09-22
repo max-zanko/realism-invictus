@@ -36,6 +36,9 @@ public:
 	virtual void reset();
 
 	DllExport bool isGraphicalOnly() const;										// Exposed to Python
+	// MOD - START - Rebellion Help
+	bool isRebellionRelated() const;	
+	// MOD - END - Rebellion Help	
 
 	DllExport const TCHAR* getType() const;										// Exposed to Python
 	virtual const TCHAR* getButton() const;					// Exposed to Python
@@ -70,6 +73,9 @@ protected:
 	bool doneReadingXML(CvXMLLoadUtility* pXML);
 
 	bool m_bGraphicalOnly;
+	// MOD - START - Rebellion Help
+	bool m_bRebellionRelated;
+	// MOD - END - Rebellion Help	
 
 	CvString m_szType;
 	CvString m_szButton;				// Used for Infos that don't require an ArtAssetInfo

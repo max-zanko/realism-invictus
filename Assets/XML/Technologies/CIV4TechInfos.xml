@@ -89,6 +89,7 @@
 			<Description>TXT_KEY_TECH_ADMINISTRATION</Description>
 			<Civilopedia>TXT_KEY_TECH_ADMINISTRATION_PEDIA</Civilopedia>
 			<Help>TXT_KEY_TECH_ADMINISTRATION_HELP</Help>
+			<bRebellionRelated>1</bRebellionRelated>
 			<Strategy>TXT_KEY_TECH_ADMINISTRATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<iAIWeight>0</iAIWeight>
@@ -5444,6 +5445,7 @@
 			<Description>TXT_KEY_TECH_FLINTLOCK_MUSKET</Description>
 			<Civilopedia>TXT_KEY_TECH_FLINTLOCK_MUSKET_PEDIA</Civilopedia>
 			<Help>TXT_KEY_TECH_FLINTLOCK_MUSKET_HELP</Help>
+			<bRebellionRelated>1</bRebellionRelated>
 			<Strategy>TXT_KEY_TECH_FLINTLOCK_MUSKET_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
@@ -5904,6 +5906,7 @@
 			<Description>TXT_KEY_TECH_GLOBALIZATION</Description>
 			<Civilopedia>TXT_KEY_TECH_GLOBALIZATION_PEDIA</Civilopedia>
 			<Help>TXT_KEY_TECH_GLOBALIZATION_HELP</Help>
+			<bRebellionRelated>1</bRebellionRelated>
 			<Strategy>TXT_KEY_TECH_GLOBALIZATION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<iAIWeight>0</iAIWeight>
@@ -7645,6 +7648,7 @@
 			<Description>TXT_KEY_TECH_MASS_CONSCRIPTION</Description>
 			<Civilopedia>TXT_KEY_TECH_MASS_CONSCRIPTION_PEDIA</Civilopedia>
 			<Help>TXT_KEY_TECH_MASS_CONSCRIPTION_HELP</Help>
+			<bRebellionRelated>1</bRebellionRelated>
 			<Strategy>TXT_KEY_TECH_MASS_CONSCRIPTION_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>
@@ -10754,6 +10758,7 @@
 			<Description>TXT_KEY_TECH_PEASANT_SERVITUDE</Description>
 			<Civilopedia>TXT_KEY_TECH_PEASANT_SERVITUDE_PEDIA</Civilopedia>
 			<Help>TXT_KEY_TECH_PEASANT_SERVITUDE_HELP</Help>
+			<bRebellionRelated>1</bRebellionRelated>
 			<Strategy>TXT_KEY_TECH_PEASANT_SERVITUDE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<iAIWeight>0</iAIWeight>
@@ -12429,6 +12434,7 @@
 			<Description>TXT_KEY_TECH_ROCKET_PROJECTILE</Description>
 			<Civilopedia>TXT_KEY_TECH_ROCKET_PROJECTILE_PEDIA</Civilopedia>
 			<Help>TXT_KEY_TECH_ROCKET_PROJECTILE_HELP</Help>
+			<bRebellionRelated>1</bRebellionRelated>
 			<Strategy>TXT_KEY_TECH_ROCKET_PROJECTILE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>0</iAIWeight>

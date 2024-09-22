@@ -913,13 +913,15 @@
     <German>Order the air unit to bomb the city, improvement or route in the selected tile</German></TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_ENEMY_POP_REDUCED_TO</Tag>
-    <English>Our %s1 reduced the population of %s2 to %d1</English>
-    <German>Unser %s1 hat die Bevölkerung von %s2 auf %d1 reduziert</German></TEXT> 
+    <English>Our %s1 reduced the population of %s2 to %d3</English>
+    <German>Unser %s1 hat die Bevölkerung von %s2 auf %d3 reduziert</German>
+  </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_YOU_POP_REDUCED_TO</Tag>
-    <English>The population of %s1 was reduced to %d1 by enemy %s2!</English>
-    <German>Die Bevölkerung von %s1 wurde durch feindliche %s2 auf %d1 reduziert!</German></TEXT>  
-	<TEXT>
+    <English>The population of %s2 was reduced to %d3 by enemy %s1!</English>
+    <German>Die Bevölkerung von %s2 wurde durch feindliche %s1 auf %d3 reduziert!</German>
+  </TEXT>
+  <TEXT>
 		<Tag>TXT_KEY_BUILDING_GOLD_PER_GLOBAL</Tag>
 		<English>[SPACE]Up to %d1[ICON_GOLD] per turn (based on map size)</English>
 		<German>[SPACE]pro Stadt mit der Religion %F1_RelIcon</German>

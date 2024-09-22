@@ -3406,8 +3406,13 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 		UnitTypes eLoopUnit = candidates[i].second;
 		int iValue = candidates[i].first;
 
-		if (iValue < iBestBaseValue*2/3 || (eUnitAI == UNITAI_EXPLORE && iValue < iBestBaseValue))
+		// if (iValue < iBestBaseValue*2/3 || (eUnitAI == UNITAI_EXPLORE && iValue < iBestBaseValue))
+		// 	continue;
+
+		// MOD - START - Better Nukes
+		if ((eUnitAI != UNITAI_ICBM && iValue < iBestBaseValue*2/3) || (eUnitAI == UNITAI_EXPLORE && iValue < iBestBaseValue))
 			continue;
+		// MOD - END - Better Nukes
 
 		const CvUnitInfo& kUnitInfo = GC.getUnitInfo(eLoopUnit);
 

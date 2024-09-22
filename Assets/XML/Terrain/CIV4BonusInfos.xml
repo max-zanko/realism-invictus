@@ -2257,7 +2257,7 @@
 			<iEpidemicModifier>-10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>5</iPlacementOrder>
-			<iConstAppearance>40</iConstAppearance>
+			<iConstAppearance>60</iConstAppearance>
 			<iMinAreaSize>3</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -2268,13 +2268,13 @@
 				<iRandApp4>0</iRandApp4>
 			</Rands>
 			<iPlayer>100</iPlayer>
-			<iTilesPer>0</iTilesPer>
+			<iTilesPer>512</iTilesPer>
 			<iMinLandPercent>0</iMinLandPercent>
 			<iUnique>0</iUnique>
 			<iGroupRange>0</iGroupRange>
 			<iGroupRand>0</iGroupRand>
 			<bArea>0</bArea>
-			<bHills>0</bHills>
+			<bHills>1</bHills>
 			<bFlatlands>1</bFlatlands>
 			<bNoRiverSide>1</bNoRiverSide>
 			<bNormalize>0</bNormalize>
@@ -2287,6 +2287,10 @@
 					<TerrainType>TERRAIN_DESERT</TerrainType>
 					<bTerrain>1</bTerrain>
 				</TerrainBoolean>
+				<TerrainBoolean>
+					<TerrainType>TERRAIN_GRASS</TerrainType>
+					<bTerrain>1</bTerrain>
+				</TerrainBoolean>				
 			</TerrainBooleans>
 			<FeatureBooleans/>
 			<FeatureTerrainBooleans/>

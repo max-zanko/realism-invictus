@@ -2572,3 +2572,80 @@ void CyPlayer::calculateRevModifierWarExhaustion()
 		m_pPlayer->calculateRevModifierWarExhaustion();
 }
 // MOD - END - RI Revolution
+
+int CyPlayer::getSlaveAfrican() const
+{
+	return m_pPlayer ? (int) m_pPlayer->getSlaveAfrican() : 0;
+}
+
+void CyPlayer::incrementSlaveAfrican()
+{
+	if (m_pPlayer)
+		m_pPlayer->incrementSlaveAfrican();
+}
+
+int CyPlayer::getSlaveAsian() const
+{
+	return m_pPlayer ? (int) m_pPlayer->getSlaveAsian() : 0;
+}
+
+void CyPlayer::incrementSlaveAsian()
+{
+	if (m_pPlayer)
+		m_pPlayer->incrementSlaveAsian();
+}
+
+int CyPlayer::getSlaveEuropean() const
+{
+	return m_pPlayer ? (int) m_pPlayer->getSlaveEuropean() : 0;
+}
+
+void CyPlayer::incrementSlaveEuropean()
+{
+	if (m_pPlayer)
+		m_pPlayer->incrementSlaveEuropean();
+}
+
+int CyPlayer::getSlaveIndian() const
+{
+	return m_pPlayer ? (int) m_pPlayer->getSlaveIndian() : 0;
+}
+
+void CyPlayer::incrementSlaveIndian()
+{
+	if (m_pPlayer)
+		m_pPlayer->incrementSlaveIndian();
+}
+
+int CyPlayer::getSlaveMid() const
+{
+	return m_pPlayer ? (int) m_pPlayer->getSlaveMid() : 0;
+}
+
+void CyPlayer::incrementSlaveMid()
+{
+	if (m_pPlayer)
+		m_pPlayer->incrementSlaveMid();
+}
+
+int CyPlayer::getSlaveNewworld() const
+{
+	return m_pPlayer ? (int) m_pPlayer->getSlaveNewworld() : 0;
+}
+
+void CyPlayer::incrementSlaveNewworld()
+{
+	if (m_pPlayer)
+		m_pPlayer->incrementSlaveNewworld();
+}
+
+int CyPlayer::getSlaveSlavic() const
+{
+	return m_pPlayer ? (int) m_pPlayer->getSlaveSlavic() : 0;
+}
+
+void CyPlayer::incrementSlaveSlavic()
+{
+	if (m_pPlayer)
+		m_pPlayer->incrementSlaveSlavic();
+}

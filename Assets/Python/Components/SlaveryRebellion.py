@@ -63,6 +63,13 @@ def onCityDoTurn(argsList):
 	if (not bSlavery and not bSerfdom):
 		return
 
+	# If we're running serfdom, rebellions only happen in cities with manors
+	if (bSerfdom):
+		iManorClass = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_MANOR')
+		iManor = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iManorClass)	
+		if (not pCity.isHasBuilding(iManor)):
+			return
+
 	# Find the barbarian player
 	iBarbPlayer = gc.getBARBARIAN_PLAYER()
 	if (iBarbPlayer <= 0):
@@ -82,9 +89,14 @@ def onCityDoTurn(argsList):
 
 	# Roll the dice to see if we have a rebellion on our hands
 	if (bSlavery):
-		iRebellionChance = 30 # Out of 1000 (1.0% chance with slavery)
+		iMarketClass = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_SLAVE_MARKET')
+		iMarket = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iMarketClass)	
+		if (pCity.isHasBuilding(iMarket)):
+			iRebellionChance = 30 # Out of 1000 (1.0% chance with slavery and slave market)
+		else:
+			iRebellionChance = 15 # Out of 1000 (0.5% chance without slave market)
 	else:
-		iRebellionChance = 15 # Out of 1000 (0.5% chance with serfdom)
+		iRebellionChance = 15 # Out of 1000 (0.5% chance with serfdom and manor)
 
 	iRand = gc.getGame().getSorenRandNum(3000, "Rebellion possibility")
 	if (iRand > iRebellionChance):
@@ -160,30 +172,20 @@ def onCityDoTurn(argsList):
 		
 	iRandPos = gc.getGame().getSorenRandNum(len(surroundingPlots), "Rebellion spawning plot")
 	(iSpawnPlotX, iSpawnPlotY) = surroundingPlots[iRandPos]
-	
+		
+	iUnitAI = UnitAITypes.UNITAI_ATTACK_CITY_LEMMING	
 	
 	# Determine rebellion type
 	if (bSlavery):
-		iUnitType = selectSlaveRebel(pPlayer)
 		szRebellionMessage = localText.getText("TXT_KEY_SLAVERY_REBELLION_MESSAGE", (szCityName,))
 	else:
-		iUnitType = selectPeasantRebel(pPlayer)
 		szRebellionMessage = localText.getText("TXT_KEY_PEASANT_REBELLION_MESSAGE", (szCityName,))
 	
-	# Report the rebellion
-	CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), szRebellionMessage, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iUnitType).getButton(), gc.getInfoTypeForString("COLOR_RED"), iSpawnPlotX, iSpawnPlotY, true, true)
-	
-	# Determine unit AI
-	#iRandAttackCityAI = gc.getGame().getSorenRandNum(100, "Chance of UNITAI_ATTACK_CITY rebellion unit")
-	#if (iRandAttackCityAI > 10):
-	#	iUnitAI = UnitAITypes.UNITAI_ATTACK_CITY # 90% chance of attack city AI
-	#else:
-	#	iUnitAI = UnitAITypes.UNITAI_PILLAGE
-	
-	iUnitAI = UnitAITypes.UNITAI_ATTACK_CITY_LEMMING
-	
 	for iNum in range(iNumRebels):
-
+		if (bSlavery):
+			iUnitType = selectSlaveRebel(pPlayer)
+		else:
+			iUnitType = selectPeasantRebel(pPlayer)	
 		# Spawn the rebel
 		pRebellionUnit = pBarbPlayer.initUnit(iUnitType, iSpawnPlotX, iSpawnPlotY, iUnitAI, DirectionTypes.NO_DIRECTION)
 
@@ -195,6 +197,16 @@ def onCityDoTurn(argsList):
 
 		# Log the unit
 		BugUtil.debug("Spawned %s rebel unit near %s" %(pRebellionUnit.getName(), szCityName))
+		
+		# Report the rebellion
+		CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), szRebellionMessage, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iUnitType).getButton(), gc.getInfoTypeForString("COLOR_RED"), iSpawnPlotX, iSpawnPlotY, true, true)
+		
+		# Determine unit AI
+		#iRandAttackCityAI = gc.getGame().getSorenRandNum(100, "Chance of UNITAI_ATTACK_CITY rebellion unit")
+		#if (iRandAttackCityAI > 10):
+		#	iUnitAI = UnitAITypes.UNITAI_ATTACK_CITY # 90% chance of attack city AI
+		#else:
+		#	iUnitAI = UnitAITypes.UNITAI_PILLAGE		
 
 
 def onCombatResult(argsList):
@@ -217,27 +229,37 @@ def onCombatResult(argsList):
 			if (not pLosingUnit.isNoCapture()):
 				# Losing unit must not be captured normally
 				if (pLosingUnit.getCaptureUnitType(pWinner.getCivilizationType()) == UnitTypes.NO_UNIT):
-					# 3/4 chance of capturing a slave
+					# 1/5 chance of capturing a slave normally
 					iRand = gc.getGame().getSorenRandNum(100, "Capturing slave possibility")
-					if (iRand > 80):
+					if pWinner.getBuildingClassCount(CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_COLOSSEUM1')) > 0:
+						iChance = 40
+					else:
+						iChance = 20
+					if (iRand > iChance):
 						if gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 7:
 							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_AFRICAN")
+							pWinner.incrementSlaveAfrican()
 						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 0 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 5 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 6 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 8 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 14:
 							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_EUROPEAN")	
+							pWinner.incrementSlaveEuropean()
 						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 1 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 13:
 							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_ASIAN")
+							pWinner.incrementSlaveAsian()
 						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 2 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 3 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 12:
 							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_NEWWORLD")	
+							pWinner.incrementSlaveNewworld()
 						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 9:
-							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_SLAVIC")		
+							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_SLAVIC")	
+							pWinner.incrementSlaveSlavic()							
 						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 11:
-							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_INDIA")								
+							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_INDIA")	
+							pWinner.incrementSlaveIndian()
 						else: 
 							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE")
+							pWinner.incrementSlaveMid()
 						szMessage = localText.getText("TXT_KEY_SLAVE_CAPTURED_MESSAGE", ("", ))
 						CyInterface().addMessage(iWinner, true, gc.getEVENT_MESSAGE_TIME(), szMessage, "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iSlaveUnitType).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), pWinningUnit.getX(), pWinningUnit.getY(), true, true)
 						pWinner.initUnit(iSlaveUnitType, pWinningUnit.getX(), pWinningUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
-
 
 def onEndPlayerTurn(argsList):
 	'Called at the beginning of a players turn'
@@ -287,16 +309,191 @@ def selectSlaveRebel(pPlayer):
 	IndustrialTech = gc.getInfoTypeForString("TECH_MASS_CONSCRIPTION")
 	ModernTech = gc.getInfoTypeForString("TECH_GLOBALIZATION")
 	ModernTech2 = gc.getInfoTypeForString("TECH_ROCKET_PROJECTILE")		
-	if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech2):
-		return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")	
-	elif gc.getTeam(pPlayer.getTeam()).isHasTech(IndustrialTech):	
-		return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL")
-	elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech2):
-		return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN")
-	elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
-		return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES")
+	iAfr = pPlayer.getSlaveAfrican()
+	iAsi = pPlayer.getSlaveAsian()
+	iEur = pPlayer.getSlaveEuropean()
+	iInd = pPlayer.getSlaveIndian()
+	iMid = pPlayer.getSlaveMid()		
+	iNew = pPlayer.getSlaveNewworld()
+	iSla = pPlayer.getSlaveSlavic()
+	iTotal = iAfr + iAsi + iEur + iInd + iMid + iNew + iSla
+	if iTotal == 0:
+		# If we haven't captured any foreign slaves yet, revolters will be from our own civ 
+		pCiv = pPlayer.getCivilizationType()
+		if gc.getCivilizationInfo(pCiv).getArtStyleType() == 7:
+			iSlaveUnitType = 1
+			# African
+		elif gc.getCivilizationInfo(pCiv).getArtStyleType() == 0 or gc.getCivilizationInfo(pCiv).getArtStyleType() == 5 or gc.getCivilizationInfo(pCiv).getArtStyleType() == 6 or gc.getCivilizationInfo(pCiv).getArtStyleType() == 8 or gc.getCivilizationInfo(pCiv).getArtStyleType() == 14:
+			iSlaveUnitType = 3
+			# European
+		elif gc.getCivilizationInfo(pCiv).getArtStyleType() == 1 or gc.getCivilizationInfo(pCiv).getArtStyleType() == 13:
+			iSlaveUnitType = 2
+			# Asian
+		elif gc.getCivilizationInfo(pCiv).getArtStyleType() == 2 or gc.getCivilizationInfo(pCiv).getArtStyleType() == 3 or gc.getCivilizationInfo(pCiv).getArtStyleType() == 12:
+			iSlaveUnitType = 6
+			# Newworld
+		elif gc.getCivilizationInfo(pCiv).getArtStyleType() == 9:
+			iSlaveUnitType = 7		
+			# Slavic
+		elif gc.getCivilizationInfo(pCiv).getArtStyleType() == 11:
+			iSlaveUnitType = 4
+			# India
+		else: 
+			iSlaveUnitType = 5
+			# Mideast
+			
+		if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech2):
+			if iSlaveUnitType == 1:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_AFR")
+			elif iSlaveUnitType == 2:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_ASI")
+			elif iSlaveUnitType == 3:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_EUR")
+			elif iSlaveUnitType == 4:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")
+			elif iSlaveUnitType == 5:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")	
+			elif iSlaveUnitType == 6:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")
+			else:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_EUR")			
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(IndustrialTech):
+			if iSlaveUnitType == 1:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_AFR")
+			elif iSlaveUnitType == 2:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_ASI")
+			elif iSlaveUnitType == 3:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_EUR")
+			elif iSlaveUnitType == 4:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_IND")
+			elif iSlaveUnitType == 5:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL")	
+			elif iSlaveUnitType == 6:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_NEW")
+			else:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_SLA")	
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech2):
+			if iSlaveUnitType == 1:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_AFRICA")
+			elif iSlaveUnitType == 2:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_ASIA")
+			elif iSlaveUnitType == 3:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_EUROPE")
+			elif iSlaveUnitType == 4:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_INDIA")
+			elif iSlaveUnitType == 5:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN")	
+			elif iSlaveUnitType == 6:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_NEWWORLD")
+			else:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_SLAVIC")	
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
+			if iSlaveUnitType == 1:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_AFR")
+			elif iSlaveUnitType == 2:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_ASI")
+			elif iSlaveUnitType == 3:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_EUR")
+			elif iSlaveUnitType == 4:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_IND")
+			elif iSlaveUnitType == 5:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES")	
+			elif iSlaveUnitType == 6:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_NEW")
+			else:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_SLA")		
+		else:
+			if iSlaveUnitType == 1:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_AFR")
+			elif iSlaveUnitType == 2:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_ASI")
+			elif iSlaveUnitType == 3:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_EUR")
+			elif iSlaveUnitType == 4:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_IND")
+			elif iSlaveUnitType == 5:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES")	
+			elif iSlaveUnitType == 6:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_NEW")
+			else:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_SLA")			
 	else:
-		return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES")
+		iSlaveRand = gc.getGame().getSorenRandNum(iTotal, "Slave culture")	
+		if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech2):
+			if iSlaveRand < iAfr:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_AFR")
+			elif iSlaveRand < iAfr + iAsi:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_ASI")
+			elif iSlaveRand < iAfr + iAsi + iEur:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_EUR")
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")	
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid + iNew:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")
+			else:
+				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_EUR")			
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(IndustrialTech):
+			if iSlaveRand < iAfr:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_AFR")
+			elif iSlaveRand < iAfr + iAsi:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_ASI")
+			elif iSlaveRand < iAfr + iAsi + iEur:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_EUR")
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_IND")
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL")	
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid + iNew:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_NEW")
+			else:
+				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_SLA")	
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech2):
+			if iSlaveRand < iAfr:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_AFRICA")
+			elif iSlaveRand < iAfr + iAsi:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_ASIA")
+			elif iSlaveRand < iAfr + iAsi + iEur:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_EUROPE")
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_INDIA")
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN")	
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid + iNew:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_NEWWORLD")
+			else:
+				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_SLAVIC")	
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
+			if iSlaveRand < iAfr:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_AFR")
+			elif iSlaveRand < iAfr + iAsi:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_ASI")
+			elif iSlaveRand < iAfr + iAsi + iEur:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_EUR")
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_IND")
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES")	
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid + iNew:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_NEW")
+			else:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_SLA")		
+		else:
+			if iSlaveRand < iAfr:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_AFR")
+			elif iSlaveRand < iAfr + iAsi:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_ASI")
+			elif iSlaveRand < iAfr + iAsi + iEur:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_EUR")
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_IND")
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES")	
+			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid + iNew:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_NEW")
+			else:
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_SLA")
 
 def selectPeasantRebel(pPlayer):
 	MedievalTech = gc.getInfoTypeForString("TECH_PEASANT_SERVITUDE")

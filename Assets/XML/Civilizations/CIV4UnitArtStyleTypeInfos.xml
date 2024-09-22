@@ -10,6 +10,14 @@
 			<Type>UNIT_ARTSTYLE_ASIAN</Type>
 			<StyleUnits>
 				<StyleUnit>
+					<UnitType>UNIT_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_ASIAN</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_ASIAN</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_ASIAN</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>			
+				<StyleUnit>
 					<UnitType>UNIT_ENGINEER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_ASIA</EarlyArtDefineTag>
@@ -222,6 +230,14 @@
 		<UnitArtStyleTypeInfo>
 			<Type>UNIT_ARTSTYLE_AFRICAN</Type>
 			<StyleUnits>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_AFRICAN</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_AFRICAN</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_AFRICAN</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>			
 				<StyleUnit>
 					<UnitType>UNIT_COMPOSITE_BOWMAN</UnitType>
 					<UnitMeshGroup>
@@ -868,6 +884,14 @@
 			<Type>UNIT_ARTSTYLE_EUROPEAN</Type>
 			<StyleUnits>
 				<StyleUnit>
+					<UnitType>UNIT_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>			
+				<StyleUnit>
 					<UnitType>UNIT_ENGINEER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
@@ -937,6 +961,14 @@
 			<Type>UNIT_ARTSTYLE_RUSSIAN</Type>
 			<StyleUnits>
 				<StyleUnit>
+					<UnitType>UNIT_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SLAVIC</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_SLAVIC</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_SLAVIC</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>			
+				<StyleUnit>
 					<UnitType>UNIT_GREAT_BOMBARD</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_RUSSIA_EARLY</EarlyArtDefineTag>
@@ -1005,6 +1037,14 @@
 		<UnitArtStyleTypeInfo>
 			<Type>UNIT_ARTSTYLE_GRECO_ROMAN</Type>
 			<StyleUnits>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>			
 				<StyleUnit>
 					<UnitType>UNIT_SPY</UnitType>
 					<UnitMeshGroup>
@@ -1111,6 +1151,14 @@
 		<UnitArtStyleTypeInfo>
 			<Type>UNIT_ARTSTYLE_SOUTH_AMERICA</Type>
 			<StyleUnits>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_NEWWORLD</EarlyArtDefineTag>
+						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_NEWWORLD</LateArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_NEWWORLD</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>			
 				<StyleUnit>
 					<UnitType>UNIT_SPY</UnitType>
 					<UnitMeshGroup>

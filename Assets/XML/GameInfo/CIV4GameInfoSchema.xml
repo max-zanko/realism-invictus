@@ -110,6 +110,7 @@
 	</ElementType>
 	<!-- MOD - END - Congestion -->
 	<ElementType name="Help" content="textOnly"/>
+	<ElementType name="bRebellionRelated" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Strategy" content="textOnly"/>
 	<ElementType name="Civilopedia" content="textOnly"/>
 	<ElementType name="TechPrereq" content="textOnly"/>
@@ -871,6 +872,7 @@
 		<element type="Civilopedia"/>
 		<element type="Strategy"/>
 		<element type="Help" minOccurs="0"/>
+		<element type="bRebellionRelated" minOccurs="0"/>
 		<element type="Button"/>
 		<element type="TechPrereq"/>
 		<element type="iAnarchyLength"/>
