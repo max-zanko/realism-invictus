@@ -232,9 +232,9 @@ def onCombatResult(argsList):
 					# 1/5 chance of capturing a slave normally
 					iRand = gc.getGame().getSorenRandNum(100, "Capturing slave possibility")
 					if pWinner.getBuildingClassCount(CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_COLOSSEUM1')) > 0:
-						iChance = 40
+						iChance = 60
 					else:
-						iChance = 20
+						iChance = 80
 					if (iRand > iChance):
 						if gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 7:
 							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_AFRICAN")
