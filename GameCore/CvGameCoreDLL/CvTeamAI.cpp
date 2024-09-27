@@ -3985,53 +3985,165 @@ DenialTypes CvTeamAI::AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bo
 	return NO_DENIAL;
 }
 
-
-float CvTeamAI::AI_openBordersTradeVal(TeamTypes eTeam) const
+// This function returns a value estimating positive effects of open borders
+// It is mostly designed for normal one-civ teams
+float CvTeamAI::AI_openBordersPositive(TeamTypes eTeam) const
 {
-	float iValue = 1; 
-	
-	int iOurTechScore = getBestKnownTechScorePercent();
-	int iTheirTechScore = GET_TEAM(eTeam).getBestKnownTechScorePercent();
-	// their tech is better, so trade agreement is more valueable
-
 	bool bAlreadyOpen = isOpenBorders(eTeam);
+	float iValue = 0.35f;
+	const CvPlayerAI& team_leader = GET_PLAYER(getLeaderID());
 
-	if (iOurTechScore < iTheirTechScore * 8/10 || (bAlreadyOpen && iOurTechScore < iTheirTechScore * 9/10 ))
+	int leader_missing_techs = 0;
+
+	// A civ that's slightly behind may have no new tech for us,
+	// or we may have several new techs for it and it several for us
+	for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
 	{
-		iValue = iValue * 2;
+		if (team_leader.canEverResearch((TechTypes)iI) &&
+			!isHasTech((TechTypes)iI)                  &&
+			team_leader.AI_teamCouldBoostTech(eTeam, iI)  )
+		{
+			if( gTeamLogLevel >= 3 )
+			{
+				logBBAI("      Team %d (%S) is missing tech %S that team %d (%S) has", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), GC.getTechInfo((TechTypes)iI).getDescription(), eTeam, GET_PLAYER(GET_TEAM(eTeam).getLeaderID()).getCivilizationDescription(0));
+			}
+			leader_missing_techs++;
+		}
 	}
-	
-	if (iTheirTechScore < iOurTechScore * 8/10 || (bAlreadyOpen && iTheirTechScore < iOurTechScore * 9/10 ))
-	{
-		iValue = iValue / 2;
-	}
-	
+
+	iValue += std::min(6, leader_missing_techs) * 0.25f + std::min(2, leader_missing_techs) * 0.25f;
+
 	// open borders improve attitude, so for weak nations they are a form of non-aggression pact
-	if (AI_teamCloseness(eTeam) > 0)
+	// This only works, however, if relations are not too poor to begin with
+	if (AI_teamCloseness(eTeam) > 0 &&
+		AI_getAttitude(eTeam) != ATTITUDE_FURIOUS)
 	{
 		int iOurPower = getPower(false);
 		int iTheirPower = GET_TEAM(eTeam).getPower(false);
 
-		if (iOurPower < iTheirPower * 3 / 4  || (bAlreadyOpen && iOurPower < iTheirPower))
+		if (iOurPower < iTheirPower * 3 / 4 )
+			iValue += 0.4f;
+	}
+
+	// Open borders are also valuable if they give us more foreign trade routes
+	// We assume that the trade networks are connected, as if they are not already, it's likely only temporary.
+
+	// First, check that foreign trade routes are possible with this team
+	bool canTradeWithTeam = true;
+	for (int iLoopPlayer = 0; iLoopPlayer < MAX_PLAYERS; iLoopPlayer++)
+	{
+		if (GET_PLAYER((PlayerTypes)iLoopPlayer).isNoForeignTrade())
 		{
-			iValue = iValue * 3/2;
+			// A player on our team or on their team has protectionnism
+			if (GET_PLAYER((PlayerTypes)iLoopPlayer).getTeam() == eTeam ||
+				GET_PLAYER((PlayerTypes)iLoopPlayer).getTeam() == (TeamTypes)getID())
+			{
+				canTradeWithTeam = false;
+				break;
+			}
 		}
 	}
-	
-	if (AI_teamCloseness(eTeam) == 0)
-	{
-		iValue = iValue * GET_TEAM(eTeam).getNumCities() / std::max(1, getNumCities()); // new trade opportunities
-	}
-	
-	// more commitment to keep already open borders still open; should lessen the amount of flip-flopping in the edge cases
-	if (bAlreadyOpen)
-	{
-		iValue = iValue * 2;
-	}
-	
-	return iValue;
-}
 
+	// Foreign trade routes are possible, so check how much trade routes we get from other agreements
+	// and compare with how much foreign trade routes we need.
+	// TODO: account for intercontinental trade bonuses
+	if (canTradeWithTeam)
+	{
+		int iTotalTradeRoutes = 0;
+		int iLoop;
+		for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
+		{
+			int currPlayerTradeRoutes = 0;
+			for (CvCity* pLoopCity = GET_PLAYER(*it).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(*it).nextCity(&iLoop))
+			{
+				currPlayerTradeRoutes += pLoopCity->getTradeRoutes();
+			}
+			iTotalTradeRoutes = std::max(iTotalTradeRoutes, currPlayerTradeRoutes); // The limit of 1 trade route per foreign city is per-civ, not per-team
+		}
+
+		int iTotalForeignTradeCities = 0;
+
+		// Note: If a team has multiple members, trade between them counts as domestic trade
+		for (int iLoopPlayer = 0; iLoopPlayer < MAX_PLAYERS; iLoopPlayer++)
+		{
+			if (!GET_PLAYER((PlayerTypes)iLoopPlayer).isNoForeignTrade() &&
+				GET_PLAYER((PlayerTypes)iLoopPlayer).getTeam() != eTeam &&
+				GET_PLAYER((PlayerTypes)iLoopPlayer).getTeam() != (TeamTypes)getID() &&
+				isOpenBorders(GET_PLAYER((PlayerTypes)iLoopPlayer).getTeam()))
+			{
+				iTotalForeignTradeCities += GET_PLAYER((PlayerTypes)iLoopPlayer).getNumCities();
+			}
+		}
+
+		float trade_ratio = (float)iTotalForeignTradeCities / (float)iTotalTradeRoutes;
+
+		// If our trade routes are already saturated from other open border agreements, the value is much lower,
+		// but keep some margin to be more resilient to the potential cancellation of another agreement.
+		// We deliberately don't valuate based on the number of foreign cities,
+		// because several agreements with smaller states are no worse than one agreement with a big state
+		if (trade_ratio < 2.5f)
+			iValue += (2.5f - trade_ratio) * 0.4f;
+
+		if( gTeamLogLevel >= 3 )
+		{
+			logBBAI("      Team %d (%S) has %i trade routes and has %i foreign cities available to trade with (except for team %d (%S) cities), for a ratio of %f", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), iTotalTradeRoutes, iTotalForeignTradeCities, eTeam, GET_PLAYER(GET_TEAM(eTeam).getLeaderID()).getCivilizationDescription(0), trade_ratio);
+		}
+	} // if canTradeWithTeam
+
+	if (bAlreadyOpen)
+		iValue += 0.4f; // Reduce flip-flopping
+
+	return iValue;
+} // AI_openBordersPositive
+
+// This function returns a value estimating negative effects of open borders
+float CvTeamAI::AI_openBordersNegative(TeamTypes eTeam) const
+{
+	float iValue = 0.4f;
+
+	int iOurTechScore = getBestKnownTechScorePercent();
+	int iTheirTechScore = GET_TEAM(eTeam).getBestKnownTechScorePercent();
+
+	if (iTheirTechScore < iOurTechScore)
+		iValue += 0.4f;
+	if (iTheirTechScore < iOurTechScore * 95 / 100)
+		iValue += 0.35f;
+	if (iTheirTechScore < iOurTechScore * 90 / 100)
+		iValue += 0.3f;
+	if (iTheirTechScore < iOurTechScore * 85 / 100)
+		iValue += 0.25f;
+	if (iTheirTechScore < iOurTechScore * 80 / 100)
+		iValue += 0.2f;
+
+	// We don't want to help a rival civilization
+	if (AI_teamCloseness(eTeam) > 0 &&
+		AI_getAttitude(eTeam) != ATTITUDE_FRIENDLY)
+	{
+		int iOurPower = getPower(false);
+		int iTheirPower = GET_TEAM(eTeam).getPower(false);
+
+		if (iOurPower > iTheirPower * 5 / 6 && iOurPower < iTheirPower)
+		{
+			iValue *= 1.5f;
+		}
+	}
+
+	// If a civilization is weak and not next to our borders,
+	// there is less risk in giving it open borders, as the weak civ
+	// is not going to threaten us but could potentially be an ally
+	// in the future or at least a thorn in the side of a rival civ.
+	else if (AI_teamCloseness(eTeam) == 0 &&
+		AI_getAttitude(eTeam) != ATTITUDE_FURIOUS)
+	{
+		int iOurPower = getPower(false);
+		int iTheirPower = GET_TEAM(eTeam).getPower(false);
+
+		if (iTheirPower < iOurPower * 2 / 3 )
+			iValue *= 0.65f;
+	}
+
+	return iValue;
+} // AI_openBordersNegative
 
 DenialTypes CvTeamAI::AI_openBordersTrade(TeamTypes eTeam) const
 {
@@ -4051,6 +4163,9 @@ DenialTypes CvTeamAI::AI_openBordersTrade(TeamTypes eTeam) const
 		return NO_DENIAL;
 	}
 
+	// TODO - have some denials during wars
+	// Otherwise, a civilization that's safe from fighting could declare a fake war
+	// just to get an open border deal that would otherwise never be accepted.
 	if (AI_shareWar(eTeam))
 	{
 		return NO_DENIAL;
@@ -4066,24 +4181,47 @@ DenialTypes CvTeamAI::AI_openBordersTrade(TeamTypes eTeam) const
 		return DENIAL_WORST_ENEMY;
 	}
 
-	float increase = AI_openBordersTradeVal(eTeam);
+	float positive = AI_openBordersPositive(eTeam);
+	float negative = AI_openBordersNegative(eTeam);
 
 	eAttitude = AI_getAttitude(eTeam);
 
 	// MOD - START - Cached Team Members (poyuzhe)
 	for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
 	{
-		if (eAttitude <= GC.getLeaderHeadInfo(GET_PLAYER(*it).getPersonalityType()).getOpenBordersRefuseAttitudeThreshold() + (log(increase)*5))
+		// Typical values are 0 for leaders that like open borders, 2 for leaders that dislike them, and 1 for most others.
+		// A higher value increases rejection of open borders.
+		int personality_threshold = GC.getLeaderHeadInfo(GET_PLAYER(*it).getPersonalityType()).getOpenBordersRefuseAttitudeThreshold();
+
+		// Be more open to open borders with team with which we have a good relationship
+		int net_attitude = (int)eAttitude - personality_threshold;
+
+		float base_evaluation = positive - negative; // Used to pick the denial reason
+
+		if (net_attitude > 0)
 		{
-			if (increase > 1)
-			{
-				return DENIAL_ATTITUDE;
-			}
-			else
-			{
-				return DENIAL_NO_GAIN;
-			}
+			positive = positive * (1.0f + (float)net_attitude / 10);
+			negative = negative * (1.0f - (float)net_attitude / 10);
+		}
+		if (net_attitude < 0)
+		{
+			negative = negative * (1.0f - (float)net_attitude / 10); // net_attitude is negative so the factor is > 1
+		}
+
+		float final_evaluation = positive - negative;
 			
+		if (gTeamLogLevel >= 3) 
+		{
+			logBBAI("     Team %d (%S) has a base evaluation of %f and a final evaluation of %f (positive: %f, negative: %f) for open borders with team %d (%S)",
+				getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), base_evaluation, final_evaluation, positive, negative, eTeam, GET_PLAYER(GET_TEAM(eTeam).getLeaderID()).getCivilizationDescription(0));
+		}
+
+		if (final_evaluation < 0.0f)
+		{
+			if (base_evaluation > 0.0f)
+				return DENIAL_ATTITUDE;
+			else
+				return DENIAL_NO_GAIN;
 		}
 	}
 	// MOD - END - Cached Team Members (poyuzhe)

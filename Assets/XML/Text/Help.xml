@@ -152,13 +152,18 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SLAVE_MARKET_HELP</Tag>
-		<English>[ICON_BULLET]+0.5% (total 1%) chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn</English>
-		<German>[ICON_BULLET]+0,5% (insgesamt 1%) Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
+		<English>[ICON_BULLET]+0.5% chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn</English>
+		<German>[ICON_BULLET]+0,5% Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GLADIATOR_SCHOOL_HELP</Tag>
+		<English>[ICON_BULLET]Double chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn</English>
+		<German>[ICON_BULLET]Doppelte  Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_COLOSSEUM1_HELP</Tag>
-		<English>[ICON_BULLET]Double chance of capturing a Slave in combat</English>
-		<German>[ICON_BULLET]Doppelte Chance, einen Sklaven im Kampf zu fangen</German>
+		<English>[ICON_BULLET]Double chance of capturing a [COLOR_UNIT_TEXT]Slave[COLOR_REVERT] in combat[NEWLINE][ICON_BULLET]Every 10th [COLOR_UNIT_TEXT]Slave[COLOR_REVERT] captured spawns a [COLOR_UNIT_TEXT]Famous Gladiator[COLOR_REVERT] (including retroactively, at least 1)</English>
+		<German>[ICON_BULLET]Doppelte Chance, einen Sklaven im Kampf zu fangen[NEWLINE][ICON_BULLET]Jeder zehnte gefangene [COLOR_UNIT_TEXT]Sklave[COLOR_REVERT] bringt einen [COLOR_UNIT_TEXT]berühmten Gladiator[COLOR_REVERT] hervor (auch rückwirkend, mindestens 1)</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SLAVERY_HELP</Tag>

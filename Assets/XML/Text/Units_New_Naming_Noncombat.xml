@@ -871,6 +871,15 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GLADIATOR</Tag>
+		<English>Famous Gladiator</English>
+		<German>
+			<Text>Berühmter Gladiator</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
   <!-- END:   UNITCLASS_GOVERNMENT_OFFICIAL -->
   <!-- BEGIN: UNITCLASS_GUN_BATTERY -->
   <!-- END:   UNITCLASS_GUN_BATTERY -->

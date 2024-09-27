@@ -6185,4 +6185,13 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GLADIATOR_SCHOOL</Tag>
+		<English>Gladiator School</English>
+		<German>
+			<Text>Gladiatorenschule</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
 </Civ4GameText>

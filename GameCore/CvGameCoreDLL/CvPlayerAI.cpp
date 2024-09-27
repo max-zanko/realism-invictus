@@ -27,6 +27,10 @@
 
 #include "BetterBTSAI.h"
 
+#include <vector>
+#include <set>
+#include <queue>
+
 //#define GREATER_FOUND_RANGE			(5)
 #define CIVIC_CHANGE_DELAY			(20) // was 25
 #define RELIGION_CHANGE_DELAY		(15)
@@ -2623,6 +2627,25 @@ void CvPlayerAI::AI_updateCommerceWeights()
 	// Espionage weight
 	//
 	{
+		int iWeightThreshold = 0; // For human players, what amount of espionage weight indicates that we care about a civ?
+		if (isHuman())
+		{
+			int iTotalWeight = 0;
+			int iTeamCount = 0;
+			for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
+			{
+				if (GET_TEAM(getTeam()).isHasMet((TeamTypes)iTeam) && GET_TEAM((TeamTypes)iTeam).isAlive())
+				{
+					iTotalWeight += getEspionageSpendingWeightAgainstTeam((TeamTypes)iTeam);
+					iTeamCount++;
+				}
+			}
+			if (iTeamCount > 0)
+			{
+				iWeightThreshold = iTotalWeight / (iTeamCount +  8); // pretty arbitrary. But as an example, 90 points on 1 player out of 10 -> threshold is 5.
+			}
+		}
+
 		int iWeight = GC.getCommerceInfo(COMMERCE_ESPIONAGE).getAIWeightPercent();
 
 		int iEspBehindWeight = 0;
@@ -2646,7 +2669,7 @@ void CvPlayerAI::AI_updateCommerceWeights()
 				int iAttitude = range(GET_TEAM(getTeam()).AI_getAttitudeVal((TeamTypes)iTeam), -12, 12);
 				iTheirPoints -= (iTheirPoints*iAttitude)/(2*12);
 
-				if (iTheirPoints > iOurPoints && (!isHuman() || getEspionageSpendingWeightAgainstTeam((TeamTypes)iTeam) > 0))
+				if (iTheirPoints > iOurPoints && (!isHuman() || getEspionageSpendingWeightAgainstTeam((TeamTypes)iTeam) > iWeightThreshold))
 				{
 					iEspBehindWeight += 1;
 					if (kLoopTeam.AI_getAttitude(getTeam()) <= ATTITUDE_CAUTIOUS
@@ -4066,8 +4089,7 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 	iValue = std::min(iValue, MAX_SHORT);
 	// K-Mod end
 	return std::max(1, iValue);
-}
-
+} // AI_foundValue_bulk
 
 bool CvPlayerAI::AI_isAreaAlone(CvArea* pArea) const
 {
@@ -4344,7 +4366,7 @@ bool CvPlayerAI::AI_isCommercePlot(CvPlot* pPlot) const
 //
 // I've done a bit of speed profiling and found that although the safe plot cache does shortcut around 50% of calls to AI_getAnyPlotDanger,
 // that only ends up saving a few milliseconds each turn anyway. I don't really think that's worth risking of getting problems from bad cache.
-// So even though I've put a bit of work into make the cache work better, I'm not just going to disable it.
+// So even though I've put a bit of work into make the cache work better, I'm just going to disable it.
 
 bool CvPlayerAI::isSafeRangeCacheValid() const
 {
@@ -4941,21 +4963,14 @@ int CvPlayerAI::AI_goldTarget(bool bUpgradeBudgetOnly) const
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
 	{
-		/* original bts code
-		int iMultiplier = 0;
-		iMultiplier += GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent();
-		iMultiplier += GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
-		iMultiplier += GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getConstructPercent();
-		iMultiplier /= 3;
-
-		iGold += ((getNumCities() * 3) + (getTotalPopulation() / 3));
-
-		iGold += (GC.getGameINLINE().getElapsedGameTurns() / 2);*/
 		// K-mod. Does slower research mean we need to keep more gold? Does slower building?
 		// Surely the raw turn count is the one that needs to be adjusted for speed!
 		if (!AI_isDoVictoryStrategy(AI_VICTORY_CULTURE4))
 		{
 			int iStockPile = 3*std::min(8, getNumCities()) + std::min(120, getTotalPopulation())/3;
+			iStockPile = (iStockPile * std::max(0, getInflationRate() + 100)) / 100;
+			// At realism speed with 310 ResearchPercent, this is 1 gold every 6.2 turns.
+			// Revenue and cost increase throughout the game, and so should the stockpile, but this game turns code is dubious.
 			iStockPile += 100*GC.getGameINLINE().getElapsedGameTurns() / (2*GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent());
 			if (AI_getFlavorValue(FLAVOR_GOLD) > 0)
 			{
@@ -4966,86 +4981,55 @@ int CvPlayerAI::AI_goldTarget(bool bUpgradeBudgetOnly) const
 			iGold += iStockPile;
 		}
 		// K-Mod end
-
-		/*iGold *= iMultiplier;
-		iGold /= 100;*/
-
-		/* original bts code
-		if (bAnyWar)
-		{
-			iGold *= 3;
-			iGold /= 2;
-		} */ // K-Mod. I don't think we need this anymore.
-
 		if (AI_avoidScience())
 		{
 			iGold *= 3; // was 10
 		}
 
-		//iGold += (AI_getGoldToUpgradeAllUnits() / (bAnyWar ? 1 : 2)); // obsolete (K-Mod)
-
-		/* original bts code
-		CorporationTypes eActiveCorporation = NO_CORPORATION;
-		for (int iI = 0; iI < GC.getNumCorporationInfos(); iI++)
-		{
-			if (getHasCorporationCount((CorporationTypes)iI) > 0)
-			{
-				eActiveCorporation = (CorporationTypes)iI;
-				break;
-			}
-		}
-		if (eActiveCorporation != NO_CORPORATION)
-		{
-			int iSpreadCost = std::max(0, GC.getCorporationInfo(eActiveCorporation).getSpreadCost() * (100 + calculateInflationRate()));
-			iSpreadCost /= 50;
-			iGold += iSpreadCost;
-		} */
-		// K-Mod
-		int iSpreadCost = 0;
-
-		if (!isNoCorporations())
-		{
-			for (CorporationTypes eCorp = (CorporationTypes)0; eCorp < GC.getNumCorporationInfos(); eCorp = (CorporationTypes)(eCorp+1))
-			{
-				if (getHasCorporationCount(eCorp) > 0)
-				{
-					int iExecs = countCorporationSpreadUnits(NULL, eCorp, true);
-					if (iExecs > 0)
-					{
-						int iTempCost = GC.getCorporationInfo(eCorp).getSpreadCost();
-						iTempCost *= iExecs + 1; // execs + 1 because actual spread cost can be higher than the base cost.
-						iSpreadCost = std::max(iSpreadCost, iTempCost);
-					}
-				}
-			}
-		}
-		if (iSpreadCost > 0)
-		{
-			iSpreadCost *= 100 + getInflationRate(); // K-Mod
-			iSpreadCost /= 100;
-			iGold += iSpreadCost;
-		}
-		// K-Mod end
+		// Corporation code and other obsolete blocks removed
 	}
 
 	return iGold + AI_getExtraGoldTarget();
 }
 
-// edited by K-Mod and BBAI
-TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAsync, TechTypes eIgnoreTech, AdvisorTypes eIgnoreAdvisor) const
+// Functors used by AI_bestTech. (I wish we had lambdas.)
+template <typename A, typename B>
+struct PairSecondEq : public std::binary_function<std::pair<A, B>,std::pair<A, B>,bool>
+{
+	PairSecondEq(B t) : _target(t) {}
+    bool operator()(const std::pair<A, B>& o1)
+    {
+        return o1.second == _target;
+    }
+private:
+	B _target;
+};
+template <typename A, typename B>
+struct PairFirstLess : public std::binary_function<std::pair<A, B>,std::pair<A, B>,bool>
+{
+    bool operator()(const std::pair<A, B>& o1, const std::pair<A, B>& o2)
+    {
+        return o1.first < o2.first;
+    }
+};
+// Written for K-Mod
+
+TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bFreeTech, bool bAsync, TechTypes eIgnoreTech, AdvisorTypes eIgnoreAdvisor) const
 {
 	PROFILE("CvPlayerAI::AI_bestTech");
 
-	int iValue;
-	int iBestValue = 0;
-	TechTypes eBestTech = NO_TECH;
-	int iPathLength;
 	CvTeam& kTeam = GET_TEAM(getTeam());
+
+	int techBoostValue = 0;
+	int baseTechBoostValue = 0;
+	int acceleratedTechs = AI_getOpenBorderTechNumber();
+	baseTechBoostValue = (3 * acceleratedTechs + acceleratedTechs * acceleratedTechs) / 2; // 2, 5, 9, 14, 20, 27, 35, 44, etc.
 
 	std::vector<int> viBonusClassRevealed(GC.getNumBonusClassInfos(), 0);
 	std::vector<int> viBonusClassUnrevealed(GC.getNumBonusClassInfos(), 0);
 	std::vector<int> viBonusClassHave(GC.getNumBonusClassInfos(), 0);
 
+	// Find make lists of which bonuses we have / don't have / can see. This is used for tech evaluation
 	for (int iI = 0; iI < GC.getNumBonusInfos(); iI++)
 	{
 	    TechTypes eRevealTech = (TechTypes)GC.getBonusInfo((BonusTypes)iI).getTechReveal();
@@ -5077,58 +5061,348 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 	DEBUGLOG("AI_bestTech:%S\n", szPlayerName.GetCString());
 #endif
 
-	for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
+	// K-Mod
+	// Instead of choosing a tech anywhere inside the max path length with no adjustments for how deep the tech is,
+	// We'll evaluate all techs inside the max path length; but instead of just picking the highest value one irrespective of depth,
+	// well use the evaluatations to add value to the prereq techs, and then choose the best depth 1 tech at the end.
+	std::vector<std::pair<int, TechTypes> > techs; // (value, tech) pairs)
+	//std::vector<TechTypes> techs;
+	//std::vector<int> values;
+	std::vector<int> techs_to_depth; // cumulative number of techs for each depth of the search. (techs_to_depth[0] == 0)
+
+	int iTechCount = 0;
+	for (int iDepth = 0; iDepth < iMaxPathLength; ++iDepth)
 	{
-		if ((eIgnoreTech == NO_TECH) || (iI != eIgnoreTech))
+		techs_to_depth.push_back(iTechCount);
+
+		for (TechTypes eTech = (TechTypes)0; eTech < GC.getNumTechInfos(); eTech=(TechTypes)(eTech+1))
 		{
-			if ((eIgnoreAdvisor == NO_ADVISOR) || (GC.getTechInfo((TechTypes)iI).getAdvisorType() != eIgnoreAdvisor))
+			const CvTechInfo& kTech = GC.getTechInfo(eTech);
+			const std::vector<std::pair<int, TechTypes> >::iterator tech_search_end = techs.begin()+techs_to_depth[iDepth]; // Evaluated techs before the current depth
+
+			if (eTech == eIgnoreTech)
+				continue;
+			if (eIgnoreAdvisor != NO_ADVISOR && kTech.getAdvisorType() == eIgnoreAdvisor)
+				continue;
+			if (!canEverResearch(eTech))
+				continue;
+			if (kTeam.isHasTech(eTech))
+				continue;
+
+			if (GC.getTechInfo(eTech).getEra() > (getCurrentEra() + 1))
+				continue; // too far in the future to consider. (This condition is only for efficiency.)
+
+			if (std::find_if(techs.begin(), tech_search_end, PairSecondEq<int, TechTypes>(eTech)) != tech_search_end)
+				continue; // already evaluated
+
+			// Check "or" prereqs
+			bool bMissingPrereq = false;
+			for (int p = 0; p < GC.getNUM_OR_TECH_PREREQS(); ++p)
 			{
-				if (canEverResearch((TechTypes)iI))
+				TechTypes ePrereq = (TechTypes)kTech.getPrereqOrTechs(p);
+				if (ePrereq != NO_TECH)
 				{
-					if (!(kTeam.isHasTech((TechTypes)iI)))
+					if (kTeam.isHasTech(ePrereq) || std::find_if(techs.begin(), tech_search_end, PairSecondEq<int, TechTypes>(ePrereq)) != tech_search_end)
 					{
-						if (GC.getTechInfo((TechTypes)iI).getEra() <= (getCurrentEra() + 1))
+						bMissingPrereq = false; // we have a prereq
+						break;
+					}
+					bMissingPrereq = true; // A prereq exists, and we don't have it.
+				}
+			}
+			if (bMissingPrereq)
+				continue; // We don't have any of the "or" prereqs
+
+			// Check "and" prereqs
+			for (int p = 0; p < GC.getNUM_AND_TECH_PREREQS(); ++p)
+			{
+				TechTypes ePrereq = (TechTypes)kTech.getPrereqAndTechs(p);
+				if (ePrereq != NO_TECH)
+				{
+					if (!GET_TEAM(getTeam()).isHasTech(ePrereq) && std::find_if(techs.begin(), tech_search_end, PairSecondEq<int, TechTypes>(ePrereq)) == tech_search_end)
+					{
+						bMissingPrereq = true;
+						break;
+					}
+				}
+			}
+			if (bMissingPrereq)
+				continue; // We're missing at least one "and" prereq
+			//
+
+			// Otherwise, all the prereqs are either researched, or on our list from lower depths.
+			// We're ready to evaluate this tech and add it to the list.
+			int iValue = AI_techValue(eTech, iDepth+1, iDepth == 0 && bFreeTech, bAsync, viBonusClassRevealed, viBonusClassUnrevealed, viBonusClassHave);
+			int iValueBase = iValue;
+
+			// Prioritize techs benefitting from open border tech boost, especially if we are many techs behind
+			int boost_level = 0;
+			for (int j = 0; j < MAX_CIV_TEAMS; j++)
+			{
+				if (AI_teamBoostsTech(j, (int)iI))
+					boost_level++;
+			}
+			if (boost_level >= 1)
+				boost_level++; // The first boost is worth twice as much
+
+			techBoostValue = (baseTechBoostValue * boost_level) / 2;
+			iValue = (iValue * (100 + techBoostValue)) / 100;
+
+			techs.push_back(std::make_pair(iValue, eTech));
+			++iTechCount;
+
+			if( iDepth == 0 && gPlayerLogLevel >= 3 )
+			{
+				logBBAI("      Player %d (%S) consider tech %S with value %d (%d before considering open border boosts)", getID(), getCivilizationDescription(0), GC.getTechInfo((TechTypes)iI).getDescription(), iValue, iValueBase );
+			}
+		}
+	}
+	techs_to_depth.push_back(iTechCount); // We need this to ensure techs_to_depth[1] exists.
+
+	FAssert(techs_to_depth.size() == iMaxPathLength+1);
+
+// Yet another version!
+	// pathways version
+	// We've evaluated all the techs up to the given depth. Now we want to choose the highest value pathway.
+	// eg. suppose iMaxPathLength = 3; we will then look for the best three techs to research, in order.
+	// It could be three techs for which we already have all prereqs, or it could be techs leading to new techs.
+
+	// Algorithm:
+	// * Build list of techs at each depth.
+	// * Sort lists by value at each depth.
+	// We don't want to consider every possible set of three techs. Many combos can be disregarded easily.
+	// For explanation purposes, assume a depth of 3.
+	// * The 3rd highest value at depth = 0 is a threshold for the next depth.
+	//   No techs lower than the threshold need to be considered in any combo.
+	// * The max of the old threshold and the (max_depth-cur_depth)th value becomes the new threshold.
+	//   eg. at depth=1, the 2nd highest value becomes the new threshold (if it is higher than the old).
+	// * All techs above the threshold are viable end points.
+	// * For each end point, pick the highest value prereqs which allow us to reach the endpoint.
+	// * If there that doesn't fill all the full path, pick the highest value avaiable techs.
+	//  (eg. if our end-point is not a the max depth, we can pick an arbitrary tech at depth=0)
+
+	// Sort the techs at each depth:
+	FAssert(techs_to_depth[0] == 0); // No techs before depth 0.
+	FAssert(techs.size() == techs_to_depth[techs_to_depth.size()-1]); // max depth is after all techs
+	for (size_t i = 1; i < techs_to_depth.size(); ++i)
+	{
+		std::sort(techs.begin()+techs_to_depth[i-1], techs.begin()+techs_to_depth[i], std::greater<std::pair<int, TechTypes> >());
+	}
+
+	// First deal with the trivial cases...
+	// no Techs
+	if (techs.empty())
+		return NO_TECH;
+	// path length of 1.
+	if (iMaxPathLength < 2)
+	{
+		FAssert(techs.size() > 0);
+		return techs[0].second;
+	}
+	// ... and the case where there are not enough techs in the list.
+	if ((int)techs.size() < iMaxPathLength)
+	{
+		return techs[0].second;
+	}
+
+	// Create a list of possible tech paths.
+	std::vector<std::pair<int, std::vector<int> > > tech_paths; // (total_value, path)
+	// Note: paths are a vector of indices referring to `techs`.
+	// Paths are in reverse order, for convinence in constructive them. (ie. the first tech to research is at the end of the list.)
+
+	// Initial threshold
+	FAssert(techs_to_depth.size() > 1);
+	int iThreshold = techs[std::min(iMaxPathLength-1, (int)techs.size()-1)].first;
+	// Note: this works even if depth=0 isn't big enough.
+
+	double fDepthRate = 0.8;
+
+	for (int end_depth = 0; end_depth < iMaxPathLength; ++end_depth)
+	{
+		// Note: at depth == 0, there are no prereqs, so we only need to consider the best option.
+		// f1rpo: But not like this ..
+		for (int i = (/*end_depth == 0? iMaxPathLength-1 :*/techs_to_depth[end_depth]);
+			// ... like that, i.e. we can _stop_ at iMaxPathLength-1.
+			i < (end_depth == 0 ? iMaxPathLength : techs_to_depth[end_depth+1]); ++i)
+		{
+			if (techs[i].first < iThreshold)
+				break; // Note: the techs are sorted, so if we're below the threshold, we're done.
+
+			// This is a valid end point. So start a new tech path.
+			tech_paths.push_back(std::make_pair(techs[i].first, std::vector<int>()));
+			tech_paths.back().second.push_back(i);
+			std::set<TechTypes> techs_in_path; // A set of techs that will be in our path
+			std::queue<TechTypes> techs_to_check; // A queue of techs that we still need to check prereqs for
+
+			techs_in_path.insert(techs[i].second);
+			if (end_depth != 0)
+			{
+				techs_to_check.push(techs[i].second);
+			}
+
+			while (!techs_to_check.empty() && (int)techs_in_path.size() <= iMaxPathLength)
+			{
+				bool bMissingPrereq = false;
+
+				// AndTech prereqs:
+				for (int p = 0; p < GC.getNUM_AND_TECH_PREREQS() && !bMissingPrereq; ++p)
+				{
+					TechTypes ePrereq = (TechTypes)GC.getTechInfo(techs_to_check.front()).getPrereqAndTechs(p);
+					if (!kTeam.isHasTech(ePrereq) && techs_in_path.find(ePrereq) == techs_in_path.end())
+					{
+						bMissingPrereq = true;
+						// find the tech. (Lambda would be nice...)
+						//std::find_if(techs.begin(), techs.end(), [](std::pair<int, TechTypes> &t){return t.second == ePrereq;});
+						for (int j = 0; j < techs_to_depth[end_depth]; ++j) // really we should use current depth instead of end_depth; but that's harder...
 						{
-							// MOD - START - Tech Path Caching
-							//iPathLength = findPathLength(((TechTypes)iI), false);
-							iPathLength = getTechPathLength((TechTypes)iI);
-							// MOD - END - Tech Path Caching
-
-							if (iPathLength <= iMaxPathLength)
+							if (techs[j].second == ePrereq)
 							{
-								iValue = AI_techValue( (TechTypes)iI, iPathLength, bIgnoreCost, bAsync, viBonusClassRevealed, viBonusClassUnrevealed, viBonusClassHave );
-
-								if( gPlayerLogLevel >= 3 )
-								{
-									logBBAI("      Player %d (%S) consider tech %S with value %d", getID(), getCivilizationDescription(0), GC.getTechInfo((TechTypes)iI).getDescription(), iValue );
-								}
-
-								if (iValue > iBestValue)
-								{
-									iBestValue = iValue;
-									eBestTech = ((TechTypes)iI);
-								}
+								// add it to the path.
+								tech_paths.back().first = (int)(fDepthRate * tech_paths.back().first);
+								tech_paths.back().first += techs[j].first;
+								tech_paths.back().second.push_back(j);
+								techs_in_path.insert(ePrereq);
+								techs_to_check.push(ePrereq);
+								bMissingPrereq = false;
+								break;
 							}
 						}
 					}
 				}
+				if (bMissingPrereq)
+				{
+					break; // This path is invalid, because we can't get the prereqs.
+				}
+
+				// OrTechs:
+				int iBestOrIndex = -1;
+				// f1rpo: Was -1. Tech values can be negative.
+				int iBestOrValue = MIN_INT;
+				for (int p = 0; p < GC.getNUM_OR_TECH_PREREQS(); ++p)
+				{
+					TechTypes ePrereq = (TechTypes)GC.getTechInfo(techs_to_check.front()).getPrereqOrTechs(p);
+					if (ePrereq == NO_TECH)
+						continue;
+
+					if (!kTeam.isHasTech(ePrereq) && techs_in_path.find(ePrereq) == techs_in_path.end())
+					{
+						bMissingPrereq = true;
+						// find the tech.
+						for (int j = 0; j < techs_to_depth[end_depth]; ++j)
+						{
+							if (techs[j].second == ePrereq)
+							{
+								if (techs[j].first > iBestOrValue)
+								{
+									iBestOrIndex = j;
+									iBestOrValue = techs[j].first;
+								}
+							}
+						}
+					}
+					else
+					{
+						// We have one of the orPreqs.
+						iBestOrIndex = -1;
+						iBestOrValue = -1;
+						bMissingPrereq = false;
+						break;
+					}
+				}
+				// Add the best OrPrereq to the path
+				if (iBestOrIndex >= 0)
+				{
+					FAssert(bMissingPrereq);
+
+					tech_paths.back().first = (int)(fDepthRate * tech_paths.back().first);
+					tech_paths.back().first += techs[iBestOrIndex].first;
+					tech_paths.back().second.push_back(iBestOrIndex);
+					techs_in_path.insert(techs[iBestOrIndex].second);
+					techs_to_check.push(techs[iBestOrIndex].second);
+					bMissingPrereq = false;
+				}
+
+				if (bMissingPrereq)
+				{
+					break; // failured to add prereqs to the path
+				}
+				else
+				{
+					techs_to_check.pop(); // prereqs are satisfied
+				}
+			} // end techs_to_check (prereqs loop)
+
+			// If we couldn't add all the prereqs (eg. too many), abort the path.
+			if ((int)techs_in_path.size() > iMaxPathLength || !techs_to_check.empty())
+			{
+				tech_paths.pop_back();
+				continue;
 			}
-		}
-	}
 
-	if( gPlayerLogLevel >= 1 && eBestTech != NO_TECH )
+			// If we haven't already filled the path with prereqs, fill the remaining slots with the highest value unused techs.
+			if (((int)techs_in_path.size() < iMaxPathLength))
+			{
+				// todo: consider backfilling the list with deeper techs if we've matched their prereqs already.
+				for (int j = 0; j < techs_to_depth[1] && (int)techs_in_path.size() < iMaxPathLength; ++j)
+				{
+					if (techs_in_path.count(techs[j].second) == 0)
+					{
+						techs_in_path.insert(techs[j].second);
+						// Note: since this tech isn't a prereqs, it can go anywhere in our path. Try to research highest values first.
+						for (int k = 0; k < (int)tech_paths.back().second.size(); ++k)
+						{
+							if (techs[j].first < techs[tech_paths.back().second[k]].first)
+							{
+								// Note: we'll need to recalculate the total value.
+								tech_paths.back().second.insert(tech_paths.back().second.begin()+k, j);
+								break;
+							}
+						}
+						if (k == tech_paths.back().second.size())
+						{
+							// haven't added it yet
+							tech_paths.back().second.push_back(j);
+						}
+					}
+				}
+				// Recalculate total value;
+				tech_paths.back().first = 0;
+				for (int k = 0; k < (int)tech_paths.back().second.size(); ++k)
+				{
+					tech_paths.back().first = (int)(fDepthRate * tech_paths.back().first);
+					tech_paths.back().first += techs[tech_paths.back().second[k]].first;
+				}
+			}
+		} // end loop through techs at given end depth
+
+		// TODO: at this point we should update the threshold for the next depth...
+		// But I don't want to do that until the back-fill stage is fixed to consider deeper techs.
+	} // end loop through possible end depths
+
+	// Return the tech corresponding to the back (first step) of the tech path with the highest value.
+	std::vector<std::pair<int, std::vector<int> > >::iterator best_path_it = std::max_element(tech_paths.begin(), tech_paths.end(), PairFirstLess<int, std::vector<int> >());
+
+	if (best_path_it == tech_paths.end())
 	{
-		logBBAI("  Player %d (%S) selects tech %S with value %d", getID(), getCivilizationDescription(0), GC.getTechInfo(eBestTech).getDescription(), iBestValue );
+		FAssertMsg(0, "Failed to create a tech path.");
+		return NO_TECH;
 	}
 
+	TechTypes eBestTech = techs[best_path_it->second.back()].second;
+	if (gPlayerLogLevel >= 1)
+	{
+		logBBAI("  Player %d (%S) selects tech %S with value %d. (Aiming for %S)",
+			getID(), getCivilizationDescription(0), GC.getTechInfo(eBestTech).getDescription(), techs[best_path_it->second.back()].first, GC.getTechInfo(techs[best_path_it->second.front()].second).getDescription());
+	}
+	FAssert(!isResearch() || getAdvancedStartPoints() < 0 || canResearch(eBestTech, false, bFreeTech));
 	return eBestTech;
-}
+} // ai_bestTech
 
 // This function has been mostly rewritten for K-Mod.
 // Note: many of the values used in this function are arbitrary; but I've adjusted them to get closer to having a common scale.
-// The scale is roughly 4 = 1 commerce per turn.
+// The scale before research time is taken into account is roughly 4 = 1 commerce per turn. Afterwards it is arbitrary.
 // (Compared to the original numbers, this is * 1/100 * 7 * 4. 28/100)
-int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost, bool bAsync, const std::vector<int>& viBonusClassRevealed, const std::vector<int>& viBonusClassUnrevealed, const std::vector<int>& viBonusClassHave) const
+int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, bool bAsync, const std::vector<int>& viBonusClassRevealed, const std::vector<int>& viBonusClassUnrevealed, const std::vector<int>& viBonusClassHave) const
 {
 	PROFILE_FUNC();
 	FAssert(viBonusClassRevealed.size() == GC.getNumBonusClassInfos());
@@ -5245,7 +5519,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 			else
 				iExistingTrade += kLoopTeam.getAliveCount();
 		}
-		iValue += iBaseValue * std::max(0, 3*iNewTrade - iExistingTrade);
+		iValue += iBaseValue * std::max(iNewTrade, 3*iNewTrade - iExistingTrade);
 		// K-Mod end
 	}
 
@@ -5324,13 +5598,13 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 
 	if (kTechInfo.isPermanentAllianceTrading() && (GC.getGameINLINE().isOption(GAMEOPTION_PERMANENT_ALLIANCES)))
 	{
-		iValue += 56;
+		iValue += 8*iCityTarget;
 		// todo: check for friendly civs
 	}
 
 	if (kTechInfo.isVassalStateTrading() && !(GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES)))
 	{
-		iValue += 56;
+		iValue += 8*iCityCount;
 		// todo: check anyone is small enough to vassalate. Check for conquest / domination strategies.
 	}
 
@@ -5475,7 +5749,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 		if (kTechInfo.isCommerceFlexible(i))
 		{
 
-			iCommerceValue += 80 + 4 * iCityCount;
+			iCommerceValue += 40 + 4 * iCityCount;
 			/* original
 			iValue += 4 * iCityCount * (3*AI_averageCulturePressure()-200) / 100;
 			if (i == COMMERCE_CULTURE && AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
@@ -5707,12 +5981,15 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 
 		if (bIsFeatureRemove)
 		{
-			int iChopValue = iChopProduction / 8;
+			int iChopValue = iChopProduction / 4;
 
 			if ((GC.getFeatureInfo(FeatureTypes(iJ)).getHealthPercent() < 0) ||
 				((GC.getFeatureInfo(FeatureTypes(iJ)).getYieldChange(YIELD_FOOD) + GC.getFeatureInfo(FeatureTypes(iJ)).getYieldChange(YIELD_PRODUCTION) + GC.getFeatureInfo(FeatureTypes(iJ)).getYieldChange(YIELD_COMMERCE)) < 0))
 			{
-				iChopValue += 6;
+				iChopValue += 8;
+				// I want to add value for the new city sites which become available due to this tech - but it isn't easy to evaluate.
+				// Perhaps we should go as far as counting features at our planned sites - but even that isn't exactly what we want.
+				iBuildValue += 40;
 			}
 			iBuildValue += 4 + iChopValue * (countCityFeatures((FeatureTypes)iJ) + 4);
 		}
@@ -5808,16 +6085,19 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 	iValue -= AI_obsoleteBuildingPenalty(eTech, bAsync); // K-Mod!
 
 	// K-Mod. Scale the random wonder bonus based on leader personality.
-	if (bEnablesWonder && iPathLength <= 1 && getTotalPopulation() > 5)
+	// Note: the value of the building itself was already counted by AI_techBuildingValue. This extra value is just because we like wonders.
+	if (bEnablesWonder && getTotalPopulation() > 5)
 	{
-		const int iBaseRand = 300;
+		const int iBaseRand = std::max(10, 110-30*iPathLength); // 80, 50, 20, 10
 		int iWonderRandom = ((bAsync) ? GC.getASyncRand().get(iBaseRand, "AI Research Wonder Building ASYNC") : GC.getGameINLINE().getSorenRandNum(iBaseRand, "AI Research Wonder Building"));
 		int iFactor = 10 + GC.getLeaderHeadInfo(getPersonalityType()).getWonderConstructRand(); // note: highest value of iWonderConstructRand 50 in the default xml.
 		iFactor += AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1) ? 15 : 0;
 		iFactor += AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2) ? 10 : 0;
 		iFactor /= bAdvancedStart ? 4 : 1;
 		iFactor = iFactor * std::min(iCityCount, iCityTarget) / std::max(1, iCityTarget);
-		iValue += (200 + iWonderRandom) * iFactor / 100;
+		iFactor += 50; // This puts iFactor around 100, roughly.
+
+		iValue += (40 + iWonderRandom) * iFactor / 100;
 
 		iRandomMax += iBaseRand * iFactor / 100;
 		iRandomFactor += iWonderRandom * iFactor / 100;
@@ -5825,62 +6105,8 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 	// K-Mod end
 
 	/* ------------------ Project Value  ------------------ */
-	bool bEnablesProjectWonder = false;
-	for (int iJ = 0; iJ < GC.getNumProjectInfos(); iJ++)
-	{
-		const CvProjectInfo& kProjectInfo = GC.getProjectInfo((ProjectTypes)iJ); // K-Mod
-
-		if (kProjectInfo.getTechPrereq() == eTech)
-		{
-			iValue += 280;
-
-			if( (VictoryTypes)kProjectInfo.getVictoryPrereq() != NO_VICTORY )
-			{
-				if( !(kProjectInfo.isSpaceship()) )
-				{
-					// Apollo
-					iValue += (AI_isDoVictoryStrategy(AI_VICTORY_SPACE2) ? 580 : 28);
-				}
-				else
-				{
-					// Space ship parts (changed by K-Mod)
-					// Note: ideally this would take into account the production cost of each item,
-					//       and the total number / production of a completed space-ship, and a
-					//       bunch of other things. But I think this is good enough for now.
-					if (AI_isDoVictoryStrategy(AI_VICTORY_SPACE2))
-					{
-						iValue += 336;
-						if (AI_isDoVictoryStrategy(AI_VICTORY_SPACE3))
-						{
-							iValue += 336; // (additional)
-							iValue += kProjectInfo.getMaxTeamInstances() > 0
-								? kProjectInfo.getMaxTeamInstances() * 84
-								: 112;
-						}
-					}
-				}
-			}
-
-			if (iPathLength <= 1)
-			{
-				if (getTotalPopulation() > 5)
-				{
-					if (isWorldProject((ProjectTypes)iJ))
-					{
-						if (!(GC.getGameINLINE().isProjectMaxedOut((ProjectTypes)iJ)))
-						{
-							bEnablesProjectWonder = true;
-
-							if (bCapitalAlone)
-							{
-								iValue += 28;
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+	bool bEnablesProjectWonder;
+	iValue += AI_techProjectValue(eTech, iPathLength, bEnablesProjectWonder);
 	if (bEnablesProjectWonder)
 	{
 		int iWonderRandom = ((bAsync) ? GC.getASyncRand().get(56, "AI Research Wonder Project ASYNC") : GC.getGameINLINE().getSorenRandNum(56, "AI Research Wonder Project"));
@@ -5889,7 +6115,6 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 		iRandomMax += 56;
 		iRandomFactor += iWonderRandom;
 	}
-
 
 	/* ------------------ Process Value  ------------------ */
 	bool bIsGoodProcess = false;
@@ -5917,7 +6142,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 				}
 				else if ((iK == COMMERCE_CULTURE) && AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1))
 				{
-					iTempValue *= 3;
+					iTempValue *= 2; // was 3
 				}
 
 				iValue += iTempValue * iCityCount / 100;
@@ -5941,14 +6166,14 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 		}
 		if (!bHaveGoodProcess)
 		{
-			iValue += 6*iCityCount;
+			iValue += 8*iCityCount;
 		}
 	}
 
 	/* ------------------ Civic Value  ------------------ */
 	for (int iJ = 0; iJ < GC.getNumCivicInfos(); iJ++)
 	{
-		if (GC.getCivicInfo((CivicTypes)iJ).getTechPrereq() == eTech)
+		if (GC.getCivicInfo((CivicTypes)iJ).getTechPrereq() == eTech  && !canDoCivics((CivicTypes)iJ))
 		{
 			CivicTypes eCivic = getCivics((CivicOptionTypes)(GC.getCivicInfo((CivicTypes)iJ).getCivicOptionType()));
 
@@ -5958,11 +6183,12 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 			if (iNewCivicValue > iCurrentCivicValue)
 			{
 				//iValue += std::min(2400, (2400 * (iNewCivicValue - iCurrentCivicValue)) / std::max(1, iCurrentCivicValue));
-				iValue += 3 * (iNewCivicValue - iCurrentCivicValue);
+				iValue += 5 * (iNewCivicValue - iCurrentCivicValue); // This should be 4 *, but situational values like civics are more interesting than static values
+				iValue += 4 * std::min(iCityCount, iCityTarget); // just a little something extra for the early game... to indicate that we may have undervalued the civic's long term appeal.
 			}
 
 			if (eCivic == GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic())
-				iValue += 20*iCityCount;
+				iValue += 6*iCityCount; // Note: favourite civic is already taken into account in the civic evaluation above.
 			else
 				iValue += 4*iCityCount;
 		}
@@ -6130,7 +6356,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 				{
 					if (!(GC.getGameINLINE().isReligionSlotTaken((ReligionTypes)iJ)))
 					{
-						int iRoll = 400;
+						int iRoll = 150;
 
 						if (!GC.getGame().isOption(GAMEOPTION_PICK_RELIGION))
 						{
@@ -6200,11 +6426,11 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 			{
 				if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1))
 				{
-					iReligionValue += 100;
+					iReligionValue += 50;
 
 					if (countHolyCities() < 1)
 					{
-						iReligionValue += 200;
+						iReligionValue += iCityCount > 1 ? 100 : 0;
 					}
 				}
 				else
@@ -6274,20 +6500,46 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 			}
 
 			//iValue += (kTechInfo.getFirstFreeTechs() * (200 + ((bCapitalAlone) ? 400 : 0) + ((bAsync) ? GC.getASyncRand().get(3200, "AI Research Free Tech ASYNC") : GC.getGameINLINE().getSorenRandNum(3200, "AI Research Free Tech"))));
-			// K-Mod
+			// K-Mod. Very rough evaluation of free tech.
 			if (kTechInfo.getFirstFreeTechs() > 0)
 			{
-				int iRoll = 1600;
-				iRoll *= 200 + iRaceModifier + (AI_getFlavorValue(FLAVOR_SCIENCE) ? 50 : 0);
-				iRoll /= 200;
-				if (iRaceModifier > 30 && iRaceModifier < 100) // save the free tech if we have no competition!
-					iValue += iRoll * (iRaceModifier-20) / 400; // this is potentially big.
+				//int iRoll = 1600; // previous base value - which we'll now calculate based on costs of currently researchable tech
+				int iBase = 100;
 
-				int iTempValue = (iRaceModifier >= 0 ? 196 : 98) + (bCapitalAlone ? 28 : 0); // some value regardless of race or random.
+				// cf. free tech in AI_buildingValue
+				int iTotalTechCost = 0;
+				int iMaxTechCost = 0;
+				int iTechCount = 0;
 
-				iTempValue += bAsync ? GC.getASyncRand().get(iRoll, "AI Research Free Tech ASYNC") : GC.getGameINLINE().getSorenRandNum(iRoll, "AI Research Free Tech");
+				for (TechTypes iI = (TechTypes)0; iI < GC.getNumTechInfos(); iI=(TechTypes)(iI+1))
+				{
+					if (canResearch(iI, false, true))
+					{
+						int iTechCost = kTeam.getResearchCost(iI);
+						iTotalTechCost += iTechCost;
+						iTechCount++;
+						iMaxTechCost = std::max(iMaxTechCost, iTechCost);
+					}
+				}
+				if (iTechCount > 0)
+				{
+					int iTechValue =  ((iTotalTechCost / iTechCount) + iMaxTechCost)/2;
+
+					iBase += iTechValue * 20 / GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getResearchPercent();
+				} // I'm expecting iBase to be ~600.
+
+				iBase *= 200 + iRaceModifier + (AI_getFlavorValue(FLAVOR_SCIENCE) ? 50 : 0);
+				iBase /= 200;
+
+				int iTempValue = iBase; // value for each free tech
+				if (iRaceModifier > 20 && iRaceModifier < 100) // save the free tech if we have no competition!
+					iTempValue += iBase * (iRaceModifier-20) / 200;
+
+				//int iTempValue = (iRaceModifier >= 0 ? 196 : 98) + (bCapitalAlone ? 28 : 0); // some value regardless of race or random.
+				iTempValue += bAsync ? GC.getASyncRand().get(iBase, "AI Research Free Tech ASYNC") : GC.getGameINLINE().getSorenRandNum(iBase, "AI Research Free Tech");
+
 				iValue += iTempValue * kTechInfo.getFirstFreeTechs();
-				iRandomMax += iRoll * kTechInfo.getFirstFreeTechs();
+				iRandomMax += iBase * kTechInfo.getFirstFreeTechs();
 			}
 			// K-Mod end
 		}
@@ -6310,10 +6562,11 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 		iValue /= 4;
 	}
 
-	if (bIgnoreCost)
+	if (bFreeTech)
 	{
-		iValue *= (1 + (getResearchTurnsLeft((eTech), false)));
-		iValue /= 10;
+		iValue += getResearchTurnsLeft(eTech, false) / 5; // this should already disincentivize picking techs with a strong open-border boost
+		iValue *= 1000; // roughly normalise with usual value. (cf. code below)
+		iValue /= 10 * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent();
 	}
 	else
 	{
@@ -6327,51 +6580,19 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 			bool bCheapBooster = ((iTurnsLeft < (2 * iAdjustment)) && (0 == ((bAsync) ? GC.getASyncRand().get(5, "AI Choose Cheap Tech") : GC.getGameINLINE().getSorenRandNum(5, "AI Choose Cheap Tech"))));
 
 			//iValue *= 100000;
-			iValue *= 2000; // K-Mod
+			iValue *= 1000; // K-Mod
 
             iValue /= (iTurnsLeft + (bCheapBooster ? 1 : 5) * iAdjustment);
 		}
 	}
 	
-	//Tech Whore
+	//Tech GroundBreaker
 	//if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRADING))
-	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRADING) && !isBarbarian()) // K-Mod
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRADING) && !isBarbarian() && iPathLength <= 1) // K-Mod
 	{
 		if (kTechInfo.isTechTrading() || kTeam.isTechTrading())
 		{
-			/* original bts code
-			if (((bAsync) ? GC.getASyncRand().get(100, "AI Tech Whore ASYNC") : GC.getGameINLINE().getSorenRandNum(100, "AI Tech Whore")) < (GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_BROKERING) ? 20 : 10))
-			{
-				int iKnownCount = 0;
-				int iPossibleKnownCount = 0;
-
-				for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; iTeam++)
-				{
-					if (GET_TEAM((TeamTypes)iTeam).isAlive())
-					{
-						if (GET_TEAM(getTeam()).isHasMet((TeamTypes)iTeam))
-						{
-							if (GET_TEAM((TeamTypes)iTeam).isHasTech(eTech))
-							{
-								iKnownCount++;
-							}
-						}
-
-						iPossibleKnownCount++;
-					}
-				}
-				
-				if (iKnownCount == 0)
-				{
-					if (iPossibleKnownCount > 2)
-					{
-						int iTradeModifier = std::min(150, 25 * (iPossibleKnownCount - 2));
-						iValue *= 100 + iTradeModifier;
-						iValue /= 100;
-					}
-				}
-			}*/
-			// K-Mod. We should either consider 'tech whoring' for all techs this turn, or none at all - otherwise it will just mess things up.
+			// K-Mod. We should either consider 'tech ground-breaking' for all techs this turn, or none at all - otherwise it will just mess things up.
 			// Also, if the value adjustment isn't too big, it should be ok to do this most of the time.
 			if (AI_getStrategyRand(GC.getGameINLINE().getGameTurn()) % std::max(1, GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_TRADE_TECH)) == 0)
 			{
@@ -6389,7 +6610,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 					}
 				}
 
-				int iTradeModifier = iPotentialTrade * (GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_BROKERING) ? 20 : 12);
+				int iTradeModifier = iPotentialTrade * (GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_BROKERING) ? 30 : 15);
 				iTradeModifier *= 200 - GC.getLeaderHeadInfo(getPersonalityType()).getTechTradeKnownPercent();
 				iTradeModifier /= 150;
 				iTradeModifier /= 1 + 2 * iAlreadyKnown;
@@ -6416,8 +6637,8 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 **** K-Mod, 12/sep/10, Karadoc
 **** Use a random _factor_ at the end.
 ***/
-	iRandomFactor = ((bAsync) ? GC.getASyncRand().get(100, "AI Research factor ASYNC") : GC.getGameINLINE().getSorenRandNum(100, "AI Research factor"));
-	iValue *= (950 + iRandomFactor); // between 95% and 105%
+	iRandomFactor = ((bAsync) ? GC.getASyncRand().get(200, "AI Research factor ASYNC") : GC.getGameINLINE().getSorenRandNum(200, "AI Research factor"));
+	iValue *= (900 + iRandomFactor); // between 90% and 110%
 	iValue /= 1000;
 /***
 **** END
@@ -6427,7 +6648,82 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bIgnoreCost,
 	iValue = range(iValue, 0, INT_MAX);
 
 	return iValue;
-}
+} // AI_techValue
+
+// K-Mod. A (very rough) estimate of the value of projects enabled by eTech.
+// Note: not a lot of thought has gone into this. I've basically just copied the original code and tweaked it a little bit.
+// The scale is roughly 4 = 1 commerce per turn.
+int CvPlayerAI::AI_techProjectValue(TechTypes eTech, int iPathLength, bool& bEnablesProjectWonder) const
+{
+	int iValue = 0;
+	bEnablesProjectWonder = false;
+
+	for (int iJ = 0; iJ < GC.getNumProjectInfos(); iJ++)
+	{
+		const CvProjectInfo& kProjectInfo = GC.getProjectInfo((ProjectTypes)iJ); // K-Mod
+
+		if (kProjectInfo.getTechPrereq() == eTech)
+		{
+			iValue += 280;
+
+			if( (VictoryTypes)kProjectInfo.getVictoryPrereq() != NO_VICTORY )
+			{
+				// Victory condition values need to be scaled by number of cities to compete with other tech.
+				// Total value with be roughly iBaseValue * cities.
+				int iBaseValue = 0;
+
+				if( !(kProjectInfo.isSpaceship()) )
+				{
+					// Apollo
+					iBaseValue += (AI_isDoVictoryStrategy(AI_VICTORY_SPACE2) ? 50 : 2);
+				}
+				else
+				{
+					// Space ship parts (changed by K-Mod)
+					// Note: ideally this would take into account the production cost of each item,
+					//       and the total number / production of a completed space-ship, and a
+					//       bunch of other things. But I think this is good enough for now.
+					if (AI_isDoVictoryStrategy(AI_VICTORY_SPACE2))
+					{
+						iBaseValue += 40;
+						if (AI_isDoVictoryStrategy(AI_VICTORY_SPACE3))
+						{
+							iBaseValue += 40;
+							if (kProjectInfo.getMaxTeamInstances() > 0)
+							{
+								iBaseValue += (kProjectInfo.getMaxTeamInstances()-1) * 10;
+							}
+						}
+					}
+				}
+				if (iBaseValue > 0)
+				{
+					iValue += iBaseValue * (3 + std::max(getNumCities(), GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities()));
+				}
+			}
+
+			//if (iPathLength <= 1)
+			{
+				if (getTotalPopulation() > 5)
+				{
+					if (isWorldProject((ProjectTypes)iJ))
+					{
+						if (!(GC.getGameINLINE().isProjectMaxedOut((ProjectTypes)iJ)))
+						{
+							bEnablesProjectWonder = true;
+
+							/*if (bCapitalAlone)
+							{
+								iValue += 28;
+							}*/
+						}
+					}
+				}
+			}
+		}
+	}
+	return iValue;
+} // AI_techProjectValue
 
 // K-mod. This function returns the (positive) value of the buildings we will lose by researching eTech.
 // (I think it's crazy that this stuff wasn't taken into account in original BtS)
@@ -6475,7 +6771,7 @@ int CvPlayerAI::AI_obsoleteBuildingPenalty(TechTypes eTech, bool bConstCache) co
 	iTotalPenalty /= 100;
 
 	return iTotalPenalty;
-}
+} // AI_obsoleteBuildingPenalty
 
 // K-Mod. The original code had some vague / ad-hoc calculations to evalute the buildings enabled by techs.
 // It was completely separate from CvCity::AI_buildingValue, and it ignored _most_ building functionality.
@@ -7341,10 +7637,10 @@ int CvPlayerAI::AI_techUnitValue(TechTypes eTech, int iPathLength, bool& bEnable
 
 	// K-Mod. Rescale to match AI_techValue
 	iValue *= 4 * getNumCities();
-	iValue /= 100;
+	iValue /= 120; // (was 100.) This entire calculation is quite arbitrary. :(
 	//
 	return iValue;
-}
+} // AI_techUnitValue
 
 int CvPlayerAI::AI_cultureVictoryTechValue(TechTypes eTech) const
 {
@@ -7536,7 +7832,61 @@ void CvPlayerAI::AI_chooseResearch()
 			pushResearch(eBestTech);
 		}
 	}
-}
+} // chooseResearch
+
+// Compute the number of techs accelerated by open borders
+// To shape the tech priority and the research slider
+// Note : this code is currently computationally inefficient
+int CvPlayerAI::AI_getOpenBorderTechNumber() const
+{
+	// Despite the name, tech diffusion is disabled when this returns true
+	if( GC.getTECH_DIFFUSION_ENABLE() )
+	{
+		return 0; // Tech diffusion disabled
+	}
+
+	int unique_techs = 0;
+	for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
+	{
+		if (canEverResearch((TechTypes)iI) &&
+			!GET_TEAM(getTeam()).isHasTech((TechTypes)iI)   )
+		{
+			for (int j = 0; j < MAX_CIV_TEAMS; j++)
+			{
+				if (AI_teamBoostsTech(j, iI))
+				{
+					unique_techs++;
+					break;
+				}
+			}
+		}
+	}
+
+	return unique_techs;
+} // AI_getOpenBorderTechNumber
+
+// Returns true if we have open borders with a team and it already has this tech
+bool CvPlayerAI::AI_teamBoostsTech(int teamID, int techID) const
+{
+	if (AI_teamCouldBoostTech(teamID, techID) &&
+		GET_TEAM(getTeam()).isOpenBorders((TeamTypes)teamID))
+	{
+		return true;
+	}
+	return false;
+} // AI_teamBoostsTech
+
+// Returns true if a team is alive and it already has this tech
+// Useful to decide if we should sign open borders
+bool CvPlayerAI::AI_teamCouldBoostTech(int teamID, int techID) const
+{
+	if (GET_TEAM((TeamTypes)teamID).isAlive() &&
+		GET_TEAM((TeamTypes)teamID).isHasTech((TechTypes)techID))
+	{
+		return true;
+	}
+	return false;
+} // AI_teamCouldBoostTech
 
 DiploCommentTypes CvPlayerAI::AI_getGreeting(PlayerTypes ePlayer) const
 {
@@ -10634,7 +10984,7 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 						//check if function call is cached
 						bool bCanConstruct = canConstruct(eLoopBuilding,
 								true, // f1rpo: bugfix (though it doesn't really make a difference)
-								/*bTestVisible=*/true, /*bIgnoreCost=*/true);
+								/*bTestVisible=*/true, /*bFreeTech=*/true);
 
 						// bCanNeverBuild when true is accurate, it may be false in some cases where we will never be able to build 
 						// MOD - START - Advanced Building Prerequisites (Civic)
@@ -17549,9 +17899,36 @@ void CvPlayerAI::AI_doCommerce()
 	CvTeamAI& kTeam = GET_TEAM(getTeam());
 
 	int iGoldTarget = AI_goldTarget();
+	int iGoldTargetBase = iGoldTarget - AI_goldTarget(true /* upgrade budget only */);
+
+	// If there are not too many techs we are missing, and the currently researched tech benefits
+	// from an open border boost, increase the target -
+	// to stockpile gold on boosted techs and spend it on techs done alone or with less boost
+	// This delay increases chances to benefit from additional tech transfers and reduces how much is given
+	int acceleratedTechs = AI_getOpenBorderTechNumber();
+
+	if (acceleratedTechs >= 1 && acceleratedTechs <= 6)
+	{
+		int boost_level = 0;
+		for (int j = 0; j < MAX_CIV_TEAMS; j++)
+		{
+			if (AI_teamBoostsTech(j, (int)getCurrentResearch()))
+			{
+				boost_level++;
+			}
+		}
+		// Stockpile gold if the current tech is "easy" to research
+		// Stockpile more if we have few remaining "easy" techs or if the boost is strong
+		if (boost_level > 0)
+		{
+			iGoldTarget += (iGoldTargetBase * (4 + 2 * boost_level - acceleratedTechs)) / 2;
+		}
+	}
+
 	int iTargetTurns = 4 * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent();
 	iTargetTurns /= 100;
 	iTargetTurns = std::max(3, iTargetTurns);
+
 	// K-Mod. make it faster on the way down
 	bool bFinancialTrouble = AI_isFinancialTrouble();
 	if (!bFinancialTrouble && getGold() > iGoldTarget)
@@ -18264,6 +18641,16 @@ void CvPlayerAI::AI_doDiplo()
 
 										if ((pLoopDeal->getFirstPlayer() == getID()) && (pLoopDeal->getSecondPlayer() == ((PlayerTypes)iI)))
 										{
+											// The K-Mod code doesn't properly cancel open border deals that have become unprofitable.
+											// Further investigation is needed, but for now use a special check to ensure prompt cancellation.
+											// Open borders deals are reciprocal so we don't need to check again in the else if
+											if (pLoopDeal->isOpenBordersDeal())
+											{
+												if (GET_TEAM(getTeam()).AI_openBordersTrade(GET_PLAYER((PlayerTypes)iI).getTeam()) != NO_DENIAL)
+												{
+													bCancelDeal = true;
+												}
+											}
 											/* original bts code
 											if (GET_PLAYER((PlayerTypes)iI).isHuman())
 											{
@@ -23367,7 +23754,7 @@ int CvPlayerAI::AI_estimateBreakEvenGoldPercent() const
 	iExpenses -= getCommerceRate(COMMERCE_GOLD) - iTotalRaw * AI_averageCommerceMultiplier(COMMERCE_GOLD) * getCommercePercent(COMMERCE_GOLD) / 10000;
 
 	// divide what's left to determine what our gold slider would need to be to break even.
-	int iGoldCommerceRate = 10000 * iExpenses / std::max(1,(iTotalRaw * AI_averageCommerceMultiplier(COMMERCE_GOLD)));
+	int iGoldCommerceRate = 10000 * iExpenses / std::max(1, iTotalRaw * AI_averageCommerceMultiplier(COMMERCE_GOLD));
 
 	iGoldCommerceRate = range(iGoldCommerceRate, 0, 100); // (perhaps it would be useful to just return the unbounded value?)
 

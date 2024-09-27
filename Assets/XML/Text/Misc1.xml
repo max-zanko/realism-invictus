@@ -302,6 +302,11 @@
 		<German>Ihr habt einen Sklaven eingefangen</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_GLADIATOR_MESSAGE</Tag>
+		<English>A recently captured slave is the new crowd favourite in the Colosseum!</English>
+		<German>Ein kürzlich gefangener Sklave ist der neue Publikumsliebling im Kolosseum!</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_SLAVE_FREE_MESSAGE</Tag>
 		<English>Slaves in your empire are free!</English>
 		<German>Die Sklaven Ihres Imperiums sind frei!</German>

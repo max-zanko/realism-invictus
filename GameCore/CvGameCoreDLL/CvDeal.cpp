@@ -399,6 +399,21 @@ void CvDeal::verify()
 	}
 }
 
+bool CvDeal::isOpenBordersDeal() const
+{
+	CLLNode<TradeData>* pNode;
+
+	// Open borders deal are reciprocal so we only need to check one side
+	for (pNode = headFirstTradesNode(); (pNode != NULL); pNode = nextFirstTradesNode(pNode))
+	{
+		if (pNode->m_data.m_eItemType == TRADE_OPEN_BORDERS)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
 
 bool CvDeal::isPeaceDeal() const
 {

@@ -2134,10 +2134,20 @@
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
 			<fInterfaceScale>0.8</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Museum/Museum.nif</NIF>
+			<NIF>Art/Structures/Buildings/Gladiator/gladiator.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Museum.dds</Button>
+			<Button>Art/Interface/Buttons/Buildings/gladiator.dds</Button>
 		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_GLADIATOR_SCHOOL</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.8</fScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Gladiator/gladiator.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/gladiator.dds</Button>
+		</BuildingArtInfo>		
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HERMITAGE</Type>
 			<LSystem>LSYSTEM_HERMITAGE</LSystem>
@@ -5127,8 +5137,8 @@
 			<Type>ART_DEF_BUILDING_SOLAR_CULT_CATHEDRAL_MEDITERRANEAN</Type>
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>1.5</fScale>
-			<fInterfaceScale>2.5</fInterfaceScale>
+			<fScale>5.5</fScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Invictus Cathedral/temple_jup1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/invictus_cathedral.dds</Button>

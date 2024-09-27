@@ -135,7 +135,10 @@ public:
 	int AI_declareWarTradeVal(TeamTypes eWarTeam, TeamTypes eTeam) const;
 	DenialTypes AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bool bConsiderPower = true) const;
 
-	float AI_openBordersTradeVal(TeamTypes eTeam) const;
+	// AllTheLand AI
+	float AI_openBordersPositive(TeamTypes eTeam) const;
+	float AI_openBordersNegative(TeamTypes eTeam) const;
+	// AllTheLand AI END
 	DenialTypes AI_openBordersTrade(TeamTypes eTeam) const;
 
 	int AI_defensivePactTradeVal(TeamTypes eTeam) const;

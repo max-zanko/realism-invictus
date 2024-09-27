@@ -1473,4 +1473,9 @@ bestimmten Epochen kann aber nicht modernisiert werden.</German>
 		<English>[COLOR_UNIT_TEXT]Mortar[COLOR_REVERT] is a modern siege unit that does not require any resources to build; it is normally outclassed by other siege units when you have resources to construct them.</English>
 		<German>[COLOR_UNIT_TEXT]Mörser[COLOR_REVERT] ist eine moderne Belagerungseinheit, für deren Bau keine Ressourcen erforderlich sind. Normalerweise ist es anderen Belagerungseinheiten überlegen, wenn Sie über Ressourcen verfügen, um sie zu bauen.</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GLADIATOR_STRATEGY</Tag>
+		<English>[COLOR_UNIT_TEXT]Famous Gladiators[COLOR_REVERT] can establish [COLOR_BUILDING_TEXT]Gladiator Schools[COLOR_REVERT] in your cities.</English>
+		<German>[COLOR_UNIT_TEXT]Berühmte Gladiatoren[COLOR_REVERT] können in Ihren Städten [COLOR_BUILDING_TEXT]Gladiatorenschulen[COLOR_REVERT] errichten.</German>
+	</TEXT>		
 </Civ4GameText>

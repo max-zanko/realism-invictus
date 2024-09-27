@@ -1333,6 +1333,14 @@ class CvEventManager:
 						iTeam = player.getTeam()
 						if pTeamX.isHasMet(iTeam):
 							player.AI_setAttitudeExtra(pCity.getOwner(),2)
+							
+		if iBuildingType  == gc.getInfoTypeForString("BUILDING_COLOSSEUM1"):
+			pPlayer = gc.getPlayer(pCity.getOwner())
+			iSlaveCount = (pPlayer.getSlaveAfrican() + pPlayer.getSlaveAsian() + pPlayer.getSlaveEuropean() + pPlayer.getSlaveIndian() + pPlayer.getSlaveMid()	+ pPlayer.getSlaveNewworld() + pPlayer.getSlaveSlavic()) / 10 + 1
+			for iGladiator in range(iSlaveCount):
+				pPlayer.initUnit(gc.getInfoTypeForString("UNIT_GLADIATOR"), pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
+			szMessage = localText.getText("TXT_KEY_GLADIATOR_MESSAGE", ("", ))
+			CyInterface().addMessage(pCity.getOwner(), true, gc.getEVENT_MESSAGE_TIME(), szMessage, "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(gc.getInfoTypeForString("UNIT_GLADIATOR")).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), pCity.getX(), pCity.getY(), true, true)
 		
 		if ((not gc.getGame().isNetworkMultiPlayer()) and (pCity.getOwner() == gc.getGame().getActivePlayer()) and (isWorldWonderClass(gc.getBuildingInfo(iBuildingType).getBuildingClassType()) or isNationalWonderClass(gc.getBuildingInfo(iBuildingType).getBuildingClassType()))):
 							

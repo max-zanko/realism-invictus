@@ -28,6 +28,7 @@ public:
 
 	void verify();
 
+	bool isOpenBordersDeal() const;
 	bool isPeaceDeal() const;
 	bool isPeaceDealBetweenOthers(CLinkList<TradeData>* pFirstList, CLinkList<TradeData>* pSecondList) const;
 	bool isVassalDeal() const;

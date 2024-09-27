@@ -2186,4 +2186,9 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<English>The [COLOR_BUILDING_TEXT]Pearl Diver[COLOR_REVERT] provides additional commerce to fishing boats and +1 happiness with pearls.</English>
 		<German> Not translated. </German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GLADIATOR_SCHOOL_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Gladiator School[COLOR_REVERT] provides +1 happiness, a gold bonus and experience to melee and recon units, but doubles the chance of [COLOR_NEGATIVE_TEXT]slave revolts[COLOR_REVERT].</English>
+		<German> Not translated. </German>
+	</TEXT>		
 </Civ4GameText>

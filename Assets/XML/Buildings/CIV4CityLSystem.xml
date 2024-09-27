@@ -6387,7 +6387,7 @@
 		<ArtRef Name="building:LSYSTEM_CASTLE">
 			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN,ARTSTYLE_GRECO_ROMAN</Attribute>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/castlemideast/castle.nif</Attribute>
-			<Scale>1.05</Scale>
+			<Scale>0.9</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_COLOSSEUM">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>

@@ -91,10 +91,14 @@ def onCityDoTurn(argsList):
 	if (bSlavery):
 		iMarketClass = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_SLAVE_MARKET')
 		iMarket = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iMarketClass)	
+		iGladiatorClass = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_GLADIATOR_SCHOOL')
+		iGladiator = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iGladiatorClass)			
 		if (pCity.isHasBuilding(iMarket)):
 			iRebellionChance = 30 # Out of 1000 (1.0% chance with slavery and slave market)
 		else:
 			iRebellionChance = 15 # Out of 1000 (0.5% chance without slave market)
+		if (pCity.isHasBuilding(iGladiator)):
+			iRebellionChance *= 2
 	else:
 		iRebellionChance = 15 # Out of 1000 (0.5% chance with serfdom and manor)
 
@@ -236,6 +240,16 @@ def onCombatResult(argsList):
 					else:
 						iChance = 80
 					if (iRand > iChance):
+						if pWinner.getBuildingClassCount(CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_COLOSSEUM1')) > 0:
+							iSlaveCount = pWinner.getSlaveAfrican() + pWinner.getSlaveAsian() + pWinner.getSlaveEuropean() + pWinner.getSlaveIndian() + pWinner.getSlaveMid()	+ pWinner.getSlaveNewworld() + pWinner.getSlaveSlavic()
+							if (((iSlaveCount % 10) == 0) and (iSlaveCount > 0)):
+								(loopCity, iter) = pWinner.firstCity(False)
+								while(loopCity):
+									if loopCity.getNumActiveBuilding(gc.getInfoTypeForString("BUILDING_COLOSSEUM1")):
+										szMessage = localText.getText("TXT_KEY_GLADIATOR_MESSAGE", ("", ))
+										CyInterface().addMessage(iWinner, true, gc.getEVENT_MESSAGE_TIME(), szMessage, "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(gc.getInfoTypeForString("UNIT_GLADIATOR")).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), loopCity.getX(), loopCity.getY(), true, true)
+										pWinner.initUnit(gc.getInfoTypeForString("UNIT_GLADIATOR"), loopCity.getX(), loopCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
+									(loopCity, iter) = pWinner.nextCity(iter, False)	
 						if gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 7:
 							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_AFRICAN")
 							pWinner.incrementSlaveAfrican()

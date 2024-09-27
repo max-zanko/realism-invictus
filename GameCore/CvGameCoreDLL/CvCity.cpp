@@ -9571,6 +9571,9 @@ void CvCity::setWeLoveTheKingDay(bool bNewValue)
 		m_bWeLoveTheKingDay = bNewValue;
 
 		updateMaintenance();
+		// <f1rpo> Bugfix: Don't show the message when celebrations end
+		if (!isWeLoveTheKingDay())
+			return; // </f1rpo>
 
 		eCivic = NO_CIVIC;
 
@@ -16297,63 +16300,6 @@ void CvCity::doPlotCultureTimes100(bool bUpdate, PlayerTypes ePlayer, int iCultu
 ** K-Mod end
 */
 }
-
-	
-/**
-*** K-Mod, 30/oct/10, Karadoc
-*** increased culture range, added a percentage based distance bonus (decreasing the importance flat rate bonus).
-**/
-// TODO: Consider switching this on for the new culture system
-/*
-	// (original bts code deleted)
-
-	// Experimental culture profile...
-	// Ae^(-bx). A = 10 (no effect), b = log(full_range_ratio)/range
-	// (iScale-1)(iDistance - iRange)^2/(iRange^2) + 1   // This approximates the exponential pretty well
-	const int iScale = 10;
-	const int iCultureRange = eCultureLevel + 3;
-
-	//const int iOuterRatio = 10;
-	//const double iB = log((double)iOuterRatio)/iCultureRange;
-
-	// free culture bonus for cities
-	iCultureRateTimes100+= bCityCulture ? 400 : 0;
-
-	// note, original code had "if (getCultureTimes100(ePlayer) > 0)". I took that part out.
-	if (eCultureLevel != NO_CULTURELEVEL &&	(std::abs(iCultureRateTimes100*iScale) >= 100 || bCityCulture))
-	{
-		for (int iDX = -iCultureRange; iDX <= iCultureRange; iDX++)
-		{
-			for (int iDY = -iCultureRange; iDY <= iCultureRange; iDY++)
-			{
-				int iDistance = cultureDistance(iDX, iDY);
-
-				if (iDistance <= iCultureRange)
-				{
-					CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-
-					if (pLoopPlot != NULL)
-					{
-						if (pLoopPlot->isPotentialCityWorkForArea(area()))
-						{
-							// int iCultureToAdd =
-							//	(iInnerFactor * iCultureRange - iDistance * (iInnerFactor - iOuterFactor))
-							//	* iCultureRateTimes100 / (iCultureRange * 100);
-							//int iCultureToAdd = (int)(iScale*iCultureRateTimes100*exp(-iB*iDistance)/100);
-							int iCultureToAdd =
-								iCultureRateTimes100*((iScale-1)*(iDistance-iCultureRange)*(iDistance-iCultureRange) + iCultureRange*iCultureRange)/(100*iCultureRange*iCultureRange);
-
-							pLoopPlot->changeCulture(ePlayer, iCultureToAdd, (bUpdate || !(pLoopPlot->isOwned())));
-						}
-					}
-				}
-			}
-		}
-	}
-*/
-/*
-** K-Mod end
-*/
 
 bool CvCity::doCheckProduction()
 {

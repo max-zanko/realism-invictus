@@ -3753,6 +3753,14 @@
 			<ImprovementUpgrade/>
 			<TechYieldChanges>
 				<TechYieldChange>
+					<PrereqTech>TECH_CALENDAR</PrereqTech>
+					<TechYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</TechYields>
+				</TechYieldChange>			
+				<TechYieldChange>
 					<PrereqTech>TECH_COMMERCE_CODE</PrereqTech>
 					<TechYields>
 						<iYield>0</iYield>
