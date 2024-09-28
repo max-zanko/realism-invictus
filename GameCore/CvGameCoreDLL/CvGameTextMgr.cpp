@@ -14267,6 +14267,15 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 		}
 		// MOD - END - Advanced Building Prerequisites (Power)
 
+		if (kBuilding.isPrereqNoReligion())
+		{
+			if (NULL == pCity || NO_PLAYER == ePlayer || NO_RELIGION != GET_PLAYER(ePlayer).getStateReligion())
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_REQUIRES_NO_RELIGION"));
+			}
+		}
+
 		if (kBuilding.isStateReligion())
 		{
 			if (NULL == pCity || NO_PLAYER == ePlayer || NO_RELIGION == GET_PLAYER(ePlayer).getStateReligion() || !pCity->isHasReligion(GET_PLAYER(ePlayer).getStateReligion()))
@@ -14274,7 +14283,7 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_REQUIRES_STATE_RELIGION"));
 			}
-		}
+		}	
 
 		// MOD - START - Building State Religion Prerequisite
 		if (kBuilding.getStateReligion() != NO_RELIGION)

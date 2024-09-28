@@ -2310,14 +2310,6 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 	}
 	// MOD - END - Building Replacement
 
-	if (kBuilding.isPrereqNoReligion())
-	{
-		if (getReligionCount() > 0)
-		{
-			return false;
-		}
-	}
-
 	if (kBuilding.isStateReligion())
 	{
 		ReligionTypes eStateReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
@@ -2465,6 +2457,16 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 			}
 		}
 		// MOD - END - Advanced Building Prerequisites (Power)
+
+
+		if (kBuilding.isPrereqNoReligion())
+		{
+			ReligionTypes eStateReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
+			if (!(NO_RELIGION == eStateReligion))
+			{
+				return false;
+			}
+		}
 
 		eCorporation = (CorporationTypes)kBuilding.getFoundsCorporation();
 		if (eCorporation != NO_CORPORATION)

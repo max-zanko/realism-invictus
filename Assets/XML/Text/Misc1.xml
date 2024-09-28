@@ -1503,6 +1503,11 @@
 	</TEXT>
 	<!-- MOD - END - Advanced Building Prerequisites (Power) -->
 	<TEXT>
+		<Tag>TXT_KEY_REQUIRES_NO_RELIGION</Tag>
+		<English>[COLOR_WARNING_TEXT]Requires not having a State [ICON_RELIGION][COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Benötigt keine Staatsreligion [ICON_RELIGION][COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_REQUIRES_SPECIFIC_STATE_RELIGION</Tag>
 		<English>[COLOR_WARNING_TEXT]Requires [LINK=literal]%s1_Name[\LINK] as State [ICON_RELIGION][COLOR_REVERT]</English>
 		<German>[COLOR_WARNING_TEXT]Benötigt [LINK=literal]%s1_Name[\LINK] als Staatsreligion [ICON_RELIGION][COLOR_REVERT]</German>

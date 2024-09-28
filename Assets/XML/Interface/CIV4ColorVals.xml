@@ -1243,9 +1243,9 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_PLAYER_TRANSOXIANA</Type>
-			<fRed>0.54</fRed>
-			<fGreen>0.44</fGreen>
-			<fBlue>0.36</fBlue>
+			<fRed>0.38</fRed>
+			<fGreen>0.34</fGreen>
+			<fBlue>0.31</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>

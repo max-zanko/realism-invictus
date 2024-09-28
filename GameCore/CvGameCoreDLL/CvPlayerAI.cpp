@@ -15048,8 +15048,11 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 
 		if (kTeam.isObsoleteBuilding(eLoopBuilding))
 			continue; // already obsolete
-
+		
 		const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+		
+		if (kLoopBuilding.getProductionCost() < 0)
+			continue; // it's not something we can directly build; it will be evaluated as a part of the wonder it should be
 
 		bool bWonder = isWorldWonderClass(eLoopBuildingClass);
 		if (bWonder)
@@ -15189,7 +15192,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 					}
 
 					// Hammers approximation (ideally this would be based on the average city yield or something like that.)
-					int iScale = 15 * (3 + getCurrentEra());
+					int iScale = 25 * (3 + getCurrentEra());
 
 					// We can afford to spend more on infrastructure if we are alone
 					iScale += AI_isCapitalAreaAlone() ? 30 : 0;

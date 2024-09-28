@@ -65113,7 +65113,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -65324,7 +65324,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -65547,7 +65547,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -65775,7 +65775,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -65995,7 +65995,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -66216,7 +66216,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -66442,7 +66442,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -66689,7 +66689,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -66909,7 +66909,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -67143,7 +67143,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -67366,7 +67366,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -67595,7 +67595,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -67816,7 +67816,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -68045,7 +68045,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -68272,7 +68272,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -68494,7 +68494,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -68711,7 +68711,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -68931,7 +68931,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -69164,7 +69164,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -69402,7 +69402,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -69635,7 +69635,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -69850,7 +69850,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -70074,7 +70074,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -70300,7 +70300,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -70525,7 +70525,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -70759,7 +70759,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -70984,7 +70984,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -71213,7 +71213,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -71442,7 +71442,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -71662,7 +71662,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -71891,7 +71891,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -72120,7 +72120,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -72340,7 +72340,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -72583,7 +72583,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
@@ -72820,7 +72820,7 @@
 			<PrereqReligion>NONE</PrereqReligion>
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>
-			<bPrereqNoReligion>0</bPrereqNoReligion>
+			<bPrereqNoReligion>1</bPrereqNoReligion>
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>

@@ -627,32 +627,6 @@
 			</DetrimentTypes>
 		</UnitClassInfo>
 		<UnitClassInfo>
-			<Type>UNITCLASS_REVOLTING_PEASANTS</Type>
-			<Description>TXT_KEY_UNIT_REVOLTING_PEASANT</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
-			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
-			<AidTypes/>
-			<DetrimentTypes/>
-		</UnitClassInfo>
-		<UnitClassInfo>
-			<Type>UNITCLASS_REVOLTING_SLAVES</Type>
-			<Description>TXT_KEY_UNIT_REVOLTING_SLAVE</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
-			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
-			<AidTypes/>
-			<DetrimentTypes/>
-		</UnitClassInfo>
-		<UnitClassInfo>
 			<Type>UNITCLASS_WARRIOR</Type>
 			<Description>TXT_KEY_UNIT_WARRIOR</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>

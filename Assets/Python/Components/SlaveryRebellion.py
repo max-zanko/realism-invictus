@@ -155,6 +155,14 @@ def onCityDoTurn(argsList):
 											break
 								if pPlot.area().getNumCities() == 0:
 									bIsPlotFree = False
+								for iNeighbor in range(gc.getMAX_PLAYERS()):
+									pNeighbor = gc.getPlayer(iNeighbor)
+									if not pNeighbor.isNone():
+										if pNeighbor.isAlive():
+											if not (iPlayer == iNeighbor):
+												if pPlot.isAdjacentPlayer(iNeighbor, true):
+													bIsPlotFree = False
+													break
 								# If the plot is free then add it to the list
 								if bIsPlotFree:
 									surroundingPlots.append([iPlotX, iPlotY])
@@ -540,22 +548,20 @@ def selectSlaveRebel(pPlayer):
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_SLA")
 
 def selectPeasantRebel(pPlayer):
-	MedievalTech = gc.getInfoTypeForString("TECH_PEASANT_SERVITUDE")
 	RenaissanceTech = gc.getInfoTypeForString("TECH_FLINTLOCK_MUSKET")
 	RenaissanceTech2 = gc.getInfoTypeForString("TECH_ADMINISTRATION")	
 	IndustrialTech = gc.getInfoTypeForString("TECH_MASS_CONSCRIPTION")
 	ModernTech = gc.getInfoTypeForString("TECH_GLOBALIZATION")
 	ModernTech2 = gc.getInfoTypeForString("TECH_ROCKET_PROJECTILE")	
 	if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech2):
-		return gc.getInfoTypeForString("UNIT_MODERN_PEASANT")
+		iPeasantRebel = gc.getInfoTypeForString("UNITCLASS_PARAMILITARY")
 	elif gc.getTeam(pPlayer.getTeam()).isHasTech(IndustrialTech):	
-		return gc.getInfoTypeForString("UNIT_PEASANT_INDUSTRIAL")
+		iPeasantRebel = gc.getInfoTypeForString("UNITCLASS_CONSCRIPT")
 	elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech2):
-		return gc.getInfoTypeForString("UNIT_PEASANT_MUSKETMAN")
-	elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
-		return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_PEASANTS")
+		iPeasantRebel = gc.getInfoTypeForString("UNITCLASS_IRREGULARS")
 	else:
-		return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_PEASANTS")
+		iPeasantRebel = gc.getInfoTypeForString("UNITCLASS_LEVY")
+	return gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationUnits(iPeasantRebel)
 
 
 def selectWorker(pPlayer):
