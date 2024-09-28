@@ -3906,6 +3906,18 @@
 			<bMonument>0</bMonument>
 			<DefaultBuilding>BUILDING_GLADIATOR_SCHOOL</DefaultBuilding>
 			<VictoryThresholds/>
+		</BuildingClassInfo>	
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_BREAD_AND_CIRCUSES</Type>
+			<Description>TXT_KEY_BUILDING_BREAD_AND_CIRCUSES</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_BREAD_AND_CIRCUSES</DefaultBuilding>
+			<VictoryThresholds/>
 		</BuildingClassInfo>		
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_BIGBEN</Type>

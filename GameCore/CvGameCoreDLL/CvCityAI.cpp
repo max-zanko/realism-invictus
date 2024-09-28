@@ -11012,6 +11012,14 @@ int CvCityAI::AI_yieldValue(short* piYields, short* piCommerceYields, bool bRemo
 									iFutureHappy++;
 								}
 							}
+							
+							// do we have temporary happiness?
+							int iHappinessTimer = getHappinessTimer();
+							if (iHappinessTimer > 0)
+							{
+								// no matter how soon it ends, it WILL end
+								iFutureHappy--;
+							}
 
 							// do we have conscript anger?
 							int iConscriptAngerTimer = getConscriptAngerTimer();

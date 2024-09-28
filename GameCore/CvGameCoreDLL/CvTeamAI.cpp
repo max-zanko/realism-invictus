@@ -1924,7 +1924,7 @@ int CvTeamAI::AI_endWarVal(TeamTypes eTeam) const
 	const CvTeam& kWarTeam = GET_TEAM(eTeam); // K-Mod
 
 	int iValue = 100;
-
+	
 	iValue += (getNumCities() * 3);
 	iValue += (kWarTeam.getNumCities() * 3);
 
@@ -3033,7 +3033,7 @@ int CvTeamAI::AI_getWarSuccessRating() const
 			iScore -= (iOtherTeamSuccess+iSuccessScale) * iOtherTeamPower;
 		}
 	}
-	iScore = range((100*iScore)/std::max(1, iThisTeamPower*iSuccessScale*5), -99, 99);
+	iScore = range(iScore / std::max(1, iThisTeamPower * iSuccessScale / 20), -99, 99);
 	return iScore;
 }
 // K-Mod end

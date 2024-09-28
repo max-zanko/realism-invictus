@@ -6193,5 +6193,14 @@
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BREAD_AND_CIRCUSES</Tag>
+		<English>Bread and Circuses</English>
+		<German>
+			<Text>Brot und Zirkusse</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
 	</TEXT>		
 </Civ4GameText>

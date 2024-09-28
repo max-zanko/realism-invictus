@@ -243,34 +243,64 @@ def onCombatResult(argsList):
 						if pWinner.getBuildingClassCount(CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_COLOSSEUM1')) > 0:
 							iSlaveCount = pWinner.getSlaveAfrican() + pWinner.getSlaveAsian() + pWinner.getSlaveEuropean() + pWinner.getSlaveIndian() + pWinner.getSlaveMid()	+ pWinner.getSlaveNewworld() + pWinner.getSlaveSlavic()
 							if (((iSlaveCount % 10) == 0) and (iSlaveCount > 0)):
+								iAfr = pWinner.getSlaveAfrican()
+								iTotal = iAfr + pWinner.getSlaveAsian() + pWinner.getSlaveEuropean() + pWinner.getSlaveIndian() + pWinner.getSlaveMid() + pWinner.getSlaveNewworld() + pWinner.getSlaveSlavic()
 								(loopCity, iter) = pWinner.firstCity(False)
 								while(loopCity):
 									if loopCity.getNumActiveBuilding(gc.getInfoTypeForString("BUILDING_COLOSSEUM1")):
 										szMessage = localText.getText("TXT_KEY_GLADIATOR_MESSAGE", ("", ))
 										CyInterface().addMessage(iWinner, true, gc.getEVENT_MESSAGE_TIME(), szMessage, "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(gc.getInfoTypeForString("UNIT_GLADIATOR")).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), loopCity.getX(), loopCity.getY(), true, true)
-										pWinner.initUnit(gc.getInfoTypeForString("UNIT_GLADIATOR"), loopCity.getX(), loopCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
+										iGladiatorRand = gc.getGame().getSorenRandNum(iTotal, "Gladiator skin colour")	
+										if (iGladiatorRand <= iAfr):
+											pWinner.initUnit(gc.getInfoTypeForString("UNIT_GLADIATOR_AFRICAN"), loopCity.getX(), loopCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
+										else:	
+											pWinner.initUnit(gc.getInfoTypeForString("UNIT_GLADIATOR"), loopCity.getX(), loopCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
 									(loopCity, iter) = pWinner.nextCity(iter, False)	
-						if gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 7:
-							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_AFRICAN")
-							pWinner.incrementSlaveAfrican()
-						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 0 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 5 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 6 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 8 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 14:
-							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_EUROPEAN")	
-							pWinner.incrementSlaveEuropean()
-						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 1 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 13:
-							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_ASIAN")
-							pWinner.incrementSlaveAsian()
-						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 2 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 3 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 12:
-							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_NEWWORLD")	
-							pWinner.incrementSlaveNewworld()
-						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 9:
-							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_SLAVIC")	
-							pWinner.incrementSlaveSlavic()							
-						elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 11:
-							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_INDIA")	
-							pWinner.incrementSlaveIndian()
-						else: 
-							iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE")
-							pWinner.incrementSlaveMid()
+						if (pLoser.isBarbarian()):
+							iLoserType = pLosingUnit.getUnitType()
+							if (iLoserType == gc.getInfoTypeForString("UNIT_MODERN_SLAVE_AFR") or iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_AFR") or iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_AFRICA") or iLoserType == gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_AFR") or iLoserType == gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_AFR")):
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_AFRICAN")
+								pWinner.incrementSlaveAfrican()
+							elif (iLoserType == gc.getInfoTypeForString("UNIT_MODERN_SLAVE_ASI") or iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_ASI") or iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_ASIA") or iLoserType == gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_ASI") or iLoserType == gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_ASI")):	
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_ASIAN")
+								pWinner.incrementSlaveAsian()
+							elif (iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_IND") or iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_INDIA") or iLoserType == gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_IND") or iLoserType == gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_IND")):
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_INDIA")	
+								pWinner.incrementSlaveIndian()
+							elif (iLoserType == gc.getInfoTypeForString("UNIT_MODERN_SLAVE") or iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL") or iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN") or iLoserType == gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES") or iLoserType == gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES")):
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE")
+								pWinner.incrementSlaveMid()
+							elif (iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_NEW") or iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_NEWWORLD") or iLoserType == gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_NEW") or iLoserType == gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_NEW")):	
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_NEWWORLD")	
+								pWinner.incrementSlaveNewworld()
+							elif (iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_SLA") or iLoserType == gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_SLAVIC") or iLoserType == gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_SLA") or iLoserType == gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_SLA")):
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_SLAVIC")	
+								pWinner.incrementSlaveSlavic()	
+							else:
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_EUROPEAN")	
+								pWinner.incrementSlaveEuropean()
+						else:			
+							if gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 7:
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_AFRICAN")
+								pWinner.incrementSlaveAfrican()
+							elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 0 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 5 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 6 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 8 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 14:
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_EUROPEAN")	
+								pWinner.incrementSlaveEuropean()
+							elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 1 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 13:
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_ASIAN")
+								pWinner.incrementSlaveAsian()
+							elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 2 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 3 or gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 12:
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_NEWWORLD")	
+								pWinner.incrementSlaveNewworld()
+							elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 9:
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_SLAVIC")	
+								pWinner.incrementSlaveSlavic()							
+							elif gc.getCivilizationInfo(pLoserCiv).getArtStyleType() == 11:
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE_INDIA")	
+								pWinner.incrementSlaveIndian()
+							else: 
+								iSlaveUnitType = gc.getInfoTypeForString("UNIT_SLAVE")
+								pWinner.incrementSlaveMid()
 						szMessage = localText.getText("TXT_KEY_SLAVE_CAPTURED_MESSAGE", ("", ))
 						CyInterface().addMessage(iWinner, true, gc.getEVENT_MESSAGE_TIME(), szMessage, "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iSlaveUnitType).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), pWinningUnit.getX(), pWinningUnit.getY(), true, true)
 						pWinner.initUnit(iSlaveUnitType, pWinningUnit.getX(), pWinningUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
@@ -432,79 +462,79 @@ def selectSlaveRebel(pPlayer):
 			else:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_SLA")			
 	else:
-		iSlaveRand = gc.getGame().getSorenRandNum(iTotal, "Slave culture")	
+		iSlaveRand = gc.getGame().getSorenRandNum(iTotal, "Slave culture") + 1
 		if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech2):
-			if iSlaveRand < iAfr:
+			if iSlaveRand <= iAfr:
 				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_AFR")
-			elif iSlaveRand < iAfr + iAsi:
+			elif iSlaveRand <= iAfr + iAsi:
 				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_ASI")
-			elif iSlaveRand < iAfr + iAsi + iEur:
+			elif iSlaveRand <= iAfr + iAsi + iEur:
 				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_EUR")
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd:
 				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid:
 				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")	
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid + iNew:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid + iNew:
 				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE")
 			else:
 				return gc.getInfoTypeForString("UNIT_MODERN_SLAVE_EUR")			
 		elif gc.getTeam(pPlayer.getTeam()).isHasTech(IndustrialTech):
-			if iSlaveRand < iAfr:
+			if iSlaveRand <= iAfr:
 				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_AFR")
-			elif iSlaveRand < iAfr + iAsi:
+			elif iSlaveRand <= iAfr + iAsi:
 				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_ASI")
-			elif iSlaveRand < iAfr + iAsi + iEur:
+			elif iSlaveRand <= iAfr + iAsi + iEur:
 				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_EUR")
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd:
 				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_IND")
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid:
 				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL")	
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid + iNew:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid + iNew:
 				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_NEW")
 			else:
 				return gc.getInfoTypeForString("UNIT_SLAVE_INDUSTRIAL_SLA")	
 		elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech2):
-			if iSlaveRand < iAfr:
+			if iSlaveRand <= iAfr:
 				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_AFRICA")
-			elif iSlaveRand < iAfr + iAsi:
+			elif iSlaveRand <= iAfr + iAsi:
 				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_ASIA")
-			elif iSlaveRand < iAfr + iAsi + iEur:
+			elif iSlaveRand <= iAfr + iAsi + iEur:
 				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_EUROPE")
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd:
 				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_INDIA")
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid:
 				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN")	
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid + iNew:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid + iNew:
 				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_NEWWORLD")
 			else:
 				return gc.getInfoTypeForString("UNIT_SLAVE_MUSKETMAN_SLAVIC")	
 		elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
-			if iSlaveRand < iAfr:
+			if iSlaveRand <= iAfr:
 				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_AFR")
-			elif iSlaveRand < iAfr + iAsi:
+			elif iSlaveRand <= iAfr + iAsi:
 				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_ASI")
-			elif iSlaveRand < iAfr + iAsi + iEur:
+			elif iSlaveRand <= iAfr + iAsi + iEur:
 				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_EUR")
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd:
 				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_IND")
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid:
 				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES")	
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid + iNew:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid + iNew:
 				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_NEW")
 			else:
 				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_SLA")		
 		else:
-			if iSlaveRand < iAfr:
+			if iSlaveRand <= iAfr:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_AFR")
-			elif iSlaveRand < iAfr + iAsi:
+			elif iSlaveRand <= iAfr + iAsi:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_ASI")
-			elif iSlaveRand < iAfr + iAsi + iEur:
+			elif iSlaveRand <= iAfr + iAsi + iEur:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_EUR")
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_IND")
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES")	
-			elif iSlaveRand < iAfr + iAsi + iEur + iInd + iMid + iNew:
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid + iNew:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_NEW")
 			else:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_SLA")

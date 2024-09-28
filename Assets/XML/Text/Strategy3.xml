@@ -2190,5 +2190,10 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<Tag>TXT_KEY_BUILDING_GLADIATOR_SCHOOL_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Gladiator School[COLOR_REVERT] provides +1 happiness, a gold bonus and experience to melee and recon units, but doubles the chance of [COLOR_NEGATIVE_TEXT]slave revolts[COLOR_REVERT].</English>
 		<German> Not translated. </German>
-	</TEXT>		
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BREAD_AND_CIRCUSES_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Bread and Circuses[COLOR_REVERT] provides a temporary bonus of +2 happiness, +4 culture and +2 food for 25 turns.</English>
+		<German> Not translated. </German>
+	</TEXT>	
 </Civ4GameText>
