@@ -28487,7 +28487,7 @@
 					<bBuild>1</bBuild>
 				</Build>
 			</Builds>
-			<iBuildKill>100</iBuildKill>
+			<iBuildKill>25</iBuildKill>
 			<ReligionSpreads/>
 			<CorporationSpreads/>
 			<GreatPeoples/>
@@ -28518,7 +28518,7 @@
 			<iAirUnitCap>0</iAirUnitCap>
 			<iDropRange>0</iDropRange>
 			<iNukeRange>-1</iNukeRange>
-			<iWorkRate>200</iWorkRate>
+			<iWorkRate>50</iWorkRate>
 			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
 			<iBaseHurry>20</iBaseHurry>

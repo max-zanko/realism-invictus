@@ -330,14 +330,16 @@ def onEndPlayerTurn(argsList):
 
 			if (pPlayer.isBarbarian()):
 				iReplacementUnitType = selectSlaveRebel(pPlayer)
+				iReleaseChance = 50
 			else:
 				iReplacementUnitType = selectWorker(pPlayer)
+				iReleaseChance = 250
 
 			# Make sure the unit type is valid (this civ may not have a unit of the desired unit class)
 			if (iReplacementUnitType != UnitTypes.NO_UNIT):
 				for pUnit in unitList:
 					if (pUnit.getUnitClassType() == iSlaveClass):
-						iRand = gc.getGame().getSorenRandNum(100, "Releasing slave")
+						iRand = gc.getGame().getSorenRandNum(iReleaseChance, "Releasing slave")
 						if (iRand < 50):
 							# Report the new unit
 							szMessage = localText.getText("TXT_KEY_SLAVE_FREE_MESSAGE", ("",))
@@ -369,7 +371,17 @@ def selectSlaveRebel(pPlayer):
 	iNew = pPlayer.getSlaveNewworld()
 	iSla = pPlayer.getSlaveSlavic()
 	iTotal = iAfr + iAsi + iEur + iInd + iMid + iNew + iSla
-	if iTotal == 0:
+	if (pPlayer.isBarbarian()):
+		if gc.getTeam(pPlayer.getTeam()).isHasTech(IndustrialTech):
+			iBestUnit = gc.getInfoTypeForString("UNIT_CONSCRIPT_BARBARIAN")
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(RenaissanceTech2):
+			iBestUnit = gc.getInfoTypeForString("UNIT_IRREGULARS_BARBARIAN")
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
+			iBestUnit = gc.getInfoTypeForString("UNIT_LEVY_BARBARIAN")
+		else:
+			iBestUnit = gc.getInfoTypeForString("UNIT_HYAPIST_BARBARIAN")
+		return iBestUnit
+	elif iTotal == 0:
 		# If we haven't captured any foreign slaves yet, revolters will be from our own civ 
 		pCiv = pPlayer.getCivilizationType()
 		if gc.getCivilizationInfo(pCiv).getArtStyleType() == 7:

@@ -81,13 +81,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_EPIDEMIC_MODIFIER</Tag>
-		<English>Epidemics: %s1</English>
-		<German>Seuche: %s1</German>
+		<English>%s1 [ICON_EPIDEMIC]</English>
+		<German>%s1 [ICON_EPIDEMIC]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_PROBABILITY</Tag>
-		<English>Epidemic Rate: %d1</English>
-		<German>Seuchenwahrscheinlichkeit: %d1%%</German>
+		<English>%d1 [ICON_EPIDEMIC]</English>
+		<German>%d1 [ICON_EPIDEMIC]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_PROBABILITY1</Tag>

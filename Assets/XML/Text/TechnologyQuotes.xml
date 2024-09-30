@@ -33,8 +33,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_STORYTELLING_QUOTE</Tag>
-		<English>"Storytelling reveals meaning without committing the error of defining it." - Hannah Arendt</English>
-		<German>"Storytelling reveals meaning without committing the error of defining it." - Hannah Arendt</German>
+		<English>"Storytelling reveals meaning without committing the error of defining it" - Hannah Arendt</English>
+		<German>"Storytelling reveals meaning without committing the error of defining it" - Hannah Arendt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_METAL_LORE_QUOTE</Tag>
@@ -43,47 +43,47 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WOODWORKING_QUOTE</Tag>
-		<English> "Rotten wood cannot be carved." - Chinese Proverb </English>
-		<German> "Rotten wood cannot be carved." - Chinese Proverb </German>
+		<English> "Rotten wood cannot be carved" - Chinese Proverb </English>
+		<German> "Rotten wood cannot be carved" - Chinese Proverb </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_STONECUTTING_QUOTE</Tag>
-		<English>"The finest workers in stone are not copper or steel tools, but the gentle touches of air and water working at their leisure with a liberal allowance of time." - Henry David Thoreau</English>
-		<German>"The finest workers in stone are not copper or steel tools, but the gentle touches of air and water working at their leisure with a liberal allowance of time." - Henry David Thoreau</German>
+		<English>"The finest workers in stone are not copper or steel tools, but the gentle touches of air and water working at their leisure with a liberal allowance of time" - Henry David Thoreau</English>
+		<German>"The finest workers in stone are not copper or steel tools, but the gentle touches of air and water working at their leisure with a liberal allowance of time" - Henry David Thoreau</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ARCHITECTURE_QUOTE</Tag>
-		<English>"Architecture is frozen music." - Friedrich von Schelling
-"Architecture aims at Eternity." - Christopher Wren
+		<English>"Architecture is frozen music" - Friedrich von Schelling
+"Architecture aims at Eternity" - Christopher Wren
 "Architecture has recorded the great ideas of the human race. Not only every religious symbol, but every human thought has its page in that vast book." - Victor Hugo </English>
-		<German>"Architecture is frozen music." - Friedrich von Schelling
-"Architecture aims at Eternity." - Christopher Wren
+		<German>"Architecture is frozen music" - Friedrich von Schelling
+"Architecture aims at Eternity" - Christopher Wren
 "Architecture has recorded the great ideas of the human race. Not only every religious symbol, but every human thought has its page in that vast book." - Victor Hugo</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SCULPTURE_QUOTE</Tag>
-		<English> "Every block of stone has a statue inside it and it is the task of the sculptor to discover it." - Michelangelo</English>
-		<German> "Every block of stone has a statue inside it and it is the task of the sculptor to discover it." - Michelangelo</German>
+		<English> "Every block of stone has a statue inside it and it is the task of the sculptor to discover it" - Michelangelo</English>
+		<German> "Every block of stone has a statue inside it and it is the task of the sculptor to discover it" - Michelangelo</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SHIPBUILDING_QUOTE</Tag>
-		<English> "Admire a small ship, but put your freight in a large one; for the larger the load, the greater will be the profit upon profit." - Hesiod </English>
-		<German> "Admire a small ship, but put your freight in a large one; for the larger the load, the greater will be the profit upon profit." - Hesiod </German>
+		<English> "Admire a small ship, but put your freight in a large one; for the larger the load, the greater will be the profit upon profit" - Hesiod </English>
+		<German> "Admire a small ship, but put your freight in a large one; for the larger the load, the greater will be the profit upon profit" - Hesiod </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_RITUAL_QUOTE</Tag>
-		<English> "When people lack teachers, their tendencies are not corrected; when they do not have ritual and moral principles, then their lawlessness is not controlled." - Xun Zi </English>
-		<German> "When people lack teachers, their tendencies are not corrected; when they do not have ritual and moral principles, then their lawlessness is not controlled." - Xun Zi </German>
+		<English> "When people lack teachers, their tendencies are not corrected; when they do not have ritual and moral principles, then their lawlessness is not controlled" - Xun Zi </English>
+		<German> "When people lack teachers, their tendencies are not corrected; when they do not have ritual and moral principles, then their lawlessness is not controlled" - Xun Zi </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_CITY_PLANNING_QUOTE</Tag>
-		<English> "I found Rome a city of bricks and left it a city of marble." - Augustus </English>
-		<German> "I found Rome a city of bricks and left it a city of marble." - Augustus </German>
+		<English> "I found Rome a city of bricks and left it a city of marble" - Augustus </English>
+		<German> "I found Rome a city of bricks and left it a city of marble" - Augustus </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ELEPHANT_TAMING_QUOTE</Tag>
-		<English> "When elephants fight, it is the grass that suffers." - African Proverb </English>
-		<German> "When elephants fight, it is the grass that suffers." - African Proverb </German>
+		<English> "When elephants fight, it is the grass that suffers" - African Proverb </English>
+		<German> "When elephants fight, it is the grass that suffers" - African Proverb </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_CIVIL_ENGINEERING_QUOTE</Tag>
@@ -94,35 +94,33 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_TRADE_QUOTE</Tag>
-		<English> "No nation was ever ruined by trade." - Benjamin Franklin </English>
-		<German> "No nation was ever ruined by trade." - Benjamin Franklin </German>
+		<English> "No nation was ever ruined by trade" - Benjamin Franklin </English>
+		<German> "No nation was ever ruined by trade" - Benjamin Franklin </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_POLITICS_QUOTE</Tag>
-		<English> "Never believe anything in politics until it has been officially denied." - Otto von Bismarck
-"In politics it is necessary either to betray one's country or the electorate. I prefer to betray the electorate." - Charles de Gaulle		</English>
-		<German> "Never believe anything in politics until it has been officially denied." - Otto von Bismarck
-"In politics it is necessary either to betray one's country or the electorate. I prefer to betray the electorate." - Charles de Gaulle </German>
+		<English> "Never believe anything in politics until it has been officially denied" - Otto von Bismarck </English>
+		<German> "Never believe anything in politics until it has been officially denied" - Otto von Bismarck </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WATER_PUMP_QUOTE</Tag>
-		<English> "Water sustains all." - Thales of Miletus </English>
-		<German> "Water sustains all." - Thales of Miletus </German>
+		<English> "Water sustains all" - Thales of Miletus </English>
+		<German> "Water sustains all" - Thales of Miletus </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FORTIFICATION_QUOTE</Tag>
-		<English> "A nail secures the horse-shoe, the shoe the horse, the horse the man, the man the castle, and the castle the whole land." - German Proverb </English>
-		<German> "A nail secures the horse-shoe, the shoe the horse, the horse the man, the man the castle, and the castle the whole land." - German Proverb </German>
+		<English> "A nail secures the horse-shoe, the shoe the horse, the horse the man, the man the castle, and the castle the whole land" - German Proverb </English>
+		<German> "A nail secures the horse-shoe, the shoe the horse, the horse the man, the man the castle, and the castle the whole land" - German Proverb </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ARMOR_CRAFTING_QUOTE</Tag>
-		<English> "A man who is putting on his armour for war should not boast like a man who's taking it off." - African Proverb </English>
-		<German> "A man who is putting on his armour for war should not boast like a man who's taking it off." - African Proverb </German>
+		<English> "A man who is putting on his armour for war should not boast like a man who's taking it off" - African Proverb </English>
+		<German> "A man who is putting on his armour for war should not boast like a man who's taking it off" - African Proverb </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_IRRIGATION_QUOTE</Tag>
-		<English> "It is thus with farming: if you do one thing late, you will be late in all your work." - Cato the Elder </English>
-		<German> "It is thus with farming: if you do one thing late, you will be late in all your work." - Cato the Elder </German>
+		<English> "It is thus with farming: if you do one thing late, you will be late in all your work" - Cato the Elder </English>
+		<German> "It is thus with farming: if you do one thing late, you will be late in all your work" - Cato the Elder </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SANITATION_QUOTE</Tag>
@@ -131,8 +129,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SIEGECRAFT_QUOTE</Tag>
-		<English> "For siege works against bold and venturesome men should be constructed on one plan, on another against cautious men, and on still another against the cowardly." - Vitruvius </English>
-		<German> "For siege works against bold and venturesome men should be constructed on one plan, on another against cautious men, and on still another against the cowardly." - Vitruvius </German>
+		<English> "For siege works against bold and venturesome men should be constructed on one plan, on another against cautious men, and on still another against the cowardly" - Vitruvius </English>
+		<German> "For siege works against bold and venturesome men should be constructed on one plan, on another against cautious men, and on still another against the cowardly" - Vitruvius </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_THEOCRACY_QUOTE</Tag>
@@ -146,13 +144,13 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PEASANT_SERVITUDE_QUOTE</Tag>
-		<English> "Give the peasants neither life nor death." - Ieyasu Tokugawa </English>
-		<German> "Give the peasants neither life nor death." - Ieyasu Tokugawa </German>
+		<English> "Give the peasants neither life nor death" - Ieyasu Tokugawa </English>
+		<German> "Give the peasants neither life nor death" - Ieyasu Tokugawa </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ALCHEMY_ASTROLOGY_QUOTE</Tag>
-		<English> "The alchemists in their search for gold discovered many other things of greater value." - Arthur Schopenhauer </English>
-		<German> "The alchemists in their search for gold discovered many other things of greater value." - Arthur Schopenhauer </German>
+		<English> "The alchemists in their search for gold discovered many other things of greater value" - Arthur Schopenhauer </English>
+		<German> "The alchemists in their search for gold discovered many other things of greater value" - Arthur Schopenhauer </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_GLASSBLOWING_QUOTE</Tag>
@@ -181,8 +179,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SEAFARING_QUOTE</Tag>
-		<English> "He who loves practice without theory is like the sailor who boards ship without a rudder and compass and never knows where he may cast." - Leonardo da Vinci  </English>
-		<German> "He who loves practice without theory is like the sailor who boards ship without a rudder and compass and never knows where he may cast." - Leonardo da Vinci </German>
+		<English> "He who loves practice without theory is like the sailor who boards ship without a rudder and compass and never knows where he may cast" - Leonardo da Vinci  </English>
+		<German> "He who loves practice without theory is like the sailor who boards ship without a rudder and compass and never knows where he may cast" - Leonardo da Vinci </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_STAINED_GLASS_QUOTE</Tag>
@@ -191,48 +189,48 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_HERALDRY_QUOTE</Tag>
-		<English> "The motto of chivalry is also the motto of wisdom; to serve all, but love only one." - Honore de Balzac </English>
-		<German> "The motto of chivalry is also the motto of wisdom; to serve all, but love only one." - Honore de Balzac </German>
+		<English> "The motto of chivalry is also the motto of wisdom; to serve all, but love only one" - Honore de Balzac </English>
+		<German> "The motto of chivalry is also the motto of wisdom; to serve all, but love only one" - Honore de Balzac </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ARCHERY_TRAINING_QUOTE</Tag>
-		<English> "The archer is the true weapon; the bow is just a long piece of wood." - Sebastien de Castell </English>
-		<German> "The archer is the true weapon; the bow is just a long piece of wood." - Sebastien de Castell </German>
+		<English> "The archer is the true weapon; the bow is just a long piece of wood" - Sebastien de Castell </English>
+		<German> "The archer is the true weapon; the bow is just a long piece of wood" - Sebastien de Castell </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PLATE_ARMOR_QUOTE</Tag>
-		<English> "Armor: The kind of clothing worn by a man whose tailor is a blacksmith." - Ambrose Bierce </English>
-		<German> "Armor: The kind of clothing worn by a man whose tailor is a blacksmith." - Ambrose Bierce </German>
+		<English> "Armor: The kind of clothing worn by a man whose tailor is a blacksmith" - Ambrose Bierce </English>
+		<German> "Armor: The kind of clothing worn by a man whose tailor is a blacksmith" - Ambrose Bierce </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_UNIVERSITY_QUOTE</Tag>
-		<English> "The University brings out all abilities, including incapability." - Anton Chekhov </English>
-		<German> "The University brings out all abilities, including incapability." - Anton Chekhov </German>
+		<English> "The University brings out all abilities, including incapability" - Anton Chekhov </English>
+		<German> "The University brings out all abilities, including incapability" - Anton Chekhov </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_BLACK_POWDER_QUOTE</Tag>
-		<English> "We owe to the Middle Ages the two worst inventions of humanity - romantic love and gunpowder." - Andre Maurois </English>
-		<German> "We owe to the Middle Ages the two worst inventions of humanity - romantic love and gunpowder." - Andre Maurois </German>
+		<English> "We owe to the Middle Ages the two worst inventions of humanity - romantic love and gunpowder" - Andre Maurois </English>
+		<German> "We owe to the Middle Ages the two worst inventions of humanity - romantic love and gunpowder" - Andre Maurois </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_CLOCKWORK_QUOTE</Tag>
-		<English> "I must govern the clock, not be governed by it." - Golda Meir </English>
-		<German> "I must govern the clock, not be governed by it." - Golda Meir </German>
+		<English> "I must govern the clock, not be governed by it" - Golda Meir </English>
+		<German> "I must govern the clock, not be governed by it" - Golda Meir </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FINE_ARTS_QUOTE</Tag>
-		<English> "Fine art is that in which the hand, the head, and the heart of man go together." - John Ruskin </English>
-		<German> "Fine art is that in which the hand, the head, and the heart of man go together." - John Ruskin </German>
+		<English> "Fine art is that in which the hand, the head, and the heart of man go together" - John Ruskin </English>
+		<German> "Fine art is that in which the hand, the head, and the heart of man go together" - John Ruskin </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_CRITICAL_THOUGHT_QUOTE</Tag>
-		<English> "Doubt is not a pleasant condition, but certainty is absurd." - Voltaire  </English>
-		<German> "Doubt is not a pleasant condition, but certainty is absurd." - Voltaire  </German>
+		<English> "Doubt is not a pleasant condition, but certainty is absurd" - Voltaire  </English>
+		<German> "Doubt is not a pleasant condition, but certainty is absurd" - Voltaire  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_COAL_MINING_QUOTE</Tag>
-		<English> "Diamonds are nothing more than chunks of coal that stuck to their jobs." - Malcolm Forbes </English>
-		<German> "Diamonds are nothing more than chunks of coal that stuck to their jobs." - Malcolm Forbes </German>
+		<English> "Diamonds are nothing more than chunks of coal that stuck to their jobs" - Malcolm Forbes </English>
+		<German> "Diamonds are nothing more than chunks of coal that stuck to their jobs" - Malcolm Forbes </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ASTROLABE_QUOTE</Tag>
@@ -246,18 +244,18 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_DIVINE_RIGHT2_QUOTE</Tag>
-		<English> "By me kings reign and rulers issue decrees that are just; by me princes govern, and nobles - all who rule on earth." - Proverbs 8:15-16 </English>
-		<German> "By me kings reign and rulers issue decrees that are just; by me princes govern, and nobles - all who rule on earth." - Proverbs 8:15-16 </German>
+		<English> "By me kings reign and rulers issue decrees that are just; by me princes govern, and nobles - all who rule on earth" - Proverbs 8:15-16 </English>
+		<German> "By me kings reign and rulers issue decrees that are just; by me princes govern, and nobles - all who rule on earth" - Proverbs 8:15-16 </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_CAVALRY_TACTICS_QUOTE</Tag>
-		<English> "It's hard to lead a cavalry charge if you think you look funny on a horse." - Adlai E. Stevenson </English>
-		<German> "It's hard to lead a cavalry charge if you think you look funny on a horse." - Adlai E. Stevenson </German>
+		<English> "It's hard to lead a cavalry charge if you think you look funny on a horse" - Adlai E. Stevenson </English>
+		<German> "It's hard to lead a cavalry charge if you think you look funny on a horse" - Adlai E. Stevenson </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MERCANTILISM_QUOTE</Tag>
-		<English> "Wealth unused might as well not exist." - Aesop  </English>
-		<German> "Wealth unused might as well not exist." - Aesop  </German>
+		<English> "Wealth unused might as well not exist" - Aesop  </English>
+		<German> "Wealth unused might as well not exist" - Aesop  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MERCHANT_ADVENTURES_QUOTE</Tag>
@@ -266,8 +264,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_DRYDOCK_QUOTE</Tag>
-		<English> "If the highest aim of a captain were to preserve his ship, he would keep it in port forever." - Thomas Aquinas </English>
-		<German> "If the highest aim of a captain were to preserve his ship, he would keep it in port forever." - Thomas Aquinas </German>
+		<English> "If the highest aim of a captain were to preserve his ship, he would keep it in port forever" - Thomas Aquinas </English>
+		<German> "If the highest aim of a captain were to preserve his ship, he would keep it in port forever" - Thomas Aquinas </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MICROSCOPE_QUOTE</Tag>
@@ -276,8 +274,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SEXTANT_QUOTE</Tag>
-		<English> "The winds and waves are always on the side of the ablest navigators." - Edward Gibbon, Decline and Fall of the Roman Empire </English>
-		<German> "The winds and waves are always on the side of the ablest navigators." - Edward Gibbon, Decline and Fall of the Roman Empire </German>
+		<English> "The winds and waves are always on the side of the ablest navigators" - Edward Gibbon, Decline and Fall of the Roman Empire </English>
+		<German> "The winds and waves are always on the side of the ablest navigators" - Edward Gibbon, Decline and Fall of the Roman Empire </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_METALLURGY_QUOTE</Tag>
@@ -296,18 +294,18 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FLINTLOCK_MUSKET_QUOTE</Tag>
-		<English> "Trust in God and keep your powder dry." - Oliver Cromwell </English>
-		<German> "Trust in God and keep your powder dry." - Oliver Cromwell </German>
+		<English> "Trust in God and keep your powder dry" - Oliver Cromwell </English>
+		<German> "Trust in God and keep your powder dry" - Oliver Cromwell </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ENLIGHTMENT_QUOTE</Tag>
-		<English> "It is very important not to mistake hemlock for parsley, but to believe or not believe in God is not important at all." - Denis Diderot  </English>
-		<German> "It is very important not to mistake hemlock for parsley, but to believe or not believe in God is not important at all." - Denis Diderot  </German>
+		<English> "It is very important not to mistake hemlock for parsley, but to believe or not believe in God is not important at all" - Denis Diderot  </English>
+		<German> "It is very important not to mistake hemlock for parsley, but to believe or not believe in God is not important at all" - Denis Diderot  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_EXPLOSIVES_QUOTE</Tag>
-		<English> "There is no problem that cannot be solved by the use of high explosives." - Bumper Sticker </English>
-		<German> "There is no problem that cannot be solved by the use of high explosives." - Bumper Sticker </German>
+		<English> "There is no problem that cannot be solved by the use of high explosives" - Bumper Sticker </English>
+		<German> "There is no problem that cannot be solved by the use of high explosives" - Bumper Sticker </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_TEXTILE_MILL_QUOTE</Tag>
@@ -316,13 +314,13 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_STOCK_MARKET_QUOTE</Tag>
-		<English> "If stock market experts were so expert, they would be buying stock, not selling advice." - Norman R. Augustine </English>
-		<German> "If stock market experts were so expert, they would be buying stock, not selling advice." - Norman R. Augustine </German>
+		<English> "If stock market experts were so expert, they would be buying stock, not selling advice" - Norman R. Augustine </English>
+		<German> "If stock market experts were so expert, they would be buying stock, not selling advice" - Norman R. Augustine </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MILITARY_THOUGHT_QUOTE</Tag>
-		<English> "To secure peace is to prepare for war." - Karl von Clausewitz </English>
-		<German> "To secure peace is to prepare for war." - Karl von Clausewitz </German>
+		<English> "To secure peace is to prepare for war" - Karl von Clausewitz </English>
+		<German> "To secure peace is to prepare for war" - Karl von Clausewitz </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_HIGH_SEAS_WARFARE_QUOTE</Tag>
@@ -331,33 +329,33 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FOOD_PRESERVATION_QUOTE</Tag>
-		<English> "We may find in the long run that tinned food is a deadlier weapon than the machine-gun." - George Orwell  </English>
-		<German> "We may find in the long run that tinned food is a deadlier weapon than the machine-gun." - George Orwell  </German>
+		<English> "We may find in the long run that tinned food is a deadlier weapon than the machine-gun" - George Orwell  </English>
+		<German> "We may find in the long run that tinned food is a deadlier weapon than the machine-gun" - George Orwell  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_IMPERIALISM_QUOTE</Tag>
-		<English> "History is written by the victors." -  Winston Churchill </English>
-		<German> "History is written by the victors." -  Winston Churchill </German>
+		<English> "History is written by the victors" -  Winston Churchill </English>
+		<German> "History is written by the victors" -  Winston Churchill </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FARMING_MECHANIZATION_QUOTE</Tag>
-		<English> "Agriculture is our wisest pursuit, because it will in the end contribute most to real wealth, good morals and happiness." - Thomas Jefferson </English>
-		<German> "Agriculture is our wisest pursuit, because it will in the end contribute most to real wealth, good morals and happiness." - Thomas Jefferson </German>
+		<English> "Agriculture is our wisest pursuit, because it will in the end contribute most to real wealth, good morals and happiness" - Thomas Jefferson </English>
+		<German> "Agriculture is our wisest pursuit, because it will in the end contribute most to real wealth, good morals and happiness" - Thomas Jefferson </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MARKET_REGULATION_QUOTE</Tag>
-		<English> "To enjoy freedom we have to control ourselves." - Virginia Woolf  </English>
-		<German> "To enjoy freedom we have to control ourselves." - Virginia Woolf  </German>
+		<English> "To enjoy freedom we have to control ourselves" - Virginia Woolf  </English>
+		<German> "To enjoy freedom we have to control ourselves" - Virginia Woolf  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MILITARY_INDUSTRY_QUOTE</Tag>
-		<English> "War is the national industry of Prussia." - Comte de Mirabeau </English>
-		<German> "War is the national industry of Prussia." - Comte de Mirabeau </German>
+		<English> "War is the national industry of Prussia" - Comte de Mirabeau </English>
+		<German> "War is the national industry of Prussia" - Comte de Mirabeau </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MECHANIZED_MINING_QUOTE</Tag>
-		<English>"The industrial stomach cannot live without coal; industry is a carbonivorous animal and must have its proper food." - Jules Verne </English>
-		<German> "The industrial stomach cannot live without coal; industry is a carbonivorous animal and must have its proper food." - Jules Verne </German>
+		<English>"The industrial stomach cannot live without coal; industry is a carbonivorous animal and must have its proper food" - Jules Verne </English>
+		<German> "The industrial stomach cannot live without coal; industry is a carbonivorous animal and must have its proper food" - Jules Verne </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PATENT_RIGHT_QUOTE</Tag>
@@ -371,8 +369,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_BESSEMER_CONVERTER_QUOTE</Tag>
-		<English> "The finest steel has to go through the hottest fire." - Richard M. Nixon </English>
-		<German> "The finest steel has to go through the hottest fire." - Richard M. Nixon </German>
+		<English> "The finest steel has to go through the hottest fire" - Richard M. Nixon </English>
+		<German> "The finest steel has to go through the hottest fire" - Richard M. Nixon </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_FERTILIZERS_QUOTE</Tag>
@@ -401,23 +399,23 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MEDICAL_SCIENCE_QUOTE</Tag>
-		<English> "It is a most extraordinary thing, but I never read a patent medicine advertisement without being impelled to the conclusion that I am suffering from the particular disease therein dealt with in its most virulent form." - Jerome K. Jerome </English>
-		<German>  "It is a most extraordinary thing, but I never read a patent medicine advertisement without being impelled to the conclusion that I am suffering from the particular disease therein dealt with in its most virulent form." - Jerome K. Jerome </German>
+		<English> "It is a most extraordinary thing, but I never read a patent medicine advertisement without being impelled to the conclusion that I am suffering from the particular disease therein dealt with in its most virulent form" - Jerome K. Jerome </English>
+		<German>  "It is a most extraordinary thing, but I never read a patent medicine advertisement without being impelled to the conclusion that I am suffering from the particular disease therein dealt with in its most virulent form" - Jerome K. Jerome </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MACHINE_GUNS_QUOTE</Tag>
-		<English> "When shooting in the dark, it is a good idea to use a machine gun." - Craig Bruce  </English>
-		<German> "When shooting in the dark, it is a good idea to use a machine gun." - Craig Bruce  </German>
+		<English> "When shooting in the dark, it is a good idea to use a machine gun" - Craig Bruce  </English>
+		<German> "When shooting in the dark, it is a good idea to use a machine gun" - Craig Bruce  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_BARBED_WIRE_QUOTE</Tag>
-		<English> "The War will last a hundred years - five years of fighting and ninety-five of winding up the barbed wire." - WW1 Soldier proverb </English>
-		<German> "The War will last a hundred years - five years of fighting and ninety-five of winding up the barbed wire." - WW1 Soldier proverb </German>
+		<English> "The War will last a hundred years - five years of fighting and ninety-five of winding up the barbed wire" - WW1 Soldier proverb </English>
+		<German> "The War will last a hundred years - five years of fighting and ninety-five of winding up the barbed wire" - WW1 Soldier proverb </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ENTERTAINMENT_INDUSTRY_QUOTE</Tag>
-		<English> "There's no business like show business." - Irving Berlin </English>
-		<German> "There's no business like show business." - Irving Berlin </German>
+		<English> "There's no business like show business" - Irving Berlin </English>
+		<German> "There's no business like show business" - Irving Berlin </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ALL_STEEL_HULL_QUOTE</Tag>
@@ -436,8 +434,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_NAVAL_BALLISTICS_QUOTE</Tag>
-		<English> "Artillerymen believe the world consist of two types of people; other Artillerymen and targets." </English>
-		<German> "Artillerymen believe the world consist of two types of people; other Artillerymen and targets." </German>
+		<English> "Artillerymen believe the world consist of two types of people; other Artillerymen and targets" </English>
+		<German> "Artillerymen believe the world consist of two types of people; other Artillerymen and targets" </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_REPEATING_RIFLES_QUOTE</Tag>
@@ -451,18 +449,18 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MODERN_PHYSICS_QUOTE</Tag>
-		<English> "Physics is becoming too difficult for the physicists." - David Hilbert </English>
-		<German> "Physics is becoming too difficult for the physicists." - David Hilbert </German>
+		<English> "Physics is becoming too difficult for the physicists" - David Hilbert </English>
+		<German> "Physics is becoming too difficult for the physicists" - David Hilbert </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ANTIBIOTICS_QUOTE</Tag>
-		<English> "The trouble with being a hypochondriac these days is that antibiotics have cured all the good diseases." - Caskie Stinnett </English>
-		<German> "The trouble with being a hypochondriac these days is that antibiotics have cured all the good diseases." - Caskie Stinnett </German>
+		<English> "The trouble with being a hypochondriac these days is that antibiotics have cured all the good diseases" - Caskie Stinnett </English>
+		<German> "The trouble with being a hypochondriac these days is that antibiotics have cured all the good diseases" - Caskie Stinnett </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_RADAR_QUOTE</Tag>
-		<English> "The bomb may have ended the war but radar won it." - Lee DuBridge </English>
-		<German> "The bomb may have ended the war but radar won it." - Lee DuBridge </German>
+		<English> "The bomb may have ended the war but radar won it" - Lee DuBridge </English>
+		<German> "The bomb may have ended the war but radar won it" - Lee DuBridge </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_TARGETING_SYSTEM_QUOTE</Tag>
@@ -471,13 +469,13 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_AIR_SUPERIORITY_QUOTE</Tag>
-		<English> "Air power may either end war or end civilization." - Winston Churchill </English>
-		<German> "Air power may either end war or end civilization." - Winston Churchill </German>
+		<English> "Air power may either end war or end civilization" - Winston Churchill </English>
+		<German> "Air power may either end war or end civilization" - Winston Churchill </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ARMOR_WARFARE_QUOTE</Tag>
-		<English> "If the tanks succeed, then victory follows." - Heinz Guderian </English>
-		<German> "If the tanks succeed, then victory follows." - Heinz Guderian </German>
+		<English> "If the tanks succeed, then victory follows" - Heinz Guderian </English>
+		<German> "If the tanks succeed, then victory follows" - Heinz Guderian </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_NUCLEAR_PHYSICS_QUOTE</Tag>
@@ -486,8 +484,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ELECTRONICS_QUOTE</Tag>
-		<English> "The human brain must continue to frame the problems for the electronic machine to solve." - David Sarnoff </English>
-		<German> "The human brain must continue to frame the problems for the electronic machine to solve." - David Sarnoff </German>
+		<English> "The human brain must continue to frame the problems for the electronic machine to solve" - David Sarnoff </English>
+		<German> "The human brain must continue to frame the problems for the electronic machine to solve" - David Sarnoff </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_POWER_PROJECTION_QUOTE</Tag>
@@ -511,8 +509,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_TELEVISION_QUOTE</Tag>
-		<English> "In the age of television, image becomes more important than substance." - S. I. Hayakawa </English>
-		<German> "In the age of television, image becomes more important than substance." - S. I. Hayakawa </German>
+		<English> "In the age of television, image becomes more important than substance" - S. I. Hayakawa </English>
+		<German> "In the age of television, image becomes more important than substance" - S. I. Hayakawa </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_JET_ENGINE_QUOTE</Tag>
@@ -526,18 +524,18 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_HELICOPTERS_QUOTE</Tag>
-		<English> "The helicopter approaches closer than any other [vehicle] to fulfillment of mankind's ancient dreams of the flying horse and the magic carpet." - Igor Sikorsky </English>
-		<German> "The helicopter approaches closer than any other [vehicle] to fulfillment of mankind's ancient dreams of the flying horse and the magic carpet." - Igor Sikorsky </German>
+		<English> "The helicopter approaches closer than any other [vehicle] to fulfillment of mankind's ancient dreams of the flying horse and the magic carpet" - Igor Sikorsky </English>
+		<German> "The helicopter approaches closer than any other [vehicle] to fulfillment of mankind's ancient dreams of the flying horse and the magic carpet" - Igor Sikorsky </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_CONSUMERISM_QUOTE</Tag>
-		<English> "Growth for the sake of growth is the ideology of the cancer cell." - Edward Abbey </English>
-		<German> "Growth for the sake of growth is the ideology of the cancer cell." - Edward Abbey </German>
+		<English> "Growth for the sake of growth is the ideology of the cancer cell" - Edward Abbey </English>
+		<German> "Growth for the sake of growth is the ideology of the cancer cell" - Edward Abbey </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_NUCLEAR_POWER_QUOTE</Tag>
-		<English> "All the waste in a year from a nuclear power plant can be stored under a desk." - Ronald Reagan </English>
-		<German> "All the waste in a year from a nuclear power plant can be stored under a desk." - Ronald Reagan </German>
+		<English> "All the waste in a year from a nuclear power plant can be stored under a desk" - Ronald Reagan </English>
+		<German> "All the waste in a year from a nuclear power plant can be stored under a desk" - Ronald Reagan </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MOLECULAR_BIOLOGY_QUOTE</Tag>
@@ -546,8 +544,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SPECIAL_OPERATION_QUOTE</Tag>
-		<English> "The object of war is not to die for your country but to make the other bastard die for his." - George Patton </English>
-		<German> "The object of war is not to die for your country but to make the other bastard die for his." - George Patton </German>
+		<English> "The object of war is not to die for your country but to make the other bastard die for his" - George Patton </English>
+		<German> "The object of war is not to die for your country but to make the other bastard die for his" - George Patton </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_GUIDED_PROJECTILE_QUOTE</Tag>
@@ -561,8 +559,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ALTERNATIVE_POWER_SOURCE_QUOTE</Tag>
-		<English> "The use of solar energy has not been opened up because the oil industry does not own the sun." - Ralph Nader </English>
-		<German> "The use of solar energy has not been opened up because the oil industry does not own the sun." - Ralph Nader </German>
+		<English> "The use of solar energy has not been opened up because the oil industry does not own the sun" - Ralph Nader </English>
+		<German> "The use of solar energy has not been opened up because the oil industry does not own the sun" - Ralph Nader </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_GLOBALIZATION_QUOTE</Tag>
@@ -571,13 +569,13 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SPACE_FLIGHT_QUOTE</Tag>
-		<English> "The Earth is the cradle of humanity, but mankind cannot stay in the cradle forever." - Konstantin Tsiolkovsky  </English>
-		<German> "The Earth is the cradle of humanity, but mankind cannot stay in the cradle forever." - Konstantin Tsiolkovsky  </German>
+		<English> "The Earth is the cradle of humanity, but mankind cannot stay in the cradle forever" - Konstantin Tsiolkovsky  </English>
+		<German> "The Earth is the cradle of humanity, but mankind cannot stay in the cradle forever" - Konstantin Tsiolkovsky  </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ENVIRONMENTALISM_QUOTE</Tag>
-		<English> "Earth provides enough to satisfy every man's needs, but not every man's greed." - Mahatma Gandhi </English>
-		<German> "Earth provides enough to satisfy every man's needs, but not every man's greed." - Mahatma Gandhi </German>
+		<English> "Earth provides enough to satisfy every man's needs, but not every man's greed" - Mahatma Gandhi </English>
+		<German> "Earth provides enough to satisfy every man's needs, but not every man's greed" - Mahatma Gandhi </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SMART_PROJECTILE_QUOTE</Tag>
@@ -606,8 +604,8 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WEAPON_SMITHING_QUOTE</Tag>
-		<English> "Without a sign, his sword the brave man draws, and asks no omen, but his country's cause." - Homer </English>
-		<German> "Without a sign, his sword the brave man draws, and asks no omen, but his country's cause." - Homer </German>
+		<English> "Without a sign, his sword the brave man draws, and asks no omen, but his country's cause" - Homer </English>
+		<German> "Without a sign, his sword the brave man draws, and asks no omen, but his country's cause" - Homer </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_WEAVING_QUOTE</Tag>
@@ -621,48 +619,48 @@ These are the Good and the Evil, in thought, and in word, and in deed."</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_JET_PROPULSION_QUOTE</Tag>
-		<English> "It will free man from the remaining chains, the chains of gravity which still tie him to this planet. It will open to him the gates of heaven. " - Wernher von Braun </English>
-		<German> "It will free man from the remaining chains, the chains of gravity which still tie him to this planet. It will open to him the gates of heaven. " - Wernher von Braun </German>
+		<English> "It will free man from the remaining chains, the chains of gravity which still tie him to this planet. It will open to him the gates of heaven." - Wernher von Braun </English>
+		<German> "It will free man from the remaining chains, the chains of gravity which still tie him to this planet. It will open to him the gates of heaven." - Wernher von Braun </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MODERN_AERIAL_WARFARE_QUOTE</Tag>
-		<English> "We're going to bomb them back into the Stone Age. " - General Curtis E. LeMay, USAF </English>
-		<German> "We're going to bomb them back into the Stone Age. " - General Curtis E. LeMay, USAF </German>
+		<English> "We're going to bomb them back into the Stone Age" - General Curtis E. LeMay, USAF </English>
+		<German> "We're going to bomb them back into the Stone Age" - General Curtis E. LeMay, USAF </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_COMBINED_ARMS_QUOTE</Tag>
 		<English> "Strike hard and fast and do not separate" - General Heinz Guderian </English>
-		<German>  </German>
+		<German> "Strike hard and fast and do not separate" - General Heinz Guderian </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ROADBUILDING_QUOTE</Tag>
 		<English> "A well-beaten path does not always make the right road" </English>
-		<German>  </German>
+		<German> "A well-beaten path does not always make the right road" </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_TOLLS_QUOTE</Tag>
-		<English> "In this world nothing can be said to be certain, except death and taxes." - Benjamin Franklin </English>
-		<German>  </German>
+		<English> "In this world nothing can be said to be certain, except death and taxes" - Benjamin Franklin </English>
+		<German> "In this world nothing can be said to be certain, except death and taxes" - Benjamin Franklin </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_GREAT_SCHISM_QUOTE</Tag>
-		<English> ". whoever is not against us is for us." - Jesus, Mark 9:40 </English>
-		<German>  </German>
+		<English> "For whoever is not against us is for us" - Jesus, Mark 9:40 </English>
+		<German> "For whoever is not against us is for us" - Jesus, Mark 9:40 </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PHARMACY_BOTANY_QUOTE</Tag>
 		<English> "Poison is in everything, and no thing is without poison. The dosage makes it either a poison or a remedy." - Paracelsus </English>
-		<German>  </German>
+		<German> "Poison is in everything, and no thing is without poison. The dosage makes it either a poison or a remedy." - Paracelsus </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ALGEBRA_GEOMETRY_QUOTE</Tag>
-		<English> "There is geometry in the humming of the strings, there is music in the spacing of the spheres." - Pythagoras </English>
-		<German>  </German>
+		<English> "There is geometry in the humming of the strings, there is music in the spacing of the spheres" - Pythagoras </English>
+		<German> "There is geometry in the humming of the strings, there is music in the spacing of the spheres" - Pythagoras </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_HORSEBACK_RIDING_2_QUOTE</Tag>
-		<English> "A horse, a horse ! My Kingdom for a horse." - Richard III, William Shakespeare </English>
-		<German>  </German>
+		<English> "A horse, a horse! My Kingdom for a horse." - Richard III, William Shakespeare </English>
+		<German> "A horse, a horse! My Kingdom for a horse." - Richard III, William Shakespeare </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_XXX_QUOTE</Tag>
