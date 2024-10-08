@@ -35,8 +35,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_THE_WHEEL</PrereqTech>
-					<iTime>300</iTime>
-					<iProduction>15</iProduction>
+					<iTime>800</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -93,8 +93,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_ROADBUILDING</PrereqTech>
-					<iTime>600</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1100</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -151,8 +151,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_CIVIL_ENGINEERING</PrereqTech>
-					<iTime>900</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1400</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -209,8 +209,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_ASSEMBLY_LINE</PrereqTech>
-					<iTime>1400</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1900</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -267,8 +267,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_RAILROAD</PrereqTech>
-					<iTime>1400</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1900</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -325,8 +325,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_GLOBALIZATION</PrereqTech>
-					<iTime>2200</iTime>
-					<iProduction>15</iProduction>
+					<iTime>2700</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -405,8 +405,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -463,8 +463,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -521,8 +521,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -579,8 +579,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -637,8 +637,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -695,8 +695,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -775,8 +775,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -833,8 +833,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -891,8 +891,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>1000</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1500</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1059,8 +1059,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1117,8 +1117,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1175,8 +1175,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1286,8 +1286,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1395,8 +1395,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1446,8 +1446,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1504,8 +1504,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1620,8 +1620,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1678,8 +1678,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1736,8 +1736,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1794,8 +1794,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1852,8 +1852,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1932,8 +1932,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1990,8 +1990,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -2048,8 +2048,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -2106,8 +2106,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -2164,8 +2164,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -2310,8 +2310,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -2368,8 +2368,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -2470,8 +2470,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -2528,8 +2528,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -2600,8 +2600,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -3036,8 +3036,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -3094,8 +3094,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -3152,8 +3152,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -3210,8 +3210,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -3268,8 +3268,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -3326,8 +3326,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -3428,8 +3428,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -3486,8 +3486,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -3544,8 +3544,8 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
+					<iTime>1000</iTime>
+					<iProduction>40</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>

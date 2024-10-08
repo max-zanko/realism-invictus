@@ -7269,7 +7269,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company.dds</Button>
@@ -7279,7 +7279,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_GM.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_GM.dds</Button>
@@ -7289,7 +7289,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_BYD.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_byd.dds</Button>
@@ -7299,7 +7299,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_Vauxhall.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_vauxhall.dds</Button>
@@ -7309,7 +7309,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_Citroen.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_citroen.dds</Button>
@@ -7319,7 +7319,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_Volkswagen.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_volkswagen.dds</Button>
@@ -7329,7 +7329,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_Tata.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_tata.dds</Button>
@@ -7339,7 +7339,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_Toyota.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_toyota.dds</Button>
@@ -7349,7 +7349,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_Hyundai.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_hyundai.dds</Button>
@@ -7359,7 +7359,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_Iran.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_iran.dds</Button>
@@ -7369,7 +7369,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_FIAT.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_fiat.dds</Button>
@@ -7379,7 +7379,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_Avtovaz.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_avtovaz.dds</Button>
@@ -7389,7 +7389,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_SEAT.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_seat.dds</Button>
@@ -7399,7 +7399,7 @@
 			<LSystem>LSYSTEM_AUTOMOBILE_FACTORY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Automobile_Company/Automobile_Factory_Volvo.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/automobile_company_volvo.dds</Button>
@@ -7633,7 +7633,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio1/tropicana.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_generic.dds</Button>
@@ -7643,7 +7643,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_XX_century_fox.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_XX_century_fox.dds</Button>
@@ -7653,7 +7653,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_armenfilm.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_armenfilm.dds</Button>
@@ -7663,7 +7663,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_rapi.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_rapi.dds</Button>
@@ -7673,7 +7673,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_churubusco.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_churubusco.dds</Button>
@@ -7683,7 +7683,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_ardmore.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_ardmore.dds</Button>
@@ -7693,7 +7693,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_beijing.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_beijing.dds</Button>
@@ -7703,7 +7703,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_AVM.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_avm.dds</Button>
@@ -7713,7 +7713,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_pinewood.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_pinewood.dds</Button>
@@ -7723,7 +7723,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_gaumont.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_gaumont.dds</Button>
@@ -7733,7 +7733,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_ufa.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_ufa.dds</Button>
@@ -7743,7 +7743,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_finos.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_finos.dds</Button>
@@ -7753,7 +7753,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_RK.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_rk.dds</Button>
@@ -7763,7 +7763,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_daiei.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_daiei.dds</Button>
@@ -7773,7 +7773,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_mongol.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_mongol.dds</Button>
@@ -7783,7 +7783,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_erler.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_erler.dds</Button>
@@ -7793,7 +7793,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_titanus.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_titanus.dds</Button>
@@ -7803,7 +7803,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_mosfilm.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_mosfilm.dds</Button>
@@ -7813,7 +7813,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_shaw.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_shaw.dds</Button>
@@ -7823,7 +7823,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_deseo.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_deseo.dds</Button>
@@ -7833,7 +7833,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>1.85</fInterfaceScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Movie_studio2/movie_svensk.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/movie_svensk.dds</Button>

@@ -3948,6 +3948,10 @@
 					<UnitType>UNIT_SPEARMAN_OTTOMAN</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+					<UnitType>UNIT_PIKEMAN_INDIA</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
 					<UnitType>UNIT_AXEMAN_OTTOMAN</UnitType>
 				</Unit>

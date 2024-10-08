@@ -1096,9 +1096,9 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_PLAYER_POLAND_PRIMARY</Type>
-			<fRed>0.83</fRed>
-			<fGreen>0.13</fGreen>
-			<fBlue>0.24</fBlue>
+			<fRed>0.73</fRed>
+			<fGreen>0.23</fGreen>
+			<fBlue>0.31</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>	
 		<ColorVal>
@@ -1187,16 +1187,16 @@
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_PLAYER_ARMENIAN_RED</Type>
-			<fRed>0.78</fRed>
-			<fGreen>0.24</fGreen>
-			<fBlue>0.44</fBlue>
+			<fRed>0.41</fRed>
+			<fGreen>0.17</fGreen>
+			<fBlue>0.26</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
 			<Type>COLOR_PLAYER_ARMENIAN_RED_TEXT</Type>
-			<fRed>1.00</fRed>
-			<fGreen>0.12</fGreen>
-			<fBlue>0.4</fBlue>
+			<fRed>0.67</fRed>
+			<fGreen>0.27</fGreen>
+			<fBlue>0.42</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
@@ -2600,6 +2600,27 @@
 			<fBlue>0.70</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
+		<ColorVal>
+			<Type>COLOR_PLAYER_INDIA</Type>
+			<fRed>0.95</fRed>
+			<fGreen>0.36</fGreen>
+			<fBlue>0.15</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>	
+		<ColorVal>
+			<Type>COLOR_PLAYER_INDIA_TEXT</Type>
+			<fRed>0.95</fRed>
+			<fGreen>0.36</fGreen>
+			<fBlue>0.36</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>		
+		<ColorVal>
+			<Type>COLOR_PLAYER_MAYA</Type>
+			<fRed>0.32</fRed>
+			<fGreen>0.51</fGreen>
+			<fBlue>0.65</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>			
 <!-- ###  END  ####################################################### -->
 	</ColorVals>
 </Civ4ColorVals>

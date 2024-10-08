@@ -8700,7 +8700,7 @@ BeginPlayer
 	FlagDecal=Art/Interface/TeamColor/msc_flag_rajput.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_INDIA
-	Color=PLAYERCOLOR_ORANGE
+	Color=PLAYERCOLOR_INDIA
 	ArtStyle=ARTSTYLE_INDIA
 	PlayableCiv=1
 	MinorNationStatus=0

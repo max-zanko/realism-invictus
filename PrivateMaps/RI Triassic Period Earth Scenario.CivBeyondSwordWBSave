@@ -745,7 +745,7 @@ BeginPlayer
 	FlagDecal=Art/Interface/TeamColor/India_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_INDIA
-	Color=PLAYERCOLOR_ORANGE
+	Color=PLAYERCOLOR_INDIA
 	ArtStyle=ARTSTYLE_INDIA
 	PlayableCiv=1
 	MinorNationStatus=0
@@ -1476,7 +1476,7 @@ BeginPlayer
 	FlagDecal=Art/Interface/TeamColor/Maya_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_MAYA
-	Color=PLAYERCOLOR_MIDDLE_CYAN
+	Color=PLAYERCOLOR_MAYA
 	ArtStyle=ARTSTYLE_MESOAMERICA
 	PlayableCiv=1
 	MinorNationStatus=0

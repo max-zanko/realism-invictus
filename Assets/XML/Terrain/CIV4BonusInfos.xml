@@ -104,7 +104,7 @@
 				<iRandApp4>0</iRandApp4>
 			</Rands>
 			<iPlayer>100</iPlayer>
-			<iTilesPer>0</iTilesPer>
+			<iTilesPer>256</iTilesPer>
 			<iMinLandPercent>0</iMinLandPercent>
 			<iUnique>4</iUnique>
 			<iGroupRange>0</iGroupRange>
