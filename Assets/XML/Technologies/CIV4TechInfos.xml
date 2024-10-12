@@ -8715,7 +8715,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_ARQUEBUS</PrereqTech>
-				<PrereqTech>TECH_ADMINISTRATION</PrereqTech>
 				<PrereqTech>TECH_COAL_MINING</PrereqTech>				
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_METALLURGY_QUOTE</Quote>

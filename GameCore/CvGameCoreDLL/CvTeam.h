@@ -140,13 +140,13 @@ public:
 	PlayerTypes getLeaderID() const;																										// Exposed to Python
 	PlayerTypes getSecretaryID() const;																									// Exposed to Python
 	HandicapTypes getHandicapType() const;																							// Exposed to Python
-	DllExport CvWString getName() const;																								// Exposed to Python
+	CvWString getName() const;																								// Exposed to Python
 	CvWString getReplayName() const; // K-Mod
 
 	DllExport int getNumMembers() const;																								// Exposed to Python
 	void changeNumMembers(int iChange);
 
-	DllExport int getAliveCount() const;
+	int getAliveCount() const;
 	DllExport int isAlive() const;																											// Exposed to Python
 	void changeAliveCount(int iChange);
 
@@ -268,7 +268,7 @@ public:
 	// K-Mod end
 
 	DllExport bool isAtWar(TeamTypes eIndex) const;																			// Exposed to Python
-	DllExport void setAtWar(TeamTypes eIndex, bool bNewValue);
+	void setAtWar(TeamTypes eIndex, bool bNewValue);
 
 	bool isPermanentWarPeace(TeamTypes eIndex) const;																		// Exposed to Python
 	void setPermanentWarPeace(TeamTypes eIndex, bool bNewValue);									// Exposed to Python
@@ -371,7 +371,7 @@ public:
 	void setVictoryCountdown(VictoryTypes eIndex, int iTurnsLeft);
 	void changeVictoryCountdown(VictoryTypes eIndex, int iChange);
 	int getVictoryDelay(VictoryTypes eVictory) const;
-	DllExport bool canLaunch(VictoryTypes eVictory) const;		// Exposed to Python 
+	bool canLaunch(VictoryTypes eVictory) const;		// Exposed to Python 
 	void setCanLaunch(VictoryTypes eVictory, bool bCan);
 	int getLaunchSuccessRate(VictoryTypes eVictory) const;		// Exposed to Python
 	void resetVictoryProgress();
@@ -441,7 +441,7 @@ public:
 
 	bool isBonusRevealed(BonusTypes eBonus) const; // K-Mod. (the definitive answer)
 
-	DllExport int countNumHumanGameTurnActive() const;
+	int countNumHumanGameTurnActive() const;
 	void setTurnActive(bool bNewValue, bool bTurn = true);
 	bool isTurnActive() const;
 

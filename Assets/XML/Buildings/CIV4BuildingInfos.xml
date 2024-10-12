@@ -4423,7 +4423,7 @@
 			<bNukeImmune>0</bNukeImmune>
 			<bCenterInCity>1</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>300</iCost>
+			<iCost>400</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -4478,7 +4478,7 @@
 			<iGlobalPopulationChange>0</iGlobalPopulationChange>
 			<iFreeTechs>0</iFreeTechs>
 			<iDefense>0</iDefense>
-			<iObsoleteSafeDefense>25</iObsoleteSafeDefense>
+			<iObsoleteSafeDefense>100</iObsoleteSafeDefense>
 			<iBombardDefense>0</iBombardDefense>
 			<iObsoleteSafeBombardDefense>0</iObsoleteSafeBombardDefense>
 			<iAllCityDefense>0</iAllCityDefense>
@@ -4571,7 +4571,7 @@
 			<PrereqGlobalBuildings>
 				<PrereqGlobalBuilding>
 					<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
-					<iNumBuildingNeeded>2</iNumBuildingNeeded>
+					<iNumBuildingNeeded>3</iNumBuildingNeeded>
 				</PrereqGlobalBuilding>
 			</PrereqGlobalBuildings>
 			<PrereqAndBuildings>
@@ -21355,7 +21355,7 @@
 			<iHealth>-1</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
 			<iGlobalHappiness>0</iGlobalHappiness>
@@ -21608,7 +21608,7 @@
 			<GlobalSeaPlotYieldChanges/>
 			<YieldChanges>
 				<iYield>0</iYield>
-				<iYield>2</iYield>
+				<iYield>3</iYield>
 				<iYield>0</iYield>
 			</YieldChanges>
 			<YieldModifiers>
@@ -21668,6 +21668,14 @@
 						<iYield>0</iYield>
 					</YieldChanges>
 				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</YieldChanges>
+				</SpecialistYieldChange>				
 			</SpecialistYieldChanges>
 			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
@@ -21908,7 +21916,7 @@
 					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 					<YieldChanges>
 						<iYield>0</iYield>
-						<iYield>1</iYield>
+						<iYield>2</iYield>
 						<iYield>0</iYield>
 					</YieldChanges>
 				</SpecialistYieldChange>
@@ -26875,7 +26883,7 @@
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
 			<iGlobalHappiness>0</iGlobalHappiness>
@@ -31349,7 +31357,7 @@
 			<iHealth>-1</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
-			<iEpidemicModifier>5</iEpidemicModifier>
+			<iEpidemicModifier>10</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
 			<iGlobalHappiness>0</iGlobalHappiness>

@@ -38,7 +38,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_MEMORY_REMOVED_STATE_RELIGION</Tag>
 		<English>"You removed our state religion from a city"</English>
-		<German>"Sie haben Ihre Staatsreligion aus einer Ihrer Städte vertrieben"</German>
+		<German>"Sie haben Ihre Staatsreligion aus einer Stadt vertrieben"</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_JEWISH_INQUISITOR</Tag>

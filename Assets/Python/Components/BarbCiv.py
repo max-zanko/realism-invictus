@@ -27,6 +27,8 @@ class BarbCiv:
 		self.iWorker		= gc.getInfoTypeForString("UNITCLASS_WORKER")
 		self.iSettler		= gc.getInfoTypeForString("UNITCLASS_SETTLER")
 		self.cityRadius =  15 ## for new barbarian settles, this is the maximum distance from the capital for other cities to join in
+		self.lateGame =  40 ## Percentage of a game's turns after which we're considered to be in the late game, and barbarian settlement chances are drastically reduced (basically, we're only talking about previously undiscovered landmasses at this point)
+		self.lateGameChange =  1000 ## The chance to settle in late game will be divided by this number
 		self.LOG_BARB_SETTLE = True ## popup alert when new civ is formed from barb cities
 		self.LOG_DEBUG = False  ## enable debug log and functions
 		self.SPAWN_DERIVATIVE = True ## allow derivative civs to spawn as settled barbarians
@@ -41,7 +43,8 @@ class BarbCiv:
 		iCurrentNumber = CyGame().countCivPlayersAlive()
 		iHighNumber = CyGame().countCivPlayersEverAlive()
 		iLength = (CyGame().getEstimateEndTurn() / 7)								## Don't settle down until 1/7 of the game length has passed. 
-		
+		iLate = (CyGame().getEstimateEndTurn() / 100 * self.lateGame)
+	
 #		iChance = 0
 #		iPopulation = 0
 #		iCities = 0
@@ -132,6 +135,9 @@ class BarbCiv:
 				popChance = int(mod*numCitiesMod*gsm*eraMod*1.5*(pop*pop))
 
 				if( self.LOG_DEBUG ) : print("  BC - Barb odds: %d pop, "%(popChance))
+				
+				if (CyGame().getGameTurn() > iLate) : 
+					popChance /= self.lateGameChange
 
 	#			for i in range(CyMap().getIndexAfterLastArea()) :
 	#				area = CyMap().getArea(i)

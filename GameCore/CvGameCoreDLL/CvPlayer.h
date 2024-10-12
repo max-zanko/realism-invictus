@@ -132,21 +132,21 @@ public:
 /*************************************************************************************************/
 	DllExport const wchar* getNameKey() const;																																	// Exposed to Python
 	DllExport const wchar* getCivilizationDescription(uint uiForm = 0) const;																		// Exposed to Python
-	DllExport const wchar* getCivilizationDescriptionKey() const;																								// Exposed to Python
-	DllExport const wchar* getCivilizationShortDescription(uint uiForm = 0) const;															// Exposed to Python 
-	DllExport const wchar* getCivilizationShortDescriptionKey() const;																					// Exposed to Python 
-	DllExport const wchar* getCivilizationAdjective(uint uiForm = 0) const;																			// Exposed to Python
-	DllExport const wchar* getCivilizationAdjectiveKey() const;																									// Exposed to Python
+	const wchar* getCivilizationDescriptionKey() const;																								// Exposed to Python
+	const wchar* getCivilizationShortDescription(uint uiForm = 0) const;															// Exposed to Python 
+	const wchar* getCivilizationShortDescriptionKey() const;																					// Exposed to Python 
+	const wchar* getCivilizationAdjective(uint uiForm = 0) const;																			// Exposed to Python
+	const wchar* getCivilizationAdjectiveKey() const;																									// Exposed to Python
 	DllExport CvWString getFlagDecal() const;																																		// Exposed to Python
 	DllExport bool isWhiteFlag() const;																																					// Exposed to Python
 	DllExport void setWhiteFlag( bool bNewValue );
-	DllExport const wchar* getStateReligionName(uint uiForm = 0) const;																					// Exposed to Python
-	DllExport const wchar* getStateReligionKey() const;																													// Exposed to Python
-	DllExport const CvWString getBestAttackUnitName(uint uiForm = 0) const;																								// Exposed to Python
-	DllExport const CvWString getWorstEnemyName() const;																																	// Exposed to Python
+	const wchar* getStateReligionName(uint uiForm = 0) const;																					// Exposed to Python
+	const wchar* getStateReligionKey() const;																													// Exposed to Python
+	const CvWString getBestAttackUnitName(uint uiForm = 0) const;																								// Exposed to Python
+	const CvWString getWorstEnemyName() const;																																	// Exposed to Python
 	const wchar* getBestAttackUnitKey() const;																																	// Exposed to Python
 	DllExport ArtStyleTypes getArtStyleType() const;																														// Exposed to Python
-	DllExport const TCHAR* getUnitButton(UnitTypes eUnit) const;																														// Exposed to Python
+	const TCHAR* getUnitButton(UnitTypes eUnit) const;																														// Exposed to Python
 
 	void doTurn();
 	void doTurnUnits();
@@ -201,8 +201,8 @@ public:
 
 	void updateTimers();
 
-	DllExport bool hasReadyUnit(bool bAny = false) const;
-	DllExport bool hasAutoUnit() const;
+	bool hasReadyUnit(bool bAny = false) const;
+	bool hasAutoUnit() const;
 	DllExport bool hasBusyUnit() const;
 
 	// K-Mod
@@ -210,7 +210,7 @@ public:
 	void changeChoosingFreeTechCount(int iChange) { m_iChoosingFreeTechCount += iChange; }
 	// K-Mod end
 
-	DllExport void chooseTech(int iDiscover = 0, CvWString szText = "", bool bFront = false);				// Exposed to Python
+	void chooseTech(int iDiscover = 0, CvWString szText = "", bool bFront = false);				// Exposed to Python
 
 	int calculateScore(bool bFinal = false, bool bVictory = false) const;
 
@@ -235,7 +235,7 @@ public:
 	// MOD - START - Sea Improvements
 	int countCityFeatures(FeatureTypes eFeature) const;																										// Exposed to Python
 	int countNumBuildings(BuildingTypes eBuilding) const;																									// Exposed to Python
-	DllExport int countNumCitiesConnectedToCapital() const;																								// Exposed to Python
+	int countNumCitiesConnectedToCapital() const;																								// Exposed to Python
 	/* int countPotentialForeignTradeCities(CvArea* pIgnoreArea = NULL) const;
 	int countPotentialForeignTradeCitiesConnected() const; */ // K-Mod: These functions were used exclusively for AI.  I've moved them to CvPlayerAI.
 	bool doesImprovementConnectBonus(ImprovementTypes eImprovement, BonusTypes eBonus, bool bCheckTechnology = true) const; // K-Mod
@@ -250,7 +250,7 @@ public:
 	DllExport DenialTypes getTradeDenial(PlayerTypes eWhoTo, TradeData item) const;												// Exposed to Python
 	bool canTradeNetworkWith(PlayerTypes ePlayer) const;																									// Exposed to Python
 	int getNumAvailableBonuses(BonusTypes eBonus) const;																									// Exposed to Python
-	DllExport int getNumTradeableBonuses(BonusTypes eBonus) const;																				// Exposed to Python
+	int getNumTradeableBonuses(BonusTypes eBonus) const;																				// Exposed to Python
 	int getNumTradeBonusImports(PlayerTypes ePlayer) const;																								// Exposed to Python
 	bool hasBonus(BonusTypes eBonus) const;									// Exposed to Python
 	// MOD - START - Bonus Knowledge
@@ -271,9 +271,9 @@ public:
 	void killAllDeals();																																						// Exposed to Python
 
 	void findNewCapital();																																					// Exposed to Python 
-	DllExport int getNumGovernmentCenters() const;																												// Exposed to Python 
+	int getNumGovernmentCenters() const;																												// Exposed to Python 
 
-	DllExport bool canRaze(CvCity* pCity) const;																													// Exposed to Python 
+	bool canRaze(CvCity* pCity) const;																													// Exposed to Python 
 	void raze(CvCity* pCity);																																				// Exposed to Python  
 	void disband(CvCity* pCity);																																		// Exposed to Python
 
@@ -284,7 +284,7 @@ public:
 	DllExport bool canFound(int iX, int iY, bool bTestVisible = false) const;															// Exposed to Python			
 	void found(int iX, int iY);																																			// Exposed to Python			
 
-	DllExport bool canTrain(UnitTypes eUnit, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false) const;										// Exposed to Python
+	bool canTrain(UnitTypes eUnit, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false) const;										// Exposed to Python
 	// MOD - START - Advanced Building Prerequisites (Civic)
 	//bool canConstruct(BuildingTypes eBuilding, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false, bool bIgnoreTech = false) const; // Exposed to Python, K-Mod added bIgnoreTech
 	bool canConstruct(BuildingTypes eBuilding, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false, bool bIgnoreTech = false, bool bIgnoreCivic = false) const; // Exposed to Python, K-Mod added bIgnoreTech
@@ -295,9 +295,9 @@ public:
 	bool isProductionMaxedBuildingClass(BuildingClassTypes eBuildingClass, bool bAcquireCity = false) const;		// Exposed to Python
 	bool isProductionMaxedProject(ProjectTypes eProject) const;																									// Exposed to Python
 
-	DllExport int getProductionNeeded(UnitTypes eUnit) const;																										// Exposed to Python
-	DllExport int getProductionNeeded(BuildingTypes eBuilding) const;																						// Exposed to Python
-	DllExport int getProductionNeeded(ProjectTypes eProject) const;																							// Exposed to Python
+	int getProductionNeeded(UnitTypes eUnit) const;																										// Exposed to Python
+	int getProductionNeeded(BuildingTypes eBuilding) const;																						// Exposed to Python
+	int getProductionNeeded(ProjectTypes eProject) const;																							// Exposed to Python
 	int getProductionModifier(UnitTypes eUnit) const;
 	// MOD - START - Unit Roles
 	long getProductionCostScalingModifier(UnitTypes eUnit) const;
@@ -305,7 +305,7 @@ public:
 	int getProductionModifier(BuildingTypes eBuilding) const;
 	int getProductionModifier(ProjectTypes eProject) const;
 
-	DllExport int getBuildingClassPrereqBuilding(BuildingTypes eBuilding, BuildingClassTypes ePrereqBuildingClass, int iExtra = 0) const;	// Exposed to Python
+	int getBuildingClassPrereqBuilding(BuildingTypes eBuilding, BuildingClassTypes ePrereqBuildingClass, int iExtra = 0) const;	// Exposed to Python
 	void removeBuildingClass(BuildingClassTypes eBuildingClass);																		// Exposed to Python
 	void processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pArea);
 
@@ -356,18 +356,18 @@ public:
 	int calculateTotalCommerce() const;
 
 	bool isResearch() const;																																							// Exposed to Python
-	DllExport bool canEverResearch(TechTypes eTech) const;																								// Exposed to Python
+	bool canEverResearch(TechTypes eTech) const;																								// Exposed to Python
 	// K-Mod, added "bFree" argument
 	//DllExport bool canResearch(TechTypes eTech, bool bTrade = false) const;																// Exposed to Python
-	DllExport bool canResearch(TechTypes eTech, bool bTrade = false, bool bFree = false) const;																// Exposed to Python
-	DllExport TechTypes getCurrentResearch() const;																												// Exposed to Python
+	bool canResearch(TechTypes eTech, bool bTrade = false, bool bFree = false) const;																// Exposed to Python
+	TechTypes getCurrentResearch() const;																												// Exposed to Python
 	bool isCurrentResearchRepeat() const;																																	// Exposed to Python
 	// MOD - START - Tech Transfer
 	int getCurrentResearchTechTransferCount();																																	// Exposed to Python
 	bool isCurrentResearchTechTransfer();																																	// Exposed to Python
 	// MOD - END - Tech Transfer
 	bool isNoResearchAvailable() const;																																		// Exposed to Python
-	DllExport int getResearchTurnsLeft(TechTypes eTech, bool bOverflow) const;														// Exposed to Python
+	int getResearchTurnsLeft(TechTypes eTech, bool bOverflow) const;														// Exposed to Python
 	bool canSeeResearch(PlayerTypes ePlayer) const; // K-Mod, Exposed to Python
 	bool canSeeDemographics(PlayerTypes ePlayer) const; // K-Mod, Exposed to Python
 
@@ -399,19 +399,19 @@ public:
 	DllExport int getCivicAnarchyLength(CivicTypes* paeNewCivics) const;																	// Exposed to Python
 	DllExport int getReligionAnarchyLength() const;																												// Exposed to Python
 
-	DllExport int unitsRequiredForGoldenAge() const;																											// Exposed to Python
+	int unitsRequiredForGoldenAge() const;																											// Exposed to Python
 	int unitsGoldenAgeCapable() const;																																		// Exposed to Python
-	DllExport int unitsGoldenAgeReady() const;																														// Exposed to Python
+	int unitsGoldenAgeReady() const;																														// Exposed to Python
 	void killGoldenAgeUnits(CvUnit* pUnitAlive);
 
-	DllExport int greatPeopleThreshold(bool bMilitary = false) const;																														// Exposed to Python
+	int greatPeopleThreshold(bool bMilitary = false) const;																														// Exposed to Python
 	int specialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) const;														// Exposed to Python
 	int specialistCommerce(SpecialistTypes eSpecialist, CommerceTypes eCommerce) const;										// Exposed to Python
 
-	DllExport CvPlot* getStartingPlot() const;																																			// Exposed to Python
-	DllExport void setStartingPlot(CvPlot* pNewValue, bool bUpdateStartDist);												// Exposed to Python
+	CvPlot* getStartingPlot() const;																																			// Exposed to Python
+	void setStartingPlot(CvPlot* pNewValue, bool bUpdateStartDist);												// Exposed to Python
 
-	DllExport int getTotalPopulation() const;																															// Exposed to Python
+	int getTotalPopulation() const;																															// Exposed to Python
 	int getAveragePopulation() const;																																			// Exposed to Python
 	void changeTotalPopulation(int iChange);
 	long getRealPopulation() const;																																				// Exposed to Python
@@ -423,18 +423,18 @@ public:
 	int getTotalLandScored() const;																																				// Exposed to Python
 	void changeTotalLandScored(int iChange);
 
-	DllExport int getGold() const;																																				// Exposed to Python
+	int getGold() const;																																				// Exposed to Python
 	DllExport void setGold(int iNewValue);																													// Exposed to Python
 	DllExport void changeGold(int iChange);																													// Exposed to Python
 
 	int getGoldPerTurn() const;																																						// Exposed to Python
 
-	DllExport int getAdvancedStartPoints() const;																																				// Exposed to Python
-	DllExport void setAdvancedStartPoints(int iNewValue);																													// Exposed to Python
-	DllExport void changeAdvancedStartPoints(int iChange);																													// Exposed to Python
+	int getAdvancedStartPoints() const;																																				// Exposed to Python
+	void setAdvancedStartPoints(int iNewValue);																													// Exposed to Python
+	void changeAdvancedStartPoints(int iChange);																													// Exposed to Python
 
 	int getEspionageSpending(TeamTypes eAgainstTeam) const;																								// Exposed to Python
-	DllExport bool canDoEspionageMission(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot, int iExtraData, const CvUnit* pUnit) const;		// Exposed to Python
+	bool canDoEspionageMission(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot, int iExtraData, const CvUnit* pUnit) const;		// Exposed to Python
 	int getEspionageMissionBaseCost(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot, int iExtraData, const CvUnit* pSpyUnit) const;
 	int getEspionageMissionCost(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot = NULL, int iExtraData = -1, const CvUnit* pSpyUnit = NULL) const;		// Exposed to Python
 	int getEspionageMissionCostModifier(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot = NULL, int iExtraData = -1, const CvUnit* pSpyUnit = NULL) const;
@@ -442,7 +442,7 @@ public:
 
 	int getEspionageSpendingWeightAgainstTeam(TeamTypes eIndex) const;																							// Exposed to Python
 	void setEspionageSpendingWeightAgainstTeam(TeamTypes eIndex, int iValue);																		// Exposed to Python
-	DllExport void changeEspionageSpendingWeightAgainstTeam(TeamTypes eIndex, int iChange);																// Exposed to Python
+	void changeEspionageSpendingWeightAgainstTeam(TeamTypes eIndex, int iChange);																// Exposed to Python
 
 	bool canStealTech(PlayerTypes eTarget, TechTypes eTech) const;
 	bool canForceCivics(PlayerTypes eTarget, CivicTypes eCivic) const;
@@ -453,19 +453,19 @@ public:
 	bool canSpyDestroyProject(PlayerTypes eTarget, ProjectTypes eProject) const;
 	int getEspionageGoldQuantity(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvCity* pCity) const; // K-Mod
 
-	DllExport void doAdvancedStartAction(AdvancedStartActionTypes eAction, int iX, int iY, int iData, bool bAdd);
-	DllExport int getAdvancedStartUnitCost(UnitTypes eUnit, bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
-	DllExport int getAdvancedStartCityCost(bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
-	DllExport int getAdvancedStartPopCost(bool bAdd, CvCity* pCity = NULL) const;																													// Exposed to Python 
-	DllExport int getAdvancedStartCultureCost(bool bAdd, CvCity* pCity = NULL) const;																													// Exposed to Python 
-	DllExport int getAdvancedStartBuildingCost(BuildingTypes eBuilding, bool bAdd, CvCity* pCity = NULL) const;																													// Exposed to Python 
-	DllExport int getAdvancedStartImprovementCost(ImprovementTypes eImprovement, bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
-	DllExport int getAdvancedStartRouteCost(RouteTypes eRoute, bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
-	DllExport int getAdvancedStartTechCost(TechTypes eTech, bool bAdd) const;																													// Exposed to Python 
-	DllExport int getAdvancedStartVisibilityCost(bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
+	void doAdvancedStartAction(AdvancedStartActionTypes eAction, int iX, int iY, int iData, bool bAdd);
+	int getAdvancedStartUnitCost(UnitTypes eUnit, bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
+	int getAdvancedStartCityCost(bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
+	int getAdvancedStartPopCost(bool bAdd, CvCity* pCity = NULL) const;																													// Exposed to Python 
+	int getAdvancedStartCultureCost(bool bAdd, CvCity* pCity = NULL) const;																													// Exposed to Python 
+	int getAdvancedStartBuildingCost(BuildingTypes eBuilding, bool bAdd, CvCity* pCity = NULL) const;																													// Exposed to Python 
+	int getAdvancedStartImprovementCost(ImprovementTypes eImprovement, bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
+	int getAdvancedStartRouteCost(RouteTypes eRoute, bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
+	int getAdvancedStartTechCost(TechTypes eTech, bool bAdd) const;																													// Exposed to Python 
+	int getAdvancedStartVisibilityCost(bool bAdd, CvPlot* pPlot = NULL) const;																													// Exposed to Python 
 
-	DllExport int getGoldenAgeTurns() const;																															// Exposed to Python  
-	DllExport bool isGoldenAge() const;																																		// Exposed to Python 
+	int getGoldenAgeTurns() const;																															// Exposed to Python  
+	bool isGoldenAge() const;																																		// Exposed to Python 
 	void changeGoldenAgeTurns(int iChange);																													// Exposed to Python 
 	int getGoldenAgeLength() const;
 
@@ -473,7 +473,7 @@ public:
 	void changeNumUnitGoldenAges(int iChange);																											// Exposed to Python 
 
 	int getAnarchyTurns() const;																																					// Exposed to Python
-	DllExport bool isAnarchy() const;																																			// Exposed to Python
+	bool isAnarchy() const;																																			// Exposed to Python
 	void changeAnarchyTurns(int iChange);																														// Exposed to Python
 
 	int getStrikeTurns() const;																																						// Exposed to Python
@@ -667,10 +667,10 @@ public:
 	void setConscriptCount(int iNewValue);																															// Exposed to Python
 	void changeConscriptCount(int iChange);																															// Exposed to Python
 
-	DllExport int getMaxConscript() const;																																		// Exposed to Python
+	int getMaxConscript() const;																																		// Exposed to Python
 	void changeMaxConscript(int iChange);														
 
-	DllExport int getOverflowResearch() const;																																// Exposed to Python
+	int getOverflowResearch() const;																																// Exposed to Python
 	void setOverflowResearch(int iNewValue);																														// Exposed to Python
 	void changeOverflowResearch(int iChange);																														// Exposed to Python
 
@@ -713,7 +713,7 @@ public:
 	int getLevelExperienceModifier() const;																																						// Exposed to Python
 	void changeLevelExperienceModifier(int iChange);
 
-	DllExport int getExtraHealth() const;																																			// Exposed to Python
+	int getExtraHealth() const;																																			// Exposed to Python
 	void changeExtraHealth(int iChange);
 
 	int getBuildingGoodHealth() const;																																				// Exposed to Python
@@ -770,7 +770,7 @@ public:
 	int getTradeRoutes() const;																																								// Exposed to Python
 	void changeTradeRoutes(int iChange);																																// Exposed to Python
 
-	DllExport int getRevolutionTimer() const;																																	// Exposed to Python
+	int getRevolutionTimer() const;																																	// Exposed to Python
 	void setRevolutionTimer(int iNewValue);
 	void changeRevolutionTimer(int iChange);
 
@@ -783,7 +783,7 @@ public:
 	void changeStateReligionCount(int iChange);
 
 	int getNoNonStateReligionSpreadCount() const;
-	DllExport bool isNoNonStateReligionSpread() const;																												// Exposed to Python
+	bool isNoNonStateReligionSpread() const;																												// Exposed to Python
 	void changeNoNonStateReligionSpreadCount(int iChange);
 
 	// MOD - START - Holy City Migration
@@ -796,7 +796,7 @@ public:
 	void changeCanMaintainHolyCityWithoutStateReligionCount(int iChange);
 	// MOD - END - Holy City Migration
 
-	DllExport int getStateReligionHappiness() const;																													// Exposed to Python
+	int getStateReligionHappiness() const;																													// Exposed to Python
 	void changeStateReligionHappiness(int iChange);
 
 	int getNonStateReligionHappiness() const;																																	// Exposed to Python
@@ -820,19 +820,19 @@ public:
 	int getWinsVsBarbs() const;																																								// Exposed to Python
 	void changeWinsVsBarbs(int iChange);
 
-	DllExport int getAssets() const;																																					// Exposed to Python
+	int getAssets() const;																																					// Exposed to Python
 	void changeAssets(int iChange);																																			// Exposed to Python  
 
-	DllExport int getPower() const;																																						// Exposed to Python
+	int getPower() const;																																						// Exposed to Python
 	void changePower(int iChange);
 
-	DllExport int getPopScore(bool bCheckVassal = true) const;																																				// Exposed to Python
+	int getPopScore(bool bCheckVassal = true) const;																																				// Exposed to Python
 	void changePopScore(int iChange);																																		// Exposed to Python  
-	DllExport int getLandScore(bool bCheckVassal = true) const;																																				// Exposed to Python
+	int getLandScore(bool bCheckVassal = true) const;																																				// Exposed to Python
 	void changeLandScore(int iChange);																																	// Exposed to Python  
-	DllExport int getTechScore() const;																																				// Exposed to Python
+	int getTechScore() const;																																				// Exposed to Python
 	void changeTechScore(int iChange);																																	// Exposed to Python  
-	DllExport int getWondersScore() const;																																		// Exposed to Python
+	int getWondersScore() const;																																		// Exposed to Python
 	void changeWondersScore(int iChange);	// Exposed to Python  
 	// MOD - START - Handicap Score Modifier
 	int getHandicapScoreModifier() const;																																		// Exposed to Python
@@ -843,21 +843,21 @@ public:
 	void setCombatExperience(int iExperience);   // Exposed to Python
 	void changeCombatExperience(int iChange);   // Exposed to Python
 
-	DllExport bool isConnected() const;
+	bool isConnected() const;
 	DllExport int getNetID() const;
 	DllExport void setNetID(int iNetID);
-	DllExport void sendReminder();
+	void sendReminder();
 
 	uint getStartTime() const;
 	DllExport void setStartTime(uint uiStartTime);
-	DllExport uint getTotalTimePlayed() const;																																// Exposed to Python			  
+	uint getTotalTimePlayed() const;																																// Exposed to Python			  
 																																																			
 	bool isMinorCiv() const;	
 	bool isCommunist() const;
 																																								// Exposed to Python			
 																																																			
 	DllExport bool isAlive() const;																																						// Exposed to Python			
-	DllExport bool isEverAlive() const;																																				// Exposed to Python			
+	bool isEverAlive() const;																																				// Exposed to Python			
 	void setAlive(bool bNewValue);
 	void verifyAlive();
 
@@ -866,7 +866,7 @@ public:
 	void onTurnLogging() const; // K-Mod
 
 	bool isAutoMoves() const;
-	DllExport void setAutoMoves(bool bNewValue);
+	void setAutoMoves(bool bNewValue);
 	DllExport void setTurnActiveForPbem(bool bActive);
 
 	DllExport bool isPbemNewTurn() const;
@@ -878,12 +878,12 @@ public:
 	DllExport bool isTurnDone() const;
 
 	bool isExtendedGame() const;																																			// Exposed to Python					
-	DllExport void makeExtendedGame();																													
+	void makeExtendedGame();																													
 																																															
 	bool isFoundedFirstCity() const;																																	// Exposed to Python					
 	void setFoundedFirstCity(bool bNewValue);																										
 																																															
-	DllExport bool isStrike() const;																																	// Exposed to Python					
+	bool isStrike() const;																																	// Exposed to Python					
 	void setStrike(bool bNewValue);																															
 
 	// MOD - START - City Messages
@@ -915,7 +915,7 @@ public:
 	// MOD - END - Era Effects
 
 	ReligionTypes getLastStateReligion() const;																												
-	DllExport ReligionTypes getStateReligion() const;																									// Exposed to Python					
+	ReligionTypes getStateReligion() const;																									// Exposed to Python					
 	void setLastStateReligion(ReligionTypes eNewValue);																					// Exposed to Python					
 																																															
 	PlayerTypes getParent() const;
@@ -929,7 +929,7 @@ public:
 	DllExport int getPlayerTextColorR() const;																												// Exposed to Python								
 	DllExport int getPlayerTextColorG() const;																												// Exposed to Python									
 	DllExport int getPlayerTextColorB() const;																												// Exposed to Python									
-	DllExport int getPlayerTextColorA() const;																												// Exposed to Python									
+	int getPlayerTextColorA() const;																												// Exposed to Python									
 																																									
 	int getSeaPlotYield(YieldTypes eIndex) const;																											// Exposed to Python
 	void changeSeaPlotYield(YieldTypes eIndex, int iChange);
@@ -1056,11 +1056,11 @@ public:
 	DllExport bool isOption(PlayerOptionTypes eIndex) const;																		// Exposed to Python
 	DllExport void setOption(PlayerOptionTypes eIndex, bool bNewValue);													// Exposed to Python
 
-	DllExport bool isLoyalMember(VoteSourceTypes eVoteSource) const;																		// Exposed to Python
-	DllExport void setLoyalMember(VoteSourceTypes eVoteSource, bool bNewValue);													// Exposed to Python
+	bool isLoyalMember(VoteSourceTypes eVoteSource) const;																		// Exposed to Python
+	void setLoyalMember(VoteSourceTypes eVoteSource, bool bNewValue);													// Exposed to Python
 
-	DllExport bool isPlayable() const;
-	DllExport void setPlayable(bool bNewValue);
+	bool isPlayable() const;
+	void setPlayable(bool bNewValue);
 
 	int getBonusExport(BonusTypes eIndex) const;																											// Exposed to Python
 	void changeBonusExport(BonusTypes eIndex, int iChange);
@@ -1114,7 +1114,7 @@ public:
 	int getBuildingClassCountPlusMaking(BuildingClassTypes eIndex) const;															// Exposed to Python
 
 	int getHurryCount(HurryTypes eIndex) const;																												// Exposed to Python
-	DllExport bool canHurry(HurryTypes eIndex) const;																									// Exposed to Python
+	bool canHurry(HurryTypes eIndex) const;																									// Exposed to Python
 	bool canPopRush() const;
 	void changeHurryCount(HurryTypes eIndex, int iChange);
 
@@ -1164,13 +1164,13 @@ public:
 	void changeUpkeepCount(UpkeepTypes eIndex, int iChange);
 
 	int getSpecialistValidCount(SpecialistTypes eIndex) const;
-	DllExport bool isSpecialistValid(SpecialistTypes eIndex) const;																		// Exposed to Python					
+	bool isSpecialistValid(SpecialistTypes eIndex) const;																		// Exposed to Python					
 	void changeSpecialistValidCount(SpecialistTypes eIndex, int iChange);
 
-	DllExport bool isResearchingTech(TechTypes eIndex) const;																					// Exposed to Python					
+	bool isResearchingTech(TechTypes eIndex) const;																					// Exposed to Python					
 	void setResearchingTech(TechTypes eIndex, bool bNewValue);
 
-	DllExport CivicTypes getCivics(CivicOptionTypes eIndex) const;																		// Exposed to Python					
+	CivicTypes getCivics(CivicOptionTypes eIndex) const;																		// Exposed to Python					
 	int getSingleCivicUpkeep(CivicTypes eCivic, bool bIgnoreAnarchy = false) const;										// Exposed to Python					
 	int getCivicUpkeep(CivicTypes* paeCivics = NULL, bool bIgnoreAnarchy = false) const;							// Exposed to Python					
 	void setCivics(CivicOptionTypes eIndex, CivicTypes eNewValue);															// Exposed to Python					
@@ -1212,8 +1212,8 @@ public:
 	int getTechPathCost(TechTypes eTech) const;
 	// MOD - END - Tech Path Caching
 	int getQueuePosition(TechTypes eTech) const;																											// Exposed to Python
-	DllExport void clearResearchQueue();																												// Exposed to Python
-	DllExport bool pushResearch(TechTypes eTech, bool bClear = false);													// Exposed to Python
+	void clearResearchQueue();																												// Exposed to Python
+	bool pushResearch(TechTypes eTech, bool bClear = false);													// Exposed to Python
 	void popResearch(TechTypes eTech);																													// Exposed to Python
 	int getLengthResearchQueue() const;																																// Exposed to Python
 	CLLNode<TechTypes>* nextResearchQueueNode(CLLNode<TechTypes>* pNode) const;
@@ -1251,13 +1251,13 @@ public:
 	DllExport CvUnit* firstUnit(int *pIterIdx, bool bRev=false) const;																// Exposed to Python					
 	DllExport CvUnit* nextUnit(int *pIterIdx, bool bRev=false) const;																	// Exposed to Python					
 	DllExport int getNumUnits() const;																																// Exposed to Python					
-	DllExport CvUnit* getUnit(int iID) const;																													// Exposed to Python					
+	CvUnit* getUnit(int iID) const;																													// Exposed to Python					
 	CvUnit* addUnit();																																					
 	void deleteUnit(int iID);
 																																															
 	// selection groups iteration																																
-	DllExport CvSelectionGroup* firstSelectionGroup(int *pIterIdx, bool bRev=false) const;						// Exposed to Python					
-	DllExport CvSelectionGroup* nextSelectionGroup(int *pIterIdx, bool bRev=false) const;							// Exposed to Python					
+	CvSelectionGroup* firstSelectionGroup(int *pIterIdx, bool bRev=false) const;						// Exposed to Python					
+	CvSelectionGroup* nextSelectionGroup(int *pIterIdx, bool bRev=false) const;							// Exposed to Python					
 	int getNumSelectionGroups() const;																																// Exposed to Python
 	CvSelectionGroup* getSelectionGroup(int iID) const;																								// Exposed to Python
 	CvSelectionGroup* addSelectionGroup();
@@ -1277,7 +1277,7 @@ public:
 	void showMissedMessages();
 	void clearMessages();
 	DllExport const CvMessageQueue& getGameMessages() const;
-	DllExport void expireMessages();
+	void expireMessages();
 	DllExport void addPopup(CvPopupInfo* pInfo, bool bFront = false);
 	void clearPopups();
 	DllExport CvPopupInfo* popFrontPopup();
@@ -1328,7 +1328,7 @@ public:
 	void resetTriggerFired(EventTriggerTypes eEventTrigger);
 	void trigger(EventTriggerTypes eEventTrigger);													// Exposed to Python
 	void trigger(const EventTriggeredData& kData);
-	DllExport void applyEvent(EventTypes eEvent, int iTriggeredId, bool bUpdateTrigger = true);
+	void applyEvent(EventTypes eEvent, int iTriggeredId, bool bUpdateTrigger = true);
 	bool canDoEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredData) const;
 	TechTypes getBestEventTech(EventTypes eEvent, PlayerTypes eOtherPlayer) const;
 	int getEventCost(EventTypes eEvent, PlayerTypes eOtherPlayer, bool bRandom) const;
@@ -1352,13 +1352,13 @@ public:
 	int getUnitExtraCost(UnitClassTypes eUnitClass) const;
 	void setUnitExtraCost(UnitClassTypes eUnitClass, int iCost);
 
-	DllExport bool splitEmpire(int iAreaId);
+	bool splitEmpire(int iAreaId);
 	bool canSplitEmpire() const;
 	bool canSplitArea(int iAreaId) const;
 	PlayerTypes getSplitEmpirePlayer(int iAreaId) const;
 	bool getSplitEmpireLeaders(CivLeaderArray& aLeaders) const;
 
-	DllExport void launch(VictoryTypes victoryType);
+	void launch(VictoryTypes victoryType);
 
 	bool hasShrine(ReligionTypes eReligion);
 	int getVotes(VoteTypes eVote, VoteSourceTypes eVoteSource) const;   // Exposed to Python

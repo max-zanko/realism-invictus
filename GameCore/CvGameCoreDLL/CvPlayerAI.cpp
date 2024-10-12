@@ -15119,6 +15119,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 
 			// Evaluate existing and potential value
 			bool bLimitedBuilding = isLimitedWonderClass(eLoopBuildingClass) || kLoopBuilding.getProductionCost() < 0;
+			bool bWonder = isWorldWonderClass(eLoopBuildingClass);
 
 			int iExistingBuildingValue = 0;
 			int iPotentialBuildingValue = 0;
@@ -15130,6 +15131,10 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 				if (iNumExisting > 0)
 				{
 					iExistingBuildingValue += iNumExisting * relevant_cities[i]->AI_buildingValue(eLoopBuilding, 0, 0, bConstCache, true, eCivic);
+				}
+				if (bWonder)
+				{
+					iExistingBuildingValue *= 2; // if we already invested in a civic-dependent wonder, we might want to stick to the civic longer
 				}
 				//else if (iChange > 0)
 				else // TODO: Find out whether we should trust iChange

@@ -72,8 +72,8 @@ class CvMap
 
 public:
 
-	DllExport CvMap();
-	DllExport virtual ~CvMap();
+	CvMap();
+	virtual ~CvMap();
 
 	DllExport void init(CvMapInitData* pInitData=NULL);
 	DllExport void setupGraphical();
@@ -96,7 +96,7 @@ public:
 	DllExport void updateFlagSymbols();
 
 	DllExport void updateFog();
-	DllExport void updateVisibility();																// Exposed to Python
+	void updateVisibility();																// Exposed to Python
 	DllExport void updateSymbolVisibility();
 	void updateSymbols();
 	DllExport void updateMinimapColor();															// Exposed to Python
@@ -114,7 +114,7 @@ public:
 	CvPlot* syncRandPlot(int iFlags = 0, int iArea = -1, int iMinUnitDistance = -1, int iTimeout = 100);// Exposed to Python 
 
 	DllExport CvCity* findCity(int iX, int iY, PlayerTypes eOwner = NO_PLAYER, TeamTypes eTeam = NO_TEAM, bool bSameArea = true, bool bCoastalOnly = false, TeamTypes eTeamAtWarWith = NO_TEAM, DirectionTypes eDirection = NO_DIRECTION, CvCity* pSkipCity = NULL);	// Exposed to Python
-	DllExport CvSelectionGroup* findSelectionGroup(int iX, int iY, PlayerTypes eOwner = NO_PLAYER, bool bReadyToSelect = false, bool bWorkers = false);				// Exposed to Python
+	CvSelectionGroup* findSelectionGroup(int iX, int iY, PlayerTypes eOwner = NO_PLAYER, bool bReadyToSelect = false, bool bWorkers = false);				// Exposed to Python
 
 	CvArea* findBiggestArea(bool bWater);																						// Exposed to Python
 
@@ -135,7 +135,7 @@ public:
 		return getGridWidthINLINE() * getGridHeightINLINE();
 	}
 #endif
-	DllExport int plotNum(int iX, int iY) const;																		// Exposed to Python
+	int plotNum(int iX, int iY) const;																		// Exposed to Python
 #ifdef _USRDLL
 	inline int plotNumINLINE(int iX, int iY) const
 	{
@@ -145,10 +145,10 @@ public:
 	int plotX(int iIndex) const;																										// Exposed to Python
 	int plotY(int iIndex) const;																										// Exposed to Python
 
-	DllExport int pointXToPlotX(float fX);
+	int pointXToPlotX(float fX);
 	DllExport float plotXToPointX(int iX);
 
-	DllExport int pointYToPlotY(float fY);
+	int pointYToPlotY(float fY);
 	DllExport float plotYToPointY(int iY);
 
 	float getWidthCoords();
@@ -171,10 +171,10 @@ public:
 		return m_iGridHeight;
 	}
 #endif
-	DllExport int getLandPlots();																					// Exposed to Python
+	int getLandPlots();																					// Exposed to Python
 	void changeLandPlots(int iChange);
 
-	DllExport int getOwnedPlots();																				// Exposed to Python
+	int getOwnedPlots();																				// Exposed to Python
 	void changeOwnedPlots(int iChange);
 
 	int getTopLatitude();																									// Exposed to Python
@@ -205,11 +205,11 @@ public:
 	}
 #endif
 	DllExport WorldSizeTypes getWorldSize();															// Exposed to Python
-	DllExport ClimateTypes getClimate();																	// Exposed to Python
-	DllExport SeaLevelTypes getSeaLevel();																// Exposed to Python
+	ClimateTypes getClimate();																	// Exposed to Python
+	SeaLevelTypes getSeaLevel();																// Exposed to Python
 
-	DllExport int getNumCustomMapOptions();
-	DllExport CustomMapOptionTypes getCustomMapOption(int iOption);				// Exposed to Python
+	int getNumCustomMapOptions();
+	CustomMapOptionTypes getCustomMapOption(int iOption);				// Exposed to Python
 
 	int getNumBonuses(BonusTypes eIndex);																	// Exposed to Python
 	void changeNumBonuses(BonusTypes eIndex, int iChange);
@@ -248,8 +248,8 @@ public:
 	DllExport CvPlot* pointToPlot(float fX, float fY);
 
 	int getIndexAfterLastArea();														// Exposed to Python
-	DllExport int getNumAreas();														// Exposed to Python
-	DllExport int getNumLandAreas();
+	int getNumAreas();														// Exposed to Python
+	int getNumLandAreas();
 	CvArea* getArea(int iID);																// Exposed to Python
 	CvArea* addArea();
 	void deleteArea(int iID);
@@ -278,8 +278,8 @@ public:
 	// MOD - END - Fort indexing
 
 	// Serialization:
-	DllExport virtual void read(FDataStreamBase* pStream);
-	DllExport virtual void write(FDataStreamBase* pStream);
+	virtual void read(FDataStreamBase* pStream);
+	virtual void write(FDataStreamBase* pStream);
 
 	void rebuild(int iGridW, int iGridH, int iTopLatitude, int iBottomLatitude, bool bWrapX, bool bWrapY, WorldSizeTypes eWorldSize, ClimateTypes eClimate, SeaLevelTypes eSeaLevel, int iNumCustomMapOptions, CustomMapOptionTypes * eCustomMapOptions);		// Exposed to Python
 

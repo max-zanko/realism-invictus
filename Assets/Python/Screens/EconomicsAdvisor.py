@@ -361,7 +361,7 @@ class EconomicsAdvisor:
 				fCityTotel = fCityTaxes + fCityBuildings + fCityHeadquarters + fCityCorporations + fCitySpecialists
 				for entry in multipliers:
 					eBldg, iMultiplier, _, _ = entry
-					iCount = city.getNumRealBuilding(eBldg)
+					iCount = city.getNumActiveBuilding(eBldg)
 					if iCount > 0:
 						entry[2] += iCount
 						entry[3] += iCount * fCityTotel * iMultiplier / 100.0

@@ -1911,7 +1911,7 @@
 			<iGlobalHealth>0</iGlobalHealth>
 			<iHappiness>0</iHappiness>
 			<iAreaHappiness>1</iAreaHappiness>
-			<iGlobalHappiness>0</iGlobalHappiness>
+			<iGlobalHappiness>1</iGlobalHappiness>
 			<iStateReligionHappiness>0</iStateReligionHappiness>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
@@ -45370,7 +45370,7 @@
 			<PowerBonus>NONE</PowerBonus>
 			<FreeBonus>NONE</FreeBonus>
 			<iNumFreeBonuses>0</iNumFreeBonuses>
-			<FreeBuilding>NONE</FreeBuilding>
+			<FreeBuilding>BUILDINGCLASS_STABLE</FreeBuilding>
 			<FreePromotion>NONE</FreePromotion>
 			<CivicOption>NONE</CivicOption>
 			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
@@ -45470,7 +45470,7 @@
 			<GlobalSeaPlotYieldChanges/>
 			<YieldChanges>
 				<iYield>0</iYield>
-				<iYield>10</iYield>
+				<iYield>0</iYield>
 				<iYield>0</iYield>
 			</YieldChanges>
 			<CommerceChanges>
@@ -45511,7 +45511,16 @@
 			<BuildingHappinessChanges/>
 			<GlobalSpecialistYieldChanges/>
 			<GlobalSpecialistCommerceChanges/>
-			<GlobalBuildingYieldChanges/>
+			<GlobalBuildingYieldChanges>
+				<BuildingYieldChange>
+					<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
+					<YieldChanges>
+						<iYield>5</iYield>
+						<iYield>10</iYield>
+						<iYield>5</iYield>
+					</YieldChanges>
+				</BuildingYieldChange>
+			</GlobalBuildingYieldChanges>
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>

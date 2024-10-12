@@ -2674,7 +2674,7 @@
 			<Description>Canoe Plain Arrow Effect</Description>
 			<fScale>0.7</fScale>
 			<fUpdateRate>1.0</fUpdateRate>
-			<Path>Art/Units/Generic_native_north/canoe_native_north/fx_Canoe_PlainArrow.nif</Path>
+			<Path>Art/Units/RI_region_flavor_north_america/canoe_native_north/fx_Canoe_PlainArrow.nif</Path>
 			<bIsProjectile>1</bIsProjectile>
 			<fSpeed>300.00</fSpeed>
 			<fArcValue>3.0</fArcValue>

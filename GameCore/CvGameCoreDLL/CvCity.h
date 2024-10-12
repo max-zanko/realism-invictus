@@ -195,7 +195,7 @@ public:
 	// MOD - START - Captured City Highest Culture Art (DPII 2008-07-28)
 	void setArtStyleType(ArtStyleTypes eArtStyle);
 	// MOD - END - Captured City Highest Culture Art (DPII 2008-07-28)
-	DllExport CitySizeTypes getCitySizeType() const;												// Exposed to Python
+	CitySizeTypes getCitySizeType() const;												// Exposed to Python
 	DllExport const CvArtInfoBuilding* getBuildingArtInfo(BuildingTypes eBuilding) const;
 	DllExport float getBuildingVisibilityPriority(BuildingTypes eBuilding) const;
 
@@ -301,7 +301,7 @@ public:
 	int getCorporationCount() const;																						// Exposed to Python  
 
 	DllExport int getID() const;																			// Exposed to Python
-	DllExport int getIndex() const;
+	int getIndex() const;
 	DllExport IDInfo getIDInfo() const;
 	void setID(int iID);
 
@@ -1149,7 +1149,7 @@ public:
 	DllExport bool isStarCity() const;
 
 	// Exposed to Python
-	DllExport void setWallOverridePoints(const std::vector< std::pair<float, float> >& kPoints); /* points are given in world space ... i.e. PlotXToPointX, etc */
+	void setWallOverridePoints(const std::vector< std::pair<float, float> >& kPoints); /* points are given in world space ... i.e. PlotXToPointX, etc */
 	DllExport const std::vector< std::pair<float, float> >& getWallOverridePoints() const;
 
 	// MOD - START - Core Game Events

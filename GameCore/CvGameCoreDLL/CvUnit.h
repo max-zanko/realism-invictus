@@ -19,7 +19,7 @@ class CvSelectionGroup;
 class CvArtInfoUnit;
 class KmodPathFinder;
 
-struct DllExport CombatDetails					// Exposed to Python
+struct CombatDetails					// Exposed to Python
 {
 	int iExtraCombatPercent;
 	int iAnimalCombatModifierTA;
@@ -341,7 +341,7 @@ public:
 	bool isCombat() const;																								// Exposed to Python						
 																																				
 	DllExport int maxHitPoints() const;																		// Exposed to Python						
-	DllExport int currHitPoints() const;																	// Exposed to Python						
+	int currHitPoints() const;																	// Exposed to Python						
 	bool isHurt() const;																				// Exposed to Python						
 	DllExport bool isDead() const;																				// Exposed to Python						
 
@@ -368,7 +368,7 @@ public:
 	int combatLimit() const;																												// Exposed to Python
 	int airCombatLimit() const;																												// Exposed to Python
 	DllExport bool canAirAttack() const;																							// Exposed to Python
-	DllExport bool canAirDefend(const CvPlot* pPlot = NULL) const;										// Exposed to Python
+	bool canAirDefend(const CvPlot* pPlot = NULL) const;										// Exposed to Python
 	int airCombatDamage(const CvUnit* pDefender) const;																// Exposed to Python
 	int rangeCombatDamage(const CvUnit* pDefender) const;																// Exposed to Python
 	CvUnit* bestInterceptor(const CvPlot* pPlot) const;																// Exposed to Python
@@ -459,7 +459,7 @@ public:
 	bool isGroupHead() const;																								// Exposed to Python
 	DllExport CvSelectionGroup* getGroup() const;																			// Exposed to Python
 	bool canJoinGroup(const CvPlot* pPlot, CvSelectionGroup* pSelectionGroup) const;
-	DllExport void joinGroup(CvSelectionGroup* pSelectionGroup, bool bRemoveSelected = false, bool bRejoin = true);
+	void joinGroup(CvSelectionGroup* pSelectionGroup, bool bRemoveSelected = false, bool bRejoin = true);
 
 	DllExport int getHotKeyNumber();																													// Exposed to Python
 	void setHotKeyNumber(int iNewValue);																											// Exposed to Python
@@ -714,7 +714,7 @@ public:
 	void changeExtraDomainModifier(DomainTypes eIndex, int iChange);
 
 	DllExport const CvWString getName(uint uiForm = 0) const;																// Exposed to Python
-	DllExport const wchar* getNameKey() const;																							// Exposed to Python
+	const wchar* getNameKey() const;																							// Exposed to Python
 	const CvWString& getNameNoDesc() const;																				// Exposed to Python
 	void setName(const CvWString szNewValue);																			// Exposed to Python
 
@@ -794,7 +794,7 @@ public:
 	void updateDetrimentEffectsForSupersedingDetriment(DetrimentTypes eDetriment);
 	// MOD - END - Detriments
 
-	DllExport int getSubUnitCount() const;
+	int getSubUnitCount() const;
 	DllExport int getSubUnitsAlive() const;
 	int getSubUnitsAlive(int iDamage) const;
 
