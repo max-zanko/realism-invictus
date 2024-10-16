@@ -803,6 +803,11 @@ long CyCity::getGreatPeopleRate()
 	return m_pCity ? m_pCity->getGreatPeopleRate() / 100 : -1;
 }
 
+long CyCity::getTrueGreatPeopleRate()
+{
+	return m_pCity ? m_pCity->getGreatPeopleRate() : -1;
+}
+
 int CyCity::getTotalGreatPeopleRateModifier()
 {
 	return m_pCity ? m_pCity->getTotalGreatPeopleRateModifier() : -1;

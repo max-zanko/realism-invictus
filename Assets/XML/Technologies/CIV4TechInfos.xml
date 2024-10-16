@@ -1791,7 +1791,7 @@
 			<Quote>TXT_KEY_TECH_ASTROLABE_QUOTE</Quote>
 			<Sound>AS2D_TECH_Astrolabe</Sound>
 			<SoundMP>AS2D_TECH_Astrolabe</SoundMP>
-			<Button>Art/Interface/Buttons/TechTree/astrolabe.dds</Button>
+			<Button>Art/Interface/Buttons/TechTree/navigation.dds</Button>
 		</TechInfo>
 		<TechInfo>
 			<Type>TECH_ASTRONOMY</Type>
@@ -2525,7 +2525,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_PLATE_ARMOR</PrereqTech>
-				<PrereqTech>TECH_DOUBLE_ENTRY_ACCOUNTING</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_CAVALRY_TACTICS_QUOTE</Quote>
 			<Sound>AS2D_TECH_CavalryTactics</Sound>
@@ -3017,7 +3016,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_STOCK_MARKET</PrereqTech>
-				<PrereqTech>TECH_CIVIL_LIBERTIES</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_INDUSTRIALISM_QUOTE</Quote>
 			<Sound>AS2D_TECH_INDUSTRIALISM</Sound>
@@ -3067,7 +3065,7 @@
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
 			<iGridX>29</iGridX>
-			<iGridY>7</iGridY>
+			<iGridY>5</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
 			<TerrainTrades/>
@@ -4220,7 +4218,7 @@
 				<PrereqTech>TECH_SHIPYARDS</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_PRINTING_PRESS</PrereqTech>
+				<PrereqTech>TECH_UNIVERSITY</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_BANKING_QUOTE</Quote>
 			<Sound>AS2D_TECH_BANKING</Sound>
@@ -4376,9 +4374,9 @@
 			<AndPreReqs>
 				<PrereqTech>TECH_MECHANICAL_ENGINEERING</PrereqTech>
 			</AndPreReqs>
-			<Quote>TXT_KEY_TECH_DRYDOCK_QUOTE</Quote>
-			<Sound>AS2D_TECH_Drydock</Sound>
-			<SoundMP>AS2D_TECH_Drydock</SoundMP>
+			<Quote>TXT_KEY_TECH_MIXED_SAIL_ARMAMENT_QUOTE</Quote>
+			<Sound>AS2D_TECH_MixedSailArmament</Sound>
+			<SoundMP>AS2D_TECH_MixedSailArmament</SoundMP>
 			<Button>Art/Interface/Buttons/TechTree/drydock.dds</Button>
 		</TechInfo>
 		<TechInfo>
@@ -5581,7 +5579,7 @@
 				<PrereqTech>TECH_MEDICINE</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_STOCK_MARKET</PrereqTech>
+				<PrereqTech>TECH_PHYSICS</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_FOOD_PRESERVATION_QUOTE</Quote>
 			<Sound>AS2D_TECH_FoodPreservation</Sound>
@@ -6349,7 +6347,7 @@
 				</Flavor>
 			</Flavors>
 			<OrPreReqs>
-				<PrereqTech>TECH_MIXED_SAIL_ARMAMENT</PrereqTech>
+				<PrereqTech>TECH_DRYDOCK</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_MEDICINE</PrereqTech>
@@ -7232,7 +7230,7 @@
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
 			<iGridX>26</iGridX>
-			<iGridY>11</iGridY>
+			<iGridY>10</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
 			<TerrainTrades/>
@@ -7574,7 +7572,7 @@
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>0</iAITradeModifier>
-			<iCost>2100</iCost>
+			<iCost>2500</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<Era>ERA_RENAISSANCE</Era>
@@ -7607,7 +7605,7 @@
 			<bIrrigation>0</bIrrigation>
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
-			<iGridX>26</iGridX>
+			<iGridX>27</iGridX>
 			<iGridY>13</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
@@ -7632,7 +7630,7 @@
 				</Flavor>
 			</Flavors>
 			<OrPreReqs>
-				<PrereqTech>TECH_MERCHANT_ADVENTURES</PrereqTech>
+				<PrereqTech>TECH_MIXED_SAIL_ARMAMENT</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_MERCANTILISM</PrereqTech>
@@ -7641,7 +7639,7 @@
 			<Quote>TXT_KEY_TECH_ECONOMICS_QUOTE</Quote>
 			<Sound>AS2D_TECH_ECONOMICS</Sound>
 			<SoundMP>AS2D_TECH_MP_ECONOMICS</SoundMP>
-			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/TechTree_Atlas.dds,6,9</Button>
+			<Button>Art/Interface/Buttons/TechTree/economics.dds</Button>
 		</TechInfo>
 		<TechInfo>
 			<Type>TECH_MASS_CONSCRIPTION</Type>
@@ -7762,7 +7760,7 @@
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
 			<iGridX>29</iGridX>
-			<iGridY>5</iGridY>
+			<iGridY>7</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
 			<TerrainTrades/>
@@ -7782,7 +7780,7 @@
 				</Flavor>
 			</Flavors>
 			<OrPreReqs>
-				<PrereqTech>TECH_NATIONALISM</PrereqTech>
+				<PrereqTech>TECH_EXPLOSIVES</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_TEXTILE_MILL</PrereqTech>
@@ -8256,7 +8254,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_MIXED_SAIL_ARMAMENT</PrereqTech>
-				<PrereqTech>TECH_PHYSICS</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_MEDICINE_QUOTE</Quote>
 			<Sound>AS2D_TECH_MEDICINE</Sound>
@@ -8406,7 +8403,7 @@
 				<PrereqTech>TECH_DOUBLE_ENTRY_ACCOUNTING</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_ASTROLABE</PrereqTech>
+				<PrereqTech>TECH_ADMINISTRATION</PrereqTech>
 				<PrereqTech>TECH_ARQUEBUS</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_MERCANTILISM_QUOTE</Quote>
@@ -8486,9 +8483,9 @@
 			<AndPreReqs>
 				<PrereqTech>TECH_DOUBLE_ENTRY_ACCOUNTING</PrereqTech>
 			</AndPreReqs>
-			<Quote>TXT_KEY_TECH_MERCHANT_ADVENTURES_QUOTE</Quote>
-			<Sound>AS2D_TECH_MerchantAdventures</Sound>
-			<SoundMP>AS2D_TECH_MerchantAdventures</SoundMP>
+			<Quote>TXT_KEY_TECH_DRYDOCK_QUOTE</Quote>
+			<Sound>AS2D_TECH_Drydock</Sound>
+			<SoundMP>AS2D_TECH_Drydock</SoundMP>
 			<Button>Art/Interface/Buttons/TechTree/merchant_adv.dds</Button>
 		</TechInfo>
 		<TechInfo>
@@ -9231,7 +9228,9 @@
 			<OrPreReqs>
 				<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
 			</OrPreReqs>
-			<AndPreReqs/>
+			<AndPreReqs>
+				<PrereqTech>TECH_STONECUTTING</PrereqTech>
+			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_MINING_QUOTE</Quote>
 			<Sound>AS2D_TECH_MINING</Sound>
 			<SoundMP>AS2D_TECH_MP_MINING</SoundMP>
@@ -9324,7 +9323,7 @@
 			<FirstFreeUnitClass>NONE</FirstFreeUnitClass>
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
-			<iTradeRoutes>0</iTradeRoutes>
+			<iTradeRoutes>1</iTradeRoutes>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
@@ -9351,7 +9350,7 @@
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
 			<iGridX>26</iGridX>
-			<iGridY>15</iGridY>
+			<iGridY>13</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
 			<TerrainTrades/>
@@ -9379,15 +9378,15 @@
 				</Flavor>
 			</Flavors>
 			<OrPreReqs>
-				<PrereqTech>TECH_DRYDOCK</PrereqTech>
+				<PrereqTech>TECH_MERCHANT_ADVENTURES</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_MERCHANT_ADVENTURES</PrereqTech>
+				<PrereqTech>TECH_DRYDOCK</PrereqTech>
 			</AndPreReqs>
-			<Quote>TXT_KEY_TECH_MIXED_SAIL_ARMAMENT_QUOTE</Quote>
-			<Sound>AS2D_TECH_MixedSailArmament</Sound>
-			<SoundMP>AS2D_TECH_MixedSailArmament</SoundMP>
-			<Button>Art/Interface/Buttons/TechTree/mixed_sail.dds</Button>
+			<Quote>TXT_KEY_TECH_MERCHANT_ADVENTURES_QUOTE</Quote>
+			<Sound>AS2D_TECH_MerchantAdventures</Sound>
+			<SoundMP>AS2D_TECH_MerchantAdventures</SoundMP>
+			<Button>Art/Interface/Buttons/TechTree/global_trade.dds</Button>
 		</TechInfo>
 		<TechInfo>
 			<Type>TECH_MODERN_AERIAL_WARFARE</Type>
@@ -10067,7 +10066,7 @@
 				<PrereqTech>TECH_ENLIGHTMENT</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_STOCK_MARKET</PrereqTech>
+				<PrereqTech>TECH_MIXED_SAIL_ARMAMENT</PrereqTech>
 				<PrereqTech>TECH_FLINTLOCK_MUSKET</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_NATIONALISM_QUOTE</Quote>
@@ -11047,7 +11046,7 @@
 			<Quote>TXT_KEY_TECH_PHYSICS_QUOTE</Quote>
 			<Sound>AS2D_TECH_PHYSICS</Sound>
 			<SoundMP>AS2D_TECH_MP_PHYSICS</SoundMP>
-			<Button>,Art/Interface/Buttons/TechTree/Physics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,6</Button>
+			<Button>Art/Interface/Buttons/TechTree/Physics.dds</Button>
 		</TechInfo>
 		<TechInfo>
 			<Type>TECH_PLASTICS</Type>
@@ -12872,7 +12871,7 @@
 				<PrereqTech>TECH_ASTRONOMY</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_MECHANICAL_ENGINEERING</PrereqTech>
+				<PrereqTech>TECH_PRINTING_PRESS</PrereqTech>
 				<PrereqTech>TECH_ADMINISTRATION</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_SCIENTIFIC_METHOD_QUOTE</Quote>
@@ -13873,14 +13872,14 @@
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>0</iAITradeModifier>
-			<iCost>2500</iCost>
+			<iCost>2800</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<Era>ERA_RENAISSANCE</Era>
 			<FirstFreeUnitClass>NONE</FirstFreeUnitClass>
 			<iFeatureProductionModifier>0</iFeatureProductionModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
-			<iTradeRoutes>1</iTradeRoutes>
+			<iTradeRoutes>0</iTradeRoutes>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
@@ -13906,7 +13905,7 @@
 			<bIrrigation>0</bIrrigation>
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
-			<iGridX>27</iGridX>
+			<iGridX>28</iGridX>
 			<iGridY>13</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
@@ -14308,7 +14307,7 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_MIXED_SAIL_ARMAMENT</PrereqTech>
-				<PrereqTech>TECH_MARKET_RELATION</PrereqTech>
+				<PrereqTech>TECH_MECHANICAL_ENGINEERING</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_TEXTILE_MILL_QUOTE</Quote>
 			<Sound>AS2D_TECH_TextileMill</Sound>
@@ -14981,7 +14980,7 @@
 			<Quote>TXT_KEY_TECH_UNIVERSITY_QUOTE</Quote>
 			<Sound>AS2D_TECH_University</Sound>
 			<SoundMP>AS2D_TECH_University</SoundMP>
-			<Button>,Art/Interface/Buttons/TechTree/Education.dds,Art/Interface/Buttons/TechTree_Atlas.dds,5,3</Button>
+			<Button>Art/Interface/Buttons/TechTree/Education.dds</Button>
 		</TechInfo>
 		<TechInfo>
 			<Type>TECH_WARHEAD_DELIVERY</Type>

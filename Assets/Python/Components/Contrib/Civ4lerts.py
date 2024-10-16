@@ -401,14 +401,11 @@ class CityRevolution(AbstractCityAlert):
 				city, city.getOwner(), iGlobalModifer)
 
 			if (cityRevolution > 0 and cityRevolution <= 10):
-				message = u" %c" % (CyGame().getSymbolID(FontSymbols.SEPARATISM_YELLOW_CHAR)) + \
-					' ' + \
-					localText.getText(
+				message = localText.getText(
 						"TXT_KEY_CIV4LERTS_ON_CITY_UNREST", (city.getName(), ))
 				addMessageAtCity(iPlayer, message, None, city)
 			elif (cityRevolution > 10):
-				message = u" %c" % (CyGame().getSymbolID(FontSymbols.SEPARATISM_NEG_CHAR)) + ' ' + \
-					localText.getText(
+				message = localText.getText(
 						"TXT_KEY_CIV4LERTS_ON_CITY_REVOLUTION", (city.getName(), ))
 				addMessageAtCity(iPlayer, message, None, city)
 

@@ -199,12 +199,12 @@ def findNextCity():
 	iMinTurns = None
 	iTurns = 0
 	player = gc.getPlayer(gc.getGame().getActivePlayer())
-	iThreshold = player.greatPeopleThreshold(False)
+	iThreshold = player.greatPeopleThreshold(False) * 100
 	bestCity = None
 	for city in PlayerUtil.playerCities(player):
-		iRate = city.getGreatPeopleRate()
+		iRate = city.getTrueGreatPeopleRate()
 		if (iRate > 0):
-			iProgress = city.getGreatPeopleProgress()
+			iProgress = city.getGreatPeopleProgress() * 100
 			iTurns = (iThreshold - iProgress + iRate - 1) / iRate
 			if (iMinTurns is None or iTurns < iMinTurns):
 				iMinTurns = iTurns
@@ -216,7 +216,7 @@ def findMaxCity():
 	player = gc.getPlayer(gc.getGame().getActivePlayer())
 	bestCity = None
 	for city in PlayerUtil.playerCities(player):
-		iProgress = city.getGreatPeopleProgress()
+		iProgress = city.getGreatPeopleProgress() * 100
 		if (iProgress > iMaxProgress):
 			iMaxProgress = iProgress
 			bestCity = city
@@ -225,10 +225,10 @@ def findMaxCity():
 def getCityTurns(city):
 	if (city):
 		player = gc.getPlayer(city.getOwner())
-		iThreshold = player.greatPeopleThreshold(False)
-		iRate = city.getGreatPeopleRate()
+		iThreshold = player.greatPeopleThreshold(False) * 100
+		iRate = city.getTrueGreatPeopleRate()
 		if (iRate > 0):
-			iProgress = city.getGreatPeopleProgress()
+			iProgress = city.getGreatPeopleProgress() * 100
 			iTurns = (iThreshold - iProgress + iRate - 1) / iRate
 			return iTurns
 	return None
@@ -272,7 +272,7 @@ def getHoverText(eWidgetType, iData1, iData2, bOption):
 		return BugUtil.getText("TXT_KEY_MISC_GREAT_PERSON", (0, PlayerUtil.getActivePlayer().greatPeopleThreshold(False)))
 	iThreshold = gc.getPlayer(city.getOwner()).greatPeopleThreshold(False)
 	iProgress = city.getGreatPeopleProgress()
-	iRate = city.getGreatPeopleRate()
+	iRate = city.getTrueGreatPeopleRate()
 	szText = BugUtil.colorText(city.getName(), "COLOR_HIGHLIGHT_TEXT")
 	szText += u"\n"
 	szText += BugUtil.getText("TXT_KEY_MISC_GREAT_PERSON", (iProgress, iThreshold))

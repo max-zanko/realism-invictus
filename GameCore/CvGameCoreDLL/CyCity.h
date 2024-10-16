@@ -192,6 +192,7 @@ public:
 	int getNumGreatPeople();
 	int getBaseGreatPeopleRate();
 	long getGreatPeopleRate();
+	long getTrueGreatPeopleRate();	
 	int getTotalGreatPeopleRateModifier();
 	void changeBaseGreatPeopleRate(int iChange);
 	int getGreatPeopleRateModifier();

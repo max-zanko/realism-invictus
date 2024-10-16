@@ -1072,12 +1072,24 @@ Dynamic ={
 							
 							[["CIVIC_OLIGARCHY", "ERA_RENAISSANCE"],
 							["", "TXT_KEY_CIV_GREECE_RRE_DESC", "", "KEY_SHORT", "KEY_ADJ", "rre", "1"]],
+
+							[["CIVIC_OLIGARCHY", "LEADER_BASIL"],
+							["", "TXT_KEY_CIV_GREECE_REP_DESC", "", "KEY_SHORT", "KEY_ADJ", "rco", "1"]],
+							
+							[["CIVIC_OLIGARCHY", "LEADER_JOHN_II_KOMNENOS"],
+							["", "TXT_KEY_CIV_GREECE_REP_DESC", "", "KEY_SHORT", "KEY_ADJ", "rco", "1"]],
 							
 							[["CIVIC_OLIGARCHY"],
 							["", "TXT_KEY_CIV_GREECE_REP_DESC", "", "KEY_SHORT", "KEY_ADJ", "rep", "1"]],
 							
 							[["CIVIC_REPUBLIC", "ERA_RENAISSANCE"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "rev", "1"]],
+							
+							[["CIVIC_REPUBLIC", "LEADER_BASIL"],
+							["", "TXT_KEY_CIV_GREECE_REP2_DESC", "KEY_CAPITAL", "KEY_SHORT", "KEY_ADJ", "adb", "1"]],
+							
+							[["CIVIC_REPUBLIC", "LEADER_JOHN_II_KOMNENOS"],
+							["", "TXT_KEY_CIV_GREECE_REP2_DESC", "KEY_CAPITAL", "KEY_SHORT", "KEY_ADJ", "adb", "1"]],
 							
 							[["CIVIC_REPUBLIC"],
 							["", "TXT_KEY_CIV_GREECE_REP2_DESC", "KEY_CAPITAL", "KEY_SHORT", "KEY_ADJ", "ade", "1"]],

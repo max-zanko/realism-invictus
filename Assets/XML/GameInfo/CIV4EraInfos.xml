@@ -168,7 +168,7 @@
 			<iAnarchyPercent>67</iAnarchyPercent>
 			<iDiscoverHappiness>-1</iDiscoverHappiness>
 			<iDiscoverHealth>-1</iDiscoverHealth>
-			<iEventChancePerTurn>4</iEventChancePerTurn>
+			<iEventChancePerTurn>2</iEventChancePerTurn>
 			<iSoundtrackSpace>200</iSoundtrackSpace>
 			<bFirstSoundtrackFirst>0</bFirstSoundtrackFirst>
 			<EraInfoSoundtracks>
@@ -238,7 +238,7 @@
 			<iAnarchyPercent>67</iAnarchyPercent>
 			<iDiscoverHappiness>-1</iDiscoverHappiness>
 			<iDiscoverHealth>-1</iDiscoverHealth>
-			<iEventChancePerTurn>6</iEventChancePerTurn>
+			<iEventChancePerTurn>2</iEventChancePerTurn>
 			<iSoundtrackSpace>160</iSoundtrackSpace>
 			<bFirstSoundtrackFirst>0</bFirstSoundtrackFirst>
 			<EraInfoSoundtracks>
@@ -308,7 +308,7 @@
 			<iAnarchyPercent>100</iAnarchyPercent>
 			<iDiscoverHappiness>-1</iDiscoverHappiness>
 			<iDiscoverHealth>-1</iDiscoverHealth>
-			<iEventChancePerTurn>8</iEventChancePerTurn>
+			<iEventChancePerTurn>2</iEventChancePerTurn>
 			<iSoundtrackSpace>120</iSoundtrackSpace>
 			<bFirstSoundtrackFirst>0</bFirstSoundtrackFirst>
 			<EraInfoSoundtracks>
@@ -376,7 +376,7 @@
 			<iAnarchyPercent>100</iAnarchyPercent>
 			<iDiscoverHappiness>-1</iDiscoverHappiness>
 			<iDiscoverHealth>-1</iDiscoverHealth>
-			<iEventChancePerTurn>10</iEventChancePerTurn>
+			<iEventChancePerTurn>2</iEventChancePerTurn>
 			<iSoundtrackSpace>80</iSoundtrackSpace>
 			<bFirstSoundtrackFirst>0</bFirstSoundtrackFirst>
 			<EraInfoSoundtracks>
@@ -441,7 +441,7 @@
 			<iAnarchyPercent>100</iAnarchyPercent>
 			<iDiscoverHappiness>1</iDiscoverHappiness>
 			<iDiscoverHealth>1</iDiscoverHealth>
-			<iEventChancePerTurn>12</iEventChancePerTurn>
+			<iEventChancePerTurn>2</iEventChancePerTurn>
 			<iSoundtrackSpace>40</iSoundtrackSpace>
 			<bFirstSoundtrackFirst>0</bFirstSoundtrackFirst>
 			<EraInfoSoundtracks>

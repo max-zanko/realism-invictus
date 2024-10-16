@@ -522,9 +522,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MERCHANT_ADVENTURES</Tag>
-		<English>Merchant Adventures</English>
+		<English>Chartered Companies</English>
 		<German>
-			<Text>Kaufm&#228;nnisches Abenteuer</Text>
+			<Text>Handelskompanien</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -576,18 +576,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MARKET_RELATION</Tag>
-		<English>Market Relations</English>
+		<English>Economics</English>
 		<German>
-			<Text>Angebot und Nachfrage</Text>
+			<Text>Klassische Ökonomie</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MIXED_SAIL_ARMAMENT</Tag>
-		<English>Ship Rigging</English>
+		<English>Global Trade</English>
 		<German>
-			<Text>Verbesserte Takelung</Text>
+			<Text>Globaler Handel</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>

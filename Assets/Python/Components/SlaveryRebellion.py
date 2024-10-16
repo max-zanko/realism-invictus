@@ -211,7 +211,7 @@ def onCityDoTurn(argsList):
 		BugUtil.debug("Spawned %s rebel unit near %s" %(pRebellionUnit.getName(), szCityName))
 		
 		# Report the rebellion
-		CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), szRebellionMessage, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iUnitType).getButton(), gc.getInfoTypeForString("COLOR_RED"), iSpawnPlotX, iSpawnPlotY, true, true)
+	CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), szRebellionMessage, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iUnitType).getButton(), gc.getInfoTypeForString("COLOR_RED"), iSpawnPlotX, iSpawnPlotY, true, true)
 		
 		# Determine unit AI
 		#iRandAttackCityAI = gc.getGame().getSorenRandNum(100, "Chance of UNITAI_ATTACK_CITY rebellion unit")

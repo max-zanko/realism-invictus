@@ -1871,14 +1871,13 @@ class CvEventManager:
 		## Dynamic City Naming ##
 		#### messages - wonder captured start ####		
 		NumWonders = pCity.getNumWorldWonders
-		if NumWonders ()>0:
-			Counter = 0
+		if NumWonders > 0:
 			for i in range(gc.getNumBuildingInfos ()):
 				thisbuilding = gc.getBuildingInfo (i)
-				if pCity.getNumBuilding(i)>0:
+				if pCity.getNumBuilding(i) > 0:
 					iBuildingClass = thisbuilding.getBuildingClassType ()
 					thisbuildingclass = gc.getBuildingClassInfo (iBuildingClass)
-					if thisbuildingclass.getMaxGlobalInstances ()==1:
+					if thisbuildingclass.getMaxGlobalInstances () == 1:
 						ConquerPlayer = gc.getPlayer(pCity.getOwner())
 						iConquerTeam = ConquerPlayer.getTeam()
 						ConquerName = ConquerPlayer.getName ()
@@ -1899,13 +1898,13 @@ class CvEventManager:
 		#### destroy any buildings that aren't supposed to change hands ####
 		for j in range(gc.getNumBuildingInfos ()):
 			thisbuilding = gc.getBuildingInfo (j)
-			if pCity.getNumBuilding(j)>0:
+			if pCity.getNumBuilding(j) > 0:
 				if thisbuilding.isNeverCapture():
 					pCity.setNumRealBuilding(j,0)
 				elif (thisbuilding.getConquestProbability() == 0):
 					pCity.setNumRealBuilding(j,0)
 
-		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
+		if ((not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS)) or (gc.getPlayer(pCity.getOwner()).isBarbarian())):
 			pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_SUBJUGATION"), 1)
 
 	def onCityAcquiredAndKept(self, argsList):

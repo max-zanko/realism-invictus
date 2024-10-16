@@ -26,11 +26,11 @@ class BarbCiv:
 		self.iModifier			= 0.25 ## percentage modifier for barb settle chance 
 		self.iWorker		= gc.getInfoTypeForString("UNITCLASS_WORKER")
 		self.iSettler		= gc.getInfoTypeForString("UNITCLASS_SETTLER")
-		self.cityRadius =  15 ## for new barbarian settles, this is the maximum distance from the capital for other cities to join in
-		self.lateGame =  40 ## Percentage of a game's turns after which we're considered to be in the late game, and barbarian settlement chances are drastically reduced (basically, we're only talking about previously undiscovered landmasses at this point)
-		self.lateGameChange =  1000 ## The chance to settle in late game will be divided by this number
+		self.cityRadius = 15 ## for new barbarian settles, this is the maximum distance from the capital for other cities to join in
+		self.newWorldChange = 1000 ## The chance to settle in the New World (and elsewhere once all civs on a continent know Shipyards) will be divided by this number
+		self.newWorldMax = 10
 		self.LOG_BARB_SETTLE = True ## popup alert when new civ is formed from barb cities
-		self.LOG_DEBUG = False  ## enable debug log and functions
+		self.LOG_DEBUG = True  ## enable debug log and functions
 		self.SPAWN_DERIVATIVE = True ## allow derivative civs to spawn as settled barbarians
 		self.SETTLE_REMOTE = False ## allow barbarians to settle on landmasses without player cities 
 
@@ -43,7 +43,6 @@ class BarbCiv:
 		iCurrentNumber = CyGame().countCivPlayersAlive()
 		iHighNumber = CyGame().countCivPlayersEverAlive()
 		iLength = (CyGame().getEstimateEndTurn() / 7)								## Don't settle down until 1/7 of the game length has passed. 
-		iLate = (CyGame().getEstimateEndTurn() / 100 * self.lateGame)
 	
 #		iChance = 0
 #		iPopulation = 0
@@ -80,8 +79,16 @@ class BarbCiv:
 													if (pUnit.getOwner() != iBarbPlayer) and (pUnit.canAttack()):
 														bUnderSiege = True
 														break
+							else: 
+								continue
+							break
 						if bUnderSiege == True:
 							barbCityRemove.append(barbCityList[i])
+							continue 
+						# a rare but important case of a big city falling to barbarians; shouldn't settle immediately	
+						if (barbCityList[i].getNumBuilding(gc.getInfoTypeForString("BUILDING_SUBJUGATION")) > 0):
+							barbCityRemove.append(barbCityList[i])
+							continue 
 					for j in range(0,len(barbCityRemove)):		
 						barbCityList.remove(barbCityRemove[j])
 						
@@ -131,13 +138,33 @@ class BarbCiv:
 				eraMod = CyGame().getCurrentEra() - CyGame().getStartEra()/2.0
 				if( eraMod < .5 ) :
 					eraMod = .5
+				if maxListPop > 0:
+					if( self.LOG_DEBUG ) : print("  Potential barb capital, " + (barbCityTree[maxListIdx][0].GetCy().getName()))
+	
+				bNewWorld = False 
+				iCountAll = 0
+				iCountRen = 0
+
+				# If all civs on the landmass know Shipyards, we're likely in the New World	
+				if maxListPop > 0:
+					for iPlayer in xrange(gc.getMAX_PLAYERS()): 
+						pPlayer = gc.getPlayer(iPlayer)
+						if pPlayer.isAlive():
+							if (barbCityTree[maxListIdx][0].GetCy().area().getCitiesPerPlayer(iPlayer) > 0):
+								if (iPlayer != gc.getBARBARIAN_PLAYER()):
+									iCountAll += 1
+									if (gc.getTeam(pPlayer.getTeam()).isHasTech(gc.getInfoTypeForString("TECH_SHIPYARDS"))):
+										iCountRen += 1
+					if ((iCountAll > 0) and (iCountAll == iCountRen)):
+						bNewWorld = True
 
 				popChance = int(mod*numCitiesMod*gsm*eraMod*1.5*(pop*pop))
 
 				if( self.LOG_DEBUG ) : print("  BC - Barb odds: %d pop, "%(popChance))
 				
-				if (CyGame().getGameTurn() > iLate) : 
-					popChance /= self.lateGameChange
+				if (bNewWorld): 
+					popChance /= self.newWorldChange
+					popChance = min(popChance, self.newWorldMax) 
 
 	#			for i in range(CyMap().getIndexAfterLastArea()) :
 	#				area = CyMap().getArea(i)
@@ -186,7 +213,6 @@ class BarbCiv:
 						iNewCiv = -1
 						for iCiv in xrange(gc.getNumCivilizationInfos()):
 							if gc.getCivilizationInfo(iCiv).isPlayable() or ((gc.getCivilizationInfo(iCiv).isDerivative()) and (self.SPAWN_DERIVATIVE == True)): 
-								pCiv = gc.getPlayer(iCiv)
 								if CyGame().isCivEverActive(iCiv): continue
 								lCiv.append(iCiv)
 						if len(lCiv) == 0:

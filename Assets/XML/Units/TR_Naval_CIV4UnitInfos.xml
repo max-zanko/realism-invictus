@@ -10896,7 +10896,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_SEXTANT</TechType>
+				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -15418,7 +15418,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -15633,7 +15633,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -15848,7 +15848,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16063,7 +16063,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16278,7 +16278,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16493,7 +16493,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16708,7 +16708,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16926,7 +16926,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -17136,7 +17136,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -32214,7 +32214,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -32419,7 +32419,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -32629,7 +32629,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -32834,7 +32834,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -33049,7 +33049,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -33254,7 +33254,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -33464,7 +33464,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -33669,7 +33669,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -33874,7 +33874,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -34089,7 +34089,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -34294,7 +34294,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -34526,7 +34526,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -34731,7 +34731,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_MIXED_SAIL_ARMAMENT</TechType>
+				<TechType>TECH_DRYDOCK</TechType>
 				<TechType>TECH_MERCANTILISM</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
