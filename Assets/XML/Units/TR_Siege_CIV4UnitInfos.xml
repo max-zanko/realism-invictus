@@ -110,7 +110,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>0</iAIWeight>
 			<iCost>25</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -308,7 +308,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>0</iAIWeight>
 			<iCost>20</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -506,7 +506,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>50</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -708,7 +708,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>45</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -910,7 +910,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>45</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -1112,7 +1112,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>45</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -1314,7 +1314,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>65</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -1514,7 +1514,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -1705,7 +1705,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -1896,7 +1896,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -2091,7 +2091,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -2286,7 +2286,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -2481,7 +2481,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -2676,7 +2676,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>90</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -2876,7 +2876,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>90</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -3067,7 +3067,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -3267,7 +3267,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -3458,7 +3458,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -3649,7 +3649,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -3840,7 +3840,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>90</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -4032,7 +4032,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -4233,7 +4233,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -4431,7 +4431,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -4629,7 +4629,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -4827,7 +4827,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -5025,7 +5025,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -5223,7 +5223,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -5421,7 +5421,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -5619,7 +5619,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -5817,7 +5817,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -6015,7 +6015,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -6213,7 +6213,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -6411,7 +6411,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -6609,7 +6609,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -6807,7 +6807,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -7005,7 +7005,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -7203,7 +7203,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -7401,7 +7401,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -7599,7 +7599,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -7797,7 +7797,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -7995,7 +7995,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -8193,7 +8193,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -8391,7 +8391,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -8589,7 +8589,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -8788,7 +8788,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -8986,7 +8986,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -9184,7 +9184,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -9382,7 +9382,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -9582,7 +9582,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>105</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -9779,7 +9779,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -9975,7 +9975,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -10171,7 +10171,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -10367,7 +10367,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -10563,7 +10563,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -10759,7 +10759,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -10955,7 +10955,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -11151,7 +11151,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>145</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -11347,7 +11347,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -11543,7 +11543,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -11739,7 +11739,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -11935,7 +11935,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -12131,7 +12131,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -12328,7 +12328,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -12524,7 +12524,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>130</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -12722,7 +12722,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -12917,7 +12917,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -13112,7 +13112,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -13307,7 +13307,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -13502,7 +13502,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -13697,7 +13697,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -13892,7 +13892,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -14087,7 +14087,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -14282,7 +14282,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -14477,7 +14477,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -14678,7 +14678,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>180</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -14875,7 +14875,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>180</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -15072,7 +15072,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>180</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -15269,7 +15269,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>180</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -15464,7 +15464,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>180</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -15659,7 +15659,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>180</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -15854,7 +15854,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>180</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -16049,7 +16049,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>180</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -16244,7 +16244,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>180</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -16443,7 +16443,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -16638,7 +16638,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -16833,7 +16833,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -17028,7 +17028,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -17227,7 +17227,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -17422,7 +17422,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -17617,7 +17617,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -17812,7 +17812,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -18007,7 +18007,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -18202,7 +18202,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -18397,7 +18397,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -18592,7 +18592,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -18787,7 +18787,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -18982,7 +18982,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>210</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -19181,7 +19181,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>235</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -19376,7 +19376,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>235</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -19571,7 +19571,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>235</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -19766,7 +19766,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>235</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -19961,7 +19961,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -20152,7 +20152,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -20343,7 +20343,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -20534,7 +20534,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -20725,7 +20725,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -20921,7 +20921,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -21112,7 +21112,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -21303,7 +21303,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -21499,7 +21499,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -21690,7 +21690,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -21881,7 +21881,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -22077,7 +22077,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -22268,7 +22268,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -22459,7 +22459,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -22655,7 +22655,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -22851,7 +22851,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -23047,7 +23047,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -23243,7 +23243,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -23435,7 +23435,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -23626,7 +23626,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -23817,7 +23817,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -24015,7 +24015,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>285</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -24204,7 +24204,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -24392,7 +24392,7 @@
 			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>155</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -24576,7 +24576,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>275</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -24764,7 +24764,7 @@
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>315</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>

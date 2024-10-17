@@ -1568,9 +1568,9 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 				int iCollateralPercentage = 100 * pUnit->getUnitInfo().getCollateralDamageLimit() / GC.getMAX_HIT_POINTS();
 				int iCollateralUnits = pUnit->getUnitInfo().getCollateralDamageMaxUnits();
 				if (iCollateralUnits == 1)
-					szString.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE_SINGLE", iCollateralUnits, iCollateralPercentage));
+					szString.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE_SINGLE", iCollateralPercentage));
 				else
-					szString.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE", iCollateralUnits, iCollateralPercentage));
+					szString.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE", iCollateralPercentage, iCollateralUnits));
 			}
 			else
 			{

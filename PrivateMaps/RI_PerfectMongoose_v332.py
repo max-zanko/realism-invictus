@@ -592,10 +592,10 @@ class MapConstants:
 		self.upLiftExponent  = 4
 		self.polarRainBoost  = 0.0
 
-		self.northAttenuationFactor = 0.5
-		self.northAttenuationRange  = 0.05 #percent of the map height.
-		self.southAttenuationFactor = 0.5
-		self.southAttenuationRange  = 0.05
+		self.northAttenuationFactor = 0.8
+		self.northAttenuationRange  = 0.1 #percent of the map height.
+		self.southAttenuationFactor = 0.8
+		self.southAttenuationRange  = 0.1
 
 		# east west attenuation may be desired for flat maps.
 		self.eastAttenuationFactor = 0.0
@@ -625,7 +625,7 @@ class MapConstants:
 
 		#Size of largest map increment to begin midpoint displacement. Must
 		#be a power of 2.
-		self.hmMaxGrain = 16
+		self.hmMaxGrain = 32
 
 		#These are not mountain peaks, but points on the height map initialized
 		#to 1.0 before the midpoint displacement process begins. This sets the
@@ -643,24 +643,24 @@ class MapConstants:
 		self.hmNumberOfPlates = int(round(math.sqrt(self.hmWidth * self.hmHeight) / 8))
 
 		#Influence of the plate map, or how much of it is added to the height map.
-		self.plateMapScale = 1.4
+		self.plateMapScale = 1.2
 
 		#Minimun distance from one plate seed to another
-		self.minSeedRange = 15
+		self.minSeedRange = 12
 
 		#Minimum distance from a plate seed to edge of map
 		self.minEdgeRange = 5
 
 		#Chance for plates to grow. Higher chance tends to make more regular
 		#shapes. Lower chance makes more irregular shapes and takes longer.
-		self.plateGrowthChanceX = 0.5
-		self.plateGrowthChanceY = 0.5
+		self.plateGrowthChanceX = 0.55
+		self.plateGrowthChanceY = 0.55
 
 		#This sets the amount that tectonic plates differ in altitude.
 		self.plateStagger = 0.2
 
 		#This sets the max amount a plate can be staggered up to on the heightmap
-		self.plateStaggerRange = 1.0
+		self.plateStaggerRange = 0.7
 
 		#This is the chance for a plate to sink into the water when it is on map edge
 		self.chanceForWaterEdgePlate = 0.8

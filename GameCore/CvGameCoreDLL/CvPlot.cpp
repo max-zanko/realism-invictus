@@ -3158,16 +3158,19 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 					{
 						if (!bTestCanMove || (pLoopUnit->canMove() && !(pLoopUnit->isCargo())))
 						{
-							if ((pAttacker == NULL) || (pAttacker->getDomainType() != DOMAIN_AIR) || (pLoopUnit->getDamage() < pAttacker->airCombatLimit()))
+							if (!bRanged || (bRanged && (pAttacker->airCombatLimit() > pLoopUnit->getDamage())))
 							{
-								// UncutDragon
-								// original
-								//if (pLoopUnit->isBetterDefenderThan(pBestUnit, pAttacker))
-								// modified (added extra parameter)
-								if (pLoopUnit->isBetterDefenderThan(pBestUnit, pAttacker, &iBestUnitRank, bRanged))
-								// /UncutDragon
+								if ((pAttacker == NULL) || (pAttacker->getDomainType() != DOMAIN_AIR) || (pLoopUnit->getDamage() < pAttacker->airCombatLimit()))
 								{
-									pBestUnit = pLoopUnit;
+									// UncutDragon
+									// original
+									//if (pLoopUnit->isBetterDefenderThan(pBestUnit, pAttacker))
+									// modified (added extra parameter)
+									if (pLoopUnit->isBetterDefenderThan(pBestUnit, pAttacker, &iBestUnitRank, bRanged))
+									// /UncutDragon
+									{
+										pBestUnit = pLoopUnit;
+									}
 								}
 							}
 						}

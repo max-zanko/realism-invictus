@@ -2259,6 +2259,18 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 	}
 	iTheirDefense = iTheirDefense * iAssetValue / std::max(1, iAssetValue + iCargoAssetValue);
 
+	if (bRanged)
+	{
+		if (pDefender->getDamage() < pAttacker->airCombatLimit())
+		{
+			iTheirDefense = 0;
+		}
+		if (getDamage() < pAttacker->airCombatLimit())
+		{
+			iOurDefense = 0;
+		}
+	}
+
 	if (iOurDefense == iTheirDefense)
 	{
 		if (NO_UNIT == getLeaderUnitType() && NO_UNIT != pDefender->getLeaderUnitType())

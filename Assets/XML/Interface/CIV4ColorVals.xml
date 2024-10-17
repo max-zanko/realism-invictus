@@ -1110,9 +1110,9 @@
 		</ColorVal>	
 		<ColorVal>
 			<Type>COLOR_PLAYER_POLAND_TEXT</Type>
-			<fRed>0.83</fRed>
-			<fGreen>0.13</fGreen>
-			<fBlue>0.24</fBlue>
+			<fRed>0.73</fRed>
+			<fGreen>0.23</fGreen>
+			<fBlue>0.31</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
