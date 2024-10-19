@@ -4478,7 +4478,8 @@
 			<iGlobalPopulationChange>0</iGlobalPopulationChange>
 			<iFreeTechs>0</iFreeTechs>
 			<iDefense>0</iDefense>
-			<iObsoleteSafeDefense>100</iObsoleteSafeDefense>
+			<iNaturalDefense>100</iNaturalDefense>
+			<iObsoleteSafeDefense>0</iObsoleteSafeDefense>
 			<iBombardDefense>0</iBombardDefense>
 			<iObsoleteSafeBombardDefense>0</iObsoleteSafeBombardDefense>
 			<iAllCityDefense>0</iAllCityDefense>

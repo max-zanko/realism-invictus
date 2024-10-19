@@ -625,6 +625,8 @@ public:
 
 	int getBuildingDefense() const;												// Exposed to Python
 	void changeBuildingDefense(int iChange);
+	int getBuildingNaturalDefense() const;										
+	void changeBuildingNaturalDefense(int iChange);	
 // BUG - Building Additional Defense - start
 	int getAdditionalDefenseByBuilding(BuildingTypes eBuilding) const;
 // BUG - Building Additional Defense - start
@@ -786,6 +788,7 @@ public:
 	int getPopulationTradeModifier() const;
 	int getPeaceTradeModifier(TeamTypes eTeam) const;
 	int getBaseTradeProfit(CvCity* pCity) const;
+	int calculateTradeProfitTimes100(CvCity* pCity) const;															// Exposed to Python
 	int calculateTradeProfit(CvCity* pCity) const;								// Exposed to Python
 	int calculateTradeYield(YieldTypes eIndex, int iTradeProfit) const;			// Exposed to Python
 	void setTradeYield(YieldTypes eIndex, int iNewValue);
@@ -1392,6 +1395,7 @@ protected:
 	int m_iTradeRouteModifier;
 	int m_iForeignTradeRouteModifier;
 	int m_iBuildingDefense;
+	int m_iBuildingNaturalDefense;	
 	int m_iBuildingBombardDefense;
 	int m_iFreeExperience;
 	int m_iCurrAirlift;

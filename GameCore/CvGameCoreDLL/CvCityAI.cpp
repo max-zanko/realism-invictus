@@ -4315,6 +4315,8 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 					// defence bonus
 					iTemp += std::max(0, std::min((bRemove ? 0 : defenseModifier) + getBuildingDefense() - getNaturalDefense() - 10, defenseModifier)) / 4;
 					// MOD - END - Obsolete Defense
+					
+					iTemp += kBuilding.getNaturalDefenseModifier();
 
 					iTemp *= (bWarPlan ? 3 : 2);
 					iTemp /= 3;

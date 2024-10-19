@@ -353,7 +353,7 @@ public:
 	int getYieldRateModifier(int /*YieldTypes*/ eIndex);
 	int getTradeYield(int /*YieldTypes*/ eIndex);
 	int totalTradeModifier();
-
+	int calculateTradeProfitTimes100(CyCity* pCity);
 	int calculateTradeProfit(CyCity* pCity);
 	int calculateTradeYield(int /*YieldTypes*/ eIndex, int iTradeProfit);
 

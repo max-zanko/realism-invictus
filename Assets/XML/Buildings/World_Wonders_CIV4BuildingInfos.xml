@@ -17855,7 +17855,7 @@
 			<iFreeTechs>0</iFreeTechs>
 			<iDefense>50</iDefense>
 			<iObsoleteSafeDefense>0</iObsoleteSafeDefense>
-			<iBombardDefense>50</iBombardDefense>
+			<iBombardDefense>25</iBombardDefense>
 			<iObsoleteSafeBombardDefense>0</iObsoleteSafeBombardDefense>
 			<iAllCityDefense>0</iAllCityDefense>
 			<iEspionageDefense>0</iEspionageDefense>

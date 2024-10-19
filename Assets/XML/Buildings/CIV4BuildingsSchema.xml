@@ -213,6 +213,7 @@
 	<ElementType name="iGlobalPopulationChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iFreeTechs" content="textOnly" dt:type="int"/>
 	<ElementType name="iDefense" content="textOnly" dt:type="int"/>
+	<ElementType name="iNaturalDefense" content="textOnly" dt:type="int"/>
 	<!-- MOD - START - Obsolete Defense -->
 	<ElementType name="iObsoleteSafeDefense" content="textOnly" dt:type="int"/>
 	<!-- MOD - END - Obsolete Defense -->
@@ -730,6 +731,7 @@
 		<element type="iGlobalPopulationChange"/>
 		<element type="iFreeTechs"/>
 		<element type="iDefense"/>
+		<element type="iNaturalDefense" minOccurs="0"/>
 		<!-- MOD - START - Obsolete Defense -->
 		<element type="iObsoleteSafeDefense"/>
 		<!-- MOD - END - Obsolete Defense -->

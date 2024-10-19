@@ -1590,6 +1590,11 @@ int CyCity::totalTradeModifier()
 	return m_pCity ? m_pCity->totalTradeModifier() : -1;
 }
 
+int CyCity::calculateTradeProfitTimes100(CyCity* pCity)
+{
+	return m_pCity ? m_pCity->calculateTradeProfitTimes100(pCity->getCity()) : -1;
+}
+
 int CyCity::calculateTradeProfit(CyCity* pCity)
 {
 	return m_pCity ? m_pCity->calculateTradeProfit(pCity->getCity()) : -1;

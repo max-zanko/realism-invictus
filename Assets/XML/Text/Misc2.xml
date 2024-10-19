@@ -951,4 +951,13 @@
 		<English>[NEWLINE][ICON_BULLET]Requires Coast</English>
 		<German>[NEWLINE][ICON_BULLET]Erfordert Küste</German>
 	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NATURAL_DEFENSE_MOD</Tag>
+		<English>[ICON_BULLET]%d1_Mod%% Defense (Against All Units)</English>
+		<French>[ICON_BULLET]%d1_Mod%% en d&#233;fense (Contre toutes les unit&#233;s)</French>
+		<German>[ICON_BULLET]%d1_Mod%% Verteidigung (gegen alle Einheiten)</German>
+		<Italian>[ICON_BULLET]%d1_Mod%% alla difesa (Contro tutte le unità)</Italian>
+		<Spanish>[ICON_BULLET]%d1_Mod%% a la defensa (Contra todas las unidades)</Spanish>
+	</TEXT>	
+	
 </Civ4GameText>

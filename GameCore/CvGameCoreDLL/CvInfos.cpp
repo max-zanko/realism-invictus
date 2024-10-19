@@ -10147,6 +10147,7 @@ m_iGlobalEpidemicModifier(0),
 m_iGlobalPopulationChange(0),
 m_iFreeTechs(0),
 m_iDefenseModifier(0),
+m_iNaturalDefenseModifier(0),
 // MOD - START - Obsolete Defense
 m_iObsoleteSafeDefenseModifier(0),
 // MOD - END - Obsolete Defense
@@ -11026,6 +11027,11 @@ int CvBuildingInfo::getFreeTechs() const
 int CvBuildingInfo::getDefenseModifier() const
 {
 	return m_iDefenseModifier;
+}
+
+int CvBuildingInfo::getNaturalDefenseModifier() const
+{
+	return m_iNaturalDefenseModifier;
 }
 
 // MOD - START - Obsolete Defense
@@ -12734,6 +12740,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iGlobalPopulationChange);
 	stream->Read(&m_iFreeTechs);
 	stream->Read(&m_iDefenseModifier);
+	stream->Read(&m_iNaturalDefenseModifier);	
 	// MOD - START - Obsolete Defense
 	stream->Read(&m_iObsoleteSafeDefenseModifier);
 	// MOD - END - Obsolete Defense
@@ -13491,6 +13498,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iGlobalPopulationChange);
 	stream->Write(m_iFreeTechs);
 	stream->Write(m_iDefenseModifier);
+	stream->Write(m_iNaturalDefenseModifier);	
 	// MOD - START - Obsolete Defense
 	stream->Write(m_iObsoleteSafeDefenseModifier);
 	// MOD - END - Obsolete Defense
@@ -14140,6 +14148,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iGlobalPopulationChange, "iGlobalPopulationChange");
 	pXML->GetChildXmlValByName(&m_iFreeTechs, "iFreeTechs");
 	pXML->GetChildXmlValByName(&m_iDefenseModifier, "iDefense");
+	pXML->GetChildXmlValByName(&m_iNaturalDefenseModifier, "iNaturalDefense");	
 	// MOD - START - Obsolete Defense
 	pXML->GetChildXmlValByName(&m_iObsoleteSafeDefenseModifier, "iObsoleteSafeDefense");
 	// MOD - END - Obsolete Defense

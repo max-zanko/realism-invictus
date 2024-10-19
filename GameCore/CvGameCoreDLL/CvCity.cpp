@@ -536,6 +536,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iTradeRouteModifier = 0;
 	m_iForeignTradeRouteModifier = 0;
 	m_iBuildingDefense = 0;
+	m_iBuildingNaturalDefense = 0;	
 	m_iBuildingBombardDefense = 0;
 	m_iFreeExperience = 0;
 	m_iCurrAirlift = 0;
@@ -4441,6 +4442,7 @@ void CvCity::processBuildingExistence(BuildingTypes eBuilding, int iChange)
 	changeBuildingDefense(kBuilding.getObsoleteSafeDefenseModifier() * iChange);
 	changeBuildingBombardDefense(kBuilding.getObsoleteSafeBombardDefenseModifier() * iChange);
 	// MOD - END - Obsolete Defense
+	changeBuildingNaturalDefense(kBuilding.getNaturalDefenseModifier() * iChange);
 
 	changeBaseGreatPeopleRate(kBuilding.getGreatPeopleRateChange() * iChange);
 
@@ -9084,6 +9086,25 @@ void CvCity::changeBuildingDefense(int iChange)
 	}
 }
 
+int CvCity::getBuildingNaturalDefense() const
+{
+	return m_iBuildingNaturalDefense;
+}
+
+
+void CvCity::changeBuildingNaturalDefense(int iChange)
+{
+	if (iChange != 0)
+	{
+		m_iBuildingNaturalDefense = (m_iBuildingNaturalDefense + iChange);
+		FAssert(getBuildingNaturalDefense() >= 0);
+
+		setInfoDirty(true);
+
+		plot()->plotAction(PUF_makeInfoBarDirty);
+	}
+}
+
 // BUG - Building Additional Defense - start
 // MOD - START - Building Replacement
 // MOD - START - Obsolete Defense
@@ -9379,12 +9400,14 @@ bool CvCity::isBombardable(const CvUnit* pUnit) const
 
 int CvCity::getNaturalDefense() const
 {
-	if (getCultureLevel() == NO_CULTURELEVEL)
+	int iNaturalDefense = 0;
+	if (getCultureLevel() != NO_CULTURELEVEL)
 	{
-		return 0;
+		iNaturalDefense += GC.getCultureLevelInfo(getCultureLevel()).getCityDefenseModifier();
 	}
+	iNaturalDefense += getBuildingNaturalDefense();
 
-	return GC.getCultureLevelInfo(getCultureLevel()).getCityDefenseModifier();
+	return iNaturalDefense;
 }
 
 
@@ -10265,11 +10288,7 @@ int CvCity::getAdditionalBaseYieldRateByBuilding(YieldTypes eIndex, BuildingType
 		int iTotalTradeYield = 0;
 		int iNewTotalTradeYield = 0;
 // BUG - Fractional Trade Routes - start
-#ifdef _MOD_FRACTRADE
 		int iTradeProfitDivisor = 100;
-#else
-		int iTradeProfitDivisor = 10000;
-#endif
 // BUG - Fractional Trade Routes - end
 
 		for (int iI = 0; iI < getTradeRoutes(); ++iI)
@@ -10293,10 +10312,8 @@ int CvCity::getAdditionalBaseYieldRateByBuilding(YieldTypes eIndex, BuildingType
 		}
 
 // BUG - Fractional Trade Routes - start
-#ifdef _MOD_FRACTRADE
 		iTotalTradeYield /= 100;
 		iNewTotalTradeYield /= 100;
-#endif
 // BUG - Fractional Trade Routes - end
 		iExtraRate += iNewTotalTradeYield - iTotalTradeYield;
 	}
@@ -10817,14 +10834,29 @@ int CvCity::getBaseTradeProfit(CvCity* pCity) const
 	return iProfit;
 }
 
-int CvCity::calculateTradeProfit(CvCity* pCity) const
+// Note: getBaseTradeProfit() already returns a times-100 value.
+
+/*
+ * Returns the fractional (times 100) trade profit for the route to the given city.
+ */
+int CvCity::calculateTradeProfitTimes100(CvCity* pCity) const
 {
 	int iProfit = getBaseTradeProfit(pCity);
 
 	iProfit *= totalTradeModifier(pCity);
-	iProfit /= 10000;
+	iProfit /= 100;
 
 	return iProfit;
+}
+
+/*
+ * Returns the truncated trade profit for the route to the given city.
+ *
+ * This function is kept only for old Python code.
+ */
+int CvCity::calculateTradeProfit(CvCity* pCity) const
+{
+	return calculateTradeProfitTimes100(pCity) / 100;
 }
 
 
@@ -15236,7 +15268,7 @@ void CvCity::updateTradeRoutes()
 						{
 							if (pLoopCity->plotGroup(getOwnerINLINE()) == plotGroup(getOwnerINLINE()) || GC.getDefineINT("IGNORE_PLOT_GROUP_FOR_TRADE_ROUTES"))
 							{
-								iValue = calculateTradeProfit(pLoopCity);
+								iValue = calculateTradeProfitTimes100(pLoopCity);
 
 								for (iJ = 0; iJ < iTradeRoutes; iJ++)
 								{
@@ -15272,13 +15304,13 @@ void CvCity::updateTradeRoutes()
 		{
 			pLoopCity->setTradeRoute(getOwnerINLINE(), true);
 
-			iTradeProfit += calculateTradeProfit(pLoopCity);
+			iTradeProfit += calculateTradeProfitTimes100(pLoopCity);
 		}
 	}
 
 	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
-		setTradeYield(((YieldTypes)iI), calculateTradeYield(((YieldTypes)iI), iTradeProfit)); // XXX could take this out if handled when CvPlotGroup changes...
+		setTradeYield(((YieldTypes)iI), calculateTradeYield(((YieldTypes)iI), iTradeProfit) / 100); // XXX could take this out if handled when CvPlotGroup changes...
 	}
 
 	SAFE_DELETE_ARRAY(paiBestValue);
@@ -17127,6 +17159,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iTradeRouteModifier);
 	pStream->Read(&m_iForeignTradeRouteModifier);
 	pStream->Read(&m_iBuildingDefense);
+	pStream->Read(&m_iBuildingNaturalDefense);	
 	pStream->Read(&m_iBuildingBombardDefense);
 	pStream->Read(&m_iFreeExperience);
 	pStream->Read(&m_iCurrAirlift);
@@ -17452,6 +17485,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iTradeRouteModifier);
 	pStream->Write(m_iForeignTradeRouteModifier);
 	pStream->Write(m_iBuildingDefense);
+	pStream->Write(m_iBuildingNaturalDefense);	
 	pStream->Write(m_iBuildingBombardDefense);
 	pStream->Write(m_iFreeExperience);
 	pStream->Write(m_iCurrAirlift);

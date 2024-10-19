@@ -9711,6 +9711,10 @@
 					<UnitType>UNIT_WAR_GALLEY_GREECE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_GALLIOT</UnitClassType>
+					<UnitType>UNIT_GALLIOT_GREEK</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_CORVETTE</UnitClassType>
 					<UnitType>UNIT_CORVETTE_ALLIED</UnitType>
 				</Unit>

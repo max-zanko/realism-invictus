@@ -13018,6 +13018,12 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_DEFENSE_MOD", defenseModifier));
 	}
+	
+	if (kBuilding.getNaturalDefenseModifier() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_NATURAL_DEFENSE_MOD", kBuilding.getNaturalDefenseModifier()));
+	}	
 
 	int bombardDefenseModifier = kBuilding.getBombardDefenseModifier() + kBuilding.getObsoleteSafeBombardDefenseModifier();
 	if (bombardDefenseModifier != 0)
@@ -22330,14 +22336,15 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 			FAssert(pCity->totalTradeModifier(pOtherCity) == iModifier);
 
 			iProfit *= iModifier;
-			iProfit /= 10000;
-
-			FAssert(iProfit == pCity->calculateTradeProfit(pOtherCity));
+			iProfit /= 100;
+			FAssert(iProfit == pCity->calculateTradeProfitTimes100(pOtherCity));
 
 			szBuffer.append(SEPARATOR);
 
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_TOTAL", iProfit));
+			CvWString szProfit;
+			szProfit.Format(L"%d.%02d", iProfit / 100, iProfit % 100);
+			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_TOTAL_FRACTIONAL", szProfit.GetCString()));
 		}
 	}
 }

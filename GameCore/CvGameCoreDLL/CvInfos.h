@@ -2490,6 +2490,7 @@ public:
 	int getGlobalPopulationChange() const;				// Exposed to Python
 	int getFreeTechs() const;				// Exposed to Python
 	int getDefenseModifier() const;					// Exposed to Python
+	int getNaturalDefenseModifier() const;	
 	// MOD - START - Obsolete Defense
 	int getObsoleteSafeDefenseModifier() const;					// Exposed to Python
 	// MOD - END - Obsolete Defense
@@ -2940,6 +2941,7 @@ protected:
 	int m_iGlobalPopulationChange;
 	int m_iFreeTechs;
 	int m_iDefenseModifier;
+	int m_iNaturalDefenseModifier;	
 	// MOD - START - Obsolete Defense
 	int m_iObsoleteSafeDefenseModifier;
 	// MOD - END - Obsolete Defense
