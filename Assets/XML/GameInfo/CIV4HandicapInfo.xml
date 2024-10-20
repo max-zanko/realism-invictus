@@ -214,7 +214,7 @@
 			<Type>HANDICAP_NOBLE</Type>
 			<Description>TXT_KEY_HANDICAP_NOBLE</Description>
 			<Help>TXT_KEY_HANDICAP_NOBLE_HELP</Help>
-			<iFreeWinsVsBarbs>0</iFreeWinsVsBarbs>
+			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>90</iAnimalAttackProb>
 			<iStartingLocPercent>40</iStartingLocPercent>
 			<iAdvancedStartPointsMod>100</iAdvancedStartPointsMod>
@@ -307,7 +307,7 @@
 			<Type>HANDICAP_PRINCE</Type>
 			<Description>TXT_KEY_HANDICAP_PRINCE</Description>
 			<Help>TXT_KEY_HANDICAP_PRINCE_HELP</Help>
-			<iFreeWinsVsBarbs>0</iFreeWinsVsBarbs>
+			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>90</iAnimalAttackProb>
 			<iStartingLocPercent>50</iStartingLocPercent>
 			<iAdvancedStartPointsMod>95</iAdvancedStartPointsMod>
@@ -351,7 +351,7 @@
 			<iAIStartingUnitMultiplier>0</iAIStartingUnitMultiplier>
 			<iAIStartingDefenseUnits>0</iAIStartingDefenseUnits>
 			<iAIStartingWorkerUnits>0</iAIStartingWorkerUnits>
-			<iAIStartingExploreUnits>1</iAIStartingExploreUnits>
+			<iAIStartingExploreUnits>0</iAIStartingExploreUnits>
 			<iBarbarianDefenders>3</iBarbarianDefenders>
 			<iAIDeclareWarProb>100</iAIDeclareWarProb>
 			<iAIWorkRateModifier>10</iAIWorkRateModifier>
@@ -400,7 +400,7 @@
 			<Type>HANDICAP_MONARCH</Type>
 			<Description>TXT_KEY_HANDICAP_MONARCH</Description>
 			<Help>TXT_KEY_HANDICAP_MONARCH_HELP</Help>
-			<iFreeWinsVsBarbs>0</iFreeWinsVsBarbs>
+			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>95</iAnimalAttackProb>
 			<iStartingLocPercent>60</iStartingLocPercent>
 			<iAdvancedStartPointsMod>90</iAdvancedStartPointsMod>
@@ -444,7 +444,7 @@
 			<iAIStartingUnitMultiplier>0</iAIStartingUnitMultiplier>
 			<iAIStartingDefenseUnits>1</iAIStartingDefenseUnits>
 			<iAIStartingWorkerUnits>1</iAIStartingWorkerUnits>
-			<iAIStartingExploreUnits>1</iAIStartingExploreUnits>
+			<iAIStartingExploreUnits>0</iAIStartingExploreUnits>
 			<iBarbarianDefenders>4</iBarbarianDefenders>
 			<iAIDeclareWarProb>100</iAIDeclareWarProb>
 			<iAIWorkRateModifier>20</iAIWorkRateModifier>
@@ -498,7 +498,7 @@
 			<Type>HANDICAP_EMPEROR</Type>
 			<Description>TXT_KEY_HANDICAP_EMPEROR</Description>
 			<Help>TXT_KEY_HANDICAP_EMPEROR_HELP</Help>
-			<iFreeWinsVsBarbs>0</iFreeWinsVsBarbs>
+			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>98</iAnimalAttackProb>
 			<iStartingLocPercent>70</iStartingLocPercent>
 			<iAdvancedStartPointsMod>85</iAdvancedStartPointsMod>
@@ -542,7 +542,7 @@
 			<iAIStartingUnitMultiplier>0</iAIStartingUnitMultiplier>
 			<iAIStartingDefenseUnits>2</iAIStartingDefenseUnits>
 			<iAIStartingWorkerUnits>1</iAIStartingWorkerUnits>
-			<iAIStartingExploreUnits>1</iAIStartingExploreUnits>
+			<iAIStartingExploreUnits>0</iAIStartingExploreUnits>
 			<iBarbarianDefenders>4</iBarbarianDefenders>
 			<iAIDeclareWarProb>100</iAIDeclareWarProb>
 			<iAIWorkRateModifier>35</iAIWorkRateModifier>
@@ -600,7 +600,7 @@
 			<Type>HANDICAP_IMMORTAL</Type>
 			<Description>TXT_KEY_HANDICAP_IMMORTAL</Description>
 			<Help>TXT_KEY_HANDICAP_IMMORTAL_HELP</Help>
-			<iFreeWinsVsBarbs>0</iFreeWinsVsBarbs>
+			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>99</iAnimalAttackProb>
 			<iStartingLocPercent>80</iStartingLocPercent>
 			<iAdvancedStartPointsMod>80</iAdvancedStartPointsMod>
@@ -644,7 +644,7 @@
 			<iAIStartingUnitMultiplier>0</iAIStartingUnitMultiplier>
 			<iAIStartingDefenseUnits>3</iAIStartingDefenseUnits>
 			<iAIStartingWorkerUnits>2</iAIStartingWorkerUnits>
-			<iAIStartingExploreUnits>1</iAIStartingExploreUnits>
+			<iAIStartingExploreUnits>0</iAIStartingExploreUnits>
 			<iBarbarianDefenders>5</iBarbarianDefenders>
 			<iAIDeclareWarProb>100</iAIDeclareWarProb>
 			<iAIWorkRateModifier>50</iAIWorkRateModifier>
@@ -706,7 +706,7 @@
 			<Type>HANDICAP_TITAN</Type>
 			<Description>TXT_KEY_HANDICAP_TITAN</Description>
 			<Help>TXT_KEY_HANDICAP_TITAN_HELP</Help>
-			<iFreeWinsVsBarbs>0</iFreeWinsVsBarbs>
+			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>99</iAnimalAttackProb>
 			<iStartingLocPercent>90</iStartingLocPercent>
 			<iAdvancedStartPointsMod>75</iAdvancedStartPointsMod>
@@ -750,7 +750,7 @@
 			<iAIStartingUnitMultiplier>0</iAIStartingUnitMultiplier>
 			<iAIStartingDefenseUnits>4</iAIStartingDefenseUnits>
 			<iAIStartingWorkerUnits>2</iAIStartingWorkerUnits>
-			<iAIStartingExploreUnits>1</iAIStartingExploreUnits>
+			<iAIStartingExploreUnits>0</iAIStartingExploreUnits>
 			<iBarbarianDefenders>5</iBarbarianDefenders>
 			<iAIDeclareWarProb>100</iAIDeclareWarProb>
 			<iAIWorkRateModifier>75</iAIWorkRateModifier>
@@ -812,7 +812,7 @@
 			<Type>HANDICAP_DEITY</Type>
 			<Description>TXT_KEY_HANDICAP_DEITY</Description>
 			<Help>TXT_KEY_HANDICAP_DEITY_HELP</Help>
-			<iFreeWinsVsBarbs>0</iFreeWinsVsBarbs>
+			<iFreeWinsVsBarbs>2</iFreeWinsVsBarbs>
 			<iAnimalAttackProb>100</iAnimalAttackProb>
 			<iStartingLocPercent>90</iStartingLocPercent>
 			<iAdvancedStartPointsMod>75</iAdvancedStartPointsMod>
@@ -856,7 +856,7 @@
 			<iAIStartingUnitMultiplier>1</iAIStartingUnitMultiplier>
 			<iAIStartingDefenseUnits>6</iAIStartingDefenseUnits>
 			<iAIStartingWorkerUnits>2</iAIStartingWorkerUnits>
-			<iAIStartingExploreUnits>1</iAIStartingExploreUnits>
+			<iAIStartingExploreUnits>0</iAIStartingExploreUnits>
 			<iBarbarianDefenders>5</iBarbarianDefenders>
 			<iAIDeclareWarProb>100</iAIDeclareWarProb>
 			<iAIWorkRateModifier>100</iAIWorkRateModifier>

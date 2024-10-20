@@ -14856,7 +14856,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -15044,7 +15044,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -15240,7 +15240,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -15448,7 +15448,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -15636,7 +15636,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -15847,7 +15847,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16040,7 +16040,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16243,7 +16243,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16431,7 +16431,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16619,7 +16619,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -16817,7 +16817,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -17005,7 +17005,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -17193,7 +17193,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -17381,7 +17381,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -17577,7 +17577,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -17773,7 +17773,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -17969,7 +17969,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -18170,7 +18170,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -18373,7 +18373,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -18570,7 +18570,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -18758,7 +18758,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -18961,7 +18961,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -19149,7 +19149,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -19337,7 +19337,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -19530,7 +19530,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -19732,7 +19732,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -19945,7 +19945,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -20133,7 +20133,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -20331,7 +20331,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -20531,7 +20531,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -20719,7 +20719,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -20907,7 +20907,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -21095,7 +21095,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -21293,7 +21293,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -21477,7 +21477,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -21693,7 +21693,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -21881,7 +21881,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -22075,7 +22075,7 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_BRONZE_WORKING</TechType>
+				<TechType>TECH_WEAPON_SMITHING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
