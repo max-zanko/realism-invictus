@@ -6258,9 +6258,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Mongol/Scout_Mongol/Mongol_Scout.nif</NIF>
+			<NIF>Art/Units/Unique/Shared/LA_Scout_Turkic/Scout.nif</NIF>
 			<KFM>Art/Units/Scout/Scout.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Mongol/Scout_Mongol/Mongol_Scout_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Shared/LA_Scout_Turkic/Scout.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

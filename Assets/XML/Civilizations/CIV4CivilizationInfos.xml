@@ -13487,7 +13487,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_SCOUT</UnitClassType>
-					<UnitType>UNIT_SCOUT_MONGOL</UnitType>
+					<UnitType>UNIT_SCOUT_HUN</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_SKIRMISHER</UnitClassType>
