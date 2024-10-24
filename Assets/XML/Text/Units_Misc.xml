@@ -502,6 +502,15 @@
 		</German>
 	</TEXT>	
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_SLAVE_PRIM</Tag>
+		<English>Rebel Slaves (Warrior)</English>
+		<German>
+			<Text>Revoltierender Sklave</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_REVOLTING_SLAVE</Tag>
 		<English>Rebel Slaves (Warband)</English>
 		<German>

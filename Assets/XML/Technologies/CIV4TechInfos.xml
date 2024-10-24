@@ -13933,7 +13933,6 @@
 				<PrereqTech>TECH_MARKET_RELATION</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_MIXED_SAIL_ARMAMENT</PrereqTech>
 				<PrereqTech>TECH_LABOR_SPECIALIZATION</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_STOCK_MARKET_QUOTE</Quote>

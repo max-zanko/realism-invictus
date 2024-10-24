@@ -357,6 +357,7 @@ def onEndPlayerTurn(argsList):
 						pUnit.kill(False, 0)
 
 def selectSlaveRebel(pPlayer):
+	AncientTech = gc.getInfoTypeForString("TECH_WEAPON_SMITHING")
 	MedievalTech = gc.getInfoTypeForString("TECH_PEASANT_SERVITUDE")
 	RenaissanceTech = gc.getInfoTypeForString("TECH_FLINTLOCK_MUSKET")
 	RenaissanceTech2 = gc.getInfoTypeForString("TECH_ADMINISTRATION")	
@@ -378,8 +379,10 @@ def selectSlaveRebel(pPlayer):
 			iBestUnit = gc.getInfoTypeForString("UNIT_IRREGULARS_BARBARIAN")
 		elif gc.getTeam(pPlayer.getTeam()).isHasTech(MedievalTech):
 			iBestUnit = gc.getInfoTypeForString("UNIT_LEVY_BARBARIAN")
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(AncientTech):
+			iBestUnit = gc.getInfoTypeForString("UNIT_HYAPIST_BARBARIAN")			
 		else:
-			iBestUnit = gc.getInfoTypeForString("UNIT_HYAPIST_BARBARIAN")
+			iBestUnit = gc.getInfoTypeForString("UNIT_WARRIOR_BARBARIAN")
 		return iBestUnit
 	elif iTotal == 0:
 		# If we haven't captured any foreign slaves yet, revolters will be from our own civ 
@@ -465,8 +468,8 @@ def selectSlaveRebel(pPlayer):
 			elif iSlaveUnitType == 6:
 				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_NEW")
 			else:
-				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_SLA")		
-		else:
+				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_SLA")	
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(AncientTech):
 			if iSlaveUnitType == 1:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_AFR")
 			elif iSlaveUnitType == 2:
@@ -480,7 +483,22 @@ def selectSlaveRebel(pPlayer):
 			elif iSlaveUnitType == 6:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_NEW")
 			else:
-				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_SLA")			
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_SLA")					
+		else:
+			if iSlaveUnitType == 1:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_AFR")
+			elif iSlaveUnitType == 2:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_ASI")
+			elif iSlaveUnitType == 3:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_EUR")
+			elif iSlaveUnitType == 4:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_IND")
+			elif iSlaveUnitType == 5:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES")	
+			elif iSlaveUnitType == 6:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_NEW")
+			else:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_SLA")			
 	else:
 		iSlaveRand = gc.getGame().getSorenRandNum(iTotal, "Slave culture") + 1
 		if gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech) and gc.getTeam(pPlayer.getTeam()).isHasTech(ModernTech2):
@@ -543,7 +561,7 @@ def selectSlaveRebel(pPlayer):
 				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_NEW")
 			else:
 				return gc.getInfoTypeForString("UNIT_MEDIEVAL_UPRISING_SLAVES_SLA")		
-		else:
+		elif gc.getTeam(pPlayer.getTeam()).isHasTech(AncientTech):
 			if iSlaveRand <= iAfr:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_AFR")
 			elif iSlaveRand <= iAfr + iAsi:
@@ -557,7 +575,22 @@ def selectSlaveRebel(pPlayer):
 			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid + iNew:
 				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_NEW")
 			else:
-				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_SLA")
+				return gc.getInfoTypeForString("UNIT_ANCIENT_UPRISING_SLAVES_SLA")				
+		else:
+			if iSlaveRand <= iAfr:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_AFR")
+			elif iSlaveRand <= iAfr + iAsi:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_ASI")
+			elif iSlaveRand <= iAfr + iAsi + iEur:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_EUR")
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_IND")
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES")	
+			elif iSlaveRand <= iAfr + iAsi + iEur + iInd + iMid + iNew:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_NEW")
+			else:
+				return gc.getInfoTypeForString("UNIT_PRIMITIVE_UPRISING_SLAVES_SLA")
 
 def selectPeasantRebel(pPlayer):
 	RenaissanceTech = gc.getInfoTypeForString("TECH_FLINTLOCK_MUSKET")
