@@ -5077,7 +5077,7 @@
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
 			<iHealth>0</iHealth>
-			<iGlobalEpidemicModifier>5</iGlobalEpidemicModifier>
+			<iGlobalEpidemicModifier>10</iGlobalEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
 			<iAsset>40</iAsset>
@@ -8040,7 +8040,7 @@
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
 			<iHealth>0</iHealth>
-			<iGlobalEpidemicModifier>5</iGlobalEpidemicModifier>
+			<iGlobalEpidemicModifier>0</iGlobalEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
 			<iAsset>40</iAsset>
@@ -8506,7 +8506,7 @@
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
 			<iHealth>0</iHealth>
-			<iGlobalEpidemicModifier>5</iGlobalEpidemicModifier>
+			<iGlobalEpidemicModifier>0</iGlobalEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
 			<iAsset>16</iAsset>

@@ -1367,7 +1367,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 					combat_log.push_back(0); // K-Mod
 					break;
 				}
-
+				
 				changeDamage(iAttackerDamage, pDefender->getOwnerINLINE());
 				combat_log.push_back(-iAttackerDamage); // K-Mod
 
@@ -1393,6 +1393,20 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 					CvEventReporter::getInstance().genericEvent("combatLogHit", pyArgs.makeFunctionArgs());
 				}
 			}
+			
+			if (getDamage() + iAttackerDamage >= maxHitPoints() && pDefender->isBarbarian() && (GET_PLAYER(getOwnerINLINE()).getWinsVsBarbs() < GC.getHandicapInfo(GET_PLAYER(getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs()))
+				{
+					pDefender->changeDamage(GC.getMAX_HIT_POINTS());
+					changeExperience(1, pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isAnimal());
+					combat_log.push_back(0); 
+					cdAttackerDetails.iCurrHitPoints = currHitPoints();
+					GET_PLAYER(getOwnerINLINE()).changeWinsVsBarbs(1);
+					CvWString szBuffer;
+					szBuffer = gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WIN", getNameKey(), pDefender->getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
+					gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());					
+					break;
+				}
+				
 			// K-Mod. Track the free-strike misses, to use for choreographing the battle animation.
 			else if (bVisible && !combat_log.empty())
 				combat_log.push_back(0);
@@ -1400,6 +1414,19 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 		}
 		else
 		{
+			if (pDefender->getDamage() + iDefenderDamage >= pDefender->maxHitPoints() && isBarbarian() && (GET_PLAYER(pDefender->getOwnerINLINE()).getWinsVsBarbs() < GC.getHandicapInfo(GET_PLAYER(pDefender->getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs()))
+				{
+					changeDamage(GC.getMAX_HIT_POINTS());
+					pDefender->changeExperience(1, maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), isAnimal());
+					combat_log.push_back(0); 
+					cdDefenderDetails.iCurrHitPoints = currHitPoints();
+					GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
+					CvWString szBuffer;
+					szBuffer = gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WIN", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
+					gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());					
+					break;
+				}
+			
 			if (pDefender->getCombatFirstStrikes() == 0)
 			{
 				if (std::min(GC.getMAX_HIT_POINTS(), pDefender->getDamage() + iDefenderDamage) > combatLimit())
@@ -1731,10 +1758,10 @@ void CvUnit::updateCombat(bool bQuick)
 
 		if (isDead())
 		{
-			if (isBarbarian())
+/* 			if (isBarbarian())
 			{
 				GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
-			}
+			} */
 
 			if (!m_pUnitInfo->isHiddenNationality() && !pDefender->getUnitInfo().isHiddenNationality())
 			{
@@ -1753,10 +1780,10 @@ void CvUnit::updateCombat(bool bQuick)
 		}
 		else if (pDefender->isDead())
 		{
-			if (pDefender->isBarbarian())
+/* 			if (pDefender->isBarbarian())
 			{
 				GET_PLAYER(getOwnerINLINE()).changeWinsVsBarbs(1);
-			}
+			} */
 
 			if (!m_pUnitInfo->isHiddenNationality() && !pDefender->getUnitInfo().isHiddenNationality())
 			{
@@ -2162,7 +2189,7 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 	// MOD - START - Protect Valuable Units / Lead From Behind
 	// MOD - START - Ranged Strike AI
 	//if (GC.getLFBEnable())
-	if (!bRanged && GC.getGameINLINE().isOption(GAMEOPTION_PROTECT_VALUABLE_UNITS))
+	if (GC.getGameINLINE().isOption(GAMEOPTION_PROTECT_VALUABLE_UNITS))
 	// MOD - END - Ranged Strike AI
 	// MOD - END - Protect Valuable Units / Lead From Behind
 	{
@@ -2258,18 +2285,6 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 		iCargoAssetValue += aCargoUnits[i]->getUnitInfo().getAssetValue();
 	}
 	iTheirDefense = iTheirDefense * iAssetValue / std::max(1, iAssetValue + iCargoAssetValue);
-
-	if (bRanged)
-	{
-		if (pDefender->getDamage() < pAttacker->airCombatLimit())
-		{
-			iTheirDefense = 0;
-		}
-		if (getDamage() < pAttacker->airCombatLimit())
-		{
-			iOurDefense = 0;
-		}
-	}
 
 	if (iOurDefense == iTheirDefense)
 	{
@@ -15127,7 +15142,7 @@ void CvUnit::getDefenderCombatValues(CvUnit& kDefender, const CvPlot* pPlot, int
 
 	iTheirOdds = ((GC.getCOMBAT_DIE_SIDES() * iTheirStrength) / (iOurStrength + iTheirStrength));
 
-	if (kDefender.isBarbarian())
+/* 	if (kDefender.isBarbarian())
 	{
 		if (GET_PLAYER(getOwnerINLINE()).getWinsVsBarbs() < GC.getHandicapInfo(GET_PLAYER(getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs())
 		{
@@ -15140,7 +15155,7 @@ void CvUnit::getDefenderCombatValues(CvUnit& kDefender, const CvPlot* pPlot, int
 		{
 			iTheirOdds =  std::max((90 * GC.getCOMBAT_DIE_SIDES()) / 100, iTheirOdds);
 		}
-	}
+	} */
 
 	int iStrengthFactor = ((iOurFirepower + iTheirFirepower + 1) / 2);
 

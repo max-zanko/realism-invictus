@@ -959,5 +959,9 @@
 		<Italian>[ICON_BULLET]%d1_Mod%% alla difesa (Contro tutte le unità)</Italian>
 		<Spanish>[ICON_BULLET]%d1_Mod%% a la defensa (Contra todas las unidades)</Spanish>
 	</TEXT>	
-	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_FREE_BARBARIAN_WIN</Tag>
+		<English>Your %s1_UnitName has miraculously prevailed over a %s3_owner_adjective %s2_EnUName!</English>
+		<German>Eure Einheit %s1_UnitName hat sich wie durch ein Wunder gegen ein %s2_EnUName (%s3_owner_adjective) durchgesetzt!</German>
+	</TEXT>	
 </Civ4GameText>

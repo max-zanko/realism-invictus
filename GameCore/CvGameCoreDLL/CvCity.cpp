@@ -11191,9 +11191,14 @@ int CvCity::getBaseCommerceRate(CommerceTypes eIndex) const
 
 int CvCity::getBaseCommerceRateTimes100(CommerceTypes eIndex) const
 {
-	int iBaseCommerceRate;
+	long iBaseCommerceRate;
+	long iTrueYieldRate;
+	CvPlot* pPlot = plot();
+	CvCity* pCity = pPlot->getPlotCity();
+	
+	iTrueYieldRate = (getYieldRate(YIELD_COMMERCE) * 100) + calculateTradeProfitTimes100(pCity) - (calculateTradeProfit(pCity) * 100);
 
-	iBaseCommerceRate = getCommerceFromPercent(eIndex, getYieldRate(YIELD_COMMERCE) * 100);
+	iBaseCommerceRate = getCommerceFromPercent(eIndex, iTrueYieldRate);
 
 	// MOD - START - Advanced Yield and Commerce Effects
 	//iBaseCommerceRate += 100 * ((getSpecialistPopulation() + getNumGreatPeople()) * GET_PLAYER(getOwnerINLINE()).getSpecialistExtraCommerce(eIndex));
@@ -11212,7 +11217,7 @@ int CvCity::getBaseCommerceRateTimes100(CommerceTypes eIndex) const
 	// Note: Some buildings provide -1 gold and can make the base commerce
 	// go negative in some circumstances
 	//return iBaseCommerceRate;
-	return std::max(0, iBaseCommerceRate);
+	return std::max(long(0), iBaseCommerceRate);
 	// MOD - END - Negative Commerce Acceptance
 }
 
