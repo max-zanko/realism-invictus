@@ -278,6 +278,11 @@
 		<English>[ICON_BULLET]%d1_Num per %s2_FeatName</English>
 		<German>[ICON_BULLET]%d1_Num pro %s2_FeatName</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NUCLEAR_WINTER_LEVEL</Tag>
+		<English>Nuclear Winter severity</English>
+		<German>Schwere des nuklearen Winters</German>
+	</TEXT>
 	<!-- strangely enough, google translate returns the english phrase "save the planet" for French and German. -->
 	<TEXT>
 		<Tag>TXT_KEY_ANGER_GLOBAL_WARMING</Tag>

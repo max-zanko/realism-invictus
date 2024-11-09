@@ -1362,11 +1362,36 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 	if (bBomb) // K-Mod
 	{
 		// MOD - START - Better Nukes
-		PlayerTypes owner = pNukeUnit->getOwnerINLINE();
+		PlayerTypes eOwner = pNukeUnit->getOwnerINLINE();
 		
-		if (owner != NO_PLAYER)
+		if (eOwner != NO_PLAYER)
 		{
-			GET_PLAYER(owner).changeNukesUsed(1);
+			GET_PLAYER(eOwner).changeNukesUsed(1);
+		}
+
+		// For standard map, we need 10 nuclear explosions to raise nuclear winter level by 1, other sizes are accordingly scaled
+		int iMapArea = GC.getMapINLINE().getGridWidthINLINE() * GC.getMapINLINE().getGridHeightINLINE();
+		int iNuclearWinter = GC.getGameINLINE().getNuclearWinterLevel();
+		int iNuclearWinterChange = 20 * 6000 / iMapArea;
+
+		GC.getGameINLINE().changeNuclearWinterLevel(iNuclearWinterChange);
+
+		if (GC.getGameINLINE().getNuclearWinterFoodYieldEffect(iNuclearWinter) != GC.getGameINLINE().getNuclearWinterFoodYieldEffect(GC.getGameINLINE().getNuclearWinterLevel()))
+		{
+			for (int iI = 0; iI < MAX_PLAYERS; iI++)
+			{
+				PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+				CvPlayer& kLoopPlayer = GET_PLAYER(eLoopPlayer);
+				if (kLoopPlayer.isAlive())
+				{
+					CvWString szBuffer = gDLL->getText("TXT_KEY_NUCLEAR_WINTER_INCREASE");
+					gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"));
+				}
+			}
+			for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+			{
+				GC.getMapINLINE().plotByIndexINLINE(iI)->updateYield();
+			}
 		}
 		// MOD - END - Better Nukes
 
@@ -7087,6 +7112,16 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 	}
 
 	iYield = calculateNatureYield(eYield, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTeam() : NO_TEAM));
+
+	// MOD - START - Better Nukes
+	if (eYield == YIELD_FOOD)
+	{
+		if (iYield > 0)
+		{
+			iYield = std::max(0, iYield - GC.getGameINLINE().getNuclearWinterFoodYieldEffect(GC.getGameINLINE().getNuclearWinterLevel()));
+		}
+	}
+	// MOD - END - Better Nukes
 
 	if (eImprovement != NO_IMPROVEMENT)
 	{

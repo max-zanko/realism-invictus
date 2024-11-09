@@ -23900,6 +23900,7 @@ bool CvUnitAI::AI_nuke()
 	bool bDanger = kOwner.AI_getAnyPlotDanger(plot(), 2);
 	bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) || 
 				      kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
+	int iNuclearWinterLevel = GC.getGameINLINE().getNuclearWinterLevel();
 
 	int iBaseWeight = 10;
 	iBaseWeight += GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 20 : 0;
@@ -23909,13 +23910,15 @@ bool CvUnitAI::AI_nuke()
 
 	int iBestValue = std::max(0, 8 * getUnitInfo().getProductionCost());
 	iBestValue += bDanger || bAggresive ? 0 : 1000;
+	iBestValue += iNuclearWinterLevel * 100;
 	iBestValue *= 120 + std::max(-100, iWarRating * 3);
 	iBestValue /= 120;
 
 #ifdef BETTER_NUKES_LOGS
 	logBBAI("      ======================================");
 	logBBAI("      Finding suitable target for nuclear strike...");
-	logBBAI("      iWarRating = %d, bDanger = %d, iBaseWeight = %d, iBestValue = %d", iWarRating, (int)bDanger, iBaseWeight, iBestValue);
+	logBBAI("      iWarRating = %d, bDanger = %d, bAggresive = %d, iNuclearWinterLevel = %d, iBaseWeight = %d, iBestValue = %d",
+				   iWarRating, (int)bDanger, (int)bAggresive, iNuclearWinterLevel, iBaseWeight, iBestValue);
 	logBBAI("      ======================================");
 #endif
 	// MOD - END - Better Nukes
@@ -23984,16 +23987,19 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 	bool bDanger = kOwner.AI_getAnyPlotDanger(plot(), 2);
 	bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) || 
 				      kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
+	int iNuclearWinterLevel = GC.getGameINLINE().getNuclearWinterLevel();
 
 	int iThresholdValue = std::max(0, 10 * getUnitInfo().getProductionCost());
 	iThresholdValue += bDanger || bAggresive ? 0 : 1000;
+	iThresholdValue += iNuclearWinterLevel * 100;
 	iThresholdValue *= 120 + std::max(-100, iWarRating * 3);
 	iThresholdValue /= 120;
 
 #ifdef BETTER_NUKES_LOGS
 	logBBAI("      ======================================");
 	logBBAI("      Finding suitable target for tactical nuclear strike...");
-	logBBAI("      iWarRating = %d, bDanger = %d, iThresholdValue = %d", iWarRating, (int)bDanger, iThresholdValue);
+	logBBAI("      iWarRating = %d, bDanger = %d, bAggresive = %d, iNuclearWinterLevel = %d, iThresholdValue = %d",
+				   iWarRating, (int)bDanger, (int)bAggresive, iNuclearWinterLevel, iThresholdValue);
 	logBBAI("      ======================================");
 #endif
 	// MOD - END - Better Nukes
@@ -25652,9 +25658,9 @@ int CvUnitAI::AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBest
 
 				bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) ||
 								  kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
-				int iWarRatingThreshold = bAggresive ? -15 : -30;
+				int iWarRatingThreshold = bAggresive ? -25 : -50;
 				int iWarRating = GET_TEAM(kOwner.getTeam()).AI_getWarSuccessRating();
-				int iWarRatingScaled = std::min(40, std::max(0, iWarRating - iWarRatingThreshold));
+				int iWarRatingScaled = std::min(25, std::max(0, iWarRating - iWarRatingThreshold));
 				bool bPreventStrike = false;
 
 				// Sometimes AI nukes its own territory with a direct neighbourhood of enemy city, 

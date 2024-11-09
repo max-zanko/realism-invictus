@@ -597,6 +597,13 @@ public:
 	int getForcedStyle() const;
 	void setForcedStyle(int iNewValue);
 
+	// MOD - START - Better Nukes
+	int getNuclearWinterLevel() const;
+	void changeNuclearWinterLevel(int iNewValue);
+	int getNuclearWinterUnhealthiness() const;
+	int getNuclearWinterFoodYieldEffect(int iNuclearWinterEffect) const;
+	// MOD - END - Better Nukes
+
 	DllExport void getGlobeLayers(std::vector<CvGlobeLayerData>& aLayers) const;
 	DllExport void startFlyoutMenu(const CvPlot* pPlot, std::vector<CvFlyoutMenuData>& aFlyoutItems) const;
 	DllExport void applyFlyoutMenu(const CvFlyoutMenuData& kItem);
@@ -772,6 +779,11 @@ protected:
 	void doTurn();
 	void doDeals();
 	void doGlobalWarming();
+
+	// MOD - START - Better Nukes
+	void doNuclearWinter();
+	// END - START - Better Nukes
+
 	CvPlot* getRandGWPlot(int iPool); // K-Mod
 	void doHolyCity();
 	void doHeadquarters();
@@ -823,6 +835,10 @@ protected:
 	int m_iLastLookatY;
 	bool m_bWasGraphicsPagingEnabled;
 	// MOD - END - Graphical Paging (45deg)
+
+	// MOD - START - Better Nukes
+	int m_iNuclearWinterLevel;
+	// MOD - END - Better Nukes
 };
 
 #endif

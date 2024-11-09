@@ -1382,3 +1382,10 @@ void CyGame::setForcedStyle(int iNewValue)
 		m_pGame->setForcedStyle(iNewValue);
 	}
 }
+
+// MOD - START - Better Nukes
+int CyGame::getNuclearWinterLevel() const
+{
+	return (NULL != m_pGame ? m_pGame->getNuclearWinterLevel() : -1);
+}
+// MOD - END - Better Nukes

@@ -922,6 +922,16 @@
     <German>Die Bevölkerung von %s2 wurde durch feindliche %s1 auf %d3 reduziert!</German>
   </TEXT>
   <TEXT>
+    <Tag>TXT_KEY_PLOT_NUCLEAR_WINTER_EFFECT</Tag>
+    <English>Nuclear winter effect</English>
+    <German>Nuklearer Wintereffekt</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_NUCLEAR_WINTER_UNHEALTHINESS</Tag>
+    <English>+%d1_Change[ICON_UNHEALTHY]: "We feel the effects of nuclear winter!"</English>
+    <German>+%d1_Change[ICON_UNHEALTHY]: "Wir spüren die Auswirkungen des nuklearen Winters!"</German>
+  </TEXT>
+  <TEXT>
 		<Tag>TXT_KEY_BUILDING_GOLD_PER_GLOBAL</Tag>
 		<English>[SPACE]Up to %d1[ICON_GOLD] per turn (based on map size)</English>
 		<German>[SPACE]pro Stadt mit der Religion %F1_RelIcon</German>

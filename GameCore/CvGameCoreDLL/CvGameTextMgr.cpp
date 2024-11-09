@@ -6312,6 +6312,16 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 					szString.append(szTempBuffer);
 				}
 			}
+
+			int iNuclearWinterEffect = GC.getGameINLINE().getNuclearWinterFoodYieldEffect(GC.getGameINLINE().getNuclearWinterLevel());
+			if (iNuclearWinterEffect > 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_PLOT_NUCLEAR_WINTER_EFFECT"));
+				
+				szTempBuffer.Format(L": -%d%c", iNuclearWinterEffect, GC.getYieldInfo(YIELD_FOOD).getChar());
+				szString.append(szTempBuffer);
+			}
 		}
 
 		if (pPlot->isFreshWater())
@@ -15076,6 +15086,15 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		}
 		// MOD - END - Era Effects
 
+		// MOD - START - Better Nukes
+		iHealth = GC.getGameINLINE().getNuclearWinterUnhealthiness();
+		if (iHealth > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_NUCLEAR_WINTER_UNHEALTHINESS", iHealth));
+			szBuffer.append(NEWLINE);
+		}
+		// MOD - END - Better Nukes
+
 		szBuffer.append(L"-----------------------\n");
 
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_TOTAL_UNHEALTHY", city.badHealth()));
@@ -20288,9 +20307,11 @@ void CvGameTextMgr::setCommerceHelp(CvWStringBuffer &szBuffer, CvCity& city, Com
 	setYieldHelp(szBuffer, city, YIELD_COMMERCE);
 
 	// Slider
-	int iBaseCommerceRate = city.getCommerceFromPercent(eCommerceType, city.getYieldRate(YIELD_COMMERCE) * 100);
+	int iBaseCommerceRate = city.getCommerceFromPercent(eCommerceType, (city.getYieldRate(YIELD_COMMERCE) * 100) + city.getDecimalTrade());
+	int iBaseCommerceDecimal = (city.getYieldRate(YIELD_COMMERCE) * 100) + city.getDecimalTrade();
 	CvWString szRate = CvWString::format(L"%d.%02d", iBaseCommerceRate/100, iBaseCommerceRate%100);
-	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_SLIDER_PERCENT_FLOAT", owner.getCommercePercent(eCommerceType), city.getYieldRate(YIELD_COMMERCE), szRate.GetCString(), info.getChar()));
+	CvWString szDecimal = CvWString::format(L"%d.%02d", iBaseCommerceDecimal/100, iBaseCommerceDecimal%100);
+	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_SLIDER_PERCENT_FLOAT", owner.getCommercePercent(eCommerceType), szDecimal.GetCString(), szRate.GetCString(), info.getChar()));
 	szBuffer.append(NEWLINE);
 
 // BUG - Base Commerce - start
@@ -20384,12 +20405,12 @@ void CvGameTextMgr::setCommerceHelp(CvWStringBuffer &szBuffer, CvCity& city, Com
 	// MOD - END - Tech Transfer Commerce
 
 // BUG - Base Commerce - start
-		if (bNeedSubtotal && city.getCommerceRateModifier(eCommerceType) != 0 && getBugOptionBOOL("MiscHover__BaseCommerce", false, "BUG_CITY_SCREEN_BASE_COMMERCE_HOVER"))
-		{
-			CvWString szYield = CvWString::format(L"%d.%02d", iBaseCommerceRate/100, iBaseCommerceRate%100);
-			szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_COMMERCE_SUBTOTAL_YIELD_FLOAT", info.getTextKeyWide(), szYield.GetCString(), info.getChar()));
-			szBuffer.append(NEWLINE);
-		}
+	if (bNeedSubtotal && city.getCommerceRateModifier(eCommerceType) != 0 && getBugOptionBOOL("MiscHover__BaseCommerce", false, "BUG_CITY_SCREEN_BASE_COMMERCE_HOVER"))
+	{
+		CvWString szYield = CvWString::format(L"%d.%02d", iBaseCommerceRate/100, iBaseCommerceRate%100);
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_COMMERCE_SUBTOTAL_YIELD_FLOAT", info.getTextKeyWide(), szYield.GetCString(), info.getChar()));
+		szBuffer.append(NEWLINE);
+	}
 // BUG - Base Commerce - end
 
 	FAssertMsg(city.getBaseCommerceRateTimes100(eCommerceType) == iBaseCommerceRate, "Base Commerce rate does not agree with actual value");
@@ -20621,9 +20642,19 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 	}
 	CvPlayer& owner = GET_PLAYER(city.getOwnerINLINE());
 
-	int iBaseProduction = city.getBaseYieldRate(eYieldType);
-	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_BASE_YIELD", info.getTextKeyWide(), iBaseProduction, info.getChar()));
-	szBuffer.append(NEWLINE);
+	if (YIELD_COMMERCE == eYieldType)
+	{
+		int iBaseCommerceDecimal = (city.getYieldRate(YIELD_COMMERCE) * 100) + city.getDecimalTrade();
+		CvWString szDecimal = CvWString::format(L"%d.%02d", iBaseCommerceDecimal/100, iBaseCommerceDecimal%100);
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_BASE_COMMERCE", info.getTextKeyWide(), szDecimal.GetCString(), info.getChar()));
+		szBuffer.append(NEWLINE);		
+	}
+	else
+	{
+		int iBaseProduction = city.getBaseYieldRate(eYieldType);
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_BASE_YIELD", info.getTextKeyWide(), iBaseProduction, info.getChar()));
+		szBuffer.append(NEWLINE);
+	}
 
 	int iBaseModifier = 100;
 
@@ -22264,6 +22295,8 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 			szBaseProfit.Format(L"%d.%02d", iProfit/100, iProfit%100);
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_HELP_BASE", szBaseProfit.GetCString()));
 
+			PlayerTypes pOwner = pCity->getOwner();
+
 			int iModifier = 100;
 			int iNewMod;
 
@@ -22321,6 +22354,26 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 						szBuffer.append(NEWLINE);
 						szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_MOD_FOREIGN", iNewMod));
 						iModifier += iNewMod;
+					}
+
+					iNewMod = 0;
+					int iI;
+					for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+					{
+						if (GET_PLAYER(pOwner).hasTrait((TraitTypes)iI))
+						{
+							CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
+							if (kTrait.getForeignTradeRouteIncomeModifier() != 0)
+							{
+								iNewMod += kTrait.getForeignTradeRouteIncomeModifier();
+							}
+					}
+					}
+					if (0 != iNewMod)
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_MOD_FOREIGN_TRAITS", iNewMod));
+						iModifier += iNewMod;					
 					}
 
 					iNewMod = pCity->getPeaceTradeModifier(pOtherCity->getTeam());

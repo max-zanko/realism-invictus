@@ -561,6 +561,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	// Epidemic system by Mexico
 	m_iEpidemicTurns = 0;
 	// MOD - END - Epidemics
+	m_aDecimalTradeRouteCommerce = 0;
 
 	m_bNeverLost = true;
 	m_bBombarded = false;
@@ -5648,6 +5649,14 @@ int CvCity::badHealth(bool bNoAngry, int iExtra) const
 		iTotalHealth += iHealth;
 	}
 	// MOD - END - Era Effects
+
+	// MOD - START - Better Nukes
+	iHealth = GC.getGameINLINE().getNuclearWinterUnhealthiness();
+	if (iHealth > 0)
+	{
+		iTotalHealth -= iHealth;
+	}
+	// MOD - END - Better Nukes
 
 	return (unhealthyPopulation(bNoAngry, iExtra) - iTotalHealth);
 }
@@ -11189,14 +11198,17 @@ int CvCity::getBaseCommerceRate(CommerceTypes eIndex) const
 	return (getBaseCommerceRateTimes100(eIndex) / 100);
 }
 
+int CvCity::getDecimalTrade() const
+{
+	return m_aDecimalTradeRouteCommerce;
+}
+
 int CvCity::getBaseCommerceRateTimes100(CommerceTypes eIndex) const
 {
 	long iBaseCommerceRate;
 	long iTrueYieldRate;
-	CvPlot* pPlot = plot();
-	CvCity* pCity = pPlot->getPlotCity();
 	
-	iTrueYieldRate = (getYieldRate(YIELD_COMMERCE) * 100) + calculateTradeProfitTimes100(pCity) - (calculateTradeProfit(pCity) * 100);
+	iTrueYieldRate = (getYieldRate(YIELD_COMMERCE) * 100) + getDecimalTrade();
 
 	iBaseCommerceRate = getCommerceFromPercent(eIndex, iTrueYieldRate);
 
@@ -15242,6 +15254,7 @@ void CvCity::updateTradeRoutes()
 	CvCity* pLoopCity;
 	int iTradeRoutes;
 	int iTradeProfit;
+	int iTradeProfitTrunk;
 	int iValue;
 	int iLoop;
 	int iI, iJ, iK;
@@ -15300,6 +15313,7 @@ void CvCity::updateTradeRoutes()
 	}
 
 	iTradeProfit = 0;
+	iTradeProfitTrunk = 0;
 
 	for (iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
 	{
@@ -15310,8 +15324,11 @@ void CvCity::updateTradeRoutes()
 			pLoopCity->setTradeRoute(getOwnerINLINE(), true);
 
 			iTradeProfit += calculateTradeProfitTimes100(pLoopCity);
+			iTradeProfitTrunk += calculateTradeProfit(pLoopCity) * 100;
 		}
 	}
+	
+	m_aDecimalTradeRouteCommerce = iTradeProfit - iTradeProfitTrunk;
 
 	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
@@ -17189,6 +17206,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	// Epidemic system by Mexico
 	pStream->Read(&m_iEpidemicTurns);
 	// MOD - END - Epidemics
+	pStream->Read(&m_aDecimalTradeRouteCommerce);	
 
 	pStream->Read(&m_bNeverLost);
 	pStream->Read(&m_bBombarded);
@@ -17515,6 +17533,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	// Epidemic system by Mexico
 	pStream->Write(m_iEpidemicTurns);
 	// MOD - END - Epidemics
+	pStream->Write(m_aDecimalTradeRouteCommerce);	
 
 	pStream->Write(m_bNeverLost);
 	pStream->Write(m_bBombarded);

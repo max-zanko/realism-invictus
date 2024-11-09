@@ -329,6 +329,9 @@ public:
 	int getForcedStyle() const;
 	void setForcedStyle(int iNewValue);
 
+	// MOD - START - Better Nukes
+	int getNuclearWinterLevel() const;
+	// MOD - END - Better Nukes
 protected:
 	CvGame* m_pGame;
 };

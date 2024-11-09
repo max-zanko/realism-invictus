@@ -828,6 +828,7 @@ public:
 	int getCommerceRateTimes100(CommerceTypes eIndex) const;									// Exposed to Python
 	int getCommerceFromPercent(CommerceTypes eIndex, int iYieldRate) const;			// Exposed to Python
 	int getBaseCommerceRate(CommerceTypes eIndex) const;												// Exposed to Python
+	int getDecimalTrade() const;
 	int getBaseCommerceRateTimes100(CommerceTypes eIndex) const;												// Exposed to Python
 	int getTotalCommerceRateModifier(CommerceTypes eIndex) const;								// Exposed to Python
 	void updateCommerce(CommerceTypes eIndex);
@@ -1420,6 +1421,7 @@ protected:
 	// Epidemic system by Mexico
 	int m_iEpidemicTurns;
 	// MOD - END - Epidemics
+	int m_aDecimalTradeRouteCommerce;
 
 	bool m_bNeverLost;
 	bool m_bBombarded;

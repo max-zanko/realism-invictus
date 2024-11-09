@@ -344,6 +344,15 @@
 	</TEXT>
 
 	<!-- Commerce Hovers -->
+
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_BASE_COMMERCE</Tag>
+		<English>Base %s1_yield_type: %s2%F3</English>
+		<French>%s1_yield_type de base : %s2%F3</French>
+		<German>Grundwert %s1_yield_type: %s2%F3</German>
+		<Italian>%s1_yield_type base: %s2%F3</Italian>
+		<Spanish>%s1_yield_type base: %s2 %F3</Spanish>
+	</TEXT>
 	
 	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_COMMERCE_SUBTOTAL_YIELD_FLOAT</Tag>
@@ -355,11 +364,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_SLIDER_PERCENT_FLOAT</Tag>
-		<English>-----------------------[NEWLINE]%d1%% of %d2[ICON_COMMERCE] = %s3%F4</English>
-		<French>-----------------------[NEWLINE]%d1%% sur %d2[ICON_COMMERCE] = %s3%F4</French>
-		<German>-----------------------[NEWLINE]%d1%% von %d2[ICON_COMMERCE] = %s3%F4</German>
-		<Italian>-----------------------[NEWLINE]%d1%% di %d2[ICON_COMMERCE] = %s3%F4</Italian>
-		<Spanish>-----------------------[NEWLINE]%d1%% de %d2 [ICON_COMMERCE] = %s3%F4</Spanish>
+		<English>-----------------------[NEWLINE]%d1%% of %s2[ICON_COMMERCE] = %s3%F4</English>
+		<French>-----------------------[NEWLINE]%d1%% sur %s2[ICON_COMMERCE] = %s3%F4</French>
+		<German>-----------------------[NEWLINE]%d1%% von %s2[ICON_COMMERCE] = %s3%F4</German>
+		<Italian>-----------------------[NEWLINE]%d1%% di %s2[ICON_COMMERCE] = %s3%F4</Italian>
+		<Spanish>-----------------------[NEWLINE]%d1%% de %s2 [ICON_COMMERCE] = %s3%F4</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_COMMERCE_FINAL_YIELD_FLOAT</Tag>

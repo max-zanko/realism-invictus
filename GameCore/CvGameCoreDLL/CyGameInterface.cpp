@@ -317,7 +317,10 @@ void CyGamePythonInterface()
 		.def("getAheadOfTimeEra", &CyGame::getAheadOfTimeEra, "int ()")
 		.def("setAheadOfTimeEra", &CyGame::setAheadOfTimeEra, "void (int newAheadOfTimeEra)" )	
 		.def("getForcedStyle", &CyGame::getForcedStyle, "int ()")
-		.def("setForcedStyle", &CyGame::setForcedStyle, "void (int iNewValue)" )	
+		.def("setForcedStyle", &CyGame::setForcedStyle, "void (int iNewValue)" )
+		// MOD - START - Better Nukes
+		.def("getNuclearWinterLevel", &CyGame::getNuclearWinterLevel, "int ()")
+		// MOD - END - Better Nukes
 		;
 
 	python::class_<CyDeal>("CyDeal")

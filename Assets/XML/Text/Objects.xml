@@ -3093,4 +3093,19 @@
 		<Italian>Ritmo finale dei Grandi Personaggi = +%s1[ICON_GREATPEOPLE]</Italian>
 		<Spanish>Tasa final de grandes personajes = +%s1[ICON_GREATPEOPLE]</Spanish>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_ROUTE_MOD_FOREIGN_TRAITS</Tag>
+		<English>%D1%%: for Foreign Trade (from Traits)</English>
+		<German>%D1%%: f&#252;r Au&#223;enhandel (aus Eigenschaften)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NUCLEAR_WINTER_DECREASE</Tag>
+		<English>As radioactive dust gradually settles down, the effects of the nuclear winter on the [ICON_FOOD] production decrease</English>
+		<German>Während sich radioaktiver Staub allmählich ablagert, nehmen die Auswirkungen des nuklearen Winters auf die [ICON_FOOD]-Produktion ab</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_NUCLEAR_WINTER_INCREASE</Tag>
+		<English>Clouds of radioactive dust block the sun, decreasing [ICON_FOOD] production!</English>
+		<German>Wolken aus radioaktivem Staub blockieren die Sonne und verringern die [ICON_FOOD]-Produktion!</German>
+	</TEXT>		
 </Civ4GameText>

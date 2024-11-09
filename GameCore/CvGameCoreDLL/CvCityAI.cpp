@@ -1190,6 +1190,36 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}*/
 
+	// K-Mod. Roughly the same conditions for builing a nuke, but with a few adjustments for flavour and strategy
+	if (!bAlwaysPeace && !bUnitExempt && !bFinancialTrouble)
+	{
+		int iNukeWeight = kPlayer.AI_nukeWeight();
+		if ((kPlayer.AI_isDoStrategy(AI_STRATEGY_OWABWNW) || GC.getGame().getSorenRandNum(1000, "AI consider Nuke") < std::min(600, iNukeWeight)))
+		{
+			int iTotalNukes = kPlayer.AI_totalUnitAIs(UNITAI_ICBM);
+			int iNukesWanted = 1 + 2 * std::min(kPlayer.getNumCities(), GC.getGame().getNumCities() - kPlayer.getNumCities());
+			if ((iTotalNukes < iNukesWanted) && (GC.getGame().getSorenRandNum(100, "AI train nuke MWAHAHAH") < (90 - (80 * iTotalNukes) / iNukesWanted)))
+			{
+				// MOD - START - Multiple City Water Areas
+				//if (pWaterArea && kPlayer.AI_totalUnitAIs(UNITAI_MISSILE_CARRIER_SEA) < iTotalNukes/2 && GC.getGame().getSorenRandNum(3, "AI train boat instead") == 0)
+				if ((iNumRelevantWaterAreas > 0) && kPlayer.AI_totalUnitAIs(UNITAI_MISSILE_CARRIER_SEA) < iTotalNukes / 2 && GC.getGame().getSorenRandNum(3, "AI train boat instead") == 0)
+					// MOD - END - Multiple City Water Areas
+				{
+					if (AI_chooseUnit(UNITAI_MISSILE_CARRIER_SEA, 50))
+					{
+						return;
+					}
+				}
+
+				if (AI_chooseUnit(UNITAI_ICBM))
+				{
+					return;
+				}
+			}
+		}
+	}
+	// K-Mod end
+
 	// -------------------- BBAI Notes -------------------------
 	// Minimal attack force, both land and sea
     if (bDanger) 
@@ -2267,8 +2297,6 @@ void CvCityAI::AI_chooseProduction()
     int iAircraftHave = 0;
     UnitTypes eBestAttackAircraft = NO_UNIT;
     UnitTypes eBestMissile = NO_UNIT;
-
-	int iNukeWeight = kPlayer.AI_nukeWeight(); // K-Mod
     
 	if (iUnitSpending < (iMaxUnitSpending + 12) && (!bImportantCity || bDefenseWar) ) // K-Mod. was +4, now +12 for the new unit spending metric
 	{
@@ -2319,10 +2347,11 @@ void CvCityAI::AI_chooseProduction()
 				{
 					airUnitTypes.push_back(std::make_pair(UNITAI_MISSILE_AIR, bAssault ? 60 : 40));
 				}
-				
+
+				int iNukeWeight = kPlayer.AI_nukeWeight();
 				//airUnitTypes.push_back(std::make_pair(UNITAI_ICBM, 20));
 				airUnitTypes.push_back(std::make_pair(UNITAI_ICBM, 20 * iNukeWeight / 100)); // K-Mod
-				
+
 				if (iAircraftHave * 2 < iAircraftNeed)
 				{
 					if (AI_chooseLeastRepresentedUnit(airUnitTypes))
@@ -2396,35 +2425,6 @@ void CvCityAI::AI_chooseProduction()
 			}
 		}
 	} */
-	// K-Mod. Roughly the same conditions for builing a nuke, but with a few adjustments for flavour and strategy
-	if (!bAlwaysPeace && !bLandWar && !bUnitExempt && !bFinancialTrouble)
-	{
-		if ((kPlayer.AI_isDoStrategy(AI_STRATEGY_OWABWNW) || GC.getGame().getSorenRandNum(1200, "AI consider Nuke") < std::min(400, iNukeWeight))
-			&& (!bAssault || GC.getGame().getSorenRandNum(400, "AI consider Nuke despite assult") < std::min(200, 50 + iNukeWeight/2)))
-		{
-			int iTotalNukes = kPlayer.AI_totalUnitAIs(UNITAI_ICBM);
-			int iNukesWanted = 1 + 2 * std::min(kPlayer.getNumCities(), GC.getGame().getNumCities() - kPlayer.getNumCities());
-			if ((iTotalNukes < iNukesWanted) && (GC.getGame().getSorenRandNum(100, "AI train nuke MWAHAHAH") < (90 - (80 * iTotalNukes) / iNukesWanted)))
-			{
-				// MOD - START - Multiple City Water Areas
-				//if (pWaterArea && kPlayer.AI_totalUnitAIs(UNITAI_MISSILE_CARRIER_SEA) < iTotalNukes/2 && GC.getGame().getSorenRandNum(3, "AI train boat instead") == 0)
-				if ((iNumRelevantWaterAreas > 0) && kPlayer.AI_totalUnitAIs(UNITAI_MISSILE_CARRIER_SEA) < iTotalNukes/2 && GC.getGame().getSorenRandNum(3, "AI train boat instead") == 0)
-				// MOD - END - Multiple City Water Areas
-				{
-					if (AI_chooseUnit(UNITAI_MISSILE_CARRIER_SEA, 50))
-					{
-						return;
-					}
-				}
-
-				if (AI_chooseUnit(UNITAI_ICBM))
-				{
-					return;
-				}
-			}
-		}
-	}
-	// K-Mod end
 
 	// Assault case now completely handled above
 	if (!bAssault && (!bImportantCity || bDefenseWar) && (iUnitSpending < iMaxUnitSpending))

@@ -14034,19 +14034,34 @@ int CvPlayerAI::AI_nukeWeight() const
 	{
 		iNukeWeight = iNukeWeight*3/2;
 	}
-	else if (kTeam.getWarPlanCount(WARPLAN_TOTAL, true) > 0 || kTeam.AI_getWarSuccessRating() < -20)
+	else if (kTeam.getWarPlanCount(WARPLAN_TOTAL, true) > 0)
 	{
 		iNukeWeight = iNukeWeight*4/3;
 	}
 
 	// MOD - START - Better Nukes
-	if (GET_TEAM(getTeam()).AI_getWarSuccessRating() < 0)
+	if (kTeam.AI_getWarSuccessRating() < 0)
 	{
 		// More nuclear weapon when we're losing the war is going to be useful
-		iNukeWeight *= 3;
+		iNukeWeight *= 2;
 #ifdef BETTER_NUKES_LOGS
 		logBBAI("      Increasing demand for nuclear weapon because of losing war, iNukeWeight = %d", iNukeWeight);
 #endif
+	}
+
+	int iOurPower = kTeam.getPower(true);
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		if (iI != kTeam.getID() && GET_TEAM((TeamTypes)iI).isAlive())
+		{
+			if (kTeam.getPower(true) > iOurPower)
+			{
+				iNukeWeight *= 2;
+#ifdef BETTER_NUKES_LOGS
+				logBBAI("      Increasing demand for nuclear weapon because our enemies are stronger, iNukeWeight = %d", iNukeWeight);
+#endif
+			}
+		}
 	}
 	// MOD - END - Better Nukes
 

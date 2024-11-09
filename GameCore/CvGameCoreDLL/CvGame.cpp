@@ -461,6 +461,9 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iFreeTradeCount = 0;
 	m_iNoNukesCount = 0;
 	m_iNukesExploded = 0;
+	// MOD - START - Better Nukes	
+	m_iNuclearWinterLevel = 0;
+	// MOD - END - Better Nukes		
 	m_iMaxPopulation = 0;
 	m_iMaxLand = 0;
 	m_iMaxTech = 0;
@@ -6441,6 +6444,8 @@ void CvGame::doTurn()
 
 	doGlobalWarming();
 
+	doNuclearWinter();
+
 	doHolyCity();
 
 	doHeadquarters();
@@ -6682,6 +6687,39 @@ void CvGame::doGlobalWarming()
 		}
 	}
 }
+
+// MOD - START - Better Nukes
+void CvGame::doNuclearWinter()
+{
+	int m_iOldNuclearWinterLevel = m_iNuclearWinterLevel;
+	if (m_iNuclearWinterLevel == 1)
+	{
+		m_iNuclearWinterLevel = 0;
+	}	
+	else
+	{
+		m_iNuclearWinterLevel = m_iNuclearWinterLevel * 100 / 105;
+	}
+	if (getNuclearWinterFoodYieldEffect(m_iOldNuclearWinterLevel) != getNuclearWinterFoodYieldEffect(m_iNuclearWinterLevel))
+	{
+		for (int iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+			CvPlayer& kLoopPlayer = GET_PLAYER(eLoopPlayer);
+			if (kLoopPlayer.isAlive())
+			{
+				CvWString szBuffer = gDLL->getText("TXT_KEY_NUCLEAR_WINTER_DECREASE");
+				gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+			}
+		}
+		for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+		{
+			GC.getMapINLINE().plotByIndexINLINE(iI)->updateYield();
+		}
+	}
+}
+// MOD - END - Better Nukes
+
 /*
 ** end original bts code
 **/
@@ -9343,6 +9381,10 @@ void CvGame::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumBuildingInfos(), m_aiShrineReligion);
 	pStream->Read(&m_iNumCultureVictoryCities);
 	pStream->Read(&m_eCultureVictoryCultureLevel);
+
+	// MOD - START - Better Nukes
+	pStream->Read(&m_iNuclearWinterLevel);
+	// MOD - END - Better Nukes
 }
 
 
@@ -9526,6 +9568,10 @@ void CvGame::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumBuildingInfos(), m_aiShrineReligion);
 	pStream->Write(m_iNumCultureVictoryCities);
 	pStream->Write(m_eCultureVictoryCultureLevel);
+
+	// MOD - START - Better Nukes
+	pStream->Write(m_iNuclearWinterLevel);
+	// MOD - END - Better Nukes
 }
 
 void CvGame::writeReplay(FDataStreamBase& stream, PlayerTypes ePlayer)
@@ -10807,3 +10853,25 @@ void CvGame::setForcedStyle(int iNewValue)
 {
 	m_iForcedStyle = iNewValue;
 }
+
+// MOD - START - Better Nukes
+int CvGame::getNuclearWinterLevel() const
+{
+	return m_iNuclearWinterLevel;
+}
+
+void CvGame::changeNuclearWinterLevel(int iNewValue)
+{
+	m_iNuclearWinterLevel += iNewValue;
+}
+
+int CvGame::getNuclearWinterUnhealthiness() const
+{
+	return m_iNuclearWinterLevel / 30;
+}
+
+int CvGame::getNuclearWinterFoodYieldEffect(int iNuclearWinterLevel) const
+{
+	return iNuclearWinterLevel / 100;
+}
+// MOD - END - Better Nukes
