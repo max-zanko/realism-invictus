@@ -1769,7 +1769,7 @@
 			<Type>BUILD_PLANTATION_INDUSTRIAL</Type>
 			<Description>TXT_KEY_BUILD_PLANTATION_INDUSTRIAL</Description>
 			<Help/>
-			<PrereqTech>TECH_PEASANT_SERVITUDE</PrereqTech>
+			<PrereqTech>TECH_IRRIGATION</PrereqTech>
 			<iTime>500</iTime>
 			<iCost>0</iCost>
 			<bKill>0</bKill>

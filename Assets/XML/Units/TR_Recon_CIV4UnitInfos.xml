@@ -6143,7 +6143,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -6358,7 +6357,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -6562,7 +6560,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -6769,7 +6766,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -6972,7 +6968,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -7179,7 +7174,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -7386,7 +7380,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -7593,7 +7586,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -7800,7 +7792,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -8004,7 +7995,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -8211,7 +8201,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -8418,7 +8407,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -8626,7 +8614,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -8829,7 +8816,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -9032,7 +9018,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -9236,7 +9221,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -9445,7 +9429,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -9648,7 +9631,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -9870,7 +9852,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -10083,7 +10064,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -10286,7 +10266,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -10501,7 +10480,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -10704,7 +10682,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -10923,7 +10900,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -11127,7 +11103,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -11330,7 +11305,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -11537,7 +11511,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -11745,7 +11718,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -11948,7 +11920,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -12151,7 +12122,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -12356,7 +12326,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -12568,7 +12537,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -12775,7 +12743,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -12987,7 +12954,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -13194,7 +13160,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -13401,7 +13366,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -13613,7 +13577,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -13828,7 +13791,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -14031,7 +13993,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -14246,7 +14207,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -14462,7 +14422,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -14669,7 +14628,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
@@ -14876,7 +14834,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_BRONZE_WORKING</TechType>
-				<TechType>TECH_WOODWORKING</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
