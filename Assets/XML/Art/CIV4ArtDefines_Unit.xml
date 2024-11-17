@@ -17436,30 +17436,6 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_AXEMAN_HALYCH_VOLHYNIA</Type>
-			<Button>Art/Interface/Buttons/Units/axeman_slavic.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ukraine/Kievan Rus Druzhina (Axeman Red Shield)/KievanRusDruzhinaAxemanRedShield.nif</NIF>
-			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ukraine/Kievan Rus Druzhina (Axeman Red Shield)/KievanRusDruzhinaAxemanRedShield.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_AXEMAN_DUTCH</Type>
 			<Button>Art/Interface/Buttons/Units/Axeman_celt.dds</Button>
 			<fScale>0.44</fScale>
@@ -17658,9 +17634,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ukraine/Kievan Rus Druzhina (Axeman Blue Shield)/KievanRusDruzhinaAxemanBlueShield.nif</NIF>
+			<NIF>Art/Units/Unique/Ukraine/Kievan Rus Druzhina (Axeman Red Shield)/KievanRusDruzhinaAxemanRedShield.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ukraine/Kievan Rus Druzhina (Axeman Blue Shield)/KievanRusDruzhinaAxemanBlueShield.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Ukraine/Kievan Rus Druzhina (Axeman Red Shield)/KievanRusDruzhinaAxemanRedShield.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -27282,9 +27258,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Zulu/footknight_zulu/Swordsman_African.nif</NIF>
-			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Zulu/footknight_zulu/Swordsman_African_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Zulu/footknight_zulu/zulumace.nif</NIF>
+			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Zulu/footknight_zulu/zulumace.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -27306,9 +27282,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Zulu/footknight_zulu_v1/Swordsman_African.nif</NIF>
-			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Zulu/footknight_zulu_v1/Swordsman_African_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Zulu/footknight_zulu_v1/zulumace.nif</NIF>
+			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Zulu/footknight_zulu_v1/zulumace.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -27330,9 +27306,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Zulu/footknight_zulu_v2/Swordsman_African.nif</NIF>
-			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Zulu/footknight_zulu_v2/Swordsman_African_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Zulu/footknight_zulu_v2/zulumace.nif</NIF>
+			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Zulu/footknight_zulu_v2/zulumace.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

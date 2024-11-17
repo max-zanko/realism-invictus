@@ -654,7 +654,7 @@ class EconomicsAdvisor:
 		# screen.setLabel(self.getNextWidgetName(), "Background", u"<font=3>" + unicode(iEuro) + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, self.X_RIGHT_PANEL + self.PANE_WIDTH - self.TEXT_MARGIN, yLocation + self.TEXT_MARGIN, self.Z_CONTROLS + self.DZ, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )	
 
 		# yLocation += 1.5 * self.Y_SPACING
-		# iAsian = player.getSlaveAfrican()
+		# iAsian = player.getSlaveAsian()
 		# screen.setLabel(self.getNextWidgetName(), "Background", u"<font=3>" + localText.getText("Asian slaves", ()) + "</font>", CvUtil.FONT_LEFT_JUSTIFY, self.X_RIGHT_PANEL + self.TEXT_MARGIN, yLocation + self.TEXT_MARGIN, self.Z_CONTROLS + self.DZ, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		# screen.setLabel(self.getNextWidgetName(), "Background", u"<font=3>" + unicode(iAsian) + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, self.X_RIGHT_PANEL + self.PANE_WIDTH - self.TEXT_MARGIN, yLocation + self.TEXT_MARGIN, self.Z_CONTROLS + self.DZ, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )			
 

@@ -2271,7 +2271,7 @@
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_THEMISTOCLES</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/themistocles_b.dds</Button>
+			<Button>Art/interface/Buttons/LeaderHeads/themistocles_bt.dds</Button>
 			<NIF>art/LeaderHeads/themistocles.dds</NIF>
 			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
 			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>

@@ -12931,9 +12931,9 @@ CvUnit* CvUnit::getTransportUnit() const
 bool CvUnit::isCargo() const
 {
 	// MOD - START - Efficiency
-	//return (getTransportUnit() != NULL);
-	FAssertMsg((m_transportUnit.eOwner >= 0) == (getTransportUnit() != NULL), "CvUnit::isCargo modification is not equal to the original");
-	return (m_transportUnit.eOwner >= 0);
+	return (getTransportUnit() != NULL);
+	//FAssertMsg((m_transportUnit.eOwner >= 0) == (getTransportUnit() != NULL), "CvUnit::isCargo modification is not equal to the original");
+	//return (m_transportUnit.eOwner >= 0);
 	// MOD - END - Efficiency
 }
 
