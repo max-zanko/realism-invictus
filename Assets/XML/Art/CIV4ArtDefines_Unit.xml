@@ -14490,9 +14490,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ethiopia/Ethiopian Spearman/ethiopianspearmanfinal.nif</NIF>
-			<KFM>Art/Units/Zulu_Impi/Zulu_Impi.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ethiopia/Ethiopian Spearman/ethiopianspearmanfinal.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Ethiopia/Ethiopian Spearman/NubianPikemanFinal.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Ethiopia/Ethiopian Spearman/NubianPikemanFinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -16626,9 +16626,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ethiopia/Ethiopian Axeman/ethioaxemanfinalx.nif</NIF>
-			<KFM>Art/Units/Axeman/Axeman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ethiopia/Ethiopian Axeman/ethioaxemanfinalx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Ethiopia/Ethiopian Axeman/NubianHeavyFootmanfinal.nif</NIF>
+			<KFM>Art/Units/Unique/Inca/Quechua/IncanQuechua.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Ethiopia/Ethiopian Axeman/NubianHeavyFootmanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -23540,7 +23540,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Bantu/bantu pikeman/nubianpikemanfinal.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu pikeman/nubianpikemanfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Bantu/bantu pikeman/nubianpikemanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -25693,14 +25693,14 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MACEMAN_BANTU</Type>
-			<Button>Art/Interface/Buttons/Units/Maceman.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Maceman_bantu.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Bantu/bantu maceman/nubianheavyfootmanfinal.nif</NIF>
-			<KFM>Art/Units/Unique/Inca/Quechua/IncanQuechua.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Bantu/bantu maceman/nubianheavyfootmanfinal_fx.nif</SHADERNIF>
+			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Bantu/bantu maceman/nubianheavyfootmanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

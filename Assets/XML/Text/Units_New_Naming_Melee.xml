@@ -2853,9 +2853,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACEMAN_MALI</Tag>
-		<English>Man-at-Arms (Mandinka Heavy)</English>
+		<English>Man-at-Arms (Songhai)</English>
 		<German>
-			<Text>Mandinka-Krieger</Text>
+			<Text>Songhai-Krieger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
