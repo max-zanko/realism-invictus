@@ -6554,7 +6554,19 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 		{
 			iFlavorValue += AI_getFlavorValue((FlavorTypes)iJ) * kTechInfo.getFlavorValue(iJ) * 5;
 		}
+		
 		iValue += iFlavorValue * std::min(iCityCount, iCityTarget) / std::max(1, iCityTarget);
+		
+		if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PLAYS_TO_WIN))
+		{
+			for (int iJ = 0; iJ < GC.getNumFlavorTypes(); iJ++)
+			{
+				iFlavorValue += AI_getFlavorValue((FlavorTypes)iJ) * kTechInfo.getFlavorValue(iJ) * 5;
+			}
+			iValue *= (100 + (iFlavorValue * 3));
+			iValue /= 100;
+		}	
+		
 	}
 
 	if (kTechInfo.isRepeat())

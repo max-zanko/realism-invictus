@@ -13230,18 +13230,21 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		setCommerceChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiCommerceChanges);
 	}
 
-	for (int iRel = 0; iRel < kBuilding.getNumRelatedBuildingClasses(); iRel++)
-	{
-		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBuilding.getRelatedBuildingClasses(iRel);
+	if ((kBuilding.getNumGlobalBuildingYieldChanges() < 20) && (kBuilding.getNumGlobalBuildingCommerceChanges() < 20))
+	{	
+		for (int iRel = 0; iRel < kBuilding.getNumRelatedBuildingClasses(); iRel++)
+		{
+			BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBuilding.getRelatedBuildingClasses(iRel);
 
-		szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES", GC.getBuildingClassInfo(eLoopBuildingClass).getTextKeyWide());
-		int aiYieldChanges[NUM_YIELD_TYPES] = {};
-		kBuilding.getGlobalBuildingYieldChangeArray(eLoopBuildingClass, aiYieldChanges);
-		setYieldChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiYieldChanges);
+			szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES", GC.getBuildingClassInfo(eLoopBuildingClass).getTextKeyWide());
+			int aiYieldChanges[NUM_YIELD_TYPES] = {};
+			kBuilding.getGlobalBuildingYieldChangeArray(eLoopBuildingClass, aiYieldChanges);
+			setYieldChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiYieldChanges);
 
-		int aiCommerceChanges[NUM_COMMERCE_TYPES] = {};
-		kBuilding.getGlobalBuildingCommerceChangeArray(eLoopBuildingClass, aiCommerceChanges);
-		setCommerceChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiCommerceChanges);
+			int aiCommerceChanges[NUM_COMMERCE_TYPES] = {};
+			kBuilding.getGlobalBuildingCommerceChangeArray(eLoopBuildingClass, aiCommerceChanges);
+			setCommerceChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiCommerceChanges);
+		}
 	}
 
 	for (int iRel = 0; iRel < kBuilding.getNumRelatedImprovements(); iRel++)

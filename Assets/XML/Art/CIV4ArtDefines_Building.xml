@@ -2134,9 +2134,9 @@
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
 			<fInterfaceScale>0.8</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Gladiator/gladiator.nif</NIF>
+			<NIF>Art/Structures/Buildings/Museum/Museum.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/gladiator.dds</Button>
+			<Button>Art/Interface/Buttons/Buildings/Museum.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_GLADIATOR_SCHOOL</Type>
@@ -5035,10 +5035,10 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_ALAMOS</Type>
-			<LSystem>LSYSTEM_3x2</LSystem>
+			<LSystem>LSYSTEM_4x4</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>1.2</fInterfaceScale>
+			<fScale>0.9</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/atom/atomic.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/nuclear_research.dds</Button>

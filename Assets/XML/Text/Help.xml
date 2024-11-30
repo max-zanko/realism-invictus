@@ -169,5 +169,10 @@
 		<Tag>TXT_KEY_CIVIC_SLAVERY_HELP</Tag>
 		<English>[ICON_BULLET]20% chance of capturing a Slave in combat[NEWLINE][ICON_BULLET]0.5% chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn per city</English>
 		<German>[ICON_BULLET]20% Chance, einen Sklaven im Kampf zu fangen[NEWLINE][ICON_BULLET]0,5% Chance auf einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde pro Stadt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GALLERY_HELP</Tag>
+		<English>[ICON_BULLET]+4[ICON_GOLD] to all [COLOR_BUILDING_TEXT]Great Works of Art[COLOR_REVERT]</English>
+		<German>[ICON_BULLET]+0,5% Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
 	</TEXT>	
 </Civ4GameText>
