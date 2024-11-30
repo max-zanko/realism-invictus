@@ -304,4 +304,9 @@
 		<German>[ICON_BULLET]%D1%% Produktionskosten f&#252;r Weltwunder</German>
 	</TEXT>
 	<!-- MOD - END - Wonder production cost modifier -->
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_NO_RELIGION_HAPPINESS</Tag>
+		<English>[ICON_BULLET]No %D1_Change%F2_HappyOrUn in Cities with State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]Kein %D1_Change%F2_HappyOrUn in St&#228;dten mit der Staatsreligion [ICON_RELIGION]</German>
+	</TEXT>	
 </Civ4GameText>

@@ -9651,6 +9651,10 @@
 					<UnitType>UNIT_MULTIROLE_COMBAT_AICRAFT_GREECE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_ADVANCED_COMBAT_AICRAFT</UnitClassType>
+					<UnitType>UNIT_ADVANCED_COMBAT_AICRAFT_F35</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_ZEPPELIN</UnitClassType>
 					<UnitType>UNIT_ZEPPELIN_GREECE</UnitType>
 				</Unit>
@@ -12182,6 +12186,10 @@
 					<UnitClassType>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</UnitClassType>
 					<UnitType>UNIT_MULTIROLE_COMBAT_AICRAFT_JAPAN</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ADVANCED_COMBAT_AICRAFT</UnitClassType>
+					<UnitType>UNIT_ADVANCED_COMBAT_AICRAFT_F35</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_ZEPPELIN</UnitClassType>
 					<UnitType>UNIT_ZEPPELIN_JAPAN</UnitType>
@@ -15504,6 +15512,10 @@
 					<UnitClassType>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</UnitClassType>
 					<UnitType>UNIT_MULTIROLE_COMBAT_AICRAFT_POLAND</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ADVANCED_COMBAT_AICRAFT</UnitClassType>
+					<UnitType>UNIT_ADVANCED_COMBAT_AICRAFT_F35</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_ZEPPELIN</UnitClassType>
 					<UnitType>UNIT_ZEPPELIN_POLAND</UnitType>
@@ -20414,10 +20426,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_MULTIROLE_COMBAT_AICRAFT</UnitClassType>
 					<UnitType>UNIT_MULTIROLE_COMBAT_AICRAFT_OTTOMAN</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_ADVANCED_COMBAT_AICRAFT</UnitClassType>
-					<UnitType>UNIT_ADVANCED_COMBAT_AICRAFT_F35</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_ZEPPELIN</UnitClassType>

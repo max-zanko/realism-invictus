@@ -5396,56 +5396,59 @@ bool CvUnit::bombard()
 	{
 		return false;
 	}
+	// Dale - RB: Bug Fix (RevolutionDCM - just checks for a null value)
 
 	CvCity* pBombardCity = bombardTarget(pPlot);
 	FAssertMsg(pBombardCity != NULL, "BombardCity is not assigned a valid value");
 
-	CvPlot* pTargetPlot = pBombardCity->plot();
-	/* if (!isEnemy(pTargetPlot->getTeam()))
+	if (pBombardCity != NULL)
 	{
-		getGroup()->groupDeclareWar(pTargetPlot, true);
-	} */ // Disabled by K-Mod
+		CvPlot* pTargetPlot = pBombardCity->plot();
+		/* if (!isEnemy(pTargetPlot->getTeam()))
+		{
+			getGroup()->groupDeclareWar(pTargetPlot, true);
+		} */ // Disabled by K-Mod
 
-	if (!isEnemy(pTargetPlot->getTeam()))
-	{
-		return false;
+		if (!isEnemy(pTargetPlot->getTeam()))
+		{
+			return false;
+		}
+
+		int iBombardModifier = 0;
+		if (!ignoreBuildingDefense())
+		{
+			iBombardModifier -= pBombardCity->getBuildingBombardDefense();
+		}
+
+		int iBombardDamage = (-(bombardRate() * std::max(0, 100 + iBombardModifier)) / 100);
+		pBombardCity->changeDefenseModifier(iBombardDamage);
+
+		FAssertMsg(iBombardDamage > 0, "Bombard damage shouldn't ever be 0");
+		FAssertMsg(iBombardModifier < 100, "Bombard modifier isn't supposed to be 100% or more");
+
+		setMadeAttack(true);
+		changeMoves(GC.getMOVE_DENOMINATOR());
+
+		CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_DEFENSES_IN_CITY_REDUCED_TO", pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false), GET_PLAYER(getOwnerINLINE()).getNameKey());
+		gDLL->getInterfaceIFace()->addHumanMessage(pBombardCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE(), true, true);
+
+		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_REDUCE_CITY_DEFENSES", getNameKey(), pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false));
+		gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE());
+
+		if (pPlot->isActiveVisible(false))
+		{
+			CvUnit *pDefender = pBombardCity->plot()->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
+
+			// Bombard entity mission
+			CvMissionDefinition kDefiniton;
+			kDefiniton.setMissionTime(GC.getMissionInfo(MISSION_BOMBARD).getTime() * gDLL->getSecsPerTurn());
+			kDefiniton.setMissionType(MISSION_BOMBARD);
+			kDefiniton.setPlot(pBombardCity->plot());
+			kDefiniton.setUnit(BATTLE_UNIT_ATTACKER, this);
+			kDefiniton.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
+			gDLL->getEntityIFace()->AddMission(&kDefiniton);
+		}
 	}
-
-	int iBombardModifier = 0;
-	if (!ignoreBuildingDefense())
-	{
-		iBombardModifier -= pBombardCity->getBuildingBombardDefense();
-	}
-
-	int iBombardDamage = (-(bombardRate() * std::max(0, 100 + iBombardModifier)) / 100);
-	pBombardCity->changeDefenseModifier(iBombardDamage);
-
-	FAssertMsg(iBombardDamage > 0, "Bombard damage shouldn't ever be 0");
-	FAssertMsg(iBombardModifier < 100, "Bombard modifier isn't supposed to be 100% or more");
-
-	setMadeAttack(true);
-	changeMoves(GC.getMOVE_DENOMINATOR());
-
-	CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_DEFENSES_IN_CITY_REDUCED_TO", pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false), GET_PLAYER(getOwnerINLINE()).getNameKey());
-	gDLL->getInterfaceIFace()->addHumanMessage(pBombardCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE(), true, true);
-
-	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_REDUCE_CITY_DEFENSES", getNameKey(), pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false));
-	gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE());
-
-	if (pPlot->isActiveVisible(false))
-	{
-		CvUnit *pDefender = pBombardCity->plot()->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
-
-		// Bombard entity mission
-		CvMissionDefinition kDefiniton;
-		kDefiniton.setMissionTime(GC.getMissionInfo(MISSION_BOMBARD).getTime() * gDLL->getSecsPerTurn());
-		kDefiniton.setMissionType(MISSION_BOMBARD);
-		kDefiniton.setPlot(pBombardCity->plot());
-		kDefiniton.setUnit(BATTLE_UNIT_ATTACKER, this);
-		kDefiniton.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
-		gDLL->getEntityIFace()->AddMission(&kDefiniton);
-	}
-
 	return true;
 }
 

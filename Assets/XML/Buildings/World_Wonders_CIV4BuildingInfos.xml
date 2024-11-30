@@ -18361,6 +18361,15 @@
 					</CommerceChanges>
 				</SpecialistCommerceChange>
 				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</SpecialistCommerceChange>				
+				<SpecialistCommerceChange>
 					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 					<CommerceChanges>
 						<iCommerce>0</iCommerce>
@@ -18369,6 +18378,15 @@
 						<iCommerce>0</iCommerce>
 					</CommerceChanges>
 				</SpecialistCommerceChange>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_GREAT_ENGINEER</SpecialistType>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</SpecialistCommerceChange>				
 			</GlobalSpecialistCommerceChanges>
 			<GlobalBuildingYieldChanges>
 				<BuildingYieldChange>

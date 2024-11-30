@@ -1179,6 +1179,10 @@
 					<UnitType>UNIT_MULTIROLE_COMBAT_AICRAFT_FINLAND</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_ADVANCED_COMBAT_AICRAFT</UnitClassType>
+					<UnitType>UNIT_ADVANCED_COMBAT_AICRAFT_F35</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_ZEPPELIN</UnitClassType>
 					<UnitType>UNIT_ZEPPELIN_FINLAND</UnitType>
 				</Unit>
@@ -1978,6 +1982,10 @@
 					<UnitClassType>UNITCLASS_AIR_SUPERIORITY</UnitClassType>
 					<UnitType>UNIT_AIR_SUPERIORITY_ISRAEL</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ADVANCED_COMBAT_AICRAFT</UnitClassType>
+					<UnitType>UNIT_ADVANCED_COMBAT_AICRAFT_F35</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_BOMBER_TACTICAL</UnitClassType>
 					<UnitType>UNIT_BOMBER_TACTICAL_ISRAEL</UnitType>

@@ -21676,6 +21676,14 @@
 						<iYield>1</iYield>
 						<iYield>0</iYield>
 					</YieldChanges>
+				</SpecialistYieldChange>	
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_ENGINEER</SpecialistType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</YieldChanges>
 				</SpecialistYieldChange>				
 			</SpecialistYieldChanges>
 			<SpecialistCommerceChanges/>
@@ -21921,6 +21929,14 @@
 						<iYield>0</iYield>
 					</YieldChanges>
 				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_ENGINEER</SpecialistType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>2</iYield>
+						<iYield>0</iYield>
+					</YieldChanges>
+				</SpecialistYieldChange>				
 			</SpecialistYieldChanges>
 			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
@@ -22170,6 +22186,14 @@
 						<iYield>0</iYield>
 					</YieldChanges>
 				</SpecialistYieldChange>
+				<SpecialistYieldChange>
+					<SpecialistType>SPECIALIST_GREAT_ENGINEER</SpecialistType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</YieldChanges>
+				</SpecialistYieldChange>				
 			</SpecialistYieldChanges>
 			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>

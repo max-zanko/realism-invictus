@@ -1179,6 +1179,18 @@
 					<UnitClassType>UNITCLASS_KOGGE</UnitClassType>
 					<UnitType>UNIT_KOGGE_MESO_AMERICA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -2365,6 +2377,18 @@
 					<UnitClassType>UNITCLASS_KOGGE</UnitClassType>
 					<UnitType>UNIT_KOGGE_MESO_AMERICA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -3558,6 +3582,18 @@
 					<UnitClassType>UNITCLASS_KOGGE</UnitClassType>
 					<UnitType>UNIT_KOGGE_MESO_AMERICA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -4758,6 +4794,18 @@
 					<UnitClassType>UNITCLASS_KOGGE</UnitClassType>
 					<UnitType>UNIT_KOGGE_MESO_AMERICA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -5894,6 +5942,18 @@
 					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -8976,6 +9036,18 @@
 					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -10555,6 +10627,18 @@
 					<UnitClassType>UNITCLASS_KOGGE</UnitClassType>
 					<UnitType>UNIT_KOGGE_MESO_AMERICA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -11728,6 +11812,18 @@
 					<UnitClassType>UNITCLASS_KOGGE</UnitClassType>
 					<UnitType>UNIT_KOGGE_MESO_AMERICA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -12944,6 +13040,18 @@
 					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -14102,6 +14210,18 @@
 					<UnitClassType>UNITCLASS_ECM_DESTROYER</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -15318,6 +15438,18 @@
 					<UnitClassType>UNITCLASS_KOGGE</UnitClassType>
 					<UnitType>UNIT_KOGGE_MESO_AMERICA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -16512,6 +16644,18 @@
 					<UnitClassType>UNITCLASS_KOGGE</UnitClassType>
 					<UnitType>UNIT_KOGGE_MESO_AMERICA</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>					
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -16742,6 +16886,18 @@
 					<UnitClassType>UNITCLASS_TRIREME</UnitClassType>
 					<UnitType>UNIT_TRIREME_NORDIC</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>				
 			</Units>
 			<FreeUnitClasses>
 				<FreeUnitClass>
@@ -19037,6 +19193,18 @@
 					<UnitClassType>UNITCLASS_FOREIGN_MODERN_INFANTRY</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_UCAV</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_ICEBREAKER_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>	
+				<Unit>
+					<UnitClassType>UNITCLASS_BLACKBIRD_WORLD</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>				
 			</Units>
 			<FreeUnitClasses/>
 			<FreeBuildingClasses/>
