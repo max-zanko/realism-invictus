@@ -18553,7 +18553,9 @@
 			</PrereqAndTechs>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>
-			<PrereqOrBonuses/>
+			<PrereqOrBonuses>
+				<BonusType>BONUS_NAVAL</BonusType>
+			</PrereqOrBonuses>
 			<PrereqGlobalBuildings/>
 			<PrereqAndBuildings/>
 			<PrereqVictory>NONE</PrereqVictory>
@@ -29759,9 +29761,7 @@
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<PrereqGlobalBuildings/>
-			<PrereqAndBuildings>
-				<BuildingClassType>BUILDINGCLASS_SAWMILL</BuildingClassType>
-			</PrereqAndBuildings>
+			<PrereqAndBuildings/>
 			<PrereqVictory>NONE</PrereqVictory>
 			<PrereqStateReligion>NONE</PrereqStateReligion>
 			<PrereqReligion>NONE</PrereqReligion>
@@ -29978,9 +29978,7 @@
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<PrereqGlobalBuildings/>
-			<PrereqAndBuildings>
-				<BuildingClassType>BUILDINGCLASS_WEAVER</BuildingClassType>
-			</PrereqAndBuildings>
+			<PrereqAndBuildings/>
 			<PrereqVictory>NONE</PrereqVictory>
 			<PrereqStateReligion>NONE</PrereqStateReligion>
 			<PrereqReligion>NONE</PrereqReligion>
@@ -30423,7 +30421,9 @@
 			</PrereqAndTechs>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>
-			<PrereqOrBonuses/>
+			<PrereqOrBonuses>
+				<BonusType>BONUS_STEEL</BonusType>
+			</PrereqOrBonuses>
 			<PrereqGlobalBuildings/>
 			<PrereqAndBuildings/>
 			<PrereqVictory>NONE</PrereqVictory>

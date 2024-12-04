@@ -25,7 +25,7 @@ def getHelpBlessedSea1(argsList):
 	kTriggeredData = argsList[1]
 	
 	map = gc.getMap()
-	# iOurMinLandmass = (3 * gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers()) / 2
+	# iOurMinLandmass = (3 * min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12)) / 2
 	iOurMinLandmass = gc.getWorldInfo(map.getWorldSize()).getTargetNumCities() # K-Mod
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_BLESSED_SEA_HELP", (iOurMinLandmass, ))	
@@ -39,8 +39,8 @@ def canTriggerBlessedSea(argsList):
 	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and gc.getPlayer(kTriggeredData.ePlayer).isHuman():
 		return false
 
-	# iMapMinLandmass = 2 * gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers()
-	# iOurMaxLandmass = gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers() / 2
+	# iMapMinLandmass = 2 * min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12)
+	# iOurMaxLandmass = min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12) / 2
 	# K-Mod
 	iMapMinLandmass = 4 * gc.getWorldInfo(map.getWorldSize()).getTargetNumCities() / 3
 	iOurMaxLandmass = 2 * gc.getWorldInfo(map.getWorldSize()).getTargetNumCities() / 3
@@ -78,7 +78,7 @@ def canTriggerBlessedSea2(argsList):
 
 	kTriggeredData = argsList[0]
 	map = gc.getMap()
-	# iOurMinLandmass = (3 * gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers()) / 2
+	# iOurMinLandmass = (3 * min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12)) / 2
 	iOurMinLandmass = gc.getWorldInfo(map.getWorldSize()).getTargetNumCities() # K-Mod
 
 	iOurLandmasses = 0
@@ -161,7 +161,7 @@ def getHelpHolyMountain1(argsList):
 	kTriggeredData = argsList[1]
 	
 	map = gc.getMap()
-	iMinPoints = 2 * gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers()
+	iMinPoints = 2 * min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12)
 	
 	iBuilding = -1
 	iReligion = gc.getPlayer(kTriggeredData.ePlayer).getStateReligion()
@@ -246,7 +246,7 @@ def canTriggerHolyMountainRevealed(argsList):
 			elif (gc.getBuildingInfo(i).getSpecialBuildingType() == CvUtil.findInfoTypeNum(gc.getSpecialBuildingInfo,gc.getNumSpecialBuildingInfos(),'SPECIALBUILDING_MONASTERY')):
 				iNumPoints += player.countNumBuildings(i)
 				
-	if (iNumPoints < 2 * gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers()):
+	if (iNumPoints < 2 * min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12)):
 		return false
 
 	plot = gc.getMap().plot(kOrigTriggeredData.iPlotX, kOrigTriggeredData.iPlotY)
@@ -2557,7 +2557,7 @@ def getHelpHorseWhispering1(argsList):
 	
 	map = gc.getMap()
 	
-	iNumStables = gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumStables = min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	szHelp = localText.getText("TXT_KEY_EVENT_HORSE_WHISPERING_HELP", (iNumStables, ))
 
 	return szHelp
@@ -2570,7 +2570,7 @@ def canTriggerHorseWhisperingDone(argsList):
 	map = gc.getMap()
 	
 	iStable = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_STABLE')
-	iNumStables = gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumStables = min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	if iNumStables > player.getBuildingClassCount(iStable):
 		return false
 	
@@ -2582,7 +2582,7 @@ def getHelpHorseWhisperingDone1(argsList):
 	
 	map = gc.getMap()
 	
-	iNumUnits = gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers()
+	iNumUnits = min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12)
 	szHelp = localText.getText("TXT_KEY_EVENT_HORSE_WHISPERING_DONE_HELP_1", (iNumUnits, ))
 
 	return szHelp
@@ -2594,7 +2594,7 @@ def applyHorseWhisperingDone1(argsList):
 
 	map = gc.getMap()
 	plot = map.plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
-	iNumUnits = gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers()
+	iNumUnits = min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12)
 	iUnitClassType = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_HORSE_COMPANION')
 	iUnitType = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(iUnitClassType)
 	
@@ -2608,7 +2608,7 @@ def getHelpHarbormaster1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 		
-	iHarborsRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iHarborsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	iCaravelsRequired = iHarborsRequired
 
 	szHelp = localText.getText("TXT_KEY_EVENT_HARBORMASTER_HELP", (iHarborsRequired, iCaravelsRequired))
@@ -2645,14 +2645,14 @@ def canTriggerHarbormasterDone(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
 	iHarbor = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_HARBOR')
-	iHarborsRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iHarborsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	if iHarborsRequired > player.getBuildingClassCount(iHarbor):
 		return false
 	
 	iCaravel = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARAVEL')
 	iSloop = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_SLOOP')
 	iShips = player.getUnitClassCount(iCaravel) + player.getUnitClassCount(iSloop)
-	iCaravelsRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iCaravelsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	if iCaravelsRequired > iShips:
 		return false
 	
@@ -2672,7 +2672,7 @@ def getHelpClassicLiterature1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 		
-	iLibrariesRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iLibrariesRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 
 	szHelp = localText.getText("TXT_KEY_EVENT_CLASSIC_LITERATURE_HELP_1", (iLibrariesRequired, ))
 
@@ -2685,7 +2685,7 @@ def canTriggerClassicLiteratureDone(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
 	iLibrary = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_LIBRARY')
-	iBuildingsRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iBuildingsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	if iBuildingsRequired > player.getBuildingClassCount(iLibrary):
 		return false
 	
@@ -2796,7 +2796,7 @@ def getHelpMasterBlacksmith1(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
-	iRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_MASTER_BLACKSMITH_HELP_1", (iRequired, player.getCity(kTriggeredData.iCityId).getNameKey()))
 
@@ -2817,7 +2817,7 @@ def canTriggerMasterBlacksmithDone(argsList):
 	trigger = gc.getEventTriggerInfo(kTriggeredData.eTrigger)
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	iBuildingsRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iBuildingsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 
 	iConstructedBuildings = player.getBuildingClassCount(CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_FORGE'))
 	iConstructedBuildings += player.getBuildingClassCount(CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_BLAST'))
@@ -2906,7 +2906,7 @@ def getHelpBestDefense1(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
-	iRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 3
+	iRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 3
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_BEST_DEFENSE_HELP_1", (iRequired, ))
 
@@ -2918,7 +2918,7 @@ def canTriggerBestDefenseDone(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
 	iCastle = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_CASTLE')
-	iBuildingsRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 3
+	iBuildingsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 3
 	if iBuildingsRequired > player.getBuildingClassCount(iCastle):
 		return false
 		
@@ -2974,7 +2974,7 @@ def getHelpSportsLeague1(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
-	iRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_STATUE_OF_ZEUS')
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_SPORTS_LEAGUE_HELP_1", (iRequired, gc.getBuildingClassInfo(iBuilding).getTextKey()))
@@ -2987,7 +2987,7 @@ def canTriggerSportsLeagueDone(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
 	iColosseum = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_COLOSSEUM')
-	iBuildingsRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iBuildingsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	if iBuildingsRequired > player.getBuildingClassCount(iColosseum):
 		return false
 		
@@ -3097,7 +3097,7 @@ def getHelpCrusadeDone1(argsList):
 	
 	holyCity = gc.getGame().getHolyCity(kTriggeredData.eReligion)
 	szUnit = gc.getUnitInfo(holyCity.getConscriptUnit()).getTextKey()
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	szHelp = localText.getText("TXT_KEY_EVENT_CRUSADE_DONE_HELP_1", (iNumUnits, szUnit, holyCity.getNameKey()))	
 
 	return szHelp
@@ -3119,7 +3119,7 @@ def applyCrusadeDone1(argsList):
 	
 	holyCity = gc.getGame().getHolyCity(kTriggeredData.eReligion)						
 	iUnitType = holyCity.getConscriptUnit()
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	
 	if iUnitType != -1:
 		for i in range(iNumUnits):
@@ -3169,7 +3169,7 @@ def getHelpCrusadeDone3(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	
-	iNumCities = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers()
+	iNumCities = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12)
 	holyCity = gc.getGame().getHolyCity(kTriggeredData.eReligion)
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_CRUSADE_DONE_HELP_3", (gc.getReligionInfo(kTriggeredData.eReligion).getTextKey(), iNumCities))	
@@ -3184,7 +3184,7 @@ def canApplyCrusadeDone3(argsList):
 	if holyCity.isNone():
 		return false
 	
-	iNumCities = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers()
+	iNumCities = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12)
 
 	if gc.getGame().getNumCities() == gc.getGame().countReligionLevels(kTriggeredData.eReligion):
 		return false
@@ -3212,7 +3212,7 @@ def applyCrusadeDone3(argsList):
 	#listCities.sort()
 	listCities.sort(key=itemgetter(0)) # K-Mod. Sorting by pointers can cause OOS.
 
-	iNumCities = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), len(listCities))
+	iNumCities = min(min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12), len(listCities))
 
 	for i in range(iNumCities):
 		iDistance, loopCity = listCities[i]
@@ -3537,7 +3537,7 @@ def getHelpGreedDone1(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 	
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	iUnitType = getGreedUnit(player, plot)
 	
 	if iUnitType != -1:	
@@ -3552,7 +3552,7 @@ def applyGreedDone1(argsList):
 	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 		
 	iUnitType = getGreedUnit(player, plot)
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	
 	if iUnitType != -1:
 		for i in range(iNumUnits):
@@ -3574,7 +3574,7 @@ def getHelpWarChariots1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 		
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	szHelp = localText.getText("TXT_KEY_EVENT_WAR_CHARIOTS_HELP_1", (iNumUnits, ))
 
 	return szHelp
@@ -3584,7 +3584,7 @@ def canTriggerWarChariotsDone(argsList):
 	trigger = gc.getEventTriggerInfo(kTriggeredData.eTrigger)
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	iUnitClassType = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CHARIOT')
 	if player.getUnitClassCount(iUnitClassType) < iNumUnits:
 		return false
@@ -3601,7 +3601,7 @@ def getHelpEliteSwords1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 		
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	szHelp = localText.getText("TXT_KEY_EVENT_ELITE_SWORDS_HELP_1", (iNumUnits, ))
 
 	return szHelp
@@ -3610,7 +3610,7 @@ def canTriggerEliteSwordsDone(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	iUnitClassType = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_SWORDSMAN')
 	if player.getUnitClassCount(iUnitClassType) < iNumUnits:
 		return false
@@ -3653,7 +3653,7 @@ def getHelpWarships1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 		
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	
 	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_GREAT_LIGHTHOUSE')
 	szHelp = localText.getText("TXT_KEY_EVENT_WARSHIPS_HELP_1", (iNumUnits, gc.getBuildingInfo(iBuilding).getTextKey()))
@@ -3664,7 +3664,7 @@ def canTriggerWarshipsDone(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 
 	iConstructedUnits = player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_TRIREME'))
 	iConstructedUnits += player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_WAR_GALLEY'))
@@ -3691,7 +3691,7 @@ def getHelpGunsButter1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 		
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 3
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 3
 	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_TAJ_MAHAL')
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_GUNS_BUTTER_HELP_1", (iNumUnits, gc.getBuildingInfo(iBuilding).getTextKey()))
@@ -3702,7 +3702,7 @@ def canTriggerGunsButterDone(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 3
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 3
 
 	iConstructedUnits = player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_MUSKETMAN'))
 	iConstructedUnits += player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_FUSILIER'))
@@ -3750,7 +3750,7 @@ def getHelpNobleKnights1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 		
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_ORACLE')
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_NOBLE_KNIGHTS_HELP_1", (iNumUnits, gc.getBuildingInfo(iBuilding).getTextKey()))
@@ -3761,7 +3761,7 @@ def canTriggerNobleKnightsDone(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iNumUnits = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() / 2 + 1
+	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	iUnitClassType = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_KNIGHT')
 
 	if player.getUnitClassCount(iUnitClassType) < iNumUnits:
@@ -3937,7 +3937,7 @@ def getHelpCorporateExpansion1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	
-	iNumCities = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() + 1
+	iNumCities = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) + 1
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_CORPORATE_EXPANSION_HELP_1", (gc.getCorporationInfo(kTriggeredData.eCorporation).getTextKey(), iNumCities))
 
@@ -3949,7 +3949,7 @@ def canTriggerCorporateExpansionDone(argsList):
 	trigger = gc.getEventTriggerInfo(kTriggeredData.eTrigger)
 	kOrigTriggeredData = player.getEventOccured(trigger.getPrereqEvent(0))
 	
-	iNumCitiesRequired = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers() + 1 + kOrigTriggeredData.iOtherPlayerCityId
+	iNumCitiesRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) + 1 + kOrigTriggeredData.iOtherPlayerCityId
 	
 	if iNumCitiesRequired > gc.getGame().countCorporationLevels(kOrigTriggeredData.eCorporation):
 		return false

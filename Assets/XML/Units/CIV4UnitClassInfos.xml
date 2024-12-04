@@ -1624,7 +1624,7 @@
 				<Role>UNITROLE_LIGHT_CAVALRY</Role>
 			</Roles>
 			<AidTypes>
-				<AidType>AID_MOBILITY</AidType>
+				<AidType>AID_RECON</AidType>
 			</AidTypes>
 			<DetrimentTypes/>
 		</UnitClassInfo>
@@ -1642,7 +1642,7 @@
 				<Role>UNITROLE_LIGHT_CAVALRY</Role>
 			</Roles>
 			<AidTypes>
-				<AidType>AID_MOBILITY</AidType>
+				<AidType>AID_RECON</AidType>
 			</AidTypes>
 			<DetrimentTypes/>
 		</UnitClassInfo>

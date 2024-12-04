@@ -184,7 +184,7 @@
 		<EspionageMissionInfo>
 			<Type>ESPIONAGEMISSION_DESTROY_IMPROVEMENT</Type>
 			<Description>TXT_KEY_ESPIONAGE_DESTROY_IMPROVEMENT</Description>
-			<iCost>75</iCost>
+			<iCost>150</iCost>
 			<bIsPassive>0</bIsPassive>
 			<bIsTwoPhases>0</bIsTwoPhases>
 			<bTargetsCity>0</bTargetsCity>
@@ -232,7 +232,7 @@
 			<bSeeResearch>0</bSeeResearch>
 			<bDestroyImprovement>0</bDestroyImprovement>
 			<iDifficultyMod>10</iDifficultyMod>
-			<iDestroyBuildingCostFactor>500</iDestroyBuildingCostFactor>
+			<iDestroyBuildingCostFactor>1000</iDestroyBuildingCostFactor>
 			<iDestroyUnitCostFactor>0</iDestroyUnitCostFactor>
 			<iDestroyProjectCostFactor>0</iDestroyProjectCostFactor>
 			<iDestroyProductionCostFactor>0</iDestroyProductionCostFactor>
@@ -269,7 +269,7 @@
 			<iDifficultyMod>25</iDifficultyMod>
 			<iDestroyBuildingCostFactor>0</iDestroyBuildingCostFactor>
 			<iDestroyUnitCostFactor>0</iDestroyUnitCostFactor>
-			<iDestroyProjectCostFactor>500</iDestroyProjectCostFactor>
+			<iDestroyProjectCostFactor>1000</iDestroyProjectCostFactor>
 			<iDestroyProductionCostFactor>0</iDestroyProductionCostFactor>
 			<iBuyUnitCostFactor>0</iBuyUnitCostFactor>
 			<iBuyCityCostFactor>0</iBuyCityCostFactor>
@@ -305,7 +305,7 @@
 			<iDestroyBuildingCostFactor>0</iDestroyBuildingCostFactor>
 			<iDestroyUnitCostFactor>0</iDestroyUnitCostFactor>
 			<iDestroyProjectCostFactor>0</iDestroyProjectCostFactor>
-			<iDestroyProductionCostFactor>500</iDestroyProductionCostFactor>
+			<iDestroyProductionCostFactor>1000</iDestroyProductionCostFactor>
 			<iBuyUnitCostFactor>0</iBuyUnitCostFactor>
 			<iBuyCityCostFactor>0</iBuyCityCostFactor>
 			<iStealTreasuryTypes>0</iStealTreasuryTypes>
@@ -324,7 +324,7 @@
 		<EspionageMissionInfo>
 			<Type>ESPIONAGEMISSION_STEAL_TREASURY</Type>
 			<Description>TXT_KEY_ESPIONAGE_STEAL_TREASURY</Description>
-			<iCost>400</iCost>
+			<iCost>800</iCost>
 			<bIsPassive>0</bIsPassive>
 			<bIsTwoPhases>0</bIsTwoPhases>
 			<bTargetsCity>1</bTargetsCity>
@@ -380,7 +380,7 @@
 			<iBuyCityCostFactor>0</iBuyCityCostFactor>
 			<iStealTreasuryTypes>0</iStealTreasuryTypes>
 			<iCityInsertCultureAmountFactor>5</iCityInsertCultureAmountFactor>
-			<iCityInsertCultureCostFactor>300</iCityInsertCultureCostFactor>
+			<iCityInsertCultureCostFactor>600</iCityInsertCultureCostFactor>
 			<iCityPoisonWaterCounter>0</iCityPoisonWaterCounter>
 			<iCityUnhappinessCounter>0</iCityUnhappinessCounter>
 			<iCityRevoltCounter>0</iCityRevoltCounter>
@@ -394,7 +394,7 @@
 		<EspionageMissionInfo>
 			<Type>ESPIONAGEMISSION_CITY_POISON_WATER</Type>
 			<Description>TXT_KEY_ESPIONAGE_CITY_POISON_WATER</Description>
-			<iCost>120</iCost>
+			<iCost>250</iCost>
 			<bIsPassive>0</bIsPassive>
 			<bIsTwoPhases>0</bIsTwoPhases>
 			<bTargetsCity>1</bTargetsCity>
@@ -429,7 +429,7 @@
 		<EspionageMissionInfo>
 			<Type>ESPIONAGEMISSION_CITY_UNHAPPINESS</Type>
 			<Description>TXT_KEY_ESPIONAGE_CITY_UNHAPPINESS</Description>
-			<iCost>180</iCost>
+			<iCost>400</iCost>
 			<bIsPassive>0</bIsPassive>
 			<bIsTwoPhases>0</bIsTwoPhases>
 			<bTargetsCity>1</bTargetsCity>
@@ -464,7 +464,7 @@
 		<EspionageMissionInfo>
 			<Type>ESPIONAGEMISSION_CITY_REVOLT</Type>
 			<Description>TXT_KEY_ESPIONAGE_CITY_REVOLT</Description>
-			<iCost>650</iCost>
+			<iCost>1300</iCost>
 			<bIsPassive>0</bIsPassive>
 			<bIsTwoPhases>0</bIsTwoPhases>
 			<bTargetsCity>1</bTargetsCity>
@@ -524,7 +524,7 @@
 			<iCityPoisonWaterCounter>0</iCityPoisonWaterCounter>
 			<iCityUnhappinessCounter>0</iCityUnhappinessCounter>
 			<iCityRevoltCounter>0</iCityRevoltCounter>
-			<iBuyTechCostFactor>50</iBuyTechCostFactor>
+			<iBuyTechCostFactor>100</iBuyTechCostFactor>
 			<iSwitchCivicCostFactor>0</iSwitchCivicCostFactor>
 			<iSwitchReligionCostFactor>0</iSwitchReligionCostFactor>
 			<iPlayerAnarchyCounter>0</iPlayerAnarchyCounter>
@@ -560,7 +560,7 @@
 			<iCityUnhappinessCounter>0</iCityUnhappinessCounter>
 			<iCityRevoltCounter>0</iCityRevoltCounter>
 			<iBuyTechCostFactor>0</iBuyTechCostFactor>
-			<iSwitchCivicCostFactor>800</iSwitchCivicCostFactor>
+			<iSwitchCivicCostFactor>1600</iSwitchCivicCostFactor>
 			<iSwitchReligionCostFactor>0</iSwitchReligionCostFactor>
 			<iPlayerAnarchyCounter>0</iPlayerAnarchyCounter>
 			<iCounterespionageNumTurns>0</iCounterespionageNumTurns>
@@ -596,7 +596,7 @@
 			<iCityRevoltCounter>0</iCityRevoltCounter>
 			<iBuyTechCostFactor>0</iBuyTechCostFactor>
 			<iSwitchCivicCostFactor>0</iSwitchCivicCostFactor>
-			<iSwitchReligionCostFactor>800</iSwitchReligionCostFactor>
+			<iSwitchReligionCostFactor>1600</iSwitchReligionCostFactor>
 			<iPlayerAnarchyCounter>0</iPlayerAnarchyCounter>
 			<iCounterespionageNumTurns>0</iCounterespionageNumTurns>
 			<iCounterespionageMod>0</iCounterespionageMod>

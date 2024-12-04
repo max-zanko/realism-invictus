@@ -115,7 +115,7 @@ bestimmten Epochen kann aber nicht modernisiert werden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BAZOOKA_STRATEGY</Tag>
-		<English>Build the [COLOR_UNIT_TEXT]Bazooka[COLOR_REVERT] to counter armoured units but give him a guard against infantry.</English>
+		<English>Build the [COLOR_UNIT_TEXT]Anti-Tank Infantry[COLOR_REVERT] to counter armoured units but give it a guard against infantry.</English>
 		<German>Bauen Sie den [COLOR_UNIT_TEXT]Panzerfaustsch&#252;tzen[COLOR_REVERT] um ihn gegen gepanzerte Einheiten einzusetzen. Gegen Infanterie ben&#246;tigt er jedoch einen Geleitschutz.</German>
 	</TEXT>
 	<TEXT>

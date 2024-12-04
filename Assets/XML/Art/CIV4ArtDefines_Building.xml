@@ -593,7 +593,7 @@
 			<LSystem>LSYSTEM_DRYDOCK</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>3.0</fInterfaceScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Drydock/Drydock.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Drydock.dds,Art/Interface/Buttons/Buildings_Atlas.dds,5,2</Button>
