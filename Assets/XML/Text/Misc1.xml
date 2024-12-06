@@ -1928,4 +1928,14 @@
 		<German>Wählen Sie eine Jägereinheit, wählen Sie die Jägereinsatzmission und anschließend die feindliche Einheit, die angegriffen werden soll.</German>
 		<Finnish>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</Finnish>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_ALLIANCES</Tag>
+		<English>Military Alliances</English>
+		<German>Allianzen</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_ALLIANCES_HELP</Tag>
+		<English>Two civilizations can form a Military Alliance which works same as vanilla Defensive Pact, but can also be used offensively</English>
+		<German>Zwei Zivilisationen können ein Militärbündnis bilden, das genauso funktioniert wie ein Standard-Verteidigungspakt, aber auch offensiv eingesetzt werden kann</German>
+	</TEXT>	
 </Civ4GameText>

@@ -514,7 +514,7 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 	}
 
 	// Tech Trading
-	if (kTech.isTechTrading())
+	if ((kTech.isTechTrading() && (!(GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRADING)))))
 	{
 		m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_TECHTRADING")->getPath(), WIDGET_HELP_TECH_TRADE, m_eTech, -1, false, false));
 	}
@@ -532,13 +532,13 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 	}
 
 	// Defensive Pact
-	if (kTech.isDefensivePactTrading())
+	if ((kTech.isDefensivePactTrading()) && (GC.getGameINLINE().isOption(GAMEOPTION_ALLIANCES)))
 	{
 		m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_DEFENSIVEPACT")->getPath(), WIDGET_HELP_DEFENSIVE_PACT, m_eTech, -1, false, false));
 	}
 
 	// Permanent Alliance
-	if (kTech.isPermanentAllianceTrading())
+	if ((kTech.isPermanentAllianceTrading()) && (GC.getGameINLINE().isOption(GAMEOPTION_PERMANENT_ALLIANCES)))
 	{
 		m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_PERMALLIANCE")->getPath(), WIDGET_HELP_PERMANENT_ALLIANCE, m_eTech, -1, false, false));
 	}

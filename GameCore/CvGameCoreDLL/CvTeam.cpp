@@ -3733,6 +3733,10 @@ int CvTeam::getDefensivePactTradingCount() const
 
 bool CvTeam::isDefensivePactTrading() const
 {
+	if (!(GC.getGameINLINE().isOption(GAMEOPTION_ALLIANCES)))
+	{
+		return false;
+	}	
 	return (getDefensivePactTradingCount() > 0);
 }
 

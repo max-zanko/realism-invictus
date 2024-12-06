@@ -7666,7 +7666,7 @@ int CvPlayerAI::AI_cultureVictoryTechValue(TechTypes eTech) const
 
 	int iValue = 0;
 
-	if (kTech.isDefensivePactTrading())
+	if (kTech.isDefensivePactTrading() && (GC.getGameINLINE().isOption(GAMEOPTION_ALLIANCES)))
 	{
 		iValue += 50;
 	}
