@@ -86098,7 +86098,7 @@
 					<bTrait>1</bTrait>
 				</Trait>
 				<Trait>
-					<TraitType>TRAIT_SEMI_CIVILIZED</TraitType>
+					<TraitType>TRAIT_POPULIST</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
 			</Traits>
@@ -166525,7 +166525,7 @@
 					<bTrait>1</bTrait>
 				</Trait>
 				<Trait>
-					<TraitType>TRAIT_SEMI_CIVILIZED</TraitType>
+					<TraitType>TRAIT_MEGALOMANIAC</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
 			</Traits>

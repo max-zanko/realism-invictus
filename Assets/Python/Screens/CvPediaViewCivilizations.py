@@ -40,9 +40,9 @@ class CvPediaViewCivilizations(CvPediaView):
 			pTeam = gc.getTeam(gc.getPlayer(ePlayer).getTeam())
 			for item in self.items():
 				eCivilization = item[1]
-				for eLoopPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				for eLoopPlayer in range(gc.getMAX_PLAYERS()):
 					pLoopPlayer = gc.getPlayer(eLoopPlayer)
-					if (pLoopPlayer.isAlive() and pLoopPlayer.getCivilizationType() == eCivilization and pTeam.isHasMet(eLoopPlayer)):
+					if (pLoopPlayer.isAlive() and pLoopPlayer.getCivilizationType() == eCivilization and (pTeam.isHasMet(eLoopPlayer) or pLoopPlayer.isBarbarian())):
 						currentItems.append(item)
 			return currentItems
 		else:

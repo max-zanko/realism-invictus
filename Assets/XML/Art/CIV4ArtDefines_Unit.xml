@@ -88379,11 +88379,11 @@
 			<Type>ART_DEF_UNIT_POLAND_WINGED_HUSSAR</Type>
 			<Button>Art/Interface/Buttons/Units/NU_poland_winged_hussar.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Poland/Winged_Hussar_NU/Winged Hussar.nif</NIF>
-			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
+			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Poland/Winged_Hussar_NU/Winged Hussar.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>

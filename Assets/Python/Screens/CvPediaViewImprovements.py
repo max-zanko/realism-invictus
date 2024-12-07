@@ -40,9 +40,9 @@ class CvPediaViewImprovements(CvPediaView):
 				if (pCiv.canProduceImprovement(eImprovement)):
 					currentItems.append(item) # Quick check for current player
 				else:
-					for eLoopPlayer in range(gc.getMAX_CIV_PLAYERS()):
+					for eLoopPlayer in range(gc.getMAX_PLAYERS()):
 						pLoopPlayer = gc.getPlayer(eLoopPlayer)
-						if (pLoopPlayer.isAlive() and pTeam.isHasMet(eLoopPlayer) and gc.getCivilizationInfo(pLoopPlayer.getCivilizationType()).canProduceImprovement(eImprovement)):
+						if ((pLoopPlayer.isAlive() and (pTeam.isHasMet(eLoopPlayer) or pLoopPlayer.isBarbarian())) and gc.getCivilizationInfo(pLoopPlayer.getCivilizationType()).canProduceImprovement(eImprovement)):
 							currentItems.append(item)
 							break
 			return currentItems
