@@ -983,6 +983,10 @@
 					<UnitType>UNIT_SPEARMAN_FINLAND</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+					<UnitType>UNIT_PIKEMAN_SWEDEN</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_ARCHER</UnitClassType>
 					<UnitType>UNIT_ARCHER_VIKING</UnitType>
 				</Unit>
@@ -2505,6 +2509,10 @@
 					<UnitClassType>UNITCLASS_SKIRMISHER</UnitClassType>
 					<UnitType>UNIT_SKIRMISHER_NORDIC</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_EXPLORER</UnitClassType>
+					<UnitType>UNIT_EXPLORER_NORTH</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
 					<UnitType>UNIT_NORDIC_WARRIOR</UnitType>

@@ -956,6 +956,7 @@ protected:
 	int m_iCargoCapacity;
 	int m_iAttackPlotX;
 	int m_iAttackPlotY;
+	int m_iAttackOdds;
 	int m_iCombatTimer;
 	int m_iCombatFirstStrikes;
 	int m_iCombatDamage;

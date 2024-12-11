@@ -461,7 +461,7 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_TRANSOXIANA</Type>
 			<ColorTypePrimary>COLOR_PLAYER_TRANSOXIANA</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_WHITE</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_RED</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_TRANSOXIANA</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>

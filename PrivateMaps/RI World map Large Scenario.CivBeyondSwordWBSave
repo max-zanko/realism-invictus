@@ -26714,7 +26714,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=12, (Elizabeth)
+		UnitType=UNIT_WARRIOR_CELT, UnitOwner=12, (Elizabeth)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -26722,7 +26722,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=12, (Elizabeth)
+		UnitType=UNIT_WARRIOR_CELT, UnitOwner=12, (Elizabeth)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -37672,7 +37672,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HUNGARY, UnitOwner=45, (Attila)
+		UnitType=UNIT_WARRIOR_HUN, UnitOwner=45, (Attila)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -37680,7 +37680,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HUNGARY, UnitOwner=45, (Attila)
+		UnitType=UNIT_WARRIOR_HUN, UnitOwner=45, (Attila)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -40304,7 +40304,7 @@ BeginPlot
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HUNGARY, UnitOwner=45, (Attila)
+		UnitType=UNIT_WARRIOR_HUN, UnitOwner=45, (Attila)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -40312,7 +40312,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HUNGARY, UnitOwner=45, (Attila)
+		UnitType=UNIT_WARRIOR_HUN, UnitOwner=45, (Attila)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -44216,7 +44216,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HINDU, UnitOwner=49, (Kulothunga Chola I)
+		UnitType=UNIT_WARRIOR_DRAVIDIAN, UnitOwner=49, (Kulothunga Chola I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -44224,7 +44224,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HINDU, UnitOwner=49, (Kulothunga Chola I)
+		UnitType=UNIT_WARRIOR_DRAVIDIAN, UnitOwner=49, (Kulothunga Chola I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -49330,7 +49330,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=43, (Suryavarman II)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=43, (Suryavarman II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -49338,7 +49338,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=43, (Suryavarman II)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=43, (Suryavarman II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -50433,7 +50433,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=2, (Cao Cao)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=2, (Cao Cao)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -50441,7 +50441,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=2, (Cao Cao)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=2, (Cao Cao)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -50931,7 +50931,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=46, (Sun Quan)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=46, (Sun Quan)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -50939,7 +50939,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=46, (Sun Quan)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=46, (Sun Quan)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -52976,7 +52976,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=19, (Sejong Taewang)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=19, (Sejong Taewang)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -52984,7 +52984,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=19, (Sejong Taewang)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=19, (Sejong Taewang)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -55773,7 +55773,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=6, (Tokugawa)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -55781,7 +55781,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=6, (Tokugawa)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1

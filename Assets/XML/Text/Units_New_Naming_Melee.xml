@@ -1625,6 +1625,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_PIKEMAN_SWEDEN</Tag>
+		<English>Pikeman (Nordic)</English>
+		<German>
+			<Text>Nordischer Pikenier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_PIKEMAN_TARTAR</Tag>
 		<English>Pikeman (Keffe Bekci)</English>
 		<German>

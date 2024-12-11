@@ -1938,4 +1938,36 @@
 		<English>Two civilizations can form a Military Alliance which works same as vanilla Defensive Pact, but can also be used offensively</English>
 		<German>Zwei Zivilisationen können ein Militärbündnis bilden, das genauso funktioniert wie ein Standard-Verteidigungspakt, aber auch offensiv eingesetzt werden kann</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT_ODDS</Tag>
+		<English>While defending, your %s1_UnitName has killed a %s3_owner_adjective %s2_EnUName (attacker's odds: %s4_Odds%%).</English>
+		<French>En se d&#233;fendant, votre %s1_UnitName a &#233;limin&#233; [NUM2:un:une:des:des] %s2_EnUName (%s3_owner_adjective); chances de l'attaquant: %s4_Odds%%.</French>
+		<German>Eure Einheit %s1_UnitName hat w&#228;hrend eines Verteidigungsman&#246;vers eine Einheit %s2_EnUName (%s3_owner_adjective) vernichtet (Chance des Angreifers: %s4_Odds%%).</German>
+		<Italian>Difendendo, la tua unit&#224; %s1_UnitName ha ucciso l'unit&#224; nemica %s2_EnUName (%s3_owner_adjective); prob. dell'attaccante: %s4_Odds%%.</Italian>
+		<Spanish>Mientras se [NUM1:defend&#237;a:defend&#237;a:defend&#237;an:defend&#237;an], [NUM1:vuestro:vuestra:vuestros:vuestras] %s1_UnitName [NUM1:ha:ha:han:han] acabado con [NUM2:un:una:unos:unas] %s2_EnUName (%s3_owner_adjective); prob. del atacante: %s4_Odds%%.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_ODDS</Tag>
+		<English>While defending, your %s1_UnitName was destroyed by a %s3_owner_adjective %s2_EnUName (attacker's odds: %s4_Odds%%).</English>
+		<French>En se d&#233;fendant, votre unit&#233; "%s1_UnitName" a &#233;t&#233; d&#233;truite par [NUM2:un:une:des:des] %s2_EnUName (%s3_owner_adjective); chances de l'attaquant: %s4_Odds%%.</French>
+		<German>Eure Einheit %s1_UnitName wurde w&#228;hrend eines Verteidigungsman&#246;vers von einer Einheit %s2_EnUName (%s3_owner_adjective) vernichtet (Chance des Angreifers: %s4_Odds%%).</German>
+		<Italian>Difendendo, la tua unit&#224; %s1_UnitName &#232; stata distrutta dall'unit&#224; nemica %s2_EnUName (%s3_owner_adjective); prob. dell'attaccante: %s4_Odds%%.</Italian>
+		<Spanish>Mientras se [NUM1:defend&#237;a:defend&#237;a:defend&#237;an:defend&#237;an], [NUM1:vuestro:vuestra:vuestros:vuestras] %s1_UnitName [NUM1:ha sido destruido:ha sido destruida:han sido destruidos:han sido destruidas] por [NUM2:un:una:unos:unas] %s2_EnUName (%s3_owner_adjective); prob. del atacante: %s4_Odds%%.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW_ODDS</Tag>
+		<English>A %s1_EnUName has withdrawn (odds: %s3_Odds%%) from combat with your %s2_UnitName.</English>
+		<French>L'unit&#233; de combat ennemie (%s1_EnUName) a fui le combat face &#224; votre %s2_UnitName; chances de survie étaient: %s3_Odds%%.</French>
+		<German>Eine Einheit %s1_EnUName hat im Kampf gegen Eure Einheit %s2_UnitName den R&#252;ckzug angetreten (Überlebenschance betrug %s3_Odds%%).</German>
+		<Italian>L'unit&#224; nemica %s1_EnUName si &#232; ritirata  (prob. di sopravvivenza: %s3_Odds%%) dal combattimento contro la tua unit&#224; %s2_UnitName.</Italian>
+		<Spanish>[NUM1:Un:Una:Unos:Unas] %s1_EnUName se [NUM1:ha:ha:han:han] retirado (prob de supervivencia: %s3_Odds%%) del combate contra [NUM2:vuestro:vuestra:vuestros:vuestras] %s2_UnitName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN_ODDS</Tag>
+		<English>While defending, your %s1_UnitName was destroyed by a %s2_EnUName (attacker's odds: %s3_Odds%%).</English>
+		<French>En se d&#233;fendant, votre unit&#233; "%s1_UnitName" a &#233;t&#233; d&#233;truite par l'unit&#233; ennemie : %s2_EnUName (chances de l'attaquant: %s3_Odds%%).</French>
+		<German>Eure Einheit %s1_UnitName wurde w&#228;hrend eines Verteidigungsman&#246;vers von einer Einheit %s2_EnUName vernichtet (Chance des Angreifers: %s3_Odds%%).</German>
+		<Italian>Difendendo, la tua unit&#224; %s1_UnitName &#232; stata distrutta dall'unit&#224; nemica %s2_EnUName (prob. dell'attaccante: %s3_Odds%%).</Italian>
+		<Spanish>Mientras se [NUM1:defend&#237;a:defend&#237;a:defend&#237;an:defend&#237;an], [NUM1:vuestro:vuestra:vuestros:vuestras] %s1_UnitName [NUM1:ha sido destruido:ha sido destruida:han sido destruidos:han sido destruidas] por [NUM2:un:una:unos:unas] %s2_EnUName (prob. del atacante: %s3_Odds%%).</Spanish>
+	</TEXT>	
 </Civ4GameText>

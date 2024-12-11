@@ -212,6 +212,10 @@
 					<UnitType>UNIT_AMERICA_ALLIED_NATIVES</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_EXPLORER</UnitClassType>
+					<UnitType>UNIT_EXPLORER_NORTH</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
 					<UnitType>UNIT_NORDIC_WARRIOR</UnitType>
 				</Unit>
@@ -17793,6 +17797,10 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
 					<UnitType>UNIT_SPEARMAN_VIKING</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+					<UnitType>UNIT_PIKEMAN_SWEDEN</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_ARCHER</UnitClassType>

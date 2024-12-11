@@ -45061,7 +45061,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HINDU, UnitOwner=55, (Kulothunga Chola I)
+		UnitType=UNIT_WARRIOR_DRAVIDIAN, UnitOwner=55, (Kulothunga Chola I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED2
@@ -45069,7 +45069,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HINDU, UnitOwner=55, (Kulothunga Chola I)
+		UnitType=UNIT_WARRIOR_DRAVIDIAN, UnitOwner=55, (Kulothunga Chola I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED2
@@ -55369,7 +55369,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=28, (Suryavarman II)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=28, (Suryavarman II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -55377,7 +55377,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=28, (Suryavarman II)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=28, (Suryavarman II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -56142,7 +56142,7 @@ BeginPlot
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=2, (Cao Cao)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=2, (Cao Cao)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED2
@@ -56150,7 +56150,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=2, (Cao Cao)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=2, (Cao Cao)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED2
@@ -60621,7 +60621,7 @@ BeginPlot
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
 		FacingDirection=4
-		UnitAIType=UNITAI_SETTLE
+		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_WARRIOR_AUSTRONESIA, UnitOwner=56, (Hayam Wuruk)
@@ -60629,7 +60629,7 @@ BeginPlot
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
 		FacingDirection=4
-		UnitAIType=UNITAI_SETTLE
+		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_SETTLER_AUSTRONESIA, UnitOwner=56, (Hayam Wuruk)
@@ -62643,7 +62643,7 @@ BeginPlot
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=23, (Sun Quan)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=23, (Sun Quan)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED2
@@ -62651,7 +62651,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=23, (Sun Quan)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=23, (Sun Quan)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED2
@@ -63953,7 +63953,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=13, (Sejong Taewang)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=13, (Sejong Taewang)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -63961,7 +63961,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=13, (Sejong Taewang)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=13, (Sejong Taewang)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -67336,7 +67336,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=6, (Tokugawa)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -67344,7 +67344,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=6, (Tokugawa)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -101269,6 +101269,14 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
+	BeginUnit
+		UnitType=UNIT_ARCHER_MAYA, UnitOwner=41, (Pacal)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_RANGED1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit	
 	BeginUnit
 		UnitType=UNIT_SETTLER, UnitOwner=41, (Pacal)
 		Level=1, Experience=0
