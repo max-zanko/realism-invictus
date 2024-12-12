@@ -142,7 +142,7 @@ class WBGameDataScreen:
 		for item in xrange(gc.getNumCivilizationInfos()):
 			Info = gc.getCivilizationInfo(item)
 			if CyGame().isCivEverActive(item) and not bRepeat: continue
-			if Info.isAIPlayable():
+			if Info.isAIPlayable() or Info.isDerivative():
 				lList.append([Info.getShortDescription(0), item])
 		lList.sort()
 		iNumRows = (len(lList) + nColumns - 1) / nColumns
