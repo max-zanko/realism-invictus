@@ -3696,7 +3696,7 @@
 		<ArtRef Name="building:LSYSTEM_AB_ANBAR">
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>1.5</Scale>
-		</ArtRef>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_2x1">
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>1.0</Scale>
@@ -5899,6 +5899,15 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>1.0</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_SCOTLAND_YARD">
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>1.0</Scale>
+		</ArtRef>		
+		<ArtRef Name="building:LSYSTEM_SCOTLAND_YARD">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/ScotlandYard/ScotlandYard.nif</Attribute>
+			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
+			<Scale>1.0</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_2x3">
 			<Attribute Class="Rotation">90,270</Attribute>
 			<Scale>1.0</Scale>
@@ -6709,6 +6718,9 @@
 			<Scale>3.03</Scale>
 			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_LOGISTICS">
+			<Scale>1.9</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_4x4">
 			<Scale>1.0</Scale>
 		</ArtRef>

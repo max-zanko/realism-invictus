@@ -6200,6 +6200,15 @@
 		<German>
 			<Text>Brot und Zirkusse</Text>
 			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LOGISTICS</Tag>
+		<English>Logistics Hub</English>
+		<German>
+			<Text>Logistikzentrum</Text>
+			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
 	</TEXT>		

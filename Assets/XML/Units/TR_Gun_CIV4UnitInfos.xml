@@ -68772,7 +68772,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -68858,10 +68858,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -68999,7 +68995,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -69085,10 +69081,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -69226,7 +69218,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -69312,10 +69304,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -69453,7 +69441,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -69539,10 +69527,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -69680,7 +69664,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -69766,10 +69750,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -69994,10 +69974,6 @@
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
 				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
-				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
@@ -70134,7 +70110,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -70220,10 +70196,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -70361,7 +70333,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -70447,10 +70419,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -70588,7 +70556,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -70674,10 +70642,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -71125,10 +71089,6 @@
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
 				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
-				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
@@ -71488,7 +71448,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -71574,10 +71534,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -71715,7 +71671,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -71801,10 +71757,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -71942,7 +71894,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -72028,10 +71980,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -72169,7 +72117,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -72255,10 +72203,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -72619,7 +72563,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -72842,7 +72786,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -72928,10 +72872,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -73069,7 +73009,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -73155,10 +73095,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -73519,7 +73455,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -73605,10 +73541,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -73746,7 +73678,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -74192,7 +74124,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -74278,10 +74210,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -75312,7 +75240,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -75398,10 +75326,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
@@ -75539,7 +75463,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>31</iCombat>
+			<iCombat>32</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -75625,10 +75549,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>

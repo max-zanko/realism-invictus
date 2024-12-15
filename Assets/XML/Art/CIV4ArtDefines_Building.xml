@@ -2470,13 +2470,13 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_SCOTLAND_YARD</Type>
-			<LSystem>LSYSTEM_3x2</LSystem>
+			<LSystem>LSYSTEM_SCOTLAND_YARD</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>0.6</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/ScotlandYard/ScotlandYard.nif</NIF>
+			<NIF>Art/Structures/Buildings/ScotlandYard/scotlandyard_ind.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/ScotlandYard.dds,Art/Interface/Buttons/Buildings_Atlas.dds,5,11</Button>
+			<Button>Art/Interface/Buttons/Buildings/police.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_PYRAMID</Type>
@@ -7411,7 +7411,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Generic.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_generic.dds</Button>
@@ -7421,7 +7421,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Pfizer.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_pfizer.dds</Button>
@@ -7431,7 +7431,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_SPIMACO.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_spimaco.dds</Button>
@@ -7441,7 +7441,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Combiphar.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_combiphar.dds</Button>
@@ -7451,7 +7451,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Actavis.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_actavis.dds</Button>
@@ -7461,7 +7461,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Sinopharm.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_sinopharm.dds</Button>
@@ -7471,7 +7471,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_GSK.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_GSK.dds</Button>
@@ -7481,7 +7481,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Sanofi.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_sanofi.dds</Button>
@@ -7491,7 +7491,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Merck.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_merck.dds</Button>
@@ -7501,7 +7501,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Elpen.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_elpen.dds</Button>
@@ -7511,7 +7511,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Gedeon.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_gedeon_richter.dds</Button>
@@ -7521,7 +7521,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Inti.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_inti.dds</Button>
@@ -7531,7 +7531,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Sun.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_sunpharma.dds</Button>
@@ -7541,7 +7541,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Takeda.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_takeda.dds</Button>
@@ -7551,7 +7551,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_DongA.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_dong-a.dds</Button>
@@ -7561,7 +7561,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Abdi.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_abdi_ibrahim.dds</Button>
@@ -7571,7 +7571,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Polpharma.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_polpharma.dds</Button>
@@ -7581,7 +7581,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Menarini.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_menarini.dds</Button>
@@ -7591,7 +7591,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Pharmstandard.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_pharmstandard.dds</Button>
@@ -7601,7 +7601,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Almirall.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_almirall.dds</Button>
@@ -7611,7 +7611,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_NovoNordisk.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_novonordisk.dds</Button>
@@ -7621,7 +7621,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.3</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pharma2/Pharma_Teva.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pharma_teva.dds</Button>
@@ -8308,6 +8308,16 @@
 			<NIF>Art/Structures/Buildings/Argebam/argebam_lod1b.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/argebam.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_LOGISTICS</Type>
+			<LSystem>LSYSTEM_LOGISTICS</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>10.6</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Logistics/logistics.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/logistics.dds</Button>
 		</BuildingArtInfo>		
 	</BuildingArtInfos>
 </Civ4ArtDefines>

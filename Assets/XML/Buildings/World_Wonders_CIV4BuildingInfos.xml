@@ -10179,7 +10179,7 @@
 						<iCommerce>0</iCommerce>
 						<iCommerce>0</iCommerce>
 						<iCommerce>0</iCommerce>
-						<iCommerce>1</iCommerce>
+						<iCommerce>2</iCommerce>
 					</CommerceChanges>
 				</BuildingCommerceChange>
 			</GlobalBuildingCommerceChanges>
@@ -14578,7 +14578,7 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>900</iCost>
+			<iCost>3500</iCost>
 			<iHurryCostModifier>100</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -17122,7 +17122,7 @@
 			<bNukeImmune>1</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>1250</iCost>
+			<iCost>3500</iCost>
 			<iHurryCostModifier>100</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>

@@ -99184,7 +99184,7 @@
 			<Type>ART_DEF_UNIT_MOBILE</Type>
 			<Button>Art/Interface/Buttons/Units/ifv.dds</Button>
 			<fScale>0.43</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LI_Inf_IFV/MechanizedInfantry.nif</NIF>

@@ -1067,7 +1067,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AGRICULTURAL_COOPERATIVE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Agricultural Cooperative[COLOR_REVERT] raises the food kept in the city and gives +1 commerce or food to certain agricultural terrain improvements.</English>
+		<English>The [COLOR_BUILDING_TEXT]Agronomy Station[COLOR_REVERT] raises the food kept in the city and gives +1 commerce or food to certain agricultural terrain improvements.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -2196,4 +2196,14 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<English>The [COLOR_BUILDING_TEXT]Bread and Circuses[COLOR_REVERT] provides a temporary bonus of +2 happiness, +4 culture and +2 food for 25 turns.</English>
 		<German> Not translated. </German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SCOTLAND_YARD_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Police Headquarters[COLOR_REVERT] provides a +100%% bonus to Espionage output.</English>
+		<German>[COLOR_BUILDING_TEXT]Polizeipräsidium[COLOR_REVERT] gew&#228;hrt einen +100%% Bonus auf Spionageleistungen.</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LOGISTICS_STRATEGY</Tag>
+		<English>A [COLOR_BUILDING_TEXT]Logistics Hub[COLOR_REVERT] combines benefits of [COLOR_BUILDING_TEXT]Railroad Station[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Retail Store[COLOR_REVERT] and further boosts trade route commerce.</English>
+		<German> Not translated. </German>
+	</TEXT>		
 </Civ4GameText>
