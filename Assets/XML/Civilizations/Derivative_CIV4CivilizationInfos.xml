@@ -7815,6 +7815,10 @@
 					<UnitType>UNIT_HORSEMAN_ROME</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_HORSE_COMPANION</UnitClassType>
+					<UnitType>UNIT_HORSE_COMPANION_ROME</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_KNIGHT</UnitClassType>
 					<UnitType>UNIT_KNIGHT_VENICE</UnitType>
 				</Unit>

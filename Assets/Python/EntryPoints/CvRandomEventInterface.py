@@ -3612,7 +3612,10 @@ def canTriggerEliteSwordsDone(argsList):
 	
 	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	iUnitClassType = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_SWORDSMAN')
-	if player.getUnitClassCount(iUnitClassType) < iNumUnits:
+	iUnitClassType2 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_LATE_SWORDSMAN')
+	iUnitClassType3 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_LEGION_2')
+	iUnitClassType4 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_LEGION_3')
+	if (player.getUnitClassCount(iUnitClassType) + player.getUnitClassCount(iUnitClassType2) + player.getUnitClassCount(iUnitClassType3) + player.getUnitClassCount(iUnitClassType4)) < iNumUnits:
 		return false
 			
 	return true

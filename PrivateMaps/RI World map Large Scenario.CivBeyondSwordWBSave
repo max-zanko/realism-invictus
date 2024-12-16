@@ -2312,7 +2312,7 @@ BeginPlayer
 	CivType=CIVILIZATION_DRAVIDIAN
 	Color=PLAYERCOLOR_DARK_LEMON
 	ArtStyle=ARTSTYLE_INDIA
-	PlayableCiv=0
+	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
 	StartingX=91, StartingY=31
@@ -43740,7 +43740,6 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=49,
-	Player49Culture=1, (Kulothunga Chola I)
 EndPlot
 BeginPlot
 	x=90,y=31
@@ -43749,7 +43748,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=49,
-	Player49Culture=1, (Kulothunga Chola I)
 EndPlot
 BeginPlot
 	x=90,y=32
@@ -43760,7 +43758,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=49,
-	Player49Culture=1, (Kulothunga Chola I)
 EndPlot
 BeginPlot
 	x=90,y=33
@@ -44207,7 +44204,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=49,
-	Player49Culture=1, (Kulothunga Chola I)
 EndPlot
 BeginPlot
 	x=91,y=31
@@ -44231,13 +44227,13 @@ BeginPlot
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
-	BeginCity
-		CityOwner=49, (Kulothunga Chola I)
-		CityName=Kaveripattinam
-		CityPopulation=1
-	EndCity
+	BeginUnit
+		UnitType=UNIT_HINDU_SETTLER, UnitOwner=1, (Ashoka)
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_SETTLE
+	EndUnit
 	TeamReveal=49,
-	Player49Culture=2, (Kulothunga Chola I)
 EndPlot
 BeginPlot
 	x=91,y=32
@@ -44248,7 +44244,6 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	TeamReveal=49,
-	Player49Culture=1, (Kulothunga Chola I)
 EndPlot
 BeginPlot
 	x=91,y=33
@@ -44689,7 +44684,6 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=49,
-	Player49Culture=1, (Kulothunga Chola I)
 EndPlot
 BeginPlot
 	x=92,y=31
@@ -44697,7 +44691,6 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=49,
-	Player49Culture=1, (Kulothunga Chola I)
 EndPlot
 BeginPlot
 	x=92,y=32
@@ -44705,7 +44698,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=49,
-	Player49Culture=1, (Kulothunga Chola I)
 EndPlot
 BeginPlot
 	x=92,y=33

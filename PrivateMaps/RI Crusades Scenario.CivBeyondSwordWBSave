@@ -21026,6 +21026,7 @@ BeginPlot
 		BuildingType=BUILDING_CITYSQUARE_TARTAR
 		BuildingType=BUILDING_PAGAN_TEMPLE
 		BuildingType=BUILDING_CRUSADES_EGYPT
+		BuildingType=BUILDING_PALACE		
 		ReligionType=RELIGION_ISLAM
 		Player56Culture=100, (Almish)
 		FreeBonus=BONUS_IRON, Amount=1
