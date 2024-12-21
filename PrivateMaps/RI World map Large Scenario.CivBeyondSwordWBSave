@@ -44228,7 +44228,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_HINDU_SETTLER, UnitOwner=1, (Ashoka)
+		UnitType=UNIT_HINDU_SETTLER, UnitOwner=49, (Kulothunga Chola I)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE

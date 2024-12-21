@@ -780,6 +780,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_MONGOL_KESHIK</Tag>
+		<English>Knight (Keshik)</English>
+		<German>
+			<Text>Keshik-Ritter</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_KNIGHT_AUSTRONESIA</Tag>
 		<English>Knight (Mounted Datuk)</English>
 		<German>
@@ -1567,6 +1576,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_RUSSIA_COSSACK</Tag>
+		<English>Cavalry (Cossack)</English>
+		<German>
+			<Text>Kosaken-Kavallerist</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_CAVALRY_ARAB</Tag>
 		<English>Cavalry (Arab)</English>
 		<German>
@@ -2247,7 +2265,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_CAVALRY_RUSSIA</Tag>
-		<English>Medium Cavalry (Pomestya)</English>
+		<English>Medium Cavalry (Landed Army)</English>
 		<German>
 			<Text>Russischer Kavallerist</Text>
 			<Gender>Male</Gender>

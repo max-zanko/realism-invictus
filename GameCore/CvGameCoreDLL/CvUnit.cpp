@@ -1295,7 +1295,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 {
 	m_iAttackOdds = -1;
 	int iLoggedOdds = getCombatOdds(this, pDefender);
-	iLoggedOdds += (1000 - iLoggedOdds)*withdrawalProbability()/100;
+	// iLoggedOdds += (1000 - iLoggedOdds)*withdrawalProbability()/100;
 	if ((GC.getDefineINT("SHOW_ODDS_IN_COMBAT_MESSAGES") == 1) && (isHuman() || pDefender->isHuman()))
 	{
 		m_iAttackOdds = iLoggedOdds;
@@ -1426,7 +1426,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 					GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
 					CvWString szBuffer;
 					szBuffer = gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WIN", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
-					gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());					
+					gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());					
 					break;
 				}
 			

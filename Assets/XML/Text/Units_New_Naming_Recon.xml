@@ -66,7 +66,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SCOUT_AZTEC</Tag>
-		<English>Scout (Nahuatl)</English>
+		<English>Scout (Proto-Nahuatl)</English>
 		<German>
 			<Text>Nahuatl-Sp&#228;her</Text>
 			<Gender>Male</Gender>
@@ -147,7 +147,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SCOUT_INCA</Tag>
-		<English>Scout (Quechua)</English>
+		<English>Scout (Chavín)</English>
 		<German>
 			<Text>Quechua-Sp&#228;her</Text>
 			<Gender>Male</Gender>
@@ -248,13 +248,22 @@
   <!-- BEGIN: UNITCLASS_SKIRMISHER -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SKIRMISHER</Tag>
-		<English>Skirmisher (Huntsman)</English>
+		<English>Skirmisher</English>
 		<German>
 			<Text>J&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MALI_SKIRMISHER</Tag>
+		<English>Skirmisher (Horon)</English>
+		<German>
+			<Text>Mandinka Speerwerfer</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SKIRMISHER_ABORIGINE</Tag>
 		<English>Skirmisher (Spearthrower)</English>

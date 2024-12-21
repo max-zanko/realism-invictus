@@ -1,4 +1,4 @@
-﻿Build started 16/12/2024 12:51:08.
+﻿Build started 21/12/2024 21:12:12.
      1>Project "C:\Sid Meier's Civilization 4\Beyond the Sword\Mods\Realism\GameCore\CvGameCoreDLL\CvGameCoreDLL.2012.vcxproj" on node 2 (Rebuild target(s)).
      1>Rebuild:
          set TARGET=Release
@@ -129,4 +129,4 @@
 
 Build succeeded.
 
-Time Elapsed 00:02:18.86
+Time Elapsed 00:02:29.41

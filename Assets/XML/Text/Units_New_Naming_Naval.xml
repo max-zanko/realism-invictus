@@ -303,6 +303,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_GALLEON</Tag>
+		<English>Merchantman (Galleon)</English>
+		<German>
+			<Text>Galleon</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_MERCHANTMAN_AUSTRONESIA</Tag>
 		<English>Merchantman (Pinisi)</English>
 		<German>
@@ -1055,7 +1064,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPANISH_GALLEON</Tag>
-		<English>Frigate (War Galleon)</English>
+		<English>Frigate (Fast Galleon)</English>
 		<German>
 			<Text>Spanische Galeone</Text>
 			<Gender>Male</Gender>

@@ -9713,7 +9713,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -9941,7 +9941,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -10169,7 +10169,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_CHINA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_CHINA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -10397,7 +10397,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -10625,7 +10625,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_GERMAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_WEST_EUROPE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -10853,7 +10853,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_GREECE</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -11081,7 +11081,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_JAPAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -11309,7 +11309,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_AUSTRONESIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -11537,7 +11537,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_ARABIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -11765,7 +11765,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_DUTCH</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -11993,7 +11993,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_INDIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -12221,7 +12221,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_KOREA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -12449,7 +12449,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_SOUTH_CHINA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -12677,7 +12677,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_ROME</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_ROME_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -12905,7 +12905,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_TURKEY</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_ROME_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -13133,7 +13133,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_RUSSIA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_RUSSIA_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -13361,7 +13361,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_WEST_EUROPE</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_WEST_EUROPE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -13589,7 +13589,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_ZULU</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_ZULU_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -13820,7 +13820,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_MODERN_GUNSHIP_ISRAEL</Description>
 			<Civilopedia>TXT_KEY_UNIT_MODERN_GUNSHIP_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GUNSHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MODERN_GUNSHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>

@@ -9037,7 +9037,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_GALLEON</Description>
 			<Civilopedia>TXT_KEY_UNIT_GALLEON_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_GALLEON_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_MERCHANTMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -11213,7 +11213,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL2</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -11643,7 +11643,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_ROTW</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -12288,7 +12288,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_MESO_AMERICA</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -12503,7 +12503,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_CARTHAGE</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -12718,7 +12718,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_ASIAN</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -12943,7 +12943,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_ENGLAND</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -13158,7 +13158,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_FRANCE</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -13373,7 +13373,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_HUNGARY</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -13588,7 +13588,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_OTTOMAN</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -13803,7 +13803,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_ROME</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -14018,7 +14018,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_RUSSIA</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -14233,8 +14233,8 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_CARAVEL_SPAIN_STRATEGY</Strategy>
 			<Help>TXT_KEY_CARAVEL_SPAIN_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -14453,7 +14453,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_VIKING</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -14669,7 +14669,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_CARAVEL_DUTCH</Description>
-			<Civilopedia>TXT_KEY_UNIT_CARAVEL_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_CARRACK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CARAVEL_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -35109,7 +35109,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IRONCLAD_FRIGATE</Description>
 			<Civilopedia>TXT_KEY_UNIT_IRONCLAD_FRIGATE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_IRONCLAD_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IRONCLAD_FRIGATE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -35313,7 +35313,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IRONCLAD_FRIGATE_GERMANY</Description>
 			<Civilopedia>TXT_KEY_UNIT_IRONCLAD_FRIGATE_GERMANY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_IRONCLAD_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IRONCLAD_FRIGATE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -35517,7 +35517,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IRONCLAD_FRIGATE_JAPAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_IRONCLAD_FRIGATE_GERMANY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_IRONCLAD_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IRONCLAD_FRIGATE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -35722,7 +35722,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_IRONCLAD_FRIGATE_TEXAS</Description>
 			<Civilopedia>TXT_KEY_UNIT_IRONCLAD_FRIGATE_GERMANY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_IRONCLAD_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_IRONCLAD_FRIGATE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -51780,8 +51780,8 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>0</iBombardRate>
-			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
-			<DomainCargo>DOMAIN_AIR</DomainCargo>
+			<SpecialCargo>SPECIALUNIT_PEOPLE</SpecialCargo>
+			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>1</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
@@ -52006,8 +52006,8 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>0</iBombardRate>
-			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
-			<DomainCargo>DOMAIN_AIR</DomainCargo>
+			<SpecialCargo>SPECIALUNIT_PEOPLE</SpecialCargo>
+			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>1</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
@@ -52232,8 +52232,8 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>0</iBombardRate>
-			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
-			<DomainCargo>DOMAIN_AIR</DomainCargo>
+			<SpecialCargo>SPECIALUNIT_PEOPLE</SpecialCargo>
+			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>1</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
@@ -52458,8 +52458,8 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>0</iBombardRate>
-			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
-			<DomainCargo>DOMAIN_AIR</DomainCargo>
+			<SpecialCargo>SPECIALUNIT_PEOPLE</SpecialCargo>
+			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>1</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
@@ -52702,8 +52702,8 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>0</iBombardRate>
-			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
-			<DomainCargo>DOMAIN_AIR</DomainCargo>
+			<SpecialCargo>SPECIALUNIT_PEOPLE</SpecialCargo>
+			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>1</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
@@ -52933,8 +52933,8 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>0</iBombardRate>
-			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
-			<DomainCargo>DOMAIN_AIR</DomainCargo>
+			<SpecialCargo>SPECIALUNIT_PEOPLE</SpecialCargo>
+			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>1</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
@@ -53143,8 +53143,8 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>0</iBombardRate>
-			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
-			<DomainCargo>DOMAIN_AIR</DomainCargo>
+			<SpecialCargo>SPECIALUNIT_PEOPLE</SpecialCargo>
+			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>1</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
@@ -53369,8 +53369,8 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>0</iBombardRate>
-			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
-			<DomainCargo>DOMAIN_AIR</DomainCargo>
+			<SpecialCargo>SPECIALUNIT_PEOPLE</SpecialCargo>
+			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>1</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
@@ -53600,8 +53600,8 @@
 			<BonusProductionModifiers/>
 			<iBombRate>0</iBombRate>
 			<iBombardRate>0</iBombardRate>
-			<SpecialCargo>SPECIALUNIT_MISSILE</SpecialCargo>
-			<DomainCargo>DOMAIN_AIR</DomainCargo>
+			<SpecialCargo>SPECIALUNIT_PEOPLE</SpecialCargo>
+			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>1</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
@@ -54921,7 +54921,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_NUCLEAR_SUBMARINE</Description>
 			<Civilopedia>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -55128,7 +55128,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -55335,7 +55335,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_ENGLAND_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -55542,7 +55542,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_FRANCE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -55749,7 +55749,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_RUSSIA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_NUCLEAR_SUBMARINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>

@@ -7549,7 +7549,7 @@
 		</ArtRef>
 		<ArtRef Name="decoration:med_city_lot.nif::4x4">
 			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Scale>0.4</Scale>
+			<Scale>0.5</Scale>
 		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::4x4">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
@@ -7573,7 +7573,7 @@
 		</ArtRef>
 		<ArtRef Name="decoration:med_city_lot.nif::4x2">
 			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Scale>0.4</Scale>
+			<Scale>0.5</Scale>
 		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::4x2">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
@@ -7657,7 +7657,7 @@
 		</ArtRef>
 		<ArtRef Name="decoration:med_city_lot.nif::3x3">
 			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Scale>0.4</Scale>
+			<Scale>0.5</Scale>
 		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::3x3">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
@@ -7681,7 +7681,7 @@
 		</ArtRef>
 		<ArtRef Name="decoration:med_city_lot.nif::3x2">
 			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Scale>0.4</Scale>
+			<Scale>0.5</Scale>
 		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::3x2">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
@@ -7747,7 +7747,7 @@
 		</ArtRef>
 		<ArtRef Name="decoration:med_city_lot.nif::4x1">
 			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Scale>0.4</Scale>
+			<Scale>0.5</Scale>
 		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::4x1">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
@@ -7815,7 +7815,7 @@
 		</ArtRef>
 		<ArtRef Name="decoration:med_city_lot.nif::3x1">
 			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Scale>0.4</Scale>
+			<Scale>0.5</Scale>
 		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::3x1">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
@@ -7869,7 +7869,7 @@
 		</ArtRef>
 		<ArtRef Name="decoration:med_city_lot.nif::2x2">
 			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Scale>0.4</Scale>
+			<Scale>0.5</Scale>
 		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::2x2">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
@@ -7942,7 +7942,7 @@
 		</ArtRef>
 		<ArtRef Name="decoration:med_city_lot.nif::2x1">
 			<Attribute Class="Era">ERA_MEDIEVAL</Attribute>
-			<Scale>0.4</Scale>
+			<Scale>0.5</Scale>
 		</ArtRef>		
 		<ArtRef Name="decoration:ren_city_lot.nif::2x1">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>

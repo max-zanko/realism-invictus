@@ -36767,8 +36767,8 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_AXEMAN_CELTIC</Description>
-			<Civilopedia>TXT_KEY_UNIT_CELTIC_WARRIOR_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CELTIC_GALLIC_WARRIOR_STRATEGY</Strategy>
+			<Civilopedia>TXT_KEY_UNIT_AXEMAN_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_AXEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -45915,7 +45915,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_NATIVE_AMERICA_DOG_SOLDIER</Description>
 			<Civilopedia>TXT_KEY_UNIT_NATIVE_AMERICA_DOG_SOLDIER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_NATIVE_AMERICA_DOG_SOLDIER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_AXEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -69306,7 +69306,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_ARAB</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -69525,7 +69525,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_BABYLON</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -69724,7 +69724,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_ARMENIA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -70128,7 +70128,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_FILIPINO</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -70327,7 +70327,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_AZTEC</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -70522,7 +70522,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_BERBER</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -70737,7 +70737,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_CARTHAGE</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -71553,7 +71553,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_DRAVIDIAN</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -72357,7 +72357,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_ETHIOPIA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -72948,7 +72948,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_GREECE</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -73159,7 +73159,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_HUNGARY</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -73561,7 +73561,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_INDIA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -74160,7 +74160,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_MALI</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -74359,7 +74359,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_MAYA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -74563,7 +74563,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_MONGOL</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -74758,7 +74758,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_OTTOMAN</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -74958,7 +74958,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_PERSIA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -75760,7 +75760,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_RUSSIA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -76166,7 +76166,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_TRANSOXIANA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -76361,7 +76361,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_ZULU</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -76569,7 +76569,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_UKRAINE_VOLHYNIA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -76963,7 +76963,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_NUBIA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -77162,7 +77162,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_PORTUGAL</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -77556,7 +77556,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_EUROPE_THE_CRUSADES</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -77757,7 +77757,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_ALGONQUIN</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -77956,7 +77956,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_NATIVE_NORTH</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -78155,7 +78155,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_NATIVE_SOUTH</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -78364,7 +78364,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_BANTU</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -78563,7 +78563,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_HUN</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -78758,7 +78758,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_IROQUOIS</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -78957,7 +78957,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_ISRAEL</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -79156,7 +79156,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_KHMER</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -79351,7 +79351,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_POLYNESIA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -79550,7 +79550,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_SIBERIA</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -79745,7 +79745,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>INVISIBLE_SPY</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PIKEMAN_BARBARIAN</Description>
-			<Civilopedia>TXT_KEY_UNIT_PIKEMAN_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_HEAVY_SPEARMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PIKEMAN_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
