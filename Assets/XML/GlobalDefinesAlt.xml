@@ -554,6 +554,22 @@
 		<DefineName>RECON_VISIBILITY_RANGE</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
 	</Define>
+	<Define>
+		<DefineName>NUCLEAR_WINTER_ENABLED</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>NUCLEAR_WINTER_UNHEALTHINESS_DIVIDER</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>NUCLEAR_WINTER_YIELD_EFFECT_DIVIDER</DefineName>
+		<iDefineIntVal>80</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>NUCLEAR_WINTER_DECAY_PERCENT</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
 
 	<!-- Based on advc.048c: Set to 1 (recommended) to include the attacker's combat odds
 		 (survival odds if withdrawal possible) in on-screen messages about
@@ -563,5 +579,5 @@
 	<Define>
 		<DefineName>SHOW_ODDS_IN_COMBAT_MESSAGES</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
-	</Define>	
+	</Define>
 </Civ4Defines>

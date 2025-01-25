@@ -6692,20 +6692,16 @@ void CvGame::doGlobalWarming()
 void CvGame::doNuclearWinter()
 {
 	int m_iOldNuclearWinterLevel = m_iNuclearWinterLevel;
-	if (m_iNuclearWinterLevel == 1)
-	{
-		m_iNuclearWinterLevel = 0;
-	}	
-	else
-	{
-		m_iNuclearWinterLevel = m_iNuclearWinterLevel * 100 / 105;
-	}
+	
+	m_iNuclearWinterLevel = m_iNuclearWinterLevel * 100 / (100 + GC.getDefineINT("NUCLEAR_WINTER_DECAY_PERCENT"));
+
 	if (getNuclearWinterFoodYieldEffect(m_iOldNuclearWinterLevel) != getNuclearWinterFoodYieldEffect(m_iNuclearWinterLevel))
 	{
 		for (int iI = 0; iI < MAX_PLAYERS; iI++)
 		{
 			PlayerTypes eLoopPlayer = (PlayerTypes)iI;
 			CvPlayer& kLoopPlayer = GET_PLAYER(eLoopPlayer);
+
 			if (kLoopPlayer.isAlive())
 			{
 				CvWString szBuffer = gDLL->getText("TXT_KEY_NUCLEAR_WINTER_DECREASE");
@@ -10867,11 +10863,11 @@ void CvGame::changeNuclearWinterLevel(int iNewValue)
 
 int CvGame::getNuclearWinterUnhealthiness() const
 {
-	return m_iNuclearWinterLevel / 30;
+	return m_iNuclearWinterLevel / GC.getDefineINT("NUCLEAR_WINTER_UNHEALTHINESS_DIVIDER");
 }
 
 int CvGame::getNuclearWinterFoodYieldEffect(int iNuclearWinterLevel) const
 {
-	return iNuclearWinterLevel / 100;
+	return iNuclearWinterLevel / GC.getDefineINT("NUCLEAR_WINTER_YIELD_EFFECT_DIVIDER");
 }
 // MOD - END - Better Nukes

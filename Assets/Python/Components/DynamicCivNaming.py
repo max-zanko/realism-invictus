@@ -55,6 +55,12 @@ Dynamic ={
 							[[""],
 							["TXT_KEY_CIV_CHINA_VASSAL_DESC", "KEY_SHORT", "", "KEY_SHORT", "KEY_ADJ", "gen", "2"]],
 				],
+	"MASTER_DRAVIDIAN":[				[["ERA_INDUSTRIAL"],							
+							["TXT_KEY_CIV_INDIA_VASSAL_IND_DESC", "KEY_SHORT", "", "KEY_SHORT", "KEY_ADJ", "gen", "2"]],
+
+							[[""],
+							["TXT_KEY_CIV_INDIA_VASSAL_DESC", "KEY_SHORT", "", "KEY_SHORT", "KEY_ADJ", "gen", "2"]],
+				],				
 	"MASTER_ENGLAND":[				[["ERA_INDUSTRIAL"],							
 							["TXT_KEY_CIV_ENGLAND_VASSAL_IND_DESC", "KEY_SHORT", "", "KEY_SHORT", "KEY_ADJ", "gen", "2"]],
 							
@@ -79,6 +85,12 @@ Dynamic ={
 							[[""],
 							["TXT_KEY_CIV_GERMANY_VASSAL_DESC", "KEY_SHORT", "", "KEY_SHORT", "KEY_ADJ", "gen", "2"]],
 				],
+	"MASTER_INDIA":[				[["ERA_INDUSTRIAL"],							
+							["TXT_KEY_CIV_INDIA_VASSAL_IND_DESC", "KEY_SHORT", "", "KEY_SHORT", "KEY_ADJ", "gen", "2"]],
+
+							[[""],
+							["TXT_KEY_CIV_INDIA_VASSAL_DESC", "KEY_SHORT", "", "KEY_SHORT", "KEY_ADJ", "gen", "2"]],
+				],				
 	"MASTER_JAPAN":[				[["ERA_INDUSTRIAL"],							
 							["KEY_ADJ", "TXT_KEY_CIV_JAPAN_VASSAL_IND_DESC", "", "KEY_SHORT", "KEY_ADJ", "gen", "2"]],
 
@@ -2739,6 +2751,7 @@ class DynamicCivNaming:
 				if iCivCounter == 1:							## If it's the second civ of its type 
 					print ("Second Civ Initiated")
 					iPlayerY = -1
+					bVassal = False
 					for iPlayerX in xrange(0,iPlayer):
 						pPlayerX = gc.getPlayer(iPlayerX)
 						if pPlayerX.isNone(): continue
@@ -2749,6 +2762,8 @@ class DynamicCivNaming:
 						sCivX = CivInfoX.getType()
 						if str(sCiv) == str(sCivX):
 							iPlayerY = iPlayerX
+							if gc.getTeam(pPlayerX.getTeam()).isAVassal():
+								bVassal = True
 							
 					if iPlayerY > -1:	
 						print ("Second Civ Player Found")
@@ -2759,7 +2774,11 @@ class DynamicCivNaming:
 						sFlagY = pPlayerY.getFlagDecal()
 						print (sDesc)
 						print (sDescY)
-						if (str(sDesc) == str(sDescY)):
+						if bVassal == True:
+							sDesc = "Free " + sDesc
+							sShort = "Free " + sShort
+							sAdj = "Free " + sAdj
+						elif (str(sDesc) == str(sDescY)):
 							if pPlayerY.getNumCities() > 0:	plotOld = pPlayerY.getCapitalCity().plot()
 							else: plotOld = pPlayerY.getStartingPlot()
 
@@ -2771,7 +2790,6 @@ class DynamicCivNaming:
 							plotNewX = plotNew.getX()
 							plotNewY = plotNew.getY()
 
-							
 							if abs(plotOldX - plotNewX) > abs(plotOldY - plotNewY):
 								if plotOldX > plotNewX:
 									sDesc = "West " + sDesc

@@ -34022,12 +34022,7 @@
 				</SpecialistYieldChange>
 			</GlobalSpecialistYieldChanges>
 			<GlobalSpecialistCommerceChanges/>
-			<GlobalBuildingYieldChanges/>
-			<GlobalBuildingCommerceChanges/>
-			<GlobalImprovementYieldChanges/>
-			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges/>
-			<BuildingYieldChanges>
+			<GlobalBuildingYieldChanges>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 					<YieldChanges>
@@ -34036,7 +34031,12 @@
 						<iYield>0</iYield>
 					</YieldChanges>
 				</BuildingYieldChange>
-			</BuildingYieldChanges>
+			</GlobalBuildingYieldChanges>
+			<GlobalBuildingCommerceChanges/>
+			<GlobalImprovementYieldChanges/>
+			<SpecialistYieldChanges/>
+			<SpecialistCommerceChanges/>
+			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
 			<ImprovementFreeSpecialists/>
@@ -34248,12 +34248,7 @@
 				</SpecialistYieldChange>
 			</GlobalSpecialistYieldChanges>
 			<GlobalSpecialistCommerceChanges/>
-			<GlobalBuildingYieldChanges/>
-			<GlobalBuildingCommerceChanges/>
-			<GlobalImprovementYieldChanges/>
-			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges/>
-			<BuildingYieldChanges>
+			<GlobalBuildingYieldChanges>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
 					<YieldChanges>
@@ -34262,7 +34257,12 @@
 						<iYield>0</iYield>
 					</YieldChanges>
 				</BuildingYieldChange>
-			</BuildingYieldChanges>
+			</GlobalBuildingYieldChanges>
+			<GlobalBuildingCommerceChanges/>
+			<GlobalImprovementYieldChanges/>
+			<SpecialistYieldChanges/>
+			<SpecialistCommerceChanges/>
+			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>
 			<ImprovementFreeSpecialists/>

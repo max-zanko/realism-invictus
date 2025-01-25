@@ -8118,7 +8118,12 @@ int CvCityAI::AI_getTargetPopulation() const
 	}
 
 	iTargetSize = std::min(iTargetSize, 1 + getPopulation()+(happyLevel()-unhappyLevel()+getEspionageHappinessCounter()));
-
+	
+	if ((getCitySeparatism() > 10) && (getPopulation() < 5))
+	{
+		iTargetSize = std::min(iTargetSize, 4);
+	}
+	
 	return iTargetSize;
 }
 

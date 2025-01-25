@@ -60,7 +60,7 @@ class Revolutions:
 					elif (loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_UNREST")) == 1) and (gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_EVENTS)):
 						tRevolt = CvUtil.findInfoTypeNum(gc.getEventTriggerInfo, gc.getNumEventTriggerInfos(),'EVENTTRIGGER_REVOLT')
 						pPlayer.trigger(tRevolt)
-					elif loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_RIOTS")) == 1:
+					elif loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_RIOTS")) == 1 and loopCity.getPopulation > 4:
 						loopCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_RIOTS"), 0)
 						self.startUprising(loopCity, iPlayer)
 						break
@@ -200,48 +200,64 @@ class Revolutions:
 		pPlayer = gc.getPlayer(iPlayer)
 		pTeam = gc.getTeam(pPlayer.getTeam())
 		iNewPlayer = gc.getBARBARIAN_PLAYER()
+		iOldPlayer = gc.getBARBARIAN_PLAYER()
 		iCulture = 0
 		iMaxCulture = 0
 		iNewCiv = -1
 		iNewLeader = -1
 		iCanNew = False
 		iCanOld = False
+		iCanFree = False
 		lCiv = []
 		pCityPlot = pCity.plot()
+		bFreeCivSlots = False
 		
-		if gc.getMAX_PLAYERS() > CyGame().countCivPlayersEverAlive() + 1:	
+		if gc.getMAX_PLAYERS() > CyGame().countCivPlayersEverAlive() + 1:
+			bFreeCivSlots = True
+		
+		if bFreeCivSlots == True:	
 			for iPlayerX in xrange(gc.getMAX_PLAYERS()): 				## 			Check if we can return a city to its rightful owner
 				pPlayerX = gc.getPlayer(iPlayerX)
-				if pPlayerX.getTeam() == pCity.getTeam(): continue
+				if pPlayerX.getTeam() == pCity.getTeam(): 
+					continue
 				if pPlayerX.isEverAlive():
 					iCulture = pCityPlot.getCulture(iPlayerX)
 					if iCulture > iMaxCulture:
 						if iCulture > pCityPlot.getCulture(iPlayer):					
 							iMaxCulture = iCulture
 							iCanNew = False
-							iCanOld = True
-							iNewPlayer = iPlayerX
+							if pPlayerX.isAlive() and gc.getTeam(pPlayerX.getTeam()).isAVassal() and (iCanOld == False):
+								iCanFree = True
+								iOldPlayer = iPlayerX
+								pOldPlayer = gc.getPlayer(iOldPlayer)
+								iNewCiv = pOldPlayer.getCivilizationType()
+							else:
+								iCanOld = True
+								iCanFree = False
+								iNewPlayer = iPlayerX
 
-		if iCanOld == False and gc.getMAX_PLAYERS() > CyGame().countCivPlayersEverAlive() + 1:						## 			No suitable rightful owner and enough free player slots
+		if iCanOld == False and bFreeCivSlots == True:						## 			No suitable rightful owner and enough free player slots
 
-			iNewCiv = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getFirstDerivative()
-			if iNewCiv == -1:
-				iCanNew = False
-			else:
-				iCanNew = True
-
-			if CyGame().isCivEverActive(iNewCiv) == True:															## 			Check if the best candidate civ is already in use
-				iNewCiv = -1
-				iCanNew = False
+			if iCanFree == False:
 				
-			if iCanNew == False: 																					## 			Check the rest of the possible candidates 
-				for i in xrange(gc.getCivilizationInfo(pPlayer.getCivilizationType()).getNumDerivativeCivs()):
-					iCivAlt = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getNDerivative(i)	
-					iNewCiv = iCivAlt
-					if CyGame().isCivEverActive(iNewCiv) == True: continue 
-					else:
-						iCanNew = True 
-						break
+				iNewCiv = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getFirstDerivative()
+				if iNewCiv == -1:
+					iCanNew = False
+				else:
+					iCanNew = True
+
+				if CyGame().isCivEverActive(iNewCiv) == True:															## 			Check if the best candidate civ is already in use
+					iNewCiv = -1
+					iCanNew = False
+					
+				if iCanNew == False: 																					## 			Check the rest of the possible candidates 
+					for i in xrange(gc.getCivilizationInfo(pPlayer.getCivilizationType()).getNumDerivativeCivs()):
+						iCivAlt = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getNDerivative(i)	
+						iNewCiv = iCivAlt
+						if CyGame().isCivEverActive(iNewCiv) == True: continue 
+						else:
+							iCanNew = True 
+							break
 				
 		if iCanOld == True:
 			pNewPlayer = gc.getPlayer(iNewPlayer)
@@ -258,8 +274,7 @@ class Revolutions:
 				if pPlayerX.isHuman() and pPlayerX.canContact(iPlayer):
 					CyInterface().addMessage(iPlayerX,True,gc.getEVENT_MESSAGE_TIME(),CyTranslator().getText("TXT_KEY_START_REVOLUTION_OLD",(pCity1.getName(),CivInfo.getDescription(),)),"",2, sButton, gc.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity.getX(), pCity.getY(), True, True)
 				
-		elif iCanOld == False and iCanNew == True and gc.getMAX_PLAYERS() > CyGame().countCivPlayersEverAlive() + 1: 									## 			If we can spawn a new civ, time to pick a leader
-			iNewPlayer = self.getNewID()
+		elif iCanOld == False and (iCanNew == True or iCanFree == True) and bFreeCivSlots == True: 		## 			If we can spawn a new civ, time to pick a leader
 			lLeader = []
 			for iLeader in xrange(gc.getNumLeaderHeadInfos()):
 				if CyGame().isLeaderEverActive(iLeader): continue
@@ -270,15 +285,27 @@ class Revolutions:
 			if len(lLeader) > 0:
 				iNewLeader = lLeader[CyGame().getSorenRandNum(len(lLeader), "Chose Leader")]
 			if iNewLeader == -1: 
-				iCanNew = False		
-			if iCanNew == True and gc.getMAX_PLAYERS() > CyGame().countCivPlayersEverAlive(): 
-				pNewPlayer = gc.getPlayer(iNewPlayer)
+				iCanNew = False	
+				iCanFree = False
+			iNewPlayer = self.getNewID()	
+			pNewPlayer = gc.getPlayer(iNewPlayer)
+			
+			if iCanFree == True:
+				pOldPlayer = gc.getPlayer(iOldPlayer)
+				iCiv = pOldPlayer.getCivilizationType()
+				CivInfo = gc.getCivilizationInfo(iCiv)
+			elif iCanNew == True:
+				iCiv = pNewPlayer.getCivilizationType()
+				CivInfo = gc.getCivilizationInfo(iCiv)
+			else:
+				return
+			
+			if gc.getMAX_PLAYERS() > CyGame().countCivPlayersEverAlive() and (iCanNew == True or iCanFree == True): 
+				
 				CyGame().addPlayer(iNewPlayer, iNewLeader, iNewCiv)
 				self.doRevolutions(pCity, iPlayer, iNewPlayer)
 				pCity1 = pCityPlot.getPlotCity()
 				pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_ENTHUSIASM"), 1)
-				iCiv = pNewPlayer.getCivilizationType()
-				CivInfo = gc.getCivilizationInfo(iCiv)
 				
 				sDesc = CivInfo.getDescription()
 				sShort = CivInfo.getShortDescription(0)

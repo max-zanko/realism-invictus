@@ -2846,8 +2846,6 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 	}
 
 	bool bValid = false;
-	int iOdds;
-	CvUnit* pAttacker = gDLL->getInterfaceIFace()->getSelectionList()->AI_getBestGroupAttacker(pPlot, false, iOdds);
 
 	switch (gDLL->getInterfaceIFace()->getSelectionList()->getDomainType())
 	{
@@ -2860,14 +2858,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 		break;
 
 	case DOMAIN_LAND:
-		if (pAttacker->canMoveAllTerrain())
-		{
-			bValid = true;
-		}
-		else
-		{
-			bValid = !(pPlot->isWater());
-		}
+		bValid = !(pPlot->isWater());
 		break;
 
 	case DOMAIN_IMMOBILE:
@@ -2882,7 +2873,10 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 	{
 		return false;
 	}
-
+	
+	int iOdds;
+	CvUnit* pAttacker = gDLL->getInterfaceIFace()->getSelectionList()->AI_getBestGroupAttacker(pPlot, false, iOdds);
+	
 	if (pAttacker == NULL)
 		pAttacker = gDLL->getInterfaceIFace()->getSelectionList()->AI_getBestGroupAttacker(pPlot, false, iOdds, true); // bypass checks for moves and war etc.
 
@@ -21228,7 +21222,14 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 
 	if (pCity->getNumRealBuilding(eRiot) > 0)
 	{
-		szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(SEPARATISM_CHAR)));
+		if (pCity->getPopulation() > 4)
+		{
+			szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(SEPARATISM_CHAR)));
+		}
+		else
+		{
+			szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(SEPARATISM_YELLOW_CHAR)));
+		}
 	}
 
 	// XXX out this in bottom bar???

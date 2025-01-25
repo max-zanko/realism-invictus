@@ -25718,7 +25718,7 @@ int CvUnitAI::AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBest
 				}
 
 #ifdef BETTER_NUKES_LOGS
-				logBBAI("      First nuclear strike parameters: bAggresive = %d, bPreventStrike = %d, iWarRatingThreshold = %d, iWarRating = %d, iWarRatingScaled %d", 
+				logBBAI("      First nuclear strike parameters: bAggresive = %d, bPreventStrike = %d, iWarRatingThreshold = %d, iWarRating = %d, iWarRatingScaled = %d", 
 								(int)bAggresive, (int)bPreventStrike, iWarRatingThreshold, iWarRating, iWarRatingScaled);
 #endif
 
@@ -25727,7 +25727,7 @@ int CvUnitAI::AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBest
 				{
 					iTargetValue /= iWarRatingScaled;
 #ifdef BETTER_NUKES_LOGS
-					logBBAI("      We are not going to start nuclear war first, iTargetValue divided by %d to %d", iWarRatingScaled, iTargetValue);
+					logBBAI("      We are not going to start nuclear war first: bPreventStrike = %d, iWarRating = %d, iWarRatingThreshold = %d", (int)bPreventStrike, iWarRating, iWarRatingThreshold);
 #endif
 				}
 

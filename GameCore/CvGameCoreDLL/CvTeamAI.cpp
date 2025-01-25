@@ -1518,7 +1518,7 @@ int CvTeamAI::AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 				{
 					for (int iOurPlayer = 0; iOurPlayer < getNumLivingTeamMembers(); iOurPlayer++)
 					{
-						PlayerTypes eLoopPlayer = kTargetTeam.getLivingTeamMember(iOurPlayer);
+						PlayerTypes eLoopPlayer = getLivingTeamMember(iOurPlayer);
 						CvPlotGroup* pPlotGroup = pLoopPlot->getPlotGroup(eLoopPlayer);
 						if (pPlotGroup!=NULL)
 						{

@@ -1864,6 +1864,56 @@ class CvEventManager:
 		'City Acquired'
 		iPreviousOwner,iNewOwner,pCity,bConquest,bTrade = argsList
 		CvUtil.pyPrint('City Acquired Event: %s' %(pCity.getName()))
+	
+		# If the new and the old owners belong to the same civilization, 75% of the city culture convert instantly to the new owner's 
+		pNewOwner = gc.getPlayer(iNewOwner)
+		for iPlayerX in xrange(gc.getMAX_PLAYERS()):
+			pPlayerX = gc.getPlayer(iPlayerX)
+			if pNewOwner.getCivilizationType() == pPlayerX.getCivilizationType():
+				iCulture = 75 * pCity.getCulture(iPlayerX) / 100
+				pCity.changeCulture(iNewOwner, iCulture, True)
+				pCity.changeCulture(iPlayerX, -iCulture, True)
+				
+				pCityPlot = pCity.plot()
+				iPlotCulture = pCityPlot.getCulture(iPlayerX)
+				iPlotCultureTransfer = 75 * iPlotCulture / 100
+				pCityPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
+				pCityPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)
+				for x in range(-1,2):
+					for y in range(-1,2):
+						if (x != 0) or (y != 0):
+							if CyMap().isPlot(pCity.getX() + x, pCity.getY() + y):
+								pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
+								iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
+								iPlotCultureTransfer = 75 * iIterPlotCulture / 100
+								pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
+								pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)
+				for x in range(-1,2):
+					if CyMap().isPlot(pCity.getX() + x, pCity.getY() + 2):
+						pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
+						iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
+						iPlotCultureTransfer = 75 * iIterPlotCulture / 200
+						pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
+						pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)			
+					if CyMap().isPlot(pCity.getX() + x, pCity.getY() - 2):
+						pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
+						iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
+						iPlotCultureTransfer = 75 * iIterPlotCulture / 200
+						pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
+						pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)
+				for y in range(-1,2):
+					if CyMap().isPlot(pCity.getX() + 2, pCity.getY() + y):
+						pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
+						iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
+						iPlotCultureTransfer = 75 * iIterPlotCulture / 200
+						pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
+						pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)			
+					if CyMap().isPlot(pCity.getX() - 2, pCity.getY() + y):
+						pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
+						iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
+						iPlotCultureTransfer = 75 * iIterPlotCulture / 200
+						pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
+						pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)				
 
 		## Dynamic City Naming ##
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_CITY_NAMING):

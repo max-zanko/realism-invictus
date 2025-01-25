@@ -43995,7 +43995,7 @@
 			<Type>ART_DEF_UNIT_TANK_WW1_MARKV</Type>
 			<Button>Art/Interface/Buttons/Units/tank_ww1_heavy.dds</Button>
 			<fScale>0.48</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Scenario/Mark_V_Tank/MarkVTank.nif</NIF>

@@ -1381,64 +1381,69 @@ bool CvTeam::canChangeWarPeace(TeamTypes eTeam, bool bAllowVassal) const
 
 // K-Mod, I've removed the bulk of this function and replaced it with just a call to "canEventuallyDeclareWar",
 // which contains all of the original checks. I've done this to reduce code dupliation.
+
+
 bool CvTeam::canDeclareWar(TeamTypes eTeam) const
 {
-	if (!canEventuallyDeclareWar(eTeam))
-		return false;
+    if (!canEventuallyDeclareWar(eTeam))
+        return false;
 
-	if (isForcePeace(eTeam))
-	{
-		return false;
-	}
+    if (isForcePeace(eTeam))
+    {
+        return false;
+    }
 
-	for (int i = 0; i < MAX_TEAMS; ++i)
-	{
-		if (i != eTeam && i != getID() && GET_TEAM(eTeam).isVassal((TeamTypes)i))
-		{
-			if (isForcePeace((TeamTypes)i))
-			{
-				return false;
-			}
-		}
-	}
+    for (int i = 0; i < MAX_TEAMS; ++i)
+    {
+        if (i != eTeam && i != getID() && GET_TEAM(eTeam).isVassal((TeamTypes)i))
+        {
+            if (isForcePeace((TeamTypes)i))
+            {
+                return false;
+            }
+        }
+    }
 
-	// MOD - START - Better Nukes
-	int iOurNukesAvailable = 0;
-	int iOurNukesUsed = 0;
-	int iTheirNukesUsed = 0;
+    // MOD - START - Better Nukes
+    if (!GC.getGameINLINE().isNoNukes() || (GC.getGameINLINE().isNoNukes() && getNukeInterception() == 0))
+    {
+        int iOurNukesAvailable = 0;
+        int iOurNukesUsed = 0;
+        int iTheirNukesUsed = 0;
 
-	for (int iI = 0; iI < MAX_PLAYERS; iI++)
-	{
-		if (GET_PLAYER((PlayerTypes)iI).isAlive())
-		{
-			if (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
-			{
-				iOurNukesAvailable += GET_PLAYER((PlayerTypes)iI).AI_totalUnitAIs(UNITAI_ICBM);
-				iOurNukesUsed += GET_PLAYER((PlayerTypes)iI).getNukesUsed();
-			}
-			else if (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
-			{
-				iTheirNukesUsed += GET_PLAYER((PlayerTypes)iI).getNukesUsed();
-			}
-		}
-	}
+        for (int iI = 0; iI < MAX_PLAYERS; iI++)
+        {
+            if (GET_PLAYER((PlayerTypes)iI).isAlive())
+            {
+                if (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+                {
+                    iOurNukesAvailable += GET_PLAYER((PlayerTypes)iI).AI_totalUnitAIs(UNITAI_ICBM);
+                    iOurNukesUsed += GET_PLAYER((PlayerTypes)iI).getNukesUsed();
+                }
+                else if (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
+                {
+                    iTheirNukesUsed += GET_PLAYER((PlayerTypes)iI).getNukesUsed();
+                }
+            }
+        }
 
-	if (iOurNukesUsed == 0 && iOurNukesAvailable == 0 && iTheirNukesUsed > 0)
-	{
-#if 0
-		logBBAI("      Team %d (%S) blocked any warplan with team %d with nuclear veto, they used %d nukes so far while we used 0", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eTeam, iTheirNukesUsed);
+        if (iOurNukesUsed == 0 && iOurNukesAvailable == 0 && iTheirNukesUsed > 0)
+        {
+#ifdef BETTER_NUKES_LOGS
+            logBBAI("      Team %d (%S) blocked any warplan with team %d with nuclear veto, they used %d nukes so far while we used 0", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eTeam, iTheirNukesUsed);
 #endif
-		return false;
-	}
-	else
-	{
-#if 0
-		logBBAI("      Team %d (%S) DID NOT block any warplan with team %d with nuclear veto, they used %d nukes so far while we used %d and we have %d available", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eTeam, iTheirNukesUsed, iOurNukesUsed, iOurNukesAvailable);
+            return false;
+        }
+        else
+        {
+#ifdef BETTER_NUKES_LOGS
+            logBBAI("      Team %d (%S) DID NOT block any warplan with team %d with nuclear veto, they used %d nukes so far while we used %d and we have %d available", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eTeam, iTheirNukesUsed, iOurNukesUsed, iOurNukesAvailable);
 #endif
-	}
-	// MOD - END - Better Nukes
+        }
+    }
+    // MOD - END - Better Nukes
 
-	return true;
+    return true;
 }
 
 // bbai

@@ -1369,28 +1369,31 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit, bool bBomb)
 			GET_PLAYER(eOwner).changeNukesUsed(1);
 		}
 
-		// For standard map, we need 10 nuclear explosions to raise nuclear winter level by 1, other sizes are accordingly scaled
-		int iMapArea = GC.getMapINLINE().getGridWidthINLINE() * GC.getMapINLINE().getGridHeightINLINE();
-		int iNuclearWinter = GC.getGameINLINE().getNuclearWinterLevel();
-		int iNuclearWinterChange = 20 * 6000 / iMapArea;
-
-		GC.getGameINLINE().changeNuclearWinterLevel(iNuclearWinterChange);
-
-		if (GC.getGameINLINE().getNuclearWinterFoodYieldEffect(iNuclearWinter) != GC.getGameINLINE().getNuclearWinterFoodYieldEffect(GC.getGameINLINE().getNuclearWinterLevel()))
+		if (GC.getDefineINT("NUCLEAR_WINTER_ENABLED") == 1)
 		{
-			for (int iI = 0; iI < MAX_PLAYERS; iI++)
+			// For standard map, we need 10 nuclear explosions to raise nuclear winter level by 1, other sizes are accordingly scaled
+			int iMapArea = GC.getMapINLINE().getGridWidthINLINE() * GC.getMapINLINE().getGridHeightINLINE();
+			int iNuclearWinter = GC.getGameINLINE().getNuclearWinterLevel();
+			int iNuclearWinterChange = 20 * 6000 / iMapArea;
+
+			GC.getGameINLINE().changeNuclearWinterLevel(iNuclearWinterChange);
+
+			if (GC.getGameINLINE().getNuclearWinterFoodYieldEffect(iNuclearWinter) != GC.getGameINLINE().getNuclearWinterFoodYieldEffect(GC.getGameINLINE().getNuclearWinterLevel()))
 			{
-				PlayerTypes eLoopPlayer = (PlayerTypes)iI;
-				CvPlayer& kLoopPlayer = GET_PLAYER(eLoopPlayer);
-				if (kLoopPlayer.isAlive())
+				for (int iI = 0; iI < MAX_PLAYERS; iI++)
 				{
-					CvWString szBuffer = gDLL->getText("TXT_KEY_NUCLEAR_WINTER_INCREASE");
-					gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"));
+					PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+					CvPlayer& kLoopPlayer = GET_PLAYER(eLoopPlayer);
+					if (kLoopPlayer.isAlive())
+					{
+						CvWString szBuffer = gDLL->getText("TXT_KEY_NUCLEAR_WINTER_INCREASE");
+						gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"));
+					}
 				}
-			}
-			for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
-			{
-				GC.getMapINLINE().plotByIndexINLINE(iI)->updateYield();
+				for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+				{
+					GC.getMapINLINE().plotByIndexINLINE(iI)->updateYield();
+				}
 			}
 		}
 		// MOD - END - Better Nukes

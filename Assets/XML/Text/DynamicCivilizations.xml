@@ -119,6 +119,22 @@
 		<Spanish/>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CIV_INDIA_VASSAL_DESC</Tag>
+		<English>Samanta of</English>
+		<French/>
+		<German>Samanta von</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_INDIA_VASSAL_IND_DESC</Tag>
+		<English>Union Territory of</English>
+		<French/>
+		<German>Unionsterritorie von</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_CIV_JAPAN_VASSAL_IND_DESC</Tag>
 		<English>Government-General</English>
 		<French/>
