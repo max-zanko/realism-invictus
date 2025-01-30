@@ -2205,5 +2205,10 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<Tag>TXT_KEY_BUILDING_LOGISTICS_STRATEGY</Tag>
 		<English>A [COLOR_BUILDING_TEXT]Logistics Hub[COLOR_REVERT] combines benefits of [COLOR_BUILDING_TEXT]Railroad Station[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Retail Store[COLOR_REVERT] and further boosts trade route commerce.</English>
 		<German> Not translated. </German>
-	</TEXT>		
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BOMB_SHELTER_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Fallout Shelters[COLOR_REVERT] reduce damage from nuclear attacks. These should be built in your most important cities.</English>
+		<German>[COLOR_BUILDING_TEXT]Schutzraume[COLOR_REVERT] verringern die Sch&#228;den im Falle eines Angriffs mit Atomwaffen. Bauen Sie daher in allen wichtigen St&#228;dten Luftschutzkeller.</German>
+	</TEXT>	
 </Civ4GameText>

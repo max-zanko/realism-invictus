@@ -1,4 +1,4 @@
-﻿Build started 25/01/2025 13:40:22.
+﻿Build started 26/01/2025 10:25:16.
      1>Project "C:\Sid Meier's Civilization 4\Beyond the Sword\Mods\Realism\GameCore\CvGameCoreDLL\CvGameCoreDLL.2012.vcxproj" on node 2 (Build target(s)).
      1>Build:
          set TARGET=Release
@@ -7,10 +7,14 @@
          Microsoft (R) Program Maintenance Utility Version 11.00.50727.1
          Copyright (C) Microsoft Corporation.  All rights reserved.
          
+         CvCity.cpp
+         Linking DLL
+            Creating library Obj\Win32\Release\CvGameCoreDLL.lib and object Obj\Win32\Release\CvGameCoreDLL.exp
+                 1 file(s) copied.
          	COPY "Release\CvGameCoreDLL.dll" "..\..\Assets\."
                  1 file(s) copied.
      1>Done Building Project "C:\Sid Meier's Civilization 4\Beyond the Sword\Mods\Realism\GameCore\CvGameCoreDLL\CvGameCoreDLL.2012.vcxproj" (Build target(s)).
 
 Build succeeded.
 
-Time Elapsed 00:00:01.45
+Time Elapsed 00:00:32.51

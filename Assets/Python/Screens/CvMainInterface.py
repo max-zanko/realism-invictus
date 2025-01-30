@@ -551,7 +551,10 @@ class CvMainInterface:
 		self.MAIN_TOP_LEFT_BG_H = 60
 		
 		self.MAIN_TOP_CENTER_BG_ID = "MainTopCenterBackground"
-		self.MAIN_TOP_CENTER_BG_X = 257
+		if self.SCREEN_W == 1024:
+			self.MAIN_TOP_CENTER_BG_X = 257
+		else:
+			self.MAIN_TOP_CENTER_BG_X = 357			
 		self.MAIN_TOP_CENTER_BG_Y = -2
 		if self.SCREEN_W == 1024:
 			self.MAIN_TOP_CENTER_BG_W = self.SCREEN_W - (257 * 2)
@@ -660,7 +663,7 @@ class CvMainInterface:
 		self.PLOT_LIST_Y = self.SCREEN_H - 169
 		
 		self.MAIN_RESEARCH_BAR_ID = "ResearchBar"
-		if (self.SCREEN_W > 1440 and (MainOpt.isShowGGProgressBar() or MainOpt.isShowGPProgressBar())):
+		if (self.SCREEN_W > 1600 and (MainOpt.isShowGGProgressBar() or MainOpt.isShowGPProgressBar())):
 			# Widescreen
 			self.MAIN_RESEARCH_BAR_X = 268 + (self.SCREEN_W - 1440) / 2 + 6 + 84
 		else:
@@ -672,7 +675,7 @@ class CvMainInterface:
 		self.MAIN_RESEARCH_BAR_TICK_CANVAS_ID = "ResearchBarTickCanvas"
 		
 		self.MAIN_RESEARCH_BAR_TEXT_ID = "ResearchBarText"
-		if (self.SCREEN_W > 1440 and (MainOpt.isShowGGProgressBar() or MainOpt.isShowGPProgressBar())):
+		if (self.SCREEN_W > 1600 and (MainOpt.isShowGGProgressBar() or MainOpt.isShowGPProgressBar())):
 			self.MAIN_RESEARCH_BAR_TEXT_X = self.MAIN_RESEARCH_BAR_X + (self.MAIN_RESEARCH_BAR_W / 2)
 		else:
 			self.MAIN_RESEARCH_BAR_TEXT_X = screen.centerX(512) # Is this really necessary? What does it do?
@@ -681,32 +684,12 @@ class CvMainInterface:
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):	
 		
 			self.MAIN_AHEAD_ID = "AheadEra"
-
-			if (gc.getGame().getGameTurnYear() > 1940):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA11").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
-			elif (gc.getGame().getGameTurnYear() > 1910):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA10").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
-			elif (gc.getGame().getGameTurnYear() > 1750):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA9").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
-			elif (gc.getGame().getGameTurnYear() > 1600):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA8").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
-			elif (gc.getGame().getGameTurnYear() > 1400):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA7").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
-			elif (gc.getGame().getGameTurnYear() > 1100):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA6").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
-			elif (gc.getGame().getGameTurnYear() > 400):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA5").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
-			elif (gc.getGame().getGameTurnYear() > 0):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA4").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
-			elif (gc.getGame().getGameTurnYear() > -1201):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA3").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
-			elif (gc.getGame().getGameTurnYear() > -2001):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA2").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
-			elif (gc.getGame().getGameTurnYear() < -2000):
-				screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA1").getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
+			iTechEra = CyGame().getAheadOfTimeEra() + 1
+			sTechEraIcon = "AHEAD_ERA" + str(iTechEra)
+			screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo(sTechEraIcon).getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
 			
 		self.MAIN_GREAT_GENERAL_BAR_ID = "MainGreatGeneralBar"
-		if (self.SCREEN_W < 1440):
+		if (self.SCREEN_W < 1650):
 			# Normal
 			self.MAIN_GREAT_GENERAL_BAR_X = 268 + (self.SCREEN_W - 1024) / 2
 			self.MAIN_GREAT_GENERAL_BAR_Y = 27
@@ -723,7 +706,7 @@ class CvMainInterface:
 		self.MAIN_GREAT_GENERAL_BAR_TEXT_Y = self.MAIN_GREAT_GENERAL_BAR_Y + 6
 		
 		self.MAIN_GREAT_PEOPLE_BAR_ID = "MainGreatPeopleBar"
-		if (self.SCREEN_W < 1440):
+		if (self.SCREEN_W < 1650):
 			# Normal
 			self.MAIN_GREAT_PEOPLE_BAR_X = 268 + (self.SCREEN_W - 1024) / 2 + 7 + 100
 			self.MAIN_GREAT_PEOPLE_BAR_Y = 27
@@ -928,18 +911,25 @@ class CvMainInterface:
 		iMap_W = map.getGridWidth()
 		iMap_H = map.getGridHeight()
 
-		iMinimapWidth = self.MINI_MAP_PANEL_H / iMap_H * iMap_W
+		iMinimapWidthTrue = self.MINI_MAP_PANEL_H * iMap_W / iMap_H
+		iMinimapWidth = max(iMinimapWidthTrue, 208)
+		
 		self.MINI_MAP_ADJUST = 0
 		if (iMinimapWidth < (self.MINI_MAP_DISPLAY_RIGHT - self.MINI_MAP_DISPLAY_LEFT)):
 			self.MINI_MAP_ADJUST = self.MINI_MAP_DISPLAY_RIGHT - self.MINI_MAP_DISPLAY_LEFT - iMinimapWidth
 			self.MINI_MAP_DISPLAY_LEFT += self.MINI_MAP_ADJUST
 			self.MINI_MAP_PANEL_W -= self.MINI_MAP_ADJUST
 			self.MINI_MAP_PANEL_X += self.MINI_MAP_ADJUST
+		else:
+			self.MINI_MAP_PANEL_W = iMinimapWidthTrue
+			self.MINI_MAP_PANEL_X += 104 - (iMinimapWidthTrue / 2)
+			self.MINI_MAP_DISPLAY_LEFT = self.MINI_MAP_PANEL_X + 6
+			self.MINI_MAP_DISPLAY_RIGHT = self.MINI_MAP_PANEL_X + self.MINI_MAP_PANEL_W - 6		
 		
 		if self.SCREEN_W > 1440:
 			self.MINI_MAP_DISPLAY_TOP = self.MINI_MAP_PANEL_Y + 23
 		else:
-			self.MINI_MAP_DISPLAY_TOP = self.MINI_MAP_PANEL_Y + 3
+			self.MINI_MAP_DISPLAY_TOP = self.MINI_MAP_PANEL_Y + 6
 		self.MINI_MAP_DISPLAY_BOTTOM = self.MINI_MAP_PANEL_Y + self.MINI_MAP_PANEL_H - 9
 		
 		self.CIVILIZATION_FLAG_ID = "CivilizationFlag"

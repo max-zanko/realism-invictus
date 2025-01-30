@@ -6211,5 +6211,14 @@
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BOMB_SHELTER</Tag>
+		<English>Fallout Shelter</English>
+		<German>
+			<Text>Schutzraum</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
 	</TEXT>		
 </Civ4GameText>

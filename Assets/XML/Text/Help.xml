@@ -175,4 +175,9 @@
 		<English>[ICON_BULLET]+4[ICON_GOLD] to all [COLOR_BUILDING_TEXT]Great Works of Art[COLOR_REVERT]</English>
 		<German>[ICON_BULLET]+0,5% Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BOMB_SHELTER_HELP</Tag>
+		<English>[ICON_BULLET]Can only be constructed if [COLOR_UNIT_TEXT]Nuclear Weapons[COLOR_REVERT] are enabled</English>
+		<German>[ICON_BULLET]Kann nur gebaut werden, wenn [COLOR_UNIT_TEXT]Atomwaffen[COLOR_REVERT] aktiviert sind</German>
+	</TEXT>		
 </Civ4GameText>

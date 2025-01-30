@@ -32,7 +32,7 @@
 			<iEpidemicBaseRate>-20</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
-			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
+			<iEpidemicTradeRouteRate>100</iEpidemicTradeRouteRate>
 			<iHealthBonus>2</iHealthBonus>
 			<iHappyBonus>7</iHappyBonus>
 			<iAttitudeChange>0</iAttitudeChange>
@@ -138,7 +138,7 @@
 			<iEpidemicBaseRate>-20</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
-			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
+			<iEpidemicTradeRouteRate>100</iEpidemicTradeRouteRate>
 			<iHealthBonus>2</iHealthBonus>
 			<iHappyBonus>7</iHappyBonus>
 			<iAttitudeChange>0</iAttitudeChange>
@@ -235,7 +235,7 @@
 			<iEpidemicBaseRate>-10</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
-			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
+			<iEpidemicTradeRouteRate>100</iEpidemicTradeRouteRate>
 			<iHealthBonus>1</iHealthBonus>
 			<iHappyBonus>6</iHappyBonus>
 			<iAttitudeChange>0</iAttitudeChange>
@@ -328,7 +328,7 @@
 			<iEpidemicBaseRate>-10</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
-			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
+			<iEpidemicTradeRouteRate>100</iEpidemicTradeRouteRate>
 			<iHealthBonus>1</iHealthBonus>
 			<iHappyBonus>5</iHappyBonus>
 			<iAttitudeChange>0</iAttitudeChange>
@@ -421,7 +421,7 @@
 			<iEpidemicBaseRate>0</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
-			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
+			<iEpidemicTradeRouteRate>100</iEpidemicTradeRouteRate>
 			<iHealthBonus>0</iHealthBonus>
 			<iHappyBonus>4</iHappyBonus>
 			<iAttitudeChange>0</iAttitudeChange>
@@ -519,7 +519,7 @@
 			<iEpidemicBaseRate>0</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
-			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
+			<iEpidemicTradeRouteRate>100</iEpidemicTradeRouteRate>
 			<iHealthBonus>0</iHealthBonus>
 			<iHappyBonus>4</iHappyBonus>
 			<iAttitudeChange>0</iAttitudeChange>
@@ -621,7 +621,7 @@
 			<iEpidemicBaseRate>10</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
-			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
+			<iEpidemicTradeRouteRate>100</iEpidemicTradeRouteRate>
 			<iHealthBonus>-1</iHealthBonus>
 			<iHappyBonus>4</iHappyBonus>
 			<iAttitudeChange>0</iAttitudeChange>
@@ -727,7 +727,7 @@
 			<iEpidemicBaseRate>10</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
-			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
+			<iEpidemicTradeRouteRate>100</iEpidemicTradeRouteRate>
 			<iHealthBonus>-1</iHealthBonus>
 			<iHappyBonus>3</iHappyBonus>
 			<iAttitudeChange>0</iAttitudeChange>
@@ -833,7 +833,7 @@
 			<iEpidemicBaseRate>20</iEpidemicBaseRate>
 			<iEpidemicPopulationRate>10</iEpidemicPopulationRate>
 			<iEpidemicUnhealthRate>30</iEpidemicUnhealthRate>
-			<iEpidemicTradeRouteRate>60</iEpidemicTradeRouteRate>
+			<iEpidemicTradeRouteRate>100</iEpidemicTradeRouteRate>
 			<iHealthBonus>-2</iHealthBonus>
 			<iHappyBonus>3</iHappyBonus>
 			<iAttitudeChange>0</iAttitudeChange>

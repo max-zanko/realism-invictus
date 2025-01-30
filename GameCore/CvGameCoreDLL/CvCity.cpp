@@ -2328,6 +2328,14 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 			return false;
 		}
 	}
+	
+	if (kBuilding.getNukeModifier() > 0)
+	{
+		if (!(GC.getGameINLINE().isNukesValid()))
+		{
+			return false;
+		}
+	}	
 
 	eCorporation = (CorporationTypes)kBuilding.getPrereqCorporation();
 	if (eCorporation != NO_CORPORATION)
