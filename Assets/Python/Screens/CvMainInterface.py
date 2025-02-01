@@ -920,7 +920,7 @@ class CvMainInterface:
 			self.MINI_MAP_DISPLAY_LEFT += self.MINI_MAP_ADJUST
 			self.MINI_MAP_PANEL_W -= self.MINI_MAP_ADJUST
 			self.MINI_MAP_PANEL_X += self.MINI_MAP_ADJUST
-		else:
+		elif (iMinimapWidth != iMinimapWidthTrue):
 			self.MINI_MAP_PANEL_W = iMinimapWidthTrue
 			self.MINI_MAP_PANEL_X += 104 - (iMinimapWidthTrue / 2)
 			self.MINI_MAP_DISPLAY_LEFT = self.MINI_MAP_PANEL_X + 6

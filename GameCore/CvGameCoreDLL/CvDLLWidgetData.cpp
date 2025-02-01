@@ -613,6 +613,10 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 	case WIDGET_PEDIA_JUMP_TO_LEADER:
 		parseLeaderHelp(widgetDataStruct, szBuffer);
 		break;
+		
+	case WIDGET_PICK_LEADER:
+		parseLeaderHelp(widgetDataStruct, szBuffer);
+		break;		
 
 	case WIDGET_PEDIA_JUMP_TO_TRAIT:
 		parseTraitHelp(widgetDataStruct, szBuffer);
@@ -1082,6 +1086,7 @@ bool CvDLLWidgetData::executeAction( CvWidgetDataStruct &widgetData )
 		break;
 	// MOD - END - Improved Civilopedia
 
+	case WIDGET_PICK_LEADER:
 	case WIDGET_HELP_TECH_PREPREQ:
 	case WIDGET_HELP_OBSOLETE:
 	case WIDGET_HELP_OBSOLETE_BONUS:

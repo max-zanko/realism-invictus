@@ -615,6 +615,7 @@ enum WidgetTypes					// Exposed to Python
 	WIDGET_HELP_GLOBAL_COMMERCE_MODIFIER,
 	WIDGET_HELP_EXTRA_SPECIALIST_COMMERCE,
 	// K-Mod end
+	WIDGET_PICK_LEADER,	
 
 #ifdef _USRDLL
 	NUM_WIDGET_TYPES
@@ -671,6 +672,7 @@ enum ButtonPopupTypes			// Exposed to Python
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 	// MOD - END - Advanced Automations
+	BUTTONPOPUP_CHANGELEADER,	
 #ifdef _USRDLL
 	NUM_BUTTONPOPUP_TYPES
 #endif

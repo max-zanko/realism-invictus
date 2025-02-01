@@ -791,6 +791,13 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 	// MOD - END - Advanced Automations
+	case BUTTONPOPUP_CHANGELEADER:
+		if (pPopupReturn->getButtonClicked() != NO_LEADER)
+		{
+			GET_PLAYER(GC.getGameINLINE().getActivePlayer()).changeLeader((LeaderHeadTypes)pPopupReturn->getButtonClicked());
+			GET_PLAYER(GC.getGameINLINE().getActivePlayer()).setName(GC.getLeaderHeadInfo((LeaderHeadTypes)pPopupReturn->getButtonClicked()).getDescription());
+		}
+		break;	
 	default:
 		FAssert(false);
 		break;
@@ -907,7 +914,7 @@ void CvDLLButtonPopup::OnFocus(CvPopup* pPopup, CvPopupInfo &info)
 		if (GC.getGameINLINE().getGameState() == GAMESTATE_OVER)
 			gDLL->getInterfaceIFace()->popupSetAsCancelled(pPopup);
 		break;
-	// K-Mod end
+	// K-Mod end	
 	}
 }
 
@@ -1044,6 +1051,9 @@ bool CvDLLButtonPopup::launchButtonPopup(CvPopup* pPopup, CvPopupInfo &info)
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 	// MOD - END - Advanced Automations
+	case BUTTONPOPUP_CHANGELEADER:
+		bLaunched = launchChangeLeaderPopup(pPopup, info);
+		break;	
 	default:
 		FAssert(false);
 		break;
@@ -1370,6 +1380,28 @@ bool CvDLLButtonPopup::launchChangeReligionPopup(CvPopup* pPopup, CvPopupInfo &i
 	return (true);
 }
 
+bool CvDLLButtonPopup::launchChangeLeaderPopup(CvPopup* pPopup, CvPopupInfo &info)
+{
+	CvPlayer& activePlayer = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
+	CvWString szBuffer;
+
+	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_CHOOSE_LEADER"));
+	
+	for (int iI = 0; iI < GC.getNumLeaderHeadInfos(); iI++)
+	{
+		if (GC.getCivilizationInfo(activePlayer.getCivilizationType()).isLeaders(iI))
+		{
+			szBuffer = GC.getLeaderHeadInfo((LeaderHeadTypes)iI).getDescription();
+			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szBuffer, GC.getLeaderHeadInfo((LeaderHeadTypes)iI).getButton(), iI, WIDGET_PICK_LEADER, iI, GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCivilizationType(), true, POPUP_LAYOUT_STRETCH, DLL_FONT_LEFT_JUSTIFY);
+		}
+	}
+	
+	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), NO_LEADER, WIDGET_GENERAL);
+
+	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
+
+	return (true);
+}
 
 bool CvDLLButtonPopup::launchChooseElectionPopup(CvPopup* pPopup, CvPopupInfo &info)
 {

@@ -669,4 +669,14 @@
 		<English>Your %s1_UnitName has miraculously prevailed over a %s3_owner_adjective %s2_EnUName!</English>
 		<German>Eure Einheit %s1_UnitName hat sich wie durch ein Wunder gegen ein %s2_EnUName (%s3_owner_adjective) durchgesetzt!</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CHOOSE_LEADER</Tag>
+		<English>Do you want to pick your leader for this scenario?</English>
+		<German>Möchten Sie Ihren Anführer für dieses Szenario auswählen?</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_RAND_LEADERS</Tag>
+		<English>Do you want to randomize AI leaders for this scenario?</English>
+		<German>Möchten Sie KI-Anführer für dieses Szenario zufällig auswählen?</German>
+	</TEXT>		
 </Civ4GameText>

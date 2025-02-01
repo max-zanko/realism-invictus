@@ -418,11 +418,26 @@ class CvEventManager:
 								if not (sFlag[24:39] == str("FlagDECAL_Skull") or sFlag[24:29] == str("X_def")):
 									player.setWhiteFlag(true)
 					DynamicCivNaming.DynamicCivNaming().nameStart(iPlayer)
+				if (player.isAlive() and player.isHuman() and gc.getMap().getMapScriptName().endswith("Map Scenario.CivBeyondSwordWBSave")):
+					popupInfo = CyPopupInfo()
+					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_CHANGELEADER)
+					popupInfo.setText(u"showLeaderChooser")
+					popupInfo.addPopup(iPlayer)	
+					
+				if (player.isHuman() and gc.getMap().getMapScriptName().endswith("Map Scenario.CivBeyondSwordWBSave")):
+					popupInfo = CyPopupInfo()
+					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
+					popupInfo.setText(localText.getText("TXT_KEY_RAND_LEADERS", ()))
+					popupInfo.setOnClickedPythonCallback("randomizeLeaders")
+					popupInfo.addPythonButton("Randomize", "")
+					popupInfo.addPythonButton("Leave preset leaders", "")
+					popupInfo.addPopup(iPlayer)
+						
 				if (player.isAlive() and player.isHuman()):
 					popupInfo = CyPopupInfo()
 					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON_SCREEN)
 					popupInfo.setText(u"showDawnOfMan")
-					popupInfo.addPopup(iPlayer)
+					popupInfo.addPopup(iPlayer)				
 		else:
 			CyInterface().setSoundSelectionReady(true)
 			
