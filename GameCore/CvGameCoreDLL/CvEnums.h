@@ -859,6 +859,7 @@ enum GameOptionTypes				// Exposed to Python
 	// MOD - END - AI Plays To Win
 	GAMEOPTION_NO_AHEAD,
 	GAMEOPTION_IDW,
+	GAMEOPTION_LEADER_SWITCH,	
 #ifdef _USRDLL
 	NUM_GAMEOPTION_TYPES
 #endif

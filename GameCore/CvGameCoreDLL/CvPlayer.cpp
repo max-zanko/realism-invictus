@@ -13637,6 +13637,55 @@ void CvPlayer::setCurrentEra(EraTypes eNewValue)
 				}
 			}
 		}
+		if ((getCurrentEra() != GC.getGameINLINE().getStartEra()) && GC.getGameINLINE().isOption(GAMEOPTION_LEADER_SWITCH))
+		{
+			if (isHuman())
+			{
+				CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_CHANGELEADER);
+				if (NULL != pInfo)
+				{
+					pInfo->setText(L"showLeaderChooser");
+					addPopup(pInfo);
+				}
+			}
+			else
+			{
+				LeaderHeadTypes iNewLeader = chooseRandomLeader();
+				if (iNewLeader != NO_LEADER)
+				{
+					changeLeader(iNewLeader);
+					setName(GC.getLeaderHeadInfo(iNewLeader).getDescription());
+					CvCity* pCity = getCapitalCity();
+					int iX = pCity->getX_INLINE();
+					int iY = pCity->getY_INLINE();
+					CvPlot* pPlot = GC.getMapINLINE().plot(iX, iY);
+					for (iI = 0; iI < MAX_PLAYERS; iI++)
+					{
+						if (GET_PLAYER((PlayerTypes)iI).isAlive())
+						{
+							if (iI != getID())
+							{
+								if (canContact((PlayerTypes)iI))
+								{
+									CvWString szBuffer;
+									szBuffer = gDLL->getText("TXT_KEY_NEW_LEADER", GC.getLeaderHeadInfo(iNewLeader).getDescription(), getCivilizationDescriptionKey());
+									if (pPlot->isRevealed(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
+									{
+										gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WELOVEKING", MESSAGE_TYPE_MAJOR_EVENT, GC.getLeaderHeadInfo(iNewLeader).getArtInfo()->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), iX, iY, true, true);
+									}
+									else
+									{
+										gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WELOVEKING", MESSAGE_TYPE_MAJOR_EVENT, GC.getLeaderHeadInfo(iNewLeader).getArtInfo()->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"));
+									}
+
+								}
+							}
+						}
+					}
+					
+				}
+			}
+		}
 	}
 }
 
@@ -27438,7 +27487,7 @@ int CvPlayer::getSlaveAfrican() const
 
 void CvPlayer::incrementSlaveAfrican()
 {
-		m_iSlaveAfrican++;
+	m_iSlaveAfrican++;
 }
 
 int CvPlayer::getSlaveAsian() const
@@ -27448,7 +27497,7 @@ int CvPlayer::getSlaveAsian() const
 
 void CvPlayer::incrementSlaveAsian()
 {
-		m_iSlaveAsian++;
+	m_iSlaveAsian++;
 }
 
 int CvPlayer::getSlaveEuropean() const
@@ -27458,7 +27507,7 @@ int CvPlayer::getSlaveEuropean() const
 
 void CvPlayer::incrementSlaveEuropean()
 {
-		m_iSlaveEuropean++;
+	m_iSlaveEuropean++;
 }
 
 int CvPlayer::getSlaveIndian() const
@@ -27468,7 +27517,7 @@ int CvPlayer::getSlaveIndian() const
 
 void CvPlayer::incrementSlaveIndian()
 {
-		m_iSlaveIndian++;
+	m_iSlaveIndian++;
 }
 
 int CvPlayer::getSlaveMid() const
@@ -27478,7 +27527,7 @@ int CvPlayer::getSlaveMid() const
 
 void CvPlayer::incrementSlaveMid()
 {
-		m_iSlaveMid++;
+	m_iSlaveMid++;
 }
 
 int CvPlayer::getSlaveNewworld() const
@@ -27488,7 +27537,7 @@ int CvPlayer::getSlaveNewworld() const
 
 void CvPlayer::incrementSlaveNewworld()
 {
-		m_iSlaveNewworld++;
+	m_iSlaveNewworld++;
 }
 
 int CvPlayer::getSlaveSlavic() const
@@ -27498,5 +27547,27 @@ int CvPlayer::getSlaveSlavic() const
 
 void CvPlayer::incrementSlaveSlavic()
 {
-		m_iSlaveSlavic++;
+	m_iSlaveSlavic++;
+}
+
+LeaderHeadTypes CvPlayer::chooseRandomLeader()
+{
+	std::vector<LeaderHeadTypes> aLeaders;
+	aLeaders.clear();
+	for (int iI = 0; iI < GC.getNumLeaderHeadInfos(); iI++)
+	{
+		if (GC.getCivilizationInfo(getCivilizationType()).isLeaders(iI))
+		{
+			if (!GC.getGameINLINE().isLeaderEverActive((LeaderHeadTypes)iI) || (getLeaderType() == (LeaderHeadTypes)iI))
+			{
+				aLeaders.push_back((LeaderHeadTypes)iI);
+			}
+		}
+	}
+	if ((aLeaders.size() > 0) && !isBarbarian())
+	{
+		int iNewLeader = (GC.getGameINLINE().getSorenRandNum(aLeaders.size(), "Choosing Leader"));
+		return (LeaderHeadTypes) aLeaders[iNewLeader];
+	}
+	return NO_LEADER;
 }

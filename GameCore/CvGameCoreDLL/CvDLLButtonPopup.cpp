@@ -1391,8 +1391,11 @@ bool CvDLLButtonPopup::launchChangeLeaderPopup(CvPopup* pPopup, CvPopupInfo &inf
 	{
 		if (GC.getCivilizationInfo(activePlayer.getCivilizationType()).isLeaders(iI))
 		{
-			szBuffer = GC.getLeaderHeadInfo((LeaderHeadTypes)iI).getDescription();
-			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szBuffer, GC.getLeaderHeadInfo((LeaderHeadTypes)iI).getButton(), iI, WIDGET_PICK_LEADER, iI, GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCivilizationType(), true, POPUP_LAYOUT_STRETCH, DLL_FONT_LEFT_JUSTIFY);
+			if (!GC.getGameINLINE().isLeaderEverActive((LeaderHeadTypes)iI) || (activePlayer.getLeaderType() ==  (LeaderHeadTypes)iI))
+			{
+				szBuffer = GC.getLeaderHeadInfo((LeaderHeadTypes)iI).getDescription();
+				gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szBuffer, GC.getLeaderHeadInfo((LeaderHeadTypes)iI).getButton(), iI, WIDGET_PICK_LEADER, iI, GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCivilizationType(), true, POPUP_LAYOUT_STRETCH, DLL_FONT_LEFT_JUSTIFY);
+			}
 		}
 	}
 	

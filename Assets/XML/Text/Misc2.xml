@@ -146,7 +146,7 @@
 		<English>The cost of technologies will not be adjusted depending on in-game calendar date</English>
     <German>Die Kosten f&#252;r Technologien werden nicht abhängig vom Kalenderdatum im Spiel angepasst</German>
 	</TEXT>
-		<TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_IDW</Tag>
 		<English>Influence-Driven War</English>
     <German>Einflussgetriebener Krieg</German>
@@ -156,6 +156,16 @@
 		<English>Combat wins result in culture shifts; defenceless cities with high culture have a chance to spawn irregulars to defend them</English>
     <German>Kampfsiege f&#252;hren zu kulturellen Veränderungen; wehrlose St&#228;dte mit hoher Kultur haben die Chance, Freisch&#228;rler zu spawnen, um sie zu verteidigen</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_LEADER_SWITCH</Tag>
+		<English>Switch Leaders Every Era</English>
+		<German>Wechseln die Führungsspitze in jeder Ära</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_LEADER_SWITCH_HELP</Tag>
+		<English>Both human and AI players can switch to a different leader upon entering a new era</English>
+		<German>Sowohl menschliche als auch KI-Spieler können beim Eintritt in eine neue Ära zu einem anderen Anführer wechseln</German>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_GRAPHICOPTION_GRAPHICAL_PAGING</Tag>
 		<English>Graphical Paging</English>
@@ -678,5 +688,10 @@
 		<Tag>TXT_KEY_RAND_LEADERS</Tag>
 		<English>Do you want to randomize AI leaders for this scenario?</English>
 		<German>Möchten Sie KI-Anführer für dieses Szenario zufällig auswählen?</German>
-	</TEXT>		
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_NEW_LEADER</Tag>
+		<English>%s1_LeaderName now leads the %s2_CivName!</English>
+		<German>%s1_LeaderName führt jetzt den %s2_CivName an!</German>
+	</TEXT>	
 </Civ4GameText>

@@ -17034,9 +17034,30 @@ void CvCity::doEpidemic()
 		// Epidemic code
 
 		// Display message if epidemic is started
+		bool bTrade = false;
+		CvCity* pLoopCity;		
 		if (getEpidemicTurns() == 0)
 		{
-			szMessage = gDLL->getText("TXT_KEY_EPIDEMIC_STRIKE", getName().GetCString());
+			for (int iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+			{
+
+				pLoopCity = getTradeCity(iI);
+				if (pLoopCity != NULL)
+				{
+					if(pLoopCity->isEpidemic())
+					{
+						bTrade = true;
+					}
+				}
+			}
+			if (bTrade == true)
+			{
+				szMessage = gDLL->getText("TXT_KEY_EPIDEMIC_STRIKE_TRADE", getName().GetCString());
+			}	
+			else
+			{
+				szMessage = gDLL->getText("TXT_KEY_EPIDEMIC_STRIKE", getName().GetCString());
+			}
 			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "AS2D_DESTROY", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("EPIDEMIC_START")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 		}
 

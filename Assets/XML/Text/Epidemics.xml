@@ -41,9 +41,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_STRIKE</Tag>
-		<English>%s1 is affected by an epidemic !!!</English>
-		<German>%s1 wird von einer Seuche heimgesucht !!!</German>
+		<English>%s1 is affected by an epidemic!</English>
+		<German>%s1 wird von einer Seuche heimgesucht!</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EPIDEMIC_STRIKE_TRADE</Tag>
+		<English>An epidemic spreads to %s1 through trade network!</English>
+		<German>Über das Handelsnetzwerk breitet sich eine Epidemie auf %s1 aus!</German>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_STRIKE_END</Tag>
 		<English>Epidemic in %s1 has ended.</English>

@@ -601,6 +601,7 @@ public:
 	void incrementSlaveNewworld();
 	int getSlaveSlavic() const;
 	void incrementSlaveSlavic();
+	LeaderHeadTypes chooseRandomLeader();
 
 	int getFeatureProductionModifier() const;																															// Exposed to Python
 	void changeFeatureProductionModifier(int iChange);

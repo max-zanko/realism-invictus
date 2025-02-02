@@ -1,4 +1,4 @@
-﻿Build started 01/02/2025 23:07:31.
+﻿Build started 02/02/2025 17:13:30.
      1>Project "C:\Sid Meier's Civilization 4\Beyond the Sword\Mods\Realism\GameCore\CvGameCoreDLL\CvGameCoreDLL.2012.vcxproj" on node 2 (Build target(s)).
      1>Build:
          set TARGET=Release
@@ -7,7 +7,7 @@
          Microsoft (R) Program Maintenance Utility Version 11.00.50727.1
          Copyright (C) Microsoft Corporation.  All rights reserved.
          
-         CvDLLButtonPopup.cpp
+         CvPlayer.cpp
          Linking DLL
             Creating library Obj\Win32\Release\CvGameCoreDLL.lib and object Obj\Win32\Release\CvGameCoreDLL.exp
                  1 file(s) copied.
@@ -17,4 +17,4 @@
 
 Build succeeded.
 
-Time Elapsed 00:00:25.97
+Time Elapsed 00:00:29.91
