@@ -16476,6 +16476,7 @@ bool CvCity::doCheckProduction()
 							}
 							// MOD - END - Unit Roles
 							GET_PLAYER(getOwnerINLINE()).changeUnitClassMaking(((UnitClassTypes)(GC.getUnitInfo((UnitTypes)(pOrderNode->m_data.iData1)).getUnitClassType())), -1);
+							// FAssert(false, "B");
 							pOrderNode->m_data.iData1 = eUpgradeUnit;
 							if (GET_PLAYER(getOwnerINLINE()).AI_unitValue(eUpgradeUnit, ((UnitAITypes)(pOrderNode->m_data.iData2)), area()) == 0)
 							{
@@ -16486,15 +16487,16 @@ bool CvCity::doCheckProduction()
 								GET_PLAYER(getOwnerINLINE()).AI_changeNumTrainAIUnits(((UnitAITypes)(pOrderNode->m_data.iData2)), 1);
 							}
 							// MOD - START - Unit Roles
-							eUnitClass = (UnitClassTypes)GC.getUnitInfo((UnitTypes)(pOrderNode->m_data.iData1)).getUnitClassType();
-							kUnitClass = GC.getUnitClassInfo(eUnitClass);
+							UnitClassTypes eUnitClassNew = (UnitClassTypes)GC.getUnitInfo((UnitTypes)(pOrderNode->m_data.iData1)).getUnitClassType();
+							CvUnitClassInfo& kUnitClassNew = GC.getUnitClassInfo(eUnitClassNew);
 							for (int iMem = 0; iMem < kUnitClass.getNumRoles(); iMem++)
 							{
-								UnitRoleTypes eUnitRole = (UnitRoleTypes)kUnitClass.getRoles(iMem);
-								GET_PLAYER(getOwnerINLINE()).changeUnitRoleMaking(eUnitRole, 1);
+								UnitRoleTypes eUnitRole2 = (UnitRoleTypes)kUnitClass.getRoles(iMem);
+								GET_PLAYER(getOwnerINLINE()).changeUnitRoleMaking(eUnitRole2, 1);
 							}
 							// MOD - END - Unit Roles
 							GET_PLAYER(getOwnerINLINE()).changeUnitClassMaking(((UnitClassTypes)(GC.getUnitInfo((UnitTypes)(pOrderNode->m_data.iData1)).getUnitClassType())), 1);
+							// FAssert(false, "A");
 						}
 					}
 
