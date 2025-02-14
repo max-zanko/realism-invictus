@@ -750,7 +750,7 @@
 	<!-- BEGIN: UNITCLASS_EARLY_JET_FIGHTER -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EARLY_JET_FIGHTER</Tag>
-		<English>Jet Fighter (Jet Fighter)</English>
+		<English>Jet Fighter</English>
 		<German>
 			<Text>Früher D&#252;senj&#228;ger</Text>
 			<Gender>Male</Gender>

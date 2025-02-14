@@ -209,7 +209,7 @@
 			<iCultureGarrison>10</iCultureGarrison>
 			<iExtraCost>2</iExtraCost>
 			<iAsset>5</iAsset>
-			<iPower>30</iPower>
+			<iPower>50</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.25</fMaxSpeed>
@@ -420,7 +420,7 @@
 			<iCultureGarrison>3</iCultureGarrison>
 			<iExtraCost>0</iExtraCost>
 			<iAsset>2</iAsset>
-			<iPower>6</iPower>
+			<iPower>12</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.25</fMaxSpeed>
@@ -631,7 +631,7 @@
 			<iCultureGarrison>7</iCultureGarrison>
 			<iExtraCost>0</iExtraCost>
 			<iAsset>3</iAsset>
-			<iPower>10</iPower>
+			<iPower>20</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.25</fMaxSpeed>
@@ -840,7 +840,7 @@
 			<iCultureGarrison>7</iCultureGarrison>
 			<iExtraCost>0</iExtraCost>
 			<iAsset>3</iAsset>
-			<iPower>10</iPower>
+			<iPower>20</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.25</fMaxSpeed>
@@ -1087,7 +1087,7 @@
 			<iCultureGarrison>12</iCultureGarrison>
 			<iExtraCost>1</iExtraCost>
 			<iAsset>6</iAsset>
-			<iPower>40</iPower>
+			<iPower>80</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
@@ -1329,7 +1329,7 @@
 			<iCultureGarrison>12</iCultureGarrison>
 			<iExtraCost>1</iExtraCost>
 			<iAsset>6</iAsset>
-			<iPower>40</iPower>
+			<iPower>80</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
@@ -1571,7 +1571,7 @@
 			<iCultureGarrison>12</iCultureGarrison>
 			<iExtraCost>1</iExtraCost>
 			<iAsset>6</iAsset>
-			<iPower>40</iPower>
+			<iPower>80</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
@@ -1813,7 +1813,7 @@
 			<iCultureGarrison>12</iCultureGarrison>
 			<iExtraCost>1</iExtraCost>
 			<iAsset>6</iAsset>
-			<iPower>40</iPower>
+			<iPower>80</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
@@ -2055,7 +2055,7 @@
 			<iCultureGarrison>12</iCultureGarrison>
 			<iExtraCost>1</iExtraCost>
 			<iAsset>6</iAsset>
-			<iPower>40</iPower>
+			<iPower>80</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
@@ -2297,7 +2297,7 @@
 			<iCultureGarrison>12</iCultureGarrison>
 			<iExtraCost>1</iExtraCost>
 			<iAsset>6</iAsset>
-			<iPower>40</iPower>
+			<iPower>80</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
@@ -2539,7 +2539,7 @@
 			<iCultureGarrison>12</iCultureGarrison>
 			<iExtraCost>1</iExtraCost>
 			<iAsset>6</iAsset>
-			<iPower>40</iPower>
+			<iPower>80</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
@@ -2766,7 +2766,7 @@
 			<iCultureGarrison>0</iCultureGarrison>
 			<iExtraCost>0</iExtraCost>
 			<iAsset>2</iAsset>
-			<iPower>8</iPower>
+			<iPower>20</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>2.25</fMaxSpeed>
@@ -2991,7 +2991,7 @@
 			<iCultureGarrison>0</iCultureGarrison>
 			<iExtraCost>0</iExtraCost>
 			<iAsset>2</iAsset>
-			<iPower>8</iPower>
+			<iPower>20</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>2.25</fMaxSpeed>
@@ -3218,7 +3218,7 @@
 			<iCultureGarrison>0</iCultureGarrison>
 			<iExtraCost>0</iExtraCost>
 			<iAsset>2</iAsset>
-			<iPower>8</iPower>
+			<iPower>20</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>2.25</fMaxSpeed>
@@ -3436,7 +3436,7 @@
 			<iCultureGarrison>5</iCultureGarrison>
 			<iExtraCost>0</iExtraCost>
 			<iAsset>10</iAsset>
-			<iPower>30</iPower>
+			<iPower>60</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>5</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
@@ -3637,7 +3637,7 @@
 			<iCultureGarrison>0</iCultureGarrison>
 			<iExtraCost>0</iExtraCost>
 			<iAsset>3</iAsset>
-			<iPower>9</iPower>
+			<iPower>30</iPower>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<fMaxSpeed>10.0</fMaxSpeed>

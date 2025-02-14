@@ -1507,6 +1507,8 @@ void CvPlayer::clearTraitBonuses( )
 			changeMaxGlobalBuildingProductionModifier(-kTrait.getMaxGlobalBuildingProductionModifier());
 			changeMaxTeamBuildingProductionModifier(-kTrait.getMaxTeamBuildingProductionModifier());
 			changeMaxPlayerBuildingProductionModifier(-kTrait.getMaxPlayerBuildingProductionModifier());
+			
+			changeGlobalEpidemicModifier(-kTrait.getGlobalEpidemicModifier());
 
 			for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
 			{
@@ -1518,6 +1520,13 @@ void CvPlayer::clearTraitBonuses( )
 				changeFreeCityCommerce(((CommerceTypes)iJ), -kTrait.getCommerceChange(iJ));
 				changeCommerceRateModifier(((CommerceTypes)iJ), -kTrait.getCommerceModifier(iJ));
 			}
+			
+			// MOD - START - Trait UnitCombat Free Experience
+			for (iJ = 0; iJ < GC.getNumUnitCombatInfos(); iJ++)
+			{
+				changeUnitCombatFreeExperience(((UnitCombatTypes)iJ), -kTrait.getUnitCombatFreeExperience(iJ));
+			}
+			// MOD - END - Trait UnitCombat Free Experience			
 
 			for (iJ = 0; iJ < GC.getNumCivicOptionInfos(); iJ++)
 			{
@@ -1547,6 +1556,34 @@ void CvPlayer::clearTraitBonuses( )
 			// MOD - START - Trait Worker Speed Modifier
 			changeWorkerSpeedModifier(-kTrait.getWorkerSpeedModifier());
 			// MOD - END - Trait Worker Speed Modifier
+			
+			// MOD - START - Congestion
+			changeInsideCityCongestionThreshold(-kTrait.getInsideCityCongestionThresholdChange());
+			changeOutsideCityCongestionThreshold(-kTrait.getOutsideCityCongestionThresholdChange());
+			// MOD - END - Congestion
+
+			// MOD - START - Advanced Yield and Commerce Effects
+			for (int iI = 0; iI < kTrait.getNumImprovementYieldChanges(); iI++)
+			{
+				ImprovementTypes eLoopImprovement = (ImprovementTypes)kTrait.getImprovementYieldChangeImprovement(iI);
+				YieldTypes eLoopYield = (YieldTypes)kTrait.getImprovementYieldChangeYield(iI);
+				changeImprovementYieldChange(eLoopImprovement, eLoopYield, -kTrait.getImprovementYieldChangeValue(iI));
+			}
+
+			for (int iI = 0; iI < kTrait.getNumSpecialistYieldChanges(); iI++)
+			{
+				SpecialistTypes eLoopSpecialist = (SpecialistTypes)kTrait.getSpecialistYieldChangeSpecialist(iI);
+				YieldTypes eLoopYield = (YieldTypes)kTrait.getSpecialistYieldChangeYield(iI);
+				changeSpecialistYieldChange(eLoopSpecialist, eLoopYield, -kTrait.getSpecialistYieldChangeValue(iI));
+			}
+
+			for (int iI = 0; iI < kTrait.getNumSpecialistCommerceChanges(); iI++)
+			{
+				SpecialistTypes eLoopSpecialist = (SpecialistTypes)kTrait.getSpecialistCommerceChangeSpecialist(iI);
+				CommerceTypes eLoopCommerce = (CommerceTypes)kTrait.getSpecialistCommerceChangeCommerce(iI);
+				changeSpecialistCommerceChange(eLoopSpecialist, eLoopCommerce, -kTrait.getSpecialistCommerceChangeValue(iI));
+			}
+			// MOD - END - Advanced Yield and Commerce Effects			
 		}
 	}
 }
@@ -1582,6 +1619,8 @@ void CvPlayer::addTraitBonuses( )
 			changeMaxGlobalBuildingProductionModifier(kTrait.getMaxGlobalBuildingProductionModifier());
 			changeMaxTeamBuildingProductionModifier(kTrait.getMaxTeamBuildingProductionModifier());
 			changeMaxPlayerBuildingProductionModifier(kTrait.getMaxPlayerBuildingProductionModifier());
+			
+			changeGlobalEpidemicModifier(kTrait.getGlobalEpidemicModifier());			
 
 			for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
 			{
@@ -1593,6 +1632,13 @@ void CvPlayer::addTraitBonuses( )
 				changeFreeCityCommerce(((CommerceTypes)iJ), kTrait.getCommerceChange(iJ));
 				changeCommerceRateModifier(((CommerceTypes)iJ), kTrait.getCommerceModifier(iJ));
 			}
+			
+			// MOD - START - Trait UnitCombat Free Experience
+			for (iJ = 0; iJ < GC.getNumUnitCombatInfos(); iJ++)
+			{
+				changeUnitCombatFreeExperience(((UnitCombatTypes)iJ), kTrait.getUnitCombatFreeExperience(iJ));
+			}
+			// MOD - END - Trait UnitCombat Free Experience			
 
 			for (iJ = 0; iJ < GC.getNumCivicOptionInfos(); iJ++)
 			{
@@ -1622,6 +1668,34 @@ void CvPlayer::addTraitBonuses( )
 			// MOD - START - Trait Worker Speed Modifier
 			changeWorkerSpeedModifier(kTrait.getWorkerSpeedModifier());
 			// MOD - END - Trait Worker Speed Modifier
+			
+			// MOD - START - Congestion
+			changeInsideCityCongestionThreshold(-kTrait.getInsideCityCongestionThresholdChange());
+			changeOutsideCityCongestionThreshold(-kTrait.getOutsideCityCongestionThresholdChange());
+			// MOD - END - Congestion
+
+			// MOD - START - Advanced Yield and Commerce Effects
+			for (int iI = 0; iI < kTrait.getNumImprovementYieldChanges(); iI++)
+			{
+				ImprovementTypes eLoopImprovement = (ImprovementTypes)kTrait.getImprovementYieldChangeImprovement(iI);
+				YieldTypes eLoopYield = (YieldTypes)kTrait.getImprovementYieldChangeYield(iI);
+				changeImprovementYieldChange(eLoopImprovement, eLoopYield, kTrait.getImprovementYieldChangeValue(iI));
+			}
+
+			for (int iI = 0; iI < kTrait.getNumSpecialistYieldChanges(); iI++)
+			{
+				SpecialistTypes eLoopSpecialist = (SpecialistTypes)kTrait.getSpecialistYieldChangeSpecialist(iI);
+				YieldTypes eLoopYield = (YieldTypes)kTrait.getSpecialistYieldChangeYield(iI);
+				changeSpecialistYieldChange(eLoopSpecialist, eLoopYield, kTrait.getSpecialistYieldChangeValue(iI));
+			}
+
+			for (int iI = 0; iI < kTrait.getNumSpecialistCommerceChanges(); iI++)
+			{
+				SpecialistTypes eLoopSpecialist = (SpecialistTypes)kTrait.getSpecialistCommerceChangeSpecialist(iI);
+				CommerceTypes eLoopCommerce = (CommerceTypes)kTrait.getSpecialistCommerceChangeCommerce(iI);
+				changeSpecialistCommerceChange(eLoopSpecialist, eLoopCommerce, kTrait.getSpecialistCommerceChangeValue(iI));
+			}
+			// MOD - END - Advanced Yield and Commerce Effects					
 		}
 	}
 

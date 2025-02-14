@@ -100,6 +100,14 @@ void CvMessageControl::sendConvert(ReligionTypes eReligion)
 	}
 }
 
+void CvMessageControl::sendChangeLeader(LeaderHeadTypes eLeader)
+{
+	if (NO_PLAYER != GC.getGameINLINE().getActivePlayer())
+	{
+		gDLL->sendMessageData(new CvNetChangeLeader(GC.getGameINLINE().getActivePlayer(), eLeader));
+	}
+}
+
 void CvMessageControl::sendEmpireSplit(PlayerTypes ePlayer, int iAreaId)
 {
 	gDLL->sendMessageData(new CvNetEmpireSplit(ePlayer, iAreaId));

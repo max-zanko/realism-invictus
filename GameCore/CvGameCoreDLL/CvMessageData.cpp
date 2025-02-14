@@ -61,6 +61,8 @@ CvMessageData* CvMessageData::createMessage(GameMessageTypes eType)
 		return new CvNetChangeWar();
 	case GAMEMESSAGE_PING: 
 		return new CvNetPing();
+	case GAMEMESSAGE_CHANGE_LEADER: 
+		return new CvNetChangeLeader();		
 	default:
 		FAssertMsg(false, "Unknown message type");
 	}
@@ -573,6 +575,35 @@ void CvNetConvert::SetFromBuffer(FDataStreamBase* pStream)
 {
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read((int*)&m_eReligion);
+}
+
+CvNetChangeLeader::CvNetChangeLeader(PlayerTypes ePlayer, LeaderHeadTypes eLeader) : CvMessageData(GAMEMESSAGE_CHANGE_LEADER), m_ePlayer(ePlayer), m_eLeader(eLeader)
+{
+}
+
+void CvNetChangeLeader::Debug(char* szAddendum) 
+{ 
+	sprintf(szAddendum, "Leader: %d", m_eLeader); 
+}
+
+void CvNetChangeLeader::Execute()
+{
+	if (m_ePlayer != NO_PLAYER)
+	{
+		GET_PLAYER(m_ePlayer).changeLeader(m_eLeader);
+	}
+}
+
+void CvNetChangeLeader::PutInBuffer(FDataStreamBase* pStream)
+{
+	pStream->Write(m_ePlayer);
+	pStream->Write(m_eLeader);
+}
+
+void CvNetChangeLeader::SetFromBuffer(FDataStreamBase* pStream)
+{
+	pStream->Read((int*)&m_ePlayer);
+	pStream->Read((int*)&m_eLeader);
 }
 
 CvNetEmpireSplit::CvNetEmpireSplit(PlayerTypes ePlayer, int iAreaId) : CvMessageData(GAMEMESSAGE_EMPIRE_SPLIT),

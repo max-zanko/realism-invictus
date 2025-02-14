@@ -1767,6 +1767,28 @@ int CvTeamAI::AI_warCommitmentCost(TeamTypes eTarget, WarPlanTypes eWarPlan) con
 		}
 	}
 
+	if (AI_getEnemyPowerPercent() < 50)
+	{
+		iTotalCost /= 2;
+	}	
+	// The "let's not be suicidal even if the war spoils are very tempting" block
+	if  (AI_maxWarNearbyPowerRatio() < AI_getEnemyPowerPercent())
+	{
+		iTotalCost *= 2;
+	}
+	if (AI_getEnemyPowerPercent() > 125)
+	{
+		iTotalCost *= 2;
+	}
+	if (AI_getEnemyPowerPercent() > 150)
+	{
+		iTotalCost *= 2;
+	}	
+	if (AI_getEnemyPowerPercent() > 200)
+	{
+		iTotalCost *= 2;
+	}	
+
 	// war weariness
 	int iTotalWw = 0;
 	for (TeamTypes i = (TeamTypes)0; i < MAX_CIV_TEAMS; i=(TeamTypes)(i+1))

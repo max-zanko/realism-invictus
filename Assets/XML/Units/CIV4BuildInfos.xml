@@ -21,7 +21,7 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_SCRUB</FeatureType>
 					<PrereqTech>TECH_THE_WHEEL</PrereqTech>
-					<iTime>300</iTime>
+					<iTime>200</iTime>
 					<iProduction>0</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
@@ -35,7 +35,7 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_THE_WHEEL</PrereqTech>
-					<iTime>800</iTime>
+					<iTime>600</iTime>
 					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
@@ -86,14 +86,14 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_ROADBUILDING</PrereqTech>
-					<iTime>1200</iTime>
+					<iTime>1000</iTime>
 					<iProduction>10</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_ROADBUILDING</PrereqTech>
-					<iTime>1100</iTime>
+					<iTime>800</iTime>
 					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
@@ -107,7 +107,7 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_SWAMP</FeatureType>
 					<PrereqTech>TECH_ROADBUILDING</PrereqTech>
-					<iTime>1200</iTime>
+					<iTime>1000</iTime>
 					<iProduction>0</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
@@ -144,14 +144,14 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_CIVIL_ENGINEERING</PrereqTech>
-					<iTime>1500</iTime>
+					<iTime>1200</iTime>
 					<iProduction>10</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_CIVIL_ENGINEERING</PrereqTech>
-					<iTime>1400</iTime>
+					<iTime>1000</iTime>
 					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
@@ -165,7 +165,7 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_SWAMP</FeatureType>
 					<PrereqTech>TECH_CIVIL_ENGINEERING</PrereqTech>
-					<iTime>1500</iTime>
+					<iTime>1200</iTime>
 					<iProduction>0</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
@@ -202,14 +202,14 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_ASSEMBLY_LINE</PrereqTech>
-					<iTime>2000</iTime>
+					<iTime>1600</iTime>
 					<iProduction>10</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_ASSEMBLY_LINE</PrereqTech>
-					<iTime>1900</iTime>
+					<iTime>1400</iTime>
 					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
@@ -223,7 +223,7 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_SWAMP</FeatureType>
 					<PrereqTech>TECH_ASSEMBLY_LINE</PrereqTech>
-					<iTime>2000</iTime>
+					<iTime>1600</iTime>
 					<iProduction>0</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
@@ -260,14 +260,14 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_RAILROAD</PrereqTech>
-					<iTime>2000</iTime>
+					<iTime>1600</iTime>
 					<iProduction>10</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_RAILROAD</PrereqTech>
-					<iTime>1900</iTime>
+					<iTime>1200</iTime>
 					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
@@ -281,7 +281,7 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_SWAMP</FeatureType>
 					<PrereqTech>TECH_RAILROAD</PrereqTech>
-					<iTime>2000</iTime>
+					<iTime>1600</iTime>
 					<iProduction>0</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
@@ -318,14 +318,14 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_GLOBALIZATION</PrereqTech>
-					<iTime>3000</iTime>
+					<iTime>2600</iTime>
 					<iProduction>10</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<PrereqTech>TECH_GLOBALIZATION</PrereqTech>
-					<iTime>2700</iTime>
+					<iTime>2400</iTime>
 					<iProduction>40</iProduction>
 					<bRemove>0</bRemove>
 				</FeatureStruct>

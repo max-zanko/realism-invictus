@@ -690,6 +690,11 @@
 		<German>Möchten Sie KI-Anführer für dieses Szenario zufällig auswählen?</German>
 	</TEXT>	
 	<TEXT>
+		<Tag>TXT_KEY_RAND_LEADER</Tag>
+		<English>Random leader</English>
+		<German>Zufälliger Anführer</German>
+	</TEXT>		
+	<TEXT>
 		<Tag>TXT_KEY_NEW_LEADER</Tag>
 		<English>%s1_LeaderName now leads the %s2_CivName!</English>
 		<German>%s1_LeaderName führt jetzt den %s2_CivName an!</German>

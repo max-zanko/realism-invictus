@@ -662,6 +662,9 @@ protected:
 	int m_iFreeTradeCount;
 	int m_iNoNukesCount;
 	int m_iNukesExploded;
+	// MOD - START - Better Nukes
+	int m_iNuclearWinterLevel;
+	// MOD - END - Better Nukes	
 	int m_iMaxPopulation;
 	int m_iMaxLand;
 	int m_iMaxTech;
@@ -835,10 +838,6 @@ protected:
 	int m_iLastLookatY;
 	bool m_bWasGraphicsPagingEnabled;
 	// MOD - END - Graphical Paging (45deg)
-
-	// MOD - START - Better Nukes
-	int m_iNuclearWinterLevel;
-	// MOD - END - Better Nukes
 };
 
 #endif

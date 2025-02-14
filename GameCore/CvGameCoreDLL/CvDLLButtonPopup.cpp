@@ -794,8 +794,7 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 	case BUTTONPOPUP_CHANGELEADER:
 		if (pPopupReturn->getButtonClicked() != NO_LEADER)
 		{
-			GET_PLAYER(GC.getGameINLINE().getActivePlayer()).changeLeader((LeaderHeadTypes)pPopupReturn->getButtonClicked());
-			GET_PLAYER(GC.getGameINLINE().getActivePlayer()).setName(GC.getLeaderHeadInfo((LeaderHeadTypes)pPopupReturn->getButtonClicked()).getDescription());
+			CvMessageControl::getInstance().sendChangeLeader((LeaderHeadTypes)pPopupReturn->getButtonClicked());
 		}
 		break;	
 	default:

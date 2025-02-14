@@ -990,9 +990,9 @@
 			<iGlobalPopulationChange>0</iGlobalPopulationChange>
 			<iFreeTechs>0</iFreeTechs>
 			<iDefense>0</iDefense>
-			<iObsoleteSafeDefense>75</iObsoleteSafeDefense>
+			<iObsoleteSafeDefense>100</iObsoleteSafeDefense>
 			<iBombardDefense>0</iBombardDefense>
-			<iObsoleteSafeBombardDefense>75</iObsoleteSafeBombardDefense>
+			<iObsoleteSafeBombardDefense>50</iObsoleteSafeBombardDefense>
 			<iAllCityDefense>0</iAllCityDefense>
 			<iEspionageDefense>0</iEspionageDefense>
 			<UnitCombatDefenses>

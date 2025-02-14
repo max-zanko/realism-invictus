@@ -15095,7 +15095,9 @@
 			<OrPreReqs>
 				<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
 			</OrPreReqs>
-			<AndPreReqs/>
+			<AndPreReqs>
+				<PrereqTech>TECH_TRADE</PrereqTech>
+			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_WEAPON_SMITHING_QUOTE</Quote>
 			<Sound>AS2D_TECH_WEAPON_SMITHING</Sound>
 			<SoundMP>AS2D_TECH_MP_WEAPON_SMITHING</SoundMP>

@@ -2760,7 +2760,7 @@ def addFeatures():
 	terrainTundra = cgc.getInfoTypeForString("TERRAIN_TUNDRA")
 	terrainSnow = cgc.getInfoTypeForString("TERRAIN_SNOW")
 
-	featNone = cgc.getInfoTypeForString("NO_FEATURE")
+	featNone = FeatureTypes.NO_FEATURE
 	featIce = cgc.getInfoTypeForString("FEATURE_ICE")
 	featJungle = cgc.getInfoTypeForString("FEATURE_JUNGLE")
 	featOasis = cgc.getInfoTypeForString("FEATURE_OASIS")
@@ -3227,14 +3227,14 @@ def addFeatures():
 def isRiverCrossing(plot1,plot2):
 	cgc = CyGlobalContext()
 
-	dirNorth = cgc.getInfoTypeForString("DIRECTION_NORTH")
-	dirNorthEast = cgc.getInfoTypeForString("DIRECTION_NORTHEAST")
-	dirEast = cgc.getInfoTypeForString("DIRECTION_EAST")
-	dirSouthEast = cgc.getInfoTypeForString("DIRECTION_SOUTHEAST")
-	dirSouth = cgc.getInfoTypeForString("DIRECTION_SOUTH")
-	dirSouthWest = cgc.getInfoTypeForString("DIRECTION_SOUTHWEST")
-	dirWest = cgc.getInfoTypeForString("DIRECTION_WEST")
-	dirNorthWest = cgc.getInfoTypeForString("DIRECTION_NORTHWEST")
+	dirNorth = DirectionTypes.DIRECTION_NORTH
+	dirNorthEast = DirectionTypes.DIRECTION_NORTHEAST
+	dirEast = DirectionTypes.DIRECTION_EAST
+	dirSouthEast = DirectionTypes.DIRECTION_SOUTHEAST
+	dirSouth = DirectionTypes.DIRECTION_SOUTH
+	dirSouthWest = DirectionTypes.DIRECTION_SOUTHWEST
+	dirWest = DirectionTypes.DIRECTION_WEST
+	dirNorthWest = DirectionTypes.DIRECTION_NORTHWEST
 
 	map = cgc.getMap()
 	iW = map.getGridWidth()
@@ -3823,7 +3823,7 @@ else:
 		try:
 			userFolder = regRead(_winreg.HKEY_CURRENT_USER,"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders","Personal")
 			#print "    userFolder",userFolder
-			civFolder = os.path.basename(regRead(_winreg.HKEY_LOCAL_MACHINE,"Software\\Firaxis Games\\Sid Meier's Civilization 4","INSTALLDIR"))
+			civFolder = os.path.basename(regRead(_winreg.HKEY_LOCAL_MACHINE,"Software\\Firaxis Games\\Sid Meier's Civilization 4 - Beyond the Sword","INSTALLDIR"))
 			#print "    civFolder",civFolder
 			finalFolder = os.path.join(os.path.join(userFolder, "My Games"), civFolder)
 			#print "    finalFolder",finalFolder
@@ -3904,7 +3904,7 @@ def saveMapOptionDefaults():
 			valueName = selection_names_and_values[index][selectionIndex][0]
 			smoptions.append((smoption,valueName))
 
-		#print "    try to store settings to",fileName
+		print "    try to store settings to",fileName
 		print smoptions
 		try:
 			pickle.dump(smoptions, settings)
@@ -3935,7 +3935,7 @@ def loadMapOptionDefaults():
 						selectionName, selectionValue, allowedRandomPick = selection_names_and_values[selOptionIndex][selectionIndex]
 						if selectionName == valueName:
 							selection_defaults[selOptionIndex] = selectionIndex
-		#print "    loaded option from cfg:",option,value
+		#print "    loaded option from cfg:",option,valueName
 		settings.close()
 	except IOError:
 		print "    Couldn't find ",fileName

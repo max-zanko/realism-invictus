@@ -213,6 +213,19 @@ private:
 	ReligionTypes m_eReligion;
 };
 
+class CvNetChangeLeader : public CvMessageData
+{
+public:
+	CvNetChangeLeader(PlayerTypes ePlayer = NO_PLAYER, LeaderHeadTypes eLeader = NO_LEADER);
+	virtual void Debug(char* szAddendum);
+	virtual void Execute();
+	virtual void PutInBuffer(FDataStreamBase* pStream);
+	virtual void SetFromBuffer(FDataStreamBase* pStream);
+private:
+	PlayerTypes m_ePlayer;
+	LeaderHeadTypes m_eLeader;
+};
+
 class CvNetEmpireSplit : public CvMessageData
 {
 public:

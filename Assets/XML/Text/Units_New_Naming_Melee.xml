@@ -3476,7 +3476,7 @@
 	<!-- BEGIN: UNITCLASS_LATE_SWORDSMAN -->
 		<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_SWORDSMAN</Tag>
-		<English>Medieval Swordsman (Medieval Swordsman)</English>
+		<English>Medieval Swordsman</English>
 		<German>
 			<Text>Mittelalterlicher Schwertk&#228;mpfer</Text>
 			<Gender>Male</Gender>
