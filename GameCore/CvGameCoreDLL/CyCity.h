@@ -538,6 +538,7 @@ public:
 	void changeCitySeparatismTemp(int iChange);
 	int getCitySeparatismUnit();
 	void changeCitySeparatismUnit(int iChange);
+	int getSpecialistYield(int /*SpecialistTypes*/ eSpecialist, int /*YieldTypes*/ eYield);
 	
 private:
 	CvCity* m_pCity;

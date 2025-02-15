@@ -37,10 +37,10 @@
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_CLAS_AT_50</Tag>
     <English>[TAB]Classical tech:[TAB][TAB]+50%
-	Medieval tech:[TAB][TAB]+200%
-	Renaissance tech: [TAB][TAB]+300%
-	Industrial tech:[TAB][TAB]+400%
-	Modern tech:[TAB][TAB][TAB]+500%
+	Medieval tech:[TAB][TAB]+100%
+	Renaissance tech: [TAB][TAB]+200%
+	Industrial tech:[TAB][TAB]+300%
+	Modern tech:[TAB][TAB][TAB]+400%
 	=======================
 	
 	Next change: [TAB][TAB][TAB]1200 BC
@@ -48,10 +48,10 @@
 	
 	</English>
     <German>[TAB] Klassische Technologie: +50%
-	Mittelalterliche Technologie: +200%
-	Renaissance-Technologie: +300%
-	Industrietechnologie: +400%
-	Moderne Technologie: +500%
+	Mittelalterliche Technologie: +100%
+	Renaissance-Technologie: +200%
+	Industrietechnologie: +300%
+	Moderne Technologie: +400%
 	=======================
 
 	Nächste Änderung: 1200 v. Chr
@@ -84,9 +84,9 @@
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_MED_AT_50</Tag>
     <English>[TAB]Classical tech:[TAB][TAB]+0%
 	Medieval tech:[TAB][TAB]+50%
-	Renaissance tech: [TAB][TAB]+200%
-	Industrial tech:[TAB][TAB]+300%
-	Modern tech:[TAB][TAB][TAB]+400%
+	Renaissance tech: [TAB][TAB]+100%
+	Industrial tech:[TAB][TAB]+200%
+	Modern tech:[TAB][TAB][TAB]+300%
 	=======================
 	
 	Next change: [TAB][TAB][TAB]400 AD
@@ -95,9 +95,9 @@
 	</English>
     <German>[TAB] Klassische Technologie: +0%
 	Mittelalterliche Technologie: +50%
-	Renaissance-Technologie: +200%
-	Industrietechnologie: +300%
-	Moderne Technologie: +400%
+	Renaissance-Technologie: +100%
+	Industrietechnologie: +200%
+	Moderne Technologie: +300%
 	=======================
 
 	Nächste Änderung: 400 n. Chr
@@ -131,8 +131,8 @@
     <English>[TAB]Classical tech:[TAB][TAB]+0%
 	Medieval tech:[TAB][TAB]+0%
 	Renaissance tech: [TAB][TAB]+50%
-	Industrial tech:[TAB][TAB]+200%
-	Modern tech:[TAB][TAB][TAB]+300%
+	Industrial tech:[TAB][TAB]+100%
+	Modern tech:[TAB][TAB][TAB]+200%
 	=======================
 	
 	Next change: [TAB][TAB][TAB]1400 AD
@@ -142,8 +142,8 @@
     <German>[TAB] Klassische Technologie: +0%
 	Mittelalterliche Technologie: +0%
 	Renaissance-Technologie: +50%
-	Industrietechnologie: +200%
-	Moderne Technologie: +300%
+	Industrietechnologie: +100%
+	Moderne Technologie: +200%
 	=======================
 
 	Nächste Änderung: 1400 n. Chr
@@ -178,7 +178,7 @@
 	Medieval tech:[TAB][TAB]+0%
 	Renaissance tech: [TAB][TAB]+0%
 	Industrial tech:[TAB][TAB]+50%
-	Modern tech:[TAB][TAB][TAB]+200%
+	Modern tech:[TAB][TAB][TAB]+100%
 	=======================
 	
 	Next change: [TAB][TAB][TAB]1750 AD
@@ -189,7 +189,7 @@
 	Mittelalterliche Technologie: +0%
 	Renaissance-Technologie: +0%
 	Industrietechnologie: +50%
-	Moderne Technologie: +200%
+	Moderne Technologie: +100%
 	=======================
 
 	Nächste Änderung: 1750 n. Chr

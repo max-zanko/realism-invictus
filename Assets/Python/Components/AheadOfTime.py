@@ -9,15 +9,15 @@ gc = CyGlobalContext()
 
 Eras = {
 0:	[-10000,	100,200,300,400,500,500],
-1:	[-2000,		50,100,200,300,400,400],	## 2000 BC as a start date, and then a list of all the tech cost modifiers
+1:	[-2000,		50,100,200,300,400,400],	## 2000 BC as a start date for that era, and then a list of all the tech cost modifiers
 2:	[-1200,		0,100,200,300,400,400],	
-3:	[0,			0,50,100,200,300,300],		
+3:	[0,			0,50,100,200,300,400],		
 4:	[400,		0,0,100,200,300,300],
-5:	[1100,		0,0,50,100,200,200],	
+5:	[1100,		0,0,50,100,200,300],	
 6:	[1400,		0,0,0,100,200,200],	
-7:	[1600,		0,0,0,50,100,100],	
+7:	[1600,		0,0,0,50,100,200],	
 8:	[1750,		0,0,0,0,100,100],		
-9:	[1910,		0,0,0,0,50,50],	
+9:	[1910,		0,0,0,0,50,100],	
 10:	[1945,		0,0,0,0,0,0]
 }
 
@@ -31,14 +31,10 @@ class AheadOfTime:
 		for iEraX in Eras:
 			if iYear >= Eras[iEraX][0] and iEra < iEraX:
 				CyGame().setAheadOfTimeEra(iEraX)
-				for iTech in xrange(gc.getNumTechInfos()):
-					TechInfo = gc.getTechInfo(iTech)
-					iTechEra = TechInfo.getEra()
-					if iTechEra > 0:
-						TechInfo.setAheadOfTime(Eras[iEraX][iTechEra])
+				self.changeTechAhead(iEraX)
 				sEraAhead = (EraTexts[iEraX])
 				CyInterface().addImmediateMessage(CyTranslator().getText(sEraAhead, ()), "")
-				print ("Set era to %d"%(iEraX))
+				print ("Set era to %d"%(CyGame().getAheadOfTimeEra()))
 				print ("Triggered on year %d"%(iYear))			
 
 	def setAhead(self):
@@ -47,10 +43,15 @@ class AheadOfTime:
 		for iEraX in Eras:
 			if iYear > Eras[iEraX][0] and iEra < iEraX:
 				CyGame().setAheadOfTimeEra(iEraX)
-				for iTech in xrange(gc.getNumTechInfos()):
-					TechInfo = gc.getTechInfo(iTech)
-					iTechEra = TechInfo.getEra()
-					if iTechEra > 0:
-						TechInfo.setAheadOfTime(Eras[iEraX][iTechEra])
-				print ("Set era to %d"%(iEraX))
-				print ("Triggered on year %d"%(iYear))
+				self.changeTechAhead(iEraX)
+				print ("Set era to %d"%(CyGame().getAheadOfTimeEra()))
+				print ("Triggered on year %d"%(iYear))	
+		if iEra == 0:
+			self.changeTechAhead(0)
+
+	def changeTechAhead(self, iEraX):
+		for iTech in xrange(gc.getNumTechInfos()):
+			TechInfo = gc.getTechInfo(iTech)
+			iTechEra = TechInfo.getEra()
+			if iTechEra > 0:
+				TechInfo.setAheadOfTime(Eras[iEraX][iTechEra])

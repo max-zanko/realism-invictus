@@ -2460,3 +2460,8 @@ void CyCity::changeCitySeparatismUnit(int iChange)
 		 m_pCity->changeCitySeparatismUnit(iChange);
 	}
 }
+
+int CyCity::getSpecialistYield(int /*SpecialistTypes*/ eSpecialist, int /*YieldTypes*/ eYield)
+{
+    return m_pCity ? m_pCity->getSpecialistYield((SpecialistTypes) eSpecialist, (YieldTypes) eYield) : 0;
+}

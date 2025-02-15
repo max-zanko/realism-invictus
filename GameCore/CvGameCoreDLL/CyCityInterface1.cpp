@@ -527,6 +527,7 @@ void CyCityPythonInterface1(python::class_<CyCity>& x)
 		.def("changeCitySeparatismTemp", &CyCity::changeCitySeparatismTemp, "void (int iNewValue) - sets the city temporary separatism to iNewValue")
 		.def("getCitySeparatismUnit", &CyCity::getCitySeparatismUnit, "int () - total city separatism")
 		.def("changeCitySeparatismUnit", &CyCity::changeCitySeparatismUnit, "void (int iNewValue) - sets the city separatism to iNewValue")
+		.def("getSpecialistYield", &CyCity::getSpecialistYield, "int (int /*SpecialistTypes*/ eSpecialist, int /*YieldTypes*/ eYield) - gets total yield from a specialist type in the city")
 		;
 		
 }

@@ -144,7 +144,7 @@ class Tracker:
 		for eYield in range(YieldTypes.NUM_YIELD_TYPES):
 			iValue = 0
 			for eSpec in range(gc.getNumSpecialistInfos()):
-				iValue += pPlayer.specialistYield(eSpec, eYield) * (pCity.getSpecialistCount(eSpec) + pCity.getFreeSpecialistCount(eSpec))
+				iValue += pCity.getSpecialistYield(eSpec, eYield)
 			self.addSpecialist(eYield, iValue)
 	
 	def addSpecialist(self, eYield, iValue):

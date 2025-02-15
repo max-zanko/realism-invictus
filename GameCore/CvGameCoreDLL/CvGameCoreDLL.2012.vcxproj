@@ -146,7 +146,7 @@ nmake clean
 nmake dll</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>set TARGET=Release
 nmake clean</NMakeCleanCommandLine>
-    <AdditionalOptions>/LTCG /DLOG_AI /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS /DNDEBUG /DFINAL_RELEASE /GL</AdditionalOptions>
+    <AdditionalOptions>/LTCG /DWIN32 /D_WINDOWS /D_USRDLL /DCVGAMECOREDLL_EXPORTS /DNDEBUG /DFINAL_RELEASE /GL</AdditionalOptions>
     <NMakeIncludeSearchPath>Boost-1.32.0\include;Python24\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
     <NMakeForcedIncludes>$(NMakeForcedIncludes)</NMakeForcedIncludes>
     <NMakeAssemblySearchPath>$(NMakeAssemblySearchPath)</NMakeAssemblySearchPath>

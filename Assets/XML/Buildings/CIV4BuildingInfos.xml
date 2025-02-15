@@ -22107,7 +22107,7 @@
 			<GlobalSeaPlotYieldChanges/>
 			<YieldChanges>
 				<iYield>0</iYield>
-				<iYield>2</iYield>
+				<iYield>5</iYield>
 				<iYield>0</iYield>
 			</YieldChanges>
 			<YieldModifiers>
@@ -22185,7 +22185,7 @@
 					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
 					<YieldChanges>
 						<iYield>0</iYield>
-						<iYield>1</iYield>
+						<iYield>2</iYield>
 						<iYield>0</iYield>
 					</YieldChanges>
 				</SpecialistYieldChange>
@@ -22193,7 +22193,7 @@
 					<SpecialistType>SPECIALIST_GREAT_ENGINEER</SpecialistType>
 					<YieldChanges>
 						<iYield>0</iYield>
-						<iYield>1</iYield>
+						<iYield>2</iYield>
 						<iYield>0</iYield>
 					</YieldChanges>
 				</SpecialistYieldChange>				
