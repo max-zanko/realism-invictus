@@ -28,30 +28,31 @@ class AheadOfTime:
 	def checkAhead(self):
 		iYear = gc.getGame().getGameTurnYear()
 		iEra = CyGame().getAheadOfTimeEra()
+		iChangeEra = iEra
 		for iEraX in Eras:
-			if iYear >= Eras[iEraX][0] and iEra < iEraX:
-				CyGame().setAheadOfTimeEra(iEraX)
-				self.changeTechAhead(iEraX)
-				sEraAhead = (EraTexts[iEraX])
-				CyInterface().addImmediateMessage(CyTranslator().getText(sEraAhead, ()), "")
-				print ("Set era to %d"%(CyGame().getAheadOfTimeEra()))
-				print ("Triggered on year %d"%(iYear))			
+			if iYear > Eras[iEraX][0] and iEra < iEraX:
+				iChangeEra = iEraX	
+		if iChangeEra != iEra:
+			CyGame().setAheadOfTimeEra(iChangeEra)
+			self.changeTechAhead(iChangeEra)
+			print ("Set era to %d"%(CyGame().getAheadOfTimeEra()))
+			print ("Triggered on year %d"%(iYear))			
 
 	def setAhead(self):
 		iYear = gc.getGame().getGameTurnYear()
 		iEra = CyGame().getAheadOfTimeEra()
+		iChangeEra = iEra
 		for iEraX in Eras:
 			if iYear > Eras[iEraX][0] and iEra < iEraX:
-				CyGame().setAheadOfTimeEra(iEraX)
-				self.changeTechAhead(iEraX)
-				print ("Set era to %d"%(CyGame().getAheadOfTimeEra()))
-				print ("Triggered on year %d"%(iYear))	
-		if iEra == 0:
-			self.changeTechAhead(0)
+				iChangeEra = iEraX	
+		CyGame().setAheadOfTimeEra(iChangeEra)
+		self.changeTechAhead(iChangeEra)
+		print ("Set era to %d"%(CyGame().getAheadOfTimeEra()))
+		print ("Triggered on year %d"%(iYear))
 
-	def changeTechAhead(self, iEraX):
+	def changeTechAhead(self, iChangeEra):
 		for iTech in xrange(gc.getNumTechInfos()):
 			TechInfo = gc.getTechInfo(iTech)
 			iTechEra = TechInfo.getEra()
 			if iTechEra > 0:
-				TechInfo.setAheadOfTime(Eras[iEraX][iTechEra])
+				TechInfo.setAheadOfTime(Eras[iChangeEra][iTechEra])
