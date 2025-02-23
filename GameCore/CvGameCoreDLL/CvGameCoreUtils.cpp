@@ -365,7 +365,7 @@ bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader)
 
 	if ((kUnit.getCollateralDamage() == 0) || (kUnit.getCollateralDamageLimit() == 0) || (kUnit.getCollateralDamageMaxUnits() == 0))
 	{
-		if (kPromotion.getCollateralDamageChange() != 0)
+		if ((kPromotion.getCollateralDamageChange() != 0) && !kPromotion.isIgnoreCollateral())
 		{
 			return false;
 		}

@@ -662,6 +662,7 @@ public:
 	int getNumRelatedPromotions() const; // Exposed to Python
 	// MOD - END - Relation Caching
 
+	bool isIgnoreCollateral() const;
 	bool isLeader() const;				// Exposed to Python
 	bool isBlitz() const;				// Exposed to Python
 	bool isAmphib() const;				// Exposed to Python
@@ -770,6 +771,7 @@ protected:
 	int m_iNumRelatedPromotions;
 	// MOD - END - Relation Caching
 
+	bool m_bIgnoreCollateral;
 	bool m_bLeader;
 	bool m_bBlitz;									
 	bool m_bAmphib;								

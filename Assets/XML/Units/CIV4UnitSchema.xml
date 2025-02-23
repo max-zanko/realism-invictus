@@ -980,6 +980,7 @@
 	<!-- MOD - START - Temporary Promotions -->
 	<ElementType name="bTemporary" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Temporary Promotions -->
+	<ElementType name="bIgnoreCollateral" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bLeader" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bBlitz" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAmphib" content="textOnly" dt:type="boolean"/>
@@ -1058,6 +1059,7 @@
 		<!-- MOD - START - Temporary Promotions -->
 		<element type="bTemporary"/>
 		<!-- MOD - END - Temporary Promotions -->
+		<element type="bIgnoreCollateral"/>
 		<element type="bLeader"/>
 		<element type="bBlitz"/>
 		<element type="bAmphib"/>

@@ -2382,6 +2382,7 @@ m_iNumRelatedFeatures(0),
 m_iNumRelatedUnitCombats(0),
 m_iNumRelatedPromotions(0),
 // MOD - END - Relation Caching
+m_bIgnoreCollateral(false),
 m_bLeader(false),
 m_bBlitz(false),
 m_bAmphib(false),
@@ -2700,6 +2701,11 @@ int CvPromotionInfo::getNumRelatedPromotions() const
 }
 // MOD - END - Relation Caching
 
+bool CvPromotionInfo::isIgnoreCollateral() const
+{
+	return m_bIgnoreCollateral;
+}
+
 bool CvPromotionInfo::isLeader() const
 {
 	return m_bLeader;
@@ -2975,6 +2981,7 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	// MOD - END - Extra Barbarian Combat Modifier
 	stream->Read(&m_iKamikazePercent);
 
+	stream->Read(&m_bIgnoreCollateral);
 	stream->Read(&m_bLeader);
 	stream->Read(&m_bBlitz);
 	stream->Read(&m_bAmphib);
@@ -3089,6 +3096,7 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	// MOD - END - Extra Barbarian Combat Modifier
 	stream->Write(m_iKamikazePercent);
 
+	stream->Write(m_bIgnoreCollateral);
 	stream->Write(m_bLeader);
 	stream->Write(m_bBlitz);
 	stream->Write(m_bAmphib);
@@ -3143,6 +3151,7 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "StateReligionPrereq");
 	m_iStateReligionPrereq = pXML->FindInInfoClass(szTextVal);
 
+	pXML->GetChildXmlValByName(&m_bIgnoreCollateral, "bIgnoreCollateral");
 	pXML->GetChildXmlValByName(&m_bLeader, "bLeader");
 	if (m_bLeader)
 	{

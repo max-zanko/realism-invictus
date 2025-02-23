@@ -91,13 +91,6 @@
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
 		<GameOptionInfo>
-			<Type>GAMEOPTION_ALLIANCES</Type>
-			<Description>TXT_KEY_GAME_OPTION_ALLIANCES</Description>
-			<Help>TXT_KEY_GAME_OPTION_ALLIANCES_HELP</Help>
-			<bDefault>1</bDefault>
-			<bVisible>1</bVisible>
-		</GameOptionInfo>		
-		<GameOptionInfo>
 			<Type>GAMEOPTION_PERMANENT_ALLIANCES</Type>
 			<Description>TXT_KEY_GAME_OPTION_PERMANENT_ALLIANCES</Description>
 			<Help>TXT_KEY_GAME_OPTION_PERMANENT_ALLIANCES_HELP</Help>
@@ -295,6 +288,13 @@
 			<Description>TXT_KEY_GAME_OPTION_LEADER_SWITCH</Description>
 			<Help>TXT_KEY_GAME_OPTION_LEADER_SWITCH_HELP</Help>
 			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>	
+		<GameOptionInfo>
+			<Type>GAMEOPTION_ALLIANCES</Type>
+			<Description>TXT_KEY_GAME_OPTION_ALLIANCES</Description>
+			<Help>TXT_KEY_GAME_OPTION_ALLIANCES_HELP</Help>
+			<bDefault>1</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>		
 	</GameOptionInfos>
