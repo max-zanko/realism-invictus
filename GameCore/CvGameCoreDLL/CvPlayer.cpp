@@ -13730,9 +13730,15 @@ void CvPlayer::setCurrentEra(EraTypes eNewValue)
 					changeLeader(iNewLeader);
 					setName(GC.getLeaderHeadInfo(iNewLeader).getDescription());
 					CvCity* pCity = getCapitalCity();
-					int iX = pCity->getX_INLINE();
-					int iY = pCity->getY_INLINE();
+					int iX = 0;
+					int iY = 0;					
+					if (NULL != pCity)
+					{
+						iX = pCity->getX_INLINE();
+						iY = pCity->getY_INLINE();
+					}
 					CvPlot* pPlot = GC.getMapINLINE().plot(iX, iY);
+					
 					for (iI = 0; iI < MAX_PLAYERS; iI++)
 					{
 						if (GET_PLAYER((PlayerTypes)iI).isAlive())
