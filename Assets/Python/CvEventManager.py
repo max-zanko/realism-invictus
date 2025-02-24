@@ -1482,7 +1482,12 @@ class CvEventManager:
 
 		## Dynamic City Naming ##
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_CITY_NAMING):
-			DynamicCityNaming.renameVarietyCity(pCity, iNewOwner)
+			# If this is a randomly spawned barbarian city
+			if gc.getPlayer(pCity.getOriginalOwner()).isBarbarian() and gc.getPlayer(pCity.getOwner()).isBarbarian() and pCity.getGameTurnFounded() > 0:		
+				name = pNewOwner.getNewCityName()
+				pCity.setName(name,true)
+			else:
+				DynamicCityNaming.renameVarietyCity(pCity, iNewOwner)
 		## Dynamic City Naming ##
 		#### messages - wonder captured start ####		
 		NumWonders = pCity.getNumWorldWonders
