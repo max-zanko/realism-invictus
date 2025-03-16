@@ -2730,36 +2730,7 @@ void CvPlayerAI::AI_updateCommerceWeights()
 				iWeight /= 110;
 			}
 		}
-		if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
-		{
-			int iLoop;
-			int iThreat = 0;
-			int iCriticalThreat = 0;
-			int iCount = 0;
-			for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-			{
-				iCount ++;
-				if (pLoopCity->getCitySeparatism() > -10)
-				{
-					iThreat ++;
-				}
-				if (pLoopCity->getCitySeparatism() > 0)
-				{
-					iCriticalThreat ++;
-				}
-			}
-			if (iCount > 1)
-			{
-				if (iThreat * 5 / iCount > 1)
-				{
-					iWeight *= (1 + (iThreat * 5 / iCount));
-				}
-				if (iCriticalThreat > 0)
-				{
-					iWeight *= (1 + (iCriticalThreat));
-				}
-			}
-		}
+		
 		AI_setEspionageWeight(iWeight);
 	} // end espionage
 }

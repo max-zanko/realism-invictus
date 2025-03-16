@@ -227,4 +227,28 @@
 		<Italian>no translation</Italian>
 		<Spanish>no translation</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITROLE_NATIONAL_1</Tag>
+		<English>National</English>
+		<French>no translation</French>
+		<German>Nationale (Erste)</German>
+		<Italian>no translation</Italian>
+		<Spanish>no translation</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITROLE_NATIONAL_2</Tag>
+		<English>Second National</English>
+		<French>no translation</French>
+		<German>Zweite Nationale</German>
+		<Italian>no translation</Italian>
+		<Spanish>no translation</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNITROLE_NATIONAL_3</Tag>
+		<English>Third National</English>
+		<French>no translation</French>
+		<German>Dritte Nationale</German>
+		<Italian>no translation</Italian>
+		<Spanish>no translation</Spanish>
+	</TEXT>		
 </Civ4GameText>

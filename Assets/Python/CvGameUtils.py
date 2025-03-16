@@ -544,7 +544,7 @@ class CvGameUtils:
 				sText += CyTranslator().getText("[ICON_CULTURE]", ()) + ": " + str(int(Revolutions.Revolutions().getRevNationality(pCity, iPlayer))) + "\n"
 				sText += CyTranslator().getText("[ICON_OCCUPATION]", ()) + ": " + str(Revolutions.Revolutions().getRevOccupation(pCity)) + "\n"
 				sText += CyTranslator().getText("[ICON_DEFENSE]", ()) + ": " + str(Revolutions.Revolutions().getRevDefenders(pCity, iPlayer)) + "\n"
-				sText += CyTranslator().getText("[ICON_ANGRYPOP]", ()) + ": " + str(Revolutions.Revolutions().getRevPopulation(pCity)) + "\n"
+				sText += CyTranslator().getText("[ICON_ANGRYPOP]", ()) + ": " + str(Revolutions.Revolutions().getRevPopulation(pCity, iPlayer)) + "\n"
 				sText += CyTranslator().getText("[ICON_ESPIONAGE]", ()) + ": " + str(Revolutions.Revolutions().getRevEspionage(pCity)) + "\n"
 				sText += CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_CIVIC", ()) + ": " + str(Revolutions.Revolutions().getRevCivics(pCity, iPlayer)) + "\n"
 				sText += CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BUILDING", ()) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_POS_CHAR)) + ": " + str(Revolutions.Revolutions().getRevBuildingsPositive(pCity)) + "\n"

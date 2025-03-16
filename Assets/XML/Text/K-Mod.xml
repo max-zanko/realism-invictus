@@ -101,6 +101,11 @@
 		<English>National Unit: %d1_Num Left</English>
 		<German>Nationale Einheit: %d1_Num &#252;brig</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NATIONAL_UNIT_ROLE_LEFT</Tag>
+		<English>National Unit: %d1_Num Left (including related units)</English>
+		<German>Nationale Einheit: %d1_Num &#252;brig</German>
+	</TEXT>	
 	<!-- highlight leader name in the contact string -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_CONTACT_LEADER</Tag>

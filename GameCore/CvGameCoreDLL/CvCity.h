@@ -325,7 +325,7 @@ public:
 	CvPlotGroup* plotGroup(PlayerTypes ePlayer) const;
 	bool isConnectedTo(CvCity* pCity) const;															// Exposed to Python
 	bool isConnectedToCapital(PlayerTypes ePlayer = NO_PLAYER) const;			// Exposed to Python
-	int getArea() const;
+	int getArea() const;																						// Exposed to Python
 	CvArea* area() const;																						// Exposed to Python
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      01/02/09                                jdog5000      */
@@ -1235,7 +1235,7 @@ public:
 	virtual UnitTypes AI_bestUnit(bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR, UnitAITypes* peBestUnitAI = NULL) = 0;
 	// MOD - START - Free Units May Consume Food
 	//virtual UnitTypes AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) = 0;
-	virtual UnitTypes AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR, bool bIgnoreUnitFoodConsumption = false) = 0;
+	virtual UnitTypes AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR, bool bIgnoreUnitFoodConsumption = false, bool bIgnoreCombatInferiority = false) = 0;
 	// MOD - END - Free Units May Consume Food
 
 	virtual BuildingTypes AI_bestBuilding(int iFocusFlags = 0, int iMaxTurns = MAX_INT, bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) = 0;

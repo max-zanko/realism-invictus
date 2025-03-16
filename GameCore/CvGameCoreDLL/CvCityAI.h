@@ -40,7 +40,7 @@ public:
 	UnitTypes AI_bestUnit(bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR, UnitAITypes* peBestUnitAI = NULL);
 	// MOD - START - Free Units May Consume Food
 	//UnitTypes AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR);
-	UnitTypes AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR, bool bIgnoreUnitFoodConsumption = false);
+	UnitTypes AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR, bool bIgnoreUnitFoodConsumption = false, bool bIgnoreCombatInferiority = false);
 	// MOD - END - Free Units May Consume Food
 
 	// MOD - START - Promotion AI
@@ -235,7 +235,7 @@ protected:
 	bool AI_doPanic();
 	//int AI_calculateCulturePressure(bool bGreatWork = false) const; // disabled by K-Mod
 
-	bool AI_chooseUnit(UnitAITypes eUnitAI = NO_UNITAI, int iOdds = -1); // bbai added iOdds
+	bool AI_chooseUnit(UnitAITypes eUnitAI = NO_UNITAI, int iOdds = -1, bool bIgnoreCombatInferiority = false); // bbai added iOdds
 	bool AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI);
 	
 	bool AI_chooseDefender();

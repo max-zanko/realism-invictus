@@ -14,6 +14,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LION</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -27,6 +28,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BEAR</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -40,6 +42,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_POLARBEAR</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -53,6 +56,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_PANTHER</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -66,6 +70,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_WILD_JAGUAR</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -79,6 +84,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_WOLF</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -92,6 +98,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BENGALTIGER</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -105,6 +112,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BOAR</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -118,6 +126,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CHEETAH</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -131,6 +140,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SIBERIANTIGER</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -144,6 +154,7 @@
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GOVERNEMENT_OFFICIAL</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -157,6 +168,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SETTLER</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -170,6 +182,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_WORKER</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -183,6 +196,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -196,6 +210,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SLAVE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -209,6 +224,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>50</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SPY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -223,6 +239,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EXECUTIVE_1</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -236,6 +253,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EXECUTIVE_2</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -249,6 +267,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EXECUTIVE_3</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -262,6 +281,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EXECUTIVE_4</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -275,6 +295,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EXECUTIVE_5</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -288,6 +309,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EXECUTIVE_6</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -301,6 +323,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EXECUTIVE_7</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -315,6 +338,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_JEWISH_MISSIONARY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -328,6 +352,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_JEWISH_REPRESENTATIVE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -341,6 +366,7 @@
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CHRISTIAN_MISSIONARY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -354,6 +380,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CHRISTIAN_REPRESENTATIVE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -367,6 +394,7 @@
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ORTHODOX_MISSIONARY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -380,6 +408,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ORTHODOX_REPRESENTATIVE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -393,6 +422,7 @@
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ISLAMIC_MISSIONARY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -406,6 +436,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ISLAMIC_REPRESENTATIVE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -419,6 +450,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HINDU_MISSIONARY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -432,6 +464,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HINDU_REPRESENTATIVE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -445,6 +478,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BUDDHIST_MISSIONARY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -458,6 +492,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BUDDHIST_REPRESENTATIVE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -471,6 +506,7 @@
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ZOROASTRIAN_MISSIONARY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -484,6 +520,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ZOROASTRIAN_REPRESENTATIVE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -497,6 +534,7 @@
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_TAOIST_MISSIONARY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -510,6 +548,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_TAOIST_REPRESENTATIVE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -523,6 +562,7 @@
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SOLAR_CULT_MISSIONARY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -536,6 +576,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SOLAR_CULT_REPRESENTATIVE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -549,6 +590,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ARTILLERY_BIG_BERTHA</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -566,6 +608,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HELEPOLIS</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -583,6 +626,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GREAT_BOMBARD</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -600,6 +644,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HEAVY_TANK</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -618,6 +663,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SANTA_ANNA</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -634,6 +680,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>10</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_WARRIOR</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -649,6 +696,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MILITIA_EURASIAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_DEFENSIVE</Role>
@@ -666,6 +714,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SPEARMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_DEFENSIVE</Role>
@@ -683,6 +732,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_DEFENSIVE</Role>
@@ -700,6 +750,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_PIKEMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_DEFENSIVE</Role>
@@ -717,6 +768,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SWORDSMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
@@ -734,6 +786,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LATE_SWORDSMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
@@ -751,6 +804,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FOOT_KNIGHT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
@@ -768,6 +822,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_AXEMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_OFFENSIVE</Role>
@@ -785,6 +840,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MACEMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_OFFENSIVE</Role>
@@ -802,6 +858,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>300</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HYAPIST</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_IRREGULAR</Role>
@@ -819,6 +876,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>300</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LEVY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_IRREGULAR</Role>
@@ -836,6 +894,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>300</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_IRREGULARS</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_IRREGULAR</Role>
@@ -853,6 +912,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>300</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CONSCRIPT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_IRREGULAR</Role>
@@ -870,6 +930,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>300</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_PARAMILITARY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_IRREGULAR</Role>
@@ -887,6 +948,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>20</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CRUSADER</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -902,6 +964,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>20</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ORTHODOX_BANNER</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -918,6 +981,7 @@
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FOREIGN_MUSKETMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -935,6 +999,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MUSKETMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -952,6 +1017,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FUSILIER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -970,6 +1036,7 @@
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>800</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FOREIGN_RIFLEMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -988,6 +1055,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_RIFLEMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1006,6 +1074,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_WW1_INFANTRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1024,6 +1093,7 @@
 			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>800</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FOREIGN_INFANTRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1043,6 +1113,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_INFANTRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1062,6 +1133,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MOTORIZED_INFANTRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1081,6 +1153,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BAZOOKA</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ANTITANK</Role>
@@ -1099,6 +1172,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_COLD_WAR_INFANTRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1118,6 +1192,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FLAK</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ANTIAIR</Role>
@@ -1135,6 +1210,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EARLY_SAM</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ANTIAIR</Role>
@@ -1152,6 +1228,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MOBILE_SAM</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ANTIAIR</Role>
@@ -1169,6 +1246,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MECHANIZED_INFANTRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1188,6 +1266,7 @@
 			<iMaxPlayerInstances>10</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>800</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FOREIGN_MODERN_INFANTRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1207,6 +1286,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MODERN_INFANTRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1226,6 +1306,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MOBILE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1245,6 +1326,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GRENADIER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_OFFENSIVE</Role>
@@ -1262,6 +1344,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SHOCK_TROOPS</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_OFFENSIVE</Role>
@@ -1279,6 +1362,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MARINE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_OFFENSIVE</Role>
@@ -1297,6 +1381,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_PARATROOPER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_OFFENSIVE</Role>
@@ -1315,6 +1400,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_COMMANDO</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_OFFENSIVE</Role>
@@ -1335,6 +1421,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_AT_INFANTRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ANTITANK</Role>
@@ -1353,6 +1440,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ARCHER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1370,6 +1458,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_COMPOSITE_BOWMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1387,6 +1476,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LONGBOWMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1404,6 +1494,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EARLY_CROSSBOWMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1421,6 +1512,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CROSSBOWMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RANGED</Role>
@@ -1438,6 +1530,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CHARIOT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1456,6 +1549,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HORSE_COMPANION_DEFAULT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1474,6 +1568,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MEDIUM_CAVALRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1493,6 +1588,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_KNIGHT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1511,6 +1607,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CUIRASSIER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1529,6 +1626,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CAVALRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1547,6 +1645,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_WW1_CAVALRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1565,6 +1664,7 @@
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>20</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_WAR_ELEPHANT</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -1582,6 +1682,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HORSE_ARCHER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1600,6 +1701,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_IMPROVED_HORSE_ARCHER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1618,6 +1720,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HORSEMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1636,6 +1739,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_IMPROVED_HORSEMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1654,6 +1758,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_PISTOLIER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1672,6 +1777,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HUSSAR</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1690,6 +1796,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MUJAHID</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1710,6 +1817,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_TANK</DefaultUnit>
 		</UnitClassInfo>
 		-->
@@ -1721,6 +1829,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ARMORED_CAR_WW1</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1740,6 +1849,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LIGHT_TANK</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1759,6 +1869,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LATE_LIGHT_TANK</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1778,6 +1889,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_TANK_WW1</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1797,6 +1909,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EARLY_MEDIUM_TANK</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1816,6 +1929,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MEDIUM_TANK</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1835,6 +1949,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MBT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1855,6 +1970,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_IMPROVED_MBT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1875,6 +1991,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MODERN_ARMOR</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_MOUNTED</Role>
@@ -1895,6 +2012,7 @@
 			<iMaxPlayerInstances>5</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_RAM</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -1912,6 +2030,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CATAPULT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -1929,6 +2048,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_TREBUCHET</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -1946,6 +2066,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BOMBARD</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -1963,6 +2084,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CANNON</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -1980,6 +2102,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GUN_BATTERY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -1997,6 +2120,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ARTILLERY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -2014,6 +2138,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MORTAR</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -2031,6 +2156,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ARTILLERY_LIGHT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -2049,6 +2175,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ARTILLERY_HEAVY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -2067,6 +2194,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ARTILLERY_SELF_PROPELLED_WW2</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -2085,6 +2213,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ARTILLERY_HEAVY_WW2</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -2103,6 +2232,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MOBILE_ARTILLERY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_ARTILLERY</Role>
@@ -2121,6 +2251,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MACHINE_GUN_EARLY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_POINT_DEFENSE</Role>
@@ -2138,6 +2269,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MACHINE_GUN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_POINT_DEFENSE</Role>
@@ -2155,6 +2287,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_COMBAT_ENGINEER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_POINT_DEFENSE</Role>
@@ -2172,6 +2305,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SCOUT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RECON</Role>
@@ -2189,6 +2323,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SKIRMISHER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RECON</Role>
@@ -2206,6 +2341,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EXPLORER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RECON</Role>
@@ -2223,6 +2359,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LIGHT_INFANTRY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RECON</Role>
@@ -2240,6 +2377,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LIGHT_INFANTRY_WW1</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RECON</Role>
@@ -2257,6 +2395,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LIGHT_INFANTRY_WW2</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_RECON</Role>
@@ -2274,6 +2413,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_WORKBOAT</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -2287,6 +2427,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_TRIREME</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_COASTAL</Role>
@@ -2302,6 +2443,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_WAR_GALLEY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_COASTAL</Role>
@@ -2317,6 +2459,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GALLIOT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_COASTAL</Role>
@@ -2332,6 +2475,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_IRONCLAD</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_COASTAL</Role>
@@ -2347,6 +2491,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ESCORT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_COASTAL</Role>
@@ -2366,6 +2511,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_DESTROYER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_COASTAL</Role>
@@ -2385,6 +2531,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ECM_DESTROYER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_COASTAL</Role>
@@ -2405,6 +2552,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_STEALTH_DESTROYER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_COASTAL</Role>
@@ -2425,6 +2573,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GALLEY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_TRANSPORT</Role>
@@ -2440,6 +2589,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_KOGGE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_TRANSPORT</Role>
@@ -2455,6 +2605,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MERCHANTMAN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_TRANSPORT</Role>
@@ -2470,6 +2621,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_PADDLEWHEELER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_TRANSPORT</Role>
@@ -2485,6 +2637,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_STEAMER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_TRANSPORT</Role>
@@ -2500,6 +2653,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_TRANSPORT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_TRANSPORT</Role>
@@ -2515,6 +2669,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_AAS</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_TRANSPORT</Role>
@@ -2530,6 +2685,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_PRIVATEER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_PIRATE</Role>
@@ -2547,6 +2703,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HEAVY_PRIVATEER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_PIRATE</Role>
@@ -2564,6 +2721,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CARAVEL</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_LIGHT</Role>
@@ -2579,6 +2737,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SLOOP</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_LIGHT</Role>
@@ -2594,6 +2753,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GUNBOAT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_LIGHT</Role>
@@ -2609,6 +2769,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_TORPEDO_BOAT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_LIGHT</Role>
@@ -2624,6 +2785,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CORVETTE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_LIGHT</Role>
@@ -2639,6 +2801,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_STEALTH_CORVETTE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_LIGHT</Role>
@@ -2656,6 +2819,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GALLEON</DefaultUnit>
 		</UnitClassInfo>
 		-->
@@ -2667,6 +2831,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FRIGATE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_MEDIUM</Role>
@@ -2684,6 +2849,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_IRONCLAD_FRIGATE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_MEDIUM</Role>
@@ -2701,6 +2867,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LIGHT_CRUISER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_MEDIUM</Role>
@@ -2718,6 +2885,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HEAVY_CRUISER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_MEDIUM</Role>
@@ -2735,6 +2903,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_AEGIS</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_MEDIUM</Role>
@@ -2752,6 +2921,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_LINE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_HEAVY</Role>
@@ -2769,6 +2939,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EARLY_BATTLESHIP</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_HEAVY</Role>
@@ -2786,6 +2957,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_PREDREADNOUGHT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_HEAVY</Role>
@@ -2803,6 +2975,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_DREADNOUGHT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_HEAVY</Role>
@@ -2822,6 +2995,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BATTLESHIP</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_HEAVY</Role>
@@ -2843,6 +3017,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_STEALTH_DESTROYER</DefaultUnit>
 		</UnitClassInfo>
 		-->
@@ -2856,6 +3031,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MISSILE_CRUISER</DefaultUnit>
 		</UnitClassInfo>
 		-->
@@ -2867,6 +3043,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_COASTAL_SUBMARINE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_SUB</Role>
@@ -2882,6 +3059,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SUBMARINE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_SUB</Role>
@@ -2897,6 +3075,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ATTACK_SUBMARINE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_SUB</Role>
@@ -2912,6 +3091,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_NUCLEAR_SUBMARINE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_SUB</Role>
@@ -2929,6 +3109,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ATTACK_SUBMARINE</DefaultUnit>
 		</UnitClassInfo>
 		-->
@@ -2940,6 +3121,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CARRIER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_CARRIER</Role>
@@ -2959,6 +3141,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_NUCLEAR_CARRIER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_SEA_CARRIER</Role>
@@ -2980,6 +3163,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_AIRSHIP</DefaultUnit>
 		</UnitClassInfo>
 		-->
@@ -2991,6 +3175,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>5</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GUIDED_MISSILE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3004,6 +3189,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>10</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BIOLOGICAL_WARFARE_MISSILE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3017,6 +3203,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>15</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ICBM</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3030,6 +3217,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>15</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_TACTICAL_NUKE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3043,6 +3231,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EARLY_FIGHTER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_FIGHTER</Role>
@@ -3058,6 +3247,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FIGHTER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_FIGHTER</Role>
@@ -3073,6 +3263,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EARLY_JET_FIGHTER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_FIGHTER</Role>
@@ -3088,6 +3279,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_JET_FIGHTER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_FIGHTER</Role>
@@ -3103,6 +3295,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MULTIROLE_COMBAT_AICRAFT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_FIGHTER</Role>
@@ -3118,6 +3311,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_AIR_SUPERIORITY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_FIGHTER</Role>
@@ -3133,6 +3327,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ADVANCED_COMBAT_AICRAFT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_FIGHTER</Role>
@@ -3148,6 +3343,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ZEPPELIN</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_BOMBER</Role>
@@ -3164,6 +3360,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_EARLY_BOMBER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_BOMBER</Role>
@@ -3180,6 +3377,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BOMBER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_BOMBER</Role>
@@ -3196,6 +3394,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_IMPROVED_BOMBER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_BOMBER</Role>
@@ -3212,6 +3411,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_JETBOMBER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_BOMBER</Role>
@@ -3228,6 +3428,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BOMBER_TACTICAL</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_BOMBER</Role>
@@ -3244,6 +3445,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_JETBOMBER_TACTICAL</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_BOMBER</Role>
@@ -3260,6 +3462,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_CLOSE_AIR_SUPPORT</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_BOMBER</Role>
@@ -3276,6 +3479,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_UCAV</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_BOMBER</Role>
@@ -3292,6 +3496,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_STEALTH_BOMBER</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_AIR_BOMBER</Role>
@@ -3308,6 +3513,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_PROPHET</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3321,6 +3527,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ARTIST</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3334,6 +3541,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_SCIENTIST</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3347,6 +3555,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MERCHANT</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3360,6 +3569,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ENGINEER</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3373,6 +3583,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GREAT_GENERAL</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3386,6 +3597,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GREAT_SPY</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3399,6 +3611,7 @@
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>20</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BUDDHIST_SIDDHA</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3412,6 +3625,7 @@
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>20</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ZOROASTRIAN_DASTUR</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3425,6 +3639,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_TAOIST_CHI</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3438,6 +3653,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>20</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -3453,6 +3669,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_THE_HORDE</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -3471,6 +3688,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FORTIFICATION_BOMBARD</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_EMPLACED</Role>
@@ -3488,6 +3706,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FORTIFICATION_CANNON</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_EMPLACED</Role>
@@ -3505,6 +3724,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FORTIFICATION_ARTILLERY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_EMPLACED</Role>
@@ -3522,6 +3742,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_FORTIFICATION_HEAVY_ARTILLERY</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_EMPLACED</Role>
@@ -3539,6 +3760,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>5</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_INQUISITOR_BUDDHISM</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3552,6 +3774,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>5</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_INQUISITOR_ZOROASTRIANISM</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3565,6 +3788,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>5</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_INQUISITOR_HINDUISM</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3578,6 +3802,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>5</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_INQUISITOR_ISLAM</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3591,6 +3816,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>5</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_INQUISITOR_JUDAISM</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3604,6 +3830,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>5</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_INQUISITOR_TAOISM</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3617,6 +3844,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>5</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_INQUISITOR_XIAN</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3630,6 +3858,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>5</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_INQUISITOR_SOLAR_CULT</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3643,6 +3872,7 @@
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>5</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_INQUISITOR_ORTHODOX</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3656,6 +3886,7 @@
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>20</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_DIASPORA_MERCHANT</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3669,6 +3900,7 @@
 			<iMaxPlayerInstances>1</iMaxPlayerInstances>
 			<iInstanceCostModifier>20</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GURU</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -3682,6 +3914,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>20</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HELI_TRANSPORT</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -3697,6 +3930,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>20</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_HELI_TRANSPORT_TANK</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -3712,6 +3946,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2000</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_GUNSHIP</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HELICOPTER</Role>
@@ -3730,6 +3965,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>2500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_MODERN_GUNSHIP</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HELICOPTER</Role>
@@ -3747,9 +3983,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_INSPIRATION</AidType>
 			</AidTypes>
@@ -3762,9 +4001,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -3778,9 +4020,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -3794,9 +4039,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -3811,9 +4059,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -3828,9 +4079,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 			</AidTypes>
@@ -3845,9 +4099,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_INSPIRATION</AidType>
 			</AidTypes>
@@ -3862,9 +4119,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_INSPIRATION</AidType>
 				<AidType>AID_RECON</AidType>
@@ -3878,9 +4138,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -3894,9 +4157,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -3904,15 +4170,37 @@
 			<DetrimentTypes/>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_FRANCE_ONLY_3</Type>
+			<Description>TXT_KEY_UNIT_FRANCE_GENDARME</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>6</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
+			<DefaultUnit>NONE</DefaultUnit>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
+			<AidTypes>
+				<AidType>AID_MOBILITY</AidType>
+				<AidType>AID_INSPIRATION</AidType>
+			</AidTypes>
+			<DetrimentTypes/>
+		</UnitClassInfo>		
+		<UnitClassInfo>
 			<Type>UNITCLASS_GERMAN_ONLY</Type>
 			<Description>TXT_KEY_UNIT_GERMAN_FLAMETHROWER</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -3927,9 +4215,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -3944,9 +4235,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 			</AidTypes>
@@ -3961,9 +4255,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 			</AidTypes>
@@ -3978,9 +4275,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes/>
 			<DetrimentTypes>
 				<DetrimentType>DETRIMENT_FEAR</DetrimentType>
@@ -3993,9 +4293,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4009,9 +4312,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4026,9 +4332,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4043,9 +4352,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4060,9 +4372,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4076,9 +4391,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4092,9 +4410,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 			</AidTypes>
@@ -4109,9 +4430,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4125,9 +4449,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4141,9 +4468,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4157,9 +4487,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4173,9 +4506,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 			</AidTypes>
@@ -4191,9 +4527,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4207,9 +4546,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4223,9 +4565,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4239,9 +4584,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4256,9 +4604,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4273,9 +4624,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4290,9 +4644,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4306,9 +4663,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4323,9 +4683,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4339,9 +4702,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_SIEGE</AidType>
 			</AidTypes>
@@ -4356,9 +4722,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_SIEGE</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4374,9 +4743,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_SIEGE</AidType>
 			</AidTypes>
@@ -4391,9 +4763,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 			</AidTypes>
@@ -4408,9 +4783,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 			</AidTypes>
@@ -4425,9 +4803,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_SIEGE</AidType>
 			</AidTypes>
@@ -4442,9 +4823,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4458,9 +4842,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4474,9 +4861,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 			</AidTypes>
@@ -4491,9 +4881,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4507,9 +4900,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4524,9 +4920,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 			</AidTypes>
@@ -4541,9 +4940,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 			</AidTypes>
@@ -4558,9 +4960,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4574,9 +4979,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4590,9 +4998,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_3</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 			</AidTypes>
@@ -4607,9 +5018,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4624,9 +5038,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_SIEGE</AidType>
@@ -4643,9 +5060,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4659,9 +5079,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 			</AidTypes>
@@ -4676,9 +5099,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_INSPIRATION</AidType>
 				<AidType>AID_RANGED</AidType>
@@ -4692,9 +5118,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 			</AidTypes>
@@ -4709,9 +5138,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4725,9 +5157,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4742,9 +5177,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_3</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_INSPIRATION</AidType>
 			</AidTypes>
@@ -4759,9 +5197,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 			</AidTypes>
@@ -4776,9 +5217,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 			</AidTypes>
@@ -4793,9 +5237,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 			</AidTypes>
@@ -4811,9 +5258,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4827,9 +5277,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4843,9 +5296,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 			</AidTypes>
@@ -4860,9 +5316,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4874,11 +5333,14 @@
 			<Description>TXT_KEY_UNIT_ETHIOPIA_MEHAL_SEFARI</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>4</iMaxPlayerInstances>
+			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4890,11 +5352,14 @@
 			<Description>TXT_KEY_UNIT_ETHIOPIA_KEBUR_ZABAGNA</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>4</iMaxPlayerInstances>
+			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4908,9 +5373,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4924,9 +5392,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4941,6 +5412,7 @@
 			<iMaxPlayerInstances>30</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles/>
 			<AidTypes>
@@ -4958,9 +5430,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -4974,9 +5449,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -4991,9 +5469,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5007,9 +5488,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5023,9 +5507,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5039,9 +5526,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5055,9 +5545,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 			</AidTypes>
@@ -5072,9 +5565,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>3</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5088,9 +5584,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5104,9 +5603,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>2</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -5121,9 +5623,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_3</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_SIEGE</AidType>
 			</AidTypes>
@@ -5138,9 +5643,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 			</AidTypes>
@@ -5155,9 +5663,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 			</AidTypes>
@@ -5172,9 +5683,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 			</AidTypes>
@@ -5189,9 +5703,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -5206,9 +5723,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -5223,9 +5743,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -5240,9 +5763,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 			</AidTypes>
@@ -5257,9 +5783,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -5274,9 +5803,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5290,9 +5822,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5306,9 +5841,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -5323,9 +5861,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5339,9 +5880,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5355,9 +5899,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5371,9 +5918,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 			</AidTypes>
@@ -5388,9 +5938,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5404,9 +5957,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5420,9 +5976,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -5437,9 +5996,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>8</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5453,9 +6015,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
@@ -5470,9 +6035,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_3</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_SIEGE</AidType>
 			</AidTypes>
@@ -5487,9 +6055,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_INSPIRATION</AidType>
 			</AidTypes>
@@ -5504,9 +6075,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 				<AidType>AID_INSPIRATION</AidType>
@@ -5520,9 +6094,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_MOBILITY</AidType>
 			</AidTypes>
@@ -5537,9 +6114,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 			</AidTypes>
@@ -5554,9 +6134,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RANGED</AidType>
 			</AidTypes>
@@ -5571,9 +6154,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_INSPIRATION</AidType>
 			</AidTypes>
@@ -5586,9 +6172,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_2</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_INSPIRATION</AidType>
 				<AidType>AID_ASSAULT</AidType>
@@ -5602,9 +6191,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_RECON</AidType>
 			</AidTypes>
@@ -5619,9 +6211,12 @@
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
+			<iRoleCostModifier>1000</iRoleCostModifier>
+			<bRoleLimited>1</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
+			<Roles>
+				<Role>UNITROLE_NATIONAL_1</Role>
+			</Roles>
 			<AidTypes>
 				<AidType>AID_INSPIRATION</AidType>
 			</AidTypes>
@@ -5637,6 +6232,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
@@ -5655,6 +6251,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
@@ -5673,6 +6270,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
@@ -5691,6 +6289,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>750</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_ICEBREAKER</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -5704,6 +6303,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>750</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>UNIT_BLACKBIRD</DefaultUnit>
 			<Roles/>
 			<AidTypes/>
@@ -5717,6 +6317,7 @@
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>0</iRoleCostModifier>
+			<bRoleLimited>0</bRoleLimited>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles/>
 			<AidTypes/>

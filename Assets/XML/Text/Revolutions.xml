@@ -63,10 +63,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_GLOBAL_EOH</Tag>
-		<English>Resistance is useless (one player is at least 50% ahead of others, and the number of independent players dropped below half the starting number): %d1%</English>
+		<English>Resistance is useless (one player is at least 75% ahead of others, and the number of independent players dropped below half the starting number): %d1%</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_GLOBAL_EOH_OTHER</Tag>
-		<English>United against external threat (one player is at least 50% ahead of others, and the number of independent players dropped below half the starting number): %d1%</English>
+		<English>United against external threat (one player is at least 75% ahead of others, and the number of independent players dropped below half the starting number): %d1%</English>
 	</TEXT>
 </Civ4GameText>

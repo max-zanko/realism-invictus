@@ -143,6 +143,21 @@
 			<Description>TXT_KEY_UNITROLE_ANTIAIR</Description>
 			<Button>Art/Interface/Buttons/Roles/role_antiair.dds</Button>
 		</UnitRoleInfo>
+		<UnitRoleInfo>
+			<Type>UNITROLE_NATIONAL_1</Type>
+			<Description>TXT_KEY_UNITROLE_NATIONAL_1</Description>
+			<Button>Art/Interface/Buttons/Roles/role_national.dds</Button>
+		</UnitRoleInfo>
+		<UnitRoleInfo>
+			<Type>UNITROLE_NATIONAL_2</Type>
+			<Description>TXT_KEY_UNITROLE_NATIONAL_2</Description>
+			<Button>Art/Interface/Buttons/Roles/role_national.dds</Button>
+		</UnitRoleInfo>
+		<UnitRoleInfo>
+			<Type>UNITROLE_NATIONAL_3</Type>
+			<Description>TXT_KEY_UNITROLE_NATIONAL_3</Description>
+			<Button>Art/Interface/Buttons/Roles/role_national.dds</Button>
+		</UnitRoleInfo>		
 	</UnitRoleInfos>
 </Civ4UnitRoleInfos>
 <!-- MOD - END - Unit Roles -->

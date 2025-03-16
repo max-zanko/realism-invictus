@@ -14228,7 +14228,7 @@
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_ASIAN</EarlyArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_ASIAN</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_KOREA</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

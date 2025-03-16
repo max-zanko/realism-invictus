@@ -720,6 +720,11 @@ bool CyCity::isConnectedToCapital(int /*PlayerTypes*/ ePlayer)
 	return m_pCity ? m_pCity->isConnectedToCapital((PlayerTypes)ePlayer) : false;
 }
 
+int CyCity::getArea()
+{
+	return	m_pCity ? m_pCity->getArea() : -1;
+}
+
 CyArea* CyCity::area()
 {
 	return	m_pCity ? new CyArea(m_pCity->area()) : NULL;

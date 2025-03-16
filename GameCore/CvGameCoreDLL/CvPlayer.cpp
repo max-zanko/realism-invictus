@@ -15449,8 +15449,25 @@ bool CvPlayer::isUnitClassMaxedOut(UnitClassTypes eIndex, int iExtra) const
 	}
 
 	FAssertMsg(getUnitClassCount(eIndex) <= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances(), "getUnitClassCount is expected to be less than maximum bound of MaxPlayerInstances (invalid index)");
-
-	return ((getUnitClassCount(eIndex) + iExtra) >= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances());
+	
+	if (GC.getUnitClassInfo(eIndex).isRoleLimited())
+	{
+		bool bMaxed = false;
+		CvUnitClassInfo& kUnitClass = GC.getUnitClassInfo(eIndex);
+		for (int iMem = 0; iMem < kUnitClass.getNumRoles(); iMem++)
+		{		
+			UnitRoleTypes eUnitRole = (UnitRoleTypes)kUnitClass.getRoles(iMem);
+			if (getUnitRoleCountPlusMaking(eUnitRole) >= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances())
+			{
+				bMaxed = true;
+			}
+		}
+		return bMaxed;
+	}
+	else
+	{	
+		return ((getUnitClassCount(eIndex) + iExtra) >= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances());
+	}
 }
 
 
@@ -27507,7 +27524,7 @@ void CvPlayer::calculateRevModifierEndOfHistory()
 			for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 				{
 				if (GET_PLAYER((PlayerTypes)iI).isAlive())
-					if (GET_PLAYER((PlayerTypes)iI).getRevModifierScore() > 50)
+					if (GET_PLAYER((PlayerTypes)iI).getRevModifierScore() > 75)
 					{
 						bEnd = true;
 					}
@@ -27518,7 +27535,7 @@ void CvPlayer::calculateRevModifierEndOfHistory()
 			for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 				{
 				if (GET_PLAYER((PlayerTypes)iI).isAlive())
-					if (GET_PLAYER((PlayerTypes)iI).getRevModifierScore() > 25)
+					if (GET_PLAYER((PlayerTypes)iI).getRevModifierScore() > 50)
 					{
 						bEnd = true;
 					}
@@ -27555,7 +27572,7 @@ void CvPlayer::changeRevModifierWarExhaustion(int iChange)
 void CvPlayer::calculateRevModifierWarExhaustion()
 {
 	int iWarWearinessPercentAnger = getWarWearinessPercentAnger();
-	m_iRevModifierWE = (iWarWearinessPercentAnger / 10);
+	m_iRevModifierWE = (iWarWearinessPercentAnger / 10) * 2 / 3;
 }
 
 // MOD - END - RI Revolution

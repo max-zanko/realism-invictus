@@ -1831,7 +1831,7 @@
   <!-- BEGIN: UNITCLASS_COLD_WAR_INFANTRY -->
   	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY</Tag>
-		<English>Semi-modern Infantry</English>
+		<English>Semi-Modern Infantry</English>
 		<German>
 			<Text>Semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1840,7 +1840,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_ROME</Tag>
-		<English>Semi-modern Infantry (Italy)</English>
+		<English>Semi-Modern Infantry (Italy)</English>
 		<German>
 			<Text>Italienischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1849,7 +1849,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_AZTEC</Tag>
-		<English>Semi-modern Infantry (Mexico)</English>
+		<English>Semi-Modern Infantry (Mexico)</English>
 		<German>
 			<Text>Mexikanischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1858,7 +1858,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_KHMER</Tag>
-		<English>Semi-modern Infantry (Cambodia)</English>
+		<English>Semi-Modern Infantry (Cambodia)</English>
 		<German>
 			<Text>Kambodschanischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1867,7 +1867,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_FRANCE</Tag>
-		<English>Semi-modern Infantry (France)</English>
+		<English>Semi-Modern Infantry (France)</English>
 		<German>
 			<Text>Franz&#246;sischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1876,7 +1876,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_SPAIN</Tag>
-		<English>Semi-modern Infantry (Spain)</English>
+		<English>Semi-Modern Infantry (Spain)</English>
 		<German>
 			<Text>Spanischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1885,7 +1885,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_RUSSIA</Tag>
-		<English>Semi-modern Infantry (Soviet Union)</English>
+		<English>Semi-Modern Infantry (Soviet Union)</English>
 		<German>
 			<Text>Sowjetischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1894,7 +1894,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_ARMENIA</Tag>
-		<English>Semi-modern Infantry (Caucasus)</English>
+		<English>Semi-Modern Infantry (Caucasus)</English>
 		<German>
 			<Text>Armenischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1903,7 +1903,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_AMERICA</Tag>
-		<English>Semi-modern Infantry (USA)</English>
+		<English>Semi-Modern Infantry (USA)</English>
 		<German>
 			<Text>Semimoderner US-Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1912,7 +1912,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_GERMAN</Tag>
-		<English>Semi-modern Infantry (Germany)</English>
+		<English>Semi-Modern Infantry (Germany)</English>
 		<German>
 			<Text>Deutscher semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1921,7 +1921,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_CHINA</Tag>
-		<English>Semi-modern Infantry (PLA)</English>
+		<English>Semi-Modern Infantry (PLA)</English>
 		<German>
 			<Text>Chinesischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1930,7 +1930,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_ASIAN</Tag>
-		<English>Semi-modern Infantry (ROK)</English>
+		<English>Semi-Modern Infantry (ROK)</English>
 		<German>
 			<Text>Asiatischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1939,7 +1939,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_MONGOL</Tag>
-		<English>Semi-modern Infantry (Mongolia)</English>
+		<English>Semi-Modern Infantry (Mongolia)</English>
 		<German>
 			<Text>Mongolischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1948,7 +1948,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_ENGLAND</Tag>
-		<English>Semi-modern Infantry (UK)</English>
+		<English>Semi-Modern Infantry (UK)</English>
 		<German>
 			<Text>Englischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1957,7 +1957,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_AFRICAN</Tag>
-		<English>Semi-modern Infantry (Africa)</English>
+		<English>Semi-Modern Infantry (Africa)</English>
 		<German>
 			<Text>Afrikanischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1966,7 +1966,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_ISRAEL</Tag>
-		<English>Semi-modern Infantry (Tsahal)</English>
+		<English>Semi-Modern Infantry (Tsahal)</English>
 		<German>
 			<Text>Semimoderner Tsahal-Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1975,7 +1975,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_PERSIA</Tag>
-		<English>Semi-modern Infantry (Iran)</English>
+		<English>Semi-Modern Infantry (Iran)</English>
 		<German>
 			<Text>Persischer Semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1984,7 +1984,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_AUSTRONESIA</Tag>
-		<English>Semi-modern Infantry (Indonesia)</English>
+		<English>Semi-Modern Infantry (Indonesia)</English>
 		<German>
 			<Text>Indonesischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -1993,7 +1993,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_ARABIA</Tag>
-		<English>Semi-modern Infantry (Saudi Arabia)</English>
+		<English>Semi-Modern Infantry (Saudi Arabia)</English>
 		<German>
 			<Text>Arabischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -2002,7 +2002,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_MIDDLE_EAST</Tag>
-		<English>Semi-modern Infantry (Middle East)</English>
+		<English>Semi-Modern Infantry (Middle East)</English>
 		<German>
 			<Text>Nah&#246;stlicher semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -2011,7 +2011,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_INDIA</Tag>
-		<English>Semi-modern Infantry (South Asia)</English>
+		<English>Semi-Modern Infantry (South Asia)</English>
 		<German>
 			<Text>S&#252;dasiatischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -2020,7 +2020,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_HUNGARY</Tag>
-		<English>Semi-modern Infantry (Hungary)</English>
+		<English>Semi-Modern Infantry (Hungary)</English>
 		<German>
 			<Text>Ungarischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -2029,7 +2029,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_JAPAN</Tag>
-		<English>Semi-modern Infantry (Japan)</English>
+		<English>Semi-Modern Infantry (Japan)</English>
 		<German>
 			<Text>Japanischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -2038,7 +2038,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_POLAND</Tag>
-		<English>Semi-modern Infantry (Poland)</English>
+		<English>Semi-Modern Infantry (Poland)</English>
 		<German>
 			<Text>Polnischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -2047,7 +2047,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_VIKING</Tag>
-		<English>Semi-modern Infantry (Sweden)</English>
+		<English>Semi-Modern Infantry (Sweden)</English>
 		<German>
 			<Text>Schwedischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -2056,7 +2056,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_SOUTH_CHINA</Tag>
-		<English>Semi-modern Infantry (Taiwan)</English>
+		<English>Semi-Modern Infantry (Taiwan)</English>
 		<German>
 			<Text>Taiwanesischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -2065,7 +2065,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_TRANSOXIANA</Tag>
-		<English>Semi-modern Infantry (Central Asia)</English>
+		<English>Semi-Modern Infantry (Central Asia)</English>
 		<German>
 			<Text>Zentralasiatischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>
@@ -2074,7 +2074,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLD_WAR_INFANTRY_TURKEY</Tag>
-		<English>Semi-modern Infantry (Turkey)</English>
+		<English>Semi-Modern Infantry (Turkey)</English>
 		<German>
 			<Text>T&#252;rkischer semimoderner Infanterist</Text>
 			<Gender>Male</Gender>

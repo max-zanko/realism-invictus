@@ -444,6 +444,15 @@
       <Plural>0</Plural>
     </German>
   </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNIT_FRANCE_GENDARME</Tag>
+    <English>Gendarmes</English>
+    <German>
+      <Text>Gendarmen</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+  </TEXT>  
   <!-- END:   UNITCLASS_FRANCE_ONLY -->
   <!-- BEGIN: UNITCLASS_GERMAN_ONLY -->
   <TEXT>

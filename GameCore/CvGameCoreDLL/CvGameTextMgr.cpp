@@ -11397,13 +11397,38 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 		{
 			//szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NATIONAL_UNIT_LEFT", (GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances() - (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassCountPlusMaking(eUnitClass) : 0))));
 			// K-Mod
-			int iRemaining = std::max(0, GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances() - (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassCountPlusMaking(eUnitClass) : 0));
+			int iRemaining = 0;
+			if (GC.getUnitClassInfo(eUnitClass).isRoleLimited())
+			{
+				int iRoleCount = 0;
+				for (int iMem = 0; iMem < kUnitClass.getNumRoles(); iMem++)
+				{	
+					UnitRoleTypes eUnitRole = (UnitRoleTypes)kUnitClass.getRoles(iMem);
+					if ((ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitRoleCountPlusMaking(eUnitRole) : 0) > iRoleCount)
+					{
+						iRoleCount = GET_PLAYER(ePlayer).getUnitRoleCountPlusMaking(eUnitRole);
+					}
+				}
+
+				iRemaining = std::max(0, GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances() - iRoleCount);
+			}
+			else
+			{				
+				iRemaining = std::max(0, GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances() - (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassCountPlusMaking(eUnitClass) : 0));
+			}
 			szBuffer.append(NEWLINE);
 
 			if (iRemaining <= 0)
 				szBuffer.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_WARNING_TEXT")));
-
-			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NATIONAL_UNIT_LEFT", iRemaining));
+			
+			if (GC.getUnitClassInfo(eUnitClass).isRoleLimited())
+			{
+				szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NATIONAL_UNIT_ROLE_LEFT", iRemaining));
+			}
+			else 
+			{
+				szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NATIONAL_UNIT_LEFT", iRemaining));
+			}				
 
 			if (iRemaining <= 0)
 				szBuffer.append(ENDCOLR);

@@ -8,504 +8,6 @@
 <!-- Unit art path information -->
 <Civ4ArtDefines xmlns="x-schema:CIV4ArtDefinesSchema.xml">
 	<UnitArtInfos>
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_WW1_BB_GB</Type>
-			<fScale>0.45</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/ww1_bb_gb/ww1_bb_gb.nif</NIF>
-			<KFM>Art/Units/Unique/England/ww1_bb_gb/ww1_bb_gb.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/ww1_bb_gb/ww1_bb_gb.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<iDamageStates>4</iDamageStates>
-			<TrailDefinition>
-				<Texture>Art/Shared/water_ship_wake.dds</Texture>
-				<fWidth>1</fWidth>
-				<fLength>180.0</fLength>
-				<fTaper>1</fTaper>
-				<fFadeStartTime>.2</fFadeStartTime>
-				<fFadeFalloff>0.35</fFadeFalloff>
-			</TrailDefinition>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bSmoothMove>1</bSmoothMove>
-			<fAngleInterpRate>720.0</fAngleInterpRate>
-			<fExchangeAngle>25.0</fExchangeAngle>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop>LOOPSTEP_DESTOYER</AudioRunTypeLoop>
-				<AudioRunTypeEnd>ENDSTEP_DESTROYER</AudioRunTypeEnd>
-			</AudioRunSounds>
-			<SelectionSound>AS3D_UN_DESTROYER_FORT</SelectionSound>
-			<ActionSound>AS3D_UN_DESTROYER_FORT</ActionSound>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_WW1_BB_GER</Type>
-			<fScale>0.45</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/German/ww1_bb_ger/ww1_bb_de.nif</NIF>
-			<KFM>Art/Units/Unique/German/ww1_bb_ger/ww1_bb_de.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/German/ww1_bb_ger/ww1_bb_de.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<iDamageStates>4</iDamageStates>
-			<TrailDefinition>
-				<Texture>Art/Shared/water_ship_wake.dds</Texture>
-				<fWidth>1</fWidth>
-				<fLength>180.0</fLength>
-				<fTaper>1</fTaper>
-				<fFadeStartTime>.2</fFadeStartTime>
-				<fFadeFalloff>0.35</fFadeFalloff>
-			</TrailDefinition>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bSmoothMove>1</bSmoothMove>
-			<fAngleInterpRate>720.0</fAngleInterpRate>
-			<fExchangeAngle>25.0</fExchangeAngle>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop>LOOPSTEP_DESTOYER</AudioRunTypeLoop>
-				<AudioRunTypeEnd>ENDSTEP_DESTROYER</AudioRunTypeEnd>
-			</AudioRunSounds>
-			<SelectionSound>AS3D_UN_DESTROYER_FORT</SelectionSound>
-			<ActionSound>AS3D_UN_DESTROYER_FORT</ActionSound>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_JET_FIGHTER</Type>
-			<fScale>0.72</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/JetFighter/JetFighter.nif</NIF>
-			<KFM>Art/Units/JetFighter/JetFighter.kfm</KFM>
-			<SHADERNIF>Art/Units/JetFighter/JetFighter_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/JetFighterShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>0.75</fShadowScale>
-			</ShadowDef>
-			<iDamageStates>4</iDamageStates>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bSmoothMove>1</bSmoothMove>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-			<PatrolSound>AS3D_UN_JET_PATROL</PatrolSound>
-			<SelectionSound>AS3D_UN_JET_COMMAND_PATROL</SelectionSound>
-			<ActionSound>AS3D_UN_JET_COMMAND_PATROL</ActionSound>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_WW1_SOLDIER</Type>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Scenario/WW1_Soldier/WW1_Soldier.nif</NIF>
-			<KFM>Art/Units/Scenario/WW1_Soldier/WW1_Soldier.kfm</KFM>
-			<SHADERNIF>Art/Units/Scenario/WW1_Soldier/WW1_Soldier_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>0.9</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.05</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_MOBILE</Type>
-			<fScale>0.50</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/MechanizedInfantry/MechanizedInfantry.nif</NIF>
-			<KFM>Art/Units/MechanizedInfantry/MechanizedInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/MechanizedInfantry/MechanizedInfantry_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/MechInfantryShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<iDamageStates>4</iDamageStates>
-			<TrailDefinition>
-				<Texture>Art/Shared/tanktread.dds</Texture>
-				<fWidth>1.0</fWidth>
-				<fLength>180.0</fLength>
-				<fTaper>0.0</fTaper>
-				<fFadeStartTime>0.2</fFadeStartTime>
-				<fFadeFalloff>0.35</fFadeFalloff>
-			</TrailDefinition>
-			<fBattleDistance>0.5</fBattleDistance>
-			<fRangedDeathTime>0.12</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop>LOOPSTEP_TANK</AudioRunTypeLoop>
-				<AudioRunTypeEnd>ENDSTEP_TANK</AudioRunTypeEnd>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_MOBILESAM</Type>
-			<fScale>0.48</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Scenario/MobileSAM/MobileSam.nif</NIF>
-			<KFM>Art/Units/Scenario/MobileSAM/MobileSam.kfm</KFM>
-			<SHADERNIF>Art/Units/Scenario/MobileSAM/MobileSam_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<iDamageStates>4</iDamageStates>
-			<TrailDefinition>
-				<Texture>Art/Shared/tanktread.dds</Texture>
-				<fWidth>1.0</fWidth>
-				<fLength>180.0</fLength>
-				<fTaper>0.0</fTaper>
-				<fFadeStartTime>0.2</fFadeStartTime>
-				<fFadeFalloff>0.35</fFadeFalloff>
-			</TrailDefinition>
-			<fBattleDistance>0.5</fBattleDistance>
-			<fRangedDeathTime>0.12</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop>LOOPSTEP_TANK</AudioRunTypeLoop>
-				<AudioRunTypeEnd>ENDSTEP_TANK</AudioRunTypeEnd>
-			</AudioRunSounds>
-			<SelectionSound>AS3D_UN_TANK_FORT</SelectionSound>
-			<ActionSound>AS3D_UN_TANK_FORT</ActionSound>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_ARCHER_CHINESE</Type>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Archer_Chinese/Archer_Chinese.nif</NIF>
-			<KFM>Art/Units/Archer_Chinese/Archer_Chinese.kfm</KFM>
-			<SHADERNIF>Art/Units/Archer_Chinese/Archer_Chinese_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>0.85</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_ARCHER_EURASIAN</Type>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Archer_Eurasian/Archer_Eurasian.nif</NIF>
-			<KFM>Art/Units/Archer_Eurasian/Archer_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Archer_Eurasian/Archer_Eurasian_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>0.85</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_MONGOL_JAVELIN_THROWER</Type>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Mongolian_JavelinThrower/Mongolian_JavelinThrower.nif</NIF>
-			<KFM>Art/Units/Mongolian_JavelinThrower/Mongolian_JavelinThrower.kfm</KFM>
-			<SHADERNIF>Art/Units/Mongolian_JavelinThrower/Mongolian_JavelinThrower_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_MONGOL_SETTLER_A</Type>
-			<fScale>0.46</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Mongol_Settler_Camp/Mongol_Settler_A.nif</NIF>
-			<KFM>Art/Units/Mongol_Settler_Camp/Mongol_Settler_A.kfm</KFM>
-			<SHADERNIF>Art/Units/Mongol_Settler_Camp/Mongol_Settler_A_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_MONGOL_SETTLER_B</Type>
-			<fScale>0.47</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Mongol_Settler_Camp/Mongol_Settler_B.nif</NIF>
-			<KFM>Art/Units/Mongol_Settler_Camp/Mongol_Settler_B.kfm</KFM>
-			<SHADERNIF>Art/Units/Mongol_Settler_Camp/Mongol_Settler_B.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>0.9</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_SPEARMAN_CHINESE</Type>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Spearman_Chinese/Spearman_Chinese.nif</NIF>
-			<KFM>Art/Units/Spearman_Chinese/Spearman_Chinese.kfm</KFM>
-			<SHADERNIF>Art/Units/Spearman_Chinese/Spearman_Chinese_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_SPEARMAN_EURASIAN</Type>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Spearman_Eurasian/Spearman_Eurasian.nif</NIF>
-			<KFM>Art/Units/Spearman_Eurasian/Spearman_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Spearman_Eurasian/Spearman_Eurasian_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_HORSEMAN_EURASIAN</Type>
-			<Button>,_,Art/Greenmod_atlas.dds,1,6</Button>
-			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Horseman_Eurasian/Horseman_Eurasian.nif</NIF>
-			<KFM>Art/Units/Horseman_Eurasian/Horseman_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Horseman_Eurasian/Horseman_Eurasian_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
-				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_TREASURE_UNIT</Type>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Treasure/Treasure.nif</NIF>
-			<KFM>Art/Units/Treasure/Treasure.kfm</KFM>
-			<SHADERNIF>Art/Units/Treasure/Treasure_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
-				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
-				<fShadowScale>1.5</fShadowScale>
-			</ShadowDef>
-			<TrailDefinition>
-				<Texture>Art/Shared/wheeltread.dds</Texture>
-				<fWidth>1.2</fWidth>
-				<fLength>180.0</fLength>
-				<fTaper>0.0</fTaper>
-				<fFadeStartTime>0.2</fFadeStartTime>
-				<fFadeFalloff>0.35</fFadeFalloff>
-			</TrailDefinition>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop>LOOPSTEP_WHEELS</AudioRunTypeLoop>
-				<AudioRunTypeEnd>ENDSTEP_WHEELS</AudioRunTypeEnd>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_COMPANION_CAVALRY</Type>
-			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
-				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!--
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_HYPASPISTS</Type>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Scenario/Greek_Hyapist/Greek_Hypaspist.nif</NIF>
-			<KFM>Art/Units/Scenario/Greek_Hyapist/Greek_Hypaspist.kfm</KFM>
-			<SHADERNIF>Art/Units/Scenario/Greek_Hyapist/Greek_Hypaspist_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		-->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
-		<!-- 2010-07-15: Restored by Josh.  I have NO IDEA where this is getting called from but something somewhere needs it.  Could be the main executable. -->
-		<!-- 2010-04-04: Unused UnitArtInfo -->
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KHMER_BALLISTA_ELEPHANT</Type>
 			<Button>Art/Interface/Buttons/Units/NU_khmer_ballista_elephant.dds</Button>
@@ -1074,9 +576,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Archer_england/Archer_Chinese_FX.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Archer_England/Archer_Chinese_FX.nif</NIF>
 			<KFM>Art/Units/Archer_Chinese/Archer_Chinese.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Archer_england/Archer_Chinese_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Archer_England/Archer_Chinese_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -1098,9 +600,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Archer_england/Archer_Chinese_FX_2.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Archer_England/Archer_Chinese_FX_2.nif</NIF>
 			<KFM>Art/Units/Archer_Chinese/Archer_Chinese.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Archer_england/Archer_Chinese_FX_2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Archer_England/Archer_Chinese_FX_2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -1122,9 +624,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Archer_england/Archer_Chinese_FX_3.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Archer_England/Archer_Chinese_FX_3.nif</NIF>
 			<KFM>Art/Units/Archer_Chinese/Archer_Chinese.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Archer_england/Archer_Chinese_FX_3.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Archer_England/Archer_Chinese_FX_3.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -2658,9 +2160,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/England_composite/archer_eurasian_fx.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Comp_England/archer_eurasian_fx.nif</NIF>
 			<KFM>Art/Units/Archer_Eurasian/Archer_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/England_composite/archer_eurasian_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Comp_England/archer_eurasian_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -3666,9 +3168,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Longbowman/Longbowman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Longbow_England/Longbowman.nif</NIF>
 			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Longbowman/Longbowman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Longbow_England/Longbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4986,9 +4488,9 @@
 			<fInterfaceScale>1.1</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/crossbowman_england/Crossbowman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Cross_England/Crossbowman.nif</NIF>
 			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/crossbowman_england/Crossbowman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Cross_England/Crossbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5259,30 +4761,6 @@
 				<fShadowScale>1.0</fShadowScale>
 			</ShadowDef>
 			<fBattleDistance>0.14</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_KOREA</Type>
-			<Button>Art/Interface/Buttons/Units/Crossbowman_asia.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Korea/Korean_Crossbowman/koreancrossbowmanfinal.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Korea/Korean_Crossbowman/koreancrossbowmanfinal.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
 			<bActAsRanged>1</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
@@ -6906,9 +6384,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Gebur (skirmisher)/Gebur.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Skirmish_England/Gebur.nif</NIF>
 			<KFM>Art/Units/Unique/Mali/Skirmisher/MaliSkirmisher.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Gebur (skirmisher)/Gebur.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Skirmish_England/Gebur.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -8850,9 +8328,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Greenjackets/BritishLightInfantry95RiflesGreenTr.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Light_England/BritishLightInfantry95RiflesGreenTr.nif</NIF>
 			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Greenjackets/BritishLightInfantry95RiflesGreenTr.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Light_England/BritishLightInfantry95RiflesGreenTr.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -11538,9 +11016,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Geoguth (militia)/Geoguth.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Militia_England/Geoguth.nif</NIF>
 			<KFM>Art/Units/Charlemagne_PapalSpearman/PapalSpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Geoguth (militia)/Geoguth.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Militia_England/Geoguth.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -14442,9 +13920,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Duguth (spearman)/Duguth.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Spear_England/Duguth.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Duguth (spearman)/Duguth.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Spear_England/Duguth.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -14466,9 +13944,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Duguth (spearman)/Duguth1.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Spear_England/Duguth1.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Duguth (spearman)/Duguth1.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Spear_England/Duguth1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -14490,9 +13968,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Duguth (spearman)/Duguth2.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Spear_England/Duguth2.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Duguth (spearman)/Duguth2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Spear_England/Duguth2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -14795,6 +14273,54 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_SPEARMAN_HUNGARY1</Type>
+			<Button>Art/Interface/Buttons/Units/spearman_europe.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/hungarian_spearman/hungaryspearmannewfinalfinal1.nif</NIF>
+			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_spearman/hungaryspearmannewfinalfinal1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_SPEARMAN_HUNGARY2</Type>
+			<Button>Art/Interface/Buttons/Units/spearman_europe.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/hungarian_spearman/hungaryspearmannewfinalfinal2.nif</NIF>
+			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_spearman/hungaryspearmannewfinalfinal2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SPEARMAN_INCA</Type>
 			<Button>Art/Interface/Buttons/Units/spearman_inca.dds</Button>
@@ -16578,9 +16104,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/norsewithshield/Unique_Sumerian_Vulture_FX.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Axe_England/Unique_Sumerian_Vulture_FX.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/norsewithshield/Unique_Sumerian_Vulture_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Axe_England/Unique_Sumerian_Vulture_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -16602,9 +16128,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/norsewithshield/Unique_Sumerian_Vulture_FX_2.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Axe_England/Unique_Sumerian_Vulture_FX_2.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/norsewithshield/Unique_Sumerian_Vulture_FX_2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Axe_England/Unique_Sumerian_Vulture_FX_2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -16626,9 +16152,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/norsewithshield/Unique_Sumerian_Vulture_FX_3.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Axe_England/Unique_Sumerian_Vulture_FX_3.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/norsewithshield/Unique_Sumerian_Vulture_FX_3.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Axe_England/Unique_Sumerian_Vulture_FX_3.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18570,9 +18096,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Thegn (swordsman)/Swordsman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Sword_England/Swordsman.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Thegn (swordsman)/Swordsman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Sword_England/Swordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18594,9 +18120,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Thegn (swordsman)/Swordsman1.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Sword_England/Swordsman1.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Thegn (swordsman)/Swordsman1.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Sword_England/Swordsman1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18618,9 +18144,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Thegn (swordsman)/Swordsman2.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Sword_England/Swordsman2.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Thegn (swordsman)/Swordsman2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Sword_England/Swordsman2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18906,9 +18432,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Korea/Korean_Swordsman/KoreanSwordsman2final.nif</NIF>
-			<KFM>Art/Units/Unique/Roman/Praetorian/Praetorian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Korea/Korean_Swordsman/KoreanSwordsman2final.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Korea/Korean_Swordsman/sword.nif</NIF>
+			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Korea/Korean_Swordsman/sword.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -19962,9 +19488,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Late_Swordsman_England/HeavySwordsman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Sword_Late_England/HeavySwordsman.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Late_Swordsman_England/HeavySwordsman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Sword_Late_England/HeavySwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -19986,9 +19512,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Late_Swordsman_England/HeavySwordsman1.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Sword_Late_England/HeavySwordsman1.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Late_Swordsman_England/HeavySwordsman1.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Sword_Late_England/HeavySwordsman1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -20010,9 +19536,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Late_Swordsman_England/HeavySwordsman2.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Sword_Late_England/HeavySwordsman2.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Late_Swordsman_England/HeavySwordsman2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Sword_Late_England/HeavySwordsman2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21426,9 +20952,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/billman/LightSpearman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Levy_England/LightSpearman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightSpearman/LightSpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/billman/LightSpearman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Levy_England/LightSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21498,9 +21024,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Hungary/hungarian_levy/hungaryaxeman_DogSoldierAnim.nif</NIF>
-			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_levy/hungaryaxeman_DogSoldierAnim.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Hungary/hungarian_levy/hungaryspearmannewfinalfinal.nif</NIF>
+			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_levy/hungaryspearmannewfinalfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21515,6 +21041,54 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_LEVY_HUNGARY1</Type>
+			<Button>Art/Interface/Buttons/Units/Levy.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/hungarian_levy/hungaryspearmannewfinalfinal1.nif</NIF>
+			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_levy/hungaryspearmannewfinalfinal1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_LEVY_HUNGARY2</Type>
+			<Button>Art/Interface/Buttons/Units/Levy.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/hungarian_levy/hungaryspearmannewfinalfinal2.nif</NIF>
+			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_levy/hungaryspearmannewfinalfinal2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LEVY_INDIA</Type>
 			<Button>Art/Interface/Buttons/Units/Levy.dds</Button>
@@ -21635,6 +21209,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_LEVY_KOREA1</Type>
+			<Button>Art/Interface/Buttons/Units/Levy_asia.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Korea/Korean_levy/koreanpikemannewfinal1.nif</NIF>
+			<KFM>Art/Units/Pikeman/Pikeman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Korea/Korean_levy/koreanpikemannewfinal1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LEVY_OTTOMAN</Type>
 			<Button>Art/Interface/Buttons/Units/Levy.dds</Button>
@@ -22602,9 +22200,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/pikeman_england/Pikeman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Pikeman_England/Pikeman.nif</NIF>
 			<KFM>Art/Units/Pikeman/Pikeman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/pikeman_england/Pikeman_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Pikeman_England/Pikeman_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -24402,9 +24000,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/engmaceman/maceman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Mace_England/maceman.nif</NIF>
 			<KFM>Art/Units/Swordsman_Chinese/Swordsman_Chinese.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/engmaceman/maceman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Mace_England/maceman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -24426,9 +24024,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/engmaceman/maceman1.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Mace_England/maceman1.nif</NIF>
 			<KFM>Art/Units/Swordsman_Chinese/Swordsman_Chinese.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/engmaceman/maceman1.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Mace_England/maceman1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -24450,9 +24048,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/engmaceman/maceman2.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_Mace_England/maceman2.nif</NIF>
 			<KFM>Art/Units/Swordsman_Chinese/Swordsman_Chinese.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/engmaceman/maceman2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_Mace_England/maceman2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -26346,9 +25944,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Baneret/HeavySwordsman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_FootKnight_England/HeavySwordsman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Baneret/HeavySwordsman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_FootKnight_England/HeavySwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -26370,9 +25968,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Baneret_v1/HeavySwordsman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_FootKnight_England1/HeavySwordsman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Baneret_v1/HeavySwordsman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_FootKnight_England1/HeavySwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -26394,9 +25992,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Baneret_v2/HeavySwordsman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LA_FootKnight_England2/HeavySwordsman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Baneret_v2/HeavySwordsman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LA_FootKnight_England2/HeavySwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -29996,9 +29594,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Norman_Knight/VikingHvyCavalryArmoredHorse.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Cata_England/VikingHvyCavalryArmoredHorse.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Norman_Knight/VikingHvyCavalryArmoredHorse.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Cata_England/VikingHvyCavalryArmoredHorse.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -30020,9 +29618,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Norman_Knight/VikingHvyCavalryArmoredHorse2.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Cata_England/VikingHvyCavalryArmoredHorse2.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Norman_Knight/VikingHvyCavalryArmoredHorse2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Cata_England/VikingHvyCavalryArmoredHorse2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -30044,9 +29642,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Norman_Knight/VikingHvyCavalryArmoredHorse3.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Cata_England/VikingHvyCavalryArmoredHorse3.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Norman_Knight/VikingHvyCavalryArmoredHorse3.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Cata_England/VikingHvyCavalryArmoredHorse3.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -31334,15 +30932,15 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_MEDIUM_CAVALRY_ENGLAND</Type>
-			<Button>Art/Interface/Buttons/Units/medium_cavalry_western.dds</Button>
+			<Type>ART_DEF_UNIT_IMPROVED_HORSEMAN_ENGLAND</Type>
+			<Button>Art/Interface/Buttons/Units/improved_horseman.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.80</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Medium Cavalry (Charlemagne_MountedInfantry)/MountedInfantry.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Horseman_Late_England/MountedInfantry.nif</NIF>
 			<KFM>Art/Units/Charlemagne_MountedInfantry/MountedInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Medium Cavalry (Charlemagne_MountedInfantry)/MountedInfantry_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Horseman_Late_England/MountedInfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -31357,6 +30955,54 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_IMPROVED_HORSEMAN_ENGLAND1</Type>
+			<Button>Art/Interface/Buttons/Units/improved_horseman.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/England/LC_Horseman_Late_England/MountedInfantry1.nif</NIF>
+			<KFM>Art/Units/Charlemagne_MountedInfantry/MountedInfantry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/LC_Horseman_Late_England/MountedInfantry1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_IMPROVED_HORSEMAN_ENGLAND2</Type>
+			<Button>Art/Interface/Buttons/Units/improved_horseman.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/England/LC_Horseman_Late_England/MountedInfantry2.nif</NIF>
+			<KFM>Art/Units/Charlemagne_MountedInfantry/MountedInfantry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/LC_Horseman_Late_England/MountedInfantry2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MEDIUM_CAVALRY_FRANCE</Type>
 			<Button>Art/Interface/Buttons/Units/medium_cavalry_western.dds</Button>
@@ -32276,9 +31922,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/engkn/engkn.nif</NIF>
-			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/engkn/engkn_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/LC_Knight_England/knight.nif</NIF>
+			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/LC_Knight_England/knight.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -32300,9 +31946,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/engkn_v1/engkn.nif</NIF>
-			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/engkn_v1/engkn_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/LC_Knight_England1/knight.nif</NIF>
+			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/LC_Knight_England1/knight.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -32324,9 +31970,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/engkn_v2/engkn.nif</NIF>
-			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/engkn_v2/engkn_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/LC_Knight_England2/knight.nif</NIF>
+			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/LC_Knight_England2/knight.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -32557,6 +32203,54 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_KNIGHT_HUNGARY1</Type>
+			<Button>Art/Interface/Buttons/Units/Knight_western.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/hungarian_knight/heavycavalry1.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_knight/heavycavalry1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_KNIGHT_HUNGARY2</Type>
+			<Button>Art/Interface/Buttons/Units/Knight_western.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/hungarian_knight/heavycavalry2.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_knight/heavycavalry2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KNIGHT_VENICE</Type>
 			<Button>Art/Interface/Buttons/Units/Knight_western.dds</Button>
@@ -34172,9 +33866,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Ironside/ironside.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Cuiras_England/ironside.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Ironside/ironside.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Cuiras_England/ironside.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -34196,9 +33890,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/england_late_cuirassier/cuirassierbr.nif</NIF>
-			<KFM>Art/Units/Unique/Russia/Cossack/RussianCossack.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/england_late_cuirassier/cuirassierbr.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/LC_Cuiras_Late_England/cuirassierbr.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/LC_Cuiras_Late_England/cuirassierbr.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -35468,9 +35162,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Lancer/cavalry.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Cavalry_England/cavalry.nif</NIF>
 			<KFM>Art/Units/cavalry/cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Lancer/cavalry.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Cavalry_England/cavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -39414,9 +39108,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Ribauldequin/Cannon.nif</NIF>
+			<NIF>Art/Units/Unique/England/LS_Bombard_England/Cannon.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Ribauldequin/Cannon.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LS_Bombard_England/Cannon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -39920,9 +39614,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/English_cannon/cannon.nif</NIF>
+			<NIF>Art/Units/Unique/England/LS_Cannon_England/cannon.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/English_cannon/cannon.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LS_Cannon_England/cannon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -40824,9 +40518,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/British Foot Artillery/British Foot.nif</NIF>
+			<NIF>Art/Units/Unique/England/LS_Cannon_Nap_England/British Foot.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/British Foot Artillery/British Foot.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LS_Cannon_Nap_England/British Foot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -41244,9 +40938,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/British_CW_cannon/cannon_fx.nif</NIF>
+			<NIF>Art/Units/Unique/England/LS_Cannon_XIX_England/cannon_fx.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/British_CW_cannon/cannon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LS_Cannon_XIX_England/cannon_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -41604,9 +41298,9 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/british_ww1_field_artillery/Artillery_fx.nif</NIF>
+			<NIF>Art/Units/Unique/England/LS_Artillery_Light_WW1_England/Artillery_fx.nif</NIF>
 			<KFM>Art/Units/Artillery/Artillery.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/british_ww1_field_artillery/Artillery_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LS_Artillery_Light_WW1_England/Artillery_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ArtilleryShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -41774,9 +41468,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/england_heavy_artillery/Artillery_fx.nif</NIF>
+			<NIF>Art/Units/Unique/England/LS_Artillery_Heavy_WW1_England/Artillery_fx.nif</NIF>
 			<KFM>Art/Units/Artillery/Artillery.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/england_heavy_artillery/Artillery_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LS_Artillery_Heavy_WW1_England/Artillery_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ArtilleryShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -41944,9 +41638,9 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/bishop/bishop.nif</NIF>
+			<NIF>Art/Units/Unique/England/LS_SPA_England/bishop.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Wespe/wespe.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/bishop/bishop.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LS_SPA_England/bishop.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ArtilleryShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -43440,9 +43134,9 @@
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Rolls_royce/rolls_royce.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Car_England/rolls_royce.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Lancia1ZM/Lancia1Z.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Rolls_royce/rolls_royce.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Car_England/rolls_royce.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ModernArmorShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -44873,9 +44567,9 @@
 			<fInterfaceScale>1.17</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Vickers_MK6/vickers_VI.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Tank_Light_England/vickers_VI.nif</NIF>
 			<KFM>Art/Units/Tank/Tank.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Vickers_MK6/vickers_VI.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Tank_Light_England/vickers_VI.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -46157,9 +45851,9 @@
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Mk_VI_Crusader_II/Crusader_II.nif</NIF>
-			<KFM>Art/Units/Unique/England/Mk_VI_Crusader_II/Crusader_II.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Mk_VI_Crusader_II/Crusader_II.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/LC_Tank_Med_England/Crusader_II.nif</NIF>
+			<KFM>Art/Units/Unique/England/LC_Tank_Med_England/Crusader_II.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/LC_Tank_Med_England/Crusader_II.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -47627,9 +47321,9 @@
 			<fInterfaceScale>1.17</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/A17_Tetrarch/A17Tetrarch.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Tank_Light_Late_England/A17Tetrarch.nif</NIF>
 			<KFM>Art/Units/Tank/Tank.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/A17_Tetrarch/A17Tetrarch.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Tank_Light_Late_England/A17Tetrarch.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -48292,9 +47986,9 @@
 			<fInterfaceScale>1.08</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Mk_VIII_Cromwell/Cavalier.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Tank_Med_Late_England/Cavalier.nif</NIF>
 			<KFM>Art/Units/Tank/Tank.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Mk_VIII_Cromwell/Cavalier.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Tank_Med_Late_England/Cavalier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -50602,9 +50296,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/chieftain/chieftain.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_MBT_England/chieftain.nif</NIF>
 			<KFM>Art/Units/ModernArmor/ModernArmor.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/chieftain/chieftain.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_MBT_England/chieftain.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ModernArmorShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -51617,9 +51311,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/ChallengerII/ChallengerII.nif</NIF>
-			<KFM>Art/Units/Unique/England/ChallengerII/ChallengerII.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/ChallengerII/ChallengerII.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/LC_MBT_Late_England/ChallengerII.nif</NIF>
+			<KFM>Art/Units/Unique/England/LC_MBT_Late_England/ChallengerII.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/LC_MBT_Late_England/ChallengerII.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -53151,9 +52845,9 @@
 			<fInterfaceScale>0.7</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Gazelle_England/gazelle.nif</NIF>
+			<NIF>Art/Units/Unique/England/LM_Gunship_England/gazelle.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Mi24/Mi24.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Gazelle_England/gazelle_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LM_Gunship_England/gazelle_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GunshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -53637,9 +53331,9 @@
 			<fInterfaceScale>0.7</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/AH64_UK/ah64.nif</NIF>
+			<NIF>Art/Units/Unique/England/LM_Gunship_Late_England/ah64.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Mi24/Mi24.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/AH64_UK/ah64_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LM_Gunship_Late_England/ah64_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GunshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -56479,9 +56173,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Horseman_england/Horseman_Eurasian.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Horseman_England/Horseman_Eurasian.nif</NIF>
 			<KFM>Art/Units/Horseman_Eurasian/Horseman_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Horseman_england/Horseman_Eurasian_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Horseman_England/Horseman_Eurasian_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -58855,9 +58549,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Hussar/Veteran_Dragoon.nif</NIF>
+			<NIF>Art/Units/Unique/England/LC_Hussar_England/Veteran_Dragoon.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Hussar/Veteran_Dragoon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Hussar_England/Veteran_Dragoon_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -59696,9 +59390,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Sopwith Camel/Camel.nif</NIF>
+			<NIF>Art/Units/Unique/England/AF_Biplane_England/Camel.nif</NIF>
 			<KFM>Art/Units/Fighter/Fighter.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Sopwith Camel/Camel.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/AF_Biplane_England/Camel.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/FighterShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -62523,9 +62217,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Gloster_meteor/Gloster_Meteor.nif</NIF>
+			<NIF>Art/Units/Unique/England/AF_Jet_Fighter_Early_England/Gloster_Meteor.nif</NIF>
 			<KFM>Art/Units/JetFighter/JetFighter.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Gloster_meteor/Gloster_Meteor.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/AF_Jet_Fighter_Early_England/Gloster_Meteor.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/JetFighterShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -63683,9 +63377,9 @@
 			<fInterfaceScale>0.7</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/F4_england/F4.nif</NIF>
+			<NIF>Art/Units/Unique/England/AF_Jet_Fighter_England/F4.nif</NIF>
 			<KFM>Art/Units/JetFighter/JetFighter.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/F4_england/F4.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/AF_Jet_Fighter_England/F4.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/JetFighterShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -64775,9 +64469,9 @@
 			<fInterfaceScale>0.7</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/tornado_British/Tornado.nif</NIF>
+			<NIF>Art/Units/Unique/England/AF_Multirole_England/Tornado.nif</NIF>
 			<KFM>Art/Units/JetFighter/JetFighter.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/tornado_British/Tornado.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/AF_Multirole_England/Tornado.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/JetFighterShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -65761,9 +65455,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Tornado_adv/mirage_f1.nif</NIF>
+			<NIF>Art/Units/Unique/England/AF_Jet_Fighter_Late_England/mirage_f1.nif</NIF>
 			<KFM>Art/Units/JetFighter/JetFighter.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Tornado_adv/mirage_f1.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/AF_Jet_Fighter_Late_England/mirage_f1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/JetFighterShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -66879,9 +66573,9 @@
 			<fInterfaceScale>0.6</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/HandleyPage/HandleyPage.nif</NIF>
+			<NIF>Art/Units/Unique/England/AB_Bomber_Early_England/HandleyPage.nif</NIF>
 			<KFM>Art/Units/Bomber/Bomber.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/HandleyPage/HandleyPage.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/AB_Bomber_Early_England/HandleyPage.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/FighterShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -67969,9 +67663,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/vulcan/AvroVulcan.nif</NIF>
+			<NIF>Art/Units/Unique/England/AB_Jet_Bomber_Strat_England/AvroVulcan.nif</NIF>
 			<KFM>Art/Units/StealthBomber/StealthBomber.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/vulcan/AvroVulcan.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/AB_Jet_Bomber_Strat_England/AvroVulcan.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/StealthBomberShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -68143,9 +67837,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/victor/victor.nif</NIF>
+			<NIF>Art/Units/Unique/England/AB_Jet_Bomber_Strat_Late_England/victor.nif</NIF>
 			<KFM>Art/Units/StealthBomber/StealthBomber.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/victor/victor.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/AB_Jet_Bomber_Strat_Late_England/victor.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/JetFighterShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -68810,9 +68504,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Mosquito/Mosquito.nif</NIF>
+			<NIF>Art/Units/Unique/England/AB_Bomber_Tac_England/Mosquito.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Mosquito/Mosquito.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Mosquito/Mosquito.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/AB_Bomber_Tac_England/Mosquito.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BomberShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -69791,9 +69485,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/B-57_england/B-57.nif</NIF>
+			<NIF>Art/Units/Unique/England/B-AB_Jet_Bomber_Tac_England/B-57.nif</NIF>
 			<KFM>Art/Units/StealthBomber/StealthBomber.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/B-57_england/B-57.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/B-AB_Jet_Bomber_Tac_England/B-57.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/FighterShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -71219,9 +70913,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/A39_Tortoise/A39Tortoise.nif</NIF>
+			<NIF>Art/Units/Unique/England/WU_Tank_Heavy_England/A39Tortoise.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LC_Tank_Early/Whippet.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/A39_Tortoise/A39Tortoise.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/WU_Tank_Heavy_England/A39Tortoise.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TankShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -72957,9 +72651,9 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/brig/dutch_east_india_man.nif</NIF>
-			<KFM>Art/Units/Unique/England/brig/dutch_east_india_man.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/brig/dutch_east_india_man_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/NS_Merchantman_England/dutch_east_india_man.nif</NIF>
+			<KFM>Art/Units/Unique/England/NS_Merchantman_England/dutch_east_india_man.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/NS_Merchantman_England/dutch_east_india_man_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleonShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -74145,9 +73839,9 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/carrack_eng/EE2_Carrack.nif</NIF>
+			<NIF>Art/Units/Unique/England/NS_Carrack_England/EE2_Carrack.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Carrack/Portugal_Carrack.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/carrack_eng/EE2_Carrack_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/NS_Carrack_England/EE2_Carrack_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CaravelShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -75058,9 +74752,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/ww1_dd_gb/ww1_dd_gb.nif</NIF>
-			<KFM>Art/Units/Unique/England/ww1_dd_gb/ww1_dd_gb.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/ww1_dd_gb/ww1_dd_gb.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/NM_DD_WW1_England/ww1_dd_gb.nif</NIF>
+			<KFM>Art/Units/Unique/England/NM_DD_WW1_England/ww1_dd_gb.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/NM_DD_WW1_England/ww1_dd_gb.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/DestroyerShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -75324,9 +75018,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/tribal_dd/HMS_Cossack.nif</NIF>
+			<NIF>Art/Units/Unique/England/NM_DD_WW2_England/HMS_Cossack.nif</NIF>
 			<KFM>Art/Units/Destroyer/Destroyer.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/tribal_dd/HMS_Cossack.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/NM_DD_WW2_England/HMS_Cossack.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/DestroyerShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -77383,9 +77077,9 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/British_Frigate_64/Ship_of_the_Line.nif</NIF>
+			<NIF>Art/Units/Unique/England/NS_Frigate_England/Ship_of_the_Line.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/SotL/Ship_of_the_Line.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/British_Frigate_64/Ship_of_the_Line.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/NS_Frigate_England/Ship_of_the_Line.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/FrigateShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -77915,9 +77609,9 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/ww1_cr_gb/ww1_cr_gb.nif</NIF>
-			<KFM>Art/Units/Unique/England/ww1_cr_gb/ww1_cr_gb.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/ww1_cr_gb/ww1_cr_gb.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/NM_CA_WW1_England/ww1_cr_gb.nif</NIF>
+			<KFM>Art/Units/Unique/England/NM_CA_WW1_England/ww1_cr_gb.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/NM_CA_WW1_England/ww1_cr_gb.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -78219,9 +77913,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/hms_sussex/Dido_class.nif</NIF>
+			<NIF>Art/Units/Unique/England/NM_CR_WW2_England/Dido_class.nif</NIF>
 			<KFM>Art/Units/Destroyer/Destroyer.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/hms_sussex/Dido_class.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/NM_CR_WW2_England/Dido_class.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/DestroyerShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -78599,9 +78293,9 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/British_SotL_104guns/Ship_of_the_line.nif</NIF>
+			<NIF>Art/Units/Unique/England/NS_SotL_England/Ship_of_the_line.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/SotL/Ship_of_the_Line.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/British_SotL_104guns/Ship_of_the_line_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/NS_SotL_England/Ship_of_the_line_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/FrigateShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -79093,9 +78787,9 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/HMS_Canopus/Bronenosets.nif</NIF>
+			<NIF>Art/Units/Unique/England/NM_BB_Pre_England/Bronenosets.nif</NIF>
 			<KFM>Art/Units/Unique/Default/NM_Predreadnought/Bronenosets.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/HMS_Canopus/Bronenosets.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/NM_BB_Pre_England/Bronenosets.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/DestroyerShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -79511,9 +79205,9 @@
 			<fInterfaceScale>0.6</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/HMS_Dreadnought/Dreadnought.nif</NIF>
-			<KFM>Art/Units/Unique/England/HMS_Dreadnought/Dreadnought.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/HMS_Dreadnought/Dreadnought.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/NM_BB_WW1_England/Dreadnought.nif</NIF>
+			<KFM>Art/Units/Unique/England/NM_BB_WW1_England/Dreadnought.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/NM_BB_WW1_England/Dreadnought.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -79853,9 +79547,9 @@
 			<fInterfaceScale>0.5</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/kgvbattleship/Battleship.nif</NIF>
-			<KFM>Art/Units/Unique/England/kgvbattleship/battleship.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/kgvbattleship/Battleship.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/NM_BB_WW2_England/Battleship.nif</NIF>
+			<KFM>Art/Units/Unique/England/NM_BB_WW2_England/battleship.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/NM_BB_WW2_England/Battleship.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -80195,9 +79889,9 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/ark_royal/Ark_Royal.nif</NIF>
+			<NIF>Art/Units/Unique/England/NM_CV_WW2_England/Ark_Royal.nif</NIF>
 			<KFM>Art/Units/Carrier/Carrier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/ark_royal/Ark_Royal.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/NM_CV_WW2_England/Ark_Royal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/Unique/Japan/shokaku/earlycarriershadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -80528,9 +80222,9 @@
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/ww1_ss_gb/ww1_ss_gb.nif</NIF>
-			<KFM>Art/Units/Unique/England/ww1_ss_gb/ww1_ss_gb.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/ww1_ss_gb/ww1_ss_gb.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/NM_SS_WW1_England/ww1_ss_gb.nif</NIF>
+			<KFM>Art/Units/Unique/England/NM_SS_WW1_England/ww1_ss_gb.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/NM_SS_WW1_England/ww1_ss_gb.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -80673,9 +80367,9 @@
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/ww2_ss_gb/t.nif</NIF>
+			<NIF>Art/Units/Unique/England/NM_SS_WW2_England/t.nif</NIF>
 			<KFM>Art/Units/Submarine/Submarine.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/ww2_ss_gb/t.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/NM_SS_WW2_England/t.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -81106,9 +80800,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/astutesub/AstuteSub.nif</NIF>
-			<KFM>Art/Units/Unique/England/astutesub/AstuteSub.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/astutesub/AstuteSub_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/NM_SS_Nuclear_England/AstuteSub.nif</NIF>
+			<KFM>Art/Units/Unique/England/NM_SS_Nuclear_England/AstuteSub.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/NM_SS_Nuclear_England/AstuteSub_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -82888,6 +82582,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_WORKER_MEDIEVAL_KOREA</Type>
+			<Button>Art/Interface/Buttons/Units/worker_med_japan.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Korea/LN_Worker_Medieval_Korea/worker.nif</NIF>
+			<KFM>Art/Units/Worker/Worker.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Korea/LN_Worker_Medieval_Korea/worker.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.9</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WORKER_ANCIENT_MIDEAST_NEW</Type>
 			<Button>Art/Interface/Buttons/Units/Worker_mideast.dds</Button>
@@ -86890,9 +86608,9 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/MOW/Man_O_War.nif</NIF>
-			<KFM>Art/Units/Unique/England/MOW/Man_O_War.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/MOW/Man_O_War_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/NU_MOW/Man_O_War.nif</NIF>
+			<KFM>Art/Units/Unique/England/NU_MOW/Man_O_War.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/NU_MOW/Man_O_War_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/FrigateShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -86976,9 +86694,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Early_Royal_Marine/captain.nif</NIF>
+			<NIF>Art/Units/Unique/England/NU_Early_Royal_Marine/captain.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Marine_Pistol/captain.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Early_Royal_Marine/captain.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/NU_Early_Royal_Marine/captain.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -87000,9 +86718,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/late_royal_marine/Infantry.nif</NIF>
-			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/late_royal_marine/Infantry.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/England/NU_Late_Royal_Marine/marine.nif</NIF>
+			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/NU_Late_Royal_Marine/marine.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -87233,6 +86951,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_FRANCE_GENDARME</Type>
+			<Button>Art/Interface/Buttons/Units/NU_france_gendarme.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/French/NU_France_Gendarme/HeavyCavalry.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/French/NU_France_Gendarme/HeavyCavalry.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GERMAN_FLAMETHROWER</Type>
 			<Button>Art/Interface/Buttons/Units/NU_german_flamethrower.dds</Button>
@@ -90412,9 +90154,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/musketman_england/ImperialMusket.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Musket_England/ImperialMusket.nif</NIF>
 			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/musketman_england/ImperialMusket_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Musket_England/ImperialMusket_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91900,9 +91642,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Regular/rifleman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Fus_Late_England/rifleman.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Regular/rifleman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Fus_Late_England/rifleman_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -93628,9 +93370,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/brrm/rifleman.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Rifle_England/rifleman.nif</NIF>
 			<KFM>Art/Units/Rifleman/Rifleman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/brrm/rifleman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Rifle_England/rifleman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -95500,9 +95242,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Infantry_British/infantry.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Inf_WW2_England/infantry.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Infantry_British/infantry.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Inf_WW2_England/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -96484,9 +96226,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/CW_Infantry_England/marines.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Inf_CW_England/marines.nif</NIF>
 			<KFM>Art/Units/Marine/Marines.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/CW_Infantry_England/marines.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Inf_CW_England/marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -97084,9 +96826,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/England_modern_infantry/marine.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Inf_Mod_England/marine.nif</NIF>
 			<KFM>Art/Units/Unique/America/NavySEAL/NavySeal.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/England_modern_infantry/marine.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Inf_Mod_England/marine.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -99523,9 +99265,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/APC_Saracen/BMP.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Inf_Mech_England/BMP.nif</NIF>
 			<KFM>Art/Units/Unique/Shared/LI_Inf_IFV_BMP1/BMP.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/APC_Saracen/BMP.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Inf_Mech_England/BMP.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/MechInfantryShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -99721,9 +99463,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/IFV_Warrior/mechanizedinfantry.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Inf_IFV_England/mechanizedinfantry.nif</NIF>
 			<KFM>Art/Units/MechanizedInfantry/MechanizedInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/IFV_Warrior/mechanizedinfantry.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Inf_IFV_England/mechanizedinfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/MechInfantryShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -101587,9 +101329,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/home_guard (conscript_england)/infantry.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Conscript_England/infantry.nif</NIF>
 			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/home_guard (conscript_england)/infantry.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Conscript_England/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -102859,9 +102601,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/AT_England/AntiTankInfantry.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_AT_Late_England/AntiTankInfantry.nif</NIF>
 			<KFM>Art/Units/AntiTankInfantry/AntiTankInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/AT_England/AntiTankInfantry.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_AT_Late_England/AntiTankInfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -103852,9 +103594,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/sam_rpg_England/SAMInfantry.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_SAM_England/SAMInfantry.nif</NIF>
 			<KFM>Art/Units/Unique/Shared/LI_SAM_East/SAMInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/sam_rpg_England/SAMInfantry.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_SAM_England/SAMInfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -103876,9 +103618,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Minigun_England/Machinegunner.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Minigun_England/Machinegunner.nif</NIF>
 			<KFM>Art/Units/MachineGun/MachineGunner.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Minigun_England/Machinegunner.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Minigun_England/Machinegunner.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -104806,9 +104548,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/grenadier_eng/grenadier.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Gren_England/grenadier.nif</NIF>
 			<KFM>Art/Units/grenadier/grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/grenadier_eng/grenadier_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Gren_England/grenadier_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -105958,9 +105700,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/England_Marine/Marines2.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Marine_England/Marines2.nif</NIF>
 			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/England_Marine/Marines2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Marine_England/Marines2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -106390,9 +106132,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/english_paratrooper/engpt.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Para_England/engpt.nif</NIF>
 			<KFM>Art/Units/Paratrooper/Paratrooper.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/english_paratrooper/engpt.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Para_England/engpt.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Neck</ShadowAttachNode>
@@ -106798,9 +106540,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/British_SAS_2/special.nif</NIF>
+			<NIF>Art/Units/Unique/England/LI_Spec_England/special.nif</NIF>
 			<KFM>Art/Units/Paratrooper/Paratrooper.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/British_SAS_2/special.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Spec_England/special.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -107926,9 +107668,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Engineer/Engineer.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_Europe/LN_Engineer_Europe/Engineer.nif</NIF>
 			<KFM>Art/Units/GreatPeople/Engineer/Engineer.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Engineer/Engineer_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Europe/LN_Engineer_Europe/Engineer_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -108910,9 +108652,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/MSwordsman_Heavy/Warlord_Ancient_FX.nif</NIF>
+			<NIF>Art/Units/Unique/England/LN_Gen_Med_England/Warlord_Ancient_FX.nif</NIF>
 			<KFM>Art/Units/Warlord_Ancient/Warlord_Ancient.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/MSwordsman_Heavy/Warlord_Ancient_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LN_Gen_Med_England/Warlord_Ancient_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -109366,9 +109108,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/England/Warlord_Modern/Montgomery.nif</NIF>
+			<NIF>Art/Units/Unique/England/LN_Gen_Mod_England/Montgomery.nif</NIF>
 			<KFM>Art/Units/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/Warlord_Modern/Montgomery.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LN_Gen_Mod_England/Montgomery.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>

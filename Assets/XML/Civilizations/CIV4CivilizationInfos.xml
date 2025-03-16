@@ -6796,7 +6796,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MEDIUM_CAVALRY</UnitClassType>
-					<UnitType>UNIT_MEDIUM_CAVALRY_ENGLAND</UnitType>
+					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_IMPROVED_HORSE_ARCHER</UnitClassType>
@@ -6804,7 +6804,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_IMPROVED_HORSEMAN</UnitClassType>
-					<UnitType>NONE</UnitType>
+					<UnitType>UNIT_IMPROVED_HORSEMAN_ENGLAND</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_PISTOLIER</UnitClassType>
@@ -8125,6 +8125,10 @@
 					<UnitClassType>UNITCLASS_FRANCE_ONLY_2</UnitClassType>
 					<UnitType>UNIT_FRANCE_CAROLINGEAN_PALADIN</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_FRANCE_ONLY_3</UnitClassType>
+					<UnitType>UNIT_FRANCE_GENDARME</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_TRIREME</UnitClassType>
 					<UnitType>UNIT_TRIREME_NORDIC</UnitType>

@@ -5272,7 +5272,7 @@ int CvCity::getWarWearinessPercentAnger() const
 	iAnger = GET_PLAYER(getOwnerINLINE()).getWarWearinessPercentAnger();
 
 	iAnger *= std::max(0, (getWarWearinessModifier() + GET_PLAYER(getOwnerINLINE()).getWarWearinessModifier() + 100));
-	iAnger /= 100;
+	iAnger /= 200;
 
 	return iAnger;
 }
@@ -16542,6 +16542,18 @@ void CvCity::doProduction(bool bAllowNoProduction)
 
 	if (!isHuman() || isProductionAutomated())
 	{
+		if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
+		{
+			int iMargin = 0;
+			int iCitySeparatism = getCitySeparatism();
+			int iCitySeparatismTemp = getCitySeparatismTemp();
+
+			if (iCitySeparatism - iCitySeparatismTemp > iMargin)
+			{
+				AI_setChooseProductionDirty(true);
+			}
+		}
+
 		if (!isProduction() || isProductionProcess() || AI_isChooseProductionDirty())
 		{
 			AI_chooseProduction();

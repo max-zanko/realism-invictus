@@ -638,6 +638,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_IMPROVED_HORSEMAN_ENGLAND</Tag>
+		<English>Late Horseman (Chevauchée)</English>
+		<German>
+			<Text>Chevauchée</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_HORSEMAN_INDIA</Tag>
 		<English>Late Horseman (Maratha Lancer)</English>
 		<German>

@@ -927,6 +927,24 @@ void CvCityAI::AI_chooseProduction()
 
 	if( gCityLogLevel >= 3 ) logBBAI("      City %S pop %d considering new production: iProdRank %d, iBuildUnitProb %d%s, iBestBuildingValue %d", getName().GetCString(), getPopulation(), iProductionRank, iBuildUnitProb, bUnitExempt?"*":"", iBestBuildingValue);
 
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
+	{
+		int iMargin = -10;
+		int iCitySeparatism = getCitySeparatism();
+		int iCitySeparatismTemp = getCitySeparatismTemp();
+		
+		logBBAI("      City %S considers more units to fight separatism immediately: iCitySeparatism %d, iCitySeparatismTemp %d", getName().GetCString(), iCitySeparatism, iCitySeparatismTemp);
+
+		if (iCitySeparatism - iCitySeparatismTemp > iMargin)
+		{
+			logBBAI("      City %S needs more units to fight separatism immediately", getName().GetCString());
+			if (AI_chooseUnit(UNITAI_CITY_DEFENSE, (iCitySeparatism - iCitySeparatismTemp - iMargin) * 10, true))
+			{
+				return;
+			}
+		}
+	}
+
 	// if we need to pop borders, then do that immediately if we have drama and can do it
 	if (getCultureLevel() <= 1)
 	{
@@ -3320,7 +3338,7 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 // Note: a lot of this function has been restructured / rewritten for K-Mod
 // MOD - START - Free Units May Consume Food
 //UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes eIgnoreAdvisor)
-UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes eIgnoreAdvisor, bool bIgnoreUnitFoodConsumption)
+UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes eIgnoreAdvisor, bool bIgnoreUnitFoodConsumption, bool bIgnoreCombatInferiority)
 // MOD - END - Free Units May Consume Food
 {
 	PROFILE_FUNC();
@@ -3410,8 +3428,11 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 		// 	continue;
 
 		// MOD - START - Better Nukes
-		if ((eUnitAI != UNITAI_ICBM && iValue < iBestBaseValue * 2 / 3) || (eUnitAI == UNITAI_EXPLORE && iValue < iBestBaseValue))
-			continue;
+		if (!bIgnoreCombatInferiority)
+		{
+			if ((eUnitAI != UNITAI_ICBM && iValue < iBestBaseValue * 2 / 3) || (eUnitAI == UNITAI_EXPLORE && iValue < iBestBaseValue))
+				continue;
+		}
 		// MOD - END - Better Nukes
 
 		const CvUnitInfo& kUnitInfo = GC.getUnitInfo(eLoopUnit);
@@ -4228,7 +4249,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 	bool bCulturalTrouble = (iCultureValue < 50);
 	
 	int iRevoltRisk = getCitySeparatism() - getCitySeparatismTemp();
-	bool bRevoltTrouble = (iRevoltRisk > 0);
+	bool bRevoltTrouble = !GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS) && (iRevoltRisk > -20);
 
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      03/08/10                                jdog5000      */
@@ -7436,9 +7457,28 @@ int CvCityAI::AI_neededDefenders()
 		}
 	}
 	
-	if ((getCitySeparatism() - getCitySeparatismUnit()) > 0)
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
 	{
-		iDefenders += std::max(getCitySeparatism()/5, 3);
+		int iMargin = -20;
+		int iUnitReduction = 5;
+		int iCitySeparatism = getCitySeparatism();
+		int iCitySeparatismTemp = getCitySeparatismTemp();
+		int iCitySeparatismUnit = getCitySeparatismUnit();
+
+		// Python script has "CyGame().getCurrentEra() < 3 and self.iLeaderEra < 4", but here we consider one era earlier to give time for AI to adapt
+		if (GC.getGameINLINE().getCurrentEra() < 2 && GET_PLAYER(getOwnerINLINE()).getCurrentEra() < 3)
+		{
+			iMargin = -15;
+			iUnitReduction = 10;
+		}
+
+		logBBAI("      City %S checks if it needs to get more defenders due to separatism: iMargin %d, iUnitReduction %d, iDefenders %d, iCitySeparatism %d, iCitySeparatismTemp %d, iCitySeparatismUnit %d", getName().GetCString(), iMargin, iUnitReduction, iDefenders, iCitySeparatism, iCitySeparatismTemp, iCitySeparatismUnit);
+		
+		if ((iCitySeparatism - iCitySeparatismTemp - iCitySeparatismUnit) > iMargin)
+		{
+			iDefenders = std::max(iDefenders, (iCitySeparatism - iCitySeparatismTemp - iCitySeparatismUnit - iMargin) / iUnitReduction);
+			logBBAI("      City %S requested more defenders due to separatism: iDefenders %d", getName().GetCString(), iDefenders);
+		}
 	}
 	
 	iDefenders = std::max(iDefenders, AI_minDefenders());
@@ -9664,13 +9704,13 @@ void CvCityAI::AI_doEmphasize()
 }
 
 
-bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI, int iOdds)
+bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI, int iOdds, bool bIgnoreCombatInferiority)
 {
 	UnitTypes eBestUnit;
 
 	if (eUnitAI != NO_UNITAI)
 	{
-		eBestUnit = AI_bestUnitAI(eUnitAI);
+		eBestUnit = AI_bestUnitAI(eUnitAI, false, NO_ADVISOR, true, true);
 	}
 	else
 	{

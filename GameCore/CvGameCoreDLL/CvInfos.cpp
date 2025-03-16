@@ -9785,8 +9785,9 @@ m_piDetrimentTypes(NULL),
 // MOD - END - Detriments
 // MOD - START - Relation Caching
 m_iNumUnitTypes(0),
-m_piUnitTypes(NULL)
+m_piUnitTypes(NULL),
 // MOD - END - Relation Caching
+m_bRoleLimited(false)
 {
 }
 
@@ -9897,6 +9898,11 @@ int CvUnitClassInfo::getNumUnitTypes() const
 }
 // MOD - END - Relation Caching
 
+bool CvUnitClassInfo::isRoleLimited() const
+{
+	return m_bRoleLimited;
+}
+
 // MOD - START - Unit Roles
 int CvUnitClassInfo::getRoles(int i) const
 {
@@ -9940,8 +9946,9 @@ bool CvUnitClassInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iMaxTeamInstances, "iMaxTeamInstances");
 	pXML->GetChildXmlValByName(&m_iMaxPlayerInstances, "iMaxPlayerInstances");
 	pXML->GetChildXmlValByName(&m_iInstanceCostModifier, "iInstanceCostModifier");
+	pXML->GetChildXmlValByName(&m_iRoleCostModifier, "iRoleCostModifier");	
 	// MOD - START - Unit Roles
-	pXML->GetChildXmlValByName(&m_iRoleCostModifier, "iRoleCostModifier");
+	pXML->GetChildXmlValByName(&m_bRoleLimited, "bRoleLimited");
 	// MOD - END - Unit Roles
 
 	CvString szTextVal;
