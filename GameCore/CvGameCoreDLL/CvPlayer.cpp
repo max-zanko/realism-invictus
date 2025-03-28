@@ -15457,7 +15457,7 @@ bool CvPlayer::isUnitClassMaxedOut(UnitClassTypes eIndex, int iExtra) const
 		for (int iMem = 0; iMem < kUnitClass.getNumRoles(); iMem++)
 		{		
 			UnitRoleTypes eUnitRole = (UnitRoleTypes)kUnitClass.getRoles(iMem);
-			if (getUnitRoleCountPlusMaking(eUnitRole) >= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances())
+			if (getUnitRoleCount(eUnitRole) >= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances())
 			{
 				bMaxed = true;
 			}
