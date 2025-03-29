@@ -36,7 +36,6 @@ class Revolutions:
 	def checkRevolutions(self, iPlayer):
 		pPlayer = gc.getPlayer(iPlayer)
 		if pPlayer.isBarbarian(): return
-		if pPlayer.getNumCities() < 2: return
 		pPlayer.calculateRevModifier() 
 		iGlobalModifer = pPlayer.getRevModifier()
 		(loopCity, iter) = pPlayer.firstCity(False)
@@ -44,6 +43,7 @@ class Revolutions:
 			iRevolution = self.countRevolution(loopCity, iPlayer, iGlobalModifer)
 			loopCity.changeCitySeparatism(iRevolution)
 			if iRevolution >= self.iDangerZone:
+				if pPlayer.getNumCities() < 2: return
 				if CyGame().getSorenRandNum(self.iMaxZone, "Revolution") < iRevolution:
 					if loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_RIOTS")) == 0 and loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_UNREST")) == 0:
 						loopCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_UNREST"), 1)
@@ -184,8 +184,6 @@ class Revolutions:
 		iRevolutionNeg += self.getRevPopulation(pCity, iPlayer)
 		iRevolutionNeg *= (100 + iGlobalModifer) 
 		iRevolutionNeg /= 100
-		iDebug = iGlobalModifer
-		iDebug2 = iRevolutionNeg
 		return int(iRevolutionNeg)
 		
 	def getTempRev(self, pCity, iPlayer, iGlobalModifer):
