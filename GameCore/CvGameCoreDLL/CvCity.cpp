@@ -877,8 +877,6 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	}
 	
 	m_iCitySeparatism = 0;
-	m_iCitySeparatismTemp = 0;
-	m_iCitySeparatismUnit = 0;
 }
 
 
@@ -17468,8 +17466,6 @@ void CvCity::read(FDataStreamBase* pStream)
 	}
 	
 	pStream->Read(&m_iCitySeparatism);
-	pStream->Read(&m_iCitySeparatismTemp);
-	pStream->Read(&m_iCitySeparatismUnit);
 }
 
 void CvCity::write(FDataStreamBase* pStream)
@@ -17765,8 +17761,6 @@ void CvCity::write(FDataStreamBase* pStream)
 	}
 	
 	pStream->Write(m_iCitySeparatism);
-	pStream->Write(m_iCitySeparatismTemp);
-	pStream->Write(m_iCitySeparatismUnit);
 }
 
 
@@ -19764,20 +19758,234 @@ void CvCity::changeCitySeparatism(int iChange)
 
 int CvCity::getCitySeparatismTemp() const
 {
-	return m_iCitySeparatismTemp;
+	int iBuilding = 0;
+	int iI = 0;
+	
+	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI)));
+		if (eLoopBuilding != NO_BUILDING)
+		{
+			if ((GC.getBuildingInfo(eLoopBuilding).getSeparatism() > 0) && (GC.getBuildingInfo(eLoopBuilding).getTimer() > 0))
+			{
+				iBuilding += getNumActiveBuilding(eLoopBuilding) * GC.getBuildingInfo(eLoopBuilding).getSeparatism();
+			}
+		}
+	}	
+	
+	return iBuilding;
 }
 
-void CvCity::changeCitySeparatismTemp(int iChange)
+int CvCity::getCitySeparatismHappy() const
 {
-	m_iCitySeparatismTemp = iChange;
+	return std::max(0,((unhappyLevel() - happyLevel()) * GC.getDefineINT("SEPARATISM_HAPPINESS")));
 }
 
-int CvCity::getCitySeparatismUnit() const
+int CvCity::getCitySeparatismHealth() const
 {
-	return m_iCitySeparatismUnit;
+	return std::max(0,((badHealth() - goodHealth()) * GC.getDefineINT("SEPARATISM_HEALTH")));
 }
 
-void CvCity::changeCitySeparatismUnit(int iChange)
+int CvCity::getCitySeparatismReligion() const
 {
-	m_iCitySeparatismUnit = iChange;
+	int iEraModifier = 100;
+	int iReligionNeg = 0;
+	int iI = 0;	
+	
+	if ((GC.getGameINLINE().getSeparatismEra() < 2) || (GC.getGameINLINE().getSeparatismEra() > 3))
+	{
+		iEraModifier = 50;
+	}
+	
+	ReligionTypes eStateReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
+	if (NO_RELIGION != eStateReligion)
+	{
+		for (iI = 0; iI < GC.getNumReligionInfos(); iI++)
+		{
+			if (isHasReligion((ReligionTypes)iI))
+			{
+				if (iI != eStateReligion)
+				{
+					iReligionNeg += GC.getDefineINT("SEPARATISM_RELIGION");
+				}
+			}
+			if (!isHasReligion((ReligionTypes)iI))
+			{
+				if (iI == eStateReligion)
+				{
+					iReligionNeg += GC.getDefineINT("SEPARATISM_RELIGION");
+				}
+			}
+		}
+	}	
+	
+	if (iReligionNeg > 0)
+	{
+		iReligionNeg *= iEraModifier;
+		iReligionNeg /= 100;
+	}
+	
+	return iReligionNeg;
+}
+
+int CvCity::getCitySeparatismNationality() const
+{
+	int iEraModifier = 100; 
+	int iNationalityNeg = 0;
+	int iEra = GC.getGameINLINE().getSeparatismEra();
+	
+	if ((iEra == 0) || (iEra > 5))
+	{
+		iEraModifier = 50;
+	}
+	
+	if (iEra == 4)
+	{
+		iEraModifier = 150;
+	}
+	
+	iNationalityNeg = (100 - plot()->calculateCulturePercent(getOwnerINLINE())) * GC.getDefineINT("SEPARATISM_NATIONALITY_TIMES_100") / 100;
+	
+	if (iNationalityNeg > 0)
+	{
+		iNationalityNeg *= iEraModifier;
+		iNationalityNeg /= 100;
+	}
+	
+	return iNationalityNeg;
+}
+
+int CvCity::getCitySeparatismOccupation() const
+{
+	return (getOccupationTimer() * GC.getDefineINT("SEPARATISM_OCCUPATION"));
+}
+
+int CvCity::getCitySeparatismBuildingsNegative() const
+{
+	int iBuildingNeg = 0;
+	int iI = 0;
+	
+	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI)));
+		if (eLoopBuilding != NO_BUILDING)
+		{
+			if (GC.getBuildingInfo(eLoopBuilding).getSeparatism() > 0)
+			{
+				iBuildingNeg += getNumActiveBuilding(eLoopBuilding) * GC.getBuildingInfo(eLoopBuilding).getSeparatism();
+			}
+		}
+	}
+	
+	return iBuildingNeg;
+}
+
+int CvCity::getCitySeparatismPopulation() const
+{
+	int iEraModifier = 100; 
+	int iPopulationNeg = 0;
+	int iEra = GC.getGameINLINE().getSeparatismEra();
+	
+	if (iEra > 3)
+	{
+		CvCity* pCapital = GET_PLAYER(getOwnerINLINE()).getCapitalCity();
+		if ((pCapital) && (pCapital->area() != area()))
+		{
+			iEraModifier = 200;
+		}
+	}
+	
+	iPopulationNeg = getPopulation() * GC.getDefineINT("SEPARATISM_POPULATION_TIMES_100") / 100;
+	iPopulationNeg *= iEraModifier;
+	iPopulationNeg /= 100;
+	
+	return iPopulationNeg;
+}
+
+int CvCity::getCitySeparatismNegatives() const
+{
+	int iRevolutionNeg = 0;
+	CvPlayer& kPlayer = GET_PLAYER(getOwnerINLINE());
+	iRevolutionNeg += getCitySeparatismHappy();
+	iRevolutionNeg += getCitySeparatismHealth();
+	iRevolutionNeg += getCitySeparatismReligion();
+	iRevolutionNeg += getCitySeparatismNationality();
+	iRevolutionNeg += getCitySeparatismOccupation();
+	iRevolutionNeg += getCitySeparatismBuildingsNegative();
+	iRevolutionNeg += getCitySeparatismPopulation();
+	iRevolutionNeg *= (100 + kPlayer.getRevModifier()) ;
+	iRevolutionNeg /= 100;
+	return iRevolutionNeg;
+}
+
+int CvCity::getCitySeparatismDefenders() const
+{
+	int iEraModifier = 100; 
+	int iDefenders = getMilitaryHappinessUnits();
+	int iEra = GC.getGameINLINE().getSeparatismEra();
+
+	if (iEra < 3)
+	{
+		iEraModifier = 200;
+	}
+	
+	if (iDefenders > 0)
+	{
+		iDefenders *= GC.getDefineINT("SEPARATISM_UNIT");
+		iDefenders *= iEraModifier;
+		iDefenders /= 100;
+	}
+	
+	return iDefenders;
+}
+
+int CvCity::getCitySeparatismCivics() const
+{
+	int iCivic = 0;
+	int iI = 0;
+	
+	for (iI = 0; iI < GC.getNumCivicInfos(); iI++)
+	{
+		if (GET_PLAYER(getOwnerINLINE()).isCivic((CivicTypes)iI))
+		{
+			iCivic += GC.getCivicInfo((CivicTypes)iI).getGlobalSeparatism();
+		}
+	}
+	
+	return iCivic;
+}
+
+int CvCity::getCitySeparatismBuildingsPositive() const
+{
+	int iBuildingPos = 0;
+	int iI = 0;
+	
+	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI)));
+		if (eLoopBuilding != NO_BUILDING)
+		{
+			if (GC.getBuildingInfo(eLoopBuilding).getSeparatism() < 0)
+			{
+				iBuildingPos += getNumActiveBuilding(eLoopBuilding) * GC.getBuildingInfo(eLoopBuilding).getSeparatism();
+			}
+		}
+	}
+	
+	return iBuildingPos;
+}
+
+int CvCity::getCitySeparatismEspionage() const
+{
+	return (getCommerceRate(COMMERCE_ESPIONAGE) * GC.getDefineINT("SEPARATISM_ESPIONAGE"));
+}
+
+int CvCity::getCitySeparatismPositives() const
+{
+	int iRevolutionPos = 0;
+	iRevolutionPos += getCitySeparatismDefenders();
+	iRevolutionPos += getCitySeparatismCivics();
+	iRevolutionPos += getCitySeparatismBuildingsPositive();
+	iRevolutionPos += getCitySeparatismEspionage();
+	return iRevolutionPos;
 }

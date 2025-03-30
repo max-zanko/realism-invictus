@@ -6,9 +6,6 @@ import ScreenInput
 import CvScreenEnums
 import string
 import CvScreensInterface
-## Revolutions ##
-import Revolutions
-## Revolutions ##
 # globals
 gc = CyGlobalContext()
 ArtFileMgr = CyArtFileMgr()
@@ -314,12 +311,7 @@ class CvCivicsScreen:
 			szHelpText = localText.getText("TXT_KEY_CIVICS_SCREEN_NO_UPKEEP", ())
 
 		szHelpText += CyGameTextMgr().parseCivicInfo(iCivic, False, True, True)
-## Revolutions ##
-		if (not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS)):
-			for i in Revolutions.Revolutions().Civics:
-				if gc.getCivicInfo(iCivic).getType() == i[0]:
-					szHelpText += u"\n%s%+d %s</font>" %(CyTranslator().getText("[ICON_BULLET]", ()), i[1], CyTranslator().getText("TXT_KEY_REVOLUTION_CIVIC_HELP", ()))
-## Revolutions ##
+		
 		fX = self.HEADINGS_SPACING  + (self.HEADINGS_WIDTH + self.HEADINGS_SPACING) * iCivicOption
 
 		screen.setLabel(self.HELP_HEADER_NAME + str(iCivicOption), "Background",  u"<font=3>" + gc.getCivicInfo(self.m_paeDisplayCivics[iCivicOption]).getDescription().upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, fX + self.HEADINGS_WIDTH/2, self.HELP_TOP + self.TEXT_MARGIN, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )

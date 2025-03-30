@@ -639,6 +639,7 @@ void CyInfoPythonInterface1()
 		.def("getInsideCityCongestionThresholdChange", &CvCivicInfo::getInsideCityCongestionThresholdChange, "int ()")
 		.def("getOutsideCityCongestionThresholdChange", &CvCivicInfo::getOutsideCityCongestionThresholdChange, "int ()")
 		// MOD - END - Congestion
+		.def("getGlobalSeparatism", &CvCivicInfo::getGlobalSeparatism, "int ()")		
 		// MOD - START - Advanced Yield and Commerce Effects
 		.def("getNumImprovementYieldChanges", &CvCivicInfo::getNumImprovementYieldChanges, "int ()")
 		.def("getNumSpecialistYieldChanges", &CvCivicInfo::getNumSpecialistYieldChanges, "int ()")

@@ -5564,11 +5564,11 @@ class CvMainInterface:
 						screen.setLabel( "RevolutionText", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 185, yResolution - 257, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( "RevolutionText", HitTestTypes.HITTEST_NOHIT )
 					screen.setStackedBarColors("RevolutionBar", InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_YELLOW"))
-					if iRevolution < Revolutions.Revolutions().iSafeZone:
+					if iRevolution < gc.getDefineINT("SEPARATISM_SAFETHRESHOLD"):
 						screen.setStackedBarColors("RevolutionBar", InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_POSITIVE_TEXT"))
-					elif iRevolution >= Revolutions.Revolutions().iDangerZone:
+					elif iRevolution >= gc.getDefineINT("SEPARATISM_DANGERTHRESHOLD"):
 						screen.setStackedBarColors("RevolutionBar", InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_NEGATIVE_TEXT"))
-					screen.setBarPercentage( "RevolutionBar", 0, float(iRevolution) / Revolutions.Revolutions().iMaxZone)
+					screen.setBarPercentage( "RevolutionBar", 0, float(iRevolution) / gc.getDefineINT("SEPARATISM_MAXTHRESHOLD"))
 ## Revolutions ##
 
 				# MOD - START - Population Metrics

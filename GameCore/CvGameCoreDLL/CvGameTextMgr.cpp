@@ -9187,6 +9187,15 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_FREEDOM_ANGER", kCivic.getTextKeyWide()));
 	}
 
+	if (!GC.getGameINLINE().isFinalInitialized() || !GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
+	{
+		if (kCivic.getGlobalSeparatism() != 0)
+		{
+			szHelpText.append(NEWLINE);
+			szHelpText.append(gDLL->getText("TXT_KEY_REVOLUTION_CIVIC_HELP", kCivic.getGlobalSeparatism(), gDLL->getSymbolID(SEPARATISM_CHAR)));
+		}
+	}
+
 	if (!(kCivic.isStateReligion()))
 	{
 		bFound = false;
@@ -12321,7 +12330,19 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		}
 	}
 	// MOD - END - Congestion
-
+	if (!GC.getGameINLINE().isFinalInitialized() || !GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
+	{
+		if (kBuilding.getSeparatism() != 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_REVOLUTION_BUILDING_HELP", kBuilding.getSeparatism(), gDLL->getSymbolID(SEPARATISM_CHAR)));
+		}
+		if (kBuilding.getGlobalSeparatism() != 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_REVOLUTION_CIVIC_HELP", kBuilding.getGlobalSeparatism(), gDLL->getSymbolID(SEPARATISM_CHAR)));
+		}
+	}
 	// MOD - START - Unique Buildings
 	if (kBuilding.isUniqueBuilding())
 	{
@@ -21151,7 +21172,7 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 			szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(UNHEALTHY_CHAR)));
 		}
 		
-		if (pCity->getEpidemicProbability() > 0)
+		if (pCity->getEpidemicProbability() >= 1)
 		{
 			szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(EPIDEMIC_START_CHAR)));
 		}

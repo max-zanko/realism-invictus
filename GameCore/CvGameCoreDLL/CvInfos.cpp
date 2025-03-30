@@ -7985,6 +7985,7 @@ m_iExpInBorderModifier(0),
 m_iInsideCityCongestionThresholdChange(0),
 m_iOutsideCityCongestionThresholdChange(0),
 // MOD - END - Congestion
+m_iGlobalSeparatism(0),
 // MOD - START - Advanced Yield and Commerce Effects
 m_iNumImprovementYieldChanges(0),
 m_iNumSpecialistYieldChanges(0),
@@ -8321,6 +8322,11 @@ int CvCivicInfo::getOutsideCityCongestionThresholdChange() const
 	return m_iOutsideCityCongestionThresholdChange;
 }
 // MOD - END - Congestion
+
+int CvCivicInfo::getGlobalSeparatism() const
+{
+	return m_iGlobalSeparatism;
+}
 
 // MOD - START - Advanced Yield and Commerce Effects
 int CvCivicInfo::getNumImprovementYieldChanges() const
@@ -8786,7 +8792,7 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iInsideCityCongestionThresholdChange);
 	stream->Read(&m_iOutsideCityCongestionThresholdChange);
 	// MOD - END - Congestion
-
+	stream->Read(&m_iGlobalSeparatism);
 	stream->Read(&m_bMilitaryFoodProduction);
 	//stream->Read(&m_bNoUnhealthyPopulation);
 	stream->Read(&m_iUnhealthyPopulationModifier); // K-Mod
@@ -9047,7 +9053,7 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iInsideCityCongestionThresholdChange);
 	stream->Write(m_iOutsideCityCongestionThresholdChange);
 	// MOD - END - Congestion
-
+	stream->Write(m_iGlobalSeparatism);
 	stream->Write(m_bMilitaryFoodProduction);
 	//stream->Write(m_bNoUnhealthyPopulation);
 	stream->Write(m_iUnhealthyPopulationModifier); // K-Mod
@@ -9242,7 +9248,7 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iInsideCityCongestionThresholdChange, "iInsideCityCongestionThresholdChange");
 	pXML->GetChildXmlValByName(&m_iOutsideCityCongestionThresholdChange, "iOutsideCityCongestionThresholdChange");
 	// MOD - END - Congestion
-
+	pXML->GetChildXmlValByName(&m_iGlobalSeparatism, "iGlobalSeparatism");
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"YieldModifiers"))
 	{
 		pXML->SetYields(&m_piYieldModifier);

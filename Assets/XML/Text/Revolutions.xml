@@ -31,8 +31,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_REVOLUTION_CIVIC_HELP</Tag>
-		<English>Separatism</English>
+		<English>[ICON_BULLET]%D1_Change%F2_Separatism in All Cities</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REVOLUTION_BUILDING_HELP</Tag>
+		<English>[ICON_BULLET]%D1_Change%F2_Separatism</English>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_REVOLUTION_COUNTER</Tag>
 		<English>Separatism: %d1%</English>

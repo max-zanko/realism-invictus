@@ -44,6 +44,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>-5</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>-5</iSpyEnemySuccessModifier>
@@ -125,6 +126,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>-10</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>-5</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>-5</iSpyEnemySuccessModifier>
@@ -261,6 +263,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>5</iSpyEnemySuccessModifier>
@@ -384,6 +387,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>5</iSpyEnemySuccessModifier>
@@ -507,6 +511,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>0</iWarWearinessModifier>
@@ -620,6 +625,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>-20</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>-5</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>-10</iSpyEnemySuccessModifier>
@@ -742,6 +748,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>10</iSpyEnemySuccessModifier>
@@ -857,6 +864,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>-15</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>-15</iSpyEnemySuccessModifier>
@@ -974,6 +982,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>50</iWarWearinessModifier>
@@ -1101,6 +1110,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>-10</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>-5</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>
@@ -1187,6 +1197,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>
@@ -1297,6 +1308,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>0</iWarWearinessModifier>
@@ -1400,6 +1412,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>0</iWarWearinessModifier>
@@ -1503,6 +1516,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>5</iSpyEnemySuccessModifier>
@@ -1618,6 +1632,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>5</iSpyEnemySuccessModifier>
@@ -1727,6 +1742,7 @@
 			<iExpInBorderModifier>50</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>0</iWarWearinessModifier>
@@ -1816,6 +1832,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>-5</iSpyEnemySuccessModifier>
@@ -1910,6 +1927,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>-15</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>
@@ -2024,6 +2042,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>-10</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>
@@ -2136,6 +2155,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>-5</iSpyEnemySuccessModifier>
@@ -2233,6 +2253,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>10</iSpyEnemySuccessModifier>
@@ -2344,6 +2365,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>0</iWarWearinessModifier>
@@ -2438,6 +2460,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>10</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>-5</iSpyEnemySuccessModifier>
@@ -2550,6 +2573,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>
@@ -2697,6 +2721,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>0</iWarWearinessModifier>
@@ -2821,6 +2846,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>0</iWarWearinessModifier>
@@ -2937,6 +2963,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>10</iSpyEnemySuccessModifier>
@@ -3127,6 +3154,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>
@@ -3208,6 +3236,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>
@@ -3428,6 +3457,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>10</iSpyEnemySuccessModifier>
@@ -3527,6 +3557,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>5</iSpyEnemySuccessModifier>
@@ -3676,6 +3707,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>-5</iSpyEnemySuccessModifier>
@@ -3845,6 +3877,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>10</iSpyEnemySuccessModifier>
@@ -3949,6 +3982,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>0</iWarWearinessModifier>
@@ -4073,6 +4107,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>-15</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>5</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>5</iSpyEnemySuccessModifier>
@@ -4198,6 +4233,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>
@@ -4280,6 +4316,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>
@@ -4378,6 +4415,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>5</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>10</iSpyEnemySuccessModifier>
@@ -4497,6 +4535,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>5</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>10</iSpyEnemySuccessModifier>
@@ -4609,6 +4648,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
 			<iWarWearinessModifier>50</iWarWearinessModifier>
@@ -4710,6 +4750,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>-5</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>-10</iSpyEnemySuccessModifier>
@@ -4821,6 +4862,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>
@@ -4924,6 +4966,7 @@
 			<iExpInBorderModifier>0</iExpInBorderModifier>
 			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
 			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
+			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<!--
 			<iSpySuccessModifier>0</iSpySuccessModifier>
 			<iSpyEnemySuccessModifier>0</iSpyEnemySuccessModifier>

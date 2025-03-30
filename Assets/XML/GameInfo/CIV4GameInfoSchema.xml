@@ -728,6 +728,7 @@
 	<ElementType name="iInsideCityCongestionThresholdChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iOutsideCityCongestionThresholdChange" content="textOnly" dt:type="int"/>
 	<!-- MOD - END - Congestion -->
+	<ElementType name="iGlobalSeparatism" content="textOnly" dt:type="int"/>	
 	<ElementType name="bBuildingOnlyHealthy" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iLargestCityHappiness" content="textOnly" dt:type="int"/>
 	<ElementType name="iFreeSpecialist" content="textOnly" dt:type="int"/>
@@ -912,6 +913,7 @@
 		<element type="iInsideCityCongestionThresholdChange"/>
 		<element type="iOutsideCityCongestionThresholdChange"/>
 		<!-- MOD - END - Congestion -->
+		<element type="iGlobalSeparatism"/>		
 		<element type="bBuildingOnlyHealthy"/>
 		<element type="iLargestCityHappiness"/>
 		<element type="iWarWearinessModifier"/>

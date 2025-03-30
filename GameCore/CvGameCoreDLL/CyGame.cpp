@@ -1389,3 +1389,8 @@ int CyGame::getNuclearWinterLevel() const
 	return (NULL != m_pGame ? m_pGame->getNuclearWinterLevel() : -1);
 }
 // MOD - END - Better Nukes
+
+int CyGame::getSeparatismEra() const
+{
+	return (NULL != m_pGame ? m_pGame->getSeparatismEra() : -1);
+}

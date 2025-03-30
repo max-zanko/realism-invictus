@@ -1407,7 +1407,7 @@ class AutoLogEvent(AbstractAutoLogEvent):
 
 	def initStuff(self):
 		#set up variables to hold stuff
-		ziMaxCiv = gc.getGame().countCivPlayersEverAlive()
+		ziMaxCiv = gc.getMAX_PLAYERS()
 
 		self.CIVAttitude = [""] * ziMaxCiv * ziMaxCiv
 		self.CIVCivics = [0] * ziMaxCiv * 5

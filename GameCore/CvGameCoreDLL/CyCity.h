@@ -536,9 +536,19 @@ public:
 	int getCitySeparatism();
 	void changeCitySeparatism(int iChange);
 	int getCitySeparatismTemp();
-	void changeCitySeparatismTemp(int iChange);
-	int getCitySeparatismUnit();
-	void changeCitySeparatismUnit(int iChange);
+	int getCitySeparatismHappy();	
+	int getCitySeparatismHealth();	
+	int getCitySeparatismReligion();	
+	int getCitySeparatismNationality();	
+	int getCitySeparatismOccupation();	
+	int getCitySeparatismBuildingsNegative();	
+	int getCitySeparatismPopulation();		
+	int getCitySeparatismNegatives();
+	int getCitySeparatismDefenders();
+	int getCitySeparatismCivics();
+	int getCitySeparatismBuildingsPositive();
+	int getCitySeparatismEspionage();
+	int getCitySeparatismPositives();	
 	int getSpecialistYield(int /*SpecialistTypes*/ eSpecialist, int /*YieldTypes*/ eYield);
 	
 private:

@@ -397,8 +397,7 @@ class CityRevolution(AbstractCityAlert):
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
 			pRevPlayer = gc.getPlayer(city.getOwner())
 			iGlobalModifer = pRevPlayer.getRevModifier()
-			cityRevolution = Revolutions.Revolutions().countRevolution(
-				city, city.getOwner(), iGlobalModifer)
+			cityRevolution = Revolutions.Revolutions().countRevolution(city, city.getOwner(), iGlobalModifer)
 
 			if (cityRevolution > 0 and cityRevolution <= 10):
 				message = localText.getText(

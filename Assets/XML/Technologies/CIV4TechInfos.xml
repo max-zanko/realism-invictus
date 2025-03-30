@@ -6335,6 +6335,7 @@
 			<AndPreReqs>
 				<PrereqTech>TECH_MEDICINE</PrereqTech>
 				<PrereqTech>TECH_METALLURGY</PrereqTech>
+				<PrereqTech>TECH_SEXTANT</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_HIGH_SEAS_WARFARE_QUOTE</Quote>
 			<Sound>AS2D_TECH_HighSeasWarfare</Sound>

@@ -7460,16 +7460,16 @@ int CvCityAI::AI_neededDefenders()
 	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
 	{
 		int iMargin = -20;
-		int iUnitReduction = 5;
+		int iUnitReduction = -GC.getDefineINT("SEPARATISM_UNIT");
 		int iCitySeparatism = getCitySeparatism();
 		int iCitySeparatismTemp = getCitySeparatismTemp();
-		int iCitySeparatismUnit = getCitySeparatismUnit();
+		int iCitySeparatismUnit = getCitySeparatismDefenders();
 
 		// Python script has "CyGame().getCurrentEra() < 3 and self.iLeaderEra < 4", but here we consider one era earlier to give time for AI to adapt
-		if (GC.getGameINLINE().getCurrentEra() < 2 && GET_PLAYER(getOwnerINLINE()).getCurrentEra() < 3)
+		if (GC.getGameINLINE().getSeparatismEra() < 2)
 		{
 			iMargin = -15;
-			iUnitReduction = 10;
+			iUnitReduction *= 2;
 		}
 
 		logBBAI("      City %S checks if it needs to get more defenders due to separatism: iMargin %d, iUnitReduction %d, iDefenders %d, iCitySeparatism %d, iCitySeparatismTemp %d, iCitySeparatismUnit %d", getName().GetCString(), iMargin, iUnitReduction, iDefenders, iCitySeparatism, iCitySeparatismTemp, iCitySeparatismUnit);

@@ -1587,9 +1587,19 @@ public:
 	int getCitySeparatism() const;
 	void changeCitySeparatism(int iChange);
 	int getCitySeparatismTemp() const;
-	void changeCitySeparatismTemp(int iChange);
-	int getCitySeparatismUnit() const;
-	void changeCitySeparatismUnit(int iChange);
+	int getCitySeparatismHappy() const;											// Exposed to Python
+	int getCitySeparatismHealth() const;											// Exposed to Python
+	int getCitySeparatismReligion() const;											// Exposed to Python
+	int getCitySeparatismNationality() const;											// Exposed to Python
+	int getCitySeparatismOccupation() const;											// Exposed to Python
+	int getCitySeparatismBuildingsNegative() const;											// Exposed to Python
+	int getCitySeparatismPopulation() const;											// Exposed to Python
+	int getCitySeparatismNegatives() const;												// Exposed to Python
+	int getCitySeparatismDefenders() const;												// Exposed to Python
+	int getCitySeparatismCivics() const;												// Exposed to Python
+	int getCitySeparatismBuildingsPositive() const;												// Exposed to Python
+	int getCitySeparatismEspionage() const;												// Exposed to Python
+	int getCitySeparatismPositives() const;												// Exposed to Python	
 	// MOD - Revolutions - END
 protected:
 	// K-Mod end
@@ -1606,8 +1616,6 @@ protected:
 	// MOD - END - Epidemics
 	// MOD - Revolutions
 	int m_iCitySeparatism;
-	int m_iCitySeparatismTemp;
-	int m_iCitySeparatismUnit;
 	// MOD - Revolutions - END
 	int getExtraProductionDifference(int iExtra, UnitTypes eUnit) const;
 	int getExtraProductionDifference(int iExtra, BuildingTypes eBuilding) const;

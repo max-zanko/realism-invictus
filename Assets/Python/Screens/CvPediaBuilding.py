@@ -92,14 +92,6 @@ class CvPediaBuilding(CvPediaPage.CvPediaPage):
 		
 	def drawSpecialBuilding(self, screen, szText):
 		screen.addPanel(self.record(self.SPECIAL_PANEL_ID), localText.getText("TXT_KEY_PEDIA_SPECIAL_ABILITIES", ()), "", True, False, self.SPECIAL_PANEL_X, self.SPECIAL_PANEL_Y, self.SPECIAL_PANEL_W, self.SPECIAL_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
-
-## Revolutions ##
-		if (gc.getBuildingInfo(self.eBuilding).getGlobalSeparatism() != 0):
-			szText = u"%s%+d %c</font>" %(CyTranslator().getText("[ICON_BULLET]", ()), gc.getBuildingInfo(self.eBuilding).getGlobalSeparatism(), (CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR))) + " in All Cities" + u"\n" + szText
-			
-		if (gc.getBuildingInfo(self.eBuilding).getSeparatism() != 0):
-			szText = u"%s%+d %c</font>" %(CyTranslator().getText("[ICON_BULLET]", ()), gc.getBuildingInfo(self.eBuilding).getSeparatism(), (CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR))) + u"\n" + szText
-## Revolutions ##
 		screen.addMultilineText(self.record(self.SPECIAL_TEXT_ID), szText, self.SPECIAL_PANEL_X+5, self.SPECIAL_PANEL_Y+30, self.SPECIAL_PANEL_W-10, self.SPECIAL_PANEL_H-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 		
 	def drawAnimation(self, screen):

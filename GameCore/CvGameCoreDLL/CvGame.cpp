@@ -464,6 +464,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	// MOD - START - Better Nukes	
 	m_iNuclearWinterLevel = 0;
 	// MOD - END - Better Nukes		
+	m_iSeparatismEra = 0;
 	m_iMaxPopulation = 0;
 	m_iMaxLand = 0;
 	m_iMaxTech = 0;
@@ -9381,6 +9382,8 @@ void CvGame::read(FDataStreamBase* pStream)
 	// MOD - START - Better Nukes
 	pStream->Read(&m_iNuclearWinterLevel);
 	// MOD - END - Better Nukes
+	
+	pStream->Read(&m_iSeparatismEra);
 }
 
 
@@ -9568,6 +9571,8 @@ void CvGame::write(FDataStreamBase* pStream)
 	// MOD - START - Better Nukes
 	pStream->Write(m_iNuclearWinterLevel);
 	// MOD - END - Better Nukes
+	
+	pStream->Write(m_iSeparatismEra);
 }
 
 void CvGame::writeReplay(FDataStreamBase& stream, PlayerTypes ePlayer)
@@ -10871,3 +10876,16 @@ int CvGame::getNuclearWinterFoodYieldEffect(int iNuclearWinterLevel) const
 	return iNuclearWinterLevel / GC.getDefineINT("NUCLEAR_WINTER_YIELD_EFFECT_DIVIDER");
 }
 // MOD - END - Better Nukes
+
+int CvGame::getSeparatismEra() const
+{
+	return m_iSeparatismEra;
+}
+
+void CvGame::updateSeparatsimEra(int iNewValue)
+{
+	if (iNewValue > m_iSeparatismEra)
+	{
+		m_iSeparatismEra += iNewValue;
+	}
+}

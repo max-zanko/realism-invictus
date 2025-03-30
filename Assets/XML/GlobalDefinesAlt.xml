@@ -584,4 +584,53 @@
 		<DefineName>SHOW_ODDS_IN_COMBAT_MESSAGES</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+
+	<Define>
+		<DefineName>SEPARATISM_HAPPINESS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>	
+	<Define>
+		<DefineName>SEPARATISM_HEALTH</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>	
+	<Define>
+		<DefineName>SEPARATISM_RELIGION</DefineName>
+		<iDefineIntVal>5</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SEPARATISM_NATIONALITY_TIMES_100</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>	
+	<Define>
+		<DefineName>SEPARATISM_POPULATION_TIMES_100</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>	
+	<Define>
+		<DefineName>SEPARATISM_OCCUPATION</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SEPARATISM_UNIT</DefineName>
+		<iDefineIntVal>-5</iDefineIntVal>
+	</Define>	
+	<Define>
+		<DefineName>SEPARATISM_ESPIONAGE</DefineName>
+		<iDefineIntVal>-4</iDefineIntVal>
+	</Define>	
+	<Define>
+		<DefineName>SEPARATISM_BASE</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>	
+	<Define>
+		<DefineName>SEPARATISM_SAFETHRESHOLD</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>		
+	<Define>
+		<DefineName>SEPARATISM_DANGERTHRESHOLD</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>	
+	<Define>
+		<DefineName>SEPARATISM_MAXTHRESHOLD</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>		
 </Civ4Defines>

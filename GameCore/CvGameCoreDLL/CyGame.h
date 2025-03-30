@@ -332,6 +332,7 @@ public:
 	// MOD - START - Better Nukes
 	int getNuclearWinterLevel() const;
 	// MOD - END - Better Nukes
+	int getSeparatismEra() const;
 protected:
 	CvGame* m_pGame;
 };

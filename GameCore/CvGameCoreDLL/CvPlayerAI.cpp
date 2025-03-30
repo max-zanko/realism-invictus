@@ -5110,7 +5110,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bFreeTech, bool bAsyn
 			int boost_level = 0;
 			for (int j = 0; j < MAX_CIV_TEAMS; j++)
 			{
-				if (AI_teamBoostsTech(j, (int)iI))
+				if (AI_teamBoostsTech(j, (int)eTech))
 					boost_level++;
 			}
 			if (boost_level >= 1)
@@ -5124,7 +5124,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bFreeTech, bool bAsyn
 
 			if( iDepth == 0 && gPlayerLogLevel >= 3 )
 			{
-				logBBAI("      Player %d (%S) consider tech %S with value %d (%d before considering open border boosts)", getID(), getCivilizationDescription(0), GC.getTechInfo((TechTypes)iI).getDescription(), iValue, iValueBase );
+				logBBAI("      Player %d (%S) consider tech %S with value %d (%d before considering open border boosts)", getID(), getCivilizationDescription(0), GC.getTechInfo((TechTypes)eTech).getDescription(), iValue, iValueBase );
 			}
 		}
 	}

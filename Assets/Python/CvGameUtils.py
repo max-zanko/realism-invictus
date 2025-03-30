@@ -538,19 +538,19 @@ class CvGameUtils:
 				pCity = gc.getPlayer(iPlayer).getCity(iData2)
 				if pCity.isNone(): return ""
 				iGlobalModifier = pRevPlayer.getRevModifier()
-				sText = CyTranslator().getText("[ICON_UNHAPPY]", ()) + ": " + str(Revolutions.Revolutions().getRevHappy(pCity)) + "\n"
-				sText += CyTranslator().getText("[ICON_UNHEALTHY]", ()) + ": " + str(Revolutions.Revolutions().getRevHealth(pCity)) + "\n"
-				sText += CyTranslator().getText("[ICON_RELIGION]", ()) + ": " + str(Revolutions.Revolutions().getRevReligion(pCity, iPlayer)) + "\n"
-				sText += CyTranslator().getText("[ICON_CULTURE]", ()) + ": " + str(int(Revolutions.Revolutions().getRevNationality(pCity, iPlayer))) + "\n"
-				sText += CyTranslator().getText("[ICON_OCCUPATION]", ()) + ": " + str(Revolutions.Revolutions().getRevOccupation(pCity)) + "\n"
-				sText += CyTranslator().getText("[ICON_DEFENSE]", ()) + ": " + str(Revolutions.Revolutions().getRevDefenders(pCity, iPlayer)) + "\n"
-				sText += CyTranslator().getText("[ICON_ANGRYPOP]", ()) + ": " + str(Revolutions.Revolutions().getRevPopulation(pCity, iPlayer)) + "\n"
-				sText += CyTranslator().getText("[ICON_ESPIONAGE]", ()) + ": " + str(Revolutions.Revolutions().getRevEspionage(pCity)) + "\n"
-				sText += CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_CIVIC", ()) + ": " + str(Revolutions.Revolutions().getRevCivics(pCity, iPlayer)) + "\n"
-				sText += CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BUILDING", ()) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_POS_CHAR)) + ": " + str(Revolutions.Revolutions().getRevBuildingsPositive(pCity)) + "\n"
-				sText += CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BUILDING", ()) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_NEG_CHAR)) + ": " + str(Revolutions.Revolutions().getRevBuildingsNegative(pCity)) + "\n"
-				sText += CyTranslator().getText("TXT_KEY_REVOLUTION_TOTAL", ()) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_POS_CHAR)) + ": " + str(Revolutions.Revolutions().getRevPositives(pCity, iPlayer)) + "\n"
-				sText += CyTranslator().getText("TXT_KEY_REVOLUTION_TOTAL", ()) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_NEG_CHAR)) + ": " + str(Revolutions.Revolutions().getRevNegatives(pCity, iPlayer, iGlobalModifier)) + "\n"
+				sText = CyTranslator().getText("[ICON_UNHAPPY]", ()) + ": " + str(pCity.getCitySeparatismHappy()) + "\n"
+				sText += CyTranslator().getText("[ICON_UNHEALTHY]", ()) + ": " + str(pCity.getCitySeparatismHealth()) + "\n"
+				sText += CyTranslator().getText("[ICON_RELIGION]", ()) + ": " + str(pCity.getCitySeparatismReligion()) + "\n"
+				sText += CyTranslator().getText("[ICON_CULTURE]", ()) + ": " + str(pCity.getCitySeparatismNationality()) + "\n"
+				sText += CyTranslator().getText("[ICON_OCCUPATION]", ()) + ": " + str(pCity.getCitySeparatismOccupation()) + "\n"
+				sText += CyTranslator().getText("[ICON_DEFENSE]", ()) + ": " + str(pCity.getCitySeparatismDefenders()) + "\n"
+				sText += CyTranslator().getText("[ICON_ANGRYPOP]", ()) + ": " + str(pCity.getCitySeparatismPopulation()) + "\n"
+				sText += CyTranslator().getText("[ICON_ESPIONAGE]", ()) + ": " + str(pCity.getCitySeparatismEspionage()) + "\n"
+				sText += CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_CIVIC", ()) + ": " + str(pCity.getCitySeparatismCivics()) + "\n"
+				sText += CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BUILDING", ()) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_POS_CHAR)) + ": " + str(pCity.getCitySeparatismBuildingsPositive()) + "\n"
+				sText += CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BUILDING", ()) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_NEG_CHAR)) + ": " + str(pCity.getCitySeparatismBuildingsNegative()) + "\n"
+				sText += CyTranslator().getText("TXT_KEY_REVOLUTION_TOTAL", ()) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_POS_CHAR)) + ": " + str(pCity.getCitySeparatismPositives()) + "\n"
+				sText += CyTranslator().getText("TXT_KEY_REVOLUTION_TOTAL", ()) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_NEG_CHAR)) + ": " + str(pCity.getCitySeparatismNegatives()) + "\n"
 				sText += CyTranslator().getText("Modifiers", ()) + ": " + str(iGlobalModifier) + str("%")
 				return sText
 			elif iData1 == 7474:

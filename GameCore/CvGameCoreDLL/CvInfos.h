@@ -1940,6 +1940,7 @@ public:
 	int getInsideCityCongestionThresholdChange() const;
 	int getOutsideCityCongestionThresholdChange() const;
 	// MOD - END - Congestion
+	int getGlobalSeparatism() const;
 	// MOD - START - Advanced Yield and Commerce Effects
 	int getNumImprovementYieldChanges() const; // Exposed to Python
 	int getNumSpecialistYieldChanges() const; // Exposed to Python
@@ -2093,6 +2094,7 @@ protected:
 	int m_iInsideCityCongestionThresholdChange;
 	int m_iOutsideCityCongestionThresholdChange;
 	// MOD - END - Congestion
+	int m_iGlobalSeparatism;
 	// MOD - START - Advanced Yield and Commerce Effects
 	int m_iNumImprovementYieldChanges;
 	int m_iNumSpecialistYieldChanges;

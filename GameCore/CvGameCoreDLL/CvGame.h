@@ -603,6 +603,9 @@ public:
 	int getNuclearWinterUnhealthiness() const;
 	int getNuclearWinterFoodYieldEffect(int iNuclearWinterEffect) const;
 	// MOD - END - Better Nukes
+	
+	int getSeparatismEra() const; 																		// Exposed to Python
+	void updateSeparatsimEra(int iNewValue);	
 
 	DllExport void getGlobeLayers(std::vector<CvGlobeLayerData>& aLayers) const;
 	DllExport void startFlyoutMenu(const CvPlot* pPlot, std::vector<CvFlyoutMenuData>& aFlyoutItems) const;
@@ -665,6 +668,7 @@ protected:
 	// MOD - START - Better Nukes
 	int m_iNuclearWinterLevel;
 	// MOD - END - Better Nukes	
+	int m_iSeparatismEra;
 	int m_iMaxPopulation;
 	int m_iMaxLand;
 	int m_iMaxTech;

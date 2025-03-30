@@ -4606,9 +4606,7 @@ def canTriggerClassicalDisaster(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	if player.isHuman():
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
-			if CyGame().getCurrentEra() == 1:
-				return true
-			if gc.getPlayer(CyGame().getRankPlayer(0)).getCurrentEra() == 2:
+			if CyGame().getSeparatismEra() == 1:
 				return true
 	return false
 	
@@ -4624,10 +4622,8 @@ def canTriggerMedievalDisaster(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	if player.isHuman():
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
-			if CyGame().getCurrentEra() == 2:
+			if CyGame().getSeparatismEra() == 2:
 				return true
-			if gc.getPlayer(CyGame().getRankPlayer(0)).getCurrentEra() == 3:
-				return true	
 	return false
 	
 def canTriggerRenaissanceDisaster(argsList):
@@ -4636,9 +4632,7 @@ def canTriggerRenaissanceDisaster(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	if player.isHuman():
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
-			if CyGame().getCurrentEra() == 3:
-				return true
-			if gc.getPlayer(CyGame().getRankPlayer(0)).getCurrentEra() == 4:
+			if CyGame().getSeparatismEra() == 3:
 				return true
 	return false
 	
@@ -4648,9 +4642,7 @@ def canTriggerIndustrialDisaster(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	if player.isHuman():
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
-			if CyGame().getCurrentEra() == 4:
-				return true
-			if gc.getPlayer(CyGame().getRankPlayer(0)).getCurrentEra() == 5:
+			if CyGame().getSeparatismEra() == 4:
 				return true
 	return false
 	
@@ -4660,9 +4652,7 @@ def canTriggerModernDisaster(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	if player.isHuman():
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
-			if CyGame().getCurrentEra() == 5:
-				return true
-			if gc.getPlayer(CyGame().getRankPlayer(0)).getCurrentEra() == 6:
+			if CyGame().getSeparatismEra() == 5:
 				return true
 	return false
 	
@@ -4672,7 +4662,7 @@ def canTriggerFutureDisaster(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	if player.isHuman():
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
-			if CyGame().getCurrentEra() == 6:
+			if CyGame().getSeparatismEra() == 6:
 				return true
 	return false
 	

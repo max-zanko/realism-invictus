@@ -2445,25 +2445,69 @@ int CyCity::getCitySeparatismTemp()
     return m_pCity ? m_pCity->getCitySeparatismTemp() : 0;
 }
 
-void CyCity::changeCitySeparatismTemp(int iChange)
+int CyCity::getCitySeparatismHappy()
 {
-    if (m_pCity)
-	{
-		 m_pCity->changeCitySeparatismTemp(iChange);
-	}
+    return m_pCity ? m_pCity->getCitySeparatismHappy() : 0;
 }
 
-int CyCity::getCitySeparatismUnit()
+int CyCity::getCitySeparatismHealth()
 {
-    return m_pCity ? m_pCity->getCitySeparatismUnit() : 0;
+    return m_pCity ? m_pCity->getCitySeparatismHealth() : 0;
 }
 
-void CyCity::changeCitySeparatismUnit(int iChange)
+int CyCity::getCitySeparatismReligion()
 {
-    if (m_pCity)
-	{
-		 m_pCity->changeCitySeparatismUnit(iChange);
-	}
+    return m_pCity ? m_pCity->getCitySeparatismReligion() : 0;
+}
+
+int CyCity::getCitySeparatismNationality()
+{
+    return m_pCity ? m_pCity->getCitySeparatismNationality() : 0;
+}
+
+int CyCity::getCitySeparatismOccupation()
+{
+    return m_pCity ? m_pCity->getCitySeparatismOccupation() : 0;
+}
+
+int CyCity::getCitySeparatismBuildingsNegative()
+{
+    return m_pCity ? m_pCity->getCitySeparatismBuildingsNegative() : 0;
+}
+
+int CyCity::getCitySeparatismPopulation()
+{
+    return m_pCity ? m_pCity->getCitySeparatismPopulation() : 0;
+}
+
+int CyCity::getCitySeparatismNegatives()
+{
+    return m_pCity ? m_pCity->getCitySeparatismNegatives() : 0;
+}
+
+int CyCity::getCitySeparatismDefenders()
+{
+    return m_pCity ? m_pCity->getCitySeparatismDefenders() : 0;
+}
+
+int CyCity::getCitySeparatismCivics()
+{
+    return m_pCity ? m_pCity->getCitySeparatismCivics() : 0;
+}
+
+int CyCity::getCitySeparatismBuildingsPositive()
+{
+    return m_pCity ? m_pCity->getCitySeparatismBuildingsPositive() : 0;
+}
+
+int CyCity::getCitySeparatismEspionage()
+{
+    return m_pCity ? m_pCity->getCitySeparatismEspionage() : 0;
+}
+
+int CyCity::getCitySeparatismPositives()
+{
+    return m_pCity ? m_pCity->getCitySeparatismPositives() : 0;
 }
 
 int CyCity::getSpecialistYield(int /*SpecialistTypes*/ eSpecialist, int /*YieldTypes*/ eYield)

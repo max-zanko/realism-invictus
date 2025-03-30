@@ -3,9 +3,6 @@
 from CvPythonExtensions import *
 import CvUtil
 import CvPediaPage
-## Revolutions ##
-import Revolutions
-## Revolutions ##
 
 # globals
 gc = CyGlobalContext()
@@ -97,13 +94,6 @@ class CvPediaCivic(CvPediaPage.CvPediaPage):
 			screen.appendListBoxString(self.STATS_ID, u"<font=3>" + pUpkeepInfo.getDescription().upper() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
 #			screen.setText(self.top.getNextWidgetName(), "Background", pUpkeepInfo.getDescription().upper(), CvUtil.FONT_LEFT_JUSTIFY, self.X_STATS_PANE, self.Y_STATS_PANE, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 	
-## Revolutions ##		
-		szSpecialText = u"" 
-		for i in Revolutions.Revolutions().Civics:
-			if gc.getCivicInfo(self.eCivic).getType() == i[0]:
-				szSpecialText += u"%s%+d %s</font>" %(CyTranslator().getText("", ()), i[1], CyTranslator().getText("TXT_KEY_REVOLUTION_CIVIC_HELP", ()))
-				screen.appendListBoxString(self.STATS_ID, u"<font=3>" + szSpecialText.upper() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
-## Revolutions ##
 	def drawRequires(self, screen, info):
 		screen.addPanel(self.record(self.REQUIRES_PANEL_ID), localText.getText("TXT_KEY_PEDIA_REQUIRES", ()), "", False, True, self.REQUIRES_PANEL_X, self.REQUIRES_PANEL_Y, self.REQUIRES_PANEL_W, self.REQUIRES_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		screen.enableSelect(self.REQUIRES_PANEL_ID, False)
