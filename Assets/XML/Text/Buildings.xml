@@ -521,9 +521,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PERSIAN_TEMPLE</Tag>
-		<English>Mazdayasni</English>
+		<English>Daivadana</English>
 		<German>
-			<Text>Mazdayasni-Tempel</Text>
+			<Text>Daivadana-Tempel</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

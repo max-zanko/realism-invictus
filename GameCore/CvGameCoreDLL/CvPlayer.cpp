@@ -8471,8 +8471,8 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pAr
 	pArea->changeBorderObstacleCount(getTeam(), ((GC.getBuildingInfo(eBuilding).isAreaBorderObstacle()) ? iChange : 0));
 
 	// MOD - START - Congestion
-	changeInsideCityCongestionThreshold(GC.getBuildingInfo(eBuilding).getInsideCityCongestionThresholdChange());
-	changeOutsideCityCongestionThreshold(GC.getBuildingInfo(eBuilding).getOutsideCityCongestionThresholdChange());
+	changeInsideCityCongestionThreshold(GC.getBuildingInfo(eBuilding).getInsideCityCongestionThresholdChange() * iChange);
+	changeOutsideCityCongestionThreshold(GC.getBuildingInfo(eBuilding).getOutsideCityCongestionThresholdChange() * iChange);
 	// MOD - END - Congestion
 	
 	for (int iI = 0; iI < NUM_YIELD_TYPES; iI++)

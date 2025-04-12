@@ -138,36 +138,6 @@
 			<Button>Art/Interface/Buttons/Buildings/central_bureaucracy.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_FLAG8</Type>
-			<LSystem>NONE</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>20.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/city_state.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_FLAG9</Type>
-			<LSystem>NONE</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>20.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/noble_republic.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_FLAG10</Type>
-			<LSystem>NONE</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>20.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/merchant_republic.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_FLAG11</Type>
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
@@ -2989,16 +2959,6 @@
 			<NIF>Art/Structures/Buildings/Woman/woman.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Woman.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_ARTOFWAR</Type>
-			<LSystem>LSYSTEM_ARTOFWAR</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.0</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Artofwar/artofwar.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Artofwar.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_LEONARDO</Type>

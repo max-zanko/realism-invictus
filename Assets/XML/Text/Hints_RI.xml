@@ -353,7 +353,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_42</Tag>
-		<English>Some buildings will replace earlier ones when they become available; you will no longer be able to construct earlier buildings, but if you have built some before, they will stay and function until they are replaced by a more powerful building. Examples include, but are not limited to, bathhouses replaced by clinics and forges replaced by blast furnaces in turn replaced by ironworks (in the last case, blast furnace remains available to build, since the cost difference between it and ironworks is too high, and it might make sense for a new city to build a blast furnace first and upgrade it later).</English>
+		<English>Some buildings will replace earlier ones when they become available; you will no longer be able to construct earlier buildings, but if you have built some before, they will stay and function until they are replaced by a more powerful building. Examples include, but are not limited to, bathhouses replaced by clinics and forges replaced by blast furnaces in turn replaced by foundries (in the last case, blast furnace remains available to build, since the cost difference between it and foundry is too high, and it might make sense for a new city to build a blast furnace first and upgrade it later).</English>
 		<German>Es gibt verschiedene M&#246;glichkeiten, Ihr Volk gl&#252;cklich zu machen: Religionen, Luxusg&#252;ter, Modernisierungen, bestimmte Staatsformen und ein hoher Kulturwert steigern die Zufriedenheit Ihrer Bev&#246;lkerung. Egal, was Sie tun: Vermeiden Sie es, Ihre Untertanen zu ver&#228;rgern!</German>
 	</TEXT>
 	<TEXT>

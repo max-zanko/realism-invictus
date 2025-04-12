@@ -172,10 +172,13 @@ Dynamic ={
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
 
 							[["CIVIC_AUTOCRACY"],
-							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "mon", "1"]],
+							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "des", "1"]],
 							
 							[["CIVIC_OLIGARCHY"],
 							["", "TXT_KEY_CIV_AMERICA_OLIGO_DESC", "", "KEY_SHORT", "KEY_ADJ", "con", "1"]],
+							
+							[["CIVIC_REPUBLIC", "ERA_RENAISSANCE"],
+							["", "TXT_KEY_CIV_AMERICA_REPUBLIC_DESC", "", "KEY_SHORT", "KEY_ADJ", "rre", "1"]],
 							
 							[["CIVIC_REPUBLIC"],
 							["", "TXT_KEY_CIV_AMERICA_REPUBLIC_DESC", "", "KEY_SHORT", "KEY_ADJ", "rep", "1"]],
@@ -193,7 +196,7 @@ Dynamic ={
 							["", "TXT_KEY_CIV_AMERICA_DEMOCRACY_DESC", "", "KEY_SHORT", "KEY_ADJ", "dem", "1"]],
 							
 							[["CIVIC_DICTATORSHIP"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "mon", "1"]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],
 				],
 				
 	"CIVILIZATION_ARABIA": [				[["CIVIC_DESPOTISM"],
