@@ -579,12 +579,19 @@
 		 (survival odds if withdrawal possible) in on-screen messages about
 		 the outcomes of combat that happens in between turns. Set to 0 to
 		 restore the BtS messages. The attacker's odds can, in any case, be
-		 found on the Combat tab of the Turn Log. -->
+		 found on the Combat tab of the Turn Log. 
+		 
+		 Additional functionality that is off by default is showing attacker's odds in ALL 
+		 combat messages, even in combats initiated by the player. That should normally be
+		 redundant as players hopefully know the odds they're attacking at, but was requested. -->
 	<Define>
 		<DefineName>SHOW_ODDS_IN_COMBAT_MESSAGES</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
-
+	<Define>
+		<DefineName>SHOW_ALL_ODDS_IN_COMBAT_MESSAGES</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
 	<Define>
 		<DefineName>SEPARATISM_HAPPINESS</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>

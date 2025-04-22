@@ -3107,5 +3107,37 @@
 		<Tag>TXT_KEY_NUCLEAR_WINTER_INCREASE</Tag>
 		<English>Clouds of radioactive dust block the sun, decreasing [ICON_FOOD] production!</English>
 		<German>Wolken aus radioaktivem Staub blockieren die Sonne und verringern die [ICON_FOOD]-Produktion!</German>
-	</TEXT>		
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FOREST_PRESERVE</Tag>
+		<English>Designate a [LINK=IMPROVEMENT_FOREST_PRESERVE]Nature Conservation Area[\LINK]</English>
+		<French>D&#233;signer une [LINK=IMPROVEMENT_FOREST_PRESERVE]R&#233;serve Naturelle[\LINK]</French>
+		<German>[LINK=IMPROVEMENT_FOREST_PRESERVE]Naturschutzgebiet[\LINK] ausweisen</German>
+		<Italian>Designare la [LINK=IMPROVEMENT_FOREST_PRESERVE]Riserva Naturale[\LINK]</Italian>
+		<Spanish>Designar [LINK=IMPROVEMENT_FOREST_PRESERVE]Reserva Natural[\LINK]</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FOREST_PRESERVE</Tag>
+		<English>Nature Conservation Area</English>
+		<French>
+			<Text>R&#233;serve naturelle:R&#233;serves Naturelles</Text>
+			<Gender>Female</Gender>
+			<Plural>0:1</Plural>
+		</French>
+		<German>
+			<Text>Naturschutzgebiet</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Riserva naturale:Riserve naturali</Text>
+			<Gender>Female</Gender>
+			<Plural>0:1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Reserva natural:Reservas naturales</Text>
+			<Gender>Female</Gender>
+			<Plural>0:1</Plural>
+		</Spanish>
+	</TEXT>	
 </Civ4GameText>

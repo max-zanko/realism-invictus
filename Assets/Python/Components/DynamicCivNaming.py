@@ -244,11 +244,14 @@ Dynamic ={
 							[["CIVIC_THEOCRACY"],
 							["", "TXT_KEY_CIV_ARABIA_THEO_DESC", "", "KEY_SHORT", "KEY_ADJ", "the", "1"]],
 														
-							[["CIVIC_DEMOCRACY", "BUILDINGCLASS_FEDERAL_PARLIAMENT" "LEADER_BILQUIS"],
+							[["CIVIC_DEMOCRACY", "BUILDINGCLASS_FEDERAL_PARLIAMENT", "LEADER_BILQUIS"],
 							["", "TXT_KEY_CIV_ARABIA_FED_YEM_DESC", "", "KEY_SHORT", "KEY_ADJ", "sfe", "1"]],
 														
 							[["CIVIC_DEMOCRACY", "BUILDINGCLASS_FEDERAL_PARLIAMENT"],
 							["", "TXT_KEY_CIV_ARABIA_FED_DESC", "", "KEY_SHORT", "KEY_ADJ", "fed", "1"]],
+							
+							[["CIVIC_DEMOCRACY", "LEADER_BILQUIS"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "yde", "1"]],
 							
 							[["CIVIC_DEMOCRACY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "dem", "1"]],

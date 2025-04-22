@@ -13145,7 +13145,8 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 		if ((GC.getGameINLINE().isHotSeat() || GC.getGameINLINE().isPbem()) && isHuman() && bDoTurn)
 		{
 			gDLL->getInterfaceIFace()->clearEventMessages();
-			gDLL->getEngineIFace()->setResourceLayer(false);
+			/* gDLL->getEngineIFace()->setResourceLayer(false); */
+			// Why was this done in the first place?
 
 			GC.getGameINLINE().setActivePlayer(getID());
 		}

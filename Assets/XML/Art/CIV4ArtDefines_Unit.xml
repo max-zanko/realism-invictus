@@ -48809,7 +48809,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MBT_ISRAEL</Type>
 			<Button>Art/Interface/Buttons/Units/MBT(m48).dds</Button>
-			<fScale>0.48</fScale>
+			<fScale>0.42</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>

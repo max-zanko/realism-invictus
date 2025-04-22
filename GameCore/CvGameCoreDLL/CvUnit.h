@@ -921,7 +921,8 @@ public:
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 	// MOD - END - Advanced Automations
-
+	bool isMiracleWon() const;
+	void setMiracleWon(bool bNewValue);
 
 protected:
 	// MOD - START - Advanced Automations
@@ -1009,6 +1010,7 @@ protected:
 	int m_bIgnoreObstacle;
 	// MOD - END - Slavery
 
+	bool m_bMiracleWon;
 	bool m_bMadeAttack;
 	bool m_bMadeInterception;
 	bool m_bPromotionReady;

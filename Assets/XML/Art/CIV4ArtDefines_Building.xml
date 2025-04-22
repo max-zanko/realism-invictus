@@ -8264,7 +8264,7 @@
 			<LSystem>LSYSTEM_ARGEBAM</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.6</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.85</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Argebam/argebam_lod1b.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/argebam.dds</Button>

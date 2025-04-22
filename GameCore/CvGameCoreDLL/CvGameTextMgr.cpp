@@ -3089,12 +3089,12 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			}
 			else
 			{
-				iExperience        = (pDefender->attackXPValue() * iDefenderStrength) / iAttackerStrength;
+				iExperience        = (pDefender->attackXPValue() * iDefenderStrength) / std::max(iAttackerStrength,1);
 				iExperience        = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
 			}
 
 			int iDefExperienceKill;
-			iDefExperienceKill = (pAttacker->defenseXPValue() * iAttackerStrength) / iDefenderStrength;
+			iDefExperienceKill = (pAttacker->defenseXPValue() * iAttackerStrength) / std::max(iDefenderStrength,1);
 			iDefExperienceKill = range(iDefExperienceKill, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
 
 			int iBonusAttackerXP = (iExperience * iAttackerExperienceModifier) / 100;

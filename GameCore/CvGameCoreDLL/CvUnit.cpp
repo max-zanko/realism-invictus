@@ -403,6 +403,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 	// MOD - END - Advanced Automations
+	m_bMiracleWon = false;
 	m_bMadeAttack = false;
 	m_bMadeInterception = false;
 	m_bPromotionReady = false;
@@ -1397,7 +1398,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 				}
 			}
 			
-			if (getDamage() + iAttackerDamage >= maxHitPoints() && pDefender->isBarbarian() && (GET_PLAYER(getOwnerINLINE()).getWinsVsBarbs() < GC.getHandicapInfo(GET_PLAYER(getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs()))
+/* 			if (getDamage() + iAttackerDamage >= maxHitPoints() && pDefender->isBarbarian() && (GET_PLAYER(getOwnerINLINE()).getWinsVsBarbs() < GC.getHandicapInfo(GET_PLAYER(getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs()))
 				{
 					pDefender->changeDamage(GC.getMAX_HIT_POINTS());
 					changeExperience(1, pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isAnimal());
@@ -1408,7 +1409,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 					szBuffer = gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WIN", getNameKey(), pDefender->getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
 					gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());					
 					break;
-				}
+				} */
 				
 			// K-Mod. Track the free-strike misses, to use for choreographing the battle animation.
 			else if (bVisible && !combat_log.empty())
@@ -1420,13 +1421,11 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 			if (pDefender->getDamage() + iDefenderDamage >= pDefender->maxHitPoints() && isBarbarian() && (GET_PLAYER(pDefender->getOwnerINLINE()).getWinsVsBarbs() < GC.getHandicapInfo(GET_PLAYER(pDefender->getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs()))
 				{
 					changeDamage(GC.getMAX_HIT_POINTS());
+					setMiracleWon(true);
 					pDefender->changeExperience(1, maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), isAnimal());
 					combat_log.push_back(0); 
 					cdDefenderDetails.iCurrHitPoints = currHitPoints();
 					GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
-					CvWString szBuffer;
-					szBuffer = gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WIN", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
-					gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());					
 					break;
 				}
 			
@@ -1760,8 +1759,9 @@ void CvUnit::updateCombat(bool bQuick)
 		pDefender->NotifyEntity(MISSION_DAMAGE);
 
 		bool const bOdds = ((GC.getDefineINT("SHOW_ODDS_IN_COMBAT_MESSAGES") == 1) && m_iAttackOdds >= 0 && pDefender->canDefend());
+		bool const bAllOdds = ((GC.getDefineINT("SHOW_ALL_ODDS_IN_COMBAT_MESSAGES") == 1) && m_iAttackOdds >= 0 && pDefender->canDefend());
 		CvWString szOdds;
-		if (bOdds)
+		if (bOdds || bAllOdds)
 		{
 			szOdds.Format(L"%.1f", (std::min(GC.getCOMBAT_DIE_SIDES() - 1, m_iAttackOdds) * 100.f) / GC.getCOMBAT_DIE_SIDES());
 		}
@@ -1772,6 +1772,11 @@ void CvUnit::updateCombat(bool bQuick)
 			{
 				GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
 			} */
+			if (isMiracleWon())
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_FREE_BARBARIAN_WIN", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
+				gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());					
+			}
 
 			if (!m_pUnitInfo->isHiddenNationality() && !pDefender->getUnitInfo().isHiddenNationality())
 			{
@@ -1780,8 +1785,16 @@ void CvUnit::updateCombat(bool bQuick)
 				GET_TEAM(pDefender->getTeam()).AI_changeWarSuccess(getTeam(), GC.getDefineINT("WAR_SUCCESS_DEFENDING"));
 			}
 			
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getNameKey(), pDefender->getNameKey());
-			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());		
+			if (bAllOdds)
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING_ODDS", getNameKey(), pDefender->getNameKey(), szOdds.c_str());
+				gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());						
+			}
+			else
+			{	
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getNameKey(), pDefender->getNameKey());
+				gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());		
+			}
 			
 			if (bOdds)
 			{
@@ -1812,8 +1825,17 @@ void CvUnit::updateCombat(bool bQuick)
 				GET_TEAM(getTeam()).AI_changeWarSuccess(pDefender->getTeam(), GC.getDefineINT("WAR_SUCCESS_ATTACKING"));
 			}
 
-			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getNameKey(), pDefender->getNameKey());
-			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			if (bAllOdds)
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY_ODDS", getNameKey(), pDefender->getNameKey(), szOdds.c_str());
+				gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				
+			}
+			else
+			{
+				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY", getNameKey(), pDefender->getNameKey());
+				gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			}
 			
 			if (bOdds)
 			{
@@ -16325,3 +16347,11 @@ bool CvUnit::fighterEngage(int iX, int iY)
 /************************************************************************************************/
 /* DCM                                     END                                                  */
 /************************************************************************************************/
+bool CvUnit::isMiracleWon() const
+{
+	return m_bMiracleWon;
+}
+void CvUnit::setMiracleWon(bool bNewValue)
+{
+	m_bMiracleWon = bNewValue;
+}

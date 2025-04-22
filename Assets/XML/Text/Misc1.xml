@@ -1970,4 +1970,20 @@
 		<Italian>Difendendo, la tua unit&#224; %s1_UnitName &#232; stata distrutta dall'unit&#224; nemica %s2_EnUName (prob. dell'attaccante: %s3_Odds%%).</Italian>
 		<Spanish>Mientras se [NUM1:defend&#237;a:defend&#237;a:defend&#237;an:defend&#237;an], [NUM1:vuestro:vuestra:vuestros:vuestras] %s1_UnitName [NUM1:ha sido destruido:ha sido destruida:han sido destruidos:han sido destruidas] por [NUM2:un:una:unos:unas] %s2_EnUName (prob. del atacante: %s3_Odds%%).</Spanish>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING_ODDS</Tag>
+		<English>Your %s1_UnitName has died trying to attack a %s2_EnUName (your odds: %s3_Odds%%)!</English>
+		<French>Votre %s1_UnitName a p&#233;ri en attaquant [NUM2:un:une:des:des] %s2_EnUName; vos chances: %s3_Odds%% !</French>
+		<German>Eure Einheit %s1_UnitName ist bei dem Versuch, eine Einheit %s2_EnUName anzugreifen, umgekommen (Euer Chance: %s3_Odds%%)!</German>
+		<Italian>La tua unit&#224; di %s1_UnitName &#232; [NUM1:morto:morta] attaccando %s2_EnUName); tua prob.: %s3_Odds%%!</Italian>
+		<Spanish>[NUM1:Vuestro:Vuestra:Vuestros:Vuestras] %s1_UnitName [NUM1:ha:ha:han:han] muerto intentando atacar a [NUM2:un:una:unos:unas] %s2_EnUName; vuestra prob.: %s3_Odds%%.</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY_ODDS</Tag>
+		<English>Your %s1_UnitName has destroyed a %s2_EnUName (your odds: %s3_Odds%%)!</English>
+		<French>Votre %s1_UnitName a vaincu 1 %s2_EnUName; vos chances: %s3_Odds%% !</French>
+		<German>Eure Einheit %s1_UnitName hat eine Einheit %s2_EnUName vernichtet (Euer Chance: %s3_Odds%%)!</German>
+		<Italian>La tua unit&#224; %s1_UnitName ha distrutto l'unit&#224; nemica %s2_EnUName; tua prob.: %s3_Odds%%!</Italian>
+		<Spanish>[NUM1:Vuestro:Vuestra:Vuestros:Vuestras] %s1_UnitName [NUM1:ha:ha:han:han] destruido [NUM2:un:una:unos:unas] %s2_EnUName; vuestra prob.: %s3_Odds%%.</Spanish>
+	</TEXT>	
 </Civ4GameText>
