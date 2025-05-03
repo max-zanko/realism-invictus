@@ -639,6 +639,8 @@ class CvEventManager:
 										sImprovement = gc.getImprovementInfo(iCultivation).getTextKey()
 										CyInterface().addMessage(iHuman, False, 15, CyTranslator().getText("TXT_KEY_CULTIVATION_SUCCESS",(sBonus,sImprovement)), "AS2D_DISCOVERBONUS", InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT, gc.getBonusInfo(iBonus).getButton(), ColorTypes(44), iX, iY, True, True)
 		# Absinthe: end
+		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
+			AheadOfTime.AheadOfTime().checkAhead()		
 
 
 	def onEndGameTurn(self, argsList):
@@ -649,8 +651,6 @@ class CvEventManager:
 			BarbCiv.BarbCiv().checkBarb()
 		## Barbarian Civ ##
 		
-		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
-			AheadOfTime.AheadOfTime().checkAhead()
 		
 	def onBeginPlayerTurn(self, argsList):
 		'Called at the beginning of a players turn'

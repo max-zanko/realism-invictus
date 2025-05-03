@@ -13732,7 +13732,19 @@ void CvPlayer::setCurrentEra(EraTypes eNewValue)
 					setName(GC.getLeaderHeadInfo(iNewLeader).getDescription());
 					CvCity* pCity = getCapitalCity();
 					int iX = 0;
-					int iY = 0;					
+					int iY = 0;		
+					if (NULL == pCity)
+					{
+						int iLoop;
+						for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+						{
+							if (NULL != pLoopCity)
+							{
+								pCity = pLoopCity;
+								break;
+							}
+						}	
+					}
 					if (NULL != pCity)
 					{
 						iX = pCity->getX_INLINE();

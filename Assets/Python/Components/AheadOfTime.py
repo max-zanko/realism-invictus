@@ -30,7 +30,7 @@ class AheadOfTime:
 		iEra = CyGame().getAheadOfTimeEra()
 		iChangeEra = iEra
 		for iEraX in Eras:
-			if iYear > Eras[iEraX][0] and iEra < iEraX:
+			if iYear >= Eras[iEraX][0] and iEra < iEraX:
 				iChangeEra = iEraX	
 		if iChangeEra != iEra:
 			CyGame().setAheadOfTimeEra(iChangeEra)
@@ -43,7 +43,7 @@ class AheadOfTime:
 		iEra = CyGame().getAheadOfTimeEra()
 		iChangeEra = iEra
 		for iEraX in Eras:
-			if iYear > Eras[iEraX][0] and iEra < iEraX:
+			if iYear >= Eras[iEraX][0] and iEra < iEraX:
 				iChangeEra = iEraX	
 		CyGame().setAheadOfTimeEra(iChangeEra)
 		self.changeTechAhead(iChangeEra)

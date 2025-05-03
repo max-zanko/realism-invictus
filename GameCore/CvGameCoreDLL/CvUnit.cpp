@@ -5490,8 +5490,8 @@ bool CvUnit::bombard()
 		int iBombardDamage = (-(bombardRate() * std::max(0, 100 + iBombardModifier)) / 100);
 		pBombardCity->changeDefenseModifier(iBombardDamage);
 
-		FAssertMsg(iBombardDamage > 0, "Bombard damage shouldn't ever be 0");
-		FAssertMsg(iBombardModifier < 100, "Bombard modifier isn't supposed to be 100% or more");
+		FAssertMsg(iBombardDamage < 0, "Bombard damage shouldn't ever be 0");
+		FAssertMsg(iBombardModifier <= 100, "Bombard modifier isn't supposed to be more than 100% ");
 
 		setMadeAttack(true);
 		changeMoves(GC.getMOVE_DENOMINATOR());

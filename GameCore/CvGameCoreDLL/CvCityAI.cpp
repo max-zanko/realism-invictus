@@ -9062,7 +9062,7 @@ void CvCityAI::AI_updateBestBuild()
 						{
 							if (pLoopSelectionGroup->AI_getMissionAIPlot() == pLoopPlot && pLoopSelectionGroup->AI_getMissionAIType() == MISSIONAI_BUILD)
 							{
-								FAssert(pLoopSelectionGroup->getHeadUnitAI() == UNITAI_WORKER || pLoopSelectionGroup->getHeadUnitAI() == UNITAI_WORKER_SEA);
+								FAssert(pLoopSelectionGroup->getHeadUnitAI() == UNITAI_WORKER || pLoopSelectionGroup->getHeadUnitAI() == UNITAI_WORKER_SEA || pLoopSelectionGroup->getHeadUnitAI() == UNITAI_ENGINEER);
 								pLoopSelectionGroup->clearMissionQueue();
 							}
 						}

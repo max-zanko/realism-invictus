@@ -16487,9 +16487,9 @@ bool CvCity::doCheckProduction()
 							// MOD - START - Unit Roles
 							UnitClassTypes eUnitClassNew = (UnitClassTypes)GC.getUnitInfo((UnitTypes)(pOrderNode->m_data.iData1)).getUnitClassType();
 							CvUnitClassInfo& kUnitClassNew = GC.getUnitClassInfo(eUnitClassNew);
-							for (int iMem = 0; iMem < kUnitClass.getNumRoles(); iMem++)
+							for (int iMem2 = 0; iMem2 < kUnitClass.getNumRoles(); iMem2++)
 							{
-								UnitRoleTypes eUnitRole2 = (UnitRoleTypes)kUnitClass.getRoles(iMem);
+								UnitRoleTypes eUnitRole2 = (UnitRoleTypes)kUnitClass.getRoles(iMem2);
 								GET_PLAYER(getOwnerINLINE()).changeUnitRoleMaking(eUnitRole2, 1);
 							}
 							// MOD - END - Unit Roles
