@@ -288,7 +288,7 @@ Dynamic ={
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "mmo", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE", "LEADER_ARGISHTI"],
-							["", "TXT_KEY_CIV_ARMENIA_URA_DESC", "", "KEY_SHORT", "KEY_ADJ", "mon", "1"]],
+							["", "TXT_KEY_CIV_ARMENIA_URA_DESC", "", "KEY_SHORT", "KEY_ADJ", "ura", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "mon", "1"]],
@@ -1994,38 +1994,41 @@ Dynamic ={
 							[["CIVIC_DICTATORSHIP"],
 							["", "TXT_KEY_CIV_ZULU_DIC_DESC", "", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],
 				],
-	"CIVILIZATION_AUSTRIA":[	[["CIVIC_DICTATORSHIP"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],
+	"CIVILIZATION_AUSTRIA":[[["CIVIC_DESPOTISM"],							
+							["", "TXT_KEY_CIV_AUSTRIA_TRIBAL_ADJ", "TXT_KEY_CIV_AUSTRIA_TRIBAL_DESC", "TXT_KEY_CIV_AUSTRIA_TRIBAL_SHORT", "", "tri", "1"]],
 							
 							[["CIVIC_STATE_PROPERTY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
 							
-							[["ERA_MODERN"],
-							["", "", "", "", "", "mod", "1"]],
+							[["CIVIC_HEREDITARY_RULE", "ERA_INDUSTRIAL"],
+							["", "", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "", "", "mon", "1"]],
 							
-							[["ERA_RENAISSANCE"],
-							["", "", "", "", "", "ind", "1"]],
-	
-							[["CIVIC_DESPOTISM"],							
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
+							[["CIVIC_AUTOCRACY", "ERA_INDUSTRIAL"],
+							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "ind", "1"]],
 
 							[["CIVIC_AUTOCRACY"],
-							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "des", "1"]],
+							
+							[["CIVIC_OLIGARCHY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC3_DESC", "KEY_SHORT", "KEY_ADJ", "con", "1"]],
 							
 							[["CIVIC_REPUBLIC"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "rep", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_AUSTRIA_MONARCH_DESC", "KEY_SHORT", "KEY_ADJ", "def", "1"]],
 							
 							[["CIVIC_THEOCRACY"],
-							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "the", "1"]],
 							
 							[["CIVIC_DEMOCRACY", "BUILDINGCLASS_FEDERAL_PARLIAMENT"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "fed", "1"]],
 							
 							[["CIVIC_DEMOCRACY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "mod", "1"]],
+							
+							[["CIVIC_DICTATORSHIP"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],							
 				],
 	"CIVILIZATION_BABYLON":[		[["CIVIC_STATE_PROPERTY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],	

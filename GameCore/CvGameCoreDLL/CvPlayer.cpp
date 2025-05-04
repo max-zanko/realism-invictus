@@ -1670,8 +1670,8 @@ void CvPlayer::addTraitBonuses( )
 			// MOD - END - Trait Worker Speed Modifier
 			
 			// MOD - START - Congestion
-			changeInsideCityCongestionThreshold(-kTrait.getInsideCityCongestionThresholdChange());
-			changeOutsideCityCongestionThreshold(-kTrait.getOutsideCityCongestionThresholdChange());
+			changeInsideCityCongestionThreshold(kTrait.getInsideCityCongestionThresholdChange());
+			changeOutsideCityCongestionThreshold(kTrait.getOutsideCityCongestionThresholdChange());
 			// MOD - END - Congestion
 
 			// MOD - START - Advanced Yield and Commerce Effects

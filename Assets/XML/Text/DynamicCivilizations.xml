@@ -547,6 +547,39 @@
 	</TEXT>
 	
 	<TEXT>
+		<Tag>TXT_KEY_CIV_AUSTRIA_TRIBAL_DESC</Tag>
+		<English>Suebic Tribes</English>
+		<French/>
+		<German>Suebische St&#228;mme</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AUSTRIA_TRIBAL_SHORT</Tag>
+		<English>Suebi</English>
+		<French/>
+		<German>Sueben</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AUSTRIA_TRIBAL_ADJ</Tag>
+		<English>Suebic</English>
+		<French/>
+		<German>Suebische</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_AUSTRIA_MONARCH_DESC</Tag>
+		<English>Archduchy of Austria</English>
+		<French/>
+		<German>Erzherzogtum Österreich</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	
+	<TEXT>
 		<Tag>TXT_KEY_CIV_AUSTRONESIA_MONARCH_DESC</Tag>
 		<English>Majapahit Empire</English>
 		<French/>
