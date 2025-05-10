@@ -4806,6 +4806,11 @@ void CvPlayer::updateTradeRoutes()
 		getCity(pCityNode->m_data)->updateTradeRoutes();
 		pCityNode = cityList.next(pCityNode);
 	}
+	
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRANSFER))
+	{
+		GET_TEAM(getTeam()).updateCanTechTransfer();
+	}
 }
 
 void CvPlayer::updatePlunder(int iChange, bool bUpdatePlotGroups)

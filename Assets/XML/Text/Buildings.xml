@@ -287,9 +287,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_EGYPTIAN_TEMPLE</Tag>
-		<English>Khemet Temple</English>
+		<English>Kemet Temple</English>
 		<German>
-			<Text>Khemet-Tempel</Text>
+			<Text>Kemet-Tempel</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

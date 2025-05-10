@@ -4019,17 +4019,20 @@ float CvTeamAI::AI_openBordersPositive(TeamTypes eTeam) const
 
 	// A civ that's slightly behind may have no new tech for us,
 	// or we may have several new techs for it and it several for us
-	for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRANSFER) && isCouldEverTechTransfer(eTeam))
 	{
-		if (team_leader.canEverResearch((TechTypes)iI) &&
-			!isHasTech((TechTypes)iI)                  &&
-			team_leader.AI_teamCouldBoostTech(eTeam, iI)  )
+		for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
 		{
-			if( gTeamLogLevel >= 3 )
+			if (team_leader.canEverResearch((TechTypes)iI) &&
+				!isHasTech((TechTypes)iI)                  &&
+				team_leader.AI_teamCouldBoostTech(eTeam, iI)  )
 			{
-				logBBAI("      Team %d (%S) is missing tech %S that team %d (%S) has", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), GC.getTechInfo((TechTypes)iI).getDescription(), eTeam, GET_PLAYER(GET_TEAM(eTeam).getLeaderID()).getCivilizationDescription(0));
+				if( gTeamLogLevel >= 3 )
+				{
+					logBBAI("      Team %d (%S) is missing tech %S that team %d (%S) has", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), GC.getTechInfo((TechTypes)iI).getDescription(), eTeam, GET_PLAYER(GET_TEAM(eTeam).getLeaderID()).getCivilizationDescription(0));
+				}
+				leader_missing_techs++;
 			}
-			leader_missing_techs++;
 		}
 	}
 
@@ -4126,16 +4129,19 @@ float CvTeamAI::AI_openBordersNegative(TeamTypes eTeam) const
 	int iOurTechScore = getBestKnownTechScorePercent();
 	int iTheirTechScore = GET_TEAM(eTeam).getBestKnownTechScorePercent();
 
-	if (iTheirTechScore < iOurTechScore)
-		iValue += 0.4f;
-	if (iTheirTechScore < iOurTechScore * 95 / 100)
-		iValue += 0.35f;
-	if (iTheirTechScore < iOurTechScore * 90 / 100)
-		iValue += 0.3f;
-	if (iTheirTechScore < iOurTechScore * 85 / 100)
-		iValue += 0.25f;
-	if (iTheirTechScore < iOurTechScore * 80 / 100)
-		iValue += 0.2f;
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRANSFER) && isCouldEverTechTransfer(eTeam))
+	{
+		if (iTheirTechScore < iOurTechScore)
+			iValue += 0.4f;
+		if (iTheirTechScore < iOurTechScore * 95 / 100)
+			iValue += 0.35f;
+		if (iTheirTechScore < iOurTechScore * 90 / 100)
+			iValue += 0.3f;
+		if (iTheirTechScore < iOurTechScore * 85 / 100)
+			iValue += 0.25f;
+		if (iTheirTechScore < iOurTechScore * 80 / 100)
+			iValue += 0.2f;
+	}
 
 	// We don't want to help a rival civilization
 	if (AI_teamCloseness(eTeam) > 0 &&

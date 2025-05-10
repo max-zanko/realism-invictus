@@ -49,6 +49,8 @@ CvTeam::CvTeam()
 	m_abHasSeen = new bool[MAX_TEAMS]; // K-Mod
 	m_abPermanentWarPeace = new bool[MAX_TEAMS];
 	m_abOpenBorders = new bool[MAX_TEAMS];
+	m_abCanTechTransfer = new bool[MAX_TEAMS];	
+	m_abCouldEverTechTransfer = new bool[MAX_TEAMS];	
 	m_abDefensivePact = new bool[MAX_TEAMS];
 	m_abForcePeace = new bool[MAX_TEAMS];
 	m_abVassal = new bool[MAX_TEAMS];
@@ -110,6 +112,8 @@ CvTeam::~CvTeam()
 	SAFE_DELETE_ARRAY(m_abHasSeen); // K-Mod
 	SAFE_DELETE_ARRAY(m_abPermanentWarPeace);
 	SAFE_DELETE_ARRAY(m_abOpenBorders);
+	SAFE_DELETE_ARRAY(m_abCanTechTransfer);	
+	SAFE_DELETE_ARRAY(m_abCouldEverTechTransfer);		
 	SAFE_DELETE_ARRAY(m_abDefensivePact);
 	SAFE_DELETE_ARRAY(m_abForcePeace);
 	SAFE_DELETE_ARRAY(m_abVassal);
@@ -276,6 +280,8 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 		m_abAtWar[iI] = false;
 		m_abPermanentWarPeace[iI] = false;
 		m_abOpenBorders[iI] = false;
+		m_abCanTechTransfer[iI] = false;
+		m_abCouldEverTechTransfer[iI] = false;		
 		m_abDefensivePact[iI] = false;
 		m_abForcePeace[iI] = false;
 		m_abVassal[iI] = false;
@@ -294,6 +300,8 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 			kLoopTeam.m_abAtWar[getID()] = false;
 			kLoopTeam.m_abPermanentWarPeace[getID()] = false;
 			kLoopTeam.m_abOpenBorders[getID()] = false;
+			kLoopTeam.m_abCanTechTransfer[getID()] = false;		
+			kLoopTeam.m_abCouldEverTechTransfer[getID()] = false;				
 			kLoopTeam.m_abDefensivePact[getID()] = false;
 			kLoopTeam.m_abForcePeace[getID()] = false;
 			kLoopTeam.m_abVassal[getID()] = false;
@@ -4317,14 +4325,12 @@ bool CvTeam::isFreeTrade(TeamTypes eIndex) const
 	return (isOpenBorders(eIndex) || GC.getGameINLINE().isFreeTrade());
 }
 
-
 bool CvTeam::isOpenBorders(TeamTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
 	return m_abOpenBorders[eIndex];
 }
-
 
 void CvTeam::setOpenBorders(TeamTypes eIndex, bool bNewValue)
 {
@@ -4353,7 +4359,7 @@ void CvTeam::setOpenBorders(TeamTypes eIndex, bool bNewValue)
 		}
 
 		// MOD - START - Tech Transfer
-		if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRANSFER))
+		if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRANSFER) && isCanTechTransfer(eIndex))
 		{
 			for (iI = 0; iI < GC.getNumTechInfos(); iI++)
 			{
@@ -6123,7 +6129,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 				{
 					if (iI != getID())
 					{
-						if (isOpenBorders((TeamTypes)iI))
+						if (isOpenBorders((TeamTypes)iI) && isCanTechTransfer((TeamTypes)iI))
 						{
 							CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iI);
 							if (kLoopTeam.isAlive())
@@ -6558,6 +6564,79 @@ bool CvTeam::isTechTransfer(TechTypes eTech) const
 	return (getTechTransferCount(eTech) > 0);
 }
 
+bool CvTeam::isCouldEverTechTransfer(TeamTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_abCouldEverTechTransfer[eIndex];
+}
+
+void CvTeam::setCouldEverTechTransfer(TeamTypes eIndex, bool bNewValue) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	m_abCouldEverTechTransfer[eIndex] = bNewValue;
+}
+
+bool CvTeam::isCanTechTransfer(TeamTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_abCanTechTransfer[eIndex];
+}
+
+void CvTeam::setCanTechTransfer(TeamTypes eIndex, bool bNewValue) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	m_abCanTechTransfer[eIndex] = bNewValue;
+}
+
+void CvTeam::updateCanTechTransfer() const
+{
+	int iI;
+	int iJ;
+	int iK;	
+	for (int iMem = 0; iMem < getNumLivingTeamMembers(); iMem++)
+	{
+		PlayerTypes eLoopPlayer = getLivingTeamMember(iMem);
+		for (iI = 0; iI < MAX_TEAMS; iI++)
+		{
+			bool bOldCanTransfer = isCanTechTransfer((TeamTypes)iI);
+			bool bNewCanTransfer = false;
+			for (iJ = 0; iJ < MAX_PLAYERS; iJ++)
+			{
+				if (GET_PLAYER((PlayerTypes)iJ).isAlive())
+				{
+					if (GET_PLAYER((PlayerTypes)iJ).getTeam() == iI)
+					{
+						if (GET_PLAYER((PlayerTypes)iJ).canTradeNetworkWith(eLoopPlayer))
+						{
+							bNewCanTransfer = true;
+							break;
+						}
+					}
+				}
+			}
+			if (bOldCanTransfer != bNewCanTransfer)
+			{
+				setCanTechTransfer((TeamTypes)iI, bNewCanTransfer);
+				if (bNewCanTransfer == true)
+				{
+					setCouldEverTechTransfer((TeamTypes)iI, bNewCanTransfer);
+				}
+				CvTeam& kTeam = GET_TEAM((TeamTypes)iI);
+				for (iK = 0; iK < GC.getNumTechInfos(); iK++)
+				{
+					if (isHasTech((TechTypes) iK))
+					{
+						kTeam.changeTechTransferCount((TechTypes) iK, bNewCanTransfer ? 1 : -1);
+					}		
+				}
+			}
+		}
+	}	
+}
 
 void CvTeam::changeTechTransferCount(TechTypes eTech, int iChange)
 {
@@ -7760,6 +7839,8 @@ void CvTeam::read(FDataStreamBase* pStream)
 	pStream->Read(MAX_TEAMS, m_abAtWar);
 	pStream->Read(MAX_TEAMS, m_abPermanentWarPeace);
 	pStream->Read(MAX_TEAMS, m_abOpenBorders);
+	pStream->Read(MAX_TEAMS, m_abCanTechTransfer);	
+	pStream->Read(MAX_TEAMS, m_abCouldEverTechTransfer);		
 	pStream->Read(MAX_TEAMS, m_abDefensivePact);
 	pStream->Read(MAX_TEAMS, m_abForcePeace);
 	pStream->Read(MAX_TEAMS, m_abVassal);
@@ -7900,6 +7981,8 @@ void CvTeam::write(FDataStreamBase* pStream)
 	pStream->Write(MAX_TEAMS, m_abAtWar);
 	pStream->Write(MAX_TEAMS, m_abPermanentWarPeace);
 	pStream->Write(MAX_TEAMS, m_abOpenBorders);
+	pStream->Write(MAX_TEAMS, m_abCanTechTransfer);	
+	pStream->Write(MAX_TEAMS, m_abCouldEverTechTransfer);		
 	pStream->Write(MAX_TEAMS, m_abDefensivePact);
 	pStream->Write(MAX_TEAMS, m_abForcePeace);
 	pStream->Write(MAX_TEAMS, m_abVassal);

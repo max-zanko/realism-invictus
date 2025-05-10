@@ -388,6 +388,11 @@ public:
 	// MOD - START - Tech Transfer
 	int getTechTransferCount(TechTypes eTech) const;																										// Exposed to Python
 	bool isTechTransfer(TechTypes eTech) const;																// Exposed to Python
+	bool isCouldEverTechTransfer(TeamTypes eIndex) const;	
+	void setCouldEverTechTransfer(TeamTypes eIndex, bool bNewValue) const;
+	bool isCanTechTransfer(TeamTypes eIndex) const;	
+	void setCanTechTransfer(TeamTypes eIndex, bool bNewValue) const;	
+	void updateCanTechTransfer() const;
 	void changeTechTransferCount(TechTypes eTech, int iChange);
 	// MOD - END - Tech Transfer
 
@@ -542,6 +547,8 @@ protected:
 	bool* m_abHasSeen; // K-Mod
 	bool* m_abPermanentWarPeace;
 	bool* m_abOpenBorders;
+	bool* m_abCanTechTransfer;	
+	bool* m_abCouldEverTechTransfer;	
 	bool* m_abDefensivePact;
 	bool* m_abForcePeace;
 	bool* m_abVassal;
