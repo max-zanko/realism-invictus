@@ -28,7 +28,7 @@ gc = CyGlobalContext()
 Z_DEPTH = -0.3
 
 # Columns IDs
-NUM_PARTS = 25
+NUM_PARTS = 26
 (
 	ALIVE,
 	WAR,
@@ -45,6 +45,7 @@ NUM_PARTS = 25
 	ESPIONAGE,
 	TRADE,
 	BORDERS,
+	TECHTRANSFER,
 	PACT,
 	RELIGION,
 	ATTITUDE,
@@ -90,8 +91,8 @@ def init():
 	global columns
 	
 	# Used keys:
-	# ABCDEFHIKLMNOPQRSTUVWZ*?
-	# GJXY
+	# ABCDEFGHIKLMNOPQRSTUVWZ*?
+	# JXY
 	columns.append(Column('', ALIVE))
 	columns.append(Column('S', SCORE, DYNAMIC))
 	columns.append(Column('Z', SCORE_DELTA, DYNAMIC))
@@ -107,6 +108,7 @@ def init():
 	columns.append(Column('E', ESPIONAGE, FIXED, smallSymbol(FontSymbols.COMMERCE_ESPIONAGE_CHAR)))
 	columns.append(Column('N', TRADE, FIXED, smallSymbol(FontSymbols.TRADE_CHAR)))
 	columns.append(Column('B', BORDERS, FIXED, smallSymbol(FontSymbols.OPEN_BORDERS_CHAR)))
+	columns.append(Column('G', TECHTRANSFER, FIXED, smallSymbol(FontSymbols.COMMERCE_RESEARCH_CHAR)))
 	columns.append(Column('D', PACT, FIXED, smallSymbol(FontSymbols.DEFENSIVE_PACT_CHAR)))
 	columns.append(Column('R', RELIGION, DYNAMIC))
 	columns.append(Column('A', ATTITUDE, DYNAMIC))
@@ -261,6 +263,9 @@ class Scoreboard:
 		
 	def setBorders(self):
 		self._set(BORDERS, True, self._getDealWidget(TradeableItems.TRADE_OPEN_BORDERS))
+
+	def setTechTransfer(self):
+		self._set(TECHTRANSFER)
 		
 	def setPact(self):
 		self._set(PACT, True, self._getDealWidget(TradeableItems.TRADE_DEFENSIVE_PACT))

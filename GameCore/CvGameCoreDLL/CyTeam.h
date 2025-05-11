@@ -206,6 +206,8 @@ public:
 	// MOD - START - Tech Transfer
 	int getTechTransferCount(int /*TechTypes*/ eIndex);
 	bool isTechTransfer(int /*TechTypes*/ eIndex);
+	bool isCanTechTransfer(int /*TeamTypes*/ eIndex);	
+	void setCanTechTransfer(int /*TeamTypes*/ eIndex, bool bNewValue);
 	// MOD - END - Tech Transfer
 
 	int getImprovementYieldChange(int /*ImprovementTypes*/ eIndex, int /*YieldTypes*/ eIndex2);

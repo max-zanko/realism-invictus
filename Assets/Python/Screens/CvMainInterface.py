@@ -6140,6 +6140,9 @@ class CvMainInterface:
 
                         xResolution = screen.getXResolution()
                         yResolution = screen.getYResolution()
+                        
+                        if xResolution > 1440:
+                                yResolution -= 168
 
                         lMasters = []
                         lVassals = []
@@ -6246,6 +6249,8 @@ class CvMainInterface:
                                                 sText1 += CyTranslator().getText("[ICON_DEFENSIVEPACT]", ())
                                         if pPlayer.canTradeNetworkWith(CyGame().getActivePlayer()):
                                                 sText1 += CyTranslator().getText("[ICON_TRADE]", ())
+                                        if (pPlayer.canTradeNetworkWith(CyGame().getActivePlayer()) and pTeam.isOpenBorders(CyGame().getActiveTeam())):
+                                                sText1 += CyTranslator().getText("[ICON_RESEARCH]", ())												
                                         if pTeam.getEspionagePointsAgainstTeam(CyGame().getActiveTeam()) < gc.getTeam(CyGame().getActiveTeam()).getEspionagePointsAgainstTeam(iTeam):
                                                 sText1 += CyTranslator().getText("[ICON_ESPIONAGE]", ())
                                         #Platy doesn't talk#
@@ -6288,6 +6293,8 @@ class CvMainInterface:
 
                         xResolution = screen.getXResolution()
                         yResolution = screen.getYResolution()
+                        if xResolution > 1440:
+                                yResolution -= 168
                         
                         screen.hide( "ScoreBackground" )
                         # Added for correct switching with Platy Scoreboard
@@ -6489,6 +6496,11 @@ class CvMainInterface:
                                                                                                                         szBuffer = szBuffer + szTempBuffer
                                                                                                                         if (bAlignIcons):
                                                                                                                                 scores.setBorders()
+                                                                                                                if (gc.getPlayer(ePlayer).canTradeNetworkWith(gc.getGame().getActivePlayer()) and (ePlayer != gc.getGame().getActivePlayer()) and gc.getTeam(eTeam).isOpenBorders(gc.getGame().getActiveTeam())):
+                                                                                                                        szTempBuffer = u"%c" %(gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar())
+                                                                                                                        szBuffer = szBuffer + szTempBuffer
+                                                                                                                        if (bAlignIcons):
+                                                                                                                                scores.setTechTransfer()																																
                                                                                                                 if (gc.getTeam(eTeam).isDefensivePact(gc.getGame().getActiveTeam())):
                                                                                                                         szTempBuffer = u"%c" %(CyGame().getSymbolID(FontSymbols.DEFENSIVE_PACT_CHAR))
                                                                                                                         szBuffer = szBuffer + szTempBuffer

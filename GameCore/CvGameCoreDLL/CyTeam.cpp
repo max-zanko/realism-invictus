@@ -879,6 +879,17 @@ bool CyTeam::isTechTransfer(int /*TechTypes*/ eIndex)
 {
 	return m_pTeam ? m_pTeam->isTechTransfer((TechTypes)eIndex) : false;
 }
+
+bool CyTeam::isCanTechTransfer(int /*TeamTypes*/ eIndex)
+{
+	return m_pTeam ? m_pTeam->isCanTechTransfer((TeamTypes)eIndex) : false;
+}
+
+void CyTeam::setCanTechTransfer(int /*TeamTypes*/ eIndex, bool bNewValue)
+{
+	if (m_pTeam)
+		m_pTeam->setCanTechTransfer((TeamTypes)eIndex, bNewValue);
+}
 // MOD - END - Tech Transfer
 
 int CyTeam::getImprovementYieldChange(int /*ImprovementTypes*/ eIndex1, int /*YieldTypes*/ eIndex2)

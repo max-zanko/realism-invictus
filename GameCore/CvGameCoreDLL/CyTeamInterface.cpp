@@ -194,6 +194,8 @@ void CyTeamPythonInterface()
 		// MOD - START - Tech Transfer
 		.def("getTechTransferCount", &CyTeam::getTechTransferCount, "int (TechID)")
 		.def("isTechTransfer", &CyTeam::isTechTransfer, "bool (TechID)")
+		.def("isCanTechTransfer", &CyTeam::isCanTechTransfer, "bool (TeamTypes)")
+		.def("setCanTechTransfer", &CyTeam::setCanTechTransfer, "void (TeamTypes, bool)")
 		// MOD - END - Tech Transfer
 
 		.def("getImprovementYieldChange", &CyTeam::getImprovementYieldChange,	"int (int /*ImprovementTypes*/ eIndex1, int /*YieldTypes*/ eIndex2)")
