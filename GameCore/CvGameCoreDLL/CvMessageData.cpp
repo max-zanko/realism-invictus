@@ -591,6 +591,7 @@ void CvNetChangeLeader::Execute()
 	if (m_ePlayer != NO_PLAYER)
 	{
 		GET_PLAYER(m_ePlayer).changeLeader(m_eLeader);
+		GET_PLAYER(m_ePlayer).setName(GC.getLeaderHeadInfo(m_eLeader).getDescription());
 	}
 }
 

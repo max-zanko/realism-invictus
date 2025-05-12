@@ -6626,12 +6626,15 @@ void CvTeam::updateCanTechTransfer() const
 					setCouldEverTechTransfer((TeamTypes)iI, bNewCanTransfer);
 				}
 				CvTeam& kTeam = GET_TEAM((TeamTypes)iI);
-				for (iK = 0; iK < GC.getNumTechInfos(); iK++)
+				if (isOpenBorders((TeamTypes)iI)) 
 				{
-					if (isHasTech((TechTypes) iK))
+					for (iK = 0; iK < GC.getNumTechInfos(); iK++)
 					{
-						kTeam.changeTechTransferCount((TechTypes) iK, bNewCanTransfer ? 1 : -1);
-					}		
+						if (isHasTech((TechTypes) iK))
+						{
+							kTeam.changeTechTransferCount((TechTypes) iK, bNewCanTransfer ? 1 : -1);
+						}		
+					}
 				}
 			}
 		}
