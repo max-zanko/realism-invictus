@@ -2167,7 +2167,7 @@ bool CvCity::isDisabledBuilding(BuildingTypes eIndex, bool bIgnorePower, bool bI
 // MOD - END - Building Disablement
 
 
-bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost, bool bIgnoreUpgrades) const
+bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost, bool bIgnoreUpgrades, bool bForUpgrade) const
 {
 	if (eUnit == NO_UNIT)
 	{
@@ -2193,7 +2193,7 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 		}
 	}
 
-	if (!(GET_PLAYER(getOwnerINLINE()).canTrain(eUnit, bContinue, bTestVisible, bIgnoreCost)))
+	if (!(GET_PLAYER(getOwnerINLINE()).canTrain(eUnit, bContinue, bTestVisible, bIgnoreCost, bForUpgrade)))
 	{
 		return false;
 	}

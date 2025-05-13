@@ -7462,7 +7462,7 @@ void CvPlayer::found(int iX, int iY)
 }
 
 
-bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost) const
+bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost, bool bForUpgrade) const
 {
 	PROFILE_FUNC();
 
@@ -7617,7 +7617,7 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 	}
 	// MOD - END - Unit civic prereq
 
-	if (GC.getGameINLINE().isUnitClassMaxedOut(eUnitClass))
+	if (GC.getGameINLINE().isUnitClassMaxedOut(eUnitClass) && (!(bForUpgrade && GC.getUnitClassInfo(eUnitClass).isRoleLimited())))
 	{
 		return false;
 	}
@@ -7647,7 +7647,7 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 			return false;
 		}
 
-		if (isUnitClassMaxedOut(eUnitClass, (getUnitClassMaking(eUnitClass) + ((bContinue) ? -1 : 0))))
+		if ((isUnitClassMaxedOut(eUnitClass, (getUnitClassMaking(eUnitClass) + ((bContinue) ? -1 : 0)))) && (!(bForUpgrade && GC.getUnitClassInfo(eUnitClass).isRoleLimited())))
 		{
 			return false;
 		}

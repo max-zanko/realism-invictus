@@ -8707,7 +8707,7 @@ CvCity* CvUnit::getUpgradeCity(UnitTypes eUnit, bool bSearch, int* iSearchValue)
 					if (!bCoastalOnly || ((pWaterArea = pLoopCity->waterArea()) != NULL && !pWaterArea->isLake()))
 					{
 						// can this city train this unit?
-						if (pLoopCity->canTrain(eUnit, false, false, true))
+						if (pLoopCity->canTrain(eUnit, false, false, true, false, true))
 						{
 							// if we do not care about distance, then the first match will do
 							if (bIgnoreDistance)
@@ -8753,7 +8753,7 @@ CvCity* CvUnit::getUpgradeCity(UnitTypes eUnit, bool bSearch, int* iSearchValue)
 		if (pClosestCity != NULL)
 		{
 			// if we can train, then return this city (otherwise it will return NULL)
-			if (pClosestCity->canTrain(eUnit, false, false, true))
+			if (pClosestCity->canTrain(eUnit, false, false, true, false, true))
 			{
 				// did not search, always return 1 for search value
 				iBestValue = 1;

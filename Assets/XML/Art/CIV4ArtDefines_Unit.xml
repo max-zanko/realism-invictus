@@ -86906,7 +86906,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_FRANCE_GENDARME</Type>
 			<Button>Art/Interface/Buttons/Units/NU_france_gendarme.dds</Button>
-			<fScale>0.42</fScale>
+			<fScale>0.46</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>

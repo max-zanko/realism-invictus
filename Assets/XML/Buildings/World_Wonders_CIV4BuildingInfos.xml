@@ -13054,7 +13054,7 @@
 			<bMilitaryDiscipline>0</bMilitaryDiscipline>
 			<bBorderObstacle>0</bBorderObstacle>
 			<bTeamShare>1</bTeamShare>
-			<bWater>0</bWater>
+			<bWater>1</bWater>
 			<bRiver>0</bRiver>
 			<bFreshWaterSource>0</bFreshWaterSource>
 			<bPower>0</bPower>
