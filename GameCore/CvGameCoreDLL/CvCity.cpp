@@ -19759,7 +19759,11 @@ void CvCity::changeCitySeparatism(int iChange)
 int CvCity::getCitySeparatismTemp() const
 {
 	int iBuilding = 0;
+	long iEspionage = 0;
 	int iI = 0;
+	long iTrueYieldRate;
+	
+	iTrueYieldRate = (getYieldRate(YIELD_COMMERCE) * 100) + getDecimalTrade();
 	
 	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
@@ -19773,7 +19777,11 @@ int CvCity::getCitySeparatismTemp() const
 		}
 	}	
 	
-	return iBuilding;
+	iEspionage += getCommerceFromPercent(COMMERCE_ESPIONAGE, iTrueYieldRate) + getSpecialistCommerce(COMMERCE_ESPIONAGE);
+	iEspionage *= getTotalCommerceRateModifier(COMMERCE_ESPIONAGE) / 100;
+	iEspionage *= GC.getDefineINT("SEPARATISM_ESPIONAGE");
+	
+	return (iBuilding + (int)iEspionage);
 }
 
 int CvCity::getCitySeparatismHappy() const
