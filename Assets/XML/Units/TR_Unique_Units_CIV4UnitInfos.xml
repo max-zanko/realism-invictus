@@ -3904,7 +3904,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_BLACK_GUARD</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_BLACK_GUARD</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_BLACK_GUARD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -7870,7 +7870,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGLAND_ROYAL_MARINES_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGLAND_ROYAL_MARINES_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGLAND_ROYAL_MARINES_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -8095,7 +8095,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PORTUGAL_MARINES_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_PORTUGAL_MARINES_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_PORTUGAL_MARINES_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -18776,7 +18776,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_VIKING_KAROLIN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_VIKING_KAROLIN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -19723,19 +19722,19 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ZULU_SANGOMA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ZULU_SANGOMA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ZULU_SANGOMA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_ZULU_SANGOMA</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_AXEMAN_ZULU</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CONSCRIPT_AFRICAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CONSCRIPT_AFRICAN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_PIKEMAN_ZULU</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_AXEMAN_ZULU_V1</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CONSCRIPT_AFRICAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CONSCRIPT_AFRICAN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_PIKEMAN_ZULU</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -22949,7 +22948,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_UKRAINE_SERDYUK</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_UKRAINE_SERDYUK</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>

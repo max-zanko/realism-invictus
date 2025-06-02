@@ -28548,17 +28548,14 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_POLAND_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SPEARMAN_POLAND_EARLY</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_POLAND_EARLY_V1</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SPEARMAN_POLAND_EARLY_V1</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_POLAND_EARLY_V2</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SPEARMAN_POLAND_EARLY_V2</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -40617,7 +40614,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_AXEMAN_POLAND_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_AXEMAN_POLAND_EARLY</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -51928,17 +51924,14 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SWORDSMAN_POLAND_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SWORDSMAN_POLAND_EARLY</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SWORDSMAN_POLAND_EARLY2</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SWORDSMAN_POLAND_EARLY2</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SWORDSMAN_POLAND_EARLY1</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SWORDSMAN_POLAND_EARLY1</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

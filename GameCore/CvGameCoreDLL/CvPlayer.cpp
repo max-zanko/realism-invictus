@@ -992,6 +992,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	// MOD - START - Unlimited Conscription
 	m_iUnlimitedConscriptCount = 0;
 	// MOD - END - Unlimited Conscription
+	m_iUnlimitedScienceWorks = 0;
 	// MOD - START - Wartime Conscription
 	m_iWarConscript = 0;
 	// MOD - END - Wartime Conscription
@@ -8440,6 +8441,7 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pAr
 	// MOD - START - Unlimited Conscription
 	changeUnlimitedConscriptCount(GC.getBuildingInfo(eBuilding).isGlobalUnlimitedConscript() ? iChange : 0);
 	// MOD - END - Unlimited Conscription
+	changeUnlimitedScienceWorks(GC.getBuildingInfo(eBuilding).isUnlimitedScienceWorks() ? iChange : 0);
 	// MOD - START - Wartime Conscription
 	changeWarConscript(GC.getBuildingInfo(eBuilding).getGlobalWarConscript() * iChange);
 	// MOD - END - Wartime Conscription
@@ -12120,6 +12122,27 @@ void CvPlayer::changeUnlimitedConscriptCount(int iChange)
 // MOD - END - Unlimited Conscription
 
 
+int CvPlayer::getUnlimitedScienceWorks() const
+{
+	return m_iUnlimitedScienceWorks;
+}
+
+
+bool CvPlayer::isUnlimitedScienceWorks() const
+{
+	return (getUnlimitedScienceWorks() > 0);
+}
+
+
+void CvPlayer::changeUnlimitedScienceWorks(int iChange)
+{
+	if (iChange != 0)
+	{
+		m_iUnlimitedScienceWorks = (m_iUnlimitedScienceWorks + iChange);
+		FAssert(getUnlimitedScienceWorks() >= 0);
+	}
+}
+
 // MOD - START - Wartime Conscription
 int CvPlayer::getWarConscript() const			
 {
@@ -14896,7 +14919,7 @@ int CvPlayer::calculateTotalTechTransferCommerceRateModifier(CommerceTypes eInde
 			for (int iLoopTeam = 0; iLoopTeam < MAX_CIV_TEAMS; ++iLoopTeam)
 			{
 				CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iLoopTeam);
-				if (kLoopTeam.isAlive() && kLoopTeam.isVassal(getTeam())) // we are vassal
+				if (kLoopTeam.isAlive() && GET_TEAM(getTeam()).isVassal((TeamTypes)iLoopTeam)) // we are vassal
 				{ 
 					if (kLoopTeam.isHasTech(eTech))
 					{
@@ -20871,6 +20894,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	// MOD - START - Unlimited Conscription
 	pStream->Read(&m_iUnlimitedConscriptCount);
 	// MOD - END - Unlimited Conscription
+	pStream->Read(&m_iUnlimitedScienceWorks);
 	// MOD - START - Wartime Conscription
 	pStream->Read(&m_iWarConscript);
 	// MOD - END - Wartime Conscription
@@ -21518,6 +21542,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	// MOD - START - Unlimited Conscription
 	pStream->Write(m_iUnlimitedConscriptCount);
 	// MOD - END - Unlimited Conscription
+	pStream->Write(m_iUnlimitedScienceWorks);
 	// MOD - START - Wartime Conscription
 	pStream->Write(m_iWarConscript);
 	// MOD - END - Wartime Conscription

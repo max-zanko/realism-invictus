@@ -66,10 +66,10 @@ class BarbCiv:
 							continue 
 							# Check if there are other civs' units right next to barbarian city
 						bUnderSiege = False 
-						for jX in range (ix-1, ix+1):
-							for jX in range (iy-1, ix-1):
-								if gc.getMap().isPlot(jX, jX):
-									pPlot = gc.getMap().plot(jX, jX)
+						for jX in range (ix-1, ix+2):
+							for jY in range (iy-1, iy+2):
+								if gc.getMap().isPlot(jX, jY):
+									pPlot = gc.getMap().plot(jX, jY)
 									if (not pPlot.isCity()):
 										if (pPlot.isFlatlands() or pPlot.isHills()):
 											iNumUnits = pPlot.getNumUnits()
@@ -79,9 +79,6 @@ class BarbCiv:
 													if (pUnit.getOwner() != iBarbPlayer) and (pUnit.canAttack()):
 														bUnderSiege = True
 														break
-							else: 
-								continue
-							break
 						if bUnderSiege == True:
 							barbCityRemove.append(barbCityList[i])
 							continue 

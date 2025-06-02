@@ -184,7 +184,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

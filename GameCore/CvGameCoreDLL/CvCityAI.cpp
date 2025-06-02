@@ -5180,6 +5180,12 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 			}
 			// MOD - END - Unlimited Conscription
 
+			if (kBuilding.isUnlimitedScienceWorks())
+			{
+				// I don't see a clear way to determine the utility of this, so let's go with a fixed value.
+				iValue += 60;
+			}
+
 			// MOD - START - Wartime Conscription
 			const int iWarConscript = kBuilding.getWarConscript();
 			const int iGlobalWarConscript = kBuilding.getGlobalWarConscript();

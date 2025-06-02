@@ -15,7 +15,7 @@
 			<BonusCategory>1</BonusCategory>
 			<ArtDefineTag>ART_DEF_BONUS_ALUMINUM</ArtDefineTag>
 			<TechReveal>TECH_MECHANIZED_MINING</TechReveal>
-			<TechCityTrade>TECH_HYDROELECTRICITY</TechCityTrade>
+			<TechCityTrade>TECH_MECHANIZED_MINING</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
@@ -521,7 +521,7 @@
 			<BonusCategory>1</BonusCategory>
 			<ArtDefineTag>ART_DEF_BONUS_URANIUM</ArtDefineTag>
 			<TechReveal>TECH_MODERN_PHYSICS</TechReveal>
-			<TechCityTrade>TECH_NUCLEAR_PHYSICS</TechCityTrade>
+			<TechCityTrade>TECH_MODERN_PHYSICS</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
@@ -620,7 +620,7 @@
 			<BonusCategory>3</BonusCategory>
 			<ArtDefineTag>ART_DEF_BONUS_BANANA</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
-			<TechCityTrade>TECH_IRRIGATION</TechCityTrade>
+			<TechCityTrade>TECH_TRADE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
 			<YieldChanges>
 				<iYieldChange>2</iYieldChange>
@@ -1298,7 +1298,7 @@
 			<BonusCategory>2</BonusCategory>
 			<ArtDefineTag>ART_DEF_BONUS_DYE</ArtDefineTag>
 			<TechReveal>TECH_WEAVING</TechReveal>
-			<TechCityTrade>TECH_TRADE</TechCityTrade>
+			<TechCityTrade>TECH_WEAVING</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
@@ -1557,7 +1557,7 @@
 			<BonusCategory>2</BonusCategory>
 			<ArtDefineTag>ART_DEF_BONUS_INCENSE</ArtDefineTag>
 			<TechReveal>TECH_PRIESTHOOD</TechReveal>
-			<TechCityTrade>TECH_TRADE</TechCityTrade>
+			<TechCityTrade>TECH_PRIESTHOOD</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
@@ -1681,7 +1681,7 @@
 			<BonusCategory>2</BonusCategory>
 			<ArtDefineTag>ART_DEF_BONUS_SILK</ArtDefineTag>
 			<TechReveal>TECH_WEAVING</TechReveal>
-			<TechCityTrade>TECH_TRADE</TechCityTrade>
+			<TechCityTrade>TECH_WEAVING</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
@@ -1880,7 +1880,7 @@
 			<BonusCategory>2</BonusCategory>
 			<ArtDefineTag>ART_DEF_BONUS_SUGAR</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
-			<TechCityTrade>TECH_IRRIGATION</TechCityTrade>
+			<TechCityTrade>TECH_TRADE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
 			<YieldChanges>
 				<iYieldChange>2</iYieldChange>
@@ -2182,7 +2182,7 @@
 			<BonusCategory>1</BonusCategory>
 			<ArtDefineTag>ART_DEF_BONUS_CANNABIS</ArtDefineTag>
 			<TechReveal>TECH_MYSTICISM</TechReveal>
-			<TechCityTrade>TECH_PEASANT_SERVITUDE</TechCityTrade>
+			<TechCityTrade>TECH_MYSTICISM</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>
@@ -2532,7 +2532,7 @@
 			<BonusCategory>3</BonusCategory>
 			<ArtDefineTag>ART_DEF_BONUS_LEMON</ArtDefineTag>
 			<TechReveal>NONE</TechReveal>
-			<TechCityTrade>TECH_IRRIGATION</TechCityTrade>
+			<TechCityTrade>TECH_TRADE</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
 			<YieldChanges>
 				<iYieldChange>1</iYieldChange>
@@ -2602,7 +2602,7 @@
 			<BonusCategory>1</BonusCategory>
 			<ArtDefineTag>ART_DEF_BONUS_COTTON</ArtDefineTag>
 			<TechReveal>TECH_WEAVING</TechReveal>
-			<TechCityTrade>TECH_PEASANT_SERVITUDE</TechCityTrade>
+			<TechCityTrade>TECH_WEAVING</TechCityTrade>
 			<TechObsolete>NONE</TechObsolete>
 			<YieldChanges>
 				<iYieldChange>0</iYieldChange>

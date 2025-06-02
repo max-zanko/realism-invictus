@@ -1467,12 +1467,20 @@ public:
 	const std::vector<UnitClassTypes>& getUpgradeUnitClassTypes() const;
 	// MOD - END - Unit Upgrade Cache
 
-	const TCHAR* getEarlyArtDefineTag(int i, UnitArtStyleTypes eStyle) const;				// Exposed to Python
-	void setEarlyArtDefineTag(int i, const TCHAR* szVal);
-	const TCHAR* getLateArtDefineTag(int i, UnitArtStyleTypes eStyle) const;				// Exposed to Python
-	void setLateArtDefineTag(int i, const TCHAR* szVal);
-	const TCHAR* getMiddleArtDefineTag(int i, UnitArtStyleTypes eStyle) const;				// Exposed to Python
-	void setMiddleArtDefineTag(int i, const TCHAR* szVal);
+	DllExport const TCHAR* getEarlyArtDefineTag(int i, UnitArtStyleTypes eStyle) const;				// Exposed to Python
+	DllExport void setEarlyArtDefineTag(int i, const TCHAR* szVal);
+	DllExport const TCHAR* getClassicalArtDefineTag(int i, UnitArtStyleTypes eStyle) const;				// Exposed to Python
+	DllExport void setClassicalArtDefineTag(int i, const TCHAR* szVal);
+	DllExport const TCHAR* getMiddleArtDefineTag(int i, UnitArtStyleTypes eStyle) const;				// Exposed to Python
+	DllExport void setMiddleArtDefineTag(int i, const TCHAR* szVal);
+	DllExport const TCHAR* getRennArtDefineTag(int i, UnitArtStyleTypes eStyle) const;				// Exposed to Python
+	DllExport void setRennArtDefineTag(int i, const TCHAR* szVal);
+	DllExport const TCHAR* getIndustrialArtDefineTag(int i, UnitArtStyleTypes eStyle) const;				// Exposed to Python
+	DllExport void setIndustrialArtDefineTag(int i, const TCHAR* szVal);
+	DllExport const TCHAR* getLateArtDefineTag(int i, UnitArtStyleTypes eStyle) const;				// Exposed to Python
+	DllExport void setLateArtDefineTag(int i, const TCHAR* szVal);
+	DllExport const TCHAR* getFutureArtDefineTag(int i, UnitArtStyleTypes eStyle) const;				// Exposed to Python
+	DllExport void setFutureArtDefineTag(int i, const TCHAR* szVal);
 	const TCHAR* getUnitNames(int i) const;
 	const TCHAR* getFormationType() const;
 
@@ -1739,8 +1747,12 @@ protected:
 	// MOD - END - Unit Upgrade Cache
 
 	CvString* m_paszEarlyArtDefineTags;
-	CvString* m_paszLateArtDefineTags;
+	CvString* m_paszClassicalArtDefineTags;
 	CvString* m_paszMiddleArtDefineTags;
+	CvString* m_paszRennArtDefineTags;
+	CvString* m_paszIndustrialArtDefineTags;
+	CvString* m_paszLateArtDefineTags;
+	CvString* m_paszFutureArtDefineTags;
 	CvString* m_paszUnitNames;
 	CvString m_szFormationType;
 	CvString m_szArtDefineButton;
@@ -2590,6 +2602,7 @@ public:
 	// MOD - START - Unlimited Conscription
 	bool isGlobalUnlimitedConscript() const;				// Exposed to Python
 	// MOD - END - Unlimited Conscription
+	bool isUnlimitedScienceWorks() const;	
 	// MOD - START - Bonus Converters
 	bool isBonusConverter() const; // Exposed to Python
 	// MOD - END - Bonus Converters
@@ -3032,6 +3045,7 @@ protected:
 	// MOD - START - Unlimited Conscription
 	bool m_bGlobalUnlimitedConscript;
 	// MOD - END - Unlimited Conscription
+	bool m_bUnlimitedScienceWorks;	
 	// MOD - START - Bonus Converters
 	bool m_bBonusConverter;
 	// MOD - END - Bonus Converters
@@ -3206,6 +3220,7 @@ public:
 
 	bool isValid( void ) const;									// Exposed to Python
 	bool isExclusive( void ) const;									// Exposed to Python
+	bool isScientific( void ) const;	
 	// Arrays
 
 	int getProductionTraits(int i) const;				// Exposed to Python
@@ -3224,6 +3239,7 @@ protected:
 
 	bool m_bValid;
 	bool m_bExclusive;
+	bool m_bScientific;
 	
 	// Arrays
 
@@ -8438,10 +8454,18 @@ public:
 
     const TCHAR* getEarlyArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const;
 	void setEarlyArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal);
-	const TCHAR* getLateArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const;
-	void setLateArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal);
+	const TCHAR* getClassicalArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const;
+	void setClassicalArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal);
 	const TCHAR* getMiddleArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const;
 	void setMiddleArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal);
+	const TCHAR* getRennArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const;
+	void setRennArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal);
+	const TCHAR* getIndustrialArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const;
+	void setIndustrialArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal);
+	const TCHAR* getLateArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const;
+	void setLateArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal);
+	const TCHAR* getFutureArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const;
+	void setFutureArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal);
 
 	bool read(CvXMLLoadUtility* pXML);
 
@@ -8455,8 +8479,12 @@ protected:
 	};
 	typedef std::vector<ArtDefneTag> ArtDefineArray;
     ArtDefineArray m_azEarlyArtDefineTags;
-	ArtDefineArray m_azLateArtDefineTags;
+	ArtDefineArray m_azClassicalArtDefineTags;
 	ArtDefineArray m_azMiddleArtDefineTags;
+	ArtDefineArray m_azRennArtDefineTags;
+	ArtDefineArray m_azIndustrialArtDefineTags;
+	ArtDefineArray m_azLateArtDefineTags;
+	ArtDefineArray m_azFutureArtDefineTags;
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

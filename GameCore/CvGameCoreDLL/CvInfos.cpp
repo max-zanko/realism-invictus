@@ -4862,8 +4862,12 @@ m_pbTerrainNative(NULL),
 m_pbFeatureNative(NULL),
 m_pbFreePromotions(NULL),
 m_paszEarlyArtDefineTags(NULL),
-m_paszLateArtDefineTags(NULL),
+m_paszClassicalArtDefineTags(NULL),
 m_paszMiddleArtDefineTags(NULL),
+m_paszRennArtDefineTags(NULL),
+m_paszIndustrialArtDefineTags(NULL),
+m_paszLateArtDefineTags(NULL),
+m_paszFutureArtDefineTags(NULL),
 m_paszUnitNames(NULL),
 // MOD - START - Slavery
 m_iBuildKill(0)				// chance to consume unit after improvement built
@@ -4943,8 +4947,12 @@ CvUnitInfo::~CvUnitInfo()
 	SAFE_DELETE_ARRAY(m_pbFeatureNative);
 	SAFE_DELETE_ARRAY(m_pbFreePromotions);
 	SAFE_DELETE_ARRAY(m_paszEarlyArtDefineTags);
-	SAFE_DELETE_ARRAY(m_paszLateArtDefineTags);
+	SAFE_DELETE_ARRAY(m_paszClassicalArtDefineTags);
 	SAFE_DELETE_ARRAY(m_paszMiddleArtDefineTags);
+	SAFE_DELETE_ARRAY(m_paszRennArtDefineTags);
+	SAFE_DELETE_ARRAY(m_paszIndustrialArtDefineTags);
+	SAFE_DELETE_ARRAY(m_paszLateArtDefineTags);
+	SAFE_DELETE_ARRAY(m_paszFutureArtDefineTags);
 	SAFE_DELETE_ARRAY(m_paszUnitNames);
 }
 
@@ -6124,7 +6132,7 @@ void CvUnitInfo::setEarlyArtDefineTag(int i, const TCHAR* szVal)
 	m_paszEarlyArtDefineTags[i] = szVal;
 }
 
-const TCHAR* CvUnitInfo::getLateArtDefineTag(int i, UnitArtStyleTypes eStyle) const
+const TCHAR* CvUnitInfo::getClassicalArtDefineTag(int i, UnitArtStyleTypes eStyle) const
 {
 	FAssertMsg(i < getGroupDefinitions(), "Index out of bounds");
 	FAssertMsg(i > -1, "Index out of bounds");
@@ -6134,7 +6142,7 @@ const TCHAR* CvUnitInfo::getLateArtDefineTag(int i, UnitArtStyleTypes eStyle) co
 		int iIndex = GC.getInfoTypeForString(getType());
 		if (-1 != iIndex)
 		{
-			const TCHAR* pcTag = GC.getUnitArtStyleTypeInfo(eStyle).getLateArtDefineTag(i, iIndex);
+			const TCHAR* pcTag = GC.getUnitArtStyleTypeInfo(eStyle).getClassicalArtDefineTag(i, iIndex);
 			if (NULL != pcTag)
 			{
 				return pcTag;
@@ -6143,14 +6151,14 @@ const TCHAR* CvUnitInfo::getLateArtDefineTag(int i, UnitArtStyleTypes eStyle) co
 
 	}
 
-	return (m_paszLateArtDefineTags) ? m_paszLateArtDefineTags[i] : NULL;
+	return (m_paszClassicalArtDefineTags) ? m_paszClassicalArtDefineTags[i] : NULL;
 }
 
-void CvUnitInfo::setLateArtDefineTag(int i, const TCHAR* szVal)
+void CvUnitInfo::setClassicalArtDefineTag(int i, const TCHAR* szVal)
 {
 	FAssertMsg(i < getGroupDefinitions(), "Index out of bounds");
 	FAssertMsg(i > -1, "Index out of bounds");
-	m_paszLateArtDefineTags[i] = szVal;
+	m_paszClassicalArtDefineTags[i] = szVal;
 }
 
 const TCHAR* CvUnitInfo::getMiddleArtDefineTag(int i, UnitArtStyleTypes eStyle) const
@@ -6182,6 +6190,122 @@ void CvUnitInfo::setMiddleArtDefineTag(int i, const TCHAR* szVal)
 	m_paszMiddleArtDefineTags[i] = szVal;
 }
 
+const TCHAR* CvUnitInfo::getRennArtDefineTag(int i, UnitArtStyleTypes eStyle) const
+{
+	FAssertMsg(i < getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+
+	if (NO_UNIT_ARTSTYLE != eStyle)
+	{
+		int iIndex = GC.getInfoTypeForString(getType());
+		if (-1 != iIndex)
+		{
+			const TCHAR* pcTag = GC.getUnitArtStyleTypeInfo(eStyle).getRennArtDefineTag(i, iIndex);
+			if (NULL != pcTag)
+			{
+				return pcTag;
+			}
+		}
+
+	}
+
+	return (m_paszRennArtDefineTags) ? m_paszRennArtDefineTags[i] : NULL;
+}
+
+void CvUnitInfo::setRennArtDefineTag(int i, const TCHAR* szVal)
+{
+	FAssertMsg(i < getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	m_paszRennArtDefineTags[i] = szVal;
+}
+
+const TCHAR* CvUnitInfo::getIndustrialArtDefineTag(int i, UnitArtStyleTypes eStyle) const
+{
+	FAssertMsg(i < getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+
+	if (NO_UNIT_ARTSTYLE != eStyle)
+	{
+		int iIndex = GC.getInfoTypeForString(getType());
+		if (-1 != iIndex)
+		{
+			const TCHAR* pcTag = GC.getUnitArtStyleTypeInfo(eStyle).getIndustrialArtDefineTag(i, iIndex);
+			if (NULL != pcTag)
+			{
+				return pcTag;
+			}
+		}
+
+	}
+
+	return (m_paszIndustrialArtDefineTags) ? m_paszIndustrialArtDefineTags[i] : NULL;
+}
+
+void CvUnitInfo::setIndustrialArtDefineTag(int i, const TCHAR* szVal)
+{
+	FAssertMsg(i < getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	m_paszIndustrialArtDefineTags[i] = szVal;
+}
+
+const TCHAR* CvUnitInfo::getLateArtDefineTag(int i, UnitArtStyleTypes eStyle) const
+{
+	FAssertMsg(i < getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+
+	if (NO_UNIT_ARTSTYLE != eStyle)
+	{
+		int iIndex = GC.getInfoTypeForString(getType());
+		if (-1 != iIndex)
+		{
+			const TCHAR* pcTag = GC.getUnitArtStyleTypeInfo(eStyle).getLateArtDefineTag(i, iIndex);
+			if (NULL != pcTag)
+			{
+				return pcTag;
+			}
+		}
+
+	}
+
+	return (m_paszLateArtDefineTags) ? m_paszLateArtDefineTags[i] : NULL;
+}
+
+void CvUnitInfo::setLateArtDefineTag(int i, const TCHAR* szVal)
+{
+	FAssertMsg(i < getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	m_paszLateArtDefineTags[i] = szVal;
+}
+
+const TCHAR* CvUnitInfo::getFutureArtDefineTag(int i, UnitArtStyleTypes eStyle) const
+{
+	FAssertMsg(i < getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+
+	if (NO_UNIT_ARTSTYLE != eStyle)
+	{
+		int iIndex = GC.getInfoTypeForString(getType());
+		if (-1 != iIndex)
+		{
+			const TCHAR* pcTag = GC.getUnitArtStyleTypeInfo(eStyle).getFutureArtDefineTag(i, iIndex);
+			if (NULL != pcTag)
+			{
+				return pcTag;
+			}
+		}
+
+	}
+
+	return (m_paszFutureArtDefineTags) ? m_paszFutureArtDefineTags[i] : NULL;
+}
+
+void CvUnitInfo::setFutureArtDefineTag(int i, const TCHAR* szVal)
+{
+	FAssertMsg(i < getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	m_paszFutureArtDefineTags[i] = szVal;
+}
+
 const TCHAR* CvUnitInfo::getUnitNames(int i) const
 {
 	FAssertMsg(i < getNumUnitNames(), "Index out of bounds");
@@ -6206,13 +6330,29 @@ void CvUnitInfo::updateArtDefineButton()
 
 const CvArtInfoUnit* CvUnitInfo::getArtInfo(int i, EraTypes eEra, UnitArtStyleTypes eStyle) const
 {
-	if ((eEra > GC.getNumEraInfos() / 2) && !CvString(getLateArtDefineTag(i, eStyle)).empty())
+	if ((eEra > 5) && !CvString(getFutureArtDefineTag(i, eStyle)).empty())
+	{
+		return ARTFILEMGR.getUnitArtInfo(getFutureArtDefineTag(i, eStyle));
+	}
+	else if ((eEra >4) && !CvString(getLateArtDefineTag(i, eStyle)).empty())
 	{
 		return ARTFILEMGR.getUnitArtInfo(getLateArtDefineTag(i, eStyle));
 	}
-	else if ((eEra > GC.getNumEraInfos() / 4) && !CvString(getMiddleArtDefineTag(i, eStyle)).empty())
+	else if ((eEra >3) && !CvString(getIndustrialArtDefineTag(i, eStyle)).empty())
+	{
+		return ARTFILEMGR.getUnitArtInfo(getIndustrialArtDefineTag(i, eStyle));
+	}
+	else if ((eEra >2) && !CvString(getRennArtDefineTag(i, eStyle)).empty())
+	{
+		return ARTFILEMGR.getUnitArtInfo(getRennArtDefineTag(i, eStyle));
+	}
+	else if ((eEra >1) && !CvString(getMiddleArtDefineTag(i, eStyle)).empty())
 	{
 		return ARTFILEMGR.getUnitArtInfo(getMiddleArtDefineTag(i, eStyle));
+	}
+	else if ((eEra >0) && !CvString(getClassicalArtDefineTag(i, eStyle)).empty())
+	{
+		return ARTFILEMGR.getUnitArtInfo(getClassicalArtDefineTag(i, eStyle));
 	}
 	else
 	{
@@ -6706,13 +6846,29 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	m_paszEarlyArtDefineTags = new CvString [m_iGroupDefinitions];
 	stream->ReadString(m_iGroupDefinitions, m_paszEarlyArtDefineTags);
 
-	SAFE_DELETE_ARRAY(m_paszLateArtDefineTags);
-	m_paszLateArtDefineTags = new CvString [m_iGroupDefinitions];
-	stream->ReadString(m_iGroupDefinitions, m_paszLateArtDefineTags);
+	SAFE_DELETE_ARRAY(m_paszClassicalArtDefineTags);
+	m_paszClassicalArtDefineTags = new CvString [m_iGroupDefinitions];
+	stream->ReadString(m_iGroupDefinitions, m_paszClassicalArtDefineTags);
 
 	SAFE_DELETE_ARRAY(m_paszMiddleArtDefineTags);
 	m_paszMiddleArtDefineTags = new CvString [m_iGroupDefinitions];
 	stream->ReadString(m_iGroupDefinitions, m_paszMiddleArtDefineTags);
+
+	SAFE_DELETE_ARRAY(m_paszRennArtDefineTags);
+	m_paszRennArtDefineTags = new CvString [m_iGroupDefinitions];
+	stream->ReadString(m_iGroupDefinitions, m_paszRennArtDefineTags);
+
+	SAFE_DELETE_ARRAY(m_paszIndustrialArtDefineTags);
+	m_paszIndustrialArtDefineTags = new CvString [m_iGroupDefinitions];
+	stream->ReadString(m_iGroupDefinitions, m_paszIndustrialArtDefineTags);
+
+	SAFE_DELETE_ARRAY(m_paszLateArtDefineTags);
+	m_paszLateArtDefineTags = new CvString [m_iGroupDefinitions];
+	stream->ReadString(m_iGroupDefinitions, m_paszLateArtDefineTags);
+
+	SAFE_DELETE_ARRAY(m_paszFutureArtDefineTags);
+	m_paszFutureArtDefineTags = new CvString [m_iGroupDefinitions];
+	stream->ReadString(m_iGroupDefinitions, m_paszFutureArtDefineTags);
 
 	SAFE_DELETE_ARRAY(m_paszUnitNames);
 	m_paszUnitNames = new CvString[m_iNumUnitNames];
@@ -7036,8 +7192,12 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iLeaderExperience);
 
 	stream->WriteString(m_iGroupDefinitions, m_paszEarlyArtDefineTags);
-	stream->WriteString(m_iGroupDefinitions, m_paszLateArtDefineTags);
+	stream->WriteString(m_iGroupDefinitions, m_paszClassicalArtDefineTags);
 	stream->WriteString(m_iGroupDefinitions, m_paszMiddleArtDefineTags);
+	stream->WriteString(m_iGroupDefinitions, m_paszRennArtDefineTags);
+	stream->WriteString(m_iGroupDefinitions, m_paszIndustrialArtDefineTags);
+	stream->WriteString(m_iGroupDefinitions, m_paszLateArtDefineTags);
+	stream->WriteString(m_iGroupDefinitions, m_paszFutureArtDefineTags);
 	stream->WriteString(m_iNumUnitNames, m_paszUnitNames);
 
 	stream->WriteString(m_szFormationType);
@@ -7352,8 +7512,12 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName( &m_fUnitMaxSpeed, "fMaxSpeed");
 		pXML->GetChildXmlValByName( &m_fUnitPadTime, "fPadTime");
 		m_paszEarlyArtDefineTags = new CvString[ iIndexVal ];
-		m_paszLateArtDefineTags = new CvString[ iIndexVal ];
+		m_paszClassicalArtDefineTags = new CvString[ iIndexVal ];
 		m_paszMiddleArtDefineTags = new CvString[ iIndexVal ];
+		m_paszRennArtDefineTags = new CvString[ iIndexVal ];
+		m_paszIndustrialArtDefineTags = new CvString[ iIndexVal ];
+		m_paszLateArtDefineTags = new CvString[ iIndexVal ];
+		m_paszFutureArtDefineTags = new CvString[ iIndexVal ];
 
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "UnitMeshGroup"))
 		{
@@ -7362,10 +7526,18 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 				pXML->GetChildXmlValByName( &m_piUnitGroupRequired[k], "iRequired");
 				pXML->GetChildXmlValByName(szTextVal, "EarlyArtDefineTag");
 				setEarlyArtDefineTag(k, szTextVal);
-				pXML->GetChildXmlValByName(szTextVal, "LateArtDefineTag");
-				setLateArtDefineTag(k, szTextVal);
+				pXML->GetChildXmlValByName(szTextVal, "ClassicalArtDefineTag");
+				setClassicalArtDefineTag(k, szTextVal);
 				pXML->GetChildXmlValByName(szTextVal, "MiddleArtDefineTag");
 				setMiddleArtDefineTag(k, szTextVal);
+				pXML->GetChildXmlValByName(szTextVal, "RennArtDefineTag");
+				setRennArtDefineTag(k, szTextVal);
+				pXML->GetChildXmlValByName(szTextVal, "IndustrialArtDefineTag");
+				setIndustrialArtDefineTag(k, szTextVal);
+				pXML->GetChildXmlValByName(szTextVal, "LateArtDefineTag");
+				setLateArtDefineTag(k, szTextVal);
+				pXML->GetChildXmlValByName(szTextVal, "FutureArtDefineTag");
+				setFutureArtDefineTag(k, szTextVal);
 				gDLL->getXMLIFace()->NextSibling(pXML->GetXML());
 			}
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
@@ -10249,6 +10421,7 @@ m_bAllowsNukes(false),
 // MOD - START - Unlimited Conscription
 m_bGlobalUnlimitedConscript(false),
 // MOD - END - Unlimited Conscription
+m_bUnlimitedScienceWorks(false),
 // MOD - START - Bonus Converters
 m_bBonusConverter(false),
 // MOD - END - Bonus Converters
@@ -11524,6 +11697,11 @@ bool CvBuildingInfo::isGlobalUnlimitedConscript() const
 	return m_bGlobalUnlimitedConscript;
 }
 // MOD - END - Unlimited Conscription
+
+bool CvBuildingInfo::isUnlimitedScienceWorks() const
+{
+	return m_bUnlimitedScienceWorks;
+}
 
 // MOD - START - Bonus Converters
 bool CvBuildingInfo::isBonusConverter() const
@@ -12815,6 +12993,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	// MOD - START - Unlimited Conscription
 	stream->Read(&m_bGlobalUnlimitedConscript);
 	// MOD - END - Unlimited Conscription
+	stream->Read(&m_bUnlimitedScienceWorks);	
 	// MOD - START - Bonus Converters
 	stream->Read(&m_bBonusConverter);
 	// MOD - END - Bonus Converters
@@ -13571,6 +13750,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	// MOD - START - Unlimited Conscription
 	stream->Write(m_bGlobalUnlimitedConscript);
 	// MOD - END - Unlimited Conscription
+	stream->Write(m_bUnlimitedScienceWorks);	
 	// MOD - START - Bonus Converters
 	stream->Write(m_bBonusConverter);
 	// MOD - END - Bonus Converters
@@ -14091,6 +14271,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - START - Unlimited Conscription
 	pXML->GetChildXmlValByName(&m_bGlobalUnlimitedConscript, "bGlobalUnlimitedConscript");
 	// MOD - END - Unlimited Conscription
+	pXML->GetChildXmlValByName(&m_bUnlimitedScienceWorks, "bUnlimitedScienceWorks");	
 	pXML->GetChildXmlValByName(&m_bMapCentering, "bMapCentering");
 	pXML->GetChildXmlValByName(&m_bNoUnhappiness, "bNoUnhappiness");
 	//pXML->GetChildXmlValByName(&m_bNoUnhealthyPopulation, "bNoUnhealthyPopulation");
@@ -14966,6 +15147,7 @@ m_iTechPrereq(NO_TECH),
 m_iTechPrereqAnyone(NO_TECH),
 m_bValid(false),
 m_bExclusive(false),
+m_bScientific(false),
 m_piProductionTraits(NULL)
 {
 }
@@ -15014,6 +15196,10 @@ bool CvSpecialBuildingInfo::isExclusive( void ) const
 	return m_bExclusive;
 }
 
+bool CvSpecialBuildingInfo::isScientific( void ) const
+{
+	return m_bScientific;
+}
 // Arrays
 
 int CvSpecialBuildingInfo::getProductionTraits(int i) const
@@ -15044,6 +15230,7 @@ bool CvSpecialBuildingInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(&m_bValid, "bValid");
 	pXML->GetChildXmlValByName(&m_bExclusive, "bExclusive");
+	pXML->GetChildXmlValByName(&m_bScientific, "bScientific");	
 
 	pXML->SetVariableListTagPair(&m_piProductionTraits, "ProductionTraits", sizeof(GC.getTraitInfo((TraitTypes)0)), GC.getNumTraitInfos());
 
@@ -32245,14 +32432,14 @@ void CvUnitArtStyleTypeInfo::setEarlyArtDefineTag(int /*Mesh Index*/ i, int /*Un
 	m_azEarlyArtDefineTags.push_back(kTag);
 }
 
-const TCHAR* CvUnitArtStyleTypeInfo::getLateArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const
+const TCHAR* CvUnitArtStyleTypeInfo::getClassicalArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const
 {
 	FAssertMsg(i < GC.getUnitInfo((UnitTypes) j).getGroupDefinitions(), "Index out of bounds");
 	FAssertMsg(i > -1, "Index out of bounds");
 	FAssertMsg(j < GC.getNumUnitInfos(), "Index out of bounds");
 	FAssertMsg(j > -1, "Index out of bounds");
 
-	for (ArtDefineArray::const_iterator it = m_azLateArtDefineTags.begin(); it != m_azLateArtDefineTags.end(); ++it)
+	for (ArtDefineArray::const_iterator it = m_azClassicalArtDefineTags.begin(); it != m_azClassicalArtDefineTags.end(); ++it)
 	{
 		if ((*it).iMeshIndex == i && (*it).iUnitType == j)
 		{
@@ -32263,14 +32450,14 @@ const TCHAR* CvUnitArtStyleTypeInfo::getLateArtDefineTag(int /*Mesh Index*/ i, i
 	return NULL;
 }
 
-void CvUnitArtStyleTypeInfo::setLateArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal)
+void CvUnitArtStyleTypeInfo::setClassicalArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal)
 {
 	FAssertMsg(i < GC.getUnitInfo((UnitTypes) j).getGroupDefinitions(), "Index out of bounds");
 	FAssertMsg(i > -1, "Index out of bounds");
 	FAssertMsg(j < GC.getNumUnitInfos(), "Index out of bounds");
 	FAssertMsg(j > -1, "Index out of bounds");
 
-	for (ArtDefineArray::iterator it = m_azLateArtDefineTags.begin(); it != m_azLateArtDefineTags.end(); ++it)
+	for (ArtDefineArray::iterator it = m_azClassicalArtDefineTags.begin(); it != m_azClassicalArtDefineTags.end(); ++it)
 	{
 		if ((*it).iMeshIndex == i && (*it).iUnitType == j)
 		{
@@ -32283,7 +32470,7 @@ void CvUnitArtStyleTypeInfo::setLateArtDefineTag(int /*Mesh Index*/ i, int /*Uni
 	kTag.iMeshIndex = i;
 	kTag.iUnitType = j;
 	kTag.szTag = szVal;
-	m_azLateArtDefineTags.push_back(kTag);
+	m_azClassicalArtDefineTags.push_back(kTag);
 }
 
 const TCHAR* CvUnitArtStyleTypeInfo::getMiddleArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const
@@ -32327,6 +32514,171 @@ void CvUnitArtStyleTypeInfo::setMiddleArtDefineTag(int /*Mesh Index*/ i, int /*U
 	m_azMiddleArtDefineTags.push_back(kTag);
 }
 
+const TCHAR* CvUnitArtStyleTypeInfo::getRennArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const
+{
+	FAssertMsg(i < GC.getUnitInfo((UnitTypes) j).getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	FAssertMsg(j < GC.getNumUnitInfos(), "Index out of bounds");
+	FAssertMsg(j > -1, "Index out of bounds");
+
+	for (ArtDefineArray::const_iterator it = m_azRennArtDefineTags.begin(); it != m_azRennArtDefineTags.end(); ++it)
+	{
+		if ((*it).iMeshIndex == i && (*it).iUnitType == j)
+		{
+			return (*it).szTag;
+		}
+	}
+
+	return NULL;
+}
+
+void CvUnitArtStyleTypeInfo::setRennArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal)
+{
+	FAssertMsg(i < GC.getUnitInfo((UnitTypes) j).getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	FAssertMsg(j < GC.getNumUnitInfos(), "Index out of bounds");
+	FAssertMsg(j > -1, "Index out of bounds");
+
+	for (ArtDefineArray::iterator it = m_azRennArtDefineTags.begin(); it != m_azRennArtDefineTags.end(); ++it)
+	{
+		if ((*it).iMeshIndex == i && (*it).iUnitType == j)
+		{
+			(*it).szTag = szVal;
+			return;
+		}
+	}
+
+	ArtDefneTag kTag;
+	kTag.iMeshIndex = i;
+	kTag.iUnitType = j;
+	kTag.szTag = szVal;
+	m_azRennArtDefineTags.push_back(kTag);
+}
+
+const TCHAR* CvUnitArtStyleTypeInfo::getIndustrialArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const
+{
+	FAssertMsg(i < GC.getUnitInfo((UnitTypes) j).getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	FAssertMsg(j < GC.getNumUnitInfos(), "Index out of bounds");
+	FAssertMsg(j > -1, "Index out of bounds");
+
+	for (ArtDefineArray::const_iterator it = m_azIndustrialArtDefineTags.begin(); it != m_azIndustrialArtDefineTags.end(); ++it)
+	{
+		if ((*it).iMeshIndex == i && (*it).iUnitType == j)
+		{
+			return (*it).szTag;
+		}
+	}
+
+	return NULL;
+}
+
+void CvUnitArtStyleTypeInfo::setIndustrialArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal)
+{
+	FAssertMsg(i < GC.getUnitInfo((UnitTypes) j).getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	FAssertMsg(j < GC.getNumUnitInfos(), "Index out of bounds");
+	FAssertMsg(j > -1, "Index out of bounds");
+
+	for (ArtDefineArray::iterator it = m_azIndustrialArtDefineTags.begin(); it != m_azIndustrialArtDefineTags.end(); ++it)
+	{
+		if ((*it).iMeshIndex == i && (*it).iUnitType == j)
+		{
+			(*it).szTag = szVal;
+			return;
+		}
+	}
+
+	ArtDefneTag kTag;
+	kTag.iMeshIndex = i;
+	kTag.iUnitType = j;
+	kTag.szTag = szVal;
+	m_azIndustrialArtDefineTags.push_back(kTag);
+}
+
+
+const TCHAR* CvUnitArtStyleTypeInfo::getLateArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const
+{
+	FAssertMsg(i < GC.getUnitInfo((UnitTypes) j).getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	FAssertMsg(j < GC.getNumUnitInfos(), "Index out of bounds");
+	FAssertMsg(j > -1, "Index out of bounds");
+
+	for (ArtDefineArray::const_iterator it = m_azLateArtDefineTags.begin(); it != m_azLateArtDefineTags.end(); ++it)
+	{
+		if ((*it).iMeshIndex == i && (*it).iUnitType == j)
+		{
+			return (*it).szTag;
+		}
+	}
+
+	return NULL;
+}
+
+void CvUnitArtStyleTypeInfo::setLateArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal)
+{
+	FAssertMsg(i < GC.getUnitInfo((UnitTypes) j).getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	FAssertMsg(j < GC.getNumUnitInfos(), "Index out of bounds");
+	FAssertMsg(j > -1, "Index out of bounds");
+
+	for (ArtDefineArray::iterator it = m_azLateArtDefineTags.begin(); it != m_azLateArtDefineTags.end(); ++it)
+	{
+		if ((*it).iMeshIndex == i && (*it).iUnitType == j)
+		{
+			(*it).szTag = szVal;
+			return;
+		}
+	}
+
+	ArtDefneTag kTag;
+	kTag.iMeshIndex = i;
+	kTag.iUnitType = j;
+	kTag.szTag = szVal;
+	m_azLateArtDefineTags.push_back(kTag);
+}
+
+const TCHAR* CvUnitArtStyleTypeInfo::getFutureArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j) const
+{
+	FAssertMsg(i < GC.getUnitInfo((UnitTypes) j).getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	FAssertMsg(j < GC.getNumUnitInfos(), "Index out of bounds");
+	FAssertMsg(j > -1, "Index out of bounds");
+
+	for (ArtDefineArray::const_iterator it = m_azFutureArtDefineTags.begin(); it != m_azFutureArtDefineTags.end(); ++it)
+	{
+		if ((*it).iMeshIndex == i && (*it).iUnitType == j)
+		{
+			return (*it).szTag;
+		}
+	}
+
+	return NULL;
+}
+
+void CvUnitArtStyleTypeInfo::setFutureArtDefineTag(int /*Mesh Index*/ i, int /*UnitType*/ j, const TCHAR* szVal)
+{
+	FAssertMsg(i < GC.getUnitInfo((UnitTypes) j).getGroupDefinitions(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	FAssertMsg(j < GC.getNumUnitInfos(), "Index out of bounds");
+	FAssertMsg(j > -1, "Index out of bounds");
+
+	for (ArtDefineArray::iterator it = m_azFutureArtDefineTags.begin(); it != m_azFutureArtDefineTags.end(); ++it)
+	{
+		if ((*it).iMeshIndex == i && (*it).iUnitType == j)
+		{
+			(*it).szTag = szVal;
+			return;
+		}
+	}
+
+	ArtDefneTag kTag;
+	kTag.iMeshIndex = i;
+	kTag.iUnitType = j;
+	kTag.szTag = szVal;
+	m_azFutureArtDefineTags.push_back(kTag);
+}
+
 bool CvUnitArtStyleTypeInfo::read(CvXMLLoadUtility* pXML)
 {
 	int j, i;
@@ -32365,10 +32717,18 @@ bool CvUnitArtStyleTypeInfo::read(CvXMLLoadUtility* pXML)
 								    // Overwrite with the Style Art
 									pXML->GetChildXmlValByName(szTextVal, "EarlyArtDefineTag");
 									setEarlyArtDefineTag(j, iIndex, szTextVal);
-									pXML->GetChildXmlValByName(szTextVal, "LateArtDefineTag");
-									setLateArtDefineTag(j, iIndex, szTextVal);
+									pXML->GetChildXmlValByName(szTextVal, "ClassicalArtDefineTag");
+									setClassicalArtDefineTag(j, iIndex, szTextVal);
 									pXML->GetChildXmlValByName(szTextVal, "MiddleArtDefineTag");
 									setMiddleArtDefineTag(j, iIndex, szTextVal);
+									pXML->GetChildXmlValByName(szTextVal, "RennArtDefineTag");
+									setRennArtDefineTag(j, iIndex, szTextVal);
+									pXML->GetChildXmlValByName(szTextVal, "IndustrialArtDefineTag");
+									setIndustrialArtDefineTag(j, iIndex, szTextVal);
+									pXML->GetChildXmlValByName(szTextVal, "LateArtDefineTag");
+									setLateArtDefineTag(j, iIndex, szTextVal);
+									pXML->GetChildXmlValByName(szTextVal, "FutureArtDefineTag");
+									setFutureArtDefineTag(j, iIndex, szTextVal);
 
 									if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()))
 									{

@@ -9700,7 +9700,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -9924,7 +9924,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_AMERICA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_AMERICA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_AMERICA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -10134,7 +10134,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_ARAB_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_ARAB_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_ARAB_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -10348,7 +10348,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_ARMENIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_ARMENIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_ARMENIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -10568,7 +10568,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_AUSTRONESIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_AUSTRONESIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_AUSTRONESIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -10778,7 +10778,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_FILIPINO_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_FILIPINO_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_FILIPINO_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -11010,7 +11010,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_AZTEC_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_AZTEC_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_AZTEC_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -11242,7 +11242,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_AZTEC_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_COLOMBIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_COLOMBIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -11472,7 +11472,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_BERBER_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_BERBER_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_BERBER_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -11682,7 +11682,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_EGYPT_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_MUSLIM_EARLY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_MUSLIM_EARLY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -11892,7 +11892,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_CELT_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_CELT_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_CELT_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -12111,7 +12111,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_CHINA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_CHINA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_CHINA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -12321,7 +12321,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_DRAVIDIAN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_DRAVIDAN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_DRAVIDAN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -12539,7 +12539,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_EGYPT_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_EGYPT_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_EGYPT_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -12767,7 +12767,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_ENGLAND_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_ENGLAND_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_ENGLAND_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -12981,7 +12981,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_ETHIOPIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_ETHIOPIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_ETHIOPIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -13191,7 +13191,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_ZULU_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_ZULU_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_ZULU_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -13405,7 +13405,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_FRANCE_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_FRANCE_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_FRANCE_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -13628,7 +13628,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_GERMAN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_GERMAN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_GERMAN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -13838,7 +13838,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_GREECE_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_GREECE_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_GREECE_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -14052,7 +14052,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_HUNGARY_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_HUNGARY_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_HUNGARY_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -14266,7 +14266,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_AZTEC_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_INCAN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_INCAN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -14494,7 +14494,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_INDIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_INDIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_INDIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -14713,7 +14713,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_JAPAN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_JAPAN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_JAPAN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -14932,7 +14932,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_KOREA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_KOREA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_KOREA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -15146,7 +15146,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_MALI_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_MALI_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_MALI_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -15378,7 +15378,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_AZTEC_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_MAYA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_MAYA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -15588,7 +15588,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_MONGOL_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_MONGOL_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_MONGOL_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -15806,7 +15806,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_OTTOMAN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILISER_OTTOMAN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILISER_OTTOMAN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -16024,7 +16024,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_PERSIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_PERSIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_PERSIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -16238,7 +16238,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_POLAND_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_POLAND_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_POLAND_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -16452,7 +16452,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_ROME_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_ROME_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_ROME_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -16667,7 +16667,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_RUSSIAN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_RUSSIAN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_RUSSIAN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -16877,7 +16877,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_SPAIN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_SPAIN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_SPAIN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -17095,7 +17095,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_TRANSOXIANA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_TRANSOXIANA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_TRANSOXIANA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -17327,7 +17327,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_VIKING</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_VIKING_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_VIKING_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -17560,7 +17560,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_FINLAND</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_FINLAND_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_FINLAND_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -17770,7 +17770,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_AUSTRIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_AUSTRIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_AUSTRIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -17980,7 +17980,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_DUTCH_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_DUTCH_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_DUTCH_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -18190,7 +18190,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_PORTUGAL_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -18405,7 +18405,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_UKRAINE_VOLHYNIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_UKRAINE_VOLHYNIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_UKRAINE_VOLHYNIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -18626,7 +18626,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_KHMER_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_KHMER_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_KHMER_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -18858,7 +18858,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_LA_PLATA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>

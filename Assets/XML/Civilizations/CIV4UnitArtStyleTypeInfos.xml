@@ -13,7 +13,7 @@
 					<UnitType>UNIT_SLAVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_ASIAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SLAVE_ASIAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_ASIAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>			
@@ -21,7 +21,7 @@
 					<UnitType>UNIT_ENGINEER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_ASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ENGINEER_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -29,7 +29,7 @@
 					<UnitType>UNIT_MUJAHID</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -37,7 +37,7 @@
 					<UnitType>UNIT_SPY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SPY_ASIAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SPY_ASIAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_ASIAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -45,7 +45,7 @@
 					<UnitType>UNIT_WAR_ELEPHANT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_CHINA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_CHINA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_CHINA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_CHINA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>				
@@ -53,7 +53,7 @@
 					<UnitType>UNIT_FOREIGN_MUSKETMAN</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_FOREIGN_MUSKETMAN_AS</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_FOREIGN_MUSKETMAN_AS</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_FOREIGN_MUSKETMAN_AS</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_FOREIGN_MUSKETMAN_AS</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -61,7 +61,7 @@
 					<UnitType>UNIT_FOREIGN_RIFLEMAN</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_FOREIGN_RIFLEMAN_AS</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_FOREIGN_RIFLEMAN_AS</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_FOREIGN_RIFLEMAN_AS</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_FOREIGN_RIFLEMAN_AS</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -69,7 +69,7 @@
 					<UnitType>UNIT_FOREIGN_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_FOREIGN_INFANTRY_AS</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_FOREIGN_INFANTRY_AS</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_FOREIGN_INFANTRY_AS</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_FOREIGN_INFANTRY_AS</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -77,7 +77,7 @@
 					<UnitType>UNIT_FOREIGN_MODERN_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_FOREIGN_MODERN_INFANTRY_AS</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_FOREIGN_MODERN_INFANTRY_AS</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_FOREIGN_MODERN_INFANTRY_AS</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_FOREIGN_MODERN_INFANTRY_AS</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -85,7 +85,7 @@
 					<UnitType>UNIT_CANNON</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_CANNON_ASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CANNON_ASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_CANNON_ASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_CANNON_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -93,7 +93,7 @@
 					<UnitType>UNIT_GUN_BATTERY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -101,7 +101,7 @@
 					<UnitType>UNIT_ARTILLERY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ARTILLERY_ASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ARTILLERY_ASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ARTILLERY_ASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ARTILLERY_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -109,7 +109,7 @@
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -117,7 +117,7 @@
 					<UnitType>UNIT_LIGHT_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>				
@@ -125,7 +125,7 @@
 					<UnitType>UNIT_LIGHT_INFANTRY_WW1</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW1_ASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW1_ASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW1_ASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW1_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>		
@@ -133,7 +133,7 @@
 					<UnitType>UNIT_EXPLORER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_EXPLORER_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_EXPLORER_ASIAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_EXPLORER_ASIAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_EXPLORER_ASIAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>	
@@ -141,7 +141,7 @@
 					<UnitType>UNIT_SCOUT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SCOUT_ASIAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SCOUT_ASIAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SCOUT_ASIAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -149,7 +149,7 @@
 					<UnitType>UNIT_HYAPIST</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ASIAN_SHORT</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ASIAN_SHORT</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ASIAN_SHORT</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ASIAN_SHORT</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -157,7 +157,7 @@
 					<UnitType>UNIT_LEVY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_LEVY_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_LEVY_ASIAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_LEVY_ASIAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_LEVY_ASIAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -165,7 +165,7 @@
 					<UnitType>UNIT_MARINE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MARINE_PERSIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MARINE_PERSIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MARINE_PERSIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MARINE_PERSIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -173,7 +173,7 @@
 					<UnitType>UNIT_MODERN_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MODERN_INFANTRY_MONGOL</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MODERN_INFANTRY_MONGOL</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MODERN_INFANTRY_MONGOL</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MODERN_INFANTRY_MONGOL</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -181,7 +181,7 @@
 					<UnitType>UNIT_MACHINE_GUN_EARLY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_EARLY_ASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_EARLY_ASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_EARLY_ASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_EARLY_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>	
@@ -189,7 +189,7 @@
 					<UnitType>UNIT_PROPHET</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_PROPHET_ASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_PROPHET_ASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_PROPHET_ASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_PROPHET_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>	
@@ -197,7 +197,7 @@
 					<UnitType>UNIT_GALLEY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GALLEY_ASIAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GALLEY_ASIAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GALLEY_ASIAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GALLEY_ASIAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -205,7 +205,7 @@
 					<UnitType>UNIT_WW1_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_ORIENT</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_ORIENT</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_ORIENT</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_ORIENT</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -213,7 +213,7 @@
 					<UnitType>UNIT_MORTAR</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MORTAR_ORIENT</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MORTAR_ORIENT</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MORTAR_ORIENT</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MORTAR_ORIENT</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -221,7 +221,7 @@
 					<UnitType>UNIT_PARATROOPER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_PARATROOPER_ASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_PARATROOPER_ASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_PARATROOPER_ASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_PARATROOPER_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>				
@@ -234,7 +234,7 @@
 					<UnitType>UNIT_SLAVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SLAVE_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>			
@@ -242,7 +242,7 @@
 					<UnitType>UNIT_COMPOSITE_BOWMAN</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_COMPOSITE_BOWMAN_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_COMPOSITE_BOWMAN_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_COMPOSITE_BOWMAN_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_COMPOSITE_BOWMAN_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -250,7 +250,7 @@
 					<UnitType>UNIT_PARATROOPER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_PARATROOPER_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_PARATROOPER_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_PARATROOPER_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_PARATROOPER_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -258,7 +258,7 @@
 					<UnitType>UNIT_COMMANDO</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_COMMANDO_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_COMMANDO_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_COMMANDO_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_COMMANDO_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -266,7 +266,7 @@
 					<UnitType>UNIT_COLD_WAR_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_COLD_WAR_INFANTRY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_COLD_WAR_INFANTRY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_COLD_WAR_INFANTRY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_COLD_WAR_INFANTRY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -274,7 +274,7 @@
 					<UnitType>UNIT_AT_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_AT_INFANTRY_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -282,7 +282,7 @@
 					<UnitType>UNIT_CHARIOT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_CHARIOT_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CHARIOT_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_CHARIOT_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_CHARIOT_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -290,7 +290,7 @@
 					<UnitType>UNIT_WAR_ELEPHANT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_BLACK_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_BLACK_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_BLACK_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_BLACK_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -298,7 +298,7 @@
 					<UnitType>UNIT_HUSSAR</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_HUSSAR_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_HUSSAR_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_HUSSAR_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_HUSSAR_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -306,7 +306,7 @@
 					<UnitType>UNIT_CAVALRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_CAVALRY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CAVALRY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_CAVALRY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_CAVALRY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -314,7 +314,7 @@
 					<UnitType>UNIT_SCOUT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SCOUT_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SCOUT_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SCOUT_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -322,7 +322,7 @@
 					<UnitType>UNIT_SWORDSMAN</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SWORDSMAN_AFRICAN_EARLY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SWORDSMAN_AFRICAN_EARLY</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SWORDSMAN_AFRICAN_EARLY</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SWORDSMAN_AFRICAN_EARLY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>				
@@ -330,7 +330,7 @@
 					<UnitType>UNIT_SHOCK_TROOPS</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SHOCK_TROOPS_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SHOCK_TROOPS_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SHOCK_TROOPS_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SHOCK_TROOPS_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -338,7 +338,7 @@
 					<UnitType>UNIT_WW1_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WW1_INFANTRY_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -346,7 +346,7 @@
 					<UnitType>UNIT_ARTILLERY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ARTILLERY_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ARTILLERY_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ARTILLERY_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ARTILLERY_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -354,7 +354,7 @@
 					<UnitType>UNIT_ARTILLERY_HEAVY_WW2_RUSSIA</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -362,7 +362,7 @@
 					<UnitType>UNIT_BOMBARD</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_BOMBARD_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_BOMBARD_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_BOMBARD_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_BOMBARD_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -370,7 +370,7 @@
 					<UnitType>UNIT_GUN_BATTERY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -378,7 +378,7 @@
 					<UnitType>UNIT_CRUSADER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_CRUSADER_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CRUSADER_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_CRUSADER_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_CRUSADER_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -386,7 +386,7 @@
 					<UnitType>UNIT_ORTHODOX_BANNER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ORTHODOX_BANNER_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ORTHODOX_BANNER_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ORTHODOX_BANNER_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ORTHODOX_BANNER_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -394,7 +394,7 @@
 					<UnitType>UNIT_BUDDHIST_SIDDHA</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_BUDDHIST_SIDDHA_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_BUDDHIST_SIDDHA_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_BUDDHIST_SIDDHA_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_BUDDHIST_SIDDHA_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -402,7 +402,7 @@
 					<UnitType>UNIT_MUJAHID</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MUJAHID_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MUJAHID_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MUJAHID_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MUJAHID_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -410,7 +410,7 @@
 					<UnitType>UNIT_JEWISH_MISSIONARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -418,7 +418,7 @@
 					<UnitType>UNIT_INQUISITOR_JUDAISM</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -426,7 +426,7 @@
 					<UnitType>UNIT_JEWISH_REPRESENTATIVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -434,7 +434,7 @@
 					<UnitType>UNIT_CHRISTIAN_MISSIONARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -442,7 +442,7 @@
 					<UnitType>UNIT_INQUISITOR_XIAN</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -450,7 +450,7 @@
 					<UnitType>UNIT_CHRISTIAN_REPRESENTATIVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -458,7 +458,7 @@
 					<UnitType>UNIT_ISLAMIC_MISSIONARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -466,7 +466,7 @@
 					<UnitType>UNIT_INQUISITOR_ISLAM</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -474,7 +474,7 @@
 					<UnitType>UNIT_ISLAMIC_REPRESENTATIVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -482,7 +482,7 @@
 					<UnitType>UNIT_HINDU_MISSIONARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -490,7 +490,7 @@
 					<UnitType>UNIT_INQUISITOR_HINDUISM</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -498,7 +498,7 @@
 					<UnitType>UNIT_HINDU_REPRESENTATIVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -506,7 +506,7 @@
 					<UnitType>UNIT_BUDDHIST_MISSIONARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -514,7 +514,7 @@
 					<UnitType>UNIT_INQUISITOR_BUDDHISM</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -522,7 +522,7 @@
 					<UnitType>UNIT_BUDDHIST_REPRESENTATIVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -530,7 +530,7 @@
 					<UnitType>UNIT_ZOROASTRIAN_MISSIONARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -538,7 +538,7 @@
 					<UnitType>UNIT_INQUISITOR_ZOROASTRIANISM</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -546,7 +546,7 @@
 					<UnitType>UNIT_ZOROASTRIAN_REPRESENTATIVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -554,7 +554,7 @@
 					<UnitType>UNIT_TAOIST_MISSIONARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -562,7 +562,7 @@
 					<UnitType>UNIT_INQUISITOR_TAOISM</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -570,7 +570,7 @@
 					<UnitType>UNIT_TAOIST_REPRESENTATIVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -578,7 +578,7 @@
 					<UnitType>UNIT_SOLAR_CULT_MISSIONARY_ATENISM</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -586,7 +586,7 @@
 					<UnitType>UNIT_INQUISITOR_SOLAR_CULT_ATENISM</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -594,7 +594,7 @@
 					<UnitType>UNIT_SOLAR_CULT_REPRESENTATIVE_ATENISM</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -602,7 +602,7 @@
 					<UnitType>UNIT_ORTHODOX_MISSIONARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -610,7 +610,7 @@
 					<UnitType>UNIT_INQUISITOR_ORTHODOX</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -618,7 +618,7 @@
 					<UnitType>UNIT_ORTHODOX_REPRESENTATIVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -626,7 +626,7 @@
 					<UnitType>UNIT_PROPHET</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_PROPHET_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_PROPHET_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_PROPHET_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_PROPHET_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -634,7 +634,7 @@
 					<UnitType>UNIT_ARTIST</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MALI</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ARTIST_MALI</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -642,7 +642,7 @@
 					<UnitType>UNIT_MERCHANT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MERCHANT_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -650,7 +650,7 @@
 					<UnitType>UNIT_SCIENTIST</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SCIENTIST_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -658,15 +658,17 @@
 					<UnitType>UNIT_GREAT_GENERAL</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_AFRICAN</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_AFRICA</IndustrialArtDefineTag>
 						<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_AFRICAN</LateArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_AFRICAN</MiddleArtDefineTag>
+						<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_AFRICAN</RennArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_ENGINEER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ENGINEER_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -674,7 +676,7 @@
 					<UnitType>UNIT_SPY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SPY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SPY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -682,7 +684,7 @@
 					<UnitType>UNIT_GRENADIER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GRENADIER_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GRENADIER_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GRENADIER_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GRENADIER_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -690,7 +692,7 @@
 					<UnitType>UNIT_LEVY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_LEVY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_LEVY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_LEVY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_LEVY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -698,7 +700,7 @@
 					<UnitType>UNIT_FUSILIER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_FUSILIER_AFRICAN_EARLY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_FUSILIER_AFRICAN_LATE</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_FUSILIER_AFRICAN_LATE</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_FUSILIER_AFRICAN_EARLY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -706,7 +708,7 @@
 					<UnitType>UNIT_WW1_CAVALRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WW1_CAVALRY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WW1_CAVALRY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WW1_CAVALRY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WW1_CAVALRY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -714,7 +716,7 @@
 					<UnitType>UNIT_PARAMILITARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_PARAMILITARY_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_PARAMILITARY_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_PARAMILITARY_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_PARAMILITARY_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -722,7 +724,7 @@
 					<UnitType>UNIT_LIGHT_INFANTRY_WW1</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW1_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW1_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW1_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW1_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -730,7 +732,7 @@
 					<UnitType>UNIT_LIGHT_INFANTRY_WW2</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW2_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW2_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW2_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_WW2_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -738,7 +740,7 @@
 					<UnitType>UNIT_FOREIGN_MUSKETMAN</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_FOREIGN_MUSKETMAN_AF</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_FOREIGN_MUSKETMAN_AF</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_FOREIGN_MUSKETMAN_AF</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_FOREIGN_MUSKETMAN_AF</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -746,7 +748,7 @@
 					<UnitType>UNIT_FOREIGN_RIFLEMAN</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_FOREIGN_RIFLEMAN_AF</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_FOREIGN_RIFLEMAN_AF</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_FOREIGN_RIFLEMAN_AF</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_FOREIGN_RIFLEMAN_AF</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -754,7 +756,7 @@
 					<UnitType>UNIT_FOREIGN_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_FOREIGN_INFANTRY_AF</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_FOREIGN_INFANTRY_AF</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_FOREIGN_INFANTRY_AF</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_FOREIGN_INFANTRY_AF</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -762,7 +764,7 @@
 					<UnitType>UNIT_FOREIGN_MODERN_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_FOREIGN_MODERN_INFANTRY_AF</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_FOREIGN_MODERN_INFANTRY_AF</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_FOREIGN_MODERN_INFANTRY_AF</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_FOREIGN_MODERN_INFANTRY_AF</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -770,7 +772,7 @@
 					<UnitType>UNIT_GREAT_SPY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -778,7 +780,7 @@
 					<UnitType>UNIT_GREAT_BOMBARD</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_AFRO_EARLY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_AFRO_EARLY</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_AFRO_EARLY</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_AFRO_EARLY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -786,7 +788,7 @@
 					<UnitType>UNIT_CONSCRIPT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_CONSCRIPT_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CONSCRIPT_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_CONSCRIPT_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_CONSCRIPT_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -794,7 +796,7 @@
 					<UnitType>UNIT_MACHINE_GUN_EARLY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_EARLY_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_EARLY_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_EARLY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_EARLY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -802,7 +804,7 @@
 					<UnitType>UNIT_MACHINE_GUN</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MACHINE_GUN_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -810,7 +812,7 @@
 					<UnitType>UNIT_EXPLORER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_EXPLORER_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_EXPLORER_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_EXPLORER_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_EXPLORER_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -818,7 +820,7 @@
 					<UnitType>UNIT_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_INFANTRY_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_INFANTRY_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_INFANTRY_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_INFANTRY_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -826,7 +828,7 @@
 					<UnitType>UNIT_MARINE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MARINE_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MARINE_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MARINE_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MARINE_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -834,7 +836,7 @@
 					<UnitType>UNIT_MODERN_INFANTRY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MODERN_INFANTRY_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MODERN_INFANTRY_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MODERN_INFANTRY_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MODERN_INFANTRY_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -842,7 +844,7 @@
 					<UnitType>UNIT_BAZOOKA</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_BAZOOKA_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_BAZOOKA_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_BAZOOKA_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_BAZOOKA_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -850,7 +852,7 @@
 					<UnitType>UNIT_TRIREME</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_TRIREME_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_TRIREME_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_TRIREME_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_TRIREME_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -858,7 +860,7 @@
 					<UnitType>UNIT_WAR_GALLEY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WAR_GALLEY_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WAR_GALLEY_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WAR_GALLEY_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WAR_GALLEY_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -866,7 +868,7 @@
 					<UnitType>UNIT_GOVERNEMENT_OFFICIAL</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -874,7 +876,7 @@
 					<UnitType>UNIT_MORTAR</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MORTAR_AFRICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MORTAR_AFRICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MORTAR_AFRICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MORTAR_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>					
@@ -887,7 +889,7 @@
 					<UnitType>UNIT_SLAVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>			
@@ -895,7 +897,7 @@
 					<UnitType>UNIT_ENGINEER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -903,7 +905,7 @@
 					<UnitType>UNIT_MUJAHID</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -911,7 +913,7 @@
 					<UnitType>UNIT_SPY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SPY</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_EUROPEAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -919,7 +921,7 @@
 					<UnitType>UNIT_SOLAR_CULT_MISSIONARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -927,7 +929,7 @@
 					<UnitType>UNIT_INQUISITOR_SOLAR_CULT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -935,7 +937,7 @@
 					<UnitType>UNIT_SOLAR_CULT_REPRESENTATIVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -943,7 +945,7 @@
 					<UnitType>UNIT_GREAT_BOMBARD</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -951,7 +953,7 @@
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_EUROPE</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -964,7 +966,7 @@
 					<UnitType>UNIT_SLAVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SLAVIC</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_SLAVIC</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SLAVE_SLAVIC</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_SLAVIC</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>			
@@ -972,7 +974,7 @@
 					<UnitType>UNIT_GREAT_BOMBARD</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_RUSSIA_EARLY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_RUSSIA_LATE</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_RUSSIA_LATE</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_RUSSIA_EARLY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -980,7 +982,7 @@
 					<UnitType>UNIT_MUJAHID</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -988,7 +990,7 @@
 					<UnitType>UNIT_ENGINEER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -996,7 +998,7 @@
 					<UnitType>UNIT_SPY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SPY</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_EUROPEAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1004,7 +1006,7 @@
 					<UnitType>UNIT_SOLAR_CULT_MISSIONARY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1012,7 +1014,7 @@
 					<UnitType>UNIT_INQUISITOR_SOLAR_CULT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1020,7 +1022,7 @@
 					<UnitType>UNIT_SOLAR_CULT_REPRESENTATIVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_EURO</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1028,7 +1030,7 @@
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_EUROPE</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1041,7 +1043,7 @@
 					<UnitType>UNIT_SLAVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_EUROPEAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>			
@@ -1049,7 +1051,7 @@
 					<UnitType>UNIT_SPY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SPY</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1057,7 +1059,7 @@
 					<UnitType>UNIT_MUJAHID</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MUJAHID_EURASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1065,7 +1067,7 @@
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_EUROPE</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1078,7 +1080,7 @@
 					<UnitType>UNIT_SPY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SPY</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SPY</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_MIDDLE_EAST</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1086,7 +1088,7 @@
 					<UnitType>UNIT_CRUSADER</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_CRUSADER_MIDEAST</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_CRUSADER_MIDEAST</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_CRUSADER_MIDEAST</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_CRUSADER_MIDEAST</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1094,7 +1096,7 @@
 					<UnitType>UNIT_BOMBARD</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_BOMBARD_ME</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_BOMBARD_ME</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_BOMBARD_ME</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_BOMBARD_ME</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1102,7 +1104,7 @@
 					<UnitType>UNIT_GUN_BATTERY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ME</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ME</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ME</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ME</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1110,7 +1112,7 @@
 					<UnitType>UNIT_ARTILLERY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ARTILLERY_ME</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ARTILLERY_ME</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ARTILLERY_ME</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ARTILLERY_ME</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1118,7 +1120,7 @@
 					<UnitType>UNIT_ARTILLERY_HEAVY_WW2_ARMENIA</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_ARMENIA_MIDEAST</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_ARMENIA_MIDEAST</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_ARMENIA_MIDEAST</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_ARMENIA_MIDEAST</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1126,7 +1128,7 @@
 					<UnitType>UNIT_ARTILLERY_HEAVY_WW2_RUSSIA</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_MIDEAST</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_MIDEAST</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_MIDEAST</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_MIDEAST</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1134,7 +1136,7 @@
 					<UnitType>UNIT_WORKBOAT</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_ME</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1142,7 +1144,7 @@
 					<UnitType>UNIT_MORTAR</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_MORTAR_MIDEAST</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_MORTAR_MIDEAST</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MORTAR_MIDEAST</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_MORTAR_MIDEAST</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>					
@@ -1155,7 +1157,7 @@
 					<UnitType>UNIT_SLAVE</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_NEWWORLD</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SLAVE_NEWWORLD</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SLAVE_NEWWORLD</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_SLAVE_NEWWORLD</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>			
@@ -1163,7 +1165,7 @@
 					<UnitType>UNIT_SPY</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_SOUTH_AMERICA</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_SPY_SOUTH_AMERICA</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SPY_SOUTH_AMERICA</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_SOUTH_AMERICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
@@ -1171,7 +1173,7 @@
 					<UnitType>UNIT_GREAT_BOMBARD</UnitType>
 					<UnitMeshGroup>
 						<EarlyArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</EarlyArtDefineTag>
-						<LateArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</LateArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>

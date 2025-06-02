@@ -2627,13 +2627,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_HORSE_WHISPERING_DONE_1</Tag>
-		<English>Use our advantage to immediately train [COLOR_UNIT_TEXT]Horse Archers[COLOR_REVERT].</English>
-		<German>Nutzt unseren Vorteil, um sofort [COLOR_UNIT_TEXT]Berittene Bogensch&#252;tzen[COLOR_REVERT] auszubilden.</German>
+		<English>Use our advantage to immediately train [COLOR_UNIT_TEXT]Cataphracts[COLOR_REVERT].</English>
+		<German>Nutzt unseren Vorteil, um sofort [COLOR_UNIT_TEXT]Kataphrakten[COLOR_REVERT] auszubilden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_HORSE_WHISPERING_DONE_HELP_1</Tag>
-		<English>[ICON_BULLET]Receive %d1 [COLOR_UNIT_TEXT]Horse Archers[COLOR_REVERT].</English>
-		<German>[ICON_BULLET]Ihr erhaltet %d1 [COLOR_UNIT_TEXT]Berittene Bogensch&#252;tzen[COLOR_REVERT].</German>
+		<English>[ICON_BULLET]Receive %d1 [COLOR_UNIT_TEXT]Cataphracts[COLOR_REVERT].</English>
+		<German>[ICON_BULLET]Ihr erhaltet %d1 [COLOR_UNIT_TEXT]Kataphrakten[COLOR_REVERT].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_HORSE_WHISPERING_DONE_3</Tag>

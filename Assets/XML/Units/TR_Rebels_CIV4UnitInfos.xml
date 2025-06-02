@@ -5880,7 +5880,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -6080,7 +6079,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_AFR</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_AFR</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -6280,7 +6278,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_ASI</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_ASI</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -6480,7 +6477,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_EUR</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_EUR</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -6680,7 +6676,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_IND</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_IND</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -6880,7 +6875,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_NEW</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_NEW</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>
@@ -7080,7 +7074,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_SLA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_SLA</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>

@@ -20744,7 +20744,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_GREECE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_MEDIEVAL_GREECE</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_MEDIEVAL_GREECE</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -22638,19 +22637,16 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_PERSIA_V0</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_PERSIA_V1</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_PERSIA_V1</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_PERSIA_V0</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_PERSIA_V2</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_PERSIA_V2</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_PERSIA_V0</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_PERSIA_V3</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_PERSIA_V3</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -25988,7 +25984,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_PONTUS</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_MEDIEVAL_GREECE</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_MEDIEVAL_GREECE</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -44456,7 +44451,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DEFAULT_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DEFAULT_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DEFAULT_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -44717,7 +44712,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_US_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_US_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_US_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -44970,7 +44965,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ARAB_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ARAB_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ARAB_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -45227,7 +45222,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ARMENIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ARMENIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ARMENIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -45480,7 +45475,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AUSTRONESIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AUSTRONESIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AUSTRONESIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -45733,7 +45728,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_FILIPINO</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_FILIPINO_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_FILIPINO_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -45986,7 +45981,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AUSTRONESIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_KHMER_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_KHMER_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -46239,7 +46234,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AZTEC_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AZTEC_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AZTEC_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -46496,7 +46491,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_BERBER_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DEFAULT_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DEFAULT_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -46753,7 +46748,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_CELT_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DEFAULT_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DEFAULT_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -47010,7 +47005,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_CHINA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ASIAN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ASIAN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -47267,7 +47262,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DRAVIDIAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DRAVIDIAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DRAVIDIAN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -47528,7 +47523,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ARAB_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EGYPT_EARLY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EGYPT_EARLY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -47785,7 +47780,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ENGLAND_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ENGLAND_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ENGLAND_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -48042,7 +48037,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ETHIOPIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ETHIOPIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ETHIOPIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -48299,7 +48294,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ZULU_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ETHIOPIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ETHIOPIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -48560,7 +48555,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_FRANCE_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_FRANCE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_FRANCE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -48821,7 +48816,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_GERMAN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_GERMAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_GERMAN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -49078,7 +49073,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_GREECE_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EUROPE_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EUROPE_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -49339,7 +49334,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_HUNGARY_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EUROPE_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EUROPE_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -49592,7 +49587,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_INCA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_INCA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_INCA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -49849,7 +49844,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -50106,7 +50101,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_JAPAN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_JAPAN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_JAPAN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -50359,7 +50354,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_KOREA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ASIAN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ASIAN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -50616,7 +50611,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MALI_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MALI</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MALI</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -50869,7 +50864,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MAYA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AZTEC_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AZTEC_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -51126,7 +51121,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MONGOL_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MONGOL</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MONGOL</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -51383,7 +51378,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_OTTOMAN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_OTTOMAN_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_OTTOMAN_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -51640,7 +51635,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MIDEAST_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_PERSIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_PERSIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -51901,7 +51896,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_POLAND</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_POLAND_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_POLAND_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -52162,7 +52157,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ROME</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EUROPE_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EUROPE_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -52423,7 +52418,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_RUSSIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_RUSSIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_RUSSIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -52680,7 +52675,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_SPAIN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_SPAIN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_SPAIN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -52937,7 +52932,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_TRANSOXIANA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_PERSIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_PERSIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -53198,7 +53193,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_VIKING_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_VIKING_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_VIKING_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -53460,7 +53455,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AUSTRIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AUSTRIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AUSTRIA_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -53721,7 +53716,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MUGHAL</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MUGHAL</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MUGHAL</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -53978,7 +53973,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EUROPE_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DUTCH_EARLY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DUTCH_EARLY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -54235,7 +54230,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EUROPE_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_PORTUGAL_EARLY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_PORTUGAL_EARLY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -54496,7 +54491,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_UKRAINE_VOLHYNIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_UKRAINE_VOLHYNIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_UKRAINE_VOLHYNIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -54755,7 +54750,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ISRAEL_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DEFAULT_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_DEFAULT_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

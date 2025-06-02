@@ -46,7 +46,7 @@ class Revolutions:
 					elif (loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_UNREST")) == 1) and (gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_EVENTS)):
 						tRevolt = CvUtil.findInfoTypeNum(gc.getEventTriggerInfo, gc.getNumEventTriggerInfos(),'EVENTTRIGGER_REVOLT')
 						pPlayer.trigger(tRevolt)
-					elif loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_RIOTS")) == 1 and loopCity.getPopulation > 4:
+					elif loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_RIOTS")) == 1 and loopCity.getPopulation() > 4:
 						loopCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_RIOTS"), 0)
 						self.startUprising(loopCity, iPlayer)
 						break

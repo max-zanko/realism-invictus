@@ -17939,7 +17939,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_GENERIC_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_GENERIC</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_GENERIC</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18153,7 +18153,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_GERMAN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_GERMAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_GERMAN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18789,7 +18789,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_AMERICA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_AMERICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_AMERICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19003,7 +19003,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_FRANCE_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_FRANCE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_FRANCE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19217,7 +19217,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SPAIN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SPAIN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SPAIN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20283,7 +20283,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ARMENIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ARMENIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ARMENIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21136,7 +21136,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SPAIN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SOUTH_AMERICA</LateArtDefineTag>					
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SOUTH_AMERICA</IndustrialArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21350,7 +21350,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ENGLAND_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ENGLAND</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_ENGLAND</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21564,7 +21564,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_HUNGARY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_HUNGARY_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_HUNGARY_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21778,7 +21778,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_TURKEY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_TURKEY_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_TURKEY_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21992,7 +21992,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_INDIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_INDIA</LateArtDefineTag>						
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_INDIA</IndustrialArtDefineTag>						
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22206,7 +22206,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_SPAIN_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_MAYA</LateArtDefineTag>						
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_MAYA</IndustrialArtDefineTag>						
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22630,7 +22630,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_PORTUGAL_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_PORTUGAL</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_PORTUGAL</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22840,7 +22840,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_UKRAINE_VOLHYNIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_UKRAINE_VOLHYNIA_LATE</LateArtDefineTag>					
+					<IndustrialArtDefineTag>ART_DEF_UNIT_LIGHT_INFANTRY_UKRAINE_VOLHYNIA_LATE</IndustrialArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

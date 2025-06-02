@@ -850,7 +850,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_RUSSIA_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_RUSSIA_LATE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_RUSSIA_LATE</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_RUSSIA_EARLY</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>

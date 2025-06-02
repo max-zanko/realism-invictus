@@ -16,6 +16,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>0</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/BombShelters.dds</Button>
 		</SpecialBuildingInfo>
@@ -28,6 +29,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits>
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_SPIRITUAL</ProductionTraitType>
@@ -45,6 +47,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits>
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_SPIRITUAL</ProductionTraitType>
@@ -62,6 +65,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits>
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_SPIRITUAL</ProductionTraitType>
@@ -79,6 +83,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits>
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_SPIRITUAL</ProductionTraitType>
@@ -96,6 +101,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/great_temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -108,6 +114,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -120,6 +127,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits>
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_SPIRITUAL</ProductionTraitType>
@@ -137,6 +145,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -149,6 +158,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -161,6 +171,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -173,6 +184,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -185,6 +197,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -197,6 +210,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -209,6 +223,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -221,6 +236,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -233,6 +249,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -245,6 +262,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -257,6 +275,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
@@ -269,6 +288,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/classical_science.dds</Button>
 		</SpecialBuildingInfo>
@@ -281,6 +301,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/medieval_science.dds</Button>
 		</SpecialBuildingInfo>
@@ -293,6 +314,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/renaissance_science.dds</Button>
 		</SpecialBuildingInfo>
@@ -305,6 +327,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/industrial_science.dds</Button>
 		</SpecialBuildingInfo>
@@ -317,6 +340,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/late_industrial_science.dds</Button>
 		</SpecialBuildingInfo>
@@ -329,6 +353,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/modern_science.dds</Button>
 		</SpecialBuildingInfo>
@@ -341,6 +366,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/capitol.dds</Button>
 		</SpecialBuildingInfo>

@@ -2382,14 +2382,17 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 		const CvSpecialBuildingInfo& kSpecialBuilding = GC.getSpecialBuildingInfo((SpecialBuildingTypes) kBuilding.getSpecialBuildingType());
 		if (kSpecialBuilding.isExclusive())
 		{
-			int iI;
-			for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+			if (!(kSpecialBuilding.isScientific() && GET_PLAYER(getOwnerINLINE()).isUnlimitedScienceWorks()))
 			{
-				if (getNumActiveBuilding((BuildingTypes)iI) > 0)
+				int iI;
+				for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
 				{
-					if (GC.getBuildingInfo((BuildingTypes)iI).getSpecialBuildingType() == kBuilding.getSpecialBuildingType())
+					if (getNumActiveBuilding((BuildingTypes)iI) > 0)
 					{
-						return false;
+						if (GC.getBuildingInfo((BuildingTypes)iI).getSpecialBuildingType() == kBuilding.getSpecialBuildingType())
+						{
+							return false;
+						}
 					}
 				}
 			}

@@ -593,8 +593,12 @@
 	<ElementType name="iAsset" content="textOnly" dt:type="int"/>
 	<ElementType name="iPower" content="textOnly" dt:type="int"/>
 	<ElementType name="EarlyArtDefineTag" content="textOnly"/>
-	<ElementType name="LateArtDefineTag" content="textOnly"/>
+	<ElementType name="ClassicalArtDefineTag" content="textOnly"/>
 	<ElementType name="MiddleArtDefineTag" content="textOnly"/>
+	<ElementType name="RennArtDefineTag" content="textOnly"/>
+	<ElementType name="IndustrialArtDefineTag" content="textOnly"/>
+	<ElementType name="LateArtDefineTag" content="textOnly"/>
+	<ElementType name="FutureArtDefineTag" content="textOnly"/>
 	<ElementType name="iGroupSize" content="textOnly" dt:type="int"/>
 	<ElementType name="iRequired" content="textOnly" dt:type="int"/>
 	<ElementType name="fMaxSpeed" content="textOnly"/>
@@ -605,8 +609,12 @@
 	<ElementType name="UnitMeshGroup" content="eltOnly">
 		<element type="iRequired" maxOccurs="1" minOccurs="1"/>
 		<element type="EarlyArtDefineTag" maxOccurs="1" minOccurs="1"/>
-		<element type="LateArtDefineTag" maxOccurs="1" minOccurs="0"/>
+		<element type="ClassicalArtDefineTag" maxOccurs="1" minOccurs="0"/>
 		<element type="MiddleArtDefineTag" maxOccurs="1" minOccurs="0"/>
+		<element type="RennArtDefineTag" maxOccurs="1" minOccurs="0"/>
+		<element type="IndustrialArtDefineTag" maxOccurs="1" minOccurs="0"/>
+		<element type="LateArtDefineTag" maxOccurs="1" minOccurs="0"/>
+		<element type="FutureArtDefineTag" maxOccurs="1" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="UnitMeshGroups" content="eltOnly">
 		<element type="iGroupSize" maxOccurs="1" minOccurs="1"/>

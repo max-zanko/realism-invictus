@@ -18204,7 +18204,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
-			<ObsoleteTech>TECH_ELECTRICITY</ObsoleteTech>
+			<ObsoleteTech>NONE</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
@@ -18234,6 +18234,7 @@
 			<bGovernmentCenter>0</bGovernmentCenter>
 			<bGoldenAge>0</bGoldenAge>
 			<bAllowsNukes>0</bAllowsNukes>
+			<bUnlimitedScienceWorks>1</bUnlimitedScienceWorks>
 			<bMapCentering>0</bMapCentering>
 			<bNoUnhappiness>0</bNoUnhappiness>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -18350,94 +18351,10 @@
 			<UnitCombatHealRateChanges/>
 			<BuildingHappinessChanges/>
 			<GlobalSpecialistYieldChanges/>
-			<GlobalSpecialistCommerceChanges>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>				
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_ENGINEER</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>
-				<SpecialistCommerceChange>
-					<SpecialistType>SPECIALIST_GREAT_ENGINEER</SpecialistType>
-					<CommerceChanges>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</SpecialistCommerceChange>				
-			</GlobalSpecialistCommerceChanges>
-			<GlobalBuildingYieldChanges>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
-					<YieldChanges>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</YieldChanges>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_MANUFACTORY</BuildingClassType>
-					<YieldChanges>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</YieldChanges>
-				</BuildingYieldChange>
-			</GlobalBuildingYieldChanges>
-			<GlobalBuildingCommerceChanges>
-				<BuildingCommerceChange>
-					<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
-					<CommerceChanges>
-						<iCommerce>0</iCommerce>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</BuildingCommerceChange>
-				<BuildingCommerceChange>
-					<BuildingClassType>BUILDINGCLASS_MANUFACTORY</BuildingClassType>
-					<CommerceChanges>
-						<iCommerce>0</iCommerce>
-						<iCommerce>1</iCommerce>
-						<iCommerce>0</iCommerce>
-						<iCommerce>0</iCommerce>
-					</CommerceChanges>
-				</BuildingCommerceChange>
-			</GlobalBuildingCommerceChanges>
-			<GlobalImprovementYieldChanges>
-				<!--
-				<ImprovementYieldChange>
-					<ImprovementType>IMPROVEMENT_WORKSHOP</ImprovementType>
-					<YieldChanges>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</YieldChanges>
-				</ImprovementYieldChange>
-				-->
-			</GlobalImprovementYieldChanges>
+			<GlobalSpecialistCommerceChanges/>
+			<GlobalBuildingYieldChanges/>
+			<GlobalBuildingCommerceChanges/>
+			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
 			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
@@ -18448,15 +18365,15 @@
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_SCIENCE</FlavorType>
-					<iFlavor>5</iFlavor>
+					<iFlavor>8</iFlavor>
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>
-					<iFlavor>5</iFlavor>
+					<iFlavor>2</iFlavor>
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
-					<iFlavor>5</iFlavor>
+					<iFlavor>2</iFlavor>
 				</Flavor>
 			</Flavors>
 			<HotKey/>

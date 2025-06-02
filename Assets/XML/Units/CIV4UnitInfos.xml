@@ -4325,43 +4325,43 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_HUNGARY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MODERN_HUNGARY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MODERN_HUNGARY</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_HUNGARY</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MODERN_HUNGARY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MODERN_HUNGARY</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_GREY_CATTLE_HUNGARY</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_2_HUNGARY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_BOY</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_EMESE_HUNGARY</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_HUNGARY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MODERN_HUNGARY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MODERN_HUNGARY</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_HUNGARY</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_WITH_HORSE_HUNGARY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_DOG</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_DOG</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_ELDER_HUNGARY</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MODERN_HUNGARY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MODERN_HUNGARY</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_DOG</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GREY_CATTLE_HUNGARY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_GREY_COW_HUNGARY</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -6719,7 +6719,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -7073,7 +7073,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_NORTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_AMERICA</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -7428,7 +7428,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_MIDDLE_EAST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -7787,7 +7787,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_MIDEAST_NEW</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_MIDDLE_EAST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -8142,7 +8142,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_AUSTRONESIAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AUSTRONESIAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AUSTRONESIAN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_AUSTRONESIAN</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -8501,7 +8501,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_MESO_AMERICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -8855,7 +8855,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_SOUTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_MIDDLE_EAST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -9218,7 +9218,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_SOUTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -9576,7 +9576,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_WEST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_CELTIC</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -9929,7 +9929,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_ASIAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_ASIAN</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -10292,7 +10292,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_DRAVIDIAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_DRAVIDIAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_DRAVIDIAN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_DRAVIDIAN</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -10651,7 +10651,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EGYPT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_MIDDLE_EAST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -11006,7 +11006,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_WEST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_WEST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -11369,7 +11369,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_ETHIOPIA</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -11728,7 +11728,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_WEST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_WEST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -12091,7 +12091,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_NORTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_WEST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -12450,7 +12450,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_MEDITERRANEAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -12808,7 +12808,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_CENTRAL</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_CENTRAL</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -13167,7 +13167,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_INCA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -13517,7 +13517,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_INDIA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_INDIA</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -13872,7 +13872,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_JAPAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_JAPAN</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -14227,7 +14227,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_ASIAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_KOREA</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -14586,7 +14586,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_AFRICA</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -14941,7 +14941,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_MESO_AMERICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -15299,7 +15299,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_MONGOL</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_STEPPE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_STEPPE</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_STEPPE</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -15658,7 +15658,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_TURKIC</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_TURKIC</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -16013,7 +16013,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_MIDDLE_EAST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -16372,7 +16372,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_EUROPE_EAST</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_EUROPE_EAST</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_POLAND</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -16727,7 +16727,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_MEDITERRANEAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -17085,7 +17085,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_EUROPE_EAST</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_EUROPE_EAST</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_EAST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -17440,7 +17440,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_ASIAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_ASIAN</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -17795,7 +17795,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_SOUTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_WEST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -18150,7 +18150,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_TRANS</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -18505,7 +18505,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_NORTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_WEST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -18860,7 +18860,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19215,7 +19215,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_WEST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_WEST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -19570,7 +19570,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_MIDEAST_NEW</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_MIDDLE_EAST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -19925,7 +19925,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_NORTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_WEST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -20280,7 +20280,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_MESO_AMERICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20634,7 +20634,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_INDIA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_INDIA</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -20989,7 +20989,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_WEST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_WEST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -21344,7 +21344,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_NUBIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21698,7 +21698,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_MEDITERRANEAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22052,7 +22052,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_SOUTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_EUROPE_WEST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -22407,7 +22407,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_ASIAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_ASIAN</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -22762,7 +22762,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_STEPPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_STEPPE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_STEPPE</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_STEPPE</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -23117,7 +23117,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_AMERICA</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -23472,7 +23472,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_EUROPE_EAST</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_EUROPE_EAST</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_UKRAINE</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -23827,7 +23827,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_EUROPE_MEDITERRANEAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -24185,7 +24185,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_AFRICA</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -24542,7 +24542,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -24898,7 +24898,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -25254,7 +25254,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_STEPPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_STEPPE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_STEPPE</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_STEPPE</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -25609,7 +25609,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_ASIAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_ASIA</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_MEDIEVAL_ASIAN</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -25966,7 +25966,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_STEPPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_ANCIENT_STEPPE</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -26218,7 +26218,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WORKER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26753,7 +26753,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FORAGER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FORAGER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FORAGER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26937,7 +26937,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FORAGER_ABORIGINE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FORAGER_ABORIGINE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FORAGER_ABORIGINE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27121,7 +27121,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FORAGER_NATIVE_NORTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FORAGER_NATIVE_NORTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FORAGER_NATIVE_NORTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27305,7 +27305,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FORAGER_NATIVE_SOUTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FORAGER_NATIVE_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FORAGER_NATIVE_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27489,7 +27489,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FORAGER_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FORAGER_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FORAGER_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27673,7 +27673,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FORAGER_STEPPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FORAGER_STEPPE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FORAGER_STEPPE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27857,7 +27857,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FORAGER_ASIAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FORAGER_ASIAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FORAGER_ASIAN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -28041,7 +28041,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FORAGER_ABORIGINE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FORAGER_ABORIGINE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FORAGER_ABORIGINE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -28225,7 +28225,7 @@
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_FORAGER_SIBERIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_FORAGER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_FORAGER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

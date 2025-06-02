@@ -5741,7 +5741,6 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARCHER_POLAND_EARLY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARCHER_POLAND_EARLY</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_RANGED</FormationType>

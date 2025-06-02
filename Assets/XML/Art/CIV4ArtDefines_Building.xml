@@ -2964,9 +2964,9 @@
 			<Type>ART_DEF_BUILDING_LEONARDO</Type>
 			<LSystem>LSYSTEM_LEONARDO</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>1.0</fScale>
-			<fInterfaceScale>0.45</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/leonardosworkshop/leonardos_workshop.nif</NIF>
+			<fScale>1.45</fScale>
+			<fInterfaceScale>0.35</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/leonardosworkshop/leaning.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/leonardosworkshop_button.dds</Button>
 		</BuildingArtInfo>

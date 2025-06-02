@@ -147,6 +147,7 @@
 	<!-- MOD - START - Unlimited Conscription -->
 	<ElementType name="bGlobalUnlimitedConscript" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Unlimited Conscription -->
+	<ElementType name="bUnlimitedScienceWorks" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bMapCentering" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNoUnhappiness" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iUnhealthyPopulationModifier" content="textOnly" dt:type="int"/>
@@ -658,6 +659,7 @@
 		<!-- MOD - START - Unlimited Conscription -->
 		<element type="bGlobalUnlimitedConscript" minOccurs="0"/>
 		<!-- MOD - END - Unlimited Conscription -->
+		<element type="bUnlimitedScienceWorks" minOccurs="0"/>		
 		<element type="bMapCentering"/>
 		<element type="bNoUnhappiness"/>
 		<element type="iUnhealthyPopulationModifier"/>
@@ -828,6 +830,7 @@
 	<ElementType name="fScale" content="textOnly"/>
 	<ElementType name="bValid" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bExclusive" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bScientific" content="textOnly" dt:type="boolean"/>	
 	<ElementType name="Button" content="textOnly"/>
 	<ElementType name="SpecialBuildingInfo" content="eltOnly">
 		<element type="Type"/>
@@ -840,6 +843,7 @@
 		<element type="TechPrereqAnyone"/>
 		<element type="bValid"/>
 		<element type="bExclusive"/>
+		<element type="bScientific"/>		
 		<element type="ProductionTraits"/>
 		<element type="Button"/>
 	</ElementType>

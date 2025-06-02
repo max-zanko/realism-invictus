@@ -744,6 +744,10 @@ public:
 	bool isUnlimitedConscript() const; // Exposed to Python
 	void changeUnlimitedConscriptCount(int iChange);
 	// MOD - END - Unlimited Conscription
+	
+	int getUnlimitedScienceWorks() const;
+	bool isUnlimitedScienceWorks() const; 
+	void changeUnlimitedScienceWorks(int iChange);	
 
 	// MOD - START - Wartime Conscription
 	int getWarConscript() const; // Exposed to Python
@@ -1555,6 +1559,7 @@ protected:
 	// MOD - START - Unlimited Conscription
 	int m_iUnlimitedConscriptCount;
 	// MOD - END - Unlimited Conscription
+	int m_iUnlimitedScienceWorks;
 	// MOD - START - Wartime Conscription
 	int m_iWarConscript;
 	// MOD - END - Wartime Conscription

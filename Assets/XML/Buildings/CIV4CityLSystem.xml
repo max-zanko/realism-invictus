@@ -4569,6 +4569,9 @@
 		<ArtRef Name="building:LSYSTEM_BIGBEN">
 			<Scale>1.1</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_LEONARDO">
+			<Scale>1.1</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_5_YEARS_PLAN1">
 			<Scale>1.0</Scale>
 		</ArtRef>
@@ -4800,9 +4803,6 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_DASKAPITAL">
 			<Scale>2.8</Scale>
-		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_LEONARDO">
-			<Scale>0.8</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CINEMA">
 			<Scale>1.2</Scale>

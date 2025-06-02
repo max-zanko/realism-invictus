@@ -13476,7 +13476,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -13902,7 +13902,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -14316,7 +14316,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -14735,7 +14735,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -15146,7 +15146,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -15558,7 +15558,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -15971,7 +15971,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -16385,7 +16385,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -16800,7 +16800,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -17213,7 +17213,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -17624,7 +17624,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18036,7 +18036,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18456,7 +18456,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -18867,7 +18867,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MALI</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_AFRICAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_AFRICAN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19297,7 +19297,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19711,7 +19711,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20133,7 +20133,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_GREECE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20550,7 +20550,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -20962,7 +20962,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21377,7 +21377,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_JAPAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -21790,7 +21790,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22199,7 +22199,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MALI</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_AFRICAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_AFRICAN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22609,7 +22609,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -23018,7 +23018,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -23432,7 +23432,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -23848,7 +23848,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -24262,7 +24262,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -24688,7 +24688,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_GREECE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -25110,7 +25110,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -25523,7 +25523,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -25941,7 +25941,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26352,7 +26352,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -26779,7 +26779,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27188,7 +27188,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_ZULU</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_AFRICAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_AFRICAN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -27602,7 +27602,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -28015,7 +28015,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -28431,7 +28431,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -28852,7 +28852,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -29264,7 +29264,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -29678,7 +29678,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -30090,7 +30090,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_GREECE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -30501,7 +30501,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -30908,7 +30908,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -31322,7 +31322,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -31735,7 +31735,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32151,7 +32151,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_GREECE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32564,7 +32564,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32981,7 +32981,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -33386,7 +33386,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ARTIST_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ARTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -33727,7 +33727,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -34079,7 +34079,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -34425,7 +34425,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -34770,7 +34770,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -35111,7 +35111,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -35452,7 +35452,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -35796,7 +35796,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -36139,7 +36139,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -36481,7 +36481,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -36826,7 +36826,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -37170,7 +37170,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -37514,7 +37514,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -37858,7 +37858,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -38204,7 +38204,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_EGYPT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SCIENTIST_MIDDLE_EAST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -38557,7 +38557,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -38897,7 +38897,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -39253,7 +39253,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -39601,7 +39601,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -39955,7 +39955,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_GREECE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SCIENTIST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -40302,7 +40302,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -40643,7 +40643,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -40988,7 +40988,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -41334,7 +41334,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_JAPAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -41677,7 +41677,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -42017,7 +42017,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -42356,7 +42356,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -42696,7 +42696,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -43040,7 +43040,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -43387,7 +43387,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -43732,7 +43732,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -44080,7 +44080,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_GREECE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SCIENTIST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -44430,7 +44430,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -44774,7 +44774,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -45118,7 +45118,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -45473,7 +45473,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -45810,7 +45810,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -46159,7 +46159,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -46503,7 +46503,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN_ASIA_SOUTH</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -46845,7 +46845,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -47187,7 +47187,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -47532,7 +47532,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -47877,7 +47877,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_GREECE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SCIENTIST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -48221,7 +48221,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -48561,7 +48561,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -48906,7 +48906,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -49250,7 +49250,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -49590,7 +49590,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST_GREECE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SCIENTIST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -49937,7 +49937,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -50281,7 +50281,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SCIENTIST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_SCIENTIST_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -50486,7 +50486,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -50710,7 +50710,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -50916,7 +50916,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_ARAB</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_ARAB</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -51123,7 +51123,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_RUSSIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -51328,7 +51328,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -51533,7 +51533,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -51737,7 +51737,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -51942,7 +51942,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -52151,7 +52151,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -52359,7 +52359,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -52567,7 +52567,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -52774,7 +52774,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -52981,7 +52981,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -53192,7 +53192,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -53397,7 +53397,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -53615,7 +53615,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -53824,7 +53824,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -54036,7 +54036,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -54243,7 +54243,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -54448,7 +54448,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_INCA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -54655,7 +54655,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -54863,7 +54863,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -55070,7 +55070,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -55274,7 +55274,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -55477,7 +55477,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -55682,7 +55682,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -55888,7 +55888,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -56095,7 +56095,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -56301,7 +56301,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -56510,7 +56510,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -56725,7 +56725,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_RUSSIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -56933,7 +56933,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -57154,7 +57154,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -57355,7 +57355,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -57564,7 +57564,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -57767,7 +57767,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -57973,7 +57973,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -58182,7 +58182,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -58387,7 +58387,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -58598,7 +58598,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -58804,7 +58804,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -59012,7 +59012,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -59223,7 +59223,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -59430,7 +59430,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_RUSSIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -59636,7 +59636,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -59845,7 +59845,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -60053,7 +60053,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MERCHANT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_MERCHANT_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -60246,7 +60246,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -60451,7 +60451,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -60645,7 +60645,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -60840,7 +60840,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -61033,7 +61033,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -61225,7 +61225,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -61418,7 +61418,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MESO_AMERICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -61611,7 +61611,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -61802,7 +61802,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -61997,7 +61997,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -62191,7 +62191,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_ASIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -62385,7 +62385,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_ASIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -62579,7 +62579,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -62776,7 +62776,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EGYPT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_ENGINEER_MIDDLE_EAST</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -62974,7 +62974,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -63166,7 +63166,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -63372,7 +63372,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -63575,7 +63575,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -63776,7 +63776,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -63973,7 +63973,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -64165,7 +64165,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MESO_AMERICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -64360,7 +64360,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_INDIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_INDIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_INDIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -64556,7 +64556,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_ASIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -64748,7 +64748,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_ASIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -64939,7 +64939,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -65131,7 +65131,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MESO_AMERICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -65320,7 +65320,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_ASIA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_ASIA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -65515,7 +65515,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -65709,7 +65709,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -65903,7 +65903,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -66105,7 +66105,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -66306,7 +66306,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -66501,7 +66501,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -66704,7 +66704,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -66893,7 +66893,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_AFRICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_AFRICA</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN_AFRICA</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -67092,7 +67092,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -67285,7 +67285,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -67480,7 +67480,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -67680,7 +67680,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MESO_AMERICA</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -67872,7 +67872,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -68065,7 +68065,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -68259,7 +68259,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -68454,7 +68454,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -68651,7 +68651,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -68845,7 +68845,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -69038,7 +69038,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -69238,7 +69238,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -69434,7 +69434,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ENGINEER</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_ENGINEER_MODERN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -69634,8 +69634,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_BARBARIAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -69954,8 +69956,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_AMERICA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_AMERICA</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_AMERICA</RennArtDefineTag>						
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -70266,8 +70270,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_ARAB</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_ARAB</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_ARAB</LateArtDefineTag>					
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_ARAB</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_MIDEAST</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -70584,8 +70590,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_GREECE</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ARMENIA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_RUSSIA</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_RUSSIA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_CENTRAL</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -70892,6 +70900,8 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_INDIA</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_INDIA</IndustrialArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</LateArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_INDIA</MiddleArtDefineTag>
 				</UnitMeshGroup>
@@ -71201,8 +71211,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_INDIA</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_INDIA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_INDIA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -71516,8 +71528,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_AZTEC</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_LATAM</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_AZTEC</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_AZTEC</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_AZTEC</RennArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -71827,8 +71841,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_ARAB</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_CARTHAGE</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_MIDEAST</RennArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -72138,8 +72154,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_CARTHAGE</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_ARAB</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_CARTHAGE</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_MIDEAST</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -72454,8 +72472,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -72766,8 +72786,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_ASIAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ORIENT</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_CHINA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_CHINA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -73078,8 +73100,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_ASIAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_CHINA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_CHINA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -73386,8 +73410,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_DRAVIDIA</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_INDIA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_DRAVIDIA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_INDIA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -73698,8 +73724,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_EGYPT</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_ARAB</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_EGYPT</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_MIDEAST</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -74017,8 +74045,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_ENGLAND</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_ENGLAND</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_ENGLAND</RennArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ENGLAND</IndustrialArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_ENGLAND</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -74331,8 +74361,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_AFRICAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ETHIOPIA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_AFRICAN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_ETHIOPIA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_ETHIOPIA</RennArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -74655,8 +74687,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_EUROPE</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_FRANCE</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_FRANCE</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_FRANCE</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_FRANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -74973,8 +75007,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_EUROPE</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_GERMAN</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_GERMAN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_GERMAN</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_GERMAN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -75295,8 +75331,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_GREECE</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_GREECE</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -75608,8 +75646,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_HUNGARY</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_HUNGARY</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_HUNGARY</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_HUNGARY</RennArtDefineTag>						
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -75923,8 +75963,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_INCA</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_LATAM</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_INCA</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_INCA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_INCA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -76236,8 +76278,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_INDIA</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_INDIA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_INDIA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_INDIA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -76549,6 +76593,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_ASIAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ORIENT</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_JAPAN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_JAPAN</MiddleArtDefineTag>
 				</UnitMeshGroup>
@@ -76860,8 +76905,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_ASIAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ORIENT</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_CHINA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_CHINA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -77169,8 +77216,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_AFRICAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_AFRICA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_AFRICAN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_MALI</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_AFRICAN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -77476,8 +77525,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_AZTEC</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_LATAM</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_AZTEC</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_AZTEC</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_LATAM</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -77790,8 +77841,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_MONGOL</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_STEPPE</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_MONGOL</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_MONGOL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_STEPPE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -78105,8 +78158,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_OTTOMAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_OTTOMAN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_OTTOMAN</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_TURK</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -78418,8 +78473,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_PERSIA</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_CENTRAL</RennArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -78733,8 +78790,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_EUROPE</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_POLAND</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_POLAND</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_POLAND</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_POLAND</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -79057,8 +79116,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_ROME</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ROME</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_ROME</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -79379,8 +79440,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_RUSSIA</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_RUSSIA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_RUSSIA</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_RUSSIA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_RUSSIA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -79692,8 +79755,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_SPAIN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_SPAIN</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_SPAIN</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_SPAIN</RennArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -80005,8 +80070,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_TRANSOXIANA</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_MONGOL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_CENTRAL</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -80324,8 +80391,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_EUROPE</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_VIKING</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_VIKING</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_VIKING</RennArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -80640,8 +80709,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_AFRICAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_AFRICA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_AFRICAN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_AFRICAN</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_ZULU</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -80958,8 +81029,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_EUROPE</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_AUSTRIA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_GERMAN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_GERMAN</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -81268,8 +81341,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_ARAB</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_PERSIA</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_ARAB</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_MIDEAST</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -81576,8 +81651,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_EUROPE</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_VIKING</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -81885,8 +81962,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_RUSSIA</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_UKRAINE</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_LITHUANIA</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -82198,8 +82277,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_SPAIN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_LATAM</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_SPAIN</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_SPAIN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -82508,8 +82589,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_OTTOMAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_INDIA</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_OTTOMAN</LateArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_OTTOMAN</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_MONGOL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_INDIA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -82819,8 +82902,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_DUTCH</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -83132,8 +83217,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_GREECE</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -83452,8 +83539,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_SPAIN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_SPAIN</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_PORTUGAL</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -83760,8 +83849,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_MONGOL</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_MONGOL</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_MONGOL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_STEPPE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -84073,8 +84164,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_TEXAS</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_AMERICA</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_AMERICA</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -84385,8 +84478,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_RUSSIA</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_UKRAINE</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_UKRAINE</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_UKRAINE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -84694,8 +84789,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_ROME</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_ROME</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_ROME</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_VENICE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -84888,7 +84985,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -85085,7 +85182,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_APACHE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_APACHE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_APACHE</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_APACHE</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -85398,8 +85495,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -85590,7 +85689,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -85905,8 +86004,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_FRANCE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_FRANCE</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -86224,8 +86325,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_EUROPE</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_FRANCE</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_FRANCE</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -86414,7 +86517,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -86604,7 +86707,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -86802,7 +86905,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</IndustrialArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_NATIVE_NORTH</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
@@ -87004,8 +87107,10 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_BARBARIAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -87215,7 +87320,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -87413,7 +87518,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -87613,7 +87718,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -87814,7 +87919,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -88013,7 +88118,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -88210,7 +88315,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -88408,7 +88513,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -88606,7 +88711,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -88805,7 +88910,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -89007,7 +89112,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -89206,7 +89311,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -89405,7 +89510,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -89602,7 +89707,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -89801,7 +89906,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -90006,7 +90111,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -90206,7 +90311,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_AFRICAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY_AFRICAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY_AFRICAN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -90411,7 +90516,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -90612,7 +90717,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -90815,7 +90920,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -91015,7 +91120,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -91215,7 +91320,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -91416,7 +91521,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -91617,7 +91722,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -91815,7 +91920,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -92014,7 +92119,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_AFRICAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY_AFRICAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY_AFRICAN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -92215,7 +92320,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -92416,7 +92521,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -92616,7 +92721,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -92819,7 +92924,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -93019,7 +93124,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -93220,7 +93325,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -93424,7 +93529,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -93623,7 +93728,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -93821,7 +93926,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -94027,7 +94132,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -94225,7 +94330,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_AFRICAN</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY_AFRICAN</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY_AFRICAN</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -94425,7 +94530,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -94622,7 +94727,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -94819,7 +94924,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -95018,7 +95123,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -95215,7 +95320,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -95414,7 +95519,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -95614,7 +95719,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -95816,7 +95921,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -96014,7 +96119,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -96213,7 +96318,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -96412,7 +96517,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -96614,7 +96719,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -96816,7 +96921,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -97016,7 +97121,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -97213,7 +97318,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_GREAT_SPY</EarlyArtDefineTag>
-					<LateArtDefineTag>ART_DEF_UNIT_GREAT_SPY</LateArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_SPY</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

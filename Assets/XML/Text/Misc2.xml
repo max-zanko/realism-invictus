@@ -556,6 +556,11 @@
     <German>[ICON_BULLET]Kann eine unbegrenzte Anzahl von Einheiten erstellen</German>
 	</TEXT>
 	<!-- MOD - END - Unlimited Conscription -->
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_UNLIMITED_SCIENCE_WORKS_ALL_CITIES</Tag>
+		<English>[ICON_BULLET]Can build unlimited number of Great Works of Science in any city</English>
+    <German>[ICON_BULLET]Kann in jeder Stadt eine unbegrenzte Anzahl grosser Werke der Wissenschaft errichten</German>
+	</TEXT>	
 	<!-- MOD - START - Wartime Conscription -->
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WARTIME_CONSCRIPTION</Tag>

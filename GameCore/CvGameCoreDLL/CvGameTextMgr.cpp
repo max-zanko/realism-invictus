@@ -12895,6 +12895,12 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	}
 	// MOD - END - Unlimited Conscription
 
+	if (kBuilding.isUnlimitedScienceWorks())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_UNLIMITED_SCIENCE_WORKS_ALL_CITIES"));
+	}
+
 	// MOD - START - Wartime Conscription
 	if (kBuilding.getWarConscript() != 0)
 	{
