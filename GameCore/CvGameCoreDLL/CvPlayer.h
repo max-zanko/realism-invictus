@@ -537,6 +537,10 @@ public:
 	void changeGlobalEpidemicModifier(int iChange);
 	// MOD - END - Epidemics
 
+	int getTechTransferModifier() const;
+	void setTechTransferModifier(int iNewValue);
+	void changeTechTransferModifier(int iChange);
+
 	int getFreeExperience() const;																																				// Exposed to Python
 	void changeFreeExperience(int iChange);
 
@@ -1515,6 +1519,7 @@ protected:
 	int m_iAcceptableEpidemicPercent;
 	int m_iGlobalEpidemicModifier;
 	// MOD - END - Epidemics
+	int m_iTechTransferModifier;	
 	int m_iFreeExperience;
 	int m_iFeatureProductionModifier;
 	int m_iWorkerSpeedModifier;

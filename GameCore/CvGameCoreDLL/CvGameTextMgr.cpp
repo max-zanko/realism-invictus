@@ -10200,6 +10200,12 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, Civi
 					szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER", iTechTransferMod, GC.getCommerceInfo(COMMERCE_RESEARCH).getChar()));
 				}
 				// MOD - END - Tech Transfer Commerce
+				int iTechTransferAdd = kPlayer.getTechTransferModifier();
+				if (iTechTransferAdd != 0)
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER_ADD", iTechTransferAdd));
+				}				
 			}
 		
 		int iAheadOfTime = kTech.getAheadOfTime();
@@ -17249,6 +17255,21 @@ void CvGameTextMgr::buildEpidemicGlobalModifierString(CvWStringBuffer &szBuffer,
 	}
 }
 // MOD - END - Epidemics
+
+void CvGameTextMgr::buildTechTransferModifierString(CvWStringBuffer &szBuffer, TechTypes eTech, bool bList, bool bPlayerContext)
+{
+	if (GC.getTechInfo(eTech).getTechTransferModifier() != 0)
+	{
+		if (bList)
+		{
+			szBuffer.append(NEWLINE);
+		}
+		
+		CvWString szTempBuffer;
+		szTempBuffer.Format(L"%+d", (GC.getTechInfo(eTech).getTechTransferModifier()));
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_MODIFIER", szTempBuffer.GetCString()));
+	}
+}
 
 void CvGameTextMgr::buildHappinessRateString(CvWStringBuffer &szBuffer, TechTypes eTech, bool bList, bool bPlayerContext)
 {

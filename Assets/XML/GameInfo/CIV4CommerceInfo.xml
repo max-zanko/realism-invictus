@@ -50,10 +50,10 @@
 			<iAdditionalOpenBordersFreeCityCommerce>0</iAdditionalOpenBordersFreeCityCommerce>
 			<iAdditionalOpenBordersCommerceRateModifier>0</iAdditionalOpenBordersCommerceRateModifier>
 			<!--<iBaseTechTransferFreeCityCommerce>0</iBaseTechTransferFreeCityCommerce>-->
-			<iBaseTechTransferCommerceRateModifier>40</iBaseTechTransferCommerceRateModifier>
+			<iBaseTechTransferCommerceRateModifier>20</iBaseTechTransferCommerceRateModifier>
 			<!--<iAdditionalTechTransferFreeCityCommerce>0</iAdditionalTechTransferFreeCityCommerce>-->
-			<iAdditionalTechTransferCommerceRateModifier>20</iAdditionalTechTransferCommerceRateModifier>
-			<iVassalTechTransferCommerceRateModifier>30</iVassalTechTransferCommerceRateModifier>
+			<iAdditionalTechTransferCommerceRateModifier>10</iAdditionalTechTransferCommerceRateModifier>
+			<iVassalTechTransferCommerceRateModifier>15</iVassalTechTransferCommerceRateModifier>
 			<iAIWeightPercent>105</iAIWeightPercent>
 			<bFlexiblePercent>1</bFlexiblePercent>
 			<Button>Art/Interface/Buttons/Process/ProcessResearch.dds</Button>

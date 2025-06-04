@@ -23,6 +23,7 @@
 	<ElementType name="iTradeRoutes" content="textOnly" dt:type="int"/>
 	<ElementType name="iHealth" content="textOnly" dt:type="int"/>
 	<ElementType name="iGlobalEpidemicModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iTechTransferModifier" content="textOnly" dt:type="int"/>	
 	<ElementType name="iHappiness" content="textOnly" dt:type="int"/>
 	<ElementType name="iFirstFreeTechs" content="textOnly" dt:type="int"/>
 	<ElementType name="iAsset" content="textOnly" dt:type="int"/>
@@ -136,6 +137,7 @@
 		<element type="iTradeRoutes"/>
 		<element type="iHealth"/>
 		<element type="iGlobalEpidemicModifier" minOccurs="0"/>
+		<element type="iTechTransferModifier" minOccurs="0"/>		
 		<element type="iHappiness"/>
 		<element type="iFirstFreeTechs"/>
 		<element type="iAsset"/>

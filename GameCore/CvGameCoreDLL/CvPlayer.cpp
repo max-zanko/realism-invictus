@@ -948,6 +948,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iAcceptableEpidemicPercent = 0;
 	m_iGlobalEpidemicModifier = 0;
 	// MOD - END - Epidemics
+	m_iTechTransferModifier = 0;	
 	m_iFreeExperience = 0;
 	m_iFeatureProductionModifier = 0;
 	m_iWorkerSpeedModifier = 0;
@@ -11297,6 +11298,22 @@ void CvPlayer::changeGlobalEpidemicModifier(int iChange)
 }
 // MOD - END - Epidemics
 
+int CvPlayer::getTechTransferModifier() const
+{
+	return m_iTechTransferModifier;
+}
+
+
+void CvPlayer::setTechTransferModifier(int iNewValue)
+{
+	m_iTechTransferModifier = iNewValue;
+}
+
+
+void CvPlayer::changeTechTransferModifier(int iChange)
+{
+	setTechTransferModifier(getTechTransferModifier() + iChange);
+}
 
 int CvPlayer::getFreeExperience() const																
 {
@@ -14930,6 +14947,8 @@ int CvPlayer::calculateTotalTechTransferCommerceRateModifier(CommerceTypes eInde
 			}
 		}
 		// MOD - END - Vassal Tech Transfer
+		iValue *= std::max((100 + getTechTransferModifier()),0);
+		iValue /= 100;
 	}
 
 	return iValue;
@@ -20850,6 +20869,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iAcceptableEpidemicPercent);
 	pStream->Read(&m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
+	pStream->Read(&m_iTechTransferModifier);	
 	pStream->Read(&m_iFreeExperience);
 	pStream->Read(&m_iFeatureProductionModifier);
 	pStream->Read(&m_iWorkerSpeedModifier);
@@ -21498,6 +21518,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iAcceptableEpidemicPercent);
 	pStream->Write(m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
+	pStream->Write(m_iTechTransferModifier);	
 	pStream->Write(m_iFreeExperience);
 	pStream->Write(m_iFeatureProductionModifier);
 	pStream->Write(m_iWorkerSpeedModifier);

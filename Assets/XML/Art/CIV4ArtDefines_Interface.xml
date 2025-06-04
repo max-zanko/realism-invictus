@@ -623,6 +623,10 @@
 			<Path>Art/Interface/Screens/TechTree/Tech_Trading.dds</Path>
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
+			<Type>INTERFACE_TECH_TECHTRANSFER</Type>
+			<Path>Art/Interface/Screens/TechTree/Tech_Transfer.dds</Path>
+		</InterfaceArtInfo>		
+		<InterfaceArtInfo>
 			<Type>INTERFACE_TECH_TRADE_ROUTES</Type>
 			<Path>Art/Interface/Screens/TechTree/TradeRoute_Per_City.dds</Path>
 		</InterfaceArtInfo>

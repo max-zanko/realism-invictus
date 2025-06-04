@@ -196,6 +196,16 @@
     <English>[ICON_BULLET]%D1%%%F2 from Tech Transfer</English>
     <German>[ICON_BULLET]%D1%%%F2 durch Technologietransfer</German>
   </TEXT>
+ <TEXT>
+    <Tag>TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER_ADD</Tag>
+    <English>[ICON_BULLET]%D1%% Tech Transfer benefit</English>
+    <German>[ICON_BULLET]%D1%% Vorteile des Technologietransfers</German>
+  </TEXT>  
+ 	<TEXT>
+		<Tag>TXT_KEY_TECH_TRANSFER_MODIFIER</Tag>
+		<English>[ICON_BULLET]%s1_change%% Tech Transfer benefit</English>
+		<German>[ICON_BULLET]%s1_change%% Vorteile des Technologietransfers</German>
+	</TEXT>	 
 	<!-- MOD - START - Tech Graph -->
 	<TEXT>
 		<Tag>TXT_KEY_ALL_CIVILIZATIONS</Tag>

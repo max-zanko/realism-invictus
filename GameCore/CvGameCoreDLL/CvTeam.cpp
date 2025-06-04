@@ -7656,6 +7656,7 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 			// Epidemic system by Mexico
 			kLoopPlayer.changeGlobalEpidemicModifier(kTech.getGlobalEpidemicModifier() * iChange);
 			// MOD - END - Epidemics
+			kLoopPlayer.changeTechTransferModifier(kTech.getTechTransferModifier() * iChange);
 			kLoopPlayer.changeAssets(kTech.getAssetValue() * iChange);
 			kLoopPlayer.changePower(kTech.getPowerValue() * iChange);
 			kLoopPlayer.changeTechScore(getTechScore(eTech) * iChange);

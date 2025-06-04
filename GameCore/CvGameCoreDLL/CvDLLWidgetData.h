@@ -219,6 +219,7 @@ public:
 	void parseEpidemicHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer);
 	void parseEpidemicGlobalModifierHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer);
 	// MOD - END - Epidemics
+	void parseTechTransferModifierHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer);	
 	void parseAhead(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer);
 	// MOD - START - Congestion
 	void parseCongestionContextHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer);

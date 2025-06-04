@@ -1294,6 +1294,7 @@ m_iHappiness(0),
 // Epidemic system by Mexico
 m_iGlobalEpidemicModifier(0),
 // MOD - END - Epidemics
+m_iTechTransferModifier(0),
 m_iFirstFreeTechs(0),
 m_iAssetValue(0),
 m_iPowerValue(0),
@@ -1459,6 +1460,11 @@ int CvTechInfo::getGlobalEpidemicModifier() const
 	return m_iGlobalEpidemicModifier;
 }
 // MOD - END - Epidemics
+
+int CvTechInfo::getTechTransferModifier() const
+{
+	return m_iTechTransferModifier;
+}
 
 int CvTechInfo::getFirstFreeTechs() const
 {
@@ -1784,6 +1790,7 @@ void CvTechInfo::read(FDataStreamBase* stream)
 	// Epidemic system by Mexico
 	stream->Read(&m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
+	stream->Read(&m_iTechTransferModifier);
 	stream->Read(&m_iFirstFreeTechs);
 	stream->Read(&m_iAssetValue);
 	stream->Read(&m_iPowerValue);
@@ -1931,6 +1938,7 @@ void CvTechInfo::write(FDataStreamBase* stream)
 	// Epidemic system by Mexico
 	stream->Write(m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
+	stream->Write(m_iTechTransferModifier);	
 	stream->Write(m_iFirstFreeTechs);
 	stream->Write(m_iAssetValue);
 	stream->Write(m_iPowerValue);
@@ -2042,6 +2050,7 @@ bool CvTechInfo::read(CvXMLLoadUtility* pXML)
 	// Epidemic system by Mexico
 	pXML->GetChildXmlValByName(&m_iGlobalEpidemicModifier, "iGlobalEpidemicModifier", 0);
 	// MOD - END - Epidemics
+	pXML->GetChildXmlValByName(&m_iTechTransferModifier, "iTechTransferModifier", 0);	
 	pXML->GetChildXmlValByName(&m_iFirstFreeTechs, "iFirstFreeTechs");
 	pXML->GetChildXmlValByName(&m_iAssetValue, "iAsset");
 	pXML->GetChildXmlValByName(&m_iPowerValue, "iPower");

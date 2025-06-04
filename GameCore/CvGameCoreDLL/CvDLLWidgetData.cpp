@@ -491,6 +491,10 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 		break;
 	// MOD - END - Epidemics
 
+	case WIDGET_HELP_TECH_TRANSFER_MODIFIER:
+		parseTechTransferModifierHelp(widgetDataStruct, szBuffer);
+		break;
+
 	case WIDGET_HELP_AHEAD:
 		parseAhead(widgetDataStruct, szBuffer);
 		break;
@@ -6262,6 +6266,11 @@ void CvDLLWidgetData::parseEpidemicGlobalModifierHelp(CvWidgetDataStruct &widget
 	GAMETEXT.buildEpidemicGlobalModifierString(szBuffer, ((TechTypes)(widgetDataStruct.m_iData1)));
 }
 // MOD - END - Epidemics
+
+void CvDLLWidgetData::parseTechTransferModifierHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
+{
+	GAMETEXT.buildTechTransferModifierString(szBuffer, ((TechTypes)(widgetDataStruct.m_iData1)));
+}
 
 void CvDLLWidgetData::parseAhead(CvWidgetDataStruct& widgetDataStruct, CvWStringBuffer& szBuffer)
 {

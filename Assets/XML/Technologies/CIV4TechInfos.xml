@@ -10557,6 +10557,7 @@
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
 			<iHealth>0</iHealth>
+			<iTechTransferModifier>50</iTechTransferModifier>
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>0</iFirstFreeTechs>
 			<iAsset>24</iAsset>
@@ -12727,6 +12728,7 @@
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iTradeRoutes>0</iTradeRoutes>
 			<iHealth>0</iHealth>
+			<iTechTransferModifier>50</iTechTransferModifier>			
 			<iHappiness>0</iHappiness>
 			<iFirstFreeTechs>1</iFirstFreeTechs>
 			<iAsset>32</iAsset>
