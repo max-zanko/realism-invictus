@@ -4357,8 +4357,8 @@
 			<Type>ART_DEF_BUILDING_HOLY_PLACE_ORTHODOX_MOUNT_ATHOS</Type>
 			<LSystem>LSYSTEM_GREAT_TEMPLE_CHRISTIAN_METEORA</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>0.60</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fScale>0.20</fScale>
+			<fInterfaceScale>1.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/HOLY_PLACES/Orthodox_Holy_place_Meteora/hilmon.NIF</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/holy_place_orthodox_athos.dds</Button>

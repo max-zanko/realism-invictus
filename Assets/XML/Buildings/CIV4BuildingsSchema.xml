@@ -544,6 +544,7 @@
 	<ElementType name="iEpidemicModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iGlobalEpidemicModifier" content="textOnly" dt:type="int"/>
 	<!-- MOD - END - Epidemics -->
+	<ElementType name="iTechTransferModifier" content="textOnly" dt:type="int"/>	
 	<!-- MOD - START - Building Defenses -->
 	<ElementType name="iDefenseBonus" content="textOnly" dt:type="int"/>
 	<ElementType name="UnitCombatDefense" content="eltOnly">
@@ -717,6 +718,7 @@
 		<element type="iEpidemicModifier" minOccurs="0"/>
 		<element type="iGlobalEpidemicModifier" minOccurs="0"/>
 		<!-- MOD - END - Epidemics -->
+		<element type="iTechTransferModifier" minOccurs="0"/>
 		<element type="iHappiness"/>
 		<element type="iAreaHappiness"/>
 		<element type="iGlobalHappiness"/>

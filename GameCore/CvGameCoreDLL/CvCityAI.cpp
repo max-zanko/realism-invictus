@@ -4690,6 +4690,27 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 			{
 				iTempValue /= 2; // was /3
 			}
+			
+			int iBaseValue = kBuilding.getTechTransferModifier() / 2;
+
+			int iNewTrade = 0;
+			int iExistingTrade = 0;
+			const CvTeamAI& kTeam = GET_TEAM(getTeam());
+			
+			for (TeamTypes i = (TeamTypes)0; i < MAX_CIV_TEAMS; i = (TeamTypes)(i+1))
+			{
+				if (i == getTeam() || !kTeam.isHasMet(i))
+					continue;
+				const CvTeamAI& kLoopTeam = GET_TEAM(i);
+				if (kLoopTeam.isCouldEverTechTransfer(getTeam()))
+				{
+					iExistingTrade += kLoopTeam.getAliveCount();
+				}
+				else
+					iNewTrade += kLoopTeam.getAliveCount();
+			}
+			
+			iTempValue += iBaseValue * std::max(iExistingTrade, 3*iNewTrade - iExistingTrade);			
 
 			iValue += iTempValue;
 		}

@@ -1463,7 +1463,14 @@ int CvTechInfo::getGlobalEpidemicModifier() const
 
 int CvTechInfo::getTechTransferModifier() const
 {
-	return m_iTechTransferModifier;
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRANSFER))
+	{
+		return 0;
+	}
+	else 
+	{
+		return m_iTechTransferModifier;
+	}
 }
 
 int CvTechInfo::getFirstFreeTechs() const
@@ -10347,6 +10354,7 @@ m_iGlobalHealth(0),
 m_iEpidemicModifier(0),
 m_iGlobalEpidemicModifier(0),
 // MOD - END - Epidemics
+m_iTechTransferModifier(0),
 m_iGlobalPopulationChange(0),
 m_iFreeTechs(0),
 m_iDefenseModifier(0),
@@ -11217,6 +11225,18 @@ int CvBuildingInfo::getGlobalEpidemicModifier() const
 	return m_iGlobalEpidemicModifier;
 }
 // MOD - END - Epidemics
+
+int CvBuildingInfo::getTechTransferModifier() const
+{
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRANSFER))
+	{
+		return 0;
+	}
+	else 
+	{
+		return m_iTechTransferModifier;
+	}
+}
 
 int CvBuildingInfo::getGlobalPopulationChange() const
 {
@@ -12946,6 +12966,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iEpidemicModifier);
 	stream->Read(&m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
+	stream->Read(&m_iTechTransferModifier);	
 	stream->Read(&m_iGlobalPopulationChange);
 	stream->Read(&m_iFreeTechs);
 	stream->Read(&m_iDefenseModifier);
@@ -13705,6 +13726,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iEpidemicModifier);
 	stream->Write(m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
+	stream->Write(m_iTechTransferModifier);	
 	stream->Write(m_iGlobalPopulationChange);
 	stream->Write(m_iFreeTechs);
 	stream->Write(m_iDefenseModifier);
@@ -14344,6 +14366,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iEpidemicModifier, "iEpidemicModifier", 0);
 	pXML->GetChildXmlValByName(&m_iGlobalEpidemicModifier, "iGlobalEpidemicModifier", 0);
 	// MOD - END - Epidemics
+	pXML->GetChildXmlValByName(&m_iTechTransferModifier, "iTechTransferModifier", 0);	
 	pXML->GetChildXmlValByName(&m_iHappiness, "iHappiness");
 	pXML->GetChildXmlValByName(&m_iAreaHappiness, "iAreaHappiness");
 	pXML->GetChildXmlValByName(&m_iGlobalHappiness, "iGlobalHappiness");

@@ -2507,6 +2507,7 @@ public:
 	int getEpidemicModifier() const;				// Exposed to Python
 	int getGlobalEpidemicModifier() const;				// Exposed to Python
 	// MOD - END - Epidemics
+	int getTechTransferModifier() const;	
 	int getGlobalPopulationChange() const;				// Exposed to Python
 	int getFreeTechs() const;				// Exposed to Python
 	int getDefenseModifier() const;					// Exposed to Python
@@ -2958,6 +2959,7 @@ protected:
 	// Epidemic system by Mexico
 	int m_iEpidemicModifier;
 	int m_iGlobalEpidemicModifier;
+	int m_iTechTransferModifier;	
 	// MOD - END - Epidemics
 	int m_iGlobalPopulationChange;
 	int m_iFreeTechs;

@@ -13016,6 +13016,13 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		// MOD - END - Negative Worker Speed Modifiers
 	}
 
+	if (kBuilding.getTechTransferModifier() != 0)
+	{
+		szTempBuffer.Format(L"%+d", (kBuilding.getTechTransferModifier()));
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_MODIFIER", szTempBuffer.GetCString()));
+	}
+
 	if (kBuilding.getMilitaryProductionModifier() != 0)
 	{
 		szBuffer.append(NEWLINE);

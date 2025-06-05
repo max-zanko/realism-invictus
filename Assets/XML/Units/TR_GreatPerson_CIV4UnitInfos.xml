@@ -72475,7 +72475,7 @@
 					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL</MiddleArtDefineTag>
-					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE</RennArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_CELT</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -78158,7 +78158,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_WARLORD_ANCIENT_OTTOMAN</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_MIDEAST</IndustrialArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_WARLORD_INDUSTRIAL_TURK</IndustrialArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_WARLORD_MODERN_OTTOMAN</LateArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_WARLORD_MEDIEVAL_OTTOMAN</MiddleArtDefineTag>
 					<RennArtDefineTag>ART_DEF_UNIT_WARLORD_RENAISSANCE_TURK</RennArtDefineTag>

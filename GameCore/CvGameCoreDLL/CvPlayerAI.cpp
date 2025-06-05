@@ -5493,6 +5493,29 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 		iValue += iBaseValue * std::max(iNewTrade, 3*iNewTrade - iExistingTrade);
 		// K-Mod end
 	}
+	
+	if (kTechInfo.getTechTransferModifier() && !GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRANSFER)) // K-Mod
+	{
+		int iBaseValue = kTechInfo.getTechTransferModifier() / 2;
+
+		int iNewTrade = 0;
+		int iExistingTrade = 0;
+		for (TeamTypes i = (TeamTypes)0; i < MAX_CIV_TEAMS; i = (TeamTypes)(i+1))
+		{
+			if (i == getTeam() || !kTeam.isHasMet(i))
+				continue;
+			const CvTeamAI& kLoopTeam = GET_TEAM(i);
+			if (kLoopTeam.isCouldEverTechTransfer(getTeam()))
+			{
+				iExistingTrade += kLoopTeam.getAliveCount();
+			}
+			else
+				iNewTrade += kLoopTeam.getAliveCount();
+		}
+		
+		iValue += iBaseValue * std::max(iExistingTrade, 3*iNewTrade - iExistingTrade);
+		// K-Mod end
+	}	
 
 	if (kTechInfo.isGoldTrading() && !kTeam.isGoldTrading())
 	{

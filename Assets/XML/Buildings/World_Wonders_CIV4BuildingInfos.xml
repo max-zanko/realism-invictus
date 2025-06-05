@@ -10249,7 +10249,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>ERA_MEDIEVAL</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
-			<ObsoleteTech>TECH_UNIVERSITY</ObsoleteTech>
+			<ObsoleteTech>TECH_SCIENTIFIC_EXPERIMENT</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
@@ -10326,6 +10326,7 @@
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
+			<iTechTransferModifier>100</iTechTransferModifier>
 			<iHappiness>0</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
 			<iGlobalHappiness>0</iGlobalHappiness>
@@ -10366,11 +10367,7 @@
 				<iCommerce>1000</iCommerce>
 			</CommerceChangeDoubleTimes>
 			<CommerceModifiers/>
-			<GlobalCommerceModifiers>
-				<iCommerce>0</iCommerce>
-				<iCommerce>10</iCommerce>
-				<iCommerce>0</iCommerce>
-			</GlobalCommerceModifiers>
+			<GlobalCommerceModifiers/>
 			<AllSpecialistCommerces/>
 			<StateReligionCommerces/>
 			<CommerceHappinesses/>
@@ -10405,7 +10402,26 @@
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges/>
+			<SpecialistCommerceChanges>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_SCIENTIST</SpecialistType>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</SpecialistCommerceChange>
+				<SpecialistCommerceChange>
+					<SpecialistType>SPECIALIST_GREAT_SCIENTIST</SpecialistType>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</SpecialistCommerceChange>						
+			</SpecialistCommerceChanges>
 			<BuildingYieldChanges/>
 			<BuildingCommerceChanges/>
 			<ImprovementYieldChanges/>

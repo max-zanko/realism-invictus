@@ -4843,4 +4843,12 @@
 		<Italian/>
 		<Spanish/>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_MON_DESC</Tag>
+		<English>Kingdom of Khaza'il</English>
+		<French/>
+		<German>Khaza'il K&#246;nigreich</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
 </Civ4GameText>

@@ -2001,7 +2001,7 @@ Dynamic ={
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE", "ERA_INDUSTRIAL"],
-							["", "", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "", "", "mon", "1"]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "", "", "mon", "1"]],
 							
 							[["CIVIC_AUTOCRACY", "ERA_INDUSTRIAL"],
 							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "ind", "1"]],
@@ -2016,7 +2016,7 @@ Dynamic ={
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "rep", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_AUSTRIA_MONARCH_DESC", "KEY_SHORT", "KEY_ADJ", "def", "1"]],
+							["", "TXT_KEY_CIV_AUSTRIA_MONARCH_DESC", "", "KEY_SHORT", "KEY_ADJ", "def", "1"]],
 							
 							[["CIVIC_THEOCRACY"],
 							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "the", "1"]],
@@ -2033,41 +2033,44 @@ Dynamic ={
 	"CIVILIZATION_BABYLON":[		[["CIVIC_STATE_PROPERTY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],	
 							
-							[["ERA_MODERN"],
-							["", "", "", "", "", "mod", "1"]],
-							
-							[["ERA_INDUSTRIAL"],
-							["", "", "", "", "", "ind", "1"]],
-							
-							[["ERA_MEDIEVAL"],
-							["", "", "", "", "", "med", "1"]],
-							
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
-							
-							[["CIVIC_STATE_PROPERTY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
 
 							[["CIVIC_AUTOCRACY"],
-							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_BABYLON_DES_DESC", "", "TXT_KEY_CIV_BABYLON_DES_SHORT", "TXT_KEY_CIV_BABYLON_DES_ADJ", "des", "1"]],
+
+							[["ERA_CLASSICAL", "CIVIC_REPUBLIC"],
+							["", "TXT_KEY_CIV_BABYLON_DES_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "TXT_KEY_CIV_BABYLON_CLAS_SHORT", "TXT_KEY_CIV_BABYLON_CLAS_ADJ", "rep", "1"]],
+							
+							[["ERA_CLASSICAL", "CIVIC_OLIGARCHY"],
+							["", "TXT_KEY_CIV_BABYLON_DES_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC3_DESC", "TXT_KEY_CIV_BABYLON_CLAS_SHORT", "TXT_KEY_CIV_BABYLON_CLAS_ADJ", "def", "1"]],							
+							
+							[["ERA_CLASSICAL", "CIVIC_HEREDITARY_RULE"],
+							["", "TXT_KEY_CIV_BABYLON_DES_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "TXT_KEY_CIV_BABYLON_CLAS_SHORT", "TXT_KEY_CIV_BABYLON_CLAS_ADJ", "def", "1"]],
 							
 							[["CIVIC_REPUBLIC"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC2_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC2_DESC", "KEY_SHORT", "KEY_ADJ", "rep", "1"]],
 							
+							[["CIVIC_OLIGARCHY"],
+							["", "TXT_KEY_CIV_BABYLON_CONF_DESC", "", "KEY_SHORT", "KEY_ADJ", "qar", "1"]],							
+	
+							[["CIVIC_HEREDITARY_RULE", "ERA_INDUSTRIAL"],
+							["", "TXT_KEY_CIV_BABYLON_MON_IND_DESC", "", "TXT_KEY_CIV_BABYLON_IRAQ_SHORT", "TXT_KEY_CIV_BABYLON_IRAQ_ADJ", "ind", "1"]],
+	
 							[["CIVIC_HEREDITARY_RULE"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_BABYLON_MON_DESC", "", "KEY_SHORT", "KEY_ADJ", "mon", "1"]],
 							
 							[["CIVIC_THEOCRACY"],
-							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_BABYLON_THE_DESC", "", "TXT_KEY_CIV_BABYLON_THE_SHORT", "TXT_KEY_CIV_BABYLON_THE_ADJ", "med", "1"]],
 							
 							[["CIVIC_DEMOCRACY", "BUILDINGCLASS_FEDERAL_PARLIAMENT"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_BABYLON_DEM_DESC", "", "TXT_KEY_CIV_BABYLON_IRAQ_SHORT", "TXT_KEY_CIV_BABYLON_IRAQ_ADJ", "dem", "1"]],
 							
 							[["CIVIC_DEMOCRACY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_BABYLON_DEM_DESC", "", "TXT_KEY_CIV_BABYLON_IRAQ_SHORT", "TXT_KEY_CIV_BABYLON_IRAQ_ADJ", "mod", "1"]],
 							
 							[["CIVIC_DICTATORSHIP"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_BABYLON_DIC_DESC", "", "TXT_KEY_CIV_BABYLON_IRAQ_SHORT", "TXT_KEY_CIV_BABYLON_IRAQ_ADJ", "dic", "1"]],
 				],
 	"CIVILIZATION_BRAZIL":[		[["CIVIC_STATE_PROPERTY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
