@@ -10355,6 +10355,8 @@ m_iEpidemicModifier(0),
 m_iGlobalEpidemicModifier(0),
 // MOD - END - Epidemics
 m_iTechTransferModifier(0),
+m_iColonialModifier(0),
+m_iPythonServiceFlag(0),
 m_iGlobalPopulationChange(0),
 m_iFreeTechs(0),
 m_iDefenseModifier(0),
@@ -11236,6 +11238,16 @@ int CvBuildingInfo::getTechTransferModifier() const
 	{
 		return m_iTechTransferModifier;
 	}
+}
+
+int CvBuildingInfo::getColonialModifier() const
+{
+	return m_iColonialModifier;
+}
+
+int CvBuildingInfo::getPythonServiceFlag() const
+{
+	return m_iPythonServiceFlag;
 }
 
 int CvBuildingInfo::getGlobalPopulationChange() const
@@ -12967,6 +12979,8 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
 	stream->Read(&m_iTechTransferModifier);	
+	stream->Read(&m_iColonialModifier);	
+	stream->Read(&m_iPythonServiceFlag);	
 	stream->Read(&m_iGlobalPopulationChange);
 	stream->Read(&m_iFreeTechs);
 	stream->Read(&m_iDefenseModifier);
@@ -13727,6 +13741,8 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
 	stream->Write(m_iTechTransferModifier);	
+	stream->Write(m_iColonialModifier);	
+	stream->Write(m_iPythonServiceFlag);		
 	stream->Write(m_iGlobalPopulationChange);
 	stream->Write(m_iFreeTechs);
 	stream->Write(m_iDefenseModifier);
@@ -14380,6 +14396,8 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iGlobalTradeRoutes, "iGlobalTradeRoutes");
 	pXML->GetChildXmlValByName(&m_iTradeRouteModifier, "iTradeRouteModifier");
 	pXML->GetChildXmlValByName(&m_iForeignTradeRouteModifier, "iForeignTradeRouteModifier");
+	pXML->GetChildXmlValByName(&m_iColonialModifier, "iColonialModifier");	
+	pXML->GetChildXmlValByName(&m_iPythonServiceFlag, "iPythonServiceFlag");		
 	pXML->GetChildXmlValByName(&m_iGlobalPopulationChange, "iGlobalPopulationChange");
 	pXML->GetChildXmlValByName(&m_iFreeTechs, "iFreeTechs");
 	pXML->GetChildXmlValByName(&m_iDefenseModifier, "iDefense");

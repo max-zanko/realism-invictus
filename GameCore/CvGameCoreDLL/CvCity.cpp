@@ -7219,6 +7219,12 @@ int CvCity::calculateColonyMaintenanceTimes100() const
 	int iNumCities = (area()->getCitiesPerPlayer(getOwnerINLINE()) - 1) * iNumCitiesPercent;
 	
 	int iMaintenance = (iNumCities * iNumCities) / 100;
+	
+	if (iMaintenance > 0)
+	{
+		iMaintenance *= (100 + GET_PLAYER(getOwnerINLINE()).getColonialModifier());
+		iMaintenance /= 100;
+	}
 
 /**
 *** K-Mod, 17/dec/10, karadoc

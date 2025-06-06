@@ -4232,6 +4232,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 	int iTotalPopulation = kOwner.getTotalPopulation();
 	int iNumCities = kOwner.getNumCities();
 	int iNumCitiesInArea = area()->getCitiesPerPlayer(getOwnerINLINE());
+	int iNumColonies = iNumCities - kOwner.getCapitalCity()->area()->getCitiesPerPlayer(getOwnerINLINE());
 	int iCitiesTarget = GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities(); // K-Mod
 
 	bool bIsHighProductionCity = (findBaseYieldRateRank(YIELD_PRODUCTION) <= std::max(3, (iNumCities / 2)));
@@ -4617,6 +4618,14 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 				iValue += iTempValue;
 			}
 			// K-Mod end
+			if (kBuilding.getColonialModifier())
+			{
+				int iTempValue = kBuilding.getColonialModifier() * iNumColonies / iNumCities;
+				if (bFinancialTrouble)
+					iTempValue = iTempValue*2;
+				
+				iValue += iTempValue;
+			}
 		}
 
 		if ((iFocusFlags & BUILDINGFOCUS_SPECIALIST) || (iPass > 0))

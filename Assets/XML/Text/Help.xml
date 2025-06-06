@@ -179,5 +179,10 @@
 		<Tag>TXT_KEY_BUILDING_BOMB_SHELTER_HELP</Tag>
 		<English>[ICON_BULLET]Can only be constructed if [COLOR_UNIT_TEXT]Nuclear Weapons[COLOR_REVERT] are enabled</English>
 		<German>[ICON_BULLET]Kann nur gebaut werden, wenn [COLOR_UNIT_TEXT]Atomwaffen[COLOR_REVERT] aktiviert sind</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GREENWICH_HELP</Tag>
+		<English>[ICON_BULLET]Provides +2 XP to all [COLOR_UNIT_TEXT]Naval Units[COLOR_REVERT] when constructed</English>
+		<German>[ICON_BULLET]Bietet +2 XP für alle  [COLOR_UNIT_TEXT]Marineeinheiten[COLOR_REVERT], wenn gebaut werden</German>
 	</TEXT>		
 </Civ4GameText>

@@ -2508,6 +2508,8 @@ public:
 	int getGlobalEpidemicModifier() const;				// Exposed to Python
 	// MOD - END - Epidemics
 	int getTechTransferModifier() const;	
+	int getColonialModifier() const;
+	int getPythonServiceFlag() const;					// Exposed to Python
 	int getGlobalPopulationChange() const;				// Exposed to Python
 	int getFreeTechs() const;				// Exposed to Python
 	int getDefenseModifier() const;					// Exposed to Python
@@ -2961,6 +2963,8 @@ protected:
 	int m_iGlobalEpidemicModifier;
 	int m_iTechTransferModifier;	
 	// MOD - END - Epidemics
+	int m_iColonialModifier;	
+	int m_iPythonServiceFlag;	
 	int m_iGlobalPopulationChange;
 	int m_iFreeTechs;
 	int m_iDefenseModifier;

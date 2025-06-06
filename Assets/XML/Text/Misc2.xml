@@ -714,4 +714,9 @@
 		<English>%s1_LeaderName now leads the %s2_CivName!</English>
 		<German>%s1_LeaderName führt jetzt den %s2_CivName an!</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COLONIAL_MOD</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Colonial Maintenance</English>
+		<German>[ICON_BULLET]%D1_Mod%% Kolonial Unterhalt</German>
+	</TEXT>	
 </Civ4GameText>

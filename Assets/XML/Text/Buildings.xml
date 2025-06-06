@@ -6220,5 +6220,14 @@
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GREENWICH</Tag>
+		<English>Royal Greenwich Observatory</English>
+		<German>
+			<Text>Königliches Observatorium von Greenwich</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
 	</TEXT>		
 </Civ4GameText>

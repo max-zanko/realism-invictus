@@ -4462,7 +4462,7 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_NAVAL_WORKSHOP2">
 			<Scale>1.0</Scale>
-		</ArtRef>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_FASHION">
 			<Scale>0.8</Scale>
 		</ArtRef>
@@ -6089,6 +6089,9 @@
 			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA</Attribute>
 			<Scale>1.2</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_GREENWICH">
+			<Scale>2.0</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_WINDMILL">
 			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_RUSSIAN,!ARTSTYLE_EUROPEAN,ARTSTYLE_MAGYAR,!ARTSTYLE_EGYPT,!ARTSTYLE_ASIAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_AFRICAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA</Attribute>
 			<Scale>2.2</Scale>

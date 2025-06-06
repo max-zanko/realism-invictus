@@ -4851,4 +4851,116 @@
 		<Italian/>
 		<Spanish/>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_THE_DESC</Tag>
+		<English>Abbassid Caliphate</English>
+		<French/>
+		<German>Abbasiden-Kalifat</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_THE_ADJ</Tag>
+		<English>Abbassid</English>
+		<French/>
+		<German>Abbasiden</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_THE_SHORT</Tag>
+		<English>Abbassids</English>
+		<French/>
+		<German>Abbasiden</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_CONF_DESC</Tag>
+		<English>Qara Qoyunlu</English>
+		<French/>
+		<German>Qara Qoyunlu</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_MON_IND_DESC</Tag>
+		<English>Kingdom of Iraq</English>
+		<French/>
+		<German>K&#246;nigreich Irak</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_IRAQ_SHORT</Tag>
+		<English>Iraq</English>
+		<French/>
+		<German>Irak</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_IRAQ_ADJ</Tag>
+		<English>Iraqi</English>
+		<French/>
+		<German>Irakisch</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_DEM_DESC</Tag>
+		<English>Republic of Iraq</English>
+		<French/>
+		<German>Republik Irak</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_DIC_DESC</Tag>
+		<English>Ba'athist Iraq</English>
+		<French/>
+		<German>Baath-Irak</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_DES_DESC</Tag>
+		<English>Assyrian Empire</English>
+		<French/>
+		<German>Assyrisches Reich</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_DES_SHORT</Tag>
+		<English>Assyria</English>
+		<French/>
+		<German>Assyrie</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_DES_ADJ</Tag>
+		<English>Assyrian</English>
+		<French/>
+		<German>Assyrisch</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_CLAS_SHORT</Tag>
+		<English>Babylonia</English>
+		<French/>
+		<German>Assyrie</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BABYLON_CLAS_ADJ</Tag>
+		<English>Babylonian</English>
+		<French/>
+		<German>Assyrisch</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
 </Civ4GameText>

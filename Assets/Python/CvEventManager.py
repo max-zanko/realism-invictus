@@ -884,11 +884,17 @@ class CvEventManager:
 		pCity, iBuildingType = argsList
 		game = gc.getGame()
 
-		if iBuildingType  == gc.getInfoTypeForString("BUILDING_FEDERAL_PARLIAMENT"):
+		## Python service flags:
+		## 1 - BUILDING_FEDERAL_PARLIAMENT
+		## 2 - BUILDING_EIFFEL_TOWER
+		## 3 - BUILDING_GREENWICH
+		## 4 - BUILDING_COLOSSEUM1
+		
+		if gc.getBuildingInfo(iBuildingType).getPythonServiceFlag() == 1:
 			if not (gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_DYNAMIC_CIV_FLAGS) and gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_DYNAMIC_CIV_NAMES)):
 				DynamicCivNaming.DynamicCivNaming().nameStart(pCity.getOwner())
 
-		if iBuildingType  == gc.getInfoTypeForString("BUILDING_EIFFEL_TOWER"):
+		if gc.getBuildingInfo(iBuildingType).getPythonServiceFlag() == 2:
 			iTeamX = gc.getPlayer(pCity.getOwner()).getTeam()
 			pTeamX = gc.getTeam(iTeamX)
 			for iPlayer in range(gc.getMAX_PLAYERS()):
@@ -899,7 +905,15 @@ class CvEventManager:
 						if pTeamX.isHasMet(iTeam):
 							player.AI_setAttitudeExtra(pCity.getOwner(),2)
 							
-		if iBuildingType  == gc.getInfoTypeForString("BUILDING_COLOSSEUM1"):
+		if gc.getBuildingInfo(iBuildingType).getPythonServiceFlag() == 3:	
+			pPlayer = gc.getPlayer(pCity.getOwner())
+			(loopUnit, iter) = pPlayer.firstUnit(false)
+			while (loopUnit):
+				if loopUnit.getDomainType() == DomainTypes.DOMAIN_SEA:
+					loopUnit.changeExperience(2, -1, False, False, False)
+				(loopUnit, iter) = pPlayer.nextUnit(iter, false)
+							
+		if gc.getBuildingInfo(iBuildingType).getPythonServiceFlag() == 4:
 			pPlayer = gc.getPlayer(pCity.getOwner())
 			iSlaveCount = (pPlayer.getSlaveAfrican() + pPlayer.getSlaveAsian() + pPlayer.getSlaveEuropean() + pPlayer.getSlaveIndian() + pPlayer.getSlaveMid()	+ pPlayer.getSlaveNewworld() + pPlayer.getSlaveSlavic()) / 10 + 1
 			for iGladiator in range(iSlaveCount):

@@ -884,6 +884,7 @@ void CyInfoPythonInterface1()
 		.def("getEpidemicModifier", &CvBuildingInfo::getEpidemicModifier, "int ()")
 		.def("getGlobalEpidemicModifier", &CvBuildingInfo::getGlobalEpidemicModifier, "int ()")
 		// MOD - END - Epidemics
+		.def("getPythonServiceFlag", &CvBuildingInfo::getPythonServiceFlag, "int ()")		
 		.def("getGlobalPopulationChange", &CvBuildingInfo::getGlobalPopulationChange, "int ()")
 		.def("getFreeTechs", &CvBuildingInfo::getFreeTechs, "int ()")
 		.def("getDefenseModifier", &CvBuildingInfo::getDefenseModifier, "int ()")
