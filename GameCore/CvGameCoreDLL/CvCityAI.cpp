@@ -4232,7 +4232,12 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 	int iTotalPopulation = kOwner.getTotalPopulation();
 	int iNumCities = kOwner.getNumCities();
 	int iNumCitiesInArea = area()->getCitiesPerPlayer(getOwnerINLINE());
-	int iNumColonies = iNumCities - kOwner.getCapitalCity()->area()->getCitiesPerPlayer(getOwnerINLINE());
+
+	int iNumColonies = 0;
+	const CvCity* pCapitalCity = kOwner.getCapitalCity();
+	if (pCapitalCity != NULL)
+		int iNumColonies = iNumCities - pCapitalCity->area()->getCitiesPerPlayer(getOwnerINLINE());
+
 	int iCitiesTarget = GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities(); // K-Mod
 
 	bool bIsHighProductionCity = (findBaseYieldRateRank(YIELD_PRODUCTION) <= std::max(3, (iNumCities / 2)));

@@ -14067,7 +14067,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_TAIWAN_IRON_TROOP, UnitOwner=77, (Barbarian)
+		UnitType=UNIT_FILIPINO_KALINGA, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_COMBAT1
 		PromotionType=PROMOTION_MERCENARY

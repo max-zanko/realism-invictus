@@ -13252,7 +13252,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_BIGBEN</ArtDefineTag>
 			<MovieDefineTag>ART_DEF_MOVIE_BIGBEN</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_SOCIAL_CONTRACT</TechType>
+				<TechType>TECH_IMPERIALISM</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics>
 				<CivicType>CIVIC_REPRESENTATION</CivicType>

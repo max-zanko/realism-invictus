@@ -1245,9 +1245,16 @@ Venice developed methods of mass-producing warships in the Arsenal, including th
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_MECHANIZED_MINING_PEDIA</Tag>
-		<English>[TAB]  </English>
+		<English>[TAB] Mining methods evolved dramatically during the Industrial Revolution. The invention of steam engines and mechanized tools revolutionized resource extraction. Innovations such as steam-powered pumps enabled deeper mining operations, mitigating flooding risks in mines. Simultaneously, advancements in ventilation systems improved air quality underground, paving the way for larger-scale operations. These technological breakthroughs allowed mining to become more efficient and less labor-intensive while supporting the industrialization of other sectors like steel and transportation. 
+		
+[TAB] A major mining-related innovation happened when Sir Humphry Davy isolated several elements like potassium and sodium and came up in 1815 with a mining lamp named after him - the Davy lamp. It was a safety lamp designed specifically for use in explosive atmospheres found in coal mines. Its simple yet effective design used a mesh screen to prevent the flame from igniting the surrounding gases. This invention greatly reduced the number of explosions caused by igniting methane, which had been, and until today is, a significant hazard in coal mining.</English>
 		<German>[TAB]  </German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MINING_PEDIA</Tag>
+		<English>[TAB] Since the beginning of civilization, people have used stone, clay and, later, metals found close to the Earth's surface. These were used to make early tools and weapons; for example, high quality flint found in northern France, southern England and Poland was used to create flint tools. Yet, this early mining mostly focused on easily accessible surface deposits. With the growth of cities and advent of early metallurgy, those early sources quickly proved insufficient, and a major expansion of mining operations happened across the ancient world. Metal mining tools, fire-setting (a technique where fire was set against rock surfaces to heat them, which were then cooled rapidly with water to cause fracturing) and reliance on forced labourers, including enslaved workers, prisoners of war, convicts, and tribute workers, are all the hallmarks of mining as practiced by the early civilizations.</English>
+		<German>[TAB]  </German>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PATENT_RIGHT_PEDIA</Tag>
 		<English>[TAB] A patent is a set of exclusive rights granted by a state to a patentee for a fixed period of time in exchange for a disclosure of an invention.

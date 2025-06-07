@@ -32848,7 +32848,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
-			<ObsoleteTech>TECH_MINORITY_RIGHTS</ObsoleteTech>
+			<ObsoleteTech>TECH_PROLETARIAN_DICTATORSHIP</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
@@ -39319,7 +39319,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_FLAG2</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_ABSOLUTISM</TechType>
+				<TechType>TECH_ENLIGHTMENT</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics>
 				<CivicType>CIVIC_AUTOCRACY</CivicType>
@@ -39425,10 +39425,10 @@
 			<iGlobalSeparatism>0</iGlobalSeparatism>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
-			<iGlobalHealth>0</iGlobalHealth>
+			<iGlobalHealth>1</iGlobalHealth>
 			<iHappiness>0</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
-			<iGlobalHappiness>0</iGlobalHappiness>
+			<iGlobalHappiness>1</iGlobalHappiness>
 			<iStateReligionHappiness>0</iStateReligionHappiness>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
 			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
@@ -39475,7 +39475,7 @@
 			<AllSpecialistCommerces>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
-				<iCommerce>0</iCommerce>
+				<iCommerce>2</iCommerce>
 			</AllSpecialistCommerces>
 			<StateReligionCommerces/>
 			<CommerceHappinesses/>
