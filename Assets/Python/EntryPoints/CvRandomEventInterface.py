@@ -59,17 +59,17 @@ def canTriggerBlessedSea(argsList):
 		return false
 
 	player = gc.getPlayer(kTriggeredData.ePlayer)
-	if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_GALLEY')) == 0:
-		if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_TRIREME')) == 0:
-			if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARAVEL')) == 0:
-				if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_KOGGE')) == 0:
-					if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_WAR_GALLEY')) == 0:
-						if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_MERCHANTMAN')) == 0:
-							if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_SLOOP')) == 0:
-								if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_FRIGATE')) == 0:
-									if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_PRIVATEER')) == 0:
-										if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_LINE')) == 0:
-											if player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_GALLIOT')) == 0:
+	if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_GALLEY")) == 0:
+		if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_TRIREME")) == 0:
+			if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_CARAVEL")) == 0:
+				if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_KOGGE")) == 0:
+					if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_WAR_GALLEY")) == 0:
+						if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_MERCHANTMAN")) == 0:
+							if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_SLOOP")) == 0:
+								if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_FRIGATE")) == 0:
+									if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_PRIVATEER")) == 0:
+										if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_LINE")) == 0:
+											if player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_GALLIOT")) == 0:
 												return false
 
 	return true
@@ -100,7 +100,7 @@ def applyBlessedSea2(argsList):
 	
 	if (-1 != kTriggeredData.eReligion):
 		for i in range(gc.getNumBuildingInfos()):
-			if (gc.getBuildingInfo(i).getSpecialBuildingType() == CvUtil.findInfoTypeNum(gc.getSpecialBuildingInfo,gc.getNumSpecialBuildingInfos(),'SPECIALBUILDING_TEMPLE')):
+			if (gc.getBuildingInfo(i).getSpecialBuildingType() == gc.getInfoTypeForString("SPECIALBUILDING_TEMPLE")):
 				if (gc.getBuildingInfo(i).getReligionType() == kTriggeredData.eReligion):
 					iBuilding = i
 					break
@@ -129,7 +129,7 @@ def canApplyBlessedSea2(argsList):
 	
 	if (-1 != kTriggeredData.eReligion):
 		for i in range(gc.getNumBuildingInfos()):
-			if (gc.getBuildingInfo(i).getSpecialBuildingType() == CvUtil.findInfoTypeNum(gc.getSpecialBuildingInfo,gc.getNumSpecialBuildingInfos(),'SPECIALBUILDING_TEMPLE')):
+			if (gc.getBuildingInfo(i).getSpecialBuildingType() == gc.getInfoTypeForString("SPECIALBUILDING_TEMPLE")):
 				if (gc.getBuildingInfo(i).getReligionType() == kTriggeredData.eReligion):
 					iBuilding = i
 					break
@@ -168,7 +168,7 @@ def getHelpHolyMountain1(argsList):
 	
 	if (-1 != iReligion):
 		for i in range(gc.getNumBuildingInfos()):
-			if (gc.getBuildingInfo(i).getSpecialBuildingType() == CvUtil.findInfoTypeNum(gc.getSpecialBuildingInfo, gc.getNumSpecialBuildingInfos(), 'SPECIALBUILDING_CATHEDRAL')):
+			if (gc.getBuildingInfo(i).getSpecialBuildingType() == gc.getInfoTypeForString("SPECIALBUILDING_CATHEDRAL")):
 				if (gc.getBuildingInfo(i).getReligionType() == iReligion):
 					iBuilding = i
 					break
@@ -239,11 +239,11 @@ def canTriggerHolyMountainRevealed(argsList):
 	
 	for i in range(gc.getNumBuildingInfos()):
 		if (gc.getBuildingInfo(i).getReligionType() == kOrigTriggeredData.eReligion):
-			if (gc.getBuildingInfo(i).getSpecialBuildingType() == CvUtil.findInfoTypeNum(gc.getSpecialBuildingInfo,gc.getNumSpecialBuildingInfos(),'SPECIALBUILDING_CATHEDRAL')):
+			if (gc.getBuildingInfo(i).getSpecialBuildingType() == gc.getInfoTypeForString("SPECIALBUILDING_CATHEDRAL")):
 				iNumPoints += 4 * player.countNumBuildings(i)
-			elif (gc.getBuildingInfo(i).getSpecialBuildingType() == CvUtil.findInfoTypeNum(gc.getSpecialBuildingInfo,gc.getNumSpecialBuildingInfos(),'SPECIALBUILDING_TEMPLE')):
+			elif (gc.getBuildingInfo(i).getSpecialBuildingType() == gc.getInfoTypeForString("SPECIALBUILDING_TEMPLE")):
 				iNumPoints += player.countNumBuildings(i)
-			elif (gc.getBuildingInfo(i).getSpecialBuildingType() == CvUtil.findInfoTypeNum(gc.getSpecialBuildingInfo,gc.getNumSpecialBuildingInfos(),'SPECIALBUILDING_MONASTERY')):
+			elif (gc.getBuildingInfo(i).getSpecialBuildingType() == gc.getInfoTypeForString("SPECIALBUILDING_MONASTERY")):
 				iNumPoints += player.countNumBuildings(i)
 				
 	if (iNumPoints < 2 * min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12)):
@@ -392,7 +392,7 @@ def canTriggerSpicy(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iSpice = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_SPICES')
+	iSpice = gc.getInfoTypeForString("BONUS_SPICES")
 	iHappyBonuses = 0
 	bSpices = false
 	for i in range(gc.getNumBonusInfos()):
@@ -420,7 +420,7 @@ def doSpicy2(argsList):
 	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 	
 	if not plot.isNone():
-		plot.setImprovementType(CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_PLANTATION'))
+		plot.setImprovementType(gc.getInfoTypeForString("IMPROVEMENT_PLANTATION"))
 	
 	return 1
 
@@ -428,7 +428,7 @@ def getHelpSpicy2(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	
-	iPlantation = CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_PLANTATION')
+	iPlantation = gc.getInfoTypeForString("IMPROVEMENT_PLANTATION")
 	szHelp = localText.getText("TXT_KEY_EVENT_IMPROVEMENT_GROWTH", ( gc.getImprovementInfo(iPlantation).getTextKey(), ))
 
 	return szHelp
@@ -549,12 +549,12 @@ def canTriggerBrothersInNeed(argsList):
 		return false
 	
 	listResources = []
-	listResources.append(CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_BRONZE'))
-	listResources.append(CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_IRON'))
-	listResources.append(CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_HORSE'))
-	listResources.append(CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_IVORY'))
-	listResources.append(CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_OIL'))
-	listResources.append(CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_URANIUM'))
+	listResources.append(gc.getInfoTypeForString("BONUS_BRONZE"))
+	listResources.append(gc.getInfoTypeForString("BONUS_IRON"))
+	listResources.append(gc.getInfoTypeForString("BONUS_HORSE"))
+	listResources.append(gc.getInfoTypeForString("BONUS_IVORY"))
+	listResources.append(gc.getInfoTypeForString("BONUS_OIL"))
+	listResources.append(gc.getInfoTypeForString("BONUS_URANIUM"))
 
 	bFound = false
 	for iResource in listResources: 
@@ -757,7 +757,7 @@ def canTriggerMonsoonCity(argsList):
 	if city.isCoastal(gc.getMIN_WATER_SIZE_FOR_OCEAN()):
 		return false
 		
-	iJungleType = CvUtil.findInfoTypeNum(gc.getFeatureInfo, gc.getNumFeatureInfos(),'FEATURE_JUNGLE')
+	iJungleType = gc.getInfoTypeForString("FEATURE_JUNGLE")
 		
 	for iDX in range(-3, 4):
 		for iDY in range(-3, 4):
@@ -807,12 +807,12 @@ def applyVolcano1(argsList):
 					
 	listRuins = []
 	## K-Mod: I don't think cottages and hamlets are big enough to leave "city ruins"
-	#listRuins.append(CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_COTTAGE'))
-	#listRuins.append(CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_HAMLET'))
-	listRuins.append(CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_VILLAGE'))
-	listRuins.append(CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_TOWN'))
+	#listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_COTTAGE"))
+	#listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_HAMLET"))
+	listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_VILLAGE"))
+	listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_TOWN"))
 	
-	iRuins = CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_CITY_RUINS')
+	iRuins = gc.getInfoTypeForString("IMPROVEMENT_CITY_RUINS")
 
 	for i in range(3):
 		if len(listPlots) > 0:
@@ -881,8 +881,8 @@ def canTriggerDustbowlCont(argsList):
 	if (kOrigTriggeredData == None):
 		return false
 
-	iFarmType = CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_FARM')
-	iPlainsType = CvUtil.findInfoTypeNum(gc.getTerrainInfo,gc.getNumTerrainInfos(),'TERRAIN_PLAINS')
+	iFarmType = gc.getInfoTypeForString("IMPROVEMENT_FARM")
+	iPlainsType = gc.getInfoTypeForString("TERRAIN_PLAINS")
 	
 	map = gc.getMap()
 	iBestValue = map.getGridWidth() + map.getGridHeight()
@@ -946,7 +946,7 @@ def canApplySaltpeter(argsList):
 	if (plot == None):
 		return false
 		
-	iForest = CvUtil.findInfoTypeNum(gc.getFeatureInfo,gc.getNumFeatureInfos(),'FEATURE_FOREST')
+	iForest = gc.getInfoTypeForString("FEATURE_FOREST")
 	
 	iNumPlots = 0
 	for i in range(map.numPlots()):
@@ -983,7 +983,7 @@ def applySaltpeter(argsList):
 	placeLandmark(plot, sEventType, iFood, iProd, iComm, True, -1)
 	# EventSigns end
 
-	iForest = gc.getInfoTypeForString('FEATURE_FOREST')
+	iForest = gc.getInfoTypeForString("FEATURE_FOREST")
 
 	listPlots = []
 	for i in range(map.numPlots()):
@@ -1067,7 +1067,7 @@ def canTriggerChampionUnit(argsList):
 	if unit.getExperience() < 3:
 		return false
 
-	iLeadership = CvUtil.findInfoTypeNum(gc.getPromotionInfo,gc.getNumPromotionInfos(),'PROMOTION_LEADERSHIP')
+	iLeadership = gc.getInfoTypeForString("PROMOTION_LEADERSHIP")
 	if unit.isHasPromotion(iLeadership):
 		return false
 
@@ -1080,7 +1080,7 @@ def applyChampion(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	unit = player.getUnit(kTriggeredData.iUnitId)
 	
-	iLeadership = CvUtil.findInfoTypeNum(gc.getPromotionInfo,gc.getNumPromotionInfos(),'PROMOTION_LEADERSHIP')
+	iLeadership = gc.getInfoTypeForString("PROMOTION_LEADERSHIP")
 	
 	unit.setHasPromotion(iLeadership, true)
 	
@@ -1091,7 +1091,7 @@ def getHelpChampion(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	unit = player.getUnit(kTriggeredData.iUnitId)
 	
-	iLeadership = CvUtil.findInfoTypeNum(gc.getPromotionInfo,gc.getNumPromotionInfos(),'PROMOTION_LEADERSHIP')
+	iLeadership = gc.getInfoTypeForString("PROMOTION_LEADERSHIP")
 
 	szHelp = localText.getText("TXT_KEY_EVENT_CHAMPION_HELP", (unit.getNameKey(), gc.getPromotionInfo(iLeadership).getTextKey()))	
 
@@ -1122,7 +1122,7 @@ def canTriggerGoldRush(argsList):
 	
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iIndustrial = CvUtil.findInfoTypeNum(gc.getEraInfo,gc.getNumEraInfos(),'ERA_INDUSTRIAL')
+	iIndustrial = gc.getInfoTypeForString("ERA_INDUSTRIAL")
 	
 	if player.getCurrentEra() != iIndustrial:
 		return false
@@ -1138,12 +1138,12 @@ def canTriggerInfluenza(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	team = gc.getTeam(player.getTeam())
 	
-	iIndustrial = CvUtil.findInfoTypeNum(gc.getEraInfo,gc.getNumEraInfos(),'ERA_INDUSTRIAL')
+	iIndustrial = gc.getInfoTypeForString("ERA_INDUSTRIAL")
 	
 	if player.getCurrentEra() <= iIndustrial:
 		return false
 	
-	iMedicine = CvUtil.findInfoTypeNum(gc.getTechInfo,gc.getNumTechInfos(),'TECH_MEDICAL_SCIENCE')
+	iMedicine = gc.getInfoTypeForString("TECH_MEDICAL_SCIENCE")
 	
 	if team.isHasTech(iMedicine):
 		return false
@@ -1196,15 +1196,15 @@ def canTriggerSoloFlight(argsList):
 	kTriggeredData = argsList[0]
 
 	map = gc.getMap()	
-	if map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_DUEL'):
+	if map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_DUEL"):
 		iMinLandmass  = 3
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_TINY'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_TINY"):
 		iMinLandmass  = 4
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_SMALL'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_SMALL"):
 		iMinLandmass  = 6
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_STANDARD'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_STANDARD"):
 		iMinLandmass  = 8
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_LARGE'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_LARGE"):
 		iMinLandmass  = 10
 	else:
 		iMinLandmass  = 12
@@ -1244,7 +1244,7 @@ def canTriggerAntelope(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iDeer = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_DEER')
+	iDeer = gc.getInfoTypeForString("BONUS_DEER")
 	iHappyBonuses = 0
 	bDeer = false
 	for i in range(gc.getNumBonusInfos()):
@@ -1272,7 +1272,7 @@ def doAntelope2(argsList):
 	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 	
 	if not plot.isNone():
-		plot.setImprovementType(CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_CAMP'))
+		plot.setImprovementType(gc.getInfoTypeForString("IMPROVEMENT_CAMP"))
 	
 	return 1
 
@@ -1280,7 +1280,7 @@ def getHelpAntelope2(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	
-	iCamp = CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_CAMP')
+	iCamp = gc.getInfoTypeForString("IMPROVEMENT_CAMP")
 	szHelp = localText.getText("TXT_KEY_EVENT_IMPROVEMENT_GROWTH", ( gc.getImprovementInfo(iCamp).getTextKey(), ))
 
 	return szHelp
@@ -1292,7 +1292,7 @@ def canTriggerWhaleOfAThing(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iWhale = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_WHALE')
+	iWhale = gc.getInfoTypeForString("BONUS_WHALE")
 	iHappyBonuses = 0
 	bWhale = false
 	for i in range(gc.getNumBonusInfos()):
@@ -1320,7 +1320,7 @@ def canTriggerHiyoSilver(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iSilver = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_SILVER')
+	iSilver = gc.getInfoTypeForString("BONUS_SILVER")
 	iHappyBonuses = 0
 	bSilver = false
 	for i in range(gc.getNumBonusInfos()):
@@ -1347,7 +1347,7 @@ def canTriggerWiningMonks(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	if player.getNumAvailableBonuses(CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_WINE')) > 0:
+	if player.getNumAvailableBonuses(gc.getInfoTypeForString("BONUS_WINE")) > 0:
 		return false
 				
 	return true
@@ -1361,7 +1361,7 @@ def doWiningMonks2(argsList):
 	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 	
 	if not plot.isNone():
-		plot.setImprovementType(CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_WINERY'))
+		plot.setImprovementType(gc.getInfoTypeForString("IMPROVEMENT_WINERY"))
 	
 	return 1
 
@@ -1369,7 +1369,7 @@ def getHelpWiningMonks2(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	
-	iImp = CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_WINERY')
+	iImp = gc.getInfoTypeForString("IMPROVEMENT_WINERY")
 	szHelp = localText.getText("TXT_KEY_EVENT_IMPROVEMENT_GROWTH", ( gc.getImprovementInfo(iImp).getTextKey(), ))
 
 	return szHelp
@@ -1383,7 +1383,7 @@ def canTriggerIndependentFilms(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
 	for i in range(gc.getNumBuildingInfos()):
-		if gc.getBuildingInfo(i).getFreeBonus() == CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_MOVIES'):
+		if gc.getBuildingInfo(i).getFreeBonus() == gc.getInfoTypeForString("BONUS_MOVIES"):
 			if player.countNumBuildings(i) > 0:
 				return false
 				
@@ -1396,7 +1396,7 @@ def doIndependentFilms(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	city = player.getCity(kTriggeredData.iCityId)
 
-	iBonus = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_MOVIES')
+	iBonus = gc.getInfoTypeForString("BONUS_MOVIES")
 
 	city.changeFreeBonus(iBonus, 1)
 	
@@ -1409,7 +1409,7 @@ def getHelpIndependentFilms(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	city = player.getCity(kTriggeredData.iCityId)
 
-	iBonus = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_MOVIES')
+	iBonus = gc.getInfoTypeForString("BONUS_MOVIES")
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_INDEPENDENTFILMS_HELP_1", ( 1, gc.getBonusInfo(iBonus).getChar(), city.getNameKey()))
 
@@ -1424,16 +1424,16 @@ def canTriggerAncientOlympics(argsList):
 
 	stateReligion = player.getStateReligion()
 	
-	if stateReligion == CvUtil.findInfoTypeNum(gc.getReligionInfo,gc.getNumReligionInfos(),'RELIGION_JUDAISM'):
+	if stateReligion == gc.getInfoTypeForString("RELIGION_JUDAISM"):
 		return false
 
-	if stateReligion == CvUtil.findInfoTypeNum(gc.getReligionInfo,gc.getNumReligionInfos(),'RELIGION_CHRISTIANITY'):
+	if stateReligion == gc.getInfoTypeForString("RELIGION_CHRISTIANITY"):
 		return false
 
-	if stateReligion == CvUtil.findInfoTypeNum(gc.getReligionInfo,gc.getNumReligionInfos(),'RELIGION_ORTHODOXY'):
+	if stateReligion == gc.getInfoTypeForString("RELIGION_ORTHODOXY"):
 		return false
 
-	if stateReligion == CvUtil.findInfoTypeNum(gc.getReligionInfo,gc.getNumReligionInfos(),'RELIGION_ISLAM'):
+	if stateReligion == gc.getInfoTypeForString("RELIGION_ISLAM"):
 		return false
 
 	return true
@@ -1513,7 +1513,7 @@ def canTriggerInterstate(argsList):
 	trigger = gc.getEventTriggerInfo(kTriggeredData.eTrigger)
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_EMANCIPATION')):
+	if not player.isCivic(gc.getInfoTypeForString("CIVIC_EMANCIPATION")):
 		return false
 	
 	return true
@@ -1522,7 +1522,7 @@ def getHelpInterstate(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	
-	szHelp = localText.getText("TXT_KEY_UNIT_MOVEMENT", (1, gc.getRouteInfo(CvUtil.findInfoTypeNum(gc.getRouteInfo,gc.getNumRouteInfos(),'ROUTE_MODERN_ROAD')).getTextKey()))	
+	szHelp = localText.getText("TXT_KEY_UNIT_MOVEMENT", (1, gc.getRouteInfo(gc.getInfoTypeForString("ROUTE_MODERN_ROAD")).getTextKey()))	
 
 	return szHelp
 
@@ -1532,7 +1532,7 @@ def applyInterstate(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	team = gc.getTeam(player.getTeam())
 	
-	iRoad = CvUtil.findInfoTypeNum(gc.getRouteInfo,gc.getNumRouteInfos(),'ROUTE_MODERN_ROAD')
+	iRoad = gc.getInfoTypeForString("ROUTE_MODERN_ROAD")
 						
 	team.changeRouteChange(iRoad, -5)
 	
@@ -1554,7 +1554,7 @@ def canApplyEarthDay2(argsList):
 	
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iCivic = CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_ENVIRONMENTALISM')
+	iCivic = gc.getInfoTypeForString("CIVIC_ENVIRONMENTALISM")
 	
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
@@ -1575,8 +1575,8 @@ def applyEarthDay2(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	iCivic = CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_ENVIRONMENTALISM')
-	iCivicOption = CvUtil.findInfoTypeNum(gc.getCivicOptionInfo,gc.getNumCivicOptionInfos(),'CIVICOPTION_ECONOMY')
+	iCivic = gc.getInfoTypeForString("CIVIC_ENVIRONMENTALISM")
+	iCivicOption = CvUtil.findInfoTypeNum(gc.getCivicOptionInfo,gc.getNumCivicOptionInfos(),'CIVICOPTION_ECONOMY")
 
 	listPlayers = []
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
@@ -1867,7 +1867,7 @@ def canTriggerImpactCrater(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iUranium = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_URANIUM')
+	iUranium = gc.getInfoTypeForString("BONUS_URANIUM")
 	if player.getNumAvailableBonuses(iUranium) > 0:
 		return false
 	
@@ -1884,7 +1884,7 @@ def doImpactCrater2(argsList):
 	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 	
 	if not plot.isNone():
-		plot.setImprovementType(CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_MINE'))
+		plot.setImprovementType(gc.getInfoTypeForString("IMPROVEMENT_MINE"))
 	
 	return 1
 
@@ -1892,7 +1892,7 @@ def getHelpImpactCrater2(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	
-	iMine = CvUtil.findInfoTypeNum(gc.getImprovementInfo,gc.getNumImprovementInfos(),'IMPROVEMENT_MINE')
+	iMine = gc.getInfoTypeForString("IMPROVEMENT_MINE")
 	szHelp = localText.getText("TXT_KEY_EVENT_IMPROVEMENT_GROWTH", ( gc.getImprovementInfo(iMine).getTextKey(), ))
 
 	return szHelp
@@ -1918,7 +1918,7 @@ def canTriggerTheHuns(argsList):
 
 #   At least one civ on the board must know Horseback Riding.
 	bFoundValid = false
-	iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_HORSEBACK_RIDING')
+	iTech = gc.getInfoTypeForString("TECH_HORSEBACK_RIDING")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -1931,7 +1931,7 @@ def canTriggerTheHuns(argsList):
 					
 #   At least one civ on the board must know Iron Working.
 	bFoundValid = false
-	iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_IRON_WORKING')
+	iTech = gc.getInfoTypeForString("TECH_IRON_WORKING")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -1943,7 +1943,7 @@ def canTriggerTheHuns(argsList):
 		return false
 
 	# Can we build the counter unit?		
-	iCounterUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_SPEARMAN')
+	iCounterUnitClass = gc.getInfoTypeForString("UNITCLASS_SPEARMAN")
 	iCounterUnit = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(iCounterUnitClass)
 	if iCounterUnit == -1:
 		return false
@@ -1996,25 +1996,25 @@ def applyTheHuns1(argsList):
 			
 	plot = map.plotByIndex(listPlots[gc.getGame().getSorenRandNum(len(listPlots), "Hun event location")])
 	
-	if map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_DUEL'):
+	if map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_DUEL"):
 		iNumUnits  = 1
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_TINY'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_TINY"):
 		iNumUnits  = 2
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_SMALL'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_SMALL"):
 		iNumUnits  = 3
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_STANDARD'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_STANDARD"):
 		iNumUnits  = 4
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_LARGE'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_LARGE"):
 		iNumUnits  = 5
 	else: 
 		iNumUnits  = 6
 
 	iHunCivilizationType = gc.getInfoTypeForString("CIVILIZATION_HUN")
 
-	iHorseArcherUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_HORSE_ARCHER')
+	iHorseArcherUnitClass = gc.getInfoTypeForString("UNITCLASS_HORSE_ARCHER")
 	iHorseArcherUnitType = gc.getCivilizationInfo(iHunCivilizationType).getCivilizationUnits(iHorseArcherUnitClass)
 
-	iCataphractUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_HORSE_COMPANION')
+	iCataphractUnitClass = gc.getInfoTypeForString("UNITCLASS_HORSE_COMPANION")
 	iCataphractUnitType = gc.getCivilizationInfo(iHunCivilizationType).getCivilizationUnits(iCataphractUnitClass)
 
 	barbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
@@ -2045,7 +2045,7 @@ def canTriggerTheVandals(argsList):
 
 #   At least one civ on the board must know Metal Casting.
 	bFoundValid = false
-	iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_METAL_CASTING')
+	iTech = gc.getInfoTypeForString("TECH_METAL_CASTING")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -2058,7 +2058,7 @@ def canTriggerTheVandals(argsList):
 					
 #   At least one civ on the board must know Iron Working.
 	bFoundValid = false
-	iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_IRON_WORKING')
+	iTech = gc.getInfoTypeForString("TECH_IRON_WORKING")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -2070,7 +2070,7 @@ def canTriggerTheVandals(argsList):
 		return false
 
 	# Can we build the counter unit?		
-	iCounterUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_AXEMAN')
+	iCounterUnitClass = gc.getInfoTypeForString("UNITCLASS_AXEMAN")
 	iCounterUnit = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(iCounterUnitClass)
 	if iCounterUnit == -1:
 		return false
@@ -2123,25 +2123,25 @@ def applyTheVandals1(argsList):
 			
 	plot = map.plotByIndex(listPlots[gc.getGame().getSorenRandNum(len(listPlots), "Vandal event location")])
 	
-	if map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_DUEL'):
+	if map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_DUEL"):
 		iNumUnits  = 1
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_TINY'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_TINY"):
 		iNumUnits  = 2
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_SMALL'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_SMALL"):
 		iNumUnits  = 3
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_STANDARD'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_STANDARD"):
 		iNumUnits  = 4
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_LARGE'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_LARGE"):
 		iNumUnits  = 5
 	else: 
 		iNumUnits  = 6
 
 	iGermanCivilizationType = gc.getInfoTypeForString("CIVILIZATION_GERMANY")
 
-	iAxemanUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_AXEMAN')
+	iAxemanUnitClass = gc.getInfoTypeForString("UNITCLASS_AXEMAN")
 	iAxemanUnitType = gc.getCivilizationInfo(iGermanCivilizationType).getCivilizationUnits(iAxemanUnitClass)
 
-	iSwordsmanUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_SWORDSMAN')
+	iSwordsmanUnitClass = gc.getInfoTypeForString("UNITCLASS_SWORDSMAN")
 	iSwordsmanUnitType = gc.getCivilizationInfo(iGermanCivilizationType).getCivilizationUnits(iSwordsmanUnitClass)
 
 	barbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
@@ -2165,7 +2165,7 @@ def canTriggerTheGoths(argsList):
 
 #   At least one civ on the board must know Mathematics.
 	bFoundValid = false
-	iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_MATHEMATICS')
+	iTech = gc.getInfoTypeForString("TECH_MATHEMATICS")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -2178,7 +2178,7 @@ def canTriggerTheGoths(argsList):
 					
 #   At least one civ on the board must know Iron Working.
 	bFoundValid = false
-	iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_IRON_WORKING')
+	iTech = gc.getInfoTypeForString("TECH_IRON_WORKING")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -2190,7 +2190,7 @@ def canTriggerTheGoths(argsList):
 		return false
 
 	# Can we build the counter unit?		
-	iCounterUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CHARIOT')
+	iCounterUnitClass = gc.getInfoTypeForString("UNITCLASS_CHARIOT")
 	iCounterUnit = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(iCounterUnitClass)
 	if iCounterUnit == -1:
 		return false
@@ -2243,20 +2243,23 @@ def applyTheGoths1(argsList):
 			
 	plot = map.plotByIndex(listPlots[gc.getGame().getSorenRandNum(len(listPlots), "Goth event location")])
 	
-	if map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_DUEL'):
+	if map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_DUEL"):
 		iNumUnits  = 1
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_TINY'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_TINY"):
 		iNumUnits  = 2
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_SMALL'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_SMALL"):
 		iNumUnits  = 3
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_STANDARD'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_STANDARD"):
 		iNumUnits  = 4
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_LARGE'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_LARGE"):
 		iNumUnits  = 5
 	else: 
 		iNumUnits  = 6
 		
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_AXEMAN')
+	iGermanCivilizationType = gc.getInfoTypeForString("CIVILIZATION_GERMANY")
+
+	iAxemanUnitClass = gc.getInfoTypeForString("UNITCLASS_AXEMAN")
+	iUnitType = gc.getCivilizationInfo(iGermanCivilizationType).getCivilizationUnits(iAxemanUnitClass)
 
 	barbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
 	for i in range(iNumUnits):
@@ -2276,7 +2279,7 @@ def canTriggerThePhilistines(argsList):
 			
 #   At least one civ on the board must know Monotheism.
 	bFoundValid = false
-	iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_MONOTHEISM')
+	iTech = gc.getInfoTypeForString("TECH_MONOTHEISM")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -2289,7 +2292,7 @@ def canTriggerThePhilistines(argsList):
 					
 #   At least one civ on the board must know Bronze Working.
 	bFoundValid = false
-	iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_BRONZE_WORKING')
+	iTech = gc.getInfoTypeForString("TECH_BRONZE_WORKING")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -2301,7 +2304,7 @@ def canTriggerThePhilistines(argsList):
 		return false
 
 	# Can we build the counter unit?		
-	iCounterUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_AXEMAN')
+	iCounterUnitClass = gc.getInfoTypeForString("UNITCLASS_AXEMAN")
 	iCounterUnit = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(iCounterUnitClass)
 	if iCounterUnit == -1:
 		return false
@@ -2354,25 +2357,25 @@ def applyThePhilistines1(argsList):
 			
 	plot = map.plotByIndex(listPlots[gc.getGame().getSorenRandNum(len(listPlots), "Philistine event location")])
 	
-	if map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_DUEL'):
+	if map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_DUEL"):
 		iNumUnits  = 1
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_TINY'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_TINY"):
 		iNumUnits  = 2
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_SMALL'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_SMALL"):
 		iNumUnits  = 3
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_STANDARD'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_STANDARD"):
 		iNumUnits  = 4
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_LARGE'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_LARGE"):
 		iNumUnits  = 5
 	else: 
 		iNumUnits  = 6
 
 	iIsraelCivilizationType = gc.getInfoTypeForString("CIVILIZATION_ISRAEL")
 
-	iSpearmanUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_SPEARMAN')
+	iSpearmanUnitClass = gc.getInfoTypeForString("UNITCLASS_SPEARMAN")
 	iSpearmanUnitType = gc.getCivilizationInfo(iIsraelCivilizationType).getCivilizationUnits(iSpearmanUnitClass)
 
-	iArcherUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_ARCHER')
+	iArcherUnitClass = gc.getInfoTypeForString("UNITCLASS_ARCHER")
 	iArcherUnitType = gc.getCivilizationInfo(iIsraelCivilizationType).getCivilizationUnits(iArcherUnitClass)
 
 	barbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
@@ -2396,7 +2399,7 @@ def canTriggerTheVedicAryans(argsList):
 			
 #   At least one civ on the board must know Polytheism.
 	bFoundValid = false
-	iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_POLYTHEISM')
+	iTech = gc.getInfoTypeForString("TECH_POLYTHEISM")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -2409,7 +2412,7 @@ def canTriggerTheVedicAryans(argsList):
 					
 #   At least one civ on the board must know Archery.
 	bFoundValid = false
-	iTech = CvUtil.findInfoTypeNum(gc.getTechInfo, gc.getNumTechInfos(), 'TECH_ARCHERY')
+	iTech = gc.getInfoTypeForString("TECH_ARCHERY")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -2421,7 +2424,7 @@ def canTriggerTheVedicAryans(argsList):
 		return false
 
 	# Can we build the counter unit?		
-	iCounterUnitClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_ARCHER')
+	iCounterUnitClass = gc.getInfoTypeForString("UNITCLASS_ARCHER")
 	iCounterUnit = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(iCounterUnitClass)
 	if iCounterUnit == -1:
 		return false
@@ -2474,20 +2477,20 @@ def applyTheVedicAryans1(argsList):
 			
 	plot = map.plotByIndex(listPlots[gc.getGame().getSorenRandNum(len(listPlots), "Vedic Aryan event location")])
 	
-	if map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_DUEL'):
+	if map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_DUEL"):
 		iNumUnits  = 1
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_TINY'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_TINY"):
 		iNumUnits  = 2
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_SMALL'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_SMALL"):
 		iNumUnits  = 3
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_STANDARD'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_STANDARD"):
 		iNumUnits  = 4
-	elif map.getWorldSize() == CvUtil.findInfoTypeNum(gc.getWorldInfo, gc.getNumWorldInfos(), 'WORLDSIZE_LARGE'):
+	elif map.getWorldSize() == gc.getInfoTypeForString("WORLDSIZE_LARGE"):
 		iNumUnits  = 5
 	else: 
 		iNumUnits  = 6
 		
-	iUnitType = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_ARCHER')
+	iUnitType = gc.getInfoTypeForString("UNIT_ARCHER")
 
 	barbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
 	for i in range(iNumUnits):
@@ -2500,7 +2503,7 @@ def canTriggerSecurityTax(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iWalls = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_WALLS')
+	iWalls = gc.getInfoTypeForString("BUILDINGCLASS_WALLS")
 	if player.getNumCities() > player.getBuildingClassCount(iWalls):
 		return false
 	
@@ -2514,7 +2517,7 @@ def canTriggerLiteracy(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iLibrary = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_LIBRARY')
+	iLibrary = gc.getInfoTypeForString("BUILDINGCLASS_LIBRARY")
 	if player.getNumCities() > player.getBuildingClassCount(iLibrary):
 		return false
 	
@@ -2527,7 +2530,7 @@ def canTriggerTea(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	if player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_MERCANTILISM')):
+	if player.isCivic(gc.getInfoTypeForString("CIVIC_MERCANTILISM")):
 		return false
 
 	bCanTrade = false		
@@ -2569,7 +2572,7 @@ def canTriggerHorseWhisperingDone(argsList):
 	
 	map = gc.getMap()
 	
-	iStable = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_STABLE')
+	iStable = gc.getInfoTypeForString("BUILDINGCLASS_STABLE")
 	iNumStables = min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	if iNumStables > player.getBuildingClassCount(iStable):
 		return false
@@ -2595,7 +2598,7 @@ def applyHorseWhisperingDone1(argsList):
 	map = gc.getMap()
 	plot = map.plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 	iNumUnits = min(gc.getWorldInfo(map.getWorldSize()).getDefaultPlayers(), 12)
-	iUnitClassType = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_HORSE_COMPANION')
+	iUnitClassType = gc.getInfoTypeForString("UNITCLASS_HORSE_COMPANION")
 	iUnitType = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(iUnitClassType)
 	
 	if iUnitType != -1:
@@ -2644,13 +2647,13 @@ def canTriggerHarbormasterDone(argsList):
 	trigger = gc.getEventTriggerInfo(kTriggeredData.eTrigger)
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iHarbor = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_HARBOR')
+	iHarbor = gc.getInfoTypeForString("BUILDINGCLASS_HARBOR")
 	iHarborsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	if iHarborsRequired > player.getBuildingClassCount(iHarbor):
 		return false
 	
-	iCaravel = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARAVEL')
-	iSloop = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_SLOOP')
+	iCaravel = gc.getInfoTypeForString("UNITCLASS_CARAVEL")
+	iSloop = gc.getInfoTypeForString("UNITCLASS_SLOOP")
 	iShips = player.getUnitClassCount(iCaravel) + player.getUnitClassCount(iSloop)
 	iCaravelsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	if iCaravelsRequired > iShips:
@@ -2684,7 +2687,7 @@ def canTriggerClassicLiteratureDone(argsList):
 	trigger = gc.getEventTriggerInfo(kTriggeredData.eTrigger)
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iLibrary = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_LIBRARY')
+	iLibrary = gc.getInfoTypeForString("BUILDINGCLASS_LIBRARY")
 	iBuildingsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	if iBuildingsRequired > player.getBuildingClassCount(iLibrary):
 		return false
@@ -2704,7 +2707,7 @@ def canApplyClassicLiteratureDone2(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iEraAncient = CvUtil.findInfoTypeNum(gc.getEraInfo, gc.getNumEraInfos(), 'ERA_ANCIENT')
+	iEraAncient = gc.getInfoTypeForString("ERA_ANCIENT")
 
 	for iTech in range(gc.getNumTechInfos()):
 		if gc.getTechInfo(iTech).getEra() == iEraAncient and player.canResearch(iTech, false):
@@ -2717,7 +2720,7 @@ def applyClassicLiteratureDone2(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	iEraAncient = CvUtil.findInfoTypeNum(gc.getEraInfo, gc.getNumEraInfos(), 'ERA_ANCIENT')
+	iEraAncient = gc.getInfoTypeForString("ERA_ANCIENT")
 
 	listTechs = []
 	for iTech in range(gc.getNumTechInfos()):
@@ -2733,8 +2736,8 @@ def getHelpClassicLiteratureDone3(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	iSpecialist = CvUtil.findInfoTypeNum(gc.getSpecialistInfo, gc.getNumSpecialistInfos(), 'SPECIALIST_SCIENTIST', )
-	iGreatLibrary = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_GREAT_LIBRARY')
+	iSpecialist = gc.getInfoTypeForString("SPECIALIST_SCIENTIST")
+	iGreatLibrary = gc.getInfoTypeForString("BUILDING_GREAT_LIBRARY")
 
 	szCityName = u""
 	(loopCity, iter) = player.firstCity(false)
@@ -2754,7 +2757,7 @@ def canApplyClassicLiteratureDone3(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iGreatLibrary = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_GREAT_LIBRARY')
+	iGreatLibrary = gc.getInfoTypeForString("BUILDING_GREAT_LIBRARY")
 
 	(loopCity, iter) = player.firstCity(false)
 	while(loopCity):
@@ -2770,8 +2773,8 @@ def applyClassicLiteratureDone3(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	iSpecialist = CvUtil.findInfoTypeNum(gc.getSpecialistInfo, gc.getNumSpecialistInfos(), 'SPECIALIST_SCIENTIST', )
-	iGreatLibrary = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_GREAT_LIBRARY')
+	iSpecialist = gc.getInfoTypeForString("SPECIALIST_SCIENTIST")
+	iGreatLibrary = gc.getInfoTypeForString("BUILDING_GREAT_LIBRARY")
 
 	(loopCity, iter) = player.firstCity(false)
 	while(loopCity):
@@ -2819,8 +2822,8 @@ def canTriggerMasterBlacksmithDone(argsList):
 
 	iBuildingsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 
-	iConstructedBuildings = player.getBuildingClassCount(CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_FORGE'))
-	iConstructedBuildings += player.getBuildingClassCount(CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_BLAST'))
+	iConstructedBuildings = player.getBuildingClassCount(gc.getInfoTypeForString("BUILDINGCLASS_FORGE"))
+	iConstructedBuildings += player.getBuildingClassCount(gc.getInfoTypeForString("BUILDINGCLASS_BLAST"))
 
 	if iBuildingsRequired > iConstructedBuildings:
 		return false
@@ -2841,7 +2844,7 @@ def canApplyMasterBlacksmithDone1(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iBonus = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_COPPER')
+	iBonus = gc.getInfoTypeForString("BONUS_COPPER")
 	city = player.getCity(kTriggeredData.iCityId)
 	
 	if city == None:
@@ -2875,7 +2878,7 @@ def applyMasterBlacksmithDone1(argsList):
 	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 	city = player.getCity(kTriggeredData.iCityId)
 	
-	iBonus = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_COPPER')
+	iBonus = gc.getInfoTypeForString("BONUS_COPPER")
 	plot.setBonusType(iBonus)
 
 	szBuffer = localText.getText("TXT_KEY_MISC_DISCOVERED_NEW_RESOURCE", (gc.getBonusInfo(iBonus).getTextKey(), city.getNameKey()))
@@ -2917,7 +2920,7 @@ def canTriggerBestDefenseDone(argsList):
 	trigger = gc.getEventTriggerInfo(kTriggeredData.eTrigger)
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
-	iCastle = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_CASTLE')
+	iCastle = gc.getInfoTypeForString("BUILDINGCLASS_CASTLE")
 	iBuildingsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 3
 	if iBuildingsRequired > player.getBuildingClassCount(iCastle):
 		return false
@@ -2949,7 +2952,7 @@ def canApplyBestDefenseDone3(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iGreatWall = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_GREAT_WALL')
+	iGreatWall = gc.getInfoTypeForString("BUILDING_GREAT_WALL")
 
 	(loopCity, iter) = player.firstCity(false)
 	while(loopCity):
@@ -2975,7 +2978,7 @@ def getHelpSportsLeague1(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
 	iRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
-	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_STATUE_OF_ZEUS')
+	iBuilding = gc.getInfoTypeForString("BUILDINGCLASS_STATUE_OF_ZEUS")
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_SPORTS_LEAGUE_HELP_1", (iRequired, gc.getBuildingClassInfo(iBuilding).getTextKey()))
 
@@ -2986,7 +2989,7 @@ def canTriggerSportsLeagueDone(argsList):
 	trigger = gc.getEventTriggerInfo(kTriggeredData.eTrigger)
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
-	iColosseum = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_COLOSSEUM')
+	iColosseum = gc.getInfoTypeForString("BUILDINGCLASS_COLOSSEUM")
 	iBuildingsRequired = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	if iBuildingsRequired > player.getBuildingClassCount(iColosseum):
 		return false
@@ -2998,7 +3001,7 @@ def canApplySportsLeagueDone3(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iZeusClass = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_STATUE_OF_ZEUS')
+	iZeusClass = gc.getInfoTypeForString("BUILDINGCLASS_STATUE_OF_ZEUS")
 	iZeus = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iZeusClass)	
 
 	(loopCity, iter) = player.firstCity(false)
@@ -3225,7 +3228,7 @@ def canTriggerEsteemedPlaywright(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
 	# If source civ is operating this Civic, disallow the event to trigger.
-	if player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_SLAVERY')):
+	if player.isCivic(gc.getInfoTypeForString("CIVIC_SLAVERY")):
 		return false
 
 	return true
@@ -3257,7 +3260,7 @@ def canTriggerHighWarlord(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
 	# If source civ is operating this Civic, disallow the event to trigger.
-	if player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_EMANCIPATION')):
+	if player.isCivic(gc.getInfoTypeForString("CIVIC_EMANCIPATION")):
 		return false
 
 	return true
@@ -3399,16 +3402,16 @@ def canTriggerGreed(argsList):
 		return false
 
 	listBonuses = []
-	iOil = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_OIL')
+	iOil = gc.getInfoTypeForString("BONUS_OIL")
 	if 0 == player.getNumAvailableBonuses(iOil):
 		listBonuses.append(iOil)
-	iIron = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_IRON')
+	iIron = gc.getInfoTypeForString("BONUS_IRON")
 	if 0 == player.getNumAvailableBonuses(iIron):
 		listBonuses.append(iIron)
-	iHorse = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_HORSE')
+	iHorse = gc.getInfoTypeForString("BONUS_HORSE")
 	if 0 == player.getNumAvailableBonuses(iHorse):
 		listBonuses.append(iHorse)
-	iCopper = CvUtil.findInfoTypeNum(gc.getBonusInfo,gc.getNumBonusInfos(),'BONUS_COPPER')
+	iCopper = gc.getInfoTypeForString("BONUS_COPPER")
 	if 0 == player.getNumAvailableBonuses(iCopper):
 		listBonuses.append(iCopper)
 
@@ -3585,7 +3588,7 @@ def canTriggerWarChariotsDone(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
 	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
-	iUnitClassType = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CHARIOT')
+	iUnitClassType = gc.getInfoTypeForString("UNITCLASS_CHARIOT")
 	if player.getUnitClassCount(iUnitClassType) < iNumUnits:
 		return false
 	
@@ -3611,10 +3614,10 @@ def canTriggerEliteSwordsDone(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
 	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
-	iUnitClassType = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_SWORDSMAN')
-	iUnitClassType2 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_LATE_SWORDSMAN')
-	iUnitClassType3 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_LEGION_2')
-	iUnitClassType4 = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_LEGION_3')
+	iUnitClassType = gc.getInfoTypeForString("UNITCLASS_SWORDSMAN")
+	iUnitClassType2 = gc.getInfoTypeForString("UNITCLASS_LATE_SWORDSMAN")
+	iUnitClassType3 = gc.getInfoTypeForString("UNITCLASS_LEGION_2")
+	iUnitClassType4 = gc.getInfoTypeForString("UNITCLASS_LEGION_3")
 	if (player.getUnitClassCount(iUnitClassType) + player.getUnitClassCount(iUnitClassType2) + player.getUnitClassCount(iUnitClassType3) + player.getUnitClassCount(iUnitClassType4)) < iNumUnits:
 		return false
 			
@@ -3626,7 +3629,7 @@ def canApplyEliteSwordsDone2(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
-	iCivic = CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_HEREDITARY_RULE')
+	iCivic = gc.getInfoTypeForString("CIVIC_HEREDITARY_RULE")
 	
 	if not player.isCivic(iCivic):
 		return false
@@ -3658,7 +3661,7 @@ def getHelpWarships1(argsList):
 		
 	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 	
-	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_GREAT_LIGHTHOUSE')
+	iBuilding = gc.getInfoTypeForString("BUILDING_GREAT_LIGHTHOUSE")
 	szHelp = localText.getText("TXT_KEY_EVENT_WARSHIPS_HELP_1", (iNumUnits, gc.getBuildingInfo(iBuilding).getTextKey()))
 
 	return szHelp
@@ -3669,8 +3672,8 @@ def canTriggerWarshipsDone(argsList):
 	
 	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
 
-	iConstructedUnits = player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_TRIREME'))
-	iConstructedUnits += player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_WAR_GALLEY'))
+	iConstructedUnits = player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_TRIREME"))
+	iConstructedUnits += player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_WAR_GALLEY"))
 
 	if iConstructedUnits < iNumUnits:
 		return false
@@ -3682,7 +3685,7 @@ def canApplyWarshipsDone2(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
-	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_GREAT_LIGHTHOUSE')
+	iBuilding = gc.getInfoTypeForString("BUILDING_GREAT_LIGHTHOUSE")
 	if player.getBuildingClassCount(gc.getBuildingInfo(iBuilding).getBuildingClassType()) == 0:
 		return false
 
@@ -3695,7 +3698,7 @@ def getHelpGunsButter1(argsList):
 	kTriggeredData = argsList[1]
 		
 	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 3
-	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_TAJ_MAHAL')
+	iBuilding = gc.getInfoTypeForString("BUILDING_TAJ_MAHAL")
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_GUNS_BUTTER_HELP_1", (iNumUnits, gc.getBuildingInfo(iBuilding).getTextKey()))
 
@@ -3707,8 +3710,8 @@ def canTriggerGunsButterDone(argsList):
 	
 	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 3
 
-	iConstructedUnits = player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_MUSKETMAN'))
-	iConstructedUnits += player.getUnitClassCount(CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_FUSILIER'))
+	iConstructedUnits = player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_MUSKETMAN"))
+	iConstructedUnits += player.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_FUSILIER"))
 
 	if iConstructedUnits < iNumUnits:
 		return false
@@ -3720,7 +3723,7 @@ def canApplyGunsButterDone2(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
-	iCivic = CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_ARISTOCRACY')
+	iCivic = gc.getInfoTypeForString("CIVIC_ARISTOCRACY")
 	
 	if not player.isCivic(iCivic):
 		return false
@@ -3732,7 +3735,7 @@ def canApplyGunsButterDone3(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
-	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_TAJ_MAHAL')
+	iBuilding = gc.getInfoTypeForString("BUILDING_TAJ_MAHAL")
 	if player.getBuildingClassCount(gc.getBuildingInfo(iBuilding).getBuildingClassType()) == 0:
 		return false
 
@@ -3754,7 +3757,7 @@ def getHelpNobleKnights1(argsList):
 	kTriggeredData = argsList[1]
 		
 	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
-	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_ORACLE')
+	iBuilding = gc.getInfoTypeForString("BUILDING_ORACLE")
 	
 	szHelp = localText.getText("TXT_KEY_EVENT_NOBLE_KNIGHTS_HELP_1", (iNumUnits, gc.getBuildingInfo(iBuilding).getTextKey()))
 
@@ -3765,7 +3768,7 @@ def canTriggerNobleKnightsDone(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
 	iNumUnits = min(gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers(), 12) / 2 + 1
-	iUnitClassType = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_KNIGHT')
+	iUnitClassType = gc.getInfoTypeForString("UNITCLASS_KNIGHT")
 
 	if player.getUnitClassCount(iUnitClassType) < iNumUnits:
 		return false
@@ -3775,7 +3778,7 @@ def canTriggerNobleKnightsDone(argsList):
 	kActualTriggeredDataObject = player.getEventTriggered(kTriggeredData.iId)
 	kActualTriggeredDataObject.eReligion = kOrigTriggeredData.eReligion
 
-	iBuilding = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), 'BUILDING_ORACLE')
+	iBuilding = gc.getInfoTypeForString("BUILDING_ORACLE")
 	
 	(loopCity, iter) = player.firstCity(false)
 	while(loopCity):
@@ -3794,7 +3797,7 @@ def canApplyNobleKnightsDone2(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 		
-	iCivic = CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_ORGANIZED_RELIGION')
+	iCivic = gc.getInfoTypeForString("CIVIC_ORGANIZED_RELIGION")
 	
 	if not player.isCivic(iCivic):
 		return false
@@ -3823,15 +3826,15 @@ def getHelpOverwhelm1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
 	
-	iDestroyer = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_DESTROYER')
+	iDestroyer = gc.getInfoTypeForString("UNIT_DESTROYER")
 	iNumDestroyers = 4
-	iBattleship = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_BATTLESHIP')
+	iBattleship = gc.getInfoTypeForString("UNIT_BATTLESHIP")
 	iNumBattleships = 2
-	iCarrier = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), 'UNIT_CARRIER')
+	iCarrier = gc.getInfoTypeForString("UNIT_CARRIER")
 	iNumCarriers = 3
-	iFighter = CvUtil.findInfoTypeNum(gc.getSpecialUnitInfo, gc.getNumSpecialUnitInfos(), 'SPECIALUNIT_FIGHTER')
+	iFighter = CvUtil.findInfoTypeNum(gc.getSpecialUnitInfo, gc.getNumSpecialUnitInfos(), 'SPECIALUNIT_FIGHTER")
 	iNumFighters = 9
-	iProject = CvUtil.findInfoTypeNum(gc.getProjectInfo, gc.getNumProjectInfos(), 'PROJECT_MANHATTAN_PROJECT')
+	iProject = CvUtil.findInfoTypeNum(gc.getProjectInfo, gc.getNumProjectInfos(), 'PROJECT_MANHATTAN_PROJECT")
 			
 	szHelp = localText.getText("TXT_KEY_EVENT_OVERWHELM_HELP_1", (iNumDestroyers, gc.getUnitInfo(iDestroyer).getTextKey(), iNumBattleships, gc.getUnitInfo(iBattleship).getTextKey(), iNumCarriers, gc.getUnitInfo(iCarrier).getTextKey(), iNumFighters, gc.getSpecialUnitInfo(iFighter).getTextKey(), gc.getProjectInfo(iProject).getTextKey()))
 
@@ -3841,22 +3844,22 @@ def canTriggerOverwhelmDone(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iDestroyer = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_DESTROYER')
+	iDestroyer = gc.getInfoTypeForString("UNITCLASS_DESTROYER")
 	iNumDestroyers = 4
 	if player.getUnitClassCount(iDestroyer) < iNumDestroyers:
 		return false
 			
-	iBattleship = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_BATTLESHIP')
+	iBattleship = gc.getInfoTypeForString("UNITCLASS_BATTLESHIP")
 	iNumBattleships = 2
 	if player.getUnitClassCount(iBattleship) < iNumBattleships:
 		return false
 
-	iCarrier = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_CARRIER')
+	iCarrier = gc.getInfoTypeForString("UNITCLASS_CARRIER")
 	iNumCarriers = 3
 	if player.getUnitClassCount(iCarrier) < iNumCarriers:
 		return false
 
-	iFighter = CvUtil.findInfoTypeNum(gc.getSpecialUnitInfo, gc.getNumSpecialUnitInfos(), 'SPECIALUNIT_FIGHTER')
+	iFighter = CvUtil.findInfoTypeNum(gc.getSpecialUnitInfo, gc.getNumSpecialUnitInfos(), 'SPECIALUNIT_FIGHTER")
 	iNumFighters = 9
 	iNumPlayerFighters = 0
 	(loopUnit, iter) = player.firstUnit(false)
@@ -3883,7 +3886,7 @@ def canApplyOverwhelmDone3(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iProject = CvUtil.findInfoTypeNum(gc.getProjectInfo, gc.getNumProjectInfos(), 'PROJECT_MANHATTAN_PROJECT')
+	iProject = CvUtil.findInfoTypeNum(gc.getProjectInfo, gc.getNumProjectInfos(), 'PROJECT_MANHATTAN_PROJECT")
 	if gc.getTeam(player.getTeam()).getProjectCount(iProject) == 0:
 		return false
 	
@@ -4196,7 +4199,7 @@ def doSpyDiscovered3(argsList):
 
 	plot = player.getCapitalCity().plot()
 	iNumUnits = player.getNumCities() / 4
-	iUnitClassType = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_MEDIUM_TANK')
+	iUnitClassType = gc.getInfoTypeForString("UNITCLASS_MEDIUM_TANK")
 	iUnitType = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(iUnitClassType)
 	
 	if iUnitType != -1:
@@ -4217,8 +4220,8 @@ def canTriggerNuclearProtest(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iICBMClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_ICBM')
-	iTacNukeClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_TACTICAL_NUKE')
+	iICBMClass = gc.getInfoTypeForString("UNITCLASS_ICBM")
+	iTacNukeClass = gc.getInfoTypeForString("UNITCLASS_TACTICAL_NUKE")
 	if player.getUnitClassCount(iICBMClass) + player.getUnitClassCount(iTacNukeClass) < 10:
 		return false
 
@@ -4228,8 +4231,8 @@ def doNuclearProtest1(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 
-	iICBMClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_ICBM')
-	iTacNukeClass = CvUtil.findInfoTypeNum(gc.getUnitClassInfo, gc.getNumUnitClassInfos(), 'UNITCLASS_TACTICAL_NUKE')
+	iICBMClass = gc.getInfoTypeForString("UNITCLASS_ICBM")
+	iTacNukeClass = gc.getInfoTypeForString("UNITCLASS_TACTICAL_NUKE")
 
 	(loopUnit, iter) = player.firstUnit(false)
 	while (loopUnit):
@@ -4363,9 +4366,9 @@ def canApplyRevolt2(argsList):
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	city = player.getCity(kTriggeredData.iCityId)
 	
-	if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_REPUBLIC')):
-		if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_DEMOCRACY')):
-			if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_OLIGARCHY')):
+	if not player.isCivic(gc.getInfoTypeForString("CIVIC_REPUBLIC")):
+		if not player.isCivic(gc.getInfoTypeForString("CIVIC_DEMOCRACY")):
+			if not player.isCivic(gc.getInfoTypeForString("CIVIC_OLIGARCHY")):
 				return false
 	
 	if player.getGold() < city.getPopulation() * 25:
@@ -4399,7 +4402,7 @@ def canApplyRevolt3(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_HEREDITARY_RULE')) and not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_AUTOCRACY')):
+	if not player.isCivic(gc.getInfoTypeForString("CIVIC_HEREDITARY_RULE")) and not player.isCivic(gc.getInfoTypeForString("CIVIC_AUTOCRACY")):
 		return false
 	
 	return true
@@ -4418,7 +4421,7 @@ def canApplyRevoltHarsh(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_DICTATORSHIP')) and not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_AUTOCRACY')):
+	if not player.isCivic(gc.getInfoTypeForString("CIVIC_DICTATORSHIP")) and not player.isCivic(gc.getInfoTypeForString("CIVIC_AUTOCRACY")):
 		return false
 	
 	return true
@@ -4427,7 +4430,7 @@ def canApplyRevoltSermon(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_THEOCRACY')):
+	if not player.isCivic(gc.getInfoTypeForString("CIVIC_THEOCRACY")):
 		return false
 	
 	return true
@@ -4436,7 +4439,7 @@ def canApplyRevoltTax(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_HEREDITARY_RULE')) and not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_THEOCRACY')) and not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_DEMOCRACY')):
+	if not player.isCivic(gc.getInfoTypeForString("CIVIC_HEREDITARY_RULE")) and not player.isCivic(gc.getInfoTypeForString("CIVIC_THEOCRACY")) and not player.isCivic(gc.getInfoTypeForString("CIVIC_DEMOCRACY")):
 		return false
 	
 	return true
@@ -4445,7 +4448,7 @@ def canApplyRevoltMartial(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_DICTATORSHIP')):
+	if not player.isCivic(gc.getInfoTypeForString("CIVIC_DICTATORSHIP")):
 		return false
 	
 	return true
@@ -4455,7 +4458,7 @@ def canApplyRevoltArrest(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	iKGB = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_KGB')
+	iKGB = gc.getInfoTypeForString("BUILDINGCLASS_KGB")
 
 	(loopCity, iter) = player.firstCity(false)
 	while(loopCity):
@@ -4470,7 +4473,7 @@ def canApplyRevoltPropaganda(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_DICTATORSHIP')) and not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_DEMOCRACY')):
+	if not player.isCivic(gc.getInfoTypeForString("CIVIC_DICTATORSHIP")) and not player.isCivic(gc.getInfoTypeForString("CIVIC_DEMOCRACY")):
 		return false
 	
 	return true
@@ -4479,7 +4482,7 @@ def canApplyRevoltAutonomy(argsList):
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	
-	if not player.isCivic(CvUtil.findInfoTypeNum(gc.getCivicInfo,gc.getNumCivicInfos(),'CIVIC_DEMOCRACY')):
+	if not player.isCivic(gc.getInfoTypeForString("CIVIC_DEMOCRACY")):
 		return false
 	
 	return true

@@ -639,5 +639,9 @@
 	<Define>
 		<DefineName>SEPARATISM_MAXTHRESHOLD</DefineName>
 		<iDefineIntVal>100</iDefineIntVal>
-	</Define>		
+	</Define>	
+	<Define>
+		<DefineName>RENAME_BARBARIAN_CITIES</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>	
 </Civ4Defines>

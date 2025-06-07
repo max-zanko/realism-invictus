@@ -416,8 +416,11 @@ class CvGameUtils:
 		
 	def getWidgetHelp(self, argsList):
 		eWidgetType, iData1, iData2, bOption = argsList
+		if eWidgetType == WidgetTypes.WIDGET_HELP_RELIGION:
+			if iData1 == -1:
+				return CyTranslator().getText("TXT_KEY_CULTURELEVEL_NONE", ())		
 ## Platy WorldBuilder ##
-		if eWidgetType == WidgetTypes.WIDGET_PYTHON:
+		elif eWidgetType == WidgetTypes.WIDGET_PYTHON:
 			if iData1 == 1027:
 				return CyTranslator().getText("TXT_KEY_WB_PLOT_DATA",())
 			elif iData1 == 1028:
@@ -569,7 +572,102 @@ class CvGameUtils:
 				iPlayer = iData1 - 7200
 				pPlayer = gc.getPlayer(iPlayer)
 				pCity = pPlayer.getCity(iData2)
-				if CyGame().GetWorldBuilderMode(): return pCity.getName()
+				if CyGame().GetWorldBuilderMode():
+					sText = "<font=3>"
+					if pCity.isCapital():
+						sText += CyTranslator().getText("[ICON_STAR]", ())
+					elif pCity.isGovernmentCenter():
+						sText += CyTranslator().getText("[ICON_SILVER_STAR]", ())
+					sText += u"%s: %d<font=2>" %(pCity.getName(), pCity.getPopulation())
+					sTemp = ""
+					if pCity.isConnectedToCapital(iPlayer):
+						sTemp += CyTranslator().getText("[ICON_TRADE]", ())
+					for i in xrange(gc.getNumReligionInfos()):
+						if pCity.isHolyCityByType(i):
+							sTemp += u"%c" %(gc.getReligionInfo(i).getHolyCityChar())
+						elif pCity.isHasReligion(i):
+							sTemp += u"%c" %(gc.getReligionInfo(i).getChar())
+
+					for i in xrange(gc.getNumCorporationInfos()):
+						if pCity.isHeadquartersByType(i):
+							sTemp += u"%c" %(gc.getCorporationInfo(i).getHeadquarterChar())
+						elif pCity.isHasCorporation(i):
+							sTemp += u"%c" %(gc.getCorporationInfo(i).getChar())
+					if len(sTemp) > 0:
+						sText += "\n" + sTemp
+
+					iMaxDefense = pCity.getTotalDefense(False)
+					if iMaxDefense > 0:
+						sText += u"\n%s: " %(CyTranslator().getText("[ICON_DEFENSE]", ()))
+						iCurrent = pCity.getDefenseModifier(False)
+						if iCurrent != iMaxDefense:
+							sText += u"%d/" %(iCurrent)
+						sText += u"%d%%" %(iMaxDefense)
+
+					sText += u"\n%s: %d/%d" %(CyTranslator().getText("[ICON_FOOD]", ()), pCity.getFood(), pCity.growthThreshold())
+					iFoodGrowth = pCity.foodDifference(True)
+					if iFoodGrowth != 0:
+						sText += u" %+d" %(iFoodGrowth)
+
+					if pCity.isProduction():
+						sText += u"\n%s:" %(CyTranslator().getText("[ICON_PRODUCTION]", ()))
+						if not pCity.isProductionProcess():
+							sText += u" %d/%d" %(pCity.getProduction(), pCity.getProductionNeeded())
+							iProduction = pCity.getCurrentProductionDifference(False, True)
+							if iProduction != 0:
+								sText += u" %+d" %(iProduction)
+						sText += u" (%s)" %(pCity.getProductionName())
+
+					iGPRate = pCity.getGreatPeopleRate()
+					iProgress = pCity.getGreatPeopleProgress()
+					if iGPRate > 0 or iProgress > 0:
+						sText += u"\n%s: %d/%d %+d" %(CyTranslator().getText("[ICON_GREATPEOPLE]", ()), iProgress, pPlayer.greatPeopleThreshold(False), iGPRate)
+
+					sText += u"\n%s: %d/%d (%s)" %(CyTranslator().getText("[ICON_CULTURE]", ()), pCity.getCulture(iPlayer), pCity.getCultureThreshold(), gc.getCultureLevelInfo(pCity.getCultureLevel()).getDescription())
+
+					lTemp = []
+					for i in xrange(CommerceTypes.NUM_COMMERCE_TYPES):
+						iAmount = pCity.getCommerceRateTimes100(i)
+						if iAmount <= 0: continue
+						sTemp = u"%d.%02d%c" %(pCity.getCommerceRate(i), pCity.getCommerceRateTimes100(i)%100, gc.getCommerceInfo(i).getChar())
+						lTemp.append(sTemp)
+					if len(lTemp) > 0:
+						sText += "\n"
+						for i in xrange(len(lTemp)):
+							sText += lTemp[i]
+							if i < len(lTemp) - 1:
+								sText += ", "
+
+					iMaintenance = pCity.getMaintenanceTimes100()
+					if iMaintenance != 0:
+						sText += "\n" + CyTranslator().getText("[COLOR_WARNING_TEXT]", ()) + CyTranslator().getText("INTERFACE_CITY_MAINTENANCE", ()) + " </color>"
+						sText += u"-%d.%02d%c" %(iMaintenance/100, iMaintenance%100, gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar())
+
+					lBuildings = []
+					lWonders = []
+					for i in xrange(gc.getNumBuildingInfos()):
+						if pCity.isHasBuilding(i):
+							Info = gc.getBuildingInfo(i)
+							if isLimitedWonderClass(Info.getBuildingClassType()):
+								lWonders.append(Info.getDescription())
+							else:
+								lBuildings.append(Info.getDescription())
+					if len(lBuildings) > 0:
+						lBuildings.sort()
+						sText += "\n" + CyTranslator().getText("[COLOR_BUILDING_TEXT]", ()) + CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_BUILDING", ()) + ": </color>"
+						for i in xrange(len(lBuildings)):
+							sText += lBuildings[i]
+							if i < len(lBuildings) - 1:
+								sText += ", "
+					if len(lWonders) > 0:
+						lWonders.sort()
+						sText += "\n" + CyTranslator().getText("[COLOR_SELECTED_TEXT]", ()) + CyTranslator().getText("TXT_KEY_CONCEPT_WONDERS", ()) + ": </color>"
+						for i in xrange(len(lWonders)):
+							sText += lWonders[i]
+							if i < len(lWonders) - 1:
+								sText += ", "
+					sText += "</font>"
+					return sText
 ## Tech Widget Text##
 			elif iData1 == 7871:
 				return CyGameTextMgr().getTechHelp(iData2, False, False, False, False, -1)

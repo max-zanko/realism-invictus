@@ -335,7 +335,7 @@ class WBPlotScreen:
 			iRow = screen.appendTableRow("WBPlotFeature")
 			sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
 			iType = item[1] % 10000
-			if iFeature == iType and iVariety == (item[1] - iType) / 10000:
+			if iFeature == iType and iVariety == item[1] / 10000:
 				sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 			screen.setTableText("WBPlotFeature", 0, iRow, "<font=3>" + sColor + item[0] + "</font></color>", gc.getFeatureInfo(iType).getButton(), WidgetTypes.WIDGET_PYTHON, 7874, item[1], CvUtil.FONT_LEFT_JUSTIFY )
 

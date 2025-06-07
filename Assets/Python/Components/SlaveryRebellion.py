@@ -65,7 +65,7 @@ def onCityDoTurn(argsList):
 
 	# If we're running serfdom, rebellions only happen in cities with manors
 	if (bSerfdom):
-		iManorClass = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_MANOR')
+		iManorClass = gc.getInfoTypeForString("BUILDINGCLASS_MANOR")
 		iManor = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iManorClass)	
 		if (not pCity.isHasBuilding(iManor)):
 			return
@@ -89,9 +89,9 @@ def onCityDoTurn(argsList):
 
 	# Roll the dice to see if we have a rebellion on our hands
 	if (bSlavery):
-		iMarketClass = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_SLAVE_MARKET')
+		iMarketClass = gc.getInfoTypeForString("BUILDINGCLASS_SLAVE_MARKET")
 		iMarket = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iMarketClass)	
-		iGladiatorClass = CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_GLADIATOR_SCHOOL')
+		iGladiatorClass = gc.getInfoTypeForString("BUILDINGCLASS_GLADIATOR_SCHOOL")
 		iGladiator = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iGladiatorClass)			
 		if (pCity.isHasBuilding(iMarket)):
 			iRebellionChance = 30 # Out of 1000 (1.0% chance with slavery and slave market)
@@ -234,7 +234,7 @@ def onCombatResult(argsList):
 	# Winner must be running slavery
 	if pWinner.isCivic(gc.getInfoTypeForString("CIVIC_SLAVERY")):
 		# Losing unit must be a land unit
-		if (pLosingUnit.getDomainType() == gc.getInfoTypeForString("DOMAIN_LAND")):
+		if (pLosingUnit.getDomainType() == DomainTypes.DOMAIN_LAND):
 			# Losing unit must not be barbarian
 			#if (not pLosingUnit.isBarbarian()):
 			# Losing unit must be capturable
@@ -243,12 +243,12 @@ def onCombatResult(argsList):
 				if (pLosingUnit.getCaptureUnitType(pWinner.getCivilizationType()) == UnitTypes.NO_UNIT):
 					# 1/5 chance of capturing a slave normally
 					iRand = gc.getGame().getSorenRandNum(100, "Capturing slave possibility")
-					if pWinner.getBuildingClassCount(CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_COLOSSEUM1')) > 0:
+					if pWinner.getBuildingClassCount(gc.getInfoTypeForString("BUILDINGCLASS_COLOSSEUM1")) > 0:
 						iChance = 60
 					else:
 						iChance = 80
 					if (iRand > iChance):
-						if pWinner.getBuildingClassCount(CvUtil.findInfoTypeNum(gc.getBuildingClassInfo, gc.getNumBuildingClassInfos(), 'BUILDINGCLASS_COLOSSEUM1')) > 0:
+						if pWinner.getBuildingClassCount(gc.getInfoTypeForString("BUILDINGCLASS_COLOSSEUM1")) > 0:
 							iSlaveCount = pWinner.getSlaveAfrican() + pWinner.getSlaveAsian() + pWinner.getSlaveEuropean() + pWinner.getSlaveIndian() + pWinner.getSlaveMid()	+ pWinner.getSlaveNewworld() + pWinner.getSlaveSlavic()
 							if (((iSlaveCount % 10) == 0) and (iSlaveCount > 0)):
 								iAfr = pWinner.getSlaveAfrican()

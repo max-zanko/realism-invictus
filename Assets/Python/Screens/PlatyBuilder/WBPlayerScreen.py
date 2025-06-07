@@ -226,7 +226,7 @@ class WBPlayerScreen:
 		if pPlayer.getStateReligion() > -1:
 			sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
 		screen.appendTableRow("WBPlayerReligions")
-		screen.setTableText("WBPlayerReligions", 0, 0, "<font=3>" + sColor + CyTranslator().getText("TXT_KEY_CULTURELEVEL_NONE", ()) + "</font></color>", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), WidgetTypes.WIDGET_HELP_RELIGION, -1, 0, CvUtil.FONT_LEFT_JUSTIFY )
+		screen.setTableText("WBPlayerReligions", 0, 0, "<font=3>" + sColor + CyTranslator().getText("TXT_KEY_CULTURELEVEL_NONE", ()) + "</font></color>", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL").getPath(), WidgetTypes.WIDGET_HELP_RELIGION, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 		for item in lReligions:
 			sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
 			if pPlayer.getStateReligion() == item[1]:

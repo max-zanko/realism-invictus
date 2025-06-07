@@ -919,7 +919,7 @@ void CyEnumsPythonInterface()
 		;
 
 	python::enum_<BuildingTypes>("BuildingTypes")
-		.value("NO_BUILDING", NO_BUILDING)
+		.value("NO_BUILDING", NO_BUILDING)	
 		;
 
 	python::enum_<SpecialBuildingTypes>("SpecialBuildingTypes")

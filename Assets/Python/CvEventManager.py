@@ -1497,7 +1497,7 @@ class CvEventManager:
 		## Dynamic City Naming ##
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_CITY_NAMING):
 			# If this is a randomly spawned barbarian city
-			if gc.getPlayer(pCity.getOriginalOwner()).isBarbarian() and gc.getPlayer(iPreviousOwner).isBarbarian() and pCity.getGameTurnFounded() > 0:		
+			if gc.getPlayer(pCity.getOriginalOwner()).isBarbarian() and gc.getPlayer(iPreviousOwner).isBarbarian() and pCity.getGameTurnFounded() > 0 and gc.getDefineINT("RENAME_BARBARIAN_CITIES") == 1:	
 				name = pNewOwner.getNewCityName()
 				pCity.setName(name,true)
 			else:

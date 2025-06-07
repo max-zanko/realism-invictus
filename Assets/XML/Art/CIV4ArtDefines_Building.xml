@@ -5105,9 +5105,9 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_SOLAR_CULT_CATHEDRAL_MEDITERRANEAN</Type>
-			<LSystem>LSYSTEM_3x3</LSystem>
+			<LSystem>LSYSTEM_4x2</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>5.5</fScale>
+			<fScale>6.5</fScale>
 			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Invictus Cathedral/temple_jup1.nif</NIF>
 			<KFM/>

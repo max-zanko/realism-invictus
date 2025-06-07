@@ -191,7 +191,7 @@ class AIAutoPlay :
             popup.launch()
 
             #gc.getActivePlayer().setNewPlayerAlive( True )
-            iSettler = CvUtil.findInfoTypeNum(gc.getUnitInfo,gc.getNumUnitInfos(),'UNIT_SETTLER')
+            iSettler = gc.getInfoTypeForString("UNIT_SETTLER")
             gc.getActivePlayer().initUnit( iSettler, 0, 0, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH )
             #gc.getActivePlayer().setFoundedFirstCity( False )
             gc.getActivePlayer().setIsHuman( True )
