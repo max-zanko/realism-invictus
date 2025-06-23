@@ -160,6 +160,11 @@
 		<German>Separatismus</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PEDIA_VIEW_BUILDINGS_FEUDAL</Tag>
+		<English>Noble Fiefs</English>
+		<German>Adelige Lehen</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_PEDIA_VIEW_BUILDINGS_PROJECTS</Tag>
 		<English>Projects</English>
 		<German>

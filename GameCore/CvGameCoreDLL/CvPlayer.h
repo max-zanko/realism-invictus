@@ -284,7 +284,7 @@ public:
 	DllExport bool canFound(int iX, int iY, bool bTestVisible = false) const;															// Exposed to Python			
 	void found(int iX, int iY);																																			// Exposed to Python			
 
-	bool canTrain(UnitTypes eUnit, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false, bool bForUpgrade = false) const;										// Exposed to Python
+	bool canTrain(UnitTypes eUnit, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false, bool bForUpgrade = false, bool bIgnoreCivic = false) const;										// Exposed to Python
 	// MOD - START - Advanced Building Prerequisites (Civic)
 	//bool canConstruct(BuildingTypes eBuilding, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false, bool bIgnoreTech = false) const; // Exposed to Python, K-Mod added bIgnoreTech
 	bool canConstruct(BuildingTypes eBuilding, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false, bool bIgnoreTech = false, bool bIgnoreCivic = false) const; // Exposed to Python, K-Mod added bIgnoreTech
@@ -634,6 +634,15 @@ public:
 
 	int getNumOutsideUnits() const;																																				// Exposed to Python
 	void changeNumOutsideUnits(int iChange);
+
+	int getBaseFeudalBuildings() const;																																					
+	void changeBaseFeudalBuildings(int iChange);
+	
+	int getFeudalBuildingsBuilt() const;																																					
+	void changeFeudalBuildingsBuilt(int iChange);
+
+	int getFeudalBuildingsUnderConstruction() const;																																					
+	void changeFeudalBuildingsUnderConstruction(int iChange);	
 
 	int getBaseFreeUnits() const;																																					// Exposed to Python
 	void changeBaseFreeUnits(int iChange);
@@ -1534,6 +1543,9 @@ protected:
 	int m_iCityDefenseModifier;
 	int m_iNumNukeUnits;
 	int m_iNumOutsideUnits;
+	int m_iBaseFeudalBuildings;	
+	int m_iFeudalBuildingsBuilt;	
+	int m_iFeudalBuildingsUnderConstruction;		
 	int m_iBaseFreeUnits;
 	int m_iBaseFreeMilitaryUnits;
 	int m_iFreeUnitsPopulationPercent;

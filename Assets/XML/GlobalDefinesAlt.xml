@@ -643,5 +643,9 @@
 	<Define>
 		<DefineName>RENAME_BARBARIAN_CITIES</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>INITIAL_BASE_FEUDAL_BUILDINGS</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>	
 </Civ4Defines>

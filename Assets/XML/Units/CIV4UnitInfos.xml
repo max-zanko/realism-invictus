@@ -2123,7 +2123,7 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
 				<iMeleeWaveSize>7</iMeleeWaveSize>
@@ -2131,10 +2131,14 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -2143,18 +2147,18 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -2333,22 +2337,33 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
+				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_DOG</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
-					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</EarlyArtDefineTag>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -2519,34 +2534,40 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ARABIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CAMEL_PACK</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_DOG</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
-					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ARABIA</EarlyArtDefineTag>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_ANC</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -2725,14 +2746,19 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_INDIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_SOUTH_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_COW_WAGON</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_INDIA</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_INDIA_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_INDIA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -2741,10 +2767,12 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -2915,22 +2943,26 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_NATIVE</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DOG</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_SOUTH_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_NATIVE_NORTH</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_DOG_TRAVOIS</EarlyArtDefineTag>					
+					<MiddleArtDefineTag>ART_DEF_UNIT_DOG</MiddleArtDefineTag>
+				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_DOG_TRAVOIS</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -3109,38 +3141,38 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>5</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>5</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_PACK</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>				
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_ANC</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -3311,22 +3343,26 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ASIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ASIA_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_PACK</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>				
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIA_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -3334,15 +3370,13 @@
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ASIA</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -3513,18 +3547,21 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_INDIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_SOUTH_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_INDIAN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_COW_WAGON</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -3533,18 +3570,18 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_INDIA</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_INDIA_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_INDIA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -3715,38 +3752,40 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_EGYPT</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_ELDER_EGYPT</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CAMEL_PACK</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_CAMEL</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_EGYPT</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ELDER_EGYPT</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_DOG</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -3917,34 +3956,41 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_AFRICA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_AFRICA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_AFRICA</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_AFRICA_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_AFRICA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_AFRICA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_DOG</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
-					<iRequired>2</iRequired>
+					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_AFRICA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN_AFRICA</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL_AFRICA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_MODERN_AFRICA</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_AFRICA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_COW_WAGON</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -4115,18 +4161,21 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_INDIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_SOUTH_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_PACK</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_COW_WAGON</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -4135,18 +4184,18 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_INDIA</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_INDIA_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_INDIA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -4317,52 +4366,37 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>5</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>5</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_HUNGARY</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MODERN_HUNGARY</IndustrialArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_HUNGARY</MiddleArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MODERN_HUNGARY</IndustrialArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_GREY_CATTLE_HUNGARY</MiddleArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_2_HUNGARY</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_BOY</IndustrialArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_EMESE_HUNGARY</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MODERN_HUNGARY</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_HUNGARY</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MODERN_HUNGARY</IndustrialArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_HUNGARY</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_2_HUNGARY</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_WITH_HORSE_HUNGARY</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_DOG</IndustrialArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_ELDER_HUNGARY</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MODERN_HUNGARY</IndustrialArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_DOG</MiddleArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GREY_CATTLE_HUNGARY</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL</IndustrialArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_GREY_COW_HUNGARY</MiddleArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -4533,34 +4567,41 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_AFRICA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_AFRICA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_AFRICA</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_AFRICA_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_AFRICA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_AFRICA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_DOG</EarlyArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
-					<iRequired>2</iRequired>
+					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_AFRICA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN_AFRICA</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL_AFRICA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_MODERN_AFRICA</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_AFRICA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_COW_WAGON</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -4731,22 +4772,26 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_NATIVE</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DOG</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_SOUTH_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_NATIVE_NORTH</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_DOG_TRAVOIS</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_DOG</MiddleArtDefineTag>
+				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_DOG_TRAVOIS</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>					
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -4925,18 +4970,20 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MONGOL</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ASIA_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_HORSE_MONGOL</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -4945,18 +4992,17 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_STEPPE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DOG</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5127,18 +5173,22 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_COW_WAGON</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -5147,18 +5197,17 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5330,14 +5379,15 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ARABIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -5345,19 +5395,24 @@
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_PACK</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>				
 				</UnitMeshGroup>
 				<UnitMeshGroup>
-					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ARABIA</EarlyArtDefineTag>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_ANC</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ARABIA</MiddleArtDefineTag>				
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5528,18 +5583,22 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_PACK</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>				
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -5548,18 +5607,17 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_MODERN</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5730,34 +5788,36 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>5</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>5</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_AFRICA</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_AFRICA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_AFRICA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_AFRICA</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_AFRICA</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_AFRICA_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_AFRICA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_AFRICA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_MODERN_AFRICA</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GIRL_AFRICA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_MODERN_AFRICA</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CAMEL_PACK</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -5930,18 +5990,20 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_HUN_ANCIENT</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ASIA_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_GREY_CATTLE_HUNGARY</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -5950,18 +6012,17 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_STEPPE</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DOG</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -6132,14 +6193,15 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ARABIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_MIDEAST_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -6147,19 +6209,24 @@
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_PACK</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>				
 				</UnitMeshGroup>
 				<UnitMeshGroup>
-					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ARABIA</EarlyArtDefineTag>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_ANC</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ARABIA</MiddleArtDefineTag>				
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -6330,22 +6397,26 @@
 			<iAsset>1</iAsset>
 			<iPower>0</iPower>
 			<UnitMeshGroups>
-				<iGroupSize>7</iGroupSize>
+				<iGroupSize>6</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>7</iMeleeWaveSize>
+				<iMeleeWaveSize>6</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ASIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ASIA_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_PACK</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_WAGON_AMERICA</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_TRUCK</LateArtDefineTag>				
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIA</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIA_MOD</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -6353,15 +6424,13 @@
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_ASIA</EarlyArtDefineTag>
-				</UnitMeshGroup>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V1</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_ASIA_V2</EarlyArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_BOY2_ASIA_MODERN</LateArtDefineTag>	
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

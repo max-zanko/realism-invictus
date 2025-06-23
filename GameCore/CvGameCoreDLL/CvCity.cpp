@@ -2167,7 +2167,7 @@ bool CvCity::isDisabledBuilding(BuildingTypes eIndex, bool bIgnorePower, bool bI
 // MOD - END - Building Disablement
 
 
-bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost, bool bIgnoreUpgrades, bool bForUpgrade) const
+bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost, bool bIgnoreUpgrades, bool bForUpgrade, bool bIgnoreCivic) const
 {
 	if (eUnit == NO_UNIT)
 	{
@@ -2193,7 +2193,7 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 		}
 	}
 
-	if (!(GET_PLAYER(getOwnerINLINE()).canTrain(eUnit, bContinue, bTestVisible, bIgnoreCost, bForUpgrade)))
+	if (!(GET_PLAYER(getOwnerINLINE()).canTrain(eUnit, bContinue, bTestVisible, bIgnoreCost, bForUpgrade, bIgnoreCivic)))
 	{
 		return false;
 	}
@@ -2395,6 +2395,17 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 						}
 					}
 				}
+			}
+		}
+		if (kSpecialBuilding.isFeudal())
+		{
+			if (GET_PLAYER(getOwnerINLINE()).getFeudalBuildingsBuilt() >= GET_PLAYER(getOwnerINLINE()).getBaseFeudalBuildings())
+			{
+				return false;
+			}
+			if (isGovernmentCenter())
+			{
+				return false;
 			}
 		}
 	}
@@ -4474,7 +4485,7 @@ void CvCity::processBuildingExistence(BuildingTypes eBuilding, int iChange)
 	if (iChange == -1 && eBuilding == ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(GC.getDefineINT("CAPITAL_BUILDINGCLASS")))))
 	{
 		
-		const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
+		const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType()); 
 		const CvBuildingInfo& kCapitalBuilding = GC.getBuildingInfo(eBuilding);
 		for (int iRel = 0; iRel < kCapitalBuilding.getNumRelatedBuildingClasses(); iRel++)
 		{
@@ -4501,6 +4512,30 @@ void CvCity::processBuildingExistence(BuildingTypes eBuilding, int iChange)
 				}
 			}
 		}
+	}
+
+	if (iChange == 1 && eBuilding == ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(GC.getDefineINT("CAPITAL_BUILDINGCLASS")))))
+	{
+		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+		{
+			BuildingTypes eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI)));
+			const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+			SpecialBuildingTypes eSpecial = (SpecialBuildingTypes)kLoopBuilding.getSpecialBuildingType();
+
+			if (eLoopBuilding != NO_BUILDING)
+			{
+				if (eSpecial != NO_SPECIALBUILDING)
+				{
+					if (getNumBuilding(eLoopBuilding) > 0)
+					{
+						if (GC.getSpecialBuildingInfo(eSpecial).isFeudal())
+						{
+							setNumRealBuilding(eLoopBuilding, 0);
+						}
+					}
+				}
+			}
+		}		
 	}	
 
 	updateBuildingCommerce();
@@ -4578,6 +4613,15 @@ void CvCity::processBuildingActivation(BuildingTypes eBuilding, int iChange)
 		if (kBuilding.getFreePromotion() != NO_PROMOTION)
 		{
 			changeFreePromotionCount(((PromotionTypes)(kBuilding.getFreePromotion())), iChange);
+		}
+
+		if (kBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
+		{	
+			const CvSpecialBuildingInfo& kSpecialBuilding = GC.getSpecialBuildingInfo((SpecialBuildingTypes) kBuilding.getSpecialBuildingType());
+			if (kSpecialBuilding.isFeudal())
+			{
+				kPlayer.changeFeudalBuildingsBuilt(iChange);
+			}
 		}
 
 		changeEspionageDefenseModifier(kBuilding.getEspionageDefenseModifier() * iChange);
@@ -15426,13 +15470,24 @@ void CvCity::pushOrder(OrderTypes eOrder, int iData1, int iData2, bool bSave, bo
 	case ORDER_CONSTRUCT:
 		if (canConstruct((BuildingTypes)iData1) || bForce)
 		{
-			GET_PLAYER(getOwnerINLINE()).changeBuildingClassMaking(((BuildingClassTypes)(GC.getBuildingInfo((BuildingTypes)iData1).getBuildingClassType())), 1);
+			const CvBuildingInfo& kBuilding = GC.getBuildingInfo((BuildingTypes)iData1);
+			GET_PLAYER(getOwnerINLINE()).changeBuildingClassMaking((BuildingClassTypes)kBuilding.getBuildingClassType(), 1);
+
+
+			if (kBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
+			{
+				const CvSpecialBuildingInfo& kSpecialBuilding = GC.getSpecialBuildingInfo((SpecialBuildingTypes)kBuilding.getSpecialBuildingType());
+				if (kSpecialBuilding.isFeudal()) 
+				{
+					GET_PLAYER(getOwnerINLINE()).changeFeudalBuildingsUnderConstruction(1);
+				}
+			}
 			
 			bValid = true;
 			bBuildingBuilding = true;
 			CvEventReporter::getInstance().cityBuildingBuilding(this, (BuildingTypes)iData1);
 			if( gCityLogLevel >= 1 )
-				logBBAI("    City %S pushes production of building %S", getName().GetCString(), GC.getBuildingInfo((BuildingTypes)iData1).getDescription() );
+				logBBAI("    City %S pushes production of building %S", getName().GetCString(), kBuilding.getDescription() );
 		}
 		break;
 
@@ -15768,7 +15823,17 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 		{
 			eConstructBuilding = ((BuildingTypes)(pOrderNode->m_data.iData1));
 
-			GET_PLAYER(getOwnerINLINE()).changeBuildingClassMaking(((BuildingClassTypes)(GC.getBuildingInfo(eConstructBuilding).getBuildingClassType())), -1);
+			const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eConstructBuilding);
+			GET_PLAYER(getOwnerINLINE()).changeBuildingClassMaking(((BuildingClassTypes)(kBuilding.getBuildingClassType())), -1);
+			
+			if (kBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
+			{
+				const CvSpecialBuildingInfo& kSpecialBuilding = GC.getSpecialBuildingInfo((SpecialBuildingTypes) kBuilding.getSpecialBuildingType());
+				if (kSpecialBuilding.isFeudal()) 
+				{
+					GET_PLAYER(getOwnerINLINE()).changeFeudalBuildingsUnderConstruction(-1);
+				}
+			}
 
 			if (bFinish)
 			{
@@ -15780,12 +15845,12 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 	/* original bts code
 				if (GET_PLAYER(getOwnerINLINE()).isBuildingClassMaxedOut(((BuildingClassTypes)(GC.getBuildingInfo(eConstructBuilding).getBuildingClassType())), 1))
 	*/
-				if (GET_PLAYER(getOwnerINLINE()).isBuildingClassMaxedOut(((BuildingClassTypes)(GC.getBuildingInfo(eConstructBuilding).getBuildingClassType())), GC.getBuildingClassInfo((BuildingClassTypes)(GC.getBuildingInfo(eConstructBuilding).getBuildingClassType())).getExtraPlayerInstances()))
+				if (GET_PLAYER(getOwnerINLINE()).isBuildingClassMaxedOut(((BuildingClassTypes)(kBuilding.getBuildingClassType())), GC.getBuildingClassInfo((BuildingClassTypes)(GC.getBuildingInfo(eConstructBuilding).getBuildingClassType())).getExtraPlayerInstances()))
 	/*************************************************************************************************/
 	/* UNOFFICIAL_PATCH                         END                                                  */
 	/*************************************************************************************************/
 				{
-					GET_PLAYER(getOwnerINLINE()).removeBuildingClass((BuildingClassTypes)(GC.getBuildingInfo(eConstructBuilding).getBuildingClassType()));
+					GET_PLAYER(getOwnerINLINE()).removeBuildingClass((BuildingClassTypes)(kBuilding.getBuildingClassType()));
 				}
 
 				setNumRealBuilding(eConstructBuilding, getNumRealBuilding(eConstructBuilding) + 1);

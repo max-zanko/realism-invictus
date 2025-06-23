@@ -451,11 +451,6 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_FEUDAL_LAND_TENURE_STRATEGY</Tag>
-		<English>Provides a defence bonus and +1 happiness to Castles when running Monarchy and Feudal Aristocracy.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ENLIGHTENED_ABSOLUTISM_STRATEGY</Tag>
 		<English>Provides +1 culture to Theaters and Operas, and +1 happiness to Schools and Universities when running Despotism and Free Religion.</English>
 		<German> Not translated. </German>
@@ -2211,4 +2206,9 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<English>[COLOR_BUILDING_TEXT]Fallout Shelters[COLOR_REVERT] reduce damage from nuclear attacks. These should be built in your most important cities.</English>
 		<German>[COLOR_BUILDING_TEXT]Schutzraume[COLOR_REVERT] verringern die Sch&#228;den im Falle eines Angriffs mit Atomwaffen. Bauen Sie daher in allen wichtigen St&#228;dten Luftschutzkeller.</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Noble Family Fiefs[COLOR_REVERT] provide a powerful bonus to the city where established, as long as you run Feudal Aristocracy. Their number is limited and there can be only one per city.</English>
+		<German>[COLOR_BUILDING_TEXT]Schutzraume[COLOR_REVERT] verringern die Sch&#228;den im Falle eines Angriffs mit Atomwaffen. Bauen Sie daher in allen wichtigen St&#228;dten Luftschutzkeller.</German>
+	</TEXT>		
 </Civ4GameText>

@@ -4188,6 +4188,15 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 	}
 	if (kBuilding.isCapital())
 		return 0;
+	
+	if (kBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
+	{
+		const CvSpecialBuildingInfo& kSpecialBuilding = GC.getSpecialBuildingInfo((SpecialBuildingTypes) kBuilding.getSpecialBuildingType());
+		if ((kSpecialBuilding.isFeudal()) && (isCapital()))	
+		{
+			return 0;
+		}
+	}	
 
 	// MOD - START - Relation Caching
 	for (int iRel = 0; iRel < kBuilding.getNumRelatedReligions(); iRel++)

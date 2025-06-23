@@ -17124,18 +17124,6 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_FORTIFIED_KEEP</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_HERALDIC_CHAMBER</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
 					<BuildingType>BUILDING_GRANARY_BARBARIAN</BuildingType>
 				</Building>
@@ -17176,10 +17164,6 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_FEUDAL_LAND_TENURE</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_LOCAL_BUREAUCRACY</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -17187,18 +17171,6 @@
 					<BuildingClassType>BUILDINGCLASS_LOCAL_AUTONOMY</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
-				<!--<Building>
-					<BuildingClassType>BUILDINGCLASS_CITY_STATE</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_NOBLE_REPUBLIC</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MERCHANT_REPUBLIC</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>-->
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_FORTIFICATION</BuildingClassType>
 					<BuildingType>NONE</BuildingType>

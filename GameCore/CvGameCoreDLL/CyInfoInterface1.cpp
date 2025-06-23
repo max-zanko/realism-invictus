@@ -1063,6 +1063,7 @@ void CyInfoPythonInterface1()
 		.def("getObsoleteTech", &CvSpecialBuildingInfo::getObsoleteTech, "int ()")
 		.def("getTechPrereq", &CvSpecialBuildingInfo::getTechPrereq, "int ()")
 		.def("isValid", &CvSpecialBuildingInfo::isValid, "bool ()")
+		.def("isFeudal", &CvSpecialBuildingInfo::isFeudal, "bool ()")		
 
 		// Arrays
 

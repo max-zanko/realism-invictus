@@ -3140,4 +3140,28 @@
 			<Plural>0:1</Plural>
 		</Spanish>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_FEUDAL</Tag>
+		<English>Noble Family Fief</English>
+		<French>
+			<Text>Fief de famille noble</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Lehen einer Adelsfamilie</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Feudo di famiglia nobile</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Feudo de familia noble</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>	
 </Civ4GameText>

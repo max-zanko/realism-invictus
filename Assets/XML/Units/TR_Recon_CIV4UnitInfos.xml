@@ -17837,10 +17837,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -18051,10 +18052,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -18265,10 +18267,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -18478,10 +18481,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -18691,10 +18695,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -18901,10 +18906,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -19115,10 +19121,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -19329,10 +19336,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -19542,10 +19550,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -19755,10 +19764,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -19968,10 +19978,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -20181,10 +20192,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -20395,10 +20407,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -20608,10 +20621,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -20821,10 +20835,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -21034,10 +21049,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -21248,10 +21264,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -21462,10 +21479,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -21676,10 +21694,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -21890,10 +21909,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -22104,10 +22124,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -22318,10 +22339,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -22528,10 +22550,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -22742,10 +22765,11 @@
 			<PrereqTechs>
 				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>

@@ -298,6 +298,7 @@ void CvPlayer::init(PlayerTypes eID)
 			}
 		}
 
+		changeBaseFeudalBuildings(GC.getDefineINT("INITIAL_BASE_FEUDAL_BUILDINGS"));
 		changeBaseFreeUnits(GC.getDefineINT("INITIAL_BASE_FREE_UNITS"));
 		changeBaseFreeMilitaryUnits(GC.getDefineINT("INITIAL_BASE_FREE_MILITARY_UNITS"));
 		changeFreeUnitsPopulationPercent(GC.getDefineINT("INITIAL_FREE_UNITS_POPULATION_PERCENT"));
@@ -959,7 +960,10 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iCityDefenseModifier = 0;
 	m_iNumNukeUnits = 0; 
 	m_iNumOutsideUnits = 0; 
-	m_iBaseFreeUnits = 0;
+	m_iBaseFeudalBuildings = 0;
+	m_iFeudalBuildingsBuilt = 0;
+	m_iFeudalBuildingsUnderConstruction = 0;	
+	m_iBaseFreeUnits = 0;	
 	m_iBaseFreeMilitaryUnits = 0;
 	m_iFreeUnitsPopulationPercent = 0;
 	m_iFreeMilitaryUnitsPopulationPercent = 0;
@@ -7465,7 +7469,7 @@ void CvPlayer::found(int iX, int iY)
 }
 
 
-bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost, bool bForUpgrade) const
+bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool bIgnoreCost, bool bForUpgrade, bool bIgnoreCivic) const
 {
 	PROFILE_FUNC();
 
@@ -7487,8 +7491,8 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 		if (kUnit.getProductionCost() == -1)
 		{
 			return false;
-		}
-	}
+		}	
+	}	
 
 	if (GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && isHuman())
 	{
@@ -7594,28 +7598,31 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 	}
 
 	// MOD - START - Unit civic prereq
-	if (kUnit.getPrereqCivic() != NO_CIVIC)
-	{
-		if (!(isCivic((CivicTypes)(kUnit.getPrereqCivic()))))
+	if (!bIgnoreCivic)
+	{		
+		if (kUnit.getPrereqCivic() != NO_CIVIC)
 		{
-			// MOD - START - Trait UnitClass enabled (no prereq Civic)
-			bool bPrereqRemains = true;
-			for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+			if (!(isCivic((CivicTypes)(kUnit.getPrereqCivic()))))
 			{
-				if (hasTrait((TraitTypes)iI))
+				// MOD - START - Trait UnitClass enabled (no prereq Civic)
+				bool bPrereqRemains = true;
+				for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
 				{
-					if (GC.getTraitInfo((TraitTypes)iI).isNoPrereqCivicUnitClass(eUnitClass))
+					if (hasTrait((TraitTypes)iI))
 					{
-						bPrereqRemains = false;
+						if (GC.getTraitInfo((TraitTypes)iI).isNoPrereqCivicUnitClass(eUnitClass))
+						{
+							bPrereqRemains = false;
+						}
 					}
 				}
+				if (bPrereqRemains)
+				{
+					return false;
+				}
+				// MOD - END - Trait UnitClass enabled (no prereq Civic)
+				//return false;
 			}
-			if (bPrereqRemains)
-			{
-				return false;
-			}
-			// MOD - END - Trait UnitClass enabled (no prereq Civic)
-			//return false;
 		}
 	}
 	// MOD - END - Unit civic prereq
@@ -7829,6 +7836,18 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 	{
 		return false;
 	}
+	
+	if (kBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
+	{
+		const CvSpecialBuildingInfo& kSpecialBuilding = GC.getSpecialBuildingInfo((SpecialBuildingTypes) kBuilding.getSpecialBuildingType());
+		if (kSpecialBuilding.isFeudal())
+		{
+			if (getFeudalBuildingsBuilt() >= getBaseFeudalBuildings())
+			{
+				return false;
+			}
+		}
+	}	
 
 	// MOD - START - Relation Caching
 	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
@@ -7866,6 +7885,19 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 		{
 			return false;
 		}
+
+		if (kBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
+		{
+			const CvSpecialBuildingInfo& kSpecialBuilding = GC.getSpecialBuildingInfo((SpecialBuildingTypes) kBuilding.getSpecialBuildingType());
+			if (kSpecialBuilding.isFeudal())
+			{
+				if (getFeudalBuildingsBuilt() + ((bContinue) ? -1 : 0) >= getBaseFeudalBuildings())
+				{
+					return false;
+				}
+			}
+		}	
+
 
 		if (GC.getGameINLINE().isNoNukes())
 		{
@@ -11467,6 +11499,62 @@ void CvPlayer::changeNumOutsideUnits(int iChange)
 	}
 }
 
+int CvPlayer::getBaseFeudalBuildings() const																		
+{
+	return m_iBaseFeudalBuildings;
+}
+
+
+void CvPlayer::changeBaseFeudalBuildings(int iChange)														
+{
+	if (iChange != 0)
+	{
+		m_iBaseFeudalBuildings = (m_iBaseFeudalBuildings + iChange);
+
+		if (getID() == GC.getGameINLINE().getActivePlayer())
+		{
+			gDLL->getInterfaceIFace()->setDirty(GameData_DIRTY_BIT, true);
+		}
+	}
+}
+
+int CvPlayer::getFeudalBuildingsBuilt() const																		
+{
+	return m_iFeudalBuildingsBuilt;
+}
+
+
+void CvPlayer::changeFeudalBuildingsBuilt(int iChange)														
+{
+	if (iChange != 0)
+	{
+		m_iFeudalBuildingsBuilt = (m_iFeudalBuildingsBuilt + iChange);
+
+		if (getID() == GC.getGameINLINE().getActivePlayer())
+		{
+			gDLL->getInterfaceIFace()->setDirty(GameData_DIRTY_BIT, true);
+		}
+	}
+}
+
+int CvPlayer::getFeudalBuildingsUnderConstruction() const																		
+{
+	return m_iFeudalBuildingsUnderConstruction;
+}
+
+
+void CvPlayer::changeFeudalBuildingsUnderConstruction(int iChange)														
+{
+	if (iChange != 0)
+	{
+		m_iFeudalBuildingsUnderConstruction = (m_iFeudalBuildingsUnderConstruction + iChange);
+
+		if (getID() == GC.getGameINLINE().getActivePlayer())
+		{
+			gDLL->getInterfaceIFace()->setDirty(GameData_DIRTY_BIT, true);
+		}
+	}
+}
 
 int CvPlayer::getBaseFreeUnits() const																		
 {
@@ -20896,6 +20984,9 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iCityDefenseModifier);
 	pStream->Read(&m_iNumNukeUnits);
 	pStream->Read(&m_iNumOutsideUnits);
+	pStream->Read(&m_iBaseFeudalBuildings);	
+	pStream->Read(&m_iFeudalBuildingsBuilt);	
+	pStream->Read(&m_iFeudalBuildingsUnderConstruction);		
 	pStream->Read(&m_iBaseFreeUnits);
 	pStream->Read(&m_iBaseFreeMilitaryUnits);
 	pStream->Read(&m_iFreeUnitsPopulationPercent);
@@ -21546,6 +21637,9 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iCityDefenseModifier);
 	pStream->Write(m_iNumNukeUnits);
 	pStream->Write(m_iNumOutsideUnits);
+	pStream->Write(m_iBaseFeudalBuildings);	
+	pStream->Write(m_iFeudalBuildingsBuilt);	
+	pStream->Write(m_iFeudalBuildingsUnderConstruction);		
 	pStream->Write(m_iBaseFreeUnits);
 	pStream->Write(m_iBaseFreeMilitaryUnits);
 	pStream->Write(m_iFreeUnitsPopulationPercent);

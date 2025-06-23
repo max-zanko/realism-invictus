@@ -19609,7 +19609,7 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_MEDIUM_CAVALRY</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_KNIGHT</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -54908,10 +54908,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -55166,10 +55167,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -55429,10 +55431,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -55687,10 +55690,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -55955,10 +55959,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -56213,10 +56218,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -56471,10 +56477,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -56729,10 +56736,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -56987,10 +56995,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -57245,10 +57254,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -57503,10 +57513,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -57761,10 +57772,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -58019,10 +58031,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -58277,10 +58290,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -58535,10 +58549,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -58793,10 +58808,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -59051,10 +59067,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -59309,10 +59326,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -59567,10 +59585,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -59825,10 +59844,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -60083,10 +60103,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -60341,10 +60362,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -60599,10 +60621,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -60857,10 +60880,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -61115,10 +61139,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -61373,10 +61398,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -61631,10 +61657,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -61889,10 +61916,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -62157,10 +62185,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -62415,10 +62444,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -62673,10 +62703,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -62931,10 +62962,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -63190,10 +63222,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -63448,10 +63481,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -63706,10 +63740,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -63976,10 +64011,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -64234,10 +64270,11 @@
 				<TechType>TECH_BREECH_LOADED_RIFLE</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -64509,10 +64546,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -64783,10 +64821,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -65062,10 +65101,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -65336,10 +65376,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -65610,10 +65651,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -65889,10 +65931,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -66163,10 +66206,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -66437,10 +66481,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -66711,10 +66756,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -66985,10 +67031,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -67259,10 +67306,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -67533,10 +67581,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -67807,10 +67856,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -68081,10 +68131,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -68355,10 +68406,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -68629,10 +68681,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -68903,10 +68956,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -69177,10 +69231,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -69451,10 +69506,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -69725,10 +69781,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -69999,10 +70056,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -70273,10 +70331,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -70547,10 +70606,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -70821,10 +70881,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -71095,10 +71156,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -71369,10 +71431,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -71644,10 +71707,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>
@@ -71918,10 +71982,11 @@
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
-			<PrereqAndBonuses>
+			<PrereqAndBonuses/>
+			<PrereqOrBonuses>
 				<BonusType>BONUS_FIREARMS</BonusType>
-			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+				<BonusType>BONUS_FIREARMS2</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>

@@ -612,9 +612,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_EXCLUSIVE</Tag>
-		<English>[COLOR_WARNING_TEXT]Only one [LINK=literal]%s1_Special[\LINK] per city[COLOR_REVERT]</English>
-		<German>[COLOR_WARNING_TEXT]Veraltet durch die Technologie [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</German>
+		<English>[COLOR_WARNING_TEXT]Only one %s1_Special per city[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Veraltet durch die Technologie %s1_TechName[COLOR_REVERT]</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL</Tag>
+		<English>[COLOR_WARNING_TEXT]Can construct %d1 in total[COLOR_REVERT][NEWLINE][COLOR_WARNING_TEXT]Cannot be built in the Capital[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Kann insgesamt %d1 konstruieren[COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_PLAYER</Tag>
+		<English>[COLOR_WARNING_TEXT]Can construct %d1 in total (%d2 built)[COLOR_REVERT][NEWLINE][COLOR_WARNING_TEXT]Cannot be built in the Capital[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Kann insgesamt %d1 konstruieren (%d2 gebaut)[COLOR_REVERT]</German>
+	</TEXT>	
 	  <TEXT>
     <Tag>TXT_KEY_MISC_YOU_UNIT_DESTROYED_ROUTE</Tag>
     <English>Your %s1_UnitName has destroyed a %s2_RouteName!</English>
@@ -718,5 +728,10 @@
 		<Tag>TXT_KEY_BUILDING_COLONIAL_MOD</Tag>
 		<English>[ICON_BULLET]%D1_Mod%% Colonial Maintenance</English>
 		<German>[ICON_BULLET]%D1_Mod%% Kolonial Unterhalt</German>
-	</TEXT>	
+	</TEXT>
+ 	<TEXT>
+		<Tag>TXT_KEY_FEUDAL_MODIFIER</Tag>
+		<English>[ICON_BULLET]%s1_change possible [COLOR_BUILDING_TEXT]Noble Family Fief[COLOR_REVERT]</English>
+		<German>[ICON_BULLET]%s1_change mögliches [COLOR_BUILDING_TEXT]Adelsfamilienlehen[COLOR_REVERT]</German>
+	</TEXT>		
 </Civ4GameText>

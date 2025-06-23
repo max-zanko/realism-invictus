@@ -2230,15 +2230,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_FEUDAL_LAND_TENURE</Tag>
-		<English>Feudal Land Tenure</English>
-		<German>
-			<Text>Gutsherrschaft</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ENLIGHTENED_ABSOLUTISM</Tag>
 		<English>Enlightened Absolutism</English>
 		<German>
@@ -6226,6 +6217,150 @@
 		<English>Royal Greenwich Observatory</English>
 		<German>
 			<Text>Königliches Observatorium von Greenwich</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN1_EAGLE</Tag>
+		<English>Noble Family - Paragons of Chivalry</English>
+		<German>
+			<Text>Edles Lehen - Vorbilder der Ritterlichkeit</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN2_FIST</Tag>
+		<English>Noble Family - Ruthless Taskmasters</English>
+		<German>
+			<Text>Edles Lehen - Skrupellose Zuchtmeister</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN3_HORSE</Tag>
+		<English>Noble Family - Peerless Equestrians</English>
+		<German>
+			<Text>Edles Lehen - Unvergleichliche Reiter</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN4_LION</Tag>
+		<English>Noble Family - Military Masterminds</English>
+		<German>
+			<Text>Edles Lehen - Militärische Genies</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN5_SPIDER</Tag>
+		<English>Noble Family - Masters of Intrigue</English>
+		<German>
+			<Text>Edles Lehen - Meister der Intrigen</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN6_SUN</Tag>
+		<English>Noble Family - Art Patrons</English>
+		<German>
+			<Text>Edles Lehen - Kunstmäzene</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN7_BOOK</Tag>
+		<English>Noble Family - Enlightened Scholars</English>
+		<German>
+			<Text>Edles Lehen - Aufgeklärte Gelehrte</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN8_SHIP</Tag>
+		<English>Noble Family - Enterprising Traders</English>
+		<German>
+			<Text>Edles Lehen - Unternehmungslustige Händler</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN9_WHEAT</Tag>
+		<English>Noble Family - Affluent Landowners</English>
+		<German>
+			<Text>Edles Lehen - Wohlhabende Landbesitzer</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN10_TOWER</Tag>
+		<English>Noble Family - Loyal Administrators</English>
+		<German>
+			<Text>Edles Lehen - Loyale Verwalter</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_MEDICI</Tag>
+		<English>Great Family - House of Medici</English>
+		<German>
+			<Text>Edles Lehen - Haus Medici</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_QULLASUYU</Tag>
+		<English>Capital of Qullasuyu</English>
+		<German>
+			<Text>Hauptstadt von Qullasuyu</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_KUNTISUYU</Tag>
+		<English>Capital of Kuntisuyu</English>
+		<German>
+			<Text>Hauptstadt von Kuntisuyu</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_CHINCHAY</Tag>
+		<English>Capital of Chinchay Suyu</English>
+		<German>
+			<Text>Hauptstadt von Chinchay Suyu</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_ANTISUYU</Tag>
+		<English>Capital of Antisuyu</English>
+		<German>
+			<Text>Hauptstadt von Antisuyu</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_TRIPLE</Tag>
+		<English>Triple Alliance Member</English>
+		<German>
+			<Text>Mitglied der Dreibund</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>

@@ -7674,6 +7674,7 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 			kLoopPlayer.changeInsideCityCongestionThreshold(kTech.getInsideCityCongestionThresholdChange() * iChange);
 			kLoopPlayer.changeOutsideCityCongestionThreshold(kTech.getOutsideCityCongestionThresholdChange() * iChange);
 			// MOD - END - Congestion
+			kLoopPlayer.changeBaseFeudalBuildings(kTech.getMoreFeudalBuildings() * iChange);
 		}
 	}
 

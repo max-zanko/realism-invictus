@@ -6370,8 +6370,309 @@
 		<ArtRef Name="building:LSYSTEM_GLOBE_THEATRE">
 			<Scale>1.50</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL1">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/eagle_euro.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL1">
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/eagle_africa.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL1">
+			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/eagle_asia.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL1">
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/eagle_india.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL1">
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/eagle_meso.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL1">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/eagle_mideast.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>		
+		<ArtRef Name="building:LSYSTEM_FEUDAL2">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/fist_euro.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL2">
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/fist_africa.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL2">
+			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/fist_asia.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL2">
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/fist_india.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL2">
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/fist_meso.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL2">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/fist_mideast.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL3">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/horse_euro.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL3">
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/horse_africa.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL3">
+			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/horse_asia.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL3">
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/horse_india.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL3">
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/horse_meso.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL3">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/horse_mideast.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL4">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/lion_euro.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL4">
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/lion_africa.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL4">
+			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/lion_asia.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL4">
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/lion_india.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL4">
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/lion_meso.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL4">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/lion_mideast.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL5">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/spider_euro.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL5">
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/spider_africa.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL5">
+			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/spider_asia.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL5">
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/spider_india.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL5">
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/spider_meso.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL5">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/spider_mideast.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL6">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/sun_euro.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL6">
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/sun_africa.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL6">
+			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/sun_asia.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL6">
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/sun_india.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL6">
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/sun_meso.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL6">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/sun_mideast.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL7">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/book_euro.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL7">
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/book_africa.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL7">
+			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/book_asia.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL7">
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/book_india.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL7">
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/book_meso.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL7">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/book_mideast.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL8">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/ship_euro.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL8">
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/ship_africa.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL8">
+			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/ship_asia.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL8">
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/ship_india.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL8">
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/ship_meso.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL8">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/ship_mideast.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL9">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/wheat_euro.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL9">
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/wheat_africa.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL9">
+			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/wheat_asia.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL9">
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/wheat_india.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL9">
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/wheat_meso.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL9">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/wheat_mideast.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL10">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/tower_euro.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL10">
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/tower_africa.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL10">
+			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/tower_asia.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL10">
+			<Attribute Class="ArtStyle">ARTSTYLE_INDIA</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/tower_india.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_FEUDAL10">
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/tower_meso.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FEUDAL10">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Feudal_flag/tower_mideast.nif</Attribute>
+			<Scale>1.0</Scale>			
+		</ArtRef>
+				
 		<ArtRef Name="building:LSYSTEM_CASTLE">
-			<Scale>1.75</Scale>
+			<Scale>1.55</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CASTLE">
 			<Attribute Class="ArtStyle">ARTSTYLE_MONGOLIA,ARTSTYLE_ASIAN</Attribute>
@@ -6401,12 +6702,12 @@
 		<ArtRef Name="building:LSYSTEM_CASTLE">
 			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/castleeuropa/castle.nif</Attribute>
-			<Scale>0.9</Scale>
+			<Scale>0.95</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CASTLE">
 			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_EUROPEAN,ARTSTYLE_GRECO_ROMAN</Attribute>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/castlemideast/castle.nif</Attribute>
-			<Scale>0.9</Scale>
+			<Scale>1.3</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_COLOSSEUM">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>

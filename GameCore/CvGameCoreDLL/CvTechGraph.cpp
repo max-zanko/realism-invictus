@@ -482,6 +482,11 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 		m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_TECHTRANSFER")->getPath(), WIDGET_HELP_TECH_TRANSFER_MODIFIER, m_eTech, -1, false, false));
 	}
 	
+	if (kTech.getMoreFeudalBuildings() != 0)
+	{
+		m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_FEUDAL")->getPath(), WIDGET_HELP_FEUDAL_MODIFIER, m_eTech, -1, false, false));
+	}	
+	
 	// Happiness Rate bonus from this tech...
 	if (kTech.getHappiness() != 0)
 	{

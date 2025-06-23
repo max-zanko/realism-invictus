@@ -836,6 +836,7 @@
 	<ElementType name="fScale" content="textOnly"/>
 	<ElementType name="bValid" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bExclusive" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bFeudal" content="textOnly" dt:type="boolean"/>	
 	<ElementType name="bScientific" content="textOnly" dt:type="boolean"/>	
 	<ElementType name="Button" content="textOnly"/>
 	<ElementType name="SpecialBuildingInfo" content="eltOnly">
@@ -849,6 +850,7 @@
 		<element type="TechPrereqAnyone"/>
 		<element type="bValid"/>
 		<element type="bExclusive"/>
+		<element type="bFeudal"/>		
 		<element type="bScientific"/>		
 		<element type="ProductionTraits"/>
 		<element type="Button"/>

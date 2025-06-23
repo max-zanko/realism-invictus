@@ -1330,7 +1330,7 @@
 			<bCanMaintainHolyCityWithoutStateReligion>0</bCanMaintainHolyCityWithoutStateReligion>
 			<YieldModifiers>
 				<iYield>0</iYield>
-				<iYield>10</iYield>
+				<iYield>20</iYield>
 				<iYield>0</iYield>
 			</YieldModifiers>
 			<CapitalYieldModifiers>
@@ -1582,15 +1582,7 @@
 			<Flavors>
 				<Flavor>
 				  <FlavorType>FLAVOR_MILITARY</FlavorType>
-				  <iFlavor>18</iFlavor>
-				</Flavor>
-				<Flavor>
-				  <FlavorType>FLAVOR_CULTURE</FlavorType>
-				  <iFlavor>12</iFlavor>
-				</Flavor>
-				<Flavor>
-				  <FlavorType>FLAVOR_GROWTH</FlavorType>
-				  <iFlavor>6</iFlavor>
+				  <iFlavor>4</iFlavor>
 				</Flavor>
 			</Flavors>
 		</CivicInfo>
@@ -1804,7 +1796,7 @@
 			<TechPrereq>TECH_SOCIAL_CONTRACT</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>
 			<Upkeep>UPKEEP_MEDIUM</Upkeep>
-			<iAIWeight>0</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iGreatPeopleRateModifier>25</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -1812,8 +1804,9 @@
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
 			<iNumCitiesMaintenanceModifier>0</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
-			<iExtraHealth>0</iExtraHealth>
-			<iExtraHappiness>0</iExtraHappiness>
+			<iExtraHealth>1</iExtraHealth>
+			<iExtraHappiness>1</iExtraHappiness>
+			<iGlobalEpidemicModifier>-10</iGlobalEpidemicModifier>
 			<iFreeExperience>0</iFreeExperience>
 			<iWonderCostModifier>0</iWonderCostModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
@@ -4088,7 +4081,7 @@
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
 			<iExtraHealth>4</iExtraHealth>
 			<iExtraHappiness>2</iExtraHappiness>
-			<iGlobalEpidemicModifier>0</iGlobalEpidemicModifier>
+			<iGlobalEpidemicModifier>-40</iGlobalEpidemicModifier>
 			<iFreeExperience>0</iFreeExperience>
 			<iWonderCostModifier>0</iWonderCostModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>

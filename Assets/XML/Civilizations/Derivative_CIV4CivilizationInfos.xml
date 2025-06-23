@@ -4033,7 +4033,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_WAR_ELEPHANT</UnitClassType>
-					<UnitType>NONE</UnitType>
+					<UnitType>UNIT_WAR_ELEPHANT_OTTOMAN</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_INDIA_ONLY</UnitClassType>

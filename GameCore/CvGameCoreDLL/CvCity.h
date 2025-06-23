@@ -91,7 +91,7 @@ public:
 	bool isDisabledBuilding(BuildingTypes eIndex, bool bIgnorePower = false, bool bIgnoreReligion = false, bool bIgnoreCivic = false) const;						// Exposed to Python
 	// MOD - END - Building Disablement
 
-	bool canTrain(UnitTypes eUnit, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false, bool bIgnoreUpgrades = false, bool bForUpgrade = false) const;					// Exposed to Python 
+	bool canTrain(UnitTypes eUnit, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false, bool bIgnoreUpgrades = false, bool bForUpgrade = false, bool bIgnoreCivic = false) const;					// Exposed to Python 
 	bool canTrain(UnitCombatTypes eUnitCombat) const;
 	// MOD - START - Advanced Building Prerequisites (Civic)
 	//bool canConstruct(BuildingTypes eBuilding, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false, bool bIgnoreTech = false) const; // Exposed to Python, K-Mod added bIgnoreTech

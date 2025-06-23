@@ -1318,11 +1318,6 @@ After the exhibition, the building was moved to a new park in a high, healthy an
 		<German>[TAB] Not translated</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_FEUDAL_LAND_TENURE_PEDIA</Tag>
-		<English>[TAB] and tenure is the name given, particularly in common law systems, to the legal regime in which land is owned by an individual, who is said to "hold" the land (the French verb "tenir" means "to hold"; "tenant" is the present participle of "tenir"). The sovereign monarch, known as The Crown, held land in its own right. All private owners are either its tenants or sub-tenants. The term "tenure" is used to signify the relationship between tenant and lord, not the relationship between tenant and land. (Wikipedia)</English>
-		<German>[TAB] Not translated</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ENLIGHTENED_ABSOLUTISM_PEDIA</Tag>
 		<English>[TAB] Enlightened absolutism is a form of absolute monarchy or despotism in which rulers were influenced by the Enlightenment. Enlightened monarchs embraced the principles of the Enlightenment, especially its emphasis upon rationality, and applied them to their territories. They tended to allow religious toleration, freedom of speech and the press, and the right to hold private property. Most fostered the arts, sciences, and education. (Wikipedia)</English>
 		<German>[TAB] Not translated</German>
@@ -3831,6 +3826,111 @@ Riots often occur in reaction to a perceived grievance or out of dissent. Histor
 [TAB] While Flamsteed's catalogue was important, it did not in itself provide a solution. In 1714, the British Parliament passed "An Act for providing a public Reward for such Person or Persons as shall discover the Longitude at Sea" (13 Ann. c. 14), and set up a board to administer the award. One of the workable solutions presented to the Board was lunar distances, which required careful observation, accurate tables, and rather lengthy calculations. Tobias Mayer had produced tables based on his own observations of the moon, and submitted these to the Board in 1755. These observations were found to give the required accuracy, although the lengthy calculations required (up to four hours) were a barrier to routine use. Nevil Maskelyne, the newly appointed Astronomer Royal who was on the Board of Longitude, started with Mayer's tables and after his own experiments at sea trying out the lunar distance method, proposed annual publication of pre-calculated lunar distance predictions in an official nautical almanac for the purpose of finding longitude at sea. This publication later became the standard almanac for mariners worldwide. Since it was based on the Royal Observatory, it helped lead to the international adoption a century later of the Greenwich Meridian as an international standard. 
 
 [TAB] The basis of longitude, the meridian that passes through the Airy transit circle, first used in 1851, was adopted as the world's Prime Meridian at the International Meridian Conference at Washington, DC, on 22 October 1884 (voting took place on 13 October). Subsequently, nations across the world used it as their standard for mapping and timekeeping. The Prime Meridian was marked by a brass (later replaced by stainless steel) strip in the Observatory's courtyard once the buildings became a museum in 1960, and, since 16 December 1999, has been marked by a powerful green laser shining north across the London night sky.  (Wikipedia)</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN1_EAGLE_PEDIA</Tag>
+		<English>[TAB] "Some say that the age of chivalry is past, that the spirit of romance is dead. The age of chivalry is never past, so long as there is a wrong left unredressed on earth."
+[TAB] - Charles Kingsley </English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN2_FIST_PEDIA</Tag>
+		<English>[TAB] "Death comes to all, but great achievements build a monument which shall endure until the sun grows cold." 
+[TAB] - Georg Fabricius
+</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN3_HORSE_PEDIA</Tag>
+		<English>[TAB] "No hour of life is wasted that is spent in the saddle." 
+[TAB] - Winston Churchill.
+</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN4_LION_PEDIA</Tag>
+		<English>[TAB] "Victorious warriors win first and then go to war, while defeated warriors go to war first and then seek to win."
+[TAB] - Sun Tzu
+</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN5_SPIDER_PEDIA</Tag>
+		<English>[TAB] "The rulers of the state are the only persons who ought to have the privilege of lying, either at home or abroad; they may be allowed to lie for the good of the state." 
+[TAB] - Plato
+</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN6_SUN_PEDIA</Tag>
+		<English>[TAB] "Life is short, the art long." 
+[TAB] - Hippocrates
+</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN7_BOOK_PEDIA</Tag>
+		<English>[TAB] "A home without books is a body without soul." 
+[TAB] - Marcus Tullius Cicero
+</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN8_SHIP_PEDIA</Tag>
+		<English>[TAB] "We Spaniards know a sickness of the heart that only gold can cure."
+[TAB] - Hernan Cortes
+</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN9_WHEAT_PEDIA</Tag>
+		<English>[TAB] "All sorrows are less with bread."
+[TAB] - Miguel de Cervantes
+</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN10_TOWER_PEDIA</Tag>
+		<English>[TAB] "Everything yields to diligence." 
+[TAB] - Antiphanes
+</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_MEDICI_PEDIA</Tag>
+		<English>[TAB] The House of Medici was an Italian banking family and political dynasty that first consolidated power in the Republic of Florence under Cosimo de' Medici and his grandson Lorenzo "the Magnificent" during the first half of the 15th century. The family originated in the Mugello region of Tuscany, and prospered gradually in trade until it was able to fund the Medici Bank. This bank was the largest in Europe in the 15th century and facilitated the Medicis' rise to political power in Florence, although they officially remained citizens rather than monarchs until the 16th century. 
+
+[TAB] The Medici Bank, from when it was created in 1397 to its fall in 1494, was one of the most prosperous and respected institutions in Europe, and the Medici family was considered the wealthiest in Europe for a time. From this base, they acquired political power initially in Florence and later in wider Italy and Europe. They were among the earliest businesses to use the general ledger system of accounting through the development of the double-entry bookkeeping system for tracking credits and debits. 
+
+[TAB] The Medici family financed the construction of Saint Peter's Basilica and Florence Cathedral, and were patrons of Donatello, Brunelleschi, Botticelli, Leonardo da Vinci, Michelangelo, Raphael, Machiavelli, Galileo, and Francesco Redi, among many others in the arts and sciences. They funded the invention of the piano, and arguably that of opera. They were also protagonists of the Counter-Reformation, from the beginning of the Reformation through the Council of Trent and the French Wars of Religion. (Wikipedia)</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_QULLASUYU_PEDIA</Tag>
+		<English>[TAB] Qullasuyu was the southeastern provincial region of the Inca Empire. Qullasuyu is the region of the Qulla and related specifically to the native Qulla Quechuas who primarily resided in areas such as Cochabamba and Potosí. Most Aymara territories which are now largely incorporated into the modern South American states of northern Chile, Peru, Bolivia and the Argentine northwest were annexed during the reign of Sapa Inca Huayna Cápac in the sixteenth century.  (Wikipedia)</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_KUNTISUYU_PEDIA</Tag>
+		<English>[TAB] Kuntisuyu or Kunti Suyu was the southwestern provincial region of the Inca Empire. Kuntisuyu was the smallest suyu of all and was located along the southern coast of modern Peru, extending into the highlands towards Cusco. Along with Qullasuyu, it was part of the Urin Suyukuna or "Lower Quarters" of the empire. (Wikipedia)</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_CHINCHAY_PEDIA</Tag>
+		<English>[TAB] Chinchay Suyu or Chinchasuyu was the northwestern provincial region of the Tawantin Suyu, or Inca Empire. The most populous suyu (or Quarter, the largest division of the Inca Empire), Chinchasuyu encompassed the former lands of the Chimú Empire and much of the northern Andes. At its largest extent, the suyu extended through much of modern Ecuador and just into modern Colombia. Along with Antisuyu, it was part of the Hanan Suyukuna or "Upper Quarters" of the empire. (Wikipedia)</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_ANTISUYU_PEDIA</Tag>
+		<English>[TAB] Antisuyu was the eastern part of the Inca Empire which bordered on the modern-day Upper Amazon region which the Anti inhabited. Along with Chinchaysuyu, it was part of the Hanan Suyukuna or "upper quarters" of the empire, constituting half of the Tahuantinsuyu, the "four parts bound together" that comprised the empire. Antisuyu is the second smallest of the suyus. It was located northeast of Cusco in the high Andes. Indeed, it is the root of the word "Andes". 'Anti' is the likely origin of the word 'Andes', Spanish conquerors generalized the term and named all the mountain chain as 'Andes', instead of only the eastern region, as it was the case in Inca era. According to some sources, Antisuyu was not the smallest of the Incan suyus, citing that its territory may have included the eastern slope of the Tahuantinsuyu as well as the adjoining tropical lowlands along the length of the empire. (Wikipedia)</English>
+		<German>[TAB] xxx (Wikipedia)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_TRIPLE_PEDIA</Tag>
+		<English>[TAB] The Aztec Empire, also known as the Triple Alliance or the Tenochca Empire, was an alliance of three Nahua city-states: Mexico-Tenochtitlan, Tetzcoco, and Tlacopan. These three city-states ruled that area in and around the Valley of Mexico from 1428 until the combined forces of the Spanish conquistadores and their native allies who ruled under Hernán Cortés defeated them in 1521. Its people and civil society are historiographically referred to as the Aztecs or the Culhua-Mexica. 
+		
+[TAB] The term "Aztec empire" is actually modern and not one used by the Aztecs themselves. The Aztec realm was at its core composed of three Nahuatl-speaking city-states in the densely populated Valley of Mexico. Asymmetries of power elevated one of those city states Tenochtitlan above the other two over time. The "Triple Alliance" came to establish hegemony over much of central Mesoamerica, including areas of great linguistic and cultural diversity. The Nahuas performed administration of the empire through largely traditional, indirect means. Something of a nascent bureaucracy, however, may have been beginning to form over time, insofar as the state organization became increasingly centralized. (Wikipedia)</English>
 		<German>[TAB] xxx (Wikipedia)</German>
 	</TEXT>		
 </Civ4GameText>

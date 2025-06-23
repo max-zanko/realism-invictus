@@ -1918,7 +1918,7 @@ def canTriggerTheHuns(argsList):
 
 #   At least one civ on the board must know Horseback Riding.
 	bFoundValid = false
-	iTech = gc.getInfoTypeForString("TECH_HORSEBACK_RIDING")
+	iTech = gc.getInfoTypeForString("TECH_STIRRUP")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -1931,7 +1931,7 @@ def canTriggerTheHuns(argsList):
 					
 #   At least one civ on the board must know Iron Working.
 	bFoundValid = false
-	iTech = gc.getInfoTypeForString("TECH_IRON_WORKING")
+	iTech = gc.getInfoTypeForString("TECH_ARMOR_CRAFTING")
 	for iPlayer in range(gc.getMAX_CIV_PLAYERS()):			
 		loopPlayer = gc.getPlayer(iPlayer)
 		if loopPlayer.isAlive():
@@ -1943,7 +1943,7 @@ def canTriggerTheHuns(argsList):
 		return false
 
 	# Can we build the counter unit?		
-	iCounterUnitClass = gc.getInfoTypeForString("UNITCLASS_SPEARMAN")
+	iCounterUnitClass = gc.getInfoTypeForString("UNITCLASS_COMPOSITE_BOWMAN")
 	iCounterUnit = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(iCounterUnitClass)
 	if iCounterUnit == -1:
 		return false

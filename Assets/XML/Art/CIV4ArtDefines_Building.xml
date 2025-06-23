@@ -68,16 +68,6 @@
 			<Button>Art/Interface/Buttons/Buildings/cement.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_FLAG1</Type>
-			<LSystem>NONE</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>20.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/feudal_monarchy.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_FLAG2</Type>
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
@@ -136,36 +126,6 @@
 			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/central_bureaucracy.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_FLAG11</Type>
-			<LSystem>NONE</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>20.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/constable.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_FLAG12</Type>
-			<LSystem>NONE</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>20.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/fortified_keep.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_FLAG13</Type>
-			<LSystem>NONE</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>20.1</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/heraldic_chamber.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_PALACE</Type>
@@ -251,9 +211,9 @@
 			<Type>ART_DEF_BUILDING_CASTLE</Type>
 			<LSystem>LSYSTEM_CASTLE</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>1.15</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Castle/Castle.nif</NIF>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/castlemideast/castle1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Castle.dds</Button>
 		</BuildingArtInfo>
@@ -8288,6 +8248,176 @@
 			<NIF>Art/Structures/Buildings/Greenwich/greenwich.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/greenwich.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_GEN1_EAGLE</Type>
+			<LSystem>LSYSTEM_FEUDAL1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/eagle_euro.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_eagle.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_GEN2_FIST</Type>
+			<LSystem>LSYSTEM_FEUDAL2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/fist_euro.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Fist.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_GEN3_HORSE</Type>
+			<LSystem>LSYSTEM_FEUDAL3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/horse_euro.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Horse.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_GEN4_LION</Type>
+			<LSystem>LSYSTEM_FEUDAL4</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/lion_euro.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Lion.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_GEN5_SPIDER</Type>
+			<LSystem>LSYSTEM_FEUDAL5</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/spider_euro.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Spider.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_GEN6_SUN</Type>
+			<LSystem>LSYSTEM_FEUDAL6</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/sun_euro.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Sun.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_GEN7_BOOK</Type>
+			<LSystem>LSYSTEM_FEUDAL7</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/book_euro.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Book.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_GEN8_SHIP</Type>
+			<LSystem>LSYSTEM_FEUDAL8</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/ship_euro.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Ship.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_GEN9_WHEAT</Type>
+			<LSystem>LSYSTEM_FEUDAL9</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/wheat_euro.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Wheat.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_GEN10_TOWER</Type>
+			<LSystem>LSYSTEM_FEUDAL10</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/tower_euro.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Tower.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_MEDICI</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/medici.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Medici.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_QULLASUYU</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/qullasuyu.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Inca_Qullasuyu.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_KUNTISUYU</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/kuntisuyu.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Inca_Kuntisuyu.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_CHINCHAY</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/chinchay.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Inca_Chinchay.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_ANTISUYU</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/antisuyu.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Inca_Antisuyu.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_TRIPLE1</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/triple1.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Triple1.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_TRIPLE2</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/triple2.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Triple2.dds</Button>
 		</BuildingArtInfo>		
 	</BuildingArtInfos>
 </Civ4ArtDefines>

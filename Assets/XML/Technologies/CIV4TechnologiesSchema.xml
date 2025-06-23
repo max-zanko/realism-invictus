@@ -28,6 +28,7 @@
 	<ElementType name="iFirstFreeTechs" content="textOnly" dt:type="int"/>
 	<ElementType name="iAsset" content="textOnly" dt:type="int"/>
 	<ElementType name="iPower" content="textOnly" dt:type="int"/>
+	<ElementType name="iMoreFeudalBuildings" content="textOnly" dt:type="int"/>	
 	<!-- MOD - START - Congestion -->
 	<ElementType name="iInsideCityCongestionThresholdChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iOutsideCityCongestionThresholdChange" content="textOnly" dt:type="int"/>
@@ -142,6 +143,7 @@
 		<element type="iFirstFreeTechs"/>
 		<element type="iAsset"/>
 		<element type="iPower"/>
+		<element type="iMoreFeudalBuildings" minOccurs="0"/>		
 		<!-- MOD - START - Congestion -->
 		<element type="iInsideCityCongestionThresholdChange"/>
 		<element type="iOutsideCityCongestionThresholdChange"/>

@@ -494,6 +494,10 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 	case WIDGET_HELP_TECH_TRANSFER_MODIFIER:
 		parseTechTransferModifierHelp(widgetDataStruct, szBuffer);
 		break;
+		
+	case WIDGET_HELP_FEUDAL_MODIFIER:
+		parseMoreFeudalBuildingsString(widgetDataStruct, szBuffer);
+		break;		
 
 	case WIDGET_HELP_AHEAD:
 		parseAhead(widgetDataStruct, szBuffer);
@@ -6270,6 +6274,11 @@ void CvDLLWidgetData::parseEpidemicGlobalModifierHelp(CvWidgetDataStruct &widget
 void CvDLLWidgetData::parseTechTransferModifierHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
 	GAMETEXT.buildTechTransferModifierString(szBuffer, ((TechTypes)(widgetDataStruct.m_iData1)));
+}
+
+void CvDLLWidgetData::parseMoreFeudalBuildingsString(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
+{
+	GAMETEXT.buildMoreFeudalBuildingsString(szBuffer, ((TechTypes)(widgetDataStruct.m_iData1)));
 }
 
 void CvDLLWidgetData::parseAhead(CvWidgetDataStruct& widgetDataStruct, CvWStringBuffer& szBuffer)

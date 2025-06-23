@@ -188,6 +188,6 @@ class CvPediaCivilization(CvPediaPage.CvPediaPage):
 				pLoopBuilding = gc.getBuildingInfo(eLoopBuilding)
 				if (not pLoopBuilding.isUniqueBuilding()):
 					eDefaultBuilding = gc.getBuildingClassInfo(eLoopBuildingClass).getDefaultBuildingIndex()
-					if (eDefaultBuilding > -1 and eLoopBuilding != eDefaultBuilding):
+					if ((eDefaultBuilding > -1 or gc.getBuildingInfo(eLoopBuilding).getSpecialBuildingType() != -1) and eLoopBuilding != eDefaultBuilding):
 						#screen.attachImageButton(self.DISTINCTIVE_BUILDINGS_PANEL_ID, "", gc.getBuildingInfo(eLoopBuilding).getButton(), self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, False)
 						screen.appendMultiListButton(self.DISTINCTIVE_BUILDINGS_LIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), 0, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, -1, False)

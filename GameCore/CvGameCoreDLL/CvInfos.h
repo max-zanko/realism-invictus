@@ -411,6 +411,7 @@ public:
 	int getFirstFreeTechs() const;				// Exposed to Python
 	int getAssetValue() const;						// Exposed to Python
 	int getPowerValue() const;						// Exposed to Python
+	int getMoreFeudalBuildings() const;	
 	// MOD - START - Congestion
 	int getInsideCityCongestionThresholdChange() const;
 	int getOutsideCityCongestionThresholdChange() const;
@@ -518,6 +519,7 @@ protected:
 	int m_iFirstFreeTechs;
 	int m_iAssetValue;
 	int m_iPowerValue;
+	int m_iMoreFeudalBuildings;	
 	// MOD - START - Congestion
 	int m_iInsideCityCongestionThresholdChange;
 	int m_iOutsideCityCongestionThresholdChange;
@@ -3228,6 +3230,7 @@ public:
 
 	bool isValid( void ) const;									// Exposed to Python
 	bool isExclusive( void ) const;									// Exposed to Python
+	bool isFeudal( void ) const;
 	bool isScientific( void ) const;	
 	// Arrays
 
@@ -3247,6 +3250,7 @@ protected:
 
 	bool m_bValid;
 	bool m_bExclusive;
+	bool m_bFeudal;	
 	bool m_bScientific;
 	
 	// Arrays

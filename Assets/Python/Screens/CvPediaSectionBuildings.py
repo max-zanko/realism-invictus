@@ -35,6 +35,7 @@ class CvPediaSectionBuildings(CvPediaSection):
 			CvPediaViewBuildings(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_BUILDINGS_NATIONAL_WONDERS, "TXT_KEY_PEDIA_VIEW_BUILDINGS_NATIONAL_WONDERS", self.isNationalWonder),
 			CvPediaViewBuildings(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_BUILDINGS_GREAT_WONDERS, "TXT_KEY_PEDIA_VIEW_BUILDINGS_GREAT_WONDERS", self.isWorldWonder),
 			CvPediaViewBuildings(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_BUILDINGS_RELIGIOUS, "TXT_KEY_PEDIA_VIEW_BUILDINGS_SEPARATISM", self.isSeparatism),
+			CvPediaViewBuildings(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_BUILDINGS_FEUDAL, "TXT_KEY_PEDIA_VIEW_BUILDINGS_FEUDAL", self.isFeudal),			
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_BUILDINGS_PROJECTS, "TXT_KEY_PEDIA_VIEW_BUILDINGS_PROJECTS", CivilopediaPageTypes.CIVILOPEDIA_PAGE_PROJECT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROJECT, lambda: self.getInfos(gc.getNumProjectInfos(), gc.getProjectInfo)),
 			#CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_BUILDINGS_RELIGIOUS, "TXT_KEY_PEDIA_VIEW_BUILDINGS_RELIGIOUS")
 		]
@@ -65,6 +66,9 @@ class CvPediaSectionBuildings(CvPediaSection):
 
 	def isSeparatism(self, info, iData):
 		return (info.getSeparatism() != 0) and (info.getProductionCost() == -1)
+		
+	def isFeudal(self, info, iData):
+		return (info.getSpecialBuildingType() == gc.getInfoTypeForString("SPECIALBUILDING_FEUDAL"))
 		
 	def getGreatWorkUnitClasses(self):
 		builders = set()

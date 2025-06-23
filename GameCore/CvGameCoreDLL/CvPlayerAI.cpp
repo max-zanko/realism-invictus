@@ -15164,7 +15164,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 					{
 						if (bLimitedBuilding)
 						{
-							iPotentialBuildingValue = std::max(iPotentialBuildingValue, relevant_cities[i]->AI_buildingValue(eLoopBuilding, 0, 0, bConstCache, true, eCivic));
+							iPotentialBuildingValue = (std::max(iPotentialBuildingValue, relevant_cities[i]->AI_buildingValue(eLoopBuilding, 0, 0, bConstCache, true, eCivic))) * 3 / std::max(iCities,3); // The more cities we have, the less we care about a bonus from an individual building, however large
 						}
 						else
 						{
@@ -15174,6 +15174,16 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 				}
 			}
 			// MOD - END - Advanced Yield and Commerce Effects
+			
+			if (kLoopBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
+			{
+				const CvSpecialBuildingInfo& kSpecialBuilding = GC.getSpecialBuildingInfo((SpecialBuildingTypes) kLoopBuilding.getSpecialBuildingType());
+				if (kSpecialBuilding.isFeudal())	
+				{
+					iPotentialBuildingValue *= std::min(getBaseFeudalBuildings() - getFeudalBuildingsBuilt(), iCities - 1)/std::max(5 - getFeudalBuildingsBuilt(), 1);
+					// there are always five potential ones in total, but we can only build BaseFeudalBuildings (2 or 3) - and fewer still if some are already built or if we don't have enough cities to build them.
+				}						
+			}			
 			
 			if (iExistingBuildingValue > 0)
 			{
@@ -15602,6 +15612,80 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 		}
 	}
 	// bbai end
+	
+	// can't check this one directly with the civic, so we have to run through all units to see if any are enabled by the civic
+	int iTempUnitValue = 0;
+	if (pCapital != NULL)
+	{	
+		for (int iRel = 0; iRel < kCivic.getNumRelatedUnitClasses(); iRel++)
+		{
+			UnitClassTypes eLoopUnitClass = (UnitClassTypes)kCivic.getRelatedUnitClasses(iRel);
+			UnitTypes eLoopUnit;
+			if (GC.getGameINLINE().getActivePlayer() != NO_PLAYER)
+			{
+				eLoopUnit = (UnitTypes)GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationUnits(eLoopUnitClass);
+			}
+			else
+			{
+				eLoopUnit = (UnitTypes)GC.getUnitClassInfo(eLoopUnitClass).getRepresentativeUnit();
+			}
+
+			if ((eLoopUnit != NO_UNIT) && (GC.getUnitInfo(eLoopUnit).getPrereqCivic() == eCivic))
+			{
+				bool bTechWindow = false;
+				CvUnitInfo& kUnit = GC.getUnitInfo(eLoopUnit);
+				if (kUnit.getNumPrereqAndTechs() > 0)
+				{
+					int iTechCounter = 0;
+					for (int iI = 0; iI < kUnit.getNumPrereqAndTechs(); iI++)
+					{
+						if ((GET_TEAM(getTeam()).isHasTech((TechTypes)(kUnit.getPrereqAndTechs(iI)))))
+						{
+							iTechCounter ++;
+						}
+					}
+					if (iTechCounter == kUnit.getNumPrereqAndTechs())
+					{
+						bTechWindow = true;
+					}
+				}
+				else 
+				{
+					bTechWindow = true;
+				}
+				if (bTechWindow == true)
+				{
+					if (pCapital->allUpgradesAvailable(eLoopUnit) != NO_UNIT)
+					{
+						CvUnitInfo& kUpgradeUnit = GC.getUnitInfo(pCapital->allUpgradesAvailable(eLoopUnit));
+						if (kUpgradeUnit.getNumPrereqAndTechs() > 0)
+						{
+							int iUpgradeTechCounter = 0;
+							for (int iI = 0; iI < kUpgradeUnit.getNumPrereqAndTechs(); iI++)
+							{
+								if ((GET_TEAM(getTeam()).isHasTech((TechTypes)(kUpgradeUnit.getPrereqAndTechs(iI)))))
+								{
+									iUpgradeTechCounter ++;
+								}
+							}
+							if (iUpgradeTechCounter == kUpgradeUnit.getNumPrereqAndTechs())
+							{
+								bTechWindow = false;
+								// if there is already tech in place for at least one upgrade for the unit in question, its active duty era is at a close; the tech window has closed
+							}
+						}
+					}
+				}
+				if (bTechWindow == true)
+				{				
+					iTempUnitValue += GC.getUnitInfo(eLoopUnit).getPowerValue();
+				}
+			}
+		}	
+	}
+	
+	iValue += iTempUnitValue * ((bWarPlan) ? 3 : 1);
+	
 /*
 ** K-Mod.
 ** evaluation of my new unhealthiness modifier
@@ -16001,7 +16085,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 		iValue += (iCities * 6 * iS * AI_getHealthWeight(iS*kCivic.getExtraHealth(), 1)) / 100;
 
 	if (kCivic.getExtraHappiness() != 0) // New K-Mod effect
-		iValue += (iCities * 10 * iS * AI_getHappinessWeight(iS*kCivic.getExtraHappiness(), 0)) / 100; // (zero extra citizens... as a kind of kludge to get the value closer to where I want it)
+		iValue += (iCities * 12 * iS * AI_getHappinessWeight(iS*kCivic.getExtraHappiness(), 0)) / 100; // (zero extra citizens... as a kind of kludge to get the value closer to where I want it)
 
 	if (kCivic.getHappyPerMilitaryUnit() != 0)
 		iValue += (iCities * 9 * iS * AI_getHappinessWeight(iS*kCivic.getHappyPerMilitaryUnit() * 3, 1)) / 100;
@@ -16017,7 +16101,8 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	if (kCivic.getNonStateReligionHappiness() != 0)
 		iValue += 12 * iCities * iS * AI_getHappinessWeight(iS * kCivic.getNonStateReligionHappiness() * iTotalReligonCount / std::max(1, iCities), 0) / 100;
 	// K-Mod end
-
+	
+	if ((kCivic.getFreeExperience() > 0) || (kCivic.getMilitaryProductionModifier() > 0))
 	// K-Mod. Experience and production modifiers
 	{
 		// Roughly speaking these are the approximations used in this section:

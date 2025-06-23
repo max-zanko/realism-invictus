@@ -16,6 +16,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>0</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/BombShelters.dds</Button>
@@ -29,6 +30,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits>
 				<ProductionTrait>
@@ -47,6 +49,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits>
 				<ProductionTrait>
@@ -65,6 +68,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits>
 				<ProductionTrait>
@@ -83,6 +87,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits>
 				<ProductionTrait>
@@ -101,6 +106,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/great_temple.dds</Button>
@@ -114,6 +120,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -127,6 +134,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits>
 				<ProductionTrait>
@@ -145,6 +153,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -158,6 +167,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -171,6 +181,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -184,6 +195,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -197,6 +209,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -210,6 +223,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -223,6 +237,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -236,6 +251,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -249,6 +265,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -262,6 +279,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -275,6 +293,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
@@ -288,6 +307,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/classical_science.dds</Button>
@@ -301,6 +321,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/medieval_science.dds</Button>
@@ -314,6 +335,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/renaissance_science.dds</Button>
@@ -327,6 +349,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/industrial_science.dds</Button>
@@ -340,6 +363,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/late_industrial_science.dds</Button>
@@ -353,6 +377,7 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>1</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/modern_science.dds</Button>
@@ -366,9 +391,24 @@
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>1</bExclusive>
+			<bFeudal>0</bFeudal>
 			<bScientific>0</bScientific>
 			<ProductionTraits/>
 			<Button>Art/Interface/Buttons/Buildings/capitol.dds</Button>
 		</SpecialBuildingInfo>
+		<SpecialBuildingInfo>
+			<Type>SPECIALBUILDING_FEUDAL</Type>
+			<Description>TXT_KEY_SPECIALBUILDING_FEUDAL</Description>
+			<ObsoleteTech>NONE</ObsoleteTech>
+			<DiscontinueTech>NONE</DiscontinueTech>
+			<TechPrereq>TECH_FEUDAL_CONTRACT</TechPrereq>
+			<TechPrereqAnyone>NONE</TechPrereqAnyone>
+			<bValid>1</bValid>
+			<bExclusive>1</bExclusive>
+			<bFeudal>1</bFeudal>
+			<bScientific>0</bScientific>
+			<ProductionTraits/>
+			<Button>Art/Interface/Screens/TechTree/feudal.dds</Button>
+		</SpecialBuildingInfo>		
 	</SpecialBuildingInfos>
 </Civ4SpecialBuildingInfos>

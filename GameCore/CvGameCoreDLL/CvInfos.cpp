@@ -1295,6 +1295,7 @@ m_iHappiness(0),
 m_iGlobalEpidemicModifier(0),
 // MOD - END - Epidemics
 m_iTechTransferModifier(0),
+m_iMoreFeudalBuildings(0),
 m_iFirstFreeTechs(0),
 m_iAssetValue(0),
 m_iPowerValue(0),
@@ -1486,6 +1487,11 @@ int CvTechInfo::getAssetValue() const
 int CvTechInfo::getPowerValue() const
 {
 	return m_iPowerValue;
+}
+
+int CvTechInfo::getMoreFeudalBuildings() const
+{
+	return m_iMoreFeudalBuildings;
 }
 
 // MOD - START - Congestion
@@ -1801,6 +1807,7 @@ void CvTechInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iFirstFreeTechs);
 	stream->Read(&m_iAssetValue);
 	stream->Read(&m_iPowerValue);
+	stream->Read(&m_iMoreFeudalBuildings);	
 	// MOD - START - Congestion
 	stream->Read(&m_iInsideCityCongestionThresholdChange);
 	stream->Read(&m_iOutsideCityCongestionThresholdChange);
@@ -1949,6 +1956,7 @@ void CvTechInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iFirstFreeTechs);
 	stream->Write(m_iAssetValue);
 	stream->Write(m_iPowerValue);
+	stream->Write(m_iMoreFeudalBuildings);	
 	// MOD - START - Congestion
 	stream->Write(m_iInsideCityCongestionThresholdChange);
 	stream->Write(m_iOutsideCityCongestionThresholdChange);
@@ -2061,6 +2069,7 @@ bool CvTechInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iFirstFreeTechs, "iFirstFreeTechs");
 	pXML->GetChildXmlValByName(&m_iAssetValue, "iAsset");
 	pXML->GetChildXmlValByName(&m_iPowerValue, "iPower");
+	pXML->GetChildXmlValByName(&m_iMoreFeudalBuildings, "iMoreFeudalBuildings");	
 	// MOD - START - Congestion
 	pXML->GetChildXmlValByName(&m_iInsideCityCongestionThresholdChange, "iInsideCityCongestionThresholdChange");
 	pXML->GetChildXmlValByName(&m_iOutsideCityCongestionThresholdChange, "iOutsideCityCongestionThresholdChange");
@@ -15197,6 +15206,7 @@ m_iTechPrereq(NO_TECH),
 m_iTechPrereqAnyone(NO_TECH),
 m_bValid(false),
 m_bExclusive(false),
+m_bFeudal(false),
 m_bScientific(false),
 m_piProductionTraits(NULL)
 {
@@ -15246,6 +15256,11 @@ bool CvSpecialBuildingInfo::isExclusive( void ) const
 	return m_bExclusive;
 }
 
+bool CvSpecialBuildingInfo::isFeudal( void ) const
+{
+	return m_bFeudal;
+}
+
 bool CvSpecialBuildingInfo::isScientific( void ) const
 {
 	return m_bScientific;
@@ -15280,6 +15295,7 @@ bool CvSpecialBuildingInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(&m_bValid, "bValid");
 	pXML->GetChildXmlValByName(&m_bExclusive, "bExclusive");
+	pXML->GetChildXmlValByName(&m_bFeudal, "bFeudal");	
 	pXML->GetChildXmlValByName(&m_bScientific, "bScientific");	
 
 	pXML->SetVariableListTagPair(&m_piProductionTraits, "ProductionTraits", sizeof(GC.getTraitInfo((TraitTypes)0)), GC.getNumTraitInfos());

@@ -14087,6 +14087,20 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_EXCLUSIVE", kSpecialBuilding.getTextKeyWide()));	
 			}
+			
+			if (kSpecialBuilding.isFeudal())
+			{
+				if (ePlayer == NO_PLAYER)
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FEUDAL", GC.getDefineINT("INITIAL_BASE_FEUDAL_BUILDINGS")));
+				}
+				else
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FEUDAL_PLAYER", GET_PLAYER(ePlayer).getBaseFeudalBuildings(), GET_PLAYER(ePlayer).getFeudalBuildingsBuilt()));
+				}
+			}			
 			// MOD - END - Improved Civilopedia
 		}
 	}
@@ -17281,6 +17295,21 @@ void CvGameTextMgr::buildTechTransferModifierString(CvWStringBuffer &szBuffer, T
 		CvWString szTempBuffer;
 		szTempBuffer.Format(L"%+d", (GC.getTechInfo(eTech).getTechTransferModifier()));
 		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_MODIFIER", szTempBuffer.GetCString()));
+	}
+}
+
+void CvGameTextMgr::buildMoreFeudalBuildingsString(CvWStringBuffer &szBuffer, TechTypes eTech, bool bList, bool bPlayerContext)
+{
+	if (GC.getTechInfo(eTech).getMoreFeudalBuildings() != 0)
+	{
+		if (bList)
+		{
+			szBuffer.append(NEWLINE);
+		}
+		
+		CvWString szTempBuffer;
+		szTempBuffer.Format(L"%+d", (GC.getTechInfo(eTech).getMoreFeudalBuildings()));
+		szBuffer.append(gDLL->getText("TXT_KEY_FEUDAL_MODIFIER", szTempBuffer.GetCString()));
 	}
 }
 
