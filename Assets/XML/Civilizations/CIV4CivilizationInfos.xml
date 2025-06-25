@@ -2635,6 +2635,10 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL8</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_TRIPLE0</BuildingType>
+				</Building>					
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_FEUDAL9</BuildingClassType>
 					<BuildingType>BUILDING_FEUDAL_TRIPLE1</BuildingType>
 				</Building>	

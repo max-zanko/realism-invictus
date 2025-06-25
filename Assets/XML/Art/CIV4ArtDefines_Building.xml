@@ -8398,7 +8398,17 @@
 			<NIF>Art/Structures/Buildings/Feudal_flag/antisuyu.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Inca_Antisuyu.dds</Button>
-		</BuildingArtInfo>	
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_FEUDAL_TRIPLE0</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Feudal_flag/triple0.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Triple0.dds</Button>
+		</BuildingArtInfo>		
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_FEUDAL_TRIPLE1</Type>
 			<LSystem>LSYSTEM_3x3</LSystem>

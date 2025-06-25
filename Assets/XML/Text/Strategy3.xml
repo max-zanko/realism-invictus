@@ -2209,6 +2209,16 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FEUDAL_STRATEGY</Tag>
 		<English>[COLOR_BUILDING_TEXT]Noble Family Fiefs[COLOR_REVERT] provide a powerful bonus to the city where established, as long as you run Feudal Aristocracy. Their number is limited and there can be only one per city.</English>
-		<German>[COLOR_BUILDING_TEXT]Schutzraume[COLOR_REVERT] verringern die Sch&#228;den im Falle eines Angriffs mit Atomwaffen. Bauen Sie daher in allen wichtigen St&#228;dten Luftschutzkeller.</German>
-	</TEXT>		
+		<German>[COLOR_BUILDING_TEXT]Adelsfamilienlehen [COLOR_REVERT] bieten der Stadt, in der sie gegründet werden, einen mächtigen Bonus, solange Sie eine feudale Aristokratie betreiben. Ihre Anzahl ist begrenzt und es kann nur eines pro Stadt geben.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_INCA_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Suyu Capitals[COLOR_REVERT] are roughly equivalent but more powerful versions of [COLOR_BUILDING_TEXT]Noble Family Fiefs[COLOR_REVERT]. While more powerful, Incas only get four options to choose from, rather than everyone else's five. They provide a powerful bonus to the city where established, as long as you run Feudal Aristocracy. Their number is limited and there can be only one per city.</English>
+		<German>[COLOR_BUILDING_TEXT]Suyu-Hauptstädte[COLOR_REVERT] sind vergleichbare, aber mächtigere Versionen von [COLOR_BUILDING_TEXT]Adelsfamilien-Lehen[COLOR_REVERT]. Obwohl sie mächtiger sind, stehen den Inkas nur vier Optionen zur Auswahl, während die anderen fünf haben. Sie bieten der Stadt, in der sie gegründet werden, einen mächtigen Bonus, solange die feudale Aristokratie herrscht. Ihre Anzahl ist begrenzt, und es kann nur eine pro Stadt geben.</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>BUILDING_FEUDAL_TRIPLE_STRATEGY</Tag>
+		<English>Instead of [COLOR_BUILDING_TEXT]Noble Family Fiefs[COLOR_REVERT], Aztecs can designate two non-capital cities as [COLOR_BUILDING_TEXT]Triple Alliance Members[COLOR_REVERT] (the third one is always the capital). They get a variety of bonuses across the board, but don't get to specialise. </English>
+		<German>Anstelle von [COLOR_BUILDING_TEXT]Lehen adliger Familien[COLOR_REVERT] können Azteken zwei Städte, die keine Hauptstädte sind, als [COLOR_BUILDING_TEXT]Mitglieder des Dreibunds[COLOR_REVERT] bestimmen (die dritte wird als Hauptstadt angenommen). Sie erhalten verschiedene allgemeine Boni, können sich aber nicht spezialisieren.</German>
+	</TEXT>	
 </Civ4GameText>

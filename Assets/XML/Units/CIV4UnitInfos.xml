@@ -3771,6 +3771,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_EGYPT</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MED</MiddleArtDefineTag>
 					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
@@ -4381,6 +4382,7 @@
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_HUNGARY</EarlyArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_2_HUNGARY</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -4997,7 +4999,8 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_STEPPE</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_STEPPE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -5198,6 +5201,7 @@
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -5402,7 +5406,8 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_ANC</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ARABIA</MiddleArtDefineTag>				
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MOD</LateArtDefineTag>				
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -5608,6 +5613,7 @@
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -6017,7 +6023,8 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_STEPPE</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MED</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_STEPPE_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ASIA_MOD</LateArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
@@ -6216,7 +6223,8 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_ANC</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_ARABIA</MiddleArtDefineTag>				
+					<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MED</MiddleArtDefineTag>
+					<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_MIDEAST_MOD</LateArtDefineTag>				
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
