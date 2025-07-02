@@ -23829,7 +23829,7 @@
 			<Type>ART_DEF_UNIT_MACEMAN_CELT</Type>
 			<Button>Art/Interface/Buttons/Units/maceman_celt.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Celt/Claymore_Footman/Maceman.nif</NIF>

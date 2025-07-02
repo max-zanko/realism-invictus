@@ -6364,5 +6364,311 @@
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_CARTER</Tag>
+		<English>Great Family - Carter</English>
+		<German>
+			<Text>Edles Lehen - Carter</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
 	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_UMAYYA</Tag>
+		<English>Great Family - Banu Umayya</English>
+		<German>
+			<Text>Edles Lehen - Banu Umayya</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_MAMIKONIAN</Tag>
+		<English>Great Family - Mamikonian</English>
+		<German>
+			<Text>Edles Lehen - Mamikonian</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_SINGAPURA</Tag>
+		<English>Great Family - Singapura Dynasty</English>
+		<German>
+			<Text>Edles Lehen - Singapura Dynastie</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_IFRAN</Tag>
+		<English>Great Family - Banu Ifran</English>
+		<German>
+			<Text>Edles Lehen - Banu Ifran</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_ZIRID</Tag>
+		<English>Great Family - Zirids</English>
+		<German>
+			<Text>Edles Lehen - Ziriden</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_DOUGLAS</Tag>
+		<English>Great Family - Clan Douglas</English>
+		<German>
+			<Text>Edles Lehen - Clan Douglas</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_KONG</Tag>
+		<English>Great Family - Clan Kong</English>
+		<German>
+			<Text>Edles Lehen - Clan Kong</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_CHERA</Tag>
+		<English>Great Family - Chera Dynasty</English>
+		<German>
+			<Text>Edles Lehen - Chera Dynastie</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_SALADIN</Tag>
+		<English>Great Family - Ayyubid</English>
+		<German>
+			<Text>Edles Lehen - Ayyubid</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_NEVILLE</Tag>
+		<English>Great Family - Neville</English>
+		<German>
+			<Text>Edles Lehen - Neville</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_YEJJU</Tag>
+		<English>Great Family - Clan Yejju</English>
+		<German>
+			<Text>Edles Lehen - Clan Yejju</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_MONTMORENCY</Tag>
+		<English>Great Family - Montmorency</English>
+		<German>
+			<Text>Edles Lehen - Montmorency</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_FUGGER</Tag>
+		<English>Great Family - Fugger</English>
+		<German>
+			<Text>Edles Lehen - Fugger</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_PALAIOLOGOS</Tag>
+		<English>Great Family - Palaiologos</English>
+		<German>
+			<Text>Edles Lehen - Palaiologos</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_PRATIHARA</Tag>
+		<English>Great Family - Palas</English>
+		<German>
+			<Text>Edles Lehen - Palas</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_BATHORY</Tag>
+		<English>Great Family - Báthory</English>
+		<German>
+			<Text>Edles Lehen - Báthory</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_FUJIWARA</Tag>
+		<English>Great Family - Fujiwara Clan</English>
+		<German>
+			<Text>Edles Lehen - Fujiwara Clan</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_ANDONG</Tag>
+		<English>Great Family - Andong Kim Clan</English>
+		<German>
+			<Text>Edles Lehen - Andong Kim Clan</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_KAMINALJUYU</Tag>
+		<English>Great Family - Kaminaljuyu Ajaws</English>
+		<German>
+			<Text>Edles Lehen - Kaminaljuyu Ajawen</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_JOCHI</Tag>
+		<English>Jochi Ulus Capital</English>
+		<German>
+			<Text>Jochi Ulus Hauptstadt</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_HULEGU</Tag>
+		<English>Hülegü Ulus Capital</English>
+		<German>
+			<Text>Hülegü Ulus Hauptstadt</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_CHAGATAI</Tag>
+		<English>Chagatai Ulus Capital</English>
+		<German>
+			<Text>Chagatai Ulus Hauptstadt</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_YUAN</Tag>
+		<English>Yeke Yuwan Ulus Capital</English>
+		<German>
+			<Text>Yeke Yuwan Ulus Hauptstadt</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_KHUMALO</Tag>
+		<English>Great Family - Khumalo Clan</English>
+		<German>
+			<Text>Edles Lehen - Khumalo Clan</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_SUREN</Tag>
+		<English>Great Family - Suren</English>
+		<German>
+			<Text>Edles Lehen - Suren</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_RADZIWILL</Tag>
+		<English>Great Family - Radziwill</English>
+		<German>
+			<Text>Edles Lehen - Radziwill</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_DEMIDOV</Tag>
+		<English>Great Family - Demidov</English>
+		<German>
+			<Text>Edles Lehen - Demidov</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_KOUYATE</Tag>
+		<English>Great Family - Kouyate</English>
+		<German>
+			<Text>Edles Lehen - Kouyate</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_BRAHE</Tag>
+		<English>Great Family - Brahe</English>
+		<German>
+			<Text>Edles Lehen - Brahe</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_WANG</Tag>
+		<English>Great Family - Wang Clan of Langya</English>
+		<German>
+			<Text>Edles Lehen - Wang Clan von Langya</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_GUZMAN</Tag>
+		<English>Great Family - Guzmán</English>
+		<German>
+			<Text>Edles Lehen - Guzmán</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_BUKHARA</Tag>
+		<English>Great Family - Bukhar Khudahs</English>
+		<German>
+			<Text>Edles Lehen - Bukhar Khudahs</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_KOPRULU</Tag>
+		<English>Great Family - Köprülü</English>
+		<German>
+			<Text>Edles Lehen - Köprülü</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
 </Civ4GameText>

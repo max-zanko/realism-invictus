@@ -12931,7 +12931,7 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 		// the value of this unit. - The value of bombard is particularly inflated, to make sure at least _some_ siege units are built.
 		// Note: The original bts bombard evaluation has been deleted.
 		// The commented code above is K-Mod code from before the more recent changes; kept for comparison.
-		/*int iSiegeValue = 0;
+		int iSiegeValue = 0;
 		iSiegeValue += iCombatValue * kUnit.getCollateralDamage() * (4+kUnit.getCollateralDamageMaxUnits()) / 600;
 		if (kUnit.getBombardRate() > 0 && !AI_isDoStrategy(AI_STRATEGY_AIR_BLITZ))
 		{
@@ -12988,7 +12988,7 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 			iSiegeValue /= iAttackUnits + 2 * iLimitedUnits;
 		}
 		iValue += iSiegeValue;
-		*/
+		
 		break;
 	}
 

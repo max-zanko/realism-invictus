@@ -73,4 +73,52 @@
 		<Tag>TXT_KEY_SEPARATISM_GLOBAL_EOH_OTHER</Tag>
 		<English>United against external threat (one player is at least 75% ahead of others, and the number of independent players dropped below half the starting number): %d1%</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE</Tag>
+		<English> from culture</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_RELIGION</Tag>
+		<English> from religion</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_UNITS</Tag>
+		<English> from each military unit</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_LANDMASS</Tag>
+		<English> on different landmasses</English>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_UNHAPPINESS</Tag>
+		<English> from unhappiness</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY1</Tag>
+		<English>Sovereignity definition: tribal kinship</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY2</Tag>
+		<English>Sovereignity definition: client state system</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY3</Tag>
+		<English>Sovereignity definition: feudal contract</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY4</Tag>
+		<English>Sovereignity definition: Westphalian sovereignty</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY5</Tag>
+		<English>Sovereignity definition: national self-determination</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY6</Tag>
+		<English>Sovereignity definition: international recognition</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY7</Tag>
+		<English>Sovereignity definition: supranational authorities</English>
+	</TEXT>		
 </Civ4GameText>

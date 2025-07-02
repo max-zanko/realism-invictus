@@ -19860,7 +19860,18 @@ int CvCity::getCitySeparatismTemp() const
 
 int CvCity::getCitySeparatismHappy() const
 {
-	return std::max(0,((unhappyLevel() - happyLevel()) * GC.getDefineINT("SEPARATISM_HAPPINESS")));
+	int iEraModifier = 100; 
+	int iHappyNeg = 0;
+	int iEra = GC.getGameINLINE().getSeparatismEra();
+
+	iHappyNeg = (unhappyLevel() - happyLevel()) * GC.getDefineINT("SEPARATISM_HAPPINESS");
+	
+	if (iEra > 4)
+	{
+		iHappyNeg /= 2;
+	}
+	
+	return std::max(0,iHappyNeg);
 }
 
 int CvCity::getCitySeparatismHealth() const
