@@ -2922,30 +2922,6 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_LONGBOWMAN_ARABIA</Type>
-			<Button>Art/Interface/Buttons/Units/longbowman_middle_east.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Arabia/LA_Longbow_Arabia/BerberBowman.nif</NIF>
-			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Longbow_Arabia/BerberBowman_fx.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LONGBOWMAN_AUSTRONESIA</Type>
 			<Button>Art/Interface/Buttons/Units/longbowman_india.dds</Button>
 			<fScale>0.44</fScale>
@@ -3195,54 +3171,6 @@
 			<NIF>Art/Units/Unique/Ethiopia/Ethiopian Longbowman/ethiopianlongbowmanfinalx.nif</NIF>
 			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ethiopia/Ethiopian Longbowman/ethiopianlongbowmanfinalx.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_LONGBOWMAN_FRANCE</Type>
-			<Button>Art/Interface/Buttons/Units/Longbowman_euro.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/French/LA_Longbow_France/Longbowman.nif</NIF>
-			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/French/LA_Longbow_France/Longbowman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_LONGBOWMAN_GERMAN</Type>
-			<Button>Art/Interface/Buttons/Units/Longbowman_euro.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/German/Longbowman_German/Longbowman.nif</NIF>
-			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/German/Longbowman_German/Longbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -3546,54 +3474,6 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_LONGBOWMAN_POLAND</Type>
-			<Button>Art/Interface/Buttons/Units/Longbowman_euro.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Poland/LongbowmanPoland/longbowman.nif</NIF>
-			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Poland/LongbowmanPoland/longbowman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_LONGBOWMAN_ROMAN</Type>
-			<Button>Art/Interface/Buttons/Units/Longbowman_euro.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Roman/Romanlongbow/Longbowman.nif</NIF>
-			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Roman/Romanlongbow/Longbowman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LONGBOWMAN_RUSSIA</Type>
 			<Button>Art/Interface/Buttons/Units/Longbowman.dds</Button>
 			<fScale>0.44</fScale>
@@ -3603,30 +3483,6 @@
 			<NIF>Art/Units/Unique/Russia/Longbowman_Russia/Longbowman.nif</NIF>
 			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Russia/Longbowman_Russia/Longbowman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_SPANISH_LONGBOWMAN</Type>
-			<Button>Art/Interface/Buttons/Units/Longbowman_euro.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Spain/Spanish_Longbowman/longbowman.nif</NIF>
-			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Spain/Spanish_Longbowman/longbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -3747,30 +3603,6 @@
 			<NIF>Art/Units/Unique/Mughal/Mughal Longbowman/IndianMughalBowmanBlueCoatArmored.nif</NIF>
 			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Mughal/Mughal Longbowman/IndianMughalBowmanBlueCoatArmored.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_LONGBOWMAN_DUTCH</Type>
-			<Button>Art/Interface/Buttons/Units/Longbowman.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Dutch/Longbowman_Holland/longbowman.nif</NIF>
-			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Dutch/Longbowman_Holland/longbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4338,30 +4170,6 @@
 			</AudioRunSounds>
 		</UnitArtInfo>		
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_AZTEC</Type>
-			<Button>Art/Interface/Buttons/Units/Crossbowman.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Aztec/Aztec_Crossbowman/AztecCrossbowmanfinal.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Crossbowman/AztecCrossbowmanfinal_fx.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CROSSBOWMAN_BERBER</Type>
 			<Button>Art/Interface/Buttons/Units/crossbowman_egypt.dds</Button>
 			<fScale>0.44</fScale>
@@ -4491,30 +4299,6 @@
 			<NIF>Art/Units/Unique/England/LA_Cross_England/Crossbowman.nif</NIF>
 			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/England/LA_Cross_England/Crossbowman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_ETHIOPIA</Type>
-			<Button>Art/Interface/Buttons/Units/crossbowman_africa.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ethiopia/Ethiopian Crossbowman/ethiopiancrossbowman.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ethiopia/Ethiopian Crossbowman/ethiopiancrossbowman_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4722,78 +4506,6 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_INCAN</Type>
-			<Button>Art/Interface/Buttons/Units/Crossbowman.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/inca/Inca_Crossbowman/incacrossbowman.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/inca/Inca_Crossbowman/incacrossbowmanx.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_JAPAN</Type>
-			<Button>Art/Interface/Buttons/Units/crossbowman_japan.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Japan/Crossash/Crossash.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Japan/Crossash/Crossash.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.14</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_MALI</Type>
-			<Button>Art/Interface/Buttons/Units/crossbowman_africa.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Mali/mali_crossbowman/malicrossbowmanfinal.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Mali/mali_crossbowman/malicrossbowmanfinal.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CROSSBOWMAN_MONGOL</Type>
 			<Button>Art/Interface/Buttons/Units/Crossbowman_steppe.dds</Button>
 			<fScale>0.44</fScale>
@@ -4827,30 +4539,6 @@
 			<NIF>Art/Units/Unique/Ottoman/Crossbowman_Ottoman/SeljukCrossbowmanNewShield.nif</NIF>
 			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ottoman/Crossbowman_Ottoman/SeljukCrossbowmanNewShield.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_PERSIA</Type>
-			<Button>Art/Interface/Buttons/Units/Crossbowman.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Persia/Sassanid_Crossbowman/sassanidcrossbowmanfinal.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Persia/Sassanid_Crossbowman/sassanidcrossbowmanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4986,30 +4674,6 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_ZULU</Type>
-			<Button>Art/Interface/Buttons/Units/crossbowman_africa.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Zulu/Crossbowman_Zulu/Crossbowman_African.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Zulu/Crossbowman_Zulu/Crossbowman_African_FX.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CROSSBOWMAN_BABYLON</Type>
 			<Button>Art/Interface/Buttons/Units/Crossbowman_egypt.dds</Button>
 			<fScale>0.44</fScale>
@@ -5058,30 +4722,6 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_MUGHAL</Type>
-			<Button>Art/Interface/Buttons/Units/Crossbowman_egypt.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Mughal/Crossbowman/IndianMuslimCrossbowman.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Mughal/Crossbowman/IndianMuslimCrossbowman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CROSSBOWMAN_DUTCH</Type>
 			<Button>Art/Interface/Buttons/Units/Crossbowman.dds</Button>
 			<fScale>0.44</fScale>
@@ -5106,30 +4746,6 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_NUBIA</Type>
-			<Button>Art/Interface/Buttons/Units/crossbowman_africa.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Nubia/Nubian Crossbowman/nubiancrossbowman.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Nubia/Nubian Crossbowman/nubiancrossbowman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CROSSBOWMAN_PORTUGAL_V2</Type>
 			<Button>Art/Interface/Buttons/Units/Crossbowman.dds</Button>
 			<fScale>0.44</fScale>
@@ -5139,30 +4755,6 @@
 			<NIF>Art/Units/Unique/Portugal/Crossbowman_Portugal_v2/PortugueseCrossbowman.nif</NIF>
 			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Portugal/Crossbowman_Portugal_v2/PortugueseCrossbowman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_TARTAR</Type>
-			<Button>Art/Interface/Buttons/Units/Crossbowman.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Tartar/Khazar Crossbowman/KhazarCrossbowman.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Tartar/Khazar Crossbowman/KhazarCrossbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5259,30 +4851,6 @@
 			<NIF>Art/Units/Unique/Khmer/Khmer_Crossbowman/KhmerCrossbowman.nif</NIF>
 			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Khmer/Khmer_Crossbowman/KhmerCrossbowman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_CROSSBOWMAN_MAYA</Type>
-			<Button>Art/Interface/Buttons/Units/Crossbowman.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Maya/Mayan Crossbowman/mayancrossbowmanfinal.nif</NIF>
-			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Maya/Mayan Crossbowman/mayancrossbowmanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -11882,7 +11450,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Barbarian/Barb_Militia/ancientspear.nif</NIF>
 			<KFM>Art/Units/Spearman/Spearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Barbarian/Barb_Militia/ancientspear_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Barbarian/Barb_Militia/ancientspear.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -11906,7 +11474,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Barbarian/Barb_Militia/ancientspear1.nif</NIF>
 			<KFM>Art/Units/Spearman/Spearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Barbarian/Barb_Militia/ancientspear1_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Barbarian/Barb_Militia/ancientspear1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -11930,7 +11498,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Barbarian/Barb_Militia/ancientspear2.nif</NIF>
 			<KFM>Art/Units/Spearman/Spearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Barbarian/Barb_Militia/ancientspear2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Barbarian/Barb_Militia/ancientspear2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -29159,7 +28727,7 @@
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_ARAB</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_middle_east.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Cata_Arabia/BerberHorseman.nif</NIF>
@@ -29375,7 +28943,7 @@
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_CELT</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_nordic.dds</Button>
 			<fScale>0.41</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Celt/Celtic_Horse_Companion/Horseman.nif</NIF>
@@ -29398,8 +28966,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_FINLAND</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_nordic.dds</Button>
-			<fScale>0.41</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Finland/Horse_Companion_Finland/Horse_Companion_Finland.nif</NIF>
@@ -29422,8 +28990,8 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_LITHUANIA</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_slavic.dds</Button>
-			<fScale>0.41</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Lithuania/Companion_Lithuania/knight_fx.nif</NIF>
@@ -29666,9 +29234,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ethiopia/Ethiopian Companion Cavalry/heavy_cavalry.nif</NIF>
-			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ethiopia/Ethiopian Companion Cavalry/heavy_cavalry.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Ethiopia/Ethiopian Companion Cavalry/NubianHvyCavalry.nif</NIF>
+			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Ethiopia/Ethiopian Companion Cavalry/NubianHvyCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -29686,13 +29254,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_FRANCE</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_west.dds</Button>
-			<fScale>0.42</fScale>
+			<fScale>0.45</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/French/LC_Cata_France/knight.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/French/LC_Cata_France/knight.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/French/LC_Cata_France/FrankishHeavyCavalry.nif</NIF>
+			<KFM>Art/Units/Unique_Byzantine_Cataphract/Unique_Byzantine_Cataphract.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/French/LC_Cata_France/FrankishHeavyCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -29710,13 +29278,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_FRANCE_V1</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_west.dds</Button>
-			<fScale>0.42</fScale>
+			<fScale>0.45</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/French/LC_Cata_France/knight1.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/French/LC_Cata_France/knight1.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/French/LC_Cata_France/FrankishHeavyCavalry1.nif</NIF>
+			<KFM>Art/Units/Unique_Byzantine_Cataphract/Unique_Byzantine_Cataphract.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/French/LC_Cata_France/FrankishHeavyCavalry1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -29734,13 +29302,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_FRANCE_V2</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_west.dds</Button>
-			<fScale>0.42</fScale>
+			<fScale>0.45</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/French/LC_Cata_France/knight2.nif</NIF>
-			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/French/LC_Cata_France/knight2.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/French/LC_Cata_France/FrankishHeavyCavalry2.nif</NIF>
+			<KFM>Art/Units/Unique_Byzantine_Cataphract/Unique_Byzantine_Cataphract.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/French/LC_Cata_France/FrankishHeavyCavalry2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -29926,7 +29494,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_JAPAN</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_japan.dds</Button>
-			<fScale>0.4</fScale>
+			<fScale>0.44</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -29975,7 +29543,7 @@
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_MAYA</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.85</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Maya/Mayan Heavy Cavalry/MayanHeavyCavalryfinal.nif</NIF>
@@ -30023,7 +29591,7 @@
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_OTTOMAN</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ottoman/Ghulam_Lancer/GhulamLancer.nif</NIF>
@@ -30484,7 +30052,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/Horse companion austria/Eisenritter.nif</NIF>
 			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/Horse companion austria/Eisenritter_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/Horse companion austria/Eisenritter.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

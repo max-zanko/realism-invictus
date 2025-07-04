@@ -19837,7 +19837,7 @@ int CvCity::getCitySeparatismTemp() const
 	int iI = 0;
 	long iTrueYieldRate;
 	
-	iTrueYieldRate = (getYieldRate(YIELD_COMMERCE) * 100) + getDecimalTrade();
+	iTrueYieldRate = ((getYieldRate(YIELD_COMMERCE) * 100) + getDecimalTrade()) / 100;
 	
 	for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 	{
