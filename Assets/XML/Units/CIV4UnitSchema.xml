@@ -125,6 +125,7 @@
 		<element type="iRoleCostModifier"/>
 		<!-- MOD - END - Unit Roles -->
 		<element type="bRoleLimited"/>
+		<element type="bAlternative" minOccurs="0"/>		
 		<element type="DefaultUnit"/>
 		<!-- MOD - START - Unit Roles -->
 		<element type="Roles"/>
@@ -155,6 +156,7 @@
 	<ElementType name="iRoleCostModifier" content="textOnly" dt:type="int"/>
 	<!-- MOD - END - Unit Roles -->
 	<ElementType name="bRoleLimited" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAlternative" content="textOnly" dt:type="boolean"/>	
 	<ElementType name="Special" content="textOnly"/>
 	<ElementType name="Capture" content="textOnly"/>
 	<ElementType name="Combat" content="textOnly"/>

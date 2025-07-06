@@ -19844,7 +19844,7 @@ int CvCity::getCitySeparatismTemp() const
 		BuildingTypes eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI)));
 		if (eLoopBuilding != NO_BUILDING)
 		{
-			if ((GC.getBuildingInfo(eLoopBuilding).getSeparatism() > 0) && (GC.getBuildingInfo(eLoopBuilding).getTimer() > 0))
+			if (((GC.getBuildingInfo(eLoopBuilding).getSeparatism() > 0) || (GC.getBuildingInfo(eLoopBuilding).getSeparatism() < -1)) && (GC.getBuildingInfo(eLoopBuilding).getTimer() > 0))
 			{
 				iBuilding += getNumActiveBuilding(eLoopBuilding) * GC.getBuildingInfo(eLoopBuilding).getSeparatism();
 			}

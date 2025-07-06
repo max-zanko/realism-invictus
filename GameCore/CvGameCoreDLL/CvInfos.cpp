@@ -9990,7 +9990,8 @@ m_piDetrimentTypes(NULL),
 m_iNumUnitTypes(0),
 m_piUnitTypes(NULL),
 // MOD - END - Relation Caching
-m_bRoleLimited(false)
+m_bRoleLimited(false),
+m_bAlternative(false)
 {
 }
 
@@ -10106,6 +10107,11 @@ bool CvUnitClassInfo::isRoleLimited() const
 	return m_bRoleLimited;
 }
 
+bool CvUnitClassInfo::isAlternative() const
+{
+	return m_bAlternative;
+}
+
 // MOD - START - Unit Roles
 int CvUnitClassInfo::getRoles(int i) const
 {
@@ -10153,6 +10159,7 @@ bool CvUnitClassInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - START - Unit Roles
 	pXML->GetChildXmlValByName(&m_bRoleLimited, "bRoleLimited");
 	// MOD - END - Unit Roles
+	pXML->GetChildXmlValByName(&m_bAlternative, "bAlternative");
 
 	CvString szTextVal;
 	pXML->GetChildXmlValByName(szTextVal, "DefaultUnit");

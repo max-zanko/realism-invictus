@@ -384,137 +384,137 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AMERICA_ALLIED_NATIVES_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Army Indian Scouts[COLOR_REVERT] is an American National Unit. Used wisely, this recon unit can be devastating ! It receives for free the promos "Camouflage" and "River Combat".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Army Indian Scouts[COLOR_REVERT] is an American National Unit. Used wisely, this recon unit can be devastating ! It gets free promotions "Camouflage" and "River Combat".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AMERICA_GATLING_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Gatling Gun[COLOR_REVERT] is an American National Unit. An early form of machine gun, it offers unmatched defensive support in its era. It receives for free the promos "Drill II" and "Pacification III".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Gatling Gun[COLOR_REVERT] is an American National Unit. An early form of machine gun, it offers unmatched defensive support in its era. It gets free promotions "Drill II" and "Pacification III".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARABS_MOBILE_GUARD_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Fursan[COLOR_REVERT] is an Arab National Unit. A very mobile assault unit, it receives for free the promo "Mobility".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Fursan[COLOR_REVERT] is an Arab National Unit. A very mobile assault unit, it gets free promotion "Mobility".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARABS_IRREGULAR_BEDOUIN_CAVALRY_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Irregular Cavalry[COLOR_REVERT] is an Arab National Unit. They are the desert skirmishers, raiders and scouts and receives for free the promos "Flanking I" and "Desert Combat II".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Irregular Cavalry[COLOR_REVERT] is an Arab National Unit. They are the desert skirmishers, raiders and scouts and gets free promotions "Flanking I" and "Desert Combat II".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AZTEC_EAGLE_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Eagle Warrior[COLOR_REVERT] is an Aztec National Unit. A strong hand-to-hand warrior, it receives for free the promos "Combat I" and "Hit and run".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Eagle Warrior[COLOR_REVERT] is an Aztec National Unit. A strong hand-to-hand warrior, It gets free promotions "Combat I" and "Hit and run".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BABYLON_BOWMAN_2_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Bowman[COLOR_REVERT] is a Babylonian National Unit. This early archery unit receives major bonuses against melee units and while fighting in flood plains and deserts. It receives for free the promos "Desert Combat I" and "Shock I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Bowman[COLOR_REVERT] is a Babylonian National Unit. This early archery unit receives major bonuses against melee units and while fighting in flood plains and deserts. It gets free promotions "Desert Combat I" and "Shock I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BANTU_UNIQUE_ARCHER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Maasai Moran[COLOR_REVERT] is a quick and powerful raider. Able to strike deep into enemy territory, it receives the free promos "Raider" and "Commando".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Maasai Moran[COLOR_REVERT] is a quick and powerful raider. Able to strike deep into enemy territory, it gets free promotions "Raider" and "Commando".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BERBER_BARBARY_CORSAIR_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Barbary Corsair[COLOR_REVERT] is a powerful Berber sloop like ship. It receives strong attack bonuses, as well as the free promos "Sentry" and "Leadership".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Barbary Corsair[COLOR_REVERT] is a powerful Berber sloop like ship. It gets strong attack bonuses, as well as free promotions "Sentry" and "Leadership".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BERBER_FARFANES_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Farfanes[COLOR_REVERT] is a powerful assault unit. It receives strong attack bonuses, as well as the free promos "Mercenary" and "Leadership".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Farfanes[COLOR_REVERT] is a powerful assault unit. It gets strong attack bonuses, as well as free promotions "Mercenary" and "Leadership".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BLACK_GUARD_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Farfanes[COLOR_REVERT] upgrade to the [COLOR_UNIT_TEXT]Black Guard[COLOR_REVERT]. It is not particularly strong compared to regular Line Infantry, but gets "Leadership" and "Pacification II" promos.</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Farfanes[COLOR_REVERT] upgrade to the [COLOR_UNIT_TEXT]Black Guard[COLOR_REVERT]. It is not particularly strong compared to regular Line Infantry, but gets "Leadership" and "Pacification II" promotions.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CARTHAGE_BARBARY_PIRATE_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Barbary Pirate[COLOR_REVERT] is a powerful city raider. It receives a strong city attack bonus, as well as the free promo "Amphibious".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Barbary Pirate[COLOR_REVERT] is a powerful city raider. It gets a strong city attack bonus, as well as the free promo "Amphibious".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CELT_FIANNA_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Fianna[COLOR_REVERT] are the perfect forest fighters. It receives the free promos "Woodsman II" and "Woodsman III".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Fianna[COLOR_REVERT] are the perfect forest fighters. It gets free promotions "Woodsman II" and "Woodsman III".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CELT_GAESATAE_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Gaesatae[COLOR_REVERT] are dangerous offensive melee warriors, able to take out enemy melee units from stacks in field. They receive the free promos "Guerilla I" and "Shock".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Gaesatae[COLOR_REVERT] are dangerous offensive melee warriors, able to take out enemy melee units from stacks in field. They get free promotions "Guerilla I" and "Shock".</English>
 		<German> Not translated. </German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SOUTH_CHINA_FIRE_LANCER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Firelancer[COLOR_REVERT] is the first gunpowder unit of the world. The direct ancestor of the modern-day firearms and artillery. It receives the free promos "City Raider I" and "City Garrison I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Firelancer[COLOR_REVERT] is the first gunpowder unit of the world. The direct ancestor of the modern-day firearms and artillery. It gets free promotions "City Raider I" and "City Garrison I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IRON_PAGODA_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Iron Pagoda Cavalry[COLOR_REVERT] is not only a powerful charge cavalry unit, but the only mounted unit that gets terrain defensive bonuses as well. It receives the free promos "Cover I" and "Flanking I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Iron Pagoda Cavalry[COLOR_REVERT] is not only a powerful charge cavalry unit, but the only mounted unit that gets terrain defensive bonuses as well. It gets free promotions "Cover I" and "Flanking I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EGYPT_GALATIAN_MERCENARY_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Galatikoi Kleruchoi[COLOR_REVERT] is a powerful melee unit, that can outmatch even the heaviest infantries. It receives the free promos "Mercenary" and "Shock". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Galatikoi Kleruchoi[COLOR_REVERT] is a powerful melee unit, that can outmatch even the heaviest infantries. It gets free promotions "Mercenary" and "Shock". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EGYPT_SHERDEN_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Sherden Guard[COLOR_REVERT] is an attack-oriented melee unit that is especially adapt at taking enemy chariots out. It receives the free promos "Mercenary" and "Shock". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Sherden Guard[COLOR_REVERT] is an attack-oriented melee unit that is especially adapt at taking enemy chariots out. It gets free promotions "Mercenary" and "Shock". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ENGLAND_MOW_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Man'o'War[COLOR_REVERT] is the master of the seas! It receives the free promos "Sailor Training" and "Drill I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Man'o'War[COLOR_REVERT] is the master of the seas! It gets free promotions "Sailor Training" and "Drill I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ENGLAND_ROYAL_MARINES_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]Assaulting cities and landing on foreign lands are their duties. The [COLOR_UNIT_TEXT]Royal Marines[COLOR_REVERT] receive the free promos "Amphibious" and "Urban Combat II".</English>
+		<English>[NEWLINE][TAB]Assaulting cities and landing on foreign lands are their duties. The [COLOR_UNIT_TEXT]Royal Marines[COLOR_REVERT] get free promotions "Amphibious" and "Urban Combat II".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FRANCE_FOREIGN_LEGION_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Foreign Legion[COLOR_REVERT] is a French National Unit. It receives the free promos "Lead by Warlord" and "March".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Foreign Legion[COLOR_REVERT] is a French National Unit. It gets free promotions "Lead by Warlord" and "March".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FRANCE_CAROLINGEAN_PALADIN_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Carolingean Paladin[COLOR_REVERT] is a French National Unit. It receives the free promos "Combat I" and "Flanking I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Carolingean Paladin[COLOR_REVERT] is a French National Unit. It gets free promotions "Combat I" and "Flanking I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GERMAN_FLAMETHROWER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]Cleaning a pillbox? The [COLOR_UNIT_TEXT]Flammenwerfer[COLOR_REVERT] is your solution! It receives the free promos "Pinch I" and "City Raider I".</English>
+		<English>[NEWLINE][TAB]Cleaning a pillbox? The [COLOR_UNIT_TEXT]Flammenwerfer[COLOR_REVERT] is your solution! It gets free promotions "Pinch I" and "City Raider I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GERMAN_DOPPELSOLDNER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The most powerful mercenaries of their time. The [COLOR_UNIT_TEXT]Doppelsoldner[COLOR_REVERT] receives the free promos "Mercenary" and "Shock".</English>
+		<English>[NEWLINE][TAB]The most powerful mercenaries of their time. The [COLOR_UNIT_TEXT]Doppelsoldner[COLOR_REVERT] gets free promotions "Mercenary" and "Shock".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUN_TARKAN_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Tarkan[COLOR_REVERT] is a powerful raider that can strike deep into enemy territories. It receives the free promos "Commando" and "Raider".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Tarkan[COLOR_REVERT] is a powerful raider that can strike deep into enemy territories. It gets free promotions "Commando" and "Raider".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUNGARY_HUSZAR_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Huszar[COLOR_REVERT] is an excellent recon unit capable of scouting and attacking deep inside the enemy lines. It receives for free the promos "Commando" and "Sentry".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Huszar[COLOR_REVERT] is an excellent recon unit capable of scouting and attacking deep inside the enemy lines. It gets free promotions "Commando" and "Sentry".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_INCA_CANARI_GUARD_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Canari Guard[COLOR_REVERT] is an Incan National Unit. It receives for free the promos "Drill II" and "Hit and run".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Canari Guard[COLOR_REVERT] is an Incan National Unit. It gets free promotions "Drill II" and "Hit and run".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_INCA_CHASQUI_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Chasqui[COLOR_REVERT] is an Incan National Unit, great for both scouting and boosting productivity in cities. It receives for free the promos "Hit-and-run" and "March".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Chasqui[COLOR_REVERT] is an Incan National Unit, great for both scouting and boosting productivity in cities. It gets free promotions "Hit-and-run" and "March".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -524,27 +524,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_INDIA_SRENI_WARRIOR_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Sreni Pattya Yoddaha[COLOR_REVERT] is a powerful mercenary that needs no resources. It receives for free the promos "Mercenary" and "Cover I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Sreni Pattya Yoddaha[COLOR_REVERT] is a powerful mercenary that needs no resources. It gets free promotions "Mercenary" and "Cover I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MUGHAL_SIEGE_ELEPHANT_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Siege Howdah[COLOR_REVERT] is a Mughal National Unit. It receives for free the promos "Land Tactics" and "City Raider I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Siege Howdah[COLOR_REVERT] is a Mughal National Unit. It gets free promotions "Land Tactics" and "City Raider I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ISRAEL_ZEALOT_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Zealot[COLOR_REVERT] is a strong, cheap and quickly built defensive unit. It receives for free the promotions "City Garrison I" and "City Garrison IV".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Zealot[COLOR_REVERT] is a strong, cheap and quickly built defensive unit. It gets free promotions "City Garrison I" and "City Garrison IV".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_JAPAN_KENSEI_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Kensei[COLOR_REVERT] is one of the best melee units. It receives for free the promotion "Blitz".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Kensei[COLOR_REVERT] is one of the best melee units. It gets free promotion "Blitz".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_JAPAN_WOKOU_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Wokou[COLOR_REVERT] is a powerful pirate. It receives for free the promotions "City Raider I" and "Amphibious".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Wokou[COLOR_REVERT] is a powerful pirate. It gets free promotions "City Raider I" and "Amphibious".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -554,97 +554,97 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOREA_KOBUKSON_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Kobukson[COLOR_REVERT] is a powerful coastal ship. It receives for free the promotions "Combat I" and "Drill I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Kobukson[COLOR_REVERT] is a powerful coastal ship. It gets free promotions "Combat I" and "Drill I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HWARANG_KOREA_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Hwarang[COLOR_REVERT] is a powerful archer unit. It receives for free the promotions "Patrols I" and "Drill IV".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Hwarang[COLOR_REVERT] is a powerful archer unit. It gets free promotions "Patrols I" and "Drill IV".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MALI_TUAREG_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Tuareg Camel Rider[COLOR_REVERT] is a Sahelian National Unit. It receives for free the promos "Desert Combat I" and "Desert Combat II".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Tuareg Camel Rider[COLOR_REVERT] is a Sahelian National Unit. It gets free promotions "Desert Combat I" and "Desert Combat II".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MAYA_HOLKAN_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Holkan[COLOR_REVERT] is the first Mayan National Unit.It receives for free the promos "Pacification I" and "Woodsman III".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Holkan[COLOR_REVERT] is the first Mayan National Unit.It gets free promotions "Pacification I" and "Woodsman III".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MAYA_HORNET_THROWERS_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Hornet Throwers[COLOR_REVERT] is the second Mayan National Unit.It receives for free the promos "Drill II" and "Hit-and-run".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Hornet Throwers[COLOR_REVERT] is the second Mayan National Unit. It gets free promotions "Drill II" and "Hit-and-run".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MONGOL_TREBUCHET_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Mobile Trebuchet[COLOR_REVERT] is a Mongol National Unit. It receives for free the promos "Engineer Corps" and "Siege Engineering III".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Mobile Trebuchet[COLOR_REVERT] is a Mongol National Unit. It gets free promotions "Engineer Corps" and "Siege Engineering III".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_NUBIA_MEDJAY_ARCHER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Medjay[COLOR_REVERT] is a powerful archer. It receives the free promos "City Garrison I" and "Drill I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Medjay[COLOR_REVERT] is a powerful archer. It gets free promotions "City Garrison I" and "Drill I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_OTTOMAN_TIMARIOT_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Timariot[COLOR_REVERT] is an Turkish National Unit. It receives for free the promos "Raider" and "Flanking I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Timariot[COLOR_REVERT] is an Turkish National Unit. It gets free promotions "Raider" and "Flanking I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PERSIA_IMMORTAL_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Immortals[COLOR_REVERT] is a Persian National Unit. It receives for free the promos "March" and "Combat I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Immortals[COLOR_REVERT] is a Persian National Unit. It gets free promotions "March" and "Combat I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PERSIA_ARMOURED_WAR_ELEPHANT_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Elephantes Kataphraktoi[COLOR_REVERT] is a Persian National Unit. It receives for free the promo "Cover".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Elephantes Kataphraktoi[COLOR_REVERT] is a Persian National Unit. It gets free promotion "Cover".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ROME_SWISS_GUARD_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Swiss Guard[COLOR_REVERT] is a strong Roman defensive unit. It receives for free the promos "City Garrison I" and "City Garrison IV".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Swiss Guard[COLOR_REVERT] is a strong Roman defensive unit. It gets free promotions "City Garrison I" and "City Garrison IV".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POLAND_WINGED_HUSSAR_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Winged Hussar[COLOR_REVERT] is a strong Polish mounted unit. It receives for free the promos "Flanking I" and "Pinch I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Winged Hussar[COLOR_REVERT] is a strong Polish mounted unit. It gets free promotions "Flanking I" and "Pinch I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_RUSSIA_KATYUSHA_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Katyusha[COLOR_REVERT] is a powerful Russian siege unit. It receives for free the promos "Siege Bombardment I" and "Siege Bombardment II".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Katyusha[COLOR_REVERT] is a powerful Russian siege unit. It gets free promotions "Siege Bombardment I" and "Siege Bombardment II".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_RUSSIA_GULYAY_GOROD_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Gulyay Gorod[COLOR_REVERT] is a Russian mobile fortress. It receives for free the promos "Siege Bombardment I" and "City Raider I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Gulyay Gorod[COLOR_REVERT] is a Russian mobile fortress. It gets free promotions "Siege Bombardment I" and "City Raider I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_RUSSIA_SMERCH_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]BM-30 Smerch[COLOR_REVERT] is a powerful Russian siege unit. It receives for free the promos "Siege Bombardment I" and "Siege Bombardment II".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]BM-30 Smerch[COLOR_REVERT] is a powerful Russian siege unit. It gets free promotions "Siege Bombardment I" and "Siege Bombardment II".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SIBERIAN_CHIEFTAIN_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Siberian Chieftain[COLOR_REVERT] is a Siberian National Unit. It receives for free the promos "City Raider I" and "Leadership".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Siberian Chieftain[COLOR_REVERT] is a Siberian National Unit. It gets free promotions "City Raider I" and "Leadership".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPAIN_TERCIO_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]Spanish [COLOR_UNIT_TEXT]Tercio[COLOR_REVERT] combines the strength of Musketman and Pikeman. Excellent unit vs mounted units and also to some extend vs. Melee. It receives for free the promos "Formation I" and "Drill IV". </English>
+		<English>[NEWLINE][TAB]Spanish [COLOR_UNIT_TEXT]Tercio[COLOR_REVERT] combines the strength of Musketman and Pikeman. Excellent unit vs mounted units and also to some extent vs. Melee. It gets free promotions "Formation I" and "Drill IV". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_VIKING_KAROLIN_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Carolean[COLOR_REVERT] is a Scandinavian National Unit. It receives for free the promos "Drill I" and "Pinch I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Carolean[COLOR_REVERT] is a Scandinavian National Unit. It gets free promotions "Drill I" and "Pinch I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_VIKING_ARCHIPELAGO_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Skargardsflottan[COLOR_REVERT] is a Scandinavian National Unit. It receives for free the promos "Gunboat", "Drill II" and "Expert Pilot".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Skargardsflottan[COLOR_REVERT] is a Scandinavian National Unit. It gets free promotions "Gunboat", "Drill II" and "Expert Pilot".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -654,7 +654,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IRREGULARS_AMERICA_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Minuteman[COLOR_REVERT] is an American Unit. It receives for free the promos "Land Tactics" and "Drill II".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Minuteman[COLOR_REVERT] is an American Unit. It gets free promotions "Land Tactics" and "Drill II".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -664,12 +664,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PARAMILITARY_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Paramilitary[COLOR_REVERT] is a cheap and no resource needed unit. It's the most modern of this line.</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Paramilitary[COLOR_REVERT] is a cheap and no resource needed unit. It is the most advanced irregular unit.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ROME_BALLISTA_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Ballista[COLOR_REVERT] is a strong Roman artillery unit. It receives for free the promos "Pacification I" and "Land Tactics".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Ballista[COLOR_REVERT] is a strong Roman artillery unit. It gets free promotions "Pacification I" and "Land Tactics".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -719,7 +719,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FOOT_KNIGHT_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]Even dismounted, the [COLOR_UNIT_TEXT]Foot Knight[COLOR_REVERT] stays an impressive opponent. He is the best infantry you can have until gunpowder.</English>
+		<English>[NEWLINE][TAB]Even dismounted, the [COLOR_UNIT_TEXT]Foot Knight[COLOR_REVERT] stays an impressive opponent. It is the strongest melee infantry.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -749,7 +749,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPANISH_CONQUISTADOR_2_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Conquistador[COLOR_REVERT] is a very powerful Spanish National Unit. Opponent's low tech units aren't able to resist, even walled in cities. It receives for free the promos "Sentry I" and "March". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Conquistador[COLOR_REVERT] is a very powerful Spanish National Unit. Opponent's low tech units aren't able to resist, even walled in cities. It gets free promotions "Sentry I" and "March". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -769,7 +769,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PERSIA_ZHAYEDAN_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Zhayedan[COLOR_REVERT] is an elite Persian offensive heavy cavalry. It receives for free the promos "Combat I" and "March". Ancient [COLOR_UNIT_TEXT]Immortals[COLOR_REVERT] can be upgraded to [COLOR_UNIT_TEXT]Zhayedan[COLOR_REVERT]. </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Zhayedan[COLOR_REVERT] is an elite Persian offensive heavy cavalry. It gets free promotions "Combat I" and "March". Ancient [COLOR_UNIT_TEXT]Immortals[COLOR_REVERT] can be upgraded to [COLOR_UNIT_TEXT]Zhayedan[COLOR_REVERT]. </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -874,12 +874,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_VIKING_BESERKER_STRATEGY_2</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Berserker[COLOR_REVERT] is a powerful Viking National Unit. It starts with the free promo "Amphibious" and is especially strong against melee and mounted units.</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Berserker[COLOR_REVERT] is a powerful Viking National Unit. It gets free promotions "Amphibious" and is especially strong against melee and mounted units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMENIA_HEAVY_COMPANION_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Zrahakir Aspet[COLOR_REVERT] is a powerful Armenian National Unit. It starts with the free promos "Shock" and "Tactics".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Zrahakir Aspet[COLOR_REVERT] is a powerful Armenian National Unit. It gets free promotionss "Shock" and "Tactics".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -889,22 +889,22 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KNIGHT_TEMPLAR_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Knight Templar[COLOR_REVERT] is a powerful European National Unit. It starts with the free promo "Shock" and "Combat I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Knight Templar[COLOR_REVERT] is a powerful European National Unit. It gets free promotions "Shock" and "Combat I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_REALM_KNIGHT_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Realm Host[COLOR_REVERT] is a powerful European National Unit. It starts with the free promo "Shock" and "Combat I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Realm Host[COLOR_REVERT] is a powerful European National Unit. It gets free promotions "Shock" and "Combat I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KNIGHT_HOSPITALIER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Knight Hospitaller[COLOR_REVERT] is a powerful European National Unit. It starts with the free promo "Combat I" and "Medic I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Knight Hospitaller[COLOR_REVERT] is a powerful European National Unit. It gets free promotions "Combat I" and "Medic I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHIVALRIC_KNIGHT_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Chivalric Knight[COLOR_REVERT] is a powerful European National Unit. It starts with the free promo "Combat I" and "Formation I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Chivalric Knight[COLOR_REVERT] is a powerful European National Unit. It gets free promotions "Combat I" and "Formation I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -929,32 +929,32 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DRAVIDIAN_ROMAN_MERCENARY_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Roman Mercenary[COLOR_REVERT] is a powerful Dravidian National Unit. It receives for free the promos "Mercenary" and "Shock". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Roman Mercenary[COLOR_REVERT] is a powerful Dravidian National Unit. It gets free promotions "Mercenary" and "Shock". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DRAVIDIAN_ROCKET_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Mysorean Rocket[COLOR_REVERT] is a powerful Dravidian National Unit. It receives for free the promos "Drill II" and "Pinch". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Mysorean Rocket[COLOR_REVERT] is a powerful Dravidian National Unit. It gets free promotions "Drill II" and "Pinch". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_APACHE_RAIDERS_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Apache Raiders[COLOR_REVERT] is a powerful Apache National Unit. It can quickly be built thanks to food production and receives for free the promos "Camouflage" and "Drill II". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Apache Raiders[COLOR_REVERT] is a powerful Apache National Unit. It can quickly be built thanks to food production and gets free promotions "Camouflage" and "Drill II". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHEROKEE_RAIDERS_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Cherokee Raiders[COLOR_REVERT] is a powerful Cherokee National Unit. It can quickly be built thanks to food production and receives for free the promos "Forward Observers" and "River Combat". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Cherokee Raiders[COLOR_REVERT] is a powerful Cherokee National Unit. It can quickly be built thanks to food production and gets free promotions "Forward Observers" and "River Combat". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SIOUX_RAIDERS_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Sioux Raiders[COLOR_REVERT] is a powerful Sioux National Unit. It can quickly be built thanks to food production and receives for free the promos "Camouflage" and "Loose Formation". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Sioux Raiders[COLOR_REVERT] is a powerful Sioux National Unit. It can quickly be built thanks to food production and gets free promotions "Camouflage" and "Loose Formation". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DRAVIDIAN_AAIVU_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Aaivu[COLOR_REVERT] is a powerful Dravidian National Unit. It receives for free the promos "Combat I" and "Amphibious". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Aaivu[COLOR_REVERT] is a powerful Dravidian National Unit. It gets free promotions "Combat I" and "Amphibious". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -969,7 +969,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CELTIC_CLANSMEN_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Highland Clansmen[COLOR_REVERT]are a unique Celtic National Unit. It receives for free the promos "Shock I" and "Guerilla I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Highland Clansmen[COLOR_REVERT]are a unique Celtic National Unit. It gets free promotions "Shock I" and "Guerilla I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -994,7 +994,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_INDIA_PATA_WARRIOR_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Patta Warrior[COLOR_REVERT] is a powerful Indian National Unit. It receives for free promos "Combat I" and "Formation I". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Patta Warrior[COLOR_REVERT] is a powerful Indian National Unit. It gets free promotions "Combat I" and "Formation I". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1004,57 +1004,57 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PORTUGAL_BANDEIRANTES_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Bandeirantes[COLOR_REVERT] is a powerful Brazilian National Unit. It receives for free the promos "Hit and Run" and "Sentry I" and can also act as a settler. </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Bandeirantes[COLOR_REVERT] is a powerful Brazilian National Unit. It gets free promotions "Hit and Run" and "Sentry I" and can also act as a settler. </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PORTUGAL_MARINES_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Regiment of the Navy[COLOR_REVERT] is a powerful Portuguese National Unit. It receives for free the promos "City Raider II" and "Amphibious". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Regiment of the Navy[COLOR_REVERT] is a powerful Portuguese National Unit. It gets free promotions "City Raider II" and "Amphibious". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EGYPT_SAQALIBA_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Saqaliba[COLOR_REVERT] is a Egyptian melee unit that can outmatch most of the heaviest infantries. It receives free promos "Mercenary" and "Shock". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Saqaliba[COLOR_REVERT] is a Egyptian melee unit that can outmatch most of the heaviest infantries. It gets free promotions "Mercenary" and "Shock". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ZULU_SANGOMA_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Sangoma[COLOR_REVERT] is a powerful Zulu National Unit. It receives free promos "Medic I" and "March". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Sangoma[COLOR_REVERT] is a powerful Zulu National Unit. It gets free promotions "Medic I" and "March". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ZULU_IMPI_STRATEGY_2</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Impi[COLOR_REVERT] is a powerful Zulu National Unit. It receives free promos "Tactics" and "Hit and run". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Impi[COLOR_REVERT] is a powerful Zulu National Unit. It gets free promotions "Tactics" and "Hit and run". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MONGOL_NAFFATUN_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Naffatun[COLOR_REVERT] is a powerful Mongol early [COLOR_UNIT_TEXT]Grenadier[COLOR_REVERT]. It receives free promos "Shock" and "Formation". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Naffatun[COLOR_REVERT] is a powerful Mongol early [COLOR_UNIT_TEXT]Grenadier[COLOR_REVERT]. It gets free promotions "Shock" and "Formation". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POLAND_LISOWCZYK_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Lisowczyk[COLOR_REVERT] is a Polish National Unit. It ignores civilization borders and receives free promos "Leadership" and "Raider". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Lisowczyk[COLOR_REVERT] is a Polish National Unit. It ignores civilization borders and gets free promotions "Leadership" and "Raider". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GREECE_HYAPIST_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Hypaspistai[COLOR_REVERT] are a Greek National Unit. It receives free promotion "Shock I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Hypaspistai[COLOR_REVERT] are a Greek National Unit. It gets free promotion "Shock I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GREEK_PHALANX_2_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Homoioi[COLOR_REVERT] are a Greek National Unit. It receives free promotion "Land Tactics". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Homoioi[COLOR_REVERT] are a Greek National Unit. It gets free promotion "Land Tactics". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GREECE_VESTIARITAI_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Vasilika Tagmata[COLOR_REVERT] is a Greek National Unit. It receives free promotion "Combat I". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Vasilika Tagmata[COLOR_REVERT] is a Greek National Unit. It gets free promotion "Combat I". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GREECE_VARANGIAN_GUARD_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Varangian Guard[COLOR_REVERT] is a Greek National Unit. It receives free promotion "Shock I". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Varangian Guard[COLOR_REVERT] is a Greek National Unit. It gets free promotion "Shock I". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1064,12 +1064,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHINA_TREASURE_SHIP_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Treasure Ship[COLOR_REVERT] is a Chinese National Unit. It receives free promotions "Sentry I" and "Flanking I". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Treasure Ship[COLOR_REVERT] is a Chinese National Unit. It gets free promotions "Sentry I" and "Flanking I". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TAIWAN_IRON_TROOP_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Iron Troop[COLOR_REVERT] is a Taiwanese National Unit. It receives free promotions "Mercenary" and "Combat I". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Iron Troop[COLOR_REVERT] is a Taiwanese National Unit. It gets free promotions "Mercenary" and "Combat I". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1079,22 +1079,22 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARMENIA_URARTU_GUARD_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Urartu Royal Guard[COLOR_REVERT] is an Armenian National Unit. It receives free promotions "Combat I" and "Shock I". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Urartu Royal Guard[COLOR_REVERT] is an Armenian National Unit. It gets free promotions "Combat I" and "Shock I". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ETHIOPIA_MEHAL_SEFARI_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Mehal Sefari[COLOR_REVERT] is an Ethiopian National Unit. It receives free promotions "Pinch I" and "City Garrison IV". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Mehal Sefari[COLOR_REVERT] is an Ethiopian National Unit. It gets free promotions "Pinch I" and "City Garrison IV". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ETHIOPIA_KEBUR_ZABAGNA_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Kebur Zabagna[COLOR_REVERT] is an Ethiopian National Unit. It receives free promotions "Pinch I" and "City Garrison IV". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Kebur Zabagna[COLOR_REVERT] is an Ethiopian National Unit. It gets free promotions "Pinch I" and "City Garrison IV". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MALI_AMAZON_DAHOMEY_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Dahomey Amazons[COLOR_REVERT] are a Sahelian National Unit. It receives free promotions "Suppressive Fire" and "Hit and run". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Dahomey Amazons[COLOR_REVERT] are a Sahelian National Unit. It gets free promotions "Suppressive Fire" and "Hit and run". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1154,22 +1154,22 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AUSTRIA_GRENZER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Grenzer[COLOR_REVERT] is an Austrian National Unit. It receives the free promotions "Hit and run" and "Drill IV". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Grenzer[COLOR_REVERT] is an Austrian National Unit. It gets free promotions "Hit and run" and "Drill IV". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TEXAS_VOLUNTEERS_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Texan Volunteers[COLOR_REVERT] are a Texan National Unit. It receives the free promotions "City Garrison IV" and "Drill II". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Texan Volunteers[COLOR_REVERT] are a Texan National Unit. It gets free promotions "City Garrison IV" and "Drill II". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TEXAS_RANGER_MOUNTED_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Texas Rangers[COLOR_REVERT] is a Texan National Unit. It receives the free promotions "Blitz" and "Tactics". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Texas Rangers[COLOR_REVERT] is a Texan National Unit. It gets free promotions "Blitz" and "Tactics". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_UKRAINE_SERDYUK_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Serdyuk[COLOR_REVERT] is a Ukrainian National Unit. It receives the free promotions "Mercenary" and "Combat I". </English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Serdyuk[COLOR_REVERT] is a Ukrainian National Unit. It gets free promotions "Mercenary" and "Combat I". </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1199,52 +1199,52 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PONTUS_THORAKITAI_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Thorakitai[COLOR_REVERT] is a Pontus National Unit. It receives for free the promotion "Loose Formation".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Thorakitai[COLOR_REVERT] is a Pontus National Unit. It gets free promotion "Loose Formation".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_VILLISTAS_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Llaneros[COLOR_REVERT] is a Gran Colombian National unit. It has the free promos "Formation" and "Commando".</English>
+		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Llaneros[COLOR_REVERT] is a Gran Colombian National unit. It gets free promotions "Formation" and "Commando".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HALYCH_VOLHYNIA_KINGS_RETINUE_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Ducal Retinue[COLOR_REVERT] is a Lithuanian National unit. It has the free promos "Combat I" and "Flanking I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Ducal Retinue[COLOR_REVERT] is a Lithuanian National unit. It gets free promotions "Combat I" and "Flanking I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUNGARY_FEKETE_SEREG_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Fekete Sereg[COLOR_REVERT] is a Hungarian National unit. It has the free promos "Mercenary" and "Leadership".</English>
+		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Fekete Sereg[COLOR_REVERT] is a Hungarian National unit. It gets free promotions "Mercenary" and "Leadership".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FINLAND_SISSI_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Sissi[COLOR_REVERT] is a powerful Finnish National unit. It has the free promos "Sentry I" and "March".</English>
+		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Sissi[COLOR_REVERT] is a powerful Finnish National unit. It gets free promotions "Sentry I" and "March".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ETHIOPIAN_OROMO_WARRIOR_2_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Oromo Warrior[COLOR_REVERT] is a powerful Ethiopian National unit. It has the free promos "Drill II" and "Drill III".</English>
+		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Oromo Warrior[COLOR_REVERT] is a powerful Ethiopian National unit. It gets free promotions "Drill II" and "Drill III".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SOUTH_CHINA_PEN_HUO_QI_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Pen Huo Qi[COLOR_REVERT] is a powerful, but costly, South Chinese National unit. It has the free promos "Land Tactics" and "Shock I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Pen Huo Qi[COLOR_REVERT] is a powerful, but costly, South Chinese National unit. It gets free promotions "Land Tactics" and "Shock I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_VENICE_GALLIOT_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]War Galleass[COLOR_REVERT] is a powerful Venetian National unit. It provides the free promos "Combat I" and "Flanking I" and can sail in rival territories.</English>
+		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]War Galleass[COLOR_REVERT] is a powerful Venetian National unit. It gets free promotions "Combat I" and "Flanking I" and can sail in rival territories.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TRANSOXIANA_BACTRIAN_RIDER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Bactrian Rider[COLOR_REVERT] is the early Transoxian National unit. It has the free promos "Formation I" and "Shock I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Bactrian Rider[COLOR_REVERT] is the early Transoxian National unit. It gets free promotions "Formation I" and "Shock I".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_TRANSOXIANA_TURKOMAN_RAIDER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Turkoman Raider[COLOR_REVERT] is the late Transoxian National unit. It has the free promos "Commando" and "Raider".</English>
+		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Turkoman Raider[COLOR_REVERT] is the late Transoxian National unit. It gets free promotions "Commando" and "Raider".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1264,12 +1264,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AUSTRONESIA_OUTRIGGER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Outrigger[COLOR_REVERT] is a typical Austronesian primitive ship. It receives for free the promos "Sentry I" and "Flanking I" and is available very early.</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Outrigger[COLOR_REVERT] is a typical Austronesian primitive ship. It gets free promotions "Sentry I" and "Flanking I" and is available very early.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AUSTRONESIA_PEPPER_FUSILIER_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Prajurit Wirobrojo[COLOR_REVERT] is an Austronesian National Unit. It receives for free the promos "Pinch I" and "Patriotism".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Prajurit Wirobrojo[COLOR_REVERT] is an Austronesian National Unit. It gets free promotions "Pinch I" and "Patriotism".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1609,12 +1609,12 @@
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AZTEC_JAGUAR_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Jaguar Warrior[COLOR_REVERT] is an Aztec National Unit. A strong hand-to-hand warrior, it receives for free the promos "Woodsman I" and "Shock".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Jaguar Warrior[COLOR_REVERT] is an Aztec National Unit. A strong hand-to-hand warrior, It gets free promotions "Woodsman I" and "Shock".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_OTTOMAN_JANISSARY_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Janissary[COLOR_REVERT] is a Turkish National Unit. It receives for free the promos "Drill I" and "Drill II".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Janissary[COLOR_REVERT] is a Turkish National Unit. It gets free promotions "Drill I" and "Drill II".</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1649,7 +1649,7 @@
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CARTHAGE_NUMIDIAN_CAVALRY_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Numidian Cavalry[COLOR_REVERT] is an effective light cavalry unit that can hold its own against melee units but especially deadly against recon units and ranged cavalry. It receives for free the promos "Flanking I" and "Patrols I".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]Numidian Cavalry[COLOR_REVERT] is an effective light cavalry unit that can hold its own against melee units but especially deadly against recon units and ranged cavalry. It gets free promotions "Flanking I" and "Patrols I".</English>
 		<German> Not translated. </German>
 	</TEXT>	
 	<TEXT>
@@ -1699,7 +1699,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_EGYPT_WARCHARIOT_STRATEGY</Tag>
-		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]War Chariot[COLOR_REVERT] is a hard-hitting early cavalry unit. It receives for free the promos "Flanking I" and "Desert Combat II".</English>
+		<English>[NEWLINE][TAB]The [COLOR_UNIT_TEXT]War Chariot[COLOR_REVERT] is a hard-hitting early cavalry unit. It gets free promotions "Flanking I" and "Desert Combat II".</English>
 		<German> Not translated. </German>
 	</TEXT>	
 	<TEXT>
@@ -1720,6 +1720,11 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER_STRATEGY</Tag>
 		<English>[NEWLINE][TAB]Use [COLOR_UNIT_TEXT]Workers[COLOR_REVERT] to improve the land around your cities and build roads that help establish trade routes.</English>
+		<German> Not translated. </German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NU_LIPKA_TATAR_STRATEGY</Tag>
+		<English>[NEWLINE][TAB]The [COLOR_BUILDING_TEXT]Lipka Tatar[COLOR_REVERT] is a powerful Lithuanian National unit. It gets free promotions "Mobility" and "Flanking I" and can target siege units in stacks outside cities.</English>
 		<German> Not translated. </German>
 	</TEXT>	
 </Civ4GameText>

@@ -732,6 +732,7 @@ void CyInfoPythonInterface1()
 		.def("getRoleCostModifier", &CvUnitClassInfo::getRoleCostModifier, "int ()")
 		// MOD - END - Unit Roles
 		.def("getDefaultUnitIndex", &CvUnitClassInfo::getDefaultUnitIndex, "int ()")
+		.def("isAlternative", &CvUnitClassInfo::isAlternative, "bool ()")		
 		// MOD - START - Relation Caching
 		.def("getRepresentativeUnit", &CvUnitClassInfo::getRepresentativeUnit, "int ()")
 		// MOD - START - Aid

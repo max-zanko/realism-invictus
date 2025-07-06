@@ -1157,6 +1157,15 @@
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NU_LIPKA_TATAR</Tag>
+		<English>Lipka Tatar</English>
+		<German>
+			<Text>Lipka Tatar</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
 	</TEXT>		
   <!-- END:   UNITCLASS_BARBARIAN_ONLY -->
 </Civ4GameText>

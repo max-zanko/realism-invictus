@@ -733,6 +733,7 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>1000</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
+			<bAlternative>1</bAlternative>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_DEFENSIVE</Role>
@@ -6233,6 +6234,7 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
+			<bAlternative>1</bAlternative>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
@@ -6252,6 +6254,7 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
+			<bAlternative>1</bAlternative>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>
@@ -6271,6 +6274,7 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<iRoleCostModifier>500</iRoleCostModifier>
 			<bRoleLimited>0</bRoleLimited>
+			<bAlternative>1</bAlternative>
 			<DefaultUnit>NONE</DefaultUnit>
 			<Roles>
 				<Role>UNITROLE_HEAVY</Role>

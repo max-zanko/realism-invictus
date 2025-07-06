@@ -2296,6 +2296,7 @@ public:
 	int getNumUnitTypes() const; // Exposed to Python
 	// MOD - END - Relation Caching
 	bool isRoleLimited() const;
+	bool isAlternative() const;	
 
 	// Arrays
 
@@ -2342,6 +2343,7 @@ protected:
 	int m_iNumUnitTypes;
 	// MOD - END - Relation Caching
 	bool m_bRoleLimited;
+	bool m_bAlternative;	
 
 	// Arrays
 

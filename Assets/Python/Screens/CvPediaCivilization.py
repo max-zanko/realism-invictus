@@ -156,7 +156,7 @@ class CvPediaCivilization(CvPediaPage.CvPediaPage):
 				pLoopUnit = gc.getUnitInfo(eLoopUnit)
 				if (not pLoopUnit.isUniqueUnit()):
 					eDefaultUnit = gc.getUnitClassInfo(eLoopUnitClass).getDefaultUnitIndex()
-					if (eDefaultUnit > -1 and eLoopUnit != eDefaultUnit):
+					if ((eDefaultUnit > -1 and eLoopUnit != eDefaultUnit) or (gc.getUnitClassInfo(eLoopUnitClass).isAlternative() and eLoopUnit != -1)):
 						if ePlayer != -1:
 							szButton = gc.getPlayer(ePlayer).getUnitButton(eLoopUnit)
 						else:

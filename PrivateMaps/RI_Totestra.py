@@ -4873,66 +4873,72 @@ class BonusPlacer :
 
 
 	def PlotCanHaveBonus(self, plot, eBonus, bIgnoreLatitude, bIgnoreArea):
-		#This function is like CvPlot::canHaveBonus but will ignore blocking features and checks for a valid area.
+		#This function is like CvPlot::canHaveBonus but will
+		#ignore blocking features and checks for a valid area. 
+		gc = CyGlobalContext()
+		featureForest = gc.getInfoTypeForString("FEATURE_FOREST")
 		if eBonus == BonusTypes.NO_BONUS:
 			return True
 		if plot.getBonusType(TeamTypes.NO_TEAM) != BonusTypes.NO_BONUS:
 			return False
-
-		#################################################
-		## MongooseMod 3.5 BEGIN
-		#################################################
-
-		gc = CyGlobalContext()
-		bonusInfo = gc.getBonusInfo(eBonus)
-		if plot.getFeatureType() != FeatureTypes.NO_FEATURE:
-			if not bonusInfo.isFeature(plot.getFeatureType()) or  not bonusInfo.isFeatureTerrain(plot.getTerrainType()):
-				return False
-		elif plot.isPeak():
-			if not bonusInfo.isTerrain(plot.getTerrainType()) and not bonusInfo.isFeatureTerrain(plot.getTerrainType()):
-				return False
-		else:
-			if not bonusInfo.isTerrain(plot.getTerrainType()):
-				return False
-		if plot.isFlatlands():
-			if not bonusInfo.isFlatlands():
-				return False
-		elif plot.isHills():
-			if not bonusInfo.isHills():
-				return False
-		elif plot.isPeak():
+		if plot.isPeak() == True:
 			return False
-
-		#################################################
-		## MongooseMod 3.5 END
-		#################################################
-
-		if bonusInfo.isNoRiverSide():
-			if plot.isRiverSide():
+		bonusInfo = gc.getBonusInfo(eBonus)
+		#Here is the change from canHaveBonus. Forest does not block bonus
+		requiresForest = bonusInfo.isFeature(featureForest)
+		plotIsForest = plot.getFeatureType() == featureForest
+		#To avoid silk and spices on ice/tundra
+		if plotIsForest and requiresForest:
+			if bonusInfo.isFeatureTerrain(plot.getTerrainType()) == False:
+				return False
+		#now that bonuses that require forest are dealt with, count forest
+		#as no feature
+		else:
+			if plot.getFeatureType() != FeatureTypes.NO_FEATURE and not plotIsForest:
+				if bonusInfo.isFeature(plot.getFeatureType()) == False:
+					return False           
+				if bonusInfo.isFeatureTerrain(plot.getTerrainType()) == False:
+					return False              
+			else:
+				if bonusInfo.isTerrain(plot.getTerrainType()) == False:
+					return False
+				
+		if plot.isHills() == True:
+			if bonusInfo.isHills() == False:
+				return False
+		if plot.isFlatlands() == True:
+			if bonusInfo.isFlatlands() == False:
+				return False
+		if bonusInfo.isNoRiverSide() == True:
+			if plot.isRiverSide() == True:
 				return False
 		if bonusInfo.getMinAreaSize() != -1:
 			if plot.area().getNumTiles() < bonusInfo.getMinAreaSize():
 				return False
-		if not bIgnoreLatitude:
+		if bIgnoreLatitude == False:
 			if plot.getLatitude() > bonusInfo.getMaxLatitude():
 				return False
 			if plot.getLatitude() < bonusInfo.getMinLatitude():
 				return False
-		if not plot.isPotentialCityWork():
+		if plot.isPotentialCityWork() == False:
 			return False
-		if bonusInfo.isOneArea() and not bIgnoreArea:
+		
+		if (bIgnoreArea == False and bonusInfo.isOneArea() == True and mc.spreadResources == False):
 			areaID = plot.getArea()
 			areaFound = False
-			i = self.bonusDict[eBonus]
-			areaList = self.bonusList[i].areaList
-			for n in range(len(areaList)):
-				if areaList[n] == areaID:
-					areaFound = True
-					break
-			if not areaFound:
+			for i in range(len(self.bonusList)):
+				if self.bonusList[i].eBonus == eBonus:
+					areaList = self.bonusList[i].areaList
+					for n in range(len(areaList)):
+						if areaList[n] == areaID:
+							areaFound = True
+							break
+					if areaFound == True:
+						break
+			if areaFound == False:
 				return False
-		return True
 
+		return True
 
 	def CalculateNumBonusesToAdd(self, eBonus):
 		#This is like the function in CvMapGenerator except it uses
