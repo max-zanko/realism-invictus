@@ -407,20 +407,20 @@ class CvMilitaryAdvisor:
 											*BugDll.widgetVersion(2, "WIDGET_LEADERHEAD_RELATIONS", iLoopPlayer, pLoopPlayer.getID(),
 																WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, pLoopPlayer.getID()))
 				# show WHEOOH
-				# if bWHEOOH:
-					# sWHEOOH = u" %c" % CyGame().getSymbolID(FontSymbols.OCCUPATION_CHAR)
-				# else:
-					# sWHEOOH = ""
+				if bWHEOOH:
+					sWHEOOH = u" %c" % CyGame().getSymbolID(FontSymbols.OCCUPATION_CHAR)
+				else:
+					sWHEOOH = ""
 				# K-Mod
-				if bWHEOOH and not bCurrentWar:
-					self.iconGrid.addIcon(iRow, self.Col_Curr_Wars,
-											ArtFileMgr.getInterfaceArtInfo("QUESTION_MARK").getPath(), # which symbol to use...
-											#"Art/Interface/Buttons/Civilizations/Barbarian.dds",
-											#ArtFileMgr.getInterfaceArtInfo("INTERFACE_RESISTANCE").getPath(),
-											32, WidgetTypes.WIDGET_GENERAL, -1)
-					self.iconGrid.addIcon(iRow, self.Col_WillDeclareOn,
-											ArtFileMgr.getInterfaceArtInfo("QUESTION_MARK").getPath(),
-											32, WidgetTypes.WIDGET_GENERAL, -1)
+				# if bWHEOOH and not bCurrentWar:
+					# self.iconGrid.addIcon(iRow, self.Col_Curr_Wars,
+											# ArtFileMgr.getInterfaceArtInfo("QUESTION_MARK").getPath(), # which symbol to use...
+											# #"Art/Interface/Buttons/Civilizations/Barbarian.dds",
+											# ArtFileMgr.getInterfaceArtInfo("INTERFACE_RESISTANCE").getPath(),
+											# 32, WidgetTypes.WIDGET_GENERAL, -1)
+					# self.iconGrid.addIcon(iRow, self.Col_WillDeclareOn,
+											# ArtFileMgr.getInterfaceArtInfo("QUESTION_MARK").getPath(),
+											# 32, WidgetTypes.WIDGET_GENERAL, -1)
 				# K-Mod end
 				
 				# show possible trade embargos
@@ -431,7 +431,7 @@ class CvMilitaryAdvisor:
 											*BugDll.widgetVersion(2, "WIDGET_LEADERHEAD_RELATIONS", iLoopPlayer, pLoopPlayer.getID(),
 																WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, pLoopPlayer.getID()))
 
-				#self.iconGrid.setText(iRow, self.Col_WHEOOH, sWHEOOH, 3)
+				self.iconGrid.setText(iRow, self.Col_WHEOOH, sWHEOOH, 3)
 
 				# add the threat index
 				self.Grid_ThreatIndex(iRow, iLoopPlayer, bCurrentWar, bWHEOOH)
@@ -446,7 +446,7 @@ class CvMilitaryAdvisor:
 		
 		(
 			self.Col_Leader,
-			#self.Col_WHEOOH,
+			self.Col_WHEOOH,
 			self.Col_WEnemy,
 			self.Col_Threat,
 			self.Col_Curr_Wars,
@@ -454,14 +454,14 @@ class CvMilitaryAdvisor:
 			self.Col_WillEmbargo,
 			self.Col_Vassals,
 			self.Col_DefPacts,
-		) = range(8) # was 9
+		) = range(9) 
 		if (not bVassals):
 			# shift over 1 to make room for vassals column
 			self.Col_DefPacts -= 1
 		
 		if (not bVassals and not bDefPacts):
 			columns = ( IconGrid_BUG.GRID_ICON_COLUMN,
-						#IconGrid_BUG.GRID_TEXT_COLUMN,
+						IconGrid_BUG.GRID_TEXT_COLUMN,
 						IconGrid_BUG.GRID_ICON_COLUMN,
 						IconGrid_BUG.GRID_STACKEDBAR_COLUMN,
 						IconGrid_BUG.GRID_MULTI_LIST_COLUMN,
@@ -469,7 +469,7 @@ class CvMilitaryAdvisor:
 						IconGrid_BUG.GRID_MULTI_LIST_COLUMN)
 		if (bVassals and bDefPacts):
 			columns = ( IconGrid_BUG.GRID_ICON_COLUMN,
-						#IconGrid_BUG.GRID_TEXT_COLUMN,
+						IconGrid_BUG.GRID_TEXT_COLUMN,
 						IconGrid_BUG.GRID_ICON_COLUMN,
 						IconGrid_BUG.GRID_STACKEDBAR_COLUMN,
 						IconGrid_BUG.GRID_MULTI_LIST_COLUMN,
@@ -479,7 +479,7 @@ class CvMilitaryAdvisor:
 						IconGrid_BUG.GRID_MULTI_LIST_COLUMN)
 		else:
 			columns = ( IconGrid_BUG.GRID_ICON_COLUMN,
-						#IconGrid_BUG.GRID_TEXT_COLUMN,
+						IconGrid_BUG.GRID_TEXT_COLUMN,
 						IconGrid_BUG.GRID_ICON_COLUMN,
 						IconGrid_BUG.GRID_STACKEDBAR_COLUMN,
 						IconGrid_BUG.GRID_MULTI_LIST_COLUMN,
@@ -502,7 +502,7 @@ class CvMilitaryAdvisor:
 
 		# set headings
 		self.iconGrid.setHeader(self.Col_Leader, "", 3)
-		#self.iconGrid.setHeader(self.Col_WHEOOH, "", 3)
+		self.iconGrid.setHeader(self.Col_WHEOOH, "", 3)
 		self.iconGrid.setHeader(self.Col_WEnemy, localText.getText("TXT_KEY_MILITARY_SITREP_ENEMY", ()), 3)
 		self.iconGrid.setHeader(self.Col_Threat, localText.getText("TXT_KEY_MILITARY_SITREP_THREAT_INDEX", ()), 3)
 		self.iconGrid.setHeader(self.Col_Curr_Wars, localText.getText("TXT_KEY_MILITARY_SITREP_WARS_ACTIVE", ()), 3)
@@ -516,13 +516,13 @@ class CvMilitaryAdvisor:
 			self.iconGrid.setHeader(self.Col_DefPacts, localText.getText("TXT_KEY_MILITARY_SITREP_DEFPACTS", ()), 3)
 
 		self.iconGrid.createColumnGroup("", 1)
-		#self.iconGrid.createColumnGroup("", 1) # wheooh
+		self.iconGrid.createColumnGroup("", 1) # wheooh
 		self.iconGrid.createColumnGroup(localText.getText("TXT_KEY_MILITARY_SITREP_WORST", ()), 1)
 		self.iconGrid.createColumnGroup("", 1)
 		self.iconGrid.createColumnGroup(localText.getText("TXT_KEY_MILITARY_SITREP_WARS", ()), 2)
 		self.iconGrid.createColumnGroup(localText.getText("TXT_KEY_MILITARY_SITREP_POSSIBLE_EMBARGOS_1", ()), 1)
 
-		#self.iconGrid.setTextColWidth(self.Col_WHEOOH, 25)
+		self.iconGrid.setTextColWidth(self.Col_WHEOOH, 25)
 		self.iconGrid.setStackedBarColWidth(self.Col_Threat, 120)
 				
 		gridWidth = self.iconGrid.getPrefferedWidth()

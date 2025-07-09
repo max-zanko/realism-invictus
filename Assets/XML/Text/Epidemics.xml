@@ -61,13 +61,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GLOBAL_EPIDEMIC_MODIFIER</Tag>
-		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in empire</English>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] im Imperium</German>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in All Cities</English>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in allen Städten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER</Tag>
-		<English>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in empire</English>
-		<German>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] im Imperium</German>
+		<English>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in All Cities</English>
+		<German>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in allen Städten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_EPIDEMIC_MODIFIER</Tag>
