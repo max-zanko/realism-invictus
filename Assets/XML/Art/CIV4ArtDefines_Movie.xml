@@ -240,13 +240,6 @@
 			<Path>Art/Movies/mausoleum.bik</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
-		<!--
-		<MovieArtInfo>
-			<Type>ART_DEF_MOVIE_EVOLUTION</Type>
-			<Path>Art/Movies/evolution.bik</Path>
-			<KFM>None</KFM>
-		</MovieArtInfo>
-		-->
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_TSUKIJI</Type>
 			<Path>Art/Movies/tsukiji.bik</Path>
@@ -597,11 +590,6 @@
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_MOTHERLAND</Type>
 			<Path>Art/Movies/MotherlandCalls.bik</Path>
-			<KFM>None</KFM>
-		</MovieArtInfo>
-		<MovieArtInfo>
-			<Type>ART_DEF_MOVIE_MAGNA_CARTA</Type>
-			<Path>Art/Movies/MagnaCarta.bik</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
@@ -1199,6 +1187,11 @@
 			<Type>ART_DEF_MOVIE_GREENWICH</Type>
 			<Path>Art/Movies/greenwich.bik</Path>
 			<KFM>None</KFM>
-		</MovieArtInfo>			
+		</MovieArtInfo>	
+		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_HIMEJI</Type>
+			<Path>Art/Movies/himeji.bik</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
 	</MovieArtInfos>
 </Civ4ArtDefines>

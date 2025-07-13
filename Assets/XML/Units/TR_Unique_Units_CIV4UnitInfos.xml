@@ -16727,7 +16727,7 @@
 			<bAlwaysHostile>0</bAlwaysHostile>
 			<UnitClassUpgrades>
 				<UnitClassUpgrade>
-					<UnitClassUpgradeType>UNITCLASS_CUIRASSIER</UnitClassUpgradeType>
+					<UnitClassUpgradeType>UNITCLASS_CAVALRY</UnitClassUpgradeType>
 					<bUnitClassUpgrade>1</bUnitClassUpgrade>
 				</UnitClassUpgrade>
 			</UnitClassUpgrades>
@@ -16769,7 +16769,7 @@
 				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
-			<ObsoleteTech>TECH_INFANTRY_MOBILITY</ObsoleteTech>
+			<ObsoleteTech>NONE</ObsoleteTech>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>

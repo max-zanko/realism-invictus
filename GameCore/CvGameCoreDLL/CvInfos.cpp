@@ -10342,6 +10342,7 @@ m_iHolyCity(NO_RELIGION),
 m_iReligionType(NO_RELIGION),
 m_iStateReligion(NO_RELIGION),
 m_iPrereqReligion(NO_RELIGION),
+m_iRequiredGameOption(NO_GAMEOPTION),
 m_iPrereqCorporation(NO_CORPORATION),
 m_iFoundsCorporation(NO_CORPORATION),
 m_iGlobalReligionCommerce(0),
@@ -10350,6 +10351,8 @@ m_iGreatPeopleUnitClass(NO_UNITCLASS),
 m_iGreatPeopleRateChange(0),
 m_iConquestProbability(0),
 m_iMaintenanceModifier(0),
+m_iVassalMilitaryModifier(0),
+m_bNoVassalUpkeep(false),
 m_iWarWearinessModifier(0),
 m_iGlobalWarWearinessModifier(0),
 m_iEnemyWarWearinessModifier(0),
@@ -10422,6 +10425,7 @@ m_iOutsideCityCongestionThresholdChange(0),
 // MOD - START - Unique Buildings
 m_bUniqueBuilding(false),
 // MOD - END - Unique Buildings
+m_bRequiredGameOptionOn(false),
 m_bIgnoreWorks(false),
 // MOD - START - Military Disciplines
 m_bMilitaryDiscipline(false),
@@ -11174,6 +11178,16 @@ int CvBuildingInfo::getMaintenanceModifier() const
 	return m_iMaintenanceModifier;
 }
 
+int CvBuildingInfo::getVassalMilitaryModifier() const
+{
+	return m_iVassalMilitaryModifier;
+}
+
+bool CvBuildingInfo::isNoVassalUpkeep() const
+{
+	return m_bNoVassalUpkeep;
+}
+
 int CvBuildingInfo::getWarWearinessModifier() const
 {
 	return m_iWarWearinessModifier;
@@ -11462,6 +11476,16 @@ bool CvBuildingInfo::isUniqueBuilding() const
 	return m_bUniqueBuilding;
 }
 // MOD - END - Unique Buildings
+
+int CvBuildingInfo::getRequiredGameOption() const
+{
+	return m_iRequiredGameOption;
+}
+
+bool CvBuildingInfo::isRequiredGameOptionOn() const
+{
+	return m_bRequiredGameOptionOn;
+}
 
 // MOD - START - Great Works
 bool CvBuildingInfo::isGreatWork() const
@@ -12966,6 +12990,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iReligionType);
 	stream->Read(&m_iStateReligion);
 	stream->Read(&m_iPrereqReligion);
+	stream->Read(&m_iRequiredGameOption);	
 	stream->Read(&m_iPrereqCorporation);
 	stream->Read(&m_iFoundsCorporation);
 	stream->Read(&m_iGlobalReligionCommerce);
@@ -12974,6 +12999,8 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iGreatPeopleRateChange);
 	stream->Read(&m_iConquestProbability);
 	stream->Read(&m_iMaintenanceModifier);
+	stream->Read(&m_iVassalMilitaryModifier);
+	stream->Read(&m_bNoVassalUpkeep);	
 	stream->Read(&m_iWarWearinessModifier);
 	stream->Read(&m_iGlobalWarWearinessModifier);
 	stream->Read(&m_iEnemyWarWearinessModifier);
@@ -13021,6 +13048,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	// MOD - START - Unique Buildings
 	stream->Read(&m_bUniqueBuilding);
 	// MOD - END - Unique Buildings
+	stream->Read(&m_bRequiredGameOptionOn);	
 	stream->Read(&m_bIgnoreWorks);	
 	// MOD - START - Military Disciplines
 	stream->Read(&m_bMilitaryDiscipline);
@@ -13728,6 +13756,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iReligionType);
 	stream->Write(m_iStateReligion);
 	stream->Write(m_iPrereqReligion);
+	stream->Write(m_iRequiredGameOption);	
 	stream->Write(m_iPrereqCorporation);
 	stream->Write(m_iFoundsCorporation);
 	stream->Write(m_iGlobalReligionCommerce);
@@ -13736,6 +13765,8 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iGreatPeopleRateChange);
 	stream->Write(m_iConquestProbability);
 	stream->Write(m_iMaintenanceModifier);
+	stream->Write(m_iVassalMilitaryModifier);
+	stream->Write(m_bNoVassalUpkeep);	
 	stream->Write(m_iWarWearinessModifier);
 	stream->Write(m_iGlobalWarWearinessModifier);
 	stream->Write(m_iEnemyWarWearinessModifier);
@@ -13781,6 +13812,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	// MOD - START - Unique Buildings
 	stream->Write(m_bUniqueBuilding);
 	// MOD - END - Unique Buildings
+	stream->Write(m_bRequiredGameOptionOn);	
 	stream->Write(m_bIgnoreWorks);	
 	// MOD - START - Military Disciplines
 	stream->Write(m_bMilitaryDiscipline);
@@ -14232,6 +14264,9 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "PrereqReligion");
 	m_iPrereqReligion = pXML->FindInInfoClass(szTextVal);
 
+	pXML->GetChildXmlValByName(szTextVal, "RequiredGameOption");
+	m_iRequiredGameOption = pXML->FindInInfoClass(szTextVal);
+
 	pXML->GetChildXmlValByName(szTextVal, "PrereqCorporation");
 	m_iPrereqCorporation = pXML->FindInInfoClass(szTextVal);
 
@@ -14312,6 +14347,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - START - Unique Buildings
 	pXML->GetChildXmlValByName(&m_bUniqueBuilding, "bUniqueBuilding");
 	// MOD - END - Unique Buildings
+	pXML->GetChildXmlValByName(&m_bRequiredGameOptionOn, "bRequiredGameOptionOn");	
 	pXML->GetChildXmlValByName(&m_bIgnoreWorks, "bIgnoreWorks");	
 	// MOD - START - Military Disciplines
 	pXML->GetChildXmlValByName(&m_bMilitaryDiscipline, "bMilitaryDiscipline");
@@ -14378,6 +14414,8 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iAreaFreeSpecialist, "iAreaFreeSpecialist");
 	pXML->GetChildXmlValByName(&m_iGlobalFreeSpecialist, "iGlobalFreeSpecialist");
 	pXML->GetChildXmlValByName(&m_iMaintenanceModifier, "iMaintenanceModifier");
+	pXML->GetChildXmlValByName(&m_iVassalMilitaryModifier, "iVassalMilitaryModifier");
+	pXML->GetChildXmlValByName(&m_bNoVassalUpkeep, "bNoVassalUpkeep");	
 	pXML->GetChildXmlValByName(&m_iWarWearinessModifier, "iWarWearinessModifier");
 	pXML->GetChildXmlValByName(&m_iGlobalWarWearinessModifier, "iGlobalWarWearinessModifier");
 	pXML->GetChildXmlValByName(&m_iEnemyWarWearinessModifier, "iEnemyWarWearinessModifier");

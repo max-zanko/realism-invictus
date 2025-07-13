@@ -7199,25 +7199,30 @@ int CvCity::calculateNumCitiesMaintenanceTimes100() const
 	iNumCitiesPercent *= GC.getHandicapInfo(getHandicapType()).getNumCitiesMaintenancePercent();
 	iNumCitiesPercent /= 100;
 
-	int iNumVassalCities = 0;
-	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
-	{
-		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
-		if (kLoopPlayer.getTeam() != getTeam() && GET_TEAM(kLoopPlayer.getTeam()).isVassal(getTeam()))
-		{
-			iNumVassalCities += kLoopPlayer.getNumCities();
-		}
-	}
 
-	iNumVassalCities /= std::max(1, GET_TEAM(getTeam()).getNumMembers());
-/*
-** K-Mod, 04/sep/10, karadoc
-** Reduced vassal maintenace and removed maintenace cap
-*/
-	/* original BTS code
-	int iNumCitiesMaintenance = (GET_PLAYER(getOwnerINLINE()).getNumCities() + iNumVassalCities) * iNumCitiesPercent;
-	iNumCitiesMaintenance = std::min(iNumCitiesMaintenance, GC.getHandicapInfo(getHandicapType()).getMaxNumCitiesMaintenance() * 100); */
-	int iNumCitiesMaintenance = (GET_PLAYER(getOwnerINLINE()).getNumCities() + iNumVassalCities / 2) * iNumCitiesPercent;
+		int iNumVassalCities = 0;
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+		{
+			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (kLoopPlayer.getTeam() != getTeam() && GET_TEAM(kLoopPlayer.getTeam()).isVassal(getTeam()))
+			{
+				iNumVassalCities += kLoopPlayer.getNumCities();
+			}
+		}
+
+		iNumVassalCities /= std::max(1, GET_TEAM(getTeam()).getNumMembers());
+		if (GET_PLAYER(getOwnerINLINE()).isNoVassalUpkeep())
+		{
+			iNumVassalCities = 0;
+		}
+	/*
+	** K-Mod, 04/sep/10, karadoc
+	** Reduced vassal maintenace and removed maintenace cap
+	*/
+		/* original BTS code
+		int iNumCitiesMaintenance = (GET_PLAYER(getOwnerINLINE()).getNumCities() + iNumVassalCities) * iNumCitiesPercent;
+		iNumCitiesMaintenance = std::min(iNumCitiesMaintenance, GC.getHandicapInfo(getHandicapType()).getMaxNumCitiesMaintenance() * 100); */
+		int iNumCitiesMaintenance = (GET_PLAYER(getOwnerINLINE()).getNumCities() + iNumVassalCities / 2) * iNumCitiesPercent;
 /*
 ** K-Mod end
 */
@@ -9046,7 +9051,7 @@ void CvCity::changeFeatureProduction(int iChange)
 
 int CvCity::getMilitaryProductionModifier()	const													
 {
-	return m_iMilitaryProductionModifier;
+	return (m_iMilitaryProductionModifier + GET_PLAYER(getOwnerINLINE()).getGlobalMilitaryProduction());
 }
 
 

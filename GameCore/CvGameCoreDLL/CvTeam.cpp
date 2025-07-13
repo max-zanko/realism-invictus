@@ -1153,6 +1153,21 @@ void CvTeam::processBuilding(BuildingTypes eBuilding, int iChange)
 		}
 	}
 
+	if (GC.getBuildingInfo(eBuilding).getVassalMilitaryModifier() > 0)
+	{
+		for (int iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+			if (kLoopPlayer.isAlive())
+			{
+				if (GET_TEAM(kLoopPlayer.getTeam()).isVassal(getID()))
+				{
+					kLoopPlayer.changeGlobalMilitaryProduction(GC.getBuildingInfo(eBuilding).getVassalMilitaryModifier() * iChange);
+				}
+			}
+		}		
+	}
+
 	changeEnemyWarWearinessModifier(GC.getBuildingInfo(eBuilding).getEnemyWarWearinessModifier() * iChange);
 }
 

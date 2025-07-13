@@ -2620,15 +2620,15 @@
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
-			<Type>BUILDINGCLASS_MAGNA_CARTA</Type>
-			<Description>TXT_KEY_BUILDING_MAGNA_CARTA</Description>
+			<Type>BUILDINGCLASS_HIMEJI</Type>
+			<Description>TXT_KEY_BUILDING_HIMEJI</Description>
 			<iMaxGlobalInstances>1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iExtraPlayerInstances>0</iExtraPlayerInstances>
 			<bNoLimit>0</bNoLimit>
 			<bMonument>0</bMonument>
-			<DefaultBuilding>BUILDING_MAGNA_CARTA</DefaultBuilding>
+			<DefaultBuilding>BUILDING_HIMEJI</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
@@ -2919,20 +2919,6 @@
 			<DefaultBuilding>BUILDING_COPERNICUS</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>
-		<!--
-		<BuildingClassInfo>
-			<Type>BUILDINGCLASS_EVOLUTION</Type>
-			<Description>TXT_KEY_BUILDING_EVOLUTION</Description>
-			<iMaxGlobalInstances>1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iExtraPlayerInstances>0</iExtraPlayerInstances>
-			<bNoLimit>0</bNoLimit>
-			<bMonument>0</bMonument>
-			<DefaultBuilding>BUILDING_EVOLUTION</DefaultBuilding>
-			<VictoryThresholds/>
-		</BuildingClassInfo>
-		-->
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_WOMAN</Type>
 			<Description>TXT_KEY_BUILDING_WOMAN</Description>

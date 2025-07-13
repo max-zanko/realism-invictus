@@ -2491,6 +2491,8 @@ public:
 	int getGreatPeopleRateChange() const;				// Exposed to Python
 	int getConquestProbability() const;				// Exposed to Python
 	int getMaintenanceModifier() const;				// Exposed to Python
+	int getVassalMilitaryModifier() const;	
+	bool isNoVassalUpkeep() const;		
 	int getWarWearinessModifier() const;				// Exposed to Python
 	int getGlobalWarWearinessModifier() const;				// Exposed to Python
 	int getEnemyWarWearinessModifier() const;				// Exposed to Python
@@ -2570,6 +2572,8 @@ public:
 	// MOD - START - Unique Buildings
 	bool isUniqueBuilding() const; // Exposed to Python
 	// MOD - END - Unique Buildings
+	int getRequiredGameOption() const;		
+	bool isRequiredGameOptionOn() const;	
 	// MOD - START - Great Works
 	bool isGreatWork() const; // Exposed to Python
 	// MOD - START - Great Works
@@ -2938,6 +2942,7 @@ protected:
 	int m_iReligionType;
 	int m_iStateReligion;
 	int m_iPrereqReligion;
+	int m_iRequiredGameOption;	
 	int m_iPrereqCorporation;
 	int m_iFoundsCorporation;
 	int m_iGlobalReligionCommerce;
@@ -2946,6 +2951,8 @@ protected:
 	int m_iGreatPeopleRateChange;
 	int m_iConquestProbability;
 	int m_iMaintenanceModifier;
+	int m_iVassalMilitaryModifier;
+	bool m_bNoVassalUpkeep;	
 	int m_iWarWearinessModifier;
 	int m_iGlobalWarWearinessModifier;
 	int m_iEnemyWarWearinessModifier;
@@ -3025,6 +3032,7 @@ protected:
 	// MOD - START - Unique Buildings
 	bool m_bUniqueBuilding;
 	// MOD - END - Unique Buildings
+	bool m_bRequiredGameOptionOn;	
 	bool m_bIgnoreWorks;	
 	// MOD - START - Military Disciplines
 	bool m_bMilitaryDiscipline;

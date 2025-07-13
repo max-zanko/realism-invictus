@@ -151,15 +151,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_EVOLUTION</Tag>
-		<English>Theory of Evolution</English>
-		<German>
-			<Text>Evolutionstheorie</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_COPERNICUS</Tag>
 		<English>Uraniborg</English>
 		<German>
@@ -2762,13 +2753,22 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_SOLAR_CULT_JAPAN</Tag>
+		<English>Nikko Tosho-gu</English>
+		<German>
+			<Text>Nikko Tosho-gu</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HIMEJI</Tag>
 		<English>Himeji Castle</English>
 		<German>
 			<Text>Burg Himeji</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-	</TEXT>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BARBARIAN_CAMP</Tag>
 		<English>Barbarian Camp</English>
@@ -3988,15 +3988,6 @@
 		<English>Motherland Calls</English>
 		<German>
 			<Text>Mutter-Heimat-Statue</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_MAGNA_CARTA</Tag>
-		<English>Magna Carta</English>
-		<German>
-			<Text>Magna Carta</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>

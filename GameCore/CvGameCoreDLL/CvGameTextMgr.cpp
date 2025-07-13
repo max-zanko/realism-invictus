@@ -1223,6 +1223,20 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 		szString.append(gDLL->getText("TXT_KEY_UNIT_HELP_AIR_RANGE", pUnit->airRange()));
 	}
 
+	if (pUnit->airCombatLimit() < GC.getMAX_HIT_POINTS() && pUnit->baseCombatStr() > 0 && pUnit->airCombatLimit() > 0)
+	{
+		if (pUnit->getDomainType() == DOMAIN_AIR)
+		{
+			szTempBuffer.append(NEWLINE);
+			szTempBuffer.append(gDLL->getText("TXT_KEY_UNIT_AIR_COMBAT_LIMIT", (100 * pUnit->airCombatLimit()) / GC.getMAX_HIT_POINTS()));
+		}
+		else
+		{
+			szTempBuffer.append(NEWLINE);
+			szTempBuffer.append(gDLL->getText("TXT_KEY_UNIT_AIR_COMBAT_LIMIT_LAND", (100 * pUnit->airCombatLimit()) / GC.getMAX_HIT_POINTS()));
+		}		
+	}
+
 	eBuild = pUnit->getBuildType();
 
 	if (eBuild != NO_BUILD)
@@ -10340,6 +10354,20 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		}
 	}
 
+	if (kUnit.getAirCombatLimit() < GC.getMAX_HIT_POINTS() && (kUnit.getCombat() + kUnit.getAirCombat()) > 0 && kUnit.getAirCombatLimit() > 0)
+	{
+		if (kUnit.getDomainType() == DOMAIN_AIR)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_AIR_COMBAT_LIMIT", (100 * kUnit.getAirCombatLimit()) / GC.getMAX_HIT_POINTS()));
+		}
+		else
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_AIR_COMBAT_LIMIT_LAND", (100 * kUnit.getAirCombatLimit()) / GC.getMAX_HIT_POINTS()));
+		}		
+	}
+
 	if (kUnit.isGoldenAge())
 	{
 		szBuffer.append(NEWLINE);
@@ -12868,6 +12896,18 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_MAINT_MOD", kBuilding.getMaintenanceModifier()));
 	}
+	
+	if (kBuilding.getVassalMilitaryModifier() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_VASSAL_MILITARY", kBuilding.getVassalMilitaryModifier()));
+	}
+
+	if (kBuilding.isNoVassalUpkeep())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_NO_VASSAL_UPKEEP"));
+	}	
 
 	if (kBuilding.getHurryAngerModifier() != 0)
 	{
@@ -14473,6 +14513,23 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 			}
 		}
 
+		if (kBuilding.getRequiredGameOption() != NO_GAMEOPTION)
+		{
+			bool bActiveOption = (GC.getGameINLINE().isOption((GameOptionTypes) kBuilding.getRequiredGameOption()) != kBuilding.isRequiredGameOptionOn());
+			
+			if (kBuilding.isRequiredGameOptionOn())
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText(bActiveOption ? "TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_ACTIVE" : "TXT_KEY_BUILDING_REQUIRES_GAMEOPTION", GC.getGameOptionInfo((GameOptionTypes)(kBuilding.getRequiredGameOption())).getDescription()));
+			}
+			else
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText(bActiveOption ? "TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_OFF_ACTIVE" : "TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_OFF", GC.getGameOptionInfo((GameOptionTypes)(kBuilding.getRequiredGameOption())).getDescription()));					
+			}		
+			
+		}	
+
 		if (bCivilopediaText)
 		{
 			if (kBuilding.getVictoryPrereq() != NO_VICTORY)
@@ -14480,7 +14537,7 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_VICTORY", GC.getVictoryInfo((VictoryTypes)(kBuilding.getVictoryPrereq())).getTextKeyWide()));
 			}
-
+			
 			if (kBuilding.getMaxStartEra() != NO_ERA)
 			{
 				szBuffer.append(NEWLINE);

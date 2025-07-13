@@ -4427,11 +4427,6 @@
 		<ArtRef Name="building:LSYSTEM_SPAIN_TEMPLE">
 			<Scale>0.25</Scale>
 		</ArtRef>
-		<!--
-		<ArtRef Name="building:LSYSTEM_EVOLUTION">
-			<Scale>0.8</Scale>
-		</ArtRef>
-		-->
 		<ArtRef Name="building:LSYSTEM_BLAST">
 			<Scale>0.7</Scale>
 		</ArtRef>

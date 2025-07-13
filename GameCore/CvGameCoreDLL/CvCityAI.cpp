@@ -4640,6 +4640,26 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 				
 				iValue += iTempValue;
 			}
+			
+			if (kBuilding.isNoVassalUpkeep())
+			{
+				int iNumVassalCities = 0;
+				for (int iI = 0; iI < MAX_TEAMS; iI++)
+				{
+					if (GET_TEAM((TeamTypes)iI).isAlive())
+					{
+						if (GET_TEAM((TeamTypes)iI).isVassal(getTeam()))
+						{
+							iNumVassalCities += GET_TEAM((TeamTypes)iI).getNumCities();
+						}
+					}
+				}	
+				// even if we have no vassals, we might want to get more in the future 
+				int iTempValue = 25;
+				iTempValue += 50 * iNumVassalCities / iNumCities;
+				
+				iValue += iTempValue;
+			}
 		}
 
 		if ((iFocusFlags & BUILDINGFOCUS_SPECIALIST) || (iPass > 0))

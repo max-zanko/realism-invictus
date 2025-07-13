@@ -582,10 +582,6 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_MOHENJO_DARO</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -1765,10 +1761,6 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_HUMAN_GENOME</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -2966,10 +2958,6 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_HUMAN_GENOME</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -4184,10 +4172,6 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_MOHENJO_DARO</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -5358,10 +5342,6 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_HUMAN_GENOME</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -6563,10 +6543,6 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_HUMAN_GENOME</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -8423,10 +8399,6 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_MOHENJO_DARO</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -10018,10 +9990,6 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_MOHENJO_DARO</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -11200,10 +11168,6 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_HUMAN_GENOME</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -12435,10 +12399,6 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_MOHENJO_DARO</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -13610,10 +13570,6 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_HUMAN_GENOME</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -14825,10 +14781,6 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_MOHENJO_DARO</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -16032,10 +15984,6 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_HUMAN_GENOME</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MAGNA_CARTA</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>

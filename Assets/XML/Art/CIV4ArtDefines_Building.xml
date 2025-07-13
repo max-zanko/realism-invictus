@@ -2898,18 +2898,6 @@
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/uraniborg.dds</Button>
 		</BuildingArtInfo>
-		<!--
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_EVOLUTION</Type>
-			<LSystem>LSYSTEM_EVOLUTION</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.0</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Evolution/Evolution.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Evolution.dds</Button>
-		</BuildingArtInfo>
-		-->
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_WOMAN</Type>
 			<LSystem>LSYSTEM_WOMAN</LSystem>
@@ -5239,10 +5227,20 @@
 			<bAnimated>0</bAnimated>
 			<fScale>3.6</fScale>
 			<fInterfaceScale>0.8</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/HOLY_PLACES/himeji/forts.nif</NIF>
+			<NIF>Art/Structures/Buildings/HOLY_PLACES/Toshogu/toshogu.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/toshogu.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_HIMEJI</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>3.6</fScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/himeji/forts.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/himeji_castle.dds</Button>
-		</BuildingArtInfo>
+		</BuildingArtInfo>		
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_AGRICULTURAL_DEPOT</Type>
 			<LSystem>LSYSTEM_2x2</LSystem>
@@ -5342,16 +5340,6 @@
 			<NIF>Art/Structures/Buildings/motherland/motherland.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Motherland.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_MAGNA_CARTA</Type>
-			<LSystem>LSYSTEM_2x2</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>0.8</fScale>
-			<fInterfaceScale>1.6</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/magna_carta/magna_carta.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/magna_carta.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_MOHENJO_DARO</Type>

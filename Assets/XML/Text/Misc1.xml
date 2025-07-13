@@ -1884,37 +1884,31 @@
 		<Tag>TXT_KEY_CONCEPT_FENGAGE</Tag>
 		<English>Air Superiority</English>
 		<German>Jägereinsatz</German>
-		<Finnish>Fighter Engagement</Finnish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_FENGAGE_PEDIA</Tag>
 		<English>[H1]Air Superiority[\H1][PARAGRAPH:2]Air Superiority allows fighters to attack enemy fighters in the air.[PARAGRAPH:2]</English>
 		<German>[H1]]Jägereinsatz[\H1][PARAGRAPH:2]Jägereinsatz ermöglicht es Jägern, feindliche Jäger in der Luft oder am Boden anzugreifen.[PARAGRAPH:2]</German>
-		<Finnish>[H1]Fighter Engagement[\H1][PARAGRAPH:2]Fighter Engagement allows fighters to attack enemy fighters in the air or on the ground.[PARAGRAPH:2]</Finnish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE</Tag>
 		<English>Air Superiority</English>
 		<German>Jägereinsatz</German>
-		<Finnish>Fighter Engagement</Finnish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE</Tag>
 		<English>Air Superiority</English>
 		<German>Jägereinsatz</German>
-		<Finnish>Fighter Engagement</Finnish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IS_FIGHTER_ENGAGE</Tag>
 		<English>Can be used for Air Superiority</English>
 		<German>Kann Jägereinsatz durchführen</German>
-		<Finnish>Fighter Engagement</Finnish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE_HELP</Tag>
 		<English>&quot;Air Superiority&quot; allows fighters to attack enemy fighters in the air.</English>
 		<German>&quot;Jägereinsatz&quot; ermöglicht es Jägern, feindliche Jäger in der Luft oder am Boden anzugreifen</German>
-		<Finnish>&quot;Fighter Engagement&quot; allows fighters to attack enemy fighters in the air or on the ground.</Finnish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_FENGAGE</Tag>
@@ -1926,7 +1920,6 @@
 		<Tag>TXT_KEY_MISSION_FENGAGE_HELP</Tag>
 		<English>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</English>
 		<German>Wählen Sie eine Jägereinheit, wählen Sie die Jägereinsatzmission und anschließend die feindliche Einheit, die angegriffen werden soll.</German>
-		<Finnish>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</Finnish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_ALLIANCES</Tag>
@@ -1986,4 +1979,62 @@
 		<Italian>La tua unit&#224; %s1_UnitName ha distrutto l'unit&#224; nemica %s2_EnUName; tua prob.: %s3_Odds%%!</Italian>
 		<Spanish>[NUM1:Vuestro:Vuestra:Vuestros:Vuestras] %s1_UnitName [NUM1:ha:ha:han:han] destruido [NUM2:un:una:unos:unas] %s2_EnUName; vuestra prob.: %s3_Odds%%.</Spanish>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AIR_COMBAT_LIMIT</Tag>
+		<English>[ICON_BULLET]Maximum %d1%% damage to enemy on air strike</English>
+		<French>[ICON_BULLET]D&#233;g&#226;ts de %d1%% maximum inflig&#233;s &#224; l'ennemi lors d'une frappe aérienne</French>
+		<German>[ICON_BULLET]Maximal %d1%% Angriffsschaden bei Luftangriff</German>
+		<Italian>[ICON_BULLET]Al massimo %d1%% di danni al nemico per attacco aereo</Italian>
+		<Spanish>[ICON_BULLET]Da&#241;o m&#225;ximo de %d1%% al enemigo en ataque aéreo</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AIR_COMBAT_LIMIT_LAND</Tag>
+		<English>[ICON_BULLET]Maximum %d1%% damage to enemy on ranged attack</English>
+		<French>[ICON_BULLET]D&#233;g&#226;ts de %d1%% maximum inflig&#233;s &#224; l'ennemi lors d'une attaque à distance</French>
+		<German>[ICON_BULLET]Maximal %d1%% Angriffsschaden bei Fernangriff</German>
+		<Italian>[ICON_BULLET]Al massimo %d1%% di danni al nemico per attacco a distanza</Italian>
+		<Spanish>[ICON_BULLET]Da&#241;o m&#225;ximo de %d1%% al enemigo en ataque a distancia</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION</Tag>
+		<English>[ICON_BULLET]"%s1_Name" Game Option must be Enabled</English>
+		<French>[ICON_BULLET]Requiert une option de jeu de type "%s1_Name"</French>
+		<German>[ICON_BULLET]Erfordert Spieloption "%s1_Name"</German>
+		<Italian>[ICON_BULLET]Richiede l'opzione di gioco "%s1_Name"</Italian>
+		<Spanish>[ICON_BULLET]Requiere un opción de juego "%s1_Name"</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_OFF</Tag>
+		<English>[ICON_BULLET]Can't be constructed if "%s1_Name" Game Option Enabled</English>
+		<French>[ICON_BULLET]Requiert aucune option de jeu de type "%s1_Name"</French>
+		<German>[ICON_BULLET]Erfordert keine Spieloption "%s1_Name"</German>
+		<Italian>[ICON_BULLET]Richiede nessuna opzione di gioco "%s1_Name"</Italian>
+		<Spanish>[ICON_BULLET]Requiere sin opción de juego "%s1_Name"</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_ACTIVE</Tag>
+		<English>[COLOR_WARNING_TEXT][ICON_BULLET]"%s1_Name" Game Option must be Enabled[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT][ICON_BULLET]Requiert une option de jeu de type "%s1_Name"[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT][ICON_BULLET]Erfordert Spieloption "%s1_Name"[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT][ICON_BULLET]Richiede l'opzione di gioco "%s1_Name"[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT][ICON_BULLET]Requiere un opción de juego "%s1_Name"[COLOR_REVERT]</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_OFF_ACTIVE</Tag>
+		<English>[COLOR_WARNING_TEXT][ICON_BULLET]Can't be constructed if "%s1_Name" Game Option Enabled[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT][ICON_BULLET]Requiert aucune option de jeu de type "%s1_Name"[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT][ICON_BULLET]Erfordert keine Spieloption "%s1_Name"[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT][ICON_BULLET]Richiede nessuna opzione di gioco "%s1_Name"[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT][ICON_BULLET]Requiere sin opción de juego "%s1_Name"[COLOR_REVERT]</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_VASSAL_MILITARY</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Military Unit Production for Vassals</English>
+		<German>[ICON_BULLET]%D1_Mod%% Produktion militärischer Einheiten für Vasallen</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NO_VASSAL_UPKEEP</Tag>
+		<English>[ICON_BULLET]No [LINK=CONCEPT_MAINTENANCE]Maintenance[\LINK] for Vassal cities</English>
+		<German>[ICON_BULLET]Kein [LINK=CONCEPT_MAINTENANCE]Unterhalt[\LINK] für Vasallenstädte</German>
+	</TEXT>		
 </Civ4GameText>

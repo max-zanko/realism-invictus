@@ -321,9 +321,13 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 		if (eLoopBuilding != NO_BUILDING)
 		{
 			const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eLoopBuilding);
-			if (kBuilding.getPrimaryPrereqTech() == m_eTech)
-			{
-				m_aIcons.push_back(CvTechGraphIcon(kBuilding.getButton(), WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, true, false));
+			
+			if (GC.getGameINLINE().isOption((GameOptionTypes) kBuilding.getRequiredGameOption()) == kBuilding.isRequiredGameOptionOn())
+			{			
+				if (kBuilding.getPrimaryPrereqTech() == m_eTech)
+				{
+					m_aIcons.push_back(CvTechGraphIcon(kBuilding.getButton(), WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, true, false));
+				}
 			}
 		}
 	}
@@ -345,9 +349,12 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 		if (eLoopBuilding != NO_BUILDING)
 		{
 			const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eLoopBuilding);
-			if (kBuilding.getObsoleteTech() == m_eTech)
-			{
-				m_aIcons.push_back(CvTechGraphIcon(kBuilding.getButton(), WIDGET_HELP_OBSOLETE, eLoopBuilding, -1, false, true));
+			if (GC.getGameINLINE().isOption((GameOptionTypes) kBuilding.getRequiredGameOption()) == kBuilding.isRequiredGameOptionOn())
+			{				
+				if (kBuilding.getObsoleteTech() == m_eTech)
+				{
+					m_aIcons.push_back(CvTechGraphIcon(kBuilding.getButton(), WIDGET_HELP_OBSOLETE, eLoopBuilding, -1, false, true));
+				}
 			}
 		}
 	}

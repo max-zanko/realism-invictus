@@ -986,11 +986,6 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_EVOLUTION_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Theory of Evolution[COLOR_REVERT] provides a free technology. It also gives +1 research to all Priests and +2 research to all Scientists.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BLETCHLEY_PARK_STRATEGY</Tag>
 		<English>[COLOR_BUILDING_TEXT]Betchley Park[COLOR_REVERT] boosts both your espionage defense and your espionage capacities. It gives +1 espionage to [COLOR_BUILDING_TEXT]Universities[COLOR_REVERT].</English>
 		<German> Not translated. </German>
@@ -1661,11 +1656,6 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_MAGNA_CARTA_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Magna Carta[COLOR_REVERT] provides a commerce bonus to Castles and a direct espionage bonus.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MOHENJO_DARO_STRATEGY</Tag>
 		<English>[COLOR_BUILDING_TEXT]Great Bath of Mohenjo-Daro[COLOR_REVERT] provides bonus health, a food bonus to Public Wells and a food bonus to Slash and Burn farms.</English>
 		<German> Not translated. </German>
@@ -2221,4 +2211,9 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<English>Instead of [COLOR_BUILDING_TEXT]Noble Family Fiefs[COLOR_REVERT], Aztecs can designate two non-capital cities as [COLOR_BUILDING_TEXT]Triple Alliance Members[COLOR_REVERT] (the third one is always the capital). They get a variety of bonuses across the board, but don't get to specialise. </English>
 		<German>Anstelle von [COLOR_BUILDING_TEXT]Lehen adliger Familien[COLOR_REVERT] können Azteken zwei Städte, die keine Hauptstädte sind, als [COLOR_BUILDING_TEXT]Mitglieder des Dreibunds[COLOR_REVERT] bestimmen (die dritte wird als Hauptstadt angenommen). Sie erhalten verschiedene allgemeine Boni, können sich aber nicht spezialisieren.</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>BUILDING_HIMEJI_STRATEGY</Tag>
+		<English>You no longer pay 50% maintenance costs for your vassals' cities (which you normally do; this is a poorly explained vanilla game mechanic). Your vassal military production is greatly enhanced. </English>
+		<German>Sie zahlen nicht mehr 50 % der Instandhaltungskosten für die Städte Ihrer Vasallen (was normalerweise der Fall ist; dies ist eine schlecht erklärte Spielmechanik aus dem Originalspiel). Die militärische Produktion Ihrer Vasallen wird erheblich gesteigert.</German>
+	</TEXT>		
 </Civ4GameText>

@@ -536,6 +536,10 @@ public:
 	void setGlobalEpidemicModifier(int iNewValue);
 	void changeGlobalEpidemicModifier(int iChange);
 	// MOD - END - Epidemics
+	
+	int getGlobalMilitaryProduction() const;
+	void setGlobalMilitaryProduction(int iNewValue);
+	void changeGlobalMilitaryProduction(int iChange);	
 
 	int getTechTransferModifier() const;
 	void setTechTransferModifier(int iNewValue);
@@ -712,6 +716,10 @@ public:
 	int getBuildingOnlyHealthyCount() const;
 	bool isBuildingOnlyHealthy() const;																																				// Exposed to Python
 	void changeBuildingOnlyHealthyCount(int iChange);
+
+	int getNoVassalUpkeepCount() const;
+	bool isNoVassalUpkeep() const;																																				
+	void changeNoVassalUpkeepCount(int iChange);
 
 	int getDistanceMaintenanceModifier() const;																																// Exposed to Python
 	void changeDistanceMaintenanceModifier(int iChange);
@@ -1532,6 +1540,7 @@ protected:
 	int m_iAcceptableEpidemicPercent;
 	int m_iGlobalEpidemicModifier;
 	// MOD - END - Epidemics
+	int m_iGlobalMilitaryProduction;	
 	int m_iTechTransferModifier;
 	int m_iColonialModifier;		
 	int m_iFreeExperience;
@@ -1564,6 +1573,7 @@ protected:
 	int m_iUnhealthyPopulationModifier; // K-Mod
 	int m_iExpInBorderModifier;
 	int m_iBuildingOnlyHealthyCount;
+	int m_iNoVassalUpkeepCount;	
 	int m_iDistanceMaintenanceModifier;
 	int m_iNumCitiesMaintenanceModifier;
 	int m_iCorporationMaintenanceModifier;

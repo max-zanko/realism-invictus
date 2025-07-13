@@ -949,6 +949,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iAcceptableEpidemicPercent = 0;
 	m_iGlobalEpidemicModifier = 0;
 	// MOD - END - Epidemics
+	m_iGlobalMilitaryProduction = 0;	
 	m_iTechTransferModifier = 0;	
 	m_iColonialModifier = 0;	
 	m_iFreeExperience = 0;
@@ -981,6 +982,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iUnhealthyPopulationModifier = 0; // K-Mod
 	m_iExpInBorderModifier = 0;
 	m_iBuildingOnlyHealthyCount = 0;
+	m_iNoVassalUpkeepCount = 0;	
 	m_iDistanceMaintenanceModifier = 0;
 	m_iNumCitiesMaintenanceModifier = 0;
 	m_iCorporationMaintenanceModifier = 0;
@@ -7721,6 +7723,11 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 	BuildingClassTypes eBuildingClass = ((BuildingClassTypes)kBuilding.getBuildingClassType());
 	CvTeamAI& kCurrentTeam = GET_TEAM(getTeam());
 
+	if (GC.getGameINLINE().isOption((GameOptionTypes) kBuilding.getRequiredGameOption()) != kBuilding.isRequiredGameOptionOn())
+	{
+		return false;
+	}
+
 	//FAssert(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eBuildingClass) == eBuilding);
 	if (GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eBuildingClass) != eBuilding)
 	{
@@ -8476,6 +8483,7 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pAr
 	changeWarWearinessModifier(GC.getBuildingInfo(eBuilding).getGlobalWarWearinessModifier() * iChange);
 	// MOD - START - Unlimited Conscription
 	changeUnlimitedConscriptCount(GC.getBuildingInfo(eBuilding).isGlobalUnlimitedConscript() ? iChange : 0);
+	changeNoVassalUpkeepCount(GC.getBuildingInfo(eBuilding).isNoVassalUpkeep() ? iChange : 0);
 	// MOD - END - Unlimited Conscription
 	changeUnlimitedScienceWorks(GC.getBuildingInfo(eBuilding).isUnlimitedScienceWorks() ? iChange : 0);
 	// MOD - START - Wartime Conscription
@@ -11333,6 +11341,23 @@ void CvPlayer::changeGlobalEpidemicModifier(int iChange)
 }
 // MOD - END - Epidemics
 
+int CvPlayer::getGlobalMilitaryProduction() const
+{
+	return m_iGlobalMilitaryProduction;
+}
+
+
+void CvPlayer::setGlobalMilitaryProduction(int iNewValue)
+{
+	m_iGlobalMilitaryProduction = iNewValue;
+}
+
+
+void CvPlayer::changeGlobalMilitaryProduction(int iChange)
+{
+	setGlobalMilitaryProduction(getGlobalMilitaryProduction() + iChange);
+}
+
 int CvPlayer::getTechTransferModifier() const
 {
 	return m_iTechTransferModifier;
@@ -11935,6 +11960,29 @@ void CvPlayer::changeBuildingOnlyHealthyCount(int iChange)
 		FAssert(getBuildingOnlyHealthyCount() >= 0);
 
 		AI_makeAssignWorkDirty();
+	}
+}
+
+int CvPlayer::getNoVassalUpkeepCount() const
+{
+	return m_iNoVassalUpkeepCount;
+}
+
+
+bool CvPlayer::isNoVassalUpkeep() const																	
+{
+	return (getNoVassalUpkeepCount() > 0);
+}
+
+
+void CvPlayer::changeNoVassalUpkeepCount(int iChange)
+{
+	if (iChange != 0)
+	{
+		m_iNoVassalUpkeepCount = (m_iNoVassalUpkeepCount + iChange);
+		FAssert(getNoVassalUpkeepCount() >= 0);
+		
+		updateMaintenance();
 	}
 }
 
@@ -20973,6 +21021,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iAcceptableEpidemicPercent);
 	pStream->Read(&m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
+	pStream->Read(&m_iGlobalMilitaryProduction);	
 	pStream->Read(&m_iTechTransferModifier);	
 	pStream->Read(&m_iColonialModifier);	
 	pStream->Read(&m_iFreeExperience);
@@ -21005,6 +21054,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iUnhealthyPopulationModifier); // K-Mod
 	pStream->Read(&m_iExpInBorderModifier);
 	pStream->Read(&m_iBuildingOnlyHealthyCount);
+	pStream->Read(&m_iNoVassalUpkeepCount);	
 	pStream->Read(&m_iDistanceMaintenanceModifier);
 	pStream->Read(&m_iNumCitiesMaintenanceModifier);
 	pStream->Read(&m_iCorporationMaintenanceModifier);
@@ -21626,6 +21676,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iAcceptableEpidemicPercent);
 	pStream->Write(m_iGlobalEpidemicModifier);
 	// MOD - END - Epidemics
+	pStream->Write(m_iGlobalMilitaryProduction);	
 	pStream->Write(m_iTechTransferModifier);	
 	pStream->Write(m_iColonialModifier);	
 	pStream->Write(m_iFreeExperience);
@@ -21658,6 +21709,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iUnhealthyPopulationModifier); // K-Mod
 	pStream->Write(m_iExpInBorderModifier);
 	pStream->Write(m_iBuildingOnlyHealthyCount);
+	pStream->Write(m_iNoVassalUpkeepCount);	
 	pStream->Write(m_iDistanceMaintenanceModifier);
 	pStream->Write(m_iNumCitiesMaintenanceModifier);
 	pStream->Write(m_iCorporationMaintenanceModifier);

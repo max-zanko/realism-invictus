@@ -84,6 +84,8 @@
 	<ElementType name="PrereqVictory" content="textOnly"/>
 	<ElementType name="PrereqStateReligion" content="textOnly"/>
 	<ElementType name="PrereqReligion" content="textOnly"/>
+	<ElementType name="RequiredGameOption" content="textOnly"/>
+	<ElementType name="bRequiredGameOptionOn" content="textOnly" dt:type="boolean"/>	
 	<ElementType name="PrereqCorporation" content="textOnly"/>
 	<ElementType name="bPrereqPower" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bPrereqNoReligion" content="textOnly" dt:type="boolean"/>
@@ -186,6 +188,8 @@
 	<ElementType name="iAreaFreeSpecialist" content="textOnly" dt:type="int"/>
 	<ElementType name="iGlobalFreeSpecialist" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaintenanceModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iVassalMilitaryModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="bNoVassalUpkeep" content="textOnly" dt:type="int"/>	
 	<ElementType name="iWarWearinessModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iGlobalWarWearinessModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iEnemyWarWearinessModifier" content="textOnly" dt:type="int"/>
@@ -596,6 +600,8 @@
 		<element type="PrereqVictory"/>
 		<element type="PrereqStateReligion"/>
 		<element type="PrereqReligion"/>
+		<element type="RequiredGameOption" minOccurs="0"/>
+		<element type="bRequiredGameOptionOn" minOccurs="0"/>		
 		<element type="PrereqCorporation"/>
 		<element type="bPrereqPower"/>
 		<element type="bPrereqNoReligion"/>
@@ -704,6 +710,8 @@
 		<element type="iAreaFreeSpecialist"/>
 		<element type="iGlobalFreeSpecialist"/>
 		<element type="iMaintenanceModifier"/>
+		<element type="iVassalMilitaryModifier" minOccurs="0"/>
+		<element type="bNoVassalUpkeep" minOccurs="0"/>		
 		<element type="iWarWearinessModifier"/>
 		<element type="iGlobalWarWearinessModifier"/>
 		<element type="iEnemyWarWearinessModifier"/>
