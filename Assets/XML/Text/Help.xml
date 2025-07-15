@@ -184,5 +184,10 @@
 		<Tag>TXT_KEY_BUILDING_GREENWICH_HELP</Tag>
 		<English>[ICON_BULLET]Provides +2 XP to all [COLOR_UNIT_TEXT]Naval Units[COLOR_REVERT] when constructed</English>
 		<German>[ICON_BULLET]Bietet +2 XP für alle  [COLOR_UNIT_TEXT]Marineeinheiten[COLOR_REVERT], wenn gebaut werden</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FORTIFICATION_HELP</Tag>
+		<English>[ICON_BULLET]Immobile[NEWLINE][ICON_BULLET]Unaffected by land unit logistics limits</English>
+		<German>[ICON_BULLET]Unbeweglich[NEWLINE][ICON_BULLET]Unbeeinflusst von Logistikbeschränkungen für Landeinheiten</German>
 	</TEXT>		
 </Civ4GameText>

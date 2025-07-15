@@ -2072,12 +2072,26 @@
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
-			<SoundID>DIPLO_ARMENIA</SoundID>
-			<Filename>Sounds/Diplomacy/Armenia</Filename>
+			<SoundID>DIPLO_ARMENIA_EARLY</SoundID>
+			<Filename>Sounds/Diplomacy/Armenia_Early</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
+		<SoundData>
+			<SoundID>DIPLO_ARMENIA_MIDDLE</SoundID>
+			<Filename>Sounds/Diplomacy/Armenia_Middle</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>	
+		<SoundData>
+			<SoundID>DIPLO_ARMENIA_Late</SoundID>
+			<Filename>Sounds/Diplomacy/Armenia_Late</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>		
 		<SoundData>
 			<SoundID>DIPLO_CHINA_MIDDLE</SoundID>
 			<Filename>Sounds/Diplomacy/China_middle</Filename>
