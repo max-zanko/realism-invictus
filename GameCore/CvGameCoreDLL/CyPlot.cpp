@@ -596,6 +596,19 @@ CardinalDirectionTypes CyPlot::getRiverNSDirection()
 	return m_pPlot->getRiverNSDirection();
 }
 
+bool CyPlot::isIsthmus()
+{
+	return m_pPlot ? m_pPlot->isIsthmus() : false;
+}
+
+void CyPlot::setIsthmus(bool bNewValue)
+{
+	if (m_pPlot)
+	{
+		m_pPlot->setIsthmus(bNewValue);
+	}
+}
+
 bool CyPlot::isIrrigated()
 {
 	return m_pPlot ? m_pPlot->isIrrigated() : false;

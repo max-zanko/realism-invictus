@@ -1439,6 +1439,7 @@ class CvPlotDesc:
 		self.featureType = None
 		self.featureVariety = 0
 		self.routeType = None
+		self.isthmus = False		
 		self.terrainType = None
 		self.plotType = PlotTypes.NO_PLOT
 		self.unitDescs = list()
@@ -1491,6 +1492,8 @@ class CvPlotDesc:
 			%(gc.getFeatureInfo(plot.getFeatureType()).getType(), plot.getFeatureVariety(), ) )
 		if (plot.getRouteType()!=-1):
 			f.write("\tRouteType=%s\n" %(gc.getRouteInfo(plot.getRouteType()).getType()) )
+		if (plot.isIsthmus()):
+			f.write("\tIsthmus=%s\n" %(plot.isIsthmus()) )			
 		if (plot.getTerrainType()!=-1):
 			f.write("\tTerrainType=%s\n" %(gc.getTerrainInfo(plot.getTerrainType()).getType()) )
 		if (plot.getPlotType()!=PlotTypes.NO_PLOT):
@@ -1600,6 +1603,11 @@ class CvPlotDesc:
 			if v!=-1:
 				self.routeType = v
 				continue
+				
+			v = parser.findTokenValue(toks, "Isthmus")
+			if v!=-1:
+				self.isthmus = v
+				continue				
 
 			v = parser.findTokenValue(toks, "TerrainType")
 			if v!=-1:
@@ -1668,6 +1676,8 @@ class CvPlotDesc:
 		if (self.routeType):
 			routeTypeNum = CvUtil.findInfoTypeNum(gc.getRouteInfo, gc.getNumRouteInfos(), self.routeType)
 			plot.setRouteType(routeTypeNum)
+		if (self.isthmus):
+			plot.setIsthmus(True)			
 
 		if (self.szLandmark != ""):
 			CyEngine().addLandmark(CyMap().plot(self.iX, self.iY), "%s" %(self.szLandmark))

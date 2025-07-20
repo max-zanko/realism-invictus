@@ -23968,6 +23968,7 @@ BeginPlot
 	x=36,y=59
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=36,y=60
@@ -24748,6 +24749,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=37,y=59
@@ -25380,6 +25382,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	Isthmus=True	
 	TeamReveal=52,
 EndPlot
 BeginPlot
@@ -102451,6 +102454,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	Isthmus=True	
 	TeamReveal=46,
 	Player46Culture=62, (Agueybana)
 EndPlot
@@ -103047,6 +103051,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	Isthmus=True	
 	BeginUnit
 		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=46, (Agueybana)
 		Level=1, Experience=0
@@ -103760,6 +103765,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	Isthmus=True	
 	TeamReveal=46,
 	Player46Culture=62, (Agueybana)
 EndPlot
@@ -104417,6 +104423,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	Isthmus=True	
 	TeamReveal=46,
 	Player46Culture=41, (Agueybana)
 EndPlot
@@ -105084,6 +105091,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	Isthmus=True
 	TeamReveal=46,
 	Player46Culture=41, (Agueybana)
 EndPlot

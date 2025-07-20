@@ -167,6 +167,8 @@ public:
 	void setWOfRiver(bool bNewValue, CardinalDirectionTypes eRiverDir);
 	CardinalDirectionTypes getRiverWEDirection();
 	CardinalDirectionTypes getRiverNSDirection();
+	bool isIsthmus();	
+	void setIsthmus(bool bNewValue);	
 	bool isIrrigated();
 
 	bool isPotentialCityWork();

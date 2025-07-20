@@ -5457,6 +5457,12 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		szTempBuffer.Format(L"\nWERiverFlow: %c", tempChar);
 		szString.append(szTempBuffer);
 
+		if(pPlot->isIsthmus() )
+		{
+			szTempBuffer.Format(L"\nIS AN ISTHMUS");
+			szString.append(szTempBuffer);
+		}
+
 		if(pPlot->getRouteType() != NO_ROUTE)
 		{
 			szTempBuffer.Format(L"\nRoute: %s", GC.getRouteInfo(pPlot->getRouteType()).getDescription());

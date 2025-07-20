@@ -303,6 +303,7 @@ void CvGame::setInitialItems()
 	// K-Mod end
 
 	initFreeState();
+	initIsthmus();
 	assignStartingPlots();
 	normalizeStartingPlots();
 	initFreeUnits();
@@ -818,6 +819,15 @@ void CvGame::initFreeUnits()
 	}
 }
 
+
+void CvGame::initIsthmus()
+{
+	for (int i = 0; i < GC.getMapINLINE().numPlotsINLINE(); i++)
+	{
+		CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(i);
+		pLoopPlot->updateIsthmus();
+	}	
+}
 
 void CvGame::assignStartingPlots()
 {

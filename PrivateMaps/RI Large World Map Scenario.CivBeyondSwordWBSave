@@ -13004,6 +13004,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	Isthmus=True	
 	TeamReveal=29,
 EndPlot
 BeginPlot
@@ -13011,6 +13012,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 	BeginUnit
 		UnitType=UNIT_WILD_JAGUAR, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
@@ -13507,6 +13509,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	Isthmus=True	
 	BeginUnit
 		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
@@ -13964,6 +13967,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 	TeamReveal=29,42,
 EndPlot
 BeginPlot
@@ -34581,6 +34585,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	Isthmus=True	
 	TeamReveal=0,31,
 EndPlot
 BeginPlot
@@ -34633,6 +34638,7 @@ BeginPlot
 	ImprovementType=IMPROVEMENT_GOODY_HUT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 	TeamReveal=45,
 EndPlot
 BeginPlot

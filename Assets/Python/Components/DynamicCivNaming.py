@@ -615,7 +615,7 @@ Dynamic ={
 							["", "TXT_KEY_CIV_CHINA_SUI_DESC", "", "KEY_SHORT", "KEY_ADJ", "sui", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE", "ERA_MEDIEVAL"],
-							["", "TXT_KEY_CIV_CHINA_MON_MED_DESC", "", "KEY_SHORT", "KEY_ADJ", "mon", "1"]],
+							["", "TXT_KEY_CIV_CHINA_MON_MED_DESC", "", "KEY_SHORT", "KEY_ADJ", "mmo", "1"]],
 
 							[["CIVIC_HEREDITARY_RULE", "LEADER_CAO_CAO"],
 							["", "TXT_KEY_CIV_CHINA_MON_CAO_DESC", "", "KEY_SHORT", "KEY_ADJ", "caw", "1"]],

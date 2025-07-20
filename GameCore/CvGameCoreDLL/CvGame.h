@@ -40,6 +40,7 @@ public:
 	void initFreeState();
 	DllExport void initFreeUnits();
 
+	void initIsthmus();
 	void assignStartingPlots();
 	void normalizeStartingPlots();
 

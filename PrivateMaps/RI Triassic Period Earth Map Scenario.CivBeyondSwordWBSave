@@ -37172,6 +37172,7 @@ BeginPlot
 	x=71,y=57
 	TerrainType=TERRAIN_DESERT
 	PlotType=1
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=71,y=58
@@ -43171,6 +43172,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=82,y=87
@@ -43681,6 +43683,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=83,y=81
@@ -43711,6 +43714,7 @@ BeginPlot
 	x=83,y=86
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=83,y=87
@@ -44209,6 +44213,7 @@ BeginPlot
 	x=84,y=80
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=84,y=81
@@ -44241,6 +44246,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=84,y=87
@@ -45887,6 +45893,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=87,y=75
@@ -45969,6 +45976,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=87,y=89
@@ -46446,6 +46454,7 @@ BeginPlot
 	x=88,y=75
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	Isthmus=True	
 	TeamReveal=31,
 EndPlot
 BeginPlot
@@ -46526,6 +46535,7 @@ BeginPlot
 	x=88,y=89
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=88,y=90
@@ -49332,6 +49342,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=93,y=72
@@ -55383,6 +55394,7 @@ BeginPlot
 	x=104,y=35
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=104,y=36
@@ -77306,6 +77318,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=144,y=16

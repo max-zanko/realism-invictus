@@ -4035,6 +4035,11 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 	}
 
 	iValue /= (std::max(0, (iBadTile - (NUM_CITY_PLOTS / 4))) + 3);
+	
+	if (pPlot->isIsthmus())
+	{
+		iValue *=4;
+	}
 
 	/* original bts code
 	if (kSet.bStartingLoc)

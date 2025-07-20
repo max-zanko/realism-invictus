@@ -337,6 +337,10 @@ public:
 	CvPlot* getInlandCorner() const;																																	// Exposed to Python
 	bool hasCoastAtSECorner() const;
 
+	bool isIsthmus() const;																																					// Exposed to Python
+	void setIsthmus(bool bNewValue);																																			// Exposed to Python
+	void updateIsthmus();
+
 	bool isIrrigated() const;																																					// Exposed to Python
 	void setIrrigated(bool bNewValue);
 	void updateIrrigated();
@@ -650,6 +654,7 @@ protected:
 	bool m_bHills:1;
 	bool m_bNOfRiver:1;
 	bool m_bWOfRiver:1;
+	bool m_bIsthmus:1;	
 	bool m_bIrrigated:1;
 	bool m_bPotentialCityWork:1;
 	bool m_bShowCitySymbols:1;

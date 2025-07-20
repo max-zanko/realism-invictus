@@ -174,6 +174,8 @@ void CyPlotPythonInterface1(python::class_<CyPlot>& x)
 		.def("setWOfRiver", &CyPlot::setWOfRiver, "void (bool bNewValue, CardinalDirectionTypes eRiverDir)")
 		.def("getRiverWEDirection", &CyPlot::getRiverWEDirection, "CardinalDirectionTypes ()")
 		.def("getRiverNSDirection", &CyPlot::getRiverNSDirection, "CardinalDirectionTypes ()")
+		.def("isIsthmus", &CyPlot::isIsthmus, "bool ()")
+		.def("setIsthmus", &CyPlot::setIsthmus, "void (bool bNewValue)")		
 		.def("isIrrigated", &CyPlot::isIrrigated, "bool ()")
 
 		.def("isPotentialCityWork", &CyPlot::isPotentialCityWork, "bool ()")

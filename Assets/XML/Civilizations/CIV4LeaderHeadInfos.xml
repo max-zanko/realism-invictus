@@ -78009,7 +78009,7 @@
 				</DiploMusicPeaceEra>
 				<DiploMusicPeaceEra>
 					<EraType>ERA_MEDIEVAL</EraType>
-					<DiploScriptId>DAS2D_DIPLO_INCA_MIDDLE</DiploScriptId>
+					<DiploScriptId>AS2D_DIPLO_INCA_MIDDLE</DiploScriptId>
 				</DiploMusicPeaceEra>
 				<DiploMusicPeaceEra>
 					<EraType>ERA_RENAISSANCE</EraType>

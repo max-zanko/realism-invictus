@@ -5271,6 +5271,65 @@ bool CvPlot::hasCoastAtSECorner() const
 	return false;
 }
 
+bool CvPlot::isIsthmus() const
+{
+	return m_bIsthmus;
+}
+
+void CvPlot::setIsthmus(bool bNewValue)
+{
+	if (isIsthmus() != bNewValue)
+	{
+		m_bIsthmus = bNewValue;
+	}
+}
+
+void CvPlot::updateIsthmus()
+{
+	CvPlot* pLoopPlot;
+	int iDX, iDY;
+	bool bCanBeIsthmus = false;
+	CvArea* pFirstArea;
+	bool bIsIsthmus = false;
+	
+	
+	if (isFlatlands() || isHills())
+	{
+		for (iDX = -1; iDX <= 1; iDX++)
+		{
+			for (iDY = -1; iDY <= 1; iDY++)
+			{
+				pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+
+				if (pLoopPlot != NULL)
+				{
+					if (pLoopPlot->isWater() && !(pLoopPlot->isLake()))
+					{
+						if (bCanBeIsthmus)
+						{
+							// if this tile borders two different water areas
+							if (pLoopPlot->area() != pFirstArea)
+							{
+								bIsIsthmus = true;
+							}
+						}
+						else
+						{
+							pFirstArea = pLoopPlot->area();
+							bCanBeIsthmus = true;
+						}						
+					}
+				}
+			}
+		}	
+	}
+	
+	if (bIsIsthmus)
+	{
+		setIsthmus(true);
+	}
+	
+}
 
 bool CvPlot::isIrrigated() const
 {

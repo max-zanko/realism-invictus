@@ -21756,11 +21756,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=40,y=64
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=40,y=65
@@ -21769,6 +21771,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=40,y=66
@@ -23094,6 +23097,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=43,y=29
@@ -23874,6 +23878,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 	BeginUnit
 		UnitType=UNIT_ARCHER_VIKING, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
@@ -34822,6 +34827,7 @@ BeginPlot
 	RouteType=ROUTE_TRACK
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 	BeginUnit
 		UnitType=UNIT_ARCHER_GREECE, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
@@ -35344,6 +35350,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -38336,6 +38343,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=72,y=14
@@ -38862,6 +38870,7 @@ BeginPlot
 	x=73,y=13
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=73,y=14
@@ -39363,6 +39372,7 @@ BeginPlot
 	x=74,y=13
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
+	Isthmus=True	
 EndPlot
 BeginPlot
 	x=74,y=14
