@@ -30455,7 +30455,7 @@
 			<Type>ART_DEF_UNIT_MEDIUM_CAVALRY_CELT</Type>
 			<Button>Art/Interface/Buttons/Units/improved_horseman.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.80</fInterfaceScale>
+			<fInterfaceScale>0.90</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Celt/Medium Cavalry (Charlemagne_MountedInfantry)/SpainishJineteLate.nif</NIF>
@@ -31226,9 +31226,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Celt/Cross_knight/bretkn.nif</NIF>
-			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Celt/Cross_knight/bretkn_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Celt/Cross_knight/HeavyCavalry.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Celt/Cross_knight/HeavyCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -31250,9 +31250,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Celt/Cross_knight/bretkn.nif</NIF>
-			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Celt/Cross_knight/bretkn_fx1.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Celt/Cross_knight/HeavyCavalry1.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Celt/Cross_knight/HeavyCavalry1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -31274,9 +31274,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Celt/Cross_knight/bretkn.nif</NIF>
-			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Celt/Cross_knight/bretkn_fx2.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Celt/Cross_knight/HeavyCavalry2.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Celt/Cross_knight/HeavyCavalry2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

@@ -4471,27 +4471,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_SERMON</Tag>
-		<English>[ICON_BULLET]Give the local faithful a sermon reminding them of their duties. Riots will still begin, but the city will gain 2 [ICON_HAPPY] if it has your state religion, and -20% sepratism anyway for 50 turns (requires Theocracy).</English>
+		<English>[ICON_BULLET]Give the local faithful a sermon reminding them of their duties. Riots will still begin, but the city will gain 2 [ICON_HAPPY] if it has your state religion, and -20% separatism in any case for 50 turns (requires Theocracy).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_TAX</Tag>
-		<English>[ICON_BULLET]Give the city a generous tax break. Riots will still begin, and the city will get -50%[ICON_GOLD], but also -30% sepratism for 50 turns (requires Monarchy, Theocracy or Democracy).</English>
+		<English>[ICON_BULLET]Give the city a generous tax break. Riots will still begin, and the city will get -50%[ICON_GOLD], but also -30% separatism for 50 turns (requires Monarchy, Theocracy or Democracy).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_MARTIAL</Tag>
-		<English>[ICON_BULLET]Place the city under a strict curfew. Riots will still begin, and the city will get -25%[ICON_GOLD], -25%[ICON_RESEARCH] and -25%[ICON_PRODUCTION] but also -45% sepratism for 50 turns (requires Dictatorship).</English>
+		<English>[ICON_BULLET]Place the city under a strict curfew. Riots will still begin, and the city will get -25%[ICON_GOLD], -25%[ICON_RESEARCH] and -25%[ICON_PRODUCTION] but also -45% separatism for 50 turns (requires Dictatorship).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_ARRESTS</Tag>
-		<English>[ICON_BULLET]Order you secret police to round up the leaders of the rebellion. Riots will still begin, and the city will get 1[ICON_UNHAPPY], but also -25% sepratism for 50 turns (requires Lubyanka wonder).</English>
+		<English>[ICON_BULLET]Order you secret police to round up the leaders of the rebellion. Riots will still begin, and the city will get 1[ICON_UNHAPPY], but also -25% separatism for 50 turns (requires Lubyanka wonder).</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_PROPAGANDA</Tag>
-		<English>[ICON_BULLET]Conduct a massive propaganda campaign in favor of the central government for a lump sum of [ICON_GOLD]. Riots will still begin but the city will have -25% sepratism for 50 turns (requires Dictatorship or Democracy).</English>
+		<English>[ICON_BULLET]Conduct a massive propaganda campaign in favor of the central government for a lump sum of [ICON_GOLD]. Riots will still begin but the city will have -25% separatism for 50 turns (requires Dictatorship or Democracy).</English>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_AUTONOMY</Tag>
-		<English>[ICON_BULLET]Grant the region a wide autonomy. Riots will still begin, and the city will get -10%[ICON_GOLD] and -10%[ICON_PRODUCTION] but also -30% sepratism for 50 turns (requires Democracy)</English>
+		<English>[ICON_BULLET]Grant the region a wide autonomy. Riots will still begin, and the city will get -10%[ICON_GOLD] and -10%[ICON_PRODUCTION] but also -30% separatism for 50 turns (requires Democracy)</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_CLASSICAL_DISASTER</Tag>
