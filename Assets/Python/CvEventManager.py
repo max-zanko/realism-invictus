@@ -814,9 +814,14 @@ class CvEventManager:
 		if pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_CANAL_FLOOD"):
 			if not iImprovement == con.iImpCanalChina:
 				pPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_FLOOD_PLAINS"), -1)
+		if pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_CANAL_OASIS"):
+			if not iImprovement == con.iImpCanalChina:
+				pPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_OASIS"), -1)				
 		if iImprovement == con.iImpCanalChina:
 			if pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_FLOOD_PLAINS"):
 				pPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_CANAL_FLOOD"), -1)
+			elif pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_OASIS"):
+				pPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_CANAL_OASIS"), -1)				
 			else:
 				pPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_CANAL"), -1)
 		if (not self.__LOG_IMPROVEMENT):

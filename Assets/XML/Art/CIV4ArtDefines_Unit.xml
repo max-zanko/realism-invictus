@@ -20473,7 +20473,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dravidia/Dravidian_Levy/IndianVakatakaSpearman.nif</NIF>
-			<KFM>Art/Units/spearman/spearman.kfm</KFM>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Dravidia/Dravidian_Levy/IndianVakatakaSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -20497,7 +20497,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dravidia/Dravidian_Levy/IndianVakatakaSpearman1.nif</NIF>
-			<KFM>Art/Units/spearman/spearman.kfm</KFM>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Dravidia/Dravidian_Levy/IndianVakatakaSpearman1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -20521,7 +20521,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dravidia/Dravidian_Levy/IndianVakatakaSpearman2.nif</NIF>
-			<KFM>Art/Units/spearman/spearman.kfm</KFM>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Dravidia/Dravidian_Levy/IndianVakatakaSpearman2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -21073,7 +21073,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Mughal/Levy/IndianPreMughalSpearman.nif</NIF>
-			<KFM>Art/Units/spearman/spearman.kfm</KFM>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Mughal/Levy/IndianPreMughalSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>

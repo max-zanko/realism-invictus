@@ -46455,6 +46455,26 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	Isthmus=True	
+	BeginUnit
+		UnitType=UNIT_SCOUT_CELTIC, UnitOwner=31, (James IV)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_AID_ASSAULT2
+		PromotionType=PROMOTION_POOR_LEADERSHIP
+		FacingDirection=4
+		UnitAIType=UNITAI_EXPLORE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WARRIOR_CELT, UnitOwner=31, (James IV)
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SETTLER, UnitOwner=31, (James IV)
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_SETTLE
+	EndUnit		
 	TeamReveal=31,
 EndPlot
 BeginPlot
@@ -47038,26 +47058,6 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_SCOUT_CELTIC, UnitOwner=31, (James IV)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT2
-		PromotionType=PROMOTION_POOR_LEADERSHIP
-		FacingDirection=4
-		UnitAIType=UNITAI_EXPLORE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_WARRIOR_CELT, UnitOwner=31, (James IV)
-		Level=1, Experience=0
-		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=31, (James IV)
-		Level=1, Experience=0
-		FacingDirection=4
-		UnitAIType=UNITAI_SETTLE
-	EndUnit
 	TeamReveal=31,
 EndPlot
 BeginPlot

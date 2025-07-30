@@ -7629,7 +7629,7 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 	}
 	// MOD - END - Unit civic prereq
 
-	if (GC.getGameINLINE().isUnitClassMaxedOut(eUnitClass) && (!(bForUpgrade && GC.getUnitClassInfo(eUnitClass).isRoleLimited())))
+	if (GC.getGameINLINE().isUnitClassMaxedOut(eUnitClass) && ((!bForUpgrade) || (GC.getUnitClassInfo(eUnitClass).isRoleLimited())))
 	{
 		return false;
 	}
@@ -7659,7 +7659,7 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 			return false;
 		}
 
-		if ((isUnitClassMaxedOut(eUnitClass, (getUnitClassMaking(eUnitClass) + ((bContinue) ? -1 : 0)))) && (!(bForUpgrade && GC.getUnitClassInfo(eUnitClass).isRoleLimited())))
+		if ((isUnitClassMaxedOut(eUnitClass, (getUnitClassMaking(eUnitClass) + ((bContinue) ? -1 : 0)))) && ((!bForUpgrade) || (GC.getUnitClassInfo(eUnitClass).isRoleLimited())))
 		{
 			return false;
 		}
@@ -15669,7 +15669,7 @@ bool CvPlayer::isUnitClassMaxedOut(UnitClassTypes eIndex, int iExtra) const
 		for (int iMem = 0; iMem < kUnitClass.getNumRoles(); iMem++)
 		{		
 			UnitRoleTypes eUnitRole = (UnitRoleTypes)kUnitClass.getRoles(iMem);
-			if (getUnitRoleCount(eUnitRole) >= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances())
+			if (getUnitRoleCount(eUnitRole) + iExtra >= GC.getUnitClassInfo(eIndex).getMaxPlayerInstances())
 			{
 				bMaxed = true;
 			}
