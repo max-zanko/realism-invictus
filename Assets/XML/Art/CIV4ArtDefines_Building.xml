@@ -2970,16 +2970,6 @@
 			<Button>Art/Interface/Buttons/Buildings/school_aztec.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_TRANSIT</Type>
-			<LSystem>LSYSTEM_TRANSIT</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.0</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Transit/transit.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/transit.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_STEELWORK</Type>
 			<LSystem>LSYSTEM_STEELWORK</LSystem>
 			<bAnimated>0</bAnimated>
@@ -3388,26 +3378,6 @@
 			<NIF>Art/Structures/Buildings/reaper_sandclock/epidemic_ancient.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/wraith.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_BUDDHA</Type>
-			<LSystem>LSYSTEM_BUDDHA</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>4.0</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/buddha/budha02.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/bt_buddha.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_BUDDHA_JAPAN</Type>
-			<LSystem>LSYSTEM_2x2</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>6.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/buddha_japan/buddha.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/daibutsu.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_ABUSIMBEL</Type>
@@ -4582,16 +4552,6 @@
 			<Button>Art/Interface/Buttons/Buildings/porcelain_workshop.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_ISRAELI_FORT</Type>
-			<LSystem>LSYSTEM_3x3</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>25.0</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Israeli Fort/fortress.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Masada.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HUNTER_SIBERIA</Type>
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
@@ -5490,16 +5450,6 @@
 			<NIF>Art/Structures/Buildings/Resort/Resort.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/beach_resort_bt.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_TRIBE_WAREHOUSE</Type>
-			<LSystem>LSYSTEM_BARBARIAN_BARRACKS</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.10</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Barracks/Barracks.nif</NIF>
-			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Barracks.dds,Art/Interface/Buttons/Buildings_Atlas.dds,6,1</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_MONUMENT_CARTHAGE</Type>
@@ -7816,16 +7766,6 @@
 			<NIF>Art/Structures/Buildings/Colosseum/Colosseum_barb.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/arena_barb.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_LIBRARY_BARB</Type>
-			<LSystem>LSYSTEM_LIBRARY</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.0</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Library/Chieftent.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/library_barb.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_LIGHTHOUSE_BARB</Type>

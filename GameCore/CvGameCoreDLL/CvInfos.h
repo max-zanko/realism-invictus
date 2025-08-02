@@ -1343,6 +1343,7 @@ public:
 	// MOD - END - Unique Units
 	bool isIgnoreUpgrades() const;		// Exposed to Python
 	bool isAnimal() const;				// Exposed to Python
+	bool isFort() const;	
 	bool isFoodProduction() const;				// Exposed to Python
 	bool isNoBadGoodies() const;				// Exposed to Python
 	bool isOnlyDefensive() const;				// Exposed to Python
@@ -1627,6 +1628,7 @@ protected:
 	// MOD - END -  Unique Units
 	bool m_bIgnoreUpgrades;
 	bool m_bAnimal;
+	bool m_bIsFort;	
 	bool m_bFoodProduction;
 	bool m_bNoBadGoodies;
 	bool m_bOnlyDefensive;
@@ -5177,6 +5179,7 @@ public:
 	CvLeaderHeadInfo();
 	virtual ~CvLeaderHeadInfo();
 
+	bool isFortOwner() const;
 	int getWonderConstructRand() const;				// Exposed to Python
 	// MOD - START - Epidemics
 	int getAcceptableEpidemicPercent() const; // Exposed to Python
@@ -5314,6 +5317,7 @@ public:
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 
+	bool m_bIsFortOwner;
 	int m_iWonderConstructRand;
 	// MOD - START - Epidemics
 	int m_iAcceptableEpidemicPercent;

@@ -171,6 +171,7 @@
 	<!-- MOD - START - Unique Units -->
 	<ElementType name="bUniqueUnit" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Unique Units -->
+	<ElementType name="bIsFort" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bFood" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNoBadGoodies" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bOnlyDefensive" content="textOnly" dt:type="boolean"/>
@@ -681,6 +682,7 @@
 		<!-- MOD - START - Unique Units -->
 		<element type="bUniqueUnit"/>
 		<!-- MOD - END - Unique Units -->
+		<element type="bIsFort" minOccurs="0"/>
 		<element type="bFood"/>
 		<element type="bNoBadGoodies"/>
 		<element type="bOnlyDefensive"/>

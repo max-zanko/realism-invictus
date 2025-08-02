@@ -14690,6 +14690,10 @@ int CvPlayerAI::AI_localDefenceStrength(const CvPlot* pDefencePlot, TeamTypes eD
 						// actually, the value of first strikes is non-trivial to calculate... but we should so /something/ to take them into account.
 						iUnitStr *= 100 + 4 * pLoopUnit->firstStrikes() + 2 * pLoopUnit->chanceFirstStrikes();
 						iUnitStr /= 100;
+						if (pLoopUnit->isFort() && GET_PLAYER((PlayerTypes)getID()).getCurrentEra() < 3)
+						{
+							iUnitStr *= 10;
+						}
 						// note. Most other parts of the code use 5% per first strike, but I figure we should go lower because this unit may get clobbered by collateral damage before fighting.
 						iPlotTotal += iUnitStr;
 					}

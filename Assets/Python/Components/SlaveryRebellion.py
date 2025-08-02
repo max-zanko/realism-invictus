@@ -230,6 +230,9 @@ def onCombatResult(argsList):
 	iLoser = pLosingUnit.getOwner()
 	pLoser = gc.getPlayer(iLoser)
 	pLoserCiv = pLoser.getCivilizationType()
+	
+	# Chance to capture a slave 
+	iBaseChance = 10
 
 	# Winner must be running slavery
 	if pWinner.isCivic(gc.getInfoTypeForString("CIVIC_SLAVERY")):
@@ -244,10 +247,10 @@ def onCombatResult(argsList):
 					# 1/5 chance of capturing a slave normally
 					iRand = gc.getGame().getSorenRandNum(100, "Capturing slave possibility")
 					if pWinner.getBuildingClassCount(gc.getInfoTypeForString("BUILDINGCLASS_COLOSSEUM1")) > 0:
-						iChance = 60
+						iChance = iBaseChance * 2
 					else:
-						iChance = 80
-					if (iRand > iChance):
+						iChance = iBaseChance
+					if (iRand < iChance):
 						if pWinner.getBuildingClassCount(gc.getInfoTypeForString("BUILDINGCLASS_COLOSSEUM1")) > 0:
 							iSlaveCount = pWinner.getSlaveAfrican() + pWinner.getSlaveAsian() + pWinner.getSlaveEuropean() + pWinner.getSlaveIndian() + pWinner.getSlaveMid()	+ pWinner.getSlaveNewworld() + pWinner.getSlaveSlavic()
 							if (((iSlaveCount % 10) == 0) and (iSlaveCount > 0)):

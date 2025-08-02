@@ -8945,6 +8945,10 @@ bool CvUnit::hasMoved()	const
 	return (getMoves() > 0);
 }
 
+bool CvUnit::isFort() const
+{
+	return (m_pUnitInfo->isFort());
+}
 
 int CvUnit::airRange() const
 {

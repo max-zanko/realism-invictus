@@ -4649,54 +4649,6 @@
 			<DefaultBuilding>BUILDING_MIT'A</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>
-		<!--<BuildingClassInfo>
-			<Type>BUILDINGCLASS_MANDATE_OF_HEAVEN</Type>
-			<Description>TXT_KEY_BUILDING_MANDATE_OF_HEAVEN</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>1</iMaxPlayerInstances>
-			<iExtraPlayerInstances>0</iExtraPlayerInstances>
-			<bNoLimit>0</bNoLimit>
-			<bMonument>0</bMonument>
-			<DefaultBuilding>BUILDING_MANDATE_OF_HEAVEN</DefaultBuilding>
-			<VictoryThresholds/>
-		</BuildingClassInfo>
-		<BuildingClassInfo>
-			<Type>BUILDINGCLASS_CITY_STATE</Type>
-			<Description>TXT_KEY_BUILDING_CITY_STATE</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>1</iMaxPlayerInstances>
-			<iExtraPlayerInstances>0</iExtraPlayerInstances>
-			<bNoLimit>0</bNoLimit>
-			<bMonument>0</bMonument>
-			<DefaultBuilding>BUILDING_CITY_STATE</DefaultBuilding>
-			<VictoryThresholds/>
-		</BuildingClassInfo>
-		<BuildingClassInfo>
-			<Type>BUILDINGCLASS_NOBLE_REPUBLIC</Type>
-			<Description>TXT_KEY_BUILDING_NOBLE_REPUBLIC</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>1</iMaxPlayerInstances>
-			<iExtraPlayerInstances>0</iExtraPlayerInstances>
-			<bNoLimit>0</bNoLimit>
-			<bMonument>0</bMonument>
-			<DefaultBuilding>BUILDING_NOBLE_REPUBLIC</DefaultBuilding>
-			<VictoryThresholds/>
-		</BuildingClassInfo>
-		<BuildingClassInfo>
-			<Type>BUILDINGCLASS_MERCHANT_REPUBLIC</Type>
-			<Description>TXT_KEY_BUILDING_MERCHANT_REPUBLIC</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>1</iMaxPlayerInstances>
-			<iExtraPlayerInstances>0</iExtraPlayerInstances>
-			<bNoLimit>0</bNoLimit>
-			<bMonument>0</bMonument>
-			<DefaultBuilding>BUILDING_MERCHANT_REPUBLIC</DefaultBuilding>
-			<VictoryThresholds/>
-		</BuildingClassInfo>-->
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_CENTRAL_BUREAUCRACY</Type>
 			<Description>TXT_KEY_BUILDING_CENTRAL_BUREAUCRACY</Description>

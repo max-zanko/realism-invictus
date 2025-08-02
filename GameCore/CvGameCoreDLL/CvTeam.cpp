@@ -1847,6 +1847,10 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, 
 
 		if (!kPlayer.isAlive())
 			continue;
+		
+		if (GET_TEAM(kPlayer.getTeam()).isAVassal())
+			continue;
+		// Not counting vassals for this effect
 
 		TeamTypes eEnemyTeam;
 		if (kPlayer.getTeam() == getID())

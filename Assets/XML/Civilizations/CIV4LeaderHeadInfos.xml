@@ -4330,6 +4330,7 @@
 			<Description>TXT_KEY_LEADER_AGUEYBANA</Description>
 			<Civilopedia>TXT_KEY_LEADER_AGUEYBANA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_AGUEYBANA</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -19642,6 +19643,7 @@
 			<Description>TXT_KEY_LEADER_BANTU</Description>
 			<Civilopedia>TXT_KEY_LEADER_BANTU_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BANTU</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>0</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -22929,6 +22931,7 @@
 			<Description>TXT_KEY_LEADER_BENIN</Description>
 			<Civilopedia>TXT_KEY_LEADER_BENIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BENIN</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>0</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -40694,6 +40697,7 @@
 			<Description>TXT_KEY_LEADER_CUNHAMBEBE</Description>
 			<Civilopedia>TXT_KEY_LEADER_CUNHAMBEBE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CUNHAMBEBE</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -64634,6 +64638,7 @@
 			<Description>TXT_KEY_LEADER_GERONIMO</Description>
 			<Civilopedia>TXT_KEY_LEADER_GERONIMO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GERONIMO</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -66467,6 +66472,7 @@
 			<Description>TXT_KEY_LEADER_GUARANI_CHIEF</Description>
 			<Civilopedia>TXT_KEY_LEADER_GUARANI_CHIEF_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GUARANI_CHIEF</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -69547,6 +69553,7 @@
 			<Description>TXT_KEY_LEADER_HAIDA_CHIEF</Description>
 			<Civilopedia>TXT_KEY_LEADER_HAIDA_CHIEF_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HAIDA_CHIEF</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -75641,6 +75648,7 @@
 			<Description>TXT_KEY_LEADER_HIAWATHA</Description>
 			<Civilopedia>TXT_KEY_LEADER_HIAWATHA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HIAWATHA</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>7</iBaseAttitude>
@@ -101364,6 +101372,7 @@
 			<Description>TXT_KEY_LEADER_KUCHUM</Description>
 			<Civilopedia>TXT_KEY_LEADER_KUCHUM_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KUCHUM</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -117345,6 +117354,7 @@
 			<Description>TXT_KEY_LEADER_MEMBERTOU</Description>
 			<Civilopedia>TXT_KEY_LEADER_MEMBERTOU_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MEMBERTOU</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -130843,6 +130853,7 @@
 			<Description>TXT_KEY_LEADER_OCEANIAN</Description>
 			<Civilopedia>TXT_KEY_LEADER_OCEANIAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_OCEANIAN</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -136351,6 +136362,7 @@
 			<Description>TXT_KEY_LEADER_PATAGONIAN_LONKO</Description>
 			<Civilopedia>TXT_KEY_LEADER_PATAGONIAN_LONKO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PATAGONIAN_LONKO</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -145517,6 +145529,7 @@
 			<Description>TXT_KEY_LEADER_RANGATIRA</Description>
 			<Civilopedia>TXT_KEY_LEADER_RANGATIRA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_RANGATIRA</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -146131,6 +146144,7 @@
 			<Description>TXT_KEY_LEADER_RAONI</Description>
 			<Civilopedia>TXT_KEY_LEADER_RAONI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_RAONI</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -154789,6 +154803,7 @@
 			<Description>TXT_KEY_LEADER_SEQUOYAH</Description>
 			<Civilopedia>TXT_KEY_LEADER_SEQUOYAH_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SEQUOYAH</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -158450,6 +158465,7 @@
 			<Description>TXT_KEY_LEADER_SITTING_BULL</Description>
 			<Civilopedia>TXT_KEY_LEADER_SITTING_BULL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SITTING_BULL</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -167076,6 +167092,7 @@
 			<Description>TXT_KEY_LEADER_SWAHILI</Description>
 			<Civilopedia>TXT_KEY_LEADER_SWAHILI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SWAHILI</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>0</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -184856,6 +184873,7 @@
 			<Description>TXT_KEY_LEADER_WAR_CHIEF</Description>
 			<Civilopedia>TXT_KEY_LEADER_WAR_CHIEF_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_WAR_CHIEF</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
@@ -185465,6 +185483,7 @@
 			<Description>TXT_KEY_LEADER_WAHUNSENACAWH</Description>
 			<Civilopedia>TXT_KEY_LEADER_WAHUNSENACAWH_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_WAHUNSENACAWH</ArtDefineTag>
+			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>20</iWonderConstructRand>
 			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>

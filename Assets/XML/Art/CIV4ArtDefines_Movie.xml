@@ -200,14 +200,6 @@
 			<Path>Art/Movies/Wonders/Apostolic Palace.bik</Path>
 		</MovieArtInfo>
 		<MovieArtInfo>
-			<Type>ART_DEF_MOVIE_MAUSOLEUM_OF_MAUSSOLLOS</Type>
-			<Path>Art/Movies/Wonders/Mausoleum.bik</Path>
-		</MovieArtInfo>
-		<MovieArtInfo>
-			<Type>ART_DEF_MOVIE_STATUE_OF_ZEUS</Type>
-			<Path>Art/Movies/Wonders/Zeus.bik</Path>
-		</MovieArtInfo>
-		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_SHWEDAGON_PAYA</Type>
 			<Path>Art/Movies/Wonders/Shwedagon Paya.bik</Path>
 		</MovieArtInfo>
@@ -273,16 +265,6 @@
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_GANESH_STATUE</Type>
 			<Path>Art/Movies/ganesh.dds</Path>
-			<KFM>None</KFM>
-		</MovieArtInfo>
-		<MovieArtInfo>
-			<Type>ART_DEF_MOVIE_BUDDHA_STATUE</Type>
-			<Path>Art/Movies/golden_buddha.dds</Path>
-			<KFM>None</KFM>
-		</MovieArtInfo>
-		<MovieArtInfo>
-			<Type>ART_DEF_MOVIE_BUDDHA_JAPAN_STATUE</Type>
-			<Path>Art/Movies/daibutsu.dds</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>

@@ -4773,6 +4773,7 @@ m_bAnimal(false),
 // MOD - START - Unique Units
 m_bUniqueUnit(false),
 // MOD - END -  Unique Units
+m_bIsFort(false),
 m_bFoodProduction(false),
 m_bNoBadGoodies(false),
 m_bOnlyDefensive(false),
@@ -5504,6 +5505,11 @@ bool CvUnitInfo::isUniqueUnit() const
 	return m_bUniqueUnit;
 }
 // MOD - END -  Unique Units
+
+bool CvUnitInfo::isFort() const
+{
+	return m_bIsFort;
+}
 
 bool CvUnitInfo::isFoodProduction() const
 {
@@ -6519,6 +6525,7 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	// MOD - START - Unique Units
 	stream->Read(&m_bUniqueUnit);
 	// MOD - END -  Unique Units
+	stream->Read(&m_bIsFort);	
 	stream->Read(&m_bFoodProduction);
 	stream->Read(&m_bNoBadGoodies);
 	stream->Read(&m_bOnlyDefensive);
@@ -7018,6 +7025,7 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	// MOD - START - Unique Units
 	stream->Write(&m_bUniqueUnit);
 	// MOD - END -  Unique Units
+	stream->Write(m_bIsFort);	
 	stream->Write(m_bFoodProduction);
 	stream->Write(m_bNoBadGoodies);
 	stream->Write(m_bOnlyDefensive);
@@ -7288,6 +7296,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - START - Unique Units
 	pXML->GetChildXmlValByName(&m_bUniqueUnit, "bUniqueUnit");
 	// MOD - END -  Unique Units
+	pXML->GetChildXmlValByName(&m_bIsFort, "bIsFort");	
 	pXML->GetChildXmlValByName(&m_bFoodProduction, "bFood");
 	pXML->GetChildXmlValByName(&m_bNoBadGoodies, "bNoBadGoodies");
 	pXML->GetChildXmlValByName(&m_bOnlyDefensive, "bOnlyDefensive");
@@ -21941,6 +21950,7 @@ bool CvAdvisorInfo::read(CvXMLLoadUtility* pXML)
 //
 //------------------------------------------------------------------------------------------------------
 CvLeaderHeadInfo::CvLeaderHeadInfo() :
+m_bIsFortOwner(false),
 m_iWonderConstructRand(0),
 // MOD - START - Epidemics
 m_iAcceptableEpidemicPercent(0),
@@ -22098,6 +22108,12 @@ int CvLeaderHeadInfo::getAcceptableEpidemicPercent() const
 	return m_iAcceptableEpidemicPercent;
 }
 // MOD - END - Epidemics
+
+bool CvLeaderHeadInfo::isFortOwner() const
+{
+
+	return m_bIsFortOwner;
+}
 
 int CvLeaderHeadInfo::getWonderConstructRand() const
 {
@@ -22694,6 +22710,7 @@ void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 	uint uiFlag=0;
 	stream->Read(&uiFlag);		// flag for expansion
 
+	stream->Read(&m_bIsFortOwner);
 	stream->Read(&m_iWonderConstructRand);
 	// MOD - START - Epidemics
 	stream->Read(&m_iAcceptableEpidemicPercent);
@@ -22867,6 +22884,7 @@ void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 /************************************************************************************************/
 	stream->Write(uiFlag);		// flag for expansion
 
+	stream->Write(m_bIsFortOwner);
 	stream->Write(m_iWonderConstructRand);
 	// MOD - START - Epidemics
 	stream->Write(m_iAcceptableEpidemicPercent);
@@ -23002,6 +23020,7 @@ bool CvLeaderHeadInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "ArtDefineTag");
 	setArtDefineTag(szTextVal);
 
+	pXML->GetChildXmlValByName(&m_bIsFortOwner, "bIsFortOwner");
 	pXML->GetChildXmlValByName(&m_iWonderConstructRand, "iWonderConstructRand");
 	// MOD - START - Epidemics
 	pXML->GetChildXmlValByName(&m_iAcceptableEpidemicPercent, "iAcceptableEpidemicPercent");

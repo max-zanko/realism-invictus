@@ -11,6 +11,7 @@
 	<!-- MOD - START - Improved Civilopedia -->
 	<ElementType name="Button" content="textOnly"/>
 	<!-- MOD - END - Improved Civilopedia -->
+	<ElementType name="bIsFortOwner" content="textOnly" dt:type="int"/>
 	<ElementType name="iWonderConstructRand" content="textOnly" dt:type="int"/>
 	<!-- MOD - START - Epidemics -->
 	<ElementType name="iAcceptableEpidemicPercent" content="textOnly" dt:type="int"/>
@@ -221,6 +222,7 @@
 		<element type="Description"/>
 		<element type="Civilopedia"/>
 		<element type="ArtDefineTag"/>
+		<element type="bIsFortOwner" minOccurs="0" />		
 		<element type="iWonderConstructRand"/>
 		<!-- MOD - START - Epidemics -->
 		<element type="iAcceptableEpidemicPercent"/>

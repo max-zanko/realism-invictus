@@ -1573,6 +1573,23 @@ int CvTeamAI::AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 	iGainedValue *= 2;
 	 
 	iGainedValue /= (isAtWar(eTarget) ? 1 : 2) + kTargetTeam.getAtWarCount(true, true);
+	
+	if (kTargetTeam.AI_isAnyMemberScary())
+	{
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++ )
+		{
+			if ( GET_PLAYER((PlayerTypes)iPlayer).getTeam() == getID() && (GET_PLAYER((PlayerTypes)iPlayer).getCurrentEra() < 3))
+			{
+				iGainedValue = 0;
+				iDeniedValue = 0;
+			}
+		}
+	}
+	else
+	{
+		iGainedValue *= 10;
+	}
+	// let us absolutely not target civs that have tribal forts before Renaissance
 
 	return iGainedValue + iDeniedValue;
 }
@@ -2960,6 +2977,25 @@ int CvTeamAI::AI_countMembersWithStrategy(int iStrategy) const
 /*                                                                                              */
 /* Victory Strategy AI                                                                          */
 /************************************************************************************************/
+bool CvTeamAI::AI_isAnyMemberScary() const
+{
+	for( int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++ )
+	{
+		if( GET_PLAYER((PlayerTypes)iPlayer).getTeam() == getID() )
+		{
+			if( GET_PLAYER((PlayerTypes)iPlayer).isAlive() )
+			{
+				if( GC.getLeaderHeadInfo(GET_PLAYER((PlayerTypes)iPlayer).getLeaderType()).isFortOwner() )
+				{
+					return true;
+				}
+			}
+		}
+	}
+
+	return false;
+}
+
 bool CvTeamAI::AI_isAnyMemberDoVictoryStrategy( int iVictoryStrategy ) const
 {
 	for( int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++ )

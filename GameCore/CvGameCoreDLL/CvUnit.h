@@ -314,7 +314,8 @@ public:
 	int movesLeft() const;																			// Exposed to Python			
 	DllExport bool canMove() const;																				// Exposed to Python			
 	DllExport bool hasMoved() const;																			// Exposed to Python			
-																																				
+
+	bool isFort() const;																																			
 	int airRange() const;																				// Exposed to Python			
 	int nukeRange() const;																			// Exposed to Python			 
 
