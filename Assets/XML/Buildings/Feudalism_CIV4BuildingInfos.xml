@@ -35,7 +35,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -258,7 +258,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -534,7 +534,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -790,7 +790,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -1017,7 +1017,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -1248,7 +1248,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -1458,7 +1458,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -1687,7 +1687,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -1920,7 +1920,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -2279,7 +2279,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -2490,7 +2490,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -2700,7 +2700,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -2976,7 +2976,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -3203,7 +3203,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -3562,7 +3562,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -3775,7 +3775,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -3990,7 +3990,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -4205,7 +4205,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -4420,7 +4420,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -4712,7 +4712,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -4945,7 +4945,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -5168,7 +5168,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -5405,7 +5405,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -5645,7 +5645,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -5915,7 +5915,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -6274,7 +6274,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -6503,7 +6503,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -6862,7 +6862,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -7085,7 +7085,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -7316,7 +7316,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -7572,7 +7572,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -7795,7 +7795,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -8028,7 +8028,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -8238,7 +8238,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -8448,7 +8448,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -8688,7 +8688,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -8919,7 +8919,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -9150,7 +9150,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -9426,7 +9426,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -9710,7 +9710,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -9966,7 +9966,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -10204,7 +10204,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -10424,7 +10424,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -10660,7 +10660,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -10880,7 +10880,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -11239,7 +11239,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -11515,7 +11515,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -11727,7 +11727,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -11984,7 +11984,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -12211,7 +12211,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -12531,7 +12531,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>
@@ -12789,7 +12789,7 @@
 			<bPrereqCurrentStateReligion>0</bPrereqCurrentStateReligion>
 			<bInactiveWithoutPower>0</bInactiveWithoutPower>
 			<bInactiveWithoutPrereqStateReligion>0</bInactiveWithoutPrereqStateReligion>
-			<bInactiveWithoutPrereqCivics>0</bInactiveWithoutPrereqCivics>
+			<bInactiveWithoutPrereqCivics>1</bInactiveWithoutPrereqCivics>
 			<HolyCity>NONE</HolyCity>
 			<ReligionType>NONE</ReligionType>
 			<FoundsCorporation>NONE</FoundsCorporation>

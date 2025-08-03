@@ -143,363 +143,363 @@ class CvPediaLeader(CvPediaPage.CvPediaPage):
 
 	def drawAI(self, screen, info):
 		screen.addPanel(self.record(self.AI_PANEL_ID), localText.getText("TXT_KEY_PEDIA_AI", ()), "", True, False, self.AI_PANEL_X, self.AI_PANEL_Y, self.AI_PANEL_W, self.AI_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
-		szSpecialText = str("Leader AI personality has the following distinctive qualities:")
+		szSpecialText = localText.getText("TXT_KEY_LEADER_AI", ())
 
-		szSpecialText += u"<font=3>" + "\n" + "\n" + "Economy" + "</font>"
+		szSpecialText += u"<font=3>" + "\n" + "\n" + localText.getText("TXT_KEY_LEADER_AI_ECONOMY", ()) + "</font>"
 		
 		if info.getWonderConstructRand() == 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Never builds wonders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WONDERS0", ()) + "</font>"
 		elif info.getWonderConstructRand() < 20:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Rarely tries to build wonders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WONDERS1", ()) + "</font>"
 		elif info.getWonderConstructRand() > 40:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Always tries to build wonders" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WONDERS2", ()) + "</font>"	
 		elif info.getWonderConstructRand() > 30:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Very often tries to build wonders" + "</font>"		
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WONDERS3", ()) + "</font>"		
 		elif info.getWonderConstructRand() > 20:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Often tries to build wonders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WONDERS4", ()) + "</font>"
 		else:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Average probability to build wonders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WONDERS5", ()) + "</font>"
 			
 		if info.getBuildUnitProb() < 8:		
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Tends to build less units" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITS0", ()) + "</font>"
 		elif info.getBuildUnitProb() > 18:		
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Builds large amounts of units" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITS1", ()) + "</font>"
 		elif info.getBuildUnitProb() > 13:		
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Tends to build more units" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITS2", ()) + "</font>"
 					
 		if info.getMaxGoldTradePercent() < 6:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Unwilling to trade away large lump sums of gold" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXGOLD0", ()) + "</font>"	
 		elif info.getMaxGoldTradePercent() > 11:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Willing to trade away large lump sums of gold" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXGOLD1", ()) + "</font>"	
 			
 		if info.getMaxGoldPerTurnTradePercent() < 6:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Unwilling to trade away large amounts of gold per turn" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXGOLDPT0", ()) + "</font>"
 		elif info.getMaxGoldPerTurnTradePercent() < 6:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Willing to trade away large amounts of gold per turn" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXGOLDPT1", ()) + "</font>"	
 			
 		for iImprovement in xrange(gc.getNumImprovementInfos()):
 			if info.getImprovementWeightModifier(iImprovement) > 0:
-				szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Favors improvement: " + gc.getImprovementInfo(iImprovement).getDescription() + "</font>"	
+				szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_IMPROVEMENT", ()) + gc.getImprovementInfo(iImprovement).getDescription() + "</font>"	
 
-		szSpecialText += u"<font=3>" + "\n" + "\n" + "Diplomacy" + "</font>"			
+		szSpecialText += u"<font=3>" + "\n" + "\n" + localText.getText("TXT_KEY_LEADER_AI_DIPLOMACY", ()) + "</font>"			
 		
 		if info.getBaseAttitude() == -1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Tends to initially dislike other leaders" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BASEATTITUDE0", ()) + "</font>"	
 		elif info.getBaseAttitude() == 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Tends to initially like other leaders" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BASEATTITUDE1", ()) + "</font>"	
 		elif info.getBaseAttitude() > 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Gets a large initial relations boost with other leaders" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BASEATTITUDE2", ()) + "</font>"	
 		else: 
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Neutral initial attitude to other leaders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BASEATTITUDE3", ()) + "</font>"
 			
 		if info.getBasePeaceWeight() < 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors warmongers" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BASEPEACE0", ()) + "</font>"
 		elif info.getBasePeaceWeight() > 8:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors pacifists" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BASEPEACE1", ()) + "</font>"	
 		elif info.getBasePeaceWeight() < 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Tends to favor more aggressive leaders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BASEPEACE2", ()) + "</font>"
 		elif info.getBasePeaceWeight() > 6:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Tends to favor more peaceful leaders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BASEPEACE3", ()) + "</font>"
 
 		if info.getPeaceWeightRand() > 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Very inconsistent in picking favorites" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_PEACEWEIGHTRAND0", ()) + "</font>"
 		elif info.getPeaceWeightRand() > 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Rather inconsistent in picking favorites" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_PEACEWEIGHTRAND1", ()) + "</font>"
 			
 		if info.getRefuseToTalkWarThreshold() < 7:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Willing to discuss peace soon after war began" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_REFUSETALK0", ()) + "</font>"	
 		elif info.getRefuseToTalkWarThreshold() > 10:			
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Unwilling to discuss peace for a long while after war began" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_REFUSETALK1", ()) + "</font>"	
 			
 		if info.getMakePeaceRand() < 21:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Very interested in getting a peace deal in an ongoing war" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAKEPEACE0", ()) + "</font>"	
 		elif info.getMakePeaceRand() < 31:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Interested in getting a peace deal in an ongoing war" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAKEPEACE1", ()) + "</font>"	
 		elif info.getMakePeaceRand() > 79:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Much more interested in the war itself than getting a peace deal" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAKEPEACE2", ()) + "</font>"
 		elif info.getMakePeaceRand() > 59:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "More interested in the war itself than getting a peace deal" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAKEPEACE3", ()) + "</font>"	
 
 		if info.getWorseRankDifferenceAttitudeChange() < -3:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Hates weaker civilizations" + "</font>"			
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WORSERANK0", ()) + "</font>"			
 		elif info.getWorseRankDifferenceAttitudeChange() < 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Dislikes weaker civilizations" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WORSERANK1", ()) + "</font>"
 		elif info.getWorseRankDifferenceAttitudeChange() == 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Indifferent to weaker civilizations" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WORSERANK2", ()) + "</font>"
 		elif info.getWorseRankDifferenceAttitudeChange() > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes weaker civilizations" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WORSERANK3", ()) + "</font>"
 			
 		if info.getBetterRankDifferenceAttitudeChange() < -2:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Very jealous stronger civilizations" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BETTERRANK0", ()) + "</font>"
 		elif info.getBetterRankDifferenceAttitudeChange() < -1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Jealous of stronger civilizations" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BETTERRANK1", ()) + "</font>"
 		elif info.getBetterRankDifferenceAttitudeChange() < 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Somewhat jealous of stronger civilizations" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BETTERRANK2", ()) + "</font>"
 		else:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Indifferent to stronger civilizations" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_BETTERRANK3", ()) + "</font>"
 			
 		if info.getCloseBordersAttitudeChange() < -4:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "As a tribal leader, extremely intolerant to border pressure" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_CLOSEBORDER0", ()) + "</font>"
 		elif info.getCloseBordersAttitudeChange() < -3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Very intolerant to border pressure" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_CLOSEBORDER1", ()) + "</font>"
 		elif info.getCloseBordersAttitudeChange() < -2:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Intolerant to border pressure" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_CLOSEBORDER2", ()) + "</font>"
 		elif info.getCloseBordersAttitudeChange() < -1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Tolerant to border pressure" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_CLOSEBORDER3", ()) + "</font>"
 		elif info.getCloseBordersAttitudeChange() > -2:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Very tolerant to border pressure" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_CLOSEBORDER4", ()) + "</font>"
 			
 		if info.getSameReligionAttitudeChangeLimit() < 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Cares little for leaders following the same state religion" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_SAMERELIGION0", ()) + "</font>"
 		elif info.getSameReligionAttitudeChangeLimit() > 4:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Cares a lot for leaders following the same state religion" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_SAMERELIGION1", ()) + "</font>"
 			
 		if info.getDifferentReligionAttitudeChange() < -1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Hates leaders following a different state religion" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_DIFFERENTRELIGION0", ()) + "</font>"
 		elif info.getDifferentReligionAttitudeChange() < 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Dislikes leaders following a different state religion" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_DIFFERENTRELIGION0", ()) + "</font>"
 		elif info.getDifferentReligionAttitudeChange() < 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Does not care about leaders following a different state religion" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_DIFFERENTRELIGION0", ()) + "</font>"
 			
 		if info.getDifferentIdeologyAttitudeChangeLimit() == 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Hates leaders following a different ideology" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_DIFFERENTIDEO0", ()) + "</font>"
 		elif info.getDifferentIdeologyAttitudeChangeLimit() == 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Dislikes leaders following a different ideology" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_DIFFERENTIDEO1", ()) + "</font>"
 		elif info.getDifferentIdeologyAttitudeChangeLimit() == 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Pragmatic towards leaders following a different ideology" + "</font>"			
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_DIFFERENTIDEO2", ()) + "</font>"			
 			
 		if info.getFavoriteCivicAttitudeChangeLimit() < 2:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Cares very little for other leaders running favorite civic" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_FAVORITECIVIC0", ()) + "</font>"
 		elif info.getFavoriteCivicAttitudeChangeLimit() < 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Cares little for other leaders running favorite civic" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_FAVORITECIVIC1", ()) + "</font>"
 		elif info.getFavoriteCivicAttitudeChangeLimit() > 6:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Loves other leaders running favorite civic" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_FAVORITECIVIC2", ()) + "</font>"
 		elif info.getFavoriteCivicAttitudeChangeLimit() > 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes other leaders running favorite civic" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_FAVORITECIVIC3", ()) + "</font>"
 			
 		if info.getOpenBordersRefuseAttitudeThreshold() < 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Loves Open Borders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_OPENBORDERS0", ()) + "</font>"
 		elif info.getOpenBordersRefuseAttitudeThreshold() < 2:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes Open Borders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_OPENBORDERS1", ()) + "</font>"
 		elif info.getOpenBordersRefuseAttitudeThreshold() < 4:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Dislikes Open Borders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_OPENBORDERS2", ()) + "</font>"
 		elif info.getOpenBordersRefuseAttitudeThreshold() < 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Never signs Open Borders" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_OPENBORDERS3", ()) + "</font>"
 			
 		if info.getStrategicBonusRefuseAttitudeThreshold() < 2:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Easily trades away Strategic Resources" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_STRATEGICBONUS0", ()) + "</font>"
 		elif info.getStrategicBonusRefuseAttitudeThreshold() < 4:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Reluctant to trade away Strategic Resources" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_STRATEGICBONUS1", ()) + "</font>"
 		elif info.getStrategicBonusRefuseAttitudeThreshold() < 5:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Never trades away Strategic Resources" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_STRATEGICBONUS2", ()) + "</font>"
 			
 		if info.getHappinessBonusRefuseAttitudeThreshold() < 1:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Easily trades away Luxury Resources" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_LUXURYBONUS0", ()) + "</font>"
 		elif info.getHappinessBonusRefuseAttitudeThreshold() < 2:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Reluctant to trade away Luxury Resources" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_LUXURYBONUS1", ()) + "</font>"
 		elif info.getHappinessBonusRefuseAttitudeThreshold() < 5:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Never trades away Luxury Resources" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_LUXURYBONUS2", ()) + "</font>"
 			
 		if info.getMapRefuseAttitudeThreshold() < 2:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Easily trades away maps" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAPTRADE0", ()) + "</font>"
 		elif info.getMapRefuseAttitudeThreshold() < 4:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Reluctant to trade away maps" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAPTRADE1", ()) + "</font>"
 		elif info.getMapRefuseAttitudeThreshold() < 5:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Never trades away maps" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAPTRADE2", ()) + "</font>"
 			
-		szSpecialText += u"<font=3>" + "\n" + "\n" + "Warfare" + "</font>"		
+		szSpecialText += u"<font=3>" + "\n" + "\n" + localText.getText("TXT_KEY_LEADER_AI_WARFARE", ()) + "</font>"		
 		
 		if info.getMaxWarRand() < 26:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Extremely likely to declare wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WARRAND0", ()) + "</font>"
 		elif info.getMaxWarRand() > 399:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Extremely unlikely to declare wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WARRAND1", ()) + "</font>"
 		elif info.getMaxWarRand() < 51:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Very likely to declare wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WARRAND2", ()) + "</font>"
 		elif info.getMaxWarRand() > 299:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Very unlikely to declare wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WARRAND3", ()) + "</font>"
 		elif info.getMaxWarRand() < 101:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likely to declare wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WARRAND4", ()) + "</font>"
 		elif info.getMaxWarRand() > 199:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Unlikely to declare wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WARRAND5", ()) + "</font>"
 		else:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Average probability to declare wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_WARRAND6", ()) + "</font>"
 			
 		if info.getMaxWarNearbyPowerRatio() < 55:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Will only attack much weaker neighbors" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXWARNEARBY0", ()) + "</font>"
 		elif info.getMaxWarNearbyPowerRatio() < 70:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Will only attack weaker neighbors" + "</font>"		
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXWARNEARBY1", ()) + "</font>"		
 		elif info.getMaxWarNearbyPowerRatio() > 95:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Can attack strong neighbors" + "</font>"		
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXWARNEARBY2", ()) + "</font>"		
 		elif info.getMaxWarNearbyPowerRatio() > 75:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Can attack relatively strong neighbors" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXWARNEARBY3", ()) + "</font>"	
 
 		if info.getMaxWarDistantPowerRatio() < 25:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Unwilling to wage distant wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXWARDISTANT0", ()) + "</font>"
 		elif info.getMaxWarDistantPowerRatio() < 45:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Willing to wage distant wars only against very weak targets" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXWARDISTANT1", ()) + "</font>"
 		elif info.getMaxWarDistantPowerRatio() > 75:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Willing to wage distant wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MAXWARDISTANT2", ()) + "</font>"
 			
 		if info.getMaxWarMinAdjacentLandPercent() < 2:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Wars usually ideologically motivated" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_LANDPERCENT0", ()) + "</font>"
 		elif info.getMaxWarMinAdjacentLandPercent() > 3:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Wars usually motivated by greed" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_LANDPERCENT1", ()) + "</font>"
 			
 		if info.getDogpileWarRand() < 20:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Very likely to join ongoing wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_DOGPILE0", ()) + "</font>"
 		elif info.getDogpileWarRand() < 30:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likely to join ongoing wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_DOGPILE1", ()) + "</font>"
 		elif info.getDogpileWarRand() > 100:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Very unlikely to join ongoing wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_DOGPILE2", ()) + "</font>"
 		elif info.getDogpileWarRand() > 90:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Unlikely to join ongoing wars" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_DOGPILE3", ()) + "</font>"
 			
 		if info.getDemandRebukedWarProb() < 10:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Will not instantly declare a war over refused tribute" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_REBUKEDWAR0", ()) + "</font>"	
 		elif info.getDemandRebukedWarProb() < 26:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Unlikely to instantly declare a war over refused tribute" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_REBUKEDWAR1", ()) + "</font>"
 		elif info.getDemandRebukedWarProb() > 49:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likely to instantly declare a war over refused tribute" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_REBUKEDWAR2", ()) + "</font>"	
 		
 		if info.getDemandRebukedSneakProb() < 10:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Will not start preparing for a war over refused tribute" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_REBUKEDSNEAK0", ()) + "</font>"
 		elif info.getDemandRebukedSneakProb() < 26:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Unlikely to start preparing for a war over refused tribute" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_REBUKEDSNEAK1", ()) + "</font>"
 		elif info.getDemandRebukedSneakProb() > 51:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likely to start preparing for a war over refused tribute" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_REBUKEDSNEAK2", ()) + "</font>"	
 		elif info.getDemandRebukedSneakProb() > 79:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Almost certain to start preparing for a war over refused tribute" + "</font>"			
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_REBUKEDSNEAK3", ()) + "</font>"			
 			
 		if info.getRazeCityProb() < -99:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Unwilling to raze cities unless absolutely needed" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_RAZE0", ()) + "</font>"
 		elif info.getRazeCityProb() < -49:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Dislikes razing cities" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_RAZE1", ()) + "</font>"
 		elif info.getRazeCityProb() > -26:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes razing cities" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_RAZE2", ()) + "</font>"
 		elif info.getRazeCityProb() > -1:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Loves razing cities" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_RAZE3", ()) + "</font>"
 			
 		if info.getBaseAttackOddsChange() > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Tends to be overconfident when attacking" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_OVERCONFIDENT", ()) + "</font>"
 			
 		if info.getAttackOddsChangeRand() > 12:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Bad at estimating combat victory chances" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ATTACKODDS0", ()) + "</font>"
 		elif info.getAttackOddsChangeRand() > 8:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Can sometimes poorly estimate combat victory chances" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ATTACKODDS1", ()) + "</font>"
 			
 		if info.getNoWarAttitudeProb(4) < 100:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Can declare war on Friendly relations" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_NOWAR0", ()) + "</font>"
 		else:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Normally never declares war on Friendly relations" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_NOWAR1", ()) + "</font>"
 		
 		if info.getNoWarAttitudeProb(3) == 100:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Normally never declares war on Pleased relations" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_NOWARPLEASED", ()) + "</font>"
 			
 		if info.getUnitAIWeightModifier(4) > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes offensive units" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITPREFS0", ()) + "</font>"
 			
 		if info.getUnitAIWeightModifier(5) > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes city attack units" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITPREFS1", ()) + "</font>"
 			
 		if info.getUnitAIWeightModifier(6) > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes artillery" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITPREFS2", ()) + "</font>"
 			
 		if info.getUnitAIWeightModifier(7) > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes pillaging" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITPREFS3", ()) + "</font>"
 			
 		if info.getUnitAIWeightModifier(9) > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes diverse stacks" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITPREFS4", ()) + "</font>"
 			
 		if info.getUnitAIWeightModifier(10) > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes defensive units" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITPREFS5", ()) + "</font>"
 			
 		if info.getUnitAIWeightModifier(11) > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes defensive units" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITPREFS6", ()) + "</font>"
 			
 		if info.getUnitAIWeightModifier(13) > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes exploring" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITPREFS7", ()) + "</font>"
 			
 		if info.getUnitAIWeightModifier(24) > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes naval supremacy" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITPREFS8", ()) + "</font>"
 			
 		if info.getUnitAIWeightModifier(28) > 0:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Likes naval invasions" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_UNITPREFS9", ()) + "</font>"
 		
-		szSpecialText += u"<font=3>" + "\n" + "\n" + "Other" + "</font>"	
+		szSpecialText += u"<font=3>" + "\n" + "\n" + localText.getText("TXT_KEY_LEADER_AI_OTHER", ()) + "</font>"	
 
 		if info.getEspionageWeight() < 60:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Neglects espionage" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ESPIONAGE0", ()) + "</font>"
 		elif info.getEspionageWeight() > 130:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Loves espionage" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ESPIONAGE1", ()) + "</font>"
 		elif info.getEspionageWeight() < 80:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Somewhat neglects espionage" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ESPIONAGE2", ()) + "</font>"	
 		elif info.getEspionageWeight() > 110:	
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Somewhat likes espionage" + "</font>"			
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ESPIONAGE3", ()) + "</font>"			
 		
 		if info.getFlavorValue(0) > 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Overwhelmingly favors military-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MILITARY0", ()) + "</font>"
 		elif info.getFlavorValue(0) > 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors military-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MILITARY1", ()) + "</font>"
 		elif info.getFlavorValue(0) > 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Favors military-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_MILITARY2", ()) + "</font>"
 
 		if info.getFlavorValue(1) > 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Overwhelmingly favors religion-oriented civics, techs and buildings" + "</font>"			
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_RELIGION0", ()) + "</font>"			
 		elif info.getFlavorValue(1) > 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors religion-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_RELIGION1", ()) + "</font>"
 		elif info.getFlavorValue(1) > 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Favors religion-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_RELIGION2", ()) + "</font>"
 			
 		if info.getFlavorValue(2) > 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Overwhelmingly favors production-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_PRODUCTION0", ()) + "</font>"
 		elif info.getFlavorValue(2) > 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors production-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_PRODUCTION1", ()) + "</font>"
 		elif info.getFlavorValue(2) > 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Favors production-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_PRODUCTION2", ()) + "</font>"
 			
 		if info.getFlavorValue(3) > 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Overwhelmingly favors economy-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ECONOMY0", ()) + "</font>"
 		elif info.getFlavorValue(3) > 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors economy-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ECONOMY1", ()) + "</font>"
 		elif info.getFlavorValue(3) > 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Favors economy-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ECONOMY2", ()) + "</font>"
 			
 		if info.getFlavorValue(4) > 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Overwhelmingly favors research-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_RESEARCH0", ()) + "</font>"
 		elif info.getFlavorValue(4) > 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors research-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_RESEARCH1", ()) + "</font>"
 		elif info.getFlavorValue(4) > 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Favors research-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_RESEARCH2", ()) + "</font>"
 			
 		if info.getFlavorValue(5) > 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Overwhelmingly favors culture-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_CULTURE0", ()) + "</font>"
 		elif info.getFlavorValue(5) > 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors culture-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_CULTURE1", ()) + "</font>"
 		elif info.getFlavorValue(5) > 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Favors culture-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_CULTURE2", ()) + "</font>"
 			
 		if info.getFlavorValue(6) > 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Overwhelmingly favors growth-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_GROWTH0", ()) + "</font>"
 		elif info.getFlavorValue(6) > 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors growth-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_GROWTH1", ()) + "</font>"
 		elif info.getFlavorValue(6) > 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Favors growth-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_GROWTH2", ()) + "</font>"
 			
 		if info.getFlavorValue(7) > 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Overwhelmingly favors espionage-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ESPIONAGECIVIC0", ()) + "</font>"
 		elif info.getFlavorValue(7) > 3:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Strongly favors espionage-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ESPIONAGECIVIC1", ()) + "</font>"
 		elif info.getFlavorValue(7) > 1:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Favors espionage-oriented civics, techs and buildings" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_ESPIONAGECIVIC2", ()) + "</font>"
 			
 		if info.getFlavorValue(10) == 5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Devout communist" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_COMMIE0", ()) + "</font>"
 		elif info.getFlavorValue(10) == 2:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Left-leaning economically" + "</font>"
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_COMMIE1", ()) + "</font>"
 		elif info.getFlavorValue(10) == -2:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Right-leaning economically" + "</font>"	
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_COMMIE2", ()) + "</font>"	
 		elif info.getFlavorValue(10) == -5:
-			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "Staunch anti-communist" + "</font>"						
+			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_COMMIE3", ()) + "</font>"						
  
 		screen.addMultilineText(self.record(self.AI_TEXT_ID), szSpecialText, self.AI_PANEL_X+5, self.AI_PANEL_Y+30, self.AI_PANEL_W-10, self.AI_PANEL_H-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 		

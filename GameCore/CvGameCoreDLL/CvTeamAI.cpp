@@ -1583,11 +1583,11 @@ int CvTeamAI::AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 				iGainedValue = 0;
 				iDeniedValue = 0;
 			}
+			if ( GET_PLAYER((PlayerTypes)iPlayer).getTeam() == getID() && (GET_PLAYER((PlayerTypes)iPlayer).getCurrentEra() > 2))
+			{
+				iGainedValue *= 10;
+			}
 		}
-	}
-	else
-	{
-		iGainedValue *= 10;
 	}
 	// let us absolutely not target civs that have tribal forts before Renaissance
 
