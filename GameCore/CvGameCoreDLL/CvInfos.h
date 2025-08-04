@@ -4339,7 +4339,9 @@ public:
 	int getNumRelatedBuildingClasses() const; // Exposed to Python
 	// MOD - END - Relation Caching
 
-	// MOD - START - Unique Improvements
+	// MOD - START - Unique Improvements	
+	bool isCultivation() const;	
+	int getCultivateBonus() const;		
 	bool isUniqueImprovement() const; // Exposed to Python
 	// MOD - END - Unique Improvements
 	// MOD - START - Improvement Civic prerequisite
@@ -4488,6 +4490,8 @@ protected:
 	// MOD - END - Relation Caching
 
 	// MOD - START - Unique Improvements
+	bool m_bIsCultivation;		
+	int m_iCultivateBonus;	
 	bool m_bUniqueImprovement;
 	// MOD - END - Unique Improvements
 	// MOD - START - Improvement Civic prerequisite

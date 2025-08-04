@@ -432,6 +432,8 @@
 	</ElementType>
 	<ElementType name="ImprovementPillage" content="textOnly"/>
 	<ElementType name="ImprovementUpgrade" content="textOnly"/>
+	<ElementType name="bIsCultivation" content="textOnly" dt:type="boolean"/>
+	<ElementType name="CultivateBonus" content="textOnly"/>	
 	<!-- MOD - START - Unique Improvements -->
 	<ElementType name="bUniqueImprovement" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Unique Improvements -->
@@ -510,6 +512,8 @@
 		<element type="RiverSideYieldChange" minOccurs="0"/>
 		<element type="HillsYieldChange" minOccurs="0"/>
 		<element type="IrrigatedYieldChange" minOccurs="0"/>
+		<element type="bIsCultivation" minOccurs="0"/>
+		<element type="CultivateBonus" minOccurs="0"/>	
 		<!-- MOD - START - Unique Improvements -->
 		<element type="bUniqueImprovement"/>
 		<!-- MOD - END - Unique Improvements -->

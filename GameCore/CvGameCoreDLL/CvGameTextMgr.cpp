@@ -18345,6 +18345,13 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 			// MOD - END - Improved Civilopedia
 		}
 
+		if (kImprovement.isCultivation())
+		{
+			szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_IMPROVEMENT_CULTIVATES").c_str());
+			szTempBuffer.Format(L"%c", GC.getBonusInfo((BonusTypes) kImprovement.getCultivateBonus()).getChar());
+			setListHelp(szBuffer, szFirstBuffer, szTempBuffer, L", ", true);			
+		}
+
 		int iLast = -1;
 		for (int iBonus = 0; iBonus < GC.getNumBonusInfos(); iBonus++)
 		{

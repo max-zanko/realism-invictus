@@ -1537,7 +1537,7 @@ dVarietyNames = {
 'VARIETY_FRANKFURT'			:[("Frankfurt", 'DEFAULT'), ("Francfort", 'CIVILIZATION_FRANCE'), ("Vadum Francorum", 'CIVILIZATION_ROME')],
 'VARIETY_FUZHOU'			:[("Foochow", 'DEFAULT'), ("Fuzhou", 'CIVILIZATION_CHINA'), ("Fukushu", 'CIVILIZATION_JAPAN'), ("Bokju", 'CIVILIZATION_KOREA'), ("Fuzhou", 'CIVILIZATION_SOUTH_CHINA')],
 'VARIETY_GALLIPOLI'			:[("Gallipoli", 'DEFAULT'), ("Callipolis", 'CIVILIZATION_GREECE'), ("Gelibolu", 'CIVILIZATION_OTTOMAN'), ("Callipolis", 'CIVILIZATION_ROME')],
-'VARIETY_GALWAY'			:[("Galway", 'DEFAULT'), ("Eire", 'CIVILIZATION_BARBARIAN'), ("Galvia", 'CIVILIZATION_ROME'), ("Dun Bhun na Gaillimhe", 'LEADER_BRIAN_BORU')],
+'VARIETY_GALWAY'			:[("Galway", 'DEFAULT'), ("Eire", 'CIVILIZATION_BARBARIAN'), ("Galvia", 'CIVILIZATION_ROME'), ("Gaillimh", 'CIVILIZATION_CELT'), ("Galway", 'LEADER_EAMON_DE_VALERA'), ("Dun Bhun na Gaillimhe", 'LEADER_BRIAN_BORU')],
 'VARIETY_GANGGYE'			:[("Ganggye", 'DEFAULT'), ("Jiangjie", 'CIVILIZATION_CHINA'), ("Kokai", 'CIVILIZATION_JAPAN'), ("Jiangjie", 'CIVILIZATION_SOUTH_CHINA')],
 'VARIETY_GANGRA'			:[("Gangra", 'DEFAULT'), ("Hangara", 'CIVILIZATION_ARABIA'), ("Cankiri", 'CIVILIZATION_OTTOMAN'), ("Germanopolis", 'CIVILIZATION_ROME')],
 'VARIETY_GAUL'				:[("Autun", 'DEFAULT'), ("Gaul", 'CIVILIZATION_BARBARIAN'), ("Bibracte", 'CIVILIZATION_CELT'), ("Beuvray", 'CIVILIZATION_FRANCE'), ("Augustodunum", 'CIVILIZATION_ROME')],
@@ -2373,11 +2373,11 @@ def selectCityName(argsList):
 	pPlayer = gc.getPlayer(iPlayer)
 	pLeader = gc.getLeaderHeadInfo( pPlayer.getLeaderType() )
 	LeaderPath = pLeader.getLeaderHead()
-	print ("LeaderPath", LeaderPath)
+#	print ("LeaderPath", LeaderPath)
 
 	# Much easier this way after all
 	LeaderType = gc.getLeaderHeadInfo(pPlayer.getLeaderType()).getType()
-	print ("DCN LeaderType", LeaderType)
+#	print ("DCN LeaderType", LeaderType)
 	
 	# checks if the leader has any entries in the pool
 	if (LeaderType in dLeaderCities.keys()):
@@ -2397,7 +2397,7 @@ def selectCityName(argsList):
 			if (iPriority == iHighestPriority):
 				if isCityNameValid(sCityName):
 					SelectionList.append(sCityName)
-					print ("sCityName", sCityName)
+#					print ("sCityName", sCityName)
 
 	# aborts if no cities are available for the leader, so the vanilla naming method will be used
 	if len(SelectionList) == 0:
@@ -2432,12 +2432,12 @@ def selectCityName(argsList):
 		# final output name
 		sChosenCityName = getOutputEncoding(sChosenCityName)
 
-		print ""
-		print "DYNAMIC CITY NAMES"
-		print "Priority: " + str(iHighestPriority)
-		print "Candidates: " + str(SelectionList)
-		print sChosenCityName + " founded by " + LeaderType
-		print unicode(sChosenCityName, 'utf-8')
+#		print ""
+#		print "DYNAMIC CITY NAMES"
+#		print "Priority: " + str(iHighestPriority)
+#		print "Candidates: " + str(SelectionList)
+#		print sChosenCityName + " founded by " + LeaderType
+#		print unicode(sChosenCityName, 'utf-8')
 
 		return unicode(sChosenCityName, 'utf-8')
 
@@ -2580,7 +2580,7 @@ def addCityToUsedList(sBannedName):
 	'Adds the given city name to the list of used city names if not already on it'
 	bIsOnList = False
 	lCurrentList = sd.getUsedCityNames()
-	print ("DCN: lCurrentList", lCurrentList)
+#	print ("DCN: lCurrentList", lCurrentList)
 
 	# checks if it's already on the list
 	for sName in lCurrentList:
@@ -2598,7 +2598,7 @@ def addCityToUsedList(sBannedName):
 		print ("DCN: name was already on lUsedCityNames", sBannedName)
 
 	lUsedCityNames = sd.getUsedCityNames()
-	print ("DCN: lUsedCityNames", lUsedCityNames)
+#	print ("DCN: lUsedCityNames", lUsedCityNames)
 
 
 def isCityNameValid(sCityName):

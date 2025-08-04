@@ -404,6 +404,10 @@ class CvEventManager:
 					(loopCity, iter) = pBarb.nextCity(iter, False)
 					
 		if (gc.getGame().getGameTurnYear() == gc.getDefineINT("START_YEAR") and not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ADVANCED_START)):
+			bAztecAI = False
+			bEnglandAI = False
+			bMayaAI = False
+			bCeltAI = False 
 			for iPlayer in range(gc.getMAX_PLAYERS()):
 				player = gc.getPlayer(iPlayer)
 				if not player.isNone():
@@ -418,6 +422,34 @@ class CvEventManager:
 								if not (sFlag[24:39] == str("FlagDECAL_Skull") or sFlag[24:29] == str("X_def")):
 									player.setWhiteFlag(true)
 					DynamicCivNaming.DynamicCivNaming().nameStart(iPlayer)
+				# Can you refrain from killing each other at least for a short while?
+				if (gc.getMap().getMapScriptName().endswith("World Map Scenario.CivBeyondSwordWBSave")):
+					if (player.isAlive() and not player.isHuman()):
+						if iCiv == con.iAztec:
+							bAztecAI = True 
+							iAztecAI = iPlayer
+							if bMayaAI:
+								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iMayaAI).getTeam(), True)
+								gc.getTeam(gc.getPlayer(iMayaAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
+						if iCiv == con.iMaya:
+							bMayaAI = True
+							iMayaAI = iPlayer
+							if bAztecAI:
+								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iAztecAI).getTeam(), True)
+								gc.getTeam(gc.getPlayer(iAztecAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
+						if iCiv == con.iEngland:	
+							bEnglandAI = True 
+							iEnglandAI = iPlayer
+							if bCeltAI:
+								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iCeltAI).getTeam(), True)
+								gc.getTeam(gc.getPlayer(iCeltAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
+						if iCiv == con.iCelts:
+							bCeltAI = True
+							iCeltAI = iPlayer
+							if bEnglandAI:
+								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iEnglandAI).getTeam(), True)
+								gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
+							
 				if (player.isAlive() and player.isHuman() and gc.getMap().getMapScriptName().endswith("Map Scenario.CivBeyondSwordWBSave")):
 					popupInfo = CyPopupInfo()
 					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_CHANGELEADER)
@@ -544,46 +576,46 @@ class CvEventManager:
 		errorText = ""
 		errorCount = 0
 		if (not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_TECH_TRANSFER)) and (not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_TECH_TRADING)):
-			errorText += "CRITICAL WARNING: both Tech Trading and Tech Transfer custom options were turned on for this game. These two mechanics were not designed to work with each other. It is highly recommended to restart with Tech Trading switched off. The mod was balanced to be played with Tech Trading turned off and Tech Transfer turned on."
+			errorText += localText.getText("TXT_KEY_START_WARNING_CRITICAL1", ())
 			errorCount += 1
 
 		if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_PICK_RELIGION):
 			if errorCount > 0:
 				errorText += "\n\n"
-			errorText += "CRITICAL WARNING: Pick Religion custom game option is on. It is not normally selectable in this mod and should be off by default. It is recommended you restart another mod or vanilla game you were playing before and deselect it before restarting this mod, as it seems to be a case of custom game options being incorrectly inherited from another mod or vanilla game. The religions in this mod were balanced without the possibility to use this option in mind, and it might lead to extremely unbalanced results."
+			errorText += localText.getText("TXT_KEY_START_WARNING_CRITICAL2", ())
 			errorCount += 1
 
 		if (not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS)) and (CyGame().getInitialNumPlayers() > (gc.getMAX_PLAYERS() - 2)) and (not gc.getMap().getMapScriptName().endswith("Scenario.CivBeyondSwordWBSave")):
 			if errorCount > 0:
 				errorText += "\n\n"
-			errorText += "CRITICAL WARNING: You have selected almost all available player slots while turning on Revolutions. Revolutions component REQUIRES several (preferably over 10) free slots to be avaliable for spawning new civilizations, otherwise it will fail, potentially producing game-breaking errors."
+			errorText += localText.getText("TXT_KEY_START_WARNING_CRITICAL3", ())
 			errorCount += 1
 		elif (not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS)) and CyGame().getInitialNumPlayers() > (gc.getMAX_PLAYERS() - 10) and (not gc.getMap().getMapScriptName().endswith("Scenario.CivBeyondSwordWBSave")):
 			if errorCount > 0:
 				errorText += "\n\n"
-			errorText += "SEVERE WARNING: You have selected a very high amount of available player slots while turning on Revolutions. Revolutions component REQUIRES several (preferably over 10) free slots to be avaliable for spawning new civilizations, otherwise it will fail, potentially producing game-breaking errors, and the few slots left to it might not be enough."
+			errorText += localText.getText("TXT_KEY_START_WARNING_SEVERE1", ())
 			errorCount += 1
 		elif (gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS)) and CyGame().getInitialNumPlayers() > (gc.getMAX_PLAYERS() - 10) and (not gc.getMap().getMapScriptName().endswith("Scenario.CivBeyondSwordWBSave")):
 			if errorCount > 0:
 				errorText += "\n\n"
-			errorText += "SEVERE WARNING: You have selected a very high amount of starting civilizations. Since some game calculations increase in multiplicative manner from the amount of civs, this will likely adversely affect your performance, especially later on. The mod was also not balanced with such a high amount of active civs in mind, and as such you may encountered severe balance issues."
+			errorText += localText.getText("TXT_KEY_START_WARNING_SEVERE2", ())
 			errorCount += 1
 		elif (CyGame().getInitialNumPlayers() > (gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers()*2)) and (not gc.getMap().getMapScriptName().endswith("Scenario.CivBeyondSwordWBSave")):
 			if errorCount > 0:
 				errorText += "\n\n"
-			errorText += "WARNING: You have selected over twice the recommended player count for this map size. Since some game calculations increase in multiplicative manner from the amount of civs, this will likely adversely affect your performance, especially later on. The mod was also not balanced with such a high amount of active civs in mind, and as such you may encountered severe balance issues."
+			errorText += localText.getText("TXT_KEY_START_WARNING1", ())
 			errorCount += 1
 			
 		if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_BARBARIAN_CIV) and gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS) and CyGame().getInitialNumPlayers() < (gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers()/2):
 			if errorCount > 0:
 				errorText += "\n\n"
-			errorText += "WARNING: you have selected too few civilizations for this map size without any method (barbarian civ or revolutions) for spawning more. This might negatively affect your game's balance."
+			errorText += localText.getText("TXT_KEY_START_WARNING2", ())
 			errorCount += 1
 		
 		if (gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_TECH_TRANSFER)) and (gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_TECH_TRADING)):
 			if errorCount > 0:
 				errorText += "\n\n"
-			errorText += "WARNING: both Tech Trading and Tech Transfer custom options were turned off for this game. The game currently has no enabled means of spreading tech progress between civilizations, and this will potentially affect the balance in unpredictable ways. It is recommended to turn on Tech Transfer."
+			errorText += localText.getText("TXT_KEY_START_WARNING3", ())
 			errorCount += 1
 		
 		if errorCount > 0:
@@ -609,36 +641,6 @@ class CvEventManager:
 		'Called at the beginning of the end of each turn'
 		iGameTurn = argsList[0]
 		CvTopCivs.CvTopCivs().turnChecker(iGameTurn)
-
-		# Absinthe: cultivation improvements has an automatic chance to spawn the corresponding resource
-		for iX in range(gc.getMap().getGridWidth()):
-			for iY in range(gc.getMap().getGridHeight()):
-				pPlot = gc.getMap().plot(iX, iY)
-				iImprovementType = pPlot.getImprovementType()
-				iOwner = pPlot.getOwner()
-				# only check if the tile is inside anyone's cultural borders and there is an improvement
-				if iOwner != -1:
-					if iImprovementType != -1:
-						for tCultivation in [(con.iImpWheatCultivation, con.iWheat, 100), (con.iImpCornCultivation, con.iCorn, 100),
-												(con.iImpRiceCultivation, con.iRice, 100), (con.iImpPotatoCultivation, con.iPotato, 100),
-												(con.iImpGrapeCultivationFrance, con.iWine, 100), (con.iImpSpiceCultivationDravida, con.iSpices, 100),
-												(con.iImpCoffeeCultivationEthiopia, con.iCoffee, 100), (con.iImpDyeCultivationCarthage, con.iDye, 100)]:
-							iCultivation, iBonus, iChance = tCultivation
-							if iImprovementType == iCultivation:
-								iRand = gc.getGame().getSorenRandNum(100, "successful cultivation")
-								if iRand < iChance:
-									# add the resource, remove the cultivation improvement and the fertile soil tile feature
-									pPlot.setBonusType(iBonus)
-									pPlot.setImprovementType(-1)
-									pPlot.setFeatureType(FeatureTypes.NO_FEATURE, -1)
-									#pPlot.setFeatureType(-1, 0)
-									# interface message about it for the human player
-									iHuman = gc.getGame().getActivePlayer()
-									if iHuman == iOwner:
-										sBonus = gc.getBonusInfo(iBonus).getTextKey()
-										sImprovement = gc.getImprovementInfo(iCultivation).getTextKey()
-										CyInterface().addMessage(iHuman, False, 15, CyTranslator().getText("TXT_KEY_CULTIVATION_SUCCESS",(sBonus,sImprovement)), "AS2D_DISCOVERBONUS", InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT, gc.getBonusInfo(iBonus).getButton(), ColorTypes(44), iX, iY, True, True)
-		# Absinthe: end
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
 			AheadOfTime.AheadOfTime().checkAhead()		
 
@@ -651,6 +653,41 @@ class CvEventManager:
 			BarbCiv.BarbCiv().checkBarb()
 		## Barbarian Civ ##
 		
+		# We've reached turn 500 on the World Maps, you guys can start killing each other if you'd like to
+		if (gc.getMap().getMapScriptName().endswith("World Map Scenario.CivBeyondSwordWBSave")):
+			if iGameTurn == 500:
+				bAztecAI = False
+				bEnglandAI = False
+				bMayaAI = False
+				bCeltAI = False 
+				for iPlayer in range(gc.getMAX_PLAYERS()):
+					player = gc.getPlayer(iPlayer)
+					if player.isAlive() and not player.isHuman():
+						iCiv = player.getCivilizationType()
+						if iCiv == con.iAztec:
+							bAztecAI = True 
+							iAztecAI = iPlayer
+							if bMayaAI:
+								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iMayaAI).getTeam(), False)
+								gc.getTeam(gc.getPlayer(iMayaAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
+						if iCiv == con.iMaya:
+							bMayaAI = True
+							iMayaAI = iPlayer
+							if bAztecAI:
+								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iAztecAI).getTeam(), False)
+								gc.getTeam(gc.getPlayer(iAztecAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
+						if iCiv == con.iEngland:	
+							bEnglandAI = True 
+							iEnglandAI = iPlayer
+							if bCeltAI:
+								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iCeltAI).getTeam(), False)
+								gc.getTeam(gc.getPlayer(iCeltAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
+						if iCiv == con.iCelts:
+							bCeltAI = True
+							iCeltAI = iPlayer
+							if bEnglandAI:
+								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iEnglandAI).getTeam(), False)
+								gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
 		
 	def onBeginPlayerTurn(self, argsList):
 		'Called at the beginning of a players turn'

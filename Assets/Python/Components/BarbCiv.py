@@ -30,7 +30,7 @@ class BarbCiv:
 		self.newWorldChange = 1000 ## The chance to settle in the New World (and elsewhere once all civs on a continent know Shipyards) will be divided by this number
 		self.newWorldMax = 10
 		self.LOG_BARB_SETTLE = True ## popup alert when new civ is formed from barb cities
-		self.LOG_DEBUG = True  ## enable debug log and functions
+		self.LOG_DEBUG = False  ## enable debug log and functions
 		self.SPAWN_DERIVATIVE = True ## allow derivative civs to spawn as settled barbarians
 		self.SETTLE_REMOTE = False ## allow barbarians to settle on landmasses without player cities 
 

@@ -8793,6 +8793,16 @@ int CvCityAI::AI_getImprovementValue(CvPlot* pPlot, ImprovementTypes eImprovemen
 		{
 			iValue += 2000;
 		}
+		
+		if (GC.getImprovementInfo(eFinalImprovement).isCultivation())
+		{
+			iValue += 6000;
+			if (hasBonus((BonusTypes)(GC.getImprovementInfo(eFinalImprovement).getCultivateBonus())))
+			{
+				iValue -= 3000;
+				// give priority to cultivating a resource we don't have yet, if possible (still a huge value so should top all other improvements)
+			}
+		}		
 
 		int iHappiness = GC.getImprovementInfo(eFinalImprovement).getHappiness();
 		if ((iHappiness != 0) && !(kOwner.getAdvancedStartPoints() >= 0))

@@ -689,6 +689,16 @@ void CvPlot::doTurn()
 	if (getImprovementType() != NO_IMPROVEMENT)
 	{
 		changeImprovementDuration(1);
+		
+		if (GC.getImprovementInfo(getImprovementType()).isCultivation())
+		{
+			setBonusType((BonusTypes)GC.getImprovementInfo(getImprovementType()).getCultivateBonus());
+			CvWString szBuffer;
+			szBuffer = gDLL->getText("TXT_KEY_CULTIVATION_SUCCESS", GC.getBonusInfo((BonusTypes)GC.getImprovementInfo(getImprovementType()).getCultivateBonus()).getTextKeyWide(), GC.getImprovementInfo((ImprovementTypes) getImprovementType()).getTextKeyWide());
+			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, GC.getBonusInfo((BonusTypes) GC.getImprovementInfo(getImprovementType()).getCultivateBonus()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+			setImprovementType(NO_IMPROVEMENT);
+			setFeatureType(NO_FEATURE);			
+		}		
 	}
 
 	doFeature();
@@ -783,7 +793,9 @@ void CvPlot::doImprovement()
 				}
 			}
 		}
+		
 	}
+
 
 	doImprovementUpgrade();
 }

@@ -12937,7 +12937,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iObsoleteTech);
 	// MOD - START - Building Discontinuation
 	stream->Read(&m_iDiscontinueTech);
-	// MOD - END - Building Discontinuation
+	// MOD - END - Building Discontinuation	
 	stream->Read(&m_iNoBonus);
 	stream->Read(&m_iPowerBonus);
 	stream->Read(&m_iFreeBonus);
@@ -13703,7 +13703,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iObsoleteTech);
 	// MOD - START - Building Discontinuation
 	stream->Write(m_iDiscontinueTech);
-	// MOD - END - Building Discontinuation
+	// MOD - END - Building Discontinuation	
 	stream->Write(m_iNoBonus);
 	stream->Write(m_iPowerBonus);
 	stream->Write(m_iFreeBonus);
@@ -18684,6 +18684,8 @@ m_iNumRelatedTraits(0),
 m_iNumRelatedCivics(0),
 m_iNumRelatedBuildingClasses(0),
 // MOD - END - Relation Caching
+m_bIsCultivation(false),
+m_iCultivateBonus(NO_BONUS),
 // MOD - START - Unique Improvements
 m_bUniqueImprovement(false),
 // MOD - END - Unique Improvements
@@ -18931,6 +18933,16 @@ int CvImprovementInfo::getNumRelatedBuildingClasses() const
 	return m_iNumRelatedBuildingClasses;
 }
 // MOD - END - Relation Caching
+
+bool CvImprovementInfo::isCultivation() const
+{
+	return m_bIsCultivation;
+}
+
+int CvImprovementInfo::getCultivateBonus() const
+{
+	return m_iCultivateBonus;
+}
 
 // MOD - START - Unique Improvements
 bool CvImprovementInfo::isUniqueImprovement() const
@@ -19292,6 +19304,9 @@ void CvImprovementInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iImprovementPillage);
 	stream->Read(&m_iImprovementUpgrade);
 
+	stream->Read(&m_bIsCultivation);
+	stream->Read(&m_iCultivateBonus);
+
 	// MOD - START - Unique Improvements
 	stream->Read(&m_bUniqueImprovement);
 	// MOD - END - Unique Improvements
@@ -19496,6 +19511,9 @@ void CvImprovementInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iImprovementPillage);
 	stream->Write(m_iImprovementUpgrade);
 
+	stream->Write(m_bIsCultivation);	
+	stream->Write(m_iCultivateBonus);
+
 	// MOD - START - Unique Improvements
 	stream->Write(m_bUniqueImprovement);
 	// MOD - END - Unique Improvements
@@ -19671,6 +19689,10 @@ bool CvImprovementInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(&m_iAdvancedStartCost, "iAdvancedStartCost");
 	pXML->GetChildXmlValByName(&m_iAdvancedStartCostIncrease, "iAdvancedStartCostIncrease");
+	
+	pXML->GetChildXmlValByName(&m_bIsCultivation, "bIsCultivation");
+	pXML->GetChildXmlValByName(szTextVal, "CultivateBonus");
+	m_iCultivateBonus = pXML->FindInInfoClass(szTextVal);	
 	// MOD - START - Unique Improvements
 	pXML->GetChildXmlValByName(&m_bUniqueImprovement, "bUniqueImprovement");
 	// MOD - END - Unique Improvements

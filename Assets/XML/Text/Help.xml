@@ -91,6 +91,10 @@
 		<German>[ICON_BULLET]Ersetzt fruchtbaren Boden durch die entsprechende Ressource</German>
 	</TEXT>	
 	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CULTIVATES</Tag>
+		<English>[ICON_BULLET]Places[SPACE]</English>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_PENALTY_HELP</Tag>
 		<English>[ICON_BULLET]Removed after the first combat victory</English>
 		<German>[ICON_BULLET]Nach dem ersten Kampfsieg entfernt</German>

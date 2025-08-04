@@ -1027,7 +1027,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TRADING_COMPANY_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Trading Company[COLOR_REVERT] provides a small commerce bonus with 15 resources, a foreign trade bonus and one gold to harbors.</English>
+		<English>The [COLOR_BUILDING_TEXT]Trading Company[COLOR_REVERT] provides a 50% reduction to the extra maintenance paid for cities on other landmasses ("Colonial Maintenance").</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>

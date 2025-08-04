@@ -8714,12 +8714,8 @@
 			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_WHEAT_CULTIVATION</ArtDefineTag>
-			<PrereqNatureYields/>
-			<YieldChanges>
-				<iYieldChange>5</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-				<iYieldChange>5</iYieldChange>
-			</YieldChanges>
+			<bIsCultivation>1</bIsCultivation>
+			<CultivateBonus>BONUS_WHEAT</CultivateBonus>
 			<bUniqueImprovement>0</bUniqueImprovement>
 			<ImpPrereqCivic>NONE</ImpPrereqCivic>
 			<bActsAsCity>0</bActsAsCity>
@@ -8754,19 +8750,6 @@
 					<bMakesValid>1</bMakesValid>
 				</FeatureMakesValid>
 			</FeatureMakesValids>
-			<BonusTypeStructs>
-				<BonusTypeStruct>
-					<BonusType>BONUS_WHEAT</BonusType>
-					<bBonusMakesValid>0</bBonusMakesValid>
-					<bBonusTrade>0</bBonusTrade>
-					<iDiscoverRand>0</iDiscoverRand>
-					<YieldChanges>
-						<iYieldChange>-5</iYieldChange>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>-5</iYieldChange>
-					</YieldChanges>
-				</BonusTypeStruct>
-			</BonusTypeStructs>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<TechYieldChanges>
@@ -8792,12 +8775,8 @@
 			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CORN_CULTIVATION</ArtDefineTag>
-			<PrereqNatureYields/>
-			<YieldChanges>
-				<iYieldChange>5</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-				<iYieldChange>5</iYieldChange>
-			</YieldChanges>
+			<bIsCultivation>1</bIsCultivation>
+			<CultivateBonus>BONUS_CORN</CultivateBonus>
 			<bUniqueImprovement>0</bUniqueImprovement>
 			<ImpPrereqCivic>NONE</ImpPrereqCivic>
 			<bActsAsCity>0</bActsAsCity>
@@ -8832,19 +8811,6 @@
 					<bMakesValid>1</bMakesValid>
 				</FeatureMakesValid>
 			</FeatureMakesValids>
-			<BonusTypeStructs>
-				<BonusTypeStruct>
-					<BonusType>BONUS_CORN</BonusType>
-					<bBonusMakesValid>0</bBonusMakesValid>
-					<bBonusTrade>0</bBonusTrade>
-					<iDiscoverRand>0</iDiscoverRand>
-					<YieldChanges>
-						<iYieldChange>-5</iYieldChange>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>-5</iYieldChange>
-					</YieldChanges>
-				</BonusTypeStruct>
-			</BonusTypeStructs>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<TechYieldChanges>
@@ -8870,12 +8836,8 @@
 			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_RICE_CULTIVATION</ArtDefineTag>
-			<PrereqNatureYields/>
-			<YieldChanges>
-				<iYieldChange>5</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-				<iYieldChange>5</iYieldChange>
-			</YieldChanges>
+			<bIsCultivation>1</bIsCultivation>
+			<CultivateBonus>BONUS_RICE</CultivateBonus>
 			<bUniqueImprovement>0</bUniqueImprovement>
 			<ImpPrereqCivic>NONE</ImpPrereqCivic>
 			<bActsAsCity>0</bActsAsCity>
@@ -8910,19 +8872,6 @@
 					<bMakesValid>1</bMakesValid>
 				</FeatureMakesValid>
 			</FeatureMakesValids>
-			<BonusTypeStructs>
-				<BonusTypeStruct>
-					<BonusType>BONUS_RICE</BonusType>
-					<bBonusMakesValid>0</bBonusMakesValid>
-					<bBonusTrade>0</bBonusTrade>
-					<iDiscoverRand>0</iDiscoverRand>
-					<YieldChanges>
-						<iYieldChange>-5</iYieldChange>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>-5</iYieldChange>
-					</YieldChanges>
-				</BonusTypeStruct>
-			</BonusTypeStructs>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<TechYieldChanges>
@@ -8948,12 +8897,8 @@
 			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_POTATO_CULTIVATION</ArtDefineTag>
-			<PrereqNatureYields/>
-			<YieldChanges>
-				<iYieldChange>5</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-				<iYieldChange>5</iYieldChange>
-			</YieldChanges>
+			<bIsCultivation>1</bIsCultivation>
+			<CultivateBonus>BONUS_POTATO</CultivateBonus>
 			<bUniqueImprovement>0</bUniqueImprovement>
 			<ImpPrereqCivic>NONE</ImpPrereqCivic>
 			<bActsAsCity>0</bActsAsCity>
@@ -8988,19 +8933,6 @@
 					<bMakesValid>1</bMakesValid>
 				</FeatureMakesValid>
 			</FeatureMakesValids>
-			<BonusTypeStructs>
-				<BonusTypeStruct>
-					<BonusType>BONUS_POTATO</BonusType>
-					<bBonusMakesValid>0</bBonusMakesValid>
-					<bBonusTrade>0</bBonusTrade>
-					<iDiscoverRand>0</iDiscoverRand>
-					<YieldChanges>
-						<iYieldChange>-5</iYieldChange>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>-5</iYieldChange>
-					</YieldChanges>
-				</BonusTypeStruct>
-			</BonusTypeStructs>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<TechYieldChanges>
@@ -9026,12 +8958,8 @@
 			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_WINE_CULTIVATION</ArtDefineTag>
-			<PrereqNatureYields/>
-			<YieldChanges>
-				<iYieldChange>2</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-				<iYieldChange>5</iYieldChange>
-			</YieldChanges>
+			<bIsCultivation>1</bIsCultivation>
+			<CultivateBonus>BONUS_WINE</CultivateBonus>
 			<bUniqueImprovement>1</bUniqueImprovement>
 			<ImpPrereqCivic>NONE</ImpPrereqCivic>
 			<bActsAsCity>0</bActsAsCity>
@@ -9066,19 +8994,6 @@
 					<bMakesValid>1</bMakesValid>
 				</FeatureMakesValid>
 			</FeatureMakesValids>
-			<BonusTypeStructs>
-				<BonusTypeStruct>
-					<BonusType>BONUS_WINE</BonusType>
-					<bBonusMakesValid>0</bBonusMakesValid>
-					<bBonusTrade>0</bBonusTrade>
-					<iDiscoverRand>0</iDiscoverRand>
-					<YieldChanges>
-						<iYieldChange>-2</iYieldChange>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>-5</iYieldChange>
-					</YieldChanges>
-				</BonusTypeStruct>
-			</BonusTypeStructs>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<TechYieldChanges>
@@ -9104,12 +9019,8 @@
 			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_SPICE_CULTIVATION</ArtDefineTag>
-			<PrereqNatureYields/>
-			<YieldChanges>
-				<iYieldChange>2</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-				<iYieldChange>5</iYieldChange>
-			</YieldChanges>
+			<bIsCultivation>1</bIsCultivation>
+			<CultivateBonus>BONUS_SPICES</CultivateBonus>
 			<bUniqueImprovement>1</bUniqueImprovement>
 			<ImpPrereqCivic>NONE</ImpPrereqCivic>
 			<bActsAsCity>0</bActsAsCity>
@@ -9148,19 +9059,6 @@
 					<bMakesValid>1</bMakesValid>
 				</FeatureMakesValid>
 			</FeatureMakesValids>
-			<BonusTypeStructs>
-				<BonusTypeStruct>
-					<BonusType>BONUS_SPICES</BonusType>
-					<bBonusMakesValid>0</bBonusMakesValid>
-					<bBonusTrade>0</bBonusTrade>
-					<iDiscoverRand>0</iDiscoverRand>
-					<YieldChanges>
-						<iYieldChange>-2</iYieldChange>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>-5</iYieldChange>
-					</YieldChanges>
-				</BonusTypeStruct>
-			</BonusTypeStructs>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<TechYieldChanges>
@@ -9186,12 +9084,8 @@
 			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_COFFEE_CULTIVATION</ArtDefineTag>
-			<PrereqNatureYields/>
-			<YieldChanges>
-				<iYieldChange>2</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-				<iYieldChange>5</iYieldChange>
-			</YieldChanges>
+			<bIsCultivation>1</bIsCultivation>
+			<CultivateBonus>BONUS_COFFEE</CultivateBonus>
 			<bUniqueImprovement>1</bUniqueImprovement>
 			<ImpPrereqCivic>NONE</ImpPrereqCivic>
 			<bActsAsCity>0</bActsAsCity>
@@ -9226,19 +9120,6 @@
 					<bMakesValid>1</bMakesValid>
 				</FeatureMakesValid>
 			</FeatureMakesValids>
-			<BonusTypeStructs>
-				<BonusTypeStruct>
-					<BonusType>BONUS_COFFEE</BonusType>
-					<bBonusMakesValid>0</bBonusMakesValid>
-					<bBonusTrade>0</bBonusTrade>
-					<iDiscoverRand>0</iDiscoverRand>
-					<YieldChanges>
-						<iYieldChange>-2</iYieldChange>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>-5</iYieldChange>
-					</YieldChanges>
-				</BonusTypeStruct>
-			</BonusTypeStructs>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<TechYieldChanges>
@@ -9264,12 +9145,8 @@
 			<Help>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Help>			
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_DYE_CULTIVATION</ArtDefineTag>
-			<PrereqNatureYields/>
-			<YieldChanges>
-				<iYieldChange>2</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-				<iYieldChange>5</iYieldChange>
-			</YieldChanges>
+			<bIsCultivation>1</bIsCultivation>
+			<CultivateBonus>BONUS_DYE</CultivateBonus>
 			<bUniqueImprovement>1</bUniqueImprovement>
 			<ImpPrereqCivic>NONE</ImpPrereqCivic>
 			<bActsAsCity>0</bActsAsCity>
@@ -9304,19 +9181,6 @@
 					<bMakesValid>1</bMakesValid>
 				</FeatureMakesValid>
 			</FeatureMakesValids>
-			<BonusTypeStructs>
-				<BonusTypeStruct>
-					<BonusType>BONUS_DYE</BonusType>
-					<bBonusMakesValid>0</bBonusMakesValid>
-					<bBonusTrade>0</bBonusTrade>
-					<iDiscoverRand>0</iDiscoverRand>
-					<YieldChanges>
-						<iYieldChange>-2</iYieldChange>
-						<iYieldChange>0</iYieldChange>
-						<iYieldChange>-5</iYieldChange>
-					</YieldChanges>
-				</BonusTypeStruct>
-			</BonusTypeStructs>
 			<ImprovementPillage/>
 			<ImprovementUpgrade/>
 			<TechYieldChanges>

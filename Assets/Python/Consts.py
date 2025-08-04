@@ -8,7 +8,7 @@ from CvPythonExtensions import *
 iNumPlayableCivs = 34
 (iUnitedStates, iArabia, iArmenia, iAustronesia, iAztec, iBerber, iCarthage, iCelts, iChina, iDravida,
 iEgypt, iEngland, iEthiopia, iFrance, iGermany, iGreece, iHindi, iHungary, iInca, iJapan,
-iKorea, iMali, iMaya, iMongol, iNguni, iPersia, iPoland, iRome, iRussia, iViking, iSouthChina,
+iKorea, iMaya, iMongol, iNguni, iPersia, iPoland, iRome, iRussia, iMali, iViking, iSouthChina,
 iSpain, iTransoxiana, iTurkey) = range(iNumPlayableCivs)
 
 #Bonuses: initialize bonus variables to bonus indices from XML
