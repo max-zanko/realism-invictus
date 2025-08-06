@@ -4409,7 +4409,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -19105,7 +19105,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_HEREDITARY_RULE</FavoriteCivic>
 			<FavoriteReligion>RELIGION_CHRISTIANITY</FavoriteReligion>
@@ -19722,7 +19722,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_HEREDITARY_RULE</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -23010,7 +23010,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_HEREDITARY_RULE</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -40776,7 +40776,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -64717,7 +64717,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PASTORAL_NOMADISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -66551,7 +66551,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_DECENTRALIZATION</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -69632,7 +69632,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -75727,7 +75727,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -101451,7 +101451,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_HEREDITARY_RULE</FavoriteCivic>
 			<FavoriteReligion>RELIGION_ISLAM</FavoriteReligion>
@@ -117433,7 +117433,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -130932,7 +130932,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -136441,7 +136441,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -145608,7 +145608,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_HEREDITARY_RULE</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -146223,7 +146223,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_HEREDITARY_RULE</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -154882,7 +154882,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_FREE_RELIGION</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -158544,7 +158544,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -167171,7 +167171,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_HEREDITARY_RULE</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -184952,7 +184952,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>
@@ -185562,7 +185562,7 @@
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</PermanentAllianceRefuseAttitudeThreshold>
 			<VassalRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</VassalRefuseAttitudeThreshold>
-			<iVassalPowerModifier>500</iVassalPowerModifier>
+			<iVassalPowerModifier>5000</iVassalPowerModifier>
 			<iFreedomAppreciation>10</iFreedomAppreciation>
 			<FavoriteCivic>CIVIC_PAGANISM</FavoriteCivic>
 			<FavoriteReligion>NONE</FavoriteReligion>

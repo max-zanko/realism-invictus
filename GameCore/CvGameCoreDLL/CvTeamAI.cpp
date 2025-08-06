@@ -1585,7 +1585,7 @@ int CvTeamAI::AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 			}
 			if ( GET_PLAYER((PlayerTypes)iPlayer).getTeam() == getID() && (GET_PLAYER((PlayerTypes)iPlayer).getCurrentEra() > 2))
 			{
-				iGainedValue *= 10;
+				iGainedValue *= 100;
 			}
 		}
 	}
