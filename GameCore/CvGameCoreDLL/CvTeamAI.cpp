@@ -2825,11 +2825,22 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 		}
 
 		// if (iVassalPower > iAveragePower || 3 * iVassalPower > 2 * iMasterPower)
-		if (5*iVassalPower > 4*iAveragePower) // K-Mod. (second condition already checked)
+		
+		if (isAVassal())
 		{
-			return DENIAL_POWER_US;
+			if (3*iVassalPower > 2*iAveragePower) // If we're already a vassal, we can stay one a while longer
+			{
+				return DENIAL_POWER_US;
+			}
 		}
-
+		else
+		{
+			if (5*iVassalPower > 4*iAveragePower) // K-Mod. (second condition already checked)
+			{
+				return DENIAL_POWER_US;
+			}			
+		}
+		
 		for (int i = 0; i < GC.getNumVictoryInfos(); i++)
 		{
 			bool bPopulationThreat = true;
@@ -2891,7 +2902,7 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 				return DENIAL_WORST_ENEMY;
 			}
 
-			if (!AI_hasCitiesInPrimaryArea(eTeam) && AI_getAdjacentLandPlots(eTeam) == 0)
+			if (!AI_hasCitiesInPrimaryArea(eTeam) || AI_getAdjacentLandPlots(eTeam) == 0)
 			{
 				return DENIAL_TOO_FAR;
 			}
@@ -5489,6 +5500,7 @@ void CvTeamAI::AI_doWar()
 					{
 						logBBAI("      Team %d (%S) abandoning WARPLAN_LIMITED against team %d (%S) after %d turns with enemy power percent %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eLoopTeam, GET_PLAYER(GET_TEAM(eLoopTeam).getLeaderID()).getCivilizationDescription(0), AI_getWarPlanStateCounter(eLoopTeam), iEnemyPowerPercent );
 					}
+					AI_setWarPlan(eLoopTeam, NO_WARPLAN);
 				}
 				// K-Mod end
 			}
@@ -5812,18 +5824,17 @@ void CvTeamAI::AI_doWar()
 	//if (getAnyWarPlanCount(true) == 0 || iEnemyPowerPercent < 45)
 	// K-Mod. Some more nuance to the conditions for considering war
 	// First condition: only consider a new war if there are no current wars that need more attention. (local total war, or a war we aren't winning)
+	bool bAggressive = kGame.isOption(GAMEOPTION_AGGRESSIVE_AI);	
 	bool bConsiderWar = !bAnyWarPlan || (iEnemyPowerPercent < 45 && !(bLocalWarPlan && bTotalWarPlan) && AI_getWarSuccessRating() > (bTotalWarPlan ? 40 : 15));
 	// Second condition: don't consider war very early in the game. It would be unfair on human players to rush them with our extra starting units and techs!
 	bConsiderWar = bConsiderWar &&
-		(kGame.isOption(GAMEOPTION_AGGRESSIVE_AI) ||
+		(bAggressive ||
 		 kGame.getElapsedGameTurns() >= GC.getGameSpeedInfo(kGame.getGameSpeedType()).getBarbPercent() * 30 / 100 ||
 		 kGame.getNumCivCities() > GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * kGame.countCivPlayersAlive()/2);
 	// (Perhaps the no-war turn threshold should depend on the game difficulty level; but I don't think it would make much difference.)
 	if (bConsiderWar)
 	// K-mod end
 	{
-		bool bAggressive = kGame.isOption(GAMEOPTION_AGGRESSIVE_AI);
-
 		int iFinancialTroubleCount = 0;
 		int iDaggerCount = 0;
 		int iGetBetterUnitsCount = 0;

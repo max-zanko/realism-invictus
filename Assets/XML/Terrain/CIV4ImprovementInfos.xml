@@ -2594,6 +2594,14 @@
 					</TechYields>
 				</TechYieldChange>
 				<TechYieldChange>
+					<PrereqTech>TECH_COMMERCE_CODE</PrereqTech>
+					<TechYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</TechYields>
+				</TechYieldChange>				
+				<TechYieldChange>
 					<PrereqTech>TECH_DOUBLE_ENTRY_ACCOUNTING</PrereqTech>
 					<TechYields>
 						<iYield>0</iYield>

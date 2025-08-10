@@ -7245,6 +7245,26 @@
 					<BuildingClassType>BUILDINGCLASS_LOCAL_SULFUR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL1</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_GEN1_EAGLE</BuildingType>
+				</Building>		
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL3</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_GEN3_HORSE</BuildingType>
+				</Building>					
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL4</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_GEN4_LION</BuildingType>
+				</Building>	
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL7</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_GEN7_BOOK</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL10</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_GEN10_TOWER</BuildingType>
+				</Building>				
 			</Buildings>
 			<Units>
 				<Unit>
@@ -7545,6 +7565,26 @@
 					<BuildingClassType>BUILDINGCLASS_LOCAL_SULFUR</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL4</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_GEN4_LION</BuildingType>
+				</Building>	
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL6</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_GEN6_SUN</BuildingType>
+				</Building>	
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL8</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_GEN8_SHIP</BuildingType>
+				</Building>					
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL9</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_GEN9_WHEAT</BuildingType>
+				</Building>	
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_FEUDAL10</BuildingClassType>
+					<BuildingType>BUILDING_FEUDAL_GEN10_TOWER</BuildingType>
+				</Building>				
 			</Buildings>
 			<Units>
 				<Unit>

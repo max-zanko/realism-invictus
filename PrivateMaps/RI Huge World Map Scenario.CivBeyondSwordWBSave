@@ -164,7 +164,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=27, (Attila)
+	TeamID=27, (Emilio Aguinaldo)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -526,7 +526,7 @@ BeginTeam
 	ContactWithTeam=24, (Joao)
 	ContactWithTeam=25, (Hammurabi)
 	ContactWithTeam=26, (Matthias Corvinus)
-	ContactWithTeam=27, (Attila)
+	ContactWithTeam=27, (Emilio Aguinaldo)
 	ContactWithTeam=28, (Suryavarman II)
 	ContactWithTeam=29, (Geronimo)
 	ContactWithTeam=30, (Sequoyah)
@@ -603,7 +603,7 @@ BeginTeam
 	AtWar=24, (Joao)
 	AtWar=25, (Hammurabi)
 	AtWar=26, (Matthias Corvinus)
-	AtWar=27, (Attila)
+	AtWar=27, (Emilio Aguinaldo)
 	AtWar=28, (Suryavarman II)
 	AtWar=29, (Geronimo)
 	AtWar=30, (Sequoyah)
@@ -683,820 +683,818 @@ BeginPlayer
 S'lUsedCityNames'
 p2
 (lp3
-aVSalvador
+VEire
 p4
-aVCayapo
-p5
-aVBarreiras
-p6
-aVOiampas
-p7
-aVBelem
-p8
-aVBotocudo
-p9
-aVBrasilia
-p10
-aVTupinumbas
-p11
-aVEire
-p12
 aVGalway
-p13
+p5
 aVGalvia
-p14
+p6
 aVGaillimh
-p15
+p7
 aVDun Bhun na Gaillimhe
-p16
+p8
 aVMande
-p17
+p9
 aVYamoussoukro
-p18
+p10
 aVSilures
-p19
+p11
 aVCardiff
-p20
+p12
 aVCaerdyf
-p21
+p13
 aVIsca Augusta
-p22
+p14
 aVAshanti
-p23
+p15
 aVKumasi
-p24
+p16
 aVDahomey
-p25
+p17
 aVAbomey
-p26
+p18
 aVBohicon
-p27
+p19
 aVIgbo
-p28
+p20
 aVLagos
-p29
+p21
 aVLacobriga
-p30
+p22
 aVZawaia
-p31
+p23
 aVKwararafa
-p32
+p24
 aVKano
-p33
+p25
 aVKongo
-p34
+p26
 aVLuanda
-p35
+p27
 aVIllyria
-p36
+p28
 aVShkoder
-p37
+p29
 aVSkodra
-p38
+p30
 aVIskodra
-p39
+p31
 aVScodra
-p40
+p32
 aVScutari
-p41
+p33
 aVDawi Sami
-p42
+p34
 aVTrondheim
-p43
+p35
 aVNidrosia
-p44
+p36
 aVNidaros
-p45
+p37
 aVKanem-Bornu
-p46
+p38
 aVN'Djamena
-p47
+p39
 aVLunda
-p48
+p40
 aVMongos
-p49
+p41
 aVBangui
-p50
+p42
 aVInari Sami
-p51
+p43
 aVTromso
-p52
+p44
 aVLuba
-p53
+p45
 aVBulgar
-p54
+p46
 aVSofia
-p55
+p47
 aVUlpia Serdica
-p56
+p48
 aVLithuanians
-p57
+p49
 aVVilnius
-p58
+p50
 aVWilna
-p59
+p51
 aVUlu Sehir
-p60
+p52
 aVVilna
-p61
+p53
 aVWilno
-p62
+p54
 aVLivonians
-p63
+p55
 aVRiga
-p64
+p56
 aVRyga
-p65
+p57
 aVLaponian Finns
-p66
+p58
 aVOulu
-p67
+p59
 aVUloa
-p68
+p60
 aVUleaborg
-p69
+p61
 aVBasotho
-p70
+p62
 aVMaravi
-p71
+p63
 aVRwanda
-p72
-aVNapata
-p73
+p64
 aVBurundi
-p74
+p65
 aVLappland
-p75
+p66
 aVOstersund
-p76
+p67
 aVSofala
-p77
+p68
 aVBunyoro-Kitara
-p78
+p69
 aVKampala
-p79
+p70
 aVKarelian Finns
-p80
+p71
 aVArchangelsk
-p81
+p72
 aVArchangelopolis
-p82
+p73
 aVBjarmaland
-p83
+p74
 aVHittite
-p84
+p75
 aVCaesarea
-p85
+p76
 aVAnazarva
-p86
+p77
 aVKaisariyah
-p87
+p78
 aVKayseri
-p88
+p79
 aVMazaca
-p89
+p80
 aVQuelimane
-p90
+p81
 aVBagamoyo
-p91
+p82
 aVUgarit
-p92
+p83
 aVLatakia
-p93
+p84
 aVal-Ladhiqiyyah
-p94
+p85
 aVLaodicea
-p95
+p86
 aVRamitha
-p96
+p87
 aVLaodikeia
-p97
+p88
 aVLazkiye
-p98
+p89
 aVMombasa
-p99
+p90
 aVDesht-i-Kipchak
-p100
+p91
 aVCumania
-p101
+p92
 aVPerejaslaw
-p102
+p93
 aVPereyaslavl
-p103
+p94
 aVPereiaslav
-p104
+p95
 aVKutrigur
-p105
+p96
 aVArmavir
-p106
+p97
 aVArgishtikhinili
-p107
+p98
 aVSardarabad
-p108
+p99
 aVYekaterinodar
-p109
+p100
 aVKrasnodar
-p110
+p101
 aVScythia
-p111
+p102
 aVVoronezh
-p112
+p103
 aVWoronesch
-p113
+p104
 aVWeronecz
-p114
+p105
 aVVoronegia
-p115
+p106
 aVSabir
-p116
+p107
 aVDerbent
-p117
+p108
 aVBab Al-Abwab
-p118
+p109
 aVDarband
-p119
+p110
 aVVeps
-p120
+p111
 aVUstyug
-p121
+p112
 aVCuketun
-p122
+p113
 aVUstiugia Magna
-p123
+p114
 aVOnogur
-p124
+p115
 aVSaratov
-p125
+p116
 aVKosakenstadt
-p126
+p117
 aVUvek
-p127
+p118
 aVSaratovia
-p128
+p119
 aVBolgar
-p129
+p120
 aVKazan
-p130
+p121
 aVCasanum
-p131
+p122
 aVKomi
-p132
+p123
 aVPerm
-p133
+p124
 aVPermia
-p134
+p125
 aVMuscat
-p135
+p126
 aVBashkir
-p136
+p127
 aVUfa
-p137
+p128
 aVBashkort
-p138
+p129
 aVMohenjo-Daro
-p139
+p130
 aVHyderabad
-p140
+p131
 aVMansura
-p141
+p132
 aVNeroon Kot
-p142
+p133
 aVKhants
-p143
+p134
 aVChelyabinsk
-p144
+p135
 aVSilabe
-p145
+p136
 aVSelkups
-p146
+p137
 aVYekaterinburg
-p147
+p138
 aVSverdlovsk
-p148
+p139
 aVAramil
-p149
+p140
 aVCatharinoburgum
-p150
+p141
 aVIndo-Saka
-p151
+p142
 aVPune
-p152
+p143
 aVPunya-Vishaya
-p153
+p144
 aVPunawadi
-p154
+p145
 aVHarappan
-p155
+p146
 aVMultan
-p156
+p147
 aVAlahwar
-p157
+p148
 aVMontgomery
-p158
+p149
 aVNenets
-p159
+p150
 aVSalekhard
-p160
+p151
 aVObdorsk
-p161
+p152
 aVKimak
-p162
+p153
 aVKaraganda
-p163
+p154
 aVGolconda
-p164
+p155
 aVYugh
-p165
+p156
 aVOmsk
-p166
+p157
 aVOmium
-p167
+p158
 aVOnega
-p168
+p159
 aVDhaka
-p169
+p160
 aVKets
-p170
+p161
 aVNovosibirsk
-p171
+p162
 aVBarnaul
-p172
+p163
 aVNovosibirscum
-p173
+p164
 aVNovonikolaevsk
-p174
+p165
 aVAhom
-p175
+p166
 aVAssam
-p176
+p167
 aVLhasa
-p177
+p168
 aVMon
-p178
+p169
 aVPegu
-p179
+p170
 aVDolgans
-p180
+p171
 aVKrasnoyarsk
-p181
+p172
 aVAbakan
-p182
+p173
 aVHmong
-p183
+p174
 aVYunnan-Fu
-p184
+p175
 aVKunming
-p185
+p176
 aVKunzhou
-p186
+p177
 aVYi
-p187
+p178
 aVJiandu
-p188
+p179
 aVNingyuan
-p189
+p180
 aVXichang
-p190
+p181
 aVQiang
-p191
+p182
 aVXining
-p192
+p183
 aVSeleng
-p193
+p184
 aVBa
-p194
+p185
 aVChengtu
-p195
+p186
 aVChengdu
-p196
+p187
 aVSeito
-p197
+p188
 aVSeongdo
-p198
+p189
 aVYizhou
-p199
+p190
 aVTungus
-p200
+p191
 aVBratsk
-p201
+p192
 aVLac Viet
-p202
+p193
 aVHanoi
-p203
+p194
 aVJiaozhi
-p204
+p195
 aVBuryat
-p205
+p196
 aVIrkut
-p206
+p197
 aVBeihai
-p207
+p198
 aVErhuu
-p208
+p199
 aVIrkutsk
-p209
+p200
 aVSunda
-p210
+p201
 aVJakarta
-p211
+p202
 aVEvenks
-p212
+p203
 aVAlbazin
-p213
+p204
 aVYagsi
-p214
+p205
 aVYaksa
-p215
+p206
 aVKhitan
-p216
+p207
 aVBairin
-p217
+p208
 aVShangjing
-p218
+p209
 aVNoongar
-p219
+p210
 aVPerth
-p220
+p211
 aVYakuts
-p221
+p212
 aVYakutsk
-p222
+p213
 aVJarrakan
-p223
+p214
 aVTelfer
-p224
+p215
 aVManchu
-p225
+p216
 aVHarbin
-p226
+p217
 aVPila Nguru
-p227
+p218
 aVWarburton
-p228
+p219
 aVUluru
-p229
+p220
 aVAlice Springs
-p230
+p221
 aVWarlpiri
-p231
+p222
 aVDaly Waters
-p232
+p223
 aVBalhae
-p233
+p224
 aVJilin
-p234
+p225
 aVEven
-p235
+p226
 aVKolyma
-p236
+p227
 aVUlchs
-p237
+p228
 aVKhabarovsk
-p238
+p229
 aVBo Li
-p239
+p230
 aVBohori
-p240
+p231
 aVKalkadoon
-p241
+p232
 aVMount Isa
-p242
+p233
 aVKaurna
-p243
+p234
 aVAdelaide
-p244
+p235
 aVAinu
-p245
+p236
 aVSapporo
-p246
+p237
 aVZhahuang
-p247
+p238
 aVGuugu Yimithrirr
-p248
+p239
 aVTownsville
-p249
+p240
 aVKoryak
-p250
+p241
 aVBilibino
-p251
+p242
 aVWiradjuri
-p252
+p243
 aVCanberra
-p253
+p244
 aVKamilaroi
-p254
+p245
 aVLongreach
-p255
+p246
 aVKamchadal
-p256
+p247
 aVPetropavlovsk
-p257
+p248
 aVHoniara
-p258
+p249
 aVChukchi
-p259
+p250
 aVAnadyr
-p260
+p251
 aVNoumea
-p261
+p252
 aVYaren
-p262
+p253
 aVPort Vila
-p263
+p254
 aVMaori
-p264
+p255
 aVAuckland
-p265
+p256
 aVSuva
-p266
+p257
 aVFunafutu
-p267
+p258
 aVAleut
-p268
+p259
 aVNuku'alofa
-p269
+p260
 aVInupiat
-p270
+p261
 aVNome
-p271
+p262
 aVApia
-p272
+p263
 aVHonolulu
-p273
+p264
 aVYupik
-p274
+p265
 aVFairbanks
-p275
+p266
 aVRarotonga
-p276
+p267
 aVTlingit
-p277
+p268
 aVAnchorage
-p278
+p269
 aVPapeete
-p279
+p270
 aVHaida
-p280
+p271
 aVYakutat
-p281
+p272
 aVNew Russia
-p282
+p273
 aVKutchin
-p283
+p274
 aVCalgary
-p284
+p275
 aVSalish
-p285
+p276
 aVSeattle
-p286
+p277
 aVTsimshian
-p287
+p278
 aVVancouver
-p288
+p279
 aVKaska
-p289
+p280
 aVRegina
-p290
+p281
 aVShoshone
-p291
+p282
 aVSalt Lake City
-p292
+p283
 aVBlackfoot
-p293
+p284
 aVGreat Falls
-p294
+p285
 aVZuni
-p295
+p286
 aVPhoenix
-p296
+p287
 aVAnasazi
-p297
+p288
 aVDurango
-p298
+p289
 aVDogrib
-p299
+p290
 aVWinnipeg
-p300
+p291
 aVMescalero
-p301
+p292
 aVEl Paso
-p302
+p293
 aVCrow
-p303
+p294
 aVBillings
-p304
+p295
 aVBeaver
-p305
+p296
 aVBismarck
-p306
+p297
 aVTeton
-p307
+p298
 aVDenver
-p308
+p299
 aVNavajo
-p309
+p300
 aVAlbuquerque
-p310
+p301
 aVInuit
-p311
+p302
 aVNunavut
-p312
+p303
 aVComanche
-p313
+p304
 aVSan Antonio
-p314
+p305
 aVLakota Sioux
-p315
+p306
 aVSioux Falls
-p316
+p307
 aVAssiniboine
-p317
+p308
 aVFargo
-p318
+p309
 aVOsage
-p319
+p310
 aVOklahoma City
-p320
+p311
 aVOmaha
-p321
+p312
 aVKansas City
-p322
+p313
 aVWichita
-p323
+p314
 aVDallas
-p324
+p315
 aVChipewyan
-p325
+p316
 aVManitoba
-p326
+p317
 aVIowa
-p327
+p318
 aVIowa City
-p328
+p319
 aVOjibwa
-p329
+p320
 aVMinneapolis
-p330
+p321
 aVChickamauga
-p331
+p322
 aVNashville
-p332
+p323
 aVIllinois
-p333
+p324
 aVSpringfield
-p334
+p325
 aVGuaymi
-p335
+p326
 aVPanama
-p336
+p327
 aVShawnee
-p337
+p328
 aVIndianapolis
-p338
+p329
 aVPotawatomi
-p339
+p330
 aVChicago
-p340
+p331
 aVCree
-p341
+p332
 aVToronto
-p342
+p333
 aVCherokee
-p343
+p334
 aVAtlanta
-p344
+p335
 aVSeneca
-p345
+p336
 aVDetroit
-p346
+p337
 aVHuron
-p347
+p338
 aVOttawa
-p348
+p339
 aVAlacaluf
-p349
+p340
 aVPuerto Natales
-p350
+p341
 aVJivaro
-p351
+p342
 aVIquitos
-p352
+p343
 aVChibchas
-p353
+p344
 aVBogota
-p354
+p345
 aVCayuga
-p355
+p346
 aVBuffalo
-p356
+p347
 aVOneida
-p357
+p348
 aVKingston
-p358
+p349
 aVYaghan
-p359
+p350
 aVUshuaia
-p360
+p351
 aVTehuelches
-p361
+p352
 aVComodoro
-p362
+p353
 aVShipibos
-p363
+p354
 aVRio Branco
-p364
+p355
 aVGuahibo
-p365
+p356
 aVBarinas
-p366
+p357
 aVAbenaki
-p367
+p358
 aVMontreal
-p368
+p359
 aVNaskapis
-p369
+p360
 aVPuelches
-p370
+p361
 aVBahia Blanca
-p371
+p362
 aVPoya
-p372
+p363
 aVMendoza
-p373
+p364
 aVCumanagoto
-p374
+p365
 aVCaracas
-p375
+p366
 aVMachiparos
-p376
+p367
 aVLeticia
-p377
+p368
 aVMohawk
-p378
+p369
 aVNew York
-p379
+p370
 aVMojos
-p380
+p371
 aVSanta Cruz
-p381
+p372
 aVPiros
-p382
+p373
 aVWarao
-p383
+p374
 aVAngostura
-p384
+p375
 aVTaino
-p385
+p376
 aVPuerto Rico
-p386
+p377
 aVAbipon
-p387
+p378
 aVRosario
-p388
+p379
 aVWai-Wai
-p389
+p380
 aVBoa Vista
-p390
+p381
 aVMicmac
-p391
+p382
 aVSaint John
-p392
+p383
 aVMontagnais
-p393
+p384
 aVSept-Iles
-p394
+p385
 aVTapajos
-p395
+p386
 aVManaus
-p396
+p387
 aVGuarani
-p397
+p388
 aVAsuncion
-p398
+p389
 aVAimores
-p399
+p390
 aVCuiaba
-p400
+p391
 aVCharrua
-p401
+p392
 aVMontevideo
-p402
+p393
 aVTiriyo
-p403
+p394
 aVParamaribo
-p404
+p395
 aVBeothuk
-p405
+p396
 aVNewfoundland
-p406
+p397
 aVTalamh an Éisc
-p407
+p398
 aVTerre-Neuve
-p408
+p399
 aVTerranova
-p409
+p400
 aVVinland
-p410
+p401
+aVCayapo
+p402
+aVBarreiras
+p403
+aVOiampas
+p404
+aVBelem
+p405
+aVBotocudo
+p406
+aVBrasilia
+p407
+aVTupinumbas
+p408
+aVSalvador
+p409
 as.
 	HandicapScoreModifier=0
 EndPlayer
@@ -1646,7 +1644,7 @@ BeginPlayer
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=110, StartingY=57
+	StartingX=114, StartingY=58
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -2197,7 +2195,7 @@ BeginPlayer
 	CivDesc=Filipino Tribes
 	CivShortDesc=Philippines
 	CivAdjective=Filipino
-	FlagDecal=Art/Interface/TeamColor/taiwan_tri.dds
+	FlagDecal=Art/Interface/TeamColor/Taiwan_tri.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_TAIWAN
 	Color=PLAYERCOLOR_DARK_INDIGO_AND_WHITE
@@ -3542,12 +3540,12 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=0,y=81
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 EndPlot
 BeginPlot
 	x=0,y=82
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 EndPlot
 BeginPlot
@@ -6741,8 +6739,9 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=24, (Massinissa)
+		UnitType=UNIT_SETTLER, UnitOwner=24, (Joao)
 		Level=1, Experience=0
+		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
 	EndUnit
@@ -24980,7 +24979,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_AFRICAN_SETTLER, UnitOwner=33, (Zara Yaqob)
+		UnitType=UNIT_AFRICAN_SETTLER, UnitOwner=33, (Taharqa)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -29311,7 +29310,6 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=40, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -29930,7 +29928,6 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=54, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -29960,7 +29957,6 @@ BeginPlot
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_BARBARIAN_CAMP
 	EndCity
-	Player77Culture=40, (Barbarian)
 	Player77Culture=2, (Barbarian)
 EndPlot
 BeginPlot
@@ -30559,7 +30555,6 @@ BeginPlot
 	BonusType=BONUS_COAL
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=54, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -30568,7 +30563,6 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=40, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -31661,23 +31655,25 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HUN, UnitOwner=77, (Attila)
+		UnitType=UNIT_WARRIOR_HUN, UnitOwner=77, (Barbarian)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
+		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HUN, UnitOwner=77, (Attila)
+		UnitType=UNIT_WARRIOR_HUN, UnitOwner=77, (Barbarian)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
+		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginCity
-		CityOwner=77, (Attila)
+		CityOwner=77, (Barbarian)
 		CityName=Kutrigur
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
@@ -32314,21 +32310,18 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=151, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
 	x=48,y=67
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=94, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
 	x=48,y=68
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=40, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -32925,7 +32918,6 @@ BeginPlot
 	x=49,y=66
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=108, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -32957,7 +32949,6 @@ BeginPlot
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_BARBARIAN_CAMP
 	EndCity
-	Player77Culture=80, (Barbarian)
 	Player77Culture=2, (Barbarian)
 EndPlot
 BeginPlot
@@ -33513,14 +33504,12 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=151, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
 	x=50,y=67
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=94, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -33529,7 +33518,6 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player77Culture=40, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -34060,23 +34048,25 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HUN, UnitOwner=77, (Attila)
+		UnitType=UNIT_WARRIOR_HUN, UnitOwner=77, (Barbarian)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
+		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR_HUN, UnitOwner=77, (Attila)
+		UnitType=UNIT_WARRIOR_HUN, UnitOwner=77, (Barbarian)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
+		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginCity
-		CityOwner=77, (Attila)
+		CityOwner=77, (Barbarian)
 		CityName=Sabir
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
@@ -35185,14 +35175,12 @@ BeginPlot
 	x=53,y=66
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=54, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
 	x=53,y=67
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player77Culture=40, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -35736,7 +35724,6 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=54, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -35766,7 +35753,6 @@ BeginPlot
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_BARBARIAN_CAMP
 	EndCity
-	Player77Culture=40, (Barbarian)
 	Player77Culture=2, (Barbarian)
 EndPlot
 BeginPlot
@@ -36296,7 +36282,6 @@ BeginPlot
 	x=55,y=66
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player77Culture=40, (Barbarian)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -43310,37 +43295,31 @@ BeginPlot
 	x=68,y=32
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=68,y=33
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=68,y=34
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=68,y=35
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=68,y=36
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=68,y=37
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=68,y=38
@@ -43873,38 +43852,32 @@ BeginPlot
 	FeatureType=FEATURE_ISLAND, FeatureVariety=0
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=69,y=32
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=69,y=33
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=69,y=34
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=69,y=35
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=69,y=36
 	BonusType=BONUS_DYE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=69,y=37
@@ -43912,7 +43885,6 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=69,y=38
@@ -43931,7 +43903,6 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=69,y=41
@@ -43940,7 +43911,6 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=69,y=42
@@ -44448,19 +44418,16 @@ BeginPlot
 	BonusType=BONUS_FISH
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=70,y=32
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=70,y=33
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=70,y=34
@@ -44469,14 +44436,12 @@ BeginPlot
 	BonusType=BONUS_SPICES
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=70,y=35
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=70,y=36
@@ -44525,7 +44490,6 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	TeamReveal=55,
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -45112,13 +45076,11 @@ BeginPlot
 	x=71,y=31
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=71,y=32
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=71,y=33
@@ -45126,14 +45088,12 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=71,y=34
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=71,y=35
@@ -45720,27 +45680,23 @@ BeginPlot
 	x=72,y=31
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=72,y=32
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=72,y=33
 	BonusType=BONUS_PEARLS
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=72,y=34
 	FeatureType=FEATURE_REEF, FeatureVariety=0
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=72,y=35
@@ -46355,7 +46311,6 @@ BeginPlot
 	BonusType=BONUS_BANANA
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=73,y=32
@@ -46363,7 +46318,6 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=73,y=33
@@ -46372,14 +46326,12 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=73,y=34
 	BonusType=BONUS_PEARLS
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=73,y=35
@@ -46426,7 +46378,6 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=73,y=42
@@ -46917,20 +46868,17 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=74,y=34
 	BonusType=BONUS_SUGAR
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=74,y=35
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=74,y=36
@@ -46968,7 +46916,6 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	TeamReveal=55,
 EndPlot
 BeginPlot
 	x=74,y=42
@@ -57423,13 +57370,13 @@ BeginPlot
 	FeatureType=FEATURE_ISLAND, FeatureVariety=0
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=43,56,
+	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=92,y=28
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=43,56,
+	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=92,y=29
@@ -58000,7 +57947,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	TeamReveal=43,56,
+	TeamReveal=43,
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -58010,21 +57957,21 @@ BeginPlot
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=43,56,
+	TeamReveal=43,
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
 	x=93,y=27
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=43,56,
+	TeamReveal=43,
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
 	x=93,y=28
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=43,56,
+	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=93,y=29
@@ -58563,7 +58510,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	TeamReveal=43,56,
+	TeamReveal=43,
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -58592,7 +58539,7 @@ BeginPlot
 		CityName=Sunda
 		CityPopulation=1
 	EndCity
-	TeamReveal=43,56,
+	TeamReveal=43,
 	Player77Culture=2, (Barbarian)
 EndPlot
 BeginPlot
@@ -58600,14 +58547,14 @@ BeginPlot
 	BonusType=BONUS_FISH
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=43,56,
+	TeamReveal=43,
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
 	x=94,y=28
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=43,56,
+	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=94,y=29
@@ -59176,21 +59123,21 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	TeamReveal=43,56,
+	TeamReveal=43,
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
 	x=95,y=26
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=43,56,
+	TeamReveal=43,
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
 	x=95,y=27
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=43,56,
+	TeamReveal=43,
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -59198,7 +59145,7 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=43,56,
+	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=95,y=29
@@ -59763,19 +59710,19 @@ BeginPlot
 	FeatureType=FEATURE_SAVANNA, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=43,56,
+	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=96,y=26
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=43,56,
+	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=96,y=27
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	TeamReveal=43,56,
+	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=96,y=28
@@ -59783,7 +59730,7 @@ BeginPlot
 	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	TeamReveal=43,56,
+	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=96,y=29
@@ -62804,14 +62751,14 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=101,y=20
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,
 	Player42Culture=41, (Gambu Ganuurru)
 EndPlot
 BeginPlot
 	x=101,y=21
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,
 	Player42Culture=97, (Gambu Ganuurru)
@@ -63425,7 +63372,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=102,y=21
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,
 	Player42Culture=41, (Gambu Ganuurru)
@@ -63439,7 +63386,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=102,y=23
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=42,43,
 	Player42Culture=54, (Gambu Ganuurru)
@@ -63559,21 +63506,21 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_FILIPINO, UnitOwner=27, (Attila)
+		UnitType=UNIT_WARRIOR_FILIPINO, UnitOwner=27, (Emilio Aguinaldo)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR_FILIPINO, UnitOwner=27, (Attila)
+		UnitType=UNIT_WARRIOR_FILIPINO, UnitOwner=27, (Emilio Aguinaldo)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER_AUSTRONESIA, UnitOwner=27, (Attila)
+		UnitType=UNIT_SETTLER_AUSTRONESIA, UnitOwner=27, (Emilio Aguinaldo)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -63586,6 +63533,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=0
+	TeamReveal=27,
 EndPlot
 BeginPlot
 	x=102,y=42
@@ -64120,14 +64068,14 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=103,y=21
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,
 	Player42Culture=41, (Gambu Ganuurru)
 EndPlot
 BeginPlot
 	x=103,y=22
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,
 	Player42Culture=137, (Gambu Ganuurru)
@@ -64747,14 +64695,14 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=104,y=22
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,
 	Player42Culture=151, (Gambu Ganuurru)
 EndPlot
 BeginPlot
 	x=104,y=23
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,43,
 	Player42Culture=94, (Gambu Ganuurru)
@@ -65396,7 +65344,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=105,y=23
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,43,
 	Player42Culture=94, (Gambu Ganuurru)
@@ -65966,21 +65914,21 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=106,y=22
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,
 	Player42Culture=41, (Gambu Ganuurru)
 EndPlot
 BeginPlot
 	x=106,y=23
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,43,
 	Player42Culture=137, (Gambu Ganuurru)
 EndPlot
 BeginPlot
 	x=106,y=24
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,43,
 	Player42Culture=54, (Gambu Ganuurru)
@@ -66575,7 +66523,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=107,y=24
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=42,43,
 	Player42Culture=97, (Gambu Ganuurru)
@@ -66605,7 +66553,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=107,y=28
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=43,
 EndPlot
@@ -67216,19 +67164,19 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=108,y=28
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=108,y=29
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=108,y=30
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=43,
 EndPlot
@@ -67248,7 +67196,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=108,y=33
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=43,
 EndPlot
@@ -67260,18 +67208,18 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=108,y=35
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 	TeamReveal=43,
 EndPlot
 BeginPlot
 	x=108,y=36
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 EndPlot
 BeginPlot
 	x=108,y=37
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 EndPlot
 BeginPlot
@@ -68509,28 +68457,6 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	BeginUnit
-		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT1
-		PromotionType=PROMOTION_AID_RANGED1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT1
-		PromotionType=PROMOTION_AID_RANGED1
-		FacingDirection=4
-		UnitAIType=UNITAI_CITY_DEFENSE
-	EndUnit
-	BeginUnit
-		UnitType=UNIT_FAREAST_SETTLER, UnitOwner=6, (Tokugawa)
-		Level=1, Experience=0
-		FacingDirection=4
-		UnitAIType=UNITAI_SETTLE
-	EndUnit
 	TeamReveal=6,
 EndPlot
 BeginPlot
@@ -69673,6 +69599,7 @@ BeginPlot
 	x=112,y=57
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=112,y=58
@@ -70244,6 +70171,7 @@ BeginPlot
 	BonusType=BONUS_RICE
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=113,y=58
@@ -70251,12 +70179,14 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=113,y=59
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=113,y=60
@@ -70872,6 +70802,7 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=114,y=58
@@ -70880,6 +70811,29 @@ BeginPlot
 	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
+	BeginUnit
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_RANGED1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_RANGED1
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_FAREAST_SETTLER, UnitOwner=6, (Tokugawa)
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_SETTLE
+	EndUnit
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=114,y=59
@@ -70888,6 +70842,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=114,y=60
@@ -71426,27 +71381,32 @@ BeginPlot
 	x=115,y=56
 	TerrainType=TERRAIN_COAST
 	PlotType=3
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=115,y=57
 	BonusType=BONUS_FISH
 	TerrainType=TERRAIN_COAST
 	PlotType=3
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=115,y=58
 	TerrainType=TERRAIN_COAST
 	PlotType=3
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=115,y=59
 	TerrainType=TERRAIN_COAST
 	PlotType=3
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=115,y=60
 	TerrainType=TERRAIN_COAST
 	PlotType=3
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=115,y=61
@@ -71996,26 +71956,31 @@ BeginPlot
 	x=116,y=56
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=116,y=57
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=116,y=58
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=116,y=59
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=116,y=60
 	TerrainType=TERRAIN_OCEAN
 	PlotType=3
+	TeamReveal=6,
 EndPlot
 BeginPlot
 	x=116,y=61
@@ -128292,7 +128257,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=208,y=82
-	TerrainType=TERRAIN_OCEAN
+	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=38,
 EndPlot
@@ -128757,7 +128722,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=209,y=83
-	TerrainType=TERRAIN_COAST
+	TerrainType=TERRAIN_OCEAN
 	PlotType=3
 EndPlot
 BeginPlot
