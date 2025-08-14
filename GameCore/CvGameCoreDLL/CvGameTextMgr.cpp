@@ -13064,9 +13064,9 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 
 	if (kBuilding.getTechTransferModifier() != 0)
 	{
-		szTempBuffer.Format(L"%+d", (kBuilding.getTechTransferModifier()));
+		szTempBuffer.Format(L"%d", (1+(kBuilding.getTechTransferModifier()/100)));
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_MODIFIER", szTempBuffer.GetCString()));
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_MODIFIER_BLD", szTempBuffer.GetCString()));
 	}
 
 	if (kBuilding.getMilitaryProductionModifier() != 0)

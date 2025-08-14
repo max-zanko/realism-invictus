@@ -452,7 +452,7 @@
 			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
 			<iHurryAngerModifier>0</iHurryAngerModifier>
-			<bUniqueBuilding>1</bUniqueBuilding>
+			<bUniqueBuilding>0</bUniqueBuilding>
 			<bMilitaryDiscipline>0</bMilitaryDiscipline>
 			<bBorderObstacle>0</bBorderObstacle>
 			<bTeamShare>0</bTeamShare>
@@ -648,7 +648,7 @@
 			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
 			<iHurryAngerModifier>0</iHurryAngerModifier>
-			<bUniqueBuilding>1</bUniqueBuilding>
+			<bUniqueBuilding>0</bUniqueBuilding>
 			<bMilitaryDiscipline>0</bMilitaryDiscipline>
 			<bBorderObstacle>0</bBorderObstacle>
 			<bTeamShare>0</bTeamShare>
@@ -844,7 +844,7 @@
 			<GreatPeopleUnitClass>NONE</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
 			<iHurryAngerModifier>0</iHurryAngerModifier>
-			<bUniqueBuilding>1</bUniqueBuilding>
+			<bUniqueBuilding>0</bUniqueBuilding>
 			<bMilitaryDiscipline>0</bMilitaryDiscipline>
 			<bBorderObstacle>0</bBorderObstacle>
 			<bTeamShare>0</bTeamShare>

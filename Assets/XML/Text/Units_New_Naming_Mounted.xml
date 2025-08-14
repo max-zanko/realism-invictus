@@ -2192,15 +2192,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_MEDIUM_CAVALRY_CHINA</Tag>
-		<English>Medium Cavalry (Tang)</English>
-		<German>
-			<Text>Han-Kavallerist</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_MEDIUM_CAVALRY_ENGLAND</Tag>
 		<English>Medium Cavalry (Yeoman)</English>
 		<German>

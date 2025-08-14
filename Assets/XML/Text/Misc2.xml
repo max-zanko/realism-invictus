@@ -198,13 +198,18 @@
   </TEXT>
  <TEXT>
     <Tag>TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER_ADD</Tag>
-    <English>[ICON_BULLET]Doubles Tech Transfer bonus received</English>
+    <English>[ICON_BULLET]%D1%% Tech Transfer benefit</English>
     <German>[ICON_BULLET]%D1%% Vorteile des Technologietransfers</German>
   </TEXT>  
  	<TEXT>
 		<Tag>TXT_KEY_TECH_TRANSFER_MODIFIER</Tag>
 		<English>[ICON_BULLET]%s1_change%% Tech Transfer benefit</English>
 		<German>[ICON_BULLET]%s1_change%% Vorteile des Technologietransfers</German>
+	</TEXT>	  
+ 	<TEXT>
+		<Tag>TXT_KEY_TECH_TRANSFER_MODIFIER_BLD</Tag>
+		<English>[ICON_BULLET]x%s1_change Tech Transfer benefit</English>
+		<German>[ICON_BULLET]x%s1_change Vorteile des Technologietransfers</German>
 	</TEXT>	 
 	<!-- MOD - START - Tech Graph -->
 	<TEXT>

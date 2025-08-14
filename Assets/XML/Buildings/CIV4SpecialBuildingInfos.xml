@@ -141,6 +141,10 @@
 					<ProductionTraitType>TRAIT_SPIRITUAL</ProductionTraitType>
 					<iProductionTrait>50</iProductionTrait>
 				</ProductionTrait>
+				<ProductionTrait>
+					<ProductionTraitType>TRAIT_HUMANIST</ProductionTraitType>
+					<iProductionTrait>50</iProductionTrait>
+				</ProductionTrait>				
 			</ProductionTraits>
 			<Button>Art/Interface/Buttons/Buildings/Temple.dds</Button>
 		</SpecialBuildingInfo>
