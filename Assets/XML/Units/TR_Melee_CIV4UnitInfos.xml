@@ -38608,12 +38608,12 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_AXEMAN_GREECE_V1</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_AXEMAN_GREECE_MEDIEVAL</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_AXEMAN_GREECE_MEDIEVAL1</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_AXEMAN_GREECE_V2</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_AXEMAN_GREECE_MEDIEVAL</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_AXEMAN_GREECE_MEDIEVAL2</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
