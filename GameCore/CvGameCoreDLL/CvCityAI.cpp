@@ -1067,7 +1067,7 @@ void CvCityAI::AI_chooseProduction()
 
 	//minimal defense.
 	//if (iPlotCityDefenderCount <= iPlotSettlerCount)
-	if (!bUnitExempt && iPlotSettlerCount > 0 && iPlotCityDefenderCount <= iPlotSettlerCount)
+	if (!bUnitExempt && iPlotSettlerCount > 0 && iPlotCityDefenderCount <= iPlotSettlerCount * 2)
 	{
 		if( gCityLogLevel >= 2 ) logBBAI("      City %S needs escort for existing settler", getName().GetCString());
 		if (AI_chooseUnit(UNITAI_CITY_DEFENSE))
@@ -7609,7 +7609,7 @@ int CvCityAI::AI_neededFortifications() const
 
 int CvCityAI::AI_minDefenders()
 {
-	int iDefenders = 1;
+	int iDefenders = 2;
 	int iEra = GET_PLAYER(getOwnerINLINE()).getCurrentEra();
 	if (iEra > 0)
 	{

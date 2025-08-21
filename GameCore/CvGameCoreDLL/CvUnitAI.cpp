@@ -573,6 +573,8 @@ void CvUnitAI::AI_upgrade()
 	UnitAITypes eUnitAI = AI_getUnitAIType();
 	CvArea* pArea = area();
 
+	bool bIrregular = getUnitInfo().isFoodProduction();
+	
 	int iBestValue = kPlayer.AI_unitValue(getUnitType(), eUnitAI, pArea) * 100;
 	UnitTypes eBestUnit = NO_UNIT;
 
@@ -608,15 +610,21 @@ void CvUnitAI::AI_upgrade()
 	kCivInfo.getUpgradesForUnit(getUnitType(), aUpgradeUnits);
 	for (std::vector<UnitTypes>::const_iterator it = aUpgradeUnits.begin(); it != aUpgradeUnits.end(); ++it)
 	{
-		int iValue = kPlayer.AI_unitValue(*it, eUnitAI, pArea);
-		// use a random factor. less than 100, so that the upgrade must be better than the current unit.
-		iValue *= 80 + GC.getGameINLINE().getSorenRandNum(21, "AI Upgrade");
-
-		// (believe it or not, AI_unitValue is faster than canUpgrade.)
-		if (iValue > iBestValue && canUpgrade(*it))
+		CvUnitInfo& kUpgradeUnit = GC.getUnitInfo(*it);
+		bool bIrregularUpgrade = kUpgradeUnit.isFoodProduction();		
+		// we only upgrade irregulars to irregulars and regulars to regulars!
+		if (bIrregular == bIrregularUpgrade)
 		{
-			iBestValue = iValue;
-			eBestUnit = *it;
+			int iValue = kPlayer.AI_unitValue(*it, eUnitAI, pArea);
+			// use a random factor. less than 100, so that the upgrade must be better than the current unit.
+			iValue *= 80 + GC.getGameINLINE().getSorenRandNum(21, "AI Upgrade");
+
+			// (believe it or not, AI_unitValue is faster than canUpgrade.)
+			if (iValue > iBestValue && canUpgrade(*it))
+			{
+				iBestValue = iValue;
+				eBestUnit = *it;
+			}
 		}
 	}
 	// MOD - END - Unit Upgrade Cache

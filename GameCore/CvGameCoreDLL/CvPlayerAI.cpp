@@ -23727,6 +23727,8 @@ void CvPlayerAI::AI_updateGoldToUpgradeAllUnits()
 		}*/
 		
 		UnitTypes eUnitType = pLoopUnit->getUnitType();
+		CvUnitInfo& kUnit = pLoopUnit->getUnitInfo();
+		bool bIrregular = kUnit.isFoodProduction();
 
 		// check cached value for this unit type
 		int iCachedUnitGold = aiUnitUpgradePrice[eUnitType];
@@ -23796,30 +23798,36 @@ void CvPlayerAI::AI_updateGoldToUpgradeAllUnits()
 		kCivilizationInfo.getUpgradesForUnit(eUnitType, aUpgradeUnits);
 		for (std::vector<UnitTypes>::const_iterator it = aUpgradeUnits.begin(); it != aUpgradeUnits.end(); ++it)
 		{
-			// is it better?
-			int iUpgradeValue = AI_unitValue(*it, eUnitAIType, pUnitArea);
-			if (iUpgradeValue > iUnitValue)
+			CvUnitInfo& kUpgradeUnit = GC.getUnitInfo(*it);
+			bool bIrregularUpgrade = kUpgradeUnit.isFoodProduction();
+			// we only upgrade irregulars to irregulars and regulars to regulars!
+			if (bIrregular == bIrregularUpgrade)
 			{
-				// can we actually make this upgrade?
-				bool bCanUpgrade = false;
-				CvCity* pCapitalCity = getCapitalCity();
-				if (pCapitalCity != NULL && pCapitalCity->canTrain(*it))
+				// is it better?
+				int iUpgradeValue = AI_unitValue(*it, eUnitAIType, pUnitArea);
+				if (iUpgradeValue > iUnitValue)
 				{
-					bCanUpgrade = true;
-				}
-				else
-				{
-					CvCity* pCloseCity = GC.getMapINLINE().findCity(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), getID(), NO_TEAM, true, (pLoopUnit->getDomainType() == DOMAIN_SEA));
-					if (pCloseCity != NULL && pCloseCity->canTrain(*it))
+					// can we actually make this upgrade?
+					bool bCanUpgrade = false;
+					CvCity* pCapitalCity = getCapitalCity();
+					if (pCapitalCity != NULL && pCapitalCity->canTrain(*it))
 					{
 						bCanUpgrade = true;
 					}
-				}
+					else
+					{
+						CvCity* pCloseCity = GC.getMapINLINE().findCity(pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(), getID(), NO_TEAM, true, (pLoopUnit->getDomainType() == DOMAIN_SEA));
+						if (pCloseCity != NULL && pCloseCity->canTrain(*it))
+						{
+							bCanUpgrade = true;
+						}
+					}
 
-				if (bCanUpgrade)
-				{
-					iUnitGold += pLoopUnit->upgradePrice(*it);
-					iUnitUpgradePossibilities++; 
+					if (bCanUpgrade)
+					{
+						iUnitGold += pLoopUnit->upgradePrice(*it);
+						iUnitUpgradePossibilities++; 
+					}
 				}
 			}
 		}
@@ -24265,7 +24273,7 @@ int CvPlayerAI::AI_getTotalFloatingDefendersNeeded(CvArea* pArea) const
 	iDefenders /= 3;
 	iDefenders += pArea->getPopulationPerPlayer(getID()) / 7; */
 	// K-Mod
-	iDefenders = 1 + iAreaCities + AI_totalAreaUnitAIs(pArea, UNITAI_SETTLE);
+	iDefenders = 1 + iAreaCities + (AI_totalAreaUnitAIs(pArea, UNITAI_SETTLE) * 2);
 	iDefenders += pArea->getPopulationPerPlayer(getID()) / 7;
 	if (AI_isLandWar(pArea))
 		iDefenders += 1 + (2+GET_TEAM(getTeam()).countEnemyCitiesByArea(pArea))/3;

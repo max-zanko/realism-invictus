@@ -34601,16 +34601,15 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_NATIVE_WARRIOR, UnitOwner=2, (Tlacaelel)
+		UnitType=UNIT_SCOUT_AZTEC, UnitOwner=2, (Tlacaelel)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		FacingDirection=4
-		UnitAIType=UNITAI_ATTACK
+		UnitAIType=UNITAI_EXPLORE
 	EndUnit
 	BeginUnit
 		UnitType=UNIT_NATIVE_WARRIOR, UnitOwner=2, (Tlacaelel)
 		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_ASSAULT1
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit

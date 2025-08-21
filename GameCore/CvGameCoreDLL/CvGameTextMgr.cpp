@@ -9892,6 +9892,9 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, Civi
 
 	//	Happiness increase...
 	buildHappinessRateString(szBuffer, eTech, true, bPlayerContext);
+	
+	//  More feudal buildings
+	buildMoreFeudalBuildingsString(szBuffer, eTech, true, bPlayerContext);
 
 	// MOD - START - Epidemics
 	// Epidemic system by Mexico
