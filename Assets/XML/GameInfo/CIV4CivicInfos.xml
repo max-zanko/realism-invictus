@@ -449,11 +449,7 @@
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_CULTURE</FlavorType>
-				  <iFlavor>3</iFlavor>
-				</Flavor>
-				<Flavor>
-				  <FlavorType>FLAVOR_MILITARY</FlavorType>
-				  <iFlavor>3</iFlavor>
+				  <iFlavor>2</iFlavor>
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_RELIGION</FlavorType>
