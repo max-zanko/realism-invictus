@@ -131,7 +131,6 @@ EndTeam
 BeginTeam
 	TeamID=20, (Montezuma)
 	AtWar=77, (Barbarian)
-	PermanentWarPeace=42, (Pacal)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -229,7 +228,6 @@ BeginTeam
 	ContactWithTeam=36, (Sitting Bull)
 	ContactWithTeam=38, (Cunhambebe)
 	ContactWithTeam=41, (Hiawatha)
-	ContactWithTeam=42, (Pacal)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -256,7 +254,6 @@ BeginTeam
 	ContactWithTeam=34, (Pontiac)
 	ContactWithTeam=35, (Geronimo)
 	ContactWithTeam=40, (Ekeuhnick)
-	ContactWithTeam=42, (Pacal)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -306,10 +303,7 @@ BeginTeam
 EndTeam
 BeginTeam
 	TeamID=42, (Pacal)
-	ContactWithTeam=33, (Sequoyah)
-	ContactWithTeam=36, (Sitting Bull)
 	AtWar=77, (Barbarian)
-	PermanentWarPeace=20, (Montezuma)
 	RevealMap=0
 EndTeam
 BeginTeam

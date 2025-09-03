@@ -2111,65 +2111,68 @@ Dynamic ={
 	"CIVILIZATION_FINLAND":[	[["CIVIC_STATE_PROPERTY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
 							
-							[["ERA_INDUSTRIAL"],
-							["", "", "", "", "", "mod", "1"]],
-							
 							[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
 
 							[["CIVIC_AUTOCRACY"],
-							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "def", "1"]],
+														
+							[["CIVIC_OLIGARCHY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC3_DESC", "KEY_SHORT", "KEY_ADJ", "con", "1"]],	
+							
+							[["CIVIC_REPUBLIC", "ERA_INDUSTRIAL"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "ire", "1"]],
 							
 							[["CIVIC_REPUBLIC"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "rep", "1"]],
+							
+							[["CIVIC_HEREDITARY_RULE", "ERA_INDUSTRIAL"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "imo", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "mon", "1"]],
 							
 							[["CIVIC_THEOCRACY"],
-							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "the", "1"]],
 							
 							[["CIVIC_DEMOCRACY", "BUILDINGCLASS_FEDERAL_PARLIAMENT"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "fed", "1"]],
 							
 							[["CIVIC_DEMOCRACY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "mod", "1"]],
 							
 							[["CIVIC_DICTATORSHIP"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],
 				],
 	"CIVILIZATION_HALYCH_VOLHYNIA":[	[["CIVIC_STATE_PROPERTY"],
-							["", "TXT_KEY_CIV_HALYCH_COM_DESC", "", "KEY_SHORT", "KEY_ADJ", "com", "1"]],		
-							
-							[["ERA_INDUSTRIAL"],
-							["", "", "", "", "", "mod", "1"]],
-							
-							[["ERA_RENAISSANCE"],
-							["", "", "", "", "", "ren", "1"]],							
+							["", "TXT_KEY_CIV_HALYCH_COM_DESC", "", "KEY_SHORT", "KEY_ADJ", "com", "1"]],			
 	
 							[["CIVIC_DESPOTISM"],							
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
 
 							[["CIVIC_AUTOCRACY"],
-							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "def", "1"]],
+														
+							[["CIVIC_OLIGARCHY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC3_DESC", "KEY_SHORT", "KEY_ADJ", "con", "1"]],								
 							
 							[["CIVIC_REPUBLIC"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "rep", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "ren", "1"]],
 							
 							[["CIVIC_THEOCRACY"],
-							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "the", "1"]],
 							
 							[["CIVIC_DEMOCRACY", "BUILDINGCLASS_FEDERAL_PARLIAMENT"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "fed", "1"]],
 							
 							[["CIVIC_DEMOCRACY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "mod", "1"]],
 							
 							[["CIVIC_DICTATORSHIP"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],
 				],
 	"CIVILIZATION_ISRAEL":[		[["CIVIC_STATE_PROPERTY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],		

@@ -778,5 +778,10 @@
 		<Tag>TXT_KEY_START_WARNING3</Tag>
 		<English>WARNING: both Tech Trading and Tech Transfer custom options were turned off for this game. The game currently has no enabled means of spreading tech progress between civilizations, and this will potentially affect the balance in unpredictable ways. It is recommended to turn on Tech Transfer.</English>
 		<German>WARNUNG: Sowohl der Technologiehandel als auch der Technologietransfer wurden für dieses Spiel deaktiviert. Das Spiel bietet derzeit keine Möglichkeit, den technischen Fortschritt zwischen Zivilisationen zu verbreiten. Dies kann das Gleichgewicht auf unvorhersehbare Weise beeinflussen. Es wird empfohlen, den Technologietransfer zu aktivieren.</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_NUM_VASSAL</Tag>
+		<English>[COLOR_WARNING_TEXT] or in every city (%d1_NumCities, vassals only)[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT] oder in jeder Stadt (%d1_NumCities, nur Vasallen)[COLOR_REVERT]</German>
 	</TEXT>		
 </Civ4GameText>

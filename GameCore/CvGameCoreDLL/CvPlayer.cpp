@@ -7940,10 +7940,22 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 
 		// MOD - START - Relation Caching
 		const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
+		
+		bool bIsaVassal = GET_TEAM(getTeam()).isAVassal();
+		int iNumCities = getNumCities();
+		
 		for (int iRel = 0; iRel < kBuilding.getNumRelatedBuildingClasses(); iRel++)
 		{
 			BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBuilding.getRelatedBuildingClasses(iRel);
-			if (getBuildingClassCount(eLoopBuildingClass) < getBuildingClassPrereqBuilding(eBuilding, eLoopBuildingClass, ((bContinue) ? 0 : getBuildingClassMaking(eBuildingClass))))
+			int iPrereqBuildReq = getBuildingClassPrereqBuilding(eBuilding, eLoopBuildingClass, ((bContinue) ? 0 : getBuildingClassMaking(eBuildingClass)));
+
+			if (bIsaVassal && iPrereqBuildReq > 1)
+			{
+				iPrereqBuildReq = std::min(iNumCities,iPrereqBuildReq);
+				// Vassals have relaxed multiple-building requirements: if they don't have enough cities, they can just have required buildings in every city instead.
+			}
+			
+			if (getBuildingClassCount(eLoopBuildingClass) < iPrereqBuildReq)
 			{
 				return false;
 			}

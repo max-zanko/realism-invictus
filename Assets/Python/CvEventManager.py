@@ -404,12 +404,9 @@ class CvEventManager:
 					(loopCity, iter) = pBarb.nextCity(iter, False)
 					
 		if (gc.getGame().getGameTurnYear() == gc.getDefineINT("START_YEAR") and not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ADVANCED_START)):
-			bAztecAI = False
-			bEnglandAI = False
-			bMayaAI = False
-			bCeltAI = False 
 			for iPlayer in range(gc.getMAX_PLAYERS()):
 				player = gc.getPlayer(iPlayer)
+				
 				if not player.isNone():
 					if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_DYNAMIC_CIV_FLAGS):
 						iCiv = player.getCivilizationType()
@@ -422,33 +419,6 @@ class CvEventManager:
 								if not (sFlag[24:39] == str("FlagDECAL_Skull") or sFlag[24:29] == str("X_def")):
 									player.setWhiteFlag(true)
 					DynamicCivNaming.DynamicCivNaming().nameStart(iPlayer)
-				# Can you refrain from killing each other at least for a short while?
-				if (gc.getMap().getMapScriptName().endswith("World Map Scenario.CivBeyondSwordWBSave")):
-					if (player.isAlive() and not player.isHuman()):
-						if iCiv == con.iAztec:
-							bAztecAI = True 
-							iAztecAI = iPlayer
-							if bMayaAI:
-								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iMayaAI).getTeam(), True)
-								gc.getTeam(gc.getPlayer(iMayaAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
-						if iCiv == con.iMaya:
-							bMayaAI = True
-							iMayaAI = iPlayer
-							if bAztecAI:
-								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iAztecAI).getTeam(), True)
-								gc.getTeam(gc.getPlayer(iAztecAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
-						if iCiv == con.iEngland:	
-							bEnglandAI = True 
-							iEnglandAI = iPlayer
-							if bCeltAI:
-								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iCeltAI).getTeam(), True)
-								gc.getTeam(gc.getPlayer(iCeltAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
-						if iCiv == con.iCelts:
-							bCeltAI = True
-							iCeltAI = iPlayer
-							if bEnglandAI:
-								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iEnglandAI).getTeam(), True)
-								gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
 							
 				if (player.isAlive() and player.isHuman() and gc.getMap().getMapScriptName().endswith("Map Scenario.CivBeyondSwordWBSave")):
 					popupInfo = CyPopupInfo()
@@ -469,7 +439,44 @@ class CvEventManager:
 					popupInfo = CyPopupInfo()
 					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON_SCREEN)
 					popupInfo.setText(u"showDawnOfMan")
-					popupInfo.addPopup(iPlayer)				
+					popupInfo.addPopup(iPlayer)	
+					
+			# Can you refrain from killing each other at least for a short while?
+			if (gc.getMap().getMapScriptName().endswith("World Map Scenario.CivBeyondSwordWBSave")):
+				bAztecAI = False
+				bEnglandAI = False
+				bMayaAI = False
+				bCeltAI = False 				
+				for iPlayer in range(gc.getMAX_PLAYERS()):
+					player = gc.getPlayer(iPlayer)
+					if not player.isNone():		
+						iCiv = player.getCivilizationType()	
+						if (player.isAlive() and not player.isHuman()):
+							if iCiv == con.iAztec:
+								bAztecAI = True 
+								iAztecAI = iPlayer
+								if bMayaAI:
+									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iMayaAI).getTeam(), True)
+									gc.getTeam(gc.getPlayer(iMayaAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
+							if iCiv == con.iMaya:
+								bMayaAI = True
+								iMayaAI = iPlayer
+								if bAztecAI:
+									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iAztecAI).getTeam(), True)
+									gc.getTeam(gc.getPlayer(iAztecAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)									
+							if iCiv == con.iEngland:	
+								bEnglandAI = True 
+								iEnglandAI = iPlayer
+								if bCeltAI:
+									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iCeltAI).getTeam(), True)
+									gc.getTeam(gc.getPlayer(iCeltAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)									
+							if iCiv == con.iCelts:
+								bCeltAI = True
+								iCeltAI = iPlayer
+								if bEnglandAI:
+									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iEnglandAI).getTeam(), True)
+									gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)									
+					
 		else:
 			CyInterface().setSoundSelectionReady(true)
 			

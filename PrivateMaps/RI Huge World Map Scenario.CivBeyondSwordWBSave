@@ -77,7 +77,6 @@ EndTeam
 BeginTeam
 	TeamID=10, (Elizabeth)
 	AtWar=77, (Barbarian)
-	PermanentWarPeace=31, (Robert the Bruce)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -124,7 +123,6 @@ EndTeam
 BeginTeam
 	TeamID=19, (Montezuma)
 	AtWar=77, (Barbarian)
-	PermanentWarPeace=41, (Pacal)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -189,7 +187,6 @@ BeginTeam
 	ContactWithTeam=34, (Pontiac)
 	ContactWithTeam=35, (Hiawatha)
 	ContactWithTeam=36, (Sitting Bull)
-	ContactWithTeam=41, (Pacal)
 	ContactWithTeam=46, (Agueybana)
 	AtWar=77, (Barbarian)
 	RevealMap=0
@@ -197,7 +194,6 @@ EndTeam
 BeginTeam
 	TeamID=31, (Robert the Bruce)
 	AtWar=77, (Barbarian)
-	PermanentWarPeace=10, (Elizabeth)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -277,10 +273,7 @@ BeginTeam
 EndTeam
 BeginTeam
 	TeamID=41, (Pacal)
-	ContactWithTeam=30, (Sequoyah)
-	ContactWithTeam=46, (Agueybana)
 	AtWar=77, (Barbarian)
-	PermanentWarPeace=19, (Montezuma)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -317,7 +310,6 @@ BeginTeam
 	TeamID=46, (Agueybana)
 	ContactWithTeam=30, (Sequoyah)
 	ContactWithTeam=40, (Henri Membertou)
-	ContactWithTeam=41, (Pacal)
 	ContactWithTeam=45, (Lautaro)
 	ContactWithTeam=47, (Cunhambebe)
 	ContactWithTeam=48, (Raoni Metuktire)

@@ -5877,7 +5877,7 @@ BeginPlayer
 	CivDesc=Archduchy of Austria
 	CivShortDesc=Austria
 	CivAdjective=Austrian
-	FlagDecal=Art/Interface/TeamColor/msc_flag_austria.dds
+	FlagDecal=Art/Interface/TeamColor/fire and sword_flag_austria.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_AUSTRIA
 	Color=PLAYERCOLOR_AUSTRIA
@@ -5986,7 +5986,7 @@ BeginPlayer
 	CivDesc=Ottoman Empire
 	CivShortDesc=Turks
 	CivAdjective=Turkish
-	FlagDecal=Art/Interface/TeamColor/turkey.dds
+	FlagDecal=Art/Interface/TeamColor/fire and sword_flag_ottoman.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_OTTOMAN
 	Color=PLAYERCOLOR_LIGHT_GREEN

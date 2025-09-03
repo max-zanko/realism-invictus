@@ -14409,6 +14409,13 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 					}
 
 					szBuffer.append(szTempBuffer);
+					
+					if ((GET_TEAM(kPlayer.getTeam()).isAVassal()) && (kBuilding.getPrereqNumOfBuildingClass(eLoopBuildingClass) > 1))
+					{
+						szTempBuffer.Format(L"%s%s", gDLL->getText("TXT_KEY_BUILDING_REQUIRES_NUM_VASSAL", kPlayer.getNumCities()).c_str());
+						szBuffer.append(szTempBuffer);
+					}					
+					
 					bShowedPrereq = true;
 				}
 			}
