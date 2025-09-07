@@ -15425,7 +15425,7 @@
 			</Traits>
 			<Flavors>
 				<Flavor>
-					<FlavorType>FLAVOR_MILITARY</FlavorType>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
 					<iFlavor>2</iFlavor>
 				</Flavor>
 				<Flavor>
@@ -26111,6 +26111,10 @@
 					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 					<iFlavor>10</iFlavor>
 				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
+				</Flavor>				
 			</Flavors>
 			<ContactRands>
 				<ContactRand>
@@ -38967,6 +38971,10 @@
 				<Flavor>
 					<FlavorType>FLAVOR_LEFTIST</FlavorType>
 					<iFlavor>-5</iFlavor>
+				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
 				</Flavor>				
 			</Flavors>
 			<ContactRands>
@@ -51875,7 +51883,7 @@
 					<iFlavor>2</iFlavor>
 				</Flavor>
 				<Flavor>
-					<FlavorType>FLAVOR_CULTURE</FlavorType>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
 					<iFlavor>2</iFlavor>
 				</Flavor>
 				<Flavor>
@@ -53105,6 +53113,10 @@
 					<FlavorType>FLAVOR_REPUBLIC</FlavorType>
 					<iFlavor>2</iFlavor>
 				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
+				</Flavor>				
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
 					<iFlavor>8</iFlavor>
@@ -68427,6 +68439,10 @@
 				<Flavor>
 					<FlavorType>FLAVOR_LEFTIST</FlavorType>
 					<iFlavor>2</iFlavor>
+				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
 				</Flavor>				
 			</Flavors>
 			<ContactRands>
@@ -72072,6 +72088,10 @@
 				<Flavor>
 					<FlavorType>FLAVOR_LEFTIST</FlavorType>
 					<iFlavor>-2</iFlavor>
+				</Flavor>	
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
 				</Flavor>				
 			</Flavors>
 			<ContactRands>
@@ -72682,6 +72702,10 @@
 					<FlavorType>FLAVOR_RELIGION</FlavorType>
 					<iFlavor>2</iFlavor>
 				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
+				</Flavor>				
 			</Flavors>
 			<ContactRands>
 				<ContactRand>
@@ -92299,6 +92323,10 @@
 					<FlavorType>FLAVOR_RELIGION</FlavorType>
 					<iFlavor>5</iFlavor>
 				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
+				</Flavor>				
 			</Flavors>
 			<ContactRands>
 				<ContactRand>
@@ -118680,6 +118708,10 @@
 					<FlavorType>FLAVOR_CULTURE</FlavorType>
 					<iFlavor>5</iFlavor>
 				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
+				</Flavor>				
 			</Flavors>
 			<ContactRands>
 				<ContactRand>
@@ -121773,6 +121805,10 @@
 					<FlavorType>FLAVOR_GROWTH</FlavorType>
 					<iFlavor>2</iFlavor>
 				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
+				</Flavor>				
 			</Flavors>
 			<ContactRands>
 				<ContactRand>
@@ -140781,6 +140817,10 @@
 				<Flavor>
 					<FlavorType>FLAVOR_LEFTIST</FlavorType>
 					<iFlavor>-2</iFlavor>
+				</Flavor>	
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
 				</Flavor>				
 			</Flavors>
 			<ContactRands>
@@ -160403,6 +160443,10 @@
 				<Flavor>
 					<FlavorType>FLAVOR_LEFTIST</FlavorType>
 					<iFlavor>5</iFlavor>
+				</Flavor>	
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+					<iFlavor>2</iFlavor>
 				</Flavor>				
 			</Flavors>
 			<ContactRands>
@@ -165359,6 +165403,10 @@
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_LEFTIST</FlavorType>
+					<iFlavor>2</iFlavor>
+				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
 					<iFlavor>2</iFlavor>
 				</Flavor>				
 			</Flavors>

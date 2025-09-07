@@ -1006,7 +1006,7 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_COPERNICUS_STRATEGY</Tag>
+		<Tag>TXT_KEY_BUILDING_URANIBORG_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Copernicus' Observatory[COLOR_REVERT] grants a bonus to research and a +1 research to [COLOR_BUILDING_TEXT]Observatories[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
@@ -1021,8 +1021,8 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_HANSA_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Hanseatic League[COLOR_REVERT] provides one free trade route in all coastal cities, boosts trade income and gives +2 commerce to each Fair.</English>
+		<Tag>TXT_KEY_BUILDING_FUGGEREI_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Fuggerei[COLOR_REVERT] reduces unhealth and epidemic rate from population by 50%.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1812,7 +1812,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATIONAL_STOCK_EXCHANGE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]National Stock Exchange[COLOR_REVERT] boosts gold output and increases its chances of generating a [COLOR_UNIT_TEXT]Great Merchant[COLOR_REVERT]. Each Merchant in this city produces two more gold.</English>
+		<English>The [COLOR_BUILDING_TEXT]National Stock Exchange[COLOR_REVERT] boosts gold output and increases its chances of generating a [COLOR_UNIT_TEXT]Great Merchant[COLOR_REVERT]. Each Merchant in this city produces one more gold.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>

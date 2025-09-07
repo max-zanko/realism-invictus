@@ -512,7 +512,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 
 	// population spread rate
 	//iTemp = GC.getDefineINT("EPIDEMIC_POPULATION_RATE") * city.getPopulation();
-	iTemp = kHandicap.getEpidemicPopulationRate() * city.getPopulation();
+	iTemp = kHandicap.getEpidemicPopulationRate() * city.getPopulation() * (100 + city.getUnhealthyPopulationModifier()) / 100;
 	if (iTemp != 0)
 	{
 		iSum = iSum + iTemp;
@@ -12772,6 +12772,14 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			szBuffer.append(gDLL->getText("TXT_KEY_UNHEALTHY_POP_MODIFIER", kBuilding.getUnhealthyPopulationModifier()));
 		}
 	}
+	
+	if (kBuilding.getEpidemicPopulationModifier() != 0)
+	{
+		// If the modifier is less than -100, display the old NoUnhealth. text
+		// Note: this could be techinically inaccurate if we combine this modifier with a positive modifier
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_EPIDEMIC_POP_MODIFIER", kBuilding.getUnhealthyPopulationModifier()));
+	}	
 /*
 ** K-Mod end
 */

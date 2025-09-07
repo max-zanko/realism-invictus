@@ -2889,8 +2889,8 @@
 			<Button>,Art/Interface/Buttons/Buildings/WestPoint.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,1,1</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_COPERNICUS</Type>
-			<LSystem>LSYSTEM_COPERNICUS</LSystem>
+			<Type>ART_DEF_BUILDING_URANIBORG</Type>
+			<LSystem>LSYSTEM_URANIBORG</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>2.4</fScale>
 			<fInterfaceScale>0.8</fInterfaceScale>
@@ -3589,18 +3589,6 @@
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/mobrule.dds</Button>
 		</BuildingArtInfo>
-		<!--
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_QUANTUM_THEORY</Type>
-			<LSystem>LSYSTEM_QUANTUM_THEORY</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>2.5</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Quantum_Theory/relic_storm_orrery_ni4.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/coldplas.dds</Button>
-		</BuildingArtInfo>
-		-->
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_WORKSHOP</Type>
 			<LSystem>LSYSTEM_WORKSHOP</LSystem>
@@ -4132,14 +4120,14 @@
 			<Button>Art/Interface/Buttons/Buildings/bigben.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_HANSA</Type>
-			<LSystem>LSYSTEM_HANSA</LSystem>
+			<Type>ART_DEF_BUILDING_FUGGEREI</Type>
+			<LSystem>LSYSTEM_FUGGEREI</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>0.9</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/hansa/medieval_house2.nif</NIF>
+			<NIF>Art/Structures/Buildings/fuggerei/fuggerei.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/hansa.dds</Button>
+			<Button>Art/Interface/Buttons/Buildings/fuggerei.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_SCIENTIFIC_MANAGEMENT</Type>
@@ -6414,7 +6402,7 @@
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Parthenon/Parthenon.nif</NIF>
 			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Academy.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,5,5</Button>
+			<Button>Art/Interface/Buttons/Buildings/Temenos.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_INCA_PAGAN_TEMPLE</Type>

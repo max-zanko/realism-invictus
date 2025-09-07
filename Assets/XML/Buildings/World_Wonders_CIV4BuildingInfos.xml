@@ -13024,17 +13024,17 @@
 			<iHotKeyPriority>0</iHotKeyPriority>
 		</BuildingInfo>
 		<BuildingInfo>
-			<BuildingClass>BUILDINGCLASS_HANSA</BuildingClass>
-			<Type>BUILDING_HANSA</Type>
+			<BuildingClass>BUILDINGCLASS_FUGGEREI</BuildingClass>
+			<Type>BUILDING_FUGGEREI</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
-			<Description>TXT_KEY_BUILDING_HANSA</Description>
-			<Civilopedia>TXT_KEY_BUILDING_HANSA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_HANSA_STRATEGY</Strategy>
+			<Description>TXT_KEY_BUILDING_FUGGEREI</Description>
+			<Civilopedia>TXT_KEY_BUILDING_FUGGEREI_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_FUGGEREI_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_HANSA</ArtDefineTag>
-			<MovieDefineTag>ART_DEF_MOVIE_HANSA</MovieDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_FUGGEREI</ArtDefineTag>
+			<MovieDefineTag>ART_DEF_MOVIE_FUGGEREI</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_CITY_RIGHTS</TechType>
+				<TechType>TECH_DOUBLE_ENTRY_ACCOUNTING</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics>
 				<CivicType>CIVIC_PLUTOCRACY</CivicType>
@@ -13061,7 +13061,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
-			<ObsoleteTech>TECH_MARKET_REGULATION</ObsoleteTech>
+			<ObsoleteTech>NONE</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
@@ -13079,7 +13079,7 @@
 			<bMilitaryDiscipline>0</bMilitaryDiscipline>
 			<bBorderObstacle>0</bBorderObstacle>
 			<bTeamShare>1</bTeamShare>
-			<bWater>1</bWater>
+			<bWater>0</bWater>
 			<bRiver>0</bRiver>
 			<bFreshWaterSource>0</bFreshWaterSource>
 			<bPower>0</bPower>
@@ -13093,7 +13093,8 @@
 			<bAllowsNukes>0</bAllowsNukes>
 			<bMapCentering>0</bMapCentering>
 			<bNoUnhappiness>0</bNoUnhappiness>
-			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
+			<iUnhealthyPopulationModifier>-50</iUnhealthyPopulationModifier>
+			<iEpidemicPopulationModifier>-50</iEpidemicPopulationModifier>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<bNeverCapture>0</bNeverCapture>
 			<bNukeImmune>1</bNukeImmune>
@@ -13147,9 +13148,9 @@
 			<iSpaceProductionModifier>0</iSpaceProductionModifier>
 			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
 			<iTradeRoutes>0</iTradeRoutes>
-			<iCoastalTradeRoutes>1</iCoastalTradeRoutes>
+			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
 			<iGlobalTradeRoutes>0</iGlobalTradeRoutes>
-			<iTradeRouteModifier>50</iTradeRouteModifier>
+			<iTradeRouteModifier>0</iTradeRouteModifier>
 			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
 			<iGlobalPopulationChange>0</iGlobalPopulationChange>
 			<iFreeTechs>0</iFreeTechs>
@@ -13187,12 +13188,7 @@
 			<StateReligionCommerces/>
 			<CommerceHappinesses/>
 			<ReligionChanges/>
-			<SpecialistCounts>
-				<SpecialistCount>
-					<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
-					<iSpecialistCount>2</iSpecialistCount>
-				</SpecialistCount>
-			</SpecialistCounts>
+			<SpecialistCounts/>
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners>
@@ -13203,12 +13199,7 @@
 			<ConstructSound/>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
-			<BonusProductionModifiers>
-				<BonusProductionModifier>
-					<BonusType>BONUS_TIMBER</BonusType>
-					<iProductonModifier>50</iProductonModifier>
-				</BonusProductionModifier>
-			</BonusProductionModifiers>
+			<BonusProductionModifiers/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
@@ -13218,16 +13209,7 @@
 			<BuildingHappinessChanges/>
 			<GlobalSpecialistYieldChanges/>
 			<GlobalSpecialistCommerceChanges/>
-			<GlobalBuildingYieldChanges>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_TRADE_FAIR</BuildingClassType>
-					<YieldChanges>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>2</iYield>
-					</YieldChanges>
-				</BuildingYieldChange>
-			</GlobalBuildingYieldChanges>
+			<GlobalBuildingYieldChanges/>
 			<GlobalBuildingCommerceChanges/>
 			<GlobalImprovementYieldChanges/>
 			<SpecialistYieldChanges/>
@@ -16819,15 +16801,15 @@
 			<iHotKeyPriority>0</iHotKeyPriority>
 		</BuildingInfo>
 		<BuildingInfo>
-			<BuildingClass>BUILDINGCLASS_COPERNICUS</BuildingClass>
-			<Type>BUILDING_COPERNICUS</Type>
+			<BuildingClass>BUILDINGCLASS_URANIBORG</BuildingClass>
+			<Type>BUILDING_URANIBORG</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
-			<Description>TXT_KEY_BUILDING_COPERNICUS</Description>
-			<Civilopedia>TXT_KEY_BUILDING_COPERNICUS_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_COPERNICUS_STRATEGY</Strategy>
+			<Description>TXT_KEY_BUILDING_URANIBORG</Description>
+			<Civilopedia>TXT_KEY_BUILDING_URANIBORG_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_BUILDING_URANIBORG_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COPERNICUS</ArtDefineTag>
-			<MovieDefineTag>ART_DEF_MOVIE_COPERNICUS</MovieDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_URANIBORG</ArtDefineTag>
+			<MovieDefineTag>ART_DEF_MOVIE_URANIBORG</MovieDefineTag>
 			<PrereqAndTechs>
 				<TechType>TECH_ASTRONOMY</TechType>
 			</PrereqAndTechs>

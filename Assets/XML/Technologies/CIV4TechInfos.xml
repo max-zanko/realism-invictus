@@ -11579,7 +11579,7 @@
 		<TechInfo>
 			<Type>TECH_PROLETARIAN_DICTATORSHIP</Type>
 			<Description>TXT_KEY_TECH_PROLETARIAN_DICTATORSHIP</Description>
-			<Civilopedia>TXT_KEY_TECH_UTOPIA_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_TECH_TOTALITARIANISM_PEDIA</Civilopedia>
 			<Help/>
 			<Strategy>TXT_KEY_TECH_UTOPIA_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
@@ -11652,7 +11652,7 @@
 			<Quote>TXT_KEY_TECH_UTOPIA_QUOTE</Quote>
 			<Sound>AS2D_TECH_UTOPIA</Sound>
 			<SoundMP>AS2D_TECH_MP_UTOPIA</SoundMP>
-			<Button>,Art/Interface/Buttons/TechTree/Communism.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,2</Button>
+			<Button>Art/Interface/Buttons/TechTree/Totalitarian.dds</Button>
 		</TechInfo>
 		<TechInfo>
 			<Type>TECH_PROPAGANDA</Type>

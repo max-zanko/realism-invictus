@@ -1525,6 +1525,10 @@
 					<UnitType>UNIT_FOOT_KNIGHT_MAYA</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
+					<UnitType>UNIT_LEVY_NATIVE_SOUTH</UnitType>
+				</Unit>			
+				<Unit>
 					<UnitClassType>UNITCLASS_ARCHER</UnitClassType>
 					<UnitType>UNIT_ARCHER_MAYA</UnitType>
 				</Unit>
@@ -8157,10 +8161,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_WAR_ELEPHANT</UnitClassType>
 					<UnitType>UNIT_WAR_ELEPHANT_ROME</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_CHARIOT</UnitClassType>
-					<UnitType>UNIT_CHARIOT_ROME</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MEDIUM_CAVALRY</UnitClassType>

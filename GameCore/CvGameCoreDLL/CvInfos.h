@@ -2602,6 +2602,7 @@ public:
 	bool isNoUnhappiness() const;				// Exposed to Python
 	//bool isNoUnhealthyPopulation() const;				// Exposed to Python
 	int getUnhealthyPopulationModifier() const;	// K-Mod, Exposed to Python
+	int getEpidemicPopulationModifier() const;
 	bool isBuildingOnlyHealthy() const;				// Exposed to Python
 	bool isNeverCapture() const;				// Exposed to Python
 	bool isNukeImmune() const;				// Exposed to Python
@@ -3057,6 +3058,7 @@ protected:
 	bool m_bNoUnhappiness;
 	//bool m_bNoUnhealthyPopulation; // ...
 	int m_iUnhealthyPopulationModifier; // K-Mod
+	int m_iEpidemicPopulationModifier;
 	bool m_bBuildingOnlyHealthy;
 	bool m_bNeverCapture;
 	bool m_bNukeImmune;

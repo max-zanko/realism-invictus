@@ -282,7 +282,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -430,7 +430,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -1464,7 +1464,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -1612,7 +1612,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -2661,7 +2661,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -2809,7 +2809,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -3872,7 +3872,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -4020,7 +4020,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -5045,7 +5045,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -5193,7 +5193,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -6246,7 +6246,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -6394,7 +6394,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -8139,7 +8139,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -8287,7 +8287,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -9730,7 +9730,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -9878,7 +9878,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -10911,7 +10911,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -11059,7 +11059,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -12139,7 +12139,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -12287,7 +12287,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -13313,7 +13313,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -13461,7 +13461,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -14521,7 +14521,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -14669,7 +14669,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -15727,7 +15727,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -15875,7 +15875,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -18044,7 +18044,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_HANSA</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUGGEREI</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -18112,7 +18112,7 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>

@@ -2908,15 +2908,15 @@
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
-			<Type>BUILDINGCLASS_COPERNICUS</Type>
-			<Description>TXT_KEY_BUILDING_COPERNICUS</Description>
+			<Type>BUILDINGCLASS_URANIBORG</Type>
+			<Description>TXT_KEY_BUILDING_URANIBORG</Description>
 			<iMaxGlobalInstances>1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iExtraPlayerInstances>0</iExtraPlayerInstances>
 			<bNoLimit>0</bNoLimit>
 			<bMonument>0</bMonument>
-			<DefaultBuilding>BUILDING_COPERNICUS</DefaultBuilding>
+			<DefaultBuilding>BUILDING_URANIBORG</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
@@ -3882,15 +3882,15 @@
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>
-			<Type>BUILDINGCLASS_HANSA</Type>
-			<Description>TXT_KEY_BUILDING_HANSA</Description>
+			<Type>BUILDINGCLASS_FUGGEREI</Type>
+			<Description>TXT_KEY_BUILDING_FUGGEREI</Description>
 			<iMaxGlobalInstances>1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iExtraPlayerInstances>0</iExtraPlayerInstances>
 			<bNoLimit>0</bNoLimit>
 			<bMonument>0</bMonument>
-			<DefaultBuilding>BUILDING_HANSA</DefaultBuilding>
+			<DefaultBuilding>BUILDING_FUGGEREI</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo>

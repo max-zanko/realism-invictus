@@ -13745,7 +13745,7 @@
 			<Strategy>TXT_KEY_BUILDING_NATIONAL_EPIC_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_HEROIC_EPIC_PERSIA</ArtDefineTag>
-			<MovieDefineTag>ART_DEF_MOVIE_SHAHNAME</MovieDefineTag>
+			<MovieDefineTag>NONE</MovieDefineTag>
 			<PrereqAndTechs>
 				<TechType>TECH_LITERATURE</TechType>
 			</PrereqAndTechs>

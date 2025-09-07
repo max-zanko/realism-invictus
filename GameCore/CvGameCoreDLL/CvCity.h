@@ -225,7 +225,7 @@ public:
 	int getHurryPercentAnger(int iExtra = 0) const;																				// Exposed to Python
 	int getConscriptPercentAnger(int iExtra = 0) const;																		// Exposed to Python
 	int getDefyResolutionPercentAnger(int iExtra = 0) const;
-	int getWarWearinessPercentAnger() const;																// Exposed to Python
+	int getWarWearinessPercentAnger(int iExtra = 0) const;																// Exposed to Python
 	int getLargestCityHappiness() const;																		// Exposed to Python
 	int getVassalHappiness() const;																		// Exposed to Python
 	int getVassalUnhappiness() const;																		// Exposed to Python
@@ -577,6 +577,8 @@ public:
 /*
 ** K-Mod end
 */
+	int getEpidemicPopulationModifier() const;
+	void changeEpidemicPopulationModifier(int iChange);
 
 	int getBuildingOnlyHealthyCount() const;
 	bool isBuildingOnlyHealthy() const;																		// Exposed to Python
@@ -1384,6 +1386,7 @@ protected:
 	int m_iNoUnhappinessCount;
 	//int m_iNoUnhealthyPopulationCount;
 	int m_iUnhealthyPopulationModifier; // K-Mod
+	int m_iEpidemicPopulationModifier;
 	int m_iBuildingOnlyHealthyCount;
 	int m_iFood;
 	int m_iFoodKept;

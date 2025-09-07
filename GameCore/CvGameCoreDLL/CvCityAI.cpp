@@ -4511,6 +4511,9 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 			}
 			*/
 			// MOD - END - Stock Global Warming
+			iValue += kBuilding.getEpidemicModifier() * 3;
+			iValue += kBuilding.getGlobalEpidemicModifier() * iNumCities * 3;
+			iValue += getPopulation() * (-kBuilding.getEpidemicPopulationModifier()) / 100 * 3;
 
 			iValue += kBuilding.getAreaHealth() * (iNumCitiesInArea-1) * 4;
 			iValue += kBuilding.getGlobalHealth() * iNumCities * 4;
@@ -6662,6 +6665,11 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 				iTempValue = (kBuilding.getCommerceChange(COMMERCE_ESPIONAGE) * 4);
 				iTempValue += (kBuilding.getObsoleteSafeCommerceChange(COMMERCE_ESPIONAGE) * 4);
 				iTempValue *= 100 + getTotalCommerceRateModifier(COMMERCE_ESPIONAGE) + kBuilding.getCommerceModifier(COMMERCE_ESPIONAGE);
+				if (GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
+				{
+					iTempValue /= 2;
+					// espionage is much more valuable if separatism is a potential concern; otherwise not so much
+				}
 				iValue += iTempValue / 100;
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */

@@ -11942,7 +11942,7 @@
 					</CommerceChanges>
 				</BuildingCommerceChange>
 				<BuildingCommerceChange>
-					<BuildingClassType>BUILDINGCLASS_COPERNICUS</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_URANIBORG</BuildingClassType>
 					<CommerceChanges>
 						<iCommerce>0</iCommerce>
 						<iCommerce>3</iCommerce>

@@ -105,6 +105,11 @@
 		<German>Die Stadt ist gegen Seuchen immun</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EPIDEMIC_PROBABILITY_IMMUNE_TURNS</Tag>
+		<English>The city is immune: (%d1 turns remaining)</English>
+		<German>Die Stadt ist gegen Seuchen immun (%d1 verbleibende Runden)</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_EPIDEMIC_BASE_RATE</Tag>
 		<English>[ICON_BULLET]Epidemic rate: %s1_rate</English>
 		<German>[ICON_BULLET]Seuchenquote: %s1_rate</German>
@@ -193,5 +198,10 @@
 		<Tag>TXT_KEY_HELP_EPIDEMIC_PROBABILITY</Tag>
 		<English>Probability per turn: %s1%%</English>
 		<German>Gesamtwert der Modifikatoren: %s1%%</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_EPIDEMIC_POP_MODIFIER</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% [ICON_EPIDEMIC] from Population</English>
+		<German>[ICON_BULLET]%D1_Mod%% [ICON_EPIDEMIC] durch Bev&#246;lkerung</German>
 	</TEXT>	
 </Civ4GameText>

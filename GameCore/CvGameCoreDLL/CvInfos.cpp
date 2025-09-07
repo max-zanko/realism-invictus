@@ -10457,6 +10457,7 @@ m_bMapCentering(false),
 m_bNoUnhappiness(false),
 //m_bNoUnhealthyPopulation(false),
 m_iUnhealthyPopulationModifier(0), // K-Mod
+m_iEpidemicPopulationModifier(0),
 m_bBuildingOnlyHealthy(false),
 m_bNeverCapture(false),
 m_bNukeImmune(false),
@@ -11743,6 +11744,11 @@ int CvBuildingInfo::getUnhealthyPopulationModifier() const
 /*
 ** K-Mod end
 */
+
+int CvBuildingInfo::getEpidemicPopulationModifier() const
+{
+	return m_iEpidemicPopulationModifier;
+}
 
 bool CvBuildingInfo::isBuildingOnlyHealthy() const
 {
@@ -13080,6 +13086,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bNoUnhappiness);
 	//stream->Read(&m_bNoUnhealthyPopulation);
 	stream->Read(&m_iUnhealthyPopulationModifier); // K-Mod
+	stream->Read(&m_iEpidemicPopulationModifier);
 	stream->Read(&m_bBuildingOnlyHealthy);
 	stream->Read(&m_bNeverCapture);
 	stream->Read(&m_bNukeImmune);
@@ -13844,6 +13851,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bNoUnhappiness);
 	//stream->Write(m_bNoUnhealthyPopulation);
 	stream->Write(m_iUnhealthyPopulationModifier); // K-Mod
+	stream->Write(m_iEpidemicPopulationModifier);
 	stream->Write(m_bBuildingOnlyHealthy);
 	stream->Write(m_bNeverCapture);
 	stream->Write(m_bNukeImmune);
@@ -14384,6 +14392,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bNoUnhappiness, "bNoUnhappiness");
 	//pXML->GetChildXmlValByName(&m_bNoUnhealthyPopulation, "bNoUnhealthyPopulation");
 	pXML->GetChildXmlValByName(&m_iUnhealthyPopulationModifier, "iUnhealthyPopulationModifier"); // K-Mod
+	pXML->GetChildXmlValByName(&m_iEpidemicPopulationModifier, "iEpidemicPopulationModifier");
 	pXML->GetChildXmlValByName(&m_bBuildingOnlyHealthy, "bBuildingOnlyHealthy");
 	pXML->GetChildXmlValByName(&m_bNeverCapture, "bNeverCapture");
 	pXML->GetChildXmlValByName(&m_bNukeImmune, "bNukeImmune");

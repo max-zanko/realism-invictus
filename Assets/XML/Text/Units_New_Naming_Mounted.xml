@@ -299,15 +299,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_CHARIOT_ROME</Tag>
-		<English>Chariot (Currus)</English>
-		<German>
-			<Text>R&#246;mischer Streitwagen</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHARIOT_RUSSIA</Tag>
 		<English>Chariot (Scythian)</English>
 		<German>

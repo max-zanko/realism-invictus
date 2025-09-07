@@ -4558,9 +4558,6 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>1.75</Scale>
 		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_HANSA">
-			<Scale>1.3</Scale>
-		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_BIGBEN">
 			<Scale>1.1</Scale>
 		</ArtRef>
@@ -5803,7 +5800,7 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_GAZPROM">
 			<Scale>1.5</Scale>
-		</ArtRef>
+		</ArtRef>	
 		<!--
 		<ArtRef Name="building:LSYSTEM_QUANTUM_THEORY">
 			<Scale>0.7</Scale>
@@ -6064,7 +6061,7 @@
 			<Attribute Class="Rotation">90,270</Attribute>
 			<Scale>1.0</Scale>
 		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_COPERNICUS">
+		<ArtRef Name="building:LSYSTEM_URANIBORG">
 			<Scale>2.0</Scale>
 		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_SIEGE_WORKSHOP">
@@ -6073,6 +6070,9 @@
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/siege_workshop/cannon.nif</Attribute>
 			<Scale>0.75</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_FUGGEREI">
+			<Scale>1.3</Scale>
+		</ArtRef>		
 	</LNode>
 	<LNode Name="Leaf_3x3">
 		<Width>3</Width>
@@ -6990,9 +6990,6 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_KONSERTHUSET">
 			<Scale>02.8</Scale>
-		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_GOETHEANUM">
-			<Scale>01.8</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_GREAT_ZIMBABWE">
 			<Scale>0.6</Scale>

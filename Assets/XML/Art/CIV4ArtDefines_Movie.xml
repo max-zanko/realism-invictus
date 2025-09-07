@@ -223,13 +223,13 @@
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
-			<Type>ART_DEF_MOVIE_COPERNICUS</Type>
+			<Type>ART_DEF_MOVIE_URANIBORG</Type>
 			<Path>Art/Movies/uraniborg.bik</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_MAUSOLEUM</Type>
-			<Path>Art/Movies/mausoleum.bik</Path>
+			<Path>Art/Movies/Wonders/mausoleum.bik</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
@@ -249,7 +249,7 @@
 		</MovieArtInfo>
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_ZEUS</Type>
-			<Path>Art/Movies/zeus.bik</Path>
+			<Path>Art/Movies/Wonders/zeus.bik</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
@@ -270,11 +270,6 @@
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_DIONYSUS</Type>
 			<Path>Art/Movies/Dionysus.bik</Path>
-			<KFM>None</KFM>
-		</MovieArtInfo>
-		<MovieArtInfo>
-			<Type>ART_DEF_MOVIE_SHAHNAME</Type>
-			<Path>Art/Movies/shahname.bik</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
@@ -398,8 +393,8 @@
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
-			<Type>ART_DEF_MOVIE_HANSA</Type>
-			<Path>Art/Movies/hanseaticleague.bik</Path>
+			<Type>ART_DEF_MOVIE_FUGGEREI</Type>
+			<Path>Art/Movies/fuggerei.bik</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
@@ -477,13 +472,6 @@
 			<Path>Art/Movies/fiveyear.dds</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
-		<!--
-		<MovieArtInfo>
-			<Type>ART_DEF_MOVIE_QUANTUM</Type>
-			<Path>Art/Movies/QuantumTheory.bik</Path>
-			<KFM>None</KFM>
-		</MovieArtInfo>
-		-->
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_GLOBE</Type>
 			<Path>Art/Movies/GlobeTheatre.bik</Path>

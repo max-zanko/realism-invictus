@@ -918,9 +918,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PROLETARIAN_DICTATORSHIP</Tag>
-		<English>Proletarian Dictatorship</English>
+		<English>Totalitarianism</English>
 		<German>
-			<Text>Proletarische Diktatur</Text>
+			<Text>Totalitarismus</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>

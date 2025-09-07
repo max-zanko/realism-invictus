@@ -524,6 +524,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iNoUnhappinessCount = 0;
 	//m_iNoUnhealthyPopulationCount = 0;
 	m_iUnhealthyPopulationModifier = 0; // K-Mod
+	m_iEpidemicPopulationModifier = 0; 
 	m_iBuildingOnlyHealthyCount = 0;
 	m_iFood = 0;
 	m_iFoodKept = 0;
@@ -4673,6 +4674,7 @@ void CvCity::processBuildingActivation(BuildingTypes eBuilding, int iChange)
 		changeNoUnhappinessCount((kBuilding.isNoUnhappiness()) ? iChange : 0);
 		//changeNoUnhealthyPopulationCount((kBuilding.isNoUnhealthyPopulation()) ? iChange : 0);
 		changeUnhealthyPopulationModifier(kBuilding.getUnhealthyPopulationModifier() * iChange); // K-Mod
+		changeEpidemicPopulationModifier(kBuilding.getEpidemicPopulationModifier() * iChange);		
 		changeBuildingOnlyHealthyCount((kBuilding.isBuildingOnlyHealthy()) ? iChange : 0);
 
 		for (int iI = 0; iI < NUM_YIELD_TYPES; iI++)
@@ -5310,13 +5312,13 @@ int CvCity::getDefyResolutionPercentAnger(int iExtra) const
 }
 
 
-int CvCity::getWarWearinessPercentAnger() const
+int CvCity::getWarWearinessPercentAnger(int iExtra) const
 {
 	int iAnger;
 
 	iAnger = GET_PLAYER(getOwnerINLINE()).getWarWearinessPercentAnger();
 
-	iAnger *= std::max(0, (getWarWearinessModifier() + GET_PLAYER(getOwnerINLINE()).getWarWearinessModifier() + 100));
+	iAnger *= std::max(0, (getWarWearinessModifier() + iExtra + GET_PLAYER(getOwnerINLINE()).getWarWearinessModifier() + 100));
 	iAnger /= 200;
 
 	return iAnger;
@@ -8181,13 +8183,17 @@ int CvCity::getAdditionalHappinessByBuilding(BuildingTypes eBuilding, int& iGood
 		int iCurrentAngerPercent = iBaseAngerPercent + getWarWearinessPercentAnger();
 		int iCurrentUnhappiness = iCurrentAngerPercent * getPopulation() / GC.getPERCENT_ANGER_DIVISOR();
 
-		int iNewWarAngerPercent = GET_PLAYER(getOwnerINLINE()).getWarWearinessPercentAnger();
-		iNewWarAngerPercent *= std::max(0, (iWarWearinessModifier + getWarWearinessModifier() + kOwner.getWarWearinessModifier() + 100));
-		iNewWarAngerPercent /= 100;
-		int iNewAngerPercent = iBaseAngerPercent + iNewWarAngerPercent;
+		int iNewAngerPercent = iBaseAngerPercent + getWarWearinessPercentAnger(iWarWearinessModifier);
 		int iNewUnhappiness = iNewAngerPercent * getPopulation() / GC.getPERCENT_ANGER_DIVISOR();
 
-		iBad += iNewUnhappiness - iCurrentUnhappiness;
+		if (iWarWearinessModifier > 0)
+		{
+			iBad += iNewUnhappiness - iCurrentUnhappiness;
+		}
+		else
+		{
+			iGood += iCurrentUnhappiness - iNewUnhappiness;
+		}
 	}
 
 	// No Unhappiness
@@ -8922,6 +8928,16 @@ void CvCity::changeUnhealthyPopulationModifier(int iChange)
 ** K-Mod end
 */
 
+int CvCity::getEpidemicPopulationModifier() const
+{
+	return m_iEpidemicPopulationModifier;
+}
+
+
+void CvCity::changeEpidemicPopulationModifier(int iChange)
+{
+	m_iEpidemicPopulationModifier += iChange;
+}
 
 int CvCity::getBuildingOnlyHealthyCount() const																	
 {
@@ -14073,7 +14089,7 @@ int CvCity::getEpidemicProbability(int iExtra) const
 
 	// Population
 	//iProbability += GC.getDefineINT("EPIDEMIC_POPULATION_RATE") * getPopulation();
-	iProbability += kHandicap.getEpidemicPopulationRate() * (getPopulation() + iExtra);
+	iProbability += kHandicap.getEpidemicPopulationRate() * (getPopulation() + iExtra) * (100 + getEpidemicPopulationModifier()) / 100;
 
 	// Unhealthiness
 	// We must negate this, because healthRate returns negative points
@@ -17289,6 +17305,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iNoUnhappinessCount);
 	//pStream->Read(&m_iNoUnhealthyPopulationCount);
 	pStream->Read(&m_iUnhealthyPopulationModifier); // K-Mod
+	pStream->Read(&m_iEpidemicPopulationModifier);	
 	pStream->Read(&m_iBuildingOnlyHealthyCount);
 	pStream->Read(&m_iFood);
 	pStream->Read(&m_iFoodKept);
@@ -17614,6 +17631,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iNoUnhappinessCount);
 	//pStream->Write(m_iNoUnhealthyPopulationCount);
 	pStream->Write(m_iUnhealthyPopulationModifier); // K-Mod	
+	pStream->Write(m_iEpidemicPopulationModifier);	
 	pStream->Write(m_iBuildingOnlyHealthyCount);
 	pStream->Write(m_iFood);
 	pStream->Write(m_iFoodKept);

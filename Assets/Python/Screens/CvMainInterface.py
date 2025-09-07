@@ -5596,8 +5596,9 @@ class CvMainInterface:
 
 				if (iEpidemicProbability > 0):
 					szBuffer = localText.getText("TXT_KEY_EPIDEMIC_PROBABILITY1", (iEpidemicProbability, ))
+				elif (pHeadSelectedCity.getEpidemicTurns() < 0):
+					szBuffer = localText.getText("TXT_KEY_EPIDEMIC_PROBABILITY_IMMUNE_TURNS", (-pHeadSelectedCity.getEpidemicTurns(), ))
 				else:
-					#szBuffer = localText.getText("TXT_KEY_EPIDEMIC_PROBABILITY_IMMUNE", (iEpidemicProbability, ))
 					szBuffer = "0%"
 					
 				szNewBuffer = "<font=4>"

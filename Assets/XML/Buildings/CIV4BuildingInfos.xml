@@ -38217,7 +38217,7 @@
 			<CommerceChangeDoubleTimes/>
 			<CommerceModifiers>
 				<iCommerce>0</iCommerce>
-				<iCommerce>20</iCommerce>
+				<iCommerce>40</iCommerce>
 			</CommerceModifiers>
 			<GlobalCommerceModifiers/>
 			<AllSpecialistCommerces/>
@@ -38421,7 +38421,7 @@
 			<CommerceChangeDoubleTimes/>
 			<CommerceModifiers>
 				<iCommerce>0</iCommerce>
-				<iCommerce>25</iCommerce>
+				<iCommerce>50</iCommerce>
 			</CommerceModifiers>
 			<GlobalCommerceModifiers/>
 			<AllSpecialistCommerces/>
@@ -44252,7 +44252,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_TAVERN_GREECE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_PHILOSOPHY</TechType>
+				<TechType>TECH_MYSTICISM</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>

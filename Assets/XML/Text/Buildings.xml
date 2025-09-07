@@ -151,7 +151,7 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_COPERNICUS</Tag>
+		<Tag>TXT_KEY_BUILDING_URANIBORG</Tag>
 		<English>Uraniborg</English>
 		<German>
 			<Text>Uraniborg</Text>
@@ -939,15 +939,6 @@
 		<German>
 			<Text>New York Public Library</Text>
 			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_GOETHEANUM</Tag>
-		<English>Goetheanum</English>
-		<German>
-			<Text>Goetheanum</Text>
-			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
@@ -1996,10 +1987,10 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_HANSA</Tag>
-		<English>Hanseatic League</English>
+		<Tag>TXT_KEY_BUILDING_FUGGEREI</Tag>
+		<English>Fuggerei</English>
 		<German>
-			<Text>Hanse</Text>
+			<Text>Fuggerei</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
