@@ -30215,12 +30215,7 @@
 				</UnitAI>
 			</UnitAIs>
 			<NotUnitAIs/>
-			<Builds>
-				<Build>
-					<BuildType>BUILD_BREAK_ICE</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-			</Builds>
+			<Builds/>
 			<ReligionSpreads/>
 			<CorporationSpreads/>
 			<GreatPeoples/>
@@ -30439,12 +30434,7 @@
 				</UnitAI>
 			</UnitAIs>
 			<NotUnitAIs/>
-			<Builds>
-				<Build>
-					<BuildType>BUILD_BREAK_ICE</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-			</Builds>
+			<Builds/>
 			<ReligionSpreads/>
 			<CorporationSpreads/>
 			<GreatPeoples/>
@@ -30656,12 +30646,7 @@
 				</UnitAI>
 			</UnitAIs>
 			<NotUnitAIs/>
-			<Builds>
-				<Build>
-					<BuildType>BUILD_BREAK_ICE</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-			</Builds>
+			<Builds/>
 			<ReligionSpreads/>
 			<CorporationSpreads/>
 			<GreatPeoples/>
@@ -30878,12 +30863,7 @@
 				</UnitAI>
 			</UnitAIs>
 			<NotUnitAIs/>
-			<Builds>
-				<Build>
-					<BuildType>BUILD_BREAK_ICE</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-			</Builds>
+			<Builds/>
 			<ReligionSpreads/>
 			<CorporationSpreads/>
 			<GreatPeoples/>
@@ -31090,12 +31070,7 @@
 				</UnitAI>
 			</UnitAIs>
 			<NotUnitAIs/>
-			<Builds>
-				<Build>
-					<BuildType>BUILD_BREAK_ICE</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-			</Builds>
+			<Builds/>
 			<ReligionSpreads/>
 			<CorporationSpreads/>
 			<GreatPeoples/>
@@ -31309,12 +31284,7 @@
 				</UnitAI>
 			</UnitAIs>
 			<NotUnitAIs/>
-			<Builds>
-				<Build>
-					<BuildType>BUILD_BREAK_ICE</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-			</Builds>
+			<Builds/>
 			<ReligionSpreads/>
 			<CorporationSpreads/>
 			<GreatPeoples/>
@@ -31528,12 +31498,7 @@
 				</UnitAI>
 			</UnitAIs>
 			<NotUnitAIs/>
-			<Builds>
-				<Build>
-					<BuildType>BUILD_BREAK_ICE</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-			</Builds>
+			<Builds/>
 			<ReligionSpreads/>
 			<CorporationSpreads/>
 			<GreatPeoples/>
@@ -31747,12 +31712,7 @@
 				</UnitAI>
 			</UnitAIs>
 			<NotUnitAIs/>
-			<Builds>
-				<Build>
-					<BuildType>BUILD_BREAK_ICE</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-			</Builds>
+			<Builds/>
 			<ReligionSpreads/>
 			<CorporationSpreads/>
 			<GreatPeoples/>
@@ -31966,12 +31926,7 @@
 				</UnitAI>
 			</UnitAIs>
 			<NotUnitAIs/>
-			<Builds>
-				<Build>
-					<BuildType>BUILD_BREAK_ICE</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-			</Builds>
+			<Builds/>
 			<ReligionSpreads/>
 			<CorporationSpreads/>
 			<GreatPeoples/>

@@ -10001,6 +10001,7 @@ BeginPlot
 		BuildingType=BUILDING_ART_CLASSICAL
 		BuildingType=BUILDING_ART_MEDIEVAL
 		BuildingType=BUILDING_ART_RENAISSANCE
+		BuildingType=BUILDING_FUGGEREI
 		ReligionType=RELIGION_JUDAISM
 		ReligionType=RELIGION_CHRISTIANITY
 		Player5Culture=750, (Ferdinand Maria)
@@ -10190,7 +10191,6 @@ BeginPlot
 		BuildingType=BUILDING_ART_CLASSICAL
 		BuildingType=BUILDING_ART_MEDIEVAL
 		BuildingType=BUILDING_ART_RENAISSANCE
-		BuildingType=BUILDING_HANSA
 		ReligionType=RELIGION_CHRISTIANITY
 		Player3Culture=750, (Magistrate)
 	EndCity
@@ -11938,6 +11938,7 @@ BeginPlot
 		BuildingType=BUILDING_HEROIC_EPIC_VIKING
 		BuildingType=BUILDING_WEAVER
 		BuildingType=BUILDING_TRADE_FAIR
+		BuildingType=BUILDING_URANIBORG	
 		BuildingType=BUILDING_ART_CLASSICAL
 		BuildingType=BUILDING_ART_MEDIEVAL
 		ReligionType=RELIGION_CHRISTIANITY
@@ -17962,7 +17963,6 @@ BeginPlot
 		BuildingType=BUILDING_CARAVANHOUSE
 		BuildingType=BUILDING_MARKET
 		BuildingType=BUILDING_TRADE_FAIR
-		BuildingType=BUILDING_COPERNICUS
 		ReligionType=RELIGION_JUDAISM
 		ReligionType=RELIGION_CHRISTIANITY
 		Player15Culture=200, (John III Sobieski)

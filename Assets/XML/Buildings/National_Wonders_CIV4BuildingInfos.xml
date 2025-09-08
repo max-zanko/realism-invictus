@@ -3138,7 +3138,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_PARK</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_MICROSCOPE</TechType>
+				<TechType>TECH_BIOLOGY</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>
@@ -3195,7 +3195,8 @@
 			<bAllowsNukes>0</bAllowsNukes>
 			<bMapCentering>0</bMapCentering>
 			<bNoUnhappiness>0</bNoUnhappiness>
-			<iUnhealthyPopulationModifier>-100</iUnhealthyPopulationModifier>
+			<iUnhealthyPopulationModifier>-50</iUnhealthyPopulationModifier>
+			<iEpidemicPopulationModifier>-50</iEpidemicPopulationModifier>
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<bNeverCapture>1</bNeverCapture>
 			<bNukeImmune>0</bNukeImmune>
@@ -3240,8 +3241,8 @@
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
-			<iEpidemicModifier>-30</iEpidemicModifier>
-			<iGlobalEpidemicModifier>-10</iGlobalEpidemicModifier>
+			<iEpidemicModifier>0</iEpidemicModifier>
+			<iGlobalEpidemicModifier>0</iGlobalEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
 			<iGlobalHappiness>0</iGlobalHappiness>

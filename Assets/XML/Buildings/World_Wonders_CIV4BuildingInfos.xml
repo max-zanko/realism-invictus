@@ -10715,7 +10715,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>ERA_CLASSICAL</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
-			<ObsoleteTech>TECH_CITY_RIGHTS</ObsoleteTech>
+			<ObsoleteTech>TECH_MERCANTILISM</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>
@@ -11154,7 +11154,7 @@
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>ERA_MEDIEVAL</MaxStartEra>
 			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
-			<ObsoleteTech>TECH_MERCANTILISM</ObsoleteTech>
+			<ObsoleteTech>TECH_SHIPYARDS</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
 			<HappinessTraits/>

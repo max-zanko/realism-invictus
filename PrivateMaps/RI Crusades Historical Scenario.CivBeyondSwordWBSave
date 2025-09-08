@@ -26161,7 +26161,6 @@ BeginPlot
 		BuildingType=BUILDING_BARBARIAN_BUILDING_1
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_PAGAN_TEMPLE
-		BuildingType=BUILDING_HANSA
 	EndCity
 	TeamReveal=0,11,14,22,
 	Player14Culture=207, (Frederick II Hohenstaufen)
