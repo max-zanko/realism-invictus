@@ -4489,6 +4489,15 @@
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/caravanhouse/caravanhouse_eur.nif</Attribute>
 			<Scale>1.3</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_CARAVANHOUSE_EUR">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/caravanhouse/caravanhouse_eur.nif</Attribute>
+			<Scale>1.3</Scale>
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_CARAVANHOUSE_EUR">
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN,ARTSTYLE_SOUTH_EUROPEAN</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/caravanhouse/caravanroman.nif</Attribute>
+			<Scale>1.3</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_TAVERN">
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Tavern/Tavern_ind.nif</Attribute>
 			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
@@ -7427,6 +7436,7 @@
 			<Scale>1.0</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_GRAND_ARSENAL">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/grand_arsenal/arsenal_large.nif</Attribute>
 			<Attribute Class="Scalar">bNoWaterTest:1</Attribute>
 			<!-- this bypasses water testing -->
 			<Attribute Class="Scalar">szSpecialLayout:Coast</Attribute>

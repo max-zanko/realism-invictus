@@ -51,6 +51,10 @@
 					<BuildingType>BUILDING_CELTIC_TEMPLE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CARAVANHOUSE_EUR</BuildingType>
+				</Building>					
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_OPERA</BuildingClassType>
 					<BuildingType>BUILDING_CONCERT_HALL</BuildingType>
 				</Building>
@@ -904,6 +908,10 @@
 					<BuildingClassType>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClassType>
 					<BuildingType>BUILDING_FINLAND_TEMPLE</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CARAVANHOUSE_EUR</BuildingType>
+				</Building>					
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BATH</BuildingClassType>
 					<BuildingType>BUILDING_SAUNA</BuildingType>
@@ -2587,6 +2595,10 @@
 					<BuildingClassType>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClassType>
 					<BuildingType>BUILDING_PAGAN_TEMPLE_LITHUANIA</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CARAVANHOUSE_EUR</BuildingType>
+				</Building>					
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
 					<BuildingType>BUILDING_CASTLE_HALYCH_VOLHYNIA</BuildingType>
@@ -4609,6 +4621,10 @@
 					<BuildingType>BUILDING_NETHERLANDS_DIKE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CARAVANHOUSE_EUR</BuildingType>
+				</Building>					
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClassType>
 					<BuildingType>BUILDING_GERMAN_TEMPLE</BuildingType>
 				</Building>
@@ -6020,6 +6036,10 @@
 					<BuildingType>BUILDING_PORTUGAL_FEITORIA</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CARAVANHOUSE_EUR</BuildingType>
+				</Building>					
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClassType>
 					<BuildingType>BUILDING_SPAIN_TEMPLE</BuildingType>
 				</Building>
@@ -6783,6 +6803,10 @@
 					<BuildingType>BUILDING_AMERICAN_MALL</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CARAVANHOUSE_EUR</BuildingType>
+				</Building>					
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_FORTIFICATION</BuildingClassType>
 					<BuildingType>BUILDING_FORTIFIED_MISSION</BuildingType>
 				</Building>
@@ -7275,6 +7299,10 @@
 					<BuildingClassType>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClassType>
 					<BuildingType>BUILDING_PERUN_TEMPLE</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CARAVANHOUSE_EUR</BuildingType>
+				</Building>					
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_5_YEARS_PLAN</BuildingClassType>
 					<BuildingType>BUILDING_5_YEARS_PLAN2</BuildingType>
@@ -7860,6 +7888,10 @@
 					<BuildingClassType>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClassType>
 					<BuildingType>BUILDING_ROMAN_TEMPLE</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CARAVANHOUSE_EUR</BuildingType>
+				</Building>					
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
 					<BuildingType>BUILDING_COURTHOUSE_ROME</BuildingType>

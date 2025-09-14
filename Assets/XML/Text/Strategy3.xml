@@ -1731,11 +1731,6 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_TAIWAN_MILITARY_COLONY_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Military Colony[COLOR_REVERT] is the Taiwanese National Building. It provides a small boost in food production and +1 health.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_VENICE_CUSTOM_HOUSE_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Merchant House[COLOR_REVERT] is the Venetian National Building. It raises the foreign trade income and allows two merchants.</English>
 		<German> Not translated. </German>

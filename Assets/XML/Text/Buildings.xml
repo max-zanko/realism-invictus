@@ -268,15 +268,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_ACADEMY_EXCHANGE</Tag>
-		<English>Tech Transfer</English>
-		<German>
-			<Text>Technologieaustausch</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_EGYPTIAN_TEMPLE</Tag>
 		<English>Kemet Temple</English>
 		<German>
@@ -663,6 +654,15 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CARAVANHOUSE_EUR</Tag>
+		<English>Inn</English>
+		<German>
+			<Text>Gasthof</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CARAVANHOUSE_TRANS</Tag>
 		<English>Caravanserai</English>
@@ -1244,15 +1244,6 @@
 		<English>Arsenal</English>
 		<German>
 			<Text>Arsenal</Text>
-			<Gender>Neuter</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_TAIWAN_MILITARY_COLONY</Tag>
-		<English>Military Colony</English>
-		<German>
-			<Text>Milit&#228;rkolonie</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2699,9 +2690,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GREAT_TEMPLE_SOLAR_CULT</Tag>
-		<English>Platform of the Eagles and the Jaguars</English>
+		<English>Temple of the Great Jaguar</English>
 		<German>
-			<Text>Plattform der Adler und Jaguare</Text>
+			<Text>Tempel des Groﬂen Jaguars</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6653,4 +6644,13 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CHICHEN_ITZA_NEW</Tag>
+		<English>Pyramid of Kukulcan</English>
+		<German>
+			<Text>Pyramide des Kukulcan</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
 </Civ4GameText>

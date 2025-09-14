@@ -534,17 +534,22 @@
 		</MovieArtInfo>
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_PANTHEON</Type>
-			<Path>Art/Movies/pantheon.bik</Path>
+			<Path>Art/Movies/pantheon.dds</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_TRAJAN_COLUMN</Type>
-			<Path>Art/Movies/trajan.bik</Path>
+			<Path>Art/Movies/trajan.dds</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_GREAT_TEMPLE_SOLAR_CULT</Type>
+			<Path>Art/Movies/jaguar.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
+		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_GREAT_TEMPLE_SOLAR_CULT_MEDITERRANEAN</Type>
-			<Path>Art/Movies/SolInvictus.bik</Path>
+			<Path>Art/Movies/invictus.dds</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
@@ -573,6 +578,11 @@
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_SHRINE_SOLAR_CULT</Type>
+			<Path>Art/Movies/sun.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
+		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_SHRINE_SOLAR_CULT_ATENISM</Type>
 			<Path>Art/Movies/amarna.dds</Path>
 			<KFM>None</KFM>
@@ -582,6 +592,11 @@
 			<Path>Art/Movies/karnak.dds</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
+		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_HOLY_PLACE_SOLAR_CULT</Type>
+			<Path>Art/Movies/moon.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_HOLY_PLACE_SOLAR_CULT_ATENISM</Type>
 			<Path>Art/Movies/valley.dds</Path>

@@ -15405,7 +15405,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 		{
 			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
 			CvTeam& kLoopTeam = GET_TEAM(kLoopPlayer.getTeam());
-			if (kLoopPlayer.isAlive())
+			if (kLoopPlayer.isAlive() && (kLoopPlayer.getTeam() != getTeam()))
 			{
 				if (kLoopTeam.isHasMet(getTeam()))
 				{
@@ -17750,7 +17750,7 @@ int CvPlayerAI::AI_calculateGoldenAgeValue(bool bConsiderRevolution) const
 
 	// K-Mod. Add some value if we would use the opportunity to switch civics
 	// Note: this first "if" isn't necessary. It just saves us checking civics when we don't need to.
-	if (bConsiderRevolution && getMaxAnarchyTurns() != 0 && !isGoldenAge() && getAnarchyModifier() + 100 > 0)
+	if (bConsiderRevolution && getMaxAnarchyTurns() != 0 && !isGoldenAge() && !isAnarchy() && getAnarchyModifier() + 100 > 0)
 	{
 		std::vector<CivicTypes> aeBestCivics(GC.getNumCivicOptionInfos());
 		for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)

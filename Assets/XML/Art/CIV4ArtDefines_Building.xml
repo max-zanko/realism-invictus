@@ -22,7 +22,7 @@
 			<LSystem>LSYSTEM_TAX_FARM</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.40</fScale>
-			<fInterfaceScale>1.00</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Tax/west_tax.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/tax_collector.dds</Button>
@@ -683,7 +683,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.6</fScale>
-			<fInterfaceScale>1.4</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/War_eagle_pole/totem03.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/War_eagle_pole.dds</Button>
@@ -693,7 +693,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.6</fScale>
-			<fInterfaceScale>1.4</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Sacred_pole/totem03.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Sacred_pole.dds</Button>
@@ -703,7 +703,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.6</fScale>
-			<fInterfaceScale>1.4</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Totem_pole/totem03.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Totem_pole.dds</Button>
@@ -713,7 +713,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.6</fScale>
-			<fInterfaceScale>1.4</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Spirit_pole/totem03.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Spirit_pole.dds</Button>
@@ -773,7 +773,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.4</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Elder_hut/hut.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Elder_hut.dds</Button>
@@ -1023,7 +1023,7 @@
 			<LSystem>LSYSTEM_PERSIAN_APOTHECARY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.2</fScale>
-			<fInterfaceScale>0.85</fInterfaceScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Persian Apothecary/Apothecary.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Grocer.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,3,3</Button>
@@ -1203,7 +1203,7 @@
 			<LSystem>LSYSTEM_CHRISTIAN_TEMPLE</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>0.7</fScale>
-			<fInterfaceScale>0.85</fInterfaceScale>
+			<fInterfaceScale>0.75</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cathedrals/christian cathedral.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Cathedral_Christian.dds,Art/Interface/Buttons/Buildings_Atlas.dds,5,13</Button>
@@ -1213,7 +1213,7 @@
 			<LSystem>LSYSTEM_CHRISTIAN_CATHEDRAL</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.50</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Kathedrale/kathedrale.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Cathedral_Christian.dds,Art/Interface/Buttons/Buildings_Atlas.dds,7,13</Button>
@@ -1233,7 +1233,7 @@
 			<LSystem>LSYSTEM_SHRINE_CHRISTIANITY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.05</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Shrine/christian shrine.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Shrine_Christian.dds,Art/Interface/Buttons/Buildings_Atlas.dds,8,13</Button>
@@ -1393,7 +1393,7 @@
 			<LSystem>LSYSTEM_SHRINE_ZOROASTRIANISM</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>5.0</fScale>
-			<fInterfaceScale>0.55</fInterfaceScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Zoroastrian_shrine/zoroshrine.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/zoroshrine_bt.dds</Button>
@@ -1403,7 +1403,7 @@
 			<LSystem>LSYSTEM_TAOIST_TEMPLE</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>2.1</fInterfaceScale>
+			<fInterfaceScale>1.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Temple/taoist/taoist_temple.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Temple_Taoist.dds,Art/Interface/Buttons/Buildings_Atlas.dds,4,15</Button>
@@ -2163,7 +2163,7 @@
 			<LSystem>LSYSTEM_HIMMELSTEMPEL</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/GREAT_TEMPLES/GT_Taoist_himmelstempel/Himmelstempel.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/bt_himmelstempel.dds</Button>
@@ -2423,7 +2423,7 @@
 			<LSystem>LSYSTEM_STONEHENGE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.8</fInterfaceScale>
+			<fInterfaceScale>1.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Stonehenge/Stonehenge.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Stonehenge.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,7</Button>
@@ -2573,7 +2573,7 @@
 			<LSystem>LSYSTEM_STATUE_OF_LIBERTY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/StatueofLiberty/StatueofLiberty.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/StatueOfLiberty.dds,Art/Interface/Buttons/Buildings_Atlas.dds,8,10</Button>
@@ -2923,7 +2923,7 @@
 			<LSystem>LSYSTEM_MAUSOLEUM</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Halicarnassus/Halicarnassus.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Mausoleum.dds</Button>
@@ -2933,7 +2933,7 @@
 			<LSystem>LSYSTEM_LIGHTHOUSE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Eiric/eiric.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/eiric.dds</Button>
@@ -3130,6 +3130,16 @@
 			<Button>Art/Interface/Buttons/Buildings/caravanhouse.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_CARAVANHOUSE_EUR</Type>
+			<LSystem>LSYSTEM_CARAVANHOUSE_EUR</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.9</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/caravanhouse/caravanhouse_eur.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/inn.dds</Button>
+		</BuildingArtInfo>		
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_CARAVANHOUSE_TRANS</Type>
 			<LSystem>LSYSTEM_CARAVANHOUSE</LSystem>
 			<bAnimated>0</bAnimated>
@@ -3204,7 +3214,7 @@
 			<LSystem>LSYSTEM_ARCHERY_RANGE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.9</fScale>
-			<fInterfaceScale>1.5</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/archery_range/archery_range.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/archery_range.dds</Button>
@@ -3274,7 +3284,7 @@
 			<LSystem>LSYSTEM_NEWSPAPER</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.5</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Newspaper/newspaper2.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/newspaper.dds</Button>
@@ -3594,7 +3604,7 @@
 			<LSystem>LSYSTEM_WORKSHOP</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.6</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Workshop/west_workshop.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/workshop.dds</Button>
@@ -3644,7 +3654,7 @@
 			<LSystem>LSYSTEM_FIREARMS_FACTORY2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>10.8</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Firearms_Factory2/GERDepotAmmo2.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/firearms2.dds</Button>
@@ -3734,7 +3744,7 @@
 			<LSystem>LSYSTEM_CONSUMER_INDUSTRY</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.7</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Consumer_Industry/min_03.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/consumer.dds</Button>
@@ -4234,7 +4244,7 @@
 			<LSystem>LSYSTEM_GREAT_TEMPLE_TAOIST</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.75</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Porcelain_tower/nanjing.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/porcelain.dds</Button>
@@ -4294,7 +4304,7 @@
 			<LSystem>LSYSTEM_CHEOMSEONDAE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.60</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Cheomseongdae/observ_ancient.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/cheomseongdae.dds</Button>
@@ -4315,7 +4325,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.45</fScale>
 			<fInterfaceScale>1.3</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/grand_arsenal/arsenal_large.nif</NIF>
+			<NIF>Art/Structures/Buildings/grand_arsenal/arsenal_large_pedia.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/arsenal_button.dds</Button>
 		</BuildingArtInfo>
@@ -4384,7 +4394,7 @@
 			<LSystem>LSYSTEM_HOLY_PLACE_ARC_OF_THE_COVENANT</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>40.0</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/HOLY_PLACES/arc_of_the_covenant/arc.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/covenant_button.dds</Button>
@@ -4404,7 +4414,7 @@
 			<LSystem>LSYSTEM_SPIRAL_MINARET</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
+			<fInterfaceScale>0.35</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/SpiralMinaret/FridayMosque.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/SpiralMinaret.dds</Button>
@@ -4444,7 +4454,7 @@
 			<LSystem>LSYSTEM_3x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.2</fScale>
-			<fInterfaceScale>1.28</fInterfaceScale>
+			<fInterfaceScale>1.08</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/tupi_camp/camp.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/tupi_camp.dds</Button>
@@ -4494,7 +4504,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>0.7</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.85</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/ethiopian_jewellery/Bete_Giyorgis.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/ethiopian_jewellery.dds</Button>
@@ -4644,7 +4654,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>9.00</fScale>
-			<fInterfaceScale>1.4</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Banya/banya.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/sauna.dds</Button>
@@ -4714,7 +4724,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.2</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Orthodox Temple/LavraBelltower.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/orthodox_temple.dds</Button>
@@ -4744,7 +4754,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/indian Sreni/house_india2.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/indian sreni.dds</Button>
@@ -4834,7 +4844,7 @@
 			<LSystem>LSYSTEM_2x1</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>2.80</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/torre_belem/navalacademy.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/belem_tower.dds</Button>
@@ -4894,7 +4904,7 @@
 			<LSystem>LSYSTEM_4x4</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.9</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
+			<fInterfaceScale>0.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/atom/atomic.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/nuclear_research.dds</Button>
@@ -4914,7 +4924,7 @@
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/gol gumbaz/gol_gumbaz.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/gol_gumbaz.dds</Button>
@@ -5064,7 +5074,7 @@
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Solar Cult Shrine/america_earlytemple.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Solar Cult Shrine.dds</Button>
@@ -5104,8 +5114,8 @@
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Solar cult buildings/Meso1.nif</NIF>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/GREAT_TEMPLES/GT_Solar_Cult/toltemple.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Solar Cult Great Temple.dds</Button>
 		</BuildingArtInfo>
@@ -5144,8 +5154,8 @@
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/HOLY_PLACES/Solar Cult Holy Place/toltemple.nif</NIF>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/HOLY_PLACES/Solar Cult Holy Place/SA_temple.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/moon_pyramid.dds</Button>
 		</BuildingArtInfo>
@@ -5184,7 +5194,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>3.6</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/himeji/forts.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/himeji_castle.dds</Button>
@@ -5370,16 +5380,6 @@
 			<Button>Art/Interface/Buttons/Buildings/labor_camp.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_TAIWAN_MILITARY_COLONY</Type>
-			<LSystem>LSYSTEM_2x2</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>0.9</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Taiwan colony/taiwan_colony.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/taiwan_military_colony.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_VENICE_CUSTOM_HOUSE</Type>
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
@@ -5454,7 +5454,7 @@
 			<LSystem>LSYSTEM_ROMAN_FORUM</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Roman Forum/Forum.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Market.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,4,3</Button>
@@ -5464,7 +5464,7 @@
 			<LSystem>LSYSTEM_FORUM2</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>1.5</fInterfaceScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/forum2/forum_romanum1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/citysquare.dds</Button>
@@ -5524,7 +5524,7 @@
 			<LSystem>LSYSTEM_CLOTHES</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.8</fScale>
-			<fInterfaceScale>0.3</fInterfaceScale>
+			<fInterfaceScale>0.25</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Clothes_factory/textilemill1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/clothes.dds</Button>
@@ -5534,7 +5534,7 @@
 			<LSystem>LSYSTEM_SYNTHETIC_DYE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.5</fScale>
-			<fInterfaceScale>0.25</fInterfaceScale>
+			<fInterfaceScale>0.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Dyeworks/oilwell1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/synthetic_dye.dds</Button>
@@ -5554,7 +5554,7 @@
 			<LSystem>LSYSTEM_TRADEPOST</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>0.15</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/trading post/fest_mid_tentbig.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/trade_post.dds</Button>
@@ -5967,7 +5967,7 @@
 			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>90.0</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
+			<fInterfaceScale>0.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/GWArt/stamp_liberty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Art)/GW_liberty_bt.dds</Button>
@@ -6318,9 +6318,9 @@
 			<Type>ART_DEF_BUILDING_MESO_PAGAN_TEMPLE</Type>
 			<LSystem>LSYSTEM_3x2</LSystem>
 			<bAnimated>1</bAnimated>
-			<fScale>1.2</fScale>
-			<fInterfaceScale>0.85</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/Meso Pagan Temple/Academy.nif</NIF>
+			<fScale>0.6</fScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/Aztec/Aztec_altar.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/aztec_B.dds</Button>
 		</BuildingArtInfo>
@@ -6329,7 +6329,7 @@
 			<LSystem>LSYSTEM_3x2</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.2</fScale>
-			<fInterfaceScale>0.85</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/Meso Pagan Temple/Academy.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/aztec_B.dds</Button>
@@ -6359,7 +6359,7 @@
 			<LSystem>LSYSTEM_INDIA_TEMPLE</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>10.0</fScale>
-			<fInterfaceScale>0.15</fInterfaceScale>
+			<fInterfaceScale>0.13</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/Vedic_temple/door.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Pagan_temple_india.dds</Button>
@@ -6439,7 +6439,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>0.4</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/Ovoo/Altar of Khaine2.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/ovoo.dds</Button>
@@ -6539,7 +6539,7 @@
 			<LSystem>LSYSTEM_3x2</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>2.75</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/Finland/AsenMonastery.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Pagan_temple_finland.dds</Button>
@@ -8000,7 +8000,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/Christian.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_christian.dds</Button>
@@ -8010,7 +8010,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/Orthodox.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_orthodox.dds</Button>
@@ -8030,7 +8030,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/Hindu.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_hindu.dds</Button>
@@ -8040,7 +8040,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/jewish.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_jewish.dds</Button>
@@ -8050,7 +8050,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/muslim.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_islam.dds</Button>
@@ -8060,7 +8060,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/taoist.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_taoist.dds</Button>
@@ -8070,7 +8070,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/zoro.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_zoroastrian.dds</Button>
@@ -8080,7 +8080,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/solar.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_solar.dds</Button>
@@ -8090,7 +8090,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/aten.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_aten.dds</Button>
@@ -8100,7 +8100,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/invictus.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_invictus.dds</Button>
@@ -8110,7 +8110,7 @@
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>1.1</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Community/shinto.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/community_amaterasu.dds</Button>
@@ -8140,7 +8140,7 @@
 			<LSystem>LSYSTEM_ARGEBAM</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.6</fScale>
-			<fInterfaceScale>0.85</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Argebam/argebam_lod1b.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/argebam.dds</Button>
@@ -8160,7 +8160,7 @@
 			<LSystem>LSYSTEM_GREENWICH</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>2.4</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Greenwich/greenwich.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/greenwich.dds</Button>

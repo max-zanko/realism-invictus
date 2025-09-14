@@ -444,7 +444,7 @@
 			<Strategy>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_SOLAR_CULT_SHRINE</ArtDefineTag>
-			<MovieDefineTag>NONE</MovieDefineTag>
+			<MovieDefineTag>ART_DEF_MOVIE_SHRINE_SOLAR_CULT</MovieDefineTag>
 			<PrereqAndTechs/>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>
@@ -3848,7 +3848,7 @@
 			<Strategy>TXT_KEY_BUILDING_GREAT_TEMPLE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_GREAT_TEMPLE_SOLAR_CULT</ArtDefineTag>
-			<MovieDefineTag>NONE</MovieDefineTag>
+			<MovieDefineTag>ART_DEF_MOVIE_GREAT_TEMPLE_SOLAR_CULT</MovieDefineTag>
 			<PrereqAndTechs/>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>
@@ -6308,7 +6308,7 @@
 			<Strategy>TXT_KEY_BUILDING_HOLY_PLACE_SOLAR_CULT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_HOLY_PLACE_SOLAR_CULT</ArtDefineTag>
-			<MovieDefineTag>NONE</MovieDefineTag>
+			<MovieDefineTag>ART_DEF_MOVIE_HOLY_PLACE_SOLAR_CULT</MovieDefineTag>
 			<PrereqAndTechs/>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>
@@ -11983,8 +11983,8 @@
 			<BuildingClass>BUILDINGCLASS_CHICHEN_ITZA</BuildingClass>
 			<Type>BUILDING_CHICHEN_ITZA</Type>
 			<SpecialBuildingType>NONE</SpecialBuildingType>
-			<Description>TXT_KEY_BUILDING_CHICHEN_ITZA</Description>
-			<Civilopedia>TXT_KEY_BUILDING_CHICHEN_ITZA_PEDIA</Civilopedia>
+			<Description>TXT_KEY_BUILDING_CHICHEN_ITZA_NEW</Description>
+			<Civilopedia>TXT_KEY_BUILDING_CHICHEN_ITZA_NEW_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CHICHEN_ITZA_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CHICHEN_ITZA</ArtDefineTag>

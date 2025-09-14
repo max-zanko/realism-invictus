@@ -7723,9 +7723,12 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 	BuildingClassTypes eBuildingClass = ((BuildingClassTypes)kBuilding.getBuildingClassType());
 	CvTeamAI& kCurrentTeam = GET_TEAM(getTeam());
 
-	if (GC.getGameINLINE().isOption((GameOptionTypes) kBuilding.getRequiredGameOption()) != kBuilding.isRequiredGameOptionOn())
+	if (kBuilding.getRequiredGameOption() != NO_GAMEOPTION)
 	{
-		return false;
+		if (GC.getGameINLINE().isOption((GameOptionTypes) kBuilding.getRequiredGameOption()) != kBuilding.isRequiredGameOptionOn())
+		{
+			return false;
+		}
 	}
 
 	//FAssert(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eBuildingClass) == eBuilding);

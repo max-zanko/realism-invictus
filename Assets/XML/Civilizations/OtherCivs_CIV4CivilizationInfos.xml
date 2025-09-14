@@ -7218,6 +7218,10 @@
 					<BuildingType>BUILDING_BATH_EUROPE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CARAVANHOUSE_EUR</BuildingType>
+				</Building>					
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
 					<BuildingType>BUILDING_TEMPLAR_HOUSE</BuildingType>
 				</Building>
@@ -7537,6 +7541,10 @@
 					<BuildingClassType>BUILDINGCLASS_BATH</BuildingClassType>
 					<BuildingType>BUILDING_BATH_EUROPE</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
+					<BuildingType>BUILDING_CARAVANHOUSE_EUR</BuildingType>
+				</Building>					
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
 					<BuildingType>BUILDING_BARONY</BuildingType>

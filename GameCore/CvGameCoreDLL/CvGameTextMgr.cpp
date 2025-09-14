@@ -14482,6 +14482,15 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 		}
 		// MOD - END - Building State Religion Prerequisite
 
+		if (kBuilding.isInactiveWithoutCivicPrereqs())
+		{
+			if (NULL == pCity || NO_PLAYER == ePlayer)
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_INACTIVE_WITHOUT_CIVIC"));				
+			}
+		}
+
 		if (kBuilding.getNumCitiesPrereq() > 0)
 		{
 			if (NO_PLAYER == ePlayer || GET_PLAYER(ePlayer).getNumCities() < kBuilding.getNumCitiesPrereq())

@@ -3992,23 +3992,26 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 
 			if (iLimit == -1)
 			{
-				// We're not out of the woods yet. Check for prereq buildings.
-				// MOD - START - Advanced Building Prerequisites
-				for (int iPre = 0; iPre < kBuilding.getNumPrereqGlobalBuildingClasses(); iPre++)
+				if (!GET_TEAM(getTeam()).isAVassal())
 				{
-					BuildingClassTypes ePrereqBuildingClass = (BuildingClassTypes)kBuilding.getPrereqGlobalBuildingClasses(iPre);
+					// We're not out of the woods yet. Check for prereq buildings.
+					// MOD - START - Advanced Building Prerequisites
+					for (int iPre = 0; iPre < kBuilding.getNumPrereqGlobalBuildingClasses(); iPre++)
+					{
+						BuildingClassTypes ePrereqBuildingClass = (BuildingClassTypes)kBuilding.getPrereqGlobalBuildingClasses(iPre);
 
-					// I wish this was easier to calculate...
-					int iBuilt = kOwner.getBuildingClassCount(eLoopClass);
-					int iBuilding = kOwner.getBuildingClassMaking(eLoopClass);
-					int iPrereqEach = kOwner.getBuildingClassPrereqBuilding(eLoopBuilding, ePrereqBuildingClass, -iBuilt);
-					int iPrereqBuilt = kOwner.getBuildingClassCount(ePrereqBuildingClass);
-					FAssert(iPrereqEach > 0);
-					iLimit = iPrereqBuilt / iPrereqEach - iBuilt - iBuilding;
-					FAssert(iLimit > 0);
-					break;
-				}
-				// MOD - END - Advanced Building Prerequisites
+						// I wish this was easier to calculate...
+						int iBuilt = kOwner.getBuildingClassCount(eLoopClass);
+						int iBuilding = kOwner.getBuildingClassMaking(eLoopClass);
+						int iPrereqEach = kOwner.getBuildingClassPrereqBuilding(eLoopBuilding, ePrereqBuildingClass, -iBuilt);
+						int iPrereqBuilt = kOwner.getBuildingClassCount(ePrereqBuildingClass);
+						FAssert(iPrereqEach > 0);
+						iLimit = iPrereqBuilt / iPrereqEach - iBuilt - iBuilding;
+						FAssert(iLimit > 0);
+						break;
+					}
+					// MOD - END - Advanced Building Prerequisites
+				}	
 			}
 			if (iLimit != -1)
 			{

@@ -1501,6 +1501,11 @@
 		<English>[COLOR_WARNING_TEXT]Requires %F1_RelIcon Holy City[COLOR_REVERT]</English>
 		<German>[COLOR_WARNING_TEXT]Benötigt %F1_RelIcon Heilige Stadt[COLOR_REVERT]</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INACTIVE_WITHOUT_CIVIC</Tag>
+		<English>[COLOR_WARNING_TEXT]Inactive without required Civic[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Inaktiv ohne erforderliche Staatsform[COLOR_REVERT]</German>
+	</TEXT>	
 	<!-- MOD - END - Advanced Building Prerequisites (Power) -->
 	<TEXT>
 		<Tag>TXT_KEY_REQUIRES_NO_RELIGION</Tag>

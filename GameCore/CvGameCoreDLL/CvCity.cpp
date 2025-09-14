@@ -4520,13 +4520,14 @@ void CvCity::processBuildingExistence(BuildingTypes eBuilding, int iChange)
 		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 		{
 			BuildingTypes eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI)));
-			const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
-			SpecialBuildingTypes eSpecial = (SpecialBuildingTypes)kLoopBuilding.getSpecialBuildingType();
 
 			if (eLoopBuilding != NO_BUILDING)
-			{
+			{	
+				const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+				SpecialBuildingTypes eSpecial = (SpecialBuildingTypes)kLoopBuilding.getSpecialBuildingType();	
+				
 				if (eSpecial != NO_SPECIALBUILDING)
-				{
+				{					
 					if (getNumBuilding(eLoopBuilding) > 0)
 					{
 						if (GC.getSpecialBuildingInfo(eSpecial).isFeudal())
@@ -15461,14 +15462,12 @@ void CvCity::pushOrder(OrderTypes eOrder, int iData1, int iData2, bool bSave, bo
 			}
 
 			// MOD - START - Unit Roles
+			UnitClassTypes eUnitClass = (UnitClassTypes)GC.getUnitInfo((UnitTypes)iData1).getUnitClassType();
+			CvUnitClassInfo& kUnitClass = GC.getUnitClassInfo(eUnitClass);
+			for (int iMem = 0; iMem < kUnitClass.getNumRoles(); iMem++)
 			{
-				UnitClassTypes eUnitClass = (UnitClassTypes)GC.getUnitInfo((UnitTypes)iData1).getUnitClassType();
-				CvUnitClassInfo& kUnitClass = GC.getUnitClassInfo(eUnitClass);
-				for (int iMem = 0; iMem < kUnitClass.getNumRoles(); iMem++)
-				{
-					UnitRoleTypes eUnitRole = (UnitRoleTypes)kUnitClass.getRoles(iMem);
-					GET_PLAYER(getOwnerINLINE()).changeUnitRoleMaking(eUnitRole, 1);
-				}
+				UnitRoleTypes eUnitRole = (UnitRoleTypes)kUnitClass.getRoles(iMem);
+				GET_PLAYER(getOwnerINLINE()).changeUnitRoleMaking(eUnitRole, 1);
 			}
 			// MOD - END - Unit Roles
 			GET_PLAYER(getOwnerINLINE()).changeUnitClassMaking(((UnitClassTypes)(GC.getUnitInfo((UnitTypes) iData1).getUnitClassType())), 1);
@@ -16582,9 +16581,9 @@ bool CvCity::doCheckProduction()
 							// MOD - START - Unit Roles
 							UnitClassTypes eUnitClassNew = (UnitClassTypes)GC.getUnitInfo((UnitTypes)(pOrderNode->m_data.iData1)).getUnitClassType();
 							CvUnitClassInfo& kUnitClassNew = GC.getUnitClassInfo(eUnitClassNew);
-							for (int iMem2 = 0; iMem2 < kUnitClass.getNumRoles(); iMem2++)
+							for (int iMem2 = 0; iMem2 < kUnitClassNew.getNumRoles(); iMem2++)
 							{
-								UnitRoleTypes eUnitRole2 = (UnitRoleTypes)kUnitClass.getRoles(iMem2);
+								UnitRoleTypes eUnitRole2 = (UnitRoleTypes)kUnitClassNew.getRoles(iMem2);
 								GET_PLAYER(getOwnerINLINE()).changeUnitRoleMaking(eUnitRole2, 1);
 							}
 							// MOD - END - Unit Roles

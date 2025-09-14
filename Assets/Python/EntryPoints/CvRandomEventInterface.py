@@ -4157,6 +4157,8 @@ def canTriggerImmigrantCity(argsList):
 
 	if (city.getCommerceRateTimes100(CommerceTypes.COMMERCE_CULTURE) < 5500):
 		return false
+		
+	return true
 
 ####### Controversial Philosopher ######
 
