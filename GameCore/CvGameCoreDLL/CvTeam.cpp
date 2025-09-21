@@ -7626,6 +7626,53 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 				changeDiscontinuedBuildingCount(eLoopBuilding, iChange);
 			}
 			// MOD - END - Building Discontinuation
+			
+			if (kLoopBuilding.isBonusConverter())
+			{
+				bool bEnablesIndustrial = false;
+				bool bObsoletesIndustrial = false;
+				
+				if (kLoopBuilding.getObsoleteTech() == eTech)
+				{
+					bObsoletesIndustrial = true;
+				}
+				
+				int iHaveRequiredTech = 0;
+				bool bCanEnable = false;
+				for (int iPre = 0; iPre < kLoopBuilding.getNumPrereqAndTechs(); iPre++)
+				{
+					TechTypes ePrereqAndTech = (TechTypes)kLoopBuilding.getPrereqAndTechs(iPre);
+					if (ePrereqAndTech == eTech)
+					{
+						bCanEnable = true;
+					}
+					if (isHasTech(ePrereqAndTech))
+					{
+						iHaveRequiredTech += 1;
+					}
+				}
+				if (bCanEnable && iHaveRequiredTech == kLoopBuilding.getNumPrereqAndTechs())
+				{
+					bEnablesIndustrial = true;
+				}
+				
+				if (bEnablesIndustrial || bObsoletesIndustrial)
+				{
+					for (int iConsumedBonusIndex = 0; iConsumedBonusIndex < kLoopBuilding.getNumConsumedBonuses(); iConsumedBonusIndex++)
+					{
+						BonusTypes eConsumedBonus = (BonusTypes)kLoopBuilding.getConsumedBonusType(iConsumedBonusIndex);
+						for (iI = 0; iI < MAX_PLAYERS; iI++)
+						{
+							CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+							if (kLoopPlayer.getTeam() == getID())
+							{
+								kLoopPlayer.changeBonusIndustrial(eConsumedBonus, bEnablesIndustrial ? 1 : -1);
+							}
+						}
+					}
+				}
+				
+			}				
 
 			if (kLoopBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
 			{

@@ -126,5 +126,9 @@
 			<Type>DENIAL_FAVORITE_RELIGION</Type>
 			<Description>TXT_KEY_DENIAL_FAVORITE_RELIGION</Description>
 		</DenialInfo>
+		<DenialInfo>
+			<Type>DENIAL_CONVERTER</Type>
+			<Description>TXT_KEY_DENIAL_CONVERTER</Description>
+		</DenialInfo>		
 	</DenialInfos>
 </Civ4DenialInfos>

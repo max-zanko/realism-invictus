@@ -11236,6 +11236,8 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 
 	AttitudeTypes eAttitude;
 	bool bStrategic;
+	bool bOurIndustrial;
+	bool bTheirIndustrial;
 
 	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
 
@@ -11260,9 +11262,21 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 		return NO_DENIAL;
 	}
 
+	bOurIndustrial = isBonusIndustrial(eBonus);
+	bTheirIndustrial = GET_PLAYER(ePlayer).isBonusIndustrial(eBonus);
+	
+	if (bOurIndustrial)
+	{
+		return DENIAL_CONVERTER;
+	}		
+	
 	if (GET_PLAYER(ePlayer).getNumAvailableBonuses(eBonus) > 0 && GET_PLAYER(ePlayer).AI_corporationBonusVal(eBonus) <= 0)
 	{
-		return (GET_PLAYER(ePlayer).isHuman() ? DENIAL_JOKING : DENIAL_NO_GAIN);
+	// Fringe case where we can't use a bonus in a converter yet, but they can	
+		if (!bTheirIndustrial)
+		{
+			return (GET_PLAYER(ePlayer).isHuman() ? DENIAL_JOKING : DENIAL_NO_GAIN);
+		}
 	}
 
 	// K-Mod (The above case should be tested for humans trying to give stuff to AI teammates

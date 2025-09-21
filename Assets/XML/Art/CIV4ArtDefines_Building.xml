@@ -6592,7 +6592,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_physica.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Aristotle_Physica_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6602,7 +6602,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_nine.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Nine_Chapters_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6612,7 +6612,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_materia.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Materia_Medica_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6622,7 +6622,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_elements.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Euclid_Elements_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6632,7 +6632,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_almagest.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Almagest_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6642,7 +6642,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_plantarum.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Historia_Plantarum_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6654,7 +6654,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_avicenna.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Avicenna_canon_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6664,7 +6664,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_aryab.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Aryabhattiya_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6674,7 +6674,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_algebra.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Khwarezmi_algebra_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6684,7 +6684,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_muq.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Muqaddimah_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6694,7 +6694,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_bahriye.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Kitab-i_bahriye_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6704,7 +6704,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_nabat.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Kitab-al_nabat_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6716,7 +6716,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_two.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/two_new_sciences_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6726,7 +6726,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_copernicus.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/revolution_of_heavenly_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6736,7 +6736,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_principia.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/principia_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6746,7 +6746,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_fabric.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/fabric_of_human_body_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6756,7 +6756,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_encyclo.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/encyclopedia_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6766,7 +6766,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_chemist.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/sceptical_chemyst_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6778,7 +6778,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_difference.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/difference_engine_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6788,7 +6788,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_periodic.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/periodic_table_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6798,7 +6798,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_origin.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/origin_of_species_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6808,7 +6808,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_mendel.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/plant_hybridization_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6818,7 +6818,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_kosmos.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/kosmos_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6828,7 +6828,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_non.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/non-euclidean_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6840,7 +6840,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_relativity.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/theory_of_relativity_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6850,7 +6850,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_quantum.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/quantum_theory_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6860,7 +6860,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_radioactive.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/radioactivity_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6870,7 +6870,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_bigbang.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/Big_Bang_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6880,7 +6880,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_psych.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/psychoanalysis_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6890,7 +6890,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_xray.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/x-ray_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6902,7 +6902,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_supercon.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/superconductivity_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6912,7 +6912,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_cloning.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/animal_cloning_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6922,7 +6922,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_standard.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/standard_model_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6932,7 +6932,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_cyber.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/cybernetics_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6942,7 +6942,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_fuller.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/fullerene_bt.dds</Button>
 		</BuildingArtInfo>
@@ -6952,7 +6952,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>2.5</fScale>
 			<fInterfaceScale>0.50</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Science work/relic_storm_orrery_ni4.nif</NIF>
+			<NIF>Art/Structures/Buildings/Science work/book_revolutions.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Great Works (Science)/scientific_revolutions_bt.dds</Button>
 		</BuildingArtInfo>

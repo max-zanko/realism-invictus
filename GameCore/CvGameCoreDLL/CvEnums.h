@@ -1387,8 +1387,9 @@ enum DenialTypes				// Exposed to Python
 	DENIAL_PEACE_NOT_POSSIBLE_US,
 	DENIAL_PEACE_NOT_POSSIBLE_YOU,
 	// MOD - START - Favorite Religion
-	DENIAL_FAVORITE_RELIGION
+	DENIAL_FAVORITE_RELIGION,
 	// MOD - END - Favorite Religion
+	DENIAL_CONVERTER
 };
 
 enum DomainTypes			// Exposed to Python

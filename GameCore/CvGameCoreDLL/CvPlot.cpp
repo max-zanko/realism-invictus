@@ -5680,6 +5680,68 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 				{
 					GET_PLAYER(getOwnerINLINE()).changeImprovementCount(getImprovementType(), -1);
 				}
+				
+				if (GET_PLAYER(getOwnerINLINE()).isHuman() || GET_PLAYER(eNewValue).isHuman())
+				{
+					bool bShow = false;
+					bool bShowLost = false;
+					bool bShowGain = false;
+					
+					if (GC.getDefineINT("SHOW_PLOT_CULTURE_FLIPS") == 2)
+					{
+						bShow = true;
+					}
+					
+					else
+					{
+						if (GC.getDefineINT("SHOW_PLOT_CULTURE_FLIPS") == 1)
+						{
+							if (getImprovementType() != NO_IMPROVEMENT) 
+							{
+								bShow = true;
+							}
+							if (getBonusType(getTeam()) != NO_BONUS)
+							{
+								bShowLost = true;
+							}	
+							if (getBonusType(GET_PLAYER(eNewValue).getTeam()) != NO_BONUS)
+							{
+								bShowGain = true;
+							}							
+						}
+					}
+					
+					if (bShow || bShowLost || bShowGain)
+					{
+						if ((getBonusType(getTeam()) != NO_BONUS) && (bShow || bShowLost))
+						{
+							szBuffer = gDLL->getText("TXT_KEY_MISC_PLOT_CULTURE_FLIPS_LOST_BONUS", GC.getBonusInfo(getBonusType()).getTextKeyWide(), GET_PLAYER(eNewValue).getCivilizationDescriptionKey());
+							gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT, GC.getBonusInfo(getBonusType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);								
+						}
+						else 
+						{
+							if (bShow)
+							{
+								szBuffer = gDLL->getText("TXT_KEY_MISC_PLOT_CULTURE_FLIPS_LOST", GET_PLAYER(eNewValue).getCivilizationDescriptionKey());
+								gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("CULTURE_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);							
+							}
+						}
+						
+						if ((getBonusType(GET_PLAYER(eNewValue).getTeam()) != NO_BONUS) && (bShow || bShowGain))
+						{						
+							szBuffer = gDLL->getText("TXT_KEY_MISC_PLOT_CULTURE_FLIPS_WON_BONUS", GC.getBonusInfo(getBonusType()).getTextKeyWide(), GET_PLAYER(getOwnerINLINE()).getCivilizationDescriptionKey());
+							gDLL->getInterfaceIFace()->addHumanMessage(eNewValue, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT, GC.getBonusInfo(getBonusType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
+						}
+						else
+						{
+							if (bShow)
+							{
+								szBuffer = gDLL->getText("TXT_KEY_MISC_PLOT_CULTURE_FLIPS_WON", GET_PLAYER(getOwnerINLINE()).getCivilizationDescriptionKey());
+								gDLL->getInterfaceIFace()->addHumanMessage(eNewValue, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("CULTURE_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
+							}
+						}
+					}
+				}
 
 				updatePlotGroupBonus(false);
 			}

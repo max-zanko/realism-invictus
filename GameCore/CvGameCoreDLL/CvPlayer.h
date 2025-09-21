@@ -1098,6 +1098,10 @@ public:
 	int getBonusImport(BonusTypes eIndex) const;																											// Exposed to Python
 	void changeBonusImport(BonusTypes eIndex, int iChange);
 
+	int getBonusIndustrial(BonusTypes eIndex) const;	
+	bool isBonusIndustrial(BonusTypes eIndex) const;
+	void changeBonusIndustrial(BonusTypes eIndex, int iChange);
+
 	int getImprovementCount(ImprovementTypes eIndex) const;																						// Exposed to Python
 	void changeImprovementCount(ImprovementTypes eIndex, int iChange);
 
@@ -1760,6 +1764,7 @@ protected:
 
 	int* m_paiBonusExport;
 	int* m_paiBonusImport;
+	int* m_paiBonusIndustrial;	
 	int* m_paiImprovementCount;
 	int* m_paiFreeBuildingCount;
 	int* m_paiExtraBuildingHappiness;

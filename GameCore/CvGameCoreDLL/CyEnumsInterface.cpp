@@ -800,6 +800,8 @@ void CyEnumsPythonInterface()
 		.value("MAP_CHAR", MAP_CHAR)
 		.value("OCCUPATION_CHAR", OCCUPATION_CHAR)
 		.value("POWER_CHAR", POWER_CHAR)
+		.value("EPIDEMIC_START_CHAR", EPIDEMIC_START_CHAR)
+		.value("EPIDEMIC_END_CHAR", EPIDEMIC_END_CHAR)	
 		// MOD - START - Advanced Civilopedia
 		.value("CANCEL_CHAR", CANCEL_CHAR)
 		// MOD - END - Advanced Civilopedia

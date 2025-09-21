@@ -1486,7 +1486,7 @@
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iMaxAnarchy>-1</iMaxAnarchy>
-			<iUpkeepModifier>25</iUpkeepModifier>
+			<iUpkeepModifier>20</iUpkeepModifier>
 			<iLevelExperienceModifier>0</iLevelExperienceModifier>
 			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
 			<iExperience>0</iExperience>
@@ -1924,53 +1924,6 @@
 			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
 			<CityYieldBonuses/>
 			<iAttitudeModifier>5</iAttitudeModifier>
-			<iGoldenAgeModifier>0</iGoldenAgeModifier>
-			<iUpgradeDiscount>0</iUpgradeDiscount>
-			<iTradeRouteIncomeModifier>0</iTradeRouteIncomeModifier>
-			<iForeignTradeRouteIncomeModifier>0</iForeignTradeRouteIncomeModifier>
-			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>
-			<iInsideCityCongestionThresholdChange>0</iInsideCityCongestionThresholdChange>
-			<iOutsideCityCongestionThresholdChange>0</iOutsideCityCongestionThresholdChange>
-		</TraitInfo>
-		<TraitInfo>
-			<Type>TRAIT_SEMI_CIVILIZED</Type>
-			<Description>TXT_KEY_TRAIT_SEMI_CIVILIZED</Description>
-			<ShortDescription>TXT_KEY_TRAIT_SEMI_CIVILIZED_SHORT</ShortDescription>
-			<Civilopedia>TXT_KEY_TRAIT_SEMI_CIVILIZED_PEDIA</Civilopedia>
-			<Button>,Art/Interface/Buttons/Civics/Tribalism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,7,3</Button>
-			<iHealth>0</iHealth>
-			<iGlobalEpidemicModifier>0</iGlobalEpidemicModifier>
-			<iHappiness>0</iHappiness>
-			<iMaxAnarchy>-1</iMaxAnarchy>
-			<iUpkeepModifier>0</iUpkeepModifier>
-			<iLevelExperienceModifier>0</iLevelExperienceModifier>
-			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
-			<iExperience>0</iExperience>
-			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
-			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
-			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
-			<iMaxGlobalBuildingProductionModifier>-25</iMaxGlobalBuildingProductionModifier>
-			<iMaxTeamBuildingProductionModifier>-25</iMaxTeamBuildingProductionModifier>
-			<iMaxPlayerBuildingProductionModifier>-25</iMaxPlayerBuildingProductionModifier>
-			<ExtraYieldThresholds/>
-			<TradeYieldModifiers/>
-			<CommerceChanges/>
-			<CommerceModifiers>
-				<iCommerce>0</iCommerce>
-				<iCommerce>-40</iCommerce>
-				<iCommerce>0</iCommerce>
-			</CommerceModifiers>
-			<ImprovementYieldChanges/>
-			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges/>
-			<NoPrereqCivicUnitClasses/>
-			<UnitCombatFreeExperiences/>
-			<FreePromotions/>
-			<FreePromotionUnitCombats/>
-			<FreePromotionUnitClasses/>
-			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
-			<CityYieldBonuses/>
-			<iAttitudeModifier>0</iAttitudeModifier>
 			<iGoldenAgeModifier>0</iGoldenAgeModifier>
 			<iUpgradeDiscount>0</iUpgradeDiscount>
 			<iTradeRouteIncomeModifier>0</iTradeRouteIncomeModifier>

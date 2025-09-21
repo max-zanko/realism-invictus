@@ -4963,4 +4963,76 @@
 		<Italian/>
 		<Spanish/>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ISRAEL_CON_DESC</Tag>
+		<English>Twelve Tribes of Israel</English>
+		<French/>
+		<German>Zwölf Stämme Israels</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ISRAEL_MON_DESC</Tag>
+		<English>Kingdom of Judah</English>
+		<French/>
+		<German>Königreich Juda</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ISRAEL_DES_DESC</Tag>
+		<English>Judean Empire</English>
+		<French/>
+		<German>Judäisches Reich</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ISRAEL_ANC_ADJ</Tag>
+		<English>Judean</English>
+		<French/>
+		<German>Judäisch</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ISRAEL_ANC_SHORT</Tag>
+		<English>Judea</English>
+		<French/>
+		<German>Judäa</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ISRAEL_TRI_ADJ</Tag>
+		<English>Hebrew</English>
+		<French/>
+		<German>Hebräisch</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ISRAEL_TRI_SHORT</Tag>
+		<English>Hebrews</English>
+		<French/>
+		<German>Hebräer</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ISRAEL_COM_DESC</Tag>
+		<English>Bundist Israel</English>
+		<French/>
+		<German>Bundistisches Israel</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ISRAEL_THE_DESC</Tag>
+		<English>Halachic Judea</English>
+		<French/>
+		<German>Halachisches Judäa</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>		
 </Civ4GameText>

@@ -648,4 +648,9 @@
 		<DefineName>INITIAL_BASE_FEUDAL_BUILDINGS</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>	
+	<Define>
+		<DefineName>SHOW_PLOT_CULTURE_FLIPS</DefineName>
+		<!-- Set to 1 to show only important flips (tiles with bonuses or improvements), set to 2 to show all flips -->			
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>

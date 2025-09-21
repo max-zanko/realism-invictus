@@ -86,8 +86,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_EPIDEMIC_MODIFIER</Tag>
-		<English>%s1 [ICON_EPIDEMIC]</English>
-		<German>%s1 [ICON_EPIDEMIC]</German>
+		<English>[ICON_BULLET]%s1 [ICON_EPIDEMIC]</English>
+		<German>[ICON_BULLET]%s1 [ICON_EPIDEMIC]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_PROBABILITY</Tag>

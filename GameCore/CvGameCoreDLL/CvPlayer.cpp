@@ -86,6 +86,7 @@ CvPlayer::CvPlayer()
 
 	m_paiBonusExport = NULL;
 	m_paiBonusImport = NULL;
+	m_paiBonusIndustrial = NULL;	
 	m_paiImprovementCount = NULL;
 	m_paiFreeBuildingCount = NULL;
 	m_paiExtraBuildingHappiness = NULL;
@@ -797,6 +798,7 @@ void CvPlayer::uninit()
 {
 	SAFE_DELETE_ARRAY(m_paiBonusExport);
 	SAFE_DELETE_ARRAY(m_paiBonusImport);
+	SAFE_DELETE_ARRAY(m_paiBonusIndustrial);	
 	SAFE_DELETE_ARRAY(m_paiImprovementCount);
 	SAFE_DELETE_ARRAY(m_paiFreeBuildingCount);
 	SAFE_DELETE_ARRAY(m_paiExtraBuildingHappiness);
@@ -1219,10 +1221,13 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		m_paiBonusExport = new int [GC.getNumBonusInfos()];
 		FAssertMsg(m_paiBonusImport==NULL, "about to leak memory, CvPlayer::m_paiBonusImport");
 		m_paiBonusImport = new int [GC.getNumBonusInfos()];
+		FAssertMsg(m_paiBonusIndustrial==NULL, "about to leak memory, CvPlayer::m_paiBonusIndustrial");
+		m_paiBonusIndustrial = new int [GC.getNumBonusInfos()];
 		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
 		{
 			m_paiBonusExport[iI] = 0;
 			m_paiBonusImport[iI] = 0;
+			m_paiBonusIndustrial[iI] = 0;			
 		}
 
 		FAssertMsg(0 < GC.getNumImprovementInfos(), "GC.getNumImprovementInfos() is not greater than zero but it is used to allocate memory in CvPlayer::reset");
@@ -15464,6 +15469,32 @@ void CvPlayer::changeBonusImport(BonusTypes eIndex, int iChange)
 	}
 }
 
+int CvPlayer::getBonusIndustrial(BonusTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumBonusInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_paiBonusIndustrial[eIndex];
+}
+
+bool CvPlayer::isBonusIndustrial(BonusTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumBonusInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return (m_paiBonusIndustrial[eIndex] > 0);
+}
+
+void CvPlayer::changeBonusIndustrial(BonusTypes eIndex, int iChange)
+{
+
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumBonusInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+
+	if (iChange != 0)
+	{
+		m_paiBonusIndustrial[eIndex] = (m_paiBonusIndustrial[eIndex] + iChange);
+		FAssert(getBonusIndustrial(eIndex) >= 0);
+	}
+}
 
 int CvPlayer::getImprovementCount(ImprovementTypes eIndex) const
 {
@@ -21227,6 +21258,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but it is expected to be in CvPlayer::read");
 	pStream->Read(GC.getNumBonusInfos(), m_paiBonusExport);
 	pStream->Read(GC.getNumBonusInfos(), m_paiBonusImport);
+	pStream->Read(GC.getNumBonusInfos(), m_paiBonusIndustrial);	
 	pStream->Read(GC.getNumImprovementInfos(), m_paiImprovementCount);
 	pStream->Read(GC.getNumBuildingInfos(), m_paiFreeBuildingCount);
 	pStream->Read(GC.getNumBuildingInfos(), m_paiExtraBuildingHappiness);
@@ -21881,6 +21913,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlayer::write");
 	pStream->Write(GC.getNumBonusInfos(), m_paiBonusExport);
 	pStream->Write(GC.getNumBonusInfos(), m_paiBonusImport);
+	pStream->Write(GC.getNumBonusInfos(), m_paiBonusIndustrial);	
 	pStream->Write(GC.getNumImprovementInfos(), m_paiImprovementCount);
 	pStream->Write(GC.getNumBuildingInfos(), m_paiFreeBuildingCount);
 	pStream->Write(GC.getNumBuildingInfos(), m_paiExtraBuildingHappiness);

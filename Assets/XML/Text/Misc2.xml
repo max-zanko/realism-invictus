@@ -784,4 +784,44 @@
 		<English>[COLOR_WARNING_TEXT] or in every city (%d1_NumCities, vassals only)[COLOR_REVERT]</English>
 		<German>[COLOR_WARNING_TEXT] oder in jeder Stadt (%d1_NumCities, nur Vasallen)[COLOR_REVERT]</German>
 	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_FAV_RELIGION</Tag>
+		<English>Favorite Religion</English>
+		<German>Bevorzugte Religion</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_FAVORITE_RELIGION</Tag>
+		<English>%D1: "You have wisely chosen your Religion."</English>
+		<German>%D1: "Ihr habt Eure Religion weise gewählt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DENIAL_FAVORITE_RELIGION</Tag>
+		<English>"We never give up our faith!"</English>
+		<German>"Wir werden unseren Glauben niemals aufgeben!"</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DENIAL_CONVERTER</Tag>
+		<English>"Our industries depend on this resource!"</English>
+		<German>"Unsere Industrien sind auf diese Ressource angewiesen!"</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PLOT_CULTURE_FLIPS_LOST_BONUS</Tag>
+		<English>%s1_BonusName has been lost to the %s2_CivName due to cultural pressure!</English>
+		<German>%s1_BonusName ist aufgrund kulturellen Drucks an %s2_CivName verloren gegangen!</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PLOT_CULTURE_FLIPS_LOST</Tag>
+		<English>A part of our territory has been lost to the %s1_CivName due to cultural pressure!</English>
+		<German>Ein Teil unseres Territoriums ist aufgrund kulturellen Drucks an %s1_CivName verloren gegangen!</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PLOT_CULTURE_FLIPS_WON_BONUS</Tag>
+		<English>We gained %s1_BonusName from the %s2_CivName due to cultural pressure!</English>
+		<German>Wir haben %s1_BonusName vom %s2_CivName aufgrund kulturellen Drucks erhalten!</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PLOT_CULTURE_FLIPS_WON</Tag>
+		<English>We have gained territory from the %s1_CivName due to cultural pressure!</English>
+		<German>Aufgrund des kulturellen Drucks haben wir von %s1_CivName Territorium gewonnen!</German>
+	</TEXT>		
 </Civ4GameText>
