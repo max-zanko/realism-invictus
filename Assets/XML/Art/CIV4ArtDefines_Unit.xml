@@ -20952,9 +20952,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ottoman/Swordsman_Ottoman/LightSwordsman.nif</NIF>
+			<NIF>Art/Units/Unique/Ottoman/LA_Levy_Turk/HeavySwordsman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightSwordsman/LightSwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ottoman/Swordsman_Ottoman/LightSwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Ottoman/LA_Levy_Turk/HeavySwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -20976,9 +20976,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ottoman/Swordsman_Ottoman_v1/LightSwordsman.nif</NIF>
+			<NIF>Art/Units/Unique/Ottoman/LA_Levy_Turk/HeavySwordsman1.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightSwordsman/LightSwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ottoman/Swordsman_Ottoman_v1/LightSwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Ottoman/LA_Levy_Turk/HeavySwordsman1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21000,9 +21000,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ottoman/Swordsman_Ottoman_v2/LightSwordsman.nif</NIF>
+			<NIF>Art/Units/Unique/Ottoman/LA_Levy_Turk/HeavySwordsman2.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightSwordsman/LightSwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ottoman/Swordsman_Ottoman_v2/LightSwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Ottoman/LA_Levy_Turk/HeavySwordsman2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -22272,9 +22272,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Ottoman/Pikeman_Ottoman/OttomanHeavyJanissary.nif</NIF>
-			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ottoman/Pikeman_Ottoman/OttomanHeavyJanissary.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Ottoman/Pikeman_Ottoman/OttomanPikeman.nif</NIF>
+			<KFM>Art/Units/Pikeman/Pikeman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Ottoman/Pikeman_Ottoman/OttomanPikeman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
