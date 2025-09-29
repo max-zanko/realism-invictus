@@ -27929,7 +27929,7 @@ LeaderHeadTypes CvPlayer::chooseRandomLeader()
 	aLeaders.clear();
 	for (int iI = 0; iI < GC.getNumLeaderHeadInfos(); iI++)
 	{
-		if (GC.getCivilizationInfo(getCivilizationType()).isLeaders(iI))
+		if ((GC.getCivilizationInfo(getCivilizationType()).isLeaders(iI)) || (GC.getGameINLINE().isOption(GAMEOPTION_LEAD_ANY_CIV) && GC.getLeaderHeadInfo((LeaderHeadTypes)iI).isPlayable()))
 		{
 			if (!GC.getGameINLINE().isLeaderEverActive((LeaderHeadTypes)iI) || (getLeaderType() == (LeaderHeadTypes)iI))
 			{

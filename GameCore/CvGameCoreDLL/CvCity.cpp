@@ -8405,6 +8405,13 @@ int CvCity::getAdditionalHealthByBuilding(BuildingTypes eBuilding, int& iGood, i
 	} */
 
 	// Modified unhealthiness from population
+	
+	if (!(plot()->isFreshWater()) && (kBuilding.isFreshWaterSource()))
+	{
+		// Providing a new fresh water source to a city that had no fresh water earlier
+		addGoodOrBad(GC.getDefineINT("FRESH_WATER_HEALTH_CHANGE"), iGood, iBad);
+	}
+	
 	int iEffectiveModifier = 0;
 	if (getUnhealthyPopulationModifier() + iUnhealthyPopulationModifier < -100)
 	{
@@ -8433,40 +8440,33 @@ int CvCity::getAdditionalEpidemicModifierByBuilding(BuildingTypes eBuilding, int
 
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
+	const CvBuildingClassInfo& kBuildingClass = GC.getBuildingClassInfo(eBuildingClass);	
 
 	int iStarting = iGood - iBad;
 
 	// MOD - START - Relation Caching
-	for (int iRel = 0; iRel < kBuilding.getNumRelatedBuildingClasses(); iRel++)
+	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings(); iRep++)
 	{
-		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBuilding.getRelatedBuildingClasses(iRel);
-		BuildingTypes eLoopBuilding = (BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eLoopBuildingClass));
+		BuildingTypes eReplacedBuilding = (BuildingTypes)kBuildingClass.getReplacedBuildings(iRep);
 
-		if (eLoopBuilding != NO_BUILDING)
+		int iNumBuildings = getNumActiveBuilding(eReplacedBuilding);
+		if (iNumBuildings > 0)
 		{
-			const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+			const CvBuildingInfo& kReplacedBuilding = GC.getBuildingInfo(eReplacedBuilding);
+			// Local
+			subtractGoodOrBad(kReplacedBuilding.getEpidemicModifier() * iNumBuildings / 10, iGood, iBad);
 
-			if (kLoopBuilding.getObsoleteBuildingClass() == eBuildingClass)
-			{
-				int iNumBuildings = getNumActiveBuilding(eLoopBuilding);
-				if (iNumBuildings > 0)
-				{
-					// Local
-					subtractGoodOrBad(kBuilding.getEpidemicModifier() * iNumBuildings, iGood, iBad);
-
-					// Global
-					subtractGoodOrBad(kBuilding.getGlobalEpidemicModifier() * iNumBuildings, iGood, iBad);
-				}
-			}
+			// Global
+			subtractGoodOrBad(kReplacedBuilding.getGlobalEpidemicModifier() * iNumBuildings / 10, iGood, iBad);
 		}
 	}
 	// MOD - END - Relation Caching
 
 	// Local
-	addGoodOrBad(kBuilding.getEpidemicModifier(), iGood, iBad);
+	addGoodOrBad(kBuilding.getEpidemicModifier() / 10, iGood, iBad);
 
 	// Global
-	addGoodOrBad(kBuilding.getGlobalEpidemicModifier(), iGood, iBad);
+	addGoodOrBad(kBuilding.getGlobalEpidemicModifier() / 10, iGood, iBad);
 
 	return iGood - iBad - iStarting;
 }

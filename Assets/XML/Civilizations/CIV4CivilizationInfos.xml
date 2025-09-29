@@ -12635,6 +12635,10 @@
 					<UnitType>UNIT_GUNSHIP_JAPAN</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_MODERN_GUNSHIP</UnitClassType>
+					<UnitType>UNIT_MODERN_GUNSHIP_JAPAN</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_GOVERNEMENT_OFFICIAL</UnitClassType>
 					<UnitType>UNIT_GOVERNEMENT_OFFICIAL_ASIAN</UnitType>
 				</Unit>
@@ -21131,6 +21135,14 @@
 					<UnitClassType>UNITCLASS_MODERN_ARMOR</UnitClassType>
 					<UnitType>UNIT_MODERN_ARMOR_TURKEY</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_GUNSHIP</UnitClassType>
+					<UnitType>UNIT_GUNSHIP_TURKEY</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_MODERN_GUNSHIP</UnitClassType>
+					<UnitType>UNIT_MODERN_GUNSHIP_TURKEY</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_EARLY_FIGHTER</UnitClassType>
 					<UnitType>UNIT_EARLY_FIGHTER_OTTOMAN</UnitType>

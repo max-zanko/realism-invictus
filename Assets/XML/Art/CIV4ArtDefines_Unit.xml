@@ -20947,7 +20947,7 @@
 		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LEVY_OTTOMAN</Type>
-			<Button>Art/Interface/Buttons/Units/Levy.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Levy_turk.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -22267,7 +22267,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PIKEMAN_OTTOMAN</Type>
-			<Button>Art/Interface/Buttons/Units/pikeman_middle_east.dds</Button>
+			<Button>Art/Interface/Buttons/Units/pikeman_turk.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -24331,13 +24331,13 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MACEMAN_OTTOMAN</Type>
-			<Button>Art/Interface/Buttons/Units/maceman_ottoman.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Maceman_middle_east.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ottoman/maceman_ottoman/OttomanHeavyFootman.nif</NIF>
-			<KFM>Art/Units/Unique/Inca/Quechua/IncanQuechua.kfm</KFM>
+			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ottoman/maceman_ottoman/OttomanHeavyFootman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -26209,7 +26209,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/ottoman/baltaci_kapikulu/OttomanHeavySwordsman.nif</NIF>
-			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
+			<KFM>Art/Units/Unique/Inca/Quechua/IncanQuechua.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/ottoman/baltaci_kapikulu/OttomanHeavySwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -58482,7 +58482,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HUSSAR_UKRAINE_VOLHYNIA</Type>
-			<Button>Art/Interface/Buttons/Units/hussar.dds</Button>
+			<Button>Art/Interface/Buttons/Units/hussar_ukraine.dds</Button>
 			<fScale>0.38</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -90325,7 +90325,7 @@
 			<Type>ART_DEF_UNIT_MUSKETMAN_JAPAN</Type>
 			<Button>Art/Interface/Buttons/Units/musketman_japan.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.1</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Japan/gunash/arquebusier.nif</NIF>

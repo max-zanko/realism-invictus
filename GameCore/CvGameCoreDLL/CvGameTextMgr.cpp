@@ -12099,8 +12099,8 @@ void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer, Buildin
 		// Epidemics
 		iGood = 0;
 		iBad = 0;
-		int iEpidemicModifier = pCity->getAdditionalEpidemicModifierByBuilding(eBuilding, iGood, iBad);
-		bStarted = setResumableValueTimes10ChangeHelp(szBuffer, szStart, L": ", L"", iEpidemicModifier, gDLL->getSymbolID(EPIDEMIC_START_CHAR), true, false, bStarted);
+		pCity->getAdditionalEpidemicModifierByBuilding(eBuilding, iGood, iBad);
+		bStarted = setResumableGoodBadChangeHelp(szBuffer, szStart, L": ", L"", iGood, gDLL->getSymbolID(EPIDEMIC_START_CHAR), iBad, gDLL->getSymbolID(EPIDEMIC_START_CHAR), false, false, bStarted);
 		//bStarted = setResumableValueTimes100ChangeHelp(szBuffer, szStart, L": ", L"", iBad, gDLL->getSymbolID(EPIDEMIC_START_CHAR), false, bStarted);
 		// MOD - END - Epidemics
 
