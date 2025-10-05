@@ -62,7 +62,9 @@ CvMessageData* CvMessageData::createMessage(GameMessageTypes eType)
 	case GAMEMESSAGE_PING: 
 		return new CvNetPing();
 	case GAMEMESSAGE_CHANGE_LEADER: 
-		return new CvNetChangeLeader();		
+		return new CvNetChangeLeader();	
+	case GAMEMESSAGE_RANDOM_LEADERS: 
+		return new CvNetRandomLeaders();			
 	default:
 		FAssertMsg(false, "Unknown message type");
 	}
@@ -590,8 +592,23 @@ void CvNetChangeLeader::Execute()
 {
 	if (m_ePlayer != NO_PLAYER)
 	{
+		bool bCustomName = false;
+		
+		CvWString szLeaderName = GC.getLeaderHeadInfo(GET_PLAYER(m_ePlayer).getLeaderType()).getDescription();
+		CvWString szPlayerName = GET_PLAYER(m_ePlayer).getName();
+		
+		// FAssertMsg(szLeaderName == szPlayerName, "Player has a custom name apparently");
+		if (szLeaderName != szPlayerName)
+		{
+			bCustomName = true;
+			// the player has set a custom name for themselves and probably doesn't want it to change
+		}			
+			
 		GET_PLAYER(m_ePlayer).changeLeader(m_eLeader);
-		GET_PLAYER(m_ePlayer).setName(GC.getLeaderHeadInfo(m_eLeader).getDescription());
+		if (!bCustomName)
+		{		
+			GET_PLAYER(m_ePlayer).setName(GC.getLeaderHeadInfo(m_eLeader).getDescription());
+		}
 	}
 }
 
@@ -605,6 +622,30 @@ void CvNetChangeLeader::SetFromBuffer(FDataStreamBase* pStream)
 {
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read((int*)&m_eLeader);
+}
+
+CvNetRandomLeaders::CvNetRandomLeaders(PlayerTypes ePlayer) : CvMessageData(GAMEMESSAGE_RANDOM_LEADERS), m_ePlayer(ePlayer)
+{
+}
+
+void CvNetRandomLeaders::Debug(char* szAddendum) 
+{ 
+	sprintf(szAddendum, "Leaders randomised"); 
+}
+
+void CvNetRandomLeaders::Execute()
+{
+	GC.getGameINLINE().randomizeLeaders();
+}
+
+void CvNetRandomLeaders::PutInBuffer(FDataStreamBase* pStream)
+{
+	pStream->Write(m_ePlayer);
+}
+
+void CvNetRandomLeaders::SetFromBuffer(FDataStreamBase* pStream)
+{
+	pStream->Read((int*)&m_ePlayer);
 }
 
 CvNetEmpireSplit::CvNetEmpireSplit(PlayerTypes ePlayer, int iAreaId) : CvMessageData(GAMEMESSAGE_EMPIRE_SPLIT),

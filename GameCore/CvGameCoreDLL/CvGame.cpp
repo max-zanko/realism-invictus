@@ -10899,3 +10899,19 @@ void CvGame::updateSeparatsimEra(int iNewValue)
 		m_iSeparatismEra += iNewValue;
 	}
 }
+
+void CvGame::randomizeLeaders()
+{
+	for (PlayerTypes i = (PlayerTypes)0; i < MAX_PLAYERS; i=(PlayerTypes)(i+1))
+	{
+		if (GET_PLAYER(i).isAlive() && !GET_PLAYER(i).isHuman())
+		{
+			LeaderHeadTypes iNewLeader = GET_PLAYER(i).chooseRandomLeader();
+			if (iNewLeader != NO_LEADER)
+			{
+				GET_PLAYER(i).changeLeader(iNewLeader);
+				GET_PLAYER(i).setName(GC.getLeaderHeadInfo(iNewLeader).getDescription());
+			}
+		}
+	}	
+}

@@ -108,6 +108,14 @@ void CvMessageControl::sendChangeLeader(LeaderHeadTypes eLeader)
 	}
 }
 
+void CvMessageControl::sendRandomLeaders()
+{
+	if (NO_PLAYER != GC.getGameINLINE().getActivePlayer())
+	{
+		gDLL->sendMessageData(new CvNetRandomLeaders(GC.getGameINLINE().getActivePlayer()));
+	}
+}
+
 void CvMessageControl::sendEmpireSplit(PlayerTypes ePlayer, int iAreaId)
 {
 	gDLL->sendMessageData(new CvNetEmpireSplit(ePlayer, iAreaId));

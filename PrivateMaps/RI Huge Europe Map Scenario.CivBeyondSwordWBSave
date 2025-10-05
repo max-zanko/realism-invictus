@@ -572,7 +572,7 @@ EndTeam
 BeginPlayer
 	Team=0
 	LeaderType=LEADER_HATSHEPSUT
-	LeaderName=Hatshepsut
+	LeaderName=TXT_KEY_LEADER_HATSHEPSUT
 	CivDesc=Kemetic Tribes
 	CivShortDesc=Egypt
 	CivAdjective=Egyptian
@@ -1085,7 +1085,7 @@ EndPlayer
 BeginPlayer
 	Team=1
 	LeaderType=LEADER_CYRUS
-	LeaderName=Cyrus II
+	LeaderName=TXT_KEY_LEADER_CYRUS
 	CivDesc=Proto-Iranian Tribes
 	CivShortDesc=Proto-Iranians
 	CivAdjective=Proto-Iranian
@@ -1111,7 +1111,7 @@ EndPlayer
 BeginPlayer
 	Team=2
 	LeaderType=LEADER_ALEXANDER
-	LeaderName=Alexander
+	LeaderName=TXT_KEY_LEADER_ALEXANDER
 	CivDesc=Achaean Tribes
 	CivShortDesc=Achaeans
 	CivAdjective=Achaean
@@ -1137,7 +1137,7 @@ EndPlayer
 BeginPlayer
 	Team=3
 	LeaderType=LEADER_ASOKA
-	LeaderName=Ashoka
+	LeaderName=TXT_KEY_LEADER_ASOKA
 	CivDesc=Indo-Aryan Tribes
 	CivShortDesc=Indo-Aryans
 	CivAdjective=Indo-Aryan
@@ -1163,7 +1163,7 @@ EndPlayer
 BeginPlayer
 	Team=4
 	LeaderType=LEADER_JULIUS_CAESAR
-	LeaderName=Julius Caesar
+	LeaderName=TXT_KEY_LEADER_JULIUS_CAESAR
 	CivDesc=Latin Tribes
 	CivShortDesc=Latins
 	CivAdjective=Latin
@@ -1189,7 +1189,7 @@ EndPlayer
 BeginPlayer
 	Team=5
 	LeaderType=LEADER_TIMUR
-	LeaderName=Timur
+	LeaderName=TXT_KEY_LEADER_TIMUR
 	CivDesc=Tocharian Tribes
 	CivShortDesc=Tocharians
 	CivAdjective=Tocharian
@@ -1215,7 +1215,7 @@ EndPlayer
 BeginPlayer
 	Team=6
 	LeaderType=LEADER_HANNIBAL
-	LeaderName=Hannibal Barca
+	LeaderName=TXT_KEY_LEADER_HANNIBAL
 	CivDesc=Punic Tribes
 	CivShortDesc=Punics
 	CivAdjective=Punic
@@ -1241,7 +1241,7 @@ EndPlayer
 BeginPlayer
 	Team=7
 	LeaderType=LEADER_TIGRANES
-	LeaderName=Tigranes II the Great
+	LeaderName=TXT_KEY_LEADER_TIGRANES
 	CivDesc=Nairi Tribes
 	CivShortDesc=Nairi
 	CivAdjective=Nairi
@@ -1267,7 +1267,7 @@ EndPlayer
 BeginPlayer
 	Team=8
 	LeaderType=LEADER_ELIZABETH
-	LeaderName=Elizabeth I
+	LeaderName=TXT_KEY_LEADER_ELIZABETH
 	CivDesc=Anglo-Saxon Tribes
 	CivShortDesc=Anglo-Saxons
 	CivAdjective=Anglo-Saxon
@@ -1294,7 +1294,7 @@ EndPlayer
 BeginPlayer
 	Team=9
 	LeaderType=LEADER_GUSTAV_ADOLF_II
-	LeaderName=Gustav II Adolf
+	LeaderName=TXT_KEY_LEADER_GUSTAV_ADOLF_II
 	CivDesc=Norse Tribes
 	CivShortDesc=Scandinavia
 	CivAdjective=Norse
@@ -1320,7 +1320,7 @@ EndPlayer
 BeginPlayer
 	Team=10
 	LeaderType=LEADER_LOUIS_XIV
-	LeaderName=Louis XIV
+	LeaderName=TXT_KEY_LEADER_LOUISXIV
 	CivDesc=Frankish Tribes
 	CivShortDesc=Franks
 	CivAdjective=Frankish
@@ -1346,7 +1346,7 @@ EndPlayer
 BeginPlayer
 	Team=11
 	LeaderType=LEADER_UMAR
-	LeaderName=Umar ibn al-Khattab
+	LeaderName=TXT_KEY_LEADER_UMAR
 	CivDesc=Bedouin Tribes
 	CivShortDesc=Bedouins
 	CivAdjective=Bedouin
@@ -1372,7 +1372,7 @@ EndPlayer
 BeginPlayer
 	Team=12
 	LeaderType=LEADER_GENGHIS_KHAN
-	LeaderName=Genghis Khan
+	LeaderName=TXT_KEY_LEADER_GENGHIS_KHAN
 	CivDesc=Mongolian Tribes
 	CivShortDesc=Mongolia
 	CivAdjective=Mongolian
@@ -1398,7 +1398,7 @@ EndPlayer
 BeginPlayer
 	Team=13
 	LeaderType=LEADER_IVAN_III
-	LeaderName=Ivan III
+	LeaderName=TXT_KEY_LEADER_IVAN_III
 	CivDesc=East Slavic Tribes
 	CivShortDesc=East Slavs
 	CivAdjective=East Slavic
@@ -1424,7 +1424,7 @@ EndPlayer
 BeginPlayer
 	Team=14
 	LeaderType=LEADER_BILGE_KHAGAN
-	LeaderName=Bilge Khagan
+	LeaderName=TXT_KEY_LEADER_BILGE_KHAGAN
 	CivDesc=Turkic Tribes
 	CivShortDesc=Turk
 	CivAdjective=Turkic
@@ -1450,7 +1450,7 @@ EndPlayer
 BeginPlayer
 	Team=15
 	LeaderType=LEADER_CARLOS
-	LeaderName=Carlos V
+	LeaderName=TXT_KEY_LEADER_CARLOS
 	CivDesc=Iberian Tribes
 	CivShortDesc=Iberia
 	CivAdjective=Iberian
@@ -1476,7 +1476,7 @@ EndPlayer
 BeginPlayer
 	Team=16
 	LeaderType=LEADER_BISMARCK
-	LeaderName=Otto von Bismarck
+	LeaderName=TXT_KEY_LEADER_BISMARCK
 	CivDesc=Germanic Tribes
 	CivShortDesc=Germany
 	CivAdjective=Germanic
@@ -1502,7 +1502,7 @@ EndPlayer
 BeginPlayer
 	Team=17
 	LeaderType=LEADER_ISTVAN
-	LeaderName=Stefen I of Hungary
+	LeaderName=TXT_KEY_LEADER_ISTVAN
 	CivDesc=Magyar Tribes
 	CivShortDesc=Magyars
 	CivAdjective=Magyar
@@ -1528,7 +1528,7 @@ EndPlayer
 BeginPlayer
 	Team=18
 	LeaderType=LEADER_CASIMIR
-	LeaderName=Casimir III
+	LeaderName=TXT_KEY_LEADER_CASIMIR
 	CivDesc=West Slavic Tribes
 	CivShortDesc=West Slavs
 	CivAdjective=West Slavic
@@ -1554,7 +1554,7 @@ EndPlayer
 BeginPlayer
 	Team=19
 	LeaderType=LEADER_YUSUF_IBN_TASHFIN
-	LeaderName=Yusuf ibn Tashfin
+	LeaderName=TXT_KEY_LEADER_YUSUF_IBN_TASHFIN
 	CivDesc=Berber Tribes
 	CivShortDesc=Berbers
 	CivAdjective=Berber
@@ -1580,7 +1580,7 @@ EndPlayer
 BeginPlayer
 	Team=20
 	LeaderType=LEADER_JOHAN_DE_WITT
-	LeaderName=Jan de Witt
+	LeaderName=TXT_KEY_LEADER_JOHAN_DE_WITT
 	CivDesc=Dutch Tribes
 	CivShortDesc=Netherlands
 	CivAdjective=Dutch
@@ -1607,7 +1607,7 @@ EndPlayer
 BeginPlayer
 	Team=21
 	LeaderType=LEADER_BRIAN_BORU
-	LeaderName=Brian Boru
+	LeaderName=TXT_KEY_LEADER_BRIAN_BORU
 	CivDesc=Celtic Tribes
 	CivShortDesc=Celtia
 	CivAdjective=Celtic
@@ -1633,7 +1633,7 @@ EndPlayer
 BeginPlayer
 	Team=22
 	LeaderType=LEADER_HAMMURABI
-	LeaderName=Hammurabi
+	LeaderName=TXT_KEY_LEADER_HAMMURABI
 	CivDesc=Mesopotamian Tribes
 	CivShortDesc=Babylon
 	CivAdjective=Mesopotamian
@@ -1659,7 +1659,7 @@ EndPlayer
 BeginPlayer
 	Team=23
 	LeaderType=LEADER_MANNERHEIM
-	LeaderName=Mannerheim
+	LeaderName=TXT_KEY_LEADER_MANNERHEIM
 	CivDesc=Finnish Tribes
 	CivShortDesc=Finland
 	CivAdjective=Finnish
@@ -1685,7 +1685,7 @@ EndPlayer
 BeginPlayer
 	Team=24
 	LeaderType=LEADER_MITHRIDATES_VI_EUPATOR
-	LeaderName=Mithridates VI Eupator
+	LeaderName=TXT_KEY_LEADER_MITHRIDATES_VI_EUPATOR
 	CivDesc=Pontic Tribes
 	CivShortDesc=Pontus
 	CivAdjective=Pontic
@@ -1711,7 +1711,7 @@ EndPlayer
 BeginPlayer
 	Team=25
 	LeaderType=LEADER_JOAO
-	LeaderName=Joao II
+	LeaderName=TXT_KEY_LEADER_JOAO
 	CivDesc=Portuguese Tribes
 	CivShortDesc=Portugal
 	CivAdjective=Portuguese
@@ -1737,7 +1737,7 @@ EndPlayer
 BeginPlayer
 	Team=26
 	LeaderType=LEADER_DURRANI
-	LeaderName=Durrani
+	LeaderName=TXT_KEY_LEADER_DURRANI
 	CivDesc=Pashto Tribes
 	CivShortDesc=Pashtuns
 	CivAdjective=Pashtun
@@ -1763,7 +1763,7 @@ EndPlayer
 BeginPlayer
 	Team=27
 	LeaderType=LEADER_BOHDAN_KHMELNYTSKY
-	LeaderName=Bohdan Khmelnytsky
+	LeaderName=TXT_KEY_LEADER_BOHDAN_KHMELNYTSKY
 	CivDesc=Ukrainian Tribes
 	CivShortDesc=Ukraine
 	CivAdjective=Ukrainian
@@ -1789,7 +1789,7 @@ EndPlayer
 BeginPlayer
 	Team=28
 	LeaderType=LEADER_PERICLES
-	LeaderName=Pericles
+	LeaderName=TXT_KEY_LEADER_PERICLES
 	CivDesc=North Achaean Tribes
 	CivShortDesc=North Achaeans
 	CivAdjective=North Achaean
@@ -1841,7 +1841,7 @@ EndPlayer
 BeginPlayer
 	Team=30
 	LeaderType=LEADER_DAVID
-	LeaderName=David
+	LeaderName=TXT_KEY_LEADER_DAVID
 	CivDesc=Israeli Tribes
 	CivShortDesc=Israel
 	CivAdjective=Israeli
@@ -1867,7 +1867,7 @@ EndPlayer
 BeginPlayer
 	Team=31
 	LeaderType=LEADER_FREDERICK
-	LeaderName=Frederick II Hohenzollern
+	LeaderName=TXT_KEY_LEADER_FREDERICK
 	CivDesc=East Germanic Tribes
 	CivShortDesc=East Germany
 	CivAdjective=East Germanic

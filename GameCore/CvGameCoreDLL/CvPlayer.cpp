@@ -13945,8 +13945,21 @@ void CvPlayer::setCurrentEra(EraTypes eNewValue)
 				LeaderHeadTypes iNewLeader = chooseRandomLeader();
 				if (iNewLeader != NO_LEADER)
 				{
+					bool bCustomName = false;
+					CvWString szLeaderName = GC.getLeaderHeadInfo(getLeaderType()).getDescription();
+					CvWString szPlayerName = getName();					
+					
+					if (szLeaderName != szPlayerName)
+					{
+						bCustomName = true;
+						// the player has set a custom name for themselves and probably doesn't want it to change
+					}
+					
 					changeLeader(iNewLeader);
-					setName(GC.getLeaderHeadInfo(iNewLeader).getDescription());
+					if (!bCustomName)
+					{
+						setName(GC.getLeaderHeadInfo(iNewLeader).getDescription());
+					}
 					CvCity* pCity = getCapitalCity();
 					int iX = 0;
 					int iY = 0;		

@@ -226,6 +226,18 @@ private:
 	LeaderHeadTypes m_eLeader;
 };
 
+class CvNetRandomLeaders : public CvMessageData
+{
+public:
+	CvNetRandomLeaders(PlayerTypes ePlayer = NO_PLAYER);
+	virtual void Debug(char* szAddendum);
+	virtual void Execute();
+	virtual void PutInBuffer(FDataStreamBase* pStream);
+	virtual void SetFromBuffer(FDataStreamBase* pStream);
+private:
+	PlayerTypes m_ePlayer;
+};
+
 class CvNetEmpireSplit : public CvMessageData
 {
 public:

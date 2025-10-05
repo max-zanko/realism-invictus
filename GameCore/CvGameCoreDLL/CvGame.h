@@ -606,7 +606,8 @@ public:
 	// MOD - END - Better Nukes
 	
 	int getSeparatismEra() const; 																		// Exposed to Python
-	void updateSeparatsimEra(int iNewValue);	
+	void updateSeparatsimEra(int iNewValue);
+	void randomizeLeaders();	
 
 	DllExport void getGlobeLayers(std::vector<CvGlobeLayerData>& aLayers) const;
 	DllExport void startFlyoutMenu(const CvPlot* pPlot, std::vector<CvFlyoutMenuData>& aFlyoutItems) const;

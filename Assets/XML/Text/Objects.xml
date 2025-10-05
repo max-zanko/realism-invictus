@@ -3115,5 +3115,15 @@
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</Spanish>
-	</TEXT>	
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RANDOM_LEADERS</Tag>
+		<English>Randomize</English>
+		<German>Randomisieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NO_RANDOM_LEADERS</Tag>
+		<English>Leave preset leaders</English>
+		<German>Belasse die voreingestellten Führungslinien</German>
+	</TEXT>		
 </Civ4GameText>

@@ -797,6 +797,12 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 			CvMessageControl::getInstance().sendChangeLeader((LeaderHeadTypes)pPopupReturn->getButtonClicked());
 		}
 		break;	
+	case BUTTONPOPUP_RANDOMLEADERS:
+		if (pPopupReturn->getButtonClicked() == 1)
+		{
+			CvMessageControl::getInstance().sendRandomLeaders();
+		}
+		break;			
 	default:
 		FAssert(false);
 		break;
@@ -1053,6 +1059,9 @@ bool CvDLLButtonPopup::launchButtonPopup(CvPopup* pPopup, CvPopupInfo &info)
 	case BUTTONPOPUP_CHANGELEADER:
 		bLaunched = launchChangeLeaderPopup(pPopup, info);
 		break;	
+	case BUTTONPOPUP_RANDOMLEADERS:
+		bLaunched = launchRandomLeadersPopup(pPopup, info);
+		break;			
 	default:
 		FAssert(false);
 		break;
@@ -1399,6 +1408,22 @@ bool CvDLLButtonPopup::launchChangeLeaderPopup(CvPopup* pPopup, CvPopupInfo &inf
 	}
 	
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), NO_LEADER, WIDGET_GENERAL);
+
+	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
+
+	return (true);
+}
+
+bool CvDLLButtonPopup::launchRandomLeadersPopup(CvPopup* pPopup, CvPopupInfo &info)
+{
+	CvPlayer& activePlayer = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
+	CvWString szBuffer;
+
+	gDLL->getInterfaceIFace()->popupSetBodyString(pPopup, gDLL->getText("TXT_KEY_RAND_LEADERS"));
+	
+	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_RANDOM_LEADERS"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_RANDOM_LEADER")->getPath(), 1, WIDGET_GENERAL);	
+	
+	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NO_RANDOM_LEADERS"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), -1, WIDGET_GENERAL);
 
 	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
 

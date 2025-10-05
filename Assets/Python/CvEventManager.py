@@ -428,11 +428,8 @@ class CvEventManager:
 					
 				if (player.isHuman() and gc.getMap().getMapScriptName().endswith("Map Scenario.CivBeyondSwordWBSave")):
 					popupInfo = CyPopupInfo()
-					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
+					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_RANDOMLEADERS)
 					popupInfo.setText(localText.getText("TXT_KEY_RAND_LEADERS", ()))
-					popupInfo.setOnClickedPythonCallback("randomizeLeaders")
-					popupInfo.addPythonButton("Randomize", "")
-					popupInfo.addPythonButton("Leave preset leaders", "")
 					popupInfo.addPopup(iPlayer)
 						
 				if (player.isAlive() and player.isHuman()):

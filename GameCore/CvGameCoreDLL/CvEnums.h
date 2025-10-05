@@ -675,6 +675,7 @@ enum ButtonPopupTypes			// Exposed to Python
 /************************************************************************************************/
 	// MOD - END - Advanced Automations
 	BUTTONPOPUP_CHANGELEADER,	
+	BUTTONPOPUP_RANDOMLEADERS,	
 #ifdef _USRDLL
 	NUM_BUTTONPOPUP_TYPES
 #endif
@@ -3040,7 +3041,8 @@ enum GameMessageTypes				// Exposed to Python
 	GAMEMESSAGE_ADVANCED_START_ACTION,
 	GAMEMESSAGE_FOUND_RELIGION,
 	GAMEMESSAGE_MOD_NET_MESSAGE,
-	GAMEMESSAGE_CHANGE_LEADER	
+	GAMEMESSAGE_CHANGE_LEADER,
+	GAMEMESSAGE_RANDOM_LEADERS	
 };
 
 enum PopupControlLayout		// Exposed to Python

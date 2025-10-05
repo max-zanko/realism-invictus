@@ -1829,5 +1829,9 @@
 			<Path>Art/Interface/MainScreen/Scoreboard/Boy.dds</Path>
 		</InterfaceArtInfo>
 		<!-- Platy Scoreboard -->
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_RANDOM_LEADER</Type>
+			<Path>Art/Interface/Buttons/Leaderheads/random_leader.dds</Path>
+		</InterfaceArtInfo>		
 	</InterfaceArtInfos>
 </Civ4ArtDefines>
