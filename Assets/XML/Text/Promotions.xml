@@ -1511,4 +1511,49 @@
 		<English>Barrage III</English>
 		<German>Sperrfeuer III</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ORDNANCE1</Tag>
+		<English>Heavy Ordnance I</English>
+		<German>Schwere Munition I</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ORDNANCE2</Tag>
+		<English>Heavy Ordnance II</English>
+		<German>Schwere Munition II</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ORDNANCE3</Tag>
+		<English>Heavy Ordnance III</English>
+		<German>Schwere Munition III</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_BOMB1</Tag>
+		<English>Payload I</English>
+		<German>Nutzlast I</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_BOMB2</Tag>
+		<English>Payload II</English>
+		<German>Nutzlast II</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_BOMB3</Tag>
+		<English>Payload III</English>
+		<German>Nutzlast III</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INTERCEPT_TEXT</Tag>
+		<English>[ICON_BULLET]%D1_Change Interception Power</English>
+		<German>[ICON_BULLET]%D1_Change Abfangkraft</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_EVASION_TEXT</Tag>
+		<English>[ICON_BULLET]%D1_Change Evasion Power</English>
+		<German>[ICON_BULLET]%D1_Change Ausweichkraft</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COLLATERAL_TARGETS_TEXT</Tag>
+		<English>[ICON_BULLET]%D1_DmgChange Collateral Targets</English>
+		<German>[ICON_BULLET]%D1_DmgChange%% Sicherheitenziele</German>
+	</TEXT>	
 </Civ4GameText>

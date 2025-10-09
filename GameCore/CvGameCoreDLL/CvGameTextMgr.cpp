@@ -1580,7 +1580,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			if (pUnit->getExtraCollateralDamage() == 0)
 			{
 				int iCollateralPercentage = 100 * pUnit->getUnitInfo().getCollateralDamageLimit() / GC.getMAX_HIT_POINTS();
-				int iCollateralUnits = pUnit->getUnitInfo().getCollateralDamageMaxUnits();
+				int iCollateralUnits = pUnit->getUnitInfo().getCollateralDamageMaxUnits() + pUnit->getExtraCollateralTargets();
 				if (iCollateralUnits == 1)
 					szString.append(gDLL->getText("TXT_KEY_UNIT_COLLATERAL_DAMAGE_SINGLE", iCollateralPercentage));
 				else
@@ -8502,6 +8502,12 @@ void CvGameTextMgr::parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes
 		szBuffer.append(pcNewline);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COLLATERAL_DAMAGE_TEXT", kPromotion.getCollateralDamageChange()));
 	}
+	
+	if (kPromotion.getCollateralTargetsChange() != 0)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_COLLATERAL_TARGETS_TEXT", kPromotion.getCollateralTargetsChange()));
+	}	
 
 	if (kPromotion.getBombardRateChange() != 0)
 	{
@@ -10224,7 +10230,7 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, Civi
 				}
 				// MOD - END - Tech Transfer Commerce
 				int iTechTransferAdd = kPlayer.getTechTransferModifier();
-				if (iTechTransferAdd != 0)
+				if ((iTechTransferMod != 0) && (iTechTransferAdd != 0))
 				{
 					szBuffer.append(NEWLINE);
 					szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER_ADD", iTechTransferAdd));
@@ -12100,7 +12106,7 @@ void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer, Buildin
 		iGood = 0;
 		iBad = 0;
 		pCity->getAdditionalEpidemicModifierByBuilding(eBuilding, iGood, iBad);
-		bStarted = setResumableGoodBadChangeHelp(szBuffer, szStart, L": ", L"", iGood, gDLL->getSymbolID(EPIDEMIC_START_CHAR), iBad, gDLL->getSymbolID(EPIDEMIC_START_CHAR), false, false, bStarted);
+		bStarted = setResumableGoodBadChangeHelp(szBuffer, szStart, L": ", L"", iGood, gDLL->getSymbolID(EPIDEMIC_START_CHAR), -iBad, gDLL->getSymbolID(EPIDEMIC_START_CHAR), false, false, bStarted);
 		//bStarted = setResumableValueTimes100ChangeHelp(szBuffer, szStart, L": ", L"", iBad, gDLL->getSymbolID(EPIDEMIC_START_CHAR), false, bStarted);
 		// MOD - END - Epidemics
 

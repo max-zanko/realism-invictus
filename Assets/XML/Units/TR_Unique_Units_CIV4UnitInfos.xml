@@ -4197,6 +4197,10 @@
 					<UnitCombatTargetType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatTargetType>
 					<bUnitCombatTarget>1</bUnitCombatTarget>
 				</UnitCombatTarget>
+				<UnitCombatTarget>
+					<UnitCombatTargetType>UNITCOMBAT_RECON</UnitCombatTargetType>
+					<bUnitCombatTarget>1</bUnitCombatTarget>
+				</UnitCombatTarget>				
 			</UnitCombatTargets>
 			<UnitClassDefenders/>
 			<UnitCombatDefenders/>
@@ -4326,6 +4330,10 @@
 					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
 					<iUnitCombatMod>50</iUnitCombatMod>
 				</UnitCombatAttackMod>
+				<UnitCombatAttackMod>
+					<UnitCombatType>UNITCOMBAT_MOUNTED_LIGHT</UnitCombatType>
+					<iUnitCombatMod>50</iUnitCombatMod>
+				</UnitCombatAttackMod>				
 			</UnitCombatAttackMods>
 			<UnitCombatDefenseMods/>
 			<UnitCombatMods>

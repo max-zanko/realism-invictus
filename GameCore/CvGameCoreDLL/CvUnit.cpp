@@ -363,6 +363,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iExtraChanceFirstStrikes = 0;
 	m_iExtraWithdrawal = 0;
 	m_iExtraCollateralDamage = 0;
+	m_iExtraCollateralTargets = 0;	
 	m_iExtraBombardRate = 0;
 	m_iExtraEnemyHeal = 0;
 	m_iExtraNeutralHeal = 0;
@@ -12271,6 +12272,17 @@ void CvUnit::changeExtraCollateralDamage(int iChange)
 	FAssert(getExtraCollateralDamage() >= 0);
 }
 
+int CvUnit::getExtraCollateralTargets() const
+{
+	return m_iExtraCollateralTargets;
+}
+
+void CvUnit::changeExtraCollateralTargets(int iChange)
+{
+	m_iExtraCollateralTargets += iChange;
+	FAssert(getExtraCollateralTargets() >= 0);
+}
+
 int CvUnit::getExtraBombardRate() const
 {
 	return m_iExtraBombardRate;
@@ -13510,6 +13522,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		changeExtraChanceFirstStrikes(kPromotion.getChanceFirstStrikesChange() * iChange);
 		changeExtraWithdrawal(kPromotion.getWithdrawalChange() * iChange);
 		changeExtraCollateralDamage(kPromotion.getCollateralDamageChange() * iChange);
+		changeExtraCollateralTargets(kPromotion.getCollateralTargetsChange() * iChange);
 		changeExtraBombardRate(kPromotion.getBombardRateChange() * iChange);
 		changeExtraEnemyHeal(kPromotion.getEnemyHealChange() * iChange);
 		changeExtraNeutralHeal(kPromotion.getNeutralHealChange() * iChange);
@@ -14128,6 +14141,7 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iExtraChanceFirstStrikes);
 	pStream->Read(&m_iExtraWithdrawal);
 	pStream->Read(&m_iExtraCollateralDamage);
+	pStream->Read(&m_iExtraCollateralTargets);	
 	pStream->Read(&m_iExtraBombardRate);
 	pStream->Read(&m_iExtraEnemyHeal);
 	pStream->Read(&m_iExtraNeutralHeal);
@@ -14259,6 +14273,7 @@ void CvUnit::write(FDataStreamBase* pStream)
 	pStream->Write(m_iExtraChanceFirstStrikes);
 	pStream->Write(m_iExtraWithdrawal);
 	pStream->Write(m_iExtraCollateralDamage);
+	pStream->Write(m_iExtraCollateralTargets);	
 	pStream->Write(m_iExtraBombardRate);
 	pStream->Write(m_iExtraEnemyHeal);
 	pStream->Write(m_iExtraNeutralHeal);

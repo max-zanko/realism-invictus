@@ -1122,7 +1122,7 @@
 	<!-- BEGIN DANIEL_OF_HALYCH/Volhynia -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_DANIEL_OF_HALYCH_1</Tag>
-		<English>I am king Daniel of Halych, known to Germans as Galizien. Can I count on you, [CT_NAME]?</English>
+		<English>I am king Mindaugas, the first and only king of Lithuania. I welcome you, [CT_NAME], in the name of whatever gods you worship.</English>
 		<German>M&#246;ge der Himmel Euch segnen, [CT_NAME]! Ich, [OUR_NAME], Staatsoberhaupt des &#252;berragenden [OUR_CIV_ADJ:2] Volkes, hei&#223;e Euch in unserem prachtvollen Reich willkommen.</German>
 	</TEXT>
 	<!-- END DANIEL_OF_HALYCH -->	

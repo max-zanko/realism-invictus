@@ -1012,6 +1012,7 @@
 	<ElementType name="iWithdrawalChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iCargoChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iCollateralDamageChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iCollateralTargetsChange" content="textOnly" dt:type="int"/>	
 	<ElementType name="iBombardRateChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iFirstStrikesChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iChanceFirstStrikesChange" content="textOnly" dt:type="int"/>
@@ -1091,6 +1092,7 @@
 		<element type="iWithdrawalChange"/>
 		<element type="iCargoChange"/>
 		<element type="iCollateralDamageChange"/>
+		<element type="iCollateralTargetsChange"/>		
 		<element type="iBombardRateChange"/>
 		<element type="iFirstStrikesChange"/>
 		<element type="iChanceFirstStrikesChange"/>

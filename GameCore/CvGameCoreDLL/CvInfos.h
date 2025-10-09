@@ -630,6 +630,7 @@ public:
 	int getWithdrawalChange() const;				// Exposed to Python
 	int getCargoChange() const;				// Exposed to Python
 	int getCollateralDamageChange() const;				// Exposed to Python
+	int getCollateralTargetsChange() const;	
 	int getBombardRateChange() const;				// Exposed to Python
 	int getFirstStrikesChange() const;				// Exposed to Python
 	int getChanceFirstStrikesChange() const;				// Exposed to Python
@@ -741,6 +742,7 @@ protected:
 	int m_iWithdrawalChange;				
 	int m_iCargoChange;				
 	int m_iCollateralDamageChange;	
+	int m_iCollateralTargetsChange;	
 	int m_iBombardRateChange;			
 	int m_iFirstStrikesChange;				
 	int m_iChanceFirstStrikesChange;	

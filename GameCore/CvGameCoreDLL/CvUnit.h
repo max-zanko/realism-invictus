@@ -590,6 +590,9 @@ public:
 	int getExtraCollateralDamage() const;																											// Exposed to Python
 	void changeExtraCollateralDamage(int iChange);
 
+	int getExtraCollateralTargets() const;																											
+	void changeExtraCollateralTargets(int iChange);
+
 	int getExtraBombardRate() const;																													// Exposed to Python
 	void changeExtraBombardRate(int iChange);
 
@@ -980,6 +983,7 @@ protected:
 	int m_iExtraChanceFirstStrikes;
 	int m_iExtraWithdrawal;
 	int m_iExtraCollateralDamage;
+	int m_iExtraCollateralTargets;	
 	int m_iExtraBombardRate;
 	int m_iExtraEnemyHeal;
 	int m_iExtraNeutralHeal;

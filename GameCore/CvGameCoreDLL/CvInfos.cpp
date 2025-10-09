@@ -2374,6 +2374,7 @@ m_iEvasionChange(0),
 m_iWithdrawalChange(0),
 m_iCargoChange(0),
 m_iCollateralDamageChange(0),
+m_iCollateralTargetsChange(0),
 m_iBombardRateChange(0),
 m_iFirstStrikesChange(0),
 m_iChanceFirstStrikesChange(0),
@@ -2578,6 +2579,11 @@ int CvPromotionInfo::getCargoChange() const
 int CvPromotionInfo::getCollateralDamageChange() const
 {
 	return m_iCollateralDamageChange;
+}
+
+int CvPromotionInfo::getCollateralTargetsChange() const
+{
+	return m_iCollateralTargetsChange;
 }
 
 int CvPromotionInfo::getBombardRateChange() const
@@ -2979,6 +2985,7 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iWithdrawalChange);
 	stream->Read(&m_iCargoChange);
 	stream->Read(&m_iCollateralDamageChange);
+	stream->Read(&m_iCollateralTargetsChange);	
 	stream->Read(&m_iBombardRateChange);
 	stream->Read(&m_iFirstStrikesChange);
 	stream->Read(&m_iChanceFirstStrikesChange);
@@ -3094,6 +3101,7 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iWithdrawalChange);
 	stream->Write(m_iCargoChange);
 	stream->Write(m_iCollateralDamageChange);
+	stream->Write(m_iCollateralTargetsChange);	
 	stream->Write(m_iBombardRateChange);
 	stream->Write(m_iFirstStrikesChange);
 	stream->Write(m_iChanceFirstStrikesChange);
@@ -3206,6 +3214,7 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iWithdrawalChange, "iWithdrawalChange");
 	pXML->GetChildXmlValByName(&m_iCargoChange, "iCargoChange");
 	pXML->GetChildXmlValByName(&m_iCollateralDamageChange, "iCollateralDamageChange");
+	pXML->GetChildXmlValByName(&m_iCollateralTargetsChange, "iCollateralTargetsChange");	
 	pXML->GetChildXmlValByName(&m_iBombardRateChange, "iBombardRateChange");
 	pXML->GetChildXmlValByName(&m_iFirstStrikesChange, "iFirstStrikesChange");
 	pXML->GetChildXmlValByName(&m_iChanceFirstStrikesChange, "iChanceFirstStrikesChange");

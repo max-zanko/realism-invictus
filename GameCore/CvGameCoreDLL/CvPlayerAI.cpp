@@ -12951,7 +12951,7 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 		// Note: The original bts bombard evaluation has been deleted.
 		// The commented code above is K-Mod code from before the more recent changes; kept for comparison.
 		int iSiegeValue = 0;
-		iSiegeValue += iCombatValue * kUnit.getCollateralDamage() * (4+kUnit.getCollateralDamageMaxUnits()) / 600;
+		iSiegeValue += iCombatValue * kUnit.getCollateralDamage() * (4+(kUnit.getCollateralDamageMaxUnits())) / 600;
 		if (kUnit.getBombardRate() > 0 && !AI_isDoStrategy(AI_STRATEGY_AIR_BLITZ))
 		{
 			int iBombardValue = (kUnit.getBombardRate()+3) * 6;

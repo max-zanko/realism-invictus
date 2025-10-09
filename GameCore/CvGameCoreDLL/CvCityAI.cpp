@@ -3692,6 +3692,7 @@ int CvCityAI::AI_promotionValue(PromotionTypes ePromotion) const
 	iValue += (kPromotion.getFirstStrikesChange() * 2 + kPromotion.getChanceFirstStrikesChange()) * 8;
 	iValue += (kPromotion.getWithdrawalChange() * 4) / 3;
 	iValue += kPromotion.getCollateralDamageChange() * 2;
+	iValue += kPromotion.getCollateralTargetsChange() * 15;
 	iValue += kPromotion.getBombardRateChange() * 2;
 	iValue += kPromotion.getEnemyHealChange() / 4;
 	iValue += kPromotion.getNeutralHealChange() / 8;
@@ -4514,9 +4515,9 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 			}
 			*/
 			// MOD - END - Stock Global Warming
-			iValue += kBuilding.getEpidemicModifier() * 3;
-			iValue += kBuilding.getGlobalEpidemicModifier() * iNumCities * 3;
-			iValue += getPopulation() * (-kBuilding.getEpidemicPopulationModifier()) / 100 * 3;
+			iValue += -kBuilding.getEpidemicModifier() * (getEpidemicProbability() + 1) / 10;
+			iValue += -kBuilding.getGlobalEpidemicModifier() * iNumCities * (getEpidemicProbability() + 1) / 10;
+			iValue += getPopulation() * (-kBuilding.getEpidemicPopulationModifier()) / 10 * 3 * (getEpidemicProbability() + 1);
 
 			iValue += kBuilding.getAreaHealth() * (iNumCitiesInArea-1) * 4;
 			iValue += kBuilding.getGlobalHealth() * iNumCities * 4;
@@ -6105,6 +6106,15 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 					{
 						//iTempValue += (1000 / kBuilding.getCommerceChangeDoubleTime(iI));
 						iTempValue += iTempValue * 250 / kBuilding.getCommerceChangeDoubleTime(iI); // K-Mod (still very rough...)
+					}
+				}
+				
+				if (iTempValue < 0)
+				{
+					if (!bCulturalVictory1 && !bCulturalTrouble && (culturePressureFactor() > 101))
+					// We don't really care if this city has a reduced culture output for now
+					{
+						iTempValue = 0;
 					}
 				}
 

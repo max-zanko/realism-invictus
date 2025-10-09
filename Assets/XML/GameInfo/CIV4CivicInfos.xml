@@ -721,8 +721,8 @@
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
 			<iStateReligionGreatPeopleRateModifier>0</iStateReligionGreatPeopleRateModifier>
-			<iDistanceMaintenanceModifier>-25</iDistanceMaintenanceModifier>
-			<iNumCitiesMaintenanceModifier>0</iNumCitiesMaintenanceModifier>
+			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
+			<iNumCitiesMaintenanceModifier>-25</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
 			<iExtraHealth>2</iExtraHealth>
 			<iExtraHappiness>1</iExtraHappiness>
@@ -798,12 +798,16 @@
 		  <Flavors>
 				<Flavor>
 				  <FlavorType>FLAVOR_SCIENCE</FlavorType>
-				  <iFlavor>6</iFlavor>
+				  <iFlavor>10</iFlavor>
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_GOLD</FlavorType>
-				  <iFlavor>6</iFlavor>
+				  <iFlavor>10</iFlavor>
 				</Flavor>
+				<Flavor>
+				  <FlavorType>FLAVOR_GROWTH</FlavorType>
+				  <iFlavor>3</iFlavor>
+				</Flavor>				
 				<Flavor>
 				  <FlavorType>FLAVOR_MILITARY</FlavorType>
 				  <iFlavor>-3</iFlavor>
@@ -814,11 +818,11 @@
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_MONARCHY</FlavorType>
-				  <iFlavor>-3</iFlavor>
+				  <iFlavor>-4</iFlavor>
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_REPUBLIC</FlavorType>
-				  <iFlavor>3</iFlavor>
+				  <iFlavor>4</iFlavor>
 				</Flavor>
 			</Flavors>
 		</CivicInfo>
@@ -934,8 +938,8 @@
 				  <iFlavor>12</iFlavor>
 				</Flavor>
 				<Flavor>
-				  <FlavorType>FLAVOR_SCIENCE</FlavorType>
-				  <iFlavor>-4</iFlavor>
+				  <FlavorType>FLAVOR_GROWTH</FlavorType>
+				  <iFlavor>4</iFlavor>
 				</Flavor>
 			</Flavors>
 		</CivicInfo>

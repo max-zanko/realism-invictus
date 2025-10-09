@@ -10855,6 +10855,25 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 			iValue += (iTemp / 8);
 		}
 	}
+	
+	iTemp = kPromotion.getCollateralTargetsChange();
+	if (iTemp != 0)
+	{
+		iTemp *= collateralDamage();
+		
+		if (AI_getUnitAIType() == UNITAI_COLLATERAL)
+		{
+			iValue += (iTemp * 1);
+		}
+		else if (AI_getUnitAIType() == UNITAI_ATTACK_CITY)
+		{
+			iValue += ((iTemp * 2) / 3);
+		}
+		else
+		{
+			iValue += (iTemp / 8);
+		}
+	}	
 
 	iTemp = kPromotion.getBombardRateChange();
 	if (AI_getUnitAIType() == UNITAI_ATTACK_CITY)
