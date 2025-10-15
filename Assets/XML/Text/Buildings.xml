@@ -1771,6 +1771,42 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_INDIA</Tag>
+		<English>Arthashastra</English>
+		<German>
+			<Text>Arthashastra</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SALT</Tag>
+		<English>Discourses on Salt and Iron</English>
+		<German>
+			<Text>Diskurse über Salz und Eisen</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PROTECT</Tag>
+		<English>The National System of Political Economy</English>
+		<German>
+			<Text>Das nationale System der politischen Ökonomie</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WON</Tag>
+		<English>The Wealth of Nations</English>
+		<German>
+			<Text>Der Wohlstand der Nationen</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DASKAPITAL</Tag>
 		<English>Das Kapital</English>
 		<German>
@@ -1779,6 +1815,15 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_KEYNES</Tag>
+		<English>The General Theory of Employment, Interest and Money</English>
+		<German>
+			<Text>Allgemeine Theorie der Beschäftigung, des Zinses und des Geldes</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TRADE_FAIR</Tag>
 		<English>Trade Fair</English>
@@ -6649,6 +6694,15 @@
 		<English>Pyramid of Kukulcan</English>
 		<German>
 			<Text>Pyramide des Kukulcan</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_KOMINTERN</Tag>
+		<English>Comintern</English>
+		<German>
+			<Text>Comintern</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>

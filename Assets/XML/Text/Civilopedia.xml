@@ -211,6 +211,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PEDIA_VIEW_SOCIETY_KOMINTERN</Tag>
+		<English>Communist Dogmas</English>
+		<German>
+			<Text>Kommunistische Dogmen</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_PEDIA_VIEW_SOCIETY_RELIGIONS</Tag>
 		<English>Religions</English>
 		<German>

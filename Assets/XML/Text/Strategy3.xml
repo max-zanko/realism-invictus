@@ -1011,8 +1011,8 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_DASKAPITAL_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Das Kapital[COLOR_REVERT] enables all Economy civics. It also provides +1 gold per merchant.</English>
+		<Tag>TXT_KEY_BUILDING_ECONOMY_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Great Works of Economic Theory[COLOR_REVERT] each require a specific economic civic and can be constructed by Great Merchants.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -2210,5 +2210,15 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<Tag>BUILDING_HIMEJI_STRATEGY</Tag>
 		<English>You no longer pay 50% maintenance costs for your vassals' cities (which you normally do; this is a poorly explained vanilla game mechanic). Your vassal military production is greatly enhanced. </English>
 		<German>Sie zahlen nicht mehr 50 % der Instandhaltungskosten für die Städte Ihrer Vasallen (was normalerweise der Fall ist; dies ist eine schlecht erklärte Spielmechanik aus dem Originalspiel). Die militärische Produktion Ihrer Vasallen wird erheblich gesteigert.</German>
-	</TEXT>		
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_KOMINTERN_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Comintern[COLOR_REVERT] triggers [COLOR_HIGHLIGHT_TEXT]Diplomatic[COLOR_REVERT] elections, letting you choose an additional effect for Planned Economy civic. It guarantees that you will be a candidate in those elections and increases the chances of a [COLOR_UNIT_TEXT]Great Spy[COLOR_REVERT] appearing.</English>
+		<German>Der [COLOR_BUILDING_TEXT]Comintern[COLOR_REVERT] l&#246;st [COLOR_HIGHLIGHT_TEXT]diplomatische[COLOR_REVERT] Wahlen aus. Er gew&#228;hrleistet, dass Sie bei diesen Wahlen kandidieren, und erh&#246;ht die Chancen auf den Erhalt eines [COLOR_UNIT_TEXT]Gro&#223;en Spionen[COLOR_REVERT].</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_KOMINTERN_ASPECT_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Communist Dogmas[COLOR_REVERT] are enforced by [COLOR_HIGHLIGHT_TEXT]Comintern[COLOR_REVERT] votes, giving an additional effect for Planned Economy civic.</English>
+		<German>Der [COLOR_BUILDING_TEXT]Comintern[COLOR_REVERT] l&#246;st [COLOR_HIGHLIGHT_TEXT]diplomatische[COLOR_REVERT] Wahlen aus. Er gew&#228;hrleistet, dass Sie bei diesen Wahlen kandidieren, und erh&#246;ht die Chancen auf den Erhalt eines [COLOR_UNIT_TEXT]Gro&#223;en Spionen[COLOR_REVERT].</German>
+	</TEXT>
 </Civ4GameText>

@@ -309,4 +309,76 @@
 		<English>[ICON_BULLET]No %D1_Change%F2_HappyOrUn in Cities with State [ICON_RELIGION]</English>
 		<German>[ICON_BULLET]Kein %D1_Change%F2_HappyOrUn in St&#228;dten mit der Staatsreligion [ICON_RELIGION]</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVICOPTION_KOMINTERN</Tag>
+		<English>Comintern Doctrines</English>
+		<German>
+			<Text>Doktrinen der Komintern</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ASPECT</Tag>
+		<English>Current Dogma: %s1_Aspect</English>
+		<German>
+			<Text>Aktuelles Dogma: %s1_Aspect</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ASPECT_NUMBER</Tag>
+		<English>Current Dogma Number: %d1_Aspect</English>
+		<German>
+			<Text>Aktuelles Dogma: %d1_Aspect</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_NOT_ENFORCED</Tag>
+		<English>Not Enforced</English>
+		<German>
+			<Text>Nicht durchgesetzt</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WORLD_REVOLUTION</Tag>
+		<English>World Revolution</English>
+		<German>
+			<Text>Weltrevolution</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_BOLSHEVIZATION</Tag>
+		<English>Bolshevisation</English>
+		<German>
+			<Text>Bolschewisierung</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_UNITED_WORKERS_FRONT</Tag>
+		<English>United Workers Front</English>
+		<German>
+			<Text>Vereinigte Arbeiterfront</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_POPULAR_FRONT</Tag>
+		<English>Popular Front</English>
+		<German>
+			<Text>Volksfront</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
 </Civ4GameText>

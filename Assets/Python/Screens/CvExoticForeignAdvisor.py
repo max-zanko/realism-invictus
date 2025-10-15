@@ -485,7 +485,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		mainPanelName = self.getNextWidgetName()
 		screen.addPanel(mainPanelName, "", "", True, True, 50, 100, self.W_SCREEN - 100, self.H_SCREEN - 200, PanelStyles.PANEL_STYLE_EMPTY)
 
-		ltCivicOptions = range (gc.getNumCivicOptionInfos())
+		ltCivicOptions = range (gc.getNumCivicOptionInfos()) - 1
 
 		# loop through all players and display leaderheads
 		# Their leaderheads		

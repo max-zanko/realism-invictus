@@ -4301,6 +4301,10 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 			}
 		}
 	}
+	
+	int iAI_Modifier = 3;
+	int iAI_Divisor = 2;
+	// This can be used to quickly adjust the total weights AI assigns to buildings in general
 
 	int iValue = 0;
 
@@ -6730,6 +6734,8 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 	//                              I changed the divisor to be based on city rank instead of absolute population count, this way doctrines get founded in the early game
 
 	iValue = std::max(0, iValue);
+	iValue *= iAI_Modifier;
+	iValue /= iAI_Divisor;
 
 	// MOD - START - Debugging
 	//int iPreFlavorValue = iValue;

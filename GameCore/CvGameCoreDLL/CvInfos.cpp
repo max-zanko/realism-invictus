@@ -8213,6 +8213,10 @@ m_iNumRelatedSpecialists(0),
 m_iNumRelatedUnitClasses(0),
 m_iNumRelatedBuildingClasses(0),
 // MOD - END - Relation Caching
+m_bIsAspect(false),
+m_iAspectNumber(-1),
+m_bIsAffectedByAspects(false),
+m_bIsZeroAspect(false),
 m_bMilitaryFoodProduction(false),
 //m_bNoUnhealthyPopulation(false), //...
 m_iUnhealthyPopulationModifier(0), // K-Mod
@@ -8586,6 +8590,26 @@ int CvCivicInfo::getNumRelatedBuildingClasses() const
 	return m_iNumRelatedBuildingClasses;
 }
 // MOD - END - Relation Caching
+
+bool CvCivicInfo::isAspect() const
+{
+	return m_bIsAspect;
+}
+
+int CvCivicInfo::getAspectNumber() const
+{
+	return m_iAspectNumber;
+}
+
+bool CvCivicInfo::isAffectedByAspects() const
+{
+	return m_bIsAffectedByAspects;
+}
+
+bool CvCivicInfo::isZeroAspect() const
+{
+	return m_bIsZeroAspect;
+}
 
 bool CvCivicInfo::isMilitaryFoodProduction() const
 {
@@ -9008,6 +9032,10 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iOutsideCityCongestionThresholdChange);
 	// MOD - END - Congestion
 	stream->Read(&m_iGlobalSeparatism);
+	stream->Read(&m_bIsAspect);
+	stream->Read(&m_iAspectNumber);
+	stream->Read(&m_bIsAffectedByAspects);	
+	stream->Read(&m_bIsZeroAspect);		
 	stream->Read(&m_bMilitaryFoodProduction);
 	//stream->Read(&m_bNoUnhealthyPopulation);
 	stream->Read(&m_iUnhealthyPopulationModifier); // K-Mod
@@ -9269,6 +9297,10 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iOutsideCityCongestionThresholdChange);
 	// MOD - END - Congestion
 	stream->Write(m_iGlobalSeparatism);
+	stream->Write(m_bIsAspect);
+	stream->Write(m_iAspectNumber);
+	stream->Write(m_bIsAffectedByAspects);
+	stream->Write(m_bIsZeroAspect);		
 	stream->Write(m_bMilitaryFoodProduction);
 	//stream->Write(m_bNoUnhealthyPopulation);
 	stream->Write(m_iUnhealthyPopulationModifier); // K-Mod
@@ -9433,6 +9465,10 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iGoldPerUnit, "iGoldPerUnit");
 	pXML->GetChildXmlValByName(&m_iGoldPerMilitaryUnit, "iGoldPerMilitaryUnit");
 	pXML->GetChildXmlValByName(&m_iHappyPerMilitaryUnit, "iHappyPerMilitaryUnit");
+	pXML->GetChildXmlValByName(&m_bIsAspect, "bIsAspect");
+	pXML->GetChildXmlValByName(&m_iAspectNumber, "iAspectNumber");
+	pXML->GetChildXmlValByName(&m_bIsAffectedByAspects, "bIsAffectedByAspects");	
+	pXML->GetChildXmlValByName(&m_bIsZeroAspect, "bIsZeroAspect");	
 	pXML->GetChildXmlValByName(&m_bMilitaryFoodProduction, "bMilitaryFoodProduction");
 	pXML->GetChildXmlValByName(&m_iMaxConscript, "iMaxConscript");
 	//pXML->GetChildXmlValByName(&m_bNoUnhealthyPopulation, "bNoUnhealthyPopulation");
@@ -23743,6 +23779,7 @@ m_iPopulationThreshold(0),
 m_iStateReligionVotePercent(0),
 m_iTradeRoutes(0),
 m_iMinVoters(0),
+m_iSetAspect(-1),
 m_bSecretaryGeneral(false),
 m_bVictory(false),
 m_bFreeTrade(false),
@@ -23791,6 +23828,11 @@ int CvVoteInfo::getTradeRoutes() const
 int CvVoteInfo::getMinVoters() const
 {
 	return m_iMinVoters;
+}
+
+int CvVoteInfo::getSetAspect() const
+{
+	return m_iSetAspect;
 }
 
 bool CvVoteInfo::isSecretaryGeneral() const
@@ -23878,6 +23920,7 @@ bool CvVoteInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iStateReligionVotePercent, "iStateReligionVotePercent");
 	pXML->GetChildXmlValByName(&m_iTradeRoutes, "iTradeRoutes");
 	pXML->GetChildXmlValByName(&m_iMinVoters, "iMinVoters");
+	pXML->GetChildXmlValByName(&m_iSetAspect, "iSetAspect");	
 
 	pXML->GetChildXmlValByName(&m_bSecretaryGeneral, "bSecretaryGeneral");
 	pXML->GetChildXmlValByName(&m_bVictory, "bVictory");

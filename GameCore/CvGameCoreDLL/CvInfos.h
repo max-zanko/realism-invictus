@@ -1974,6 +1974,11 @@ public:
 	int getNumRelatedBuildingClasses() const; // Exposed to Python
 	// MOD - END - Relation Caching
 
+	bool isAspect() const;
+	int getAspectNumber() const;	
+	bool isAffectedByAspects() const;
+	bool isZeroAspect() const;
+
 	bool isMilitaryFoodProduction() const;				// Exposed to Python
 	//bool isNoUnhealthyPopulation() const;				// Exposed to Python
 	int getUnhealthyPopulationModifier() const;	// K-Mod, Exposed to Python
@@ -2127,7 +2132,10 @@ protected:
 	int m_iNumRelatedUnitClasses;
 	int m_iNumRelatedBuildingClasses;
 	// MOD - END - Relation Caching
-
+	bool m_bIsAspect;
+	int m_iAspectNumber;	
+	bool m_bIsAffectedByAspects;
+	bool m_bIsZeroAspect;	
 	bool m_bMilitaryFoodProduction;
 	//bool m_bNoUnhealthyPopulation; // ...
 	int m_iUnhealthyPopulationModifier; // K-Mod
@@ -5660,6 +5668,7 @@ public:
 	int getStateReligionVotePercent() const;	// Exposed to Python
 	int getTradeRoutes() const;					// Exposed to Python
 	int getMinVoters() const;					// Exposed to Python
+	int getSetAspect() const;
 
 	bool isSecretaryGeneral() const;		// Exposed to Python
 	bool isVictory() const;							// Exposed to Python
@@ -5687,6 +5696,7 @@ protected:
 	int m_iStateReligionVotePercent;
 	int m_iTradeRoutes;
 	int m_iMinVoters;
+	int m_iSetAspect;	
 
 	bool m_bSecretaryGeneral;
 	bool m_bVictory;

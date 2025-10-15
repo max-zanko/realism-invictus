@@ -212,6 +212,11 @@ void CvGame::init(HandicapTypes eHandicap)
 	}
 
 	setStartTurn(getGameTurn());
+	
+	if (getCivicAspect() == -1)
+	{
+		setCivicAspect(0);
+	}
 
 	if (getMaxTurns() == 0)
 	{
@@ -480,6 +485,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iGwEventTally = -1; // K-Mod (-1 means Gw tally has not been activated yet)
 	m_iInitialNumPlayers = 0;
 	m_iAheadOfTimeEra = 0;
+	m_iCivicAspect = -1;	
 	// MOD - START - Graphical Paging (45deg)
 	m_iResolutionX = 1024;
 	m_iResolutionY = 720;
@@ -4697,6 +4703,11 @@ bool CvGame::isValidVoteSelection(VoteSourceTypes eVoteSource, const VoteSelecti
 			return false;
 		}
 	}
+	else if (GC.getVoteInfo(kData.eVote).getSetAspect() > -1)
+	{	
+		// can always vote to change Comintern aspects
+		return true;
+	}
 	else if (GC.getVoteInfo(kData.eVote).isDefensivePact())
 	{
 		bool bPactWithEveryone = true;
@@ -8560,6 +8571,11 @@ void CvGame::processVote(const VoteTriggeredData& kData, int iChange)
 	changeTradeRoutes(kVote.getTradeRoutes() * iChange);
 	changeFreeTradeCount(kVote.isFreeTrade() ? iChange : 0);
 	changeNoNukesCount(kVote.isNoNukes() ? iChange : 0);
+	if (kVote.getSetAspect() != -1)
+	{
+		setCivicAspect(kVote.getSetAspect());
+		verifyCivics();
+	}
 
 	for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
 	{
@@ -9176,6 +9192,7 @@ void CvGame::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iGlobalWarmingIndex); // K-Mod
 	pStream->Read(&m_iInitialNumPlayers);
 	pStream->Read(&m_iAheadOfTimeEra);	
+	pStream->Read(&m_iCivicAspect);	
 	pStream->Read(&m_iGwEventTally); // K-Mod
 
 	// m_uiInitialTime not saved
@@ -9428,7 +9445,8 @@ void CvGame::write(FDataStreamBase* pStream)
 	pStream->Write(m_iAIAutoPlay);
 	pStream->Write(m_iGlobalWarmingIndex); // K-Mod
 	pStream->Write(m_iInitialNumPlayers);
-	pStream->Write(m_iAheadOfTimeEra);	
+	pStream->Write(m_iAheadOfTimeEra);
+	pStream->Write(m_iCivicAspect);		
 	pStream->Write(m_iGwEventTally); // K-Mod
 
 	// m_uiInitialTime not saved
@@ -10852,6 +10870,19 @@ void CvGame::setAheadOfTimeEra( const int newAheadOfTimeEra )
 	FAssert(newAheadOfTimeEra >= 0);
 	FAssert(newAheadOfTimeEra <= 11);
 	m_iAheadOfTimeEra = newAheadOfTimeEra;
+}
+
+int CvGame::getCivicAspect() const
+{
+	return m_iCivicAspect;
+}
+
+void CvGame::setCivicAspect( const int newCivicAspect )			
+{
+	FAssert(m_iCivicAspect >= 0);
+	FAssert(m_iCivicAspect <= 4);
+	m_iCivicAspect = newCivicAspect;
+	
 }
 
 int CvGame::getForcedStyle() const

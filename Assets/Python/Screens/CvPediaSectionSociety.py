@@ -29,7 +29,8 @@ class CvPediaSectionSociety(CvPediaSection):
 			CvPediaViewCivilizations(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_CIVILIZATIONS, "TXT_KEY_PEDIA_VIEW_SOCIETY_CIVILIZATIONS"),
 			CvPediaViewLeaders(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_LEADERS, "TXT_KEY_PEDIA_VIEW_SOCIETY_LEADERS"),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_TRAITS, "TXT_KEY_PEDIA_VIEW_SOCIETY_TRAITS", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TRAIT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TRAIT, lambda: self.getInfos(gc.getNumTraitInfos(), gc.getTraitInfo)),
-			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_CIVICS, "TXT_KEY_PEDIA_VIEW_SOCIETY_CIVICS", CivilopediaPageTypes.CIVILOPEDIA_PAGE_CIVIC, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, lambda: self.getInfos(gc.getNumCivicInfos(), gc.getCivicInfo)),
+			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_CIVICS, "TXT_KEY_PEDIA_VIEW_SOCIETY_CIVICS", CivilopediaPageTypes.CIVILOPEDIA_PAGE_CIVIC, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, lambda: self.getInfos(gc.getNumCivicInfos(), gc.getCivicInfo, self.isNotAspect)),
+			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_KOMINTERN, "TXT_KEY_PEDIA_VIEW_SOCIETY_KOMINTERN", CivilopediaPageTypes.CIVILOPEDIA_PAGE_CIVIC, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, lambda: self.getInfos(gc.getNumCivicInfos(), gc.getCivicInfo, self.isAspect)),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_RELIGIONS, "TXT_KEY_PEDIA_VIEW_SOCIETY_RELIGIONS", CivilopediaPageTypes.CIVILOPEDIA_PAGE_RELIGION, WidgetTypes.WIDGET_PEDIA_JUMP_TO_RELIGION, lambda: self.getInfos(gc.getNumReligionInfos(), gc.getReligionInfo), [], []),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_SPECIALISTS, "TXT_KEY_PEDIA_VIEW_SOCIETY_SPECIALISTS", CivilopediaPageTypes.CIVILOPEDIA_PAGE_SPECIALIST, WidgetTypes.WIDGET_PEDIA_JUMP_TO_SPECIALIST, lambda: self.getInfos(gc.getNumSpecialistInfos(), gc.getSpecialistInfo), [], []),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_SOCIETY_ERAS, "TXT_KEY_PEDIA_VIEW_SOCIETY_ERAS", CivilopediaPageTypes.CIVILOPEDIA_PAGE_ERA, WidgetTypes.WIDGET_PEDIA_JUMP_TO_ERA, lambda: self.getInfos(gc.getNumEraInfos(), gc.getEraInfo), [], [])
@@ -46,3 +47,9 @@ class CvPediaSectionSociety(CvPediaSection):
 		}
 		
 		self.setDefaults()
+		
+	def isNotAspect(self, info, iData):
+		return (not info.isAspect())	
+		
+	def isAspect(self, info, iData):
+		return info.isAspect()	

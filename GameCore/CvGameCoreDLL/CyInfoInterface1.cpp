@@ -657,6 +657,10 @@ void CyInfoPythonInterface1()
 		.def("getNumRelatedBuildingClasses", &CvCivicInfo::getNumRelatedBuildingClasses, "int ()")
 		// MOD - END - Relation Caching
 
+		.def("isAspect", &CvCivicInfo::isAspect, "bool ()")
+		.def("getAspectNumber", &CvCivicInfo::getAspectNumber, "int ()")		
+		.def("isAffectedByAspects", &CvCivicInfo::isAffectedByAspects, "bool ()")		
+
 		.def("isMilitaryFoodProduction", &CvCivicInfo::isMilitaryFoodProduction, "bool ()")
 		//.def("isNoUnhealthyPopulation", &CvCivicInfo::isNoUnhealthyPopulation, "bool ()")
 		.def("getUnhealthyPopulationModifier", &CvCivicInfo::getUnhealthyPopulationModifier, "int ()") // K-Mod

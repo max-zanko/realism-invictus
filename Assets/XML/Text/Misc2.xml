@@ -824,4 +824,14 @@
 		<English>We have gained territory from the %s1_CivName due to cultural pressure!</English>
 		<German>Aufgrund des kulturellen Drucks haben wir von %s1_CivName Territorium gewonnen!</German>
 	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_KOMINTERN_ELECTION</Tag>
+		<English>As the chairman of the Communist International, you can choose a Resolution to put forward for a vote.</English>
+		<German>Als Vorsitzender der Kommunistischen Internationale können Sie eine Resolution auswählen, die zur Abstimmung vorgelegt wird.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KOMINTERN_CHAIRMAN</Tag>
+		<English>Comintern Chairman</English>
+		<German>Vorsitzender der Comintern</German>
+	</TEXT>	
 </Civ4GameText>

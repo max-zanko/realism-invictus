@@ -9688,6 +9688,30 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 	{
 		szHelpText.append(CvWString::format(L"%s%s", NEWLINE, kCivic.getHelp()).c_str());
 	}
+	
+	if (kCivic.isAffectedByAspects())
+	{
+		int iAspect = (GC.getGameINLINE().isFinalInitialized() ? GC.getGameINLINE().getCivicAspect() : 0);
+		int iAspectCivic = 0;
+		for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
+		{
+			if (GC.getCivicInfo((CivicTypes)iI).isAspect())
+			{
+				if (GC.getCivicInfo((CivicTypes)iI).getAspectNumber() == iAspect)
+				{
+					iAspectCivic = iI;
+				}
+			}
+		}
+		
+		szHelpText.append(NEWLINE);
+		szHelpText.append(NEWLINE);		
+		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_ASPECT",  GC.getCivicInfo((CivicTypes)iAspectCivic).getDescription()));	
+		CvWStringBuffer szAspect;		
+		parseCivicInfo(szAspect, (CivicTypes)iAspectCivic, bCivilopediaText, bPlayerContext, true);
+		szHelpText.append(szAspect);
+	}
+
 }
 
 
@@ -11378,13 +11402,22 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 	{
 		if (!kUnit.isUniqueUnit())
 		{
+			bool bFirst = true;			
 			for (iI  = 0; iI < GC.getNumCivilizationInfos(); ++iI)
 			{
 				UnitTypes eUniqueUnit = (UnitTypes)GC.getCivilizationInfo((CivilizationTypes)iI).getCivilizationUnits(eUnitClass);
 				if (eUniqueUnit == eUnit)
 				{
-					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_DISTINCTIVE_UNIT", GC.getCivilizationInfo((CivilizationTypes)iI).getTextKeyWide()));
+					if (bFirst)
+					{
+						bFirst = false;
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_DISTINCTIVE_UNIT", GC.getCivilizationInfo((CivilizationTypes)iI).getTextKeyWide()));
+					}
+					else
+					{
+						szBuffer.append(gDLL->getText("TXT_KEY_DISTINCTIVE_NEXT", GC.getCivilizationInfo((CivilizationTypes)iI).getTextKeyWide()));
+					}
 				}
 			}
 		}
@@ -12411,13 +12444,22 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	{
 		if (!kBuilding.isUniqueBuilding())
 		{
+			bool bFirst = true;
 			for (int iI  = 0; iI < GC.getNumCivilizationInfos(); ++iI)
 			{
 				BuildingTypes eUniqueBuilding = (BuildingTypes)GC.getCivilizationInfo((CivilizationTypes)iI).getCivilizationBuildings(eBuildingClass);
 				if (eUniqueBuilding == eBuilding)
 				{
-					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_DISTINCTIVE_BUILDING", GC.getCivilizationInfo((CivilizationTypes)iI).getTextKeyWide()));
+					if (bFirst)
+					{
+						bFirst = false;
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_DISTINCTIVE_BUILDING", GC.getCivilizationInfo((CivilizationTypes)iI).getTextKeyWide()));
+					}
+					else
+					{
+						szBuffer.append(gDLL->getText("TXT_KEY_DISTINCTIVE_NEXT", GC.getCivilizationInfo((CivilizationTypes)iI).getTextKeyWide()));
+					}
 				}
 			}
 		}
@@ -12708,6 +12750,12 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		{
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_DIPLO_VOTE", GC.getVoteSourceInfo((VoteSourceTypes)iI).getTextKeyWide()));
+			
+			if (NO_CIVIC != GC.getVoteSourceInfo((VoteSourceTypes)iI).getCivic())
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_DIPLO_VOTE_CIVIC", GC.getCivicInfo((CivicTypes)GC.getVoteSourceInfo((VoteSourceTypes)iI).getCivic()).getTextKeyWide()));				
+			}
 		}
 	}
 
@@ -23111,7 +23159,7 @@ void CvGameTextMgr::getTradeScreenTitleIcon(CvString& szButton, CvWidgetDataStru
 void CvGameTextMgr::getTradeScreenIcons(std::vector< std::pair<CvString, CvWidgetDataStruct> >& aIconInfos, PlayerTypes ePlayer)
 {
 	aIconInfos.clear();
-	for (int i = 0; i < GC.getNumCivicOptionInfos(); i++)
+	for (int i = 0; i < GC.getNumCivicOptionInfos() - 1; i++)
 	{
 		CivicTypes eCivic = GET_PLAYER(ePlayer).getCivics((CivicOptionTypes)i);
 		CvWidgetDataStruct widgetData;

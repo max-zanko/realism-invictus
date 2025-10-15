@@ -221,4 +221,39 @@ However, the current meaning of militant does not have to (and in fact usually d
 		</English>
 		<German>[TAB] Not translated.</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_NOT_ENFORCED_PEDIA</Tag>
+		<English>[TAB]Despite the trend towards Russian dominance and centralisation, the Comintern in Lenin's era displayed a degree of pluralism and open debate not seen later. Figures like Paul Levi of the KPD and the Italian Amadeo Bordiga were not docile, and some national parties resisted or reinterpreted Moscow's directives.</English>
+		<German>[TAB] Not translated.</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WORLD_REVOLUTION_PEDIA</Tag>
+		<English>[TAB]World revolution is the Marxist concept of overthrowing capitalism in all countries through the conscious revolutionary action of the organized working class. For theorists, these revolutions will not necessarily occur simultaneously, but where and when local conditions allow a revolutionary party to successfully replace bourgeois ownership and rule, and install a workers' state based on social ownership of the means of production. In many Marxist schools, such as Trotskyism and communist left, the essentially international character of the class struggle and the necessity of global scope are critical elements and a chief explanation of the failure of socialism in one country. 
+		
+[TAB]Initially, the Comintern operated with the expectation of imminent proletarian revolutions in Europe, particularly Germany, which were seen as crucial for the survival and success of the Russian Revolution. Its early years were characterized by attempts to foment and coordinate revolutionary uprisings and the establishment of disciplined communist parties across the globe, often demanding strict adherence to the "Twenty-one Conditions" for admission.</English>
+		<German>[TAB] Not translated.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_BOLSHEVIZATION_PEDIA</Tag>
+		<English>[TAB]The period from 1924 to 1928 was characterized by the "Bolshevisation" of the Comintern and its member sections. This entailed an increasing Russian dominance, the Russification of ideological and organizational structures, and the canonization of Leninist principles of party unity, discipline, and democratic centralism, particularly the concentration of power in the hands of the Russian party delegation to the ECCI.
+		
+[TAB]The slogan of "Bolshevisation" was officially proclaimed at the Fifth Comintern Congress (June-July 1924). In practice, it meant creating centralized, disciplined Leninist organizations fiercely loyal to the RCP majority in its struggle against the "Trotskyite opposition". Zinoviev declared the need for "iron discipline" and the eradication of "social-democratism, federalism, 'autonomy'". This led to a series of denunciations and expulsions: Brandler and Thalheimer were removed from the KPD leadership, replaced by leftists Arkadi Maslow and Ruth Fischer; Boris Souvarine was expelled from the French party; and Polish leaders like Adolf Warski were condemned.</English>
+		<German>[TAB] Not translated.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_UNITED_WORKERS_FRONT_PEDIA</Tag>
+		<English>[TAB]By late 1920 and into 1921, with the failure of revolutionary upheavals in Europe (such as the factory occupations in Italy and the "March Action" in Germany in 1921), Lenin reluctantly concluded that proletarian revolution was no longer on the immediate agenda. This led to the adoption of the "united workers' front" policy, formally expounded in ECCI theses on 18 December 1921. The policy aimed to win over the majority of the working class by engaging in joint defensive struggles with socialist rank-and-file against the capitalist offensive. It allowed for temporary alliances with reformist leaders ("united front from above") but primarily focused on unity "from below". The slogan of the Third Congress (1921) was "To the masses!".
+		
+[TAB]The United Front policy was closely intertwined with changes in Soviet domestic and foreign policy, particularly the New Economic Policy (NEP) and the search for trade relations with capitalist nations. The Rapallo Treaty of April 1922 between Germany and Soviet Russia epitomized the growing tension between the Comintern's revolutionary goals and Soviet state interests. The United Front tactics faced intense opposition from left-wing elements in many communist parties (e.g., in France and Italy), who found it inconceivable to court the "social chauvinists". A conference of the three Internationals (Second, Comintern, and the Vienna Union or "Two-and-a-half International") in Berlin in April 1922, aimed at creating common action, failed amidst mutual suspicion and contradictions, such as the Comintern's call for a united front abroad while suppressing socialist parties within Soviet Russia. The Comintern's trade union arm, the Profintern (Red International of Labour Unions), founded in 1921, played a crucial role in applying United Front tactics in the industrial field, though this often led to splits in national trade union movements, as in Czechoslovakia and France.</English>
+		<German>[TAB] Not translated.</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_POPULAR_FRONT_PEDIA</Tag>
+		<English>[TAB]In February 1934, joint actions by socialist and communist workers against a common fascist threat created a powerful groundswell for unity from below. This coincided with a growing recognition within parts of the Comintern leadership, notably Georgi Dimitrov (who became General Secretary in spring 1934 after his Leipzig trial), that the old tactics had failed. Dimitrov began to advocate for broader anti-fascist alliances, including with social democratic parties ("united front from above") and even middle-class "democratic" forces. The transition was marked by intense and protracted internal debates in Moscow throughout 1934 between proponents of the new line, like Dimitrov, Manuilsky and Kuusinen, and "hard-line" opponents such as Knorin, Béla Kun and Solomon Lozovsky, who resisted any deviation from the established dogma. Stalin's role was initially indecisive, but he ultimately gave his cautious approval to the new course.
+		
+[TAB]The Popular Front policy found its most prominent and fraught application in Spain. The Popular Front's narrow electoral victory in February 1936 brought a republican government to power, which the small Spanish Communist Party (PCE) supported. The victory was followed by a military coup led by Francisco Franco in July 1936, which plunged Spain into a civil war that was also a widespread social revolution. From the outset, the war became an international issue, with Nazi Germany and Fascist Italy providing crucial support to Franco's nationalists.
+		
+[TAB]The Comintern and the Soviet Union were initially hesitant to intervene directly, balancing support for the Republic with the diplomatic aim of not antagonizing Britain and France, whose policy of non-intervention the USSR initially joined. However, as nationalist successes mounted and Italo-German aid continued, Moscow shifted its policy. In September 1936, the Comintern began organizing the International Brigades for the defence of Madrid. The USSR also began to supply arms and military advisers, with Soviet tanks and aircraft playing a crucial role in saving Madrid in November 1936.</English>
+		<German>[TAB] Not translated.</German>
+	</TEXT>	
 </Civ4GameText>

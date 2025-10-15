@@ -4468,6 +4468,66 @@ void CvPlayer::verifyCivics()
 			}
 		}
 	}
+	
+	bool bIsAspect = false;
+	bool bIsNoAspect = false;
+	
+	for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
+	{
+		if (isCivic((CivicTypes)iI))
+		{
+			if (GC.getCivicInfo((CivicTypes)iI).isAffectedByAspects())
+			{
+				bIsAspect = true;
+			}
+			if (GC.getCivicInfo((CivicTypes)iI).isZeroAspect())
+			{
+				bIsNoAspect = true;
+			}			
+		}
+	}
+	
+	int eOldCivic;
+	
+	if (bIsAspect)
+	{
+		for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
+		{
+			if (GC.getCivicInfo((CivicTypes)iI).isAspect())
+			{
+				if (GC.getCivicInfo((CivicTypes)iI).getAspectNumber() == GC.getGameINLINE().getCivicAspect())
+				{
+					if (!isCivic((CivicTypes)iI))
+					{
+						eOldCivic = getCivics((CivicOptionTypes)GC.getCivicInfo((CivicTypes)iI).getCivicOptionType());
+						m_paeCivics[GC.getCivicInfo((CivicTypes)iI).getCivicOptionType()] = (CivicTypes)iI;
+						processCivics(((CivicTypes)iI), 1);
+						processCivics(((CivicTypes)eOldCivic), -1);
+					}
+				}
+			}
+		}	
+	}
+	
+	if (bIsNoAspect)
+	{
+		for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
+		{
+			if (GC.getCivicInfo((CivicTypes)iI).isAspect())
+			{
+				if (GC.getCivicInfo((CivicTypes)iI).getAspectNumber() == 0)
+				{
+					if (!isCivic((CivicTypes)iI))
+					{
+						eOldCivic = getCivics((CivicOptionTypes)GC.getCivicInfo((CivicTypes)iI).getCivicOptionType());
+						m_paeCivics[GC.getCivicInfo((CivicTypes)iI).getCivicOptionType()] = (CivicTypes)iI;
+						processCivics(((CivicTypes)iI), 1);
+						processCivics(((CivicTypes)eOldCivic), -1);
+					}
+				}
+			}
+		}	
+	}				
 }
 
 
@@ -9972,6 +10032,11 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 		{
 			return false;
 		}
+	}
+	
+	if (GC.getCivicInfo(eCivic).isAspect())
+	{
+		return false;
 	}
 
 	return true;
@@ -16627,11 +16692,47 @@ void CvPlayer::setCivics(CivicOptionTypes eIndex, CivicTypes eNewValue)
 		if (eOldCivic != NO_CIVIC)
 		{
 			processCivics(eOldCivic, -1);
+			if (GC.getCivicInfo(eOldCivic).isAffectedByAspects())
+			{
+				for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
+				{
+					if (GC.getCivicInfo((CivicTypes)iI).isAspect())
+					{
+						if (GC.getCivicInfo((CivicTypes)iI).getAspectNumber() == GC.getGameINLINE().getCivicAspect())
+						{
+							processCivics(((CivicTypes)iI), -1);
+						}
+						if (GC.getCivicInfo((CivicTypes)iI).getAspectNumber() == 0)
+						{
+							m_paeCivics[GC.getCivicInfo((CivicTypes)iI).getCivicOptionType()] = (CivicTypes)iI;
+							processCivics(((CivicTypes)iI), 1);
+						}	
+					}
+				}				
+			}			
 		}
 		if (getCivics(eIndex) != NO_CIVIC)
 		{
 			processCivics(getCivics(eIndex), 1);
-		}
+			if (GC.getCivicInfo(eNewValue).isAffectedByAspects())
+			{
+				for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
+				{
+					if (GC.getCivicInfo((CivicTypes)iI).isAspect())
+					{
+						if (GC.getCivicInfo((CivicTypes)iI).getAspectNumber() == 0)
+						{
+							processCivics(((CivicTypes)iI), -1);
+						}				
+						if (GC.getCivicInfo((CivicTypes)iI).getAspectNumber() == GC.getGameINLINE().getCivicAspect())
+						{
+							m_paeCivics[GC.getCivicInfo((CivicTypes)iI).getCivicOptionType()] = (CivicTypes)iI;
+							processCivics(((CivicTypes)iI), 1);
+						}
+					}					
+				}				
+			}				
+		}	
 
 		GC.getGameINLINE().updateSecretaryGeneral();
 
@@ -25878,7 +25979,16 @@ int CvPlayer::getVotes(VoteTypes eVote, VoteSourceTypes eVoteSource) const
 			iVotes *= (100 + GC.getVoteInfo(eVote).getStateReligionVotePercent());
 			iVotes /= 100;
 		}
+		
 	}
+	
+	if (NO_CIVIC != GC.getVoteSourceInfo(eVoteSource).getCivic())
+	{
+		if (!isCivic((CivicTypes)GC.getVoteSourceInfo(eVoteSource).getCivic()))
+		{
+			iVotes = 0;
+		}
+	}	
 
 	return iVotes;
 }
@@ -26016,6 +26126,11 @@ bool CvPlayer::canDoResolution(VoteSourceTypes eVoteSource, const VoteSelectionS
 bool CvPlayer::canDefyResolution(VoteSourceTypes eVoteSource, const VoteSelectionSubData& kData) const
 {
 	if (GC.getGameINLINE().getSecretaryGeneral(eVoteSource) == getTeam())
+	{
+		return false;
+	}
+	
+	if (GC.getVoteInfo(kData.eVote).getSetAspect() > -1)
 	{
 		return false;
 	}

@@ -1210,10 +1210,51 @@ Fashion designers design clothing and accessories. Some high-fashion designers a
 		<German>[TAB] A Guildhall is a building historically used by guilds for meetings. It is also the name of several specific buildings, now mainly used as town halls. - Wikipedia.</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_INDIA_PEDIA</Tag>
+		<English>[TAB] Kautilya's Arthashastra (Kautilya's compendium on worldly affairs) is an Ancient Indian Sanskrit treatise on statecraft, politics, economic policy and military strategy. 
+		
+[TAB] The Sanskrit title, Arthashastra, can be translated as 'treatise on "political science"' or "economic science" or simply "statecraft", as the word artha (????) is polysemous in Sanskrit; the word has a broad scope. It includes books on the nature of government, law, civil and criminal court systems, ethics, economics, markets and trade, the methods for screening ministers, diplomacy, theories on war, nature of peace, and the duties and obligations of a king. The text incorporates Hindu philosophy, includes ancient economic and cultural details on agriculture, mineralogy, mining and metals, animal husbandry, medicine, forests and wildlife.
+
+[TAB] The Arthashastra explores issues of social welfare, the collective ethics that hold a society together, advising the king that in times and in areas devastated by famine, epidemic and such acts of nature, or by war, he should initiate public projects such as creating irrigation waterways and building forts around major strategic holdings and towns and exempt taxes on those affected. - Wikipedia.</English>
+		<German>[TAB] Not translated.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SALT_PEDIA</Tag>
+		<English>[TAB] The Discourses on Salt and Iron was a debate held at the imperial court in 81 BCE on state policy during the Han dynasty in China. The previous emperor, Emperor Wu, had reversed the laissez-faire policies of his predecessors and imposed a wide variety of state interventions, such as creating monopolies on China's salt and iron enterprises, price stabilization schemes, and taxes on capital. These actions sparked a fierce debate as to the policies of the Emperor. After his death, during the reign of Emperor Zhao of Han, the regent Huo Guang called on all the scholars of the empire to come to the capital, Chang'an, to debate the government's economic policies.  
+		
+[TAB] The debate was characterized by two opposing factions, the reformists and the modernists. The reformists were largely Confucian scholars who opposed the policies of Emperor Wu and demanded the abolition of the monopolies on salt and iron, an end to the state price stabilization schemes, and huge cuts in government expenditures to reduce the burden on the citizenry. The Modernists supported the continuation of Emperor Wu's policies in order to appropriate the profits of private merchants into state coffers to fund the government's military and colonization campaigns in the north and west. 
+
+[TAB] The results of these debates were mixed. Although the Modernists were largely successful and their policies were followed through most of the Western Han after Emperor Wu, the Reformists repealed these policies in Eastern Han, save for the government monopoly on minting coins. - Wikipedia.</English>
+		<German>[TAB] Not translated.</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PROTECT_PEDIA</Tag>
+		<English>[TAB] Friedrich List, a German historian, wrote 'The National System of Political Economy' advocating for protective tariffs and trade retaliations between industrial nations, even if they maintain free trade within each country. During the 1820s, he lived in Pennsylvania, where he contributed to the pro-tariff debates in the United States. His economic arguments were centered around refutations of Adam Smith.  
+		
+[TAB] List's theory of "national economics" differed from the doctrines of "individual economics" and "cosmopolitan economics" by Adam Smith and Jean-Baptiste Say. List argued that Smithian critiques of mercantilism were "partly correct", but argued for the need for temporary tariff protection targeted to protect specific infant industries that were critical to economic growth. - Wikipedia.</English>
+		<German>[TAB] Not translated.</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WON_PEDIA</Tag>
+		<English>[TAB] An Inquiry into the Nature and Causes of the Wealth of Nations, usually referred to by its shortened title The Wealth of Nations, is a book by the Scottish economist and moral philosopher Adam Smith; published on 9 March 1776, it offers one of the first accounts of what builds nations' wealth. It has become a fundamental work in classical economics, and been described as "the first formulation of a comprehensive system of political economy". Reflecting upon economics at the beginning of the Industrial Revolution, Smith introduced key concepts such as the division of labour, productivity, free markets and the role prices play in resource allocation.  
+		
+[TAB] The book fundamentally shaped the field of economics and provided a theoretical foundation for free market capitalism and economic policies that prevailed in the 19th century. A product of the Scottish Enlightenment and the dawn of the Industrial Revolution, the treatise offered a critical examination of the mercantilist policies of the day and advocated the implementation of free trade and effective tax policies to drive economic progress. It represented a clear paradigm shift from previous economic thought by proposing that self-interest and the forces of supply and demand, rather than regulation, should determine economic activity. 
+
+[TAB] Smith laid out a system of political economy with the famous metaphor of the "invisible hand" regulating the marketplace through individual self-interest. He provided a comprehensive analysis of different economic aspects - the accumulation of stock, price determination, and the flow of labor, capital, and rent. The book contained Smith's critique of mercantilism, high taxes on luxury goods, the slave trade, and monopolies, advocating for free competition and open markets. Over revised editions during his lifetime, the work evolved and gained widespread recognition, shaping economic philosophies, government policies, and the intellectual discourse on trade, taxation, and economic growth in the coming centuries.  - Wikipedia.</English>
+		<German>[TAB] Not translated.</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DASKAPITAL_PEDIA</Tag>
 		<English>[TAB] Das Kapital (Capital, in the English translation) is an extensive treatise on political economy written by Karl Marx in German. The book is a critical analysis of capitalism and its practical economic application and also, in part, a critique of other related theories. Marx published the first volume of Das Kapital in 1867, but he died before he could finish the second and third ones which he had already drafted; these were edited by his friend and collaborator Friedrich Engels and published in 1885 and 1894. As can be seen in the original title pages of the final two volumes, Engels listed Marx as the author. - Wikipedia.</English>
-		<German>[TAB] A Guildhall is a building historically used by guilds for meetings. It is also the name of several specific buildings, now mainly used as town halls. - Wikipedia.</German>
-	</TEXT>
+		<German>[TAB] Not translated.</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_KEYNES_PEDIA</Tag>
+		<English>[TAB] The General Theory of Employment, Interest and Money is a book by English economist John Maynard Keynes published in February 1936. It caused a profound shift in economic thought, giving macroeconomics a central place in economic theory and contributing much of its terminology - the "Keynesian Revolution". It had equally powerful consequences in economic policy, being interpreted as providing theoretical support for government spending in general, and for budgetary deficits, monetary intervention and counter-cyclical policies in particular. It is pervaded with an air of mistrust for the rationality of free-market decision-making.   
+		
+[TAB] Keynes denied that an economy would automatically adapt to provide full employment even in equilibrium, and believed that the volatile and ungovernable psychology of markets would lead to periodic booms and crises. The General Theory is a sustained attack on the classical economics orthodoxy of its time. It introduced the concepts of the consumption function, the principle of effective demand and liquidity preference, and gave new prominence to the multiplier and the marginal efficiency of capital. - Wikipedia.</English>
+		<German>[TAB] Not translated.</German>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RAILSTATION_PEDIA</Tag>
 		<English>[TAB] Rail transport is an energy-efficient and capital-intensive means of mechanized land transport and is a component of logistics. Along with various engineered components, rails constitute a large part of the permanent way. They provide smooth and hard surfaces on which the wheels of the train can roll with a minimum of friction. As an example, a typical modern wagon can hold up to 125 tons of freight on two four-wheel bogies/trucks (100 tons in UK). The contact area between each wheel and the rail is tiny, a strip no more than a few millimetres wide, which minimizes friction. In addition, the track distributes the weight of the train evenly, allowing significantly greater loads per axle / wheel than in road transport, leading to less wear and tear on the permanent way. This can save energy compared with other forms of transportation, such as road transport, which depends on the friction between rubber tires and the road. Trains also have a small frontal area in relation to the load they are carrying, which cuts down on forward air resistance and thus energy usage, although this does not necessarily reduce the effects of side winds. In all, under the right circumstances, a train needs 50-70 percent less energy to transport a given tonnage of freight (or given number of passengers) than does road transport.
@@ -4604,4 +4645,15 @@ Riots often occur in reaction to a perceived grievance or out of dissent. Histor
 [TAB] Scientific research led since 1998 suggests that the temple mimics the chirping sound of the quetzal bird when humans clap their hands around it. The researchers argue that this phenomenon is not accidental, that the builders of this temple felt divinely rewarded by the echoing effect of this structure. Technically, the clapping noise rings out and scatters against the temple's high and narrow limestone steps, producing a chirp-like tone that declines in frequency. - Wikipedia.</English>
 		<German>[TAB] xxx - Wikipedia.</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_KOMINTERN_PEDIA</Tag>
+		<English>[TAB] The Communist International, abbreviated as Comintern and also known as the Third International, was a political international which existed from 1919 to 1943 and advocated world communism. Emerging from the collapse of the Second International during World War I, the Comintern was founded in March 1919 at a congress in Moscow convened by Vladimir Lenin and the Russian Communist Party (Bolsheviks) (RCP), which aimed to create a new international body committed to revolutionary socialism and the overthrow of capitalism worldwide. 
+
+[TAB] Initially, the Comintern operated with the expectation of imminent proletarian revolutions in Europe, particularly Germany, which were seen as crucial for the survival and success of the Russian Revolution. Its early years were characterized by attempts to foment and coordinate revolutionary uprisings and the establishment of disciplined communist parties across the globe, often demanding strict adherence to the "Twenty-one Conditions" for admission. As these revolutionary hopes faded by the early 1920s, the Comintern's policies shifted, notably with the adoption of the "united workers' front" tactic, aiming to win over the working masses from reformist socialist parties. Throughout the 1920s, the Comintern underwent a process of "Bolshevisation", increasing the centralization of its structure and the dominance of the RCP within its ranks. This process intensified with the rise of Joseph Stalin in the Soviet Union. 
+
+[TAB] The "Third Period" (1928-1933) saw the Comintern adopt an ultra-sectarian line and denounce social democratic parties as "social fascism". From 1934, the Comintern shifted to the Popular Front policy, advocating broad alliances with socialist and even liberal parties against fascism. This was formally adopted at its Seventh World Congress in 1935. The Comintern played a significant role in organizing support for the Republican side in the Spanish Civil War, including the formation of the International Brigades. However, this period also coincided with the Great Purge in the Soviet Union, during which many Comintern officials and foreign communists residing in Moscow were arrested and executed. 
+
+[TAB] With the signing of the Nazi-Soviet Pact in August 1939, the Comintern again changed its line, denouncing the war between Nazi Germany and the Western Allies as an "imperialist war" and abandoning its anti-fascist stance until the German invasion of the Soviet Union in June 1941. As a gesture to its Western Allies in World War II, Stalin unilaterally dissolved the Comintern on 15 May 1943. While its formal structures were dismantled, mechanisms of Soviet control over the international communist movement persisted and were later partially revived through the Cominform (1947-1956).  - Wikipedia.</English>
+		<German>[TAB] xxx - Wikipedia.</German>
+	</TEXT>		
 </Civ4GameText>

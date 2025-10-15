@@ -413,10 +413,35 @@
 			<KFM>None</KFM>
 		</MovieArtInfo>
 		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_INDIA</Type>
+			<Path>Art/Movies/india.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
+		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_SALT</Type>
+			<Path>Art/Movies/salt.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
+		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_PROTECT</Type>
+			<Path>Art/Movies/protect.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
+		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_WON</Type>
+			<Path>Art/Movies/won.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
+		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_DASKAPITAL</Type>
-			<Path>Art/Movies/daskapital.bik</Path>
+			<Path>Art/Movies/daskapital.dds</Path>
 			<KFM>None</KFM>
 		</MovieArtInfo>
+		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_KEYNES</Type>
+			<Path>Art/Movies/keynes.dds</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>		
 		<MovieArtInfo>
 			<Type>ART_DEF_MOVIE_METEORA</Type>
 			<Path>Art/Movies/meteora.bik</Path>
@@ -1177,6 +1202,11 @@
 			<Type>ART_DEF_MOVIE_HIMEJI</Type>
 			<Path>Art/Movies/himeji.bik</Path>
 			<KFM>None</KFM>
-		</MovieArtInfo>		
+		</MovieArtInfo>	
+		<MovieArtInfo>
+			<Type>ART_DEF_MOVIE_KOMINTERN</Type>
+			<Path>Art/Movies/comintern.bik</Path>
+			<KFM>None</KFM>
+		</MovieArtInfo>			
 	</MovieArtInfos>
 </Civ4ArtDefines>

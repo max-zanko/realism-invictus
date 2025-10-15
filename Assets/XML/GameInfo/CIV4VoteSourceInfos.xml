@@ -36,5 +36,24 @@
 				<iCommerce>0</iCommerce>
 			</ReligionCommerces>
 		</VoteSourceInfo>
+		<VoteSourceInfo>
+			<Type>DIPLOVOTE_KOMINTERN</Type>
+			<Description>TXT_KEY_BUILDING_KOMINTERN</Description>
+			<PopupText>TXT_KEY_POPUP_KOMINTERN_ELECTION</PopupText>
+			<SecretaryGeneralText>TXT_KEY_KOMINTERN_CHAIRMAN</SecretaryGeneralText>
+			<iVoteInterval>8</iVoteInterval>
+			<FreeSpecialist>NONE</FreeSpecialist>
+			<Civic>CIVIC_STATE_PROPERTY</Civic>
+			<ReligionYields>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+			</ReligionYields>
+			<ReligionCommerces>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+			</ReligionCommerces>
+		</VoteSourceInfo>		
 	</VoteSourceInfos>
 </Civ4VoteSourceInfos>

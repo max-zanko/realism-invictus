@@ -490,6 +490,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -852,6 +853,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -1328,6 +1330,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -1754,6 +1757,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -2160,6 +2164,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -2552,6 +2557,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -2911,6 +2917,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -3510,6 +3517,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -3992,6 +4000,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -4529,6 +4538,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -5016,6 +5026,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -5443,6 +5454,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -5948,6 +5960,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -6451,6 +6464,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -6747,6 +6761,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -7242,6 +7257,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -7823,6 +7839,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>
@@ -8412,6 +8429,7 @@
 				<CivicType>CIVIC_TRIBALISM</CivicType>
 				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
 				<CivicType>CIVIC_PAGANISM</CivicType>
+				<CivicType>CIVIC_NOT_ENFORCED</CivicType>
 			</InitialCivics>
 			<Leaders>
 				<Leader>

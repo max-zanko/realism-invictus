@@ -203,7 +203,7 @@ class CvCivicsScreen:
 	# Will draw the radio buttons (and revolution)
 	def drawAllButtons(self):				
 
-		for i in range(gc.getNumCivicOptionInfos()):
+		for i in range(gc.getNumCivicOptionInfos() - 1):
 		
 			if self.TEXT_MARGIN < 15:
 				fX = self.HEADINGS_SPACING  + (self.HEADINGS_WIDTH + self.HEADINGS_SPACING) * i
@@ -331,7 +331,7 @@ class CvCivicsScreen:
 		
 	# Will draw the help text
 	def drawAllHelpText(self):
-		for i in range (gc.getNumCivicOptionInfos()):		
+		for i in range (gc.getNumCivicOptionInfos() - 1):		
 
 			fX = self.HEADINGS_SPACING  + (self.HEADINGS_WIDTH + self.HEADINGS_SPACING) * i
 

@@ -134,6 +134,8 @@ class Revolutions:
 				
 		if bCanOld == True:
 			pNewPlayer = gc.getPlayer(iNewPlayer)
+			iNewLeader = pNewPlayer.getLeaderType()
+			CyGame().addPlayer(iNewPlayer, iNewLeader, iNewCiv)
 			self.doRevolutions(pCity, iPlayer, iNewPlayer)
 			pCity1 = pCityPlot.getPlotCity()
 			iNewCiv = pNewPlayer.getCivilizationType()

@@ -132,6 +132,7 @@
 	<ElementType name="bCityVoting" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCivVoting" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iMinVoters" content="textOnly" dt:type="int"/>
+	<ElementType name="iSetAspect" content="textOnly" dt:type="int"/>	
 	<ElementType name="iStateReligionVotePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iTradeRoutes" content="textOnly" dt:type="int"/>
 	<ElementType name="bSecretaryGeneral" content="textOnly" dt:type="boolean"/>
@@ -168,6 +169,7 @@
 		<element type="bCityVoting"/>
 		<element type="bCivVoting"/>
 		<element type="iMinVoters"/>
+		<element type="iSetAspect" minOccurs="0"/>		
 		<element type="iStateReligionVotePercent"/>
 		<element type="iTradeRoutes"/>
 		<element type="bSecretaryGeneral"/>
@@ -720,6 +722,10 @@
 	<ElementType name="iGoldPerUnit" content="textOnly" dt:type="int"/>
 	<ElementType name="iGoldPerMilitaryUnit" content="textOnly" dt:type="int"/>
 	<ElementType name="iHappyPerMilitaryUnit" content="textOnly" dt:type="int"/>
+	<ElementType name="bIsAspect" content="textOnly" dt:type="boolean"/>	
+	<ElementType name="iAspectNumber" content="textOnly" dt:type="int"/>	
+	<ElementType name="bIsAffectedByAspects" content="textOnly" dt:type="boolean"/>	
+	<ElementType name="bIsZeroAspect" content="textOnly" dt:type="boolean"/>		
 	<ElementType name="bMilitaryFoodProduction" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iMaxConscript" content="textOnly" dt:type="int"/>
 	<ElementType name="iUnhealthyPopulationModifier" content="textOnly" dt:type="int"/>
@@ -905,6 +911,10 @@
 		<element type="iGoldPerUnit"/>
 		<element type="iGoldPerMilitaryUnit"/>
 		<element type="iHappyPerMilitaryUnit"/>
+		<element type="bIsAspect" minOccurs="0"/>
+		<element type="iAspectNumber" minOccurs="0"/>		
+		<element type="bIsAffectedByAspects" minOccurs="0"/>	
+		<element type="bIsZeroAspect" minOccurs="0"/>		
 		<element type="bMilitaryFoodProduction"/>
 		<element type="iMaxConscript"/>
 		<element type="iUnhealthyPopulationModifier"/>

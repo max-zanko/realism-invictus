@@ -595,6 +595,8 @@ public:
 	void setInitialNumPlayers(int iNewValue);
 	int getAheadOfTimeEra() const;
 	void setAheadOfTimeEra( const int newAheadOfTimeEra );
+	int getCivicAspect() const;
+	void setCivicAspect( const int newAheadOfTimeEra );	
 	int getForcedStyle() const;
 	void setForcedStyle(int iNewValue);
 
@@ -684,6 +686,7 @@ protected:
 	int m_iGlobalWarmingIndex;	// K-Mod
 	int m_iInitialNumPlayers;
 	int m_iAheadOfTimeEra;
+	int m_iCivicAspect;	
 	int m_iGwEventTally;		// K-Mod
 	// MOD - START - Graphical Paging (45deg)
 	int m_iResolutionX;

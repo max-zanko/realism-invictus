@@ -168,7 +168,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_WELFARE_STATE</Tag>
-		<English>"Social protection, free public schools and health care for all" (Global Civic - Welfare State)</English>
+		<English>U.N. Resolution A/RES/3278 (XXIX) "Social protection, free public schools and health care for all" (Global Civic - Welfare State)</English>
 		<German>U.N.-Resolution A/RES/1375 "Allgemeine Erkl&#228;rung zum Schutz Bed&#252;rftiger, staatlich finanziertem Schulwesen und allgemeinem Gesundheitswesen" (Globale Staatsform - Wohlfahrtsstaat)</German>
 	</TEXT>
 	<TEXT>
@@ -230,6 +230,36 @@
 		<Tag>TXT_KEY_VOTE_NO_NUKES</Tag>
 		<English>U.N. Resolution A/RES/2373 (XXII) "Treaty on the Non-Proliferation of Nuclear Weapons" (Cannot Build Nuclear Weapons)</English>
 		<German>U.N. Resolution A/RES/2373 (XXII) "Vertrag &#252;ber die Nichtverbreitung von Kernwaffen" (Bau atomarer Waffen nicht m&#246;glich)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CHAIRMAN</Tag>
+		<English>Elect the chairman of Communist International</English>
+		<German>Den Vorsitzenden der Kommunistischen Internationale wählen</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_WORLD_REVOLUTION</Tag>
+		<English>Enforce Communist Dogma - World Revolution</English>
+		<German>Kommunistisches Dogma durchsetzen: Weltrevolution</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_BOLSHEVIZATION</Tag>
+		<English>Enforce Communist Dogma - Bolshevisation</English>
+		<German>Kommunistisches Dogma durchsetzen: Bolschewisierung</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_UNITED_WORKERS_FRONT</Tag>
+		<English>Enforce Communist Dogma - United Workers Front</English>
+		<German>Kommunistisches Dogma durchsetzen: Vereinigte Arbeiterfront</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_POPULAR_FRONT</Tag>
+		<English>Enforce Communist Dogma - Popular Front</English>
+		<German>Kommunistisches Dogma durchsetzen: Volksfront</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DIPLO_VOTE_CIVIC</Tag>
+		<English>[ICON_BULLET]Requires %s1 to qualify for voting</English>
+		<German>[ICON_BULLET]Benötigt %s1, um sich für die Abstimmung zu qualifizieren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_BONUS_APPEARANCE</Tag>
@@ -429,6 +459,11 @@
 		<English>Distinctive Building for [LINK=literal]%s1_civ[\LINK]</English>
 		<German>Einzigartiges Gebäude für [LINK=literal]%s1_civ[\LINK]</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DISTINCTIVE_NEXT</Tag>
+		<English>, [LINK=literal]%s1_civ[\LINK]</English>
+		<German>, [LINK=literal]%s1_civ[\LINK]</German>
+	</TEXT>	
 	<!-- MOD - END - Unique Buildings -->
 	<!-- MOD - START - Unique Improvements -->
 	<TEXT>

@@ -15059,9 +15059,14 @@ CivicTypes CvPlayerAI::AI_bestCivic(CivicOptionTypes eCivicOption, int* piBestVa
 		}
 	}
 
+	if ((eBestCivic == NO_CIVIC) && (getCivics(eCivicOption) != NO_CIVIC))
+	{
+		eBestCivic = getCivics(eCivicOption);
+	}	
+
 	if (piBestValue)
 		*piBestValue = iBestValue;
-
+	
 	return eBestCivic;
 }
 

@@ -1082,8 +1082,8 @@
 			<Type>ART_DEF_BUILDING_HOLY_ROMAN_RATHAUS</Type>
 			<LSystem>LSYSTEM_3x2</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>2.0</fScale>
-			<fInterfaceScale>0.35</fInterfaceScale>
+			<fScale>1.7</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/HRE_RathHouse/HRE_RathHouse.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Courthouse.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,1,7</Button>
@@ -3080,15 +3080,65 @@
 			<Button>Art/Interface/Buttons/Buildings/TankFactory.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_DASKAPITAL</Type>
-			<LSystem>LSYSTEM_DASKAPITAL</LSystem>
+			<Type>ART_DEF_BUILDING_INDIA</Type>
+			<LSystem>NONE</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.2</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/KarlMarx/memorial.nif</NIF>
+			<NIF>Art/Structures/Buildings/Econ Work/book_india.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/daskapital.dds</Button>
+			<Button>Art/Interface/Buttons/Buildings/econ_india.dds</Button>
+		</BuildingArtInfo>		
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_SALT</Type>
+			<LSystem>NONE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Econ Work/book_salt.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/econ_salt.dds</Button>
+		</BuildingArtInfo>		
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_PROTECT</Type>
+			<LSystem>NONE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Econ Work/book_protect.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/econ_protect.dds</Button>
+		</BuildingArtInfo>		
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_WON</Type>
+			<LSystem>NONE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Econ Work/book_won.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/econ_won.dds</Button>
+		</BuildingArtInfo>		
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_DASKAPITAL</Type>
+			<LSystem>NONE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Econ Work/book_kapital.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/econ_kapital.dds</Button>
 		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_KEYNES</Type>
+			<LSystem>NONE</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Econ Work/book_keynes.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/econ_keynes.dds</Button>
+		</BuildingArtInfo>		
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_GONDESHAPUR</Type>
 			<LSystem>LSYSTEM_GONDESHAPUR</LSystem>
@@ -8684,6 +8734,16 @@
 			<NIF>Art/Structures/Buildings/Feudal_flag/yuan.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Feudal/Medieval_Flag_Yuan.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_KOMINTERN</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>10.5</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Comintern/comintern.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/Komintern.dds</Button>
 		</BuildingArtInfo>		
 	</BuildingArtInfos>
 </Civ4ArtDefines>
