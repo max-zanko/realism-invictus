@@ -13,6 +13,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -45,6 +46,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -77,6 +79,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -109,6 +112,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -141,6 +145,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -173,6 +178,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -205,6 +211,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -238,6 +245,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -271,6 +279,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -303,6 +312,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -335,6 +345,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -368,6 +379,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -401,6 +413,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -433,6 +446,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -465,6 +479,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -497,6 +512,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -529,6 +545,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -561,6 +578,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -593,6 +611,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -625,6 +644,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -657,6 +677,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -689,6 +710,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -721,6 +743,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -753,6 +776,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -785,6 +809,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -817,6 +842,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -849,6 +875,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -881,6 +908,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -913,6 +941,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -945,6 +974,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -977,6 +1007,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1009,6 +1040,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1041,6 +1073,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1073,6 +1106,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1105,6 +1139,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1137,6 +1172,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1169,6 +1205,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1201,6 +1238,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1233,6 +1271,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1265,6 +1304,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1297,6 +1337,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1329,6 +1370,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>1</bSecretaryGeneral>
@@ -1356,6 +1398,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1383,6 +1426,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>1</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1410,6 +1454,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1437,6 +1482,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1464,6 +1510,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1491,6 +1538,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1518,6 +1566,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1545,6 +1594,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1572,6 +1622,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>100</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>1</bSecretaryGeneral>
@@ -1599,6 +1650,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>100</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1626,6 +1678,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>100</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1653,6 +1706,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>100</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1680,6 +1734,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>100</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1707,6 +1762,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>100</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1734,6 +1790,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>100</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1761,6 +1818,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>3</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>100</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>0</bSecretaryGeneral>
@@ -1788,6 +1846,7 @@
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>1</iMinVoters>
+			<iSetAspect>-1</iSetAspect>
 			<iStateReligionVotePercent>0</iStateReligionVotePercent>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bSecretaryGeneral>1</bSecretaryGeneral>
@@ -1811,7 +1870,7 @@
 		<VoteInfo>
 			<Type>VOTE_WORLD_REVOLUTION</Type>
 			<Description>TXT_KEY_VOTE_WORLD_REVOLUTION</Description>
-			<iPopulationThreshold>62</iPopulationThreshold>
+			<iPopulationThreshold>51</iPopulationThreshold>
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>1</iMinVoters>
@@ -1839,7 +1898,7 @@
 		<VoteInfo>
 			<Type>VOTE_BOLSHEVIZATION</Type>
 			<Description>TXT_KEY_VOTE_BOLSHEVIZATION</Description>
-			<iPopulationThreshold>62</iPopulationThreshold>
+			<iPopulationThreshold>51</iPopulationThreshold>
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>1</iMinVoters>
@@ -1867,7 +1926,7 @@
 		<VoteInfo>
 			<Type>VOTE_UNITED_WORKERS_FRONT</Type>
 			<Description>TXT_KEY_VOTE_UNITED_WORKERS_FRONT</Description>
-			<iPopulationThreshold>62</iPopulationThreshold>
+			<iPopulationThreshold>51</iPopulationThreshold>
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>1</iMinVoters>
@@ -1895,7 +1954,7 @@
 		<VoteInfo>
 			<Type>VOTE_POPULAR_FRONT</Type>
 			<Description>TXT_KEY_VOTE_POPULAR_FRONT</Description>
-			<iPopulationThreshold>62</iPopulationThreshold>
+			<iPopulationThreshold>51</iPopulationThreshold>
 			<bCityVoting>0</bCityVoting>
 			<bCivVoting>0</bCivVoting>
 			<iMinVoters>1</iMinVoters>

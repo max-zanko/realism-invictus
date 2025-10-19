@@ -1370,6 +1370,19 @@ void CyGame::setAheadOfTimeEra( const int newAheadOfTimeEra )
 	}
 }
 
+int CyGame::getAddedResearchModifier() const
+{
+	return (NULL != m_pGame ? m_pGame->getAddedResearchModifier() : 0);
+}
+
+void CyGame::setAddedResearchModifier( const int newAddedResearchModifier  )			
+{
+	if (NULL != m_pGame)
+	{
+		m_pGame->setAddedResearchModifier(newAddedResearchModifier);
+	}
+}
+
 int CyGame::getForcedStyle() const
 {
 	return (NULL != m_pGame ? m_pGame->getForcedStyle() : -1);

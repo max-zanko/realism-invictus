@@ -762,6 +762,8 @@ class MapConstants :
 		selectionID = mmap.getCustomMapOption(OPTION_NewWorld)
 		self.AllowNewWorld = True
 		self.ShareContinent = False
+		if selectionID == 0:
+			gc.getGame().setAddedResearchModifier(-2)
 		if selectionID == 1:
 			self.AllowNewWorld = False
 		elif selectionID == 2:

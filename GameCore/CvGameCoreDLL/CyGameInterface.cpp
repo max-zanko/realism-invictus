@@ -316,6 +316,8 @@ void CyGamePythonInterface()
 		.def("setInitialNumPlayers", &CyGame::setInitialNumPlayers, "void (int iNewValue)")
 		.def("getAheadOfTimeEra", &CyGame::getAheadOfTimeEra, "int ()")
 		.def("setAheadOfTimeEra", &CyGame::setAheadOfTimeEra, "void (int newAheadOfTimeEra)" )	
+		.def("getAddedResearchModifier", &CyGame::getAddedResearchModifier, "int ()")
+		.def("setAddedResearchModifier", &CyGame::setAddedResearchModifier, "void (int newAddedResearchModifier)" )			
 		.def("getForcedStyle", &CyGame::getForcedStyle, "int ()")
 		.def("setForcedStyle", &CyGame::setForcedStyle, "void (int iNewValue)" )
 		// MOD - START - Better Nukes

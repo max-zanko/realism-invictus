@@ -25,7 +25,7 @@ BeginGame
 	ModPath=Realism
 EndGame
 BeginTeam
-	TeamID=0, (Ramesses)
+	TeamID=0, (Ramesses II)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -55,12 +55,12 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=6, (Tokugawa)
+	TeamID=6, (Tokugawa Ieyasu)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=7, (Frederick)
+	TeamID=7, (Frederick II Hohenzollern)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -70,17 +70,18 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=9, (Carlos V)
+	TeamID=9, (Carlos I)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=10, (Elizabeth)
+	TeamID=10, (Elizabeth I)
 	AtWar=77, (Barbarian)
+	PermanentWarPeace=31, (Robert the Bruce)
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=11, (Ivan III Veliky)
+	TeamID=11, (Ivan III)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -95,7 +96,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=14, (Cyrus)
+	TeamID=14, (Cyrus II)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -105,7 +106,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=16, (Ragnar Lodbrok)
+	TeamID=16, (Ragnar)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -121,8 +122,9 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=19, (Montezuma)
+	TeamID=19, (Moctezuma II)
 	AtWar=77, (Barbarian)
+	PermanentWarPeace=41, (Pacal II)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -147,7 +149,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=24, (Joao)
+	TeamID=24, (Joao II)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -187,6 +189,7 @@ BeginTeam
 	ContactWithTeam=34, (Pontiac)
 	ContactWithTeam=35, (Hiawatha)
 	ContactWithTeam=36, (Sitting Bull)
+	ContactWithTeam=41, (Pacal II)
 	ContactWithTeam=46, (Agueybana)
 	AtWar=77, (Barbarian)
 	RevealMap=0
@@ -194,6 +197,7 @@ EndTeam
 BeginTeam
 	TeamID=31, (Robert the Bruce)
 	AtWar=77, (Barbarian)
+	PermanentWarPeace=10, (Elizabeth I)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -272,8 +276,10 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=41, (Pacal)
+	TeamID=41, (Pacal II)
+	ContactWithTeam=30, (Sequoyah)
 	AtWar=77, (Barbarian)
+	PermanentWarPeace=19, (Moctezuma II)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -368,12 +374,12 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=53, (Kuchum Khan)
+	TeamID=53, (Kuchum)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=54, (Tigranes)
+	TeamID=54, (Tigranes II)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -491,31 +497,31 @@ BeginTeam
 EndTeam
 BeginTeam
 	TeamID=77, (Barbarian)
-	ContactWithTeam=0, (Ramesses)
+	ContactWithTeam=0, (Ramesses II)
 	ContactWithTeam=1, (Ashoka)
 	ContactWithTeam=2, (Cao Cao)
 	ContactWithTeam=3, (Pericles)
 	ContactWithTeam=4, (Julius Caesar)
 	ContactWithTeam=5, (Elissa)
-	ContactWithTeam=6, (Tokugawa)
-	ContactWithTeam=7, (Frederick)
+	ContactWithTeam=6, (Tokugawa Ieyasu)
+	ContactWithTeam=7, (Frederick II Hohenzollern)
 	ContactWithTeam=8, (Genghis Khan)
-	ContactWithTeam=9, (Carlos V)
-	ContactWithTeam=10, (Elizabeth)
-	ContactWithTeam=11, (Ivan III Veliky)
+	ContactWithTeam=9, (Carlos I)
+	ContactWithTeam=10, (Elizabeth I)
+	ContactWithTeam=11, (Ivan III)
 	ContactWithTeam=12, (Charles de Gaulle)
 	ContactWithTeam=13, (Sejong Taewang)
-	ContactWithTeam=14, (Cyrus)
+	ContactWithTeam=14, (Cyrus II)
 	ContactWithTeam=15, (Mansa Musa)
-	ContactWithTeam=16, (Ragnar Lodbrok)
+	ContactWithTeam=16, (Ragnar)
 	ContactWithTeam=17, (Shaka)
 	ContactWithTeam=18, (Casimir III)
-	ContactWithTeam=19, (Montezuma)
+	ContactWithTeam=19, (Moctezuma II)
 	ContactWithTeam=20, (Tupac Inca)
 	ContactWithTeam=21, (Umar ibn al-Khattab)
 	ContactWithTeam=22, (Bilge Khagan)
 	ContactWithTeam=23, (Sun Quan)
-	ContactWithTeam=24, (Joao)
+	ContactWithTeam=24, (Joao II)
 	ContactWithTeam=25, (Hammurabi)
 	ContactWithTeam=26, (Matthias Corvinus)
 	ContactWithTeam=27, (Emilio Aguinaldo)
@@ -532,7 +538,7 @@ BeginTeam
 	ContactWithTeam=38, (Ekeuhnick)
 	ContactWithTeam=39, (Ewuare)
 	ContactWithTeam=40, (Henri Membertou)
-	ContactWithTeam=41, (Pacal)
+	ContactWithTeam=41, (Pacal II)
 	ContactWithTeam=42, (Gambu Ganuurru)
 	ContactWithTeam=43, (Kamehameha I)
 	ContactWithTeam=44, (Massinissa)
@@ -544,8 +550,8 @@ BeginTeam
 	ContactWithTeam=50, (Muteesa I)
 	ContactWithTeam=51, (Mvemba a Nzinga)
 	ContactWithTeam=52, (David)
-	ContactWithTeam=53, (Kuchum Khan)
-	ContactWithTeam=54, (Tigranes)
+	ContactWithTeam=53, (Kuchum)
+	ContactWithTeam=54, (Tigranes II)
 	ContactWithTeam=55, (Kulothunga Chola I)
 	ContactWithTeam=56, (Hayam Wuruk)
 	ContactWithTeam=57, (Demetrius I Aniketos)
@@ -568,31 +574,31 @@ BeginTeam
 	ContactWithTeam=74, ()
 	ContactWithTeam=75, ()
 	ContactWithTeam=76, ()
-	AtWar=0, (Ramesses)
+	AtWar=0, (Ramesses II)
 	AtWar=1, (Ashoka)
 	AtWar=2, (Cao Cao)
 	AtWar=3, (Pericles)
 	AtWar=4, (Julius Caesar)
 	AtWar=5, (Elissa)
-	AtWar=6, (Tokugawa)
-	AtWar=7, (Frederick)
+	AtWar=6, (Tokugawa Ieyasu)
+	AtWar=7, (Frederick II Hohenzollern)
 	AtWar=8, (Genghis Khan)
-	AtWar=9, (Carlos V)
-	AtWar=10, (Elizabeth)
-	AtWar=11, (Ivan III Veliky)
+	AtWar=9, (Carlos I)
+	AtWar=10, (Elizabeth I)
+	AtWar=11, (Ivan III)
 	AtWar=12, (Charles de Gaulle)
 	AtWar=13, (Sejong Taewang)
-	AtWar=14, (Cyrus)
+	AtWar=14, (Cyrus II)
 	AtWar=15, (Mansa Musa)
-	AtWar=16, (Ragnar Lodbrok)
+	AtWar=16, (Ragnar)
 	AtWar=17, (Shaka)
 	AtWar=18, (Casimir III)
-	AtWar=19, (Montezuma)
+	AtWar=19, (Moctezuma II)
 	AtWar=20, (Tupac Inca)
 	AtWar=21, (Umar ibn al-Khattab)
 	AtWar=22, (Bilge Khagan)
 	AtWar=23, (Sun Quan)
-	AtWar=24, (Joao)
+	AtWar=24, (Joao II)
 	AtWar=25, (Hammurabi)
 	AtWar=26, (Matthias Corvinus)
 	AtWar=27, (Emilio Aguinaldo)
@@ -609,7 +615,7 @@ BeginTeam
 	AtWar=38, (Ekeuhnick)
 	AtWar=39, (Ewuare)
 	AtWar=40, (Henri Membertou)
-	AtWar=41, (Pacal)
+	AtWar=41, (Pacal II)
 	AtWar=42, (Gambu Ganuurru)
 	AtWar=43, (Kamehameha I)
 	AtWar=44, (Massinissa)
@@ -621,8 +627,8 @@ BeginTeam
 	AtWar=50, (Muteesa I)
 	AtWar=51, (Mvemba a Nzinga)
 	AtWar=52, (David)
-	AtWar=53, (Kuchum Khan)
-	AtWar=54, (Tigranes)
+	AtWar=53, (Kuchum)
+	AtWar=54, (Tigranes II)
 	AtWar=55, (Kulothunga Chola I)
 	AtWar=56, (Hayam Wuruk)
 	AtWar=57, (Demetrius I Aniketos)
@@ -670,6 +676,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	ScriptData=(dp1
 S'lUsedCityNames'
@@ -1513,6 +1520,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1539,6 +1547,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1565,6 +1574,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1591,6 +1601,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1617,6 +1628,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	CoastalTradeRoute=1
 	HandicapScoreModifier=0
@@ -1644,6 +1656,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1670,6 +1683,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1696,6 +1710,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1722,6 +1737,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1748,6 +1764,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	CoastalTradeRoute=1
 	HandicapScoreModifier=0
@@ -1775,6 +1792,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1801,6 +1819,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1827,6 +1846,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1853,6 +1873,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1879,6 +1900,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1905,6 +1927,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	CoastalTradeRoute=1
 	HandicapScoreModifier=0
@@ -1932,6 +1955,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1958,6 +1982,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1984,6 +2009,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2010,6 +2036,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	CoastalTradeRoute=1
 	HandicapScoreModifier=0
@@ -2037,6 +2064,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2063,6 +2091,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	CityList=Kashgar
 	CityList=Tashkent
 	CityList=Khiva
@@ -2099,6 +2128,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2125,6 +2155,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2151,6 +2182,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2177,6 +2209,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2203,6 +2236,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2229,6 +2263,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2255,6 +2290,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2281,6 +2317,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2307,6 +2344,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2333,6 +2371,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2359,6 +2398,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2385,6 +2425,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2411,6 +2452,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2437,6 +2479,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2463,6 +2506,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	CoastalTradeRoute=1
 	HandicapScoreModifier=0
@@ -2490,6 +2534,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2516,6 +2561,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2542,6 +2588,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2568,6 +2615,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2594,6 +2642,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2620,6 +2669,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2646,6 +2696,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2672,6 +2723,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2698,6 +2750,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	CoastalTradeRoute=1
 	HandicapScoreModifier=0
@@ -2725,6 +2778,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2751,6 +2805,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2777,6 +2832,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2803,6 +2859,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2829,6 +2886,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2836,8 +2894,8 @@ BeginPlayer
 	Team=52
 	LeaderType=LEADER_DAVID
 	LeaderName=TXT_KEY_LEADER_DAVID
-	CivDesc=Israeli Tribes
-	CivShortDesc=Israel
+	CivDesc=Hebrew Tribes
+	CivShortDesc=Hebrews
 	CivAdjective=Israeli
 	FlagDecal=Art/Interface/TeamColor/Israel_tri.dds
 	WhiteFlag=1
@@ -2855,6 +2913,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2881,6 +2940,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2907,6 +2967,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2933,6 +2994,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	CoastalTradeRoute=1
 	HandicapScoreModifier=0
@@ -2960,6 +3022,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2986,6 +3049,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -3106,6 +3170,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_SLAVERY
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -6715,7 +6780,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=24, (Joao)
+		UnitType=UNIT_WARRIOR, UnitOwner=24, (Joao II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -6723,7 +6788,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=24, (Joao)
+		UnitType=UNIT_WARRIOR, UnitOwner=24, (Joao II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -6731,7 +6796,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=24, (Joao)
+		UnitType=UNIT_SETTLER, UnitOwner=24, (Joao II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -8922,7 +8987,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=9, (Carlos V)
+		UnitType=UNIT_WARRIOR, UnitOwner=9, (Carlos I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -8930,7 +8995,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=9, (Carlos V)
+		UnitType=UNIT_WARRIOR, UnitOwner=9, (Carlos I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -8938,7 +9003,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=9, (Carlos V)
+		UnitType=UNIT_SETTLER, UnitOwner=9, (Carlos I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -9073,6 +9138,7 @@ BeginPlot
 	x=11,y=73
 	RiverNSDirection=2
 	isWOfRiver
+	BonusType=BONUS_WHEAT
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=31,
@@ -10737,7 +10803,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_CELT, UnitOwner=10, (Elizabeth)
+		UnitType=UNIT_WARRIOR_CELT, UnitOwner=10, (Elizabeth I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -10745,7 +10811,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR_CELT, UnitOwner=10, (Elizabeth)
+		UnitType=UNIT_WARRIOR_CELT, UnitOwner=10, (Elizabeth I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -10753,7 +10819,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=10, (Elizabeth)
+		UnitType=UNIT_SETTLER, UnitOwner=10, (Elizabeth I)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -12953,7 +13019,6 @@ BeginPlot
 	x=18,y=65
 	RiverNSDirection=0
 	isWOfRiver
-	FeatureType=FEATURE_HOTSPRINGS, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 EndPlot
@@ -13481,7 +13546,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=19,y=65
-	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	FeatureType=FEATURE_HOTSPRINGS, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 EndPlot
@@ -17586,7 +17651,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_GERMAN, UnitOwner=7, (Frederick)
+		UnitType=UNIT_WARRIOR_GERMAN, UnitOwner=7, (Frederick II Hohenzollern)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -17594,7 +17659,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR_GERMAN, UnitOwner=7, (Frederick)
+		UnitType=UNIT_WARRIOR_GERMAN, UnitOwner=7, (Frederick II Hohenzollern)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -17602,7 +17667,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=7, (Frederick)
+		UnitType=UNIT_SETTLER, UnitOwner=7, (Frederick II Hohenzollern)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -18208,7 +18273,7 @@ BeginPlot
 	x=27,y=66
 	isNOfRiver
 	RiverWEDirection=3
-	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	FeatureType=FEATURE_HOTSPRINGS, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	TeamReveal=7,26,
@@ -18933,7 +18998,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_NORDIC_WARRIOR, UnitOwner=16, (Ragnar Lodbrok)
+		UnitType=UNIT_NORDIC_WARRIOR, UnitOwner=16, (Ragnar)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -18941,7 +19006,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_NORDIC_WARRIOR, UnitOwner=16, (Ragnar Lodbrok)
+		UnitType=UNIT_NORDIC_WARRIOR, UnitOwner=16, (Ragnar)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -18949,7 +19014,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_ARCHER_VIKING, UnitOwner=16, (Ragnar Lodbrok)
+		UnitType=UNIT_ARCHER_VIKING, UnitOwner=16, (Ragnar)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT2
 		PromotionType=PROMOTION_AID_RANGED2
@@ -18957,7 +19022,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=16, (Ragnar Lodbrok)
+		UnitType=UNIT_SETTLER, UnitOwner=16, (Ragnar)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -25021,7 +25086,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_EGYPTIAN_WARRIOR, UnitOwner=0, (Ramesses)
+		UnitType=UNIT_EGYPTIAN_WARRIOR, UnitOwner=0, (Ramesses II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -25029,7 +25094,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_EGYPTIAN_WARRIOR, UnitOwner=0, (Ramesses)
+		UnitType=UNIT_EGYPTIAN_WARRIOR, UnitOwner=0, (Ramesses II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -25037,7 +25102,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_EGYPTIAN_SETTLER, UnitOwner=0, (Ramesses)
+		UnitType=UNIT_EGYPTIAN_SETTLER, UnitOwner=0, (Ramesses II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -29982,7 +30047,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_NORDIC_WARRIOR, UnitOwner=11, (Ivan III Veliky)
+		UnitType=UNIT_NORDIC_WARRIOR, UnitOwner=11, (Ivan III)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_CITY_RAIDER1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -29990,7 +30055,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_RUSSIAN_ARCHER, UnitOwner=11, (Ivan III Veliky)
+		UnitType=UNIT_RUSSIAN_ARCHER, UnitOwner=11, (Ivan III)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -29998,7 +30063,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=11, (Ivan III Veliky)
+		UnitType=UNIT_SETTLER, UnitOwner=11, (Ivan III)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -32218,7 +32283,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=54, (Tigranes)
+		UnitType=UNIT_WARRIOR, UnitOwner=54, (Tigranes II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -32226,7 +32291,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR, UnitOwner=54, (Tigranes)
+		UnitType=UNIT_WARRIOR, UnitOwner=54, (Tigranes II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -32234,7 +32299,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=54, (Tigranes)
+		UnitType=UNIT_SETTLER, UnitOwner=54, (Tigranes II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -36687,7 +36752,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_PERSIAN_WARRIOR, UnitOwner=14, (Cyrus)
+		UnitType=UNIT_PERSIAN_WARRIOR, UnitOwner=14, (Cyrus II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -36695,7 +36760,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_PERSIAN_WARRIOR, UnitOwner=14, (Cyrus)
+		UnitType=UNIT_PERSIAN_WARRIOR, UnitOwner=14, (Cyrus II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -36703,7 +36768,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=14, (Cyrus)
+		UnitType=UNIT_SETTLER, UnitOwner=14, (Cyrus II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -37350,7 +37415,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -37358,14 +37423,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=57,y=72
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=57,y=73
@@ -37883,7 +37948,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -37914,7 +37979,7 @@ BeginPlot
 		BuildingType=BUILDING_BARBARIAN_CAMP
 	EndCity
 	TeamReveal=27,53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=2, (Barbarian)
 EndPlot
 BeginPlot
@@ -37922,7 +37987,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -37930,7 +37995,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=58,y=72
@@ -37938,7 +38003,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=58,y=73
@@ -37946,28 +38011,28 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=58,y=74
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=58,y=75
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=58,y=76
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -37975,7 +38040,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -38402,7 +38467,7 @@ BeginPlot
 	x=59,y=67
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=59,y=68
@@ -38410,7 +38475,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -38418,7 +38483,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -38427,7 +38492,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -38436,7 +38501,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=59,y=72
@@ -38444,7 +38509,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=59,y=73
@@ -38453,7 +38518,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=59,y=74
@@ -38461,14 +38526,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=59,y=75
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=59,y=76
@@ -38476,14 +38541,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=59,y=77
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=59,y=78
@@ -38492,14 +38557,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=59,y=79
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=59,y=80
@@ -38903,13 +38968,13 @@ BeginPlot
 	x=60,y=66
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=67
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=68
@@ -38919,7 +38984,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=69
@@ -38928,35 +38993,35 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=70
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=71
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=72
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=73
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=74
@@ -38976,7 +39041,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=75
@@ -38984,7 +39049,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=76
@@ -38992,7 +39057,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=77
@@ -39000,7 +39065,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=78
@@ -39008,14 +39073,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=79
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=80
@@ -39026,7 +39091,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=60,y=81
@@ -39439,28 +39504,28 @@ BeginPlot
 	x=61,y=66
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=67
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=68
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=69
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=70
@@ -39472,7 +39537,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=71
@@ -39481,7 +39546,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=72
@@ -39489,7 +39554,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=73
@@ -39498,42 +39563,42 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=74
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=75
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=76
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=77
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=78
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=79
@@ -39553,7 +39618,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=80
@@ -39561,7 +39626,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=81
@@ -39571,7 +39636,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=61,y=82
@@ -39984,35 +40049,35 @@ BeginPlot
 	x=62,y=65
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=66
 	FeatureType=FEATURE_OASIS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=67
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=68
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=69
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=70
@@ -40020,7 +40085,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=71
@@ -40033,7 +40098,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=72
@@ -40041,7 +40106,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=73
@@ -40049,7 +40114,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=74
@@ -40057,7 +40122,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=75
@@ -40065,7 +40130,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=76
@@ -40073,7 +40138,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=77
@@ -40083,7 +40148,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=78
@@ -40093,39 +40158,39 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=79
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=80
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1250, (Kuchum Khan)
+	Player53Culture=1250, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=62,y=84
@@ -40548,20 +40613,20 @@ BeginPlot
 	x=63,y=65
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=66
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=67
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=68
@@ -40569,14 +40634,14 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=69
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=70
@@ -40586,7 +40651,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=71
@@ -40594,7 +40659,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum Khan)
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
@@ -40606,15 +40671,15 @@ BeginPlot
 		UnitAIType=UNITAI_FORTIFICATION
 	EndUnit
 	BeginCity
-		CityOwner=53, (Kuchum Khan)
+		CityOwner=53, (Kuchum)
 		CityName=Khants
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
 		BuildingType=BUILDING_PALACE_MINOR
-		Player53Culture=500, (Kuchum Khan)
+		Player53Culture=500, (Kuchum)
 	EndCity
 	TeamReveal=53,
-	Player53Culture=543, (Kuchum Khan)
+	Player53Culture=543, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=72
@@ -40625,7 +40690,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=73
@@ -40636,7 +40701,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=74
@@ -40644,7 +40709,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=75
@@ -40653,7 +40718,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=76
@@ -40663,7 +40728,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=77
@@ -40673,7 +40738,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=78
@@ -40681,7 +40746,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=79
@@ -40693,7 +40758,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=80
@@ -40715,14 +40780,14 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=81
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=82
@@ -40741,21 +40806,21 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=83
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=84
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=63,y=85
@@ -41179,34 +41244,34 @@ BeginPlot
 	x=64,y=65
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=66
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=67
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=68
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=69
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=70
@@ -41215,7 +41280,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=71
@@ -41226,7 +41291,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=72
@@ -41236,7 +41301,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=73
@@ -41244,7 +41309,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=74
@@ -41256,7 +41321,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=75
@@ -41266,7 +41331,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=76
@@ -41276,7 +41341,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum Khan)
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
@@ -41288,14 +41353,14 @@ BeginPlot
 		UnitAIType=UNITAI_FORTIFICATION
 	EndUnit
 	BeginCity
-		CityOwner=53, (Kuchum Khan)
+		CityOwner=53, (Kuchum)
 		CityName=Selkups
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
-		Player53Culture=500, (Kuchum Khan)
+		Player53Culture=500, (Kuchum)
 	EndCity
 	TeamReveal=53,
-	Player53Culture=543, (Kuchum Khan)
+	Player53Culture=543, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=77
@@ -41303,7 +41368,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=78
@@ -41311,7 +41376,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=79
@@ -41319,7 +41384,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=80
@@ -41327,7 +41392,7 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=81
@@ -41336,34 +41401,34 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=83
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=85
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=64,y=86
@@ -41757,14 +41822,14 @@ BeginPlot
 	x=65,y=66
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=67
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=68
@@ -41772,7 +41837,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=69
@@ -41781,7 +41846,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=70
@@ -41791,7 +41856,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=71
@@ -41799,7 +41864,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=72
@@ -41807,7 +41872,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=73
@@ -41819,7 +41884,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=74
@@ -41830,7 +41895,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=75
@@ -41840,7 +41905,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=76
@@ -41850,7 +41915,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=77
@@ -41860,7 +41925,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=78
@@ -41868,7 +41933,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=79
@@ -41876,7 +41941,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=80
@@ -41884,7 +41949,7 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=81
@@ -41893,34 +41958,34 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=85
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=65,y=86
@@ -42324,21 +42389,21 @@ BeginPlot
 	x=66,y=66
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=67
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=68
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=69
@@ -42347,7 +42412,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=70
@@ -42355,7 +42420,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=71
@@ -42363,7 +42428,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=72
@@ -42371,7 +42436,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=73
@@ -42381,7 +42446,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=74
@@ -42391,7 +42456,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=75
@@ -42399,7 +42464,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=76
@@ -42409,7 +42474,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=77
@@ -42417,7 +42482,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=78
@@ -42430,7 +42495,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=79
@@ -42440,7 +42505,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=80
@@ -42450,7 +42515,7 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=81
@@ -42458,41 +42523,41 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=85
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=86
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=66,y=87
@@ -42933,13 +42998,13 @@ BeginPlot
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=68
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=69
@@ -42948,7 +43013,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=70
@@ -42956,7 +43021,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=71
@@ -42964,7 +43029,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=72
@@ -42973,7 +43038,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=73
@@ -42983,7 +43048,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=74
@@ -42991,7 +43056,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2625, (Kuchum Khan)
+	Player53Culture=2625, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=75
@@ -43001,7 +43066,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=76
@@ -43011,7 +43076,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=77
@@ -43019,7 +43084,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=78
@@ -43027,7 +43092,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=79
@@ -43035,7 +43100,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=80
@@ -43043,7 +43108,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum Khan)
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
@@ -43055,55 +43120,55 @@ BeginPlot
 		UnitAIType=UNITAI_FORTIFICATION
 	EndUnit
 	BeginCity
-		CityOwner=53, (Kuchum Khan)
+		CityOwner=53, (Kuchum)
 		CityName=Nenets
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
-		Player53Culture=500, (Kuchum Khan)
+		Player53Culture=500, (Kuchum)
 	EndCity
 	TeamReveal=53,
-	Player53Culture=543, (Kuchum Khan)
+	Player53Culture=543, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=81
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=82
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=83
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=84
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=85
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=86
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=67,y=87
@@ -43528,20 +43593,20 @@ BeginPlot
 	x=68,y=68
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=69
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=70
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=71
@@ -43549,7 +43614,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=72
@@ -43558,14 +43623,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=73
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=74
@@ -43573,7 +43638,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2250, (Kuchum Khan)
+	Player53Culture=2250, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=75
@@ -43583,7 +43648,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2250, (Kuchum Khan)
+	Player53Culture=2250, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=76
@@ -43591,7 +43656,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=3000, (Kuchum Khan)
+	Player53Culture=3000, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=77
@@ -43599,7 +43664,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=78
@@ -43607,7 +43672,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=79
@@ -43615,7 +43680,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=80
@@ -43623,48 +43688,48 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=83
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=85
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=86
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=68,y=87
@@ -44097,7 +44162,7 @@ BeginPlot
 	x=69,y=70
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -44107,7 +44172,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -44115,7 +44180,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -44123,7 +44188,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=74
@@ -44133,7 +44198,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=75
@@ -44143,7 +44208,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2125, (Kuchum Khan)
+	Player53Culture=2125, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=76
@@ -44151,7 +44216,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=77
@@ -44161,7 +44226,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=78
@@ -44171,7 +44236,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=79
@@ -44181,7 +44246,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=80
@@ -44191,7 +44256,7 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=81
@@ -44200,34 +44265,34 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=82
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=83
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=85
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=69,y=86
@@ -44776,7 +44841,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -44786,7 +44851,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=74
@@ -44796,7 +44861,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=75
@@ -44804,7 +44869,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=76
@@ -44814,7 +44879,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=77
@@ -44824,7 +44889,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=78
@@ -44832,7 +44897,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=79
@@ -44840,7 +44905,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=80
@@ -44850,7 +44915,7 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=81
@@ -44859,34 +44924,34 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=85
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=70,y=86
@@ -45378,7 +45443,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -45388,7 +45453,7 @@ BeginPlot
 	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -45397,7 +45462,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=74
@@ -45407,7 +45472,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=75
@@ -45415,7 +45480,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=76
@@ -45423,7 +45488,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=77
@@ -45431,7 +45496,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=78
@@ -45440,7 +45505,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=79
@@ -45448,7 +45513,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=80
@@ -45457,35 +45522,35 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1250, (Kuchum Khan)
+	Player53Culture=1250, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=71,y=85
@@ -45990,14 +46055,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=72
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=73
@@ -46005,7 +46070,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=74
@@ -46015,7 +46080,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=75
@@ -46023,7 +46088,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=76
@@ -46031,7 +46096,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=77
@@ -46041,7 +46106,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum Khan)
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
@@ -46053,14 +46118,14 @@ BeginPlot
 		UnitAIType=UNITAI_FORTIFICATION
 	EndUnit
 	BeginCity
-		CityOwner=53, (Kuchum Khan)
+		CityOwner=53, (Kuchum)
 		CityName=Yugh
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
-		Player53Culture=500, (Kuchum Khan)
+		Player53Culture=500, (Kuchum)
 	EndCity
 	TeamReveal=53,
-	Player53Culture=543, (Kuchum Khan)
+	Player53Culture=543, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=78
@@ -46071,7 +46136,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=79
@@ -46081,7 +46146,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=80
@@ -46091,26 +46156,26 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=72,y=84
@@ -46557,14 +46622,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=72
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=73
@@ -46573,7 +46638,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=74
@@ -46583,7 +46648,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=75
@@ -46591,7 +46656,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=76
@@ -46601,7 +46666,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=77
@@ -46611,7 +46676,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=78
@@ -46619,7 +46684,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=79
@@ -46628,7 +46693,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=80
@@ -46636,26 +46701,26 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=73,y=84
@@ -47098,7 +47163,7 @@ BeginPlot
 	x=74,y=72
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=73
@@ -47106,7 +47171,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=74
@@ -47114,7 +47179,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=75
@@ -47122,7 +47187,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=76
@@ -47130,7 +47195,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=77
@@ -47138,7 +47203,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=78
@@ -47146,7 +47211,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=79
@@ -47154,7 +47219,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=80
@@ -47162,7 +47227,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=81
@@ -47170,7 +47235,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=82
@@ -47178,7 +47243,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=74,y=83
@@ -47624,7 +47689,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=73
@@ -47633,7 +47698,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=1250, (Kuchum Khan)
+	Player53Culture=1250, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=74
@@ -47643,7 +47708,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=75
@@ -47651,7 +47716,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=76
@@ -47659,7 +47724,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=77
@@ -47667,7 +47732,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=78
@@ -47677,7 +47742,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=79
@@ -47687,7 +47752,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=80
@@ -47697,7 +47762,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=81
@@ -47706,7 +47771,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=1250, (Kuchum Khan)
+	Player53Culture=1250, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=82
@@ -47714,7 +47779,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=75,y=83
@@ -48148,7 +48213,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=73
@@ -48156,7 +48221,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=74
@@ -48164,7 +48229,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=75
@@ -48176,7 +48241,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=76
@@ -48186,7 +48251,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=77
@@ -48196,7 +48261,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=78
@@ -48206,7 +48271,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=79
@@ -48214,7 +48279,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=80
@@ -48224,7 +48289,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=81
@@ -48232,7 +48297,7 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=82
@@ -48240,7 +48305,7 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=76,y=83
@@ -48689,7 +48754,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=72
@@ -48698,7 +48763,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=73
@@ -48706,7 +48771,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=74
@@ -48714,7 +48779,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=75
@@ -48723,7 +48788,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=76
@@ -48731,7 +48796,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=77
@@ -48741,7 +48806,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=78
@@ -48752,7 +48817,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=79
@@ -48762,7 +48827,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=80
@@ -48772,27 +48837,27 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=77,y=84
@@ -49240,7 +49305,7 @@ BeginPlot
 	x=78,y=71
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=72
@@ -49249,7 +49314,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=73
@@ -49257,7 +49322,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=74
@@ -49265,7 +49330,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=75
@@ -49273,7 +49338,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=76
@@ -49283,7 +49348,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=77
@@ -49293,7 +49358,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum Khan)
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
@@ -49305,14 +49370,14 @@ BeginPlot
 		UnitAIType=UNITAI_FORTIFICATION
 	EndUnit
 	BeginCity
-		CityOwner=53, (Kuchum Khan)
+		CityOwner=53, (Kuchum)
 		CityName=Kets
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
-		Player53Culture=500, (Kuchum Khan)
+		Player53Culture=500, (Kuchum)
 	EndCity
 	TeamReveal=53,
-	Player53Culture=543, (Kuchum Khan)
+	Player53Culture=543, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=78
@@ -49322,7 +49387,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=79
@@ -49332,7 +49397,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=80
@@ -49340,7 +49405,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=81
@@ -49348,7 +49413,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=82
@@ -49356,13 +49421,13 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=78,y=84
@@ -49810,13 +49875,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=72
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=73
@@ -49824,7 +49889,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=74
@@ -49832,7 +49897,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=75
@@ -49840,7 +49905,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=76
@@ -49850,7 +49915,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=77
@@ -49858,7 +49923,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=78
@@ -49868,14 +49933,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=79
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=80
@@ -49885,7 +49950,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=81
@@ -49893,14 +49958,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=82
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=83
@@ -49910,7 +49975,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=79,y=84
@@ -50353,7 +50418,7 @@ BeginPlot
 	x=80,y=72
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=73
@@ -50361,7 +50426,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=74
@@ -50369,7 +50434,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=75
@@ -50377,7 +50442,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=76
@@ -50387,7 +50452,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=77
@@ -50395,7 +50460,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=78
@@ -50405,14 +50470,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=79
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=80
@@ -50422,7 +50487,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=81
@@ -50430,20 +50495,20 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1250, (Kuchum Khan)
+	Player53Culture=1250, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=82
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=80,y=84
@@ -50947,14 +51012,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=73
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=74
@@ -50962,7 +51027,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=75
@@ -50970,7 +51035,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=76
@@ -50980,7 +51045,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=77
@@ -50988,7 +51053,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=78
@@ -50998,7 +51063,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=79
@@ -51006,7 +51071,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=80
@@ -51016,7 +51081,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=81
@@ -51024,7 +51089,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=82
@@ -51032,21 +51097,21 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=81,y=85
@@ -51514,13 +51579,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=74
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=75
@@ -51529,7 +51594,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1250, (Kuchum Khan)
+	Player53Culture=1250, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=76
@@ -51539,7 +51604,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=77
@@ -51547,7 +51612,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=78
@@ -51555,7 +51620,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=79
@@ -51563,7 +51628,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=80
@@ -51573,7 +51638,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=81
@@ -51581,7 +51646,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=82
@@ -51589,21 +51654,21 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=82,y=85
@@ -52096,14 +52161,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=74
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=75
@@ -52111,7 +52176,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=76
@@ -52121,7 +52186,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=77
@@ -52129,7 +52194,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=78
@@ -52137,7 +52202,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=79
@@ -52147,7 +52212,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=80
@@ -52158,7 +52223,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=81
@@ -52166,7 +52231,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=82
@@ -52174,21 +52239,21 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=85
@@ -52196,7 +52261,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=83,y=86
@@ -52677,7 +52742,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=74
@@ -52686,7 +52751,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=75
@@ -52696,7 +52761,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=76
@@ -52706,7 +52771,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=77
@@ -52714,7 +52779,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=78
@@ -52722,7 +52787,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=79
@@ -52732,7 +52797,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum Khan)
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
@@ -52744,14 +52809,14 @@ BeginPlot
 		UnitAIType=UNITAI_FORTIFICATION
 	EndUnit
 	BeginCity
-		CityOwner=53, (Kuchum Khan)
+		CityOwner=53, (Kuchum)
 		CityName=Dolgans
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
-		Player53Culture=500, (Kuchum Khan)
+		Player53Culture=500, (Kuchum)
 	EndCity
 	TeamReveal=53,
-	Player53Culture=543, (Kuchum Khan)
+	Player53Culture=543, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=80
@@ -52763,7 +52828,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=81
@@ -52773,7 +52838,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=82
@@ -52783,21 +52848,21 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=85
@@ -52807,7 +52872,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=84,y=86
@@ -53288,7 +53353,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=74
@@ -53297,7 +53362,7 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=75
@@ -53306,7 +53371,7 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=76
@@ -53314,7 +53379,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=77
@@ -53323,14 +53388,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=78
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=79
@@ -53340,7 +53405,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=80
@@ -53348,7 +53413,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=81
@@ -53356,7 +53421,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=82
@@ -53366,7 +53431,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=83
@@ -53375,20 +53440,20 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=85
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=85,y=86
@@ -53932,7 +53997,7 @@ BeginPlot
 	BonusType=BONUS_SHEEP
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=74
@@ -53942,7 +54007,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=75
@@ -53952,7 +54017,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=76
@@ -53960,7 +54025,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=77
@@ -53968,7 +54033,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=78
@@ -53976,7 +54041,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=79
@@ -53986,7 +54051,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=80
@@ -53994,7 +54059,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=81
@@ -54004,7 +54069,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=82
@@ -54014,7 +54079,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=83
@@ -54023,14 +54088,14 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=86,y=85
@@ -54579,7 +54644,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=74
@@ -54588,7 +54653,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=75
@@ -54596,7 +54661,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=76
@@ -54606,7 +54671,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=77
@@ -54614,7 +54679,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=78
@@ -54622,7 +54687,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=79
@@ -54632,7 +54697,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1022, (Kuchum Khan)
+	Player53Culture=1022, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=80
@@ -54640,7 +54705,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=81
@@ -54650,7 +54715,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=82
@@ -54658,7 +54723,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=83
@@ -54667,14 +54732,14 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=87,y=85
@@ -55179,14 +55244,14 @@ BeginPlot
 	x=88,y=72
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=73
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=74
@@ -55196,7 +55261,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=75
@@ -55204,7 +55269,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=76
@@ -55214,7 +55279,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=77
@@ -55224,7 +55289,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=78
@@ -55235,7 +55300,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=79
@@ -55245,7 +55310,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=80
@@ -55253,7 +55318,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=81
@@ -55263,7 +55328,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=82
@@ -55273,7 +55338,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=83
@@ -55283,13 +55348,13 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=84
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=88,y=85
@@ -55799,21 +55864,21 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=73
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=74
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=75
@@ -55821,7 +55886,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=76
@@ -55831,7 +55896,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=77
@@ -55839,7 +55904,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=78
@@ -55847,7 +55912,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum Khan)
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
@@ -55859,14 +55924,14 @@ BeginPlot
 		UnitAIType=UNITAI_FORTIFICATION
 	EndUnit
 	BeginCity
-		CityOwner=53, (Kuchum Khan)
+		CityOwner=53, (Kuchum)
 		CityName=Tungus
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
-		Player53Culture=500, (Kuchum Khan)
+		Player53Culture=500, (Kuchum)
 	EndCity
 	TeamReveal=53,
-	Player53Culture=543, (Kuchum Khan)
+	Player53Culture=543, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=79
@@ -55874,7 +55939,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=80
@@ -55882,7 +55947,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=81
@@ -55890,7 +55955,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=82
@@ -55898,14 +55963,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=83
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=84
@@ -55913,7 +55978,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=89,y=85
@@ -56454,7 +56519,7 @@ BeginPlot
 	x=90,y=72
 	TerrainType=TERRAIN_PLAINS
 	PlotType=0
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -56463,7 +56528,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -56471,7 +56536,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=75
@@ -56479,7 +56544,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=76
@@ -56489,7 +56554,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=77
@@ -56497,7 +56562,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=78
@@ -56505,7 +56570,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=79
@@ -56513,7 +56578,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=80
@@ -56521,7 +56586,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=81
@@ -56529,7 +56594,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=82
@@ -56537,14 +56602,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=83
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=84
@@ -56554,7 +56619,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=90,y=85
@@ -57089,7 +57154,7 @@ BeginPlot
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_BARBARIAN_CAMP
 	EndCity
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=2, (Barbarian)
 EndPlot
 BeginPlot
@@ -57097,7 +57162,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -57106,14 +57171,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1250, (Kuchum Khan)
+	Player53Culture=1250, (Kuchum)
 EndPlot
 BeginPlot
 	x=91,y=75
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=91,y=76
@@ -57125,7 +57190,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=91,y=77
@@ -57134,7 +57199,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=91,y=78
@@ -57142,7 +57207,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=91,y=79
@@ -57150,7 +57215,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=91,y=80
@@ -57158,7 +57223,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=91,y=81
@@ -57166,7 +57231,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=91,y=82
@@ -57174,13 +57239,13 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=91,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=91,y=84
@@ -57660,7 +57725,7 @@ BeginPlot
 	x=92,y=71
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -57673,7 +57738,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -57682,7 +57747,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -57690,7 +57755,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=92,y=75
@@ -57700,7 +57765,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=92,y=76
@@ -57710,7 +57775,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=92,y=77
@@ -57720,7 +57785,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1002, (Kuchum Khan)
+	Player53Culture=1002, (Kuchum)
 EndPlot
 BeginPlot
 	x=92,y=78
@@ -57728,7 +57793,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=92,y=79
@@ -57738,7 +57803,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=92,y=80
@@ -57746,7 +57811,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=92,y=81
@@ -57754,7 +57819,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=92,y=82
@@ -57762,7 +57827,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=92,y=83
@@ -57770,7 +57835,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=92,y=84
@@ -58235,14 +58300,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=72
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=73
@@ -58252,7 +58317,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=74
@@ -58260,7 +58325,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=75
@@ -58269,7 +58334,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=76
@@ -58277,7 +58342,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=77
@@ -58287,7 +58352,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=78
@@ -58297,7 +58362,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=79
@@ -58307,7 +58372,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=80
@@ -58315,7 +58380,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1250, (Kuchum Khan)
+	Player53Culture=1250, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=81
@@ -58323,7 +58388,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=82
@@ -58331,7 +58396,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=93,y=83
@@ -58832,7 +58897,7 @@ BeginPlot
 	x=94,y=70
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=71
@@ -58841,14 +58906,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=72
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=73
@@ -58858,7 +58923,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=74
@@ -58868,7 +58933,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=75
@@ -58879,7 +58944,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=76
@@ -58887,7 +58952,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=77
@@ -58897,7 +58962,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=78
@@ -58908,7 +58973,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=79
@@ -58916,7 +58981,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=80
@@ -58924,21 +58989,21 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=81
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=82
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=94,y=83
@@ -59408,7 +59473,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=71
@@ -59418,7 +59483,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=72
@@ -59426,14 +59491,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=73
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=74
@@ -59443,7 +59508,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=75
@@ -59451,7 +59516,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=76
@@ -59459,7 +59524,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum Khan)
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
@@ -59471,14 +59536,14 @@ BeginPlot
 		UnitAIType=UNITAI_FORTIFICATION
 	EndUnit
 	BeginCity
-		CityOwner=53, (Kuchum Khan)
+		CityOwner=53, (Kuchum)
 		CityName=Evenks
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
-		Player53Culture=500, (Kuchum Khan)
+		Player53Culture=500, (Kuchum)
 	EndCity
 	TeamReveal=53,
-	Player53Culture=543, (Kuchum Khan)
+	Player53Culture=543, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=77
@@ -59488,7 +59553,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=78
@@ -59498,7 +59563,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=79
@@ -59506,7 +59571,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=80
@@ -59514,21 +59579,21 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=81
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=82
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=95,y=83
@@ -60022,7 +60087,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=71
@@ -60030,7 +60095,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=72
@@ -60040,7 +60105,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=73
@@ -60048,14 +60113,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=74
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=75
@@ -60063,7 +60128,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=76
@@ -60071,7 +60136,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=77
@@ -60081,7 +60146,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=78
@@ -60092,7 +60157,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=79
@@ -60100,7 +60165,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=80
@@ -60108,21 +60173,21 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=81
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=82
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=96,y=83
@@ -60608,7 +60673,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -60621,7 +60686,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -60630,7 +60695,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=97,y=74
@@ -60638,7 +60703,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=97,y=75
@@ -60646,7 +60711,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=97,y=76
@@ -60654,7 +60719,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=97,y=77
@@ -60664,7 +60729,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=97,y=78
@@ -60676,7 +60741,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=97,y=79
@@ -60685,7 +60750,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=97,y=80
@@ -60693,13 +60758,13 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=97,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=97,y=82
@@ -61229,7 +61294,7 @@ BeginPlot
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_BARBARIAN_CAMP
 	EndCity
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=2, (Barbarian)
 EndPlot
 BeginPlot
@@ -61239,7 +61304,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -61253,7 +61318,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=98,y=74
@@ -61261,7 +61326,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=98,y=75
@@ -61269,7 +61334,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=98,y=76
@@ -61277,7 +61342,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=98,y=77
@@ -61287,7 +61352,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=98,y=78
@@ -61295,7 +61360,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=98,y=79
@@ -61305,19 +61370,19 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=98,y=80
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=1250, (Kuchum Khan)
+	Player53Culture=1250, (Kuchum)
 EndPlot
 BeginPlot
 	x=98,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=98,y=82
@@ -61882,7 +61947,7 @@ BeginPlot
 	x=99,y=72
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -61890,7 +61955,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=1250, (Kuchum Khan)
+	Player53Culture=1250, (Kuchum)
 EndPlot
 BeginPlot
 	x=99,y=74
@@ -61900,7 +61965,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=99,y=75
@@ -61910,7 +61975,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=2000, (Kuchum Khan)
+	Player53Culture=2000, (Kuchum)
 EndPlot
 BeginPlot
 	x=99,y=76
@@ -61920,7 +61985,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=99,y=77
@@ -61930,7 +61995,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=99,y=78
@@ -61938,7 +62003,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=99,y=79
@@ -61950,7 +62015,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1625, (Kuchum Khan)
+	Player53Culture=1625, (Kuchum)
 EndPlot
 BeginPlot
 	x=99,y=80
@@ -61959,7 +62024,7 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=99,y=81
@@ -61968,14 +62033,14 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=99,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=99,y=83
@@ -62485,14 +62550,14 @@ BeginPlot
 	x=100,y=72
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=73
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1125, (Kuchum Khan)
+	Player53Culture=1125, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=74
@@ -62502,7 +62567,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1500, (Kuchum Khan)
+	Player53Culture=1500, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=75
@@ -62510,7 +62575,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=76
@@ -62519,7 +62584,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=77
@@ -62529,7 +62594,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=78
@@ -62537,7 +62602,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=79
@@ -62547,7 +62612,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=80
@@ -62556,14 +62621,14 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=82
@@ -62572,7 +62637,7 @@ BeginPlot
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=100,y=83
@@ -63071,7 +63136,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=72
@@ -63079,7 +63144,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=73
@@ -63087,7 +63152,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=74
@@ -63097,7 +63162,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=75
@@ -63105,7 +63170,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=76
@@ -63113,7 +63178,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=77
@@ -63123,7 +63188,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=78
@@ -63133,7 +63198,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=79
@@ -63142,7 +63207,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=80
@@ -63150,7 +63215,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=81
@@ -63158,7 +63223,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=82
@@ -63169,13 +63234,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=83
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=101,y=84
@@ -63746,7 +63811,7 @@ BeginPlot
 	x=102,y=71
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=72
@@ -63755,7 +63820,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=73
@@ -63765,7 +63830,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=74
@@ -63775,14 +63840,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=75
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=76
@@ -63790,7 +63855,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=77
@@ -63802,7 +63867,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum Khan)
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=53, (Kuchum)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_MEDIC1
 		PromotionType=PROMOTION_SENTRY
@@ -63814,14 +63879,14 @@ BeginPlot
 		UnitAIType=UNITAI_FORTIFICATION
 	EndUnit
 	BeginCity
-		CityOwner=53, (Kuchum Khan)
+		CityOwner=53, (Kuchum)
 		CityName=Yakuts
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
-		Player53Culture=500, (Kuchum Khan)
+		Player53Culture=500, (Kuchum)
 	EndCity
 	TeamReveal=53,
-	Player53Culture=543, (Kuchum Khan)
+	Player53Culture=543, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=78
@@ -63831,35 +63896,35 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=79
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=80
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=81
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=82
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=83
@@ -63869,7 +63934,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=102,y=84
@@ -64420,7 +64485,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=72
@@ -64428,7 +64493,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=73
@@ -64436,7 +64501,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=74
@@ -64444,14 +64509,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=75
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=76
@@ -64459,7 +64524,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=77
@@ -64467,7 +64532,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=78
@@ -64478,7 +64543,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=542, (Kuchum Khan)
+	Player53Culture=542, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=79
@@ -64486,33 +64551,33 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=80
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=83
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=103,y=84
@@ -65051,7 +65116,7 @@ BeginPlot
 	RiverWEDirection=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=73
@@ -65059,14 +65124,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=74
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=75
@@ -65074,7 +65139,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=76
@@ -65082,7 +65147,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=77
@@ -65090,7 +65155,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=78
@@ -65101,34 +65166,34 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=521, (Kuchum Khan)
+	Player53Culture=521, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=79
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=80
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=81
 	TerrainType=TERRAIN_SNOW
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=82
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=104,y=83
@@ -65637,20 +65702,20 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=73
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=74
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=75
@@ -65658,7 +65723,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=76
@@ -65668,7 +65733,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=77
@@ -65676,7 +65741,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=78
@@ -65686,14 +65751,14 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=501, (Kuchum Khan)
+	Player53Culture=501, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=79
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=80
@@ -65701,7 +65766,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=81
@@ -65712,7 +65777,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=82
@@ -65720,7 +65785,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_SNOW
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=105,y=83
@@ -66239,14 +66304,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=106,y=74
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=106,y=75
@@ -66256,7 +66321,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=106,y=76
@@ -66264,7 +66329,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=106,y=77
@@ -66276,7 +66341,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=106,y=78
@@ -66286,7 +66351,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=1000, (Kuchum Khan)
+	Player53Culture=1000, (Kuchum)
 EndPlot
 BeginPlot
 	x=106,y=79
@@ -66294,7 +66359,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=106,y=80
@@ -66302,7 +66367,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 EndPlot
 BeginPlot
 	x=106,y=81
@@ -66310,7 +66375,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=106,y=82
@@ -66819,7 +66884,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=107,y=75
@@ -66828,7 +66893,7 @@ BeginPlot
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
 	TeamReveal=53,
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=107,y=76
@@ -66840,7 +66905,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -66850,7 +66915,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -66860,21 +66925,21 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=625, (Kuchum Khan)
+	Player53Culture=625, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
 	x=107,y=79
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=0
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=107,y=80
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=1
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 EndPlot
 BeginPlot
 	x=107,y=81
@@ -67448,7 +67513,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -67476,7 +67541,7 @@ BeginPlot
 		BuildingType=BUILDING_OBELISK
 		BuildingType=BUILDING_BARBARIAN_CAMP
 	EndCity
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=2, (Barbarian)
 EndPlot
 BeginPlot
@@ -67484,7 +67549,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=2
 	TerrainType=TERRAIN_TUNDRA
 	PlotType=2
-	Player53Culture=500, (Kuchum Khan)
+	Player53Culture=500, (Kuchum)
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -70804,7 +70869,7 @@ BeginPlot
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa Ieyasu)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -70812,7 +70877,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa)
+		UnitType=UNIT_WARRIOR_ASIAN, UnitOwner=6, (Tokugawa Ieyasu)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -70820,7 +70885,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_FAREAST_SETTLER, UnitOwner=6, (Tokugawa)
+		UnitType=UNIT_FAREAST_SETTLER, UnitOwner=6, (Tokugawa Ieyasu)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -96826,6 +96891,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		FacingDirection=4
@@ -97441,6 +97508,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -97455,6 +97524,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -97922,7 +97993,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_NATIVE_WARRIOR, UnitOwner=19, (Montezuma)
+		UnitType=UNIT_NATIVE_WARRIOR, UnitOwner=19, (Moctezuma II)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -97930,7 +98001,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_NATIVE_WARRIOR, UnitOwner=19, (Montezuma)
+		UnitType=UNIT_NATIVE_WARRIOR, UnitOwner=19, (Moctezuma II)
 		Level=1, Experience=3
 		PromotionType=PROMOTION_AID_ASSAULT1
 		PromotionType=PROMOTION_AID_RANGED1
@@ -97938,7 +98009,7 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_NATIVE_AMERICAN_SETTLER, UnitOwner=19, (Montezuma)
+		UnitType=UNIT_NATIVE_AMERICAN_SETTLER, UnitOwner=19, (Moctezuma II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -99444,6 +99515,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -99458,6 +99531,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -99504,6 +99579,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -99518,6 +99595,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -100642,6 +100721,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -100656,6 +100737,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -100707,6 +100790,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -100721,6 +100806,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -102712,6 +102799,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -102726,6 +102815,8 @@ BeginPlot
 		PromotionType=PROMOTION_SENTRY
 		PromotionType=PROMOTION_SENTRY2
 		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
 		PromotionType=PROMOTION_LEADERSHIP
 		PromotionType=PROMOTION_IRREGULAR_1
 		PromotionType=PROMOTION_AID_ASSAULT1
@@ -103870,21 +103961,21 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_MAYA_WARRIOR, UnitOwner=41, (Pacal)
+		UnitType=UNIT_MAYA_WARRIOR, UnitOwner=41, (Pacal II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_MAYA_WARRIOR, UnitOwner=41, (Pacal)
+		UnitType=UNIT_MAYA_WARRIOR, UnitOwner=41, (Pacal II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
 		FacingDirection=4
 		UnitAIType=UNITAI_ATTACK
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=41, (Pacal)
+		UnitType=UNIT_SETTLER, UnitOwner=41, (Pacal II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4

@@ -319,6 +319,14 @@
 		</German>
 	</TEXT>	
 	<TEXT>
+		<Tag>TXT_KEY_CIVICOPTION_ABBR_KOMINTERN</Tag>
+		<English>Comintern</English>
+		<French>Comintern</French>
+		<German>Comintern</German>
+		<Italian>Comintern</Italian>
+		<Spanish>Comintern</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_CIVIC_ASPECT</Tag>
 		<English>Current Dogma: %s1_Aspect</English>
 		<German>

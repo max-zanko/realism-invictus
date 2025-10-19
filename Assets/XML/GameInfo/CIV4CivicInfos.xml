@@ -208,14 +208,6 @@
 				  <iFlavor>3</iFlavor>
 				</Flavor>
 				<Flavor>
-				  <FlavorType>FLAVOR_GOLD</FlavorType>
-				  <iFlavor>-3</iFlavor>
-				</Flavor>
-				<Flavor>
-				  <FlavorType>FLAVOR_CULTURE</FlavorType>
-				  <iFlavor>-3</iFlavor>
-				</Flavor>
-				<Flavor>
 				  <FlavorType>FLAVOR_MONARCHY</FlavorType>
 				  <iFlavor>3</iFlavor>
 				</Flavor>
@@ -448,10 +440,6 @@
 				  <iFlavor>2</iFlavor>
 				</Flavor>
 				<Flavor>
-				  <FlavorType>FLAVOR_CULTURE</FlavorType>
-				  <iFlavor>2</iFlavor>
-				</Flavor>
-				<Flavor>
 				  <FlavorType>FLAVOR_RELIGION</FlavorType>
 				  <iFlavor>-3</iFlavor>
 				</Flavor>
@@ -467,6 +455,10 @@
 				  <FlavorType>FLAVOR_REPUBLIC</FlavorType>
 				  <iFlavor>3</iFlavor>
 				</Flavor>
+				<Flavor>
+				  <FlavorType>FLAVOR_GROWTH</FlavorType>
+				  <iFlavor>-2</iFlavor>
+				</Flavor>				
 			</Flavors>
 		</CivicInfo>
 		<CivicInfo>
@@ -859,7 +851,7 @@
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
 			<iStateReligionGreatPeopleRateModifier>0</iStateReligionGreatPeopleRateModifier>
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
-			<iNumCitiesMaintenanceModifier>-25</iNumCitiesMaintenanceModifier>
+			<iNumCitiesMaintenanceModifier>-40</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
 			<iExtraHealth>0</iExtraHealth>
 			<iExtraHappiness>0</iExtraHappiness>
@@ -1679,7 +1671,7 @@
 			</CapitalYieldModifiers>
 			<TradeYieldModifiers/>
 			<CommerceModifiers>
-				<iCommerce>20</iCommerce>
+				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
@@ -2815,10 +2807,34 @@
 					<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType>
 					<ImprovementYields>
 						<iYield>0</iYield>
-						<iYield>0</iYield>
+						<iYield>2</iYield>
 						<iYield>0</iYield>
 					</ImprovementYields>
 				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>2</iYield>
+						<iYield>0</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_PRECIOUS</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>2</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_SPAIN</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>2</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>				
 			</ImprovementYieldChanges>
 			<SpecialistYieldChanges>
 				<SpecialistYieldChange>

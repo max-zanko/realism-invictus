@@ -1324,6 +1324,9 @@
 		<ArtRef Name="building:LSYSTEM_SHINTO_TEMPLE">
 			<Scale>0.7</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_POTTERY_SHOP">
+			<Scale>0.7</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_WELL">
 			<Scale>0.7</Scale>
 		</ArtRef>
@@ -3709,11 +3712,6 @@
 			<Attribute Class="Rotation">90,270</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_GRANARY">
-			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Modern_granary/modern_granary.nif</Attribute>
-			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
-			<Scale>0.9</Scale>
-		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_3x1">
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>1.0</Scale>
@@ -4460,9 +4458,6 @@
 		<ArtRef Name="building:LSYSTEM_FASHION">
 			<Scale>0.8</Scale>
 		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_POTTERY_SHOP">
-			<Scale>1.10</Scale>
-		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_CEMENT">
 			<Scale>1.70</Scale>
 		</ArtRef>		
@@ -4549,9 +4544,6 @@
 			<Attribute Class="ArtStyle">ARTSTYLE_ASIAN,ARTSTYLE_MONGOLIA</Attribute>
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/theatre/theatre_fareast.nif</Attribute>
 			<Scale>1.2</Scale>
-		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_OPERA">
-			<Scale>1.3</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_OPERA">
 			<Scale>1.3</Scale>
@@ -4648,6 +4640,34 @@
 			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_AFRICAN,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT,!ARTSTYLE_GRECO_ROMAN,!ARTSTYLE_SOUTH_EUROPEAN,!ARTSTYLE_ASIAN,!ARTSTYLE_INDIA,!ARTSTYLE_MONGOLIA,!ARTSTYLE_EUROPEAN,ARTSTYLE_MAGYAR,!ARTSTYLE_RUSSIAN,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_NATIVE,!ARTSTYLE_BARBARIAN</Attribute>
 			<Scale>1.15</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_LENDER">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_GRECO_ROMAN,!ARTSTYLE_SOUTH_EUROPEAN,!ARTSTYLE_EUROPEAN,!ARTSTYLE_MAGYAR,!ARTSTYLE_RUSSIAN,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Scale>0.6</Scale>
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_LENDER">
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN,ARTSTYLE_SOUTH_EUROPEAN,ARTSTYLE_EUROPEAN,ARTSTYLE_MAGYAR,ARTSTYLE_RUSSIAN</Attribute>
+			<Scale>0.6</Scale>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Pluto_lender/money_we.nif</Attribute>
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_LENDER">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Scale>0.6</Scale>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Pluto_lender/money_me.nif</Attribute>
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_COUNTING">
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_GRECO_ROMAN,!ARTSTYLE_SOUTH_EUROPEAN,!ARTSTYLE_EUROPEAN,!ARTSTYLE_MAGYAR,!ARTSTYLE_RUSSIAN,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT</Attribute>
+			<Scale>0.7</Scale>
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_COUNTING">
+			<Attribute Class="ArtStyle">ARTSTYLE_GRECO_ROMAN,ARTSTYLE_SOUTH_EUROPEAN,ARTSTYLE_EUROPEAN,ARTSTYLE_MAGYAR,ARTSTYLE_RUSSIAN</Attribute>
+			<Scale>0.7</Scale>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Pluto_counting/count_we.nif</Attribute>
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_COUNTING">
+			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>
+			<Scale>0.7</Scale>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Pluto_counting/count_me.nif</Attribute>
+		</ArtRef>			
 		<ArtRef Name="building:LSYSTEM_BARRACKS">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN,ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT,ARTSTYLE_INDIA</Attribute>
@@ -5540,6 +5560,11 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>0.4</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_OPERA">
+			<Scale>1.3</Scale>
+			<Attribute Class="Rotation">90,270</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_RUSSIAN</Attribute>			
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_PLATOS_ACADEMY">
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>2.15</Scale>
@@ -5945,6 +5970,11 @@
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Scale>1.3</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_GRANARY">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Modern_granary/modern_granary.nif</Attribute>
+			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
+			<Scale>1.0</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_TEXTILE_MILL1">
 			<Attribute Class="Rotation">0,180</Attribute>		
 			<Scale>0.6</Scale>

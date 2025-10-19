@@ -326,6 +326,8 @@ public:
 	void setInitialNumPlayers(int iNewValue);
 	int getAheadOfTimeEra() const;
 	void setAheadOfTimeEra( const int newAheadOfTimeEra );
+	int getAddedResearchModifier() const;
+	void setAddedResearchModifier( const int newAddedResearchModifier );	
 	int getForcedStyle() const;
 	void setForcedStyle(int iNewValue);
 

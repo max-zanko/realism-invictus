@@ -593,8 +593,10 @@ public:
 	
 	int getInitialNumPlayers() const;																	// Exposed to Python
 	void setInitialNumPlayers(int iNewValue);
-	int getAheadOfTimeEra() const;
-	void setAheadOfTimeEra( const int newAheadOfTimeEra );
+	int getAheadOfTimeEra() const;																		// Exposed to Python
+	void setAheadOfTimeEra( const int newAheadOfTimeEra );												// Exposed to Python
+	int getAddedResearchModifier() const;																// Exposed to Python
+	void setAddedResearchModifier( const int newAddedResearchModifier );								// Exposed to Python
 	int getCivicAspect() const;
 	void setCivicAspect( const int newAheadOfTimeEra );	
 	int getForcedStyle() const;
@@ -686,6 +688,7 @@ protected:
 	int m_iGlobalWarmingIndex;	// K-Mod
 	int m_iInitialNumPlayers;
 	int m_iAheadOfTimeEra;
+	int m_iAddedResearchModifier;	
 	int m_iCivicAspect;	
 	int m_iGwEventTally;		// K-Mod
 	// MOD - START - Graphical Paging (45deg)

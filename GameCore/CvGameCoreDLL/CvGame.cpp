@@ -485,6 +485,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iGwEventTally = -1; // K-Mod (-1 means Gw tally has not been activated yet)
 	m_iInitialNumPlayers = 0;
 	m_iAheadOfTimeEra = 0;
+	m_iAddedResearchModifier = 0;	
 	m_iCivicAspect = -1;	
 	// MOD - START - Graphical Paging (45deg)
 	m_iResolutionX = 1024;
@@ -9192,6 +9193,7 @@ void CvGame::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iGlobalWarmingIndex); // K-Mod
 	pStream->Read(&m_iInitialNumPlayers);
 	pStream->Read(&m_iAheadOfTimeEra);	
+	pStream->Read(&m_iAddedResearchModifier);		
 	pStream->Read(&m_iCivicAspect);	
 	pStream->Read(&m_iGwEventTally); // K-Mod
 
@@ -9446,6 +9448,7 @@ void CvGame::write(FDataStreamBase* pStream)
 	pStream->Write(m_iGlobalWarmingIndex); // K-Mod
 	pStream->Write(m_iInitialNumPlayers);
 	pStream->Write(m_iAheadOfTimeEra);
+	pStream->Write(m_iAddedResearchModifier);	
 	pStream->Write(m_iCivicAspect);		
 	pStream->Write(m_iGwEventTally); // K-Mod
 
@@ -10870,6 +10873,17 @@ void CvGame::setAheadOfTimeEra( const int newAheadOfTimeEra )
 	FAssert(newAheadOfTimeEra >= 0);
 	FAssert(newAheadOfTimeEra <= 11);
 	m_iAheadOfTimeEra = newAheadOfTimeEra;
+}
+
+int CvGame::getAddedResearchModifier() const
+{
+	return m_iAddedResearchModifier;
+}
+
+void CvGame::setAddedResearchModifier( const int newAddedResearchModifier )			
+{
+	FAssert(newAddedResearchModifier > -100);
+	m_iAddedResearchModifier = newAddedResearchModifier;
 }
 
 int CvGame::getCivicAspect() const

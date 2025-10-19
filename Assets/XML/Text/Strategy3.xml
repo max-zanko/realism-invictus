@@ -2221,4 +2221,14 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<English>[COLOR_BUILDING_TEXT]Communist Dogmas[COLOR_REVERT] are enforced by [COLOR_HIGHLIGHT_TEXT]Comintern[COLOR_REVERT] votes, giving an additional effect for Planned Economy civic.</English>
 		<German>Der [COLOR_BUILDING_TEXT]Comintern[COLOR_REVERT] l&#246;st [COLOR_HIGHLIGHT_TEXT]diplomatische[COLOR_REVERT] Wahlen aus. Er gew&#228;hrleistet, dass Sie bei diesen Wahlen kandidieren, und erh&#246;ht die Chancen auf den Erhalt eines [COLOR_UNIT_TEXT]Gro&#223;en Spionen[COLOR_REVERT].</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLUTOCRACY_STRATEGY</Tag>
+		<English>[COLOR_BUILDING_TEXT]Plutocracy[COLOR_REVERT] allows several types of successive buildings offering a boost of gold revenues: [COLOR_HIGHLIGHT_TEXT]Moneylenders[COLOR_REVERT], [COLOR_HIGHLIGHT_TEXT]Counting Houses[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Investment Funds[COLOR_REVERT].</English>
+		<German>[COLOR_BUILDING_TEXT]Plutokratie[COLOR_REVERT] ermöglicht mehrere Arten von aufeinanderfolgenden Gebäuden, die eine Steigerung der Goldeinnahmen bieten: [COLOR_HIGHLIGHT_TEXT]Geldverleiher[COLOR_REVERT], [COLOR_HIGHLIGHT_TEXT]Kontor[COLOR_REVERT] und [COLOR_HIGHLIGHT_TEXT]Investmentfonds[COLOR_REVERT].</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ENGLISH_STOCK_EXCHANGE_STRATEGY</Tag>
+		<English>A [COLOR_BUILDING_TEXT]Insurance Company[COLOR_REVERT], the English replacement for a [COLOR_BUILDING_TEXT]Bank[COLOR_REVERT], increases a city's production of wealth even more than a [COLOR_BUILDING_TEXT]Bank[COLOR_REVERT].</English>
+		<German>Die englische [COLOR_BUILDING_TEXT]Versicherungsgesellschaft[COLOR_REVERT] ersetzt die [COLOR_BUILDING_TEXT]Bank[COLOR_REVERT], bewirkt jedoch einen noch gr&#246;&#223;eren Anstieg des Wohlstands einer Stadt.</German>
+	</TEXT>	
 </Civ4GameText>

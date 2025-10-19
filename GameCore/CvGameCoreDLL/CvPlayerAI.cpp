@@ -10790,7 +10790,7 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 						iValue += iTempValue;
 					}*/
 					// K-Mod. Similar, but much better. (maybe)
-					const int iBaseValue = 30;
+					const int iBaseValue = 45;
 					int iUnitValue = 0;
 					// MOD - START - Advanced Unit Prerequisites (Bonus)
 					for (int iPre = 0; iPre < kLoopUnit.getNumPrereqAndBonuses(); iPre++)
@@ -11311,7 +11311,7 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 		UnitClassTypes eLoopUnitClass = (UnitClassTypes)kBonus.getRelatedUnitClasses(iRel);
 		UnitTypes eLoopUnit = ((UnitTypes)kCivilization.getCivilizationUnits(eLoopUnitClass));
 
-		if (eLoopUnit != NO_BUILDING)
+		if (eLoopUnit != NO_UNIT)
 		{
 			const CvUnitInfo& kLoopUnit = GC.getUnitInfo(eLoopUnit);
 

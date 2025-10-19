@@ -638,8 +638,15 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		{
 			if(pLoopCity->isEpidemic())
 			{
-				//iTemp += GC.getDefineINT("EPIDEMIC_TRADE_RATE");
-				iTemp += kHandicap.getEpidemicTradeRouteRate();
+				if (pLoopCity->getOwnerINLINE() == city.getOwnerINLINE())
+				{
+					iTemp += kHandicap.getEpidemicTradeRouteRate() / 2;
+				}
+				else
+				{
+					//iTemp += GC.getDefineINT("EPIDEMIC_TRADE_RATE");
+					iTemp += kHandicap.getEpidemicTradeRouteRate();					
+				}
 			}
 		}
 	}

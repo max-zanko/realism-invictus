@@ -1328,6 +1328,9 @@ Dynamic ={
 							[["CIVIC_REPUBLIC"],
 							["", "TXT_KEY_CIV_KOREA_ARE_DESC", "", "KEY_SHORT", "KEY_ADJ", "are", "1"]],
 							
+							[["CIVIC_HEREDITARY_RULE", "ERA_INDUSTRIAL"],
+							["", "TXT_KEY_CIV_KOREA_MON_DESC", "", "KEY_SHORT", "KEY_ADJ", "imo", "1"]],
+							
 							[["CIVIC_HEREDITARY_RULE", "ERA_RENAISSANCE"],
 							["", "TXT_KEY_CIV_KOREA_MON_DESC", "", "KEY_SHORT", "KEY_ADJ", "rmo", "1"]],
 							

@@ -76385,7 +76385,7 @@
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_MONARCHY</FlavorType>
-					<iFlavor>5</iFlavor>
+					<iFlavor>7</iFlavor>
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -131602,7 +131602,7 @@
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_MONARCHY</FlavorType>
-					<iFlavor>2</iFlavor>
+					<iFlavor>5</iFlavor>
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>

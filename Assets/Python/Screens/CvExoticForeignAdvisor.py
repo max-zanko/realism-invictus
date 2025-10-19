@@ -568,6 +568,11 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 			fcHeaderText = BugUtil.getPlainText("TXT_KEY_FOREIGN_ADVISOR_POSSIBLE_FAV_CIVICS")
 		else:
 			fcHeaderText = BugUtil.getPlainText("TXT_KEY_PEDIA_FAV_CIVIC")
+			
+		if self.areThereCommunists():
+			comHeaderText = BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_KOMINTERN")
+		else:
+			comHeaderText = ""
 		
 		for headerText in (BugUtil.getPlainText("TXT_KEY_FOREIGN_ADVISOR_ABBR_LEADER"),
 						   BugUtil.getPlainText("TXT_KEY_FOREIGN_ADVISOR_ABBR_ATTITUDE"),
@@ -580,7 +585,9 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_ECONOMY"),
 						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_RELIGION"),
 						   "",
-						   fcHeaderText):
+						   fcHeaderText,
+						   "",
+						   comHeaderText):
 			itemName = self.getNextWidgetName()
 			screen.attachTextGFC(headerPanelName, itemName, headerText, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
@@ -722,8 +729,10 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 				screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
 			
 			# Civics
-			for nCivicOption in range (gc.getNumCivicOptionInfos()):
+			bComintern = false
+			for nCivicOption in range (gc.getNumCivicOptionInfos() - 1):
 				nCivic = objLoopPlayer.getCivics (nCivicOption)
+				if (gc.getCivicInfo(nCivic).isAffectedByAspects()): bComintern = true 
 				buttonName = self.getNextWidgetName()
 				screen.attachImageButton (infoPanelName, buttonName, gc.getCivicInfo (nCivic).getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nCivic, 1, False)
 
@@ -769,6 +778,17 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 						screen.attachTextGFC(infoPanelName, itemName, szDiplo, FontTypes.GAME_FONT, 
 								*BugDll.widgetVersion(2, "WIDGET_LEADERHEAD_RELATIONS", iLoopPlayer, self.iActiveLeader, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader))
 						#screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
+			else:
+				screen.attachImageButton (infoPanelName, "", "Art/BUG/QuestionMark.dds", GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
+						
+			# Comintern Doctrine if applicable
+			if (bComintern == true):
+				screen.attachTextGFC(infoPanelName, "", " ", FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)	
+				nComCivic = objLoopPlayer.getCivics (gc.getNumCivicOptionInfos() - 1)
+				
+				objCivicInfo = gc.getCivicInfo (nComCivic)
+				screen.attachImageButton (infoPanelName, "", objCivicInfo.getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nComCivic, 1, False)			
+				
 
 	def calculateTrade (self, nPlayer, nTradePartner):
 		# Trade status...
@@ -1439,6 +1459,8 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 			for i in self.ORDER_LIST:
 				width_list.append(CyInterface().determineWidth(localText.getText(self.TXT_KEY_DICT[i], ()).upper()) + 20)
 			total_width = sum(width_list) + CyInterface().determineWidth(localText.getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper()) + 20;
+			if (total_width > self.X_EXIT):
+				total_width = self.X_EXIT
 
 			for i in width_list:
 				self.LABEL_WIDTH_LIST.append((self.X_EXIT * i + total_width/2) / total_width)
@@ -1470,9 +1492,18 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		return 1
 ## Platy Foreign End ##
 
+	def areThereCommunists(self):
+		bCommunists = false
+		for iLoopPlayer in range(gc.getMAX_PLAYERS()):
+			if (gc.getPlayer(iLoopPlayer).isAlive()):
+				for nCivicOption in range (gc.getNumCivicOptionInfos() - 1):
+					nCivic = gc.getPlayer(iLoopPlayer).getCivics (nCivicOption)
+					if (gc.getCivicInfo(nCivic).isAffectedByAspects()): 
+						bCommunists = true
+		return bCommunists
+
 def smallText(text):
 	return u"<font=2>%s</font>" % text
 
 def smallSymbol(symbol):
 	return smallText(FontUtil.getChar(symbol))
-

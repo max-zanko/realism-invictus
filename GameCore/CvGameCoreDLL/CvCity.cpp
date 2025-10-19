@@ -14122,7 +14122,14 @@ int CvCity::getEpidemicProbability(int iExtra) const
 			if(pLoopCity->isEpidemic())
 			{
 				//iProbability += GC.getDefineINT("EPIDEMIC_TRADE_RATE");
-				iProbability += kHandicap.getEpidemicTradeRouteRate();
+				if (pLoopCity->getOwnerINLINE() == getOwnerINLINE())
+				{
+					iProbability += kHandicap.getEpidemicTradeRouteRate() / 2;
+				}
+				else
+				{
+					iProbability += kHandicap.getEpidemicTradeRouteRate();
+				}
 			}
 		}
 	}

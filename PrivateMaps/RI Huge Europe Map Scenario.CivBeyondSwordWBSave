@@ -37,7 +37,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=2, (Alexander)
+	TeamID=2, (Alexander III the Great)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -62,7 +62,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=7, (Tigranes II the Great)
+	TeamID=7, (Tigranes II)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -102,7 +102,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=15, (Carlos V)
+	TeamID=15, (Carlos I)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -112,7 +112,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=17, (Stefen I of Hungary)
+	TeamID=17, (Stephen I the Saint)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -127,7 +127,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=20, (Jan de Witt)
+	TeamID=20, (Johan de Witt)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -142,7 +142,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=23, (Mannerheim)
+	TeamID=23, (Carl Mannerheim)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -157,7 +157,7 @@ BeginTeam
 	RevealMap=0
 EndTeam
 BeginTeam
-	TeamID=26, (Durrani)
+	TeamID=26, (Ahmad Shah Durrani)
 	AtWar=77, (Barbarian)
 	RevealMap=0
 EndTeam
@@ -415,12 +415,12 @@ BeginTeam
 	TeamID=77, (Barbarian)
 	ContactWithTeam=0, (Hatshepsut)
 	ContactWithTeam=1, (Cyrus II)
-	ContactWithTeam=2, (Alexander)
+	ContactWithTeam=2, (Alexander III the Great)
 	ContactWithTeam=3, (Ashoka)
 	ContactWithTeam=4, (Julius Caesar)
 	ContactWithTeam=5, (Timur)
 	ContactWithTeam=6, (Hannibal Barca)
-	ContactWithTeam=7, (Tigranes II the Great)
+	ContactWithTeam=7, (Tigranes II)
 	ContactWithTeam=8, (Elizabeth I)
 	ContactWithTeam=9, (Gustav II Adolf)
 	ContactWithTeam=10, (Louis XIV)
@@ -428,18 +428,18 @@ BeginTeam
 	ContactWithTeam=12, (Genghis Khan)
 	ContactWithTeam=13, (Ivan III)
 	ContactWithTeam=14, (Bilge Khagan)
-	ContactWithTeam=15, (Carlos V)
+	ContactWithTeam=15, (Carlos I)
 	ContactWithTeam=16, (Otto von Bismarck)
-	ContactWithTeam=17, (Stefen I of Hungary)
+	ContactWithTeam=17, (Stephen I the Saint)
 	ContactWithTeam=18, (Casimir III)
 	ContactWithTeam=19, (Yusuf ibn Tashfin)
-	ContactWithTeam=20, (Jan de Witt)
+	ContactWithTeam=20, (Johan de Witt)
 	ContactWithTeam=21, (Brian Boru)
 	ContactWithTeam=22, (Hammurabi)
-	ContactWithTeam=23, (Mannerheim)
+	ContactWithTeam=23, (Carl Mannerheim)
 	ContactWithTeam=24, (Mithridates VI Eupator)
 	ContactWithTeam=25, (Joao II)
-	ContactWithTeam=26, (Durrani)
+	ContactWithTeam=26, (Ahmad Shah Durrani)
 	ContactWithTeam=27, (Bohdan Khmelnytsky)
 	ContactWithTeam=28, (Pericles)
 	ContactWithTeam=29, (Akbar I)
@@ -492,12 +492,12 @@ BeginTeam
 	ContactWithTeam=76, ()
 	AtWar=0, (Hatshepsut)
 	AtWar=1, (Cyrus II)
-	AtWar=2, (Alexander)
+	AtWar=2, (Alexander III the Great)
 	AtWar=3, (Ashoka)
 	AtWar=4, (Julius Caesar)
 	AtWar=5, (Timur)
 	AtWar=6, (Hannibal Barca)
-	AtWar=7, (Tigranes II the Great)
+	AtWar=7, (Tigranes II)
 	AtWar=8, (Elizabeth I)
 	AtWar=9, (Gustav II Adolf)
 	AtWar=10, (Louis XIV)
@@ -505,18 +505,18 @@ BeginTeam
 	AtWar=12, (Genghis Khan)
 	AtWar=13, (Ivan III)
 	AtWar=14, (Bilge Khagan)
-	AtWar=15, (Carlos V)
+	AtWar=15, (Carlos I)
 	AtWar=16, (Otto von Bismarck)
-	AtWar=17, (Stefen I of Hungary)
+	AtWar=17, (Stephen I the Saint)
 	AtWar=18, (Casimir III)
 	AtWar=19, (Yusuf ibn Tashfin)
-	AtWar=20, (Jan de Witt)
+	AtWar=20, (Johan de Witt)
 	AtWar=21, (Brian Boru)
 	AtWar=22, (Hammurabi)
-	AtWar=23, (Mannerheim)
+	AtWar=23, (Carl Mannerheim)
 	AtWar=24, (Mithridates VI Eupator)
 	AtWar=25, (Joao II)
-	AtWar=26, (Durrani)
+	AtWar=26, (Ahmad Shah Durrani)
 	AtWar=27, (Bohdan Khmelnytsky)
 	AtWar=28, (Pericles)
 	AtWar=29, (Akbar I)
@@ -592,6 +592,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	ScriptData=(dp1
 S'lUsedCityNames'
@@ -621,464 +622,474 @@ aVQurtuba
 p14
 aVKartuba
 p15
-aVCordova
+aVCordoue
 p16
-aVCork
+aVCordova
 p17
-aVCorcaigh
+aVCork
 p18
-aVGalway
+aVCorcaigh
 p19
-aVEire
+aVGalway
 p20
-aVGalvia
+aVEire
 p21
-aVDun Bhun na Gaillimhe
+aVGalvia
 p22
-aVIlercavones
+aVGaillimh
 p23
-aVBarcelona
+aVDun Bhun na Gaillimhe
 p24
-aVBarshaluna
+aVIlercavones
 p25
-aVBarkinon
+aVBarcelona
 p26
-aVBarcino
+aVBarshaluna
 p27
-aVDal Riata
+aVBarkinon
 p28
-aVGlasgow
+aVBarcelone
 p29
-aVGlas Caomh
+aVBarcino
 p30
-aVCathures
+aVDal Riata
 p31
-aVPicts
+aVGlasgow
 p32
-aVAberdeen
+aVGlasgovie
 p33
-aVAberdonia
+aVGlasgovia
 p34
-aVApardion
+aVGlas Caomh
 p35
-aVObar Dheathain
+aVCathures
 p36
-aVBelgae
+aVPicts
 p37
-aVGhent
+aVAberdeen
 p38
-aVGanda
+aVAberdonia
 p39
-aVGand
+aVApardion
 p40
-aVGent
+aVObar Dheathain
 p41
-aVGandavum
+aVBelgae
 p42
-aVCimbri
+aVGhent
 p43
-aVMarseille
+aVGanda
 p44
-aVMassalia
+aVGand
 p45
-aVAllobroges
+aVGent
 p46
-aVGeneva
+aVGandavum
 p47
-aVGenava
+aVCimbri
 p48
-aVGenf
+aVMarseille
 p49
-aVGinevra
+aVMassalia
 p50
-aVHelvetii
+aVMarsella
 p51
-aVBern
+aVAllobroges
 p52
-aVNorici
+aVGeneva
 p53
-aVMunich
+aVGenava
 p54
-aVMonakho
+aVGenf
 p55
-aVMunchen
+aVGinevra
 p56
-aVMonacum
+aVHelvetii
 p57
-aVLibyan
+aVBern
 p58
-aVTripoli
+aVNorici
 p59
-aVTarabulus
+aVMunich
 p60
-aVTrables
+aVMonakho
 p61
-aVOea
+aVMunchen
 p62
-aVTripolis
+aVMonacum
 p63
-aVTrablusgarp
+aVLibyan
 p64
-aVOyat
+aVTripoli
 p65
-aVDawi Sami
+aVTarabulus
 p66
-aVTrondheim
+aVTrables
 p67
-aVNidrosia
+aVOea
 p68
-aVNidaros
+aVTripolis
 p69
-aVSyracuse
+aVTrablusgarp
 p70
-aVSyrakus
+aVOyat
 p71
-aVSyrakousai
+aVDawi Sami
 p72
-aVSyracusae
+aVTrondheim
 p73
-aVSiracusa
+aVNidrosia
 p74
-aVVestfold
+aVNidaros
 p75
-aVOslo
+aVSyracuse
 p76
-aVChristiania
+aVSyrakus
 p77
-aVAsloa
+aVSyrakousai
 p78
-aVJutes
+aVSyracusae
 p79
-aVCopenhagen
+aVSiracusa
 p80
-aVHafnia
+aVVestfold
 p81
-aVIllyria
+aVOslo
 p82
-aVShkoder
+aVChristiania
 p83
-aVSkodra
+aVAsloa
 p84
-aVIskodra
+aVJutes
 p85
-aVScodra
+aVCopenhagen
 p86
-aVScutari
+aVHafnia
 p87
-aVCyrene
+aVIllyria
 p88
-aVBarca
+aVShkoder
 p89
-aVBarqah
+aVSkodra
 p90
-aVBarka
+aVIskodra
 p91
-aVSparta
+aVScodra
 p92
-aVGepids
+aVScutari
 p93
-aVBelgrade
+aVCyrene
 p94
-aVSingidun
+aVBarca
 p95
-aVWiessenburg
+aVBarqah
 p96
-aVNándorfehérvár
+aVBarka
 p97
-aVSingidunum
+aVGepids
 p98
-aVLithuanians
+aVBelgrade
 p99
-aVVilnius
+aVSingidun
 p100
-aVWilna
+aVWiessenburg
 p101
-aVUlu Sehir
+aVNándorfehérvár
 p102
-aVVilna
+aVSingidunum
 p103
-aVWilno
+aVLithuanians
 p104
-aVGetae
+aVVilnius
 p105
-aVSilistra
+aVWilna
 p106
-aVDorystolon
+aVUlu Sehir
 p107
-aVSilistre
+aVVilna
 p108
-aVDurostorum
+aVWilno
 p109
-aVLivonians
+aVGetae
 p110
-aVRiga
+aVSilistra
 p111
-aVRyga
+aVDorystolon
 p112
-aVIngrians
+aVSilistre
 p113
-aVSt. Petersburg
+aVDurostorum
 p114
-aVPietari
+aVLivonians
 p115
-aVPetropolis
+aVRiga
 p116
-aVLeningrad
+aVRyga
 p117
-aVPetrograd
+aVIngrians
 p118
-aVPetroburgum
+aVSt. Petersburg
 p119
-aVDregovichi
+aVPietari
 p120
-aVMinsk
+aVPetropolis
 p121
-aVMengau
+aVLeningrad
 p122
-aVMinscum
+aVPetrograd
 p123
-aVMinskas
+aVPetroburgum
 p124
-aVByzantion
+aVDregovichi
 p125
-aVConstantinople
+aVMinsk
 p126
-aVKonstantinopel
+aVMengau
 p127
-aVKostantiniyye
+aVMinscum
 p128
-aVTsargrad
+aVMinskas
 p129
-aVMiklagardr
+aVByzantion
 p130
-aVIstanbul
+aVConstantinople
 p131
-aVKonstantinoupolis
+aVKonstantinopel
 p132
-aVRhakotis
+aVKostantiniyye
 p133
-aVAlexandria
+aVTsargrad
 p134
-aVAl-Iskandariyyah
+aVMiklagardr
 p135
-aVIskenderiye
+aVIstanbul
 p136
-aVGordion
+aVKonstantinoupolis
 p137
-aVGordium
+aVRhakotis
 p138
-aVYassihuyuk
+aVAlexandria
 p139
-aVScythian
+aVAl-Iskandariyyah
 p140
-aVKorsun
+aVIskenderiye
 p141
-aVTheoderichshafen
+aVGordion
 p142
-aVChersonesos
+aVGordium
 p143
-aVAqyar
+aVYassihuyuk
 p144
-aVChersonesus
+aVScythian
 p145
-aVSevastopol
+aVKorsun
 p146
-aVTarsus
+aVTheoderichshafen
 p147
-aVTarson
+aVChersonesos
 p148
-aVPhoenician
+aVAqyar
 p149
-aVTyre
+aVChersonesus
 p150
-aVTyros
+aVSevastopol
 p151
-aVUgarit
+aVTarsus
 p152
-aVLatakia
+aVTarson
 p153
-aVal-Ladhiqiyyah
+aVPhoenician
 p154
-aVLaodicea
+aVTyre
 p155
-aVRamitha
+aVTyros
 p156
-aVLaodikeia
+aVUgarit
 p157
-aVLazkiye
+aVLatakia
 p158
-aVKolchs
+aVal-Ladhiqiyyah
 p159
-aVSukhumi
+aVLaodicea
 p160
-aVTskhumi
+aVRamitha
 p161
-aVDioscurias
+aVLaodikeia
 p162
-aVSohumkale
+aVLazkiye
 p163
-aVSebastopolis
+aVKolchs
 p164
-aVArameans
+aVSukhumi
 p165
-aVPalmyra
+aVTskhumi
 p166
-aVTadmor
+aVDioscurias
 p167
-aVKartvelians
+aVSohumkale
 p168
-aVTbilisi
+aVSebastopolis
 p169
-aVTiflis
+aVArameans
 p170
-aVTriphelis
+aVPalmyra
 p171
-aVSamara
+aVTadmor
 p172
-aVKuybyshev
+aVKartvelians
 p173
-aVAssyrian
+aVTbilisi
 p174
-aVNineveh
+aVTiflis
 p175
-aVMosul
+aVTriphelis
 p176
-aVBanu Hanifa
+aVSamara
 p177
-aVRiyadh
+aVKuybyshev
 p178
-aVChaldeans
+aVAssyrian
 p179
-aVBasra
+aVNineveh
 p180
-aVUr
+aVMosul
 p181
-aVAlexandria Charax
+aVBanu Hanifa
 p182
-aVDurine
+aVRiyadh
 p183
-aVCharax
+aVChaldeans
 p184
-aVCharax Spasinu
+aVBasra
 p185
-aVYekaterinburg
+aVUr
 p186
-aVSverdlovsk
+aVAlexandria Charax
 p187
-aVAramil
+aVDurine
 p188
-aVCatharinoburgum
+aVCharax
 p189
-aVSelkups
+aVCharax Spasinu
 p190
-aVDoha
+aVYekaterinburg
 p191
-aVMuscat
+aVSverdlovsk
 p192
-aVHerat
+aVAramil
 p193
-aVAlexandria Ariana
+aVCatharinoburgum
 p194
-aVAlexandria Ariorum
+aVSelkups
 p195
-aVAreia
+aVDoha
 p196
-aVMerv
+aVMuscat
 p197
-aVAntiochia Margiana
+aVHerat
 p198
-aVMargu
+aVAlexandria Ariana
 p199
-aVTashkent
+aVAlexandria Ariorum
 p200
-aVChach
+aVAreia
 p201
-aVBaloch
+aVMerv
 p202
-aVThatta
+aVAntiochia Margiana
 p203
-aVDebal
+aVMargu
 p204
-aVPatala
+aVTashkent
 p205
-aVKarachi
+aVChach
 p206
-aVKhujand
+aVBaloch
 p207
-aVAlexandria Eschate
+aVThatta
 p208
-aVCyropolis
+aVDebal
 p209
-aVLeninabad
+aVPatala
 p210
-aVBactra
+aVKarachi
 p211
-aVBalkh
+aVKhujand
 p212
-aVUmm Al-Belaad
+aVAlexandria Eschate
 p213
-aVBahl
+aVCyropolis
 p214
-aVBactrian
+aVLeninabad
 p215
-aVBalhika
+aVBactra
 p216
-aVBalx
+aVBalkh
 p217
-aVQuetta
+aVUmm Al-Belaad
 p218
-aVTaraz
+aVBahl
 p219
-aVMohenjo-Daro
+aVBactrian
 p220
-aVHyderabad
+aVBalhika
 p221
-aVMansura
+aVBalx
 p222
-aVNeroon Kot
+aVQuetta
 p223
-aVKabul
+aVTaraz
 p224
-aVHarappan
+aVMohenjo-Daro
 p225
-aVMultan
+aVHyderabad
 p226
-aVAlahwar
+aVMansura
 p227
-aVMontgomery
+aVNeroon Kot
 p228
-aVOsh
+aVKabul
 p229
-aVPeshawar
+aVHarappan
 p230
-aVAryan
+aVMultan
 p231
-aVPurusapura
+aVAlahwar
 p232
-aVBalasagun
+aVMontgomery
 p233
-aVNovosibirsk
+aVOsh
 p234
-aVBarnaul
+aVPeshawar
 p235
-aVNovosibirscum
+aVAryan
 p236
-aVNovonikolaevsk
+aVPurusapura
 p237
-aVKets
+aVBalasagun
 p238
-aVIssyk Kul
+aVNovosibirsk
 p239
-aVSrinagar
+aVBarnaul
 p240
-aVIli
+aVNovosibirscum
 p241
-aVKashgar
+aVNovonikolaevsk
 p242
-aVKashi
+aVKets
 p243
-aVYarkand
+aVIssyk Kul
 p244
+aVSrinagar
+p245
+aVIli
+p246
+aVKashgar
+p247
+aVKashi
+p248
+aVYarkand
+p249
 as.
 	HandicapScoreModifier=0
 EndPlayer
@@ -1105,6 +1116,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1131,6 +1143,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1157,6 +1170,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1183,6 +1197,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1209,6 +1224,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1235,6 +1251,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1261,6 +1278,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1287,6 +1305,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	CoastalTradeRoute=1
 	HandicapScoreModifier=0
@@ -1314,6 +1333,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1340,6 +1360,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1366,6 +1387,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1392,6 +1414,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1418,6 +1441,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1444,6 +1468,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1470,6 +1495,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1496,6 +1522,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1522,6 +1549,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1548,6 +1576,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1574,6 +1603,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1600,6 +1630,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	CoastalTradeRoute=1
 	HandicapScoreModifier=0
@@ -1627,6 +1658,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1653,6 +1685,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1679,6 +1712,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1705,6 +1739,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1731,6 +1766,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1757,6 +1793,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1783,6 +1820,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1809,6 +1847,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1835,6 +1874,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1842,8 +1882,8 @@ BeginPlayer
 	Team=30
 	LeaderType=LEADER_DAVID
 	LeaderName=TXT_KEY_LEADER_DAVID
-	CivDesc=Israeli Tribes
-	CivShortDesc=Israel
+	CivDesc=Hebrew Tribes
+	CivShortDesc=Hebrews
 	CivAdjective=Israeli
 	FlagDecal=Art/Interface/TeamColor/Israel_tri.dds
 	WhiteFlag=1
@@ -1861,6 +1901,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1887,6 +1928,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -1912,6 +1954,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_TRIBALISM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -2157,6 +2200,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_SLAVERY
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_DECENTRALIZATION
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	CivicOption=CIVICOPTION_KOMINTERN, Civic=CIVIC_NOT_ENFORCED
 	Handicap=HANDICAP_NOBLE
 	HandicapScoreModifier=0
 EndPlayer
@@ -6956,6 +7000,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=10,y=43
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
@@ -7398,13 +7443,13 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_ARCHER_SPAIN, UnitOwner=15, (Carlos V)
+		UnitType=UNIT_ARCHER_SPAIN, UnitOwner=15, (Carlos I)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=15, (Carlos V)
+		UnitType=UNIT_SETTLER, UnitOwner=15, (Carlos I)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -11731,6 +11776,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=20,y=55
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -16674,7 +16720,6 @@ BeginPlot
 		UnitType=UNIT_HYAPIST_NETHERLANDS, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
-		PromotionType=PROMOTION_AID_RANGED1
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
 		UnitAIType=UNITAI_COUNTER
@@ -17220,7 +17265,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=20,
-	Player20Culture=1, (Jan de Witt)
+	Player20Culture=1, (Johan de Witt)
 EndPlot
 BeginPlot
 	x=31,y=61
@@ -17228,7 +17273,7 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=20,
-	Player20Culture=1, (Jan de Witt)
+	Player20Culture=1, (Johan de Witt)
 EndPlot
 BeginPlot
 	x=31,y=62
@@ -17236,7 +17281,7 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=20,
-	Player20Culture=1, (Jan de Witt)
+	Player20Culture=1, (Johan de Witt)
 EndPlot
 BeginPlot
 	x=31,y=63
@@ -17748,26 +17793,26 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=20,
-	Player20Culture=1, (Jan de Witt)
+	Player20Culture=1, (Johan de Witt)
 EndPlot
 BeginPlot
 	x=32,y=61
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_ARCHER_DUTCH, UnitOwner=20, (Jan de Witt)
+		UnitType=UNIT_ARCHER_DUTCH, UnitOwner=20, (Johan de Witt)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER_EUROPEAN_MINOR, UnitOwner=20, (Jan de Witt)
+		UnitType=UNIT_SETTLER_EUROPEAN_MINOR, UnitOwner=20, (Johan de Witt)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
 	EndUnit
 	TeamReveal=20,
-	Player20Culture=2, (Jan de Witt)
+	Player20Culture=2, (Johan de Witt)
 	Player77Culture=2, (Barbarian)
 EndPlot
 BeginPlot
@@ -17777,7 +17822,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=20,
-	Player20Culture=1, (Jan de Witt)
+	Player20Culture=1, (Johan de Witt)
 EndPlot
 BeginPlot
 	x=32,y=63
@@ -18285,7 +18330,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=20,
-	Player20Culture=1, (Jan de Witt)
+	Player20Culture=1, (Johan de Witt)
 EndPlot
 BeginPlot
 	x=33,y=61
@@ -18293,14 +18338,14 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=20,
-	Player20Culture=1, (Jan de Witt)
+	Player20Culture=1, (Johan de Witt)
 EndPlot
 BeginPlot
 	x=33,y=62
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=20,
-	Player20Culture=1, (Jan de Witt)
+	Player20Culture=1, (Johan de Witt)
 EndPlot
 BeginPlot
 	x=33,y=63
@@ -20542,6 +20587,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=38,y=41
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -21244,6 +21290,7 @@ BeginPlot
 	x=39,y=68
 	isNOfRiver
 	RiverWEDirection=3
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -21754,24 +21801,24 @@ EndPlot
 BeginPlot
 	x=40,y=63
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	Isthmus=True
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Isthmus=True	
 EndPlot
 BeginPlot
 	x=40,y=64
+	Isthmus=True
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Isthmus=True	
 EndPlot
 BeginPlot
 	x=40,y=65
 	RiverNSDirection=2
 	isWOfRiver
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	Isthmus=True
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Isthmus=True	
 EndPlot
 BeginPlot
 	x=40,y=66
@@ -23095,9 +23142,9 @@ BeginPlot
 	RiverWEDirection=1
 	isWOfRiver
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	Isthmus=True
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Isthmus=True	
 EndPlot
 BeginPlot
 	x=43,y=29
@@ -23876,9 +23923,9 @@ EndPlot
 BeginPlot
 	x=44,y=66
 	RouteType=ROUTE_TRACK
+	Isthmus=True
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Isthmus=True	
 	BeginUnit
 		UnitType=UNIT_ARCHER_VIKING, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
@@ -24458,6 +24505,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=45,y=73
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -26816,13 +26864,13 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_ARCHER_HUN, UnitOwner=17, (Stefen I of Hungary)
+		UnitType=UNIT_ARCHER_HUN, UnitOwner=17, (Stephen I the Saint)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER_HUNGARY, UnitOwner=17, (Stefen I of Hungary)
+		UnitType=UNIT_SETTLER_HUNGARY, UnitOwner=17, (Stephen I the Saint)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -26872,6 +26920,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=50,y=52
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -27965,6 +28014,7 @@ BeginPlot
 	x=52,y=57
 	isNOfRiver
 	RiverWEDirection=3
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -29932,13 +29982,13 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_ARCHER_GREECE, UnitOwner=2, (Alexander)
+		UnitType=UNIT_ARCHER_GREECE, UnitOwner=2, (Alexander III the Great)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=2, (Alexander)
+		UnitType=UNIT_SETTLER, UnitOwner=2, (Alexander III the Great)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -31306,6 +31356,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=58,y=71
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -31604,6 +31655,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=59,y=38
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
@@ -31896,7 +31948,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=23,
-	Player23Culture=1, (Mannerheim)
+	Player23Culture=1, (Carl Mannerheim)
 EndPlot
 BeginPlot
 	x=59,y=75
@@ -31904,14 +31956,14 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=23,
-	Player23Culture=1, (Mannerheim)
+	Player23Culture=1, (Carl Mannerheim)
 EndPlot
 BeginPlot
 	x=59,y=76
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=23,
-	Player23Culture=1, (Mannerheim)
+	Player23Culture=1, (Carl Mannerheim)
 EndPlot
 BeginPlot
 	x=59,y=77
@@ -32372,6 +32424,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=60,y=64
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -32469,7 +32522,7 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=23,
-	Player23Culture=1, (Mannerheim)
+	Player23Culture=1, (Carl Mannerheim)
 EndPlot
 BeginPlot
 	x=60,y=75
@@ -32478,7 +32531,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	BeginUnit
-		UnitType=UNIT_ARCHER_VIKING, UnitOwner=23, (Mannerheim)
+		UnitType=UNIT_ARCHER_VIKING, UnitOwner=23, (Carl Mannerheim)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_CITY_GARRISON1
 		PromotionType=PROMOTION_DRILL1
@@ -32486,13 +32539,13 @@ BeginPlot
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=23, (Mannerheim)
+		UnitType=UNIT_SETTLER, UnitOwner=23, (Carl Mannerheim)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
 	EndUnit
 	TeamReveal=23,
-	Player23Culture=2, (Mannerheim)
+	Player23Culture=2, (Carl Mannerheim)
 	Player77Culture=2, (Barbarian)
 EndPlot
 BeginPlot
@@ -32501,7 +32554,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=23,
-	Player23Culture=1, (Mannerheim)
+	Player23Culture=1, (Carl Mannerheim)
 EndPlot
 BeginPlot
 	x=60,y=77
@@ -32995,14 +33048,14 @@ BeginPlot
 	TerrainType=TERRAIN_COAST
 	PlotType=3
 	TeamReveal=23,
-	Player23Culture=1, (Mannerheim)
+	Player23Culture=1, (Carl Mannerheim)
 EndPlot
 BeginPlot
 	x=61,y=75
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	TeamReveal=23,
-	Player23Culture=1, (Mannerheim)
+	Player23Culture=1, (Carl Mannerheim)
 EndPlot
 BeginPlot
 	x=61,y=76
@@ -33015,7 +33068,7 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	TeamReveal=23,
-	Player23Culture=1, (Mannerheim)
+	Player23Culture=1, (Carl Mannerheim)
 EndPlot
 BeginPlot
 	x=61,y=77
@@ -33267,6 +33320,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=62,y=38
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -34825,9 +34879,9 @@ EndPlot
 BeginPlot
 	x=65,y=34
 	RouteType=ROUTE_TRACK
+	Isthmus=True
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Isthmus=True	
 	BeginUnit
 		UnitType=UNIT_ARCHER_GREECE, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
@@ -35348,9 +35402,9 @@ BeginPlot
 	x=66,y=33
 	isNOfRiver
 	RiverWEDirection=3
+	Isthmus=True
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Isthmus=True	
 	Player77Culture=1, (Barbarian)
 EndPlot
 BeginPlot
@@ -37307,6 +37361,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=70,y=11
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -38341,9 +38396,9 @@ BeginPlot
 	RiverWEDirection=1
 	isWOfRiver
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	Isthmus=True
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Isthmus=True	
 EndPlot
 BeginPlot
 	x=72,y=14
@@ -38868,9 +38923,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=73,y=13
+	Isthmus=True
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Isthmus=True	
 EndPlot
 BeginPlot
 	x=73,y=14
@@ -39370,9 +39425,9 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=74,y=13
+	Isthmus=True
 	TerrainType=TERRAIN_PLAINS
 	PlotType=2
-	Isthmus=True	
 EndPlot
 BeginPlot
 	x=74,y=14
@@ -39644,6 +39699,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=74,y=54
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
@@ -39725,6 +39781,7 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=74,y=66
+	BonusType=BONUS_CANNABIS
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
@@ -41463,7 +41520,7 @@ BeginPlot
 	BeginUnit
 		UnitType=UNIT_HYAPIST_CARTHAGE, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_RANGED2
+		PromotionType=PROMOTION_AID_RANGED1
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
 		UnitAIType=UNITAI_COUNTER
@@ -44795,13 +44852,13 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_ARCHER_ARMENIA, UnitOwner=7, (Tigranes II the Great)
+		UnitType=UNIT_ARCHER_ARMENIA, UnitOwner=7, (Tigranes II)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_SETTLER, UnitOwner=7, (Tigranes II the Great)
+		UnitType=UNIT_SETTLER, UnitOwner=7, (Tigranes II)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_EXPANSIONIST
 		FacingDirection=4
@@ -44873,6 +44930,7 @@ BeginPlot
 		UnitType=UNIT_ARCHER_PONTUS, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_ASSAULT2
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
@@ -47455,6 +47513,7 @@ BeginPlot
 		UnitType=UNIT_ARCHER_PONTUS, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
 		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_ASSAULT2
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
@@ -65269,13 +65328,13 @@ BeginPlot
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	BeginUnit
-		UnitType=UNIT_ARCHER_PERSIAN, UnitOwner=26, (Durrani)
+		UnitType=UNIT_ARCHER_PERSIAN, UnitOwner=26, (Ahmad Shah Durrani)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
 	EndUnit
 	BeginUnit
-		UnitType=UNIT_INDO_ARYAN_SETTLER, UnitOwner=26, (Durrani)
+		UnitType=UNIT_INDO_ARYAN_SETTLER, UnitOwner=26, (Ahmad Shah Durrani)
 		Level=1, Experience=0
 		FacingDirection=4
 		UnitAIType=UNITAI_SETTLE
@@ -67859,7 +67918,6 @@ BeginPlot
 	BeginUnit
 		UnitType=UNIT_COMPOSITE_BOWMAN_BARBARIAN, UnitOwner=77, (Barbarian)
 		Level=1, Experience=0
-		PromotionType=PROMOTION_AID_RANGED1
 		PromotionType=PROMOTION_BARBARIAN
 		FacingDirection=4
 		UnitAIType=UNITAI_CITY_DEFENSE
@@ -73201,7 +73259,7 @@ BeginPlot
 	BonusType=BONUS_COPPER
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=141,y=64
@@ -73210,14 +73268,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=141,y=65
 	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=141,y=66
@@ -73729,13 +73787,13 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=142,y=63
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=142,y=64
@@ -73743,7 +73801,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
-	Player26Culture=2, (Durrani)
+	Player26Culture=2, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=142,y=65
@@ -73751,7 +73809,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=142,y=66
@@ -74280,7 +74338,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=143,y=63
@@ -74288,7 +74346,7 @@ BeginPlot
 	isWOfRiver
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Player26Culture=2, (Durrani)
+	Player26Culture=2, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=143,y=64
@@ -74297,14 +74355,14 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=143,y=65
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=143,y=66
@@ -74821,7 +74879,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=144,y=63
@@ -74829,7 +74887,7 @@ BeginPlot
 	RiverWEDirection=3
 	TerrainType=TERRAIN_COAST
 	PlotType=3
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=144,y=64
@@ -74837,7 +74895,7 @@ BeginPlot
 	FeatureType=FEATURE_FOREST, FeatureVariety=1
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
-	Player26Culture=1, (Durrani)
+	Player26Culture=1, (Ahmad Shah Durrani)
 EndPlot
 BeginPlot
 	x=144,y=65

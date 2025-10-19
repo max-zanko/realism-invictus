@@ -8744,6 +8744,36 @@
 			<NIF>Art/Structures/Buildings/Comintern/comintern.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Komintern.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_PLUTO_LENDER</Type>
+			<LSystem>LSYSTEM_LENDER</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Pluto_lender/money_gen.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/pluto_lender.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_PLUTO_COUNTING</Type>
+			<LSystem>LSYSTEM_COUNTING</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Pluto_counting/count_gen.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/pluto_count.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_PLUTO_INVEST</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>15.5</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Pluto_Invest/BankEuropean1.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/Pluto_invest.dds</Button>
 		</BuildingArtInfo>		
 	</BuildingArtInfos>
 </Civ4ArtDefines>
