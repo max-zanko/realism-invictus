@@ -79238,7 +79238,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_PLUTO_LENDER</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_CURRENCY</TechType>
+				<TechType>TECH_COMMERCE_CODE</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics>
 				<CivicType>CIVIC_PLUTOCRACY</CivicType>

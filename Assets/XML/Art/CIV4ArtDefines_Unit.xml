@@ -5618,7 +5618,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LA_Skirmish_Nordic/javelineer.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LA_Skirmish/javelineer_1.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Shared/LA_Skirmish_Nordic/javelineer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Shared/LA_Skirmish_Nordic/javelineer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5786,7 +5786,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber_skirmisher (jav_carth)/javelineer.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LA_Skirmish/javelineer_1.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber_skirmisher (jav_carth)/javelineer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber_skirmisher (jav_carth)/javelineer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5978,7 +5978,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Europe/LA_Skirmish_Euro/javelineer.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LA_Skirmish/javelineer_1.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Europe/LA_Skirmish_Euro/javelineer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Europe/LA_Skirmish_Euro/javelineer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6146,7 +6146,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LA_Skirmish_Steppe/javelineer.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LA_Skirmish/javelineer_1.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Shared/LA_Skirmish_Steppe/javelineer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Shared/LA_Skirmish_Steppe/javelineer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6842,7 +6842,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Siberia/Siberia_skirmisher (jav_kolch)/javelineer.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LA_Skirmish/javelineer_1.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Siberia/Siberia_skirmisher (jav_kolch)/javelineer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Siberia/Siberia_skirmisher (jav_kolch)/javelineer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -109140,7 +109140,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Celt/LN_Gen_Ren_Celt/Great_General.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/General_Ren/Great_General.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Celt/LN_Gen_Ren_Celt/Great_General_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Celt/LN_Gen_Ren_Celt/Great_General.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>

@@ -201,15 +201,15 @@
 			<Flavors>
 				<Flavor>
 				  <FlavorType>FLAVOR_MILITARY</FlavorType>
-				  <iFlavor>4</iFlavor>
+				  <iFlavor>8</iFlavor>
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_GROWTH</FlavorType>
-				  <iFlavor>3</iFlavor>
+				  <iFlavor>6</iFlavor>
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_MONARCHY</FlavorType>
-				  <iFlavor>3</iFlavor>
+				  <iFlavor>4</iFlavor>
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_REPUBLIC</FlavorType>
