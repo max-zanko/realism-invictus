@@ -1345,13 +1345,13 @@ Human rights refers to the concept of human beings as having universal rights or
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AGRICULTURAL_SUBSIDIES_PEDIA</Tag>
-		<English>[TAB] An agricultural subsidy is a governmental subsidy paid to farmers and agribusinesses to supplement their income, manage the supply of agricultural commodities, and influence the cost and supply of such commodities on international markets. Examples of such commodities include wheat, feed grains (grain used as fodder, such as maize, sorghum, barley, and oats), cotton, milk, rice, peanuts, sugar, tobacco, and oilseeds such as soybeans. - Wikipedia.</English>
-		<German>[TAB] An agricultural subsidy is a governmental subsidy paid to farmers and agribusinesses to supplement their income, manage the supply of agricultural commodities, and influence the cost and supply of such commodities on international markets. Examples of such commodities include wheat, feed grains (grain used as fodder, such as maize, sorghum, barley, and oats), cotton, milk, rice, peanuts, sugar, tobacco, and oilseeds such as soybeans. - Wikipedia.</German>
+		<English>[TAB] Collective farming and communal farming are various types of agricultural production in which multiple farmers run their holdings as a joint enterprise. There are two broad types of communal farms: agricultural cooperatives, in which member-owners jointly engage in farming activities as a collective; and state farms, which are owned and directly run by a centralized government. The process by which farmland is aggregated is called collectivization. In some countries (including the Soviet Union, the Eastern Bloc countries, China and Vietnam) there have been both state-run and cooperative-run variants. For example, the Soviet Union had both kolkhozy (cooperative-run farms) and sovkhozy (state-run farms). - Wikipedia.</English>
+		<German>[TAB] xxx - Wikipedia.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCK_PEDIA</Tag>
 		<English>[TAB] The Neolithic culture and technology spread worldwide between 4,000 and 8,000 years ago. With the new technologies of farming and pottery came basic forms of all the main fishing methods that are still used today. Copper harpoons were known to the seafaring Harappans well into antiquity. Early hunters in India include the Mincopie people, aboriginal inhabitants of India's Andaman and Nicobar islands, who have used harpoons with long cords for fishing since early times. There are numerous references to fishing in ancient literature; in most cases, however, the descriptions of nets and fishing-gear do not go into detail, and the equipment is described in general terms. - Wikipedia.</English>
-		<German>[TAB] xxx - Wikipedia.</German>
+		<German>[TAB]  - Wikipedia.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GREAT_TEMPLE_ZOROASTRIAN_PEDIA</Tag>
@@ -4686,4 +4686,11 @@ Riots often occur in reaction to a perceived grievance or out of dissent. Histor
 [TAB] The first life insurance policies were taken out in the early 18th century. The first company to offer life insurance was the Amicable Society for a Perpetual Assurance Office, founded in London in 1706 by William Talbot and Sir Thomas Allen. The first plan of life insurance was that each member paid a fixed annual payment per share on from one to three shares with consideration to age of the members being twelve to fifty-five. At the end of the year a portion of the "amicable contribution" was divided among the wives and children of deceased members and it was in proportion to the amount of shares the heirs owned. Amicable Society started with 2,000 members.- Wikipedia.</English>
 		<German>[TAB] xxx - Wikipedia.</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_MONARCHY_PEDIA</Tag>
+		<English>[TAB] Feudalism, also known as the feudal system, was a combination of legal, economic, military, cultural, and political customs that flourished in medieval Europe from the 9th to 15th centuries. Broadly defined, it was a way of structuring society around relationships derived from the holding of land in exchange for service or labour. 
+
+[TAB] Outside its European context, the concept of feudalism can be extended to analogous social structures in other regions, most often in discussions of feudal Japan under the shoguns, and sometimes in discussions of medieval Ethiopia, which had some feudal characteristics (sometimes called "semifeudal"). Some have taken the feudalism analogy further, seeing feudalism (or traces of it) in places as diverse as Spring and Autumn period China, ancient Egypt, the Parthian Empire, India until the Mughal dynasty and the Antebellum South and Jim Crow laws in the American South. - Wikipedia.</English>
+		<German>[TAB] xxx - Wikipedia.</German>
+	</TEXT>		
 </Civ4GameText>

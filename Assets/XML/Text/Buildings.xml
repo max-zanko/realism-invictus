@@ -6730,8 +6730,8 @@
 		<English>Investment Fund</English>
 		<German>
 			<Text>Investmentfond</Text>
-			<Gender>Female</Gender>
-			<Plural>Neuter</Plural>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
 		</German>
 	</TEXT>	
 	<TEXT>
@@ -6742,5 +6742,14 @@
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
-	</TEXT>		
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_MONARCHY</Tag>
+		<English>Feudal Monarchy</English>
+		<German>
+			<Text>Feudalmonarchie</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
 </Civ4GameText>

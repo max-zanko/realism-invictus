@@ -126,7 +126,7 @@
 			<NIF>Art/Structures/Buildings/Generic/WaypointMoveActor.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/central_bureaucracy.dds</Button>
-		</BuildingArtInfo>
+		</BuildingArtInfo>		
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_PALACE</Type>
 			<LSystem>LSYSTEM_PALACE</LSystem>

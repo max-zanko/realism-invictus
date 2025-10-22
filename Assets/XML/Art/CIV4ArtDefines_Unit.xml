@@ -266,7 +266,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Archer (Azaku Netadzik)/PersianArcher.nif</NIF>
 			<KFM>Art/Units/Archer_Eurasian/Archer_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Archer (Azaku Netadzik)/PersianArcher_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Archer (Azaku Netadzik)/PersianArcher.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4106,7 +4106,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Crossbow (Crossbow Sergeants)/crossbowman.nif</NIF>
 			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Crossbow (Crossbow Sergeants)/crossbowman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Crossbow (Crossbow Sergeants)/crossbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5642,7 +5642,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/LA_Skirmish_Med_Nordic/javelineer1.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LA_Skirmish/javelineer_1.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Shared/LA_Skirmish_Med_Nordic/javelineer1_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Shared/LA_Skirmish_Med_Nordic/javelineer1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5690,7 +5690,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Javelineer (Nizakahar)/PersianJavanlineerNEWfinal.nif</NIF>
 			<KFM>Art/Units/Unique/Mali/Skirmisher/MaliSkirmisher.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Javelineer (Nizakahar)/PersianJavanlineerNEWfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Javelineer (Nizakahar)/PersianJavanlineerNEWfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6002,7 +6002,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Europe/LA_Skirmish_Med_Euro/javelineer1.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LA_Skirmish/javelineer_1.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Europe/LA_Skirmish_Med_Euro/javelineer1_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Europe/LA_Skirmish_Med_Euro/javelineer1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6962,7 +6962,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenia_Explorer/Explorer.nif</NIF>
 			<KFM>Art/Units/Explorer/Explorer.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Explorer/Explorer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Explorer/Explorer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -7706,7 +7706,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Light Infantry (Fedayee)/jaeger.nif</NIF>
 			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Light Infantry (Fedayee)/jaeger_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Light Infantry (Fedayee)/jaeger.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -8258,7 +8258,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenia_Mount_WW1/mountaineer.nif</NIF>
 			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Mount_WW1/mountaineer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Mount_WW1/mountaineer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -10226,7 +10226,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Militia (Kovkazi Nizagamartik)/PersianSpearman.nif</NIF>
 			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Militia (Kovkazi Nizagamartik)/PersianSpearman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Militia (Kovkazi Nizagamartik)/PersianSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -11618,7 +11618,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Shortsword (Kovkazi Dashna-Mebrdzolebi)/PersianSwordsman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightSwordsman/LightSwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Shortsword (Kovkazi Dashna-Mebrdzolebi)/PersianSwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Shortsword (Kovkazi Dashna-Mebrdzolebi)/PersianSwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -13034,7 +13034,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Spearman (Rhamik Nizagamartik)/PersianSparabara.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Spearman (Rhamik Nizagamartik)/PersianSparabara_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Spearman (Rhamik Nizagamartik)/PersianSparabara.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -15314,7 +15314,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Axeman (Vishap)/ArmenianPaulicianAxemanFinal.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Axeman (Vishap)/ArmenianPaulicianAxemanFinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Axeman (Vishap)/ArmenianPaulicianAxemanFinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -17330,7 +17330,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Swordsman (Azat)/PersianImmortalArmoredLight.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Swordsman (Azat)/PersianImmortalArmoredLight_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Swordsman (Azat)/PersianImmortalArmoredLight.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18842,7 +18842,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Late Swordsman (Sergeant)/LightSwordsman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Late Swordsman (Sergeant)/LightSwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Late Swordsman (Sergeant)/LightSwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18866,7 +18866,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Late Swordsman (Sergeant)/LightSwordsman1.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Late Swordsman (Sergeant)/LightSwordsman_fx1.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Late Swordsman (Sergeant)/LightSwordsman1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18890,7 +18890,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Late Swordsman (Sergeant)/LightSwordsman2.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Late Swordsman (Sergeant)/LightSwordsman_fx2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Late Swordsman (Sergeant)/LightSwordsman2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21530,7 +21530,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Pikeman (Kentronakan Gund)/KhazarPikeman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Pikeman (Kentronakan Gund)/KhazarPikeman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Pikeman (Kentronakan Gund)/KhazarPikeman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21545,6 +21545,54 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_PIKEMAN_ARMENIA1</Type>
+			<Button>Art/Interface/Buttons/Units/Pikeman_armenia.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Armenia/Armenian Pikeman (Kentronakan Gund)/KhazarPikeman1.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Pikeman (Kentronakan Gund)/KhazarPikeman1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_PIKEMAN_ARMENIA2</Type>
+			<Button>Art/Interface/Buttons/Units/Pikeman_armenia.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Armenia/Armenian Pikeman (Kentronakan Gund)/KhazarPikeman2.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Pikeman (Kentronakan Gund)/KhazarPikeman2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PIKEMAN_VENICE</Type>
 			<Button>Art/Interface/Buttons/Units/Pikeman.dds</Button>
@@ -23186,7 +23234,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Maceman (Gurz Infantry)/NovgorodHeavyfootmanMaceman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Maceman (Gurz Infantry)/NovgorodHeavyfootmanMaceman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Maceman (Gurz Infantry)/NovgorodHeavyfootmanMaceman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -25298,7 +25346,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Foot Knight (Malkhazakan Gund)/HalychVolhyniaHeavyFootman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Foot Knight (Malkhazakan Gund)/HalychVolhyniaHeavyFootman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Foot Knight (Malkhazakan Gund)/HalychVolhyniaHeavyFootman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -31057,7 +31105,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Knights (Nakharar)/ByzantineCataphract.nif</NIF>
 			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Knights (Nakharar)/ByzantineCataphract_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Knights (Nakharar)/ByzantineCataphract.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -33073,7 +33121,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenia_Cuirassier/Cuirassier.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Cuirassier/Cuirassier_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Cuirassier/Cuirassier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -33097,7 +33145,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenia_Cuirassier_Late/Cuirassier.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Cuirassier_Late/Cuirassier_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Cuirassier_Late/Cuirassier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -34537,7 +34585,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Cavalry/CossackDonYellowCoat.nif</NIF>
 			<KFM>Art/Units/Cavalry/Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Cavalry/CossackDonYellowCoat_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Cavalry/CossackDonYellowCoat.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -56161,7 +56209,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Zulu/horseman_zulu/African_Horseman.nif</NIF>
 			<KFM>Art/Units/Numidian_Cavalry/Numidian_Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Zulu/horseman_zulu/African_Horseman_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Zulu/horseman_zulu/African_Horseman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -57049,7 +57097,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Pistolier/pistolier.nif</NIF>
 			<KFM>Art/Units/Unique/Russia/Cossack/RussianCossack.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Pistolier/pistolier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Pistolier/pistolier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -57865,7 +57913,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenia_Hussar/MamlukSwordCavalryVestwSleeves.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Hussar/MamlukSwordCavalryVestwSleeves_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Hussar/MamlukSwordCavalryVestwSleeves.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -85525,7 +85573,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Urartu Royal Guard/CeltiberianSpearman.nif</NIF>
 			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Urartu Royal Guard/CeltiberianSpearman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Urartu Royal Guard/CeltiberianSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -89874,7 +89922,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenian Handgunner/Arab_Musketman.nif</NIF>
 			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Handgunner/Arab_Musketman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenian Handgunner/Arab_Musketman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91194,7 +91242,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenia_Fusilier/redcoat2.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Fusilier/redcoat2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Fusilier/redcoat2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91218,7 +91266,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenia_Fusilier_Late/redcoat2.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Fusilier_Late/redcoat2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Fusilier_Late/redcoat2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -95802,7 +95850,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenia CW Infantry/marines.nif</NIF>
 			<KFM>Art/Units/Marine/Marines.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenia CW Infantry/marines_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenia CW Infantry/marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -102417,7 +102465,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/AT_Armenia/AntiTankInfantry.nif</NIF>
 			<KFM>Art/Units/AntiTankInfantry/AntiTankInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/AT_Armenia/AntiTankInfantry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/AT_Armenia/AntiTankInfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -104172,7 +104220,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/Armenia_Grenadier/BerberGernadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Grenadier/BerberGernadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/Armenia_Grenadier/BerberGernadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -109716,7 +109764,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Armenia/LN_Gen_Ind_Armenia/union_warlord.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Armenia/LN_Gen_Ind_Armenia/union_warlord_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Armenia/LN_Gen_Ind_Armenia/union_warlord.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>

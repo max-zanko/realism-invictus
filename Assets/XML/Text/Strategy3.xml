@@ -203,26 +203,6 @@
 		<German>Increase your food production and work speed.</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TECH_DUALISM_STRATEGY</Tag>
-		<English>The first one to research this tech founds [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT]. It also leads to [COLOR_TECH_TEXT]Priesthood[COLOR_REVERT].</English>
-		<German>Der Erste, der diese Technologie erkundet, gr&#252;ndet die Religion [COLOR_HIGHLIGHT_TEXT]Zoroastrianismus[COLOR_REVERT].  Sie f&#252;hrt auch zum [COLOR_TECH_TEXT]Priestertum[COLOR_REVERT].</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_CODE_OF_LAWS_STRATEGY</Tag>
-		<English>It enables the [COLOR_HIGHLIGHT_TEXT]Caste System[COLOR_REVERT] civic and allows construction of [COLOR_BUILDING_TEXT]Courthouses[COLOR_REVERT] and the [COLOR_BUILDING_TEXT]Chichen Itza[COLOR_REVERT] wonder.</English>
-		<German>Dieser erm&#246;glicht die Staatsform [COLOR_HIGHLIGHT_TEXT]Kastensystem[COLOR_REVERT] und erm&#246;glicht Ihnen den Bau von [COLOR_BUILDING_TEXT]Gerichtsgeb&#228;uden[COLOR_REVERT] und des Wunders von [COLOR_BUILDING_TEXT]Chichen Itza[COLOR_REVERT].</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_ASTRONOMY_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Astronomy[COLOR_REVERT] allows the [COLOR_UNIT_TEXT]Galleon[COLOR_REVERT] and [COLOR_UNIT_TEXT]Frigate[COLOR_REVERT] (with [COLOR_TECH_TEXT]Chemistry[COLOR_REVERT]) naval units. It enables trading on the ocean and lets you build [COLOR_BUILDING_TEXT]Observatories[COLOR_REVERT].</English>
-		<German>Die [COLOR_TECH_TEXT]Astronomie[COLOR_REVERT] erm&#246;glicht den Bau der [COLOR_UNIT_TEXT]Galeone[COLOR_REVERT] und der [COLOR_UNIT_TEXT]Fregatte[COLOR_REVERT] (wenn Sie die [COLOR_TECH_TEXT]Chemie[COLOR_REVERT] bereits erforscht haben). Sie zentriert die Weltkarte und erm&#246;glicht den Seehandel und den Bau von [COLOR_BUILDING_TEXT]Observatorien[COLOR_REVERT].</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_RAILROAD_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Railroad[COLOR_REVERT] allows construction of [COLOR_UNIT_TEXT]Machine Gun[COLOR_REVERT] units and obsoletes the [COLOR_BUILDING_TEXT]Colossus[COLOR_REVERT] wonder. Most importantly, with [COLOR_HIGHLIGHT_TEXT]Coal[COLOR_REVERT] it allows your workers to upgrade your [COLOR_HIGHLIGHT_TEXT]Roads[COLOR_REVERT] to [COLOR_HIGHLIGHT_TEXT]Railroads[COLOR_REVERT], vastly increasing your units' movement.</English>
-		<German>Die [COLOR_TECH_TEXT]Eisenbahn[COLOR_REVERT] erm&#246;glicht den Bau von [COLOR_UNIT_TEXT]Maschinengewehren[COLOR_REVERT] und macht das [COLOR_BUILDING_TEXT]Koloss[COLOR_REVERT]-Wunder &#252;berfl&#252;ssig. Haben Sie die [COLOR_HIGHLIGHT_TEXT]Kohle[COLOR_REVERT] bereits entdeckt, k&#246;nnen Ihre Bautrupps Ihre [COLOR_HIGHLIGHT_TEXT]Stra&#223;en[COLOR_REVERT] und [COLOR_HIGHLIGHT_TEXT]Schienenwege[COLOR_REVERT] verbessern, um den Bewegungswert Ihrer Einheiten deutlich zu erh&#246;hen.</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HARBOR_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Harbor[COLOR_REVERT] provides an additional trade route to the city.</English>
 		<German>Ein [COLOR_BUILDING_TEXT]Hafen[COLOR_REVERT] erh&#246;ht das Handelseinkommen einer Stadt und erschlie&#223;t die resourcen [COLOR_HIGHLIGHT_TEXT]Fisch[COLOR_REVERT]. Diese wirken sich wiederum positiv auf die Gesundheit Ihrer Bev&#246;lkerung aus.</German>
@@ -282,43 +262,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MAUSOLEUM_STRATEGY</Tag>
-		<English>The Mausoleum makes your Golden Ages last longer.</English>
+		<English>The [COLOR_BUILDING_TEXT]Mausoleum[COLOR_REVERT] makes your Golden Ages last longer.</English>
 		<German>Bauen Sie das Mausoleum!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PAGAN_TEMPLE_STRATEGY</Tag>
-		<English>Until the birth of the Great Religions, Pagan Temples provide varied small bonuses. Linked to some civics and wonders, more bonuses are available.</English>
+		<English>Until the birth of the Great Religions, [COLOR_BUILDING_TEXT]Pagan Temples[COLOR_REVERT] provide varied small bonuses. Linked to some civics and wonders, more bonuses are available.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TSUKIJI_STRATEGY</Tag>
-		<English>Build this wonder to get a unique Tuna Fish bonus resource to increase health in your empire!</English>
-		<German>Erbauen Sie dieses Wunder um einen einzigartigen Thunfischbonus zu erlangen, und die Gesundheit in Ihrem Imperium zu verbessern.</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_WRITING_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Writing[COLOR_REVERT] allows you to sign [COLOR_HIGHLIGHT_TEXT]Open Borders[COLOR_REVERT] trading agreements with other civilizations, which also boost your scientific research if your neighbor posses knowledge you don't have... But be careful, it also works the other way around!</English>
-		<German>Die [COLOR_TECH_TEXT]Schrift[COLOR_REVERT] erlaubt Ihnen [COLOR_HIGHLIGHT_TEXT]Offene Grenzen[COLOR_REVERT] Handelsabkommen mit anderen Zivilisationen, die auch Ihre wissenschaftliche Forschung beschleunigen, wenn Ihr Nachbar &#252;ber Wissen verf&#252;gt,  welches Sie noch nicht haben... Vorsicht: Dies geht auch in die andere Richtung!</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_ALPHABET_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Alphabet[COLOR_REVERT] enables you to construct [COLOR_BUILDING_TEXT]Libraries[COLOR_REVERT], which boost research.</English>
-		<German>Das [COLOR_TECH_TEXT]Alphabet[COLOR_REVERT] erm&#246;glicht den Bau von [COLOR_BUILDING_TEXT]Bibliotheken[COLOR_REVERT], die Ihre Forschung anhebt, und Ihren St&#228;dten erlaubt [COLOR_HIGHLIGHT_TEXT]Forschung[COLOR_REVERT] zu bauen.</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_CIVIL_SERVICE_STRATEGY</Tag>
-		<English>This tech allows you to build powerful [COLOR_UNIT_TEXT]Knight[COLOR_REVERT] units (with [COLOR_TECH_TEXT]Horseback Riding[COLOR_REVERT]). [COLOR_TECH_TEXT]Civil Service[COLOR_REVERT] enables also the [COLOR_HIGHLIGHT_TEXT]Bureaucracy[COLOR_REVERT] civic and allows you to build [COLOR_UNIT_TEXT]Macemen[COLOR_REVERT] (with [COLOR_TECH_TEXT]Machinery[COLOR_REVERT]). Further, it lets your workers spread [COLOR_HIGHLIGHT_TEXT]Irrigation[COLOR_REVERT].</English>
-		<German>Diese Technologie erlaubt die Erschaffung von [COLOR_UNIT_TEXT]Rittern[COLOR_REVERT]  (mit [COLOR_TECH_TEXT]Reiten[COLOR_REVERT]). [COLOR_TECH_TEXT]Civil Service[COLOR_REVERT] erlaubt auch die  [COLOR_HIGHLIGHT_TEXT]B&#252;rokratie[COLOR_REVERT] und gestattet die Errichtung von [COLOR_UNIT_TEXT]Streikolbenk&#228;mpfer[COLOR_REVERT] (mit [COLOR_TECH_TEXT]Machinenbau[COLOR_REVERT]).</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_GUILDS_STRATEGY</Tag>
-		<English>This tech allows you to build the [COLOR_BUILDING_TEXT]Grocer[COLOR_REVERT] city improvement. It increases production from all workshops by 1.</English>
-		<German>Diese Technologie erm&#246;glicht den Bau einer Modernisierung ([COLOR_BUILDING_TEXT]Kr&#228;mer[COLOR_REVERT]). Dar&#252;ber hinaus steigt die Produktion aller Werkst&#228;tten um 1.</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_GUTENBERG_STRATEGY</Tag>
-		<English>This is the first print press machinery, use it to produce books for your own use and also for export!</English>
-		<German>Dies ist die erste Druckmachine, benutzen Sie sie um B&#252;cher f&#252;r sie und den Export zu produzieren!</German>
+		<English>Build this wonder to get a unique [COLOR_HIGHLIGHT_TEXT]Tuna Fish[COLOR_REVERT] bonus resource to increase health in your empire!</English>
+		<German>Erbauen Sie dieses Wunder um einen einzigartigen [COLOR_HIGHLIGHT_TEXT]Thunfischbonus[COLOR_REVERT] zu erlangen, und die Gesundheit in Ihrem Imperium zu verbessern.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GONDESHAPUR_STRATEGY</Tag>
@@ -391,29 +346,9 @@
 		<German>H&#246;rt die Nachricht Euerer Regierung... Sie verk&#252;ndet Gro&#223;es!</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TECH_FEUDALISM_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Feudalism[COLOR_REVERT] allows production of [COLOR_UNIT_TEXT]Men-at-Arms[COLOR_REVERT] and all other unique Man-at-Arms units (with [COLOR_TECH_TEXT]Metal Casting[COLOR_REVERT]) and also Mali's mounted [COLOR_UNIT_TEXT]Tuareg[COLOR_REVERT] unit.</English>
-		<German>[COLOR_TECH_TEXT]Feudalismus[COLOR_REVERT] erlaubt das Aufstellen von [COLOR_UNIT_TEXT]Streitkolbenk&#228;mpfern[COLOR_REVERT]   (mit [COLOR_TECH_TEXT]Eisenverarbeitung[COLOR_REVERT]) und Mali's  [COLOR_UNIT_TEXT]Tuareg[COLOR_REVERT] . Es gestattet auch die Staatsformen  [COLOR_HIGHLIGHT_TEXT]Vassalentum[COLOR_REVERT] und [COLOR_HIGHLIGHT_TEXT]Leibeigenschaft[COLOR_REVERT].</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GREAT_TEMPLE_STRATEGY</Tag>
-		<English>Great Temples can be constructed by Great Prophets and provide a wide variety of bonuses depending on the religion.</English>
+		<English>[COLOR_BUILDING_TEXT]Great Temples[COLOR_REVERT] can be constructed by [COLOR_UNIT_TEXT]Great Prophets[COLOR_REVERT] and provide a wide variety of bonuses depending on the religion.</English>
 		<German>A sacred and famous Temple for a Holy Man.</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_WEAPON_SMITHING_STRATEGY</Tag>
-		<English>Improve your armies! Make yourself some bronze weapons!</English>
-		<German>Improve your armies ! Build bronze weapons !</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_WEAVING_STRATEGY</Tag>
-		<English>The first local industries: a way to earn money...</English>
-		<German>The first local industries: a way to earn money...</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_COMMERCE_CODE_STRATEGY</Tag>
-		<English>Allows more trade, and thus more gold!</English>
-		<German>Allow more trade, so more gold !</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROCESS_LOCAL_CRAFTS_STRATEGY</Tag>
@@ -426,78 +361,68 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TECH_JET_PROPULSION_STRATEGY</Tag>
-		<English>Faster is better! Build a fast and strong air force.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_MODERN_AERIAL_WARFARE_STRATEGY</Tag>
-		<English>Rules the sky, hit the ground... You will win your wars!</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_COMBINED_ARMS_STRATEGY</Tag>
-		<English>Diversity is a weapon. Use it well and you will win.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SYNTHETIC_OIL_PLANT_STRATEGY</Tag>
 		<English>Produces fuel from coal.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NAVAL_WORKSHOP_STRATEGY</Tag>
-		<English>Produces Naval Supplies. Naval Supplies allow you to build sailing ships faster.</English>
+		<English>Produces [COLOR_HIGHLIGHT_TEXT]Naval Supplies[COLOR_REVERT]. Naval Supplies allow you to build sailing ships faster.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ENLIGHTENED_ABSOLUTISM_STRATEGY</Tag>
-		<English>Provides +1 culture to Theaters and Operas, and +1 happiness to Schools and Universities when running Despotism and Free Religion.</English>
+		<English>Provides +1 culture to [COLOR_BUILDING_TEXT]Theaters[COLOR_REVERT] and +2 to [COLOR_BUILDING_TEXT]Operas[COLOR_REVERT], and +1 happiness to [COLOR_BUILDING_TEXT]Schools[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Universities[COLOR_REVERT] when running [COLOR_HIGHLIGHT_TEXT]Autocracy[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_MONARCHY_STRATEGY</Tag>
+		<English>Provides a global health, happiness, culture, and GG bonus, as well as a +10% to all commerce in the capital when running [COLOR_HIGHLIGHT_TEXT]Monarchy[COLOR_REVERT].</English>
+		<German> Not translated. </German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CONSTITUTIONAL_MONARCHY_STRATEGY</Tag>
-		<English>Provides major global health, happiness, culture, GP and GG bonus, as well as a +25% to all commerce in the capital when running Monarchy and Representation.</English>
+		<English>Provides major global health, happiness, culture, GP and GG bonus, as well as a +25% to all commerce in the capital when running [COLOR_HIGHLIGHT_TEXT]Monarchy[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_MAUSOLEUM_ZOROASTRIAN_STRATEGY</Tag>
-		<English>Provides a Blessed promotion to units constructed in the city, and a global bonus to certain specialists.</English>
+		<English>Provides a [COLOR_HIGHLIGHT_TEXT]Blessed[COLOR_REVERT] promotion to units constructed in the city, and a global bonus to certain specialists.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_BAMYAN_STATUE_STRATEGY</Tag>
-		<English>Provides a Blessed promotion to units constructed in the city, and a global bonus to certain specialists.</English>
+		<English>Provides a [COLOR_HIGHLIGHT_TEXT]Blessed[COLOR_REVERT] promotion to units constructed in the city, and a global bonus to certain specialists.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_SCHOOL_OF_CONFUCIUS_STRATEGY</Tag>
-		<English>Provides a Blessed promotion to units constructed in the city, and a global bonus to certain specialists.</English>
+		<English>Provides a [COLOR_HIGHLIGHT_TEXT]Blessed[COLOR_REVERT] promotion to units constructed in the city, and a global bonus to certain specialists.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_ARC_OF_THE_COVENANT_STRATEGY</Tag>
-		<English>Provides a Blessed promotion to units constructed in the city, and a global bonus to certain specialists.</English>
+		<English>Provides a [COLOR_HIGHLIGHT_TEXT]Blessed[COLOR_REVERT] promotion to units constructed in the city, and a global bonus to certain specialists.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_VIJAY_STAMBHA_STRATEGY</Tag>
-		<English>Provides a Blessed promotion to units constructed in the city, and a global bonus to certain specialists.</English>
+		<English>Provides a [COLOR_HIGHLIGHT_TEXT]Blessed[COLOR_REVERT] promotion to units constructed in the city, and a global bonus to certain specialists.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_ST_PETER_CATHEDRAL_STRATEGY</Tag>
-		<English>Provides a Blessed promotion to units constructed in the city, and a global bonus to certain specialists.</English>
+		<English>Provides a [COLOR_HIGHLIGHT_TEXT]Blessed[COLOR_REVERT] promotion to units constructed in the city, and a global bonus to certain specialists.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SPHINX_STRATEGY</Tag>
-		<English>The Great Sphinx increases the happiness of your cities owning a Kemet Temple.</English>
+		<English>The [COLOR_BUILDING_TEXT]Great Sphinx[COLOR_REVERT] increases the happiness of your cities owning a [COLOR_BUILDING_TEXT]Kemet Temple[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BARTER_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Warehouse[COLOR_REVERT] is the first building that can be used to assign Craftsmen.</English>
+		<English>The [COLOR_BUILDING_TEXT]Warehouse[COLOR_REVERT] is the first building that can be used to assign [COLOR_HIGHLIGHT_TEXT]Craftsmen[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -591,21 +516,6 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TECH_TOLLS_STRATEGY</Tag>
-		<English>Generate income by taxing the roads.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_AGRICULTURAL_MACHINES_STRATEGY</Tag>
-		<English>More machines, more food!</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_ROADBUILDING_STRATEGY</Tag>
-		<English>Build [COLOR_HIGHLIGHT_TEXT]Roads[COLOR_REVERT] or [COLOR_HIGHLIGHT_TEXT]Paved Roads[COLOR_REVERT]. Efficient roads will improve your economy, a well as culture and religion spreading, and will allow your armies to move faster.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_STABLE_NATIVE_NORTH_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Horse Pasture[COLOR_REVERT] is the native equivalent of the [COLOR_BUILDING_TEXT]Stable[COLOR_REVERT] and allows them to produce [COLOR_HIGHLIGHT_TEXT]Horses[COLOR_REVERT] in their cities. It can only be built by native civilizations. - adapted from Colonization.</English>
 		<German> Not translated. </German>
@@ -642,7 +552,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HUNTER_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Hunter's Cabin[COLOR_REVERT] provides one free xp to recon units and one food. Its bonuses are active only under Subsistence Economy civic.</English>
+		<English>The [COLOR_BUILDING_TEXT]Hunter's Cabin[COLOR_REVERT] provides one free xp to recon units and one food. Its bonuses are active only under [COLOR_HIGHLIGHT_TEXT]Subsistence Economy[COLOR_REVERT] civic.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -907,27 +817,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_POWDER_MILL_STRATEGY</Tag>
-		<English>With Sulfur, the [COLOR_BUILDING_TEXT]Powder Mill[COLOR_REVERT] provides one Black Powder resource and one Craftsman slot.</English>
+		<English>With Sulfur, the [COLOR_BUILDING_TEXT]Powder Mill[COLOR_REVERT] provides one [COLOR_HIGHLIGHT_TEXT]Black Powder[COLOR_REVERT] resource and one [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] slot.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FIREARMS_FACTORY_STRATEGY</Tag>
-		<English>With Steel, the [COLOR_BUILDING_TEXT]Firearms Factory[COLOR_REVERT] provides one Firearms resource and one Craftsman slot.</English>
+		<English>With Steel, the [COLOR_BUILDING_TEXT]Firearms Factory[COLOR_REVERT] provides one [COLOR_HIGHLIGHT_TEXT]Firearms[COLOR_REVERT] resource and one [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] slot.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FIREARMS_FACTORY2_STRATEGY</Tag>
-		<English>With Steel, the [COLOR_BUILDING_TEXT]War Factory[COLOR_REVERT] provides one Semi-Automatic Firearms resource and one Craftsman slot.</English>
+		<English>With Steel, the [COLOR_BUILDING_TEXT]War Factory[COLOR_REVERT] provides one [COLOR_HIGHLIGHT_TEXT]Semi-Automatic Firearms[COLOR_REVERT] resource and one [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] slot.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FIREARMS_FACTORY3_STRATEGY</Tag>
-		<English>With Steel, the [COLOR_BUILDING_TEXT]Arms Manufacturer[COLOR_REVERT] provides one Assault Rifles resource and one Craftsman slot.</English>
+		<English>With Steel, the [COLOR_BUILDING_TEXT]Arms Manufacturer[COLOR_REVERT] provides one [COLOR_HIGHLIGHT_TEXT]Assault Rifles[COLOR_REVERT] resource and one [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] slot.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FURNITURE_FACTORY_STRATEGY</Tag>
-		<English>With Prime Timber and Fabric, the [COLOR_BUILDING_TEXT]Furniture Factory[COLOR_REVERT] provides one Furniture resource, +5% commerce and one Craftsman slot.</English>
+		<English>With Prime Timber and Fabric, the [COLOR_BUILDING_TEXT]Furniture Factory[COLOR_REVERT] provides one [COLOR_HIGHLIGHT_TEXT]Furniture[COLOR_REVERT] resource, +5% commerce and one [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] slot.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -937,17 +847,17 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GLASSWORK_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Glasswork[COLOR_REVERT] produces Glassware resource.</English>
+		<English>The [COLOR_BUILDING_TEXT]Glasswork[COLOR_REVERT] produces [COLOR_HIGHLIGHT_TEXT]Glassware[COLOR_REVERT] resource.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GHALL_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Guild Hall[COLOR_REVERT] provides a production bonus to your Cottages and a slot for one Craftsman.</English>
+		<English>The [COLOR_BUILDING_TEXT]Guild Hall[COLOR_REVERT] provides a production bonus to your [COLOR_HIGHLIGHT_TEXT]Cottages[COLOR_REVERT] and a slot for one [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ALAMUT_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Fortress Alamut[COLOR_REVERT] boosts your espionage capacities, gives one free Spy and allows you to turn two citizens into Spies.</English>
+		<English>The [COLOR_BUILDING_TEXT]Fortress Alamut[COLOR_REVERT] boosts your espionage capacities, gives one free [COLOR_HIGHLIGHT_TEXT]Spy[COLOR_REVERT] and allows you to turn two citizens into Spies.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -957,7 +867,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LEONARDO_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Leonardo Workshop[COLOR_REVERT] gives +1 culture to all Engineers and scientists in all your cities and +1 production and research to all workshops in your empire.</English>
+		<English>The [COLOR_BUILDING_TEXT]Leonardo Workshop[COLOR_REVERT] gives +1 culture to all [COLOR_HIGHLIGHT_TEXT]Engineers[COLOR_REVERT] and scientists in all your cities and +1 production and research to all workshops in your empire.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1017,7 +927,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GAZPROM_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]GazProm[COLOR_REVERT] provides two Natural Gas resources and boosts your Gas income.</English>
+		<English>[COLOR_BUILDING_TEXT]GazProm[COLOR_REVERT] provides two [COLOR_HIGHLIGHT_TEXT]Natural Gas[COLOR_REVERT] resources and boosts your Gas income.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1037,12 +947,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TUPI_CAMP_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Hunter's Camp[COLOR_REVERT], the Tupi replacement for the  [COLOR_BUILDING_TEXT]Hunter's Cabin[COLOR_REVERT] provides one more hammer, in addition to the Hunter's Cabin bonuses.</English>
+		<English>The [COLOR_BUILDING_TEXT]Hunter's Camp[COLOR_REVERT], the Tupi replacement for the [COLOR_BUILDING_TEXT]Hunter's Cabin[COLOR_REVERT] provides one more hammer, in addition to the Hunter's Cabin bonuses.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TARIFF_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Import Tariff[COLOR_REVERT] reduces the foreign trade route income. It also produces some gold yield income and happiness with Clothes and Naval Supply resources. It can only be built by a [COLOR_UNIT_TEXT]Tax Collector[COLOR_REVERT] and under Mercantilism civic.</English>
+		<English>The [COLOR_BUILDING_TEXT]Import Tariff[COLOR_REVERT] reduces the foreign trade route income. It also produces some gold yield income and happiness with [COLOR_HIGHLIGHT_TEXT]Clothes[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Naval Supplies[COLOR_REVERT] resources. It can only be built by a [COLOR_UNIT_TEXT]Tax Collector[COLOR_REVERT] and under Mercantilism civic.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1067,7 +977,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_IRONWORKS_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Foundry[COLOR_REVERT] raises your production with all metal resources and provides +1 free Craftsman and 2 Craftsman slots. It is also need to build the [COLOR_BUILDING_TEXT]Eiffel Tower[COLOR_REVERT].</English>
+		<English>[COLOR_BUILDING_TEXT]Foundry[COLOR_REVERT] raises your production with all metal resources and provides +1 free [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] and 2 [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] slots. It is also need to build the [COLOR_BUILDING_TEXT]Eiffel Tower[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1082,7 +992,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FAZENDA_STRATEGY</Tag>
-		<English>Unlike regular Manor, a [COLOR_BUILDING_TEXT]Fazenda[COLOR_REVERT] requires Slavery civic and provides a food bonus to Slave Farms and a commerce bonus to all types of Plantations. </English>
+		<English>Unlike regular Manor, a [COLOR_BUILDING_TEXT]Fazenda[COLOR_REVERT] requires [COLOR_HIGHLIGHT_TEXT]Slavery[COLOR_REVERT] civic and provides a food bonus to Slave Farms and a commerce bonus to all types of Plantations. </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1092,17 +1002,17 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WORKSHOP_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Workshop[COLOR_REVERT] provides a small boost to the Craftsman specialist production and a Craftsman slot. </English>
+		<English>The [COLOR_BUILDING_TEXT]Workshop[COLOR_REVERT] provides a small boost to the [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] specialist production and a [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] slot. </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MANUFACTORY_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Manufactory[COLOR_REVERT] provides a small boost to the Craftsman specialist production and 2 Craftsman slots. </English>
+		<English>The [COLOR_BUILDING_TEXT]Manufactory[COLOR_REVERT] provides a small boost to the [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] specialist production and 2 [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] slots. </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TRANSIT_STRATEGY</Tag>
-		<English>To reduce fossil fuel pollution, build a [COLOR_BUILDING_TEXT]Mass Transit System[COLOR_REVERT]. With fuel and coal, it provides some health to the city. </English>
+		<English>To reduce fossil fuel pollution, build a [COLOR_BUILDING_TEXT]Mass Transit System[COLOR_REVERT]. With [COLOR_HIGHLIGHT_TEXT]Fuel[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Coal[COLOR_REVERT], it provides some health to the city. </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1122,12 +1032,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OIL_REFINERY_STRATEGY</Tag>
-		<English>With Oil, the [COLOR_BUILDING_TEXT]Oil Refinery[COLOR_REVERT] provides one Fuel resource, improves Oil Wells and small commerce bonus.</English>
+		<English>With Oil, the [COLOR_BUILDING_TEXT]Oil Refinery[COLOR_REVERT] provides one [COLOR_HIGHLIGHT_TEXT]Fuel[COLOR_REVERT] resource, improves Oil Wells and gives a commerce bonus.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OPERA_STRATEGY</Tag>
-		<English>An [COLOR_BUILDING_TEXT]Opera[COLOR_REVERT] boosts your city culture and gives +1 happiness with Hit Singles and/or Hit Musicals.</English>
+		<English>An [COLOR_BUILDING_TEXT]Opera[COLOR_REVERT] boosts your city culture and gives +1 happiness with [COLOR_HIGHLIGHT_TEXT]Hit Singles[COLOR_REVERT] and/or [COLOR_HIGHLIGHT_TEXT]Hit Musicals[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1137,7 +1047,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PATENT_BUREAU_STRATEGY</Tag>
-		<English>A [COLOR_BUILDING_TEXT]National Patent Office[COLOR_REVERT] boosts your research and gold income, and improves the research output of Scientists and Engineers.</English>
+		<English>A [COLOR_BUILDING_TEXT]National Patent Office[COLOR_REVERT] boosts your research and gold income, and improves the research output of [COLOR_HIGHLIGHT_TEXT]Scientists[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Engineers[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1152,12 +1062,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ROCKET_ASSEMBLY_PLANT_STRATEGY</Tag>
-		<English>With Aluminium and Iron, the [COLOR_BUILDING_TEXT]Rocket Assembly Plant[COLOR_REVERT] provides one Rockets and Missiles resource and a small commerce bonus.</English>
+		<English>With Aluminium and Iron, the [COLOR_BUILDING_TEXT]Rocket Assembly Plant[COLOR_REVERT] provides one [COLOR_HIGHLIGHT_TEXT]Rockets[COLOR_REVERT] resource and a small commerce bonus.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DISTILLERY_STRATEGY</Tag>
-		<English>With Sugar, the [COLOR_BUILDING_TEXT]Distillery[COLOR_REVERT] provides one Alcohol resource.</English>
+		<English>With Sugar, the [COLOR_BUILDING_TEXT]Distillery[COLOR_REVERT] provides one [COLOR_HIGHLIGHT_TEXT]Alcohol[COLOR_REVERT] resource.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1167,7 +1077,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SCHOOL_AZTEC_STRATEGY</Tag>
-		<English>A [COLOR_BUILDING_TEXT]Calmecac[COLOR_REVERT] is a unique Aztec school that, in addition to usual bonuses, provides +2 XP to melee and recon units.</English>
+		<English>A [COLOR_BUILDING_TEXT]Calmecac[COLOR_REVERT] is a unique Aztec [COLOR_BUILDING_TEXT]School[COLOR_REVERT] that, in addition to usual bonuses, provides +2 XP to melee and recon units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1187,12 +1097,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BANYA_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Banya[COLOR_REVERT] is the Russian replacement for the [COLOR_BUILDING_TEXT]Bath[COLOR_REVERT]. It doesn't require an Aqueduct to be built, is never obsolete and is very cheap (half a bath cost). It also provides a small culture bonus.</English>
+		<English>The [COLOR_BUILDING_TEXT]Banya[COLOR_REVERT] is the Russian replacement for the [COLOR_BUILDING_TEXT]Bath[COLOR_REVERT]. It doesn't require an [COLOR_BUILDING_TEXT]Aqueduct[COLOR_REVERT] to be built, is never obsolete and is very cheap (half a bath cost). It also provides a small culture bonus.</English>
 		<German> Not translated. </German>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_BUILDING_SAUNA_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Sauna[COLOR_REVERT] is the Finnish replacement for the [COLOR_BUILDING_TEXT]Bath[COLOR_REVERT]. It doesn't require an Aqueduct to be built, is never obsolete and is very cheap. It also provides a happiness bonus.</English>
+		<English>The [COLOR_BUILDING_TEXT]Sauna[COLOR_REVERT] is the Finnish replacement for the [COLOR_BUILDING_TEXT]Bath[COLOR_REVERT]. It doesn't require an [COLOR_BUILDING_TEXT]Aqueduct[COLOR_REVERT] to be built, is never obsolete and is very cheap. It also provides a happiness bonus.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1207,22 +1117,22 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_INDIAN_MAUSOLEUM_2_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Mausoleums[COLOR_REVERT], the Indian replacement for the [COLOR_BUILDING_TEXT]Clock Tower[COLOR_REVERT], provides a small culture bonus and allow you turn one citizen into an Engineer. </English>
+		<English>[COLOR_BUILDING_TEXT]Mausoleums[COLOR_REVERT], the Indian replacement for the [COLOR_BUILDING_TEXT]Clock Tower[COLOR_REVERT], provides a small culture bonus and allow you turn one citizen into an [COLOR_HIGHLIGHT_TEXT]Engineer[COLOR_REVERT]. </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AGRICULTURAL_SUBSIDIES_STRATEGY</Tag>
-		<English>Under Planned Economy, [COLOR_BUILDING_TEXT]Collective Farming[COLOR_REVERT] provides +2 food and -1 production per Unemployed Citizen, as well as +1 food and -1 production per Craftsman and allows faster improvement construction.</English>
+		<English>Under Planned Economy, [COLOR_BUILDING_TEXT]Collective Farming[COLOR_REVERT] provides +2 food and -1 production per [COLOR_HIGHLIGHT_TEXT]Unemployed Citizen[COLOR_REVERT], as well as +1 food and -1 production per [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] and allows faster improvement construction.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DESAL_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Desalinization Plant[COLOR_REVERT] provides a fresh water source to the city and a free Salt resource..</English>
+		<English>The [COLOR_BUILDING_TEXT]Desalinization Plant[COLOR_REVERT] provides a fresh water source to the city and a free [COLOR_HIGHLIGHT_TEXT]Salt[COLOR_REVERT] resource.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_EIRIC_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Eiric Raude[COLOR_REVERT] provides one free Oil and +1 production per water tile.</English>
+		<English>The [COLOR_BUILDING_TEXT]Eiric Raude[COLOR_REVERT] provides one free [COLOR_HIGHLIGHT_TEXT]Oil[COLOR_REVERT] and +1 production per water tile.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1237,12 +1147,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOCIAL_GUARANTEES_STRATEGY</Tag>
-		<English>Under Labor Union, [COLOR_BUILDING_TEXT]Social Guarantees[COLOR_REVERT] boost the bonuses of some specialists and provides one more health and happiness. Meanwhile, it costs many money and raises the war weariness malus.</English>
+		<English>Under Labor Union, [COLOR_BUILDING_TEXT]Social Guarantees[COLOR_REVERT] boost the bonuses of some specialists and provides one more health and happiness. Meanwhile, it reduces gold revenues and raises the war weariness malus.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OXFORD_UNIVERSITY_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]National University[COLOR_REVERT] greatly increases the scientific output of its city. It also allows you to change three citizens into Scientists and increases its city's chance of generating a [COLOR_UNIT_TEXT]Great Scientist[COLOR_REVERT]. Scientists also receive +1 research bonus.</English>
+		<English>The [COLOR_BUILDING_TEXT]National University[COLOR_REVERT] greatly increases the scientific output of its city. It also allows you to change three citizens into [COLOR_HIGHLIGHT_TEXT]Scientists[COLOR_REVERT] and increases the cities' chance of generating a [COLOR_UNIT_TEXT]Great Scientist[COLOR_REVERT]. Scientists also receive +1 research bonus.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1282,12 +1192,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ARCHERY_RANGE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Archery Range[COLOR_REVERT] provides 2 XP to all Archer units.</English>
+		<English>The [COLOR_BUILDING_TEXT]Archery Range[COLOR_REVERT] provides 2 XP to all Archery units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CINEMA_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] provides a small gold income, reduces the war weariness and gives +1 happiness with Hit Movies.</English>
+		<English>The [COLOR_BUILDING_TEXT]Cinema[COLOR_REVERT] provides a small gold income, reduces the war weariness and gives +1 happiness with [COLOR_HIGHLIGHT_TEXT]Hit Movies[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1317,12 +1227,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_STEELWORK_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Steel Mill[COLOR_REVERT] outputs one Steel resource from Iron and Coal.</English>
+		<English>[COLOR_BUILDING_TEXT]Steel Mill[COLOR_REVERT] outputs one Steel resource from [COLOR_HIGHLIGHT_TEXT]Iron[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Coal[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ALUM_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Alumina Refinery[COLOR_REVERT] outputs one Aluminum resource from Bauxite and Coal.</English>
+		<English>[COLOR_BUILDING_TEXT]Alumina Refinery[COLOR_REVERT] outputs one Aluminum resource from [COLOR_HIGHLIGHT_TEXT]Bauxite[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Coal[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1447,7 +1357,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HOLY_PLACE_SOLAR_CULT_STRATEGY</Tag>
-		<English>Provides a Blessed promotion to units constructed in the city, and a global bonus to certain specialists.</English>
+		<English>Provides a [COLOR_HIGHLIGHT_TEXT]Blessed[COLOR_REVERT] promotion to units constructed in the city, and a global bonus to certain specialists.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1472,7 +1382,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ORTHODOX_CATHEDRAL_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Orthodox Cathedral[COLOR_REVERT] greatly increases a city's cultural output. It makes a city's citizens happy if [COLOR_HIGHLIGHT_TEXT]Orthodoxy[COLOR_REVERT] is the state religion.</English>
+		<English>The [COLOR_BUILDING_TEXT]Orthodox Cathedral[COLOR_REVERT] greatly increases a city's cultural output. It makes citizens happy if [COLOR_HIGHLIGHT_TEXT]Orthodoxy[COLOR_REVERT] is the state religion.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1507,7 +1417,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FORTIFICATION_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Fortification[COLOR_REVERT] provides some healing capacities to all land units. It also allows the construction of entrenched artilleries to defend the city. </English>
+		<English>The [COLOR_BUILDING_TEXT]Fortification[COLOR_REVERT] provides some healing capacities to all land units. It also allows the construction of entrenched artillery to defend the city. </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1527,12 +1437,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CARTHAGE_COTHON_STRATEGY_2</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Cothon[COLOR_REVERT], the Carthaginian replacement for the [COLOR_BUILDING_TEXT]Harbor[COLOR_REVERT], increases trade income and costs 25% less. </English>
+		<English>The [COLOR_BUILDING_TEXT]Cothon[COLOR_REVERT], the Carthaginian replacement for the [COLOR_BUILDING_TEXT]Harbor[COLOR_REVERT], increases trade income and costs 25% less.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RIVER_PORT_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]River Dock[COLOR_REVERT] provides one trade route. </English>
+		<English>The [COLOR_BUILDING_TEXT]River Dock[COLOR_REVERT] provides one trade route.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1557,32 +1467,32 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_STATUE_OF_ZEUS_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Statue of Zeus[COLOR_REVERT] provides a strong culture bonus to the city as well as a free Pagan Temple in all cities.</English>
+		<English>The [COLOR_BUILDING_TEXT]Statue of Zeus[COLOR_REVERT] provides a strong culture bonus to the city as well as a free [COLOR_BUILDING_TEXT]Pagan Temple[COLOR_REVERT] in all cities.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OLMEC_HEAD_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Olmec Colossal Head[COLOR_REVERT] provides a strong culture bonus to the city as well as a free Pagan Temple in all cities.</English>
+		<English>The [COLOR_BUILDING_TEXT]Olmec Colossal Head[COLOR_REVERT] provides a strong culture bonus to the city as well as a free [COLOR_BUILDING_TEXT]Pagan Temple[COLOR_REVERT] in all cities.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BUDDHA_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Seated Buddha Statue[COLOR_REVERT] provides a strong culture bonus to the city as well as a free Pagan Temple in all cities.</English>
+		<English>The [COLOR_BUILDING_TEXT]Seated Buddha Statue[COLOR_REVERT] provides a strong culture bonus to the city as well as a free [COLOR_BUILDING_TEXT]Pagan Temple[COLOR_REVERT] in all cities.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BUDDHA_JAPAN_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Daibutsu[COLOR_REVERT] provides a strong culture bonus to the city as well as a free Pagan Temple in all cities.</English>
+		<English>The [COLOR_BUILDING_TEXT]Daibutsu[COLOR_REVERT] provides a strong culture bonus to the city as well as a free [COLOR_BUILDING_TEXT]Pagan Temple[COLOR_REVERT] in all cities.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GANESH_STATUE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Statue of Ganesh[COLOR_REVERT] provides a strong culture bonus to the city as well as a free Pagan Temple in all cities.</English>
+		<English>The [COLOR_BUILDING_TEXT]Statue of Ganesh[COLOR_REVERT] provides a strong culture bonus to the city as well as a free [COLOR_BUILDING_TEXT]Pagan Temple[COLOR_REVERT] in all cities.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NORTH_GOD_STATUE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Statue of Odin[COLOR_REVERT] provides a strong culture bonus to the city as well as a free Pagan Temple in all cities.</English>
+		<English>The [COLOR_BUILDING_TEXT]Statue of Odin[COLOR_REVERT] provides a strong culture bonus to the city as well as a free [COLOR_BUILDING_TEXT]Pagan Temple[COLOR_REVERT] in all cities.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1601,23 +1511,13 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TECH_PHARMACY_BOTANY_STRATEGY</Tag>
-		<English>Herbs and plants: use them wisely, they can heal.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_TECH_ALGEBRA_GEOMETRY_STRATEGY</Tag>
-		<English>The basics of modern mathematics.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SENATE_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Senate[COLOR_REVERT] boosts your culture and GP rate, and gives +1 happiness in you capital city.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PARLIAMENT_STRATEGY</Tag>
-		<English>A choice between a federalist or a centralist [COLOR_BUILDING_TEXT]Constitution[COLOR_REVERT] is a powerful way to tailor the effects of your Democracy civic.</English>
+		<English>A choice between a federalist or a centralist [COLOR_BUILDING_TEXT]Constitution[COLOR_REVERT] is a powerful way to tailor the effects of your [COLOR_HIGHLIGHT_TEXT]Democracy[COLOR_REVERT]  civic.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1632,7 +1532,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NORIA_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Noria[COLOR_REVERT] is the Arabian replacement of the [COLOR_BUILDING_TEXT]Aqueduct[COLOR_REVERT]. It provides a boost in food production and allows one Engineer.</English>
+		<English>The [COLOR_BUILDING_TEXT]Noria[COLOR_REVERT] is the Arabian replacement of the [COLOR_BUILDING_TEXT]Aqueduct[COLOR_REVERT]. It provides a boost in food production and allows one [COLOR_HIGHLIGHT_TEXT]Engineer[COLOR_REVERT] .</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1657,17 +1557,17 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MOHENJO_DARO_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Great Bath of Mohenjo-Daro[COLOR_REVERT] provides bonus health, a food bonus to Public Wells and a food bonus to Slash and Burn farms.</English>
+		<English>[COLOR_BUILDING_TEXT]Great Bath of Mohenjo-Daro[COLOR_REVERT] provides bonus health, a food bonus to [COLOR_BUILDING_TEXT]Public Wells[COLOR_REVERT] and a food bonus to Slash and Burn farms.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NAZCA_LINES_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Nazca Lines[COLOR_REVERT] provides +1 food to Farm improvements.</English>
+		<English>[COLOR_BUILDING_TEXT]Nazca Lines[COLOR_REVERT] provides +1 food to Farm improvements and a source of fresh water.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SHIPYARD_PONTUS_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Pontus Shipyard[COLOR_REVERT] provides a strong bonus to Sailing ship production. This building is also available earlier than the classic Shipyard.</English>
+		<English>The [COLOR_BUILDING_TEXT]Pontus Shipyard[COLOR_REVERT] provides a strong bonus to Sailing ship production. This building is also available earlier than the classic [COLOR_BUILDING_TEXT]Shipyard[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1707,7 +1607,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NOBLE_REPUBLIC_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Noble Republic[COLOR_REVERT] provides +1 happiness to the Courthouse and boosts the culture bonus of the Castle.</English>
+		<English>[COLOR_BUILDING_TEXT]Noble Republic[COLOR_REVERT] provides +1 happiness to the [COLOR_BUILDING_TEXT]Courthouse[COLOR_REVERT] and boosts the culture bonus of the Castle.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1772,7 +1672,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GRANARY_BARBARIAN_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Tribal Granary[COLOR_REVERT] is a Barbarian National Building. It provides a food bonus and one health.</English>
+		<English>The [COLOR_BUILDING_TEXT]Tribal Granary[COLOR_REVERT] is a Barbarian National Building. It provides a food bonus and +1 health.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1792,7 +1692,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BARBARIAN_BUILDING_2_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Horse Breeding[COLOR_REVERT] raises the base strength of Chareg Mounted and Ranged Mounted units by +1.</English>
+		<English>[COLOR_BUILDING_TEXT]Horse Breeding[COLOR_REVERT] raises the base strength of Charge Mounted and Ranged Mounted units by +1.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1852,7 +1752,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TAVERN_GREECE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Gymnasium[COLOR_REVERT] grants bonus to Spy and Scientist specialists, as well as some bonuses to the [COLOR_BUILDING_TEXT]Library[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Theatre[COLOR_REVERT]. It allows one Spy in this city. </English>
+		<English>The [COLOR_BUILDING_TEXT]Gymnasium[COLOR_REVERT] grants bonus to [COLOR_HIGHLIGHT_TEXT]Spy[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Scientist[COLOR_REVERT] specialists, as well as some bonuses to the [COLOR_BUILDING_TEXT]Library[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Theatre[COLOR_REVERT]. It allows one Spy in this city. </English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -1891,21 +1791,6 @@
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_CONSTABLE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Constable[COLOR_REVERT] provides an espionage bonus under Feudal Aristocracy civic.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_FORTIFIED_KEEP_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Fortified Keep[COLOR_REVERT] raises your defense under Feudal Aristocracy civic.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_HERALDIC_CHAMBER_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Heraldic Chamber[COLOR_REVERT] provides a small culture bonus under Feudal Aristocracy civic.</English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TRADE_FAIR_STRATEGY</Tag>
 		<English>The [COLOR_BUILDING_TEXT]Trade Fair[COLOR_REVERT] provides a free trade route, improves trade route commerce yields and gives +1 commerce to Towns.</English>
 		<German> Not translated. </German>
@@ -1917,157 +1802,157 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CDC_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Center for Disease Control[COLOR_REVERT] provides a global health bonus. It allows one Scientist in this city.</English>
+		<English>The [COLOR_BUILDING_TEXT]Center for Disease Control[COLOR_REVERT] provides a global health bonus. It allows one [COLOR_HIGHLIGHT_TEXT]Scientist[COLOR_REVERT] in this city.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HUMAN_GENOME_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Human Genome Project[COLOR_REVERT] provides a global health bonus and a small boost to research. It allows two Scientists in this city.</English>
+		<English>The [COLOR_BUILDING_TEXT]Human Genome Project[COLOR_REVERT] provides a global health bonus and a small boost to research. It allows two [COLOR_HIGHLIGHT_TEXT]Scientists[COLOR_REVERT] in this city.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BAYER_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Bayer AG[COLOR_REVERT] provides 3 Pharmaceuticals as well as a small research bonus to hospitals.</English>
+		<English>[COLOR_BUILDING_TEXT]Bayer AG[COLOR_REVERT] provides 3 [COLOR_HIGHLIGHT_TEXT]Pharmaceuticals[COLOR_REVERT] as well as a small research bonus to [COLOR_BUILDING_TEXT]Hospitals[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FORD_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Ford Motor Company[COLOR_REVERT] provides 3 Cars as well as a small production bonus to Mass Transit.</English>
+		<English>[COLOR_BUILDING_TEXT]Ford Motor Company[COLOR_REVERT] provides 3 [COLOR_HIGHLIGHT_TEXT]Cars[COLOR_REVERT] as well as a small production bonus to [COLOR_BUILDING_TEXT]Mass Transit[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_EFFECT_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game. This "building" is generated by a doctrine and only exists to provide upgrades for units.</English>
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game. This "building" is generated by a doctrine and only exists to provide upgrades for units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.</English>
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_FLAMING_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Rite of Passage provides unique upgrades to recon units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_IMPERIAL_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Imperial Glory provides unique upgrades to melee units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_ARTOFWAR_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Art of War provides +1 to both rural and urban logistics.</English>
 		<German> Not translated. </German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_ATTRITION_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 War of Attrition provides unique upgrades to mounted units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_COASTAL_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Coastal Raiding provides unique upgrades to naval and melee units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_HOLYWAR_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Holy War provides unique upgrades to melee units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_CHIVALRY_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Chivalry provides unique upgrades to mounted units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_GREEKFIRE_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Greek Fire provides unique upgrades to naval units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_MARKSMAN_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Trained Archers provides unique upgrades to archery units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_MANOUEVER_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Manoeuvre Warfare provides unique upgrades to gunpowder units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_PATRIOTIC_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Patriotic War provides unique upgrades to gunpowder and mounted units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_SEAMANSHIP_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Superior Seamanship provides unique upgrades to naval units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_ENGINEER_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Engineer Corps provides unique upgrades to siege units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_TRENCH_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Trench War provides unique upgrades to gunpowder units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_BLITZKRIEG_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Blitzkrieg provides unique upgrades to armoured units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_MASS_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Mass Production, uniquely, does not provide any promotions, but rather makes upgrades cheaper for all mechanical units, and speeds up their production.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_ARTILLERY_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Artillery Schools provide unique upgrades to siege units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_SPECOPS_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Spec Ops provides passive bonuses to gunpowder and recon units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_PROJECTION_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Power Projection provides unique upgrades to naval units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_GUERILLA_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Guerilla Tactics provides unique upgrades to gunpowder and recon units.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCTRINE_NAPALM_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by Great Generals. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
+		<English>[COLOR_BUILDING_TEXT]Doctrines[COLOR_REVERT] are founded by [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT]. Most of them provide certain unit types with unique upgrade lines. Every [COLOR_BUILDING_TEXT]Doctrine[COLOR_REVERT] can only be founded once per game.
 Napalm Strikes provide unique bonuses to helicopter units.</English>
 		<German> Not translated. </German>
 	</TEXT>
@@ -2133,7 +2018,7 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_EFFECT_AUTONOMY_STRATEGY</Tag>
-		<English>The region has been granted a broad [COLOR_BUILDING_TEXT]autonomy[COLOR_REVERT]. Separatism is decreased for 50 turns, at a price of minor productivity and revenue loss. Requires Democracy to enact.</English>
+		<English>The region has been granted a broad [COLOR_BUILDING_TEXT]Autonomy[COLOR_REVERT]. Separatism is decreased for 50 turns, at a price of minor productivity and revenue loss. Requires Democracy to enact.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -2143,7 +2028,7 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MIT'A_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Mit'a[COLOR_REVERT] provides a free craftsman and +1 food.</English>
+		<English>The [COLOR_BUILDING_TEXT]Mit'a[COLOR_REVERT] provides a free [COLOR_HIGHLIGHT_TEXT]Craftsman[COLOR_REVERT] and +1 food.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
@@ -2163,7 +2048,7 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DOCK_FILIPINO_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Pearl Diver[COLOR_REVERT] provides additional commerce to fishing boats and +1 happiness with pearls.</English>
+		<English>The [COLOR_BUILDING_TEXT]Pearl Diver[COLOR_REVERT] provides additional commerce to Fishing Boats and +1 happiness with [COLOR_HIGHLIGHT_TEXT]Pearls[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>	
 	<TEXT>
@@ -2193,7 +2078,7 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FEUDAL_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Noble Family Fiefs[COLOR_REVERT] provide a powerful bonus to the city where established, as long as you run Feudal Aristocracy. Their number is limited and there can be only one per city.</English>
+		<English>[COLOR_BUILDING_TEXT]Noble Family Fiefs[COLOR_REVERT] provide a powerful bonus to the city where established, as long as you run [COLOR_HIGHLIGHT_TEXT]Feudal Aristocracy[COLOR_REVERT]. Their number is limited and there can be only one per city.</English>
 		<German>[COLOR_BUILDING_TEXT]Adelsfamilienlehen [COLOR_REVERT] bieten der Stadt, in der sie gegründet werden, einen mächtigen Bonus, solange Sie eine feudale Aristokratie betreiben. Ihre Anzahl ist begrenzt und es kann nur eines pro Stadt geben.</German>
 	</TEXT>
 	<TEXT>
