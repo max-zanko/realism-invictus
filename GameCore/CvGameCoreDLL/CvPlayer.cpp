@@ -585,6 +585,7 @@ void CvPlayer::initInGame(PlayerTypes eID)
 			}
 		}
 
+		changeBaseFeudalBuildings(GC.getDefineINT("INITIAL_BASE_FEUDAL_BUILDINGS"));
 		changeBaseFreeUnits(GC.getDefineINT("INITIAL_BASE_FREE_UNITS"));
 		changeBaseFreeMilitaryUnits(GC.getDefineINT("INITIAL_BASE_FREE_MILITARY_UNITS"));
 		changeFreeUnitsPopulationPercent(GC.getDefineINT("INITIAL_FREE_UNITS_POPULATION_PERCENT"));
@@ -692,6 +693,34 @@ void CvPlayer::initInGame(PlayerTypes eID)
 				// MOD - START - Trait Worker Speed Modifier
 				changeWorkerSpeedModifier(kTrait.getWorkerSpeedModifier());
 				// MOD - END - Trait Worker Speed Modifier
+				
+				// MOD - START - Congestion
+				changeInsideCityCongestionThreshold(kTrait.getInsideCityCongestionThresholdChange());
+				changeOutsideCityCongestionThreshold(kTrait.getOutsideCityCongestionThresholdChange());
+				// MOD - END - Congestion
+
+				// MOD - START - Advanced Yield and Commerce Effects
+				for (int iI = 0; iI < kTrait.getNumImprovementYieldChanges(); iI++)
+				{
+					ImprovementTypes eLoopImprovement = (ImprovementTypes)kTrait.getImprovementYieldChangeImprovement(iI);
+					YieldTypes eLoopYield = (YieldTypes)kTrait.getImprovementYieldChangeYield(iI);
+					changeImprovementYieldChange(eLoopImprovement, eLoopYield, kTrait.getImprovementYieldChangeValue(iI));
+				}
+
+				for (int iI = 0; iI < kTrait.getNumSpecialistYieldChanges(); iI++)
+				{
+					SpecialistTypes eLoopSpecialist = (SpecialistTypes)kTrait.getSpecialistYieldChangeSpecialist(iI);
+					YieldTypes eLoopYield = (YieldTypes)kTrait.getSpecialistYieldChangeYield(iI);
+					changeSpecialistYieldChange(eLoopSpecialist, eLoopYield, kTrait.getSpecialistYieldChangeValue(iI));
+				}
+
+				for (int iI = 0; iI < kTrait.getNumSpecialistCommerceChanges(); iI++)
+				{
+					SpecialistTypes eLoopSpecialist = (SpecialistTypes)kTrait.getSpecialistCommerceChangeSpecialist(iI);
+					CommerceTypes eLoopCommerce = (CommerceTypes)kTrait.getSpecialistCommerceChangeCommerce(iI);
+					changeSpecialistCommerceChange(eLoopSpecialist, eLoopCommerce, kTrait.getSpecialistCommerceChangeValue(iI));
+				}
+				// MOD - END - Advanced Yield and Commerce Effects				
 			}
 		}
 

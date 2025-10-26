@@ -218,7 +218,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Archer_Arabia/BerberArcher.nif</NIF>
 			<KFM>Art/Units/Archer_Egyptian/Archer_Egyptian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Archer_Arabia/BerberArcher_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Archer_Arabia/BerberArcher.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -1874,7 +1874,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Comp_Arabia/EarlyIslamicArcher.nif</NIF>
 			<KFM>Art/Units/Archer_Egyptian/Archer_Egyptian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Comp_Arabia/EarlyIslamicArcher_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Comp_Arabia/EarlyIslamicArcher.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4058,7 +4058,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Crossbow_Arabia/Crossbowman.nif</NIF>
 			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Crossbow_Arabia/Crossbowman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Crossbow_Arabia/Crossbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5666,7 +5666,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Skirmish_Arabia/javelineer.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LA_Skirmish/javelineer_1.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Skirmish_Arabia/javelineer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Skirmish_Arabia/javelineer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -8906,7 +8906,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Warrior_Arabia/ArabianWarrior.nif</NIF>
 			<KFM>Art/Units/Warrior/Warrior.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Warrior_Arabia/ArabianWarrior_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Warrior_Arabia/ArabianWarrior.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -10202,7 +10202,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Militia_Arabia/LakhmidSpearman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Militia_Arabia/LakhmidSpearman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Militia_Arabia/LakhmidSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -11594,7 +11594,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Short_Arabia/warrior.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightSwordsman/LightSwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Short_Arabia/warrior_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Short_Arabia/warrior.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -12962,55 +12962,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Spear_Arabia/Spearman.nif</NIF>
 			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Spear_Arabia/Spearman_fx.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_SPEARMAN_ARABIAN_V1</Type>
-			<Button>Art/Interface/Buttons/Units/spearman_arab.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Arabia/LA_Spear_Arabia1/Spearman.nif</NIF>
-			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Spear_Arabia1/Spearman_fx.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_SPEARMAN_ARABIAN_V2</Type>
-			<Button>Art/Interface/Buttons/Units/spearman_arab.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Arabia/LA_Spear_Arabia2/Spearman.nif</NIF>
-			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Spear_Arabia2/Spearman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Spear_Arabia/Spearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -15290,7 +15242,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Axe_Arabia/BerberAxeman.nif</NIF>
 			<KFM>Art/Units/Unique/Inca/Quechua/IncanQuechua.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Axe_Arabia/BerberAxeman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Axe_Arabia/BerberAxeman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -17306,7 +17258,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Sword_Arabia/BerberSwordsman.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Sword_Arabia/BerberSwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Sword_Arabia/BerberSwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -20282,7 +20234,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Levy_Arabia/AbbasidSpearmanHarafisha.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Levy_Arabia/AbbasidSpearmanHarafisha_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Levy_Arabia/AbbasidSpearmanHarafisha.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21482,7 +21434,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Pike_Arabia/AndalusianHeavySpearman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Pike_Arabia/AndalusianHeavySpearman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Pike_Arabia/AndalusianHeavySpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -23114,7 +23066,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_Mace_Arabia/UmayyadMaceman.nif</NIF>
 			<KFM>Art/Units/Unique/Inca/Quechua/IncanQuechua.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_Mace_Arabia/UmayyadMaceman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_Mace_Arabia/UmayyadMaceman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -25298,7 +25250,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LA_FootKnight_Arabia/HeavySwordsman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LA_FootKnight_Arabia/HeavySwordsman_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LA_FootKnight_Arabia/HeavySwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -27432,7 +27384,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Chariot_Arabia/chariot.nif</NIF>
 			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LC_Chariot_Arabia/chariot_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LC_Chariot_Arabia/chariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -28801,7 +28753,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Cata_Arabia/BerberHorseman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LC_Cata_Arabia/BerberHorseman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LC_Cata_Arabia/BerberHorseman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -30985,7 +30937,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Knight_Arabia/Knight.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LC_Knight_Arabia/Knight_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LC_Knight_Arabia/Knight.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -33073,7 +33025,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Cuiras_Early_Arabia/ArabicCuirassier.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LC_Cuiras_Early_Arabia/ArabicCuirassier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LC_Cuiras_Early_Arabia/ArabicCuirassier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -33097,7 +33049,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Cuiras_Late_Arabia/Arab_Cuirassier.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LC_Cuiras_Late_Arabia/Arab_Cuirassier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LC_Cuiras_Late_Arabia/Arab_Cuirassier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -35401,7 +35353,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Cavalry_Late_Arabia/ArabicModernCavalry.nif</NIF>
 			<KFM>Art/Units/Cavalry/Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LC_Cavalry_Late_Arabia/ArabicModernCavalry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LC_Cavalry_Late_Arabia/ArabicModernCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -38981,7 +38933,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LS_Cannon_Arabia/Arab_Cannon.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LS_Cannon_Arabia/Arab_Cannon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LS_Cannon_Arabia/Arab_Cannon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -54985,7 +54937,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Camel_Archer_Arabia/BerberCamelRiderFinalFinal.nif</NIF>
 			<KFM>Art/Units/Unique/Arabia/CamelArcher/ArabiaCamelArcher.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LC_Camel_Archer_Arabia/BerberCamelRiderFinalFinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LC_Camel_Archer_Arabia/BerberCamelRiderFinalFinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -56515,13 +56467,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_IMPROVED_HORSE_ARCHER_ARABIA</Type>
 			<Button>Art/Interface/Buttons/Units/medium_cavalry_arabia (Camel archer).dds</Button>
-			<fScale>0.42</fScale>
+			<fScale>0.39</fScale>
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Camel_Archer_Late_Arabia/arabiacamelarcher.nif</NIF>
 			<KFM>Art/Units/Unique/Arabia/CamelArcher/ArabiaCamelArcher.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LC_Camel_Archer_Late_Arabia/arabiacamelarcher_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LC_Camel_Archer_Late_Arabia/arabiacamelarcher.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -58753,7 +58705,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Mujaheed_Arabia/AnsarWarrior.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LC_Mujaheed_Arabia/AnsarWarrior_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LC_Mujaheed_Arabia/AnsarWarrior.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -85501,7 +85453,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/NU_Arabia_Mobile/AndalusianCavalry.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/NU_Arabia_Mobile/AndalusianCavalry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/NU_Arabia_Mobile/AndalusianCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -85525,7 +85477,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/NU_Arabia_Arab_Revolt/Arab_Cavalry.nif</NIF>
 			<KFM>Art/Units/Cavalry/Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/NU_Arabia_Arab_Revolt/Arab_Cavalry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/NU_Arabia_Arab_Revolt/Arab_Cavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -89898,7 +89850,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LI_Musket_Arabia/Arab_Musketman.nif</NIF>
 			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LI_Musket_Arabia/Arab_Musketman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LI_Musket_Arabia/Arab_Musketman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91194,7 +91146,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LI_Fus_Early_Arabia/redcoat2.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LI_Fus_Early_Arabia/redcoat2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LI_Fus_Early_Arabia/redcoat2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91218,7 +91170,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LI_Fus_Late_Arabia/redcoat2.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LI_Fus_Late_Arabia/redcoat2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LI_Fus_Late_Arabia/redcoat2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -95874,7 +95826,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LI_Inf_CW_Arabia/Marines.nif</NIF>
 			<KFM>Art/Units/Marine/Marines.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LI_Inf_CW_Arabia/Marines_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LI_Inf_CW_Arabia/Marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -104196,7 +104148,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LI_Inf_Gren_Arabia/grenadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LI_Inf_Gren_Arabia/grenadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LI_Inf_Gren_Arabia/grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -107868,7 +107820,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LN_Gen_Anc_Arabia/Warlord_Ancient.nif</NIF>
 			<KFM>Art/Units/Warlord_Ancient/Warlord_Ancient.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LN_Gen_Anc_Arabia/Warlord_Ancient_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LN_Gen_Anc_Arabia/Warlord_Ancient.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -108420,7 +108372,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LN_Gen_Med_Arabia/UmarwCape.nif</NIF>
 			<KFM>Art/Units/Warlord_Ancient/Warlord_Ancient.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LN_Gen_Med_Arabia/UmarwCape_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LN_Gen_Med_Arabia/UmarwCape.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -110172,7 +110124,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LN_Gen_Mod_Arabia/Warlord_Modern.nif</NIF>
 			<KFM>Art/Units/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LN_Gen_Mod_Arabia/Warlord_Modern_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LN_Gen_Mod_Arabia/Warlord_Modern.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>

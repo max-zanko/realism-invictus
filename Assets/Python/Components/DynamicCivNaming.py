@@ -2238,34 +2238,34 @@ Dynamic ={
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],
 				],
 	"CIVILIZATION_MEXICO":[	[["CIVIC_DESPOTISM"],							
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
 							
 							[["CIVIC_STATE_PROPERTY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
-							
-							[["ERA_RENAISSANCE"],
-							["", "", "", "", "", "mod", "1"]],		
 	
 							[["CIVIC_AUTOCRACY"],
-							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "des", "1"]],
+							
+							[["CIVIC_OLIGARCHY"],
+							["", "TXT_KEY_CIV_COLOMBIA_CON_DESC", "", "KEY_SHORT", "KEY_ADJ", "con", "1"]],	
 							
 							[["CIVIC_REPUBLIC"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "rep", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "mon", "1"]],
 							
 							[["CIVIC_THEOCRACY"],
-							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_COLOMBIA_THE_DESC", "", "KEY_SHORT", "KEY_ADJ", "the", "1"]],
 							
 							[["CIVIC_DEMOCRACY", "BUILDINGCLASS_FEDERAL_PARLIAMENT"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_COLOMBIA_FED_DESC", "", "KEY_SHORT", "KEY_ADJ", "fed", "1"]],
 							
 							[["CIVIC_DEMOCRACY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_COLOMBIA_DEM_DESC", "", "KEY_SHORT", "KEY_ADJ", "dem", "1"]],
 							
 							[["CIVIC_DICTATORSHIP"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],
 				],		
 	"CIVILIZATION_MUGHAL":[		[["CIVIC_STATE_PROPERTY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],			

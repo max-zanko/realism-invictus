@@ -5034,5 +5034,37 @@
 		<German>Halachisches Jud‰a</German>
 		<Italian/>
 		<Spanish/>
-	</TEXT>		
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_COLOMBIA_CON_DESC</Tag>
+		<English>United Provinces of New Granada</English>
+		<French/>
+		<German>Vereinigte Provinzen von Neugranada</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_COLOMBIA_CON_DESC</Tag>
+		<English>Country of the Sacred Heart</English>
+		<French/>
+		<German>Land des Heiligen Herzens</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_COLOMBIA_FED_DESC</Tag>
+		<English>United States of Colombia</English>
+		<French/>
+		<German>Vereinigte Staaten von Kolumbien</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_COLOMBIA_DEM_DESC</Tag>
+		<English>Gran Colombia</English>
+		<French/>
+		<German>Groﬂkolumbien</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
 </Civ4GameText>

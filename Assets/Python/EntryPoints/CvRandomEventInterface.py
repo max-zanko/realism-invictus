@@ -813,6 +813,12 @@ def applyVolcano1(argsList):
 	listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_TOWN"))
 	
 	iRuins = gc.getInfoTypeForString("IMPROVEMENT_CITY_RUINS")
+	iVolcano = gc.getInfoTypeForString("IMPROVEMENT_VOLCANO")
+	
+	gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY).setImprovementType(iVolcano)
+	print "VOLCANO PLACED"
+	print "X %d"%(kTriggeredData.iPlotX)
+	print "Y %d"%(kTriggeredData.iPlotY)	
 
 	for i in range(3):
 		if len(listPlots) > 0:

@@ -834,4 +834,9 @@
 		<English>Comintern Chairman</English>
 		<German>Vorsitzender der Comintern</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_VOLCANO</Tag>
+		<English>Volcano</English>
+		<German>Vulkan</German>
+	</TEXT>	
 </Civ4GameText>

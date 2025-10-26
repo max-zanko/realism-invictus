@@ -96,7 +96,7 @@ class Revolutions:
 				if pPlayerX.isEverAlive():
 					iCulture = pCityPlot.getCulture(iPlayerX)
 					if iCulture > iMaxCulture:
-						if iCulture > pCityPlot.getCulture(iPlayer):					
+						if (iCulture > pCityPlot.getCulture(iPlayer)) or (pCityPlot.calculateCulturePercent(iPlayerX) > 25):					
 							iMaxCulture = iCulture
 							bCanNew = False
 							if pPlayerX.isAlive() and gc.getTeam(pPlayerX.getTeam()).isAVassal() and (bCanOld == False):
