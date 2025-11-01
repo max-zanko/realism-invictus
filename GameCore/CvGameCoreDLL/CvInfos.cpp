@@ -1396,7 +1396,7 @@ int CvTechInfo::getResearchCost() const
 {
 	int iResearchCost;
 	iResearchCost = (m_iResearchCost * (100 + m_iAheadOfTime ) / 100);
-	iResearchCost = (m_iResearchCost * (100 + GC.getGameINLINE().getAddedResearchModifier() ) / 100); 
+	iResearchCost = (iResearchCost * (100 + GC.getGameINLINE().getAddedResearchModifier() ) / 100); 
 	return iResearchCost;
 }
 

@@ -863,7 +863,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_WALLS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WALLS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_WALLS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_MASSADA</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<PrereqAndTechs>
 				<TechType>TECH_ARCHITECTURE</TechType>

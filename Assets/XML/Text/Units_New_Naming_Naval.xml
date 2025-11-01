@@ -257,9 +257,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOGGE_JAPAN</Tag>
-		<English>Trade Ship (Seki Bune)</English>
+		<English>Trade Ship (Kentoshi-Sen)</English>
 		<German>
-			<Text>Sekibune</Text>
+			<Text>Kentoshi-Sen</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

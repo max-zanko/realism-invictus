@@ -8774,6 +8774,16 @@
 			<NIF>Art/Structures/Buildings/Pluto_Invest/BankEuropean1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Pluto_invest.dds</Button>
+		</BuildingArtInfo>	
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_MASSADA</Type>
+			<LSystem>LSYSTEM_3x3</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.3</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/masada/masada.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/masada.dds</Button>
 		</BuildingArtInfo>		
 	</BuildingArtInfos>
 </Civ4ArtDefines>
