@@ -75927,12 +75927,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GALLIOT</Type>
 			<Button>Art/Interface/Buttons/Units/galliot.dds</Button>
-			<fScale>0.14</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fScale>0.1</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/NS_Galleas/frigate.nif</NIF>
-			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Galleass/Great_Galleass_Civ5.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Default/NS_Galleas/frigate.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
@@ -75965,12 +75965,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GALLIOT_GREEK</Type>
 			<Button>Art/Interface/Buttons/Units/galliot.dds</Button>
-			<fScale>0.14</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fScale>0.1</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Greece/NS_Galleas_Greek/frigate.nif</NIF>
-			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Galleass/Great_Galleass_Civ5.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Greece/NS_Galleas_Greek/frigate.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
@@ -76003,12 +76003,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GALLIOT_ASIAN</Type>
 			<Button>Art/Interface/Buttons/Units/galliot_asian.dds</Button>
-			<fScale>0.14</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fScale>0.1</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/NS_Galleas_Orient/frigate.nif</NIF>
-			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Galleass/Great_Galleass_Civ5.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/NS_Galleas_Orient/frigate.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
@@ -76041,12 +76041,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GALLIOT_KOREA</Type>
 			<Button>Art/Interface/Buttons/Units/galliot_asian.dds</Button>
-			<fScale>0.12</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fScale>0.11</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Korea/panokseon_gun/frigate.nif</NIF>
-			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Galleass/Great_Galleass_Civ5.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Korea/panokseon_gun/frigate.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
@@ -76117,12 +76117,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GALLIOT_AUSTRONESIA</Type>
 			<Button>Art/Interface/Buttons/Units/galliot.dds</Button>
-			<fScale>0.14</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fScale>0.1</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Galliot_Lanchara/frigate.nif</NIF>
-			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Galleass/Great_Galleass_Civ5.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Austronesia/Galliot_Lanchara/frigate.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
@@ -76155,12 +76155,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GALLIOT_CARTHAGE</Type>
 			<Button>Art/Interface/Buttons/Units/galliot.dds</Button>
-			<fScale>0.14</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fScale>0.1</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Carthage/Galliot carthage/frigate.nif</NIF>
-			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Galleass/Great_Galleass_Civ5.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Carthage/Galliot carthage/frigate.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
@@ -76193,12 +76193,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GALLIOT_INDIA</Type>
 			<Button>Art/Interface/Buttons/Units/galliot.dds</Button>
-			<fScale>0.14</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fScale>0.1</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/India/Galliot_Galivat/frigate.nif</NIF>
-			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Galleass/Great_Galleass_Civ5.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/India/Galliot_Galivat/frigate.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
@@ -76231,12 +76231,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GALLIOT_JAPAN</Type>
 			<Button>Art/Interface/Buttons/Units/galliot_japan.dds</Button>
-			<fScale>0.16</fScale>
-			<fInterfaceScale>0.91</fInterfaceScale>
+			<fScale>0.12</fScale>
+			<fInterfaceScale>1.3</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Japan/tekkousen 2/tekkousen.nif</NIF>
-			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Galleass/Great_Galleass_Civ5.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Japan/tekkousen 2/tekkousen.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
@@ -76269,12 +76269,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GALLIOT_OTTOMAN</Type>
 			<Button>Art/Interface/Buttons/Units/galliot.dds</Button>
-			<fScale>0.12</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fScale>0.1</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ottoman/Galliot Ottoman/frigate.nif</NIF>
-			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Galleass/Great_Galleass_Civ5.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ottoman/Galliot Ottoman/frigate.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>

@@ -7892,7 +7892,7 @@
 		</ArtRef>
 		<ArtRef Name="decoration:mod_city_lot.nif::4x4">
 			<Attribute Class="Era">ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
-			<Scale>0.8</Scale>
+			<Scale>0.5</Scale>
 		</ArtRef>
 	</LProduction>
 	<!-- 4x2 node ***************************** -->

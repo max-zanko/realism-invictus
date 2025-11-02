@@ -5990,6 +5990,10 @@
 					<UnitType>UNIT_WAR_GALLEY_DRAVIDIAN</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_GALLIOT</UnitClassType>
+					<UnitType>UNIT_GALLIOT_INDIA</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_KOGGE</UnitClassType>
 					<UnitType>UNIT_KOGGE_DRAVIDIAN</UnitType>
 				</Unit>
