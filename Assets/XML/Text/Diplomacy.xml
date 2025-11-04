@@ -1166,13 +1166,6 @@
 		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
 	</TEXT>
 	<!-- END EDWARD LONGSHANKS-->	
-	<!-- BEGIN ELEANOR/Duchy of Aquitaine first contact from (http://en.wikipedia.org/wiki/Eleanor_of_Aquitaine) -->
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_ELEANOR_1</Tag>
-		<English>[OUR_NAME], by the grace of God, Queen of England, Duchess of the [OUR_EMPIRE], welcomes [CT_NAME]!</English>
-		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
-	</TEXT>
-	<!-- END ELEANOR-->	
 	<!-- BEGIN ELISSA/Carthage first contact from (http://www.enotes.com/topic/Dido_%28Queen_of_Carthage%29) -->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_ELISSA_1</Tag>

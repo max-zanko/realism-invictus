@@ -22,8 +22,8 @@
 			<iGridHeight>20</iGridHeight>
 			<iTerrainGrainChange>1</iTerrainGrainChange>
 			<iFeatureGrainChange>1</iFeatureGrainChange>
-			<iResearchPercent>120</iResearchPercent>
-			<iPerCityResearchCostModifier>10</iPerCityResearchCostModifier>
+			<iResearchPercent>115</iResearchPercent>
+			<iPerCityResearchCostModifier>9</iPerCityResearchCostModifier>
 			<iTradeProfitPercent>25</iTradeProfitPercent>
 			<iDistanceMaintenancePercent>110</iDistanceMaintenancePercent>
 			<iNumCitiesMaintenancePercent>60</iNumCitiesMaintenancePercent>

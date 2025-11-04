@@ -1065,20 +1065,6 @@
 					<Civilizations/>
 					<Leaders>
 						<Leader>
-							<LeaderType>LEADER_ELEANOR</LeaderType>
-							<bLeaderType>1</bLeaderType>
-						</Leader>
-					</Leaders>
-					<Attitudes/>
-					<DiplomacyPowers/>
-					<DiplomacyText>
-						<Text>AI_DIPLO_FIRST_CONTACT_LEADER_ELEANOR_1</Text>
-					</DiplomacyText>
-				</Response>
-				<Response>
-					<Civilizations/>
-					<Leaders>
-						<Leader>
 							<LeaderType>LEADER_ELISSA</LeaderType>
 							<bLeaderType>1</bLeaderType>
 						</Leader>
@@ -1627,20 +1613,6 @@
 						<Text>AI_DIPLO_FIRST_CONTACT_LEADER_ISABELLA_1</Text>
 					</DiplomacyText>
 				</Response>				
-				<Response>
-					<Civilizations/>
-					<Leaders>
-						<Leader>
-							<LeaderType>LEADER_IVAN_ASEN_II</LeaderType>
-							<bLeaderType>1</bLeaderType>
-						</Leader>
-					</Leaders>
-					<Attitudes/>
-					<DiplomacyPowers/>
-					<DiplomacyText>
-						<Text>AI_DIPLO_FIRST_CONTACT_LEADER_IVAN_ASEN_II_1</Text>
-					</DiplomacyText>
-				</Response>
 				<Response>
 					<Civilizations/>
 					<Leaders>

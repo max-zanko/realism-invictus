@@ -448,31 +448,35 @@ class CvEventManager:
 					player = gc.getPlayer(iPlayer)
 					if not player.isNone():		
 						iCiv = player.getCivilizationType()	
-						if (player.isAlive() and not player.isHuman()):
+						if player.isAlive():
 							if iCiv == con.iAztec:
-								bAztecAI = True 
+								bAztecAI = not player.isHuman() 
 								iAztecAI = iPlayer
-								if bMayaAI:
+								if bMayaAI and bAztecAI:
 									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iMayaAI).getTeam(), True)
 									gc.getTeam(gc.getPlayer(iMayaAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
+									print ("We are Aztec and we love Mayans")
 							if iCiv == con.iMaya:
-								bMayaAI = True
+								bMayaAI = not player.isHuman()
 								iMayaAI = iPlayer
-								if bAztecAI:
+								if bAztecAI and bMayaAI:
 									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iAztecAI).getTeam(), True)
-									gc.getTeam(gc.getPlayer(iAztecAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)									
+									gc.getTeam(gc.getPlayer(iAztecAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
+									print ("We are Mayans and we love Aztec")									
 							if iCiv == con.iEngland:	
-								bEnglandAI = True 
+								bEnglandAI = not player.isHuman() 
 								iEnglandAI = iPlayer
-								if bCeltAI:
+								if bCeltAI and bEnglandAI:
 									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iCeltAI).getTeam(), True)
-									gc.getTeam(gc.getPlayer(iCeltAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)									
+									gc.getTeam(gc.getPlayer(iCeltAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)	
+									print ("We are England and we love Celts")
 							if iCiv == con.iCelts:
-								bCeltAI = True
+								bCeltAI = not player.isHuman()
 								iCeltAI = iPlayer
-								if bEnglandAI:
+								if bEnglandAI and bCeltAI:
 									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iEnglandAI).getTeam(), True)
-									gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)									
+									gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)	
+									print ("We are Celts and we love England")
 					
 		else:
 			CyInterface().setSoundSelectionReady(true)
@@ -666,30 +670,30 @@ class CvEventManager:
 				bCeltAI = False 
 				for iPlayer in range(gc.getMAX_PLAYERS()):
 					player = gc.getPlayer(iPlayer)
-					if player.isAlive() and not player.isHuman():
+					if player.isAlive():
 						iCiv = player.getCivilizationType()
 						if iCiv == con.iAztec:
-							bAztecAI = True 
+							bAztecAI = not player.isHuman() 
 							iAztecAI = iPlayer
-							if bMayaAI:
+							if bMayaAI and bAztecAI:
 								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iMayaAI).getTeam(), False)
 								gc.getTeam(gc.getPlayer(iMayaAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
 						if iCiv == con.iMaya:
-							bMayaAI = True
+							bMayaAI = not player.isHuman() 
 							iMayaAI = iPlayer
-							if bAztecAI:
+							if bAztecAI and bMayaAI:
 								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iAztecAI).getTeam(), False)
 								gc.getTeam(gc.getPlayer(iAztecAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
 						if iCiv == con.iEngland:	
-							bEnglandAI = True 
+							bEnglandAI = not player.isHuman() 
 							iEnglandAI = iPlayer
-							if bCeltAI:
+							if bCeltAI and bEnglandAI:
 								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iCeltAI).getTeam(), False)
 								gc.getTeam(gc.getPlayer(iCeltAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
 						if iCiv == con.iCelts:
-							bCeltAI = True
+							bCeltAI = not player.isHuman() 
 							iCeltAI = iPlayer
-							if bEnglandAI:
+							if bEnglandAI and bCeltAI:
 								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iEnglandAI).getTeam(), False)
 								gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
 		

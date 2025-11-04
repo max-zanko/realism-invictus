@@ -110839,6 +110839,6 @@
 			<PatrolSound>AS3D_UN_JET_PATROL</PatrolSound>
 			<SelectionSound>AS3D_UN_JET_COMMAND_PATROL</SelectionSound>
 			<ActionSound>AS3D_UN_JET_COMMAND_PATROL</ActionSound>
-		</UnitArtInfo>		
+		</UnitArtInfo>	
 	</UnitArtInfos>
 </Civ4ArtDefines>

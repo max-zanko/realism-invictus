@@ -77,7 +77,6 @@ EndTeam
 BeginTeam
 	TeamID=10, (Elizabeth I)
 	AtWar=77, (Barbarian)
-	PermanentWarPeace=31, (Robert the Bruce)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -124,7 +123,6 @@ EndTeam
 BeginTeam
 	TeamID=19, (Moctezuma II)
 	AtWar=77, (Barbarian)
-	PermanentWarPeace=41, (Pacal II)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -197,7 +195,6 @@ EndTeam
 BeginTeam
 	TeamID=31, (Robert the Bruce)
 	AtWar=77, (Barbarian)
-	PermanentWarPeace=10, (Elizabeth I)
 	RevealMap=0
 EndTeam
 BeginTeam
@@ -279,7 +276,6 @@ BeginTeam
 	TeamID=41, (Pacal II)
 	ContactWithTeam=30, (Sequoyah)
 	AtWar=77, (Barbarian)
-	PermanentWarPeace=19, (Moctezuma II)
 	RevealMap=0
 EndTeam
 BeginTeam

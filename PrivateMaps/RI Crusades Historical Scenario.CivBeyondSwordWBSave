@@ -9735,7 +9735,7 @@ BeginPlayer
 	CivDesc=Mongol Empire
 	CivShortDesc=Mongolia
 	CivAdjective=Mongolian
-	FlagDecal=Art/Interface/TeamColor/Mongolia.dds
+	FlagDecal=Art/Interface/TeamColor/mongolia_des.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_MONGOL
 	Color=PLAYERCOLOR_BROWN

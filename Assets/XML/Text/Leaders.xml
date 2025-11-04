@@ -417,19 +417,6 @@
 		<German>Edward I Longshanks</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_LEADER_ELEANOR</Tag>
-		<English>
-			<Text>Eleanor of Aquitaine</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</English>
-		<German>
-			<Text>Eleanor of Aquitaine</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_LEADER_ELIZABETH</Tag>
 		<English>
 			<Text>Elizabeth I</Text>
@@ -684,11 +671,6 @@
 		<Tag>TXT_KEY_LEADER_ISMAIL_SAMANI</Tag>
 		<English>Ismail Samani</English>
 		<German>Ismail Samani</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_LEADER_IVAN_ASEN_II</Tag>
-		<English>Ivan Asen II</English>
-		<German>Ivan Asen II</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_IVAN_III</Tag>
