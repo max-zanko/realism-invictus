@@ -17631,12 +17631,7 @@
 			<GlobalSpecialistCommerceChanges/>
 			<GlobalBuildingYieldChanges/>
 			<GlobalBuildingCommerceChanges/>
-			<GlobalImprovementYieldChanges/>
-			<SpecialistYieldChanges/>
-			<SpecialistCommerceChanges/>
-			<BuildingYieldChanges/>
-			<BuildingCommerceChanges/>
-			<ImprovementYieldChanges>
+			<GlobalImprovementYieldChanges>
 				<ImprovementYieldChange>
 					<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 					<YieldChanges>
@@ -17653,7 +17648,12 @@
 						<iYield>2</iYield>
 					</YieldChanges>
 				</ImprovementYieldChange>
-			</ImprovementYieldChanges>
+			</GlobalImprovementYieldChanges>				
+			<SpecialistYieldChanges/>
+			<SpecialistCommerceChanges/>
+			<BuildingYieldChanges/>
+			<BuildingCommerceChanges/>
+			<ImprovementYieldChanges/>
 			<ImprovementFreeSpecialists/>
 			<BonusYieldModifiers/>
 			<Flavors>
@@ -18438,7 +18438,7 @@
 			<iGlobalTradeRoutes>0</iGlobalTradeRoutes>
 			<iTradeRouteModifier>0</iTradeRouteModifier>
 			<iForeignTradeRouteModifier>0</iForeignTradeRouteModifier>
-			<iGlobalPopulationChange>0</iGlobalPopulationChange>
+			<iGlobalPopulationChange>1</iGlobalPopulationChange>
 			<iFreeTechs>0</iFreeTechs>
 			<iDefense>0</iDefense>
 			<iObsoleteSafeDefense>0</iObsoleteSafeDefense>

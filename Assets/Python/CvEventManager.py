@@ -455,28 +455,24 @@ class CvEventManager:
 								if bMayaAI and bAztecAI:
 									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iMayaAI).getTeam(), True)
 									gc.getTeam(gc.getPlayer(iMayaAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
-									print ("We are Aztec and we love Mayans")
 							if iCiv == con.iMaya:
 								bMayaAI = not player.isHuman()
 								iMayaAI = iPlayer
 								if bAztecAI and bMayaAI:
 									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iAztecAI).getTeam(), True)
-									gc.getTeam(gc.getPlayer(iAztecAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)
-									print ("We are Mayans and we love Aztec")									
+									gc.getTeam(gc.getPlayer(iAztecAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)		
 							if iCiv == con.iEngland:	
 								bEnglandAI = not player.isHuman() 
 								iEnglandAI = iPlayer
 								if bCeltAI and bEnglandAI:
 									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iCeltAI).getTeam(), True)
 									gc.getTeam(gc.getPlayer(iCeltAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)	
-									print ("We are England and we love Celts")
 							if iCiv == con.iCelts:
 								bCeltAI = not player.isHuman()
 								iCeltAI = iPlayer
 								if bEnglandAI and bCeltAI:
 									gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iEnglandAI).getTeam(), True)
 									gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), True)	
-									print ("We are Celts and we love England")
 					
 		else:
 			CyInterface().setSoundSelectionReady(true)
@@ -579,6 +575,12 @@ class CvEventManager:
 								print ("new unique Farm improvement was set: ", iOwner, iImprovementType, iUniqueImprovement)
 								break
 		# Absinthe: end
+		
+		# Let's finetune the research speeds based on some factors
+		iResearchModifier = gc.getGame().getAddedResearchModifier()
+		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_BARBARIAN_CIV):
+			iResearchModifier -= 20
+		gc.getGame().setAddedResearchModifier(iResearchModifier)
 		
 		# Generate warnings about weird starting conditions
 		errorText = ""
@@ -696,6 +698,27 @@ class CvEventManager:
 							if bEnglandAI and bCeltAI:
 								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iEnglandAI).getTeam(), False)
 								gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
+
+		if iGameTurn == 1000 or iGameTurn == 1250 or iGameTurn == 1500 or iGameTurn == 1750 or iGameTurn == 2000:
+			iTechTier = 0
+			iExpectedTier = 0
+			if iGameTurn == 1000:
+				iExpectedTier = 19
+			elif iGameTurn == 1250:
+				iExpectedTier = 27
+			elif iGameTurn == 1500:
+				iExpectedTier = 33
+			elif iGameTurn == 1750:
+				iExpectedTier = 38
+			elif iGameTurn == 2000:
+				iExpectedTier = 42				
+			for iPlayer in range(gc.getMAX_PLAYERS() - 1):
+				pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+				for j in range(gc.getNumTechInfos()):
+					if pTeam.isHasTech(j):
+						if gc.getTechInfo(j).getGridX() > iTechTier:
+							iTechTier = gc.getTechInfo(j).getGridX()
+			print ("Tech level automated assessment: turn ", iGameTurn, ", best tech tier ", iTechTier, " expected tech tier ", iExpectedTier)
 		
 	def onBeginPlayerTurn(self, argsList):
 		'Called at the beginning of a players turn'

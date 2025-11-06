@@ -6330,6 +6330,8 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 			int iReligionValue = 0;
 			int iPotentialReligions = 0;
 			int iAvailableReligions = 0; // K-Mod
+			bool bNotFavourite = true;
+			
 			for (int iJ = 0; iJ < GC.getNumReligionInfos(); iJ++)
 			{
 				TechTypes eReligionTech = (TechTypes)GC.getReligionInfo((ReligionTypes)iJ).getTechPrereq();
@@ -6365,6 +6367,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 								if (iJ == eFavorite)
 								{
 									iRoll = iRoll * 3/2;
+									bNotFavourite = false;
 								}
 								else
 								{
@@ -6417,6 +6420,19 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 						iReligionValue += bAsync ? GC.getASyncRand().get(iRoll, "AI Research Religion ASYNC") : GC.getGameINLINE().getSorenRandNum(iRoll, "AI Research Religion");
 						// Note: relation value will be scaled down by other factors in the next section.
 						iRandomMax += iRoll; // (Note: this doesn't include factors used later.)
+					}
+				}
+			}
+			
+			if ((getStateReligion() != NO_RELIGION) && bNotFavourite)
+			{
+				CvCity* pHolyCity = GC.getGame().getHolyCity(getStateReligion());
+				if (pHolyCity)
+				{
+					if (pHolyCity->getOwnerINLINE() == getID())
+					{
+						iReligionValue = -iReligionValue;
+						// Actively avoid founding more religions if we already have a holy city of a religion we're practicing, unless that's our favourite religion
 					}
 				}
 			}
@@ -15420,40 +15436,49 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 
 	if (kCivic.isCommunist())
 	{
+		int iVassalValue = 0;
+		int iFriendValue = 0;
+		
 		for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 		{
 			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
 			CvTeam& kLoopTeam = GET_TEAM(kLoopPlayer.getTeam());
 			if (kLoopPlayer.isAlive() && (kLoopPlayer.getTeam() != getTeam()))
 			{
-				if (kLoopTeam.isHasMet(getTeam()))
+				// Vassals of communist overlords will always be communist and vice versa
+				if (kTeam.isVassal(kLoopPlayer.getTeam()))
 				{
-					// Vassals of communist overlords will always be communist and vice versa
-					if (kTeam.isVassal(kLoopPlayer.getTeam()))
+					if (kLoopPlayer.isCommunist())
 					{
-						if (kLoopPlayer.isCommunist())
-						{
-							iValue += 1000;
-						}
-						else
-						{
-							iValue -= 1000;
-						}
+						iVassalValue += 2000;
 					}
-					// We don't want to spoil relations with our good friends
-					if (AI_getAttitude((PlayerTypes)iI) == ATTITUDE_FRIENDLY )
+					else
 					{
-						if (kLoopPlayer.isCommunist())
-						{
-							iValue += 100;
-						}
-						else
-						{
-							iValue -= 100;
-						}
+						iVassalValue -= 1000;
+					}
+				}
+				// We don't want to spoil relations with our good friends
+				if (AI_getAttitude((PlayerTypes)iI) == ATTITUDE_FRIENDLY )
+				{
+					if (kLoopPlayer.isCommunist())
+					{
+						iFriendValue += 100;
+					}
+					else
+					{
+						iFriendValue -= 100;
 					}
 				}
 			}
+		}
+		
+		if (iVassalValue != 0)
+		{
+			iValue += iVassalValue;
+		}
+		else
+		{
+			iValue += iFriendValue;
 		}
 	}
 

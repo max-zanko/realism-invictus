@@ -243,6 +243,9 @@ class Revolutions:
 				iDistanceModifier = min(abs(loopCity.getX() - pCity.getX()), abs(loopCity.getY() - pCity.getY()))
 				iRevolution -= self.iDistance * iDistanceModifier
 				iRevolution *= 5
+				if (bCanFree or bCanOld) and (iCultureModifier < 3):
+					iRevolution = 0
+					# If we're returning to the previous owner or bringing back an old civ, cities with under 5% of relevant culture won't join
 				if CyGame().getSorenRandNum(self.iMaxZone, "Revolution") < iRevolution:
 					for iPlayerX in xrange(gc.getMAX_PLAYERS()):
 						if pPlayerX.isHuman():

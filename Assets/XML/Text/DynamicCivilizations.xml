@@ -5067,4 +5067,92 @@
 		<Italian/>
 		<Spanish/>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MUGHAL_DEM_DESC</Tag>
+		<English>Republic of Pakistan</English>
+		<French/>
+		<German>Groﬂkolumbien</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MUGHAL_FED_DESC</Tag>
+		<English>Pak Commonwealth of Nations</English>
+		<French/>
+		<German>Groﬂkolumbien</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MUGHAL_CON_DESC</Tag>
+		<English>Western Satraps</English>
+		<French/>
+		<German>Westliche Herrscher</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MUGHAL_DES_ANC_DESC</Tag>
+		<English>Indo-Saka Empire</English>
+		<French/>
+		<German>Indo-Skythisches Reich</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MUGHAL_DES_ANC_ADJ</Tag>
+		<English>Indo-Saka</English>
+		<French/>
+		<German>Indo-Skythisches</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MUGHAL_DES_ANC_SHORT</Tag>
+		<English>Indo-Saka</English>
+		<French/>
+		<German>Indo-Skythen</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MUGHAL_REP_ADJ</Tag>
+		<English>Sindhi</English>
+		<French/>
+		<German>Sindhisches</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MUGHAL_REP_SHORT</Tag>
+		<English>Sindh</English>
+		<French/>
+		<German>Sindh</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MUGHAL_DEM_ADJ</Tag>
+		<English>Pakistani</English>
+		<French/>
+		<German>Pakistanisch</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_MUGHAL_DEM_SHORT</Tag>
+		<English>Pakistan</English>
+		<French/>
+		<German>Pakistan</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SULTANATE_DESC</Tag>
+		<English>Sultanate</English>
+		<French/>
+		<German>Sultanat</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>		
 </Civ4GameText>

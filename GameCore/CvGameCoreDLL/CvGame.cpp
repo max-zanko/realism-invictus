@@ -10882,8 +10882,14 @@ int CvGame::getAddedResearchModifier() const
 
 void CvGame::setAddedResearchModifier( const int newAddedResearchModifier )			
 {
-	FAssert(newAddedResearchModifier > -100);
-	m_iAddedResearchModifier = newAddedResearchModifier;
+	if (newAddedResearchModifier < -99)
+	{
+		m_iAddedResearchModifier = -99;
+	}
+	else
+	{
+		m_iAddedResearchModifier = newAddedResearchModifier;
+	}
 }
 
 int CvGame::getCivicAspect() const

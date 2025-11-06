@@ -9,7 +9,7 @@ gc = CyGlobalContext()
 
 Eras = {
 0:	[-10000,	100,200,300,400,500,500],
-1:	[-2000,		50,100,200,300,400,400],	## 2000 BC as a start date for that era, and then a list of all the tech cost modifiers
+1:	[-2500,		50,100,200,300,400,400],	## 2500 BC as a start date for that era, and then a list of all the tech cost modifiers
 2:	[-1200,		0,100,200,300,400,400],	
 3:	[0,			0,50,100,200,300,400],		
 4:	[400,		0,0,100,200,300,300],

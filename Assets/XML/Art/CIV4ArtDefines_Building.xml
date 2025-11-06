@@ -8769,8 +8769,8 @@
 			<Type>ART_DEF_BUILDING_PLUTO_INVEST</Type>
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>15.5</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
+			<fScale>10.5</fScale>
+			<fInterfaceScale>0.7</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pluto_Invest/BankEuropean1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Pluto_invest.dds</Button>

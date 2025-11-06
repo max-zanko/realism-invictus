@@ -20083,7 +20083,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LEVY_INCA</Type>
-			<Button>Art/Interface/Buttons/Units/Levy.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Levy_aztec.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -20395,7 +20395,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LEVY_ARABIC</Type>
-			<Button>Art/Interface/Buttons/Units/Levy.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Levy_middle_east.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -20971,7 +20971,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LEVY_PERSIA</Type>
-			<Button>Art/Interface/Buttons/Units/Levy.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Levy_middle_east.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -28842,7 +28842,7 @@
 		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_AZTEC</Type>
-			<Button>Art/Interface/Buttons/Units/horse_companion.dds</Button>
+			<Button>Art/Interface/Buttons/Units/horse_companion_meso.dds</Button>
 			<fScale>0.42</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -29466,7 +29466,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_INCA</Type>
-			<Button>Art/Interface/Buttons/Units/horse_companion.dds</Button>
+			<Button>Art/Interface/Buttons/Units/horse_companion_meso.dds</Button>
 			<fScale>0.42</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -29562,7 +29562,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_MAYA</Type>
-			<Button>Art/Interface/Buttons/Units/horse_companion.dds</Button>
+			<Button>Art/Interface/Buttons/Units/horse_companion_meso.dds</Button>
 			<fScale>0.42</fScale>
 			<fInterfaceScale>0.85</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -31122,7 +31122,7 @@
 		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KNIGHT_AZTEC</Type>
-			<Button>Art/Interface/Buttons/Units/Knight.dds</Button>
+			<Button>Art/Interface/Buttons/Units/knight_inca.dds</Button>
 			<fScale>0.42</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -99962,7 +99962,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_IRREGULARS</Type>
-			<Button>Art/Interface/Buttons/Units/irregulars.dds</Button>
+			<Button>Art/Interface/Buttons/Units/irregulars_asia.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -100130,7 +100130,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_IRREGULARS_INCA</Type>
-			<Button>Art/Interface/Buttons/Units/irregulars.dds</Button>
+			<Button>Art/Interface/Buttons/Units/irregulars_latin.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -100322,7 +100322,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_IRREGULARS_HISPANIC</Type>
-			<Button>Art/Interface/Buttons/Units/irregulars.dds</Button>
+			<Button>Art/Interface/Buttons/Units/irregulars_latin.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
