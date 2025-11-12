@@ -23,8 +23,8 @@ iHomeAppliances, iFurniture, iCannedFood, iMissiles, iClothes, iTobacco, iAmber,
 iFertilizer, iCement, iAluminium, iGunpowder) = range(iNumBonus)
 
 #Improvements: initialize improvement variables to improvement indices from XML
-iNumImprovements = 90
-(iImpLandWorked, iImpDepletedLand, iImpWaterWorked, iImpCityRuins, iImpGoodyHut, iImpFarm, iImpWuguFarmSChina, iImpCommunalFarmKorea, iImpPancakrstiFieldHindi, iImpFolwarkPoland, 
+iNumImprovements = 89
+(iImpLandWorked, iImpWaterWorked, iImpCityRuins, iImpGoodyHut, iImpFarm, iImpWuguFarmSChina, iImpCommunalFarmKorea, iImpPancakrstiFieldHindi, iImpFolwarkPoland, 
 iImpKemetFarmEgypt, iImpSlaveFarm, iImpLatifundiaRome, iImpMechanizedFarm, iImpFishingBoats, iImpFishingVesselViking, iImpFishingFlotillaViking, iImpFishingFleetViking, iImpWhalingBoats, 
 iImpWhalingVesselViking, iImpMine, iImpPreciousMine, iImpMineriaSpain, iImpCanalChina, iImpLumbermill, iImpWindmill, iImpAndenInca, iImpWatermill, iImpWaterWheelGreece, iImpPlantation, 
 iImpCoffeePlantationEthiopia, iImpPepperPlantationDravida, iImpTradingColonyCarthage, iImpCommercialPlantationPersia, iImpCommercialPlantationTrans1, iImpCommercialPlantationTrans2, 

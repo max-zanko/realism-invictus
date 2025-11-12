@@ -6251,7 +6251,7 @@ class CvMainInterface:
                                         if pPlayer.canTradeNetworkWith(CyGame().getActivePlayer()):
                                                 sText1 += CyTranslator().getText("[ICON_TRADE]", ())
                                         if (pPlayer.canTradeNetworkWith(CyGame().getActivePlayer()) and pTeam.isOpenBorders(CyGame().getActiveTeam())):
-                                                sText1 += CyTranslator().getText("[ICON_RESEARCH]", ())												
+                                                sText1 += u" %c" % (CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) - 3)												
                                         if pTeam.getEspionagePointsAgainstTeam(CyGame().getActiveTeam()) < gc.getTeam(CyGame().getActiveTeam()).getEspionagePointsAgainstTeam(iTeam):
                                                 sText1 += CyTranslator().getText("[ICON_ESPIONAGE]", ())
                                         #Platy doesn't talk#
@@ -6498,7 +6498,7 @@ class CvMainInterface:
                                                                                                                         if (bAlignIcons):
                                                                                                                                 scores.setBorders()
                                                                                                                 if (gc.getPlayer(ePlayer).canTradeNetworkWith(gc.getGame().getActivePlayer()) and (ePlayer != gc.getGame().getActivePlayer()) and gc.getTeam(eTeam).isOpenBorders(gc.getGame().getActiveTeam())):
-                                                                                                                        szTempBuffer = u"%c" %(gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar())
+                                                                                                                        szTempBuffer = u" %c" % (CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) - 3)
                                                                                                                         szBuffer = szBuffer + szTempBuffer
                                                                                                                         if (bAlignIcons):
                                                                                                                                 scores.setTechTransfer()																																

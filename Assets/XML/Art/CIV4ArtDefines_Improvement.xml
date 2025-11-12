@@ -49,25 +49,25 @@
 			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Settlement/Settlement.nif</NIF>
 			<KFM/>
-			<Button>Art/Structures/Improvements/Settlement/bt_settlement.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/bt_settlement.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_SETTLEMENT_BERBER</Type>
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>0.7</fScale>
-			<fInterfaceScale>1.2</fInterfaceScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Ksar (berber)/fortress.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/Ksar_Berber.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/Ksar_Berber.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_SETTLEMENT_ARABIA</Type>
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>0.6</fScale>
-			<fInterfaceScale>1.8</fInterfaceScale>
+			<fInterfaceScale>1.6</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Bedouin_Camp/settlement.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/bedouin_camp.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/bedouin_camp.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 		  <Type>ART_DEF_IMPROVEMENT_SLASH_AND_FIRE</Type>
@@ -76,7 +76,7 @@
 		  <fInterfaceScale>2.2</fInterfaceScale>
 		  <NIF>Art/Structures/Improvements/Farm_slash/camp.nif</NIF>
 		  <KFM>Art/Structures/Improvements/Camp/Camp.kfm</KFM>
-		  <Button>Art/Interface/Buttons/Improvements/Farm_burn.dds</Button>
+		  <Button>Art/Interface/Buttons/Builds/Farm_burn.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FARM</Type>
@@ -94,7 +94,7 @@
 			<fInterfaceScale>2.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/China_farm/slave_farm.nif</NIF>
 			<KFM>Art/Structures/Improvements/Farm/an_eu_farm01.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/china_farm.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/china_farm.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FARM_KOREA</Type>
@@ -103,7 +103,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Korea_farm/med_eu_farm01.nif</NIF>
 			<KFM>Art/Structures/Improvements/Farm/an_eu_farm01.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/korea_farm.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/korea_farm.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FARM_INDIA</Type>
@@ -112,16 +112,16 @@
 			<fInterfaceScale>2.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/India_farm/slave_farm.nif</NIF>
 			<KFM>Art/Structures/Improvements/Farm/an_eu_farm01.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/india_farm.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/india_farm.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FARM_POLAND</Type>
 			<bExtraAnimations>1</bExtraAnimations>
 			<fScale>0.8</fScale>
-			<fInterfaceScale>1.5</fInterfaceScale>
+			<fInterfaceScale>1.1</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Folwark/med_eu_farm01.nif</NIF>
 			<KFM>Art/Structures/Improvements/Farm/an_eu_farm01.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/poland_folwark.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/poland_folwark.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FARM_EGYPT</Type>
@@ -130,7 +130,7 @@
 			<fInterfaceScale>3.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Egypt_Farm/slave_farm.nif</NIF>
 			<KFM>Art/Structures/Improvements/Farm/an_eu_farm01.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/egypt_farm.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/egypt_farm.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FARM_SLAVE</Type>
@@ -164,7 +164,7 @@
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/Nets/Nets.nif</NIF>
+			<NIF>Art/Structures/Improvements/Nets/Nets_pedia.nif</NIF>
 			<KFM>Art/Structures/Improvements/Nets/Nets.kfm</KFM>
 			<Button>,Art/Interface/Buttons/Builds/BuildFishingBoats.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,7</Button>
 		</ImprovementArtInfo>
@@ -328,7 +328,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Camp_fur/Camp.nif</NIF>
 			<KFM>Art/Structures/Improvements/Camp_fur/Camp.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/furs.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/furs.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_HUNTER_CAMP_RUSSIA</Type>
@@ -346,7 +346,7 @@
 			<fInterfaceScale>2.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Pet Kot/camp_fx.nif</NIF>
 			<KFM>Art/Structures/Improvements/Camp/Camp.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/maya_pet_kot.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/build_pet_kot.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_WELL</Type>
@@ -370,7 +370,7 @@
 			<Type>ART_DEF_IMPROVEMENT_OFFSHORE_PLATFORM</Type>
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>0.6</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/OilRig/OilRig.nif</NIF>
 			<KFM>Art/Structures/Improvements/OilRig/OilRig.kfm</KFM>
 			<Button>,Art/Interface/Buttons/Builds/BuildOffshorePlatform.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,4,9</Button>
@@ -379,7 +379,7 @@
 			<Type>ART_DEF_IMPROVEMENT_OFFSHORE_PLATFORM_GAS</Type>
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>0.6</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/OilRig/OilRig.nif</NIF>
 			<KFM>Art/Structures/Improvements/OilRig/OilRig.kfm</KFM>
 			<Button>,Art/Interface/Buttons/Builds/BuildOffshorePlatform.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,4,9</Button>
@@ -454,7 +454,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Gatherer_camp/camp_fx.nif</NIF>
 			<KFM>Art/Structures/Improvements/Gatherer_camp/camp.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/Gather_camp.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/build_gather_camp.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_INCAN_TERRACE</Type>
@@ -472,7 +472,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Cattle Ranch/Ranch.nif</NIF>
 			<KFM>Art/Structures/Improvements/Pasture/Pasture.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/cattle_ranch.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/cattle_ranch.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_CHINESE_CANAL</Type>
@@ -481,7 +481,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/chinese_canal/river.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/china_canal.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/china_canal.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_GRAZING_GROUND</Type>
@@ -490,7 +490,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/grazing_ground_mongol/Native_pasture.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/grazing_ground_mongol.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/grazing_ground_mongol.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_CATTLE_TREK</Type>
@@ -499,7 +499,7 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/zulu_cattle_trek/Native_pasture.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/zulu_cattle_trek.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/zulu_cattle_trek.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_CHINAMPA</Type>
@@ -508,7 +508,7 @@
 			<fInterfaceScale>2.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/aztec_chinampa/chinamp03.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/aztec_chinampa.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/aztec_chinampa.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_HOTSPRINGS_PARK</Type>
@@ -526,14 +526,14 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Thermalbad/ForestPreserve.nif</NIF>
 			<KFM>Art/Structures/Improvements/ForestPreserve/ForestPreserve.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/thermalbad.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/thermalbad.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FISHING_BOATS_VIKING</Type>
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/norse_boats/Nets.nif</NIF>
+			<NIF>Art/Structures/Improvements/norse_boats/Nets_pedia.nif</NIF>
 			<KFM>Art/Structures/Improvements/norse_boats/Nets.kfm</KFM>
 			<Button>Art/Interface/Buttons/Builds/NorseBoats.dds</Button>
 		</ImprovementArtInfo>
@@ -542,7 +542,7 @@
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/norse_boats/Nets1.nif</NIF>
+			<NIF>Art/Structures/Improvements/norse_boats/Nets1_pedia.nif</NIF>
 			<KFM>Art/Structures/Improvements/norse_boats/Nets.kfm</KFM>
 			<Button>Art/Interface/Buttons/Builds/NorseBoats.dds</Button>
 		</ImprovementArtInfo>
@@ -551,7 +551,7 @@
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/norse_boats/Nets2.nif</NIF>
+			<NIF>Art/Structures/Improvements/norse_boats/Nets2_pedia.nif</NIF>
 			<KFM>Art/Structures/Improvements/norse_boats/Nets.kfm</KFM>
 			<Button>Art/Interface/Buttons/Builds/NorseBoats.dds</Button>
 		</ImprovementArtInfo>
@@ -598,7 +598,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Persia_Caravan/plantation.nif</NIF>
 			<KFM>Art/Structures/Improvements/Plantation/Plantation.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/persia_caravan.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/persia_caravan.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_PLANTATION_TRANSOXIANA1</Type>
@@ -607,7 +607,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl1.nif</NIF>
 			<KFM>Art/Structures/Improvements/Plantation/Plantation.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/silk_road1.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/silk_road1.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_PLANTATION_TRANSOXIANA2</Type>
@@ -616,7 +616,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl2.nif</NIF>
 			<KFM>Art/Structures/Improvements/Plantation/Plantation.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/silk_road2.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/silk_road2.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_PLANTATION_TRANSOXIANA3</Type>
@@ -625,7 +625,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Transoxiana_SilkRoad/plantation_lvl3.nif</NIF>
 			<KFM>Art/Structures/Improvements/Plantation/Plantation.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/silk_road3.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/silk_road3.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_PLANTATION_CARTHAGE</Type>
@@ -634,7 +634,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Carthage_Plantation/plantation.nif</NIF>
 			<KFM>Art/Structures/Improvements/Plantation/Plantation.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/carthage_colony.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/carthage_colony.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_PLANTATION_DRAVIDIA</Type>
@@ -643,7 +643,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Dravidian_pepper/plantation.nif</NIF>
 			<KFM>Art/Structures/Improvements/Plantation/Plantation.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/dravida_pepper.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/dravida_pepper.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_WINERY_FRANCE</Type>
@@ -652,7 +652,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/France_Winery/winery.nif</NIF>
 			<KFM>Art/Structures/Improvements/Winery/Winery.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/winery_france.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/winery_france.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_SHIPWRECK_ENGLAND_ENGLAND</Type>
@@ -661,7 +661,7 @@
 			<fInterfaceScale>1.4</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/England_flotsam/Nets.nif</NIF>
 			<KFM>Art/Structures/Improvements/Nets/Nets.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/shipwreck.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/shipwreck.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_OLIVES</Type>
@@ -670,14 +670,14 @@
 			<fInterfaceScale>2.0</fInterfaceScale>
 			<NIF>Art/Terrain/Resources/Olives/House.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/olives.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/olives.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FISHING_BOATS_JAPAN</Type>
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/Japan_fishing/Nets.nif</NIF>
+			<NIF>Art/Structures/Improvements/Japan_fishing/Nets_pedia.nif</NIF>
 			<KFM>Art/Structures/Improvements/Japan_fishing/Nets.kfm</KFM>
 			<Button>Art/Interface/Buttons/Builds/Japan_fishing.dds</Button>
 		</ImprovementArtInfo>
@@ -688,14 +688,14 @@
 			<fInterfaceScale>3.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Ottoman_Timar/windmill.nif</NIF>
 			<KFM>Art/Structures/Improvements/WindMill/WindMill.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/timar.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/timar.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FORTIFIED_MONASTERY_CELT</Type>
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>0.75</fScale>
 			<fInterfaceScale>6.5</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/celt_monastery/monastery2.nif</NIF>
+			<NIF>Art/Structures/Improvements/celt_monastery/monastery_pedia.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/Fortified.dds</Button>
 		</ImprovementArtInfo>
@@ -703,7 +703,7 @@
 			<Type>ART_DEF_IMPROVEMENT_PASTURE_ARMENIA</Type>
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/armenia_pasture/Native_pasture.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/Armenia_Pasture.dds</Button>
@@ -715,14 +715,14 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Ethiopia_Plantation/plantation.nif</NIF>
 			<KFM>Art/Structures/Improvements/Plantation/Plantation.kfm</KFM>
-			<Button>Art/Interface/Buttons/Improvements/ethiopia_plantation.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/ethiopia_plantation.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_FISHING_BOATS_AUSTRONESIA</Type>
 			<bExtraAnimations>0</bExtraAnimations>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/Proa/Nets.nif</NIF>
+			<NIF>Art/Structures/Improvements/Proa/Nets_pedia.nif</NIF>
 			<KFM>Art/Structures/Improvements/Nets/Nets.kfm</KFM>
 			<Button>Art/Interface/Buttons/Builds/Proa.dds</Button>
 		</ImprovementArtInfo>
@@ -733,7 +733,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Cultivation/cultivation2.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/cultivate_wheat.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/cultivate_wheat.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_CORN_CULTIVATION</Type>
@@ -742,7 +742,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Cultivation/cultivation2.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/cultivate_corn.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/cultivate_corn.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_RICE_CULTIVATION</Type>
@@ -751,7 +751,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Cultivation/cultivation2.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/cultivate_rice.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/cultivate_rice.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_POTATO_CULTIVATION</Type>
@@ -760,7 +760,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Cultivation/cultivation2.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/cultivate_potato.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/cultivate_potato.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_SPICE_CULTIVATION</Type>
@@ -769,7 +769,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Cultivation/cultivation2.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/cultivate_spice.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/cultivate_spice.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_WINE_CULTIVATION</Type>
@@ -778,7 +778,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Cultivation/cultivation2.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/cultivate_wine.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/cultivate_wine.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_DYE_CULTIVATION</Type>
@@ -787,7 +787,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Cultivation/cultivation2.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/cultivate_dyes.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/cultivate_dyes.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_COFFEE_CULTIVATION</Type>
@@ -796,16 +796,7 @@
 			<fInterfaceScale>1.5</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Cultivation/cultivation2.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/cultivate_coffee.dds</Button>
-		</ImprovementArtInfo>
-		<ImprovementArtInfo>
-			<Type>ART_DEF_IMPROVEMENT_DEPLETED_LAND</Type>
-			<bExtraAnimations>0</bExtraAnimations>
-			<fScale>0.8</fScale>
-			<fInterfaceScale>1.2</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/Depleted_land/lumbermill.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Improvements/depleted_land.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/cultivate_coffee.dds</Button>
 		</ImprovementArtInfo>
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_HORSE_BREEDER</Type>

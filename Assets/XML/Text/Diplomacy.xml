@@ -1445,62 +1445,62 @@
 	<!-- BEGIN GANDHI/Hindi from ActualQuotes-->
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_GANDHI_1</Tag>
-		<English>Welcome to my humble home, [CT_NAME]. [OUR_CIV_SHORT] desires peace with all of her neighbours. Remember: A coward is incapable of exhibiting love; it is the prerogative of the brave.</English>
+		<English>Welcome to my humble home, [CT_NAME]. [OUR_CIV_SHORT] desires peace with all of her neighbours. Remember: the only alternative to coexistence is codestruction.</English>
 		<German>Willkommen in meinem bescheidenen Heim, [CT_NAME]. [OUR_CIV_SHORT] m&#246;chte mit seinen Nachbarn in Frieden leben - sogar mit wirklich l&#228;stigen V&#246;lkern wie dem Euren.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_GANDHI_2</Tag>
-		<English>Welcome to [OUR_CIV_SHORT], [CT_NAME]. I am [OUR_NAME]. Remember: strength does not come from physical capacity. It comes from an indomitable will.</English>
+		<English>Welcome to [OUR_CIV_SHORT], [CT_NAME]. I am [OUR_NAME]. A moment comes, which comes but rarely in history, when we step out from the old to the new; when an age ends; and when the soul of a nation long suppressed finds utterance. Is this the moment?</English>
 		<German>Willkommen in meinem bescheidenen Heim, [CT_NAME]. [OUR_CIV_SHORT] m&#246;chte mit seinen Nachbarn in Frieden leben--sogar mit wirklich l&#228;stigen V&#246;lkern wie dem Euren.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_GANDHI_3</Tag>
-		<English>Welcome, be seated. I am [OUR_NAME], leader of [OUR_CIV_SHORT]. No culture can live if it attempts to be exclusive. We seek peace and friendship with the [CT_EMPIRE]. Do you reciprocate?</English>
+		<English>Welcome, be seated. I am [OUR_NAME], leader of [OUR_CIV_SHORT]. Culture is the widening of the mind and of the spirit. We seek deeper cultural ties with the [CT_EMPIRE]. Do you reciprocate?</English>
 		<German>Willkommen in meinem bescheidenen Heim, [CT_NAME]. [OUR_CIV_SHORT] m&#246;chte mit seinen Nachbarn in Frieden leben--sogar mit wirklich l&#228;stigen V&#246;lkern wie dem Euren.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_REFUSE_TO_TALK_LEADER_GANDHI_1</Tag>
-		<English>Victory attained by violence is tantamount to a defeat, for it is momentary. Now go away and meditate on this.</English>
+		<English>Our chief defect is that we are more given to talking about things than to doing them. So let us not waste time talking!</English>
 		<German>Jede weitere Unterhaltung w&#228;re gegenw&#228;rtig sinnlos und noch dazu l&#228;stig! Verschwindet!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_NO_PEACE_LEADER_GANDHI_1</Tag>
-		<English>It is any day better to stand erect with a broken and bandaged head than to crawl on one's belly in order to save one's head. [OUR_CIV_SHORT] cannot go along with this.</English>
+		<English>There is perhaps nothing so bad and so dangerous in life as fear. [OUR_CIV_SHORT] does not fear you!</English>
 		<German>Ich mag pazifistisch eingestellt sein, aber ich bin keinesfalls dumm, [CT_NAME]! [OUR_CIV_SHORT] wird Eurer Bitte nicht entsprechen!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FR_LEADER_GANDHI_1</Tag>
-		<English>Greetings, [CT_NAME]. Always aim at complete harmony of thought and word and deed. Always aim at purifying your thoughts, and everything will be well.</English>
+		<English>Greetings, [CT_NAME]. We live in a wonderful world that is full of beauty, charm and adventure. There is no end to the adventures that we can have if only we seek them with our eyes open.</English>
 		<German>Seid gegr&#252;&#223;t, [CT_NAME]. Ich vertraue darauf, dass Ihr in Frieden kommt, nicht wahr?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FR_LEADER_GANDHI_2</Tag>
-		<English>Love never claims, it ever gives. Love ever suffers, never resents, never revenges itself. I love you, [CT_NAME]. I love you sooo much!</English>
+		<English>Peace is not merely the absence of war. It is also a state of mind. Lasting peace can come only to peaceful people. I hope this applies to us, [CT_NAME].</English>
 		<German>Seid gegr&#252;&#223;t, [CT_NAME]. Ich vertraue darauf, dass Ihr in Frieden kommt, nicht wahr?</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_GANDHI_1</Tag>
-		<English>I have learned through bitter experience the one supreme lesson to conserve my anger, and as heat conserved is transmitted into energy, even so our anger controlled can be transmitted into a power that can move the world.</English>
+		<English>Ignorance is always afraid of change. Does this apply to you?</English>
 		<German>In [OUR_CIV_SHORT] ist jeder willkommen, [CT_NAME] - egal, wie unangenehm er auch sein mag!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_GANDHI_2</Tag>
-		<English>Honest disagreement is often a good sign of progress, [CT_NAME]. I trust this meeting will be the first of many better ones.</English>
+		<English>Crises and deadlocks when they occur have at least this advantage, that they force us to think, [CT_NAME]. So share your thoughts.</English>
 		<German>In [OUR_CIV_SHORT] ist jeder willkommen, [CT_NAME] - egal, wie unangenehm er auch sein mag!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_WEAKER_GANDHI_1</Tag>
-		<English>Man becomes great exactly in the degree in which he works for the welfare of his fellow men, [CT_NAME]. This is your chance at greatness!</English>
+		<English>To be in good moral condition requires at least as much training as to be in good physical condition, [CT_NAME]. I offer you this opportunity to improve yourself!</English>
 		<German>Ich hoffe doch sehr, Ihr seht ein, dass es im besten Interesse Eures Landes ist, uns zu geben, was wir verlangen, [CT_NAME]!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_EQUAL_GANDHI_1</Tag>
-		<English>Be the change that you want to see in the world, [CT_NAME]! Give us this, and perhaps some day the whole world will be giving.</English>
+		<English>Every little thing counts in a crisis, [CT_NAME]! I truly do not ask for much.</English>
 		<German>[OUR_CIV_SHORT] fordert eine kleine Spende von seinen Freunden, dem [CT_CIV_ADJ:2] Volk!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_STRONGER_GANDHI_1</Tag>
-		<English>An eye for an eye makes the whole world blind, [CT_NAME]. Don't fight back, just give us what we want.</English>
+		<English>Great causes and little men go ill together, [CT_NAME]. Therefore, kindly give us what our great cause demands.</English>
 		<German>Ich glaube an Frieden um jeden Preis, [CT_NAME]. Nun, und das hier ist Euer Preis!</German>
 	</TEXT>	
 	<!-- END GANDHI-->

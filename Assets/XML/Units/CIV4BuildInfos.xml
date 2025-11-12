@@ -374,7 +374,7 @@
 			<bShiftDown>1</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>1</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Builds/build_camp_fur.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/farm_burn.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_FARM</Type>
@@ -490,7 +490,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Improvements/china_farm.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/china_farm.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_PLANTATION_TRANSOXIANA</Type>
@@ -1533,64 +1533,6 @@
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<Button>,Art/Interface/Buttons/Builds/BuildWaterMill.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,3,8</Button>
 		</BuildInfo>
-<!-- 		<BuildInfo>
-			<Type>BUILD_WATERMILL_GREECE</Type>
-			<Description>TXT_KEY_BUILD_WATERMILL_GREECE</Description>
-			<Help/>
-			<PrereqTech>TECH_CIVIL_ENGINEERING</PrereqTech>
-			<iTime>600</iTime>
-			<iCost>0</iCost>
-			<bKill>0</bKill>
-			<ImprovementType>IMPROVEMENT_WATERMILL_GREECE</ImprovementType>
-			<RouteType>NONE</RouteType>
-			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
-			<FeatureStructs>
-				<FeatureStruct>
-					<FeatureType>FEATURE_SCRUB</FeatureType>
-					<PrereqTech>TECH_AGRICULTURE</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>0</iProduction>
-					<bRemove>1</bRemove>
-				</FeatureStruct>
-				<FeatureStruct>
-					<FeatureType>FEATURE_JUNGLE</FeatureType>
-					<PrereqTech>TECH_WATER_PUMP</PrereqTech>
-					<iTime>1500</iTime>
-					<iProduction>10</iProduction>
-					<bRemove>1</bRemove>
-				</FeatureStruct>
-				<FeatureStruct>
-					<FeatureType>FEATURE_FOREST</FeatureType>
-					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>500</iTime>
-					<iProduction>15</iProduction>
-					<bRemove>1</bRemove>
-				</FeatureStruct>
-				<FeatureStruct>
-					<FeatureType>FEATURE_SAVANNA</FeatureType>
-					<PrereqTech>TECH_WOODWORKING</PrereqTech>
-					<iTime>300</iTime>
-					<iProduction>10</iProduction>
-					<bRemove>1</bRemove>
-				</FeatureStruct>
-				<FeatureStruct>
-					<FeatureType>FEATURE_SWAMP</FeatureType>
-					<PrereqTech>TECH_MILL_MACHINERY</PrereqTech>
-					<iTime>2500</iTime>
-					<iProduction>0</iProduction>
-					<bRemove>1</bRemove>
-				</FeatureStruct>
-			</FeatureStructs>
-			<HotKeyClasses>
-				<HotKeyClass>HOTKEYCLASS_WORKER</HotKeyClass>
-			</HotKeyClasses>
-			<HotKey>KB_W</HotKey>
-			<bAltDown>0</bAltDown>
-			<bShiftDown>1</bShiftDown>
-			<bCtrlDown>0</bCtrlDown>
-			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Interface/Buttons/Builds/water_mill_greek.dds</Button>
-		</BuildInfo> -->
 		<BuildInfo>
 			<Type>BUILD_OLIVES</Type>
 			<Description>TXT_KEY_BUILD_OLIVES</Description>
@@ -2895,7 +2837,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Structures/Improvements/Settlement/bt_settlement.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/bt_settlement.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_SETTLEMENT_BERBER</Type>
@@ -2917,7 +2859,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<Button>Art/Structures/Improvements/Settlement/bt_settlement.dds</Button>
+			<Button>Art/Structures/Improvements/Settlement/Ksar_Berber.dds</Button>
 		</BuildInfo>
 		<BuildInfo>
 			<Type>BUILD_SETTLEMENT_ARABIA</Type>

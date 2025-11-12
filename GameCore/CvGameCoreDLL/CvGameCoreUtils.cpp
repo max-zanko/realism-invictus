@@ -334,7 +334,7 @@ bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader)
 		}	
 	}
 
-	if (kUnit.isOnlyDefensive())
+	if (kUnit.isOnlyDefensive() && !(kPromotion.isTemporary()))
 	{
 		if ((kPromotion.getCityAttackPercent() != 0) ||
 			  (kPromotion.getWithdrawalChange() != 0) ||

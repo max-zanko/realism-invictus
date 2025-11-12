@@ -44,6 +44,7 @@
 	<symbol id="ss thruster"/>
 	<symbol id="citizen" from="HAPPY" offset="50"/>
 	<symbol id="greatgeneral" name="GREAT_GENERAL"/>
+	<symbol id="transfer" from="HAPPY" offset="-3"/>
 	
 	<init module="AttitudeUtil">
 		<!-- Furious, Annoyed, Cautious, Pleased, Friendly -->

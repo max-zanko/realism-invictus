@@ -811,7 +811,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>Art/Interface/Buttons/Improvements/china_canal.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/china_canal.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -851,7 +851,7 @@
 				</FeatureArtPieces>
 				<FeatureDummyNodes/>
 				<bGenerateRotations>1</bGenerateRotations>
-				<VarietyButton>Art/Interface/Buttons/Improvements/china_canal.dds</VarietyButton>
+				<VarietyButton>Art/Interface/Buttons/Builds/china_canal.dds</VarietyButton>
 			</FeatureVariety>
 		</FeatureArtInfo>
 		<FeatureArtInfo>
@@ -862,7 +862,7 @@
 			<LightType>LIGHT_TYPE_SUN</LightType>
 			<fScale>1.0</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
-			<Button>Art/Interface/Buttons/Improvements/china_canal.dds</Button>
+			<Button>Art/Interface/Buttons/Builds/china_canal.dds</Button>
 			<FeatureVariety>
 				<FeatureArtPieces>
 					<FeatureArtPiece>
@@ -892,7 +892,7 @@
 				</FeatureArtPieces>
 				<FeatureDummyNodes/>
 				<bGenerateRotations>1</bGenerateRotations>
-				<VarietyButton>Art/Interface/Buttons/Improvements/china_canal.dds</VarietyButton>
+				<VarietyButton>Art/Interface/Buttons/Builds/china_canal.dds</VarietyButton>
 			</FeatureVariety>
 		</FeatureArtInfo>
 	</FeatureArtInfos>

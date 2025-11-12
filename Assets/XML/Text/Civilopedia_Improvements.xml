@@ -7,17 +7,6 @@
 <!-- GameText Civilopedia Units -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_DEPLETED_LAND_PEDIA</Tag>
-		<English>* Slash-and-burn farms turn into this detrimental improvement with time. Military units can (and should) pillage this improvement.
-		Although a solution for overpopulated tropical countries where subsistence agriculture may be the traditional method of sustaining many families, the consequences of slash-and-burn techniques for ecosystems are almost always destructive. The principal vulnerability is the nutrient-poor soil, pervasive in most tropical forests. When biomass is extracted even for one harvest of wood or charcoal, the residual soil value is heavily diminished for further growth of any type of vegetation. Sometimes there are several cycles of slash-and-burn within a few years time span; for example in eastern Madagascar the following scenario occurs commonly. The first wave might be cutting of all trees for wood use. A few years later, saplings are harvested to make charcoal, and within the next year the plot is burned to create a quick flush of nutrients for grass to feed the family zebu cattle. If adjacent plots are treated in a similar fashion, large-scale erosion will usually ensue, since there are no roots or temporary water storage in nearby canopies to arrest the surface runoff. Thus, any small remaining amounts of nutrients are washed away. </English>
-		<German>Not Translated</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_DEPLETED_LAND</Tag>
-		<English>Depleted Land</English>
-		<German>Not Translated</German>
-	</TEXT>	
-	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_WATER_WORKED_PEDIA</Tag>
 		<English>[TAB]Water Worked.</English>
 		<German>Not Translated</German>

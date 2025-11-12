@@ -808,33 +808,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_PROMOTION_AID_FORT1</Tag>
-		<English>Fort Bonus I</English>
-		<German>
-			<Text>Festungsbonus I</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_PROMOTION_AID_FORT2</Tag>
-		<English>Fort Bonus II</English>
-		<German>
-			<Text>Festungsbonus II</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_PROMOTION_AID_FORT3</Tag>
-		<English>Fort Bonus III</English>
-		<German>
-			<Text>Festungsbonus III</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_MERCENARY</Tag>
 		<English>Mercenary</English>
 		<German>

@@ -781,9 +781,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_SPICE_CULTIVATION</Tag>
-		<English>Paprikaanbau</English>
+		<English>Spice Cultivation</English>
 		<German>
-			<Text>Spice Cultivation</Text>
+			<Text>Paprikaanbau</Text>
 			<Gender>female</Gender>
 			<Plural>0</Plural>
 		</German>

@@ -5299,6 +5299,7 @@ void CvPlot::setIsthmus(bool bNewValue)
 void CvPlot::updateIsthmus()
 {
 	CvPlot* pLoopPlot;
+	CvPlot* pFirstPlot;
 	int iDX, iDY;
 	bool bCanBeIsthmus = false;
 	CvArea* pFirstArea;
@@ -5319,14 +5320,22 @@ void CvPlot::updateIsthmus()
 					{
 						if (bCanBeIsthmus)
 						{
-							// if this tile borders two different water areas
+							// if this tile borders two different water areas or if it takes a long time to reach one water tile from the other
 							if (pLoopPlot->area() != pFirstArea)
 							{
 								bIsIsthmus = true;
 							}
+							else
+							{
+								if (GC.getMap().calculatePathDistance(pFirstPlot, pLoopPlot) > 12)
+								{
+									bIsIsthmus = true;
+								}	
+							}
 						}
 						else
 						{
+							pFirstPlot = pLoopPlot;
 							pFirstArea = pLoopPlot->area();
 							bCanBeIsthmus = true;
 						}						

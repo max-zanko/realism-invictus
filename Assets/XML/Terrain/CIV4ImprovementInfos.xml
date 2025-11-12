@@ -53,56 +53,6 @@
 			<bGraphicalOnly>1</bGraphicalOnly>
 		</ImprovementInfo>
 		<ImprovementInfo>
-			<Type>IMPROVEMENT_DEPLETED_LAND</Type>
-			<Description>TXT_KEY_IMPROVEMENT_DEPLETED_LAND</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_DEPLETED_LAND_PEDIA</Civilopedia>
-			<ImprovementClassType>NONE</ImprovementClassType>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_DEPLETED_LAND</ArtDefineTag>
-			<YieldChanges>
-				<iYieldChange>-1</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-				<iYieldChange>0</iYieldChange>
-			</YieldChanges>
-			<bUniqueImprovement>0</bUniqueImprovement>
-			<ImpPrereqCivic>NONE</ImpPrereqCivic>
-			<bActsAsCity>0</bActsAsCity>
-			<bHillsMakesValid>0</bHillsMakesValid>
-			<bFreshWaterMakesValid>0</bFreshWaterMakesValid>
-			<bRiverSideMakesValid>0</bRiverSideMakesValid>
-			<bNoFreshWater>0</bNoFreshWater>
-			<bRequiresFlatlands>0</bRequiresFlatlands>
-			<bRequiresRiverSide>0</bRequiresRiverSide>
-			<bRequiresIrrigation>0</bRequiresIrrigation>
-			<bCarriesIrrigation>0</bCarriesIrrigation>
-			<bRequiresFeature>0</bRequiresFeature>
-			<bWater>0</bWater>
-			<bGoody>0</bGoody>
-			<bPermanent>0</bPermanent>
-			<iAdvancedStartCost>-1</iAdvancedStartCost>
-			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iTilesPerGoody>0</iTilesPerGoody>
-			<iGoodyRange>0</iGoodyRange>
-			<iFeatureGrowth>0</iFeatureGrowth>
-			<iUpgradeTime>0</iUpgradeTime>
-			<iAirBombDefense>-1</iAirBombDefense>
-			<iDefenseModifier>0</iDefenseModifier>
-			<iHappiness>0</iHappiness>
-			<iPillageGold>0</iPillageGold>
-			<iEpidemicModifier>0</iEpidemicModifier>
-			<bOutsideBorders>0</bOutsideBorders>
-			<TerrainMakesValids/>
-			<FeatureMakesValids/>
-			<ImprovementPillage/>
-			<ImprovementUpgrade/>
-			<TechYieldChanges/>
-			<TechIrrigatedYieldChanges/>
-			<RouteYieldChanges/>
-			<WorldSoundscapeAudioScript/>
-			<AidTypes/>
-			<DetrimentTypes/>
-			<bGraphicalOnly>0</bGraphicalOnly>
-		</ImprovementInfo>
-		<ImprovementInfo>
 			<Type>IMPROVEMENT_WATER_WORKED</Type>
 			<Description>TXT_KEY_IMPROVEMENT_WATER_WORKED</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_WATER_WORKED_PEDIA</Civilopedia>

@@ -108,7 +108,7 @@ def init():
 	columns.append(Column('E', ESPIONAGE, FIXED, smallSymbol(FontSymbols.COMMERCE_ESPIONAGE_CHAR)))
 	columns.append(Column('N', TRADE, FIXED, smallSymbol(FontSymbols.TRADE_CHAR)))
 	columns.append(Column('B', BORDERS, FIXED, smallSymbol(FontSymbols.OPEN_BORDERS_CHAR)))
-	columns.append(Column('G', TECHTRANSFER, FIXED, smallSymbol(FontSymbols.COMMERCE_RESEARCH_CHAR)))
+	columns.append(Column('G', TECHTRANSFER, FIXED, smallSymbol(FontSymbols.TRANSFER_CHAR)))
 	columns.append(Column('D', PACT, FIXED, smallSymbol(FontSymbols.DEFENSIVE_PACT_CHAR)))
 	columns.append(Column('R', RELIGION, DYNAMIC))
 	columns.append(Column('A', ATTITUDE, DYNAMIC))

@@ -5154,5 +5154,69 @@
 		<German>Sultanat</German>
 		<Italian/>
 		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_DUTCH_TRI_ADJ</Tag>
+		<English>Batavian</English>
+		<French/>
+		<German>Batavische</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_DUTCH_TRI_SHORT</Tag>
+		<English>Batavians</English>
+		<French/>
+		<German>Bataver</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_DUTCH_FED_DESC</Tag>
+		<English>United Netherlands</English>
+		<French/>
+		<German>Vereinigte Niederlande</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_DUTCH_DES_DESC</Tag>
+		<English>Lotharingian Empire</English>
+		<French/>
+		<German>Lotharingisches Reich</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_DUTCH_MON_DESC</Tag>
+		<English>Burgundian State</English>
+		<French/>
+		<German>Burgundisches Reich</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_DUTCH_REP_DESC</Tag>
+		<English>Frisian Freedom</English>
+		<French/>
+		<German>Friesische Freiheit</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_DUTCH_CON_DESC</Tag>
+		<English>Seven Sealands</English>
+		<French/>
+		<German>Sieben Seelande</German>
+		<Italian/>
+		<Spanish/>
 	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CIV_DUTCH_THE_DESC</Tag>
+		<English>Prince-Bishopric of</English>
+		<French/>
+		<German>Hochstift</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
 </Civ4GameText>
