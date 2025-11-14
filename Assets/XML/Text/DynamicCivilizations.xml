@@ -5219,4 +5219,60 @@
 		<Italian/>
 		<Spanish/>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NUBIA_THE_DESC</Tag>
+		<English>Mahdist Sudan</English>
+		<French/>
+		<German>Mahdistischer Sudan</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NUBIA_SUDAN_SHORT</Tag>
+		<English>Sudan</English>
+		<French/>
+		<German>Sudan</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NUBIA_SUDAN_ADJ</Tag>
+		<English>Sudanese</English>
+		<French/>
+		<German>Sudanesisch</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NUBIA_MON_DESC</Tag>
+		<English>Kingdom of Alodia</English>
+		<French/>
+		<German>Königreich Alodia</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NUBIA_KUSH_ADJ</Tag>
+		<English>Kushite</English>
+		<French/>
+		<German>Kuschitischer</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NUBIA_KUSH_DESC</Tag>
+		<English>Kushite Empire</English>
+		<French/>
+		<German>Kuschitisches Reich</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_NUBIA_KUSH_SHORT</Tag>
+		<English>Kush</English>
+		<French/>
+		<German>Kush</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
 </Civ4GameText>

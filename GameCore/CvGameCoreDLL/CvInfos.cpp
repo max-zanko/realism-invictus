@@ -21283,6 +21283,7 @@ m_iAdditionalTechTransferCommerceRateModifier(0),
 m_iVassalTechTransferCommerceRateModifier(0),
 // MOD - END - Tech Transfer Commerce
 m_iAIWeightPercent(0),
+m_iAIWeightPercentSeparatism(0),
 m_bFlexiblePercent(false),
 // MOD - START - Open Borders Commerce
 m_pbOpenBordersCommerceAttitudeTypes(NULL)
@@ -21400,7 +21401,14 @@ int CvCommerceInfo::getVassalTechTransferCommerceRateModifier() const
 
 int CvCommerceInfo::getAIWeightPercent() const
 {
-	return m_iAIWeightPercent;
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
+	{
+		return m_iAIWeightPercent;
+	}
+	else
+	{
+		return (m_iAIWeightPercent * m_iAIWeightPercentSeparatism / 100);
+	}
 }
 
 bool CvCommerceInfo::isFlexiblePercent() const
@@ -21436,6 +21444,7 @@ bool CvCommerceInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - END - Vassal Tech Transfer
 
 	pXML->GetChildXmlValByName(&m_iAIWeightPercent, "iAIWeightPercent");
+	pXML->GetChildXmlValByName(&m_iAIWeightPercentSeparatism, "iAIWeightPercentSeparatism");	
 	pXML->GetChildXmlValByName(&m_bFlexiblePercent, "bFlexiblePercent");
 
 	// MOD - START - Open Borders Commerce

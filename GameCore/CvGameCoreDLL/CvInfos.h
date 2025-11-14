@@ -4959,6 +4959,7 @@ protected:
 	// MOD - END - Vassal Tech Transfer
 
 	int m_iAIWeightPercent;
+	int m_iAIWeightPercentSeparatism;	
 
 	bool m_bFlexiblePercent;
 

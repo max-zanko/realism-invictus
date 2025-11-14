@@ -27,6 +27,7 @@
 			<iAdditionalTechTransferCommerceRateModifier>0</iAdditionalTechTransferCommerceRateModifier>
 			<iVassalTechTransferCommerceRateModifier>0</iVassalTechTransferCommerceRateModifier>
 			<iAIWeightPercent>100</iAIWeightPercent>
+			<iAIWeightPercentSeparatism>100</iAIWeightPercentSeparatism>			
 			<bFlexiblePercent>1</bFlexiblePercent>
 			<Button>Art/Interface/Buttons/Process/ProcessWealth.dds</Button>
 		</CommerceInfo>
@@ -55,6 +56,7 @@
 			<iAdditionalTechTransferCommerceRateModifier>10</iAdditionalTechTransferCommerceRateModifier>
 			<iVassalTechTransferCommerceRateModifier>15</iVassalTechTransferCommerceRateModifier>
 			<iAIWeightPercent>105</iAIWeightPercent>
+			<iAIWeightPercentSeparatism>100</iAIWeightPercentSeparatism>			
 			<bFlexiblePercent>1</bFlexiblePercent>
 			<Button>Art/Interface/Buttons/Process/ProcessResearch.dds</Button>
 		</CommerceInfo>
@@ -73,7 +75,8 @@
 			<!--<iAdditionalTechTransferFreeCityCommerce>0</iAdditionalTechTransferFreeCityCommerce>-->
 			<iAdditionalTechTransferCommerceRateModifier>0</iAdditionalTechTransferCommerceRateModifier>
 			<iVassalTechTransferCommerceRateModifier>0</iVassalTechTransferCommerceRateModifier>
-			<iAIWeightPercent>30</iAIWeightPercent>
+			<iAIWeightPercent>25</iAIWeightPercent>
+			<iAIWeightPercentSeparatism>135</iAIWeightPercentSeparatism>			
 			<bFlexiblePercent>0</bFlexiblePercent>
 			<Button>Art/Interface/Buttons/Process/ProcessCulture.dds</Button>
 		</CommerceInfo>
@@ -101,7 +104,8 @@
 			<!--<iAdditionalTechTransferFreeCityCommerce>0</iAdditionalTechTransferFreeCityCommerce>-->
 			<iAdditionalTechTransferCommerceRateModifier>0</iAdditionalTechTransferCommerceRateModifier>
 			<iVassalTechTransferCommerceRateModifier>0</iVassalTechTransferCommerceRateModifier>
-			<iAIWeightPercent>25</iAIWeightPercent>
+			<iAIWeightPercent>20</iAIWeightPercent>
+			<iAIWeightPercentSeparatism>150</iAIWeightPercentSeparatism>			
 			<bFlexiblePercent>1</bFlexiblePercent>
 			<Button>Art/Interface/Buttons/Process/ProcessCulture.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,16</Button>
 		</CommerceInfo>

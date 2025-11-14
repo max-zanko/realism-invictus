@@ -633,6 +633,7 @@
 	<ElementType name="iInitialPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iInitialHappiness" content="textOnly" dt:type="int"/>
 	<ElementType name="iAIWeightPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iAIWeightPercentSeparatism" content="textOnly" dt:type="int"/>	
 	<ElementType name="bFlexiblePercent" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - START - Open Borders Commerce -->
 	<ElementType name="iBaseOpenBordersFreeCityCommerce" content="textOnly" dt:type="int"/>
@@ -669,6 +670,7 @@
 		<element type="iVassalTechTransferCommerceRateModifier"/>
 		<!-- MOD - END - Tech Transfer Commerce -->
 		<element type="iAIWeightPercent"/>
+		<element type="iAIWeightPercentSeparatism"/>		
 		<element type="bFlexiblePercent"/>
 		<element type="Button"/>
 	</ElementType>
