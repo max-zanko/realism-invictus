@@ -4264,7 +4264,7 @@
 			<LSystem>LSYSTEM_GREAT_TEMPLE_ISLAM</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.95</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/GREAT_TEMPLES/kaaba/kaaba.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/kaaba_button.dds</Button>
@@ -4434,7 +4434,7 @@
 			<LSystem>LSYSTEM_HOLY_PLACE_SCHOOL_OF_CONFUCIUS</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.35</fScale>
-			<fInterfaceScale>0.53</fInterfaceScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/HOLY_PLACES/School_of_Confucius/asian_ren_palace.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/confucius_button.dds</Button>

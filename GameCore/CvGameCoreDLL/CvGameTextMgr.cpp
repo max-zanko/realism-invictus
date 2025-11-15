@@ -738,12 +738,12 @@ void CvGameTextMgr::setAheadHelp(CvWStringBuffer &szBuffer)
 	int iGoalTurn = iTurn;
 	int iTurnDiff = 0;
 	
-	if (iYear < -2000)
+	if (iYear < -2500)
 	{
 		int iGoal = GC.getGameINLINE().getTurnYear(iGoalTurn);
-		if (iGoal < -2000)
+		if (iGoal < -2500)
 		{
-			while (GC.getGameINLINE().getTurnYear(iGoalTurn) < -2000)
+			while (GC.getGameINLINE().getTurnYear(iGoalTurn) < -2500)
 			{
 				iGoalTurn++;
 			}

@@ -4621,12 +4621,6 @@ def canTriggerClassicalDisaster(argsList):
 				return true
 	return false
 	
-def applyClassicalDisaster(argsList):
-	kTriggeredData = argsList[1]
-	
-	player = gc.getPlayer(kTriggeredData.ePlayer)
-	player.changeGold(25000) 
-	
 def canTriggerMedievalDisaster(argsList):
 	kTriggeredData = argsList[0]
 

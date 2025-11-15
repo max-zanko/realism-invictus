@@ -5275,4 +5275,20 @@
 		<Italian/>
 		<Spanish/>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_PORTUGAL_TRI_ADJ</Tag>
+		<English>Lusitanian</English>
+		<French/>
+		<German>Lusitanischer</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_PORTUGAL_TRI_SHORT</Tag>
+		<English>Lusitanians</English>
+		<French/>
+		<German>Lusitaner</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
 </Civ4GameText>

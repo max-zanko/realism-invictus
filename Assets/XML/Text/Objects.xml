@@ -32,7 +32,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_EPIC</Tag>
-		<English>Legendary (x0.5)</English>
+		<English>Legendary (x0.5 slower)</English>
 		<French>
 			<Text>Legendary</Text>
 			<Gender>Male</Gender>
@@ -80,7 +80,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_SEMI</Tag>
-		<English>Semi-Realistic (x1.5)</English>
+		<English>Semi-Realistic (x1.5 faster)</English>
 		<French>
 			<Text>Realiste</Text>
 			<Gender>Male</Gender>
@@ -104,7 +104,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_DOUBLE</Tag>
-		<English>Fast-paced (x2)</English>
+		<English>Fast-paced (x2 faster)</English>
 		<French>
 			<Text>Realiste</Text>
 			<Gender>Male</Gender>
@@ -128,7 +128,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_RC</Tag>
-		<English>Rollercoaster (x5)</English>
+		<English>Rollercoaster (x5 faster)</English>
 		<French>
 			<Text>Realiste</Text>
 			<Gender>Male</Gender>

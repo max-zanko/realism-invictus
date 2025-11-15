@@ -3990,28 +3990,9 @@ class CvMainInterface:
 					
 					screen.show( self.MAIN_RESEARCH_BAR_ID )
 					if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
-						if (gc.getGame().getGameTurnYear() > 1940):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA11").getPath())
-						elif (gc.getGame().getGameTurnYear() > 1910):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA10").getPath())
-						elif (gc.getGame().getGameTurnYear() > 1750):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA9").getPath())
-						elif (gc.getGame().getGameTurnYear() > 1600):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA8").getPath())
-						elif (gc.getGame().getGameTurnYear() > 1400):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA7").getPath())
-						elif (gc.getGame().getGameTurnYear() > 1100):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA6").getPath())
-						elif (gc.getGame().getGameTurnYear() > 400):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA5").getPath())
-						elif (gc.getGame().getGameTurnYear() > 0):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA4").getPath())
-						elif (gc.getGame().getGameTurnYear() > -1201):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA3").getPath())
-						elif (gc.getGame().getGameTurnYear() > -2001):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA2").getPath())
-						elif (gc.getGame().getGameTurnYear() < -2000):
-							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo("AHEAD_ERA1").getPath())
+						iTechEra = CyGame().getAheadOfTimeEra() + 1
+						sTechEraIcon = "AHEAD_ERA" + str(iTechEra)
+						screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo(sTechEraIcon).getPath())
 						screen.show( self.MAIN_AHEAD_ID )
 						screen.moveToFront( self.MAIN_AHEAD_ID )
 					

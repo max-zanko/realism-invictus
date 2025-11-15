@@ -290,7 +290,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Javanese Medang Archer/JavaneseMedangArcher.nif</NIF>
 			<KFM>Art/Units/Archer_Egyptian/Archer_Egyptian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Medang Archer/JavaneseMedangArcher_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Medang Archer/JavaneseMedangArcher.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -1922,7 +1922,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia composite bow/archer_eurasian.nif</NIF>
 			<KFM>Art/Units/Archer_Eurasian/Archer_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia composite bow/archer_eurasian_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia composite bow/archer_eurasian.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -2930,7 +2930,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Longbowman/IndianVakatakaLongbowmanArmored.nif</NIF>
 			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Longbowman/IndianVakatakaLongbowmanArmored_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Longbowman/IndianVakatakaLongbowmanArmored.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4130,7 +4130,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Crossbowman/VakatakaCrossbowman.nif</NIF>
 			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Crossbowman/VakatakaCrossbowman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Crossbowman/VakatakaCrossbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4898,7 +4898,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Malay Langkasuka Scout/LangkasukaScout.nif</NIF>
 			<KFM>Art/Units/Scout/Scout.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Malay Langkasuka Scout/LangkasukaScout_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Malay Langkasuka Scout/LangkasukaScout.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5714,7 +5714,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia_skirmisher/polynesia_skirmisher.nif</NIF>
 			<KFM>Art/Units/Unique/Mali/Skirmisher/MaliSkirmisher.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia_skirmisher/polynesia_skirmisher_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia_skirmisher/polynesia_skirmisher.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6986,7 +6986,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia explorer/Explorer.nif</NIF>
 			<KFM>Art/Units/Explorer/Explorer.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia explorer/Explorer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia explorer/Explorer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -7730,7 +7730,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Light Infantry/IndianSepoyLightInfantry.nif</NIF>
 			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Light Infantry/IndianSepoyLightInfantry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Light Infantry/IndianSepoyLightInfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -8930,7 +8930,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/austronesia/austronesia_warrior/iroquois_warrior.nif</NIF>
 			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/austronesia/austronesia_warrior/iroquois_warrior_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/austronesia/austronesia_warrior/iroquois_warrior.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -10250,7 +10250,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/austronesia/Javanese Medang Spearman (militia)/JavanseMedangSpearman.nif</NIF>
 			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/austronesia/Javanese Medang Spearman (militia)/JavanseMedangSpearman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/austronesia/Javanese Medang Spearman (militia)/JavanseMedangSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -11642,7 +11642,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia_shortsword (explorer)/MalaySwordsmanNias.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightSwordsman/LightSwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia_shortsword (explorer)/MalaySwordsmanNias_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia_shortsword (explorer)/MalaySwordsmanNias.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -13034,7 +13034,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Spearman/IndianDravidianSpearmanHeadband.nif</NIF>
 			<KFM>Art/Units/Unique/Greek/Phalanx/GreekPhalanx.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Spearman/IndianDravidianSpearmanHeadband_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Spearman/IndianDravidianSpearmanHeadband.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -15290,7 +15290,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Javanese Medang Axeman/JavaneseMedangAxeman.nif</NIF>
 			<KFM>Art/Units/Unique/Inca/Quechua/IncanQuechua.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Medang Axeman/JavaneseMedangAxeman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Medang Axeman/JavaneseMedangAxeman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -17306,7 +17306,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Swordsman/IndianVakatakaHeavyInfantryScaleHelmetFancy.nif</NIF>
 			<KFM>Art/Units/Swordsman/Swordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Swordsman/IndianVakatakaHeavyInfantryScaleHelmetFancy_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Swordsman/IndianVakatakaHeavyInfantryScaleHelmetFancy.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18866,7 +18866,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Medieval Swordsman/RajputMediumInfantry.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Medieval Swordsman/RajputMediumInfantry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Medieval Swordsman/RajputMediumInfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18890,7 +18890,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Medieval Swordsman 1/JavaneseMajaphitSwordsmanBronzeHelmet.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Medieval Swordsman 1/JavaneseMajaphitSwordsmanBronzeHelmet_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Medieval Swordsman 1/JavaneseMajaphitSwordsmanBronzeHelmet.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18914,7 +18914,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Medieval Swordsman 2/MajapahitSwordsmanHornArmor.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Medieval Swordsman 2/MajapahitSwordsmanHornArmor_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Medieval Swordsman 2/MajapahitSwordsmanHornArmor.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -20354,7 +20354,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Austronasia Levy Silat/Silat.nif</NIF>
 			<KFM>Art/Units/Unique_Maya_Holkan/Unique_Mayan_Holkan.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Austronasia Levy Silat/Silat_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Austronasia Levy Silat/Silat.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -20378,7 +20378,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Austronasia Levy Silat/JavaSilatWarrior.nif</NIF>
 			<KFM>Art/Units/Zulu_Impi/Zulu_Impi.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Austronasia Levy Silat/JavaSilatWarrior_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Austronasia Levy Silat/JavaSilatWarrior.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -25322,7 +25322,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Foot Knight/IndianMarathaHeavyFootman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Foot Knight/IndianMarathaHeavyFootman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Foot Knight/IndianMarathaHeavyFootman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -27454,7 +27454,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia chariot/polynesianchariot.nif</NIF>
 			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia chariot/polynesianchariot_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia chariot/polynesianchariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -28801,7 +28801,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Companion/DravidianCholaCavalryHelmet.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Companion/DravidianCholaCavalryHelmet_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Companion/DravidianCholaCavalryHelmet.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -30457,7 +30457,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Medium Cavalry/IndianMarathaLightCavalryWhiteTurban.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Medium Cavalry/IndianMarathaLightCavalryWhiteTurban_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Medium Cavalry/IndianMarathaLightCavalryWhiteTurban.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -31081,7 +31081,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/austronesia/austronesia Knight/JavaneseIslamicHeavyCavalry.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavyCavalry/HeavyCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/austronesia/austronesia Knight/JavaneseIslamicHeavyCavalry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/austronesia/austronesia Knight/JavaneseIslamicHeavyCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -33121,7 +33121,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Cuirassier/IndianMarathaCuirassierWhiteTurban.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Cuirassier/IndianMarathaCuirassierWhiteTurban_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Cuirassier/IndianMarathaCuirassierWhiteTurban.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -33145,7 +33145,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Cuirassier late/IndianMarathaCuirassierWhiteTurban.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Cuirassier late/IndianMarathaCuirassierWhiteTurban_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Cuirassier late/IndianMarathaCuirassierWhiteTurban.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -34249,7 +34249,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/Cuirassier Austria early/ImperialCuirassierfinal.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/Cuirassier Austria early/ImperialCuirassierfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/Cuirassier Austria early/ImperialCuirassierfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -34561,7 +34561,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Cavalry/MadrasCavalry.nif</NIF>
 			<KFM>Art/Units/Cavalry/Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Cavalry/MadrasCavalry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Cavalry/MadrasCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -35953,7 +35953,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/WW1 Cavalry Austria/Austria.nif</NIF>
 			<KFM>Art/Units/Cavalry/Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/WW1 Cavalry Austria/Austria_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/WW1 Cavalry Austria/Austria.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -36073,7 +36073,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia War Elephant/IndianWarElephantVakata.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Warelephant/WarElephant.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia War Elephant/IndianWarElephantVakata_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia War Elephant/IndianWarElephantVakata.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/WarElephantShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -38579,7 +38579,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia bombard/JavaIslamicCannonLantaka.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia bombard/JavaIslamicCannonLantaka_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia bombard/JavaIslamicCannonLantaka.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -39965,7 +39965,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Gun Battery/JavaneseGunBattery.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Gun Battery/JavaneseGunBattery_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Gun Battery/JavaneseGunBattery.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -40317,7 +40317,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/Austrian Foot Artillery/Austrian_Foot.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/Austrian Foot Artillery/Austrian_Foot_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/Austrian Foot Artillery/Austrian_Foot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -40447,7 +40447,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia XIX artillery/KNILArtilleryBreechLoading.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia XIX artillery/KNILArtilleryBreechLoading_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia XIX artillery/KNILArtilleryBreechLoading.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ArtilleryShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -53823,7 +53823,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/MG early Austria/AustriaLate.nif</NIF>
 			<KFM>Art/Units/MachineGun/MachineGunner.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/MG early Austria/AustriaLate_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/MG early Austria/AustriaLate.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -53967,7 +53967,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Modern_MG/machinegunner.nif</NIF>
 			<KFM>Art/Units/MachineGun/MachineGunner.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Modern_MG/machinegunner_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Modern_MG/machinegunner.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -55489,7 +55489,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia horseman/polynesiahorsemannew.nif</NIF>
 			<KFM>Art/Units/Horseman_Eurasian/Horseman_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia horseman/polynesiahorsemannew_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia horseman/polynesiahorsemannew.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -57073,7 +57073,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Pistolier/pistolier.nif</NIF>
 			<KFM>Art/Units/Unique/Russia/Cossack/RussianCossack.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Pistolier/pistolier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Pistolier/pistolier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -57817,7 +57817,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/austronesia/Javanese Cavalry Sword (Dutch Early 19th Century)/JavaneseCavalrySwordDutch2.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/austronesia/Javanese Cavalry Sword (Dutch Early 19th Century)/JavaneseCavalrySwordDutch2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/austronesia/Javanese Cavalry Sword (Dutch Early 19th Century)/JavaneseCavalrySwordDutch2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -74831,7 +74831,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/catamaran/galley.nif</NIF>
 			<KFM>Art/Units/Trireme/Trireme.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/catamaran/galley_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/catamaran/galley.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -82885,7 +82885,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Worker/Dravida Ancient Worker/DravidaAncientWorker.nif</NIF>
 			<KFM>Art/Units/Worker/Worker.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Worker/Dravida Ancient Worker/DravidaAncientWorker_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Worker/Dravida Ancient Worker/DravidaAncientWorker.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -83171,9 +83171,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Austronesia/Worker/Dravida Medieval  Worker/DravidaMedevialWorker.nif</NIF>
+			<NIF>Art/Units/Unique/Austronesia/Worker/Dravida Medieval Worker/DravidaMedevialWorker.nif</NIF>
 			<KFM>Art/Units/Worker/Worker.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Worker/Dravida Medieval  Worker/DravidaMedevialWorker_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Worker/Dravida Medieval Worker/DravidaMedevialWorker.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -83507,9 +83507,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Austronesia/Worker/Dravida  Modern Worker/DravidaModernWorker.nif</NIF>
+			<NIF>Art/Units/Unique/Austronesia/Worker/Dravida Modern Worker/DravidaModernWorker.nif</NIF>
 			<KFM>Art/Units/ModernWorker/ModernWorker.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Worker/Dravida  Modern Worker/DravidaModernWorker_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Worker/Dravida Modern Worker/DravidaModernWorker.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -85635,7 +85635,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Javanese Rifleman (Wirobrojo Brigade)/JavaneseRiflemanPeppers.nif</NIF>
 			<KFM>Art/Units/Rifleman/Rifleman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Rifleman (Wirobrojo Brigade)/JavaneseRiflemanPeppers_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Rifleman (Wirobrojo Brigade)/JavaneseRiflemanPeppers.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -85659,7 +85659,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Javanese Rifleman (Wirobrojo Brigade)/JavaIslamicRedPepperPike.nif</NIF>
 			<KFM>Art/Units/Pikeman/Pikeman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Rifleman (Wirobrojo Brigade)/JavaIslamicRedPepperPike_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Rifleman (Wirobrojo Brigade)/JavaIslamicRedPepperPike.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -89898,7 +89898,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Arquebusier/TravancoreMusketmanBarechested.nif</NIF>
 			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Arquebusier/TravancoreMusketmanBarechested_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Arquebusier/TravancoreMusketmanBarechested.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -90642,7 +90642,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/Musketman Austria/ImperialMusket.nif</NIF>
 			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/Musketman Austria/ImperialMusket_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/Musketman Austria/ImperialMusket.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -90906,7 +90906,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Javanese Fusilier (Jogokaryo Brigade)/JavaFusilierJogokaryo.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Fusilier (Jogokaryo Brigade)/JavaFusilierJogokaryo_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Fusilier (Jogokaryo Brigade)/JavaFusilierJogokaryo.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -90930,7 +90930,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/Javanese Fusilier (Ketanggung Brigade)/JavaneseFusilierKetanggung.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Fusilier (Ketanggung Brigade)/JavaneseFusilierKetanggung_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Javanese Fusilier (Ketanggung Brigade)/JavaneseFusilierKetanggung.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -92586,7 +92586,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/Early_fusilier_austria/redcoat.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/Early_fusilier_austria/redcoat_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/Early_fusilier_austria/redcoat.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -92610,7 +92610,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/Fusilier Austria/Hungarian Grenadier.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/Fusilier Austria/Hungarian Grenadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/Fusilier Austria/Hungarian Grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -93040,9 +93040,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Austronesia/Malay Rifleman (1873, Dutch)/MalayRifleman.nif</NIF>
+			<NIF>Art/Units/Unique/Austronesia/Malay Rifleman/MalayRifleman.nif</NIF>
 			<KFM>Art/Units/Rifleman/Rifleman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/Malay Rifleman (1873, Dutch)/MalayRifleman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/Malay Rifleman/MalayRifleman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -94098,7 +94098,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia WW1 infantry/KNILInfantryNative1912.nif</NIF>
 			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia WW1 infantry/KNILInfantryNative1912_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia WW1 infantry/KNILInfantryNative1912.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -94746,7 +94746,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/WW1 Infantry Austria/InfantryAustria.nif</NIF>
 			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/WW1 Infantry Austria/InfantryAustria_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/WW1 Infantry Austria/InfantryAustria.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -95034,7 +95034,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -96066,7 +96066,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia CW_infantry/Marines.nif</NIF>
 			<KFM>Art/Units/Marine/Marines.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia CW_infantry/Marines_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia CW_infantry/Marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -97480,9 +97480,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry_fx.nif</NIF>
+			<NIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -100305,7 +100305,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia irregulars/PolygarLevy.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia irregulars/PolygarLevy_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia irregulars/PolygarLevy.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -104196,7 +104196,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia Grenadier/MysoreEarlyGernadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Grenadier/MysoreEarlyGernadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia Grenadier/MysoreEarlyGernadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -104916,7 +104916,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/Grenadier Austria/Austrian_grenadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/Grenadier Austria/Austrian_grenadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/Grenadier Austria/Austrian_grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -105348,7 +105348,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/Shock Troop Austria/AustriaStorm.nif</NIF>
 			<KFM>Art/Units/NextWar_Cyborg/NextWar_Cyborg.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/Shock Troop Austria/AustriaStorm_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/Shock Troop Austria/AustriaStorm.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -109740,7 +109740,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austria/LN_Gen_Ind_Austria/union_warlord.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Austria/LN_Gen_Ind_Austria/union_warlord_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Austria/LN_Gen_Ind_Austria/union_warlord.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
