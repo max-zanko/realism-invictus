@@ -338,7 +338,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec Archer/AztecArcherfinal.nif</NIF>
 			<KFM>Art/Units/Archer_Egyptian/Archer_Egyptian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec Archer/AztecArcherfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec Archer/AztecArcherfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -1970,7 +1970,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec composite bowman/AztecLongbowman.nif</NIF>
 			<KFM>Art/Units/Archer_Egyptian/Archer_Egyptian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec composite bowman/AztecLongbowman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec composite bowman/AztecLongbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -2978,7 +2978,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec_longbow/longbowman.nif</NIF>
 			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_longbow/longbowman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_longbow/longbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4946,7 +4946,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec_Scout/AztecScoutfinal.nif</NIF>
 			<KFM>Art/Units/Scout/Scout.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Scout/AztecScoutfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Scout/AztecScoutfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5762,7 +5762,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/AtlAtl/atl_atl.nif</NIF>
 			<KFM>Art/Units/Unique/Mali/Skirmisher/MaliSkirmisher.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/AtlAtl/atl_atl_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/AtlAtl/atl_atl.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -10298,7 +10298,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec_Militia/AztecSpearmanHolkanfinal.nif</NIF>
 			<KFM>Art/Units/Unique_Maya_Holkan/Unique_Mayan_Holkan.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Militia/AztecSpearmanHolkanfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Militia/AztecSpearmanHolkanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -11690,7 +11690,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/shortsword_aztec/Shortswordsman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightSwordsman/LightSwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/shortsword_aztec/Shortswordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/shortsword_aztec/Shortswordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -13082,7 +13082,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec_Spearman/AztecSpearmanHolkanfinal.nif</NIF>
 			<KFM>Art/Units/Unique_Maya_Holkan/Unique_Mayan_Holkan.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Spearman/AztecSpearmanHolkanfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Spearman/AztecSpearmanHolkanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -15338,7 +15338,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec_axeman2/AztecAxemanfinal.nif</NIF>
 			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_axeman2/AztecAxemanfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_axeman2/AztecAxemanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21626,7 +21626,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec Pikeman/AztecPikemanfinal.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec Pikeman/AztecPikemanfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec Pikeman/AztecPikemanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -25370,7 +25370,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec_Heavy_Footman/AztecHeavyFootmanfinal.nif</NIF>
 			<KFM>Art/Units/Unique/Aztec/Jaguar/Aztec_Jaguar.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Heavy_Footman/AztecHeavyFootmanfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Heavy_Footman/AztecHeavyFootmanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -25394,7 +25394,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec_Heavy_Footman/AztecHeavyFootmanfinal_nob.nif</NIF>
 			<KFM>Art/Units/Unique/Aztec/Jaguar/Aztec_Jaguar.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Heavy_Footman/AztecHeavyFootmanfinal_nob_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Heavy_Footman/AztecHeavyFootmanfinal_nob.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -27524,7 +27524,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec Chariot/aztecchariotfinal.nif</NIF>
 			<KFM>Art/Units/Chariot/Chariot.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec Chariot/aztecchariotfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec Chariot/aztecchariotfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -28849,7 +28849,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/aztec/Aztec Horseman/AztecHorsemanfinal.nif</NIF>
 			<KFM>Art/Units/Unique/Persia/Immortal/PersianImmortal.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/aztec/Aztec Horseman/AztecHorsemanfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/aztec/Aztec Horseman/AztecHorsemanfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -31129,7 +31129,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Aztec_knight/AztecHeavyCavalryfinal.nif</NIF>
 			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_knight/AztecHeavyCavalryfinal_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_knight/AztecHeavyCavalryfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -38453,13 +38453,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.35</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Default/LS_Bombard/BombardB1.nif</NIF>
-			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Default/LS_Bombard/BombardB1_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Default/LS_Bombard/cannon.nif</NIF>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Default/LS_Bombard/cannon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -38477,13 +38477,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_AFRICA</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.35</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Artstyle_African/LS_Bombard_Africa/BombardB1.nif</NIF>
-			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LS_Bombard_Africa/BombardB1_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Artstyle_African/LS_Bombard_Africa/cannon.nif</NIF>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LS_Bombard_Africa/cannon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -38501,13 +38501,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BOMBARD_ME</Type>
 			<Button>Art/Interface/Buttons/Units/bombard.dds</Button>
-			<fScale>0.35</fScale>
+			<fScale>0.6</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Artstyle_Mideast/LS_Bombard_Mideast/BombardB1.nif</NIF>
-			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LS_Bombard_Mideast/BombardB1_fx.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Artstyle_Mideast/LS_Bombard_Mideast/cannon.nif</NIF>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LS_Bombard_Mideast/cannon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -38530,7 +38530,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_LatinAmerica/LS_Bombard_LatAm/Cannon.nif</NIF>
-			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_LatinAmerica/LS_Bombard_LatAm/Cannon_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -38554,8 +38554,8 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/LS_Bombard_Orient/JavaIslamicCannonEarlySiege.nif</NIF>
-			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LS_Bombard_Orient/JavaIslamicCannonEarlySiege_fx.nif</SHADERNIF>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LS_Bombard_Orient/JavaIslamicCannonEarlySiege.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -38578,7 +38578,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia bombard/JavaIslamicCannonLantaka.nif</NIF>
-			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia bombard/JavaIslamicCannonLantaka.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -38602,7 +38602,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Carthage/Bombard_Carthage/BombardB.nif</NIF>
-			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Carthage/Bombard_Carthage/BombardB.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -38626,7 +38626,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/China/Bombard_China/Bombard.nif</NIF>
-			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/China/Bombard_China/Bombard.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -38901,7 +38901,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LS_Cannon/Cannon.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Default/LS_Cannon/Cannon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Default/LS_Cannon/Cannon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -39933,7 +39933,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/LS_Cannon_Nap_Aztec/American Foot.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/LS_Cannon_Nap_Aztec/American Foot_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/LS_Cannon_Nap_Aztec/American Foot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -53991,7 +53991,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/MG_Late_Aztec/Machinegunner.nif</NIF>
 			<KFM>Art/Units/MachineGun/MachineGunner.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/MG_Late_Aztec/Machinegunner_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/MG_Late_Aztec/Machinegunner.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -55537,7 +55537,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Horseman_aztec/Aztec_Knight.nif</NIF>
 			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Horseman_aztec/Aztec_Knight_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Horseman_aztec/Aztec_Knight.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -57937,7 +57937,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/aztec_hussar/lancer.nif</NIF>
 			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/aztec_hussar/lancer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/aztec_hussar/lancer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -89946,7 +89946,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Jaguar_Musketman/musketman.nif</NIF>
 			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Jaguar_Musketman/musketman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Jaguar_Musketman/musketman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91002,7 +91002,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/mexica/rifleman.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/mexica/rifleman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/mexica/rifleman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -95082,7 +95082,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Infantry_Aztec/infantry.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Infantry_Aztec/infantry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Infantry_Aztec/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -95850,7 +95850,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/CW_Infantry/marines.nif</NIF>
 			<KFM>Art/Units/Marine/Marines.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/CW_Infantry/marines_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/CW_Infantry/marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -97506,7 +97506,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Infantry_Aztec/infantry_fx.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Infantry_Aztec/infantry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Infantry_Aztec/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -101865,7 +101865,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/WW2_AT_Aztec/wwantitankinfantry.nif</NIF>
 			<KFM>Art/Units/AntiTankInfantry/WWAntiTankInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/WW2_AT_Aztec/wwantitankinfantry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/WW2_AT_Aztec/wwantitankinfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -104244,7 +104244,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Grenadier_aztec/grenadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Grenadier_aztec/grenadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Grenadier_aztec/grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -109020,7 +109020,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/LN_Gen_Ren_Aztec/Great_General.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/General_Ren/Great_General.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/LN_Gen_Ren_Aztec/Great_General_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/LN_Gen_Ren_Aztec/Great_General.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
@@ -110172,7 +110172,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/Warlord_Modern/Warlord_Modern.nif</NIF>
 			<KFM>Art/Units/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Aztec/Warlord_Modern/Warlord_Modern_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Aztec/Warlord_Modern/Warlord_Modern.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>

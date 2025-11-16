@@ -10242,7 +10242,7 @@ BeginPlayer
 	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_SERFDOM
 	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_GUILD
 	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_ORGANIZED_RELIGION
-	CityList=Kutatisi
+	CityList=Kutaisi
 	CityList=Dvin
 	CityList=Poti
 	CityList=Ani

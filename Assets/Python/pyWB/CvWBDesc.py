@@ -100,10 +100,12 @@ class CvGameDesc:
 		self.szDescription = ""
 		self.szModPath = ""
 		self.iRandom = 0
+		self.iResearchModifier = 0		
 
 	def apply(self):
 		"after reading, apply the game data"
 		gc.getGame().setStartYear(self.iStartYear)
+		gc.getGame().setAddedResearchModifier(self.iResearchModifier)
 
 	def write(self, f):
 		"write out game data"
@@ -142,6 +144,7 @@ class CvGameDesc:
 		f.write("\tStartYear=%d\n" %(gc.getGame().getStartYear(),))
 		f.write("\tDescription=%s\n" % (self.szDescription,))
 		f.write("\tModPath=%s\n" % (self.szModPath,))
+		f.write("\tResearchModifier=%s\n" %(gc.getGame().getAddedResearchModifier(),))			
 		f.write("EndGame\n")
 
 	def read(self, f):
@@ -231,10 +234,15 @@ class CvGameDesc:
 					self.szModPath = v
 					continue
 
+				v = parser.findTokenValue(toks, "ResearchModifier")
+				if v!=-1:
+					self.iResearchModifier = int(v)
+					continue
+
 				v = parser.findTokenValue(toks, "Random")
 				if v!=-1:
 					self.iRandom = int(v)
-					continue
+					continue					
 
 				if parser.findTokenValue(toks, "EndGame") != -1:
 					break

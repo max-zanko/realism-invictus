@@ -3118,7 +3118,6 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_SALTPETER</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -3176,16 +3175,7 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods/>
 			<UnitClassDefenseMods/>
-			<UnitCombatAttackMods>
-				<UnitCombatAttackMod>
-					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-					<iUnitCombatMod>20</iUnitCombatMod>
-				</UnitCombatAttackMod>
-				<UnitCombatAttackMod>
-					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-					<iUnitCombatMod>20</iUnitCombatMod>
-				</UnitCombatAttackMod>
-			</UnitCombatAttackMods>
+			<UnitCombatAttackMods/>
 			<UnitCombatDefenseMods/>
 			<UnitCombatMods/>
 			<UnitCombatCollateralImmunes/>

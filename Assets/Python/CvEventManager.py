@@ -578,13 +578,18 @@ class CvEventManager:
 		
 		# Let's finetune the research speeds based on some factors
 		iResearchModifier = gc.getGame().getAddedResearchModifier()
-		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_BARBARIAN_CIV):
-			iResearchModifier -= 20
-		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
-			iResearchModifier -= 5
-		if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
-			iResearchModifier += 25
-		gc.getGame().setAddedResearchModifier(iResearchModifier)
+		if iResearchModifier == 0:
+			if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_BARBARIAN_CIV):
+				iResearchModifier -= 20
+			if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
+				iResearchModifier -= 5
+			if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
+				iResearchModifier += 25
+			if gc.getMap().getMapScriptName().endswith("Triassic Period Earth Map Scenario.CivBeyondSwordWBSave"):
+				iResearchModifier -= 5
+			if gc.getMap().getMapScriptName().endswith("Crusades Historical Scenario.CivBeyondSwordWBSave"):
+				iResearchModifier -= 40				
+			gc.getGame().setAddedResearchModifier(iResearchModifier)
 		
 		# Generate warnings about weird starting conditions
 		errorText = ""

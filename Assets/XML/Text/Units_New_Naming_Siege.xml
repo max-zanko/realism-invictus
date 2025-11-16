@@ -60,6 +60,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOREAN_HWACHA</Tag>
+		<English>Bombard (Hwacha)</English>
+		<German>
+			<Text>Hwacha</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_AMERICA</Tag>
 		<English>Bombard (New World Culverin)</English>
 		<German>
