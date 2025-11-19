@@ -1244,7 +1244,7 @@ bool CvDLLWidgetData::executeAltAction( CvWidgetDataStruct &widgetData )
 		break;
 	case WIDGET_HELP_BONUS_REVEAL:
 	case WIDGET_HELP_OBSOLETE_BONUS:
-		doPediaAction(CIVILOPEDIA_PAGE_BONUS, widgetData.m_iData2);
+		doPediaAction(CIVILOPEDIA_PAGE_BONUS, widgetData.m_iData1);
 		break;
 	case WIDGET_CITIZEN:
 	case WIDGET_FREE_CITIZEN:

@@ -193,5 +193,10 @@
 		<Tag>TXT_KEY_UNIT_FORTIFICATION_HELP</Tag>
 		<English>[ICON_BULLET]Immobile[NEWLINE][ICON_BULLET]Unaffected by land unit logistics limits</English>
 		<German>[ICON_BULLET]Unbeweglich[NEWLINE][ICON_BULLET]Unbeeinflusst von Logistikbeschränkungen für Landeinheiten</German>
-	</TEXT>		
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_AUTOBAHN_HELP</Tag>
+		<English>[ICON_BULLET]All Units Can Move 12 Tiles/Turn</English>
+		<German>[ICON_BULLET]Alle Einheiten können sich 12 Felder pro Runde bewegen</German>
+	</TEXT>	
 </Civ4GameText>

@@ -620,12 +620,13 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 	}
 
 	// Improvements
+
 	for (int iBuild = 0; iBuild < GC.getNumBuildInfos(); iBuild++)
 	{
 		const CvBuildInfo& kBuild = GC.getBuildInfo((BuildTypes)iBuild);
 
 		bool bTechFound = false;
-
+		
 		if (kBuild.getTechPrereq() == NO_TECH)
 		{
 			for (int iFeature = 0; iFeature < GC.getNumFeatureInfos(); iFeature++)
@@ -640,6 +641,16 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 		else if (kBuild.getTechPrereq() == m_eTech)
 		{
 			bTechFound = true;
+			
+			if (kBuild.getRoute() != NO_ROUTE)
+			{
+				int eRoute = kBuild.getRoute();
+				if (GC.getRouteInfo((RouteTypes)eRoute).isUniqueRoute())
+				{
+					bTechFound = false;
+					// Unique routes are shown on the tech graphs as fake improvements rather than routes, so let's discard this
+				}
+			}			
 		}
 
 		if (bTechFound)
