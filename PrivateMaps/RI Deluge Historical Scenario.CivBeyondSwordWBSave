@@ -4760,7 +4760,7 @@ aVMunchen
 p41
 aVMonacum
 p42
-aVLubeck
+aVLübeck
 p43
 aVVandal
 p44
@@ -4842,7 +4842,7 @@ aVBerolinum
 p82
 aVStralsund
 p83
-aVGoteborg
+aVGöteborg
 p84
 aVGothenburg
 p85
@@ -4850,7 +4850,7 @@ aVGoth
 p86
 aVGothia
 p87
-aVTronheim
+aVTrondheim
 p88
 aVZara
 p89
@@ -4930,7 +4930,7 @@ aVBreslo
 p126
 aVVratislavia
 p127
-aVNorrkoping
+aVNorrköping
 p128
 aVNorcopia
 p129
@@ -5006,7 +5006,7 @@ aVPest
 p164
 aVVisby
 p165
-aVUmea
+aVUmeå
 p166
 aVPrevesa
 p167
@@ -5030,7 +5030,7 @@ aVNándorfehérvár
 p176
 aVSingidunum
 p177
-aVKrakow
+aVKraków
 p178
 aVKrakau
 p179
@@ -5042,7 +5042,7 @@ aVCracovia
 p182
 aVWarszawa
 p183
-aVKonigsberg
+aVKönigsberg
 p184
 aVKrolewiec
 p185
@@ -5178,7 +5178,7 @@ aVHameenlinna
 p250
 aVArx Tavastiae
 p251
-aVLwow
+aVLwów
 p252
 aVLviv
 p253
@@ -10164,7 +10164,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=3, (Magistrate)
-		CityName=Lubeck
+		CityName=Lübeck
 		CityPopulation=7
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
@@ -12973,7 +12973,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=1, (Karl X Gustav)
-		CityName=Goteborg
+		CityName=Göteborg
 		CityPopulation=5
 		BuildingType=BUILDING_ARSENAL
 		BuildingType=BUILDING_ARSENAL_ROME
@@ -13130,7 +13130,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=0, (Frederick III)
-		CityName=Tronheim
+		CityName=Trondheim
 		CityPopulation=1
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_WELL
@@ -16342,7 +16342,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=1, (Karl X Gustav)
-		CityName=Norrkoping
+		CityName=Norrköping
 		CityPopulation=4
 		BuildingType=BUILDING_CASTLE
 		BuildingType=BUILDING_BARRACKS
@@ -19110,7 +19110,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=1, (Karl X Gustav)
-		CityName=Umea
+		CityName=Umeå
 		CityPopulation=2
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_GRANARY
@@ -20309,7 +20309,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=15, (John III Sobieski)
-		CityName=Krakow
+		CityName=Kraków
 		CityPopulation=8
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_CASTLE
@@ -20548,7 +20548,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=2, (Frederick William)
-		CityName=Konigsberg
+		CityName=Königsberg
 		CityPopulation=8
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_CASTLE
@@ -24561,7 +24561,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=15, (John III Sobieski)
-		CityName=Lwow
+		CityName=Lwów
 		CityPopulation=6
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
