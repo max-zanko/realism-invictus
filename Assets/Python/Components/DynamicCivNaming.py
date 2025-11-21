@@ -1779,7 +1779,7 @@ Dynamic ={
 							["", "TXT_KEY_CIV_SPAIN_IBE_DESC", "", "TXT_KEY_CIV_SPAIN_IBE_SHORT", "TXT_KEY_CIV_SPAIN_IBE_ADJ", "ade", "1"]],
 							
 							[["CIVIC_OLIGARCHY"],
-							["", "TXT_KEY_CIV_SPAIN_REP_DESC", "", "TXT_KEY_CIV_SPAIN_IBE_SHORT", "TXT_KEY_CIV_SPAIN_IBE_ADJ", "rep", "1"]],
+							["", "TXT_KEY_CIV_SPAIN_REP_DESC", "", "TXT_KEY_CIV_SPAIN_IBE_SHORT", "TXT_KEY_CIV_SPAIN_IBE_ADJ", "con", "1"]],
 							
 							[["CIVIC_REPUBLIC", "ERA_RENAISSANCE"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "rre", "1"]],
