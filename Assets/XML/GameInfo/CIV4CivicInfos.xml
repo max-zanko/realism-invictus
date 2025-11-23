@@ -4911,6 +4911,7 @@
 			<Description>TXT_KEY_CIVIC_NOT_ENFORCED</Description>
 			<Civilopedia>TXT_KEY_CIVIC_NOT_ENFORCED_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_KOMINTERN_ASPECT_STRATEGY</Strategy>
+			<Help>TXT_KEY_CIVIC_NOT_ENFORCED_HELP</Help>
 			<Button>Art/Interface/Buttons/Civics/Not_enforced.dds</Button>
 			<TechPrereq>NONE</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>

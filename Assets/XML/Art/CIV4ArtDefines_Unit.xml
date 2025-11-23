@@ -32207,9 +32207,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Poland/KnightPoland/LightCavalry.nif</NIF>
-			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Poland/KnightPoland/LightCavalry.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Poland/KnightPoland/Knight.nif</NIF>
+			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Poland/KnightPoland/Knight.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -32231,9 +32231,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Poland/KnightPoland/LightCavalry1.nif</NIF>
-			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Poland/KnightPoland/LightCavalry1.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Poland/KnightPoland/Knight1.nif</NIF>
+			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Poland/KnightPoland/Knight1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -32255,9 +32255,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Poland/KnightPoland/LightCavalry2.nif</NIF>
-			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Poland/KnightPoland/LightCavalry2.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Poland/KnightPoland/Knight2.nif</NIF>
+			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Poland/KnightPoland/Knight2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -56185,7 +56185,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Zulu/horseman_zulu_v1/African_Horseman.nif</NIF>
 			<KFM>Art/Units/Numidian_Cavalry/Numidian_Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Zulu/horseman_zulu_v1/African_Horseman_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Zulu/horseman_zulu_v1/African_Horseman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -56209,7 +56209,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Zulu/horseman_zulu_v2/African_Horseman.nif</NIF>
 			<KFM>Art/Units/Numidian_Cavalry/Numidian_Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Zulu/horseman_zulu_v2/African_Horseman_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Zulu/horseman_zulu_v2/African_Horseman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

@@ -7541,8 +7541,8 @@
 			<ImprovementClassType>NONE</ImprovementClassType>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_CHINAMPA</ArtDefineTag>
 			<YieldChanges>
-				<iYieldChange>2</iYieldChange>
-				<iYieldChange>0</iYieldChange>
+				<iYieldChange>3</iYieldChange>
+				<iYieldChange>1</iYieldChange>
 				<iYieldChange>1</iYieldChange>
 			</YieldChanges>
 			<RiverSideYieldChange>
@@ -7596,18 +7596,10 @@
 					</TechYields>
 				</TechYieldChange>
 				<TechYieldChange>
-					<PrereqTech>TECH_CALENDAR</PrereqTech>
-					<TechYields>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-					</TechYields>
-				</TechYieldChange>
-				<TechYieldChange>
 					<PrereqTech>TECH_CIVIL_ENGINEERING</PrereqTech>
 					<TechYields>
-						<iYield>1</iYield>
 						<iYield>0</iYield>
+						<iYield>1</iYield>
 						<iYield>0</iYield>
 					</TechYields>
 				</TechYieldChange>				

@@ -199,4 +199,14 @@
 		<English>[ICON_BULLET]All Units Can Move 12 Tiles/Turn</English>
 		<German>[ICON_BULLET]Alle Einheiten können sich 12 Felder pro Runde bewegen</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_NOT_ENFORCED_HELP</Tag>
+		<English>[ICON_BULLET]No effect</English>
+		<German>[ICON_BULLET]Keine Wirkung</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_KOMINTERN_HELP</Tag>
+		<English>[ICON_BULLET]Votes enhance the effect of [COLOR_HIGHLIGHT_TEXT]Planned Economy[COLOR_REVERT] civic[NEWLINE][ICON_BULLET]Does not have an associated diplomatic victory</English>
+		<German>[ICON_BULLET]Keine Wirkung</German>
+	</TEXT>		
 </Civ4GameText>

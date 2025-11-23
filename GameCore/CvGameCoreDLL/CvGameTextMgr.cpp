@@ -1778,35 +1778,35 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			// MOD - END - Improved Civilopedia
 		}
 		
-		for (int iRel = 0; iRel < pUnit->getUnitInfo().getNumRelatedUnitCombats(); iRel++)
+		for (iI = 0; iI < GC.getNumUnitCombatInfos(); ++iI)
 		{
-			UnitCombatTypes eLoopUnitCombat = (UnitCombatTypes)pUnit->getUnitInfo().getRelatedUnitCombats(iRel);
+			UnitCombatTypes eLoopUnitCombat = (UnitCombatTypes)iI;
 			
 			// MOD - START - Improved Civilopedia
 			// MOD - START - Unit Combat Attack Defense Mod
-			if (pUnit->getUnitInfo().getUnitCombatAttackModifier(eLoopUnitCombat) == GC.getUnitInfo(pUnit->getUnitType()).getUnitCombatDefenseModifier(eLoopUnitCombat))
+			if (pUnit->unitCombatAttackModifier(eLoopUnitCombat) == pUnit->unitCombatDefenseModifier(eLoopUnitCombat))
 			{
-				if (pUnit->getUnitInfo().getUnitCombatAttackModifier(eLoopUnitCombat) != 0)
+				if (pUnit->unitCombatAttackModifier(eLoopUnitCombat) != 0)
 				{
 					const CvInfoBase& kLoopUnitCombat = GC.getUnitCombatInfo(eLoopUnitCombat);
 					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_MOD_VS_TYPE", pUnit->getUnitInfo().getUnitCombatAttackModifier(eLoopUnitCombat), CvWString(kLoopUnitCombat.getType()).GetCString(), kLoopUnitCombat.getTextKeyWide()));
+					szString.append(gDLL->getText("TXT_KEY_UNIT_MOD_VS_TYPE", pUnit->unitCombatAttackModifier(eLoopUnitCombat), CvWString(kLoopUnitCombat.getType()).GetCString(), kLoopUnitCombat.getTextKeyWide()));
 				}
 			}
 			else
 			{
-				if (pUnit->getUnitInfo().getUnitCombatAttackModifier(eLoopUnitCombat) != 0)
+				if (pUnit->unitCombatAttackModifier(eLoopUnitCombat) != 0)
 				{
 					const CvInfoBase& kLoopUnitCombat = GC.getUnitCombatInfo(eLoopUnitCombat);
 					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_ATTACK_MOD_VS_COMBAT", pUnit->getUnitInfo().getUnitCombatAttackModifier(eLoopUnitCombat), CvWString(kLoopUnitCombat.getType()).GetCString(), kLoopUnitCombat.getTextKeyWide()));
+					szString.append(gDLL->getText("TXT_KEY_UNIT_ATTACK_MOD_VS_COMBAT", pUnit->unitCombatAttackModifier(eLoopUnitCombat), CvWString(kLoopUnitCombat.getType()).GetCString(), kLoopUnitCombat.getTextKeyWide()));
 				}
 
-				if (pUnit->getUnitInfo().getUnitCombatDefenseModifier(eLoopUnitCombat) != 0)
+				if (pUnit->unitCombatDefenseModifier(eLoopUnitCombat) != 0)
 				{
 					const CvInfoBase& kLoopUnitCombat = GC.getUnitCombatInfo(eLoopUnitCombat);
 					szString.append(NEWLINE);
-					szString.append(gDLL->getText("TXT_KEY_UNIT_DEFENSE_MOD_VS_COMBAT", pUnit->getUnitInfo().getUnitCombatDefenseModifier(eLoopUnitCombat), CvWString(kLoopUnitCombat.getType()).GetCString(), kLoopUnitCombat.getTextKeyWide()));
+					szString.append(gDLL->getText("TXT_KEY_UNIT_DEFENSE_MOD_VS_COMBAT", pUnit->unitCombatDefenseModifier(eLoopUnitCombat), CvWString(kLoopUnitCombat.getType()).GetCString(), kLoopUnitCombat.getTextKeyWide()));
 				}
 			}
 			// MOD - END - Unit Combat Attack Defense Mod
