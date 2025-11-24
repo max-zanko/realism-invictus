@@ -5291,4 +5291,28 @@
 		<Italian/>
 		<Spanish/>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_PHI_CON_DESC</Tag>
+		<English>Confederate States of Lanao</English>
+		<French/>
+		<German>Konföderierte Staaten von Lanao</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_HORDE_DESC</Tag>
+		<English>Horde</English>
+		<French/>
+		<German>Horde</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_KHANATE_DESC</Tag>
+		<English>Khanate</English>
+		<French/>
+		<German>Khanat</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
 </Civ4GameText>
