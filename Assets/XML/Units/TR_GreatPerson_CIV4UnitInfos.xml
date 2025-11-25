@@ -5562,6 +5562,7 @@
 				<UniqueName>Guru Nanak</UniqueName>
 				<UniqueName>Tsongkhapa</UniqueName>
 				<UniqueName>Ashoka</UniqueName>
+				<UniqueName>Mahatma Gandhi</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -14753,7 +14754,7 @@
 			<Type>UNIT_ARTIST_AUSTRONESIA</Type>
 			<UniqueNames>
 				<UniqueName>Sunan Kudus</UniqueName>
-				<UniqueName>W. R. Supratman</UniqueName>
+				<UniqueName>Wage Rudolf Supratman</UniqueName>
 				<UniqueName>Raden Saleh</UniqueName>
 				<UniqueName>Munshi Abdullah</UniqueName>
 				<UniqueName>Mpu Prapanca</UniqueName>
@@ -15581,6 +15582,7 @@
 				<UniqueName>Ayocuan</UniqueName>
 				<UniqueName>Natalio Hernandez</UniqueName>
 				<UniqueName>Frida Kahlo</UniqueName>
+				<UniqueName>Diego Rivera</UniqueName>				
 				<UniqueName>Rufino Tamayo</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
@@ -19314,7 +19316,7 @@
 			<Class>UNITCLASS_ARTIST</Class>
 			<Type>UNIT_ARTIST_GERMAN</Type>
 			<UniqueNames>
-				<UniqueName>J. S. Bach</UniqueName>
+				<UniqueName>Johann Sebastian Bach</UniqueName>
 				<UniqueName>Johann Wolfgang von Goethe</UniqueName>
 				<UniqueName>Ludwig van Beethoven</UniqueName>
 				<UniqueName>Richard Wagner</UniqueName>
@@ -24299,6 +24301,7 @@
 				<UniqueName>Boccaccio</UniqueName>
 				<UniqueName>Fellini</UniqueName>
 				<UniqueName>Antonio Vivaldi</UniqueName>
+				<UniqueName>Umberto Eco</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -26371,11 +26374,11 @@
 			<UniqueNames>
 				<UniqueName>Ingmar Bergman</UniqueName>
 				<UniqueName>Astrid Lindgren</UniqueName>
-				<UniqueName>P S Kroyer</UniqueName>
+				<UniqueName>Peder Severin Kroyer</UniqueName>
 				<UniqueName>Hans Christian Andersen</UniqueName>
 				<UniqueName>Edvard Grieg</UniqueName>
 				<UniqueName>Edvard Munch</UniqueName>
-				<UniqueName>C W Eckersberg</UniqueName>
+				<UniqueName>Christoffer Eckersberg</UniqueName>
 				<UniqueName>Opeth</UniqueName>
 				<UniqueName>Greta Garbo</UniqueName>
 				<UniqueName>Johannes V Jensen</UniqueName>
@@ -28458,7 +28461,6 @@
 				<UniqueName>Manuel de Zumaya</UniqueName>
 				<UniqueName>Francisco Eppens</UniqueName>
 				<UniqueName>David Alfaro Siqueiros</UniqueName>
-				<UniqueName>Diego Rivera</UniqueName>
 				<UniqueName>Manuel Tolsa</UniqueName>
 				<UniqueName>Octavio Paz</UniqueName>
 				<UniqueName>Julian Carrillo</UniqueName>
@@ -45135,7 +45137,7 @@
 			<Class>UNITCLASS_SCIENTIST</Class>
 			<Type>UNIT_SCIENTIST_VIKING</Type>
 			<UniqueNames>
-				<UniqueName>A K Erlang</UniqueName>
+				<UniqueName>Agner Krarup Erlang</UniqueName>
 				<UniqueName>Anders Celsius</UniqueName>
 				<UniqueName>Anders Jonas Angstrom</UniqueName>
 				<UniqueName>Niels Bohr</UniqueName>
@@ -45144,7 +45146,7 @@
 				<UniqueName>Hans Christian Oersted</UniqueName>
 				<UniqueName>Petrus Severinus</UniqueName>
 				<UniqueName>Carl Lumholtz</UniqueName>
-				<UniqueName>J J Berzelius</UniqueName>
+				<UniqueName>Jons Jacob Berzelius</UniqueName>
 				<UniqueName>Bjorn Gunnlaugsson</UniqueName>
 				<UniqueName>Saxo Grammaticus</UniqueName>
 				<UniqueName>Carl Linnaeus</UniqueName>
@@ -50535,7 +50537,7 @@
 				<UniqueName>Robert Gray</UniqueName>
 				<UniqueName>George Eastman</UniqueName>
 				<UniqueName>Harvey S Firestone</UniqueName>
-				<UniqueName>J Paul Getty</UniqueName>
+				<UniqueName>Jean Paul Getty</UniqueName>
 				<UniqueName>James J Hill</UniqueName>
 				<UniqueName>Jay Gould</UniqueName>
 				<UniqueName>John D Rockefeller</UniqueName>
@@ -57672,7 +57674,7 @@
 			<UniqueNames>
 				<UniqueName>Leif Ericson</UniqueName>
 				<UniqueName>Eirik Raude</UniqueName>
-				<UniqueName>A E Nordenskioeld</UniqueName>
+				<UniqueName>Adolf Erik Nordenskioeld</UniqueName>
 				<UniqueName>Abel Janszoon Tasman</UniqueName>
 				<UniqueName>Bertil Ohlin</UniqueName>
 				<UniqueName>Colin Campbell</UniqueName>
@@ -67604,7 +67606,7 @@
 				<UniqueName>Williem Boy</UniqueName>
 				<UniqueName>Gustaf Dalen</UniqueName>
 				<UniqueName>Gustaf de Laval</UniqueName>
-				<UniqueName>F H af Chapman</UniqueName>
+				<UniqueName>Fredrik Henrik af Chapman</UniqueName>
 				<UniqueName>Fredrik Ljungstrom</UniqueName>
 				<UniqueName>Engebret Soot</UniqueName>
 				<UniqueName>Immanuel Nobel</UniqueName>
@@ -88419,7 +88421,7 @@
 			<UniqueNames>
 				<UniqueName>Allan Pinkerton</UniqueName>
 				<UniqueName>Belle Boyd</UniqueName>
-				<UniqueName>J Edgar Hoover</UniqueName>
+				<UniqueName>John Edgar Hoover</UniqueName>
 				<UniqueName>John Honeyman</UniqueName>
 				<UniqueName>John Brown</UniqueName>
 				<UniqueName>Nathan Hale</UniqueName>

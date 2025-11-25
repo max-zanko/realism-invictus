@@ -54,7 +54,7 @@
 			<iBaseTechTransferCommerceRateModifier>20</iBaseTechTransferCommerceRateModifier>
 			<!--<iAdditionalTechTransferFreeCityCommerce>0</iAdditionalTechTransferFreeCityCommerce>-->
 			<iAdditionalTechTransferCommerceRateModifier>10</iAdditionalTechTransferCommerceRateModifier>
-			<iVassalTechTransferCommerceRateModifier>15</iVassalTechTransferCommerceRateModifier>
+			<iVassalTechTransferCommerceRateModifier>30</iVassalTechTransferCommerceRateModifier>
 			<iAIWeightPercent>105</iAIWeightPercent>
 			<iAIWeightPercentSeparatism>100</iAIWeightPercentSeparatism>			
 			<bFlexiblePercent>1</bFlexiblePercent>
