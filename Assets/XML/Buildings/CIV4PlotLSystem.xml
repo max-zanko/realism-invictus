@@ -11366,7 +11366,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11406,7 +11406,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE_ROME1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SLAVE_ROME2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11446,7 +11446,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11486,7 +11486,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_EGYPT1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_EGYPT2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11524,7 +11524,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_POLAND1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_POLAND2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11562,7 +11562,7 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_KOREA1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_KOREA2</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_KOREA3</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11601,7 +11601,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_INDIA1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_INDIA2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11638,7 +11638,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/an_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SOUTH_CHINA1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_SOUTH_CHINA2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11677,7 +11677,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/med_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11721,7 +11721,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11764,7 +11764,7 @@
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Farm/mod_eu_farm01.kfm</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH2</Attribute>
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -11808,7 +11808,7 @@
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH1</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH2</Attribute>
 			<Attribute Class="Scalar">szExtra:art:IMPROVEMENT_FARM_MECH3</Attribute>			
-			<Attribute Class="Scalar">iCropAreaMultiplier:4</Attribute>
+			<Attribute Class="Scalar">iCropAreaMultiplier:3</Attribute>
 			<Attribute Class="Scalar">bCutTrees:1</Attribute>
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
@@ -13230,7 +13230,7 @@
 	</LProduction>
 	<!-- 3x2 node ***************************** -->
 	<LProduction From="Node_3x2">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_FARM,!IMPROVEMENT_FARM_EGYPT,!IMPROVEMENT_FARM_POLAND,!IMPROVEMENT_FARM_KOREA,!IMPROVEMENT_FARM_INDIA,!IMPROVEMENT_FARM_SOUTH_CHINA,!IMPROVEMENT_FARM_SLAVE,!IMPROVEMENT_FARM_SLAVE_ROME,!IMPROVEMENT_FARM_MECHANIZED</Attribute>
+		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CORN</Attribute>
 		<Attribute Class="RegionTest">0</Attribute>
 		<To Name="GLeaf_3x2"/>
@@ -13292,12 +13292,6 @@
 		<To Name="BLeaf_2x1"/>	
 			<Translate>0.5,0</Translate>
 	</LProduction>
-		<LProduction From="Node_2x2">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_FARM,!IMPROVEMENT_FARM_EGYPT,!IMPROVEMENT_FARM_POLAND,!IMPROVEMENT_FARM_KOREA,!IMPROVEMENT_FARM_INDIA,!IMPROVEMENT_FARM_SOUTH_CHINA,!IMPROVEMENT_FARM_SLAVE,!IMPROVEMENT_FARM_SLAVE_ROME,!IMPROVEMENT_FARM_MECHANIZED</Attribute>
-		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CORN</Attribute>
-		<To Name="GLeaf_2x2"/>
-		<To Name="BLeaf_2x2"/>
-	</LProduction>
 	<LProduction From="Node_2x2">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM,IMPROVEMENT_FARM_EGYPT,IMPROVEMENT_FARM_POLAND,IMPROVEMENT_FARM_KOREA,IMPROVEMENT_FARM_INDIA,IMPROVEMENT_FARM_SOUTH_CHINA,IMPROVEMENT_FARM_SLAVE,IMPROVEMENT_FARM_SLAVE_ROME,IMPROVEMENT_FARM_MECHANIZED</Attribute>
 		<Attribute Class="Bonus">BONUS_CORN</Attribute>
@@ -13348,12 +13342,6 @@
 	<LProduction From="Node_2x1">
 		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN</Attribute>
 		<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_CORN</Attribute>
-		<To Name="GLeaf_2x1"/>
-		<To Name="BLeaf_2x1"/>
-	</LProduction>
-	<LProduction From="Node_2x1">
-		<Attribute Class="Improvement">NO_IMPROVEMENT,IMPROVEMENT_ALL,!IMPROVEMENT_COTTAGE,!IMPROVEMENT_HAMLET,!IMPROVEMENT_VILLAGE,!IMPROVEMENT_TOWN,!IMPROVEMENT_FARM,!IMPROVEMENT_FARM_EGYPT,!IMPROVEMENT_FARM_POLAND,!IMPROVEMENT_FARM_KOREA,!IMPROVEMENT_FARM_INDIA,!IMPROVEMENT_FARM_SOUTH_CHINA,!IMPROVEMENT_FARM_SLAVE,!IMPROVEMENT_FARM_SLAVE_ROME,!IMPROVEMENT_FARM_MECHANIZED</Attribute>
-		<Attribute Class="Bonus">BONUS_CORN</Attribute>
 		<To Name="GLeaf_2x1"/>
 		<To Name="BLeaf_2x1"/>
 	</LProduction>

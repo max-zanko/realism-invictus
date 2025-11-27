@@ -653,4 +653,8 @@
 		<!-- Set to 1 to show only important flips (tiles with bonuses or improvements), set to 2 to show all flips -->			
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
+	<Define>
+		<DefineName>TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>	
 </Civ4Defines>
