@@ -5259,11 +5259,14 @@ class CvMainInterface:
 							screen.show( szName )
 				
 				else:
-					
-					for i in range(gc.getNumReligionInfos()):
+					if gc.getGame().isReligionFounded(8):
+						iRelNumber = gc.getNumReligionInfos()
+					else:
+						iRelNumber = gc.getNumReligionInfos() - 1 
+					for i in range(iRelNumber):
 # MOD - START - More Religions
 #						xCoord = xResolution - 242 + (i * 34)
-						xCoord = xResolution - 242 + (i * 26)
+						xCoord = xResolution - 242 + (i * (26 + (gc.getNumReligionInfos() - iRelNumber) * 4))
 # MOD - START - More Religions
 						yCoord = 42
 						

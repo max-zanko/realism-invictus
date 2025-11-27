@@ -192,6 +192,11 @@ class CvReligionScreen:
 				if (gc.getPlayer(j).isAlive()):
 					screen.addPullDownString(self.szDropdownName, gc.getPlayer(j).getName(), j, j, False )
 
+		if gc.getGame().isReligionFounded(8):
+			self.numReligionsToShow = gc.getNumReligionInfos()
+		else:
+			self.numReligionsToShow = gc.getNumReligionInfos() - 1
+
 		if AdvisorOpt.isReligious():
 # MOD - START - More Religions
 #			self.X_RELIGION_AREA = 45
@@ -203,7 +208,7 @@ class CvReligionScreen:
 			self.H_RELIGION_AREA = 175 + 75
 #			screen.addPanel(szArea, "", "", False, True, self.X_RELIGION_AREA, self.Y_RELIGION_AREA - 40, self.W_RELIGION_AREA, self.H_RELIGION_AREA + 80, PanelStyles.PANEL_STYLE_MAIN)
 			if AdvisorOpt.isShowAllReligions():
-				self.RELIGIONS = ReligionUtil.getAllReligions()
+				self.RELIGIONS = range(self.numReligionsToShow)
 			elif AdvisorOpt.isShowFoundedReligions():
 				self.RELIGIONS = ReligionUtil.getFoundedReligions()
 			else:
@@ -218,7 +223,7 @@ class CvReligionScreen:
 # MOD - END - More Religions
 			self.H_RELIGION_AREA = 175
 			# self.RELIGIONS = ReligionUtil.getAllReligions() + (ReligionUtil.getNumReligions(),)
-			self.RELIGIONS = range(gc.getNumReligionInfos()) # K-Mod. (the original BUG code simply doesn't run.)
+			self.RELIGIONS = range(self.numReligionsToShow) # K-Mod. (the original BUG code simply doesn't run.)
 
 		# Make the scrollable area for the religions list...
 		screen.addPanel(self.RELIGION_PANEL_ID, "", "", False, True, self.X_RELIGION_AREA, self.Y_RELIGION_AREA, self.W_RELIGION_AREA, self.H_RELIGION_AREA+5, PanelStyles.PANEL_STYLE_MAIN)

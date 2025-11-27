@@ -2535,37 +2535,43 @@ Dynamic ={
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],
 				],					
 	"CIVILIZATION_UKRAINE":[			[["CIVIC_STATE_PROPERTY"],
-							["", "TXT_KEY_CIV_UKRAINE_COM_DESC", "", "KEY_SHORT", "KEY_ADJ", "com", "1"]],	
-							
-							[["ERA_INDUSTRIAL"],
-							["", "", "", "", "", "mod", "1"]],
-
-							[["ERA_RENAISSANCE"],
-							["", "", "", "", "", "ren", "1"]],							
+							["", "TXT_KEY_CIV_UKRAINE_COM_DESC", "", "KEY_SHORT", "KEY_ADJ", "com", "1"]],				
 	
 							[["CIVIC_DESPOTISM"],							
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
+							["", "TXT_KEY_CIV_UKRAINE_TRI_DESC", "", "", "", "tri", "1"]],
 							
 							[["CIVIC_AUTOCRACY"],
-							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_UKRAINE_DES_DESC", "", "TXT_KEY_CIV_UKRAINE_MED_SHORT", "TXT_KEY_CIV_UKRAINE_MED_ADJ", "des", "1"]],
+														
+							[["CIVIC_OLIGARCHY"],
+							["", "TXT_KEY_CIV_UKRAINE_CON_DESC", "", "TXT_KEY_CIV_UKRAINE_MED_SHORT", "TXT_KEY_CIV_UKRAINE_MED_ADJ", "con", "1"]],								
+							
+							[["CIVIC_REPUBLIC", "ERA_INDUSTRIAL"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "ire", "1"]],
 							
 							[["CIVIC_REPUBLIC"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_UKRAINE_REP_DESC", "", "KEY_SHORT", "KEY_ADJ", "rep", "1"]],
+							
+							[["CIVIC_HEREDITARY_RULE", "ERA_INDUSTRIAL"],
+							["", "TXT_KEY_CIV_UKRAINE_MON_DESC", "", "KEY_SHORT", "KEY_ADJ", "imo", "1"]],
+							
+							[["CIVIC_HEREDITARY_RULE", "ERA_RENAISSANCE"],
+							["", "TXT_KEY_CIV_UKRAINE_MON_DESC", "", "KEY_SHORT", "KEY_ADJ", "rmo", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_UKRAINE_MED_DESC", "", "TXT_KEY_CIV_UKRAINE_MED_SHORT", "TXT_KEY_CIV_UKRAINE_MED_ADJ", "mon", "1"]],							
 							
 							[["CIVIC_THEOCRACY"],
-							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "the", "1"]],
 							
 							[["CIVIC_DEMOCRACY", "BUILDINGCLASS_FEDERAL_PARLIAMENT"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "fed", "1"]],
 							
 							[["CIVIC_DEMOCRACY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "dem", "1"]],
 							
 							[["CIVIC_DICTATORSHIP"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],
 				],	
 	"CIVILIZATION_VENICE":[			[["CIVIC_STATE_PROPERTY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],

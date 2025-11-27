@@ -944,7 +944,7 @@
 			<Flavors>
 				<Flavor>
 				  <FlavorType>FLAVOR_MILITARY</FlavorType>
-				  <iFlavor>12</iFlavor>
+				  <iFlavor>15</iFlavor>
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_GROWTH</FlavorType>
@@ -3886,11 +3886,11 @@
 				</Flavor>				
 				<Flavor>
 				  <FlavorType>FLAVOR_PRODUCTION</FlavorType>
-				  <iFlavor>10</iFlavor>
+				  <iFlavor>12</iFlavor>
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_LEFTIST</FlavorType>
-				  <iFlavor>10</iFlavor>
+				  <iFlavor>15</iFlavor>
 				</Flavor>				
 			</Flavors>
 		</CivicInfo>

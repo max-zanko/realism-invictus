@@ -436,4 +436,14 @@
 		<Tag>TXT_KEY_PEDIA_CONQUEST_PROB</Tag>
 		<English>%d1% chance to be destroyed on conquest</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_MODE_REGULAR</Tag>
+		<English>Regular</English>
+		<German>Regulär</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_MODE_SCENARIO_ONLY</Tag>
+		<English>Scenario Only</English>
+		<German>Nur Szenario</German>
+	</TEXT>		
 </Civ4GameText>

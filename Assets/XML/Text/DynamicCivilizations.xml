@@ -4844,6 +4844,70 @@
 		<Spanish/>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CIV_UKRAINE_TRI_DESC</Tag>
+		<English>Pontic Steppe Tribes</English>
+		<French/>
+		<German>Pontische Steppenstämme</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UKRAINE_DES_DESC</Tag>
+		<English>Rus' Khaganate</English>
+		<French/>
+		<German>Rus' Khaganat</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UKRAINE_MED_DESC</Tag>
+		<English>Kingdom of Ruthenia</English>
+		<French/>
+		<German>Königreich Ruthenien</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UKRAINE_MED_ADJ</Tag>
+		<English>Ruthenian</English>
+		<French/>
+		<German>Ruthenisch</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UKRAINE_MED_SHORT</Tag>
+		<English>Ruthenia</English>
+		<French/>
+		<German>Ruthenien</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UKRAINE_CON_DESC</Tag>
+		<English>Ruthenian Principalities</English>
+		<French/>
+		<German>Ruthenische Fürstentümer</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UKRAINE_REP_DESC</Tag>
+		<English>Zaporozhian Sich</English>
+		<French/>
+		<German>Saporoger Sich</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_UKRAINE_MON_DESC</Tag>
+		<English>Cossack Hetmanate</English>
+		<French/>
+		<German>Hetmanat</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>		
+	<TEXT>
 		<Tag>TXT_KEY_CIV_BABYLON_MON_DESC</Tag>
 		<English>Kingdom of Khaza'il</English>
 		<French/>
