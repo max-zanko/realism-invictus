@@ -60762,7 +60762,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TRUCK</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_TRUCK_MIDEAST</EarlyArtDefineTag>
 				</UnitMeshGroup>				
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>

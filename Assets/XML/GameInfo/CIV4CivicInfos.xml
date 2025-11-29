@@ -38,6 +38,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -120,6 +123,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -249,6 +255,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -373,6 +382,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -493,6 +505,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -554,14 +569,6 @@
 			<WeLoveTheKing>TXT_KEY_CIVIC_WE_LOVE_MONARCH</WeLoveTheKing>
 			<Flavors>
 				<Flavor>
-				  <FlavorType>FLAVOR_GROWTH</FlavorType>
-				  <iFlavor>2</iFlavor>
-				</Flavor>
-				<Flavor>
-				  <FlavorType>FLAVOR_PRODUCTION</FlavorType>
-				  <iFlavor>2</iFlavor>
-				</Flavor>
-				<Flavor>
 				  <FlavorType>FLAVOR_GOLD</FlavorType>
 				  <iFlavor>3</iFlavor>
 				</Flavor>
@@ -571,7 +578,7 @@
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_REPUBLIC</FlavorType>
-				  <iFlavor>-3</iFlavor>
+				  <iFlavor>-5</iFlavor>
 				</Flavor>
 			</Flavors>
 		</CivicInfo>
@@ -607,6 +614,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -747,6 +757,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -846,12 +859,12 @@
 			<iAnarchyLength>1</iAnarchyLength>
 			<Upkeep>UPKEEP_HIGH</Upkeep>
 			<iAIWeight>0</iAIWeight>
-			<iGreatPeopleRateModifier>-25</iGreatPeopleRateModifier>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
 			<iStateReligionGreatPeopleRateModifier>0</iStateReligionGreatPeopleRateModifier>
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
-			<iNumCitiesMaintenanceModifier>-40</iNumCitiesMaintenanceModifier>
+			<iNumCitiesMaintenanceModifier>-50</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
 			<iExtraHealth>0</iExtraHealth>
 			<iExtraHappiness>0</iExtraHappiness>
@@ -862,11 +875,14 @@
 			<iMilitaryProductionModifier>25</iMilitaryProductionModifier>
 			<iBaseFreeUnits>0</iBaseFreeUnits>
 			<iBaseFreeMilitaryUnits>0</iBaseFreeMilitaryUnits>
-			<iFreeUnitsPopulationPercent>15</iFreeUnitsPopulationPercent>
+			<iFreeUnitsPopulationPercent>25</iFreeUnitsPopulationPercent>
 			<iFreeMilitaryUnitsPopulationPercent>0</iFreeMilitaryUnitsPopulationPercent>
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>1</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -944,11 +960,11 @@
 			<Flavors>
 				<Flavor>
 				  <FlavorType>FLAVOR_MILITARY</FlavorType>
-				  <iFlavor>15</iFlavor>
+				  <iFlavor>20</iFlavor>
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_GROWTH</FlavorType>
-				  <iFlavor>4</iFlavor>
+				  <iFlavor>5</iFlavor>
 				</Flavor>
 			</Flavors>
 		</CivicInfo>
@@ -984,6 +1000,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -1071,6 +1090,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -1182,6 +1204,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -1390,6 +1415,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>1</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -1498,6 +1526,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -1608,6 +1639,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>2</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -1703,6 +1737,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>3</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -1818,6 +1855,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>1</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -1931,6 +1971,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -2029,6 +2072,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -2141,6 +2187,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -2236,6 +2285,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -2349,6 +2401,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -2497,6 +2552,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -2622,6 +2680,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -2763,6 +2824,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -2954,7 +3018,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
-			<bIsZeroAspect>1</bIsZeroAspect>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>1</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -3037,6 +3103,8 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
 			<bIsZeroAspect>1</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
@@ -3259,6 +3327,8 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
 			<bIsZeroAspect>1</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
@@ -3360,6 +3430,8 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
 			<bIsZeroAspect>1</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
@@ -3511,6 +3583,8 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
 			<bIsZeroAspect>1</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
@@ -3691,6 +3765,8 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
 			<bIsZeroAspect>1</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
@@ -3797,7 +3873,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
-			<bIsAffectedByAspects>1</bIsAffectedByAspects>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>1</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -3927,6 +4005,8 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
 			<bIsZeroAspect>1</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
@@ -4054,6 +4134,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -4137,6 +4220,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -4236,6 +4322,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -4364,6 +4453,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -4477,6 +4569,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -4579,6 +4674,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -4691,6 +4789,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -4795,6 +4896,9 @@
 			<iGoldPerUnit>0</iGoldPerUnit>
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
+			<bIsAspect>0</bIsAspect>
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>			
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -4939,7 +5043,9 @@
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
 			<bIsAspect>1</bIsAspect>
-			<iAspectNumber>0</iAspectNumber>
+			<iAspectNumber>0</iAspectNumber>			
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -5023,7 +5129,9 @@
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
 			<bIsAspect>1</bIsAspect>
-			<iAspectNumber>1</iAspectNumber>
+			<iAspectNumber>1</iAspectNumber>			
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -5117,7 +5225,9 @@
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
 			<bIsAspect>1</bIsAspect>
-			<iAspectNumber>3</iAspectNumber>
+			<iAspectNumber>3</iAspectNumber>			
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -5231,7 +5341,9 @@
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
 			<bIsAspect>1</bIsAspect>
-			<iAspectNumber>2</iAspectNumber>
+			<iAspectNumber>2</iAspectNumber>			
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>
@@ -5320,7 +5432,9 @@
 			<iGoldPerMilitaryUnit>0</iGoldPerMilitaryUnit>
 			<iHappyPerMilitaryUnit>0</iHappyPerMilitaryUnit>
 			<bIsAspect>1</bIsAspect>
-			<iAspectNumber>4</iAspectNumber>
+			<iAspectNumber>4</iAspectNumber>			
+			<bIsAffectedByAspects>0</bIsAffectedByAspects>			
+			<bIsZeroAspect>0</bIsZeroAspect>
 			<bMilitaryFoodProduction>0</bMilitaryFoodProduction>
 			<iMaxConscript>0</iMaxConscript>
 			<iUnhealthyPopulationModifier>0</iUnhealthyPopulationModifier>

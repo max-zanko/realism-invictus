@@ -17947,6 +17947,7 @@ void CvGameTextMgr::buildSingleLineTechTreeString(CvWStringBuffer &szBuffer, Tec
 		return;
 	}
 
+	int nOtherOrTechsResearched = -1;
 	bool bFirst = true;
 	for (int iI = 0; iI < GC.getNumTechInfos(); ++iI)
 	{
@@ -17954,6 +17955,21 @@ void CvGameTextMgr::buildSingleLineTechTreeString(CvWStringBuffer &szBuffer, Tec
 		if (bPlayerContext)
 		{
 			bTechAlreadyAccessible = (GET_TEAM(GC.getGameINLINE().getActiveTeam()).isHasTech((TechTypes)iI) || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).canResearch((TechTypes)iI));
+
+			for (int iJ = 0; iJ < GC.getNUM_OR_TECH_PREREQS(); iJ++)
+			{
+				TechTypes eTestTech = (TechTypes)GC.getTechInfo(eTech).getPrereqOrTechs(iJ);
+				if (eTestTech >= 0)
+				{
+					if (eTestTech == (TechTypes)iI)
+					{
+						if (GET_TEAM(GC.getGameINLINE().getActiveTeam()).isHasTech((TechTypes)iI))
+						{
+							nOtherOrTechsResearched++;
+						}
+					}
+				}
+			}			
 		}
 		if (!bTechAlreadyAccessible)
 		{
@@ -17991,6 +18007,12 @@ void CvGameTextMgr::buildSingleLineTechTreeString(CvWStringBuffer &szBuffer, Tec
 			}
 		}
 	}
+	
+	if (nOtherOrTechsResearched > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_ADDITIONAL_OR", nOtherOrTechsResearched * GC.getTECH_COST_KNOWN_PREREQ_MODIFIER()));		
+	}	
 }
 
 // Information about other prerequisite technologies to eTech besides eFromTech

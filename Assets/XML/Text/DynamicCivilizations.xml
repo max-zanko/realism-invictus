@@ -5379,4 +5379,60 @@
 		<Italian/>
 		<Spanish/>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENICE_MON_DESC</Tag>
+		<English>Kingdom of Illyria</English>
+		<French/>
+		<German>Königreich Illyrien</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENICE_MON_SHORT</Tag>
+		<English>Illyria</English>
+		<French/>
+		<German>Illyrien</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENICE_MON_ADJ</Tag>
+		<English>Illyrian</English>
+		<French/>
+		<German>Illyrisch</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENICE_THEO_DESC</Tag>
+		<English>Patriarchate of Aquileia</English>
+		<French/>
+		<German>Patriarchat von Aquileia</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENICE_THEO_SHORT</Tag>
+		<English>Aquileia</English>
+		<French/>
+		<German>Aquileia</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENICE_THEO_ADJ</Tag>
+		<English>Aquileian</English>
+		<French/>
+		<German>Aquileisch</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CIV_VENICE_DEM_DESC</Tag>
+		<English>Republic of San Marco</English>
+		<French/>
+		<German>Republik des Heiligen Markus</German>
+		<Italian/>
+		<Spanish/>
+	</TEXT>		
 </Civ4GameText>

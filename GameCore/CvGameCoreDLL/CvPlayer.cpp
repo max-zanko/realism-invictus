@@ -9630,8 +9630,15 @@ int CvPlayer::calculateResearchRate(TechTypes eTech) const
 	{
 		eResearchTech = getCurrentResearch();
 	}
-
-	return (((GC.getDefineINT("BASE_RESEARCH_RATE") + getCommerceRate(COMMERCE_RESEARCH)) * calculateResearchModifier(eResearchTech)) / 100);
+	
+	if ((getCommerceRate(COMMERCE_RESEARCH)) > 0)
+	{
+		return (getCommerceRate(COMMERCE_RESEARCH) * calculateResearchModifier(eResearchTech) / 100);
+	}
+	else
+	{
+		return (GC.getDefineINT("BASE_RESEARCH_RATE"));
+	}	
 	// K-Mod end
 }
 

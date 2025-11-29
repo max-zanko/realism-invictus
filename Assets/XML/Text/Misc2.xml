@@ -839,4 +839,9 @@
 		<English>Volcano</English>
 		<German>Vulkan</German>
 	</TEXT>	
+  <TEXT>
+    <Tag>TXT_KEY_MISC_ADDITIONAL_OR</Tag>
+    <English>+%d1_Modifier%% research rate from knowing additional prerequisites</English>
+    <German>+%d1_Modifier%% Forschungsrate bei Kenntnis zusätzlicher Voraussetzungen</German>
+  </TEXT>	
 </Civ4GameText>

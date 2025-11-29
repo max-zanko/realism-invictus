@@ -2714,7 +2714,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Abbasid Bowman/archer_eurasian.nif</NIF>
 			<KFM>Art/Units/Archer_Eurasian/Archer_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/Abbasid Bowman/archer_eurasian_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/Abbasid Bowman/archer_eurasian.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4682,7 +4682,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Crossbowman_Babylon/Crossbowman.nif</NIF>
 			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/Crossbowman_Babylon/Crossbowman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/Crossbowman_Babylon/Crossbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -14474,7 +14474,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Abbasid Spearman (Common)/AbbasidSyrianSpearman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/Abbasid Spearman (Common)/AbbasidSyrianSpearman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/Abbasid Spearman (Common)/AbbasidSyrianSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18410,7 +18410,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Swordsman Babylon/LakhmidSwordsman.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/Swordsman Babylon/LakhmidSwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/Swordsman Babylon/LakhmidSwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18746,7 +18746,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LA_Sword_Late_Mideast/swordsman.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LA_Sword_Late_Mideast/swordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LA_Sword_Late_Mideast/swordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -18770,7 +18770,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Umayyad Heavy Footman/UmayyadHeavyFootman.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/Umayyad Heavy Footman/UmayyadHeavyFootman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/Umayyad Heavy Footman/UmayyadHeavyFootman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21458,7 +21458,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Abbasid Spearman/AbbasidSpearman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/Abbasid Spearman/AbbasidSpearman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/Abbasid Spearman/AbbasidSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -23114,7 +23114,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/LA_Mace_Babylon/BerberAndalusianSwordsman.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/LA_Mace_Babylon/BerberAndalusianSwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/LA_Mace_Babylon/BerberAndalusianSwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -23138,7 +23138,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/LA_Mace_Babylon/BerberAndalusianSwordsman1.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/LA_Mace_Babylon/BerberAndalusianSwordsman1_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/LA_Mace_Babylon/BerberAndalusianSwordsman1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -23162,7 +23162,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/LA_Mace_Babylon/BerberAndalusianSwordsman2.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/LA_Mace_Babylon/BerberAndalusianSwordsman2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/LA_Mace_Babylon/BerberAndalusianSwordsman2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -25274,7 +25274,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Abbasid Abna Infantry/AbbasidAbnaInfantrySwordsman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/Abbasid Abna Infantry/AbbasidAbnaInfantrySwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/Abbasid Abna Infantry/AbbasidAbnaInfantrySwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -30097,7 +30097,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/babylon cataphract/ArabicLakhmidHorseman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_MountedInfantry/MountedInfantry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/babylon cataphract/ArabicLakhmidHorseman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/babylon cataphract/ArabicLakhmidHorseman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -30961,7 +30961,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Abbasid Cavalry (Early Ghulam)/AbbasidCavalryGhulamEarly.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/Abbasid Cavalry (Early Ghulam)/AbbasidCavalryGhulamEarly_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/Abbasid Cavalry (Early Ghulam)/AbbasidCavalryGhulamEarly.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -42416,7 +42416,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LM_Fort_1/BombardB.nif</NIF>
-			<KFM>Art/Units/Unique/Default/LS_Bombard/cannon.kfm</KFM>
+			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Default/LM_Fort_1/BombardB.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -56809,7 +56809,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Umayyad Light Cavalry/UmayyadLightCavalry.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/Umayyad Light Cavalry/UmayyadLightCavalry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/Umayyad Light Cavalry/UmayyadLightCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -57889,7 +57889,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Babylon/Babylon_Hussar/MiddleEasternHussar.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Babylon/Babylon_Hussar/MiddleEasternHussar_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Babylon/Babylon_Hussar/MiddleEasternHussar.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

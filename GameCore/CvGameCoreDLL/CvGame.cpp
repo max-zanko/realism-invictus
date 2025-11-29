@@ -10899,8 +10899,8 @@ int CvGame::getCivicAspect() const
 
 void CvGame::setCivicAspect( const int newCivicAspect )			
 {
-	FAssert(m_iCivicAspect >= 0);
-	FAssert(m_iCivicAspect <= 4);
+	FAssert(newCivicAspect >= 0);
+	FAssert(newCivicAspect <= 4);
 	m_iCivicAspect = newCivicAspect;
 	
 }

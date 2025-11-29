@@ -1696,6 +1696,9 @@ Dynamic ={
 	"CIVILIZATION_VIKING":[				[["CIVIC_DESPOTISM"],							
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
 							
+							[["CIVIC_STATE_PROPERTY", "LEADER_CHRISTIAN_IV"],
+							["", "TXT_KEY_CIV_VIKING_SCA_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "dco", "1"]],
+							
 							[["CIVIC_STATE_PROPERTY"],
 							["", "TXT_KEY_CIV_VIKING_SCA_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
 
@@ -2575,33 +2578,33 @@ Dynamic ={
 				],	
 	"CIVILIZATION_VENICE":[			[["CIVIC_STATE_PROPERTY"],
 							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_COMMUNIST_DESC", "KEY_SHORT", "KEY_ADJ", "com", "1"]],
-
-							[["ERA_INDUSTRIAL"],
-							["", "", "", "", "", "mod", "1"]],
 	
 							[["CIVIC_DESPOTISM"],							
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_TRIBAL_DESC", "", "", "tri", "1"]],
 
 							[["CIVIC_AUTOCRACY"],
-							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "des", "1"]],
+	
+							[["CIVIC_OLIGARCHY"],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC3_DESC", "KEY_SHORT", "KEY_ADJ", "con", "1"]],								
 							
 							[["CIVIC_REPUBLIC"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "rep", "1"]],
 							
 							[["CIVIC_HEREDITARY_RULE"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_KINGDOM_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_VENICE_MON_DESC", "", "TXT_KEY_CIV_VENICE_MON_SHORT", "TXT_KEY_CIV_VENICE_MON_ADJ", "mon", "1"]],
 							
 							[["CIVIC_THEOCRACY"],
-							["TXT_KEY_CIV_GENERIC_THEO_DESC", "KEY_DESC", "", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_VENICE_THEO_DESC", "", "TXT_KEY_CIV_VENICE_THEO_SHORT", "TXT_KEY_CIV_VENICE_THEO_ADJ", "the", "1"]],
 							
 							[["CIVIC_DEMOCRACY", "BUILDINGCLASS_FEDERAL_PARLIAMENT"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_FEDERATION_DESC", "KEY_SHORT", "KEY_ADJ", "fed", "1"]],
 							
 							[["CIVIC_DEMOCRACY"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_REPUBLIC_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "TXT_KEY_CIV_VENICE_DEM_DESC", "", "KEY_SHORT", "KEY_ADJ", "dem", "1"]],
 							
 							[["CIVIC_DICTATORSHIP"],
-							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "", ""]],
+							["", "KEY_ADJ", "TXT_KEY_CIV_GENERIC_DICTATORSHIP_DESC", "KEY_SHORT", "KEY_ADJ", "dic", "1"]],
 				],															
 }
 

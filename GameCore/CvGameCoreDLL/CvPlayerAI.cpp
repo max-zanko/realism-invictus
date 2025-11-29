@@ -15094,6 +15094,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 
 	int iTotalBuildingValue = 0;
 	int iTotalHappinessValue = 0;
+	int iBestNationalWonder = 0;
 
 	int iCities = getNumCities();
 
@@ -15147,7 +15148,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 		}
 
 		int iCivicHappinessChange = kCivic.getBuildingHappinessChanges(eLoopBuildingClass);
-		if (iCivicHappinessChange != 0)
+		if ((iCivicHappinessChange != 0) && (iNumPrereqCivicsMissing == 0))
 		{
 			int iExpectedBuildings = (iCities + 2*getBuildingClassCountPlusMaking(eLoopBuildingClass))/3;
 			iTotalHappinessValue += (10 * iExpectedBuildings * iChange * AI_getHappinessWeight(iChange * iCivicHappinessChange, 1))/100;
@@ -15185,6 +15186,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 			// Evaluate existing and potential value
 			bool bLimitedBuilding = isLimitedWonderClass(eLoopBuildingClass) || kLoopBuilding.getProductionCost() < 0;
 			bool bWonder = isWorldWonderClass(eLoopBuildingClass);
+			bool bNationalWonder = isNationalWonderClass(eLoopBuildingClass);
 
 			int iExistingBuildingValue = 0;
 			int iPotentialBuildingValue = 0;
@@ -15243,7 +15245,17 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 					iExistingBuildingValue /= iNumPrereqCivicsMissing * 2;
 				}
 
-				iTotalBuildingValue += iExistingBuildingValue;
+				if (bNationalWonder)
+				{
+					if (iExistingBuildingValue > iBestNationalWonder)
+					{
+						iBestNationalWonder = iExistingBuildingValue;
+					}
+				}
+				else
+				{
+					iTotalBuildingValue += iExistingBuildingValue;
+				}
 			}
 
 			if (iPotentialBuildingValue > 0)
@@ -15300,8 +15312,18 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 				{
 					iPotentialBuildingValue /= iNumPrereqCivicsMissing * 3;
 				}
-
-				iTotalBuildingValue += iPotentialBuildingValue;
+				
+				if (bNationalWonder)
+				{
+					if (iPotentialBuildingValue > iBestNationalWonder)
+					{
+						iBestNationalWonder = iPotentialBuildingValue;
+					}
+				}
+				else
+				{
+					iTotalBuildingValue += iPotentialBuildingValue;
+				}
 			}
 		}
 	}
@@ -15309,7 +15331,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 	// TODO: Find out whether we should trust iChange
 	//return iTotalHappinessValue + (iTotalBuildingValue * iChange); // Note: iTotalHappinessValue already has iChange factored in
 
-	return iTotalHappinessValue + (iTotalBuildingValue / 2);
+	return iTotalHappinessValue + (iTotalBuildingValue / 2) + (iBestNationalWonder / 2);
 }
 // MOD - END - Advanced Building Prerequisites (Civic)
 
@@ -16123,6 +16145,11 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 		iValue += iPotentialCorpValue;
 	}
 	// K-Mod end
+	
+	if (kCivic.getGlobalSeparatism() != 0)
+	{
+		iValue -= iCities * kCivic.getGlobalSeparatism() * iS / 3 * (100 + getRevModifier()) / 100;
+	}
 
 
 	if (kCivic.getCivicPercentAnger() != 0)
@@ -16141,7 +16168,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 		iValue += (iCities * 12 * iS * AI_getHappinessWeight(iS*kCivic.getExtraHappiness(), 0)) / 100; // (zero extra citizens... as a kind of kludge to get the value closer to where I want it)
 
 	if (kCivic.getHappyPerMilitaryUnit() != 0)
-		iValue += (iCities * 9 * iS * AI_getHappinessWeight(iS*kCivic.getHappyPerMilitaryUnit() * 3, 1)) / 100;
+		iValue += (iCities * 9 * iS * AI_getHappinessWeight(iS*kCivic.getHappyPerMilitaryUnit() * 6, 1)) / 100;
 
 	if (kCivic.getLargestCityHappiness() != 0)
 		iValue += (16 * std::min(iCities, GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities()) * iS * AI_getHappinessWeight(iS*kCivic.getLargestCityHappiness(), 1)) / 100; // Higher weight, because it affects the best cities (was 14)
@@ -16721,6 +16748,24 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	}
 /*** GRAVE'S FLAVORED CIVICS, 4 October 2007 by Grave END ***/
 	// MOD - END - Flavored Civics
+	
+// If a civic is affected by aspects, and an aspect is already set, its value should be baked into that civic's value
+	
+	if (kCivic.isAffectedByAspects())
+	{
+		int iCurrentAspectCivic = 0;
+		for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
+		{
+			if (GC.getCivicInfo((CivicTypes)iI).isAspect())
+			{
+				if (GC.getCivicInfo((CivicTypes)iI).getAspectNumber() == GC.getGameINLINE().getCivicAspect())
+				{
+					iCurrentAspectCivic = iI;
+				}
+			}
+		}	
+		iValue += AI_civicValue((CivicTypes)iCurrentAspectCivic);
+	}
 
 	return iValue;
 }
