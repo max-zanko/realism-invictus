@@ -25347,7 +25347,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -25563,7 +25562,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -25779,7 +25777,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -25995,7 +25992,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -26211,7 +26207,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -26427,7 +26422,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -26643,7 +26637,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -26859,7 +26852,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -27075,7 +27067,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -27291,7 +27282,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -27516,7 +27506,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
@@ -27732,7 +27721,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
 				<TechType>TECH_ARMOR_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>

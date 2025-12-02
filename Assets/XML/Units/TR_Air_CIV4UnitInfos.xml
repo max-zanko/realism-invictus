@@ -53352,7 +53352,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -53621,7 +53620,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -53890,7 +53888,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -54159,7 +54156,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -54428,7 +54424,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -54697,7 +54692,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -54966,7 +54960,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -55235,7 +55228,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -55504,7 +55496,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -55773,7 +55764,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -56042,7 +56032,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -56311,7 +56300,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -56581,7 +56569,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -66583,7 +66570,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_JET_ENGINE</TechType>
-				<TechType>TECH_POWER_PROJECTION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -66784,7 +66770,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_JET_ENGINE</TechType>
-				<TechType>TECH_POWER_PROJECTION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -66985,7 +66970,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_JET_ENGINE</TechType>
-				<TechType>TECH_POWER_PROJECTION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -67186,7 +67170,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_JET_ENGINE</TechType>
-				<TechType>TECH_POWER_PROJECTION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -67387,7 +67370,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_JET_ENGINE</TechType>
-				<TechType>TECH_POWER_PROJECTION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -67587,7 +67569,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -67776,7 +67757,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -67965,7 +67945,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -68154,7 +68133,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -68344,7 +68322,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 				<TechType>TECH_SMART_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>

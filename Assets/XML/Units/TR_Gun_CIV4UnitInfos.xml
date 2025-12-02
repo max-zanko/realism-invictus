@@ -42987,8 +42987,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -43197,8 +43195,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -43407,8 +43403,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -43617,8 +43611,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -43827,8 +43819,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -44037,8 +44027,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -44247,8 +44235,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -44457,8 +44443,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -44667,8 +44651,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -44877,8 +44859,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -45087,8 +45067,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -45297,8 +45275,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -45507,8 +45483,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -45717,8 +45691,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -45927,8 +45899,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -46151,8 +46121,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -46361,8 +46329,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -46571,8 +46537,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -46781,8 +46745,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -46991,8 +46953,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -47201,8 +47161,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -47411,8 +47369,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -47621,8 +47577,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -47831,8 +47785,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -48041,8 +47993,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -48254,8 +48204,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -48464,8 +48412,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -48885,7 +48831,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -49095,7 +49040,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -49305,7 +49249,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -49515,7 +49458,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -49725,7 +49667,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -49935,7 +49876,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -50145,7 +50085,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -50355,7 +50294,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -50565,7 +50503,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -50775,7 +50712,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -50985,7 +50921,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -51195,7 +51130,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -51405,7 +51339,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -51615,7 +51548,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -51825,7 +51757,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -52035,7 +51966,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -52245,7 +52175,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -52455,7 +52384,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -52665,7 +52593,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -52875,7 +52802,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -53085,7 +53011,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -53295,7 +53220,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -53505,7 +53429,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -53715,7 +53638,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -53926,7 +53848,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -54140,9 +54061,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -54347,9 +54267,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -54554,9 +54473,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -54761,9 +54679,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -54968,9 +54885,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -55179,9 +55095,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -55400,9 +55315,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -55607,9 +55521,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -55814,9 +55727,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -56021,9 +55933,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -56228,9 +56139,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -56435,9 +56345,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -56646,9 +56555,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -56853,9 +56761,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -57064,9 +56971,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -57271,9 +57177,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -57478,9 +57383,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -57703,9 +57607,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -57914,9 +57817,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -58121,9 +58023,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -58328,9 +58229,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -58535,9 +58435,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -58746,9 +58645,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -58957,9 +58855,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -59168,9 +59065,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -59375,9 +59271,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -59586,9 +59481,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -59816,9 +59710,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -60045,9 +59938,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -60252,9 +60144,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -60459,9 +60350,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -60668,9 +60558,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_INFANTRY_LOGISTIC</TechType>			
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_BARBED_WIRE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS2</BonusType>
@@ -60880,8 +60769,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -61091,8 +60978,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -61302,8 +61187,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -61513,8 +61396,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -61724,8 +61605,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -61935,8 +61814,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -62146,8 +62023,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -62357,8 +62232,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -62568,8 +62441,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -62789,8 +62660,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -63000,8 +62869,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -63211,8 +63078,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -63422,8 +63287,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -63633,8 +63496,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -63844,8 +63705,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -64055,8 +63914,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -64266,8 +64123,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -64477,8 +64332,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -64688,8 +64541,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -64899,8 +64750,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -65110,8 +64959,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -65321,8 +65168,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -65532,8 +65377,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -65743,8 +65586,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -65954,8 +65795,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -66165,8 +66004,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -66376,8 +66213,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -66587,8 +66422,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -66798,8 +66631,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -67009,8 +66840,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -67220,8 +67049,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -67431,8 +67258,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -67645,8 +67470,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -67856,8 +67679,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_RADIO</TechType>
-				<TechType>TECH_ASSEMBLY_LINE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -68066,7 +67887,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -68289,7 +68109,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -68512,7 +68331,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -68735,7 +68553,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -68958,7 +68775,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -69181,7 +68997,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -69404,7 +69219,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -69627,7 +69441,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -69850,7 +69663,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -70073,7 +69885,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -70296,7 +70107,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -70519,7 +70329,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -70742,7 +70551,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -70965,7 +70773,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -71188,7 +70995,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -71411,7 +71217,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -71634,7 +71439,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -71857,7 +71661,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -72080,7 +71883,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -72303,7 +72105,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -72526,7 +72327,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -72749,7 +72549,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -72972,7 +72771,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -73195,7 +72993,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -73418,7 +73215,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -73641,7 +73437,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -73864,7 +73659,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -74087,7 +73881,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -74310,7 +74103,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -74533,7 +74325,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -74756,7 +74547,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -74979,7 +74769,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -75203,7 +74992,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -75426,7 +75214,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -75651,7 +75438,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ROBOTICS</TechType>
-				<TechType>TECH_GUIDED_PROJECTILE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>

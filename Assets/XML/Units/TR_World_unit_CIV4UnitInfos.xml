@@ -101,7 +101,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_RIFLED_ARTILLERY</TechType>
-				<TechType>TECH_NITROGLYCERINE</TechType>
 				<TechType>TECH_MASS_CONSCRIPTION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -3936,7 +3935,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_MODERN_AERIAL_WARFARE</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>

@@ -253,8 +253,8 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_DIFFERENTRELIGION2</Tag>
-		<English>Does not care about leaders following a different state religion</English>
-		<German>Kümmert sich nicht darum, dass Führer einer anderen Staatsreligion angehören</German>
+		<English>Cares little for leaders following a different state religion</English>
+		<German>Kümmert sich wenig darum, dass Führer einer anderen Staatsreligion angehören</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_DIFFERENTIDEO0</Tag>

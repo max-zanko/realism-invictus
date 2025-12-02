@@ -1523,7 +1523,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_NATIONALISM</TechType>
-				<TechType>TECH_STIRRUP</TechType>
 				<TechType>TECH_CAVALRY_TACTICS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
@@ -9415,7 +9414,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_PLATE_ARMOR</TechType>
-				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_HORSE</BonusType>
@@ -15676,7 +15674,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_CAVALRY_TACTICS</TechType>
-				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_HORSE</BonusType>
@@ -20824,7 +20821,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_NATIONALISM</TechType>
-				<TechType>TECH_STIRRUP</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>

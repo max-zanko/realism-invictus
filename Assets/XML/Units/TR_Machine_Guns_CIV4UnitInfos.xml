@@ -11857,9 +11857,7 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_GUIDED_PROJECTILE</TechType>
-				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_ROCKET_PROJECTILE</TechType>
-			</PrereqTechs>
+				<TechType>TECH_INFANTRY_MOBILITY</TechType>			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_MISSILES</BonusType>
 			</PrereqAndBonuses>
@@ -12090,9 +12088,7 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_GUIDED_PROJECTILE</TechType>
-				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_ROCKET_PROJECTILE</TechType>
-			</PrereqTechs>
+				<TechType>TECH_INFANTRY_MOBILITY</TechType>			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_MISSILES</BonusType>
 			</PrereqAndBonuses>
@@ -12323,9 +12319,7 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_GUIDED_PROJECTILE</TechType>
-				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_ROCKET_PROJECTILE</TechType>
-			</PrereqTechs>
+				<TechType>TECH_INFANTRY_MOBILITY</TechType>			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_MISSILES</BonusType>
 			</PrereqAndBonuses>
@@ -12556,9 +12550,7 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_GUIDED_PROJECTILE</TechType>
-				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_ROCKET_PROJECTILE</TechType>
-			</PrereqTechs>
+				<TechType>TECH_INFANTRY_MOBILITY</TechType>			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_MISSILES</BonusType>
 			</PrereqAndBonuses>
@@ -12789,9 +12781,7 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_GUIDED_PROJECTILE</TechType>
-				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_ROCKET_PROJECTILE</TechType>
-			</PrereqTechs>
+				<TechType>TECH_INFANTRY_MOBILITY</TechType>			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_MISSILES</BonusType>
 			</PrereqAndBonuses>
@@ -13022,9 +13012,7 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_GUIDED_PROJECTILE</TechType>
-				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_ROCKET_PROJECTILE</TechType>
-			</PrereqTechs>
+				<TechType>TECH_INFANTRY_MOBILITY</TechType>			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_MISSILES</BonusType>
 			</PrereqAndBonuses>
@@ -13255,9 +13243,7 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_GUIDED_PROJECTILE</TechType>
-				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_ROCKET_PROJECTILE</TechType>
-			</PrereqTechs>
+				<TechType>TECH_INFANTRY_MOBILITY</TechType>			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_MISSILES</BonusType>
 			</PrereqAndBonuses>
@@ -13488,9 +13474,7 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_GUIDED_PROJECTILE</TechType>
-				<TechType>TECH_INFANTRY_MOBILITY</TechType>
-				<TechType>TECH_ROCKET_PROJECTILE</TechType>
-			</PrereqTechs>
+				<TechType>TECH_INFANTRY_MOBILITY</TechType>			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_MISSILES</BonusType>
 			</PrereqAndBonuses>

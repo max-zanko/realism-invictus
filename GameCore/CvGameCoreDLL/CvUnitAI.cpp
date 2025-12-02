@@ -16807,13 +16807,14 @@ bool CvUnitAI::AI_anyAttack(int iRange, int iOddsThreshold, int iFlags, int iMin
 				return false;
 			pBestPlot = getPathEndTurnPlot();
 		}
-		if (bFollow && pBestPlot->getNumVisiblePotentialEnemyDefenders(this) == 0)
+		if (bFollow && pBestPlot->getNumVisiblePotentialEnemyDefenders(this) == 0 && canAttack())
 		{
 			// we need to ungroup to capture the undefended unit / city. (because not everyone in our group can move)
 			joinGroup(0);
 			bFollow = false;
 		}
 		// K-Mod end
+		/* FAssertMsg(false,"Let's break the loop"); */
 		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), iFlags | (bFollow ? MOVE_DIRECT_ATTACK | MOVE_SINGLE_ATTACK : 0));
 		return true;
 	}

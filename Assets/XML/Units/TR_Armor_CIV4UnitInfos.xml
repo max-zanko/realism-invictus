@@ -4104,7 +4104,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -4333,7 +4332,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -4562,7 +4560,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -4791,7 +4788,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -5020,7 +5016,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -5249,7 +5244,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -5478,7 +5472,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -5707,7 +5700,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -5936,7 +5928,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -6165,7 +6156,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -6394,7 +6384,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -6623,7 +6612,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -6852,7 +6840,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -7081,7 +7068,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -7310,7 +7296,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -7539,7 +7524,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -7768,7 +7752,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -7997,7 +7980,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -8226,7 +8208,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -8455,7 +8436,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -8684,7 +8664,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -8914,7 +8893,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_ARMORED_VEHICLES</TechType>
-				<TechType>TECH_MACHINE_GUNS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -56173,7 +56151,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -56414,7 +56391,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -56655,7 +56631,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -56896,7 +56871,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -57163,7 +57137,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -57404,7 +57377,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -57671,7 +57643,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -57938,7 +57909,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -58179,7 +58149,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -58429,7 +58398,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -58670,7 +58638,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -58911,7 +58878,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -59152,7 +59118,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -59419,7 +59384,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -59660,7 +59624,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -59901,7 +59864,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -60142,7 +60104,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -60383,7 +60344,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -60624,7 +60584,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -60891,7 +60850,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -61132,7 +61090,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -61373,7 +61330,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -61615,7 +61571,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -61856,7 +61811,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -62097,7 +62051,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -62338,7 +62291,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -62584,7 +62536,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -62851,7 +62802,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_COMPOSITES</TechType>
-				<TechType>TECH_COMPUTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>

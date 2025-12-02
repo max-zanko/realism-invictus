@@ -343,7 +343,7 @@
 			<iDestroyProductionCostFactor>0</iDestroyProductionCostFactor>
 			<iBuyUnitCostFactor>0</iBuyUnitCostFactor>
 			<iBuyCityCostFactor>0</iBuyCityCostFactor>
-			<iStealTreasuryTypes>20</iStealTreasuryTypes>
+			<iStealTreasuryTypes>100</iStealTreasuryTypes>
 			<iCityInsertCultureAmountFactor>0</iCityInsertCultureAmountFactor>
 			<iCityInsertCultureCostFactor>0</iCityInsertCultureCostFactor>
 			<iCityPoisonWaterCounter>0</iCityPoisonWaterCounter>
@@ -560,7 +560,7 @@
 			<iCityUnhappinessCounter>0</iCityUnhappinessCounter>
 			<iCityRevoltCounter>0</iCityRevoltCounter>
 			<iBuyTechCostFactor>0</iBuyTechCostFactor>
-			<iSwitchCivicCostFactor>1600</iSwitchCivicCostFactor>
+			<iSwitchCivicCostFactor>60000</iSwitchCivicCostFactor>
 			<iSwitchReligionCostFactor>0</iSwitchReligionCostFactor>
 			<iPlayerAnarchyCounter>0</iPlayerAnarchyCounter>
 			<iCounterespionageNumTurns>0</iCounterespionageNumTurns>
@@ -596,7 +596,7 @@
 			<iCityRevoltCounter>0</iCityRevoltCounter>
 			<iBuyTechCostFactor>0</iBuyTechCostFactor>
 			<iSwitchCivicCostFactor>0</iSwitchCivicCostFactor>
-			<iSwitchReligionCostFactor>1600</iSwitchReligionCostFactor>
+			<iSwitchReligionCostFactor>30000</iSwitchReligionCostFactor>
 			<iPlayerAnarchyCounter>0</iPlayerAnarchyCounter>
 			<iCounterespionageNumTurns>0</iCounterespionageNumTurns>
 			<iCounterespionageMod>0</iCounterespionageMod>

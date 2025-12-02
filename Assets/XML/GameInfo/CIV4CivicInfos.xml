@@ -1819,8 +1819,12 @@
 				</Flavor>
 				<Flavor>
 				  <FlavorType>FLAVOR_MILITARY</FlavorType>
-				  <iFlavor>16</iFlavor>
+				  <iFlavor>20</iFlavor>
 				</Flavor>
+				<Flavor>
+				  <FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+				  <iFlavor>8</iFlavor>
+				</Flavor>				
 			</Flavors>
 		</CivicInfo>
 		<CivicInfo>

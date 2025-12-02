@@ -30,6 +30,7 @@ class Revolutions:
 			loopCity.changeCitySeparatism(iRevolution)
 			if iRevolution >= self.iDangerZone:
 				if pPlayer.getNumCities() < 2: return
+				if pPlayer.isAnarchy(): return
 				if CyGame().getSorenRandNum(self.iMaxZone, "Revolution") < iRevolution:
 					if loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_RIOTS")) == 0 and loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_UNREST")) == 0:
 						loopCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_UNREST"), 1)

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<!-- Realism: Invictus hints -->
+<!-- Realism Invictus hints -->
 	<!-- Style guidelines (from CIV4GameText_Strategy.xml): -->
 	<!-- Technologies should be colored COLOR_TECH_TEXT (example: [COLOR_TECH_TEXT]Bronze Working[COLOR_REVERT]) -->
 	<!-- Unit should be colored COLOR_UNIT_TEXT (example: [COLOR_UNIT_TEXT]Archers[COLOR_REVERT]) -->
@@ -34,7 +34,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_INTERFACE_6</Tag>
-		<English>To create rally points, select the city, or cities, you are building units it, hold down the [SHIFT] key and Right Click on the tile you want your rally point to be at.  You will see a yellow circle showing the rally point.[NEWLINE]To cancel orders select the same city or cities, [SHIFT] and Right click on any city square, and it will cancel the rally orders.</English>
+		<English>To create rally points, select the city, or cities, you are building units in, hold down the [SHIFT] key and Right Click on the tile you want your rally point to be at.  You will see a yellow circle showing the rally point.[NEWLINE]To cancel orders select the same city or cities, [SHIFT] and Right click on any city square, and it will cancel the rally orders.</English>
 		<German>Bei gedrückter [UMSCHALT]-Taste in Verbindung mit einem Rechtsklick lässt sich für eine oder mehrere Städte ein Sammelpunkt für Einheiten setzen. Der Sammelpunkt wird durch einen gelben Kreis markiert. Wird bei gedrückter [UMSCHALT]-Taste in Verbindung mit einem Rechtsklick ein Stadtgeländefeld ausgewählt, lässt sich der Sammelpunkt wieder aufheben.</German>
 	</TEXT>
 	<TEXT>
@@ -49,7 +49,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_3</Tag>
-		<English>When at war, use fast moving units to pillage strategic resources such as Iron, or Sulfur first, and ideally leave a sentry to prevent the enemy from reconnecting that resource.</English>
+		<English>When at war, use fast-moving units to pillage strategic resources such as Iron or Sulfur first, and ideally leave a sentry to prevent the enemy from reconnecting that resource.</English>
 		<German>Während eines Krieges sollten schnelle Einheiten genutzt werden, um zuerst strategische Ressourcen, wie Eisen oder Aluminium, zu plündern. Nachrückende Einheiten können dann deren Bewachung übernehmen, um dem Gegner den Zugang zu diesen Ressourcen dauerhaft zu verwehren.</German>
 	</TEXT>
 	<TEXT>
@@ -69,8 +69,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_7</Tag>
-		<English>Always consider escorting your Settlers. It's mighty dangerous out in the wilderness.</English>
-		<German>Wertvolle Einheiten ohne nennenswerte Verteidigungsfähigkeiten, wie Siedler und Galeonen, können leicht Opfer von Angriffen werden und verdienen deshalb auf fremdem Terrain einen Begleitschutz.</German>
+		<English>Trade routes with your vassals are considered domestic for the purposes of the Protectionism civic.</English>
+		<German>Handelsrouten mit euren Vasallen werden im Sinne der Staatsform Protektionismus als inländische Handelsrouten betrachtet.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_8</Tag>
@@ -84,8 +84,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_10</Tag>
-		<English>Don't neglect your Diplomacy!  Pay attention to the information you gather, telling you what is available out there.</English>
-		<German>Die Diplomatie sollte nicht vernachlässigt werden. Während einer Partie erscheinen ständig Meldungen, die die verfügbaren Handelswaren anderer Zivilisationen anzeigen.</German>
+		<English>If you have two or more cities on a landmass different from your where your capital is, you start paying additional "colonial" maintenance costs for those cities.</English>
+		<German>Wenn Sie zwei oder mehr Städte auf einem anderen Landgebiet als dem Ihrer Hauptstadt besitzen, müssen Sie für diese Städte zusätzliche "Kolonial"-Unterhaltskosten zahlen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_11</Tag>
@@ -114,8 +114,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_16</Tag>
-		<English>Slave rebellions under Slavery and serf rebellions under Serfdom are unavoidable (except for turning them off in the custom game settings), so make sure to be prepared to quell them if you are running one of those civics.</English>
-		<German>Ein Wechsel der Staatsform in einer benachbarten Zivilisation sollte aufmerksam verfolgt werden. Es könnte die Vorbereitung auf einen Krieg sein.</German>
+		<English>Slave rebellions under Slavery are unavoidable (except for turning them off in the custom game settings), so make sure to be prepared to quell them if you are running it. Serf rebellions under Serfdom, on the other hand, will only occur if the city in question has a Manor.</English>
+		<German>Sklavenaufstände sind unter Sklaverei unvermeidbar (außer man deaktiviert sie in den benutzerdefinierten Spieleinstellungen), daher sollte man darauf vorbereitet sein, sie niederzuschlagen, falls man diese Spielweise verwendet. Leibeigenenaufstände unter Leibeigenschaft hingegen treten nur auf, wenn die betreffende Stadt über ein Herrenhaus verfügt.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_17</Tag>
@@ -129,7 +129,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_19</Tag>
-		<English>Many World Wonders in Realism: Invictus have a chance to be destroyed when a city changes hands. You can see the chances for individual wonders on their Pedia page.</English>
+		<English>Many World Wonders in Realism Invictus have a chance to be destroyed when a city changes hands. You can see the chances for individual wonders on their Pedia page.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_20</Tag>
@@ -148,12 +148,12 @@
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_HINT_1</Tag>
-		<English>Remember that Open Border agreements are very important in Realism: Invictus, because they enable Tech Transfer between civs (Tech Transfer may be disabled in the game options).</English>
+		<English>Remember that Open Border agreements are very important in Realism Invictus, because they can enable Tech Transfer between civs (Tech Transfer may be disabled in the game options).</English>
 		<German>Betreten Sie Stammesd&#246;rfer mit Sp&#228;hern, erzielen Sie bessere Ergebnisse.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_2</Tag>
-		<English>Despite the fact that it's off by default, Tech Trading can be enabled in Realism: Invictus. If you turn it on, be sure to switch Tech Transfer off, as they aren't meant to co-exist.</English>
+		<English>Despite the fact that it's off by default, Tech Trading can be enabled in Realism Invictus. If you turn it on, be sure to switch Tech Transfer off, as they aren't meant to co-exist. Note that this may drastically affect the overall pace of in-game technological progress.</English>
 		<German>Achten Sie auf die St&#228;rken und Schw&#228;chen von Einheiten. Beispiel: Axtk&#228;mpfer haben einen Bonus im Kampf gegen Einheiten mit Schwertern und Speeren. Einheiten mit Schwertern erhalten Boni bei Angriffen auf St&#228;dte. Speertr&#228;ger haben einen Bonus gegen Streitw&#228;gen und &#228;hnliche Einheiten. </German>
 	</TEXT>
 	<TEXT>
@@ -168,7 +168,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_5</Tag>
-		<English>Realism: Invictus has a stack aid system - if you stack several units together, each of them will get a stack aid bonus according to their types, proportional to the combined strength of the respective units.</English>
+		<English>Realism Invictus has a stack aid system - if you stack several units together, each of them will get a stack aid bonus according to their types, proportional to the combined strength of the respective units.</English>
 		<German>Neue Staatsformen sind nicht zwingend besser. &#196;ndern Sie die Staatsform erst, wenn Sie die Vor- und Nachteile eines Wechsels gegeneinander abgewogen haben.</German>
 	</TEXT>
 	<TEXT>
@@ -183,7 +183,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_8</Tag>
-		<English>In Realism: Invictus you may only build temples, monasteries and cathedrals of your state religion. This also means that you can't build any while running Free Religion or Cult of Personality! To compensate for that, Free Religion gets its own set of religious buildings.</English>
+		<English>In Realism Invictus you may only build temples, monasteries and cathedrals of your state religion. This also means that you can't build any while running Free Religion or Cult of Personality! To compensate for that, Free Religion gets its own set of religious buildings.</English>
 		<German>Verzweifeln Sie angesichts gro&#223;er Feindverb&#228;nde nicht. Katapulte richten zwar nichts gegen die Kavallerie aus, k&#246;nnen feindlichen Truppen aber schwere Sch&#228;den zuf&#252;gen.</German>
 	</TEXT>
 	<TEXT>
@@ -228,7 +228,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_17</Tag>
-		<English>Remember that many leaders in Realism: Invictus have a favorite religion they will favor over others when choosing to found a religion or to convert when they have multiple choices. Try using it to your advantage.</English>
+		<English>Remember that many leaders in Realism Invictus have a favorite religion they will favor over others when choosing to found a religion or to convert when they have multiple choices. Try using it to your advantage.</English>
 		<German>Vernachl&#228;ssigen Sie Ihre H&#252;tten nicht! Sie sind zwar klein, aber eines Tages werden Sie froh sein, dass Sie sie gebaut haben!</German>
 	</TEXT>
 	<TEXT>
@@ -278,7 +278,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_27</Tag>
-		<English>Realism: Invictus has many buildings, so consider whether a particular building will be useful for that particular city before starting construction - as building everything you possibly can is not a very good strategy.</English>
+		<English>Realism Invictus has many buildings, so consider whether a particular building will be useful for that particular city before starting construction - as building everything you possibly can is not a very good strategy.</English>
 		<German>Achten Sie darauf, dass Sie nur Geb&#228;ude errichten, die Ihre Stadt auch wirklich braucht. St&#228;dte, die nie Schauplatz eines Krieges sein werden, brauchen beispielsweise keine Mauern und Schl&#246;sser.</German>
 	</TEXT>
 	<TEXT>
@@ -298,12 +298,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_31</Tag>
-		<English>Some civics allow you to construct buildings that enhance their effects. You should remember, though, that most of them have drawbacks as well as benefits.</English>
+		<English>To benefit from Tech Transfer, you must not only have an Open Border agreement with the civilization in question, but also be able to trade with it.</English>
 		<German>Schiffe mit Dieselantrieb sind deutlich effektiver als kohlebetriebene Panzerschiffe. Haben Sie als erste Zivilisation Zerst&#246;rer, sollten Sie mit diesen &#214;lquellen verteidigen, um Ihren Vorteil m&#246;glichst lange zu wahren!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_32</Tag>
-		<English>Irregular units, although relatively weak, require no resources to be trained and use excess food for production, like workers and settlers. They can be a boon to resource-poor, agricultural nations. Upgrading other units to irregulars, though, is a very poor idea.</English>
+		<English>Irregular units, although relatively weak, require no resources to be trained and use excess food for production, like workers and settlers. They can be a boon to resource-poor, agricultural nations. Upgrading other units to irregulars, though, is a very poor idea, as it is prohibitively expensive to upgrade back from irregulars to anything else.</English>
 		<German>W&#228;hrend der Ausbildung von Siedlern und Bautrupps w&#228;chst Ihre Bev&#246;lkerung nicht weiter. Lassen Sie Ihre St&#228;dte also wachsen, bevor Sie die genannten Einheiten ausbilden.</German>
 	</TEXT>
 	<TEXT>
@@ -388,7 +388,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_5</Tag>
-		<English>Many siege units in Realism: Invictus cannot attack directly; instead, they use ranged bombardment ability to damage nearby enemy units. When attacked, however, they may defend normally.</English>
+		<English>Many siege units in Realism Invictus cannot attack directly; instead, they use ranged bombardment ability to damage nearby enemy units. When attacked, however, they may defend normally.</English>
 		<German>Dr&#252;cken Sie [STRG + PFEIL LINKS] oder [STRG + RECHTS], um die Kamera in 45-Grad-Schritten zu drehen.</German>
 	</TEXT>
 	<TEXT>
@@ -413,7 +413,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_10</Tag>
-		<English>Light cavalry is ideal for raiding enemy territory; it is also very good for picking off enemy units from a large stack in field.</English>
+		<English>Ranged cavalry is ideal for raiding enemy territory; it is also very good for picking off enemy units from a large stack in field.</English>
 		<German>Nach einem Rechtsklick auf ein Transportschiff gehen die Einheiten automatisch an Bord.</German>
 	</TEXT>
 	<TEXT>
@@ -433,22 +433,22 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_14</Tag>
-		<English>Realism: Invictus comes with two World Maps and some scenarios specifically tailored for it, but is also designed to work well with random maps.</English>
+		<English>Realism Invictus comes with two World Maps and some scenarios specifically tailored for it, but is also designed and balanced to work well with random maps.</English>
 		<German>Dr&#252;cken Sie [ESC], um das Pausemen&#252; zu &#246;ffnen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_15</Tag>
-		<English>Realism: Invictus is incompatible with custom maps made for non-modded Civ 4 or other mods - several key resources might be missing. On the other hand, it is compatible with most custom map generation scripts out there.</English>
+		<English>Realism Invictus is incompatible with custom maps made for non-modded Civ 4 or other mods - several key resources might be missing. On the other hand, it is compatible with most custom map generation scripts out there.</English>
 		<German>Dr&#252;cken sie [STRG + O], um das Optionen-Men&#252; zu &#246;ffnen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_16</Tag>
-		<English>Realism: Invictus now comes with its own versions of PerfectWorld 3 and Totestra map scripts. They are specifically tailored to place all the terrain features and resources the mod has, to create random maps of the highest quality.</English>
+		<English>Realism Invictus now comes with its own versions of PerfectWorld 3 and Totestra map scripts. They are specifically tailored to place all the terrain features and resources the mod has, to create random maps of the highest quality.</English>
 		<German>Dr&#252;cken Sie die mittlere Maustaste, um die Kamera &#252;ber der aktiven Einheit zu zentrieren.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_17</Tag>
-		<English>Light cavalry units can be very useful to fight off Slavery/Serfdom rebellions, forming a mobile strike force.</English>
+		<English>Ranged cavalry units can be very useful to fight off Slavery/Serfdom rebellions, forming a mobile strike force.</English>
 		<German>Dr&#252;cken Sie (nur im Einzelspieler-Modus) [UMSCHALTEN + F5], um das Spiel schnell zu speichern.</German>
 	</TEXT>
 	<TEXT>
@@ -468,7 +468,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_21</Tag>
-		<English>"Avoid growth" button in the city screen can be your friend. Learn to use it! There are also some new buttons that can limit city growth to prevent it becoming unhappy or unhealthy.</English>
+		<English>"Avoid growth" button in the city screen prevents a population increase even with surplus food, and as such can be used to preempt unhappiness. Learn to make good use of it! There are also some new buttons that can limit city growth to prevent it becoming unhappy or unhealthy.</English>
 		<German>Dr&#252;cken Sie im Stadt-Bildschirm [STRG + Zahl], um die Produktionsliste zu speichern. Dr&#252;cken Sie in einer beliebigen anderen Stadt die gew&#252;nschte Zifferntaste, wenn Sie die Produktionsliste laden m&#246;chten.</German>
 	</TEXT>
 	<TEXT>
@@ -493,7 +493,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_26</Tag>
-		<English>Most resources in Realism: Invictus don't provide direct health/happiness benefits directly when connected (unlike original Civ) - be sure to construct the buildings associated with them to reap the benefits.</English>
+		<English>Most resources in Realism Invictus don't provide health/happiness benefits directly when connected (unlike in vanilla Civ 4) - be sure to construct the buildings associated with them to reap the benefits.</English>
 		<German>Dr&#252;cken Sie [STRG + Y], um in die Eink&#252;nfte-Ansicht zu wechseln.</German>
 	</TEXT>
 	<TEXT>
@@ -503,27 +503,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_28</Tag>
-		<English>Did you know that you can get detailed rundown of the factors influencing your epidemic chances in a particular city from a drop-down tooltip when hovering your pointer over the epidemic chance?</English>
+		<English>Did you know that you can get detailed rundown of the factors influencing your epidemic chances in a particular city from a drop-down tooltip when hovering your pointer over the epidemic rate?</English>
 		<German>Blenden Sie das Gel&#228;nderaster mit [STRG + T] ein/aus.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_29</Tag>
-		<English>Bronze and iron are not totally mutually interchangeable - for instance, you can neither build knights with bronze nor bombards with iron.</English>
+		<English>Bronze and iron can replace each other in some cases, but are not totally mutually interchangeable - for instance, you can neither build knights with bronze nor bombards with iron.</English>
 		<German>Dr&#252;cken Sie [ALT + Q], um das Spiel zu verlassen. Im Multiplayer-Modus &#252;bernimmt nun die KI die Kontrolle &#252;ber Ihre Zivilisation.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_30</Tag>
-		<English>Missionaries for early religions require later techs to be constructed. This means that they may not be available to you immediately after you founded that religion.</English>
+		<English>Missionaries for early religions require later techs to be constructed. This means that they will likely not be available to you immediately after you founded that religion.</English>
 		<German>Dr&#252;cken Sie [PAUSE], um den Runden-Timer anzuhalten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_31</Tag>
-		<English>Many leaders have a favorite religion - they will likely try to found it, and will prefer it to all others, although not fanatically - if only a small fraction of their people follows it and/or if they have a Holy City of another religion, they are unlikely to adopt even their favorite religion.</English>
+		<English>AI leaders will not sell you a resource that they are able to use in one or more of their converter buildings, and will likewise not request any such resources from you.</English>
 		<German>Dr&#252;cken Sie im Multiplayer-Modus [UMSCHALTEN + TAB], um mit allen Anwesenden zu chatten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_32</Tag>
-		<English>Realism: Invictus was designed to be played at "Realistic" speed setting, but we have several other (faster and slower) speeds for your playing enjoyment.</English>
+		<English>Realism Invictus was designed to be played at "Realistic" speed setting, but we have several other (faster and slower) speeds for your playing enjoyment.</English>
 		<German>Dr&#252;cken Sie im Multiplayer-Modus [ TAB ], um mit den Mitgliedern Ihres Teams zu chatten.</German>
 	</TEXT>
 	<TEXT>
@@ -543,47 +543,47 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_36</Tag>
-		<English>If you like our mod and think you have some useful abilities (ranging from C++ coding to sound recording), by all means consider joining our team.</English>
+		<English>If you like our mod and think you have some useful abilities (ranging from C++ coding to sound recording), by all means consider joining our team or contributing in whatever specific area you'd like.</English>
 		<German>Dr&#252;cken Sie [KOMMA] und [PUNKT], um durch die Einheiten auf einem Gel&#228;ndefeld zu schalten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_37</Tag>
-		<English>If you have somehow improved your own version of our mod, don't think we'll be offended by that - on the contrary, we encourage such modifications; they can even inspire us to put them into the next official release.</English>
+		<English>If you have somehow improved your own version of our mod, we'd love to hear about your modifications; they can even inspire us to put them into the next official release.</English>
 		<German>Dr&#252;cken Sie [UMSCHALTEN + EINGABETASTE], um die aktuelle Runde zu beenden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_38</Tag>
-		<English>Currently, only English and German version of the mod are supported. If you are willing to translate it into any other language, this is great news!</English>
+		<English>Currently, only the English and the German version of the mod are supported. If you are willing to translate it into any other language, this is great news!</English>
 		<German>Halten Sie ALT gedr&#252;ckt und bewegen Sie die Maus &#252;ber eine Position, um Ihre Chancen im Falle eines Angriffs zu betrachten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_39</Tag>
-		<English>You can use any part of Realism: Invictus in a mod of your own, should you like it. But be sure to let us know - it'll be very pleasant for us to see our work benefit the modding community.</English>
+		<English>You can use any part of Realism Invictus in a mod of your own, should you like it. But be sure to let us know - it'll be very pleasant for us to see our work benefit the modding community.</English>
 		<German>M&#246;chten Sie Ihre Kampfchancen betrachten, halten Sie die rechte Maustaste &#252;ber dem gew&#252;nschten Gel&#228;ndefeld gedr&#252;ckt.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_40</Tag>
-		<English>If you think you should be specifically credited for something you made that has been included in our mod, just let us know. Realism: Invictus has been developed for such a long time that it's hard to keep track of every individual contribution - but that doesn't mean we don't appreciate them.</English>
+		<English>If you think you should be specifically credited for something you made that has been included in our mod, just let us know. We have a lengthy list of credits and acknowledgements, but Realism Invictus has been developed for such a long time that it's hard to keep track of every individual contribution - but that doesn't mean we don't appreciate them.</English>
 		<German>Dr&#252;cken Sie [POS1] und [ENDE], wenn Sie durch Ihre St&#228;dte schalten m&#246;chten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_41</Tag>
-		<English>If you feel offended by anything in this mod, be assured that we did not mean to discriminate against any culture, religion or ideological belief, so we feel deeply sorry for your inconveniece. Nevertheless, this is exactly the reason that we are unlikely to change anything in connection to this - simply because it wasn't meant to be offensive in the first place.</English>
+		<English>If you feel offended by anything in this mod, be assured that we did not mean to discriminate against any culture, religion or ideological belief, and we are very sad that you feel this way. Nevertheless, this is exactly the reason that we are unlikely to change anything in connection to this - simply because it wasn't meant to be offensive in the first place.</English>
 		<German>Halten Sie [STRG] gedr&#252;ckt, um am Anfang der Bauliste Ihrer Stadt weitere Objekte hinzuzuf&#252;gen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_42</Tag>
-		<English>Realism: Invictus mod is run on a strictly non-commercial basis, so we don't accept monetary contributions even if you wish to make one.</English>
+		<English>Realism Invictus mod is run on a strictly non-commercial basis, so we don't accept monetary contributions even if you wish to make one.</English>
 		<German>Halten Sie [ALT] gedr&#252;ckt, um das gew&#252;nschte Objekt unbegrenzt zu bauen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_43</Tag>
-		<English>Bear in mind that siege and armoured units can't take cities, even if there are no defenders left. You will have to use good old infantry for that purpose.</English>
+		<English>Bear in mind that siege and armoured units can't take cities, even if there are no defenders left. You will have to use good old infantry or cavalry for that purpose.</English>
 		<German>Dr&#252;cken Sie die Vorw&#228;rts-/R&#252;ckw&#228;rts-Tasten Ihrer Maus, um durch alle Einheiten auf einem Gel&#228;ndefeld zu schalten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_44</Tag>
-		<English>Under certain civics (Dictatorship and Planned Economy respectfully), dynamic flags for civs will display their respective fascist and communist symbolism where historically appropriate. If you'd rather not see it, play with dynamic flags turned off.</English>
+		<English>Under certain civics (Dictatorship and Planned Economy respectfully), dynamic flags for civs will display their respective fascist and communist symbolism where historically appropriate. If you'd rather not see it, or it is legally forbidden to display those symbols in your country, please play with dynamic flags turned off.</English>
 		<German>Halten Sie [STRG] gedr&#252;ckt und schalten Sie mit dem Mausrad durch alle Einheiten auf dem gew&#252;nschten Gel&#228;ndefeld.</German>
 	</TEXT>
 	<TEXT>
@@ -598,7 +598,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_47</Tag>
-		<English>Doctrines and traditions, especially early on, can bring up your military power, making you a less likely war target.</English>
+		<English>Doctrines and traditions, especially early on, can bring up your military power score, making you a less likely war target.</English>
 		<German>Mit [STRG + RECHTSKLICK] schicken Sie alle Einheiten eines Typs zum gew&#252;nschten Gel&#228;ndefeld.</German>
 	</TEXT>
 	<TEXT>
@@ -608,7 +608,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_49</Tag>
-		<English>World Map advice: New World has no horses. If you start there, you will have to do without cavalry at least until Renaissance.</English>
+		<English>World Map scenario advice: New World has no horses. If you start there, you will have to do without cavalry at least until Renaissance.</English>
 		<German>Dr&#252;cken Sie [G], um den "Gehe zu"-Modus zu aktivieren.</German>
 	</TEXT>
 	<TEXT>
@@ -618,12 +618,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_51</Tag>
-		<English>World Map advice: there are several special "minor" factions to represent peoples of America, Africa, Asia and Oceania. They start with many cities, but will advance in technology much slower than regular civs. They will likely refuse to trade with you, and will get very restless if you have borders close to theirs.</English>
+		<English>World Map scenario advice: there are several special "minor" factions to represent peoples of America, Africa, Asia and Oceania. They start with many cities, but will advance in technology much slower than regular civs. They will likely refuse to trade with you, and will get very restless if you have borders close to theirs.</English>
 		<German>Dr&#252;cken Sie [ALT + G], um den "Gehe zu"-Modus f&#252;r alle Einheiten zu aktivieren.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_52</Tag>
-		<English>World Map advice: pre-placed barbarian ships mean that until you build a fleet of your own, your work boats will always be at risk.</English>
+		<English>A healthy economy in Realism Invictus strikes a balance between expansion and economic buildup; if you can't afford to run over 50% research you might be expanding too fast - and if you comfortably stay above 80% you may want to expand more.</English>
 		<German>Dr&#252;cken Sie [C], um die Kamera auf die aktive Einheit zu zentrieren.</German>
 	</TEXT>
 	<TEXT>
@@ -633,7 +633,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_54</Tag>
-		<English>The "black terrain" problem seems to affect the Steam version of the game and has something to do with how Steam caches shaders. Try running your game with Steam closed (and choose the original BtS version in Steam betas).</English>
+		<English>If you are running a Steam version of Civilization 4, be sure to switch to the original version in the Betas section; this is generally a good idea when running any Civ 4 mods.</English>
 		<German>Dr&#252;cken Sie [ALT + C], um die aktive Einheit und alle Einheiten auf demselben Feld auszuw&#228;hlen.</German>
 	</TEXT>
 	<TEXT>
@@ -653,22 +653,22 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_58</Tag>
-		<English>A successful separatist revolt reduces the war weariness of its parent civilization to 0.</English>
+		<English>A separatist revolt can bring back a conquered civilization if its culture still accounts for at least 20% of the revolting cities' culture.</English>
 		<German>Dr&#252;cken Sie die mittlere Maustaste, um den Stadt-Bildschirm zu verlassen ...</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_59</Tag>
-		<English>If you're running slavery, then there's a chance that you'll turn an enemy unit defeated in combat into a slave.</English>
+		<English>If you're running slavery, then there's a chance that you'll turn an enemy unit defeated in combat into a slave. This chance is doubled if you have the Colosseum wonder.</English>
 		<German>Dr&#252;cken Sie die UMSCHALT-Taste, um einer Einheit aufeinander folgende Befehle zu erteilen. So k&#246;nnen Sie beispielsweise einem Bautrupp befehlen, zun&#228;chst eine Stra&#223;e und anschlie&#223;end eine Mine zu bauen, indem Sie bei gedr&#252;ckter UMSCHALT-Taste beide Buttons anklicken ...</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_60</Tag>
-		<English>If you switch out of slavery, or if you captured enemy slaves while not running slavery, the slaves you have will, with equal probability, either turn to workers or disappear next turn.</English>
+		<English>If you switch out of slavery, or if you captured enemy slaves while not running slavery, your current slaves have a 20% probability to turn to regular workers.</English>
 		<German>Halten Sie die UMSCHALT-Taste gedr&#252;ckt und klicken Sie auf ein Gel&#228;ndefeld, um ein Kontextmen&#252; zu &#246;ffnen ...</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_61</Tag>
-		<English>Each religion has World Wonders associated with it, with different bonuses. You have to adopt this religion as your State Religion to build such a wonder.</English>
+		<English>Each religion has World Wonders associated with it, with different bonuses. You have to adopt that religion as your State Religion to build such a wonder.</English>
 		<German>Nutzen Sie die Pfeiltasten im ZIFFERNBLOCK, um bei ge&#246;ffnetem Stadt-Bildschirm zwischen den einzelnen St&#228;dten zu wechseln ...</German>
 	</TEXT>
 	<TEXT>
@@ -683,12 +683,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_64</Tag>
-		<English>Realism: Invictus comes with several bundled random map scripts, but you can also use standard ones or many non-mod-specific user-made scripts available on CFC, like Tectonics or New World.</English>
+		<English>Realism Invictus comes with several bundled random map scripts, but you can also use standard ones or many non-mod-specific user-made scripts available on CFC, like Tectonics or New World.</English>
 		<German>Dr&#252;cken Sie [STRG + H], um alle verwundeten Einheiten auf einem Gel&#228;ndefeld zu markieren.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_65</Tag>
-		<English>Crusades scenario tip: most civs have one or more "nemesis". Your relations with your nemesis have a permanent significant malus that will never go away.</English>
+		<English>Crusades scenario tip: medieval maps had East rather than North as the "up" direction, and this scenario is based on just such a map.</English>
 		<German>&#214;ffnen Sie den Bildschirm "Siegbedingungen" und w&#228;hlen Sie unter "Weltraumrennen" den Eintrag "Ansicht", um Ihr Raumschiff zu betrachten. </German>
 	</TEXT>
 	<TEXT>
@@ -713,7 +713,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_45</Tag>
-		<English>Corporations were cut from Realism: Invictus altogether. They don't really match our own designs for Industrial and Modern eras.</English>
+		<English>Corporations were cut from Realism Invictus altogether. They don't really match our own designs for Industrial and Modern eras.</English>
 		<German>Wenn Sie eine Kapitalgesellschaft expandieren wollen, stellen Sie sicher, dass die Stadt, in der sie angesiedelt werden soll, die passenden resourcen besitzt und hinreichend Gold f&#252;r die Finanzierung der Expansion in Ihrer Schatzkammer bereitsteht. Beachten Sie, dass die Etablierung einer Kapitalgesellschaft in einer fremden Stadt deutlich teurer ist als die Ansiedelung in einer eigenen Stadt. </German>
 	</TEXT>
 	<TEXT>
@@ -733,7 +733,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_49</Tag>
-		<English>Orthodox Christianity is only available in the Crusades and the Deluge scenarios in Realism: Invictus 3.6; there is no way to found it in other scenarios or on random maps.</English>
+		<English>Orthodox Christianity is only available in the Crusades and the Deluge scenarios; there is no way to found it in other scenarios or on random maps.</English>
 		<German>Setzen Sie Ihre Spionagepunkte im Spionagebildschirm [STRG + E] ein. Wenn Sie gen&#252;gend SP gegen eine feindliche Zivilisation ansammeln, k&#246;nnen Sie in Erfahrung bringen, was dort gegenw&#228;rtig erforscht wird, was in und um deren St&#228;dte passiert, sowie gegen diese Nation gerichtete Spionagemissionen ausf&#252;hren.</German>
 	</TEXT>
 	<TEXT>
@@ -763,7 +763,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_56</Tag>
-		<English>Trade routes are even more profitable in Realism: Invictus. Choose your trade partners carefully, as they will also benefit from trade with you.</English>
+		<English>Trade routes are even more profitable in Realism Invictus. Choose your trade partners carefully, as they will also benefit from trade with you.</English>
 		<German>Interkontinentale Handelswege erwirtschaften nun mehr Gold als normale Handelswege. Errichten Sie f&#252;r zus&#228;tzliche Einnahmen ein Zollamt.</German>
 	</TEXT>
 	<TEXT>
@@ -798,12 +798,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_64</Tag>
-		<English>If you don't immediately need some tech, it is a good idea to wait for many other friendly civs to research it first, since then it will cost much less for you to research it.</English>
+		<English>If you don't immediately need some tech, it is a good idea to wait for many other friendly civs to research it first, since then it will cost much less for you to research it due to Tech Transfer effects.</English>
 		<German>Knapp bei Kasse? Dann senden Sie Ihre Spione aus, um die benachbarten Zivilisationen zu bestehlen!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_65</Tag>
-		<English>Large siege units, like Great Bombard and Russian Gulyay-Gorod, can't pass through forests and jungle!</English>
+		<English>Large siege units, like Great Bombard and Russian Gulyay-Gorod, can't pass through forests and jungle unless in friendly territory!</English>
 		<German>Berittene Einheiten verursachen Flankensch&#228;den an bestimmten Belagerungseinheiten. Zum Beispiel werden alle in einem Verband organisierten feindlichen Kanonen besch&#228;digt, wenn eine angreifende Kavallerieeinheit das Gefecht &#252;berlebt!</German>
 	</TEXT>
 	<TEXT>
@@ -833,12 +833,104 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_71</Tag>
-		<English>While you can't directly increase separatism in enemy cities, all spy actions that increase their unhappiness or unhealth bring along the hefty separatism increase from those factors.</English>
+		<English>While you can't directly increase separatism in enemy cities, all spy actions that increase their unhappiness or unhealth can bring along the hefty separatism increase from those factors.</English>
 		<German>After they accumulate a certain amount of cities and population, barbarians can settle down, creating a new civilization (unless that feature has been turned off in the game options).</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_72</Tag>
-		<English>Tech costs increase linearly with the number of cities you have. The exact increase per city depends on the size of the map (this feature can be turned off in Custom Game options).</English>
+		<English>Tech costs increase linearly with the number of cities you have. The exact increase per city depends on the size of the map and can be checked in the Pedia (this feature can be turned off in Custom Game options).</English>
 		<German>Tech costs increase with the number of cities you have. The exact increase per city depends on the size of the map.</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_HINT_INTERFACE_1</Tag>
+		<English>Press [ALT + CTRL + O] to open The Interface Options Screen.</English>
+		<German>Mit der Tastenkombination [STRG + ALT + O] lässt sich das Optionsmenü der BUG Mod aufrufen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_1</Tag>
+		<English>If your civilization has a National Improvement that is dependent on one resource, you will be able to cultivate that resource.</English>
+		<German>Aquedukte und Krankenhäuser erhöhen Gesundheit, aber öffentliche Verkehrsmittel und Recyclinganlagen verringern Umweltverschmutzung...</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_2</Tag>
+		<English>The cultural influence of each city extends beyond its border. If you are being culturally pressured by another civilization, consider getting more culture in all nearby cities; not just the cities being pressed.</English>
+		<German>Der kulturelle Einfluss einer Stadt erstreckt sich über ihre Grenzen hinaus. Unter kulturellem Druck bietet es sich daher an, auch in benachbarten Städten mehr Kultur zu produzieren, nicht nur in den betroffenen Städten.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_3</Tag>
+		<English>Unit costs increase for each unit of that role already present. This also means that if both old and new unit have the same role, upgrade costs will always be constant.</English>
+		<German>Wälder und Dschungel helfen die Umweltverschmutzung Ihrer Zivilisation auszugleichen. Ziehen Sie in Betracht, sie zu erhalten, um dem Klimawandel entgegenzuwirken.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_4</Tag>
+		<English>If a rival civilization becomes fixated on world domination - beware! They may decide to attack you even if they appear friendly.</English>
+		<German>Wenn eine rivalisierende Zivilisation sich auf Weltherrschaft fixiert - vorsicht! Sie könnten sich entscheiden, Sie anzugreifen, selbst wenn sie freundlich erscheinen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_5</Tag>
+		<English>A unit can have more than one role, therefore increasing the cost of several unit categories when built.</English>
+		<German>Fabriken und Industriegebiete erzeugen zusätzliche Verschmutzung mit Kohle und Öl. Benötigen Sie ihre fossilen Brennstoffe nicht, ziehen Sie in Betracht, den Zugang zu ihnen abzuschneiden, damit Ihre Bevölkerung gesünder wird.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_6</Tag>
+		<English>"AI plays to win" custom game option makes AI leaders focus on specific victory conditions, and also removes leader-specific flavours from some of their strategic decisions, sacrificing their personality for efficiency.</English>
+		<German>Einheiten mit der "Kriegsherr"-Beförderung in Städten verringern sehr die Wahrscheinlichkeit von kulturbedingten Revolten.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_7</Tag>
+		<English>When a Great General chooses to lead a unit as a warlord, it shares an immediate experience boost to all units in the group. More experience points are given to bigger groups.</English>
+		<German>Wenn ein Großer General sich dazu entschließt, eine Einheit als Kriegsherr zu führen, teilt er einmalig einige Erfahrungspunkte mit allen Einheiten der Gruppe.  Größere Gruppen erhalten dabei mehr Punkte als kleine.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_8</Tag>
+		<English>Hold down the [ALT] key and point to a building or specialist to see the net effect it would have in the current city.</English>
+		<German>Halte [Alt] gedrückt und zeige auf ein Gebäude oder einen Spezialisten um zu sehen, welchen netto Effekt es oder er in der aktüllen Stadt hätte.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_9</Tag>
+		<English>As religions grow older, they become slightly less likely to spread.</English>
+		<German>Ältere Religionen verbreiten sich ein kleines bisschen langsamer.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_10</Tag>
+		<English>If a foreign leader is Pleased with you, they will not mind being asked for a small gift.</English>
+		<German>Zufriedene Anführer anderer Zivilisationen stört es nicht, wenn man sie um etwas bittet.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_11</Tag>
+		<English>In vanilla Civ 4, sea units can enter all water tiles within their owner's border, even if they wouldn't be able to enter ocean tiles otherwise. In Realism Invictus, this applies to land units as well, as there are certain units normally unable to enter forest and jungle.</English>
+		<German>Von Kriegsherren angeführte Einheiten können umsonst modernisiert werden und verlieren dabei auch keine Erfahrungspunkte.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_12</Tag>
+		<English>When a stack of units is attacked, the unit with the best chance of winning will usually defend first - but rookie units will attempt to protect experienced veterans and medics (this can be turned off with "Protect valuable units" custom game option).</English>
+		<German>Wenn ein Einheitenstapel angegriffen wird, verteidigt normalerweise die Einheit mit der besten Siegeschance zuerst - aber grüne Einheiten werden versuchen erfahrene Veteranen und Ärzte zu beschützen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_13</Tag>
+		<English>In the city build queue, use [CTRL] and [SHIFT] to move items up and down; and [ALT] to toggle whether or not items should repeat.</English>
+		<German>In der Bauauftragsliste einer Stadt können [Strg] und [Umschalt] benutzt werden um Einträge hoch und runter zu bewegen; und [Alt] um Einträge endlos bauen zu lassen.</German>
+	</TEXT>
+	<!-- replacement text for the inaccurate barbarian tip (changed english and german only)-->
+	<TEXT>
+		<Tag>TXT_KEY_HINT_12</Tag>
+		<English>Epidemics cannot bring down the population of a city lower than 4, but even smaller cities will suffer significant penalties while the epidemic is in effect.</English>
+		<German>Barbarische Einheiten entstehen nicht auf Geländefeldern, die zwei oder weniger Schritte von Einheiten anderer Spieler entfernt sind. Ein paar gut platzierte Einheiten können so oft ganze Bereiche von Barbaren frei halten.</German>
+	</TEXT>
+	<!-- replacement text for the double-click tip, because I've changed the functionality of double-click -->
+	<TEXT>
+		<Tag>TXT_KEY_HINT_INTERFACE_6</Tag>
+		<English>Unlike vanilla Civ 4, in Realism Invictus fractional amounts of commerce and GP points are counted rather than rounded, so none of it will ever be lost from rounding down.</English>
+		<German>Ein Doppelklick auf einen Einheitenstapel weckt sie alle auf.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_14</Tag>
+		<English>Hold the 'X' key when issuing a command to temporarily suppress automatic unit cycling.</English>
+		<German>Halte 'X' gedrückt um den automatischen Einheitenwechsel zu unterdrücken.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KMOD_HINT_15</Tag>
+		<English>Commerce sliders and espionage weights can be set to max/min quickly by right clicking their +/- buttons.</English>
+		<German>Die Handelsraten und Spinonagegewichtungen können durch einen Rechtsklick auf die Plus- oder Minusknöpfe schnell maximiert beziehungsweise minimiert werden.</German>
+	</TEXT>	
 </Civ4GameText>

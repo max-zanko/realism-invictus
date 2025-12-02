@@ -4268,7 +4268,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -4466,7 +4465,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -4664,7 +4662,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -4862,7 +4859,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -5060,7 +5056,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -5258,7 +5253,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -5456,7 +5450,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -5654,7 +5647,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -5852,7 +5844,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -6050,7 +6041,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -6248,7 +6238,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -6446,7 +6435,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -6644,7 +6632,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -6842,7 +6829,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -7040,7 +7026,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -7238,7 +7223,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -7436,7 +7420,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -7634,7 +7617,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -7832,7 +7814,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -8030,7 +8011,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -8228,7 +8208,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -8426,7 +8405,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -8624,7 +8602,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -8823,7 +8800,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -9021,7 +8997,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -9219,7 +9194,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -9417,7 +9391,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -9617,7 +9590,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>
@@ -19218,8 +19190,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_RADIO</TechType>
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_ARTILLERY</BonusType>
@@ -19413,8 +19385,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_RADIO</TechType>
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_ARTILLERY</BonusType>
@@ -19608,8 +19580,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_RADIO</TechType>
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_ARTILLERY</BonusType>
@@ -19803,8 +19775,8 @@
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
+				<TechType>TECH_RADIO</TechType>
 				<TechType>TECH_ASSEMBLY_LINE</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_ARTILLERY</BonusType>
@@ -24427,7 +24399,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_METALLURGY</TechType>
-				<TechType>TECH_ADMINISTRATION</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>

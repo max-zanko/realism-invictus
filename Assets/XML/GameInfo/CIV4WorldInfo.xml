@@ -172,7 +172,7 @@
 			<iGridHeight>20</iGridHeight>
 			<iTerrainGrainChange>1</iTerrainGrainChange>
 			<iFeatureGrainChange>1</iFeatureGrainChange>
-			<iResearchPercent>80</iResearchPercent>
+			<iResearchPercent>60</iResearchPercent>
 			<iPerCityResearchCostModifier>10</iPerCityResearchCostModifier>
 			<iTradeProfitPercent>30</iTradeProfitPercent>
 			<iDistanceMaintenancePercent>100</iDistanceMaintenancePercent>
@@ -197,8 +197,8 @@
 			<iGridHeight>24</iGridHeight>
 			<iTerrainGrainChange>1</iTerrainGrainChange>
 			<iFeatureGrainChange>1</iFeatureGrainChange>
-			<iResearchPercent>92</iResearchPercent>
-			<iPerCityResearchCostModifier>9</iPerCityResearchCostModifier>
+			<iResearchPercent>65</iResearchPercent>
+			<iPerCityResearchCostModifier>8</iPerCityResearchCostModifier>
 			<iTradeProfitPercent>20</iTradeProfitPercent>
 			<iDistanceMaintenancePercent>120</iDistanceMaintenancePercent>
 			<iNumCitiesMaintenancePercent>25</iNumCitiesMaintenancePercent>

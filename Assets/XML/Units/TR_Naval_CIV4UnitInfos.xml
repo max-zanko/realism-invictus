@@ -30006,7 +30006,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_RADAR</TechType>
-				<TechType>TECH_NAVAL_BALLISTICS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -30231,7 +30230,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_RADAR</TechType>
-				<TechType>TECH_NAVAL_BALLISTICS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -30450,7 +30448,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_RADAR</TechType>
-				<TechType>TECH_NAVAL_BALLISTICS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -30662,7 +30659,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_RADAR</TechType>
-				<TechType>TECH_NAVAL_BALLISTICS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
@@ -30879,7 +30875,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_RADAR</TechType>
-				<TechType>TECH_NAVAL_BALLISTICS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>

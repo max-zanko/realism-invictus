@@ -16353,7 +16353,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -16585,7 +16584,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -16817,7 +16815,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -17049,7 +17046,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -17281,7 +17277,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -17523,7 +17518,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -17755,7 +17749,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -17997,7 +17990,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -18249,7 +18241,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -18481,7 +18472,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -18713,7 +18703,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -18945,7 +18934,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -19177,7 +19165,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -19409,7 +19396,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -19641,7 +19627,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -19882,7 +19867,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -20114,7 +20098,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -20345,7 +20328,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -20577,7 +20559,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -20809,7 +20790,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -21041,7 +21021,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -21273,7 +21252,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -21505,7 +21483,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -21737,7 +21714,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -21969,7 +21945,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -22201,7 +22176,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -22433,7 +22407,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -22665,7 +22638,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -22897,7 +22869,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -23129,7 +23100,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -23361,7 +23331,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -23593,7 +23562,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -23825,7 +23793,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -24075,7 +24042,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -24308,7 +24274,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -24540,7 +24505,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -24772,7 +24736,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -25004,7 +24967,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -25238,7 +25200,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -25480,7 +25441,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_EXPLOSIVES</TechType>
-				<TechType>TECH_FLINTLOCK_MUSKET</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -33281,7 +33241,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -33487,7 +33446,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -33688,7 +33646,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -33897,7 +33854,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -34107,7 +34063,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -34309,7 +34264,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -34512,7 +34466,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -34715,7 +34668,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -34913,7 +34865,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -35111,7 +35062,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -35309,7 +35259,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -35525,7 +35474,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -35724,7 +35672,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -35942,7 +35889,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_POWER_PROJECTION</TechType>
-				<TechType>TECH_INFANTRY_LOGISTIC</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses>
@@ -36149,7 +36095,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -36364,7 +36309,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -36579,7 +36523,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -36794,7 +36737,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -37009,7 +36951,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -37224,7 +37165,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -37439,7 +37379,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -37654,7 +37593,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -37869,7 +37807,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -38084,7 +38021,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -38300,7 +38236,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>
@@ -38517,7 +38452,6 @@
 			<PrereqOrBuildings/>
 			<PrereqTechs>
 				<TechType>TECH_SPECIAL_OPERATIONS</TechType>
-				<TechType>TECH_HELICOPTERS</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FIREARMS3</BonusType>

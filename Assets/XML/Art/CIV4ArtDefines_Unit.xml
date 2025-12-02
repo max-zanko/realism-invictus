@@ -70825,7 +70825,7 @@
 			<Type>ART_DEF_UNIT_GALLEY</Type>
 			<Button>Art/Interface/Buttons/Units/galley.dds</Button>
 			<fScale>0.16</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/NS_Galley/EE2_Galley.nif</NIF>
@@ -70863,7 +70863,7 @@
 			<Type>ART_DEF_UNIT_GALLEY_MEDITERRANEAN</Type>
 			<Button>Art/Interface/Buttons/Units/galley_mediterrannean.dds</Button>
 			<fScale>0.145</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Shared/NS_Galley_Mediterranean/EE2_AncientMerchant.nif</NIF>
@@ -70925,7 +70925,7 @@
 			<Type>ART_DEF_UNIT_GALLEY_MESO_AMERICA</Type>
 			<Button>Art/Interface/Buttons/Units/galley_meso_america.dds</Button>
 			<fScale>0.08</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_LatinAmerica/NS_Galley_LatAm/galley_fx.nif</NIF>
@@ -71077,7 +71077,7 @@
 			<Type>ART_DEF_UNIT_GALLEY_GREECE</Type>
 			<Button>Art/Interface/Buttons/Units/galley_greece.dds</Button>
 			<fScale>0.11</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Greece/Dromon/galley_fx.nif</NIF>

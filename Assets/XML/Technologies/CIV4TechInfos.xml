@@ -466,7 +466,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_FLIGHT</PrereqTech>
-				<PrereqTech>TECH_MACHINE_GUNS</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_AIR_SUPERIORITY_QUOTE</Quote>
 			<Sound>AS2D_TECH_AirSuperiority</Sound>
@@ -3682,7 +3681,6 @@
 				<PrereqTech>TECH_MODERN_AERIAL_WARFARE</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_PLASTICS</PrereqTech>
 				<PrereqTech>TECH_INFANTRY_MOBILITY</PrereqTech>
 				<PrereqTech>TECH_HELICOPTERS</PrereqTech>
 			</AndPreReqs>
@@ -6023,7 +6021,6 @@
 				<PrereqTech>TECH_TRANSISTORS</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_TARGETING_SYSTEM</PrereqTech>
 				<PrereqTech>TECH_ROCKET_SCIENCE</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_GUIDED_PROJECTILE_QUOTE</Quote>
@@ -7744,7 +7741,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_TEXTILE_MILL</PrereqTech>
-				<PrereqTech>TECH_METALLURGY</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_STEEL_QUOTE</Quote>
 			<Sound>AS2D_TECH_STEEL</Sound>
@@ -7979,7 +7975,7 @@
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_MECHANICAL_WEAPONS_QUOTE</Quote>
 			<Sound>AS2D_TECH_MACHINERY</Sound>
-			<SoundMP>AS2D_TECH_MP_MACHINERY</SoundMP>
+			<SoundMP>AS2D_TECH_MechanicalWeapons</SoundMP>
 			<Button>,Art/Interface/Buttons/TechTree/Machinery.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,10</Button>
 		</TechInfo>
 		<TechInfo>
@@ -9022,7 +9018,6 @@
 				<PrereqTech>TECH_FLINTLOCK_MUSKET</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_CAVALRY_TACTICS</PrereqTech>
 				<PrereqTech>TECH_METALLURGY</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_MILITARY_THOUGHT_QUOTE</Quote>
@@ -11722,7 +11717,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_CINEMATOGRAPH</PrereqTech>
-				<PrereqTech>TECH_MINORITY_RIGHTS</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_FASCISM_QUOTE</Quote>
 			<Sound>AS2D_TECH_FASCISM</Sound>
@@ -13310,7 +13304,6 @@
 				<PrereqTech>TECH_GUIDED_PROJECTILE</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_COMPUTERS</PrereqTech>
 				<PrereqTech>TECH_MODERN_AERIAL_WARFARE</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_SMART_PROJECTILE_QUOTE</Quote>
