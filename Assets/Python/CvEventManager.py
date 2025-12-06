@@ -708,7 +708,7 @@ class CvEventManager:
 								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iEnglandAI).getTeam(), False)
 								gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
 
-		if iGameTurn == 1000 or iGameTurn == 1250 or iGameTurn == 1500 or iGameTurn == 1750 or iGameTurn == 2000:
+		if iGameTurn == 1000 or iGameTurn == 1250 or iGameTurn == 1500 or iGameTurn == 1750 or iGameTurn == 2000 or iGameTurn == 2198:
 			iTechTier = 0
 			iExpectedTier = 0
 			if iGameTurn == 1000:
@@ -720,7 +720,9 @@ class CvEventManager:
 			elif iGameTurn == 1750:
 				iExpectedTier = 38
 			elif iGameTurn == 2000:
-				iExpectedTier = 42				
+				iExpectedTier = 42	
+			elif iGameTurn == 2198:
+				iExpectedTier = 43				
 			for iPlayer in range(gc.getMAX_PLAYERS() - 1):
 				pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
 				for j in range(gc.getNumTechInfos()):

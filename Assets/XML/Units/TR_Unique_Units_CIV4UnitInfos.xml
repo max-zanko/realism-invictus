@@ -7521,9 +7521,12 @@
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_BRONZE</BonusType>
+				<BonusType>BONUS_COPPER</BonusType>
 			</PrereqAndBonuses>
-			<PrereqOrBonuses/>
+			<PrereqOrBonuses>
+				<BonusType>BONUS_BRONZE</BonusType>
+				<BonusType>BONUS_STEEL</BonusType>
+			</PrereqOrBonuses>
 			<ProductionTraits/>
 			<Flavors/>
 			<iAIWeight>0</iAIWeight>

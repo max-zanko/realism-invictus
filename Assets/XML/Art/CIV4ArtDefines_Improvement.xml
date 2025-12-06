@@ -819,7 +819,7 @@
 		<ImprovementArtInfo>
 			<Type>ART_DEF_IMPROVEMENT_VOLCANO</Type>
 			<bExtraAnimations>1</bExtraAnimations>
-			<fScale>1.0</fScale>
+			<fScale>0.9</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<NIF>Art/Structures/Improvements/Volcano/sopka9.nif</NIF>
 			<KFM/>

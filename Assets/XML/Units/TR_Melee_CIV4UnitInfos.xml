@@ -69298,7 +69298,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_MED</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -71164,6 +71165,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_CELT</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_CELT_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -72157,7 +72159,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_ENGLAND</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_ENGLAND_MED</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_ENGLAND</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -72357,7 +72360,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_SWEDEN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_SWEDEN_MED</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_SWEDEN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -72749,6 +72753,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_FRANCE</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_FRANCE_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -72944,6 +72949,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_GERMAN</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_GERMAN_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -73359,14 +73365,17 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_HUNGARY</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_HUNGARY_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_HUNGARY1</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_HUNGARY_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_HUNGARY2</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_HUNGARY_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -75352,7 +75361,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_POLAND</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_POLAND_MED</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_POLAND</RennArtDefineTag>					
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -75960,14 +75970,17 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_RUSSIA</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_RUSSIA_LATE</RennArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_RUSSIA_V1</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_RUSSIA_LATE</RennArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_RUSSIA_V2</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_RUSSIA_LATE</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -76166,7 +76179,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_SPAIN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_MED</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_SPAIN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -76963,7 +76977,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_DUTCH</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_MED</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN_DUTCH</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -77362,6 +77377,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_PORTUGAL_V2</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_PIKEMAN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

@@ -16146,7 +16146,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	}
 	// K-Mod end
 	
-	if (kCivic.getGlobalSeparatism() != 0)
+	if ((kCivic.getGlobalSeparatism() != 0) && !(GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS)))
 	{
 		iValue -= iCities * kCivic.getGlobalSeparatism() * iS / 3 * (100 + getRevModifier()) / 100;
 	}
@@ -16216,6 +16216,13 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 		iTempValue += iBestReligionPopulation * kCivic.getStateReligionBuildingProductionModifier() * iProductionShareBuildings / 100;
 		iTempValue *= AI_yieldWeight(YIELD_PRODUCTION);
 		iTempValue /= 100;
+		
+		if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PLAYS_TO_WIN))
+		{
+			iTempValue *= (100 + AI_getFlavorValue(FLAVOR_MILITARY) * 4);
+			iTempValue /= 100;
+		}
+		
 		iValue += iTempValue / 100;
 
 		/* old modifiers, (just for reference)

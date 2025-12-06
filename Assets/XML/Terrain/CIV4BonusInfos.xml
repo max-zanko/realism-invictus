@@ -2211,7 +2211,7 @@
 			<iUnique>0</iUnique>
 			<iGroupRange>0</iGroupRange>
 			<iGroupRand>0</iGroupRand>
-			<bArea>1</bArea>
+			<bArea>0</bArea>
 			<bHills>0</bHills>
 			<bFlatlands>1</bFlatlands>
 			<bNoRiverSide>0</bNoRiverSide>
