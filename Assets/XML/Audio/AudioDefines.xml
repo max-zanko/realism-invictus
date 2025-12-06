@@ -2035,14 +2035,7 @@
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
-		</SoundData>
-		<SoundData>
-			<SoundID>DIPLO_VIKING_MIDDLE</SoundID>
-			<Filename>Sounds/Diplomacy/Viking_Middle</Filename>
-			<LoadType>STREAMED</LoadType>
-			<bIsCompressed>1</bIsCompressed>
-			<bInGeneric>1</bInGeneric>
-		</SoundData>		
+		</SoundData>	
 		<SoundData>
 			<SoundID>DIPLO_PACAL_EARLY</SoundID>
 			<Filename>Sounds/Diplomacy/Pacal_Early</Filename>
@@ -2060,13 +2053,6 @@
 		<SoundData>
 			<SoundID>DIPLO_PACAL_LATE</SoundID>
 			<Filename>Sounds/Diplomacy/Pacal_Late</Filename>
-			<LoadType>STREAMED</LoadType>
-			<bIsCompressed>1</bIsCompressed>
-			<bInGeneric>1</bInGeneric>
-		</SoundData>
-		<SoundData>
-			<SoundID>DIPLO_AZTEC_EARLY</SoundID>
-			<Filename>Sounds/Diplomacy/Aztec_Early</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -2114,6 +2100,27 @@
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
+			<SoundID>DIPLO_HUNGARY_EARLY</SoundID>
+			<Filename>Sounds/Diplomacy/Hungary_Early</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>DIPLO_HUNGARY_MIDDLE</SoundID>
+			<Filename>Sounds/Diplomacy/Hungary_Middle</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>	
+		<SoundData>
+			<SoundID>DIPLO_HUNGARY_LATE</SoundID>
+			<Filename>Sounds/Diplomacy/Hungary_Late</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>		
+		<SoundData>
 			<SoundID>DIPLO_INCA_MIDDLE</SoundID>
 			<Filename>Sounds/Diplomacy/Inca_Middle</Filename>
 			<LoadType>STREAMED</LoadType>
@@ -2142,8 +2149,22 @@
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
 		<SoundData>
-			<SoundID>DIPLO_TRANSOXIANA</SoundID>
-			<Filename>Sounds/Diplomacy/Transoxiana</Filename>
+			<SoundID>DIPLO_TRANSOXIANA_EARLY</SoundID>
+			<Filename>Sounds/Diplomacy/Trans_Early</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>DIPLO_TRANSOXIANA_MIDDLE</SoundID>
+			<Filename>Sounds/Diplomacy/Trans_Middle</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>	
+		<SoundData>
+			<SoundID>DIPLO_TRANSOXIANA_LATE</SoundID>
+			<Filename>Sounds/Diplomacy/Trans_Late</Filename>
 			<LoadType>STREAMED</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
@@ -2330,6 +2351,27 @@
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
+		<SoundData>
+			<SoundID>DIPLO_GILGAMESH_EARLY</SoundID>
+			<Filename>Sounds/Diplomacy/Gilgamesh_Early</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>DIPLO_GILGAMESH_MIDDLE</SoundID>
+			<Filename>Sounds/Diplomacy/Gilgamesh_Middle</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>DIPLO_GILGAMESH_LATE</SoundID>
+			<Filename>Sounds/Diplomacy/Gilgamesh_Late</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>		
 		<SoundData>
 			<SoundID>DIPLO_SURYAVARAMAN_EARLY</SoundID>
 			<Filename>Sounds/Diplomacy/Suryavaraman_Early</Filename>

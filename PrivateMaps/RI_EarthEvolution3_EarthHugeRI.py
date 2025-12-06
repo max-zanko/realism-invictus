@@ -126093,7 +126093,7 @@ def generatePlotTypes():
 	
 	print "generating PlotTypes in map %d,%d"%(iNumPlotsX,iNumPlotsY)
 	
-	plotTypes = [PlotTypes.PLOT_OCEAN] * (map.getGridWidth()*map.getGridHeight())
+	plotTypes = [PlotTypes.PLOT_OCEAN] * (iNumPlotsX * iNumPlotsY)
 	
 	for x in range(iNumPlotsX):
 		for y in range(iNumPlotsY):
