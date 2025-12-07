@@ -2145,16 +2145,6 @@ The [COLOR_UNIT_TEXT]Treasure Ship[COLOR_REVERT] is a Chinese National Unit. It 
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_TAIWAN_IRON_TROOP_STRATEGY</Tag>
-		<English>Role: National Unit
-Category: Melee Unit
-Strong Against: Irregulars, Arquebusiers 
-Weak Against: Line Infantry
-
-The [COLOR_UNIT_TEXT]Iron Troop[COLOR_REVERT] is a Taiwanese National Unit. It receives free promotions "Mercenary" and "Combat I". </English>
-		<German> Not translated. </German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHINA_CHOKONU_2_STRATEGY</Tag>
 		<English>Role: National Unit
 Category: Archery Unit

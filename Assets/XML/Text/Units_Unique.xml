@@ -948,15 +948,6 @@
     </German>
   </TEXT>
   <TEXT>
-    <Tag>TXT_KEY_UNIT_TAIWAN_IRON_TROOP</Tag>
-    <English>Iron Troop</English>
-    <German>
-      <Text>Eiserner Truppier</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
     <Tag>TXT_KEY_UNIT_SOUTH_CHINA_PEN_HUO_QI</Tag>
     <English>Pen Huo Qi</English>
     <German>
