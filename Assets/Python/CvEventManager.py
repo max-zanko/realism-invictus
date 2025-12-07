@@ -591,6 +591,21 @@ class CvEventManager:
 				iResearchModifier -= 5
 			if gc.getMap().getMapScriptName().endswith("Crusades Historical Scenario.CivBeyondSwordWBSave"):
 				iResearchModifier -= 40				
+				
+			iHandicap = 2
+			iDiffCorrection = 11
+			# assume Noble by default, iDiffCorrection is the relative cost increase for each subsequent difficulty level
+			for iPlayer in range(gc.getMAX_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if pPlayer.isHuman():
+					iHandicap = pPlayer.getHandicapType()	
+					break
+					# What if there are several human players with different handicaps? No idea which bonus even applies to AI then, TBH, so we might as well leave it as per the first one we found.
+					
+			if iHandicap > 2:
+				iResearchModifier = (iResearchModifier + 100) * (100 + (iHandicap - 2) * iDiffCorrection)
+				iResearchModifier = iResearchModifier / 100 - 100
+				
 			gc.getGame().setAddedResearchModifier(iResearchModifier)
 		
 		# Generate warnings about weird starting conditions
@@ -710,28 +725,28 @@ class CvEventManager:
 								gc.getTeam(player.getTeam()).setPermanentWarPeace(gc.getPlayer(iEnglandAI).getTeam(), False)
 								gc.getTeam(gc.getPlayer(iEnglandAI).getTeam()).setPermanentWarPeace(player.getTeam(), False)
 
-		if iGameTurn == 1000 or iGameTurn == 1250 or iGameTurn == 1500 or iGameTurn == 1750 or iGameTurn == 2000 or iGameTurn == 2198:
-			iTechTier = 0
-			iExpectedTier = 0
-			if iGameTurn == 1000:
-				iExpectedTier = 19
-			elif iGameTurn == 1250:
-				iExpectedTier = 27
-			elif iGameTurn == 1500:
-				iExpectedTier = 33
-			elif iGameTurn == 1750:
-				iExpectedTier = 38
-			elif iGameTurn == 2000:
-				iExpectedTier = 42	
-			elif iGameTurn == 2198:
-				iExpectedTier = 43				
-			for iPlayer in range(gc.getMAX_PLAYERS() - 1):
-				pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
-				for j in range(gc.getNumTechInfos()):
-					if pTeam.isHasTech(j):
-						if gc.getTechInfo(j).getGridX() > iTechTier:
-							iTechTier = gc.getTechInfo(j).getGridX()
-			print ("Tech level automated assessment: turn ", iGameTurn, ", best tech tier ", iTechTier, " expected tech tier ", iExpectedTier)
+		# if iGameTurn == 1000 or iGameTurn == 1250 or iGameTurn == 1500 or iGameTurn == 1750 or iGameTurn == 2000 or iGameTurn == 2198:
+			# iTechTier = 0
+			# iExpectedTier = 0
+			# if iGameTurn == 1000:
+				# iExpectedTier = 19
+			# elif iGameTurn == 1250:
+				# iExpectedTier = 27
+			# elif iGameTurn == 1500:
+				# iExpectedTier = 33
+			# elif iGameTurn == 1750:
+				# iExpectedTier = 38
+			# elif iGameTurn == 2000:
+				# iExpectedTier = 42	
+			# elif iGameTurn == 2198:
+				# iExpectedTier = 43				
+			# for iPlayer in range(gc.getMAX_PLAYERS() - 1):
+				# pTeam = gc.getTeam(gc.getPlayer(iPlayer).getTeam())
+				# for j in range(gc.getNumTechInfos()):
+					# if pTeam.isHasTech(j):
+						# if gc.getTechInfo(j).getGridX() > iTechTier:
+							# iTechTier = gc.getTechInfo(j).getGridX()
+			# print ("Tech level automated assessment: turn ", iGameTurn, ", best tech tier ", iTechTier, " expected tech tier ", iExpectedTier)
 		
 	def onBeginPlayerTurn(self, argsList):
 		'Called at the beginning of a players turn'
