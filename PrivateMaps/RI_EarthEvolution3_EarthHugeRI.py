@@ -125736,8 +125736,8 @@ def prepareMap():
 	file.close()
 	
 	# Updated map dimensions from the .WBS file
-	sizeX = 210
-	sizeY = 90
+	sizeX = 208
+	sizeY = 88
 	
 	mapsize = (sizeX,sizeY)
 
@@ -126093,7 +126093,7 @@ def generatePlotTypes():
 	
 	print "generating PlotTypes in map %d,%d"%(iNumPlotsX,iNumPlotsY)
 	
-	plotTypes = [PlotTypes.PLOT_OCEAN] * (iNumPlotsX * iNumPlotsY)
+	plotTypes = [PlotTypes.PLOT_OCEAN] * (map.getGridWidth()*map.getGridHeight())
 	
 	for x in range(iNumPlotsX):
 		for y in range(iNumPlotsY):

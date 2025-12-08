@@ -590,10 +590,20 @@ class CvEventManager:
 			if gc.getMap().getMapScriptName().endswith("Triassic Period Earth Map Scenario.CivBeyondSwordWBSave"):
 				iResearchModifier -= 5
 			if gc.getMap().getMapScriptName().endswith("Crusades Historical Scenario.CivBeyondSwordWBSave"):
-				iResearchModifier -= 40				
+				iResearchModifier -= 40
+			if gc.getMap().getMapScriptName().endswith("Totestra"):
+				iResearchModifier += 10	
+				
+			if not gc.getMap().getMapScriptName().endswith("Scenario.CivBeyondSwordWBSave"):
+				iNumPlayerFactor = 10
+				iNumPlayersTimes100 = CyGame().getInitialNumPlayers() * 100 / gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers()
+				
+				if iNumPlayersTimes100 > 100:
+					iResearchModifier = (iResearchModifier + 100) * (100 + ((iNumPlayersTimes100 - 100) * iNumPlayerFactor / 100)) 
+					iResearchModifier = iResearchModifier / 100 - 100				
 				
 			iHandicap = 2
-			iDiffCorrection = 11
+			iDiffCorrection = 12
 			# assume Noble by default, iDiffCorrection is the relative cost increase for each subsequent difficulty level
 			for iPlayer in range(gc.getMAX_PLAYERS()):
 				pPlayer = gc.getPlayer(iPlayer)
@@ -607,6 +617,7 @@ class CvEventManager:
 				iResearchModifier = iResearchModifier / 100 - 100
 				
 			gc.getGame().setAddedResearchModifier(iResearchModifier)
+			print ("Tech speed assessment. Mapscript: ", gc.getMap().getMapScriptName(), ", total modifier ", iResearchModifier)
 		
 		# Generate warnings about weird starting conditions
 		errorText = ""
