@@ -254,6 +254,7 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_bHills = false;
 	m_bNOfRiver = false;
 	m_bWOfRiver = false;
+	m_bIsthmus = false;
 	m_bIrrigated = false;
 	m_bPotentialCityWork = false;
 	m_bShowCitySymbols = false;
@@ -10559,6 +10560,8 @@ void CvPlot::read(FDataStreamBase* pStream)
 	pStream->Read(&bVal);
 	m_bWOfRiver = bVal;
 	pStream->Read(&bVal);
+	m_bIsthmus = bVal;
+	pStream->Read(&bVal);	
 	m_bIrrigated = bVal;
 	pStream->Read(&bVal);
 	m_bPotentialCityWork = bVal;
@@ -10885,6 +10888,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 	pStream->Write(m_bHills);
 	pStream->Write(m_bNOfRiver);
 	pStream->Write(m_bWOfRiver);
+	pStream->Write(m_bIsthmus);	
 	pStream->Write(m_bIrrigated);
 	pStream->Write(m_bPotentialCityWork);
 	// m_bShowCitySymbols not saved

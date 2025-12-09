@@ -1024,6 +1024,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iBuildingGoodHealth = 0;
 	m_iBuildingBadHealth = 0;
 	m_iExtraHappiness = 0;
+	m_iGlobalBuildingSeparatism = 0;	
 	m_iBuildingHappiness = 0;
 	m_iLargestCityHappiness = 0;
 	m_iWarWearinessPercentAnger = 0;
@@ -8623,6 +8624,7 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pAr
 	changeGlobalEpidemicModifier(GC.getBuildingInfo(eBuilding).getGlobalEpidemicModifier() * iChange);
 	// MOD - END - Epidemics
 	pArea->changeBuildingHappiness(getID(), (GC.getBuildingInfo(eBuilding).getAreaHappiness() * iChange));
+	changeGlobalBuildingSeparatism(GC.getBuildingInfo(eBuilding).getGlobalSeparatism() * iChange);
 	changeBuildingHappiness(GC.getBuildingInfo(eBuilding).getGlobalHappiness() * iChange);
 	changeWorkerSpeedModifier(GC.getBuildingInfo(eBuilding).getWorkerSpeedModifier() * iChange);
 	changeSpaceProductionModifier(GC.getBuildingInfo(eBuilding).getGlobalSpaceProductionModifier() * iChange);
@@ -12279,6 +12281,20 @@ void CvPlayer::changeBuildingHappiness(int iChange)
 		m_iBuildingHappiness = (m_iBuildingHappiness + iChange);
 
 		AI_makeAssignWorkDirty();
+	}
+}
+
+int CvPlayer::getGlobalBuildingSeparatism() const
+{
+	return m_iGlobalBuildingSeparatism;
+}
+
+
+void CvPlayer::changeGlobalBuildingSeparatism(int iChange)
+{
+	if (iChange != 0)
+	{
+		m_iGlobalBuildingSeparatism = (m_iGlobalBuildingSeparatism + iChange);
 	}
 }
 
@@ -21261,6 +21277,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iBuildingGoodHealth);
 	pStream->Read(&m_iBuildingBadHealth);
 	pStream->Read(&m_iExtraHappiness);
+	pStream->Read(&m_iGlobalBuildingSeparatism);	
 	pStream->Read(&m_iBuildingHappiness);
 	pStream->Read(&m_iLargestCityHappiness);
 	pStream->Read(&m_iWarWearinessPercentAnger);
@@ -21917,6 +21934,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iBuildingGoodHealth);
 	pStream->Write(m_iBuildingBadHealth);
 	pStream->Write(m_iExtraHappiness);
+	pStream->Write(m_iGlobalBuildingSeparatism);	
 	pStream->Write(m_iBuildingHappiness);
 	pStream->Write(m_iLargestCityHappiness);
 	pStream->Write(m_iWarWearinessPercentAnger);

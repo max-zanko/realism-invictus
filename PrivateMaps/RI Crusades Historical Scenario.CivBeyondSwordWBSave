@@ -8835,7 +8835,7 @@ aVEudaemon
 p613
 aVPolonnaruwa
 p614
-aVKumbi Saleh
+aVKoumbi Saleh
 p615
 aVTimbuktu
 p616
@@ -9000,7 +9000,7 @@ BeginPlayer
 	CivDesc=Kingdoms of Hispania
 	CivShortDesc=Hispania
 	CivAdjective=Hispanian
-	FlagDecal=Art/Interface/TeamColor/spain_rep.dds
+	FlagDecal=Art/Interface/TeamColor/spain_con.dds
 	WhiteFlag=1
 	CivType=CIVILIZATION_SPAIN
 	Color=PLAYERCOLOR_YELLOW
@@ -59727,7 +59727,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=77, (Barbarian)
-		CityName=Kumbi Saleh
+		CityName=Koumbi Saleh
 		CityPopulation=2
 		BuildingType=BUILDING_PALISSADES
 		BuildingType=BUILDING_GRANARY

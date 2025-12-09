@@ -751,6 +751,9 @@ public:
 	int getExtraHappiness() const;																																						// Exposed to Python
 	void changeExtraHappiness(int iChange);
 
+	int getGlobalBuildingSeparatism() const;
+	void changeGlobalBuildingSeparatism(int iChange);
+
 	int getBuildingHappiness() const;																																					// Exposed to Python
 	void changeBuildingHappiness(int iChange);
 
@@ -1588,6 +1591,7 @@ protected:
 	int m_iBuildingGoodHealth;
 	int m_iBuildingBadHealth;
 	int m_iExtraHappiness;
+	int m_iGlobalBuildingSeparatism;
 	int m_iBuildingHappiness;
 	int m_iLargestCityHappiness;
 	int m_iWarWearinessPercentAnger;

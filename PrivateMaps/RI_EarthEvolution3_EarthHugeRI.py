@@ -125743,6 +125743,7 @@ def prepareMap():
 
 	# Civilization starting locations from the .WBS file for playable civs
 	civs = {
+		"CIVILIZATION_AMERICA": (180,61),
 		"CIVILIZATION_EGYPT": (37, 44),
 		"CIVILIZATION_INDIA": (70, 51),
 		"CIVILIZATION_CHINA": (96, 62),

@@ -19999,6 +19999,11 @@ int CvCity::getCitySeparatismBuildingsNegative() const
 		}
 	}
 	
+	if (GET_PLAYER(getOwnerINLINE()).getGlobalBuildingSeparatism() > 0)
+	{
+		iBuildingNeg += GET_PLAYER(getOwnerINLINE()).getGlobalBuildingSeparatism();
+	}	
+	
 	return iBuildingNeg;
 }
 
@@ -20092,6 +20097,11 @@ int CvCity::getCitySeparatismBuildingsPositive() const
 				iBuildingPos += getNumActiveBuilding(eLoopBuilding) * GC.getBuildingInfo(eLoopBuilding).getSeparatism();
 			}
 		}
+	}
+	
+	if (GET_PLAYER(getOwnerINLINE()).getGlobalBuildingSeparatism() < 0)
+	{
+		iBuildingPos += GET_PLAYER(getOwnerINLINE()).getGlobalBuildingSeparatism();
 	}
 	
 	return iBuildingPos;

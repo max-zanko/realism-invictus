@@ -9843,7 +9843,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PADDLEWHEELER</Description>
 			<Civilopedia>TXT_KEY_UNIT_PADDLEWHEELER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_TRANSPORT_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PADDLEWHEELER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -10040,7 +10040,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PADDLEWHEELER_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_PADDLEWHEELER_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_TRANSPORT_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PADDLEWHEELER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -17255,7 +17255,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_GUNBOAT</Description>
 			<Civilopedia>TXT_KEY_UNIT_GUNBOAT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CORVETTE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_GUNBOAT_AMERICA_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -17655,7 +17655,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_TORPEDO_BOAT</Description>
 			<Civilopedia>TXT_KEY_UNIT_TORPEDO_BOAT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CORVETTE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_TORPEDO_BOAT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -28301,7 +28301,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ESCORT</Description>
 			<Civilopedia>TXT_KEY_UNIT_ESCORT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_DESTROYER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_ESCORT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -28503,7 +28503,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ESCORT_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_ESCORT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_DESTROYER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_ESCORT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -28705,7 +28705,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ESCORT_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_ESCORT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_DESTROYER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_ESCORT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -28907,7 +28907,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ESCORT_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_ESCORT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_DESTROYER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_ESCORT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -29109,7 +29109,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ESCORT_GERMAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_ESCORT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_DESTROYER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_ESCORT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -29311,7 +29311,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ESCORT_JAPAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_ESCORT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_DESTROYER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_ESCORT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -29513,7 +29513,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ESCORT_ROME</Description>
 			<Civilopedia>TXT_KEY_UNIT_ESCORT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_DESTROYER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_ESCORT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -29715,7 +29715,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_ESCORT_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_ESCORT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_DESTROYER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_ESCORT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -37885,7 +37885,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_HEAVY_CRUISER</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_CRUISER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CRUISER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HEAVY_CRUISER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -38107,7 +38107,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_HEAVY_CRUISER_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_CRUISER_ENGLAND_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CRUISER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HEAVY_CRUISER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -38303,7 +38303,7 @@
 			<Class>UNITCLASS_HEAVY_CRUISER</Class>
 			<Type>UNIT_HEAVY_CRUISER_FRANCE</Type>
 			<UniqueNames>
-				<UniqueName>La Galissoni�re</UniqueName>
+				<UniqueName>La Galissoni re</UniqueName>
 				<UniqueName>Montcalm</UniqueName>
 				<UniqueName>Georges Leygues</UniqueName>
 				<UniqueName>Jean de Vienne</UniqueName>
@@ -38321,7 +38321,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_HEAVY_CRUISER_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_CRUISER_FRANCE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CRUISER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HEAVY_CRUISER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -38535,7 +38535,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_HEAVY_CRUISER_GERMAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_CRUISER_GERMAN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CRUISER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HEAVY_CRUISER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -38755,7 +38755,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_HEAVY_CRUISER_JAPAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_CRUISER_JAPAN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CRUISER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HEAVY_CRUISER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -38963,7 +38963,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_HEAVY_CRUISER_POLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_CRUISER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CRUISER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_HEAVY_CRUISER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -41733,7 +41733,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_EARLY_BATTLESHIP</Description>
 			<Civilopedia>TXT_KEY_UNIT_EARLY_BATTLESHIP_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_EARLY_BATTLESHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -41933,7 +41933,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_EARLY_BATTLESHIP_CHINA</Description>
 			<Civilopedia>TXT_KEY_UNIT_EARLY_BATTLESHIP_CHINA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_EARLY_BATTLESHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -42133,7 +42133,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_EARLY_BATTLESHIP_JAPAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_EARLY_BATTLESHIP_CHINA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_EARLY_BATTLESHIP_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -42537,7 +42537,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -42759,7 +42759,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_AMERICA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -42985,7 +42985,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_ENGLAND_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -43197,7 +43197,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -43419,7 +43419,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT_GERMAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_GERMAN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -43627,7 +43627,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT_HUNGARY</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -43853,7 +43853,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT_JAPAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_JAPAN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -44074,7 +44074,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT_ROME</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -44300,7 +44300,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -44507,7 +44507,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT_SPAIN</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -44717,7 +44717,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_PREDREADNOUGHT_AUSTRIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_PREDREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_PREDREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -44925,7 +44925,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_DREADNOUGHT</Description>
 			<Civilopedia>TXT_KEY_UNIT_DREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_DREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -45141,7 +45141,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_DREADNOUGHT_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_DREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_DREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -45357,7 +45357,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_DREADNOUGHT_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_DREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_DREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -45574,7 +45574,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_DREADNOUGHT_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_DREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_DREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -45790,7 +45790,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_DREADNOUGHT_GERMAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_DREADNOUGHT_GERMAN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_DREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -45998,7 +45998,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_DREADNOUGHT_HUNGARY</Description>
 			<Civilopedia>TXT_KEY_UNIT_DREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_DREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -46214,7 +46214,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_DREADNOUGHT_JAPAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_DREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_DREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -46430,7 +46430,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_DREADNOUGHT_ROME</Description>
 			<Civilopedia>TXT_KEY_UNIT_DREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_DREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -46646,7 +46646,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_DREADNOUGHT_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_DREADNOUGHT_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_BATTLESHIP_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_DREADNOUGHT_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -49896,7 +49896,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_NUCLEAR_CARRIER</Description>
 			<Civilopedia>TXT_KEY_UNIT_NUCLEAR_CARRIER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CARRIER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_NUCLEAR_CARRIER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -50095,7 +50095,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_NUCLEAR_CARRIER_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_NUCLEAR_CARRIER_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CARRIER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_NUCLEAR_CARRIER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -50283,7 +50283,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_NUCLEAR_CARRIER_CHINA</Description>
 			<Civilopedia>TXT_KEY_UNIT_NUCLEAR_CARRIER_CHINA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CARRIER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_NUCLEAR_CARRIER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -50480,7 +50480,7 @@
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_NUCLEAR_CARRIER_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_NUCLEAR_CARRIER_RUSSIA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_CARRIER_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_NUCLEAR_CARRIER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -50675,7 +50675,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COASTAL_SUBMARINE</Description>
 			<Civilopedia>TXT_KEY_UNIT_SUBMARINE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COASTAL_SUBMARINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -50895,7 +50895,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COASTAL_SUBMARINE_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_SUBMARINE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COASTAL_SUBMARINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -51125,7 +51125,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COASTAL_SUBMARINE_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_SUBMARINE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COASTAL_SUBMARINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
@@ -51352,7 +51352,7 @@
 			<SeeInvisible>INVISIBLE_SUBMARINE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_COASTAL_SUBMARINE_GERMAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_COASTAL_SUBMARINE_GERMAN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_UNIT_COASTAL_SUBMARINE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>
