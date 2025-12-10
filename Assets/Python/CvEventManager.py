@@ -616,7 +616,7 @@ class CvEventManager:
 				iResearchModifier = (iResearchModifier + 100) * (100 + (iHandicap - 2) * iDiffCorrection)
 				iResearchModifier = iResearchModifier / 100 - 100
 				
-			# gc.getGame().setAddedResearchModifier(iResearchModifier)
+			gc.getGame().setAddedResearchModifier(iResearchModifier)
 			# print ("Tech speed assessment. Mapscript: ", gc.getMap().getMapScriptName(), ", total modifier ", iResearchModifier)
 		
 		# Generate warnings about weird starting conditions

@@ -1938,7 +1938,7 @@
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
 			<iHealRateChange>0</iHealRateChange>
 			<iSeparatism>0</iSeparatism>
-			<iGlobalSeparatism>-25</iGlobalSeparatism>
+			<iGlobalSeparatism>-15</iGlobalSeparatism>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
