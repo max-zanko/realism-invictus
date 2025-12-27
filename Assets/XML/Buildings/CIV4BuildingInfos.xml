@@ -79379,7 +79379,7 @@
 			<ObsoleteSafeCommerceChanges/>
 			<CommerceChangeDoubleTimes/>
 			<CommerceModifiers>
-				<iCommerce>20</iCommerce>
+				<iCommerce>15</iCommerce>
 			</CommerceModifiers>
 			<GlobalCommerceModifiers/>
 			<AllSpecialistCommerces/>
@@ -79577,7 +79577,7 @@
 			<ObsoleteSafeCommerceChanges/>
 			<CommerceChangeDoubleTimes/>
 			<CommerceModifiers>
-				<iCommerce>30</iCommerce>
+				<iCommerce>25</iCommerce>
 			</CommerceModifiers>
 			<GlobalCommerceModifiers/>
 			<AllSpecialistCommerces/>
@@ -79775,7 +79775,7 @@
 			<ObsoleteSafeCommerceChanges/>
 			<CommerceChangeDoubleTimes/>
 			<CommerceModifiers>
-				<iCommerce>45</iCommerce>
+				<iCommerce>40</iCommerce>
 			</CommerceModifiers>
 			<GlobalCommerceModifiers/>
 			<AllSpecialistCommerces/>

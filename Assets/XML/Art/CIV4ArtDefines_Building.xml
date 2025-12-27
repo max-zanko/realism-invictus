@@ -8760,7 +8760,7 @@
 			<LSystem>LSYSTEM_COUNTING</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>0.5</fScale>
-			<fInterfaceScale>0.5</fInterfaceScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pluto_counting/count_gen.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/pluto_count.dds</Button>
@@ -8770,7 +8770,7 @@
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>10.5</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Pluto_Invest/BankEuropean1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Pluto_invest.dds</Button>
