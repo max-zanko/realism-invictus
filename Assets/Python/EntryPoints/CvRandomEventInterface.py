@@ -795,6 +795,9 @@ def canApplyVolcano1(argsList):
 def applyVolcano1(argsList):
 	iEvent = argsList[0]
 	kTriggeredData = argsList[1]
+
+	iRuins = gc.getInfoTypeForString("IMPROVEMENT_CITY_RUINS")
+	iVolcano = gc.getInfoTypeForString("IMPROVEMENT_VOLCANO")
 	
 	listPlots = []
 	for iDX in range(-1, 2):
@@ -803,7 +806,8 @@ def applyVolcano1(argsList):
 			if not loopPlot.isNone():
 				if (iDX != 0 or iDY != 0):
 					if loopPlot.getImprovementType() != -1:
-						listPlots.append(loopPlot)
+						if loopPlot.getImprovementType() != iVolcano:
+							listPlots.append(loopPlot)
 					
 	listRuins = []
 	## K-Mod: I don't think cottages and hamlets are big enough to leave "city ruins"
@@ -811,9 +815,6 @@ def applyVolcano1(argsList):
 	#listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_HAMLET"))
 	listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_VILLAGE"))
 	listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_TOWN"))
-	
-	iRuins = gc.getInfoTypeForString("IMPROVEMENT_CITY_RUINS")
-	iVolcano = gc.getInfoTypeForString("IMPROVEMENT_VOLCANO")
 	
 	gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY).setImprovementType(iVolcano)
 	print "VOLCANO PLACED"

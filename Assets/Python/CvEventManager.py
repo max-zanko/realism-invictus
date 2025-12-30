@@ -591,6 +591,10 @@ class CvEventManager:
 				iResearchModifier -= 5
 			if gc.getMap().getMapScriptName().endswith("Crusades Historical Scenario.CivBeyondSwordWBSave"):
 				iResearchModifier -= 30
+			if gc.getMap().getMapScriptName().endswith("RI Huge World Map Scenario.CivBeyondSwordWBSave"):
+				iResearchModifier += 5
+			if gc.getMap().getMapScriptName().endswith("RI Huge Europe Map Scenario.CivBeyondSwordWBSave"):
+				iResearchModifier += 5								
 			if gc.getMap().getMapScriptName().endswith("Totestra"):
 				iResearchModifier += 10	
 			if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_TECH_TRADING):

@@ -1146,7 +1146,6 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_GUILDS</PrereqTech>
-				<PrereqTech>TECH_ARCHERY</PrereqTech>
 				<PrereqTech>TECH_SIEGECRAFT</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_ARCHERY_TRAINING_QUOTE</Quote>
@@ -13236,6 +13235,7 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_FORTIFICATION</PrereqTech>
+				<PrereqTech>TECH_ARCHERY</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_SIEGECRAFT_QUOTE</Quote>
 			<Sound>AS2D_TECH_Siegedraft</Sound>

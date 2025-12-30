@@ -3,7 +3,6 @@ bLoadSpecial=1
 Version=11
 BeginGame
 	Era=ERA_ANCIENT
-	Speed=GAMESPEED_REALISM
 	Calendar=CALENDAR_DEFAULT
 	Option=GAMEOPTION_FLIPPING_AFTER_CONQUEST
 	Option=GAMEOPTION_RAGING_BARBARIANS
@@ -23,7 +22,6 @@ BeginGame
 	Victory=VICTORY_SPACE_RACE
 	Victory=VICTORY_DIPLOMATIC
 	GameTurn=0
-	MaxTurns=2200
 	MaxCityElimination=0
 	NumAdvancedStartPoints=1440
 	TargetScore=0
