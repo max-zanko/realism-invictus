@@ -28750,10 +28750,20 @@
 				<iMeleeWaveSize>3</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
-					<iRequired>3</iRequired>
+					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_ROME</EarlyArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SPEARMAN_ROME_MED</MiddleArtDefineTag>
 				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_ROME</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SPEARMAN_ROME_MED1</MiddleArtDefineTag>
+				</UnitMeshGroup>	
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_ROME</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SPEARMAN_ROME_MED2</MiddleArtDefineTag>
+				</UnitMeshGroup>				
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
 			<HotKey/>

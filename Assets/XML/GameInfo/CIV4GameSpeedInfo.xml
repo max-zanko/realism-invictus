@@ -13,9 +13,9 @@
 			<Help>TXT_KEY_GAMESPEED_REALISM_HELP</Help>
 			<iGrowthPercent>200</iGrowthPercent>
 			<iTrainPercent>160</iTrainPercent>
-			<iConstructPercent>200</iConstructPercent>
+			<iConstructPercent>240</iConstructPercent>
 			<iCreatePercent>150</iCreatePercent>
-			<iResearchPercent>275</iResearchPercent>
+			<iResearchPercent>325</iResearchPercent>
 			<iBuildPercent>250</iBuildPercent>
 			<iImprovementPercent>150</iImprovementPercent>
 			<iGreatPeoplePercent>150</iGreatPeoplePercent>
@@ -84,9 +84,9 @@
 			<Help>TXT_KEY_GAMESPEED_REALISM_HELP</Help>
 			<iGrowthPercent>300</iGrowthPercent>
 			<iTrainPercent>240</iTrainPercent>
-			<iConstructPercent>300</iConstructPercent>
+			<iConstructPercent>360</iConstructPercent>
 			<iCreatePercent>225</iCreatePercent>
-			<iResearchPercent>460</iResearchPercent>
+			<iResearchPercent>540</iResearchPercent>
 			<iBuildPercent>375</iBuildPercent>
 			<iImprovementPercent>225</iImprovementPercent>
 			<iGreatPeoplePercent>225</iGreatPeoplePercent>
@@ -151,9 +151,9 @@
 			<Help>TXT_KEY_GAMESPEED_SEMI_HELP</Help>
 			<iGrowthPercent>150</iGrowthPercent>
 			<iTrainPercent>120</iTrainPercent>
-			<iConstructPercent>150</iConstructPercent>
+			<iConstructPercent>180</iConstructPercent>
 			<iCreatePercent>115</iCreatePercent>
-			<iResearchPercent>235</iResearchPercent>
+			<iResearchPercent>275</iResearchPercent>
 			<iBuildPercent>190</iBuildPercent>
 			<iImprovementPercent>115</iImprovementPercent>
 			<iGreatPeoplePercent>115</iGreatPeoplePercent>
@@ -218,9 +218,9 @@
 			<Help>TXT_KEY_GAMESPEED_DOUBLE_HELP</Help>
 			<iGrowthPercent>100</iGrowthPercent>
 			<iTrainPercent>80</iTrainPercent>
-			<iConstructPercent>100</iConstructPercent>
+			<iConstructPercent>120</iConstructPercent>
 			<iCreatePercent>75</iCreatePercent>
-			<iResearchPercent>155</iResearchPercent>
+			<iResearchPercent>185</iResearchPercent>
 			<iBuildPercent>125</iBuildPercent>
 			<iImprovementPercent>75</iImprovementPercent>
 			<iGreatPeoplePercent>75</iGreatPeoplePercent>
@@ -289,9 +289,9 @@
 			<Help>TXT_KEY_GAMESPEED_RC_HELP</Help>
 			<iGrowthPercent>40</iGrowthPercent>
 			<iTrainPercent>32</iTrainPercent>
-			<iConstructPercent>40</iConstructPercent>
+			<iConstructPercent>48</iConstructPercent>
 			<iCreatePercent>30</iCreatePercent>
-			<iResearchPercent>62</iResearchPercent>
+			<iResearchPercent>72</iResearchPercent>
 			<iBuildPercent>50</iBuildPercent>
 			<iImprovementPercent>30</iImprovementPercent>
 			<iGreatPeoplePercent>30</iGreatPeoplePercent>

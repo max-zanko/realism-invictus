@@ -5593,7 +5593,7 @@ void CvTeamAI::AI_doWar()
 					}
 				}
 
-				if (((bAreaValid && iEnemyPowerPercent < 140) || (!bShareValid && iEnemyPowerPercent < 110) || GET_TEAM(eLoopTeam).AI_getLowestVictoryCountdown() >= 0) &&
+				if (((bAreaValid && iEnemyPowerPercent < 135) || (!bShareValid && iEnemyPowerPercent < 110) || GET_TEAM(eLoopTeam).AI_getLowestVictoryCountdown() >= 0) &&
 					AI_startWarVal(eLoopTeam, WARPLAN_TOTAL) > 0) // K-Mod. Last chance to change our mind if circumstances have changed
 				{
 					if( gTeamLogLevel >= 1 )

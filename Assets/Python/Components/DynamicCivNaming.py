@@ -2914,7 +2914,7 @@ class DynamicCivNaming:
 				sFlag = sFlag[:-7] + lNewName[5] + ".dds"
 		else:
 			sFlag = sFlag[:-7] + "def.dds"
-			gc.getPlayer(iPlayer).setWhiteFlag(true)
+			lNewName[6] = 1
 		
 		if (iCivCounter == 1) and (str(sFlagY) == str(sFlag)):
 			print ("Second Civ Flag Created")

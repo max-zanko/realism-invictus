@@ -12486,15 +12486,23 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		}
 		else
 		{
-			if (kBuilding.getTimer() == GC.getGameINLINE().getGameTurn() + pCity->getBuildingOriginalTurn(eBuilding))
+			if (pCity->getBuildingOriginalTurn(eBuilding) == 0)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TIMER_THIS", kBuilding.getTimer()));
-			}
-			else
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TIMER_PEDIA", kBuilding.getTimer()));				
+			}	
+			else 
 			{
-				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TIMER", kBuilding.getTimer(), (kBuilding.getTimer()) - GC.getGameINLINE().getGameTurn() + pCity->getBuildingOriginalTurn(eBuilding)));
+				if (kBuilding.getTimer() == GC.getGameINLINE().getGameTurn() + pCity->getBuildingOriginalTurn(eBuilding))
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TIMER_THIS", kBuilding.getTimer()));
+				}
+				else
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TIMER", kBuilding.getTimer(), (kBuilding.getTimer()) - GC.getGameINLINE().getGameTurn() + pCity->getBuildingOriginalTurn(eBuilding)));
+				}
 			}
 		}
 	}
