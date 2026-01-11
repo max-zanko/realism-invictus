@@ -964,6 +964,20 @@ public:
 	DllExport int getPlayerTextColorB() const;																												// Exposed to Python									
 	int getPlayerTextColorA() const;																												// Exposed to Python									
 																																									
+/* 	int getTotalExtraTerrainYieldValue(TerrainTypes eIndex) const; */
+	int getTotalExtraFeatureYieldValue(FeatureTypes eIndex) const;
+	int getTotalExtraBonusYieldValue(BonusTypes eIndex) const;	
+	int getImprovementYieldTotal(ImprovementTypes eIndex) const;
+/* 	void setTotalExtraTerrainYieldValue(TerrainTypes eIndex, int iChange); */
+	void setTotalExtraFeatureYieldValue(FeatureTypes eIndex, int iChange);
+	void setTotalExtraBonusYieldValue(BonusTypes eIndex, int iChange);	
+	void recalculateTotalExtraYieldValues();
+	void recalculateImprovementYieldValues();
+																																									
+	int getPotentialSeaPlotYield(YieldTypes eIndex) const;
+	void setPotentialSeaPlotYield(YieldTypes eIndex, int iChange);
+	void changePotentialSeaPlotYield(YieldTypes eIndex, int iChange);
+
 	int getSeaPlotYield(YieldTypes eIndex) const;																											// Exposed to Python
 	void changeSeaPlotYield(YieldTypes eIndex, int iChange);
 
@@ -1720,6 +1734,11 @@ protected:
 	PlayerTypes m_eParent;
 	TeamTypes m_eTeamType;
 
+/* 	int* m_aiTotalExtraTerrainYields; */
+	int* m_aiTotalExtraFeatureYields;
+	int* m_aiTotalExtraBonusYields;	
+	int* m_aiImprovementYields;	
+	int* m_aiPotentialSeaPlotYield;	
 	int* m_aiSeaPlotYield;
 	int* m_aiYieldRateModifier;
 	int* m_aiCapitalYieldRateModifier;

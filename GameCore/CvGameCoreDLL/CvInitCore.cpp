@@ -1538,6 +1538,7 @@ void CvInitCore::setCiv(PlayerTypes eID, CivilizationTypes eCiv)
 
 			// MOD - START - Player Build Caching
 			GET_PLAYER(eID).updateBuildCache();
+			GET_PLAYER(eID).recalculateTotalExtraYieldValues();
 			// MOD - END - Player Build Caching
 		}
 	}

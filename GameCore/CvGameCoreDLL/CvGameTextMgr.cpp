@@ -5501,6 +5501,43 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 
 		szTempBuffer.Format(L"\nFound Value: %d, (%d, %d)", iActualFoundValue, iCalcFoundValue, iStartingFoundValue);
 		szString.append(szTempBuffer);
+		
+		int iBest = 0;
+		int iPotentialBest = 0;
+		
+		for (int iImprovement = 0; iImprovement < GC.getNumImprovementInfos(); ++iImprovement)
+		{
+			CvImprovementInfo& kImprovement = GC.getImprovementInfo((ImprovementTypes)iImprovement);
+			if (GET_PLAYER(eActivePlayer).canProduceImprovement((ImprovementTypes)iImprovement))
+			{
+				if (pPlot->canHaveImprovement((ImprovementTypes)iImprovement)) 
+				{				
+					iPotentialBest = GET_PLAYER(eActivePlayer).getImprovementYieldTotal((ImprovementTypes)iImprovement);
+					iBest = std::max(iBest,iPotentialBest);
+				}
+			}
+		}						
+		
+		if(pPlot->isWater())
+		{		
+			szTempBuffer.Format(L"\nSea Potential Yield: Food %d, Prod %d, Com %d", GET_PLAYER(eActivePlayer).getPotentialSeaPlotYield(YIELD_FOOD),GET_PLAYER(eActivePlayer).getPotentialSeaPlotYield(YIELD_PRODUCTION),GET_PLAYER(eActivePlayer).getPotentialSeaPlotYield(YIELD_COMMERCE));
+			szString.append(szTempBuffer);	
+		}
+
+		if(pPlot->getFeatureType() != NO_FEATURE)
+		{		
+			szTempBuffer.Format(L"\nFeature Improved Yield: %d", GET_PLAYER(eActivePlayer).getTotalExtraFeatureYieldValue(pPlot->getFeatureType()));
+			szString.append(szTempBuffer);		
+		}
+		
+		if(pPlot->getBonusType() != NO_BONUS)
+		{		
+			szTempBuffer.Format(L"\nBonus Improved Yield: %d", GET_PLAYER(eActivePlayer).getTotalExtraBonusYieldValue(pPlot->getBonusType()));
+			szString.append(szTempBuffer);		
+		}		
+
+		szTempBuffer.Format(L"\nTEST");
+		szString.append(szTempBuffer);
 
 		CvCity* pWorkingCity = pPlot->getWorkingCity();
 		if (NULL != pWorkingCity)

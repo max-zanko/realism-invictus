@@ -40,6 +40,7 @@
 
 CvPlayer::CvPlayer()
 {
+	m_aiPotentialSeaPlotYield = new int[NUM_YIELD_TYPES];
 	m_aiSeaPlotYield = new int[NUM_YIELD_TYPES];
 	m_aiYieldRateModifier = new int[NUM_YIELD_TYPES];
 	m_aiCapitalYieldRateModifier = new int[NUM_YIELD_TYPES];
@@ -84,6 +85,10 @@ CvPlayer::CvPlayer()
 	m_abFeatAccomplished = new bool[NUM_FEAT_TYPES];
 	m_abOptions = new bool[NUM_PLAYEROPTION_TYPES];
 
+/* 	m_aiTotalExtraTerrainYields = NULL; */
+	m_aiTotalExtraFeatureYields = NULL;
+	m_aiTotalExtraBonusYields = NULL;
+	m_aiImprovementYields = NULL;
 	m_paiBonusExport = NULL;
 	m_paiBonusImport = NULL;
 	m_paiBonusIndustrial = NULL;	
@@ -179,6 +184,11 @@ CvPlayer::~CvPlayer()
 {
 	uninit();
 
+/* 	SAFE_DELETE_ARRAY(m_aiTotalExtraTerrainYields); */
+	SAFE_DELETE_ARRAY(m_aiTotalExtraFeatureYields);
+	SAFE_DELETE_ARRAY(m_aiTotalExtraBonusYields);
+	SAFE_DELETE_ARRAY(m_aiImprovementYields);
+	SAFE_DELETE_ARRAY(m_aiPotentialSeaPlotYield);	
 	SAFE_DELETE_ARRAY(m_aiSeaPlotYield);
 	SAFE_DELETE_ARRAY(m_aiYieldRateModifier);
 	SAFE_DELETE_ARRAY(m_aiCapitalYieldRateModifier);
@@ -255,6 +265,7 @@ void CvPlayer::init(PlayerTypes eID)
 	// Init other game data
 	FAssert(getTeam() != NO_TEAM);
 	GET_TEAM(getTeam()).changeNumMembers(1);
+
 
 	if ((GC.getInitCore().getSlotStatus(getID()) == SS_TAKEN) || (GC.getInitCore().getSlotStatus(getID()) == SS_COMPUTER))
 	{
@@ -472,6 +483,8 @@ void CvPlayer::init(PlayerTypes eID)
 				}
 			}
 		}
+		
+		recalculateTotalExtraYieldValues();
 	}
 
 	AI_init();
@@ -825,6 +838,10 @@ void CvPlayer::resetPlotAndCityData( )
 
 void CvPlayer::uninit()
 {
+/* 	SAFE_DELETE_ARRAY(m_aiTotalExtraTerrainYields); */
+    SAFE_DELETE_ARRAY(m_aiTotalExtraFeatureYields);
+    SAFE_DELETE_ARRAY(m_aiTotalExtraBonusYields);
+    SAFE_DELETE_ARRAY(m_aiImprovementYields);
 	SAFE_DELETE_ARRAY(m_paiBonusExport);
 	SAFE_DELETE_ARRAY(m_paiBonusImport);
 	SAFE_DELETE_ARRAY(m_paiBonusIndustrial);	
@@ -1163,6 +1180,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 
 	for (iI = 0; iI < NUM_YIELD_TYPES; iI++)
 	{
+		m_aiPotentialSeaPlotYield[iI] = 0;		
 		m_aiSeaPlotYield[iI] = 0;
 		m_aiYieldRateModifier[iI] = 0;
 		m_aiCapitalYieldRateModifier[iI] = 0;
@@ -1246,7 +1264,36 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 
 	if (!bConstructorCall)
 	{
-		FAssertMsg(0 < GC.getNumBonusInfos(), "GC.getNumBonusInfos() is not greater than zero but it is used to allocate memory in CvPlayer::reset");
+		
+	/*     FAssertMsg(m_aiTotalExtraTerrainYields == NULL, "about to leak memory, CvPlayer::m_aiTotalExtraTerrainYields");
+		m_aiTotalExtraTerrainYields = new int[GC.getNumTerrainInfos()];
+		for (iI = 0; iI < GC.getNumTerrainInfos(); iI++)
+		{
+			m_aiTotalExtraTerrainYields[iI] = 0;
+		} */
+		
+		FAssertMsg(m_aiTotalExtraFeatureYields == NULL, "about to leak memory, CvPlayer::m_aiTotalExtraFeatureYields");
+		m_aiTotalExtraFeatureYields = new int[GC.getNumFeatureInfos()];
+		for (iI = 0; iI < GC.getNumFeatureInfos(); iI++)
+		{
+			m_aiTotalExtraFeatureYields[iI] = 0;
+		}
+		
+		FAssertMsg(m_aiTotalExtraBonusYields == NULL, "about to leak memory, CvPlayer::m_aiTotalExtraBonusYields");
+		m_aiTotalExtraBonusYields = new int[GC.getNumBonusInfos()];
+		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+		{
+			m_aiTotalExtraBonusYields[iI] = 0;
+		}
+		
+		FAssertMsg(m_aiImprovementYields == NULL, "about to leak memory, CvPlayer::m_aiImprovementYields");
+		m_aiImprovementYields = new int[GC.getNumImprovementInfos()];
+		for (iI = 0; iI < GC.getNumImprovementInfos(); iI++)
+		{
+			m_aiImprovementYields[iI] = 0;
+		}
+	
+		FAssertMsg(0 < GC.getNumBonusInfos(), "GC.getNumBonusInfos() is not greater than zero but it is used to allocate memory in CvPlayer::reset");	
 		FAssertMsg(m_paiBonusExport==NULL, "about to leak memory, CvPlayer::m_paiBonusExport");
 		m_paiBonusExport = new int [GC.getNumBonusInfos()];
 		FAssertMsg(m_paiBonusImport==NULL, "about to leak memory, CvPlayer::m_paiBonusImport");
@@ -8687,6 +8734,11 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pAr
 	{
 		changeImprovementYieldChange((ImprovementTypes)kBuilding.getGlobalImprovementYieldChangeImprovement(iMem), (YieldTypes)kBuilding.getGlobalImprovementYieldChangeYield(iMem), kBuilding.getGlobalImprovementYieldChangeValue(iMem) * iChange);
 	}
+	
+	if (kBuilding.getNumGlobalImprovementYieldChanges() > 0)
+	{
+		recalculateTotalExtraYieldValues();
+	}
 
 	for (int iMem = 0; iMem < kBuilding.getNumGlobalSpecialistYieldChanges(); iMem++)
 	{
@@ -14363,6 +14415,7 @@ void CvPlayer::setTeam(TeamTypes eTeam)
 
 	// MOD - START - Player Build Caching
 	updateBuildCache();
+	recalculateTotalExtraYieldValues();
 	// MOD - END - Player Build Caching
 }
 
@@ -14406,6 +14459,253 @@ int CvPlayer::getPlayerTextColorA() const
 	return ((int)(GC.getColorInfo((ColorTypes) GC.getPlayerColorInfo(getPlayerColor()).getTextColorType()).getColor().a * 255));
 }
 
+/* int CvPlayer::getTotalExtraTerrainYieldValue(TerrainTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumTerrainInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_aiTotalExtraTerrainYields[eIndex];
+} */
+
+int CvPlayer::getTotalExtraFeatureYieldValue(FeatureTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumFeatureInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_aiTotalExtraFeatureYields[eIndex];
+}
+
+int CvPlayer::getTotalExtraBonusYieldValue(BonusTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumBonusInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_aiTotalExtraBonusYields[eIndex];
+}
+
+int CvPlayer::getImprovementYieldTotal(ImprovementTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumImprovementInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_aiImprovementYields[eIndex];
+}
+
+/* void CvPlayer::setTotalExtraTerrainYieldValue(TerrainTypes eIndex, int iNewValue)
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumTerrainInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+
+	m_aiTotalExtraTerrainYields[eIndex] = iNewValue;
+} */
+ 
+void CvPlayer::setTotalExtraFeatureYieldValue(FeatureTypes eIndex, int iNewValue)
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumFeatureInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+
+	m_aiTotalExtraFeatureYields[eIndex] = iNewValue;
+}
+
+void CvPlayer::setTotalExtraBonusYieldValue(BonusTypes eIndex, int iNewValue)
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumBonusInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+
+	m_aiTotalExtraBonusYields[eIndex] = iNewValue;
+}
+
+void CvPlayer::recalculateTotalExtraYieldValues()
+{
+	recalculateImprovementYieldValues();
+	
+	int iI = 0;
+	int iJ = 0;
+	
+/* 		for (iI = 0; iI < GC.getNumTerrainInfos(); iI++)
+	{
+		TerrainTypes eLoopTerrain = (TerrainTypes)iI;
+		int iTerrainBest = 0;
+		
+		for (iJ = 0; iJ < GC.getNumImprovementInfos(); iJ++)
+		{
+			ImprovementTypes eLoopImprovement = (ImprovementTypes)iJ;
+			if (GC.getImprovementInfo(eLoopImprovement).getTerrainMakesValid(eLoopTerrain) && canProduceImprovement(eLoopImprovement))
+			{
+				if (iTerrainBest < getImprovementYieldTotal(eLoopImprovement))
+				{
+					iTerrainBest = getImprovementYieldTotal(eLoopImprovement);
+				}
+			}
+		}
+		
+		setTotalExtraTerrainYieldValue(eLoopTerrain, iTerrainBest);
+	} */
+	
+	for (iI = 0; iI < GC.getNumFeatureInfos(); iI++)
+	{
+		FeatureTypes eLoopFeature = (FeatureTypes)iI;
+		int iFeatureBest = 0;
+		
+		for (iJ = 0; iJ < GC.getNumImprovementInfos(); iJ++)
+		{
+			ImprovementTypes eLoopImprovement = (ImprovementTypes)iJ;
+			if (GC.getImprovementInfo(eLoopImprovement).getFeatureMakesValid(eLoopFeature) && canProduceImprovement(eLoopImprovement))
+			{
+				if (iFeatureBest < getImprovementYieldTotal(eLoopImprovement))
+				{
+					iFeatureBest = getImprovementYieldTotal(eLoopImprovement);
+				}
+			}
+		}
+		
+		setTotalExtraFeatureYieldValue(eLoopFeature, iFeatureBest);
+	}
+
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		BonusTypes eLoopBonus = (BonusTypes)iI;
+		int iBonusBest = 0;
+		
+		for (iJ = 0; iJ < GC.getNumImprovementInfos(); iJ++)
+		{
+			ImprovementTypes eLoopImprovement = (ImprovementTypes)iJ;
+			if (GC.getImprovementInfo(eLoopImprovement).isImprovementBonusTrade(eLoopBonus) && canProduceImprovement(eLoopImprovement))
+			{
+				int iBonusBonus = 0;
+				iBonusBonus += GC.getImprovementInfo(eLoopImprovement).getImprovementBonusYield(eLoopBonus, YIELD_FOOD) * 40;
+				iBonusBonus += GC.getImprovementInfo(eLoopImprovement).getImprovementBonusYield(eLoopBonus, YIELD_PRODUCTION) * 30;
+				iBonusBonus += GC.getImprovementInfo(eLoopImprovement).getImprovementBonusYield(eLoopBonus, YIELD_COMMERCE) * 20;					
+				
+				int iBaseYield = getImprovementYieldTotal(eLoopImprovement);
+				int iTotal = iBaseYield + iBonusBonus;
+				
+				if (iBonusBest < iTotal)
+				{
+					iBonusBest = iTotal;
+				}
+			}
+		}
+		
+		setTotalExtraBonusYieldValue(eLoopBonus, iBonusBest);
+	}		
+
+}
+
+void CvPlayer::recalculateImprovementYieldValues()
+{
+
+	int iJ = 0;
+	int iK = 0;
+	int iL = 0;
+	RouteTypes eBestRoute = getBestRoute();
+	
+	
+	for (iJ = 0; iJ < GC.getNumImprovementInfos(); iJ++)
+	{
+		ImprovementTypes eLoopImprovement = (ImprovementTypes)iJ;
+		int iYield = 0;
+
+		if (canProduceImprovement(eLoopImprovement))
+		{
+			CvImprovementInfo& kImprovement = GC.getImprovementInfo(eLoopImprovement);
+			
+			int iFood = kImprovement.getYieldChange(YIELD_FOOD);
+			int iProd = kImprovement.getYieldChange(YIELD_PRODUCTION);
+			int iCom = kImprovement.getYieldChange(YIELD_COMMERCE);
+			
+			for (iK = 0; iK < kImprovement.getNumRelatedBuildingClasses(); iK++)
+			{
+				BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kImprovement.getRelatedBuildingClasses(iK);
+				BuildingTypes eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eLoopBuildingClass)));
+	
+				if (eLoopBuilding != NO_BUILDING)
+				{
+					if (canConstruct(eLoopBuilding, false, false, false, false, false))
+					{
+						const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eLoopBuilding);
+						for (int iL = 0; iL < kBuilding.getNumImprovementYieldChanges(); iL++)
+						{
+							if ((ImprovementTypes)kBuilding.getImprovementYieldChangeImprovement(iL) == eLoopImprovement)
+							{
+								if (kBuilding.getImprovementYieldChangeYield(iL) == YIELD_FOOD)
+								{
+									iFood += kBuilding.getImprovementYieldChangeValue(iL);
+								}
+								if (kBuilding.getImprovementYieldChangeYield(iL) == YIELD_PRODUCTION)
+								{
+									iProd += kBuilding.getImprovementYieldChangeValue(iL);
+								}								
+								if (kBuilding.getImprovementYieldChangeYield(iL) == YIELD_COMMERCE)
+								{
+									iCom += kBuilding.getImprovementYieldChangeValue(iL);
+								}								
+							}
+						}
+								
+					}
+				}
+			}
+			
+			if (eBestRoute != NO_ROUTE)
+			{
+				iFood += kImprovement.getRouteYieldChanges(eBestRoute, YIELD_FOOD);
+				iProd += kImprovement.getRouteYieldChanges(eBestRoute, YIELD_PRODUCTION);
+				iCom += kImprovement.getRouteYieldChanges(eBestRoute, YIELD_COMMERCE);					
+			}
+			
+			iYield += (iFood + getImprovementYieldChange(eLoopImprovement, YIELD_FOOD)) * 40;
+			iYield += (iProd + getImprovementYieldChange(eLoopImprovement, YIELD_PRODUCTION)) * 30;
+			iYield += (iCom + getImprovementYieldChange(eLoopImprovement, YIELD_COMMERCE)) * 20;
+			
+			m_aiImprovementYields[eLoopImprovement] = iYield;
+		}
+	}
+	
+	setPotentialSeaPlotYield(YIELD_FOOD,0); // we recalculate it from zero based on current situation
+	setPotentialSeaPlotYield(YIELD_PRODUCTION,0);
+	setPotentialSeaPlotYield(YIELD_COMMERCE,0);
+	
+	for (iJ = 0; iJ < GC.getNumBuildingClassInfos(); iJ++)
+	{	
+		BuildingTypes eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iJ)));	
+		if (eLoopBuilding != NO_BUILDING)
+		{	
+			if (canConstruct(eLoopBuilding, false, false, false, false, false))
+			{
+				const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eLoopBuilding);
+				for (int iK = 0; iK < NUM_YIELD_TYPES; iK++)
+				{
+					if (kBuilding.getSeaPlotYieldChange(iK) != 0)
+					{
+						changePotentialSeaPlotYield((YieldTypes)iK, kBuilding.getSeaPlotYieldChange(iK));
+					}
+				}
+			}	
+		}
+	}
+}
+
+int CvPlayer::getPotentialSeaPlotYield(YieldTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_aiPotentialSeaPlotYield[eIndex];
+}
+
+void CvPlayer::setPotentialSeaPlotYield(YieldTypes eIndex, int iChange)
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex is expected to be within maximum bounds (invalid Index)");
+	m_aiPotentialSeaPlotYield[eIndex] = iChange;
+}
+
+void CvPlayer::changePotentialSeaPlotYield(YieldTypes eIndex, int iChange)
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex is expected to be within maximum bounds (invalid Index)");
+
+	if (iChange != 0)
+	{
+		m_aiPotentialSeaPlotYield[eIndex] = (m_aiSeaPlotYield[eIndex] + iChange);
+	}
+}
 
 int CvPlayer::getSeaPlotYield(YieldTypes eIndex) const
 {
@@ -21158,6 +21458,7 @@ void CvPlayer::processCivics(CivicTypes eCivic, int iChange)
 		changeSpecialistCommerceChange(eLoopSpecialist, eLoopCommerce, iValue * iChange);
 	}
 	// MOD - END - Advanced Yield and Commerce Effects
+	recalculateTotalExtraYieldValues();
 }
 
 void CvPlayer::showMissedMessages()
@@ -21376,6 +21677,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	updateTeamType(); //m_eTeamType not saved
 	updateHuman();
 
+	pStream->Read(NUM_YIELD_TYPES, m_aiPotentialSeaPlotYield);
 	pStream->Read(NUM_YIELD_TYPES, m_aiSeaPlotYield);
 	pStream->Read(NUM_YIELD_TYPES, m_aiYieldRateModifier);
 	pStream->Read(NUM_YIELD_TYPES, m_aiCapitalYieldRateModifier);
@@ -21423,6 +21725,11 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->ReadString(m_szScriptData);
 
 	FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but it is expected to be in CvPlayer::read");
+
+/* 	pStream->Read(GC.getNumTerrainInfos(), m_aiTotalExtraTerrainYields); */
+	pStream->Read(GC.getNumFeatureInfos(), m_aiTotalExtraFeatureYields);
+	pStream->Read(GC.getNumBonusInfos(), m_aiTotalExtraBonusYields);	
+	pStream->Read(GC.getNumImprovementInfos(), m_aiImprovementYields);	
 	pStream->Read(GC.getNumBonusInfos(), m_paiBonusExport);
 	pStream->Read(GC.getNumBonusInfos(), m_paiBonusImport);
 	pStream->Read(GC.getNumBonusInfos(), m_paiBonusIndustrial);	
@@ -22032,6 +22339,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_eParent);
 	//m_eTeamType not saved
 
+	pStream->Write(NUM_YIELD_TYPES, m_aiPotentialSeaPlotYield);
 	pStream->Write(NUM_YIELD_TYPES, m_aiSeaPlotYield);
 	pStream->Write(NUM_YIELD_TYPES, m_aiYieldRateModifier);
 	pStream->Write(NUM_YIELD_TYPES, m_aiCapitalYieldRateModifier);
@@ -22079,6 +22387,11 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->WriteString(m_szScriptData);
 
 	FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlayer::write");
+	
+/* 	pStream->Write(GC.getNumTerrainInfos(), m_aiTotalExtraTerrainYields); */
+	pStream->Write(GC.getNumFeatureInfos(), m_aiTotalExtraFeatureYields);
+	pStream->Write(GC.getNumBonusInfos(), m_aiTotalExtraBonusYields);	
+	pStream->Write(GC.getNumImprovementInfos(), m_aiImprovementYields);
 	pStream->Write(GC.getNumBonusInfos(), m_paiBonusExport);
 	pStream->Write(GC.getNumBonusInfos(), m_paiBonusImport);
 	pStream->Write(GC.getNumBonusInfos(), m_paiBonusIndustrial);	

@@ -5055,6 +5055,7 @@ void CvGame::setFinalInitialized(bool bNewValue)
 				if (kLoopPlayer.isAlive())
 				{
 					kLoopPlayer.updateBuildCache();
+					kLoopPlayer.recalculateTotalExtraYieldValues();
 				}
 			}
 			// MOD - END - Player Build Caching

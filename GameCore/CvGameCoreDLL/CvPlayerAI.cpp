@@ -3279,6 +3279,44 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 			if (iI != CITY_HOME_PLOT)
 				iBaseProduction += aiYield[YIELD_PRODUCTION];
 			//
+			
+			if (iI != CITY_HOME_PLOT)
+			{
+				if (eBonus != NO_BONUS)
+				{
+					iPlotValue += getTotalExtraBonusYieldValue(eBonus);
+				}
+				else
+				{
+					if (!bRemoveableFeature)
+					{
+						if (eFeature != NO_FEATURE)
+						{
+							iPlotValue += getTotalExtraFeatureYieldValue(eFeature);
+						}
+					}
+					else
+					{
+						int iBest = 0;
+						int iPotentialBest = 0;
+						
+						for (int iImprovement = 0; iImprovement < GC.getNumImprovementInfos(); ++iImprovement)
+						{
+							CvImprovementInfo& kImprovement = GC.getImprovementInfo((ImprovementTypes)iImprovement);
+							if (canProduceImprovement((ImprovementTypes)iImprovement))
+							{
+								if (pPlot->canHaveImprovement((ImprovementTypes)iImprovement)) 
+								{
+									iPotentialBest = getImprovementYieldTotal((ImprovementTypes)iImprovement);
+									// note: this doesn't take into account potential feature removal, but it's processed elsewhere; if feature is removable, we'll assume it will be removed
+									iBest = std::max(iBest,iPotentialBest);
+								}
+							}
+						}						
+						iPlotValue += iBest;
+					}	
+				}
+			}			
 
 			// (note: these numbers have been adjusted for K-Mod)
 			if (iI == CITY_HOME_PLOT || aiYield[YIELD_FOOD] >= GC.getFOOD_CONSUMPTION_PER_POPULATION())
@@ -3310,8 +3348,10 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 			if (pLoopPlot->isWater())
 			{
 				// K-Mod. kludge to account for lighthouse and lack of improvements.
-				iPlotValue /= (bIsCoastal ? 2 : 3);
-				iPlotValue += bIsCoastal ? 8*(aiYield[YIELD_COMMERCE]+aiYield[YIELD_PRODUCTION]) : 0;
+				iPlotValue /= (bIsCoastal ? 1 : 2);
+				iPlotValue += bIsCoastal ? 20*getPotentialSeaPlotYield(YIELD_COMMERCE) : 0;
+				iPlotValue += bIsCoastal ? 30*getPotentialSeaPlotYield(YIELD_PRODUCTION) : 0;
+				iPlotValue += bIsCoastal ? 40*getPotentialSeaPlotYield(YIELD_FOOD) : 0;		
 				// (K-Mod note, I've moved the iSpecialFoodPlus adjustment elsewhere.)
 
 				//if (kSet.bStartingLoc && !pPlot->isStartingPlot())

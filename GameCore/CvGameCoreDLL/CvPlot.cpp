@@ -7171,13 +7171,42 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 		// K-Mod note: this doesn't calculate the 'optimal' yield, because it will count negative effects and it will count effects from competing civics.
 		// Maybe I'll fix it later.
 		// MOD - START - Relation Caching
+		int iBestCivicYield = 0;
 		for (int iRel = 0; iRel < kImprovement.getNumRelatedCivics(); iRel++)
 		{
 			CivicTypes eLoopCivic = (CivicTypes)kImprovement.getRelatedCivics(iRel);
 
-			iYield += GC.getCivicInfo(eLoopCivic).getImprovementYieldChanges(eImprovement, eYield);
+			if (iBestCivicYield < GC.getCivicInfo(eLoopCivic).getImprovementYieldChanges(eImprovement, eYield))
+			{
+				iBestCivicYield = GC.getCivicInfo(eLoopCivic).getImprovementYieldChanges(eImprovement, eYield);
+			}
 		}
+		iYield += iBestCivicYield;
 		// MOD - END - Relation Caching
+		if (bOptimal)
+		{
+			for (int iRel = 0; iRel < kImprovement.getNumRelatedBuildingClasses(); iRel++)
+			{
+				BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kImprovement.getRelatedBuildingClasses(iRel);
+				
+				BuildingTypes eLoopBuilding = NO_BUILDING;
+				
+				if (ePlayer != NO_PLAYER)
+				{
+					eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).getCivilizationBuildings(eLoopBuildingClass)));
+				}
+				else
+				{
+					eLoopBuilding = (BuildingTypes)GC.getBuildingClassInfo(eLoopBuildingClass).getDefaultBuildingIndex();
+				}
+				
+				if (eLoopBuilding != NO_BUILDING)
+				{
+					const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+					iYield += kLoopBuilding.getImprovementYieldChangeValue(eYield);
+				}
+			}
+		}
 	}
 	else
 	{

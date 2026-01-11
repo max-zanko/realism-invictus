@@ -1432,12 +1432,16 @@ bool CvUnitAI::AI_considerDOW(CvPlot* pPlot)
 	{
 		if (ePlotTeam != NO_TEAM && kOurTeam.AI_isSneakAttackReady(ePlotTeam))
 		{
-			if (kOurTeam.canDeclareWar(ePlotTeam))
+			if (kOurTeam.getPower(false) >= GET_TEAM(ePlotTeam).getPower(false))
+			// Let's not try sneak attacking someone who is stronger than us; this is likely suicidal - even if we're planning a war with them, let's actually carry out the plan!
 			{
-				if (gUnitLogLevel > 0) logBBAI("    %S declares war on %S with AI_considerDOW (%S - %S).", kOurTeam.getName().GetCString(), GET_TEAM(ePlotTeam).getName().GetCString(), getName(0).GetCString(), GC.getUnitAIInfo(AI_getUnitAIType()).getDescription());
-				kOurTeam.declareWar(ePlotTeam, true, NO_WARPLAN);
-				getPathFinder().Reset();
-				return true;
+				if (kOurTeam.canDeclareWar(ePlotTeam))
+				{
+					if (gUnitLogLevel > 0) logBBAI("    %S declares war on %S with AI_considerDOW (%S - %S).", kOurTeam.getName().GetCString(), GET_TEAM(ePlotTeam).getName().GetCString(), getName(0).GetCString(), GC.getUnitAIInfo(AI_getUnitAIType()).getDescription());
+					kOurTeam.declareWar(ePlotTeam, true, NO_WARPLAN);
+					getPathFinder().Reset();
+					return true;
+				}
 			}
 		}
 	}
