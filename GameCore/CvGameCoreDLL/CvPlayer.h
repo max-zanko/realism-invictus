@@ -1734,10 +1734,6 @@ protected:
 	PlayerTypes m_eParent;
 	TeamTypes m_eTeamType;
 
-/* 	int* m_aiTotalExtraTerrainYields; */
-	int* m_aiTotalExtraFeatureYields;
-	int* m_aiTotalExtraBonusYields;	
-	int* m_aiImprovementYields;	
 	int* m_aiPotentialSeaPlotYield;	
 	int* m_aiSeaPlotYield;
 	int* m_aiYieldRateModifier;
@@ -1785,6 +1781,10 @@ protected:
 
 	CvString m_szScriptData;
 
+/* 	int* m_aiTotalExtraTerrainYields; */
+	int* m_aiTotalExtraFeatureYields;
+	int* m_aiTotalExtraBonusYields;	
+	int* m_aiImprovementYields;	
 	int* m_paiBonusExport;
 	int* m_paiBonusImport;
 	int* m_paiBonusIndustrial;	

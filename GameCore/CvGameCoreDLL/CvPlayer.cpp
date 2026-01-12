@@ -14513,6 +14513,11 @@ void CvPlayer::setTotalExtraBonusYieldValue(BonusTypes eIndex, int iNewValue)
 
 void CvPlayer::recalculateTotalExtraYieldValues()
 {
+	if (getCivilizationType() == NO_CIVILIZATION  || !isAlive())
+		{
+			return;				
+		}
+		
 	recalculateImprovementYieldValues();
 	
 	int iI = 0;
