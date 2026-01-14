@@ -23261,7 +23261,7 @@ void CvPlayerAI::AI_updateStrategyHash()
         }
 		else
 		{
-			if( iLastStrategyHash &= AI_STRATEGY_DAGGER )
+			if( iLastStrategyHash & AI_STRATEGY_DAGGER )
 			{
 				if (iDagger >= (9*AI_DAGGER_THRESHOLD)/10)
 				{
