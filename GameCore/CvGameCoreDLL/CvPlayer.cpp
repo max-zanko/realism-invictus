@@ -7801,7 +7801,7 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 			return false;
 		}
 
-		if ((isUnitClassMaxedOut(eUnitClass, (getUnitClassMaking(eUnitClass) + ((bContinue) ? -1 : 0)))) && ((!bForUpgrade) || (GC.getUnitClassInfo(eUnitClass).isRoleLimited())))
+		if ((isUnitClassMaxedOut(eUnitClass, (getUnitClassMaking(eUnitClass) + ((bContinue) ? -1 : 0)))) && (!bForUpgrade))
 		{
 			return false;
 		}

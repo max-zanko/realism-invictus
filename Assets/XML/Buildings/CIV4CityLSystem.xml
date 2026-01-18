@@ -6959,6 +6959,10 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_ARGEBAM">
 			<Scale>2.2</Scale>
+		</ArtRef>	
+		<ArtRef Name="building:LSYSTEM_ALAMOS">
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Scale>0.85</Scale>
 		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_FORTIFICATION">
 			<Scale>1.25</Scale>

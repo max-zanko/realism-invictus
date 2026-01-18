@@ -1410,7 +1410,7 @@ class PLE:
 		szString = self.PLOT_LIST_BUTTON_NAME + str(iCount)
 
 		# set unit button image
-		screen.changeImageButton( szString, gc.getUnitInfo(pLoopUnit.getUnitType()).getButton() )
+		screen.changeImageButton( szString, pLoopUnit.getButton() )
 
 		# check if it is an player unit or not
 		if ( pLoopUnit.getOwner() == gc.getGame().getActivePlayer() ):

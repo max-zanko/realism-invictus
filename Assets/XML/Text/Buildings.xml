@@ -1394,9 +1394,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FACTORY</Tag>
-		<English>Machine Tools Factory</English>
+		<English>Industrial District</English>
 		<German>
-			<Text>Werkzeugmaschinenfabrik</Text>
+			<Text>Industriegebiet</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1574,9 +1574,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RETAIL</Tag>
-		<English>Retail Store</English>
+		<English>Department Store</English>
 		<German>
-			<Text>Gesch&#228;ft</Text>
+			<Text>Kaufhaus</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>

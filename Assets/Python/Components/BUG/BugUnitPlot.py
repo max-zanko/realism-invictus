@@ -326,7 +326,7 @@ class BupPanel:
 			self.screen.setState(szCell, BupUnit.isSelected)
 
 	def _drawUnitIcon(self, BupUnit, iIndex, szCell):
-		self.screen.changeImageButton(szCell, gc.getUnitInfo(BupUnit.UnitType).getButton())
+		self.screen.changeImageButton(szCell, BupUnit.pUnit.getButton())
 		self.screen.enable(szCell, BupUnit.Owner == gc.getGame().getActivePlayer())
 		self.screen.show(szCell)
 #		self.screen.setState(szCell, BupUnit.isSelected)

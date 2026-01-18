@@ -835,6 +835,14 @@
 		<German>Vorsitzender der Comintern</German>
 	</TEXT>	
 	<TEXT>
+		<Tag>TXT_KEY_VICTORY_DIPLOMATIC_NOT</Tag>
+		<English>Not a Diplomatic Victory source!</English>
+		<French>N'est pas une source de Victoire Diplomatique!</French>
+		<German>Keine Quelle diplomatischer Sieg!</German>
+		<Italian>Non una fonte di Vittoria Diplomatica!</Italian>
+		<Spanish>No es una fuente de Victoria Diplomática!</Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_VOLCANO</Tag>
 		<English>Volcano</English>
 		<German>Vulkan</German>

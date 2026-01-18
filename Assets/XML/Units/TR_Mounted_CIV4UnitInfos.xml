@@ -45728,7 +45728,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AZTEC_EARLY</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_AZTEC_LATE</IndustrialArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_MEXICO_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

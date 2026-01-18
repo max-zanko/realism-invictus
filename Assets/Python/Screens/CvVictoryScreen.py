@@ -99,6 +99,7 @@ class CvVictoryScreen:
 
 		self.Vote_AP_ID = "BUGVoteAP_Widget"
 		self.Vote_UN_ID = "BUGVoteUN_Widget"
+		self.Vote_COM_ID = "BUGVoteCom_Widget"		
 # BUG Additions End
 
 		self.X_LINK = 100
@@ -305,18 +306,22 @@ class CvVictoryScreen:
 # BUG Additions Start
 	def showMembersScreen(self):
 		if AdvisorOpt.isMembers():
-			iRelVote, iRelVoteIdx, iUNVote, iUNVoteIdx  = self.getVoteAvailable()
+			iRelVote, iRelVoteIdx, iUNVote, iUNVoteIdx, iComVote, iComVoteIdx = self.getVoteAvailable()
 			if  iRelVote == -1: self.VoteBody = 2 # AP Not active
+			elif iComVote == -1: self.VoteBody = 3 # Comintern Not active
 			elif iUNVote == -1: self.VoteBody = 1 # UN Not active
 
 			if self.VoteBody == 1:
 				iVoteBody = iRelVote
 				iVoteIdx = iRelVoteIdx
+			elif self.VoteBody == 3:
+				iVoteBody = iComVote
+				iVoteIdx = iComVoteIdx				
 			else:
 				iVoteBody = iUNVote
 				iVoteIdx = iUNVoteIdx
 
-			self.showMembersScreen_BUG(iRelVote, iUNVote, iVoteBody, iVoteIdx)
+			self.showMembersScreen_BUG(iRelVote, iUNVote, iVoteBody, iVoteIdx, iComVote)
 		else:
 			self.showMembersScreen_NonBUG()
 
@@ -328,11 +333,15 @@ class CvVictoryScreen:
 		iRelVoteIdx = -1
 		iUNVote = -1
 		iUNVoteIdx = -1
+		iComVote = -1
+		iComVoteIdx = -1
 
 		for i in range(gc.getNumVoteSourceInfos()):
 			if gc.getGame().isDiploVote(i):
 				if (gc.getGame().getVoteSourceReligion(i) != -1):
 					iRelVote = i
+				elif (gc.getVoteSourceInfo(i).getCivic() == gc.getInfoTypeForString("CIVIC_STATE_PROPERTY")):	
+					iComVote = i
 				else:
 					iUNVote = i
 
@@ -343,19 +352,20 @@ class CvVictoryScreen:
 						if gc.getVoteInfo(j).isSecretaryGeneral():
 							if (gc.getGame().getVoteSourceReligion(i) != -1):
 								iRelVoteIdx = j
+							elif (gc.getVoteSourceInfo(i).getCivic() == gc.getInfoTypeForString("CIVIC_STATE_PROPERTY")):
+								iComVoteIdx = j								
 							else:
 								iUNVoteIdx = j
-
 							break
 
 		BugUtil.debug("CvVictoryScreen: Rel Vote %i, UN Vote %i, Rel Vote Idx %i, UN Vote Idx %i", iRelVote, iRelVoteIdx, iUNVote, iUNVoteIdx)
 
-		return iRelVote, iRelVoteIdx, iUNVote, iUNVoteIdx
+		return iRelVote, iRelVoteIdx, iUNVote, iUNVoteIdx, iComVote, iComVoteIdx
 
-	def showMembersScreen_BUG(self, iRelVote, iUNVote, iActiveVote, iVoteIdx):
+	def showMembersScreen_BUG(self, iRelVote, iUNVote, iActiveVote, iVoteIdx, iComVote):
 		self.deleteAllWidgets()
 
-		if (iRelVote == -1 and iUNVote == -1): return  # neither AP or UN are active
+		if (iRelVote == -1 and iComVote == -1 and iUNVote == -1): return  # neither AP or UN are active
 
 		activePlayer = gc.getPlayer(self.iActivePlayer)
 		iActiveTeam = activePlayer.getTeam()
@@ -376,7 +386,7 @@ class CvVictoryScreen:
 		kVoteSource = gc.getVoteSourceInfo(iActiveVote)
 		sTableHeader = u"<font=4b>" + kVoteSource.getDescription().upper() + u"</font>"
 		if (gc.getGame().getVoteSourceReligion(iActiveVote) != -1):
-			sTableHeader += " (" + gc.getReligionInfo(gc.getGame().getVoteSourceReligion(iActiveVote)).getDescription() + ")"
+			sTableHeader += " (" + gc.getReligionInfo(gc.getGame().getVoteSourceReligion(iActiveVote)).getDescription() + ")"		
 
 		screen.setTableText(szHeading, 0, iRow, sTableHeader, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
@@ -429,20 +439,34 @@ class CvVictoryScreen:
 		if self.VoteType == 2: sText = BugUtil.colorText(sText, "COLOR_YELLOW")
 		screen.setText(self.Vote_DipVic_ID, "", sText, CvUtil.FONT_RIGHT_JUSTIFY, iX, self.Vote_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-		if (iRelVote != -1
-		and iUNVote != -1):  # both AP and UN are active
-			iX = self.Vote_X
-			sText = gc.getVoteSourceInfo(iRelVote).getDescription()
-			if iActiveVote == iRelVote: sText = BugUtil.colorText(sText, "COLOR_YELLOW")
-			screen.setText(self.Vote_AP_ID, "", sText, CvUtil.FONT_LEFT_JUSTIFY, iX, self.Vote_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		iNumVotesActive = 0
+		if (iRelVote != -1): iNumVotesActive += 1
+		if (iUNVote != -1): iNumVotesActive += 1
+		if (iComVote != -1): iNumVotesActive += 1		
 
-			iX += 10 + CyInterface().determineWidth(sText)
-			sText = gc.getVoteSourceInfo(iUNVote).getDescription()
-			if iActiveVote == iUNVote: sText = BugUtil.colorText(sText, "COLOR_YELLOW")
-			screen.setText(self.Vote_UN_ID, "", sText, CvUtil.FONT_LEFT_JUSTIFY, iX, self.Vote_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		iWidth = 0
+		if iNumVotesActive > 1:
+			if iRelVote != -1:  # both AP and UN are active
+				iX = self.Vote_X
+				sText = gc.getVoteSourceInfo(iRelVote).getDescription()
+				if iActiveVote == iRelVote: sText = BugUtil.colorText(sText, "COLOR_YELLOW")
+				screen.setText(self.Vote_AP_ID, "", sText, CvUtil.FONT_LEFT_JUSTIFY, iX, self.Vote_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				iWidth = CyInterface().determineWidth(sText)
+			if iUNVote != -1:
+				iX += 20 + iWidth
+				sText = gc.getVoteSourceInfo(iUNVote).getDescription()
+				if iActiveVote == iUNVote: sText = BugUtil.colorText(sText, "COLOR_YELLOW")
+				screen.setText(self.Vote_UN_ID, "", sText, CvUtil.FONT_LEFT_JUSTIFY, iX, self.Vote_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				iWidth = CyInterface().determineWidth(sText)
+			if iComVote != -1:
+				iX += 20 + iWidth
+				sText = gc.getVoteSourceInfo(iComVote).getDescription()
+				if iActiveVote == iComVote: sText = BugUtil.colorText(sText, "COLOR_YELLOW")
+				screen.setText(self.Vote_COM_ID, "", sText, CvUtil.FONT_LEFT_JUSTIFY, iX, self.Vote_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)			
 		else:
 			screen.hide(self.Vote_AP_ID)
 			screen.hide(self.Vote_UN_ID)
+			screen.hide(self.Vote_COM_ID)			
 
 		# initialize the candidate votes and total vote counter
 		iVoteTotal = [0] * 2
@@ -593,24 +617,33 @@ class CvVictoryScreen:
 		if self.VoteType == 1:
 			sSecGen = gc.getVoteSourceInfo(iActiveVote).getSecretaryGeneralText()
 		else:
-			sSecGen = localText.getText("TXT_KEY_BUG_VICTORY_DIPLOMATIC", ())
+			if iActiveVote == iComVote:
+				sSecGen = localText.getText("TXT_KEY_VICTORY_DIPLOMATIC_NOT", ())
+			else:
+				sSecGen = localText.getText("TXT_KEY_BUG_VICTORY_DIPLOMATIC", ())
 
 		# display SecGen vote prediction
 		if (iCand1Known != 0
 		and iCand2Known != 0):
-			sString = sSecGen + ":"
-			iRow = screen.appendTableRow(szTable)
-			screen.setTableText(szTable, 0, iRow, sString, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+			if (self.VoteType != 1) and (iActiveVote == iComVote):
+				localText.changeTextColor(sSecGen, ColorUtil.keyToType("COLOR_RED"))
+				sString = sSecGen
+				iRow = screen.appendTableRow(szTable)
+				screen.setTableText(szTable, 0, iRow, sString, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)				
+			else:
+				sString = sSecGen + ":"
+				iRow = screen.appendTableRow(szTable)
+				screen.setTableText(szTable, 0, iRow, sString, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
-			sString = "     " + localText.getText("TXT_KEY_BUG_VICTORY_BUG_POLL_RESULT", (sWin, self.formatPercent(fVotePercent), self.formatPercent(fMargin)))
-			iRow = screen.appendTableRow(szTable)
-			screen.setTableText(szTable, 0, iRow, sString, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				sString = "     " + localText.getText("TXT_KEY_BUG_VICTORY_BUG_POLL_RESULT", (sWin, self.formatPercent(fVotePercent), self.formatPercent(fMargin)))
+				iRow = screen.appendTableRow(szTable)
+				screen.setTableText(szTable, 0, iRow, sString, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
-			# BUG Poll statistical error
-			iRandError = 3.5 + gc.getASyncRand().get(10, "Election Results Statistical Error") / 10.0
-			sString = localText.getText("TXT_KEY_BUG_VICTORY_BUG_POLL_ERROR", (self.formatPercent(iRandError), ))
-			iRow = screen.appendTableRow(szTable)
-			screen.setTableText(szTable, 0, iRow, sString, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				# BUG Poll statistical error
+				iRandError = 3.5 + gc.getASyncRand().get(10, "Election Results Statistical Error") / 10.0
+				sString = localText.getText("TXT_KEY_BUG_VICTORY_BUG_POLL_ERROR", (self.formatPercent(iRandError), ))
+				iRow = screen.appendTableRow(szTable)
+				screen.setTableText(szTable, 0, iRow, sString, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 		iRow = screen.appendTableRow(szTable)
 
@@ -1593,6 +1626,7 @@ class CvVictoryScreen:
 		screen.deleteWidget(self.Vote_DipVic_ID)
 		screen.deleteWidget(self.Vote_AP_ID)
 		screen.deleteWidget(self.Vote_UN_ID)
+		screen.deleteWidget(self.Vote_COM_ID)		
 
 	# handle the input for this screen...
 	def handleInput (self, inputClass):
@@ -1628,15 +1662,20 @@ class CvVictoryScreen:
 				self.iScreen = UN_MEMBERS_SCREEN
 				self.showMembersScreen()
 
-			elif (sWidget == self.Vote_AP_ID and self.VoteBody == 2):
+			elif (sWidget == self.Vote_AP_ID and self.VoteBody != 1):
 				self.VoteBody = 1
 				self.iScreen = UN_MEMBERS_SCREEN
 				self.showMembersScreen()
 
-			elif (sWidget == self.Vote_UN_ID and self.VoteBody == 1):
+			elif (sWidget == self.Vote_UN_ID and self.VoteBody != 2):
 				self.VoteBody = 2
 				self.iScreen = UN_MEMBERS_SCREEN
 				self.showMembersScreen()
+				
+			elif (sWidget == self.Vote_COM_ID and self.VoteBody != 3):
+				self.VoteBody = 3
+				self.iScreen = UN_MEMBERS_SCREEN
+				self.showMembersScreen()				
 
 			elif (inputClass.getData1() == self.SPACESHIP_SCREEN_BUTTON):
 				#close screen
