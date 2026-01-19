@@ -1456,10 +1456,6 @@
 					<UnitType>UNIT_SCIENTIST_MEXICO</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_MERCHANT</UnitClassType>
-					<UnitType>UNIT_MERCHANT_MEXICO</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_ARTIST</UnitClassType>
 					<UnitType>UNIT_ARTIST_MEXICO</UnitType>
 				</Unit>

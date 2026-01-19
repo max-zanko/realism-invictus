@@ -10215,11 +10215,11 @@
 			<Class>UNITCLASS_PROPHET</Class>
 			<Type>UNIT_PROPHET_MEXICO</Type>
 			<UniqueNames>
-				<UniqueName>Pablo de Anda Padilla</UniqueName>
-				<UniqueName>Padre Martinez</UniqueName>
 				<UniqueName>Servando Teresa de Mier</UniqueName>
-				<UniqueName>Fray Tormenta</UniqueName>
-				<UniqueName>Manuel Antonio de Rivas</UniqueName>
+				<UniqueName>Andres Bello</UniqueName>
+				<UniqueName>Juan de los Barrios</UniqueName>
+				<UniqueName>Juan del Valle</UniqueName>
+				<UniqueName>Dionisio de Sanctis</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -28451,20 +28451,11 @@
 			<Class>UNITCLASS_ARTIST</Class>
 			<Type>UNIT_ARTIST_MEXICO</Type>
 			<UniqueNames>
-				<UniqueName>Maria Felix</UniqueName>
-				<UniqueName>Dolores del Rio</UniqueName>
-				<UniqueName>Gabriel Figueroa</UniqueName>
-				<UniqueName>Juan Gutierrez de Padilla</UniqueName>
-				<UniqueName>Armando Manzanero</UniqueName>
-				<UniqueName>Angela Peralta</UniqueName>
-				<UniqueName>Carlos Chavez</UniqueName>
-				<UniqueName>Manuel de Zumaya</UniqueName>
-				<UniqueName>Francisco Eppens</UniqueName>
-				<UniqueName>David Alfaro Siqueiros</UniqueName>
-				<UniqueName>Manuel Tolsa</UniqueName>
-				<UniqueName>Octavio Paz</UniqueName>
-				<UniqueName>Julian Carrillo</UniqueName>
-				<UniqueName>Carlos Fuentes</UniqueName>
+				<UniqueName>Andres Bello</UniqueName>
+				<UniqueName>Jose Joaquin de Olmedo</UniqueName>
+				<UniqueName>Jose Maria Heredia</UniqueName>
+				<UniqueName>Camilo Torres Tenorio</UniqueName>
+				<UniqueName>Pedro Gual</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -46864,10 +46855,10 @@
 			<Class>UNITCLASS_SCIENTIST</Class>
 			<Type>UNIT_SCIENTIST_MEXICO</Type>
 			<UniqueNames>
-				<UniqueName>Luis E. Miramontes</UniqueName>
-				<UniqueName>Mario J. Molina</UniqueName>
-				<UniqueName>Andres Manuel del Rio</UniqueName>
-				<UniqueName>Guillermo Haro</UniqueName>
+				<UniqueName>Francisco Jose de Caldas</UniqueName>
+				<UniqueName>Jose Celestino Mutis</UniqueName>
+				<UniqueName>Francisco Antonio Zea</UniqueName>
+				<UniqueName>Jose María Vargas</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -58882,11 +58873,11 @@
 			<UniqueNames>
 				<UniqueName>Huitzilihuitl</UniqueName>
 				<UniqueName>Carlos Slim</UniqueName>
-				<UniqueName>Arango brothers</UniqueName>
-				<UniqueName>Raul Bailleres</UniqueName>
-				<UniqueName>Kamel Nacif Borge</UniqueName>
-				<UniqueName>Ernesto Pugibet</UniqueName>
-				<UniqueName>Caesar Cardini</UniqueName>
+				<UniqueName>Jeronimo Arango</UniqueName>
+				<UniqueName>Diego de Ibarra</UniqueName>
+				<UniqueName>Lorenzo Zambrano</UniqueName>
+				<UniqueName>Ricardo Salinas Pliego</UniqueName>
+				<UniqueName>Pedro Romero de Terreros</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -62375,6 +62366,8 @@
 				<UniqueName>Guillermo Gonzalez Camarena</UniqueName>
 				<UniqueName>Heinrich Zoelly</UniqueName>
 				<UniqueName>Manuel Mondragon</UniqueName>
+				<UniqueName>Miguel Angel de Quevedo</UniqueName>
+				<UniqueName>Juan Francisco Azcarate</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -68627,16 +68620,9 @@
 			<Class>UNITCLASS_ENGINEER</Class>
 			<Type>UNIT_ENGINEER_MEXICO</Type>
 			<UniqueNames>
-				<UniqueName>Bernardo Quintana Arrioja</UniqueName>
-				<UniqueName>Alexander Balankin</UniqueName>
-				<UniqueName>Francisco Escarcega</UniqueName>
-				<UniqueName>Guillermo Gonzalez Camarena</UniqueName>
-				<UniqueName>Jose Maria Lanz</UniqueName>
-				<UniqueName>Daniel Mastretta</UniqueName>
-				<UniqueName>Miguel Angel de Quevedo</UniqueName>
-				<UniqueName>Heinrich Zoelly</UniqueName>
-				<UniqueName>Juan Francisco Azcarate</UniqueName>
-				<UniqueName>Victor Ochoa</UniqueName>
+				<UniqueName>Tomas Reed</UniqueName>
+				<UniqueName>Ferdinand de Lesseps</UniqueName>
+				<UniqueName>John Frank Stevens</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -72378,6 +72364,9 @@
 				<UniqueName>Itzcoatl</UniqueName>
 				<UniqueName>Emiliano Zapata Salazar</UniqueName>
 				<UniqueName>Joaquin Amaro</UniqueName>
+				<UniqueName>Jose Maria Morelos</UniqueName>
+				<UniqueName>Ignacio Zaragoza</UniqueName>		
+				<UniqueName>Porfirio Diaz</UniqueName>				
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -83117,16 +83106,15 @@
 			<Class>UNITCLASS_GREAT_GENERAL</Class>
 			<Type>UNIT_GREAT_GENERAL_MEXICO</Type>
 			<UniqueNames>
-				<UniqueName>Santa Anna</UniqueName>
-				<UniqueName>Jose Maria Morelos</UniqueName>
-				<UniqueName>Joaquin Amaro</UniqueName>
-				<UniqueName>Vicente Guerrero</UniqueName>
-				<UniqueName>Jose de Urrea</UniqueName>
-				<UniqueName>Pancho Villa</UniqueName>
-				<UniqueName>Emiliano Zapata</UniqueName>
-				<UniqueName>Ignacio Zaragoza</UniqueName>
-				<UniqueName>Miguel Miramon</UniqueName>
-				<UniqueName>Porfirio Diaz</UniqueName>
+				<UniqueName>Simon Bolivar</UniqueName>
+				<UniqueName>Antonio Jose de Sucre</UniqueName>
+				<UniqueName>Francisco de Paula Santander</UniqueName>
+				<UniqueName>Jose Antonio Paez</UniqueName>
+				<UniqueName>Manuel Piar</UniqueName>
+				<UniqueName>Jose Felix Ribas</UniqueName>
+				<UniqueName>Jose Maria Cordova</UniqueName>
+				<UniqueName>Atanasio Girardot</UniqueName>
+				<UniqueName>Antonio Narino</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -89470,6 +89458,7 @@
 				<UniqueName>Pochteca Naualoztomeca</UniqueName>
 				<UniqueName>Tenamaxtli</UniqueName>
 				<UniqueName>Cajeme</UniqueName>
+				<UniqueName>Pancho Villa</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
@@ -96076,10 +96065,10 @@
 			<Class>UNITCLASS_GREAT_SPY</Class>
 			<Type>UNIT_GREAT_SPY_MEXICO</Type>
 			<UniqueNames>
-				<UniqueName>Miguel Hidalgo y Costilla</UniqueName>
-				<UniqueName>Francisco Javier Mina</UniqueName>
-				<UniqueName>Rodolfo Fierro</UniqueName>
-				<UniqueName>La Corregidora</UniqueName>
+				<UniqueName>Manuela Saenz</UniqueName>
+				<UniqueName>Francisco de Paula Santander</UniqueName>
+				<UniqueName>Antonio Narino</UniqueName>
+				<UniqueName>Camilo Torres Tenorio</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<Capture>NONE</Capture>
