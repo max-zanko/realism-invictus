@@ -5711,10 +5711,6 @@
 					<UnitType>UNIT_LATE_SWORDSMAN_GREECE</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
-					<UnitType>UNIT_LEVY_EUROPEAN</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_MACEMAN</UnitClassType>
 					<UnitType>UNIT_MACEMAN_GREECE</UnitType>
 				</Unit>
@@ -8114,10 +8110,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_CRUSADER</UnitClassType>
 					<UnitType>UNIT_CRUSADER_STJOHN</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
-					<UnitType>UNIT_LEVY_EUROPEAN</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_IRREGULARS</UnitClassType>

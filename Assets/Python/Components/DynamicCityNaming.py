@@ -943,7 +943,7 @@ dLeaderCities = {
 								("Jianzhou", 5, "-1"), ("Guangyang", 5, "-1"), ("Haizhou", 5, "-1"), ("Yangzhou", 7, "VARIETY_YANGZHOU"), ("Kaizhou", 5, "-1"), ("Yulin", 5, "-1"), ("Ningxia", 5, "-1"), ("Liangzhou", 5, "-1"),
 								("Yongchang", 5, "-1"), ("Ganzhou", 5, "-1"), ("Xining", 5, "VARIETY_XINING"), ("Yuesui", 5, "-1"), ("Huichuan", 5, "-1"), ("Yongning", 5, "-1")],
 'LEADER_SUN_YAT_SEN'		: [("Shanghai", 9, "-1"), ("Xi'an", 7, "VARIETY_XIAN"), ("Taiyuan", 7, "VARIETY_TAIYUAN"), ("Beiping", 9, "VARIETY_BEIJING"), ("Tianjin", 9, "-1"), ("Shenyang", 9, "-1"), 
-								("Chongqing", 9, "VARIETY_CHONGQING"), ("Wuhan", 8, "-1"), ("Nanjing", 10, "VARIETY_NANJING"), ("Chengdu", 8, "VARIETY_CHENGDU"), ("Haerbin", 8, "-1"), ("Guangzhou", 8, "VARIETY_GUANGZHOU"), 
+								("Chongqing", 9, "VARIETY_CHONGQING"), ("Wuhan", 8, "-1"), ("Nanjing", 9, "VARIETY_NANJING"), ("Chengdu", 8, "VARIETY_CHENGDU"), ("Haerbin", 8, "-1"), ("Guangzhou", 10, "VARIETY_GUANGZHOU"), 
 								("Changchun", 8, "-1"), ("Dalian", 8, "VARIETY_DALIAN"), ("Ji'nan", 7, "-1"), ("Hangzhou", 8, "VARIETY_HANGZHOU"), ("Lanzhou", 6, "-1"), ("Qingdao", 8, "-1"), ("Fushun", 8, "-1"), ("Anshan", 7, "-1"), ("Benxi", 6, "-1"),
 								("Taipei", 7, "-1"), ("Xuzhou", 6, "-1"), ("Changsha", 7, "VARIETY_CHANGSHA"), ("Kunming", 6, "VARIETY_KUNMING"), ("Hegang", 7, "-1"), ("Tainan", 6, "-1"), ("Qiqihaer", 6, "-1"), ("Tangshan", 7, "-1"), 
 								("Nanchang", 6, "-1"), ("Wuxi", 6, "-1"), ("Jilin", 6, "-1"), ("Yichun", 6, "-1"), ("Suzhou", 7, "-1"), ("Fuzhou", 6, "VARIETY_FUZHOU")],  

@@ -8039,7 +8039,7 @@
 			<Civilopedia>TXT_KEY_CIV_FRANCE_PEDIA</Civilopedia>
 			<DefaultPlayerColor>PLAYERCOLOR_DARK_BLUE</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_FRANCE</ArtDefineTag>
-			<ArtStyleType>ARTSTYLE_SOUTH_EUROPEAN</ArtStyleType>
+			<ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_EUROPEAN</UnitArtStyleType>
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
@@ -9812,10 +9812,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_GREECE_ONLY_3</UnitClassType>
 					<UnitType>UNIT_GREECE_VESTIARITAI</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
-					<UnitType>UNIT_LEVY_EUROPEAN</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MACEMAN</UnitClassType>
@@ -12120,6 +12116,14 @@
 					<BuildingType>BUILDING_MOVIE_COMPANY_JAPAN</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_IMPERIAL_CULT</BuildingClassType>
+					<BuildingType>BUILDING_BIXI</BuildingType>
+				</Building>	
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GLASSWORK</BuildingClassType>
+					<BuildingType>BUILDING_PORCELAIN_WORKSHOP</BuildingType>
+				</Building>				
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
 					<BuildingType>BUILDING_NATIONAL_EPIC_JAPAN</BuildingType>
 				</Building>
@@ -12834,6 +12838,14 @@
 					<BuildingClassType>BUILDINGCLASS_NATIONAL_EPIC</BuildingClassType>
 					<BuildingType>BUILDING_NATIONAL_EPIC_KOREA</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_IMPERIAL_CULT</BuildingClassType>
+					<BuildingType>BUILDING_BIXI</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GLASSWORK</BuildingClassType>
+					<BuildingType>BUILDING_PORCELAIN_WORKSHOP</BuildingType>
+				</Building>				
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
 					<BuildingType>BUILDING_HEROIC_EPIC_KOREA</BuildingType>
@@ -13889,6 +13901,14 @@
 					<BuildingClassType>BUILDINGCLASS_HERMITAGE</BuildingClassType>
 					<BuildingType>BUILDING_ULANBATAAR_OPERA</BuildingType>
 				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_IMPERIAL_CULT</BuildingClassType>
+					<BuildingType>BUILDING_BIXI</BuildingType>
+				</Building>	
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_GLASSWORK</BuildingClassType>
+					<BuildingType>BUILDING_PORCELAIN_WORKSHOP</BuildingType>
+				</Building>				
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_5_YEARS_PLAN</BuildingClassType>
 					<BuildingType>BUILDING_5_YEARS_PLAN2</BuildingType>
@@ -16556,10 +16576,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_CRUSADER</UnitClassType>
 					<UnitType>UNIT_CRUSADER_STJOHN</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
-					<UnitType>UNIT_LEVY_EUROPEAN</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_IRREGULARS</UnitClassType>

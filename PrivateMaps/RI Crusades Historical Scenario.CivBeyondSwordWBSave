@@ -9096,7 +9096,7 @@ BeginPlayer
 	WhiteFlag=1
 	CivType=CIVILIZATION_FRANCE
 	Color=PLAYERCOLOR_DARK_BLUE
-	ArtStyle=ARTSTYLE_SOUTH_EUROPEAN
+	ArtStyle=ARTSTYLE_EUROPEAN
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
@@ -9573,7 +9573,7 @@ BeginPlayer
 	WhiteFlag=1
 	CivType=CIVILIZATION_PORTUGAL
 	Color=PLAYERCOLOR_DARK_DARK_GREEN
-	ArtStyle=ARTSTYLE_EUROPEAN
+	ArtStyle=ARTSTYLE_SOUTH_EUROPEAN
 	PlayableCiv=1
 	MinorNationStatus=0
 	StartingGold=25
