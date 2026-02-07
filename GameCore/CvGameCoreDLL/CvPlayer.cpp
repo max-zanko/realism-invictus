@@ -12725,12 +12725,12 @@ void CvPlayer::changeStateReligionCount(int iChange)
 
 		updateMaintenance();
 		updateReligionHappiness();
+		// MOD - START - Religion Affected Bonuses
+		updateReligionAffectedBonuses();
+		// MOD - END - Religion Affected Bonuses		
 		// MOD - START - Advanced Building Prerequisites (Religion)
 		updateReligionAffectedBuildings();
 		// MOD - END - Advanced Building Prerequisites (Religion)
-		// MOD - START - Religion Affected Bonuses
-		updateReligionAffectedBonuses();
-		// MOD - END - Religion Affected Bonuses
 		updateReligionCommerce();
 
 		GC.getGameINLINE().AI_makeAssignWorkDirty();
@@ -14278,12 +14278,12 @@ void CvPlayer::setLastStateReligion(ReligionTypes eNewValue)
 
 		updateMaintenance();
 		updateReligionHappiness();
+		// MOD - START - Religion Affected Bonuses
+		updateReligionAffectedBonuses();
+		// MOD - END - Religion Affected Bonuses		
 		// MOD - START - Advanced Building Prerequisites (Religion)
 		updateReligionAffectedBuildings();
 		// MOD - END - Advanced Building Prerequisites (Religion)
-		// MOD - START - Religion Affected Bonuses
-		updateReligionAffectedBonuses();
-		// MOD - END - Religion Affected Bonuses
 		updateReligionCommerce();
 
 		GC.getGameINLINE().updateSecretaryGeneral();

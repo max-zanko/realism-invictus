@@ -13372,7 +13372,6 @@ int CvCityAI::AI_countGoodSpecialists(bool bHealthy) const
 			if (kPlayer.isSpecialistValid(eSpecialist) || eSpecialist == GC.getDefineINT("DEFAULT_SPECIALIST"))
 				return getPopulation(); // unlimited
 			iCount += getMaxSpecialistCount(eSpecialist) - getSpecialistCount(eSpecialist);
-			FAssert(getMaxSpecialistCount(eSpecialist) - getSpecialistCount(eSpecialist) >= 0);
 			// K-Mod end
 		}
 	}

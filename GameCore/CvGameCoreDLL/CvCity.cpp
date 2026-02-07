@@ -4764,21 +4764,30 @@ void CvCity::processBuildingActivation(BuildingTypes eBuilding, int iChange)
 
 			if (hasBonus(eLoopBonus))
 			{
-				if (kBuilding.getBonusHealthChanges(eLoopBonus) > 0)
+				CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+    
+				if (!kOwner.isReligionNoBonusHealthiness(eLoopBonus))
 				{
-					changeBonusGoodHealth(kBuilding.getBonusHealthChanges(eLoopBonus) * iChange);
+					if (kBuilding.getBonusHealthChanges(eLoopBonus) > 0)
+					{
+						changeBonusGoodHealth(kBuilding.getBonusHealthChanges(eLoopBonus) * iChange);
+					}
+					else
+					{
+						changeBonusBadHealth(kBuilding.getBonusHealthChanges(eLoopBonus) * iChange);
+					}
 				}
-				else
-				{
-					changeBonusBadHealth(kBuilding.getBonusHealthChanges(eLoopBonus) * iChange);
-				}
-				if (kBuilding.getBonusHappinessChanges(eLoopBonus) > 0)
-				{
-					changeBonusGoodHappiness(kBuilding.getBonusHappinessChanges(eLoopBonus) * iChange);
-				}
-				else
-				{
-					changeBonusBadHappiness(kBuilding.getBonusHappinessChanges(eLoopBonus) * iChange);
+				
+				if (!kOwner.isReligionNoBonusHappiness(eLoopBonus))  // <-- NEW
+				{				
+					if (kBuilding.getBonusHappinessChanges(eLoopBonus) > 0)
+					{
+						changeBonusGoodHappiness(kBuilding.getBonusHappinessChanges(eLoopBonus) * iChange);
+					}
+					else
+					{
+						changeBonusBadHappiness(kBuilding.getBonusHappinessChanges(eLoopBonus) * iChange);
+					}
 				}
 
 				if (kBuilding.getPowerBonus() == eLoopBonus)

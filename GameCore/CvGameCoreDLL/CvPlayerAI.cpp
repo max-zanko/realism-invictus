@@ -6856,6 +6856,13 @@ int CvPlayerAI::AI_techBuildingValue(TechTypes eTech, bool bConstCache, bool& bE
 	FAssertMsg(!isAnarchy(), "AI_techBuildingValue should not be used while in anarchy. Results will be inaccurate.");
 	bEnablesWonder = false; // f1rpo (bugfix): Don't rely on caller to initialize this	
 
+	int iCities = getNumCities();
+	if (iCities == 0)
+	{
+		return 0;
+		// with no cities to build those buildings in, what are we even evaluating?
+	}
+
 	const CvTechInfo& kTech = GC.getTechInfo(eTech);
 	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
 	int iTotalValue = 0;
@@ -6916,7 +6923,7 @@ int CvPlayerAI::AI_techBuildingValue(TechTypes eTech, bool bConstCache, bool& bE
 
 			if (relevant_cities.empty())
 			{
-				FAssertMsg(isBarbarian(), "No revelent cities in AI_techBuildingValue");
+				FAssertMsg(isBarbarian(), "No revelent (really?) cities in AI_techBuildingValue");
 				return 0;
 			}
 		}
@@ -15137,6 +15144,12 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 	int iBestNationalWonder = 0;
 
 	int iCities = getNumCities();
+	if (iCities == 0)
+	{
+		return 0;
+		// no need to cycle through all this stuff if we're already dead
+	}
+
 
 	std::vector<const CvCity*> relevant_cities; // (this will be populated when we find a building that needs to be evaluated)
 
@@ -15218,7 +15231,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 
 				if (relevant_cities.empty())
 				{
-					FAssertMsg(false, "No revelent cities in AI_civicBuildingValue");
+					FAssertMsg(false, "No revelent (really?) cities in AI_civicBuildingValue");
 					return 0;
 				}
 			}

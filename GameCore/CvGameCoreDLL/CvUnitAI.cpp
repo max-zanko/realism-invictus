@@ -1425,6 +1425,9 @@ bool CvUnitAI::AI_considerDOW(CvPlot* pPlot)
 	CvTeamAI& kOurTeam = GET_TEAM(getTeam());
 	TeamTypes ePlotTeam = pPlot->getTeam();
 
+		// If we went to the trouble of preparing an actual naval invasion, we might as well go ahead and risk it unless the odds got too drastic in the meantime
+		int iPowerRatioThreshold = (AI_getUnitAIType() == UNITAI_ASSAULT_SEA) ? 80 : 100;
+
 	// Note: We might be a transport ship which ignores borders, but with escorts and cargo who don't ignore borders.
 	// So, we should check that the whole group can enter the borders. (There are be faster ways to check, but this is good enough.)
 	// If it's an amphibious landing, lets just assume that our cargo will need a DoW!
@@ -1432,7 +1435,7 @@ bool CvUnitAI::AI_considerDOW(CvPlot* pPlot)
 	{
 		if (ePlotTeam != NO_TEAM && kOurTeam.AI_isSneakAttackReady(ePlotTeam))
 		{
-			if (kOurTeam.getPower(false) >= GET_TEAM(ePlotTeam).getPower(false))
+			if (kOurTeam.getPower(false) >= GET_TEAM(ePlotTeam).getPower(false) * iPowerRatioThreshold / 100)
 			// Let's not try sneak attacking someone who is stronger than us; this is likely suicidal - even if we're planning a war with them, let's actually carry out the plan!
 			{
 				if (kOurTeam.canDeclareWar(ePlotTeam))
@@ -1442,6 +1445,11 @@ bool CvUnitAI::AI_considerDOW(CvPlot* pPlot)
 					getPathFinder().Reset();
 					return true;
 				}
+			}
+			else
+			{
+				// The party is over, let's all pack up and go home
+				getGroup()->AI_setMissionAI(NO_MISSIONAI, 0, 0);
 			}
 		}
 	}
@@ -3020,11 +3028,12 @@ void CvUnitAI::AI_attackCityMove()
 
 	bool bInCity = plot()->isCity();
 
-	if( bInCity && plot()->getOwnerINLINE() == getOwnerINLINE() )
+	if( bInCity && plot()->getOwnerINLINE() == getOwnerINLINE())
 	{
 		// force heal if we in our own city and damaged
 		// can we remove this or call AI_heal here?
-		if ((getGroup()->getNumUnits() == 1) && (getDamage() > 0))
+		if ((getGroup()->getNumUnits() == 1) && (getDamage() > 0) && (canHeal(plot())))
+		// The code used to assume that we always CAN heal if in a friendly city, which is actually not a given due to logistics
 		{
 			getGroup()->pushMission(MISSION_HEAL);
 			return;
@@ -3147,6 +3156,42 @@ void CvUnitAI::AI_attackCityMove()
 		if (bReadyToAttack || bAtWar || (!plot()->isCity() && getGroup()->getNumUnits() > 1))
 			pTargetCity = AI_pickTargetCity(iMoveFlags, MAX_INT, bHuntBarbs);
 	}
+	
+	if (pTargetCity != NULL && !isEnemy(pTargetCity->getTeam()))
+	{
+		CvTeamAI& kOurTeam = GET_TEAM(getTeam());
+		TeamTypes eTargetTeam = pTargetCity->getTeam();
+		
+		if (kOurTeam.AI_isSneakAttackReady(eTargetTeam) && kOurTeam.canDeclareWar(eTargetTeam) && kOurTeam.getPower(false) < GET_TEAM(eTargetTeam).getPower(false))
+		{
+			// We made an honest effort at a sneak attack here, but realized our enemy is too strong; don't stand there salivating at the border, pack up and go home
+			if (getGroup()->AI_getMissionAIType() == MISSIONAI_ASSAULT)
+			{
+				getGroup()->AI_setMissionAI(NO_MISSIONAI, 0, 0);
+			}
+			pTargetCity = NULL; 
+		}
+	}
+	
+	if (getGroup()->AI_getMissionAIType() == MISSIONAI_PILLAGE)
+	{
+		CvPlot* pMissionPlot = getGroup()->AI_getMissionAIPlot();
+		
+		if (pMissionPlot != NULL && !isEnemy(pMissionPlot->getTeam()))
+		{
+			
+			CvTeamAI& kOurTeam = GET_TEAM(getTeam());
+			TeamTypes eTargetTeam = pMissionPlot->getTeam();
+			
+			if (kOurTeam.AI_isSneakAttackReady(eTargetTeam) && 
+				kOurTeam.canDeclareWar(eTargetTeam) &&
+				kOurTeam.getPower(false) < GET_TEAM(eTargetTeam).getPower(false))
+			{
+				// While we could stand at the ready waiting to pillage once (if) we reach the required power ratio, the unit could probably be better used elsewhere 
+				getGroup()->AI_setMissionAI(NO_MISSIONAI, 0, 0);
+			}
+		}
+	}
 
 	bool bTargetTooStrong = false; // K-Mod. This is used to prevent the AI from oscillating between moving to attack moving to pillage.
 	int iStepDistToTarget = MAX_INT;
@@ -3203,7 +3248,9 @@ void CvUnitAI::AI_attackCityMove()
 			if (bTargetTooStrong)
 			{
 				if (AI_stackVsStack(2, iAttackRatio, 80, iMoveFlags))
+				{
 					return;
+				}	
 
 				FAssert(getDomainType() == DOMAIN_LAND);
 				int iOurOffense = kOwner.AI_localAttackStrength(plot(), getTeam(), DOMAIN_LAND, 1, false);
@@ -3213,14 +3260,18 @@ void CvUnitAI::AI_attackCityMove()
 				if (4*iOurOffense < 3*iEnemyOffense)
 				{
 					if (AI_omniGroup(UNITAI_ATTACK_CITY, -1, -1, true, iMoveFlags, 3, true, false, bIgnoreFaster, false, false)) // including smaller groups
+					{
 						return;
+					}
 
 					if (iAttackRatio/2 > iComparePostBombard && 4*iEnemyOffense/5 > kOwner.AI_localDefenceStrength(plot(), getTeam()))
 					{
 						// we don't have anywhere near enough attack power, and we are in serious danger.
 						// unfortunately, if we are "bReadyToAttack", we'll probably end up coming straight back here...
 						if (!bReadyToAttack && AI_retreatToCity())
+						{	
 							return;
+						}	
 					}
 					if (getGroup()->AI_getMissionAIType() == MISSIONAI_PILLAGE && plot()->defenseModifier(getTeam(), false) > 0)
 					{
@@ -3239,7 +3290,9 @@ void CvUnitAI::AI_attackCityMove()
 				else
 				{
 					if (AI_omniGroup(UNITAI_ATTACK_CITY, -1, -1, true, iMoveFlags, 3, true, false, bIgnoreFaster)) // bigger groups only
+					{
 						return;
+					}
 
 					if (getGroup()->canBombard(plot())) // f1rpo: check group
 					{
@@ -3256,7 +3309,9 @@ void CvUnitAI::AI_attackCityMove()
 					// MOD - END - Ranged Strike AI
 
 					if (AI_omniGroup(UNITAI_ATTACK_CITY, -1, -1, true, iMoveFlags, 3, true, false, bIgnoreFaster, false, false)) // any size
+					{
 						return;
+					}	
 				}
 			}
 
@@ -8616,7 +8671,7 @@ void CvUnitAI::AI_assaultSeaMove()
 				if (AI_assaultSeaReinforce())
 				{
 					return;
-				}	
+				}
 			}
 		}
 
@@ -16596,6 +16651,19 @@ bool CvUnitAI::AI_pillageAroundCity(CvCity* pTargetCity, int iBonusValueThreshol
 		} */ // disabled by K-Mod. (also see new code at top.)
 		// K-Mod
 		FAssert(getGroup()->AI_isDeclareWar());
+		
+		if (!isEnemy(pBestPillagePlot->getTeam()))
+		{
+			CvTeamAI& kOurTeam = GET_TEAM(getTeam());
+			TeamTypes eTargetTeam = pBestPillagePlot->getTeam();
+			
+			if (kOurTeam.AI_isSneakAttackReady(eTargetTeam) && kOurTeam.canDeclareWar(eTargetTeam) && kOurTeam.getPower(false) < GET_TEAM(eTargetTeam).getPower(false))
+			// Do NOT poke the bear just to do some pillaging
+			{
+				return false;
+			}
+		}
+		
 		if (AI_considerPathDOW(pBestPlot, iFlags))
 		{
 			if (!generatePath(pBestPillagePlot, iFlags, true, &iPathTurns))
@@ -16801,6 +16869,23 @@ bool CvUnitAI::AI_anyAttack(int iRange, int iOddsThreshold, int iFlags, int iMin
 	if (pBestPlot != NULL)
 	{
 		FAssert(!atPlot(pBestPlot));
+		
+		if (bDeclareWar && !isEnemy(pBestPlot->getTeam()))
+		{
+			CvTeamAI& kOurTeam = GET_TEAM(getTeam());
+			TeamTypes eTargetTeam = pBestPlot->getTeam();
+			
+			if (eTargetTeam != NO_TEAM)
+			{
+				if (kOurTeam.AI_isSneakAttackReady(eTargetTeam) && kOurTeam.canDeclareWar(eTargetTeam) && kOurTeam.getPower(false) < GET_TEAM(eTargetTeam).getPower(false))
+				{
+					// I know this worker looks very tempting, but let's not anger someone stronger than us just because of that
+					return false;
+				}	
+			}
+
+		}		
+		
 		// K-Mod
 		if (AI_considerPathDOW(pBestPlot, iFlags))
 		{
@@ -18484,6 +18569,9 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pBestAssaultPlot = NULL;
 
+	bool bOnTheWay = (plot()->isWater());
+	int iPowerRatioThreshold = (bOnTheWay ? 80 : 100);
+	
 	// K-Mod note: I've restructured and rewritten this section for efficiency, clarity, and sometimes even to improve the AI!
 	// Most of the original code has been deleted.
 	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
@@ -18500,7 +18588,16 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 			continue;
 		if (!isPotentialEnemy(pLoopPlot->getTeam(), pLoopPlot))
 			continue;
-
+		
+		// Let's not start planning a naval invasion against someone stronger than us, the logistics is challenging as it is already and let's call it off if the balance of power shifted radically in the meantime
+		if (!isEnemy(pLoopPlot->getTeam()))
+		{	
+			if (GET_TEAM(getTeam()).getPower(false) <= GET_TEAM(pLoopPlot->getTeam()).getPower(false) * iPowerRatioThreshold / 100)
+			{
+				continue;
+			}
+		}
+		
 		// Note: currently these condtions mean we will never land to invade land-locked enemies
 
 		int iTargetCities = pLoopPlot->area()->getCitiesPerPlayer(pLoopPlot->getOwnerINLINE());
@@ -19209,7 +19306,9 @@ bool CvUnitAI::AI_transportGoTo(CvPlot* pEndTurnPlot, CvPlot* pTargetPlot, int i
 	if (atPlot(pTargetPlot))
 	{
 		getGroup()->unloadAll(); // XXX is this dangerous (not pushing a mission...) XXX air units?
-		getGroup()->setActivityType(ACTIVITY_AWAKE); // K-Mod
+
+		getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, eMissionAI, pTargetPlot); // as per previous comment, let's push a mission
+		
 		return true;
 	}
 	else
@@ -19274,7 +19373,12 @@ bool CvUnitAI::AI_transportGoTo(CvPlot* pEndTurnPlot, CvPlot* pTargetPlot, int i
 				}
 			}
 		}
-		//
+
+		if (atPlot(pEndTurnPlot))
+		{
+			getGroup()->pushMission(MISSION_SKIP, -1, -1, iFlags, false, false, eMissionAI, pTargetPlot);
+			return true;
+		}
 		getGroup()->pushMission(MISSION_MOVE_TO, pEndTurnPlot->getX_INLINE(), pEndTurnPlot->getY_INLINE(), iFlags, false, false, eMissionAI, pTargetPlot);
 		return true;
 	}

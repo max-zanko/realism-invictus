@@ -249,6 +249,12 @@ class PyDirectedAcyclicGraph(object):
 				else:
 					node.x -= lowOrder
 					
+			if len(mGraph.graph) > 0:
+				minX = min(node.x for node in mGraph.graph.values())
+				if minX != 0:
+					for node in mGraph.graph.values():
+						node.x -= minX
+					
 			if (len(newMGraph.graph) == 0):
 				del(self.mGraphs[mGraphIndex + 1])
 

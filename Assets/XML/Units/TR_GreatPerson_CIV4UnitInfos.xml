@@ -55259,7 +55259,7 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
-					<BuildingType>BUILDING_GLASSWORK</BuildingType>
+					<BuildingType>BUILDING_PORCELAIN_WORKSHOP</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -55490,7 +55490,7 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
-					<BuildingType>BUILDING_GLASSWORK</BuildingType>
+					<BuildingType>BUILDING_PORCELAIN_WORKSHOP</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
@@ -56174,7 +56174,7 @@
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
-					<BuildingType>BUILDING_GLASSWORK</BuildingType>
+					<BuildingType>BUILDING_PORCELAIN_WORKSHOP</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>
