@@ -273,6 +273,11 @@ bool CvUnitAI::AI_update()
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 		// MOD - END - Advanced Automations
+					
+		case AUTOMATE_UPGRADE_FARMS:
+			AI_automateUpgradeFarms();
+			break;
+			
 		default:
 			FAssert(false);
 			break;
@@ -21096,6 +21101,241 @@ bool CvUnitAI::AI_irrigateTerritory()
 		getGroup()->pushMission(MISSION_ROUTE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
 		//getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pBestPlot);
 		getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, true, false, MISSIONAI_BUILD, pBestPlot); // K-Mod
+
+		return true;
+	}
+
+	return false;
+}
+
+void CvUnitAI::AI_automateUpgradeFarms()
+{
+	if (!(getGroup()->canDefend()))
+	{
+		if (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot()))
+		{
+			if (AI_retreatToCity()) // XXX maybe not do this??? could be working productively somewhere else...
+			{
+				return;
+			}
+		}
+	}
+
+	if (AI_upgradeFarmsAutomated())
+	{
+		return;
+	}		
+
+	if (AI_retreatToCity())
+	{
+		return;
+	}
+
+	if (AI_safety())
+	{
+		return;
+	}
+
+	getGroup()->pushMission(MISSION_SKIP);
+	return;
+}
+
+bool CvUnitAI::AI_upgradeFarmsAutomated()
+{
+	PROFILE_FUNC();
+
+	CvPlot* pLoopPlot;
+	CvPlot* pBestPlot;
+	ImprovementTypes ePlotImprovement;
+	BuildTypes eBestBuild;
+	BuildTypes eProperBuild;
+	bool bValid;
+	int iPathTurns;
+	int iValue;
+	int iBestValue;
+	int iI, iJ;
+
+	iBestValue = 0;
+	eBestBuild = NO_BUILD;
+	eProperBuild = NO_BUILD;
+	pBestPlot = NULL;
+	
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	
+	ImprovementClassTypes eFarmClass = (ImprovementClassTypes)GC.getInfoTypeForString("IMPROVEMENTCLASS_FARM");
+
+	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+	{
+		pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+
+		if (AI_plotValid(pLoopPlot))
+		{
+			if (pLoopPlot->getOwnerINLINE() == getOwnerINLINE()) 
+			{
+				if (pLoopPlot->getWorkingCity() != NULL)
+				{
+					ePlotImprovement = pLoopPlot->getImprovementType();
+
+					if (ePlotImprovement != NO_IMPROVEMENT)
+					{
+						const CvImprovementInfo& kPlotImprovement = GC.getImprovementInfo(pLoopPlot->getImprovementType());	
+						if ((ImprovementClassTypes)kPlotImprovement.getImprovementClassType() == eFarmClass)
+						{
+							if (eBestBuild == NO_BUILD)
+							// The first time we find a farm, we assess what the best farm at that plot is; the general assumption is that what is best in one place, is best everywhere, in terms of IMPROVEMENTCLASS_FARM. If you make modifications to RI that change that (for instance introducing farms heavily dependent on specific terrain type), the logic will break down.
+							{
+								for (int iI = 0; iI < GC.getNumImprovementInfos(); iI++)
+								{	
+									ImprovementTypes eImprovement = ((ImprovementTypes)iI);
+									const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);			
+									ImprovementClassTypes eImprovementClass = (ImprovementClassTypes)kImprovement.getImprovementClassType();
+									int iYieldDiffOld = 0;		
+									
+									for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+									{		
+										iYieldDiffOld += pLoopPlot->calculateImprovementYieldChange(pLoopPlot->getImprovementType(), (YieldTypes)iJ, getOwnerINLINE(), false, false, pLoopPlot->getWorkingCity());
+									}	
+									
+									if (eImprovementClass == eFarmClass)
+									{
+										int iYieldDiff = 0;
+										for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+										{		
+											iYieldDiff += pLoopPlot->calculateImprovementYieldChange(eImprovement, (YieldTypes)iJ, getOwnerINLINE(), false, false, pLoopPlot->getWorkingCity());
+										}	
+										if (iYieldDiffOld < iYieldDiff)
+										{
+											for (int iRel = 0; iRel < kImprovement.getNumBuilds(); iRel++)
+											{
+												BuildTypes eBuild = (BuildTypes)kImprovement.getBuilds(iRel);
+												if (canBuild(pLoopPlot, eBuild)) 
+												{
+													eBestBuild = eBuild; 
+												}
+											}
+										}
+										else
+										{
+											if (iYieldDiffOld == iYieldDiff)
+											{
+												if (kImprovement.getNumRelatedCivics() < 1)
+												// if we get the same yields without any associated civics, this is a mechanized farm, which is better in the long run	
+												{
+													for (int iRel = 0; iRel < kPlotImprovement.getNumBuilds(); iRel++)
+													{
+														BuildTypes eBuild = (BuildTypes)kImprovement.getBuilds(iRel);
+														if (canBuild(pLoopPlot, eBuild)) 
+														{
+															eBestBuild = eBuild; 
+														}	
+													}
+												}
+												if ((kPlotImprovement.getNumRelatedCivics() > 0) && (kImprovement.getNumRelatedCivics() > 0))
+												{
+													int iCivicDiff = 0;
+													for (int iRel = 0; iRel < kPlotImprovement.getNumRelatedCivics(); iRel++)
+													{
+														CivicTypes eLoopCivic = (CivicTypes)kImprovement.getRelatedCivics(iRel);
+														if (kOwner.isCivic(eLoopCivic))
+														{
+															const CvCivicInfo& kLoopCivic = GC.getCivicInfo(eLoopCivic);
+															for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+															{
+																if (GC.getCivicInfo(eLoopCivic).getImprovementYieldChanges(ePlotImprovement, iJ) != GC.getCivicInfo(eLoopCivic).getImprovementYieldChanges(eImprovement, iJ))
+																{
+																	iCivicDiff += (GC.getCivicInfo(eLoopCivic).getImprovementYieldChanges(ePlotImprovement, iJ) - GC.getCivicInfo(eLoopCivic).getImprovementYieldChanges(eImprovement, iJ));
+																}
+															}
+														}
+													}
+													
+													if (iCivicDiff > 0)
+													// if current farm is only as good as new one due to bonuses from current civics, it can safely be replaced	
+													{
+														for (int iRel = 0; iRel < kPlotImprovement.getNumBuilds(); iRel++)
+														{
+															BuildTypes eBuild = (BuildTypes)kImprovement.getBuilds(iRel);
+															if (canBuild(pLoopPlot, eBuild)) 
+															{
+																eBestBuild = eBuild; 
+															}	
+														}
+													}
+												}												
+												
+											}
+										}
+									}
+								}
+								if (eBestBuild == NO_BUILD)
+								{
+									// We checked them all and found nothing better - means this is already the best farm
+									for (int iRel = 0; iRel < kPlotImprovement.getNumBuilds(); iRel++)
+									{
+										BuildTypes eBuild = (BuildTypes)kPlotImprovement.getBuilds(iRel);
+										if (kOwner.canBuild(eBuild)) 
+										{
+											eBestBuild = eBuild; 
+										}
+									}
+								}
+								if (eBestBuild == NO_BUILD)
+								{
+									FAssertMsg(eBestBuild != NO_BUILD, "This farm is the best we can have and apparently we can't build more of them somehow!");
+									continue;
+								}
+							}
+														
+							bool bSubOptimal = (GC.getBuildInfo(eBestBuild).getImprovement() != pLoopPlot->getImprovementType());
+							
+							if (bSubOptimal)
+							{
+								if (canBuild(pLoopPlot, eBestBuild)) 
+								{
+										eProperBuild = eBestBuild;				
+								}
+								
+								if (eProperBuild != NO_BUILD)
+								{
+									bValid = true;
+
+									if (bValid)
+									{
+										if (!(pLoopPlot->isVisibleEnemyUnit(this)))
+										{
+											if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_BUILD, getGroup(), 1) == 0)
+											{
+												if (generatePath(pLoopPlot, 0, true, &iPathTurns)) // XXX should this actually be at the top of the loop? (with saved paths and all...)
+												{
+													iValue = 10000;
+
+													iValue /= (iPathTurns + 1);
+
+													if (iValue > iBestValue)
+													{
+														iBestValue = iValue;
+														pBestPlot = pLoopPlot;
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if (eProperBuild != NO_BUILD && pBestPlot != NULL)
+	{
+		FAssertMsg(eProperBuild != NO_BUILD, "BestBuild is not assigned a valid value");
+		FAssertMsg(eProperBuild < GC.getNumBuildInfos(), "BestBuild is assigned a corrupt value");
+
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		getGroup()->pushMission(MISSION_BUILD, eProperBuild, -1, 0, true, false, MISSIONAI_BUILD, pBestPlot); // K-Mod
 
 		return true;
 	}

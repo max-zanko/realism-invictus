@@ -325,4 +325,14 @@
 		<Italian>Choose Your Desired Discovery :</Italian>
 		<Spanish>Choose Your Desired Discovery :</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_UPGRADE_FARMS</Tag>
+		<English>Automate Farm Upgrade</English>
+		<German>Verbessere Farmen (automatisch)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_AUTOMATE_UPGRADE_FARMS_HELP</Tag>
+		<English>Builds better (or equally good but current civic-independent) farms over existing ones if a better option is available.</English>
+		<German>Errichtet bessere (oder gleichwertige, aber derzeit staatsunabhängige) Bauernhöfe anstelle der bestehenden, falls eine bessere Option verfügbar ist.</German>
+	</TEXT>	
 </Civ4GameText>

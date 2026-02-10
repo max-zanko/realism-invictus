@@ -4750,7 +4750,7 @@
 			<iNumBuildingsGlobal>0</iNumBuildingsGlobal>
 			<iNumPlotsRequired>1</iNumPlotsRequired>
 			<bOwnPlot>1</bOwnPlot>
-			<iPlotType>-1</iPlotType>
+			<iPlotType>2</iPlotType>
 			<FeaturesRequired/>
 			<TerrainsRequired>
 				<TerrainType>TERRAIN_GRASS</TerrainType>

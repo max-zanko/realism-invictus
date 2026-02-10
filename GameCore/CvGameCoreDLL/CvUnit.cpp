@@ -3648,10 +3648,18 @@ bool CvUnit::canAutomate(AutomateTypes eAutomate) const
 		{
 			return false;
 		}
+		break;	
 /************************************************************************************************/
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 	// MOD - END - Advanced Automations
+		
+	case AUTOMATE_UPGRADE_FARMS:
+		if (AI_getUnitAIType() != UNITAI_WORKER)
+		{
+			return false;
+		}
+		break;	
 
 	default:
 		FAssert(false);

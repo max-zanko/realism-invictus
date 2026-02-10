@@ -1558,6 +1558,7 @@ enum AutomateTypes			// Exposed to Python
 	AUTOMATE_PROMOTIONS,
 	AUTOMATE_CANCEL_PROMOTIONS,
 	AUTOMATE_SHADOW,
+	AUTOMATE_UPGRADE_FARMS,	
 /************************************************************************************************/
 /* Afforess	                     END                                                            */
 /************************************************************************************************/

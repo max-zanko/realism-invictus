@@ -1160,6 +1160,7 @@ void CyEnumsPythonInterface()
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 		// MOD - END - Advanced Automations
+		.value("AUTOMATE_UPGRADE_FARMS", AUTOMATE_UPGRADE_FARMS)
 		.value("NUM_AUTOMATE_TYPES", NUM_AUTOMATE_TYPES)
 		;
 
