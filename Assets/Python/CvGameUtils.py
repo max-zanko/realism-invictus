@@ -724,7 +724,33 @@ class CvGameUtils:
 				else:
 					sText += "\n" + CyTranslator().getText("TXT_KEY_CIVICS_SCREEN_NO_UPKEEP", ())
 				return sText
-## Platy WorldBuilder ##		
+## Platy WorldBuilder ##
+			elif iData1 == 8500:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_NONCOMBAT", ())
+			elif iData1 == 8501:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_LAND", ())	
+			elif iData1 == 8502:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_NAVAL", ())	
+			elif iData1 == 8503:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_AIR", ())	
+			elif iData1 == 8504:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_BUILDING_REGULAR", ())
+			elif iData1 == 8505:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_BUILDING_RESOURCE", ())	
+			elif iData1 == 8506:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_BUILDING_LIMITED", ())
+			elif iData1 == 8507:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_BUILDING_PALACE", ())				
+			elif iData1 == 8508:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_BUILDING_WONDER", ())	
+			elif iData1 == 8509:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_PROJECTS", ())				
+			elif iData1 == 8510:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_PROCESS", ())
+			elif iData1 == 8511:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_POWER", ())	
+			elif iData1 == 8512:
+				return CyTranslator().getText("TXT_KEY_CITYPROD_MISSILE", ())					
 		return u""
 		
 	def getUpgradePriceOverride(self, argsList):

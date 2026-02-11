@@ -851,5 +851,70 @@
     <Tag>TXT_KEY_MISC_ADDITIONAL_OR</Tag>
     <English>+%d1_Modifier%% research rate from knowing additional prerequisites</English>
     <German>+%d1_Modifier%% Forschungsrate bei Kenntnis zus‰tzlicher Voraussetzungen</German>
-  </TEXT>	
+  </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_NONCOMBAT</Tag>
+		<English>Non-combat Units</English>
+		<German>Nichtkampfeinheiten</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_LAND</Tag>
+		<English>Land Units</English>
+		<German>Landeinheiten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_NAVAL</Tag>
+		<English>Naval Units</English>
+		<German>Marineeinheiten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_AIR</Tag>
+		<English>Air Units</English>
+		<German>Lufteinheiten</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_BUILDING_REGULAR</Tag>
+		<English>Regular Buildings</English>
+		<German>Regelm‰ﬂige Geb‰ude</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_BUILDING_RESOURCE</Tag>
+		<English>Resource Production Buildings</English>
+		<German>Ressourcenproduktionsgeb‰ude</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_BUILDING_LIMITED</Tag>
+		<English>Limited Buildings</English>
+		<German>Begrenzte Geb‰ude</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_BUILDING_PALACE</Tag>
+		<English>Singular Buildings</English>
+		<German>Einzigartige Geb‰ude</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_BUILDING_WONDER</Tag>
+		<English>World Wonders</English>
+		<German>Weltwunder</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_PROJECTS</Tag>
+		<English>Projects</English>
+		<German>Projekte</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_PROCESS</Tag>
+		<English>Processes</English>
+		<German>Prozesse</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_POWER</Tag>
+		<English>Power Plants</English>
+		<German>Kraftwerke</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_MISSILE</Tag>
+		<English>Missiles</English>
+		<German>Raketen</German>
+	</TEXT>		
 </Civ4GameText>
