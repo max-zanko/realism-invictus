@@ -1095,10 +1095,13 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 
 			if (bLeaveFortsAlone && pLoopPlot)
 			{
-				if (GC.getImprovementInfo(pLoopPlot->getImprovementType()).isOutsideBorders())
-				// Using this as a proxy for forts; other "act as fort" improvements such as Celtic fortified monastery have actual yields and as such may be considered from economic reasons, whereas a fort is a fort 
+				if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
 				{
-					continue;
+					if (GC.getImprovementInfo(pLoopPlot->getImprovementType()).isOutsideBorders())
+					// Using this as a proxy for forts; other "act as fort" improvements such as Celtic fortified monastery have actual yields and as such may be considered from economic reasons, whereas a fort is a fort 
+					{
+						continue;
+					}
 				}
 			}
 			//if (pLoopPlot != NULL)
@@ -20615,8 +20618,16 @@ bool CvUnitAI::AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity)
 			if (pLoopPlot == NULL || !pLoopPlot->isCityRadius())
 				continue;
 
-			if (GC.getImprovementInfo(pLoopPlot->getImprovementType()).isOutsideBorders() && bLeaveFortsAlone)
-				continue;
+			if (pLoopPlot != NULL && bLeaveFortsAlone)
+			{
+				if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
+				{
+					if (GC.getImprovementInfo(pLoopPlot->getImprovementType()).isOutsideBorders())
+					{
+						continue;
+					}
+				}
+			}
 
 			CvCity* pCity = pLoopPlot->getWorkingCity();
 			if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
