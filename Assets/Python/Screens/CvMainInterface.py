@@ -600,10 +600,18 @@ class CvMainInterface:
 			self.CITY_MULTILIST_W = self.SCREEN_W - (458 + 602)
 		else:
 			self.CITY_MULTILIST_W = self.SCREEN_W - (458 + 322)
-		self.CITY_MULTILIST_H = self.MAIN_MULTILIST_H
-		
-		self.CITY_MULTILIST_ICON_W = 48
-		self.CITY_MULTILIST_ICON_H = 48
+			
+		if CityScreenOpt.isSmallerIcons():
+			self.CITY_MULTILIST_H = self.MAIN_MULTILIST_H + 6
+			self.lastIconSize = 33
+			self.CITY_MULTILIST_ICON_W = 33
+			self.CITY_MULTILIST_ICON_H = 33	
+			
+		else:			
+			self.CITY_MULTILIST_H = self.MAIN_MULTILIST_H
+			self.lastIconSize = 48
+			self.CITY_MULTILIST_ICON_W = 48
+			self.CITY_MULTILIST_ICON_H = 48
 		
 		# MOD - START - Congestion
 		self.CONGESTION_PANEL_ID = "CongestionPanel"
@@ -3005,373 +3013,485 @@ class CvMainInterface:
 				
 				screen.clearMultiList( self.CITY_MULTILIST_ID )
 				
-				# Units to construct
-				# Non-combat units
+				if CityScreenOpt.isSortedIcons():
 				
-				for i in range ( g_NumUnitClassInfos ):
-					eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
-					pLoopUnit = gc.getUnitInfo(eLoopUnit)
+					# Units to construct
+					# Non-combat units
 					
-					if (pLoopUnit):
-						if (pLoopUnit.getCombat() == 0 and pLoopUnit.getAirCombat() == 0 and not pLoopUnit.getDomainType() == 1 and not pLoopUnit.isSuicide()):
-							if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-								bFound = True				
+					for i in range ( g_NumUnitClassInfos ):
+						eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+						pLoopUnit = gc.getUnitInfo(eLoopUnit)
+						
+						if (pLoopUnit):
+							if (pLoopUnit.getCombat() == 0 and pLoopUnit.getAirCombat() == 0 and not pLoopUnit.getDomainType() == 1 and not pLoopUnit.isSuicide()):
+								if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
+									bFound = True				
 
-				if (bFound):
-					szButton = "Art/Interface/Buttons/CityProd/Units_noncombat.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8500, -1, False )
-					iCount = iCount + 1
+					if (bFound):
+						szButton = "Art/Interface/Buttons/CityProd/Units_noncombat.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8500, -1, False )
+						iCount = iCount + 1
+						
+						for i in range ( g_NumUnitClassInfos ):
+							eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+							
+							pLoopUnit = gc.getUnitInfo(eLoopUnit)
+							if (pLoopUnit):
+								if (pLoopUnit.getCombat() == 0 and pLoopUnit.getAirCombat() == 0 and not pLoopUnit.getDomainType() == 1 and not pLoopUnit.isSuicide()):
+									if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
+										szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
+										screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
+										
+										if ( not pHeadSelectedCity.canTrain(eLoopUnit, False, False) ):
+											screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
+											
+										iCount = iCount + 1	
+										
+						iRow = iRow + 1
+
+					iCount = 0
+					bFound = False
+					
+					# Combat land units
+				   
+					for i in range ( g_NumUnitClassInfos ):
+						eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+						pLoopUnit = gc.getUnitInfo(eLoopUnit)
+						
+						if (pLoopUnit):
+							if (pLoopUnit.getCombat() > 0 and pLoopUnit.getDomainType() > 1):
+								if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
+									bFound = True			   
+				   
+					if (bFound):
+						if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_RENAISSANCE"):
+							szButton = "Art/Interface/Buttons/CityProd/Units_land.dds"
+						else:
+							szButton = "Art/Interface/Buttons/CityProd/Units_land_mod.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8501, -1, False )
+						iCount = iCount + 1
+				   
+						for i in range ( g_NumUnitClassInfos ):
+							eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+							pLoopUnit = gc.getUnitInfo(eLoopUnit)
+							if (pLoopUnit):
+								if (pLoopUnit.getCombat() > 0 and pLoopUnit.getDomainType() > 1):
+									if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
+										szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
+										screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
+										
+										if (not pHeadSelectedCity.canTrain(eLoopUnit, False, False)):
+											screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
+											
+										iCount = iCount + 1		
+										
+						iRow = iRow + 1
+						
+					iCount = 0
+					bFound = False
+					
+					# Sea units
 					
 					for i in range ( g_NumUnitClassInfos ):
 						eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
 						
-						pLoopUnit = gc.getUnitInfo(eLoopUnit)
-						if (pLoopUnit):
-							if (pLoopUnit.getCombat() == 0 and pLoopUnit.getAirCombat() == 0 and not pLoopUnit.getDomainType() == 1 and not pLoopUnit.isSuicide()):
-								if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-									szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
-									screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
-									
-									if ( not pHeadSelectedCity.canTrain(eLoopUnit, False, False) ):
-										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
-										
-									iCount = iCount + 1	
-									
-					iRow = iRow + 1
-
-				iCount = 0
-				bFound = False
-				
-				# Combat land units
-			   
-				for i in range ( g_NumUnitClassInfos ):
-					eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
-					pLoopUnit = gc.getUnitInfo(eLoopUnit)
-					
-					if (pLoopUnit):
-						if (pLoopUnit.getCombat() > 0 and pLoopUnit.getDomainType() > 1):
-							if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-								bFound = True			   
-			   
-				if (bFound):
-					if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_RENAISSANCE"):
-						szButton = "Art/Interface/Buttons/CityProd/Units_land.dds"
-					else:
-						szButton = "Art/Interface/Buttons/CityProd/Units_land_mod.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8501, -1, False )
-					iCount = iCount + 1
-			   
-					for i in range ( g_NumUnitClassInfos ):
-						eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
-						pLoopUnit = gc.getUnitInfo(eLoopUnit)
-						if (pLoopUnit):
-							if (pLoopUnit.getCombat() > 0 and pLoopUnit.getDomainType() > 1):
-								if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-									szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
-									screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
-									
-									if (not pHeadSelectedCity.canTrain(eLoopUnit, False, False)):
-										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
-										
-									iCount = iCount + 1		
-									
-					iRow = iRow + 1
-					
-				iCount = 0
-				bFound = False
-				
-				# Sea units
-				
-				for i in range ( g_NumUnitClassInfos ):
-					eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
-					
-					pLoopUnit = gc.getUnitInfo(eLoopUnit)
-					if (pLoopUnit):
-						if (pLoopUnit.getCombat() > 0 and pLoopUnit.getDomainType() == 0):
-							if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-								bFound = True				
-				
-				if (bFound):
-					if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_INDUSTRIAL"):
-						szButton = "Art/Interface/Buttons/CityProd/Units_naval.dds"
-					else:
-						szButton = "Art/Interface/Buttons/CityProd/Units_naval_mod.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8502, -1, False )
-					iCount = iCount + 1
-					
-					for i in range ( g_NumUnitClassInfos ):
-						eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
 						pLoopUnit = gc.getUnitInfo(eLoopUnit)
 						if (pLoopUnit):
 							if (pLoopUnit.getCombat() > 0 and pLoopUnit.getDomainType() == 0):
 								if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-									szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
-									screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
+									bFound = True				
+					
+					if (bFound):
+						if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_INDUSTRIAL"):
+							szButton = "Art/Interface/Buttons/CityProd/Units_naval.dds"
+						else:
+							szButton = "Art/Interface/Buttons/CityProd/Units_naval_mod.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8502, -1, False )
+						iCount = iCount + 1
+						
+						for i in range ( g_NumUnitClassInfos ):
+							eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+							pLoopUnit = gc.getUnitInfo(eLoopUnit)
+							if (pLoopUnit):
+								if (pLoopUnit.getCombat() > 0 and pLoopUnit.getDomainType() == 0):
+									if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
+										szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
+										screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
 
-									if (not pHeadSelectedCity.canTrain(eLoopUnit, False, False)):
-										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
+										if (not pHeadSelectedCity.canTrain(eLoopUnit, False, False)):
+											screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
+											
+										iCount = iCount + 1	
 										
-									iCount = iCount + 1	
-									
-					iRow = iRow + 1
-					
-				iCount = 0
-				bFound = False
+						iRow = iRow + 1
+						
+					iCount = 0
+					bFound = False
 
-				# Air units
+					# Air units
 
-				for i in range ( g_NumUnitClassInfos ):
-					eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
-					
-					pLoopUnit = gc.getUnitInfo(eLoopUnit)
-					if (pLoopUnit):
-						if (pLoopUnit.getDomainType() == 1 and not pLoopUnit.isSuicide()):
-							if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-								bFound = True
-				
-				if (bFound):				
-					szButton = "Art/Interface/Buttons/CityProd/Units_air.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8503, -1, False )
-					iCount = iCount + 1
-					
 					for i in range ( g_NumUnitClassInfos ):
 						eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+						
 						pLoopUnit = gc.getUnitInfo(eLoopUnit)
 						if (pLoopUnit):
 							if (pLoopUnit.getDomainType() == 1 and not pLoopUnit.isSuicide()):
 								if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-									szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
-									screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
-									
-									if (not pHeadSelectedCity.canTrain(eLoopUnit, False, False)):
-										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
-
-									iCount = iCount + 1	
-									
-					iRow = iRow + 1
-
-				iCount = 0
-				bFound = False
-				
-				# Missile units
-
-				for i in range ( g_NumUnitClassInfos ):
-					eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+									bFound = True
 					
-					pLoopUnit = gc.getUnitInfo(eLoopUnit)
-					if (pLoopUnit):
-						if (pLoopUnit.isSuicide()):
-							if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-								bFound = True
-				
-				if (bFound):				
-					szButton = "Art/Interface/Buttons/CityProd/Units_missile.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8512, -1, False )
-					iCount = iCount + 1
+					if (bFound):				
+						szButton = "Art/Interface/Buttons/CityProd/Units_air.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8503, -1, False )
+						iCount = iCount + 1
+						
+						for i in range ( g_NumUnitClassInfos ):
+							eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+							pLoopUnit = gc.getUnitInfo(eLoopUnit)
+							if (pLoopUnit):
+								if (pLoopUnit.getDomainType() == 1 and not pLoopUnit.isSuicide()):
+									if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
+										szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
+										screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
+										
+										if (not pHeadSelectedCity.canTrain(eLoopUnit, False, False)):
+											screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
+
+										iCount = iCount + 1	
+										
+						iRow = iRow + 1
+
+					iCount = 0
+					bFound = False
 					
+					# Missile units
+
 					for i in range ( g_NumUnitClassInfos ):
 						eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+						
 						pLoopUnit = gc.getUnitInfo(eLoopUnit)
 						if (pLoopUnit):
 							if (pLoopUnit.isSuicide()):
 								if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
-									szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
-									screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
-									
-									if (not pHeadSelectedCity.canTrain(eLoopUnit, False, False)):
-										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
-
-									iCount = iCount + 1	
-									
-					iRow = iRow + 1
-
-				iCount = 0
-				bFound = False				
-
-				# Buildings to construct
-				for i in range ( g_NumBuildingClassInfos ):
-					eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)	
-					if (eLoopBuilding != -1):					
-						if (not isLimitedWonderClass(i) and gc.getBuildingInfo(eLoopBuilding).getNumProducedBonuses() < 1 and not (gc.getBuildingInfo(eLoopBuilding).isPower() or gc.getBuildingInfo(eLoopBuilding).isDirtyPower() or gc.getBuildingInfo(eLoopBuilding).getPowerBonus() != -1)):
-
-							if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-								bFound = True
-						
-				if (bFound):
-					if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_CLASSICAL"):
-						szButton = "Art/Interface/Buttons/CityProd/buildings_regular.dds"
-					elif gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_INDUSTRIAL"):
-						szButton = "Art/Interface/Buttons/CityProd/buildings_regular_clas.dds"
-					else:
-						szButton = "Art/Interface/Buttons/CityProd/buildings_regular_ind.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8504, -1, False )
-					iCount = iCount + 1
+									bFound = True
 					
+					if (bFound):				
+						szButton = "Art/Interface/Buttons/CityProd/Units_missile.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8512, -1, False )
+						iCount = iCount + 1
+						
+						for i in range ( g_NumUnitClassInfos ):
+							eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+							pLoopUnit = gc.getUnitInfo(eLoopUnit)
+							if (pLoopUnit):
+								if (pLoopUnit.isSuicide()):
+									if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
+										szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
+										screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
+										
+										if (not pHeadSelectedCity.canTrain(eLoopUnit, False, False)):
+											screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
+
+										iCount = iCount + 1	
+										
+						iRow = iRow + 1
+
+					iCount = 0
+					bFound = False				
+
+					# Buildings to construct
 					for i in range ( g_NumBuildingClassInfos ):
-						eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
-						if (eLoopBuilding != -1):
+						eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)	
+						if (eLoopBuilding != -1):					
 							if (not isLimitedWonderClass(i) and gc.getBuildingInfo(eLoopBuilding).getNumProducedBonuses() < 1 and not (gc.getBuildingInfo(eLoopBuilding).isPower() or gc.getBuildingInfo(eLoopBuilding).isDirtyPower() or gc.getBuildingInfo(eLoopBuilding).getPowerBonus() != -1)):
 
 								if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-									screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
-									
-									if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
-										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )
-										
-									iCount = iCount + 1
-										
-					iRow = iRow + 1
-					
-				iCount = 0					
-				bFound = False
-				
-				# Buildings to construct (power)
-				for i in range ( g_NumBuildingClassInfos ):
-					eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
-					if (eLoopBuilding != -1):
-						if (not isLimitedWonderClass(i) and (gc.getBuildingInfo(eLoopBuilding).isPower() or gc.getBuildingInfo(eLoopBuilding).isDirtyPower() or gc.getBuildingInfo(eLoopBuilding).getPowerBonus() != -1)):
-							if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-								bFound = True
+									bFound = True
+							
+					if (bFound):
+						if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_CLASSICAL"):
+							szButton = "Art/Interface/Buttons/CityProd/buildings_regular.dds"
+						elif gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_INDUSTRIAL"):
+							szButton = "Art/Interface/Buttons/CityProd/buildings_regular_clas.dds"
+						else:
+							szButton = "Art/Interface/Buttons/CityProd/buildings_regular_ind.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8504, -1, False )
+						iCount = iCount + 1
 						
-				if (bFound):
-					szButton = "Art/Interface/Buttons/CityProd/buildings_power.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8511, -1, False )
-					iCount = iCount + 1
+						for i in range ( g_NumBuildingClassInfos ):
+							eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+							if (eLoopBuilding != -1):
+								if (not isLimitedWonderClass(i) and gc.getBuildingInfo(eLoopBuilding).getNumProducedBonuses() < 1 and not (gc.getBuildingInfo(eLoopBuilding).isPower() or gc.getBuildingInfo(eLoopBuilding).isDirtyPower() or gc.getBuildingInfo(eLoopBuilding).getPowerBonus() != -1)):
+
+									if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
+										screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
+										
+										if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
+											screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )
+											
+										iCount = iCount + 1
+											
+						iRow = iRow + 1
+						
+					iCount = 0					
+					bFound = False
 					
+					# Buildings to construct (power)
 					for i in range ( g_NumBuildingClassInfos ):
 						eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
 						if (eLoopBuilding != -1):
 							if (not isLimitedWonderClass(i) and (gc.getBuildingInfo(eLoopBuilding).isPower() or gc.getBuildingInfo(eLoopBuilding).isDirtyPower() or gc.getBuildingInfo(eLoopBuilding).getPowerBonus() != -1)):
 								if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-									screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
-									
-									if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
-										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )
-										
-									iCount = iCount + 1
-										
-					iRow = iRow + 1
-					
-				iCount = 0					
-				bFound = False					
-				
-				# Buildings to construct (resource production)
-				for i in range ( g_NumBuildingClassInfos ):
-					eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
-					if (eLoopBuilding != -1):
-						if (not isLimitedWonderClass(i) and gc.getBuildingInfo(eLoopBuilding).getNumProducedBonuses() > 0 and not gc.getBuildingInfo(eLoopBuilding).isPower()):
-							if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-								bFound = True
+									bFound = True
+							
+					if (bFound):
+						szButton = "Art/Interface/Buttons/CityProd/buildings_power.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8511, -1, False )
+						iCount = iCount + 1
 						
-				if (bFound):
-					if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_INDUSTRIAL"):
-						szButton = "Art/Interface/Buttons/CityProd/buildings_prod.dds"
-					else:
-						szButton = "Art/Interface/Buttons/CityProd/buildings_prod_mod.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8505, -1, False )
-					iCount = iCount + 1
+						for i in range ( g_NumBuildingClassInfos ):
+							eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+							if (eLoopBuilding != -1):
+								if (not isLimitedWonderClass(i) and (gc.getBuildingInfo(eLoopBuilding).isPower() or gc.getBuildingInfo(eLoopBuilding).isDirtyPower() or gc.getBuildingInfo(eLoopBuilding).getPowerBonus() != -1)):
+									if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
+										screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
+										
+										if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
+											screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )
+											
+										iCount = iCount + 1
+											
+						iRow = iRow + 1
+						
+					iCount = 0					
+					bFound = False					
 					
+					# Buildings to construct (resource production)
 					for i in range ( g_NumBuildingClassInfos ):
 						eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
 						if (eLoopBuilding != -1):
 							if (not isLimitedWonderClass(i) and gc.getBuildingInfo(eLoopBuilding).getNumProducedBonuses() > 0 and not gc.getBuildingInfo(eLoopBuilding).isPower()):
 								if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-									screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
-									
-									if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
-										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )	
-
-									iCount = iCount + 1
-										
-					iRow = iRow + 1
-					
-				iCount = 0					
-				bFound = False				
-
-				# Wonders to construct (national single)
-				i = 0
-				for i in range( g_NumBuildingClassInfos ):
-					if (isLimitedWonderClass(i) and gc.getBuildingClassInfo(i).getMaxGlobalInstances() == -1 and gc.getBuildingClassInfo(i).getMaxPlayerInstances() > 1):
-						eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+									bFound = True
+							
+					if (bFound):
+						if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_INDUSTRIAL"):
+							szButton = "Art/Interface/Buttons/CityProd/buildings_prod.dds"
+						else:
+							szButton = "Art/Interface/Buttons/CityProd/buildings_prod_mod.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8505, -1, False )
+						iCount = iCount + 1
 						
-						if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-							bFound = True
-				
-				if (bFound):
-					szButton = "Art/Interface/Buttons/CityProd/buildings_limited.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8506, -1, False )		
-					iCount = iCount + 1
-					
+						for i in range ( g_NumBuildingClassInfos ):
+							eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+							if (eLoopBuilding != -1):
+								if (not isLimitedWonderClass(i) and gc.getBuildingInfo(eLoopBuilding).getNumProducedBonuses() > 0 and not gc.getBuildingInfo(eLoopBuilding).isPower()):
+									if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
+										screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
+										
+										if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
+											screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )	
+
+										iCount = iCount + 1
+											
+						iRow = iRow + 1
+						
+					iCount = 0					
+					bFound = False				
+
+					# Wonders to construct (national single)
 					i = 0
 					for i in range( g_NumBuildingClassInfos ):
 						if (isLimitedWonderClass(i) and gc.getBuildingClassInfo(i).getMaxGlobalInstances() == -1 and gc.getBuildingClassInfo(i).getMaxPlayerInstances() > 1):
 							eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
 							
 							if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-								screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
-								
-								if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
-									screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )
-									
-								iCount = iCount + 1									
-									
-					iRow = iRow + 1
+								bFound = True
 					
-				iCount = 0	
-				bFound = False
-				
-				# Wonders to construct (national single)
-				i = 0
-				for i in range( g_NumBuildingClassInfos ):
-					if (isLimitedWonderClass(i) and gc.getBuildingClassInfo(i).getMaxGlobalInstances() == -1 and gc.getBuildingClassInfo(i).getMaxPlayerInstances() == 1):
-						eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+					if (bFound):
+						szButton = "Art/Interface/Buttons/CityProd/buildings_limited.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8506, -1, False )		
+						iCount = iCount + 1
 						
-						if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-							bFound = True
-				
-				if (bFound):
-					szButton = "Art/Interface/Buttons/CityProd/buildings_palace.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8507, -1, False )	
-					iCount = iCount + 1
+						i = 0
+						for i in range( g_NumBuildingClassInfos ):
+							if (isLimitedWonderClass(i) and gc.getBuildingClassInfo(i).getMaxGlobalInstances() == -1 and gc.getBuildingClassInfo(i).getMaxPlayerInstances() > 1):
+								eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+								
+								if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
+									screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
+									
+									if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
+										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )
+										
+									iCount = iCount + 1									
+										
+						iRow = iRow + 1
+						
+					iCount = 0	
+					bFound = False
 					
+					# Wonders to construct (national single)
 					i = 0
 					for i in range( g_NumBuildingClassInfos ):
 						if (isLimitedWonderClass(i) and gc.getBuildingClassInfo(i).getMaxGlobalInstances() == -1 and gc.getBuildingClassInfo(i).getMaxPlayerInstances() == 1):
 							eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
 							
 							if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
+								bFound = True
+					
+					if (bFound):
+						szButton = "Art/Interface/Buttons/CityProd/buildings_palace.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8507, -1, False )	
+						iCount = iCount + 1
+						
+						i = 0
+						for i in range( g_NumBuildingClassInfos ):
+							if (isLimitedWonderClass(i) and gc.getBuildingClassInfo(i).getMaxGlobalInstances() == -1 and gc.getBuildingClassInfo(i).getMaxPlayerInstances() == 1):
+								eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+								
+								if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
+									screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
+									
+									if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
+										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )
+										
+									iCount = iCount + 1
+										
+						iRow = iRow + 1
+						
+					iCount = 0	
+					bFound = False
+					
+					# Wonders to construct (world)
+					i = 0
+					for i in range( g_NumBuildingClassInfos ):
+						if (isLimitedWonderClass(i) and gc.getBuildingClassInfo(i).getMaxGlobalInstances() > 0):
+							eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+							
+							if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
+								bFound = True
+					
+					if (bFound):
+						if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_INDUSTRIAL"):
+							szButton = "Art/Interface/Buttons/CityProd/buildings_wonder.dds"
+						else:
+							szButton = "Art/Interface/Buttons/CityProd/buildings_wonder_mod.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8508, -1, False )
+						iCount = iCount + 1					
+						
+						i = 0
+						for i in range( g_NumBuildingClassInfos ):
+							if (isLimitedWonderClass(i) and gc.getBuildingClassInfo(i).getMaxGlobalInstances() > 0):
+								eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+								
+								if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
+									screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
+									
+									if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
+										screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )
+										
+									iCount = iCount + 1			
+										
+						iRow = iRow + 1
+						
+					iCount = 0	
+					bFound = False				
+					
+					# Projects
+					i = 0
+					for i in range( g_NumProjectInfos ):
+						if (pHeadSelectedCity.canCreate(i, False, True)):
+							bFound = True
+							
+					if (bFound):
+						szButton = "Art/Interface/Buttons/CityProd/projects.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8509, -1, False )	
+						iCount = iCount + 1
+						
+						i = 0
+						for i in range( g_NumProjectInfos ):
+							if (pHeadSelectedCity.canCreate(i, False, True)):
+								screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getProjectInfo(i).getButton(), iRow, WidgetTypes.WIDGET_CREATE, i, -1, False )
+								
+								if ( not pHeadSelectedCity.canCreate(i, False, False) ):
+									screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getProjectInfo(i).getButton() )
+									
+								iCount = iCount + 1								
+									
+						iRow = iRow + 1
+						
+					iCount = 0	
+					bFound = False	
+					
+					# Processes
+					i = 0
+					for i in range( g_NumProcessInfos ):
+						if (pHeadSelectedCity.canMaintain(i, False)):
+							bFound = True
+							
+					if (bFound):
+						szButton = "Art/Interface/Buttons/CityProd/process.dds"
+						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8510, -1, False )
+						iCount = iCount + 1
+						
+						i = 0
+						for i in range( g_NumProcessInfos ):
+							if (pHeadSelectedCity.canMaintain(i, False)):
+								screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getProcessInfo(i).getButton(), iRow, WidgetTypes.WIDGET_MAINTAIN, i, -1, False )
+								iCount = iCount + 1
+								
+					if (iRow > 0 or bFound):
+						screen.show( self.CITY_MULTILIST_ID )
+						screen.selectMultiList( self.CITY_MULTILIST_ID, CyInterface().getCityTabSelectionRow() )
+				else:
+					iCount = 0
+					iRow = 0
+					bFound = False
+					
+					screen.clearMultiList( self.CITY_MULTILIST_ID )
+					
+					# Units to construct
+					for i in range ( g_NumUnitClassInfos ):
+						eLoopUnit = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationUnits(i)
+
+						if (pHeadSelectedCity.canTrain(eLoopUnit, False, True)):
+							szButton = gc.getPlayer(pHeadSelectedCity.getOwner()).getUnitButton(eLoopUnit)
+							screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_TRAIN, i, -1, False )
+							
+							if ( not pHeadSelectedCity.canTrain(eLoopUnit, False, False) ):
+								screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, szButton)
+							
+							iCount = iCount + 1
+							bFound = True
+
+					iCount = 0
+					if (bFound):
+						iRow = iRow + 1
+					bFound = False
+
+					# Buildings to construct
+					for i in range ( g_NumBuildingClassInfos ):
+						if (not isLimitedWonderClass(i)):
+							eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+
+							if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
 								screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
 								
 								if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
 									screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )
-									
+
 								iCount = iCount + 1
-									
-					iRow = iRow + 1
+								bFound = True
 					
-				iCount = 0	
-				bFound = False
-				
-				# Wonders to construct (world)
-				i = 0
-				for i in range( g_NumBuildingClassInfos ):
-					if (isLimitedWonderClass(i) and gc.getBuildingClassInfo(i).getMaxGlobalInstances() > 0):
-						eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
-						
-						if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
-							bFound = True
-				
-				if (bFound):
-					if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_INDUSTRIAL"):
-						szButton = "Art/Interface/Buttons/CityProd/buildings_wonder.dds"
-					else:
-						szButton = "Art/Interface/Buttons/CityProd/buildings_wonder_mod.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8508, -1, False )
-					iCount = iCount + 1					
+					iCount = 0
+					if (bFound):
+						iRow = iRow + 1
+					bFound = False
 					
+					# Wonders to construct
 					i = 0
 					for i in range( g_NumBuildingClassInfos ):
-						if (isLimitedWonderClass(i) and gc.getBuildingClassInfo(i).getMaxGlobalInstances() > 0):
+						if (isLimitedWonderClass(i)):
 							eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
 							
 							if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
@@ -3379,25 +3499,16 @@ class CvMainInterface:
 								
 								if ( not pHeadSelectedCity.canConstruct(eLoopBuilding, False, False, False) ):
 									screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getBuildingInfo(eLoopBuilding).getButton() )
-									
-								iCount = iCount + 1			
-									
-					iRow = iRow + 1
+								
+								iCount = iCount + 1
+								bFound = True
 					
-				iCount = 0	
-				bFound = False				
-				
-				# Projects
-				i = 0
-				for i in range( g_NumProjectInfos ):
-					if (pHeadSelectedCity.canCreate(i, False, True)):
-						bFound = True
-						
-				if (bFound):
-					szButton = "Art/Interface/Buttons/CityProd/projects.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8509, -1, False )	
-					iCount = iCount + 1
+					iCount = 0
+					if (bFound):
+						iRow = iRow + 1
+					bFound = False
 					
+					# Projects
 					i = 0
 					for i in range( g_NumProjectInfos ):
 						if (pHeadSelectedCity.canCreate(i, False, True)):
@@ -3405,34 +3516,22 @@ class CvMainInterface:
 							
 							if ( not pHeadSelectedCity.canCreate(i, False, False) ):
 								screen.disableMultiListButton( self.CITY_MULTILIST_ID, iRow, iCount, gc.getProjectInfo(i).getButton() )
-								
-							iCount = iCount + 1								
-								
-					iRow = iRow + 1
+							
+							iCount = iCount + 1
+							bFound = True
 					
-				iCount = 0	
-				bFound = False	
-				
-				# Processes
-				i = 0
-				for i in range( g_NumProcessInfos ):
-					if (pHeadSelectedCity.canMaintain(i, False)):
-						bFound = True
-						
-				if (bFound):
-					szButton = "Art/Interface/Buttons/CityProd/process.dds"
-					screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8510, -1, False )
-					iCount = iCount + 1
-					
+					# Processes
 					i = 0
 					for i in range( g_NumProcessInfos ):
 						if (pHeadSelectedCity.canMaintain(i, False)):
 							screen.appendMultiListButton( self.CITY_MULTILIST_ID, gc.getProcessInfo(i).getButton(), iRow, WidgetTypes.WIDGET_MAINTAIN, i, -1, False )
-							iCount = iCount + 1
 							
-				if (iRow > 0 or bFound):
-					screen.show( self.CITY_MULTILIST_ID )
-					screen.selectMultiList( self.CITY_MULTILIST_ID, CyInterface().getCityTabSelectionRow() )
+							iCount = iCount + 1
+							bFound = True
+					
+					if (iRow > 0 or bFound):
+						screen.show( self.CITY_MULTILIST_ID )
+						screen.selectMultiList( self.CITY_MULTILIST_ID, CyInterface().getCityTabSelectionRow() )
 				
 		elif (not CyEngine().isGlobeviewUp() and pHeadSelectedUnit and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_MINIMAP_ONLY):
 			
@@ -4508,6 +4607,19 @@ class CvMainInterface:
 		yResolution = screen.getYResolution()
 		
 		bShift = CyInterface().shiftKey()
+		
+		if CityScreenOpt.isSmallerIcons():
+			currentIconSize = 33
+		else: 
+			currentIconSize = 48
+		if self.lastIconSize != currentIconSize:
+			self.lastIconSize = currentIconSize
+			self.CITY_MULTILIST_ICON_W = currentIconSize
+			self.CITY_MULTILIST_ICON_H = currentIconSize
+			
+			# Recreate the city production list with new icon size
+			screen.deleteWidget(self.CITY_MULTILIST_ID)
+			screen.addMultiListControlGFC(self.CITY_MULTILIST_ID, u"", self.CITY_MULTILIST_X, self.CITY_MULTILIST_Y, self.CITY_MULTILIST_W, self.CITY_MULTILIST_H, 4, self.CITY_MULTILIST_ICON_W, self.CITY_MULTILIST_ICON_H, TableStyles.TABLE_STYLE_STANDARD)
 		
 		screen.hide( self.CITY_POPULATION_BAR_ID )
 		screen.hide( self.CITY_PRODUCTION_BAR_ID )

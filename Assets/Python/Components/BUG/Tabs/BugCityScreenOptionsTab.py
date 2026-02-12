@@ -31,6 +31,8 @@ class BugCityScreenOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.createGreatPersonBarPanel(screen, left)
 		self.addSpacer(screen, middle, "CityScreen4") # was left
 		self.createProductionQueuePanel(screen, middle) # was left
+		self.addSpacer(screen, middle, "CityScreen4") 
+		self.createProductionSelectorPanel(screen, middle) 
 		
 		#self.createCityBarPanel(screen, right)
 		#self.addSpacer(screen, right, "CityScreen6")
@@ -84,6 +86,11 @@ class BugCityScreenOptionsTab(BugOptionsTab.BugOptionsTab):
 		#self.addIntDropdown(screen, left, center, "CityScreen__ProductionDecayQueueBuildingThreshold", True)
 		#self.addIntDropdown(screen, None, right, "CityScreen__ProductionDecayHoverUnitThreshold")
 		#self.addIntDropdown(screen, None, right, "CityScreen__ProductionDecayHoverBuildingThreshold")
+		
+	def createProductionSelectorPanel(self, screen, panel):
+		self.addLabel(screen, panel, "ProductionSelector", "Production Selector:")
+		self.addCheckbox(screen, panel, "CityScreen__SortedIcons")	
+		self.addCheckbox(screen, panel, "CityScreen__SmallerIcons")			
 		
 	#def createCityBarPanel(self, screen, panel):
 		#self.addLabel(screen, panel, "CitybarHover", "City Bar Hover:")

@@ -385,4 +385,24 @@
 		<Italian>Quando è selezionato, selezionando un'unità miltare nel popup Scegli Produzione ordina alla città di produrre quell'unità ripetutamente.</Italian>
 		<Spanish>Si se activa, seleccionar una unidad militar en la ventana emergente de Seleccionar producción hace que esa unidad sea entrenada repetidas veces.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__SORTEDICONS_TEXT</Tag>
+		<English>Sort Production Icons</English>
+		<German>Produktionssymbole sortieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__SORTEDICONS_HOVER</Tag>
+		<English>Sorts the icons in the production selector in the city screen into narrower categories (such as land/sea/air units, resource production buildings, limited availablility buildings etc).</English>
+		<German>Sortiert die Symbole im Produktionsauswahlmenü auf dem Stadtbildschirm in engere Kategorien (z. B. Land-/See-/Luft-Einheiten, Ressourcenproduktionsgebäude, Gebäude mit begrenzter Verfügbarkeit usw.)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__SMALLERICONS_TEXT</Tag>
+		<English>Smaller Production Icons</English>
+		<German>Kleinere Produktionssymbole</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__SMALLERICONS_HOVER</Tag>
+		<English>Reduces the icon size to accommodate three lines of icons on the screen in the production selector</English>
+		<German>Verringert die Symbolgröße, um drei Symbolzeilen auf dem Bildschirm im Produktionsauswahlmenü unterzubringen.</German>
+	</TEXT>		
 </Civ4GameText>

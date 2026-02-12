@@ -1063,6 +1063,7 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 	int iBestValue = 0;
 	BuildTypes eBestBuild = NO_BUILD;
 	CvPlot* pBestPlot = NULL;
+	bool bLeaveFortsAlone = false;
 
 	// K-Mod. hack: For the AI, I want to use the standard pathfinder, CvUnit::generatePath.
 	// but this function is also used to give action recommendations for the player
@@ -1080,6 +1081,11 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 		pathFinder.SetSettings(getGroup(), 0, 5, GC.getMOVE_DENOMINATOR());
 	}
 	// K-Mod end
+	
+	if (isAutomated())
+	{
+		bLeaveFortsAlone = true;
+	}
 
 	for (int iPass = 0; iPass < 2; iPass++)
 	{
@@ -1087,6 +1093,14 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 		{
 			CvPlot* pLoopPlot = plotCity(pCity->getX_INLINE(), pCity->getY_INLINE(), iI);
 
+			if (bLeaveFortsAlone && pLoopPlot)
+			{
+				if (GC.getImprovementInfo(pLoopPlot->getImprovementType()).isOutsideBorders())
+				// Using this as a proxy for forts; other "act as fort" improvements such as Celtic fortified monastery have actual yields and as such may be considered from economic reasons, whereas a fort is a fort 
+				{
+					continue;
+				}
+			}
 			//if (pLoopPlot != NULL)
 			if (pLoopPlot && pLoopPlot != pIgnorePlot && pLoopPlot->getWorkingCity() == pCity && AI_plotValid(pLoopPlot)) // K-Mod
 			{
@@ -20585,6 +20599,12 @@ bool CvUnitAI::AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity)
 	int iBestValue = 0;
 	CvPlot* pBestPlot = NULL;
 	BuildTypes eBestBuild = NO_BUILD;
+	bool bLeaveFortsAlone = false;	
+	
+	if (isAutomated())
+	{
+		bLeaveFortsAlone = true;
+	}
 	
 	for (iX = -iRange; iX <= iRange; iX++)
 	{
@@ -20593,6 +20613,9 @@ bool CvUnitAI::AI_improveLocalPlot(int iRange, CvCity* pIgnoreCity)
 			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iX, iY);
 			// K-Mod note: I've turn the all-encompassing if blocks into !if continues.
 			if (pLoopPlot == NULL || !pLoopPlot->isCityRadius())
+				continue;
+
+			if (GC.getImprovementInfo(pLoopPlot->getImprovementType()).isOutsideBorders() && bLeaveFortsAlone)
 				continue;
 
 			CvCity* pCity = pLoopPlot->getWorkingCity();

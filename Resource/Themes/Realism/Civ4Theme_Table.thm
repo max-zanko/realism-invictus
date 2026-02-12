@@ -113,8 +113,8 @@ with GFC_Control_Table
 			.HInsertIndicator					=	5;
 			.VInsertIndicator					=	5;
 
-			.HScrollBlockLineCount				=	3;
-			.VScrollBlockLineCount				=	3;
+			.HScrollBlockLineCount				=	1;
+			.VScrollBlockLineCount				=	1;
 		}
 
 		with .Delay
