@@ -15751,7 +15751,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 			UnitTypes eLoopUnit;
 			if (GC.getGameINLINE().getActivePlayer() != NO_PLAYER)
 			{
-				eLoopUnit = (UnitTypes)GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationUnits(eLoopUnitClass);
+				eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eLoopUnitClass);
 			}
 			else
 			{

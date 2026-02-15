@@ -119,9 +119,19 @@
 					get="isSortedIcons" dirtyBit="CityScreen"/>
 					
 			<!-- Smaller Production Icons -->
-			<option id="SmallerIcons" key="Smaller Icons" 
+<!-- 			<option id="SmallerIcons" key="Smaller Icons" 
 					type="boolean" default="False" 
-					get="isSmallerIcons" dirtyBit="CityScreen"/>					
+					get="isSmallerIcons" dirtyBit="CityScreen"/> -->	
+
+			<!-- Production Icon Size -->		
+			<list   id="IconSize" key="Icon Size" 
+					type="int" default="1" listType="string" 
+					values="Smaller|Normal|Larger" 
+					get="getProductionIconSize" dirtyBit="CityScreen">
+				<choice id="Smaller" get="isSmallerIcons"/>
+				<choice id="Normal" get="isNormalIcons"/>
+				<choice id="Larger" get="isLargerIcons"/>
+			</list>
 			
 			<!-- Production Popup by EmperorFool -->
 			<option id="ProductionPopupTrainCivilianUnitsForever" key="Production Popup Train Civilian Units Forever" dll="1" 

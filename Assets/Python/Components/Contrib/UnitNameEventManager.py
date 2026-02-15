@@ -526,7 +526,7 @@ class UnitReName(object):
 		if (ziLow > ziHigh): return ziLow
 
 #		return the value
-		return random.randint(ziLow, ziHigh)
+		return ziLow + gc.getGame().getSorenRandNum(ziHigh - ziLow + 1, "Unit Name Random")
 
 
 	def getTotal2(self, conv):

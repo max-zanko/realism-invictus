@@ -90,7 +90,7 @@ class BugCityScreenOptionsTab(BugOptionsTab.BugOptionsTab):
 	def createProductionSelectorPanel(self, screen, panel):
 		self.addLabel(screen, panel, "ProductionSelector", "Production Selector:")
 		self.addCheckbox(screen, panel, "CityScreen__SortedIcons")	
-		self.addCheckbox(screen, panel, "CityScreen__SmallerIcons")			
+		self.addTextDropdown(screen, panel, panel, "CityScreen__IconSize", True)
 		
 	#def createCityBarPanel(self, screen, panel):
 		#self.addLabel(screen, panel, "CitybarHover", "City Bar Hover:")

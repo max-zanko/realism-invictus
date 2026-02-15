@@ -281,16 +281,15 @@ def generateCivilizationName(iCivilizationType):
 	strPre = ""
 	strMid = ""
 	strEnd = ""
-	random = gc.getASyncRand()
 
 	if(len(civilizationNameHash[strCivilizationType]["PRE"]) > 0):
-		strPre = civilizationNameHash[strCivilizationType]["PRE"][random.get(len(civilizationNameHash[strCivilizationType]["PRE"]), "Random Name")]
+		strPre = civilizationNameHash[strCivilizationType]["PRE"][gc.getGame().getSorenRandNum(len(civilizationNameHash[strCivilizationType]["PRE"]), "Random Name")]
 
 	if(len(civilizationNameHash[strCivilizationType]["MID"]) > 0):
-		strMid = civilizationNameHash[strCivilizationType]["MID"][random.get(len(civilizationNameHash[strCivilizationType]["MID"]), "Random Name")]
+		strMid = civilizationNameHash[strCivilizationType]["MID"][gc.getGame().getSorenRandNum(len(civilizationNameHash[strCivilizationType]["MID"]), "Random Name")]
 
 	if(len(civilizationNameHash[strCivilizationType]["END"]) > 0):
-		strEnd = civilizationNameHash[strCivilizationType]["END"][random.get(len(civilizationNameHash[strCivilizationType]["END"]), "Random Name")]
+		strEnd = civilizationNameHash[strCivilizationType]["END"][gc.getGame().getSorenRandNum(len(civilizationNameHash[strCivilizationType]["END"]), "Random Name")]
 
 	strName = string.capwords(strPre+strMid+strEnd)
 
@@ -306,10 +305,9 @@ def generateCivilizationNameFirst(iCivilizationType):
 			strCivilizationType = "DEFAULT"
 
 	strPre = ""
-	random = gc.getASyncRand()
 
 	if(len(civilizationNameHash[strCivilizationType]["PRE"]) > 0):
-		strPre = civilizationNameHash[strCivilizationType]["PRE"][random.get(len(civilizationNameHash[strCivilizationType]["PRE"]), "Random Name")]
+		strPre = civilizationNameHash[strCivilizationType]["PRE"][gc.getGame().getSorenRandNum(len(civilizationNameHash[strCivilizationType]["PRE"]), "Random Name")]
 
 
 	strName = string.capwords(strPre)
@@ -326,10 +324,9 @@ def generateCivilizationNameMiddle(iCivilizationType):
 			strCivilizationType = "DEFAULT"
 
 	strMid = ""
-	random = gc.getASyncRand()
 
 	if(len(civilizationNameHash[strCivilizationType]["MID"]) > 0):
-		strMid = civilizationNameHash[strCivilizationType]["MID"][random.get(len(civilizationNameHash[strCivilizationType]["MID"]), "Random Name")]
+		strMid = civilizationNameHash[strCivilizationType]["MID"][gc.getGame().getSorenRandNum(len(civilizationNameHash[strCivilizationType]["MID"]), "Random Name")]
 
 	strName = string.capwords(strMid)
 
@@ -345,10 +342,9 @@ def generateCivilizationNameLast(iCivilizationType):
 			strCivilizationType = "DEFAULT"
 
 	strEnd = ""
-	random = gc.getASyncRand()
 
 	if(len(civilizationNameHash[strCivilizationType]["END"]) > 0):
-		strEnd = civilizationNameHash[strCivilizationType]["END"][random.get(len(civilizationNameHash[strCivilizationType]["END"]), "Random Name")]
+		strEnd = civilizationNameHash[strCivilizationType]["END"][gc.getGame().getSorenRandNum(len(civilizationNameHash[strCivilizationType]["END"]), "Random Name")]
 
 	strName = strEnd
 
@@ -359,15 +355,14 @@ def generateCivilizationNameLast(iCivilizationType):
 def getRandomName():
 
 	unitName = ""
-	random = gc.getASyncRand()
 
-	firstName = firstNameList[random.get(len(firstNameList), "Random Name")]
-	lastName = lastNamesList[random.get(len(lastNamesList), "Random Name")]
+	firstName = firstNameList[gc.getGame().getSorenRandNum(len(firstNameList), "Random Name")]
+	lastName = lastNamesList[gc.getGame().getSorenRandNum(len(lastNamesList), "Random Name")]
 
 	unitName = firstName + " " + lastName
 
 	if(len(unitName) < 17):
-		middleName = middleNameList[random.get(len(middleNameList), "Random Name")]
+		middleName = middleNameList[gc.getGame().getSorenRandNum(len(middleNameList), "Random Name")]
 		unitName = firstName + " " + middleName + " " + lastName
 
 	return unitName

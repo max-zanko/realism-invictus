@@ -66,7 +66,7 @@ def onCityDoTurn(argsList):
 	# If we're running serfdom, rebellions only happen in cities with manors
 	if (bSerfdom):
 		iManorClass = gc.getInfoTypeForString("BUILDINGCLASS_MANOR")
-		iManor = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iManorClass)	
+		iManor = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationBuildings(iManorClass)
 		if (not pCity.isHasBuilding(iManor)):
 			return
 
@@ -90,9 +90,9 @@ def onCityDoTurn(argsList):
 	# Roll the dice to see if we have a rebellion on our hands
 	if (bSlavery):
 		iMarketClass = gc.getInfoTypeForString("BUILDINGCLASS_SLAVE_MARKET")
-		iMarket = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iMarketClass)	
+		iMarket = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationBuildings(iMarketClass)
 		iGladiatorClass = gc.getInfoTypeForString("BUILDINGCLASS_GLADIATOR_SCHOOL")
-		iGladiator = gc.getCivilizationInfo(gc.getActivePlayer().getCivilizationType()).getCivilizationBuildings(iGladiatorClass)			
+		iGladiator = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationBuildings(iGladiatorClass)
 		if (pCity.isHasBuilding(iMarket)):
 			iRebellionChance = 30 # Out of 1000 (1.0% chance with slavery and slave market)
 		else:

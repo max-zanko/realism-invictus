@@ -516,18 +516,24 @@ class CvMainInterface:
 		self.MAIN_BOTTOM_LEFT_BG_H = 188
 		
 		self.MAIN_BOTTOM_CENTER_BG_ID = "MainBottomCenterBackground"
+		self.MAIN_BOTTOM_CENTER_BG_LARGE_ID = "MainBottomCenterBackgroundLarge"
 		if self.SCREEN_W == 1024:
-			self.MAIN_BOTTOM_CENTER_BG_X = 346  
-		else: 
+			self.MAIN_BOTTOM_CENTER_BG_X = 346
+		else:
 			self.MAIN_BOTTOM_CENTER_BG_X = 446
+
 		self.MAIN_BOTTOM_CENTER_BG_Y = self.SCREEN_H - 133 - 2
+		self.MAIN_BOTTOM_CENTER_BG_LARGE_Y = self.SCREEN_H - 165 - 2
+
 		if self.SCREEN_W == 1024:
 			self.MAIN_BOTTOM_CENTER_BG_W = self.SCREEN_W - (321*2)
 		elif self.SCREEN_W > 1440:
 			self.MAIN_BOTTOM_CENTER_BG_W = self.SCREEN_W - (580+440)
-		else: 
+		else:
 			self.MAIN_BOTTOM_CENTER_BG_W = self.SCREEN_W - (371*2)
+
 		self.MAIN_BOTTOM_CENTER_BG_H = 133 + 7 + 2
+		self.MAIN_BOTTOM_CENTER_BG_LARGE_H = 165 + 7 + 2
 		
 		self.MAIN_BOTTOM_RIGHT_BG_ID = "MainBottomRightBackground"
 		if self.SCREEN_W > 1440:
@@ -581,15 +587,24 @@ class CvMainInterface:
 			self.MAIN_MULTILIST_W = self.SCREEN_W - (458 + 580)
 		else:
 			self.MAIN_MULTILIST_W = self.SCREEN_W - (458 + 300)
-		self.MAIN_MULTILIST_H = 100
+			
+		if CityScreenOpt.isLargerIcons():
+			self.MAIN_MULTILIST_H = 132
+		else:
+			self.MAIN_MULTILIST_H = 100
+			
 		if self.SCREEN_W == 1024:
 			self.MAIN_MULTILIST_X = 358  
 		else: 
 			self.MAIN_MULTILIST_X = 458
 		self.MAIN_MULTILIST_Y = self.SCREEN_H - self.MAIN_MULTILIST_H - 12
-		
-		self.MAIN_MULTILIST_ICON_W = 48
-		self.MAIN_MULTILIST_ICON_H = 48
+
+		if CityScreenOpt.isLargerIcons():
+			self.MAIN_MULTILIST_ICON_W = 64
+			self.MAIN_MULTILIST_ICON_H = 64			
+		else:
+			self.MAIN_MULTILIST_ICON_W = 48
+			self.MAIN_MULTILIST_ICON_H = 48
 		
 		self.CITY_MULTILIST_ID = "CityMultilist"
 		self.CITY_MULTILIST_X = self.MAIN_MULTILIST_X
@@ -606,7 +621,11 @@ class CvMainInterface:
 			self.lastIconSize = 33
 			self.CITY_MULTILIST_ICON_W = 33
 			self.CITY_MULTILIST_ICON_H = 33	
-			
+		elif CityScreenOpt.isLargerIcons():
+			self.CITY_MULTILIST_H = self.MAIN_MULTILIST_H
+			self.lastIconSize = 64
+			self.CITY_MULTILIST_ICON_W = 64
+			self.CITY_MULTILIST_ICON_H = 64		
 		else:			
 			self.CITY_MULTILIST_H = self.MAIN_MULTILIST_H
 			self.lastIconSize = 48
@@ -668,7 +687,10 @@ class CvMainInterface:
 			self.END_TURN_BUTTON_Y = self.SCREEN_H - 167 - (self.END_TURN_BUTTON_H / 2) # Was 147
 		
 		#self.PLOT_LIST_Y = self.SCREEN_H - 179 # Was 169
-		self.PLOT_LIST_Y = self.SCREEN_H - 169
+		if CityScreenOpt.isLargerIcons():
+			self.PLOT_LIST_Y = self.SCREEN_H - 201			
+		else:
+			self.PLOT_LIST_Y = self.SCREEN_H - 169
 		
 		self.MAIN_RESEARCH_BAR_ID = "ResearchBar"
 		if (self.SCREEN_W > 1600 and (MainOpt.isShowGGProgressBar() or MainOpt.isShowGPProgressBar())):
@@ -1062,10 +1084,15 @@ class CvMainInterface:
 		screen.setStyle( self.MAIN_BOTTOM_LEFT_BG_ID, "Panel_Game_HudBL_Style" )
 		screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
 		
-		# Main - Bottom Center
+		# Main - Bottom Center (normal size)
 		screen.addPanel( self.MAIN_BOTTOM_CENTER_BG_ID, u"", u"", True, False, self.MAIN_BOTTOM_CENTER_BG_X, self.MAIN_BOTTOM_CENTER_BG_Y, self.MAIN_BOTTOM_CENTER_BG_W, self.MAIN_BOTTOM_CENTER_BG_H, PanelStyles.PANEL_STYLE_STANDARD )
 		screen.setStyle( self.MAIN_BOTTOM_CENTER_BG_ID, "Panel_Game_HudBC_Style" )
 		screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
+
+		# Main - Bottom Center (large icons variant)
+		screen.addPanel( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID, u"", u"", True, False, self.MAIN_BOTTOM_CENTER_BG_X, self.MAIN_BOTTOM_CENTER_BG_LARGE_Y, self.MAIN_BOTTOM_CENTER_BG_W, self.MAIN_BOTTOM_CENTER_BG_LARGE_H, PanelStyles.PANEL_STYLE_STANDARD )
+		screen.setStyle( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID, "Panel_Game_HudBC_Style" )
+		screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 		
 		# Main - Bottom Right
 		screen.addPanel( self.MAIN_BOTTOM_RIGHT_BG_ID, u"", u"", True, False, self.MAIN_BOTTOM_RIGHT_BG_X, self.MAIN_BOTTOM_RIGHT_BG_Y, self.MAIN_BOTTOM_RIGHT_BG_W, self.MAIN_BOTTOM_RIGHT_BG_H, PanelStyles.PANEL_STYLE_STANDARD )
@@ -1812,6 +1839,104 @@ class CvMainInterface:
 
 		screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
 
+		# I still can't believe that the following almost 100 lines (and several more here and there elsewhere in the file) were needed to resize ONE FREAKING PANEL by 30 pixels.
+		if hasattr(self, 'lastIconSize'):
+			if CityScreenOpt.isLargerIcons():
+				currentIconSize = 64
+			elif CityScreenOpt.isSmallerIcons():
+				currentIconSize = 33
+			else:
+				currentIconSize = 48
+			
+			if self.lastIconSize != currentIconSize:
+				self.lastIconSize = currentIconSize
+
+				# Update only the variables that actually change
+				if currentIconSize == 64:
+					self.CITY_MULTILIST_ICON_W = 64
+					self.CITY_MULTILIST_ICON_H = 64
+					self.MAIN_MULTILIST_ICON_W = 64
+					self.MAIN_MULTILIST_ICON_H = 64
+					self.MAIN_MULTILIST_H = 132
+					self.CITY_MULTILIST_H = self.MAIN_MULTILIST_H
+					self.PLOT_LIST_Y = self.SCREEN_H - 201
+				elif currentIconSize == 33:
+					self.CITY_MULTILIST_ICON_W = 33
+					self.CITY_MULTILIST_ICON_H = 33
+					self.MAIN_MULTILIST_ICON_W = 48
+					self.MAIN_MULTILIST_ICON_H = 48
+					self.MAIN_MULTILIST_H = 100
+					self.CITY_MULTILIST_H = self.MAIN_MULTILIST_H + 6
+					self.PLOT_LIST_Y = self.SCREEN_H - 169
+				else:  # 48
+					self.CITY_MULTILIST_ICON_W = 48
+					self.CITY_MULTILIST_ICON_H = 48
+					self.MAIN_MULTILIST_ICON_W = 48
+					self.MAIN_MULTILIST_ICON_H = 48
+					self.MAIN_MULTILIST_H = 100
+					self.CITY_MULTILIST_H = self.MAIN_MULTILIST_H
+					self.PLOT_LIST_Y = self.SCREEN_H - 169
+
+				self.MAIN_MULTILIST_Y = self.SCREEN_H - self.MAIN_MULTILIST_H - 12
+				self.CITY_MULTILIST_Y = self.MAIN_MULTILIST_Y
+
+				# Recreate the multilists (icon size/position changed)
+				screen.deleteWidget(self.MAIN_MULTILIST_ID)
+				screen.deleteWidget(self.CITY_MULTILIST_ID)
+
+				screen.addMultiListControlGFC( self.MAIN_MULTILIST_ID, u"", self.MAIN_MULTILIST_X, self.MAIN_MULTILIST_Y, self.MAIN_MULTILIST_W, self.MAIN_MULTILIST_H, 4, self.MAIN_MULTILIST_ICON_W, self.MAIN_MULTILIST_ICON_H, TableStyles.TABLE_STYLE_STANDARD )
+				screen.hide( self.MAIN_MULTILIST_ID )
+
+				screen.addMultiListControlGFC( self.CITY_MULTILIST_ID, u"", self.CITY_MULTILIST_X, self.CITY_MULTILIST_Y, self.CITY_MULTILIST_W, self.CITY_MULTILIST_H, 4, self.CITY_MULTILIST_ICON_W, self.CITY_MULTILIST_ICON_H, TableStyles.TABLE_STYLE_STANDARD )
+				screen.hide( self.CITY_MULTILIST_ID )
+
+				# Recreate plot list panels and their child widgets at the new Y position
+				for j in range(self.numPlotListRows()):
+					szStringPanel = "PlotListPanel" + str(j)
+					screen.deleteWidget(szStringPanel)
+					yRow = (j - self.numPlotListRows() + 1) * 34
+					yPixel = self.PLOT_LIST_Y + yRow - 3
+					if self.SCREEN_W == 1024:
+						xPixel = 365 - 3
+					else:
+						xPixel = 465 - 3
+					xWidth = self.numPlotListButtonsPerRow() * 34 + 3
+					yHeight = 32 + 3
+					screen.addPanel(szStringPanel, u"", u"", True, False, xPixel, yPixel, xWidth, yHeight, PanelStyles.PANEL_STYLE_EMPTY)
+
+					# Recreate child widgets inside this panel
+					for i in range(self.numPlotListButtonsPerRow()):
+						k = j * self.numPlotListButtonsPerRow() + i
+						xOffset = i * 34
+						szString = "PlotListButton" + str(k)
+
+						szFileNamePromo = ArtFileMgr.getInterfaceArtInfo("OVERLAY_PROMOTION_FRAME").getPath()
+						szStringPromoFrame = szString + "PromoFrame"
+						screen.addDDSGFCAt( szStringPromoFrame, szStringPanel, szFileNamePromo, xOffset + 2, 2, 32, 32, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
+						screen.hide( szStringPromoFrame )
+
+						screen.addCheckBoxGFCAt(szStringPanel, szString, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_GOVERNOR").getPath(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(), xOffset + 3, 3, 32, 32, WidgetTypes.WIDGET_PLOT_LIST, k, -1, ButtonStyles.BUTTON_STYLE_LABEL, True )
+						screen.hide( szString )
+
+						szStringHealth = szString + "Health"
+						screen.addStackedBarGFCAt( szStringHealth, szStringPanel, xOffset + 3, 26, 32, 11, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, k, -1 )
+						screen.hide( szStringHealth )
+
+						szStringIcon = szString + "Icon"
+						szFileName = ArtFileMgr.getInterfaceArtInfo("OVERLAY_MOVE").getPath()
+						screen.addDDSGFCAt( szStringIcon, szStringPanel, szFileName, xOffset, 0, 12, 12, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
+						screen.hide( szStringIcon )
+
+				# Mark the relevant bits dirty so content gets redrawn
+				# MiscButtons will swap the correct center BG panel via show/hide
+				CyInterface().setDirty(InterfaceDirtyBits.MiscButtons_DIRTY_BIT, True)
+				CyInterface().setDirty(InterfaceDirtyBits.SelectionButtons_DIRTY_BIT, True)
+				CyInterface().setDirty(InterfaceDirtyBits.PlotListButtons_DIRTY_BIT, True)
+				CyInterface().setDirty(InterfaceDirtyBits.InfoPane_DIRTY_BIT, True)
+				CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
+				CyInterface().setDirty(InterfaceDirtyBits.GlobeInfo_DIRTY_BIT, True)
+
+
 # BUG - Field of View - start
 		#self.setFieldofView(screen, CyInterface().isCityScreenUp())
 		self.setFieldofView(screen, False) # K-Mod. (using the default for the city screen is an ok idea, but it doesn't work properly because the screen is drawn before the value is changed.)
@@ -2046,6 +2171,7 @@ class CvMainInterface:
 		if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_HIDE_ALL or CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_MINIMAP_ONLY ):
 			screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 			screen.hide( self.MAIN_BOTTOM_RIGHT_BG_ID )
 			screen.hide( self.MINI_MAP_PANEL_ID )
 			screen.hide( self.MAIN_TOP_LEFT_BG_ID )
@@ -2083,7 +2209,12 @@ class CvMainInterface:
 
 		elif ( CyInterface().isCityScreenUp() ):
 			screen.show( self.MAIN_BOTTOM_LEFT_BG_ID )
-			screen.show( self.MAIN_BOTTOM_CENTER_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
+			if CityScreenOpt.isLargerIcons():
+				screen.show( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
+			else:
+				screen.show( self.MAIN_BOTTOM_CENTER_BG_ID )
 			screen.show( self.MAIN_BOTTOM_RIGHT_BG_ID )
 			screen.show( self.MINI_MAP_PANEL_ID )
 			screen.hide( self.MAIN_TOP_LEFT_BG_ID )
@@ -2122,6 +2253,7 @@ class CvMainInterface:
 		elif ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_HIDE):
 			screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 			screen.hide( self.MAIN_BOTTOM_RIGHT_BG_ID )
 			screen.hide( self.MINI_MAP_PANEL_ID )
 			screen.show( self.MAIN_TOP_LEFT_BG_ID )
@@ -2181,6 +2313,7 @@ class CvMainInterface:
 		elif (CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_ADVANCED_START):		
 			screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 			screen.hide( self.MAIN_BOTTOM_RIGHT_BG_ID )
 			screen.show( self.MINI_MAP_PANEL_ID )
 			screen.hide( self.MAIN_TOP_LEFT_BG_ID )
@@ -2215,6 +2348,7 @@ class CvMainInterface:
 		elif ( CyEngine().isGlobeviewUp() ):
 			screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 			screen.show( self.MAIN_BOTTOM_RIGHT_BG_ID )
 			screen.show( self.MINI_MAP_PANEL_ID )
 			screen.show( self.MAIN_TOP_LEFT_BG_ID )
@@ -2272,7 +2406,12 @@ class CvMainInterface:
 
 		else:
 			screen.show( self.MAIN_BOTTOM_LEFT_BG_ID )
-			screen.show( self.MAIN_BOTTOM_CENTER_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
+			if CityScreenOpt.isLargerIcons():
+				screen.show( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
+			else:
+				screen.show( self.MAIN_BOTTOM_CENTER_BG_ID )
 			screen.show( self.MAIN_BOTTOM_RIGHT_BG_ID )
 			screen.show( self.MINI_MAP_PANEL_ID )
 			screen.show( self.MAIN_TOP_LEFT_BG_ID )
@@ -4607,19 +4746,6 @@ class CvMainInterface:
 		yResolution = screen.getYResolution()
 		
 		bShift = CyInterface().shiftKey()
-		
-		if CityScreenOpt.isSmallerIcons():
-			currentIconSize = 33
-		else: 
-			currentIconSize = 48
-		if self.lastIconSize != currentIconSize:
-			self.lastIconSize = currentIconSize
-			self.CITY_MULTILIST_ICON_W = currentIconSize
-			self.CITY_MULTILIST_ICON_H = currentIconSize
-			
-			# Recreate the city production list with new icon size
-			screen.deleteWidget(self.CITY_MULTILIST_ID)
-			screen.addMultiListControlGFC(self.CITY_MULTILIST_ID, u"", self.CITY_MULTILIST_X, self.CITY_MULTILIST_Y, self.CITY_MULTILIST_W, self.CITY_MULTILIST_H, 4, self.CITY_MULTILIST_ICON_W, self.CITY_MULTILIST_ICON_H, TableStyles.TABLE_STYLE_STANDARD)
 		
 		screen.hide( self.CITY_POPULATION_BAR_ID )
 		screen.hide( self.CITY_PRODUCTION_BAR_ID )

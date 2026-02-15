@@ -404,5 +404,21 @@
 		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__SMALLERICONS_HOVER</Tag>
 		<English>Reduces the icon size to accommodate three lines of icons on the screen in the production selector</English>
 		<German>Verringert die Symbolgröße, um drei Symbolzeilen auf dem Bildschirm im Produktionsauswahlmenü unterzubringen.</German>
-	</TEXT>		
+	</TEXT>	
+
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__ICONSIZE_TEXT</Tag>
+		<English>Production Icons Size</English>
+		<German>Größe der Produktionssymbole</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__ICONSIZE_HOVER</Tag>
+		<English>Determines the size of production icons:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Smaller[COLOR_REVERT] - 32px.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Normal[COLOR_REVERT] - 48px.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Larger[COLOR_REVERT] - 64px (also increases the height of the lower portion of the main interface to accommodate two bigger rows and increases the size of unit order icons to 64px as well).</English>
+		<German>Bestimmt die Größe der Produktionssymbole:[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Kleiner[COLOR_REVERT] - 32px.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Normal[COLOR_REVERT] - 48px.[NEWLINE][ICON_BULLET][COLOR_HIGHLIGHT_TEXT]Größer[COLOR_REVERT] 64px (außerdem wird die Höhe des unteren Teils der Hauptschnittstelle vergrößert, um zwei größere Zeilen aufzunehmen, und die Größe der Einheitenbestellsymbole wird auf 64 Pixel erhöht).</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__ICONSIZE_LIST</Tag>
+		<English>Smaller|Normal|Larger</English>
+		<German>Kleiner|Normal|Größer</German>
+	</TEXT>	
 </Civ4GameText>
