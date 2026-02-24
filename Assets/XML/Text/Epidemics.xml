@@ -71,7 +71,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_EPIDEMIC_MODIFIER</Tag>
-		<English>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in city</English>
+		<English>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in the city</English>
 		<German>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in der Stadt</German>
 	</TEXT>
 	<TEXT>

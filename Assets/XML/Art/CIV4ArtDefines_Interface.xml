@@ -1796,11 +1796,11 @@
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
 			<Type>INTERFACE_TECH_CONGESTION_INSIDE_CITY_CHANGE</Type>
-			<Path>Art/Interface/Buttons/Congestion/urban_classic.dds</Path>
+			<Path>Art/Interface/Buttons/Congestion/urban_abstract.dds</Path>
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
 			<Type>INTERFACE_TECH_CONGESTION_OUTSIDE_CITY_CHANGE</Type>
-			<Path>Art/Interface/Buttons/Congestion/rural_classic.dds</Path>
+			<Path>Art/Interface/Buttons/Congestion/rural_abstract.dds</Path>
 		</InterfaceArtInfo>
 		<!-- MOD - END - CONGESTION -->		
         <!-- Platy Scoreboard -->

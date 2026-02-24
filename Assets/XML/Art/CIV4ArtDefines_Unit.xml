@@ -1584,9 +1584,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Archer_native_north/Native_Warrior.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/Archer_native_north/Native_Warrior.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Archer_native_north/Native_Warrior.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Archer_NANative/Native_Warrior.nif</NIF>
+			<KFM>Art/Units/Unique/Artstyle_NorthAmerica/LA_Archer_NANative/Native_Warrior.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Archer_NANative/Native_Warrior.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -3816,9 +3816,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Longbowman_native_north/sioux_longbowman.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Longbow_NANative/sioux_longbowman.nif</NIF>
 			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Longbowman_native_north/sioux_longbowman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Longbow_NANative/sioux_longbowman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5352,9 +5352,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Scout_Native_north/scout.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Scout_NANative/scout.nif</NIF>
 			<KFM>Art/Units/Scout/Scout.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Scout_Native_north/scout_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Scout_NANative/scout.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6576,9 +6576,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Skirmisher_native_north/nativeskirmisher.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Skirmish_NANative/nativeskirmisher.nif</NIF>
 			<KFM>Art/Units/Unique/Mali/Skirmisher/MaliSkirmisher.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Skirmisher_native_north/nativeskirmisher.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Skirmish_NANative/nativeskirmisher.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -9840,9 +9840,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Warrior_Native_North/iroquois_warrior.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Warrior_NANative/iroquois_warrior.nif</NIF>
 			<KFM>Art/Units/Warrior/Warrior.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Warrior_Native_North/iroquois_warrior.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Warrior_NANative/iroquois_warrior.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -11232,9 +11232,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Militia_Native/ancientspear.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Militia_NANative/ancientspear.nif</NIF>
 			<KFM>Art/Units/Spearman/Spearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Militia_Native/ancientspear.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Militia_NANative/ancientspear.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -12528,9 +12528,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/shortswordsman_Native_north/DogSoldier.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Short_NANative/DogSoldier.nif</NIF>
 			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/shortswordsman_Native_north/DogSoldier.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Short_NANative/DogSoldier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -15096,9 +15096,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Spearman_Native_north/sioux_spearman.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Spear_NANative/sioux_spearman.nif</NIF>
 			<KFM>Art/Units/spearman/spearman.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Spearman_Native_north/sioux_spearman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Spear_NANative/sioux_spearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -16944,9 +16944,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Axeman_native_north/iroquois_axeman.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Axe_NANative/iroquois_axeman.nif</NIF>
 			<KFM>Art/Units/Unique/Aztec/Jaguar/Aztec_Jaguar.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Axeman_native_north/iroquois_axeman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Axe_NANative/iroquois_axeman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21264,9 +21264,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Levy_native_north/iroquois_spearman.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Levy_NANative/iroquois_spearman.nif</NIF>
 			<KFM>Art/Units/spearman/spearman.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Levy_native_north/iroquois_spearman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Levy_NANative/iroquois_spearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -23016,9 +23016,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Pikeman_Native_north/Sioux_Pikeman.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Pike_NANative/Sioux_Pikeman.nif</NIF>
 			<KFM>Art/Units/Pikeman/Pikeman.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Pikeman_Native_north/Sioux_Pikeman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Pike_NANative/Sioux_Pikeman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -25176,9 +25176,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Maceman_Native_north/Maceman.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Mace_NANative/Maceman.nif</NIF>
 			<KFM>Art/Units/Unique/Roman/Praetorian/Praetorian.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Maceman_Native_north/Maceman.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LA_Mace_NANative/Maceman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -27501,7 +27501,7 @@
 			<Type>ART_DEF_UNIT_ORTHODOX_BANNER</Type>
 			<Button>Art/Interface/Buttons/Units/orthodox_holy_banner.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LN_Orthodox_Banner/OrthodoxPriest.nif</NIF>
@@ -27525,7 +27525,7 @@
 			<Type>ART_DEF_UNIT_ORTHODOX_BANNER_AFRICAN</Type>
 			<Button>Art/Interface/Buttons/Units/orthodox_holy_banner.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LN_Orthodox_Banner_Africa/OrthodoxPriest.nif</NIF>
@@ -27549,7 +27549,7 @@
 			<Type>ART_DEF_UNIT_ORTHODOX_BANNER_LABARUM</Type>
 			<Button>Art/Interface/Buttons/Units/orthodox_holy_banner.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Greece/LC_Orthodox_Banner_Greece/OrthodoxPriest.nif</NIF>
@@ -58872,9 +58872,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Hussar_Native_north/cavalry.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/cavalry.nif</NIF>
 			<KFM>Art/Units/Cavalry/Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Hussar_Native_north/cavalry.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/cavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -71569,9 +71569,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/canoe_native_north/Canoe.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/canoe_native_north/galley.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/canoe_native_north/Canoe_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/NS_Galley_NANative/Canoe.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Canoe/galley.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/NS_Galley_NANative/Canoe_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -71594,7 +71594,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arawak/NS_Galley_Arawak/Canoe.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/canoe_native_north/galley.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Canoe/galley.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Arawak/NS_Galley_Arawak/Canoe.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -71618,7 +71618,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Haida_Inuit/Kayak/Canoe.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/canoe_native_north/galley.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Canoe/galley.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Haida_Inuit/Kayak/Canoe.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
@@ -71657,7 +71657,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Patagonia/Canoe_patagonia/canoe.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/canoe_native_north/galley.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Canoe/galley.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Patagonia/Canoe_patagonia/canoe.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -71705,7 +71705,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/RI_region_flavor_south_america/Canoe_south_america/Canoe.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/canoe_native_north/galley.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Canoe/galley.kfm</KFM>
 			<SHADERNIF>Art/Units/RI_region_flavor_south_america/Canoe_south_america/Canoe.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -71918,9 +71918,9 @@
 			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/NS_Cog_Native/galley_fx.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/NS_Cog_NANative/galley_fx.nif</NIF>
 			<KFM>Art/Units/Galley/Galley.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/NS_Cog_Native/galley_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/NS_Cog_NANative/galley_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GalleyShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -80805,7 +80805,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_LION</Type>
-			<Button>Art/Interface/Buttons/Units/Lion.dds</Button>
+			<Button>Art/Interface/Buttons/Units/animal_lion.dds</Button>
 			<fScale>0.61</fScale>
 			<fInterfaceScale>1.3</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -84084,9 +84084,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Worker (BtS_Worker_South_America)/Worker_South_America.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LN_Forager_NANative/Worker.nif</NIF>
 			<KFM>Art/Units/Worker/Worker.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Worker (BtS_Worker_South_America)/Worker_South_America_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LN_Forager_NANative/Worker.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -84108,9 +84108,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Worker (BtS_Worker_South_America)/Worker_South_America.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_LatinAmerica/LN_Forager_LatAm/Worker.nif</NIF>
 			<KFM>Art/Units/Worker/Worker.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Worker (BtS_Worker_South_America)/Worker_South_America_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_LatinAmerica/LN_Forager_LatAm/Worker.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -84705,7 +84705,7 @@
 			<Type>ART_DEF_UNIT_INQUISITOR_CHRISTIAN</Type>
 			<Button>Art/Interface/Buttons/Units/inquisitor.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Missionary/Christian/ChristianMissionary.nif</NIF>
@@ -85065,7 +85065,7 @@
 			<Type>ART_DEF_UNIT_CHRISTIAN_MISSIONARY</Type>
 			<Button>Art/Interface/Buttons/Units/Missionary_Christian.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Missionary/Christian/ChristianMissionary.nif</NIF>
@@ -85089,7 +85089,7 @@
 			<Type>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</Type>
 			<Button>Art/Interface/Buttons/Units/Missionary_Christian.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LN_Miss_Christ_Africa/ChristianMissionary.nif</NIF>
@@ -85113,7 +85113,7 @@
 			<Type>ART_DEF_UNIT_ORTHODOX_MISSIONARY</Type>
 			<Button>Art/Interface/Buttons/Units/orthodox_missionary.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Missionary/Orthodox/OrthodoxPriest.nif</NIF>
@@ -85137,7 +85137,7 @@
 			<Type>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</Type>
 			<Button>Art/Interface/Buttons/Units/orthodox_missionary.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Missionary/Orthodox_african/OrthodoxPriest.nif</NIF>
@@ -95995,7 +95995,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Brazil/Brazil_Infantry/infantry.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Brazil/Brazil_Infantry/infantry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Brazil/Brazil_Infantry/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -101288,9 +101288,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/irregulars_native_north/newthunderbrave11.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LI_Irregular_NANative/newthunderbrave11.nif</NIF>
 			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/irregulars_native_north/newthunderbrave11.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LI_Irregular_NANative/newthunderbrave11.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -101888,9 +101888,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/Conscript_native_north/infantry.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LI_Conscript_NANative/infantry.nif</NIF>
 			<KFM>Art/Units/Infantry/Infantry.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/Conscript_native_north/infantry.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LI_Conscript_NANative/infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -102128,9 +102128,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/paramilitary (original marine)/marines_fx.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LI_Paramil_NANative/marines_fx.nif</NIF>
 			<KFM>Art/Units/Marine/Marines.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/paramilitary (original marine)/marines_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LI_Paramil_NANative/marines_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -108563,9 +108563,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/RI_region_flavor_north_america/NativeAmerica_General/warlord_ancient.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/NativeAmerica_General/warlord_ancient.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_north_america/NativeAmerica_General/warlord_ancient.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LN_Gen_Anc_NANative/warlord_ancient.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Native_General/warlord_ancient.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LN_Gen_Anc_NANative/warlord_ancient.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -108588,7 +108588,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Inca/warlord_inca/warlord_ancient.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/NativeAmerica_General/warlord_ancient.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_General/warlord_ancient.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Inca/warlord_inca/warlord_ancient.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -108612,7 +108612,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Inca/warlord_inca_med/warlord_ancient.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/NativeAmerica_General/warlord_ancient.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_General/warlord_ancient.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Inca/warlord_inca_med/warlord_ancient.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -108636,7 +108636,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Inca/warlord_inca_ren/warlord_ancient.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/NativeAmerica_General/warlord_ancient.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_General/warlord_ancient.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Inca/warlord_inca_ren/warlord_ancient.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -108780,7 +108780,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Aztec/warlord_Aztec_med/warlord_ancient.nif</NIF>
-			<KFM>Art/Units/RI_region_flavor_north_america/NativeAmerica_General/warlord_ancient.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_General/warlord_ancient.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Aztec/warlord_Aztec_med/warlord_ancient.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -110531,9 +110531,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Russia/Mod_General/Warlord_Modern_fx.nif</NIF>
+			<NIF>Art/Units/Unique/Russia/Mod_General/Warlord_Modern.nif</NIF>
 			<KFM>Art/Units/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Russia/Mod_General/Warlord_Modern_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Russia/Mod_General/Warlord_Modern.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>
@@ -110651,9 +110651,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/German/Mod_General/Warlord_Modern_fx.nif</NIF>
+			<NIF>Art/Units/Unique/German/Mod_General/Warlord_Modern.nif</NIF>
 			<KFM>Art/Units/Warlord_Modern/Warlord_Modern.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/German/Mod_General/Warlord_Modern_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/German/Mod_General/Warlord_Modern.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>

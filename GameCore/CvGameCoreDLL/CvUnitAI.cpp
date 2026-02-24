@@ -16750,6 +16750,13 @@ bool CvUnitAI::AI_bombardCity()
 		if( gUnitLogLevel > 2 ) logBBAI("      Stack skipping bombard of %S with compare %d, starting odds %d, bombard turns %d, threshold %d", pBombardCity->getName().GetCString(), iComparison, iAttackOdds, iBombardTurns, iThreshold);
 		return false;
 	}
+	
+	// Weirdly enough, this wasn't checked - it was possible to get "true" on a city with 0 defenses
+	if (iBombardTurns == 0)
+	{
+		return false;
+	}
+    
 
 	//getGroup()->pushMission(MISSION_BOMBARD);
 	getGroup()->pushMission(MISSION_BOMBARD, -1, -1, 0, false, false, MISSIONAI_ASSAULT, pBombardCity->plot()); // K-Mod
@@ -21269,7 +21276,7 @@ bool CvUnitAI::AI_upgradeFarmsAutomated()
 													int iCivicDiff = 0;
 													for (int iRel = 0; iRel < kPlotImprovement.getNumRelatedCivics(); iRel++)
 													{
-														CivicTypes eLoopCivic = (CivicTypes)kImprovement.getRelatedCivics(iRel);
+														CivicTypes eLoopCivic = (CivicTypes)kPlotImprovement.getRelatedCivics(iRel);
 														if (kOwner.isCivic(eLoopCivic))
 														{
 															const CvCivicInfo& kLoopCivic = GC.getCivicInfo(eLoopCivic);

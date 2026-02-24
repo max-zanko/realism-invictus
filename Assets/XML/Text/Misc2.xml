@@ -500,13 +500,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FROM_SOURCE</Tag>
-		<English>[SPACE]to [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT]</English>
-    <German>[SPACE]zu [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT]</German>
+		<English>[SPACE]to [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in the city</English>
+    <German>[SPACE]zu [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in der Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FROM_BUILDING</Tag>
-		<English>[SPACE]from [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT]</English>
-    <German>[SPACE]von [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT]</German>
+		<English>[SPACE]from [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in the city</English>
+    <German>[SPACE]von [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in der Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FROM_BUILDING_ALL_CITIES</Tag>
@@ -542,7 +542,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_BUILDING_EFFECT</Tag>
-		<English>[COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT]</English>
+		<English>[COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in the city</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES</Tag>
@@ -579,7 +579,7 @@
 	<!-- MOD - START - Wartime Conscription -->
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WARTIME_CONSCRIPTION</Tag>
-		<English>[ICON_BULLET]Conscripts %d1 [NUM1:unit:units] upon declaration of war</English>
+		<English>[ICON_BULLET]Conscripts %d1 [NUM1:unit:units] in the city upon declaration of war</English>
     <German>[ICON_BULLET]%d1 [NUM1:unit:units] nach Kriegserkl&#228;rung einberufen</German>
 	</TEXT>
 	<TEXT>
@@ -916,5 +916,10 @@
 		<Tag>TXT_KEY_CITYPROD_MISSILE</Tag>
 		<English>Missiles</English>
 		<German>Raketen</German>
-	</TEXT>		
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WATER_PLOTS</Tag>
+		<English>This city Water Tiles</English>
+		<German>Wasser-Gel&#228;ndefelder</German>
+	</TEXT>	
 </Civ4GameText>

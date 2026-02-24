@@ -873,12 +873,12 @@ void CvGameTextMgr::setAheadHelp(CvWStringBuffer &szBuffer)
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_CLAS_50", iTurnDiff));
 	}
-	else if (iYear < 1940)
+	else if (iYear < 1945)
 	{
 		int iGoal = GC.getGameINLINE().getTurnYear(iGoalTurn);
-		if (iGoal < 1940)
+		if (iGoal < 1945)
 		{
-			while (GC.getGameINLINE().getTurnYear(iGoalTurn) < 1940)
+			while (GC.getGameINLINE().getTurnYear(iGoalTurn) < 1945)
 			{
 				iGoalTurn++;
 			}
@@ -888,7 +888,7 @@ void CvGameTextMgr::setAheadHelp(CvWStringBuffer &szBuffer)
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_CLAS_50", iTurnDiff));
 	}
-	else if (iYear > 1939)
+	else if (iYear > 1944)
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_NONE"));
 	}

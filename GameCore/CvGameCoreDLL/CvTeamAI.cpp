@@ -4164,6 +4164,18 @@ float CvTeamAI::AI_openBordersPositive(TeamTypes eTeam) const
 
 	if (bAlreadyOpen)
 		iValue += 0.4f; // Reduce flip-flopping
+	
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PLAYS_TO_WIN))
+	{
+		int iThreshold = GC.getLeaderHeadInfo(GET_PLAYER(getLeaderID()).getPersonalityType()).getOpenBordersRefuseAttitudeThreshold();
+		// Leaders will be more or less enthusiastic overall on the positives of open borders if their vanilla open border threshold is abover or below ATTITUDE_CAUTIOUS; old mostly pragmatic behaviour under "AI plays to win"
+		if (iThreshold < ATTITUDE_CAUTIOUS)
+			iValue *= 2;
+		else if (iThreshold > ATTITUDE_CAUTIOUS)
+			iValue /= 2;
+	}	
+	
+	iValue /= 2;
 
 	return iValue;
 } // AI_openBordersPositive
@@ -4215,6 +4227,16 @@ float CvTeamAI::AI_openBordersNegative(TeamTypes eTeam) const
 
 		if (iTheirPower < iOurPower * 2 / 3 )
 			iValue *= 0.65f;
+	}
+
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PLAYS_TO_WIN))
+	{
+		int iThreshold = GC.getLeaderHeadInfo(GET_PLAYER(getLeaderID()).getPersonalityType()).getOpenBordersRefuseAttitudeThreshold();
+		// Leaders will be more or less dismissive overall on the negatives of open borders if their vanilla open border threshold is abover or below ATTITUDE_CAUTIOUS; old mostly pragmatic behaviour under "AI plays to win"
+		if (iThreshold > ATTITUDE_CAUTIOUS)
+			iValue *= 2;
+		else if (iThreshold < ATTITUDE_CAUTIOUS)
+			iValue /= 2;
 	}
 
 	return iValue;

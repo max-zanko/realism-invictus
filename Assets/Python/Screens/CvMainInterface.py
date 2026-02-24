@@ -2556,15 +2556,15 @@ class CvMainInterface:
 						eOrderNodeType = CyInterface().getOrderNodeType(i)
 						if (eOrderNodeType  == OrderTypes.ORDER_TRAIN ):
 							if self.SCREEN_W == 1024:
-								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 138, 153, 132, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1, False )
+								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 160, 153, 168, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
 							else:
-								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 138, 223, 132, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1, False )
+								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 160, 223, 168, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
 							bHandled = True
 						elif ( eOrderNodeType == OrderTypes.ORDER_CONSTRUCT ):
 							if self.SCREEN_W == 1024:
-								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 148, 153, 132, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 0.6, False )
+								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 148, 153, 132, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 1.0, False )
 							else:
-								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 148, 223, 132, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 0.6, False )
+								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 148, 223, 132, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 1.0, False )
 							bHandled = True
 						elif ( eOrderNodeType == OrderTypes.ORDER_CREATE ):
 							if(gc.getProjectInfo(CyInterface().getOrderNodeData1(i)).isSpaceship()):
@@ -2588,9 +2588,9 @@ class CvMainInterface:
 
 			elif ( CyInterface().getHeadSelectedUnit() ):
 				if self.SCREEN_W == 1024:
-					screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getHeadSelectedUnit().getUnitType(), 175, yResolution - 138, 173, 132, WidgetTypes.WIDGET_UNIT_MODEL, CyInterface().getHeadSelectedUnit().getUnitType(), -1,  -20, 30, 1, False )
+					screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getHeadSelectedUnit().getUnitType(), 175, yResolution - 160, 173, 168, WidgetTypes.WIDGET_UNIT_MODEL, CyInterface().getHeadSelectedUnit().getUnitType(), -1,  -20, 30, 1.0, False )
 				else:
-					screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getHeadSelectedUnit().getUnitType(), 175, yResolution - 138, 273, 132, WidgetTypes.WIDGET_UNIT_MODEL, CyInterface().getHeadSelectedUnit().getUnitType(), -1,  -20, 30, 1, False )
+					screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getHeadSelectedUnit().getUnitType(), 175, yResolution - 160, 273, 168, WidgetTypes.WIDGET_UNIT_MODEL, CyInterface().getHeadSelectedUnit().getUnitType(), -1,  -20, 30, 1.0, False )
 #				screen.addSpecificUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getHeadSelectedUnit(), 175, yResolution - 138, 173, 132, WidgetTypes.WIDGET_UNIT_MODEL, CyInterface().getHeadSelectedUnit().getUnitType(), -1,  -20, 30, 1, False )
 				screen.moveToFront("SelectedUnitText")
 			else:
@@ -3511,8 +3511,10 @@ class CvMainInterface:
 								bFound = True
 					
 					if (bFound):
-						if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_INDUSTRIAL"):
+						if gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_CLASSICAL"):
 							szButton = "Art/Interface/Buttons/CityProd/buildings_wonder.dds"
+						elif gc.getPlayer(pHeadSelectedCity.getOwner()).getCurrentEra() < gc.getInfoTypeForString("ERA_INDUSTRIAL"):
+							szButton = "Art/Interface/Buttons/CityProd/buildings_wonder_clas.dds"							
 						else:
 							szButton = "Art/Interface/Buttons/CityProd/buildings_wonder_mod.dds"
 						screen.appendMultiListButton( self.CITY_MULTILIST_ID, szButton, iRow, WidgetTypes.WIDGET_PYTHON, 8508, -1, False )

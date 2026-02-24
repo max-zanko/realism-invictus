@@ -6471,7 +6471,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 				{
 					if (pHolyCity->getOwnerINLINE() == getID())
 					{
-						iReligionValue = -iReligionValue;
+						iReligionValue = -4 * iReligionValue;
 						// Actively avoid founding more religions if we already have a holy city of a religion we're practicing, unless that's our favourite religion
 					}
 				}
@@ -6535,6 +6535,10 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 				{
 					iReligionValue /= 2;
 				}
+			}
+			
+			if (iReligionValue != 0)
+			{
 				iValue += iReligionValue * std::min(iCityCount, iCityTarget) / std::max(1, iCityTarget);
 			}
 
