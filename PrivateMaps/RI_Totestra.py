@@ -2298,11 +2298,11 @@ class HeightMap :
 			sum = 0.0
 			for y in range(mc.hmHeight):
 				sum += self.heightMap[GetHmIndex(x,y)]
-		#print "for x %d sum is %f min %f" % (x,sum,min)
-		if(sum < min):
-			low = x
-			min = sum
-	#print "low x is %d" % (low) #DEBUG
+			#print "for x %d sum is %f min %f" % (x,sum,min)
+			if(sum < min):
+				low = x
+				min = sum
+		#print "low x is %d" % (low) #DEBUG
 	
 	# Rotate the height map so we wrap where there is more water
 		for y in range(mc.hmHeight):

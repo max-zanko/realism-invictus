@@ -743,7 +743,7 @@ public:
 	CultureLevelTypes getCultureLevel() const;									// Exposed to Python
 	int getCultureThreshold() const;											// Exposed to Python
 	static int getCultureThreshold(CultureLevelTypes eLevel);
-	void setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups);
+	void setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups, bool bConquest = false);
 	void updateCultureLevel(bool bUpdatePlotGroups);
 
 	int getSeaPlotYield(YieldTypes eIndex) const;								// Exposed to Python

@@ -55,7 +55,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_GLOBAL_DOMINATION</Tag>
-		<English>World domination (your score is higher than anybode else's): +%d1%</English>
+		<English>World domination (your score is higher than anybody else's): +%d1%</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_GLOBAL_MILITARISM</Tag>
@@ -95,30 +95,30 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY1</Tag>
-		<English>Sovereignity definition: tribal kinship</English>
+		<English>Sovereignty definition: tribal kinship</English>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY2</Tag>
-		<English>Sovereignity definition: client state system</English>
+		<English>Sovereignty definition: client state system</English>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY3</Tag>
-		<English>Sovereignity definition: feudal contract</English>
+		<English>Sovereignty definition: feudal contract</English>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY4</Tag>
-		<English>Sovereignity definition: Westphalian sovereignty</English>
+		<English>Sovereignty definition: Westphalian sovereignty</English>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY5</Tag>
-		<English>Sovereignity definition: national self-determination</English>
+		<English>Sovereignty definition: national self-determination</English>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY6</Tag>
-		<English>Sovereignity definition: international recognition</English>
+		<English>Sovereignty definition: international recognition</English>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY7</Tag>
-		<English>Sovereignity definition: supranational authorities</English>
+		<English>Sovereignty definition: supranational authorities</English>
 	</TEXT>		
 </Civ4GameText>

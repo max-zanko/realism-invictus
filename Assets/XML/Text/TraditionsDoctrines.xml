@@ -79,8 +79,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RECON_TRADITION_PEDIA</Tag>
-		<English>The warriors of this nation have earned their fame as being especially efficient in harassing ennemies, striking hard and fleeding when needed. From their young age, citizens are trained to run ahead the main front line, releasing a volley of darts, javelins and arrows and then retreating behind the main battle line before the main clash.</English>
-		<German><!--TRANSLATE-->The warriors of this nation have earned their fame as being especially efficient in harassing ennemies, striking hard and fleeding when needed. From their young age, citizens are trained to run ahead the main front line, releasing a volley of darts, javelins and arrows and then retreating behind the main battle line before the main clash.</German>
+		<English>The warriors of this nation have earned their fame as being especially efficient in harassing enemies, striking hard and fleeding when needed. From their young age, citizens are trained to run ahead the main front line, releasing a volley of darts, javelins and arrows and then retreating behind the main battle line before the main clash.</English>
+		<German><!--TRANSLATE-->The warriors of this nation have earned their fame as being especially efficient in harassing enemies, striking hard and fleeding when needed. From their young age, citizens are trained to run ahead the main front line, releasing a volley of darts, javelins and arrows and then retreating behind the main battle line before the main clash.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_ARCHER_TRADITION</Tag>
@@ -947,7 +947,7 @@ Among Native American cultures who have this type of rite, it usually consists o
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_IMPERIAL_PEDIA</Tag>
-		<English>[TAB]Empires, such as Roman, would often create a cult of military service. Only men who served in military could attain important government positions and pursue a political carreer. Joining military was also a way of attaining full citizenship for non-citizens. This would create a powerful influx of volunteers into military, helping to improve average recruit quality and replenish military losses quickly.[PARAGRAPH:2]</English>
+		<English>[TAB]Empires, such as Roman, would often create a cult of military service. Only men who served in military could attain important government positions and pursue a political career. Joining military was also a way of attaining full citizenship for non-citizens. This would create a powerful influx of volunteers into military, helping to improve average recruit quality and replenish military losses quickly.[PARAGRAPH:2]</English>
 		<German>[TAB]Imperien, wie das Römische Imperium, erschaffen häufig einen Militärkult. Nur gediente Männer konnten in wichtige Verwaltungs- und Regierungspositionen gelangen. Der Militärdienst war auch ein Weg für Nichtbürger volle Staatsbürgerschaft zu erlangen. Dies hatte einen Zufluß qualitativ guter Freiwilliger zur Folge, der die Lücken in den Reihen nach Schlachten schnell wieder schließen konnte.</German>
 	</TEXT>
 	<TEXT>
@@ -1045,7 +1045,7 @@ Wenn im Judentum und Christentum von Gott befohlenen Kriegen gesprochen wird, so
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CHIVALRY_EFFECT</Tag>
-		<English>Chivalrious Nobility</English>
+		<English>Chivalrous Nobility</English>
 		<German>
 			<Text>Ritterliche Ehre</Text>
 			<Gender>Male</Gender>

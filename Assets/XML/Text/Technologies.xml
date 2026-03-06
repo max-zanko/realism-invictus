@@ -1393,4 +1393,13 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MICROPROCESSORS</Tag>
+		<English>Microprocessors</English>
+		<German>
+			<Text>Mikroprozessoren</Text>
+			<Gender>Male</Gender>
+			<Plural>1</Plural>
+		</German>
+	</TEXT>	
 </Civ4GameText>

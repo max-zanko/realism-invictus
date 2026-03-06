@@ -11,13 +11,17 @@ class Revolutions:
 		self.iUnit			= gc.getDefineINT("SEPARATISM_UNIT")	## Decreased by X Per Defender
 		self.iDistance		= 1	## Decreased by X Per Tile Distance during Uprising
 		self.iBaseChance	= gc.getDefineINT("SEPARATISM_BASE") ## Base separatism level
-		self.Methods = [["BRIBE"], ["REPLACE"],	["HARSH"], ["SERMON"], ["TAX"], ["MARTIAL"], ["ARRESTS"], ["PROPAGANDA"], ["AUTONOMY"]]
-		self.iNewDefenders		= 4	## Number of Extra Defenders after Uprising
-		self.iCultureXfer		= 80	## X% Culture Transferred after Revolution
+		self.Methods 		= [["BRIBE"], ["REPLACE"],	["HARSH"], ["SERMON"], ["TAX"], ["MARTIAL"], ["ARRESTS"], ["PROPAGANDA"], ["AUTONOMY"]]
+		self.iNewDefenders	= 4	## Number of Extra Defenders after Uprising
+		self.iCultureXfer	= 80	## X% Culture Transferred after Revolution
 		self.iSafeZone		= gc.getDefineINT("SEPARATISM_SAFETHRESHOLD")	## No Revolution Below This Level
-		self.iDangerZone		= gc.getDefineINT("SEPARATISM_DANGERTHRESHOLD")	## Can Start Uprising
+		self.iDangerZone	= gc.getDefineINT("SEPARATISM_DANGERTHRESHOLD")	## Can Start Uprising
 		self.iMaxZone		= gc.getDefineINT("SEPARATISM_MAXTHRESHOLD")	## 100% Revolution
-		self.iLeaderEra = gc.getPlayer(CyGame().getRankPlayer(0)).getCurrentEra()
+		self.iLeaderEra 	= gc.getPlayer(CyGame().getRankPlayer(0)).getCurrentEra()
+		self.iUnrest 		= gc.getInfoTypeForString("BUILDING_UNREST")
+		self.iRiots 		= gc.getInfoTypeForString("BUILDING_RIOTS")
+		self.iSubjugation 	= gc.getInfoTypeForString("BUILDING_SUBJUGATION")	
+		self.iEnthusiasm 	= gc.getInfoTypeForString("BUILDING_ENTHUSIASM")
 
 	def checkRevolutions(self, iPlayer):
 		pPlayer = gc.getPlayer(iPlayer)
@@ -28,12 +32,17 @@ class Revolutions:
 		while(loopCity):
 			iRevolution = self.countRevolution(loopCity, iPlayer, iGlobalModifer)
 			loopCity.changeCitySeparatism(iRevolution)
+			
+			if (loopCity.getNumBuilding(self.iUnrest) == 1) and (gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_EVENTS)):
+				tRevolt = CvUtil.findInfoTypeNum(gc.getEventTriggerInfo, gc.getNumEventTriggerInfos(),'EVENTTRIGGER_REVOLT')
+				pPlayer.trigger(tRevolt)
+				
 			if iRevolution >= self.iDangerZone:
 				if pPlayer.getNumCities() < 2: return
-				if pPlayer.isAnarchy(): return
+				if pPlayer.isAnarchy(): return				
 				if CyGame().getSorenRandNum(self.iMaxZone, "Revolution") < iRevolution:
-					if loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_RIOTS")) == 0 and loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_UNREST")) == 0:
-						loopCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_UNREST"), 1)
+					if loopCity.getNumBuilding(self.iRiots) == 0 and loopCity.getNumBuilding(self.iUnrest) == 0:
+						loopCity.setNumRealBuilding(self.iUnrest, 1)
 						
 						for i in self.Methods:
 							sMethod = str(i[0])
@@ -43,18 +52,15 @@ class Revolutions:
 								sMethodRiotText = str("TXT_KEY_") + sMethod + str("_RIOT_MESSAGE")
 								CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), CyTranslator().getText(sMethodRiotText, (loopCity.getName(),)), "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getBuildingInfo(gc.getInfoTypeForString(sMethodEffect)).getButton(), gc.getInfoTypeForString("COLOR_RED"), loopCity.getX(), loopCity.getY(), true, true)
 
-						CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), CyTranslator().getText("TXT_KEY_UNREST_MESSAGE", (loopCity.getName(),)), "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getBuildingInfo(gc.getInfoTypeForString("BUILDING_UNREST")).getButton(), gc.getInfoTypeForString("COLOR_RED"), loopCity.getX(), loopCity.getY(), true, true)
-					elif (loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_UNREST")) == 1) and (gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_EVENTS)):
-						tRevolt = CvUtil.findInfoTypeNum(gc.getEventTriggerInfo, gc.getNumEventTriggerInfos(),'EVENTTRIGGER_REVOLT')
-						pPlayer.trigger(tRevolt)
-					elif loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_RIOTS")) == 1 and loopCity.getPopulation() > 4:
-						loopCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_RIOTS"), 0)
+						CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), CyTranslator().getText("TXT_KEY_UNREST_MESSAGE", (loopCity.getName(),)), "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getBuildingInfo(self.iUnrest).getButton(), gc.getInfoTypeForString("COLOR_RED"), loopCity.getX(), loopCity.getY(), true, true)
+					elif loopCity.getNumBuilding(self.iRiots) == 1 and loopCity.getPopulation() > 4:
+						loopCity.setNumRealBuilding(self.iRiots, 0)
 						self.startUprising(loopCity, iPlayer)
 						break
 			if iRevolution <= 0:
-				if loopCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_RIOTS")) > 0:
-					loopCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_RIOTS"), 0)
-					CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), CyTranslator().getText("TXT_KEY_UNREST_END_MESSAGE", (loopCity.getName(),)), "AS2D_REVOLTEND", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getBuildingInfo(gc.getInfoTypeForString("BUILDING_SUBJUGATION")).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), loopCity.getX(), loopCity.getY(), true, true)
+				if loopCity.getNumBuilding(self.iRiots) > 0:
+					loopCity.setNumRealBuilding(self.iRiots, 0)
+					CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), CyTranslator().getText("TXT_KEY_UNREST_END_MESSAGE", (loopCity.getName(),)), "AS2D_REVOLTEND", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getBuildingInfo(self.iSubjugation).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), loopCity.getX(), loopCity.getY(), true, true)
 			(loopCity, iter) = pPlayer.nextCity(iter, False)
 
 	def countRevolution(self, pCity, iPlayer, iGlobalModifer):
@@ -145,7 +151,7 @@ class Revolutions:
 			if gc.getCivilizationInfo(pNewPlayer.getCivilizationType()) != -1:
 				sButton = gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getButton()
 			else:
-				sButton = gc.getBuildingInfo(gc.getInfoTypeForString("BUILDING_SUBJUGATION")).getButton()
+				sButton = gc.getBuildingInfo(self.iSubjugation).getButton()
 			for iPlayerX in xrange(gc.getMAX_PLAYERS()):
 				pPlayerX = gc.getPlayer(iPlayerX)
 				if pPlayerX.isHuman() and pPlayerX.canContact(iPlayer):
@@ -176,7 +182,7 @@ class Revolutions:
 				CivInfo = gc.getCivilizationInfo(iNewCiv)
 				self.doRevolutions(pCity, iPlayer, iNewPlayer)
 				pCity1 = pCityPlot.getPlotCity()
-				pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_ENTHUSIASM"), 1)
+				pCity1.setNumRealBuilding(self.iEnthusiasm, 1)
 
 				sDesc = CivInfo.getDescription()
 				sShort = CivInfo.getShortDescription(0)
@@ -195,7 +201,7 @@ class Revolutions:
 				if gc.getCivilizationInfo(pNewPlayer.getCivilizationType()) != -1:
 					sButton = gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getButton()
 				else:
-					sButton = gc.getBuildingInfo(gc.getInfoTypeForString("BUILDING_SUBJUGATION")).getButton()
+					sButton = gc.getBuildingInfo(self.iSubjugation).getButton()
 				for iPlayerX in xrange(gc.getMAX_PLAYERS()):
 					pPlayerX = gc.getPlayer(iPlayerX)
 					if pPlayerX.isHuman() and pPlayerX.canContact(iPlayer):
@@ -214,7 +220,7 @@ class Revolutions:
 			if gc.getCivilizationInfo(pNewPlayer.getCivilizationType()) != -1:
 				sButton = gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getButton()
 			else:
-				sButton = gc.getBuildingInfo(gc.getInfoTypeForString("BUILDING_SUBJUGATION")).getButton()
+				sButton = gc.getBuildingInfo(self.iSubjugation).getButton()
 			pCityPlot = pCity.plot()
 			pCity1 = pCityPlot.getPlotCity()
 			for iPlayerX in xrange(gc.getMAX_PLAYERS()):
@@ -260,7 +266,7 @@ class Revolutions:
 			self.doRevolutions(loopCity, iPlayer, iNewPlayer)
 			if bCanOld == False and bCanNew == True:
 				loopCity1 = loopCityPlot.getPlotCity()
-				loopCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_ENTHUSIASM"), 1)
+				loopCity1.setNumRealBuilding(self.iEnthusiasm, 1)
 
 	def doRevolutions(self, pCity, iOldPlayer, iNewPlayer):
 		pPlayer = gc.getPlayer(iNewPlayer)
@@ -341,9 +347,9 @@ class Revolutions:
 		pCity1 = pCityPlot.getPlotCity()
 		if pPlayer.getNumCities() == 1 and not pPlayer.isBarbarian():
 			pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_PALACE"), 1)
-		pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_SUBJUGATION"), 1)
-		pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_RIOTS"), 0)
-		pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_UNREST"), 0)
+		pCity1.setNumRealBuilding(self.iSubjugation, 1)
+		pCity1.setNumRealBuilding(self.iRiots, 0)
+		pCity1.setNumRealBuilding(self.iUnrest, 0)
 		pOldCaptial = pOldPlayer.getCapitalCity()
 		iTeam = pPlayer.getTeam()
 		pTeam = gc.getTeam(iTeam)

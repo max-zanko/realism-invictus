@@ -152,7 +152,7 @@ Recommended Use: Achieving air superiority to prevent enemy bombing raids or fac
 Category: Charge Mounted Unit
 Strong Against: Range Mounted (slightly), Recon, Siege
 Weak Against: City defenders, Spearmen/Pikemen, Ranged Support (Crossbowmen, Arquebusiers)
-Recommended Use: Pillaging enemy tile improvements and harrassing enemy units per high mobility, providing mobility aid bonus to stacks
+Recommended Use: Pillaging enemy tile improvements and harassing enemy units per high mobility, providing mobility aid bonus to stacks
 
 The [COLOR_UNIT_TEXT]Ansar Warrior[COLOR_REVERT] is the Arabian replacement of the [COLOR_UNIT_TEXT]Mujahid[COLOR_REVERT]. Its cost is a bit lower.</English>
 		<French>Not translated</French>
@@ -257,7 +257,7 @@ Recommended Use: Decisive against its predecessor, the Jet Fighter fulfills the 
 Category: Melee Unit
 Strong Against: No direct combat advantages
 Weak Against: Recond, charge mounted, ranged mounted
-Recommended Use: Convenient alternative unit for food rich and production poor civilizations, or those lacking strategic resources. Individually weak, they can nevertheless be cheaply trained and used en masse to great effect, and also can make good frontline units in conjuction with various stack aid bonuses.
+Recommended Use: Convenient alternative unit for food rich and production poor civilizations, or those lacking strategic resources. Individually weak, they can nevertheless be cheaply trained and used en masse to great effect, and also can make good frontline units in conjunction with various stack aid bonuses.
 
 The [COLOR_UNIT_TEXT]Warband[COLOR_REVERT] is a cheap unit that can be built with food.</English>
 		<French>The [COLOR_UNIT_TEXT]Shortswordsman[COLOR_REVERT] is a cheap unit that can be built with food.</French>
@@ -313,7 +313,7 @@ The [COLOR_UNIT_TEXT]Ship of the Line[COLOR_REVERT] is a stronger version of the
 Category: Sailing Ship
 Strong Against: Pre-gunpowder sailing ships
 Weak Against: Ships of the Line, metal ships of any sort
-Recommended Use: Use the Privateer to harrass other civilizations by pillaging their fishing boats and blockading their trade routes without having to suffer any sort of diplomatic penalty
+Recommended Use: Use the Privateer to harass other civilizations by pillaging their fishing boats and blockading their trade routes without having to suffer any sort of diplomatic penalty
 
 The [COLOR_UNIT_TEXT]Privateer[COLOR_REVERT] can't be destroyed in a battle, they will surrender if they lose the battle.</English>
 		<French>Le [COLOR_UNIT_TEXT]Privateer[COLOR_REVERT] ne peut etre detruit en combat, ils se rendent si ils perdent.</French>
@@ -457,7 +457,7 @@ An [COLOR_UNIT_TEXT]armoured Car[COLOR_REVERT] is an early and mobile armoured u
 Category: Armored Unit
 Strong Against: Modern Cavalry (very), Trench Infantry 
 Weak Against: Anti-Tank Infantry (very), units in rough terrain, city defenders
-Recommended Use: This unit is on par with its contemporary infantry in the open field, and still yet much faster than it. Use it to fortify your armies by providing powerful aid bonuses or to harrass enemy units. Note that in its era, movement is often virtually unrestricted for the defending civ due to railroads, so be careful not to leave it out and exposed to units far away behind the fog of war. 
+Recommended Use: This unit is on par with its contemporary infantry in the open field, and still yet much faster than it. Use it to fortify your armies by providing powerful aid bonuses or to harass enemy units. Note that in its era, movement is often virtually unrestricted for the defending civ due to railroads, so be careful not to leave it out and exposed to units far away behind the fog of war. 
 
 Light tanks trade some firepower for a better mobility.</English>
 		<French>Achtung! Panzer!</French>
@@ -543,7 +543,7 @@ A strong and well protected merchant vessel.</English>
 Category: Sailing Ship Unit
 Strong Against: All but the final generation of sailing ship units
 Weak Against: No contemporary counter
-Recommended Use: This unit can be used to great effect by detroying enemy fishing boats, attacking their transports, and blockading their trade, as you may do so anonymously and it is rather strong against all contemporary opponents. It is equally matched and still slightly faster than the Frigate which comes later, but is only properly countered with the arrival of the Ship of the Line. Remember that you must be running the Protectionism civic in order to build this unit.
+Recommended Use: This unit can be used to great effect by destroying enemy fishing boats, attacking their transports, and blockading their trade, as you may do so anonymously and it is rather strong against all contemporary opponents. It is equally matched and still slightly faster than the Frigate which comes later, but is only properly countered with the arrival of the Ship of the Line. Remember that you must be running the Protectionism civic in order to build this unit.
 
 Stronger than a Frigate, but weaker than a Ship of the Line. Can only be built when running Protectionism.</English>
 		<French>Stronger than a Frigate, but weaker than a Ship of the Line. The perfect privateer !</French>
@@ -721,7 +721,7 @@ A powerful coastal warship unmatched until frigates arrive.</English>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BIOLOGICAL_WARFARE_MISSILE_STRATEGY</Tag>
 		<English>[COLOR_UNIT_TEXT]Biological Warfare Missiles[COLOR_REVERT] can attack enemy units in the field, causing collateral damage.  They receive a bonus against any unit that has exposed personnel.</English>
-		<French>Les [COLOR_UNIT_TEXT]Missiles de guerre biologique[COLOR_REVERT] peuvent attaquer les unit&#233;s ennemies sur le champ de bataille.</French>
+		<French>Les [COLOR_UNIT_TEXT]Missiles de guerre biologique[COLOR_REVERT] peuvent attaquer les unit&#233;s enemies sur le champ de bataille.</French>
 		<German>[COLOR_UNIT_TEXT]Biologische Sprengk&#246;pfe[COLOR_REVERT] erm&#246;glichen Angriffe auf feindliche Einheiten auf offenem Gel&#228;nde.</German>
 		<Italian>I [COLOR_UNIT_TEXT]Missili biologici[COLOR_REVERT] possono attaccare le unit&#224; nemiche sul campo.</Italian>
 		<Spanish>Los [COLOR_UNIT_TEXT]misiles de guerra biol&#243;gica[COLOR_REVERT] pueden atacar unidades enemigas en el campo de batalla.</Spanish>
@@ -913,7 +913,7 @@ Strong Against: Contemporary armor (very), Infantry
 Weak Against: Anti-Tank Infantry, Aerial bombardment
 Recommended Use: This unit nearly matches in strength armor of the mid Cold War era and is overwhelmingly more powerful than its contemporaries in the category. Despite limited mobility, it is also stronger than both contemporary and even the most modern of infantry units. 
 
-The [COLOR_UNIT_TEXT]Super Heavy Tank[COLOR_REVERT] is a unique unit. No contemporary tank can compete with it in a duel despite some real weaknesses, such as its very low speed and an incredible weight than forbids crossing most brigdes.</English>
+The [COLOR_UNIT_TEXT]Super Heavy Tank[COLOR_REVERT] is a unique unit. No contemporary tank can compete with it in a duel despite some real weaknesses, such as its very low speed and an incredible weight than forbids crossing most bridges.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -921,7 +921,7 @@ The [COLOR_UNIT_TEXT]Super Heavy Tank[COLOR_REVERT] is a unique unit. No contemp
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HEAVY_TANK_ENGLAND_STRATEGY</Tag>
-		<English>The [COLOR_UNIT_TEXT]Tortoise (A39)[COLOR_REVERT] is a unique English super heavy tank. No contemporary tank can compete with it in a duel despite some real weaknesses, such as its very low speed and an incredible weight than forbids crossing most brigdes.</English>
+		<English>The [COLOR_UNIT_TEXT]Tortoise (A39)[COLOR_REVERT] is a unique English super heavy tank. No contemporary tank can compete with it in a duel despite some real weaknesses, such as its very low speed and an incredible weight than forbids crossing most bridges.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -929,7 +929,7 @@ The [COLOR_UNIT_TEXT]Super Heavy Tank[COLOR_REVERT] is a unique unit. No contemp
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HEAVY_TANK_FRANCE_STRATEGY</Tag>
-		<English>The [COLOR_UNIT_TEXT]Char 2C[COLOR_REVERT] is a unique French super heavy tank. No contemporary tank can compete with it in a duel despite some real weaknesses, such as its very low speed and an incredible weight than forbids crossing most brigdes.</English>
+		<English>The [COLOR_UNIT_TEXT]Char 2C[COLOR_REVERT] is a unique French super heavy tank. No contemporary tank can compete with it in a duel despite some real weaknesses, such as its very low speed and an incredible weight than forbids crossing most bridges.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -1244,9 +1244,9 @@ The [COLOR_UNIT_TEXT]Foreign Legion[COLOR_REVERT] is a French National Unit. It 
 Category: Charge Mounted Unit
 Strong Against: Mujahid (very), Charge Mounted, Melee, Recon, Siege
 Weak Against: City defenders, Pikemen
-Recommended Use: Good heavy cavalry which is not matched in that function until much later, use the Carolingean Paladin to dominate the early medieval battlefield. Whoever founds Islam should pay special attention to beware of this unit, as well!
+Recommended Use: Good heavy cavalry which is not matched in that function until much later, use the Carolingian Paladin to dominate the early medieval battlefield. Whoever founds Islam should pay special attention to beware of this unit, as well!
 
-The [COLOR_UNIT_TEXT]Carolingean Paladin[COLOR_REVERT] is a French National Unit. It receives the free promos "Combat I" and "Flanking I".</English>
+The [COLOR_UNIT_TEXT]Carolingian Paladin[COLOR_REVERT] is a French National Unit. It receives the free promos "Combat I" and "Flanking I".</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -1770,7 +1770,7 @@ The [COLOR_UNIT_TEXT]Ballista[COLOR_REVERT] is a strong Roman artillery unit. It
 Category: Ranged Mounted Unit
 Strong Against: Recon, Charge Mounted, Melee, Siege
 Weak Against: City defenders, Longbowmen, Arquebusiers (slightly)
-Recommended Use: A mobile and strong light cavalry unit which lacks a hard counter within its era. It is slightly stronger than contemporary gunpowder infantry and significantly faster. Outside of direct combat and its powerful stack aid bonus, use it to pillage enemy improvements or to harrass their movements.
+Recommended Use: A mobile and strong light cavalry unit which lacks a hard counter within its era. It is slightly stronger than contemporary gunpowder infantry and significantly faster. Outside of direct combat and its powerful stack aid bonus, use it to pillage enemy improvements or to harass their movements.
 
 Build this ranged mounted unit to slaughter enemy armies without archery or gunpowder units and to give your troops a powerful recon aid. Recommended promotions: flanking, combat.</English>
 		<French> Not translated. </French>
@@ -2283,7 +2283,7 @@ The [COLOR_UNIT_TEXT]T-18[COLOR_REVERT] is a Russian early tank built soon after
 Category: Recon Unit
 Strong Against: Melee (overwhelmingly), Line Infantry (slightly), defenders in rough terrain, artillery 
 Weak Against: Hussars, city defenders
-Recommended Use: Slightly better than standard Line Infantry in pitched combat and more mobile, it nevertheless remains vulnerable to light cavalry as well as grenadiers. It benefits from strong attack bonuses in rough terrain but fares poorly in urban combat. Note its decsivie odds against Longbowmen in addition to Melee, which contemporary Line Infantry units do not receive.
+Recommended Use: Slightly better than standard Line Infantry in pitched combat and more mobile, it nevertheless remains vulnerable to light cavalry as well as grenadiers. It benefits from strong attack bonuses in rough terrain but fares poorly in urban combat. Note its decisive odds against Longbowmen in addition to Melee, which contemporary Line Infantry units do not receive.
 
 The main purpose of the [COLOR_UNIT_TEXT]Light Infantry[COLOR_REVERT] is to harass the heavier troops and siege units.</English>
 		<French> Not translated. </French>
@@ -2418,7 +2418,7 @@ Strong Against: City attackers
 Weak Against: No contemporary unit
 Recommended Use: Strong against all would-be attackers of its day, build the Emplaced Cannon in key cities to provide a stubborn defense. It is strong against direct attacks and is also able to barrage nearby attackers.
 
-The [COLOR_UNIT_TEXT]Fortress Mortar[COLOR_REVERT] provides a strong static city defense as well as some bombardement capacities against besiegers.</English>
+The [COLOR_UNIT_TEXT]Fortress Mortar[COLOR_REVERT] provides a strong static city defense as well as some bombardment capacities against besiegers.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2432,7 +2432,7 @@ Strong Against: City attackers
 Weak Against: No contemporary Unit
 Recommended Use: Strong against all would-be attackers of its day and upgraded from the Emplaced Cannon, build the Emplaced Battery in key cities to provide a stubborn defense (but beware of the shock troop role, which stand a decent chance against it). It is strong against direct attacks and is also able to barrage nearby attackers. 
 
-The [COLOR_UNIT_TEXT]Fortress Battery[COLOR_REVERT] provides a strong static city defense as well as some bombardement capacities against besiegers.</English>
+The [COLOR_UNIT_TEXT]Fortress Battery[COLOR_REVERT] provides a strong static city defense as well as some bombardment capacities against besiegers.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2440,7 +2440,7 @@ The [COLOR_UNIT_TEXT]Fortress Battery[COLOR_REVERT] provides a strong static cit
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FORTIFICATION_ARTILLERY_STRATEGY</Tag>
-		<English>The [COLOR_UNIT_TEXT]Emplaced Artillery[COLOR_REVERT] provides a strong static city defense as well as some bombardement capacities against besiegers.</English>
+		<English>The [COLOR_UNIT_TEXT]Emplaced Artillery[COLOR_REVERT] provides a strong static city defense as well as some bombardment capacities against besiegers.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2454,7 +2454,7 @@ Strong Against: City attackers
 Weak Against: Shock Troops
 Recommended Use: Strong against all would-be attackers of its day, build the Emplaced Cannon in key cities to provide a stubborn defense (but beware of the shock troop role, which stand a decent chance against it). It is strong against direct attacks and is also able to barrage nearby attackers.
 
-The [COLOR_UNIT_TEXT]Emplaced Heavy Battery[COLOR_REVERT] provides a strong static city defense as well as some bombardement capacities against besiegers.</English>
+The [COLOR_UNIT_TEXT]Emplaced Heavy Battery[COLOR_REVERT] provides a strong static city defense as well as some bombardment capacities against besiegers.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2640,7 +2640,7 @@ Category: Ranged Mounted Unit
 Strong Against: Overwhelmingly strong against everything except for Gunpowder 
 Weak Against: Gunpowder 
 
-[COLOR_UNIT_TEXT]The Horde[COLOR_REVERT] is a powerful Barbarian unit that can only be created by an event. Protect your cities, [COLOR_UNIT_TEXT]The Horde[COLOR_REVERT] likes razing them! </English>
+[COLOR_UNIT_TEXT]The Horde[COLOR_REVERT] is a powerful Barbarian unit that is [COLOR_NEGATIVE_TEXT]unanvailable in regular games[COLOR_REVERT] and is only present in the Crusades scenario. Protect your cities, [COLOR_UNIT_TEXT]The Horde[COLOR_REVERT] likes razing them! </English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2807,7 +2807,7 @@ Weak Against: Armored Cruiser (slightly), Escort (very slightly), all subsequent
 Recommended Use: Quickly obsoleted and relatively weak even among its peers, the Ironclad nevetheless makes a sudden and absolute end of the dominance of any kind of wooden ship and signals the beginning of a new era of naval warfare.
 
 The [COLOR_UNIT_TEXT]Ironclad[COLOR_REVERT] is very slow and comparatively cheap, but powerful. It can bombard enemy city fortifications but traverses ocean spaces very slowly.</English>
-		<French>Le [COLOR_UNIT_TEXT]cuirass&#233; &#224; vapeur[COLOR_REVERT] est tr&#232;s lent, mais puissant. Il peut bombarder les fortifications des villes ennemies, mais ne peut pas naviguer en haute mer.</French>
+		<French>Le [COLOR_UNIT_TEXT]cuirass&#233; &#224; vapeur[COLOR_REVERT] est tr&#232;s lent, mais puissant. Il peut bombarder les fortifications des villes enemies, mais ne peut pas naviguer en haute mer.</French>
 		<German>[COLOR_UNIT_TEXT]Panzerschiffe[COLOR_REVERT] sind langsam, aber &#228;u&#223;erst kampfstark. Sie nehmen K&#252;stenst&#228;dte unter Beschuss, k&#246;nnen aber nicht auf das offene Meer ausweichen.</German>
 		<Italian>La [COLOR_UNIT_TEXT]corazzata[COLOR_REVERT] &#232; una nave molto lenta, ma estremamente potente. Pu&#242; bombardare le fortificazioni delle citt&#224; nemiche ma non pu&#242; transitare sulle caselle oceaniche.</Italian>
 		<Spanish>El [COLOR_UNIT_TEXT]Buque blindado[COLOR_REVERT] es muy lento, aunque poderoso. Puede ca&#241;onear las fortificaciones de las ciudades enemigas, pero no puede entrar en las casillas de oc&#233;ano.</Spanish>
@@ -3358,7 +3358,7 @@ Weak Against: Charge Mounted, Ranged Mounted
 Recommended Use: A strong all-purpose unit with a special ability to counter other melee units, it remains vulnerable to cavalry in the field, and beware that skirmishers remain a viable (and cheaper) threat.
 
 Build this melee unit with high power to counter other melee units as it gets a bonus against them. Recommended promotions: shock, cover, combat.</English>
-		<French>Produisez cette puissante unit&#233; de combat rapproch&#233; dans les premi&#232;res phases de jeu lorsque vous voulez vous lancer &#224; l'attaque de villes ennemies.</French>
+		<French>Produisez cette puissante unit&#233; de combat rapproch&#233; dans les premi&#232;res phases de jeu lorsque vous voulez vous lancer &#224; l'attaque de villes enemies.</French>
 		<German>Bilden Sie diese effektive Nahkampfeinheit aus, wenn Sie St&#228;dte attackieren m&#246;chten.</German>
 		<Italian>Dovresti realizzare questa potente unit&#224; iniziale da combattimento corpo a corpo per attaccare le citt&#224;.</Italian>
 		<Spanish>Estas poderosas unidades tempranas de cuerpo a cuerpo son &#250;tiles cuando se desea atacar ciudades.</Spanish>
@@ -3414,7 +3414,7 @@ Weak Against: Arquebusier (very), Ranged Mounted, Heavy Infantry
 Recommended Use: The Pikemen is a strategically interesting all-purpose unit, in that its counter against Charge Mounted makes it approximately equal on the battlefield to the erstwhile more powerful heavy cavalry of its day, but otherwise on a relatively equal footing with most other units. It remains susceptical to Ranged Mounted and is still outclassed by proper heavy infantry in the field.
 
 Build this melee unit with high power to counter charge mounted units and to defend cities. Recommended promotions: formation, city garrison, shock.</English>
-		<French>Cette unit&#233; de combat rapproch&#233; b&#233;n&#233;ficie d'un important bonus face aux unit&#233;s mont&#233;es ennemies. </French>
+		<French>Cette unit&#233; de combat rapproch&#233; b&#233;n&#233;ficie d'un important bonus face aux unit&#233;s mont&#233;es enemies. </French>
 		<German>Diese Nahkampfeinheit hat im Kampf gegen berittene Truppen einen gro&#223;en Bonus.</German>
 		<Italian>Questa unit&#224; da combattimento corpo a corpo ottiene un grosso bonus quando affronta unit&#224; montate.</Italian>
 		<Spanish>Esta unidad de cuerpo a cuerpo recibe una gran bonificaci&#243;n cuando lucha contra unidades montadas enemigas. </Spanish>
@@ -3517,7 +3517,7 @@ Build this ranged mounted unit to attack charge mounted and melee units in the f
 Category: Charge Mounted Unit
 Strong Against: Melee, Longbowmen (in the field, slightly), Crossbowmen (in the field) Siege
 Weak Against: City defenders, Late Horse Archer (slightly)
-Recommended Use: Powerful heavy cavalry which boasts the strength of heavy infantry in conjuction with mobility, and which can take on any unit of its day in the open field. Well-promoted, it remains viable cavalry even through the succeding era. Note that one must either run the Feudal Aristocracy civic or have the Conqueror trait in order to train it.
+Recommended Use: Powerful heavy cavalry which boasts the strength of heavy infantry in conjunction with mobility, and which can take on any unit of its day in the open field. Well-promoted, it remains viable cavalry even through the succeding era. Note that one must either run the Feudal Aristocracy civic or have the Conqueror trait in order to train it.
 
 Build this charge mounted unit to strengthen your army in the field and to give your troops powerful mobility aid. Recommended promotions: flanking, combat.</English>
 		<French>Ce sont les unit&#233;s les plus puissantes du jeu avant l'invention de la poudre &#224; canon. Ils r&#232;gnent en ma&#238;tre sur le champ de bataille jusqu'&#224; l'apparition des [COLOR_UNIT_TEXT]grenadiers[COLOR_REVERT] et des [COLOR_UNIT_TEXT]canons[COLOR_REVERT].</French>
@@ -3548,7 +3548,7 @@ Weak Against: Most contemporary units in direct combat
 Recommended Use: See description for Battering Ram, as this unit functions very similarly but is slightly more capable.
 
 Build this siege unit to help your troops attack cities. It cannot do much harm in direct combat, but can bring down city defenses and provide useful aid.</English>
-		<French>Les [COLOR_UNIT_TEXT]catapultes[COLOR_REVERT] peuvent bombarder les fortifications des villes ennemies et ont la possibilit&#233; de rompre le combat. Lorsqu'elles attaquent une autre unit&#233;, elles peuvent provoquer des dommages collat&#233;raux aux unit&#233;s ennemies partageant la case de la cible.</French>
+		<French>Les [COLOR_UNIT_TEXT]catapultes[COLOR_REVERT] peuvent bombarder les fortifications des villes enemies et ont la possibilit&#233; de rompre le combat. Lorsqu'elles attaquent une autre unit&#233;, elles peuvent provoquer des dommages collat&#233;raux aux unit&#233;s enemies partageant la case de la cible.</French>
 		<German>[COLOR_UNIT_TEXT]Katapulte[COLOR_REVERT] nehmen feindliche Festungen unter Beschuss und k&#246;nnen sich aus aussichtslosen Schlachten zur&#252;ckziehen. Beim Angriff eines Katapults werden alle Einheiten auf dem Gel&#228;ndefeld des Ziels besch&#228;digt.</German>
 		<Italian>Una [COLOR_UNIT_TEXT]catapulta[COLOR_REVERT] pu&#242; bombardare le fortificazioni delle citt&#224; nemiche e ha l'abilit&#224; di ritirarsi dal combattimento quando sta perdendo. Quando attacca le altre unit&#224;, la catapulta pu&#242; causare danno supplementare a tutte le unit&#224; poste sulla stessa casella del bersaglio.</Italian>
 		<Spanish>La [COLOR_UNIT_TEXT]Catapulta[COLOR_REVERT] puede ca&#241;onear fortificaciones de ciudades enemigas y tiene la posibilidad de retirarse cuando est&#225; perdiendo un combate. Cuando ataca, inflige da&#241;os colaterales a las dem&#225;s unidades enemigas que compartan casilla con el objetivo.</Spanish>

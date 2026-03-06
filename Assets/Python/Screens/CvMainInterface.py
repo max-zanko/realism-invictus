@@ -448,6 +448,9 @@ class CvMainInterface:
 			self.CITY_LEFT_BG_W = 408
 		self.CITY_LEFT_BG_H = self.SCREEN_H - 169 # Was 149
 		
+		self.CITY_LEFT_BG_LARGE_ID = "CityLeftBackgroundLarge"
+		self.CITY_LEFT_BG_LARGE_H = self.SCREEN_H - 311
+		
 		self.CITY_TOP_BG_ID = "CityTopBackground"
 		if self.SCREEN_W == 1024:
 			self.CITY_TOP_BG_X = 308  
@@ -506,14 +509,16 @@ class CvMainInterface:
 		self.CITY_NAME_BG_H = 38
 		
 		self.MAIN_BOTTOM_LEFT_BG_ID = "MainBottomLeftBackground"
+		self.MAIN_BOTTOM_LEFT_BG_LARGE_ID = "MainBottomLeftBackgroundLarge"
 		self.MAIN_BOTTOM_LEFT_BG_X = 0
 		self.MAIN_BOTTOM_LEFT_BG_Y = self.SCREEN_H - 188 # Was 168
+		self.MAIN_BOTTOM_LEFT_BG_LARGE_Y = self.SCREEN_H - 330 
 		if self.SCREEN_W == 1024:
 			self.MAIN_BOTTOM_LEFT_BG_W = 354  
 		else: 
 			self.MAIN_BOTTOM_LEFT_BG_W = 454
-		self.MAIN_BOTTOM_LEFT_BG_H = 168
 		self.MAIN_BOTTOM_LEFT_BG_H = 188
+		self.MAIN_BOTTOM_LEFT_BG_LARGE_H = 330
 		
 		self.MAIN_BOTTOM_CENTER_BG_ID = "MainBottomCenterBackground"
 		self.MAIN_BOTTOM_CENTER_BG_LARGE_ID = "MainBottomCenterBackgroundLarge"
@@ -631,11 +636,15 @@ class CvMainInterface:
 			self.lastIconSize = 48
 			self.CITY_MULTILIST_ICON_W = 48
 			self.CITY_MULTILIST_ICON_H = 48
+
+		self.lastBiggerLowerRight = MainOpt.isBiggerLowerRight()
+
+		self.CONGESTION_PANEL_Y = self.MAIN_BOTTOM_LEFT_BG_Y + 20
 		
 		# MOD - START - Congestion
 		self.CONGESTION_PANEL_ID = "CongestionPanel"
 		self.CONGESTION_PANEL_X = 7
-		self.CONGESTION_PANEL_Y = self.MAIN_BOTTOM_LEFT_BG_Y + 20
+
 		self.CONGESTION_PANEL_W = self.MAIN_BOTTOM_LEFT_BG_W - 14
 		self.CONGESTION_PANEL_H = 24
 		
@@ -1037,13 +1046,21 @@ class CvMainInterface:
 		xResolution = self.xResolution
 		yResolution = self.yResolution
 		
+		iAddedHeight = 0
+		if MainOpt.isBiggerLowerRight():
+			iAddedHeight = 142	
+		
 		# Help Text Area
-		screen.setHelpTextArea( self.HELP_TEXT_AREA_W, FontTypes.SMALL_FONT, self.HELP_TEXT_AREA_X, self.HELP_TEXT_AREA_Y, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELP_TEXT_MINIMUM_WIDTH )
+		screen.setHelpTextArea( self.HELP_TEXT_AREA_W, FontTypes.SMALL_FONT, self.HELP_TEXT_AREA_X, self.HELP_TEXT_AREA_Y - iAddedHeight, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELP_TEXT_MINIMUM_WIDTH )
 
 		# City - Left
 		screen.addPanel( self.CITY_LEFT_BG_ID, u"", u"", True, False, self.CITY_LEFT_BG_X, self.CITY_LEFT_BG_Y, self.CITY_LEFT_BG_W, self.CITY_LEFT_BG_H, PanelStyles.PANEL_STYLE_STANDARD )
 		screen.setStyle( self.CITY_LEFT_BG_ID, "Panel_City_Left_Style" )
 		screen.hide( self.CITY_LEFT_BG_ID )
+		
+		screen.addPanel( self.CITY_LEFT_BG_LARGE_ID, u"", u"", True, False, self.CITY_LEFT_BG_X, self.CITY_LEFT_BG_Y, self.CITY_LEFT_BG_W, self.CITY_LEFT_BG_LARGE_H, PanelStyles.PANEL_STYLE_STANDARD )
+		screen.setStyle( self.CITY_LEFT_BG_LARGE_ID, "Panel_City_Left_Style" )
+		screen.hide( self.CITY_LEFT_BG_LARGE_ID )		
 
 		# City - Top
 		screen.addPanel( self.CITY_TOP_BG_ID, u"", u"", True, False, self.CITY_TOP_BG_X, self.CITY_TOP_BG_Y, self.CITY_TOP_BG_W, self.CITY_TOP_BG_H, PanelStyles.PANEL_STYLE_STANDARD )
@@ -1079,10 +1096,15 @@ class CvMainInterface:
 		screen.setStyle( self.CITY_NAME_BG_ID, "Panel_City_Title_Style" )
 		screen.hide( self.CITY_NAME_BG_ID )
 		
-		# Main - Bottom Left
+		# Main - Bottom Left (normal size)
 		screen.addPanel( self.MAIN_BOTTOM_LEFT_BG_ID, u"", u"", True, False, self.MAIN_BOTTOM_LEFT_BG_X, self.MAIN_BOTTOM_LEFT_BG_Y, self.MAIN_BOTTOM_LEFT_BG_W, self.MAIN_BOTTOM_LEFT_BG_H, PanelStyles.PANEL_STYLE_STANDARD )
 		screen.setStyle( self.MAIN_BOTTOM_LEFT_BG_ID, "Panel_Game_HudBL_Style" )
 		screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
+		
+		# Main - Bottom Left (large panel size)
+		screen.addPanel( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID, u"", u"", True, False, self.MAIN_BOTTOM_LEFT_BG_X, self.MAIN_BOTTOM_LEFT_BG_LARGE_Y, self.MAIN_BOTTOM_LEFT_BG_W, self.MAIN_BOTTOM_LEFT_BG_LARGE_H, PanelStyles.PANEL_STYLE_STANDARD )
+		screen.setStyle( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID, "Panel_Game_HudBL_Style" )
+		screen.hide( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID )		
 		
 		# Main - Bottom Center (normal size)
 		screen.addPanel( self.MAIN_BOTTOM_CENTER_BG_ID, u"", u"", True, False, self.MAIN_BOTTOM_CENTER_BG_X, self.MAIN_BOTTOM_CENTER_BG_Y, self.MAIN_BOTTOM_CENTER_BG_W, self.MAIN_BOTTOM_CENTER_BG_H, PanelStyles.PANEL_STYLE_STANDARD )
@@ -1252,9 +1274,13 @@ class CvMainInterface:
 		# City - Multilist
 		screen.addMultiListControlGFC( self.CITY_MULTILIST_ID, u"", self.CITY_MULTILIST_X, self.CITY_MULTILIST_Y, self.CITY_MULTILIST_W, self.CITY_MULTILIST_H, 4, self.CITY_MULTILIST_ICON_W, self.CITY_MULTILIST_ICON_H, TableStyles.TABLE_STYLE_STANDARD )
 		screen.hide( self.CITY_MULTILIST_ID )
+
+		iAddedHeight = 0
+		if MainOpt.isBiggerLowerRight():
+			iAddedHeight = 142
 		
 		# MOD - START - Congestion
-		screen.addPanel( self.CONGESTION_PANEL_ID, u"", u"", True, False, self.CONGESTION_PANEL_X, self.CONGESTION_PANEL_Y, self.CONGESTION_PANEL_W, self.CONGESTION_PANEL_H, PanelStyles.PANEL_STYLE_EMPTY )
+		screen.addPanel( self.CONGESTION_PANEL_ID, u"", u"", True, False, self.CONGESTION_PANEL_X, self.CONGESTION_PANEL_Y - iAddedHeight, self.CONGESTION_PANEL_W, self.CONGESTION_PANEL_H, PanelStyles.PANEL_STYLE_EMPTY )
 		screen.hide( self.CONGESTION_PANEL_ID )
 		# MOD - END - Congestion
 
@@ -1459,7 +1485,11 @@ class CvMainInterface:
 		screen.setStackedBarColors( self.CITY_GREAT_PEOPLE_BAR_ID, InfoBarTypes.INFOBAR_EMPTY, gc.getInfoTypeForString("COLOR_EMPTY") )
 		screen.hide( self.CITY_GREAT_PEOPLE_BAR_ID )
 
-		screen.addStackedBarGFC( self.CITY_CULTURE_BAR_ID, self.CITY_CULTURE_BAR_X, self.CITY_CULTURE_BAR_Y, self.CITY_CULTURE_BAR_W, self.CITY_CULTURE_BAR_H, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_CULTURE, -1, -1 )
+		iAddedHeight = 0
+		if MainOpt.isBiggerLowerRight():
+			iAddedHeight = 142
+
+		screen.addStackedBarGFC( self.CITY_CULTURE_BAR_ID, self.CITY_CULTURE_BAR_X, self.CITY_CULTURE_BAR_Y - iAddedHeight, self.CITY_CULTURE_BAR_W, self.CITY_CULTURE_BAR_H, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_CULTURE, -1, -1 )
 		screen.setStackedBarColors( self.CITY_CULTURE_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_CULTURE_STORED") )
 		screen.setStackedBarColors( self.CITY_CULTURE_BAR_ID, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString("COLOR_CULTURE_RATE") )
 		screen.setStackedBarColors( self.CITY_CULTURE_BAR_ID, InfoBarTypes.INFOBAR_RATE_EXTRA, gc.getInfoTypeForString("COLOR_EMPTY") )
@@ -1485,7 +1515,7 @@ class CvMainInterface:
 #			screen.hide( szName )
 # BUG - Limit/Extra Corporations - end
 
-		screen.addStackedBarGFC( self.CITY_NATIONALITY_BAR_ID, self.CITY_NATIONALITY_BAR_X, self.CITY_NATIONALITY_BAR_Y, self.CITY_NATIONALITY_BAR_W, self.CITY_NATIONALITY_BAR_H, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_NATIONALITY, -1, -1 )
+		screen.addStackedBarGFC( self.CITY_NATIONALITY_BAR_ID, self.CITY_NATIONALITY_BAR_X, self.CITY_NATIONALITY_BAR_Y - iAddedHeight, self.CITY_NATIONALITY_BAR_W, self.CITY_NATIONALITY_BAR_H, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_NATIONALITY, -1, -1 )
 		screen.hide( self.CITY_NATIONALITY_BAR_ID )
 		
 		# MOD - START - Population Metrics
@@ -1935,6 +1965,44 @@ class CvMainInterface:
 				CyInterface().setDirty(InterfaceDirtyBits.InfoPane_DIRTY_BIT, True)
 				CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
 				CyInterface().setDirty(InterfaceDirtyBits.GlobeInfo_DIRTY_BIT, True)
+				
+		if hasattr(self, 'lastBiggerLowerRight'):
+			# Here we go again, redrawing half the interface
+			currentBiggerLowerRight = MainOpt.isBiggerLowerRight()
+			if self.lastBiggerLowerRight != currentBiggerLowerRight:
+				self.lastBiggerLowerRight = currentBiggerLowerRight
+				
+				iAddedHeight = 0
+				if MainOpt.isBiggerLowerRight():
+					iAddedHeight = 142
+
+				screen.deleteWidget(self.CONGESTION_BAR_ID)
+				screen.deleteWidget(self.CONGESTION_BAR_HELP_PANEL_ID + "NoCongestion")
+				for i in range(gc.getNumCongestionInfos()):
+					screen.deleteWidget(self.CONGESTION_BAR_HELP_PANEL_ID + str(i))
+				screen.deleteWidget(self.CONGESTION_PANEL_ID)
+				screen.addPanel(self.CONGESTION_PANEL_ID, u"", u"", True, False, self.CONGESTION_PANEL_X, self.CONGESTION_PANEL_Y - iAddedHeight, self.CONGESTION_PANEL_W, self.CONGESTION_PANEL_H, PanelStyles.PANEL_STYLE_EMPTY)
+
+				screen.deleteWidget(self.CITY_CULTURE_BAR_ID)
+				screen.addStackedBarGFC(self.CITY_CULTURE_BAR_ID, self.CITY_CULTURE_BAR_X, self.CITY_CULTURE_BAR_Y - iAddedHeight, self.CITY_CULTURE_BAR_W, self.CITY_CULTURE_BAR_H, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_CULTURE, -1, -1)
+				screen.setStackedBarColors(self.CITY_CULTURE_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_CULTURE_STORED"))
+				screen.setStackedBarColors(self.CITY_CULTURE_BAR_ID, InfoBarTypes.INFOBAR_RATE,   gc.getInfoTypeForString("COLOR_CULTURE_RATE"))
+				screen.setStackedBarColors(self.CITY_CULTURE_BAR_ID, InfoBarTypes.INFOBAR_RATE_EXTRA, gc.getInfoTypeForString("COLOR_EMPTY"))
+				screen.setStackedBarColors(self.CITY_CULTURE_BAR_ID, InfoBarTypes.INFOBAR_EMPTY,  gc.getInfoTypeForString("COLOR_EMPTY"))
+				screen.hide(self.CITY_CULTURE_BAR_ID)
+
+				# Nationality bar — recreate at new Y (colors are set dynamically per-player, no need to restore here)
+				screen.deleteWidget(self.CITY_NATIONALITY_BAR_ID)
+				screen.addStackedBarGFC(self.CITY_NATIONALITY_BAR_ID, self.CITY_NATIONALITY_BAR_X, self.CITY_NATIONALITY_BAR_Y - iAddedHeight, self.CITY_NATIONALITY_BAR_W, self.CITY_NATIONALITY_BAR_H, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_NATIONALITY, -1, -1)
+				screen.hide(self.CITY_NATIONALITY_BAR_ID)
+
+				screen.setHelpTextArea(self.HELP_TEXT_AREA_W, FontTypes.SMALL_FONT, self.HELP_TEXT_AREA_X, self.HELP_TEXT_AREA_Y - iAddedHeight, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELP_TEXT_MINIMUM_WIDTH)
+
+				# Set dirty bits so redraw()'s visibility block fires (swaps BG panels)
+				# and info pane repositions city bars
+				CyInterface().setDirty(InterfaceDirtyBits.MiscButtons_DIRTY_BIT, True)
+				CyInterface().setDirty(InterfaceDirtyBits.InfoPane_DIRTY_BIT, True)
+				CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)		
 
 
 # BUG - Field of View - start
@@ -2170,6 +2238,7 @@ class CvMainInterface:
 
 		if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_HIDE_ALL or CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_MINIMAP_ONLY ):
 			screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID )			
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 			screen.hide( self.MAIN_BOTTOM_RIGHT_BG_ID )
@@ -2208,7 +2277,12 @@ class CvMainInterface:
 # BUG - field of view slider - end
 
 		elif ( CyInterface().isCityScreenUp() ):
-			screen.show( self.MAIN_BOTTOM_LEFT_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID )
+			if MainOpt.isBiggerLowerRight():
+				screen.show( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID )				
+			else:
+				screen.show( self.MAIN_BOTTOM_LEFT_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 			if CityScreenOpt.isLargerIcons():
@@ -2252,6 +2326,7 @@ class CvMainInterface:
 
 		elif ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_HIDE):
 			screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID )			
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 			screen.hide( self.MAIN_BOTTOM_RIGHT_BG_ID )
@@ -2312,6 +2387,7 @@ class CvMainInterface:
 
 		elif (CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_ADVANCED_START):		
 			screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID )			
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 			screen.hide( self.MAIN_BOTTOM_RIGHT_BG_ID )
@@ -2347,6 +2423,7 @@ class CvMainInterface:
 
 		elif ( CyEngine().isGlobeviewUp() ):
 			screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID )			
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 			screen.show( self.MAIN_BOTTOM_RIGHT_BG_ID )
@@ -2405,7 +2482,12 @@ class CvMainInterface:
 # BUG - BUG Option Button - End
 
 		else:
-			screen.show( self.MAIN_BOTTOM_LEFT_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_LEFT_BG_ID )
+			screen.hide( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID )
+			if MainOpt.isBiggerLowerRight():
+				screen.show( self.MAIN_BOTTOM_LEFT_BG_LARGE_ID )				
+			else:
+				screen.show( self.MAIN_BOTTOM_LEFT_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_ID )
 			screen.hide( self.MAIN_BOTTOM_CENTER_BG_LARGE_ID )
 			if CityScreenOpt.isLargerIcons():
@@ -2547,6 +2629,9 @@ class CvMainInterface:
 
 		bHandled = False
 		if ( CyInterface().shouldDisplayUnitModel() and not CyEngine().isGlobeviewUp() and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL ):
+			iAddedHeight = 0
+			if MainOpt.isBiggerLowerRight():
+				iAddedHeight = 142
 			if ( CyInterface().isCitySelection() ):
 
 				iOrders = CyInterface().getNumOrdersQueued()
@@ -2556,23 +2641,23 @@ class CvMainInterface:
 						eOrderNodeType = CyInterface().getOrderNodeType(i)
 						if (eOrderNodeType  == OrderTypes.ORDER_TRAIN ):
 							if self.SCREEN_W == 1024:
-								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 160, 153, 168, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
+								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 160 - iAddedHeight, 153, 168 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
 							else:
-								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 160, 223, 168, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
+								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 160 - iAddedHeight, 223, 168 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
 							bHandled = True
 						elif ( eOrderNodeType == OrderTypes.ORDER_CONSTRUCT ):
 							if self.SCREEN_W == 1024:
-								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 148, 153, 132, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 1.0, False )
+								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195 + (iAddedHeight/4), yResolution - 148 - iAddedHeight, 153, 132 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 0.8, False )
 							else:
-								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 148, 223, 132, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 1.0, False )
+								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225 + (iAddedHeight/4), yResolution - 148 - iAddedHeight, 223, 132 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 0.8, False )
 							bHandled = True
 						elif ( eOrderNodeType == OrderTypes.ORDER_CREATE ):
 							if(gc.getProjectInfo(CyInterface().getOrderNodeData1(i)).isSpaceship()):
 								modelType = 0
 								if self.SCREEN_W == 1024:
-									screen.addSpaceShipWidgetGFC("InterfaceUnitModel", 175, yResolution - 138, 173, 132, CyInterface().getOrderNodeData1(i), modelType, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1)
+									screen.addSpaceShipWidgetGFC("InterfaceUnitModel", 175, yResolution - 138 - iAddedHeight, 173, 132 + iAddedHeight, CyInterface().getOrderNodeData1(i), modelType, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1)
 								else:
-									screen.addSpaceShipWidgetGFC("InterfaceUnitModel", 205, yResolution - 138, 233, 132, CyInterface().getOrderNodeData1(i), modelType, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1)
+									screen.addSpaceShipWidgetGFC("InterfaceUnitModel", 205, yResolution - 138 - iAddedHeight, 233, 132 + iAddedHeight, CyInterface().getOrderNodeData1(i), modelType, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1)
 							else:
 								screen.hide( "InterfaceUnitModel" )
 							bHandled = True
@@ -2588,9 +2673,9 @@ class CvMainInterface:
 
 			elif ( CyInterface().getHeadSelectedUnit() ):
 				if self.SCREEN_W == 1024:
-					screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getHeadSelectedUnit().getUnitType(), 175, yResolution - 160, 173, 168, WidgetTypes.WIDGET_UNIT_MODEL, CyInterface().getHeadSelectedUnit().getUnitType(), -1,  -20, 30, 1.0, False )
+					screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getHeadSelectedUnit().getUnitType(), 175, yResolution - 138 - iAddedHeight, 173, 132 + iAddedHeight, WidgetTypes.WIDGET_UNIT_MODEL, CyInterface().getHeadSelectedUnit().getUnitType(), -1,  -20, 30, 1.0, False )
 				else:
-					screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getHeadSelectedUnit().getUnitType(), 175, yResolution - 160, 273, 168, WidgetTypes.WIDGET_UNIT_MODEL, CyInterface().getHeadSelectedUnit().getUnitType(), -1,  -20, 30, 1.0, False )
+					screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getHeadSelectedUnit().getUnitType(), 175, yResolution - 138 - iAddedHeight, 273, 132 + iAddedHeight, WidgetTypes.WIDGET_UNIT_MODEL, CyInterface().getHeadSelectedUnit().getUnitType(), -1,  -20, 30, 1.0, False )
 #				screen.addSpecificUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getHeadSelectedUnit(), 175, yResolution - 138, 173, 132, WidgetTypes.WIDGET_UNIT_MODEL, CyInterface().getHeadSelectedUnit().getUnitType(), -1,  -20, 30, 1, False )
 				screen.moveToFront("SelectedUnitText")
 			else:
@@ -4904,7 +4989,10 @@ class CvMainInterface:
 				#screen.addMultiListControlGFC( self.MAIN_MULTILIST_ID, u"", iMultiListXL, yResolution - 113 + 18, xResolution - (iMultiListXL+322), 64, 4, 64, 64, TableStyles.TABLE_STYLE_STANDARD )
 				screen.show( self.CITY_TOP_BG_ID )
 				screen.show( "InterfaceTopRightBackgroundWidget" )
-				screen.show( self.CITY_LEFT_BG_ID )
+				if MainOpt.isBiggerLowerRight():
+					screen.show( self.CITY_LEFT_BG_LARGE_ID )					
+				else:
+					screen.show( self.CITY_LEFT_BG_ID )
 				screen.show( self.CITY_TOP_LINE_BG_ID )
 				screen.show( self.CITY_NAME_BG_ID )
 				screen.show( self.CITY_STATUS_LEFT_BG_ID )
@@ -4944,6 +5032,10 @@ class CvMainInterface:
 				screen.setText( "CityNameText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, screen.centerX(512), 32, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_CITY_NAME, -1, -1 )
 				screen.setStyle( "CityNameText", "Button_Stone_Style" )
 				screen.show( "CityNameText" )
+
+				iAddedHeight = 0
+				if MainOpt.isBiggerLowerRight():
+					iAddedHeight = 142				
 
 # BUG - Food Assist - start
 				if ( CityUtil.willGrowThisTurn(pHeadSelectedCity) or (iFoodDifference != 0) or not (pHeadSelectedCity.isFoodProduction() ) ):
@@ -5189,7 +5281,7 @@ class CvMainInterface:
 						iCount = iCount + 1
 
 				iCount = 0
-				screen.addTableControlGFC( self.CITY_BUILDING_LIST_TABLE_ID, 3, self.CITY_BUILDING_LIST_TABLE_X, self.CITY_BUILDING_LIST_TABLE_Y, self.CITY_BUILDING_LIST_TABLE_W, self.CITY_BUILDING_LIST_TABLE_H, False, False, self.CITY_BUILDING_LIST_TABLE_ICON_W, self.CITY_BUILDING_LIST_TABLE_ICON_H, TableStyles.TABLE_STYLE_STANDARD )
+				screen.addTableControlGFC( self.CITY_BUILDING_LIST_TABLE_ID, 3, self.CITY_BUILDING_LIST_TABLE_X, self.CITY_BUILDING_LIST_TABLE_Y, self.CITY_BUILDING_LIST_TABLE_W, self.CITY_BUILDING_LIST_TABLE_H - iAddedHeight, False, False, self.CITY_BUILDING_LIST_TABLE_ICON_W, self.CITY_BUILDING_LIST_TABLE_ICON_H, TableStyles.TABLE_STYLE_STANDARD )
 				screen.setStyle( self.CITY_BUILDING_LIST_TABLE_ID, "Table_City_Style" )
 				
 # BUG - Raw Yields - start
@@ -6088,7 +6180,7 @@ class CvMainInterface:
 # BUG - Limit/Extra Corporations - end
 
 				szBuffer = u"%d%% %s" %(pHeadSelectedCity.plot().calculateCulturePercent(pHeadSelectedCity.getOwner()), gc.getPlayer(pHeadSelectedCity.getOwner()).getCivilizationAdjective(0) )
-				screen.setLabel( self.CITY_NATIONALITY_BAR_TEXT_ID, "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_NATIONALITY_BAR_TEXT_X, self.CITY_NATIONALITY_BAR_TEXT_Y, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				screen.setLabel( self.CITY_NATIONALITY_BAR_TEXT_ID, "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_NATIONALITY_BAR_TEXT_X, self.CITY_NATIONALITY_BAR_TEXT_Y - iAddedHeight, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 				screen.setHitTest( self.CITY_NATIONALITY_BAR_TEXT_ID, HitTestTypes.HITTEST_NOHIT )
 				screen.show( self.CITY_NATIONALITY_BAR_TEXT_ID )
 				iRemainder = 100
@@ -6113,11 +6205,15 @@ class CvMainInterface:
 				screen.show( self.CITY_NATIONALITY_BAR_ID )
 				
 ## Revolutions ##
+				iAddedHeight = 0
+				if MainOpt.isBiggerLowerRight():
+					iAddedHeight = 142
+
 				if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
 					if self.SCREEN_W == 1024:
-						screen.addStackedBarGFC( "RevolutionBar", 6, yResolution - 261, 290, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_PYTHON, 6000 + pHeadSelectedCity.getOwner(), pHeadSelectedCity.getID())
+						screen.addStackedBarGFC( "RevolutionBar", 6, yResolution - 261 - iAddedHeight, 290, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_PYTHON, 6000 + pHeadSelectedCity.getOwner(), pHeadSelectedCity.getID())
 					else:
-						screen.addStackedBarGFC( "RevolutionBar", 6, yResolution - 261, self.CITY_NATIONALITY_BAR_W, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_PYTHON, 6000 + pHeadSelectedCity.getOwner(), pHeadSelectedCity.getID())
+						screen.addStackedBarGFC( "RevolutionBar", 6, yResolution - 261 - iAddedHeight, self.CITY_NATIONALITY_BAR_W, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_PYTHON, 6000 + pHeadSelectedCity.getOwner(), pHeadSelectedCity.getID())
 					pRevPlayer = gc.getPlayer(pHeadSelectedCity.getOwner())
 					iGlobalModifer = pRevPlayer.getRevModifier()
 					iRevolution = Revolutions.Revolutions().countRevolution(pHeadSelectedCity, pHeadSelectedCity.getOwner(), iGlobalModifer)
@@ -6129,9 +6225,9 @@ class CvMainInterface:
 						sChar = CyGame().getSymbolID(FontSymbols.SEPARATISM_ORANGE_CHAR)
 					sText = u" %c" %(sChar) + CyTranslator().getText("TXT_KEY_REVOLUTION_COUNTER", (iRevolution,))
 					if self.SCREEN_W == 1024:
-						screen.setLabel( "RevolutionText", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 165, yResolution - 257, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+						screen.setLabel( "RevolutionText", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 165, yResolution - 257 - iAddedHeight, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					else:
-						screen.setLabel( "RevolutionText", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 185, yResolution - 257, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+						screen.setLabel( "RevolutionText", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 185, yResolution - 257 - iAddedHeight, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( "RevolutionText", HitTestTypes.HITTEST_NOHIT )
 					screen.setStackedBarColors("RevolutionBar", InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_YELLOW"))
 					if iRevolution < gc.getDefineINT("SEPARATISM_SAFETHRESHOLD"):
@@ -6214,7 +6310,7 @@ class CvMainInterface:
 							szBuffer += u" " + localText.getText("INTERFACE_CITY_TURNS", (((iCultureLeftTimes100 + iRate - 1) / iRate),))
 # BUG - Culture Turns - end
 
-					screen.setLabel( self.CITY_CULTURE_BAR_TEXT_ID, "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_CULTURE_BAR_TEXT_X, self.CITY_CULTURE_BAR_TEXT_Y, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+					screen.setLabel( self.CITY_CULTURE_BAR_TEXT_ID, "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_CULTURE_BAR_TEXT_X, self.CITY_CULTURE_BAR_TEXT_Y - iAddedHeight, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( self.CITY_CULTURE_BAR_TEXT_ID, HitTestTypes.HITTEST_NOHIT )
 					screen.show( self.CITY_CULTURE_BAR_TEXT_ID )
 
@@ -6231,7 +6327,7 @@ class CvMainInterface:
 							szBuffer += u" " + localText.getText("INTERFACE_CITY_TURNS", (iGPTurns, ))
 # BUG - Great Person Turns - end
 
-					screen.setLabel( self.CITY_GREAT_PEOPLE_BAR_TEXT_ID, "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_GREAT_PEOPLE_BAR_TEXT_X, self.CITY_GREAT_PEOPLE_BAR_TEXT_Y, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+					screen.setLabel( self.CITY_GREAT_PEOPLE_BAR_TEXT_ID, "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_GREAT_PEOPLE_BAR_TEXT_X, self.CITY_GREAT_PEOPLE_BAR_TEXT_Y - iAddedHeight, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( self.CITY_GREAT_PEOPLE_BAR_TEXT_ID, HitTestTypes.HITTEST_NOHIT )
 					screen.show( self.CITY_GREAT_PEOPLE_BAR_TEXT_ID )
 
@@ -6252,15 +6348,20 @@ class CvMainInterface:
 				screen.show( self.CITY_CULTURE_BAR_ID )
 				
 		else:
+
+			iAddedHeight = 0
+			if MainOpt.isBiggerLowerRight():
+				iAddedHeight = 142
 		
 			# Help Text Area
 			if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW ):
-				screen.setHelpTextArea( 350, FontTypes.SMALL_FONT, 7, yResolution - 172, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELP_TEXT_MINIMUM_WIDTH )
+				screen.setHelpTextArea( 350, FontTypes.SMALL_FONT, 7, yResolution - 172 - iAddedHeight, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELP_TEXT_MINIMUM_WIDTH )
 			else:
 				screen.setHelpTextArea( 350, FontTypes.SMALL_FONT, 7, yResolution - 50, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELP_TEXT_MINIMUM_WIDTH )
 
 			screen.hide( self.CITY_TOP_BG_ID )
 			screen.hide( "InterfaceTopRightBackgroundWidget" )
+			screen.hide( self.CITY_LEFT_BG_LARGE_ID )			
 			screen.hide( self.CITY_LEFT_BG_ID )
 			screen.hide( self.CITY_TOP_LINE_BG_ID )
 			screen.hide( self.CITY_NAME_BG_ID )
@@ -6292,11 +6393,15 @@ class CvMainInterface:
 
 		bShift = CyInterface().shiftKey()
 
+		iAddedHeight = 0
+		if MainOpt.isBiggerLowerRight():
+			iAddedHeight = 142
+
 		# MOD - START - Congestion
 		if (self.bCongestionVisible):
-			screen.addPanel( "SelectedUnitPanel", u"", u"", True, False, 8, yResolution - 140, 280, 130, PanelStyles.PANEL_STYLE_STANDARD )
+			screen.addPanel( "SelectedUnitPanel", u"", u"", True, False, 8, yResolution - 140 - iAddedHeight, 280, 130 + iAddedHeight, PanelStyles.PANEL_STYLE_STANDARD )
 		else:
-			screen.addPanel( "SelectedUnitPanel", u"", u"", True, False, 8, yResolution - 160, 280, 150, PanelStyles.PANEL_STYLE_STANDARD )
+			screen.addPanel( "SelectedUnitPanel", u"", u"", True, False, 8, yResolution - 160 - iAddedHeight, 280, 150 + iAddedHeight, PanelStyles.PANEL_STYLE_STANDARD )
 		# MOD - END - Congestion
 		screen.setStyle( "SelectedUnitPanel", "Panel_Game_HudStat_Style" )
 		screen.hide( "SelectedUnitPanel" )
@@ -6304,9 +6409,9 @@ class CvMainInterface:
 #		screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109, 183, 102, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 		# MOD - START - Congestion
 		if (self.bCongestionVisible):
-			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109, 215, 96, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109 - iAddedHeight, 215, 96 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 		else:
-			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 129, 215, 116, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 129 - iAddedHeight, 215, 116 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 ## Platy City Display ##
 		screen.setStyle( "SelectedUnitText", "Table_EmptyScroll_Style" )
 		screen.hide( "SelectedUnitText" )
@@ -6315,9 +6420,9 @@ class CvMainInterface:
 #		screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 139, 183, 128, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 		#screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 138, 335, 120, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 		if self.SCREEN_W == 1024:
-			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158, 335, 140, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 335, 140, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 		else:
-			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158, 435, 140, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 435, 140, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 ## Platy City Display ##
 		screen.setStyle( "SelectedCityText", "Table_EmptyScroll_Style" )
 		screen.hide( "SelectedCityText" )
@@ -6465,12 +6570,16 @@ class CvMainInterface:
 						fMinMoves = float(iMinMoves) / gc.getMOVE_DENOMINATOR()
 						fMaxMoves = float(iMaxMoves) / gc.getMOVE_DENOMINATOR()
 						szBuffer += u" %.1f - %.1f%c" % (fMinMoves, fMaxMoves, CyGame().getSymbolID(FontSymbols.MOVES_CHAR))
+
+				iAddedHeight = 0
+				if MainOpt.isBiggerLowerRight():
+					iAddedHeight = 142
 				
 				# MOD - START - Congestion
 				if (self.bCongestionVisible):
-					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 140, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
+					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 140 - iAddedHeight, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
 				else:
-					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 160, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
+					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 160 - iAddedHeight, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
 				# MOD - END - Congestion
 # BUG - Stack Movement Display - end
 				
@@ -6547,12 +6656,16 @@ class CvMainInterface:
 					szBuffer = "<font=1>" + szBuffer + "</font>"
 				elif (len(szBuffer) > 60):
 					szBuffer = "<font=2>" + szBuffer + "</font>"
+
+				iAddedHeight = 0
+				if MainOpt.isBiggerLowerRight():
+					iAddedHeight = 142
 				
 				# MOD - START - Congestion
 				if (self.bCongestionVisible):
-					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 140, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
+					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 140 - iAddedHeight, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
 				else:
-					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 160, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
+					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 160 - iAddedHeight, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
 				# MOD - END - Congestion
 			
 				if ((pSelectedGroup == 0) or (pSelectedGroup.getLengthMissionQueue() <= 1)):
@@ -7256,11 +7369,14 @@ class CvMainInterface:
 # BUG - Stack Promotions - end
 	
 	def calculatePromotionButtonPosition( self, screen, iPromotionCount ):
+		iAddedHeight = 0
+		if MainOpt.isBiggerLowerRight():
+			iAddedHeight = 142		
 		yResolution = screen.getYResolution()
 		if self.SCREEN_W == 1024:
-			return (316 - (24 * (iPromotionCount / 6)), yResolution - 144 + (24 * (iPromotionCount % 6)))
+			return (316 - (24 * (iPromotionCount / 6 + 6 * (iAddedHeight / 142))), yResolution - 144 - iAddedHeight + (24 * (iPromotionCount % (6 + 6 * (iAddedHeight / 142)))))
 		else:
-			return (416 - (24 * (iPromotionCount / 6)), yResolution - 144 + (24 * (iPromotionCount % 6)))
+			return (416 - (24 * (iPromotionCount / (6 + 6 * (iAddedHeight / 142)))), yResolution - iAddedHeight - 144 + (24 * (iPromotionCount % (6 + 6 * (iAddedHeight / 142)))))
 	# Will set the selection button position
 	def setResearchButtonPosition( self, szButtonID, iCount ):
 		
@@ -7306,8 +7422,11 @@ class CvMainInterface:
 		if kEngine.isGlobeviewUp():
 			screen.setHelpTextArea( 350, FontTypes.SMALL_FONT, 7, yResolution - 50, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELP_TEXT_MINIMUM_WIDTH )
 		else:
+			iAddedHeight = 0
+			if MainOpt.isBiggerLowerRight():
+				iAddedHeight = 142			
 			if ( CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW ):
-				screen.setHelpTextArea( 350, FontTypes.SMALL_FONT, 7, yResolution - 172, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELP_TEXT_MINIMUM_WIDTH )
+				screen.setHelpTextArea( 350, FontTypes.SMALL_FONT, 7, yResolution - 172 - iAddedHeight, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELP_TEXT_MINIMUM_WIDTH )
 			else:
 				screen.setHelpTextArea( 350, FontTypes.SMALL_FONT, 7, yResolution - 50, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELP_TEXT_MINIMUM_WIDTH )
 

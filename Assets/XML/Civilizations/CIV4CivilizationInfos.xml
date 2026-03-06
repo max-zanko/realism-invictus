@@ -21063,6 +21063,10 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_CANNON</UnitClassType>
 					<UnitType>UNIT_CANNON_TURK</UnitType>
+				</Unit>		
+				<Unit>
+					<UnitClassType>UNITCLASS_GUN_BATTERY</UnitClassType>
+					<UnitType>UNIT_GUN_BATTERY_TURK</UnitType>
 				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_ARTILLERY</UnitClassType>

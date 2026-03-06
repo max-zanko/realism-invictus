@@ -257,7 +257,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FAMINE_1</Tag>
-		<English>We are unable to assist at this time. Send our condolensces to their leaders.</English>
+		<English>We are unable to assist at this time. Send our condolences to their leaders.</English>
 		<German>Wir k&#246;nnen ihnen zurzeit nicht helfen. Sprecht ihren Staatsoberh&#228;uptern unser Beileid aus.</German>
 	</TEXT>
 	<TEXT>
@@ -647,7 +647,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_FAUX_PAS</Tag>
-		<English>A faux pas commited by the %s1_civ_adjective ambassador has caused quite a stir in the %s4_civ_adjective Capital.</English>
+		<English>A faux pas committed by the %s1_civ_adjective ambassador has caused quite a stir in the %s4_civ_adjective Capital.</English>
 		<German>Ein Fauxpas des %s1:2_civ_adjective Botschafters hat in der %s4:2_civ_adjective Hauptstadt f&#252;r ziemliche Aufregung gesorgt.</German>
 	</TEXT>
 	<TEXT>
@@ -4298,11 +4298,11 @@
 	<!-- New EventTrigger - START- Hian the Frog - 09/08/13 -->
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MEDIEVAL_MILITARY_REFORM</Tag>
-		<English>%s1_civ_adjective military conselors in %s2_city have suggested a new military reorganization. </English>
+		<English>%s1_civ_adjective military counselors in %s2_city have suggested a new military reorganization. </English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MEDIEVAL_MILITARY_REFORM_1</Tag>
-		<English>Military conselors in %s2_city are debating over the military reorganization.</English>
+		<English>Military counselors in %s2_city are debating over the military reorganization.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MEDIEVAL_MILITARY_REFORM_1</Tag>
@@ -4439,7 +4439,7 @@
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_7</Tag>
-		<English>Impose a strict curfiew and reinforce local police.</English>
+		<English>Impose a strict curfew and reinforce local police.</English>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_8</Tag>

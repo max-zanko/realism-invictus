@@ -12251,8 +12251,8 @@
 		</TechInfo>
 		<TechInfo>
 			<Type>TECH_ROBOTICS</Type>
-			<Description>TXT_KEY_TECH_ROBOTICS</Description>
-			<Civilopedia>TXT_KEY_TECH_ROBOTICS_PEDIA</Civilopedia>
+			<Description>TXT_KEY_TECH_MICROPROCESSORS</Description>
+			<Civilopedia>TXT_KEY_TECH_MICROPROCESSORS_PEDIA</Civilopedia>
 			<Help/>
 			<Strategy>TXT_KEY_TECH_ROBOTICS_STRATEGY</Strategy>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
@@ -12324,7 +12324,7 @@
 			<Quote>TXT_KEY_TECH_ROBOTICS_QUOTE</Quote>
 			<Sound>AS2D_TECH_ROBOTICS</Sound>
 			<SoundMP>AS2D_TECH_MP_ROBOTICS</SoundMP>
-			<Button>,Art/Interface/Buttons/TechTree/Robotics.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,7</Button>
+			<Button>Art/Interface/Buttons/TechTree/Microprocessors.dds</Button>
 		</TechInfo>
 		<TechInfo>
 			<Type>TECH_ROCKET_PROJECTILE</Type>

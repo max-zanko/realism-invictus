@@ -57,7 +57,7 @@ public:
 
 	void doImprovement();
 
-	void updateCulture(bool bBumpUnits, bool bUpdatePlotGroups);
+	void updateCulture(bool bBumpUnits, bool bUpdatePlotGroups, bool bConquest = false);
 
 	void updateFog();
 	void updateVisibility();
@@ -362,7 +362,7 @@ public:
 		return (PlayerTypes)m_eOwner;
 	}
 #endif
-	void setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotGroup);
+	void setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotGroup, bool bConquest = false);
 
 	PlotTypes getPlotType() const;																																			// Exposed to Python
 	DllExport bool isWater() const;																																								// Exposed to Python
@@ -537,7 +537,7 @@ public:
 
 	int getCultureRangeCities(PlayerTypes eOwnerIndex, int iRangeIndex) const;														// Exposed to Python
 	bool isCultureRangeCity(PlayerTypes eOwnerIndex, int iRangeIndex) const;															// Exposed to Python
-	void changeCultureRangeCities(PlayerTypes eOwnerIndex, int iRangeIndex, int iChange, bool bUpdatePlotGroups);
+	void changeCultureRangeCities(PlayerTypes eOwnerIndex, int iRangeIndex, int iChange, bool bUpdatePlotGroups, bool bConquest = false);
 
 	int getInvisibleVisibilityCount(TeamTypes eTeam, InvisibleTypes eInvisible) const;										// Exposed to Python
 	bool isInvisibleVisible(TeamTypes eTeam, InvisibleTypes eInvisible) const;														// Exposed to Python

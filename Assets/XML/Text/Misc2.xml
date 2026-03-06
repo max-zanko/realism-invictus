@@ -731,7 +731,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_COLONIAL_MOD</Tag>
-		<English>[ICON_BULLET]%D1_Mod%% Colonial Maintenance</English>
+		<English>[ICON_BULLET]%D1_Mod%% Colonial Maintenance in all cities</English>
 		<German>[ICON_BULLET]%D1_Mod%% Kolonial Unterhalt</German>
 	</TEXT>
  	<TEXT>
@@ -751,12 +751,12 @@
 	</TEXT>	
  	<TEXT>
 		<Tag>TXT_KEY_START_WARNING_CRITICAL3</Tag>
-		<English>CRITICAL WARNING: You have selected almost all available player slots while turning on Revolutions. Revolutions component REQUIRES several (preferably over 10) free slots to be avaliable for spawning new civilizations, otherwise it will fail, potentially producing game-breaking errors.</English>
+		<English>CRITICAL WARNING: You have selected almost all available player slots while turning on Revolutions. Revolutions component REQUIRES several (preferably over 10) free slots to be available for spawning new civilizations, otherwise it will fail, potentially producing game-breaking errors.</English>
 		<German>KRITISCHE WARNUNG: Sie haben beim Aktivieren von Revolutions fast alle verfügbaren Spielerplätze ausgewählt. Die Revolutionskomponente ERFORDERT mehrere (vorzugsweise über 10) freie Plätze, um neue Zivilisationen zu erschaffen. Andernfalls schlägt sie fehl und kann zu spielentscheidenden Fehlern führen.</German>
 	</TEXT>		
  	<TEXT>
 		<Tag>TXT_KEY_START_WARNING_SEVERE1</Tag>
-		<English>SEVERE WARNING: You have selected a very high number of available player slots while turning on Revolutions. Revolutions component REQUIRES several (preferably over 10) free slots to be avaliable for spawning new civilizations, otherwise it will fail, potentially producing game-breaking errors, and the few slots left to it might not be enough</English>
+		<English>SEVERE WARNING: You have selected a very high number of available player slots while turning on Revolutions. Revolutions component REQUIRES several (preferably over 10) free slots to be available for spawning new civilizations, otherwise it will fail, potentially producing game-breaking errors, and the few slots left to it might not be enough</English>
 		<German>WICHTIGE WARNUNG: Sie haben beim Aktivieren von Revolutions eine sehr hohe Anzahl verfügbarer Spielerplätze ausgewählt. Die Revolutionskomponente ERFORDERT mehrere (vorzugsweise über 10) freie Plätze, um neue Zivilisationen zu erschaffen. Andernfalls schlägt sie fehl, was möglicherweise zu spielentscheidenden Fehlern führt, und die wenigen verbleibenden Plätze reichen möglicherweise nicht aus.</German>
 	</TEXT>	
  	<TEXT>
@@ -921,5 +921,14 @@
 		<Tag>TXT_KEY_BUILDING_WATER_PLOTS</Tag>
 		<English>This city Water Tiles</English>
 		<German>Wasser-Gel&#228;ndefelder</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALUNIT_PEOPLE</Tag>
+		<English>Explorers and their upgrades, Missionaries, Spies, Great People</English>
+		<German>
+			<Text>Kundschafter und ihre Verbesserungen, Missionare, Spione, gro&#223;e Pers&#246;nlichkeiten</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
 	</TEXT>	
 </Civ4GameText>

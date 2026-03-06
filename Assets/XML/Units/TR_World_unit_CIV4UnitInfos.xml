@@ -3253,6 +3253,7 @@
 			<Description>TXT_KEY_UNIT_THE_HORDE</Description>
 			<Civilopedia>TXT_KEY_UNIT_THE_HORDE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_THE_HORDE_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_HORDE_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
 			<bUniqueUnit>0</bUniqueUnit>

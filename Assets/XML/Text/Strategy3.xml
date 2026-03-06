@@ -159,7 +159,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WELFARE_STATE_STRATEGY</Tag>
-		<English>Provides huge amoounts of health and happiness, but maintenance costs for cities are increased significantly and war weariness is high.</English>
+		<English>Provides huge amounts of health and happiness, but maintenance costs for cities are increased significantly and war weariness is high.</English>
 		<German>Liefert sehr hohe Mengen an Zufriedenheit und Gesundheit, aber die Unterhaltskosten von St&#228;dten sind deutlich erh&#246;ht und die Kriegsm&#252;digkeit ist extrem hoch.</German>
 	</TEXT>
 	<TEXT>
@@ -234,7 +234,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ZOROASTRIAN_SHRINE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Adur Burzen-Mihr[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Zoroastrian Shrine[COLOR_REVERT]) produces one gold each turn for every city in the world that practises [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT]. It also spreads [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT] thoughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>The [COLOR_BUILDING_TEXT]Adur Burzen-Mihr[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Zoroastrian Shrine[COLOR_REVERT]) produces one gold each turn for every city in the world that practises [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT]. It also spreads [COLOR_HIGHLIGHT_TEXT]Zoroastrianism[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German>Der [COLOR_BUILDING_TEXT]Adur Burzen-Mihr[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Zorostrianischer Schrein[COLOR_REVERT]) produziert in allen St&#228;dten, die den [COLOR_HIGHLIGHT_TEXT]Zoroastrismus[COLOR_REVERT] praktizieren, 1 Gold/Runde. Au&#223;erdem verbreitet er den [COLOR_HIGHLIGHT_TEXT]Zoroastrismus[COLOR_REVERT] in aller Welt und erh&#246;ht die Chancen einer Stadt, einen [COLOR_UNIT_TEXT]Gro&#223;en Propheten[COLOR_REVERT] hervorzubringen.</German>
 	</TEXT>
 	<TEXT>
@@ -1312,42 +1312,42 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Pyramid of the Sun[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Solar Cult Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] thoughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>The [COLOR_BUILDING_TEXT]Pyramid of the Sun[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Solar Cult Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_ATENISM_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]The Great Temple of the Aten[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Solar Cult Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] thoughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>[COLOR_BUILDING_TEXT]The Great Temple of the Aten[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Solar Cult Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_MEDITERRANEAN_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]The Pantheon[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Solar Cult Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] thoughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>[COLOR_BUILDING_TEXT]The Pantheon[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Solar Cult Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SOLAR_CULT_SHRINE_JAPAN_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Atsuta Shrine[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Solar Cult Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] thoughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>The [COLOR_BUILDING_TEXT]Atsuta Shrine[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Solar Cult Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Solar Cult[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_JEWISH_SHRINE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Temple of Solomon[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Jewish Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Judaism[COLOR_REVERT] thoughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>The [COLOR_BUILDING_TEXT]Temple of Solomon[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Jewish Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Judaism[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German>[COLOR_BUILDING_TEXT]Salomons Tempel[COLOR_REVERT] ([COLOR_BUILDING_TEXT]J&#252;discher Schrein[COLOR_REVERT]) produziert in allen St&#228;dten, die das [COLOR_HIGHLIGHT_TEXT]Judentum[COLOR_REVERT] praktizieren, 1 Gold/Runde. Au&#223;erdem verbreitet er das [COLOR_HIGHLIGHT_TEXT]Judentum[COLOR_REVERT] in aller Welt und erh&#246;ht die Chancen einer Stadt, einen [COLOR_UNIT_TEXT]Gro&#223;en Propheten[COLOR_REVERT] hervorzubringen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CHRISTIAN_SHRINE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Church of the Nativity[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Christian Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Christianity[COLOR_REVERT] thoughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>The [COLOR_BUILDING_TEXT]Church of the Nativity[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Christian Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Christianity[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German>Die [COLOR_BUILDING_TEXT]Geburtskirche[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Christlicher Schrein[COLOR_REVERT]) produziert in allen St&#228;dten, die das [COLOR_HIGHLIGHT_TEXT]Christentum[COLOR_REVERT] praktizieren, 1 Gold/Runde. Au&#223;erdem verbreitet sie das [COLOR_HIGHLIGHT_TEXT]Christentum[COLOR_REVERT] in aller Welt und erh&#246;ht die Chancen einer Stadt, einen [COLOR_UNIT_TEXT]Gro&#223;en Propheten[COLOR_REVERT] hervorzubringen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ISLAMIC_SHRINE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Masjid al-Haram[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Islamic Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Islam[COLOR_REVERT] thoughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>The [COLOR_BUILDING_TEXT]Masjid al-Haram[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Islamic Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Islam[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German>Der [COLOR_BUILDING_TEXT]Masjid al-Haram[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Islamischer Schrein[COLOR_REVERT]) produziert in allen St&#228;dten, die den [COLOR_HIGHLIGHT_TEXT]Islam[COLOR_REVERT] praktizieren, 1 Gold/Runde. Au&#223;erdem verbreitet er den [COLOR_HIGHLIGHT_TEXT]Islam[COLOR_REVERT] in aller Welt und erh&#246;ht die Chancen einer Stadt, einen [COLOR_UNIT_TEXT]Gro&#223;en Propheten[COLOR_REVERT] hervorzubringen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HINDU_SHRINE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Kashi Vishwanath[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Hindu Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Hinduism[COLOR_REVERT] thoughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>The [COLOR_BUILDING_TEXT]Kashi Vishwanath[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Hindu Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Hinduism[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German>Der [COLOR_BUILDING_TEXT]Kashi Vishwanath[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Hindu-Schrein[COLOR_REVERT]) produziert in allen St&#228;dten, die den [COLOR_HIGHLIGHT_TEXT]Hinduismus[COLOR_REVERT] praktizieren, 1 Gold/Runde. Au&#223;erdem verbreitet er den [COLOR_HIGHLIGHT_TEXT]Hinduismus[COLOR_REVERT] in aller Welt und erh&#246;ht die Chancen einer Stadt, einen [COLOR_UNIT_TEXT]Gro&#223;en Propheten[COLOR_REVERT] hervorzubringen.</German>
 	</TEXT>
 	<TEXT>
@@ -1357,7 +1357,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TAOIST_SHRINE_STRATEGY</Tag>
-		<English>The [COLOR_BUILDING_TEXT]Dai Miao[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Taoist Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Taoism[COLOR_REVERT] thoughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
+		<English>The [COLOR_BUILDING_TEXT]Dai Miao[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Taoist Shrine[COLOR_REVERT]) produces five gold each turn. It also spreads [COLOR_HIGHLIGHT_TEXT]Taoism[COLOR_REVERT] throughout the world and increases its city's chances of generating a [COLOR_UNIT_TEXT]Great Prophet[COLOR_REVERT].</English>
 		<German>Der [COLOR_BUILDING_TEXT]Dai Miao[COLOR_REVERT] ([COLOR_BUILDING_TEXT]Taoistischer Schrein[COLOR_REVERT]) produziert in allen St&#228;dten, die den [COLOR_HIGHLIGHT_TEXT]Taoismus[COLOR_REVERT] praktizieren, 1 Gold/Runde. Au&#223;erdem verbreitet er den [COLOR_HIGHLIGHT_TEXT]Taoismus[COLOR_REVERT] in aller Welt und erh&#246;ht die Chancen einer Stadt, einen [COLOR_UNIT_TEXT]Gro&#223;en Propheten[COLOR_REVERT] hervorzubringen.</German>
 	</TEXT>
 	<TEXT>
@@ -1968,7 +1968,7 @@ Napalm Strikes provide unique bonuses to helicopter units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ENTHUSIASM_STRATEGY</Tag>
-		<English>[COLOR_BUILDING_TEXT]Solidarity[COLOR_REVERT] means that a city of a newly settled barbarain civilization experiences no separatism for 50 turns and a large bonus to its yields.</English>
+		<English>[COLOR_BUILDING_TEXT]Solidarity[COLOR_REVERT] means that a city of a newly settled barbarian civilization experiences no separatism for 50 turns and a large bonus to its yields.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>

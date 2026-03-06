@@ -135,8 +135,8 @@ Like the Germans, the Soviets were influenced by experience showing most combat 
 		<Tag>TXT_KEY_BONUS_ARTILLERY_PEDIA</Tag>
 		<English>RI Process:
 steel + sulfur -> [artillery yard] -> artillery guns
-Historically, artillery (from French artillerie) refers to any engine used for the discharge of large projectiles in war. The term also describes soldiers with the primary function of manning such weapons and is used organiazionally for the arm of a nation's land forces that operates the weapons. This term includes coastal artillery which traditionally defended coastal areas against seaborne attack and controlled the passage of ships. With the advent of powered flight at the start of the 20th Century, artillery also included ground-based anti-aircraft batteries. - Wikipedia</English>
-		<German>[TAB]Historically, artillery (from French artillerie) refers to any engine used for the discharge of large projectiles in war. The term also describes soldiers with the primary function of manning such weapons and is used organiazionally for the arm of a nation's land forces that operates the weapons. This term includes coastal artillery which traditionally defended coastal areas against seaborne attack and controlled the passage of ships. With the advent of powered flight at the start of the 20th Century, artillery also included ground-based anti-aircraft batteries.- Wikipedia</German>
+Historically, artillery (from French artillerie) refers to any engine used for the discharge of large projectiles in war. The term also describes soldiers with the primary function of manning such weapons and is used organizationally for the arm of a nation's land forces that operates the weapons. This term includes coastal artillery which traditionally defended coastal areas against seaborne attack and controlled the passage of ships. With the advent of powered flight at the start of the 20th Century, artillery also included ground-based anti-aircraft batteries. - Wikipedia</English>
+		<German>[TAB]Historically, artillery (from French artillerie) refers to any engine used for the discharge of large projectiles in war. The term also describes soldiers with the primary function of manning such weapons and is used organizationally for the arm of a nation's land forces that operates the weapons. This term includes coastal artillery which traditionally defended coastal areas against seaborne attack and controlled the passage of ships. With the advent of powered flight at the start of the 20th Century, artillery also included ground-based anti-aircraft batteries.- Wikipedia</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_FUEL_PEDIA</Tag>
@@ -148,7 +148,7 @@ Fuel is any material that is capable of releasing energy when its chemical or ph
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_ELECTRIC_GEAR_PEDIA</Tag>
 		<English>RI Process:
-copper -> [eletric gear factory] -> electric gear
+copper -> [electric gear factory] -> electric gear
 Copper has been used in electric wiring since the invention of the electromagnet and the telegraph in the 1820s. The invention of the telephone in 1876 created further demand for copper wire as an electrical conductor.
 Copper is the electrical conductor in many categories of electrical wiring. Copper wire is used in power generation, power transmission, power distribution, telecommunications, electronics circuitry, and countless types of electrical equipment. Copper and its alloys are also used to make electrical contacts. Electrical wiring in buildings is the most important market for the copper industry. Roughly half of all copper mined is used to manufacture electrical wire and cable conductors.</English>
 		<German>[TAB]Just...electric gear :)</German>
@@ -180,7 +180,7 @@ Plastic can cover many synthetic or semisynthetic polymerization products. They 
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_MICROCHIPS_PEDIA</Tag>
 		<English>RI Process:
-electric gear + gold -> [electronics facility] -> 2 microships
+electric gear + gold -> [electronics facility] -> 2 microchips
 A monolithic integrated circuit (also known as IC, microcircuit, microchip, silicon chip, or chip) is a miniaturized electronic circuit (consisting mainly of semiconductor devices, as well as passive components) that has been manufactured in the surface of a thin substrate of semiconductor material. The IC's mass production capability, reliability and building-block approach to circuit design ensured the rapid adoption of standardized ICs in place of designs using discrete transistors. ICs are now used in virtually all electronic equipment and have revolutionized the world of electronics. Computers, mobile phones, and other digital home appliances are now inextricable parts of the structure of modern societies, made possible by the small size and low cost of ICs. - Wikipedia</English>
 		<German>[TAB]A monolithic integrated circuit (also known as IC, microcircuit, microchip, silicon chip, or chip) is a miniaturized electronic circuit (consisting mainly of semiconductor devices, as well as passive components) that has been manufactured in the surface of a thin substrate of semiconductor material. - Wikipedia</German>
 	</TEXT>
@@ -211,7 +211,7 @@ Canning is a method of preserving food by first sealing it in air-tight jars, ca
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_MISSILES_PEDIA</Tag>
 		<English>RI Process:
-aluminiun + iron -> [rocket assembly plant] -> missiles
+aluminium + iron -> [rocket assembly plant] -> missiles
 A rocket is a missile, spacecraft, aircraft or other vehicle that obtains thrust from a rocket engine. Rockets for military and recreational uses date back to at least 13th century China. Significant scientific, interplanetary and industrial use did not occur until the 20th century, when rocketry was the enabling technology for the Space Age, including setting foot on the Earth's moon. Rockets are now used for fireworks, weaponry, ejection seats, launch vehicles for artificial satellites, human spaceflight, and space exploration. - Wikipedia</English>
 		<German>[TAB]A missile is a projectile propelled as a weapon at a target. It comes from the Latin verb mittere, literally meaning "to send". 
 		A rocket is a vehicle, missile or aircraft which obtains thrust by the reaction to the ejection of fast moving fluid from within a rocket engine. - Wikipedia</German>
@@ -245,7 +245,7 @@ Naval Supplies represents everything needed in ship construction from basic wood
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_BOOK_PEDIA</Tag>
-		<English>RI Process:[PARAGRAPH]2 wine -> [brandy destilery] -> alcohol[PARAGRAPH]2 wheat -> [vodka destilery] -> alcohol[PARAGRAPH]2 sugar -> [rum destilery] -> alcohol[PARAGRAPH]Distillation in China could have begun during the Eastern Han Dynasty (during the 1st and 2nd centuries), but the earliest archaeological evidence found so far indicates that widespread distillation of alcohol began sometime during the Jin or Southern Song dynasties. The first dated and certain evidence of the distillation of alcohol comes from the School of Salerno in the 12th century. Distilled alcoholic drinks were first recorded in Europe in the mid-12th century. By the early 14th century, they had spread throughout the European continent.</English>
+		<English>RI Process:[PARAGRAPH]2 wine -> [brandy distillery] -> alcohol[PARAGRAPH]2 wheat -> [vodka distillery] -> alcohol[PARAGRAPH]2 sugar -> [rum distillery] -> alcohol[PARAGRAPH]Distillation in China could have begun during the Eastern Han Dynasty (during the 1st and 2nd centuries), but the earliest archaeological evidence found so far indicates that widespread distillation of alcohol began sometime during the Jin or Southern Song dynasties. The first dated and certain evidence of the distillation of alcohol comes from the School of Salerno in the 12th century. Distilled alcoholic drinks were first recorded in Europe in the mid-12th century. By the early 14th century, they had spread throughout the European continent.</English>
 		<German>Alcohol</German>
 	</TEXT>
 	<TEXT>

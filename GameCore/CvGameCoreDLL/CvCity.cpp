@@ -275,7 +275,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, PlayerTypes eHighestCulturePlayer
 			{
 				pAdjacentPlot->setCulture(getOwnerINLINE(), GC.getDefineINT("FREE_CITY_ADJACENT_CULTURE"), bBumpUnits, false);
 			}
-			pAdjacentPlot->updateCulture(bBumpUnits, false);
+			pAdjacentPlot->updateCulture(bBumpUnits, false, true);
 		}
 	}
 
@@ -926,7 +926,7 @@ void CvCity::kill(bool bUpdatePlotGroups)
 		}
 	}
 
-	setCultureLevel(NO_CULTURELEVEL, false);
+	setCultureLevel(NO_CULTURELEVEL, false, true);
 
 	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
 	{
@@ -9886,7 +9886,7 @@ int CvCity::getCultureThreshold(CultureLevelTypes eLevel)
 }
 
 
-void CvCity::setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups)
+void CvCity::setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups, bool bConquest)
 {
 	CvPlot* pLoopPlot;
 	CvWString szBuffer;
@@ -9919,7 +9919,7 @@ void CvCity::setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups
 
 							if (pLoopPlot != NULL)
 							{
-								pLoopPlot->changeCultureRangeCities(getOwnerINLINE(), iCultureRange, -1, bUpdatePlotGroups);
+								pLoopPlot->changeCultureRangeCities(getOwnerINLINE(), iCultureRange, -1, bUpdatePlotGroups, bConquest);
 							}
 						}
 					}
@@ -9945,7 +9945,7 @@ void CvCity::setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups
 
 							if (pLoopPlot != NULL)
 							{
-								pLoopPlot->changeCultureRangeCities(getOwnerINLINE(), iCultureRange, 1, bUpdatePlotGroups);
+								pLoopPlot->changeCultureRangeCities(getOwnerINLINE(), iCultureRange, 1, bUpdatePlotGroups, bConquest);
 							}
 						}
 					}

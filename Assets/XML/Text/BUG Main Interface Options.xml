@@ -362,4 +362,14 @@
 		<Italian>When checked, selecting units with the [Shift] key will only ever add a single unit at a time.</Italian>
 		<Spanish>Activada, seleccionando unidades con la tecla [Mayús] sólo añadir una unidad cada vez.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__BIGGERLOWERRIGHT_TEXT</Tag>
+		<English>Bigger lower right panel</English>
+		<German>Einfache [Umschalt]-Einheitenauswahl</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__BIGGERLOWERRIGHT_HOVER</Tag>
+		<English>When checked, increases the height of lower right panel to match that of the minimap.</English>
+		<German>Beim Einheitenauswählen unter Gedrückthalten der [Umschalt]-Taste wird immer nur eine Einheit zusätzlich ausgewählt.</German>
+	</TEXT>	
 </Civ4GameText>

@@ -116,6 +116,11 @@
 			<!-- Simple selection, by karadoc -->
 			<option id="SimpleSelection" key="Simple Selection"
 					type="boolean" default="False"/>
+					
+			<!-- Bigger lower right panel -->	
+			<option id="BiggerLowerRight" key="Bigger Lower Right Panel"
+					type="boolean" default="False"
+					get="isBiggerLowerRight" dirtyBit="InfoPane"/>			
 		</section>
 	</options>
 	

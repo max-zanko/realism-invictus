@@ -821,11 +821,11 @@ void CvPlot::doImprovementUpgrade()
 	}
 }
 
-void CvPlot::updateCulture(bool bBumpUnits, bool bUpdatePlotGroups)
+void CvPlot::updateCulture(bool bBumpUnits, bool bUpdatePlotGroups, bool bConquest)
 {
 	if (!isCity())
 	{
-		setOwner(calculateCulturalOwner(), bBumpUnits, bUpdatePlotGroups);
+		setOwner(calculateCulturalOwner(), bBumpUnits, bUpdatePlotGroups, bConquest);
 	}
 }
 
@@ -5578,7 +5578,7 @@ PlayerTypes CvPlot::getOwner() const
 }
 
 
-void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotGroup)
+void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotGroup, bool bConquest)
 {
 	PROFILE_FUNC();
 
@@ -5693,7 +5693,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 				
 				if (eNewValue != NO_PLAYER)
 				{
-					if (GET_PLAYER(getOwnerINLINE()).isHuman() || GET_PLAYER(eNewValue).isHuman())
+					if ((GET_PLAYER(getOwnerINLINE()).isHuman() || GET_PLAYER(eNewValue).isHuman()) && !(bConquest))
 					{
 						bool bShow = false;
 						bool bShowLost = false;
@@ -9343,7 +9343,7 @@ bool CvPlot::isCultureRangeCity(PlayerTypes eOwnerIndex, int iRangeIndex) const
 }
 
 
-void CvPlot::changeCultureRangeCities(PlayerTypes eOwnerIndex, int iRangeIndex, int iChange, bool bUpdatePlotGroups)
+void CvPlot::changeCultureRangeCities(PlayerTypes eOwnerIndex, int iRangeIndex, int iChange, bool bUpdatePlotGroups, bool bConquest)
 {
 	bool bOldCultureRangeCities;
 
@@ -9378,7 +9378,7 @@ void CvPlot::changeCultureRangeCities(PlayerTypes eOwnerIndex, int iRangeIndex, 
 
 		if (bOldCultureRangeCities != isCultureRangeCity(eOwnerIndex, iRangeIndex))
 		{
-			updateCulture(true, bUpdatePlotGroups);
+			updateCulture(true, bUpdatePlotGroups, bConquest);
 		}
 	}
 }

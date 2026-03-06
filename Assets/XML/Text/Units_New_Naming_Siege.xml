@@ -470,7 +470,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_AUSTRIA</Tag>
-		<English>Grand Battery (K.u.K)</English>
+		<English>Grand Battery (Liechtenstein)</English>
 		<German>
 			<Text>K.u.k.-Kanonenbatterie</Text>
 			<Gender>Male</Gender>
@@ -506,7 +506,7 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_ENGLAND</Tag>
-		<English>Grand Battery (Royal)</English>
+		<English>Grand Battery (Blomefield Pattern)</English>
 		<German>
 			<Text>Englische Kanonenbatterie</Text>
 			<Gender>Male</Gender>
@@ -560,7 +560,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUN_BATTERY_RUSSIA</Tag>
-		<English>Grand Battery (Licorne)</English>
+		<English>Grand Battery (Arakcheev)</English>
 		<German>
 			<Text>Licorne-Batterie</Text>
 			<Gender>Male</Gender>
@@ -576,6 +576,15 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GUN_BATTERY_TURK</Tag>
+		<English>Grand Battery (Ottoman)</English>
+		<German>
+			<Text>Turkische Kanonenbatterie</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
   <!-- END:   UNITCLASS_GUN_BATTERY -->
   <!-- BEGIN: UNITCLASS_ARTILLERY -->
   	<TEXT>

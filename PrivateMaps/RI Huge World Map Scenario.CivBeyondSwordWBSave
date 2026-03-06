@@ -34121,7 +34121,6 @@ BeginPlot
 		CityName=Sabir
 		CityPopulation=1
 		BuildingType=BUILDING_PALISSADES
-		BuildingType=BUILDING_PALACE
 		Player77Culture=40, (Barbarian)
 	EndCity
 	Player77Culture=63, (Barbarian)

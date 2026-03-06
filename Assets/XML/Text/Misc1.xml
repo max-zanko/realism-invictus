@@ -123,7 +123,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_FORCED_LABOR</Tag>
-		<English>U.N. Resolution A/RES/2106 A (XX) "Declaration on the right to etablish Forced Labor" (Global Civic - Forced Labor)</English>
+		<English>U.N. Resolution A/RES/2106 A (XX) "Declaration on the right to establish Forced Labor" (Global Civic - Forced Labor)</English>
 		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Zwangsarbeit)</German>
 	</TEXT>
 	<TEXT>
@@ -1842,7 +1842,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MARTIAL_END_MESSAGE</Tag>
-		<English>The curfiew in %s1_City has been lifted.</English>
+		<English>The curfew in %s1_City has been lifted.</English>
 		<German>Die Ausgangssperre in %s1_City wurde aufgehoben.</German>
 	</TEXT>
 	<TEXT>

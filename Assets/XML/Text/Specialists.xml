@@ -53,8 +53,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPECIALIST_PRIEST_PEDIA</Tag>
-		<English>[BOLD]Priest[\BOLD][PARAGRAPH:2]Priests increase a city's commerce and production by +1 each, and much more with addtional modifiers. They increase the city's great person generation rate by +3. They increase the chance that the city will generate a Great Prophet. Temples, Cathedrals, and other religious buildings are needed to create Priests.
-[BOLD]Great Prophet:[\BOLD] Great Prophets can create religious shrines - the [LINK=BUILDING_JEWISH_SHRINE]Temple of Solomon[\LINK] and the [LINK=BUILDING_CONFUCIAN_SHRINE]Kong Miao[\LINK], for example. However, Great Prophets can create religious shrines ONLY in a city where a religion was founded. Using a Great Prophet is the only way to build a religion's shrine. In addition to shrines, a Great Prophet can also construct an addtional wonder for all religions, with very varied effects depending on the particular wonder. Great Prophets can also settle in a city, providing a continuing large commerce and small production boost to that city.</English>
+		<English>[BOLD]Priest[\BOLD][PARAGRAPH:2]Priests increase a city's commerce and production by +1 each, and much more with additional modifiers. They increase the city's great person generation rate by +3. They increase the chance that the city will generate a Great Prophet. Temples, Cathedrals, and other religious buildings are needed to create Priests.
+[BOLD]Great Prophet:[\BOLD] Great Prophets can create religious shrines - the [LINK=BUILDING_JEWISH_SHRINE]Temple of Solomon[\LINK] and the [LINK=BUILDING_CONFUCIAN_SHRINE]Kong Miao[\LINK], for example. However, Great Prophets can create religious shrines ONLY in a city where a religion was founded. Using a Great Prophet is the only way to build a religion's shrine. In addition to shrines, a Great Prophet can also construct an additional wonder for all religions, with very varied effects depending on the particular wonder. Great Prophets can also settle in a city, providing a continuing large commerce and small production boost to that city.</English>
 		<German>
 			<Text>Priester</Text>
 			<Gender>Male</Gender>
@@ -72,7 +72,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPECIALIST_ARTIST_PEDIA</Tag>
-		<English>[BOLD]Artist[\BOLD][PARAGRAPH:2]Artists increase a city's research by +1, and its culture by +4, and much more with addtional modifiers. They increase the city's great person generation rate by +3. They increase the chance that the city will generate a Great Artist. [LINK=BUILDING_THEATRE]Theatres[\LINK] and other centers of the arts are needed to create Artists.
+		<English>[BOLD]Artist[\BOLD][PARAGRAPH:2]Artists increase a city's research by +1, and its culture by +4, and much more with additional modifiers. They increase the city's great person generation rate by +3. They increase the chance that the city will generate a Great Artist. [LINK=BUILDING_THEATRE]Theatres[\LINK] and other centers of the arts are needed to create Artists.
 [BOLD]Great Artists:[\BOLD] Great Artists can create great works of art in a city; these are special wonders that provide a massive output of culture and another minor effect. This is extremely useful if a city is under cultural threat from a neighbor (or you wish to culturally attack those cities!). Great Artists can also "permanently settle" in a city, providing a continuing large cultural and small research boost to the city.</English>
 		<German>
 			<Text>K&#252;nstler</Text>
@@ -91,7 +91,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPECIALIST_SCIENTIST_PEDIA</Tag>
-		<English>[BOLD]Scientist[\BOLD][PARAGRAPH:2]Scientists increase a city's research rate by +3, and much more with addtional modifiers. They increase the city's great person generation rate by +3. They increase the chance that the city will generate a Great Scientist. [LINK=BUILDING_LIBRARY]Libraries[\LINK], [LINK=BUILDING_UNIVERSITY]Universities[\LINK], and similar research institutions are needed to create Scientists.
+		<English>[BOLD]Scientist[\BOLD][PARAGRAPH:2]Scientists increase a city's research rate by +3, and much more with additional modifiers. They increase the city's great person generation rate by +3. They increase the chance that the city will generate a Great Scientist. [LINK=BUILDING_LIBRARY]Libraries[\LINK], [LINK=BUILDING_UNIVERSITY]Universities[\LINK], and similar research institutions are needed to create Scientists.
 [BOLD]Great Scientist:[\BOLD] Great Scientists can construct an [LINK=BUILDING_ACADEMY]Academy[\LINK], a building which greatly boots a city's scientific research as well as its culture. A civilization can only have one Academy. Alternatively, Great Scientists can construct Great Works of Science, providing even greater benefits, but going obsolete over time. Great Scientists can also settle permanently in a city, providing a large research and small production boost to the city.</English>
 		<German>
 			<Text>Wissenschaftler</Text>
@@ -110,7 +110,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPECIALIST_MERCHANT_PEDIA</Tag>
-		<English>[BOLD]Merchant[\BOLD][PARAGRAPH:2]Merchants increase gold by +3, and much more with addtional modifiers. They increase the city's great person generation rate by +3. They increase the chance that the city will generate a Great Merchant. [LINK=BUILDING_MARKET]Markets[\LINK], [LINK=BUILDING_BANK]Banks[\LINK], and similar commercial buildings are needed to create Merchants.
+		<English>[BOLD]Merchant[\BOLD][PARAGRAPH:2]Merchants increase gold by +3, and much more with additional modifiers. They increase the city's great person generation rate by +3. They increase the chance that the city will generate a Great Merchant. [LINK=BUILDING_MARKET]Markets[\LINK], [LINK=BUILDING_BANK]Banks[\LINK], and similar commercial buildings are needed to create Merchants.
 [BOLD]Great Merchants:[\BOLD] A Great Merchant can conduct a "trade mission" which will immediately give you a whole bunch of gold. To conduct a trade mission, first move the merchant to a wealthy and powerful city as far away from your cities as possible. When the merchant reaches the target city you'll be able to conduct the mission; trade missions can ONLY be carried out in foreign cities. The value of the mission increases the further away and wealthier the target city is. Later in game, Great Merchants can create enterprises, producing certain resources that can be hard to come by otherwise. Great Merchants can also settle permanently in a city, providing a continuing large commerce and small food boost to the city.</English>
 		<German>
 			<Text>H&#228;ndler</Text>
@@ -129,7 +129,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPECIALIST_ENGINEER_PEDIA</Tag>
-		<English>[BOLD]Engineer[\BOLD][PARAGRAPH:2]Engineers increase a city's production by +2, and much more with addtional modifiers. They increase the city's great person generation rate by +3. They increase the chance that the city will generate a Great Engineer. [LINK=BUILDING_FORGE]Forges[\LINK], [LINK=BUILDING_FACTORY]Factories[\LINK], and similar industrial buildings are needed to create Engineers. Note that in terms of raw production, Craftsmen will usually be a better choice than Engineers, but of course they generate no Great People.
+		<English>[BOLD]Engineer[\BOLD][PARAGRAPH:2]Engineers increase a city's production by +2, and much more with additional modifiers. They increase the city's great person generation rate by +3. They increase the chance that the city will generate a Great Engineer. [LINK=BUILDING_FORGE]Forges[\LINK], [LINK=BUILDING_FACTORY]Factories[\LINK], and similar industrial buildings are needed to create Engineers. Note that in terms of raw production, Craftsmen will usually be a better choice than Engineers, but of course they generate no Great People.
 [BOLD]Great Engineers:[\BOLD] Great Engineers can "hurry" a city's production, greatly speeding up the creation of whatever the city is presently constructing. Most early wonders can be completed in a single turn by Great Engineers, and later ones can be sped up dramatically. Great Engineers can be used late in game to create Nuclear Research Facilities. Great Engineers can permanently settle in a city, providing a continuing large production and small research boost to that city.</English>
 		<German>
 			<Text>Ingenieur</Text>

@@ -2971,6 +2971,49 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		}
 	}
 
+	// We don't actually need to save building yield and commerce changes from other buildings; they are processed by activation of the retained buildings, so let's strip those
+	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		if (paiNumRealBuilding[iI] < 1) continue;
+		const CvBuildingInfo& kOldBuilding = GC.getBuildingInfo((BuildingTypes)iI);
+		
+		if (kOldBuilding.getNumBuildingYieldChanges() > 0)
+		{
+			for (int iMem = 0; iMem < kOldBuilding.getNumBuildingYieldChanges(); iMem++)
+			{
+				BuildingClassTypes eBC = (BuildingClassTypes)kOldBuilding.getBuildingYieldChangeBuildingClass(iMem);
+				YieldTypes eY = (YieldTypes)kOldBuilding.getBuildingYieldChangeYield(iMem);
+				int iVal = kOldBuilding.getBuildingYieldChangeValue(iMem) * paiNumRealBuilding[iI];
+				for (std::vector<BuildingYieldChange>::iterator jt = aBuildingYieldChange.begin(); jt != aBuildingYieldChange.end(); ++jt)
+				{
+					if (jt->eBuildingClass == eBC && jt->eYield == eY)
+					{
+						jt->iChange -= iVal;
+						break;
+					}
+				}
+			}			
+		}
+		
+		if (kOldBuilding.getNumBuildingCommerceChanges() > 0)
+		{
+			for (int iMem = 0; iMem < kOldBuilding.getNumBuildingCommerceChanges(); iMem++)
+			{
+				BuildingClassTypes eBC = (BuildingClassTypes)kOldBuilding.getBuildingCommerceChangeBuildingClass(iMem);
+				CommerceTypes eY = (CommerceTypes)kOldBuilding.getBuildingCommerceChangeCommerce(iMem);
+				int iVal = kOldBuilding.getBuildingCommerceChangeValue(iMem) * paiNumRealBuilding[iI];
+				for (std::vector<BuildingCommerceChange>::iterator jt = aBuildingCommerceChange.begin(); jt != aBuildingCommerceChange.end(); ++jt)
+				{
+					if (jt->eBuildingClass == eBC && jt->eCommerce == eY)
+					{
+						jt->iChange -= iVal;
+						break;
+					}
+				}
+			}
+		}	
+	}
+
 	bRecapture = ((eHighestCulturePlayer != NO_PLAYER) ? (GET_PLAYER(eHighestCulturePlayer).getTeam() == getTeam()) : false);
 
 	pOldCity->kill(false);
