@@ -656,5 +656,9 @@
 	<Define>
 		<DefineName>TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RAZING_CULTURAL_PERCENT_THRESHOLD</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
 	</Define>	
 </Civ4Defines>

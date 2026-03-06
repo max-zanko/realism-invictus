@@ -31664,6 +31664,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MOD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -31868,6 +31869,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MOD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32072,6 +32074,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_ASIAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_ASIAN_MOD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32277,6 +32280,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MESO</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MESO_MOD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32482,6 +32486,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_ASIAN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_ASIAN_MOD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32686,6 +32691,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MOD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -32890,6 +32896,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MESO</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MESO_MOD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -33094,6 +33101,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MOD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -33298,6 +33306,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MOD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -33503,6 +33512,7 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MOD</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

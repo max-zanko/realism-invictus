@@ -22155,6 +22155,18 @@
 					<UnitClass>UNITCLASS_SWORDSMAN</UnitClass>
 					<UnitPromotion>PROMOTION_CITY_RAIDER1</UnitPromotion>
 				</UnitClassPromotion>
+				<UnitClassPromotion>
+					<UnitClass>UNITCLASS_LATE_SWORDSMAN</UnitClass>
+					<UnitPromotion>PROMOTION_CITY_RAIDER1</UnitPromotion>
+				</UnitClassPromotion>
+				<UnitClassPromotion>
+					<UnitClass>UNITCLASS_LEGION_2</UnitClass>
+					<UnitPromotion>PROMOTION_CITY_RAIDER1</UnitPromotion>
+				</UnitClassPromotion>
+				<UnitClassPromotion>
+					<UnitClass>UNITCLASS_LEGION_3</UnitClass>
+					<UnitPromotion>PROMOTION_CITY_RAIDER1</UnitPromotion>
+				</UnitClassPromotion>
 			</UnitClassPromotions>
 			<BuildingClass>NONE</BuildingClass>
 			<iBuildingChange>0</iBuildingChange>

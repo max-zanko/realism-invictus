@@ -2641,9 +2641,9 @@ class CvMainInterface:
 						eOrderNodeType = CyInterface().getOrderNodeType(i)
 						if (eOrderNodeType  == OrderTypes.ORDER_TRAIN ):
 							if self.SCREEN_W == 1024:
-								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 160 - iAddedHeight, 146, 168 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
+								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 160 - iAddedHeight, 146, 168 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1, -20, 30, 1.0, False )
 							else:
-								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 160 - iAddedHeight, 216, 168 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
+								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 160 - iAddedHeight, 216, 168 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1, -20, 30, 1.0, False )
 							bHandled = True
 						elif ( eOrderNodeType == OrderTypes.ORDER_CONSTRUCT ):
 							if self.SCREEN_W == 1024:

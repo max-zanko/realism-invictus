@@ -84446,6 +84446,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MOD</Type>
+			<Button>Art/Interface/Buttons/Units/Official.dds</Button>
+			<fScale>0.46</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Default/LN_Official_Mod/Elder_Statesman.nif</NIF>
+			<KFM>Art/Units/Unique/Default/LN_Official/Elder_Statesman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Default/LN_Official_Mod/Elder_Statesman.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_ASIAN</Type>
 			<Button>Art/Interface/Buttons/Units/Official_asia.dds</Button>
 			<fScale>0.46</fScale>
@@ -84470,6 +84494,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_ASIAN_MOD</Type>
+			<Button>Art/Interface/Buttons/Units/Official_asia.dds</Button>
+			<fScale>0.46</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Artstyle_Orient/LN_Official_Mod_Orient/Elder_Statesman.nif</NIF>
+			<KFM>Art/Units/Unique/Default/LN_Official/Elder_Statesman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Official_Mod_Orient/Elder_Statesman.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MESO</Type>
 			<Button>Art/Interface/Buttons/Units/Official.dds</Button>
 			<fScale>0.46</fScale>
@@ -84493,6 +84541,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_MESO_MOD</Type>
+			<Button>Art/Interface/Buttons/Units/Official.dds</Button>
+			<fScale>0.46</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Artstyle_LatinAmerica/LN_Official_Mod_LatAm/Elder_Statesman.nif</NIF>
+			<KFM>Art/Units/Unique/Default/LN_Official/Elder_Statesman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Artstyle_LatinAmerica/LN_Official_Mod_LatAm/Elder_Statesman.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GOVERNEMENT_OFFICIAL_AFRICAN</Type>
 			<Button>Art/Interface/Buttons/Units/official_african.dds</Button>
@@ -86352,9 +86424,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Celt/Fianna/CelticSpearman.nif</NIF>
-			<KFM>Art/Units/Charlemagne_PapalSpearman/PapalSpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Celt/Fianna/CelticSpearman.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Celt/Fianna/Zulu_Impi.nif</NIF>
+			<KFM>Art/Units/Zulu_Impi/Zulu_Impi.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Celt/Fianna/Zulu_Impi.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -86369,6 +86441,54 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_CELT_FIANNA1</Type>
+			<Button>Art/Interface/Buttons/Units/NU_celt_fianna.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Celt/Fianna/Zulu_Impi1.nif</NIF>
+			<KFM>Art/Units/Zulu_Impi/Zulu_Impi.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Celt/Fianna/Zulu_Impi1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_CELT_FIANNA2</Type>
+			<Button>Art/Interface/Buttons/Units/NU_celt_fianna.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Celt/Fianna/Zulu_Impi2.nif</NIF>
+			<KFM>Art/Units/Zulu_Impi/Zulu_Impi.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Celt/Fianna/Zulu_Impi2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CELTIC_GALLIC_WARRIOR</Type>
 			<Button>Art/Interface/Buttons/Units/NU_celt_gallic_warrior.dds</Button>
