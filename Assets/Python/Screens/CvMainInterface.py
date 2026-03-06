@@ -2641,15 +2641,15 @@ class CvMainInterface:
 						eOrderNodeType = CyInterface().getOrderNodeType(i)
 						if (eOrderNodeType  == OrderTypes.ORDER_TRAIN ):
 							if self.SCREEN_W == 1024:
-								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 160 - iAddedHeight, 153, 168 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
+								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 160 - iAddedHeight, 146, 168 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
 							else:
-								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 160 - iAddedHeight, 223, 168 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
+								screen.addUnitGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 160 - iAddedHeight, 216, 168 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -20, 30, 1.0, False )
 							bHandled = True
 						elif ( eOrderNodeType == OrderTypes.ORDER_CONSTRUCT ):
 							if self.SCREEN_W == 1024:
-								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195 + (iAddedHeight/4), yResolution - 148 - iAddedHeight, 153, 132 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 0.8, False )
+								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 195, yResolution - 148 - (iAddedHeight * 9 / 10), 146, 132 + (iAddedHeight * 8 / 10), WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 0.75, False )
 							else:
-								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225 + (iAddedHeight/4), yResolution - 148 - iAddedHeight, 223, 132 + iAddedHeight, WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 0.8, False )
+								screen.addBuildingGraphicGFC( "InterfaceUnitModel", CyInterface().getOrderNodeData1(i), 225, yResolution - 148 - (iAddedHeight * 9 / 10), 216, 132 + (iAddedHeight * 8 / 10), WidgetTypes.WIDGET_HELP_SELECTED, 0, -1,  -10, 20, 0.75, False )
 							bHandled = True
 						elif ( eOrderNodeType == OrderTypes.ORDER_CREATE ):
 							if(gc.getProjectInfo(CyInterface().getOrderNodeData1(i)).isSpaceship()):
@@ -6327,7 +6327,7 @@ class CvMainInterface:
 							szBuffer += u" " + localText.getText("INTERFACE_CITY_TURNS", (iGPTurns, ))
 # BUG - Great Person Turns - end
 
-					screen.setLabel( self.CITY_GREAT_PEOPLE_BAR_TEXT_ID, "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_GREAT_PEOPLE_BAR_TEXT_X, self.CITY_GREAT_PEOPLE_BAR_TEXT_Y - iAddedHeight, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+					screen.setLabel( self.CITY_GREAT_PEOPLE_BAR_TEXT_ID, "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_GREAT_PEOPLE_BAR_TEXT_X, self.CITY_GREAT_PEOPLE_BAR_TEXT_Y, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( self.CITY_GREAT_PEOPLE_BAR_TEXT_ID, HitTestTypes.HITTEST_NOHIT )
 					screen.show( self.CITY_GREAT_PEOPLE_BAR_TEXT_ID )
 

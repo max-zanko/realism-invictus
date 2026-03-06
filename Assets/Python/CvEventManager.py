@@ -1505,8 +1505,16 @@ class CvEventManager:
 		'City Built'
 		city = argsList[0]
 		if (city.getOwner() == gc.getGame().getActivePlayer()):
-			self.__eventEditCityNameBegin(city, False)	
+			self.__eventEditCityNameBegin(city, False)
 		CvUtil.pyPrint('City Built Event: %s' %(city.getName()))
+		pPlot = city.plot()
+		for iPlayer in range(gc.getMAX_PLAYERS()):
+			if gc.getPlayer(iPlayer).isBarbarian():
+				iBarbCulture = pPlot.getCulture(iPlayer)
+				if iBarbCulture > 0:
+					pPlot.changeCulture(iPlayer, -iBarbCulture / 2, True)
+					pPlot.changeCulture(city.getOwner(), iBarbCulture / 2, True)
+				break
 		
 	def onCityRazed(self, argsList):
 		'City Razed'
@@ -1610,7 +1618,20 @@ class CvEventManager:
 						iIterPlotCulture = pIterPlot.getCulture(iPlayerX)
 						iPlotCultureTransfer = 75 * iIterPlotCulture / 200
 						pIterPlot.changeCulture(iNewOwner, iPlotCultureTransfer, True)
-						pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)				
+						pIterPlot.changeCulture(iPlayerX, -iPlotCultureTransfer, True)
+
+		pCityPlot = pCity.plot()
+		for iPlayer in xrange(gc.getMAX_PLAYERS()):
+			if gc.getPlayer(iPlayer).isBarbarian():
+				iBarbCityCulture = pCity.getCulture(iPlayer)
+				if iBarbCityCulture > 0:
+					pCity.changeCulture(iPlayer, -iBarbCityCulture / 2, True)
+					pCity.changeCulture(iNewOwner, iBarbCityCulture / 2, True)
+				iBarbCulture = pCityPlot.getCulture(iPlayer)
+				if iBarbCulture > 0:
+					pCityPlot.changeCulture(iPlayer, -iBarbCulture / 2, True)
+					pCityPlot.changeCulture(iNewOwner, iBarbCulture / 2, True)
+				break
 
 		## Dynamic City Naming ##
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_CITY_NAMING):
