@@ -660,5 +660,9 @@
 	<Define>
 		<DefineName>RAZING_CULTURAL_PERCENT_THRESHOLD</DefineName>
 		<iDefineIntVal>75</iDefineIntVal>
-	</Define>	
+	</Define>
+	<Define>
+		<DefineName>PATH_DAMAGE_WEIGHT</DefineName>
+		<iDefineIntVal>500</iDefineIntVal> <!-- deprioritise ending turns on damaging features (fallout, reefs) -->
+	</Define>
 </Civ4Defines>

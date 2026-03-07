@@ -1146,7 +1146,7 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_GUILDS</PrereqTech>
-				<PrereqTech>TECH_SIEGECRAFT</PrereqTech>
+				<PrereqTech>TECH_MILITARY_ENGINEERING</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_ARCHERY_TRAINING_QUOTE</Quote>
 			<Sound>AS2D_TECH_ArcheryTraining</Sound>
@@ -4137,6 +4137,7 @@
 			<AndPreReqs>
 				<PrereqTech>TECH_THEOLOGY</PrereqTech>
 				<PrereqTech>TECH_THEOCRACY</PrereqTech>
+				<PrereqTech>TECH_FEUDAL_CONTRACT</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_DIVINE_RIGHT2_QUOTE</Quote>
 			<Sound>AS2D_TECH_DivineRight</Sound>
@@ -4206,6 +4207,7 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_UNIVERSITY</PrereqTech>
+				<PrereqTech>TECH_CITY_RIGHTS</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_BANKING_QUOTE</Quote>
 			<Sound>AS2D_TECH_BANKING</Sound>
