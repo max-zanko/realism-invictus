@@ -100,6 +100,8 @@ class Revolutions:
 				pPlayerX = gc.getPlayer(iPlayerX)
 				if pPlayerX.getTeam() == pCity.getTeam(): 
 					continue
+				if pPlayerX.isBarbarian():								##			If the highest culture is barbarian, we'd rather form a new civ if we can
+					continue
 				if pPlayerX.isEverAlive():
 					iCulture = pCityPlot.getCulture(iPlayerX)
 					if iCulture > iMaxCulture:
@@ -318,26 +320,26 @@ class Revolutions:
 						pIterPlot.changeCulture(iOldPlayer, -iPlotCultureTransfer, True)
 		for x in range(-1,2):
 			if CyMap().isPlot(pCity.getX() + x, pCity.getY() + 2):
-				pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
+				pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + 2)
 				iIterPlotCulture = pIterPlot.getCulture(iOldPlayer)
 				iPlotCultureTransfer = self.iCultureXfer * iIterPlotCulture / 200
 				pIterPlot.changeCulture(iNewPlayer, iPlotCultureTransfer, True)
 				pIterPlot.changeCulture(iOldPlayer, -iPlotCultureTransfer, True)			
 			if CyMap().isPlot(pCity.getX() + x, pCity.getY() - 2):
-				pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
+				pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() - 2)
 				iIterPlotCulture = pIterPlot.getCulture(iOldPlayer)
 				iPlotCultureTransfer = self.iCultureXfer * iIterPlotCulture / 200
 				pIterPlot.changeCulture(iNewPlayer, iPlotCultureTransfer, True)
 				pIterPlot.changeCulture(iOldPlayer, -iPlotCultureTransfer, True)
 		for y in range(-1,2):
 			if CyMap().isPlot(pCity.getX() + 2, pCity.getY() + y):
-				pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
+				pIterPlot = CyMap().plot(pCity.getX() + 2, pCity.getY() + y)
 				iIterPlotCulture = pIterPlot.getCulture(iOldPlayer)
 				iPlotCultureTransfer = self.iCultureXfer * iIterPlotCulture / 200
 				pIterPlot.changeCulture(iNewPlayer, iPlotCultureTransfer, True)
 				pIterPlot.changeCulture(iOldPlayer, -iPlotCultureTransfer, True)			
 			if CyMap().isPlot(pCity.getX() - 2, pCity.getY() + y):
-				pIterPlot = CyMap().plot(pCity.getX() + x, pCity.getY() + y)
+				pIterPlot = CyMap().plot(pCity.getX() - 2, pCity.getY() + y)
 				iIterPlotCulture = pIterPlot.getCulture(iOldPlayer)
 				iPlotCultureTransfer = self.iCultureXfer * iIterPlotCulture / 200
 				pIterPlot.changeCulture(iNewPlayer, iPlotCultureTransfer, True)

@@ -349,7 +349,7 @@ bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader)
 
 	if (kUnit.isIgnoreTerrainCost())
 	{
-		if (kPromotion.getMoveDiscountChange() != 0)
+		if (!kPromotion.isTemporary() && kPromotion.getMoveDiscountChange() != 0)
 		{
 			return false;
 		}

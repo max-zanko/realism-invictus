@@ -1237,6 +1237,15 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
+  	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMMANDO_AMERICA</Tag>
+		<English>Special Forces (Navy SEALs)</English>
+		<German>
+			<Text>Navy SEALs</Text>
+			<Gender>Male</Gender>
+			<Plural>1</Plural>
+		</German>
+	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COMMANDO_BRAZIL</Tag>
 		<English>Special Forces (C Op Esp)</English>

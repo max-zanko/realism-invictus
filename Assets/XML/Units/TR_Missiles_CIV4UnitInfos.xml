@@ -552,7 +552,7 @@
 			<iCargo>0</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
-			<iExtraCost>0</iExtraCost>
+			<iExtraCost>1</iExtraCost>
 			<iAsset>5</iAsset>
 			<iPower>80</iPower>
 			<UnitMeshGroups>
@@ -733,7 +733,7 @@
 			<iCargo>0</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
-			<iExtraCost>0</iExtraCost>
+			<iExtraCost>2</iExtraCost>
 			<iAsset>5</iAsset>
 			<iPower>150</iPower>
 			<UnitMeshGroups>
@@ -914,7 +914,7 @@
 			<iCargo>0</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
-			<iExtraCost>0</iExtraCost>
+			<iExtraCost>2</iExtraCost>
 			<iAsset>5</iAsset>
 			<iPower>150</iPower>
 			<UnitMeshGroups>
@@ -1095,7 +1095,7 @@
 			<iCargo>0</iCargo>
 			<iConscription>0</iConscription>
 			<iCultureGarrison>0</iCultureGarrison>
-			<iExtraCost>0</iExtraCost>
+			<iExtraCost>2</iExtraCost>
 			<iAsset>5</iAsset>
 			<iPower>150</iPower>
 			<UnitMeshGroups>

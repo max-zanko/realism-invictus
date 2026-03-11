@@ -404,6 +404,10 @@
 					<UnitType>UNIT_PARATROOPER_AMERICA</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_COMMANDO</UnitClassType>
+					<UnitType>UNIT_COMMANDO_AMERICA</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_LIGHT_INFANTRY_WW2</UnitClassType>
 					<UnitType>UNIT_LIGHT_INFANTRY_WW2_AMERICA</UnitType>
 				</Unit>
