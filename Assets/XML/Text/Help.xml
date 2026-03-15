@@ -218,5 +218,10 @@
 		<Tag>TXT_KEY_UNIT_HORDE_HELP</Tag>
 		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Scenario-only, cannot be built in regular games[COLOR_REVERT]</English>
 		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Nur für Szenarien, kann nicht in regulären Spielen erstellt werden.[COLOR_REVERT]</German>
-	</TEXT>		
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WORLD_HELP</Tag>
+		<English>[ICON_BULLET]World units start with unique promotions</English>
+		<German>[ICON_BULLET]Welt-Einheiten starten mit einzigartigen Bef&#246;rderungen</German>
+	</TEXT>	
 </Civ4GameText>

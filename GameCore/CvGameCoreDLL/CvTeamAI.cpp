@@ -4260,6 +4260,19 @@ DenialTypes CvTeamAI::AI_openBordersTrade(TeamTypes eTeam) const
 		return NO_DENIAL;
 	}
 
+	TeamTypes eMasterTeam = getMasterTeam();
+	if (eMasterTeam != getID()) 
+	{
+		if (GET_TEAM(eMasterTeam).isOpenBorders(eTeam))
+		{
+			return NO_DENIAL; // I am a vassal and I have no free will
+		}
+		else
+		{
+			return DENIAL_NO_GAIN; // I just do what my master does
+		}
+	}
+
 	// TODO - have some denials during wars
 	// Otherwise, a civilization that's safe from fighting could declare a fake war
 	// just to get an open border deal that would otherwise never be accepted.

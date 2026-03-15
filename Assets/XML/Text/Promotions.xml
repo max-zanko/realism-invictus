@@ -1529,4 +1529,34 @@
 		<English>[ICON_BULLET]%D1_DmgChange Collateral Targets</English>
 		<German>[ICON_BULLET]%D1_DmgChange%% Sicherheitenziele</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WORLD1</Tag>
+		<English>Taker of Cities</English>
+		<German>Eroberer der Städte</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WORLD2</Tag>
+		<English>Tsar of Cannons</English>
+		<German>Zar der Kanonen</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WORLD3</Tag>
+		<English>Master of the Sea</English>
+		<German>Meister des Meeres</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WORLD4</Tag>
+		<English>Earth Shaker</English>
+		<German>Erdschüttler</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WORLD5</Tag>
+		<English>Death from Above</English>
+		<German>Tod von oben</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WORLD6</Tag>
+		<English>Armored Leviathan</English>
+		<German>Gepanzerter Leviathan</German>
+	</TEXT>		
 </Civ4GameText>

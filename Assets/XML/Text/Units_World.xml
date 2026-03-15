@@ -4,16 +4,16 @@
 		<Tag>TXT_KEY_UNIT_ARTILLERY_BIG_BERTHA</Tag>
 		<English>Heavy Siege Howitzer</English>
 		<German>
-			<Text>Artillerie "Dicke Bertha"</Text>
+			<Text>Schwere Belagerungshaubitze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HELEPOLIS</Tag>
-		<English>Helepolis</English>
+		<English>Mobile Siege Tower</English>
 		<German>
-			<Text>Helepolis</Text>
+			<Text>Mobiler Belagerungsturm</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -31,7 +31,7 @@
 		<Tag>TXT_KEY_UNIT_HEAVY_TANK</Tag>
 		<English>Superheavy Tank</English>
 		<German>
-			<Text>Panzerkampfwagen VIII Maus</Text>
+			<Text>Superschwerer Panzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -40,7 +40,7 @@
 		<Tag>TXT_KEY_UNIT_SANTA_ANNA</Tag>
 		<English>Armoured Carrack</English>
 		<German>
-			<Text>Karacke "Santa Anna"</Text>
+			<Text>Panzerkaracke</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

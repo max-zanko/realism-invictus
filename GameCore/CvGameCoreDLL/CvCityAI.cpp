@@ -7168,6 +7168,10 @@ int CvCityAI::AI_projectValue(ProjectTypes eProject)
 
 	iValue += iSpaceValue;
 
+	iValue += kProject.getGlobalHealth() * kOwner.getNumCities() * 4;
+
+	iValue += -kProject.getGlobalEpidemicModifier() * kOwner.getNumCities() * (getEpidemicProbability() + 1) / 10;
+
 	return iValue;
 }
 

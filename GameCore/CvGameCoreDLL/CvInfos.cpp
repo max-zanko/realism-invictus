@@ -23975,6 +23975,7 @@ m_iTechShare(0),
 // Epidemic system by Mexico
 m_iGlobalEpidemicModifier(0),
 // MOD - END - Epidemics
+m_iGlobalHealth(0),
 m_iEveryoneSpecialUnit(NO_SPECIALUNIT),
 m_iEveryoneSpecialBuilding(NO_SPECIALBUILDING),
 m_iVictoryDelayPercent(0),
@@ -24055,6 +24056,11 @@ int CvProjectInfo::getGlobalEpidemicModifier() const
 	return m_iGlobalEpidemicModifier;
 }
 // MOD - END - Epidemics
+
+int CvProjectInfo::getGlobalHealth() const
+{
+	return m_iGlobalHealth;
+}
 
 int CvProjectInfo::getEveryoneSpecialUnit() const
 {
@@ -24160,6 +24166,7 @@ bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 	// Epidemic system by Mexico
 	pXML->GetChildXmlValByName(&m_iGlobalEpidemicModifier, "iGlobalEpidemicModifier", 0);
 	// MOD - END - Epidemics
+	pXML->GetChildXmlValByName(&m_iGlobalHealth, "iGlobalHealth", 0);
 
 	pXML->GetChildXmlValByName(szTextVal, "EveryoneSpecialUnit");
 	m_iEveryoneSpecialUnit = pXML->FindInInfoClass(szTextVal);

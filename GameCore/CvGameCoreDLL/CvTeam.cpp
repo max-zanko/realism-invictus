@@ -5115,6 +5115,15 @@ void CvTeam::changeProjectCount(ProjectTypes eIndex, int iChange)
 		changeGlobalEpidemicModifier(kProject.getGlobalEpidemicModifier() * iChange);
 		// MOD - END - Epidemics
 
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+			if (kLoopPlayer.getTeam() == getID())
+			{
+				kLoopPlayer.changeExtraHealth(kProject.getGlobalHealth() * iChange);
+			}
+		}
+
 		for (int iVictory = 0; iVictory < GC.getNumVictoryInfos(); ++iVictory)
 		{
 			if (kProject.getVictoryThreshold(iVictory) > 0)

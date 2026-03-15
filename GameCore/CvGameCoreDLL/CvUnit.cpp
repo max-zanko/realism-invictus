@@ -2199,7 +2199,7 @@ bool CvUnit::isActionRecommended(int iAction)
 // original
 //bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker) const
 // modified (with extra parameter)
-bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, int* pBestDefenderRank, bool bRanged) const
+bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, int* pBestDefenderRank, bool bRanged, bool bAirStrike) const
 // MOD - END - Ranged Strike AI
 {
 	int iOurDefense;
@@ -2221,12 +2221,12 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 		return false;
 	}
 
-	if (!canDefend())
+	if (!canDefend(NULL, bAirStrike))
 	{
 		return false;
 	}
 
-	if (canDefend() && !(pDefender->canDefend()))
+	if (canDefend(NULL, bAirStrike) && !(pDefender->canDefend(NULL, bAirStrike)))
 	{
 		return true;
 	}
@@ -9947,7 +9947,7 @@ bool CvUnit::canAttack(const CvUnit& defender) const
 	return true;
 }
 
-bool CvUnit::canDefend(const CvPlot* pPlot) const
+bool CvUnit::canDefend(const CvPlot* pPlot, bool bAirStrike) const
 {
 	if (pPlot == NULL)
 	{
@@ -9961,7 +9961,11 @@ bool CvUnit::canDefend(const CvPlot* pPlot) const
 
 	if (!pPlot->isValidDomainForAction(*this))
 	{
-		if (GC.getDefineINT("LAND_UNITS_CAN_ATTACK_WATER_CITIES") == 0)
+		if (bAirStrike && getDomainType() == DOMAIN_SEA && pPlot->isCity())
+		{
+			// If a ship can intercept in a city, it can be airstruck (airstricken?!?) in a city
+		}
+		else if (GC.getDefineINT("LAND_UNITS_CAN_ATTACK_WATER_CITIES") == 0)
 		{
 			return false;
 		}
@@ -14591,32 +14595,28 @@ bool CvUnit::interceptTest(const CvPlot* pPlot)
 
 CvUnit* CvUnit::airStrikeTarget(const CvPlot* pPlot) const
 {
-	CvUnit* pDefender;
+	CvUnit* pBestUnit = NULL;
+		int iBestUnitRank = -1;
 
-	// MOD - START - Protect Valuable Units / Lead From Behind
-	// MOD - START - Ranged Strike AI
-	//pDefender = pPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
-	pDefender = pPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true, false, false, true);
-	// MOD - END - Ranged Strike AI
-	// MOD - END - Protect Valuable Units / Lead From Behind
-
-	if (pDefender != NULL)
-	{
-		if (!pDefender->isDead())
+		CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+		while (pUnitNode != NULL)
 		{
-			if (pDefender->canDefend())
-			{
-				// MOD - START - Improved Range Strike AI
-				if (pDefender->getDamage() < airCombatLimit())
-				{
-					return pDefender;
-				}
-				// MOD - END - Improved Range Strike AI
-			}
-		}
-	}
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pPlot->nextUnitNode(pUnitNode);
 
-	return NULL;
+			if (pLoopUnit == NULL || pLoopUnit->isDead())
+				continue;
+			if (pLoopUnit->isInvisible(getTeam(), false))
+				continue;
+			if (!isEnemy(pLoopUnit->getTeam(), pPlot))
+				continue;
+			if (pLoopUnit->getDamage() >= airCombatLimit())
+				continue;
+			if (pLoopUnit->isBetterDefenderThan(pBestUnit, this, &iBestUnitRank, true, true))
+				pBestUnit = pLoopUnit;
+		}
+
+		return pBestUnit;
 }
 
 
@@ -14671,7 +14671,7 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 	CvUnit* pDefender = airStrikeTarget(pPlot);
 
 	FAssert(pDefender != NULL);
-	FAssert(pDefender->canDefend());
+	FAssert(pDefender->canDefend(NULL, true));
 
 	setReconPlot(pPlot);
 

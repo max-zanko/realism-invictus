@@ -5748,6 +5748,7 @@ public:
 	// Epidemic system by Mexico
 	int getGlobalEpidemicModifier() const;				// Exposed to Python
 	// MOD - END - Epidemics
+	int getGlobalHealth() const;
 	int getEveryoneSpecialUnit() const;						// Exposed to Python
 	int getEveryoneSpecialBuilding() const;				// Exposed to Python
 	int getVictoryDelayPercent() const;				// Exposed to Python
@@ -5785,6 +5786,7 @@ protected:
 	// Epidemic system by Mexico
 	int m_iGlobalEpidemicModifier;
 	// MOD - END - Epidemics
+	int m_iGlobalHealth;
 	int m_iEveryoneSpecialUnit;
 	int m_iEveryoneSpecialBuilding;
 	int m_iVictoryDelayPercent;

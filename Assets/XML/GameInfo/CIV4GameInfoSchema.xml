@@ -537,6 +537,7 @@
 	<ElementType name="iCost" content="textOnly" dt:type="int"/>
 	<ElementType name="iNukeInterception" content="textOnly" dt:type="int"/>
 	<ElementType name="iTechShare" content="textOnly" dt:type="int"/>
+	<ElementType name="iGlobalHealth" content="textOnly" dt:type="int"/>
 	<ElementType name="EveryoneSpecialUnit" content="textOnly"/>
 	<ElementType name="EveryoneSpecialBuilding" content="textOnly"/>
 	<ElementType name="bSpaceship" content="textOnly" dt:type="boolean"/>
@@ -599,6 +600,7 @@
 		<!-- MOD - START - Epidemics -->
 		<element type="iGlobalEpidemicModifier" minOccurs="0"/>
 		<!-- MOD - END - Epidemics -->
+		<element type="iGlobalHealth" minOccurs="0"/>
 		<element type="EveryoneSpecialUnit"/>
 		<element type="EveryoneSpecialBuilding"/>
 		<element type="bSpaceship"/>

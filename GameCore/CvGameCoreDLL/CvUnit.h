@@ -358,7 +358,7 @@ public:
 	DllExport bool canFight() const;																									// Exposed to Python
 	bool canAttack() const;																														// Exposed to Python
 	bool canAttack(const CvUnit& defender) const;
-	bool canDefend(const CvPlot* pPlot = NULL) const;																	// Exposed to Python
+	bool canDefend(const CvPlot* pPlot = NULL, bool bAirStrike = false) const;																	// Exposed to Python
 	bool canSiege(TeamTypes eTeam) const;																							// Exposed to Python
 
 	int airBaseCombatStr() const;																						// Exposed to Python
@@ -1084,7 +1084,7 @@ protected:
 public:
 	// MOD - START - Ranged Strike AI
 	//bool isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, int* pBestDefenderRank) const;
-	bool isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, int* pBestDefenderRank, bool bRanged) const;
+	bool isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, int* pBestDefenderRank, bool bRanged, bool bAirStrike = false) const;
 	// MOD - END - Ranged Strike AI
 	virtual void LFBgetBetterAttacker(CvUnit** ppAttacker, const CvPlot* pPlot, bool bPotentialEnemy, int& iAIAttackOdds, int& iAttackerValue) = 0;
 	int LFBgetAttackerRank(const CvUnit* pDefender, int& iUnadjustedRank) const;
