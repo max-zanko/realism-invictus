@@ -15198,7 +15198,7 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 			{
 				bRequiresCivic = true;
 			}
-			else if (!canDoCivics(ePrereqCivic))
+			else if (!isCivic(ePrereqCivic))
 			{
 				iNumPrereqCivicsMissing++;
 			}
@@ -15207,8 +15207,20 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 		int iCivicHappinessChange = kCivic.getBuildingHappinessChanges(eLoopBuildingClass);
 		if ((iCivicHappinessChange != 0) && (iNumPrereqCivicsMissing == 0))
 		{
-			int iExpectedBuildings = (iCities + 2*getBuildingClassCountPlusMaking(eLoopBuildingClass))/3;
-			iTotalHappinessValue += (10 * iExpectedBuildings * iChange * AI_getHappinessWeight(iChange * iCivicHappinessChange, 1))/100;
+			bool bTechAvailable = true;
+			for (int iPrereq = 0; iPrereq < kLoopBuilding.getNumPrereqAndTechs(); iPrereq++)
+			{
+				if (!kTeam.isHasTech((TechTypes)kLoopBuilding.getPrereqAndTechs(iPrereq)))
+				{
+					bTechAvailable = false;
+					break;
+				}
+			}
+			if (bTechAvailable)
+			{
+				int iExpectedBuildings = (iCities + 2*getBuildingClassCountPlusMaking(eLoopBuildingClass))/3;
+				iTotalHappinessValue += (10 * iExpectedBuildings * iChange * AI_getHappinessWeight(iChange * iCivicHappinessChange, 1))/100;
+			}
 		}
 
 		if (bRequiresCivic)
