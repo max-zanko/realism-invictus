@@ -41,8 +41,8 @@ public:
 /*                                                                                              */
 /*                                                                                              */
 /************************************************************************************************/
-	void initInGame(PlayerTypes eID);
-	void resetPlotAndCityData( );
+	void initInGame(PlayerTypes eID, bool bReturn = false);
+	void resetPlotAndCityData(bool bReturn = false);
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/

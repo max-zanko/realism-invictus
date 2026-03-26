@@ -1226,6 +1226,44 @@ void CvUnit::updateAirCombat(bool bQuick)
 
 			if (pPlot->isActiveVisible(false))
 			{
+				kAirMission.setUnit(BATTLE_UNIT_DEFENDER, NULL);
+				if (DOMAIN_AIR != pInterceptor->getDomainType())
+				{
+					// Ground interceptor: orient toward the incoming aircraft and
+					// play Anti-AirStrike in-place via MISSION_PARADROP (domain=LAND
+					// suppresses the trajectory spline, ENTITY_EVENT_PARADROP ->
+					// ANIMCAT_AIRSTRIKE fires event 1042 on the SAM KFM).
+					DirectionTypes eFacing = estimateDirection(pInterceptor->plot(), this->plot());
+					if (NO_DIRECTION != eFacing)
+					{
+						pInterceptor->setFacingDirection(eFacing);
+					}
+
+					CvAirMissionDefinition kSamMission;
+					kSamMission.setMissionType(MISSION_PARADROP);
+					kSamMission.setUnit(BATTLE_UNIT_ATTACKER, pInterceptor);
+					kSamMission.setUnit(BATTLE_UNIT_DEFENDER, this);
+/* 					kSamMission.setDamage(BATTLE_UNIT_ATTACKER, 0);
+					kSamMission.setDamage(BATTLE_UNIT_DEFENDER, 0); */
+					kSamMission.setPlot(pPlot);
+					kSamMission.setMissionTime(GC.getMissionInfo(MISSION_AIRSTRIKE).getTime() * gDLL->getSecsPerTurn());
+					gDLL->getEntityIFace()->AddMission(&kSamMission);
+				}
+				else
+				{
+					// Air interceptor: both it and the attacker use MISSION_AIR_INTERCEPT
+					// so the air branch triggers ANIMCAT_MELEE_STRIKE (event 1022 =
+					// "Intercept" on fighter KFMs) instead of the bomb-run animation.
+					kAirMission.setMissionType(MISSION_AIR_INTERCEPT);
+
+					CvAirMissionDefinition kInterceptMission;
+					kInterceptMission.setMissionType(MISSION_AIR_INTERCEPT);
+					kInterceptMission.setUnit(BATTLE_UNIT_ATTACKER, pInterceptor);
+					kInterceptMission.setUnit(BATTLE_UNIT_DEFENDER, this);
+					kInterceptMission.setPlot(pPlot);
+					kInterceptMission.setMissionTime(GC.getMissionInfo(MISSION_AIR_INTERCEPT).getTime() * gDLL->getSecsPerTurn());
+					gDLL->getEntityIFace()->AddMission(&kInterceptMission);
+				}
 				gDLL->getEntityIFace()->AddMission(&kAirMission);
 			}
 		}
@@ -7325,6 +7363,20 @@ int CvUnit::getDiscoverResearch(TechTypes eTech) const
 
 	iResearch *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getUnitDiscoverPercent();
 	iResearch /= 100;
+
+	// Scale output by elapsed game turns: 1x at GP_BULB_SCALE_START_PERCENT%, GP_BULB_SCALE_MAX_MULTIPLIER x at 100%.
+	int iEstimateEndTurn = GC.getGameINLINE().getEstimateEndTurn();
+	if (iEstimateEndTurn > 0)
+	{
+		int iStartPercent = GC.getDefineINT("GP_BULB_SCALE_START_PERCENT");
+		int iMaxMultiplier = GC.getDefineINT("GP_BULB_SCALE_MAX_MULTIPLIER");
+		int iElapsedPercent = GC.getGameINLINE().getGameTurn() * 100 / iEstimateEndTurn;
+		iElapsedPercent = std::min(iElapsedPercent, 100);
+		if (iElapsedPercent > iStartPercent)
+		{
+			iResearch = iResearch * (100 + (iElapsedPercent - iStartPercent) * (iMaxMultiplier - 1) * 100 / (100 - iStartPercent)) / 100;
+		}
+	}
 
     if (eTech != NO_TECH)
     {

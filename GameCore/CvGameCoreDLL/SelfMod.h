@@ -11,8 +11,10 @@ public:
 	// (Unused for now)
 	bool isPlotIndicatorSizePatched() const { return m_bPlotIndicatorSizePatched; }
 	void patchPlotIndicatorSize();
+	void patchAirMissionFigureOpacity();
 private:
 	bool m_bPlotIndicatorSizePatched;
+	bool m_bAirMissionOpacityPatched;
 };
 
 namespace smc

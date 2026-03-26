@@ -307,9 +307,15 @@ class CvVictoryScreen:
 	def showMembersScreen(self):
 		if AdvisorOpt.isMembers():
 			iRelVote, iRelVoteIdx, iUNVote, iUNVoteIdx, iComVote, iComVoteIdx = self.getVoteAvailable()
-			if  iRelVote == -1: self.VoteBody = 2 # AP Not active
-			elif iComVote == -1: self.VoteBody = 3 # Comintern Not active
-			elif iUNVote == -1: self.VoteBody = 1 # UN Not active
+			if self.VoteBody == 1 and iRelVote == -1:
+				if iUNVote != -1: self.VoteBody = 2
+				else: self.VoteBody = 3
+			elif self.VoteBody == 2 and iUNVote == -1:
+				if iRelVote != -1: self.VoteBody = 1
+				else: self.VoteBody = 3
+			elif self.VoteBody == 3 and iComVote == -1:
+				if iRelVote != -1: self.VoteBody = 1
+				else: self.VoteBody = 2
 
 			if self.VoteBody == 1:
 				iVoteBody = iRelVote

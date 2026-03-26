@@ -260,8 +260,9 @@ class OrderGrouping(Grouping):
 			self.ORDER_AUTO_NETWORK,
 			self.ORDER_AUTO_CITY,
 			self.ORDER_AUTO_RELIGION,
+			self.ORDER_AUTO_UPGRADE_FARMS,
 			self.ORDER_OTHER,
-		) = range(18)
+		) = range(19)
 		
 		self._addGroup(Group(self, self.ORDER_NONE, "TXT_KEY_UNIT_GROUPER_ORDER_GROUP_NONE"))
 		self._addGroup(Group(self, self.ORDER_SKIP, "TXT_KEY_UNIT_GROUPER_ORDER_GROUP_SKIP"))
@@ -280,6 +281,7 @@ class OrderGrouping(Grouping):
 		self._addGroup(Group(self, self.ORDER_AUTO_NETWORK, "TXT_KEY_UNIT_GROUPER_ORDER_GROUP_AUTO_NETWORK"))
 		self._addGroup(Group(self, self.ORDER_AUTO_CITY, "TXT_KEY_UNIT_GROUPER_ORDER_GROUP_AUTO_CITY"))
 		self._addGroup(Group(self, self.ORDER_AUTO_RELIGION, "TXT_KEY_UNIT_GROUPER_ORDER_GROUP_AUTO_RELIGION"))
+		self._addGroup(Group(self, self.ORDER_AUTO_UPGRADE_FARMS, "TXT_KEY_UNIT_GROUPER_ORDER_GROUP_AUTO_UPGRADE_FARMS"))
 		self._addGroup(Group(self, self.ORDER_OTHER, "TXT_KEY_UNIT_GROUPER_ORDER_GROUP_OTHER"))
 	
 	def calcGroupKeys(self, unit, player, team):

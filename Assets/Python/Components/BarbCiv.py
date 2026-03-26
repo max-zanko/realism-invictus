@@ -251,7 +251,7 @@ class BarbCiv:
 							iNewLeader = lLeader[CyGame().getSorenRandNum(len(lLeader), "Chose Barbarian Civ Leader")]
 						if iNewLeader == -1: return
 
-						CyGame().addPlayer(iNewPlayer, iNewLeader, iNewCiv)
+						CyGame().addPlayer(iNewPlayer, iNewLeader, iNewCiv, false)
 						self.spawnBarbCities(iNewPlayer, pBarbPlayer, barbCityTree[maxListIdx])
 						print ("Barbarians settle under " + pNewPlayer.getName() + " forming " + gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getDescription())
 

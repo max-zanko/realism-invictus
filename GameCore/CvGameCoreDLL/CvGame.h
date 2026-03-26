@@ -544,7 +544,7 @@ public:
 
 	bool hasSkippedSaveChecksum() const;
 
-	void addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, CivilizationTypes eCiv);   // Exposed to Python
+	void addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, CivilizationTypes eCiv, bool bReturn = false);   // Exposed to Python
 /********************************************************************************/
 /* 	BETTER_BTS_AI_MOD						8/1/08				jdog5000	*/
 /* 																			*/

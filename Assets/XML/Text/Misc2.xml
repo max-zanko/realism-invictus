@@ -931,4 +931,14 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_AI_PERSONALITY_MATTERS_MORE</Tag>
+		<English>AI Personality Matters More</English>
+    <German>KI-Pers&#246;nlichkeit spielt eine gr&#246;&#223;ere Rolle</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_AI_PERSONALITY_MATTERS_MORE_HELP</Tag>
+		<English>AI personalities influence their decisions, such as research choices, more</English>
+    <German>KI-Anf&#252;hrer nutzen ihre Pers&#246;nlichkeitsmerkmale, um Technikpr&#228;ferenzen, Staatsformen und diplomatische Haltungen st&#228;rker zu beeinflussen</German>
+	</TEXT>	
 </Civ4GameText>

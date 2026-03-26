@@ -1554,5 +1554,10 @@
 		<Italian>[COLOR_WARNING_TEXT]Questa caratteristica richiede una nuova versione della libreria DLL del BUG Mod ('BULL').[COLOR_REVERT]</Italian>
 		<Spanish>[COLOR_WARNING_TEXT]Esta característica requiere una versión más nueva del DLL de BUG (BULL).[COLOR_REVERT]</Spanish>
 	</TEXT>
-
+	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GROUPER_ORDER_GROUP_AUTO_UPGRADE_FARMS</Tag>
+		<English>Auto Upgrade Farms</English>
+		<German>Farmen automatisch verbessern</German>
+	</TEXT>
 </Civ4GameText>

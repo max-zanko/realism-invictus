@@ -19115,6 +19115,10 @@
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
+					<BuildType>BUILD_PASTURE</BuildType>
+					<bBuild>1</bBuild>
+				</Build>				
+				<Build>
 					<BuildType>BUILD_CATTLE_TREK</BuildType>
 					<bBuild>1</bBuild>
 				</Build>

@@ -358,7 +358,7 @@ class WBGameDataScreen:
 		elif inputClass.getFunctionName() == "CreatePlayer":
 			for i in xrange(gc.getMAX_CIV_PLAYERS()):
 				if not gc.getPlayer(i).isEverAlive():
-					CyGame().addPlayer(i, iSelectedLeader, iSelectedCiv)
+					CyGame().addPlayer(i, iSelectedLeader, iSelectedCiv, false)
 					break
 			screen.hideScreen()
 			self.top.m_iCurrentPlayer = i

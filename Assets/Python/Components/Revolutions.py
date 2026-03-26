@@ -145,7 +145,7 @@ class Revolutions:
 			pNewPlayer = gc.getPlayer(iNewPlayer)
 			iNewLeader = pNewPlayer.getLeaderType()
 			if not pNewPlayer.isAlive():
-				CyGame().addPlayer(iNewPlayer, iNewLeader, iNewCiv)
+				CyGame().addPlayer(iNewPlayer, iNewLeader, iNewCiv, true)
 			self.doRevolutions(pCity, iPlayer, iNewPlayer)
 			pCity1 = pCityPlot.getPlotCity()
 			iNewCiv = pNewPlayer.getCivilizationType()
@@ -180,7 +180,7 @@ class Revolutions:
 				iNewPlayer = self.getNewID()	
 				pNewPlayer = gc.getPlayer(iNewPlayer)
 
-				CyGame().addPlayer(iNewPlayer, iNewLeader, iNewCiv)
+				CyGame().addPlayer(iNewPlayer, iNewLeader, iNewCiv, false)
 				CivInfo = gc.getCivilizationInfo(iNewCiv)
 				self.doRevolutions(pCity, iPlayer, iNewPlayer)
 				pCity1 = pCityPlot.getPlotCity()

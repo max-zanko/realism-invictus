@@ -317,6 +317,178 @@ private:
 	};
 };
 
+/*	In FUN_00403a80 (air mission animation loop), the air-intercept code path
+	for DOMAIN_LAND units (e.g. SAM infantry) reaches VA 0x4044E6, where it
+	allocates an 8-byte opacity command and stores its result field as:
+
+	      [0xB16780]  ×  [ESP+28h]
+
+	[0xB16780] is a runtime float multiplier; [ESP+28h] holds the target
+	opacity for non-active figures.  If [0xB16780] is near zero at animation
+	build time the product is ~0.0, making figures 1 and 2 fully transparent
+	at animation start.  (Figure 0 is the active attacker and takes a
+	different branch, so it stays visible.)
+
+	Code layout at VA 0x4044E6 (validation window) / 0x4044F4 (patch site):
+	  6A 08               PUSH 8h                     ; allocate 8 bytes
+	  E8 33 FE 4E 00      CALL <allocator>
+	  83 C4 04            ADD  ESP, 4
+	  3B C3               CMP  EAX, EBX               ; null check
+	  74 17               JZ   0x40450B               ; skip if null
+	  D9 05 80 67 B1 00   FLD  [0x00B16780]           ; ← patch target (+0Eh)
+	  C7 00 18 90 AE 00   MOV  [EAX], 0AE9018h        ; set vtable
+	  D8 64 24 28         FMUL DWORD PTR [ESP+28h]
+	  8B F0               MOV  ESI, EAX
+	  D9 58 04            FSTP DWORD PTR [EAX+4]      ; store opacity
+
+	Patch: replace the 6-byte FLD [0xB16780] with FLD1 (D9 E8) + 4 NOPs so
+	the FMUL always sees 1.0 on the FPU stack, producing 1.0 × [ESP+28h]
+	as the opacity — keeping non-active SAM figures visible from T=0. */
+class AirMissionFigureHidePatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		byte aExpected[] = {
+			// 0x4044E6 — allocation:
+			0x6A, 0x08,                            // PUSH 8h
+			0xE8, 0x33, 0xFE, 0x4E, 0x00,         // CALL <allocator>
+			0x83, 0xC4, 0x04,                      // ADD  ESP, 4
+			// 0x4044F0 — null check:
+			0x3B, 0xC3,                            // CMP  EAX, EBX
+			0x74, 0x17,                            // JZ   0x40450B
+			// 0x4044F4 — FLD [0xB16780] (offset 0x0E: the 6 bytes we change):
+			0xD9, 0x05, 0x80, 0x67, 0xB1, 0x00,   // FLD  DWORD PTR [0x00B16780]
+			// 0x4044FA — vtable store:
+			0xC7, 0x00, 0x18, 0x90, 0xAE, 0x00,   // MOV  [EAX], 0AE9018h
+			// 0x404500 — FMUL / MOV ESI / FSTP:
+			0xD8, 0x64, 0x24, 0x28,               // FMUL DWORD PTR [ESP+28h]
+			0x8B, 0xF0,                            // MOV  ESI, EAX
+			0xD9, 0x58, 0x04                       // FSTP DWORD PTR [EAX+4]
+		};
+		byte* pCode = reinterpret_cast<byte*>(0x004044E6);
+		for (int i = 0; i < ARRAYSIZE(aExpected); i++)
+		{
+			if (pCode[i] != aExpected[i])
+			{
+				char szMsg[256];
+				sprintf(szMsg,
+					"AirMissionFigureHidePatch: validation FAILED at byte %d"
+					" (expected 0x%02X, got 0x%02X)",
+					i, aExpected[i], pCode[i]);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				FErrorMsg("Air mission figure hide patch: unexpected code layout");
+				return;
+			}
+		}
+		gDLL->logMsg("SelfMod.log",
+			"AirMissionFigureHidePatch: validation passed; unprotecting...");
+		//	Unprotect from 0x4044F4 (FLD site) through 0x404503 (end of FMUL):
+		if (!unprotectPage(reinterpret_cast<LPVOID>(0x004044F4), 16))
+		{
+			gDLL->logMsg("SelfMod.log",
+				"AirMissionFigureHidePatch: unprotectPage FAILED");
+			return;
+		}
+		//	Replace FLD [0xB16780] (offset +0x0E, 6 bytes) with FLD1 + 4 NOPs:
+		pCode[0x0E] = 0xD9; pCode[0x0F] = 0xE8;  // FLD1
+		pCode[0x10] = 0x90; pCode[0x11] = 0x90;  // NOP; NOP
+		pCode[0x12] = 0x90; pCode[0x13] = 0x90;  // NOP; NOP
+		//	NOP out FMUL [ESP+28h] (offset +0x1A, 4 bytes) so ST(0)=1.0 from
+		//	FLD1 above is stored directly as the opacity instead of being
+		//	multiplied by [ESP+28h] (which is ~0.0 at animation start):
+		pCode[0x1A] = 0x90; pCode[0x1B] = 0x90;  // NOP; NOP
+		pCode[0x1C] = 0x90; pCode[0x1D] = 0x90;  // NOP; NOP
+		char szResult[128];
+		float fMult = *reinterpret_cast<float*>(0x00B16780);
+		sprintf(szResult,
+			"AirMissionFigureHidePatch: patched FLD1 + NOP-FMUL;"
+			" [0xB16780]=%.4f", fMult);
+		gDLL->logMsg("SelfMod.log", szResult);
+	}
+};
+
+/*	In FUN_00403a80 (air-mission animation loop), the EXE assigns a near-zero
+	opacity to non-active figures of the attacking unit.  For multi-figure
+	DOMAIN_LAND units (e.g. SAM infantry) this makes idle figures disappear.
+
+	Code at 0x404011:
+	  C7 44 24 38 [f1]  MOV [ESP+38h], 0x3DF5C28F  ; ~0.12
+	  C7 44 24 3C [f2]  MOV [ESP+3Ch], 0x3E3851EC  ; ~0.18
+
+	Patch: replace f1 and f2 with 1.0f so non-active ground-unit figures stay
+	at full opacity.  Works in tandem with AirMissionFigureHidePatch above. */
+class AirMissionFigureOpacityPatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		byte aExpected[] = {
+			0x83, 0xF8, 0x01,              // CMP EAX, 1
+			0x74, 0x10,                    // JE +0x10
+			0xC7, 0x44, 0x24, 0x38,        // MOV [ESP+38h],
+			0x8F, 0xC2, 0xF5, 0x3D,        // 0x3DF5C28F (~0.12)
+			0xC7, 0x44, 0x24, 0x3C,        // MOV [ESP+3Ch],
+			0xEC, 0x51, 0x38, 0x3E         // 0x3E3851EC (~0.18)
+		};
+		byte* pCode = reinterpret_cast<byte*>(0x00404011);
+		for (int i = 0; i < ARRAYSIZE(aExpected); i++)
+		{
+			if (pCode[i] != aExpected[i])
+			{
+				FErrorMsg("Air mission figure opacity patch: unexpected code layout");
+				return;
+			}
+		}
+		// Both floats live on the same 4 KB page; one unprotect call covers both.
+		if (!unprotectPage(reinterpret_cast<LPVOID>(0x0040401A), 12))
+			return;
+		*reinterpret_cast<float*>(0x0040401A) = 1.0f;	// was ~0.12
+		*reinterpret_cast<float*>(0x00404022) = 1.0f;	// was ~0.18
+	}
+};
+/*	In the PARADROP handler of FUN_00402EA0, each SAM figure is
+	lock/hidden (byte=1) then unlock/restored (byte=0) in sequence,
+	causing a visible cycling effect.  The lock command is at:
+		004032EE  C7 00 F0 8E AE 00  MOV [EAX], PTR_LAB_00ae8ef0
+		004032F4  C6 40 08 01        MOV BYTE PTR [EAX+8], 0x1   <- hide
+	Patching the immediate 0x01->0x00 at 0x4032F7 makes the "lock"
+	command a no-op unlock, so figures are never hidden.              */
+class AirMissionSingleFigurePatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		// Validate the MOV BYTE PTR [EAX+8], 0x1 at 0x4032F4
+		byte aExpected[] = { 0xC6, 0x40, 0x08, 0x01 };
+		byte* pInstr = reinterpret_cast<byte*>(0x004032F4);
+		for (int i = 0; i < ARRAYSIZE(aExpected); i++)
+		{
+			if (pInstr[i] != aExpected[i])
+			{
+				char szMsg[128];
+				sprintf(szMsg,
+					"AirMissionSingleFigurePatch: validation FAILED"
+					" at byte %d (expected 0x%02X, got 0x%02X)",
+					i, aExpected[i], pInstr[i]);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				return;
+			}
+		}
+		byte* pImmediate = reinterpret_cast<byte*>(0x004032F7);
+		if (!unprotectPage(pImmediate, 1))
+		{
+			gDLL->logMsg("SelfMod.log",
+				"AirMissionSingleFigurePatch: unprotectPage FAILED");
+			return;
+		}
+		*pImmediate = 0x00;  // lock byte 1->0: figures never hidden
+		gDLL->logMsg("SelfMod.log",
+			"AirMissionSingleFigurePatch: patched lock byte at 0x4032F7"
+			" from 0x01 to 0x00");
+	}
+};
+
 } // (end of unnamed namespace)
 
 
@@ -332,4 +504,19 @@ void Civ4BeyondSwordMods::patchPlotIndicatorSize()
 	m_bPlotIndicatorSizePatched = true;
 	PlotIndicatorSizePatch patch(iScreenHeight);
 	patch.apply();
+}
+
+
+void Civ4BeyondSwordMods::patchAirMissionFigureOpacity()
+{
+	// All this witchcraft is needed to be able to display more than one figure in non-air units doing the interception; otherwise we get ugly blink in-out of constituent unit figures as they take their turns attacking 
+	if (m_bAirMissionOpacityPatched)
+		return;
+	m_bAirMissionOpacityPatched = true;
+	AirMissionFigureHidePatch hidePatch;
+	hidePatch.apply();
+	AirMissionFigureOpacityPatch opacityPatch;
+	opacityPatch.apply();
+	AirMissionSingleFigurePatch singleFigurePatch;
+	singleFigurePatch.apply();
 }

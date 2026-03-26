@@ -597,7 +597,7 @@ class CvWorldBuilderScreen:
 					self.m_iNewLeaderType = i
 					for i in xrange(gc.getMAX_CIV_PLAYERS()):
 						if not gc.getPlayer(i).isEverAlive():
-							CyGame().addPlayer(i, self.m_iNewLeaderType, self.m_iNewCivilization)
+							CyGame().addPlayer(i, self.m_iNewLeaderType, self.m_iNewCivilization, false)
 							self.m_iCurrentPlayer = i
 							self.m_iCurrentTeam = gc.getPlayer(i).getTeam()
 							self.m_iNewCivilization = -1

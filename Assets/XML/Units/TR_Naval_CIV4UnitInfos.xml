@@ -39324,6 +39324,10 @@
 					<UnitCombatType>UNITCOMBAT_NAVAL_SAILING_SHIP</UnitCombatType>
 					<iUnitCombatMod>100</iUnitCombatMod>
 				</UnitCombatMod>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_NAVAL_CAPITAL_SHIP</UnitCombatType>
+					<iUnitCombatMod>50</iUnitCombatMod>
+				</UnitCombatMod>
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
@@ -39537,6 +39541,10 @@
 					<UnitCombatType>UNITCOMBAT_NAVAL_SAILING_SHIP</UnitCombatType>
 					<iUnitCombatMod>100</iUnitCombatMod>
 				</UnitCombatMod>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_NAVAL_CAPITAL_SHIP</UnitCombatType>
+					<iUnitCombatMod>50</iUnitCombatMod>
+				</UnitCombatMod>				
 			</UnitCombatMods>
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>

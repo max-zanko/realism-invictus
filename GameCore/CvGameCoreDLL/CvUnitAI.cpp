@@ -5687,6 +5687,23 @@ void CvUnitAI::AI_generalMove()
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 	int birthmark = AI_getBirthmark();
 
+	// MOD - START - Barbarian Great General Logic
+	// Barbarians have no strategy flags and no buildings to construct, so force AI_lead() unconditionally
+	if (kOwner.isBarbarian())
+	{
+		aeUnitAITypes.clear();
+		aeUnitAITypes.push_back(UNITAI_ATTACK);
+		aeUnitAITypes.push_back(UNITAI_ATTACK_CITY);
+		aeUnitAITypes.push_back(UNITAI_ATTACK_CITY_LEMMING);
+		aeUnitAITypes.push_back(UNITAI_COUNTER);
+		aeUnitAITypes.push_back(UNITAI_RESERVE);
+		if (AI_lead(aeUnitAITypes))
+		{
+			return;
+		}
+	}
+	// MOD - END - Barbarian Great General Logic
+
 	bool bDagger = kOwner.AI_isDoStrategy(AI_STRATEGY_DAGGER);
 	bool bCrush = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH);
 
@@ -24318,6 +24335,7 @@ bool CvUnitAI::AI_nuke()
 	bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) || 
 				      kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
 	int iNuclearWinterLevel = GC.getGameINLINE().getNuclearWinterLevel();
+	int iWillingnessToFireNukePercent = GC.getDefineINT("AI_WILLINGNESS_TO_FIRE_NUKE_PERCENT");
 
 	int iBaseWeight = 10;
 	iBaseWeight += GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 20 : 0;
@@ -24355,6 +24373,7 @@ bool CvUnitAI::AI_nuke()
 					CvPlot* pTarget;
 					int iValue = AI_nukeValue(pLoopCity->plot(), nukeRange(), pTarget, iDestructionWeight);
 					iValue /= (kTeam.AI_getWarPlan(pLoopCity->getTeam()) == WARPLAN_LIMITED && iWarRating > -10) ? 2 : 1;
+					iValue = iValue * iWillingnessToFireNukePercent / 100;
 
 					if (iValue > iBestValue)
 					{
@@ -24405,6 +24424,7 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 	bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) || 
 				      kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
 	int iNuclearWinterLevel = GC.getGameINLINE().getNuclearWinterLevel();
+	int iWillingnessToFireNukePercent = GC.getDefineINT("AI_WILLINGNESS_TO_FIRE_NUKE_PERCENT");
 
 	int iThresholdValue = std::max(0, 10 * getUnitInfo().getProductionCost());
 	iThresholdValue += bDanger || bAggresive ? 0 : 1000;
@@ -24423,6 +24443,8 @@ bool CvUnitAI::AI_nukeRange(int iRange)
 
 	CvPlot* pTargetPlot = 0;
 	int iNukeValue = AI_nukeValue(plot(), iRange, pTargetPlot);
+	iNukeValue = iNukeValue * iWillingnessToFireNukePercent / 100;
+
 	if (iNukeValue > iThresholdValue)
 	{
 #ifdef BETTER_NUKES_LOGS
@@ -26075,9 +26097,9 @@ int CvUnitAI::AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBest
 
 				bool bAggresive = kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH | AI_STRATEGY_DAGGER | AI_STRATEGY_FINAL_WAR) ||
 								  kOwner.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4);
-				int iWarRatingThreshold = bAggresive ? -25 : -50;
+				int iWarRatingThreshold = bAggresive ? -50 : -75;
 				int iWarRating = GET_TEAM(kOwner.getTeam()).AI_getWarSuccessRating();
-				int iWarRatingScaled = std::min(25, std::max(0, iWarRating - iWarRatingThreshold));
+				int iWarRatingScaled = std::max(1, iWarRating - iWarRatingThreshold);
 				bool bPreventStrike = false;
 
 				// Sometimes AI nukes its own territory with a direct neighbourhood of enemy city, 
@@ -26101,7 +26123,7 @@ int CvUnitAI::AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBest
 									kLoopPlayer.AI_getMemoryCount(kOwner.getID(), MEMORY_NUKED_US) +
 									kLoopPlayer.AI_getMemoryCount(kOwner.getID(), MEMORY_NUKED_FRIEND);
 
-								if (iNuclearWeaponsUsed == 0 && kLoopPlayer.getNukesUsed() < 8)
+								if (iNuclearWeaponsUsed == 0)
 								{
 									bPreventStrike = true;
 									break;
@@ -26124,7 +26146,7 @@ int CvUnitAI::AI_nukeValue(CvPlot* pCenterPlot, int iSearchRange, CvPlot*& pBest
 									kUnitOwner.AI_getMemoryCount(kOwner.getID(), MEMORY_NUKED_US) +
 									kUnitOwner.AI_getMemoryCount(kOwner.getID(), MEMORY_NUKED_FRIEND);
 
-								if (iNuclearWeaponsUsed == 0 && kUnitOwner.getNukesUsed() < 8)
+								if (iNuclearWeaponsUsed == 0)
 								{
 									bPreventStrike = true;
 									break;

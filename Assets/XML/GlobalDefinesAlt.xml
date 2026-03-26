@@ -665,4 +665,20 @@
 		<DefineName>PATH_DAMAGE_WEIGHT</DefineName>
 		<iDefineIntVal>500</iDefineIntVal> <!-- deprioritise ending turns on damaging features (fallout, reefs) -->
 	</Define>
+	<Define>
+		<DefineName>GP_BULB_SCALE_START_PERCENT</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>  <!-- % of the game turns completed once the bulbing yield starts scaling from 1x towards the value below -->
+	</Define>
+	<Define>
+		<DefineName>GP_BULB_SCALE_MAX_MULTIPLIER</DefineName>
+		<iDefineIntVal>25</iDefineIntVal> <!-- by the end of the game, the bulbing yields "base value x this" -->
+	</Define>
+	<Define>
+		<DefineName>AI_WILLINGNESS_TO_FIRE_NUKE_PERCENT</DefineName>
+		<iDefineIntVal>100</iDefineIntVal>  <!-- can be lower or higher than 100% -->
+	</Define>
+	<Define>
+		<DefineName>WORKER_PROTECT_RESOURCE_IMPROVEMENTS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal> <!-- when 1, AI/automated workers never replace an improvement that connects a resource with one that doesn't -->
+	</Define>
 </Civ4Defines>

@@ -6616,7 +6616,7 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 		
 		iValue += iFlavorValue * std::min(iCityCount, iCityTarget) / std::max(1, iCityTarget);
 		
-		if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PLAYS_TO_WIN))
+		if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PERSONALITY_MATTERS_MORE))
 		{
 			for (int iJ = 0; iJ < GC.getNumFlavorTypes(); iJ++)
 			{
@@ -16286,7 +16286,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 		iTempValue *= AI_yieldWeight(YIELD_PRODUCTION);
 		iTempValue /= 100;
 		
-		if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PLAYS_TO_WIN))
+		if (!GC.getGameINLINE().isOption(GAMEOPTION_AI_PERSONALITY_MATTERS_MORE))
 		{
 			iTempValue *= (100 + AI_getFlavorValue(FLAVOR_MILITARY) * 4);
 			iTempValue /= 100;

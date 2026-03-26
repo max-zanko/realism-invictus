@@ -862,7 +862,10 @@ enum GameOptionTypes				// Exposed to Python
 	GAMEOPTION_NO_AHEAD,
 	GAMEOPTION_IDW,
 	GAMEOPTION_LEADER_SWITCH,
-	GAMEOPTION_ALLIANCES,	
+	GAMEOPTION_ALLIANCES,
+	// MOD - START - AI Personality Matters More
+	GAMEOPTION_AI_PERSONALITY_MATTERS_MORE,
+	// MOD - END - AI Personality Matters More
 #ifdef _USRDLL
 	NUM_GAMEOPTION_TYPES
 #endif
@@ -1638,7 +1641,8 @@ enum MissionTypes				// Exposed to Python
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 	// MOD - END - Advanced Automations
-	MISSION_FENGAGE,	
+	MISSION_FENGAGE,
+	MISSION_AIR_INTERCEPT,
 #ifdef _USRDLL
 	NUM_MISSION_TYPES
 #endif

@@ -1055,6 +1055,18 @@
 			<bBuild>0</bBuild>
 			<bSound>1</bSound>
 			<Button>Art/Interface/Buttons/Actions/fengage.dds</Button>
-		</MissionInfo>		
+		</MissionInfo>
+		<MissionInfo>
+			<Type>MISSION_AIR_INTERCEPT</Type>
+			<Description>TXT_KEY_MISSION_AIRSTRIKE</Description>
+			<Help/>
+			<Waypoint>NONE</Waypoint>
+			<EntityEventType>ENTITY_EVENT_AIRINTERCEPTION</EntityEventType>
+			<iTime>20</iTime>
+			<bTarget>0</bTarget>
+			<bBuild>0</bBuild>
+			<bSound>0</bSound>
+			<Button/>
+		</MissionInfo>
 	</MissionInfos>
 </Civ4MissionInfos>

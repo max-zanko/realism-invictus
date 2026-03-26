@@ -512,7 +512,7 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 
 	// population spread rate
 	//iTemp = GC.getDefineINT("EPIDEMIC_POPULATION_RATE") * city.getPopulation();
-	iTemp = kHandicap.getEpidemicPopulationRate() * city.getPopulation() * (100 + city.getUnhealthyPopulationModifier()) / 100;
+	iTemp = kHandicap.getEpidemicPopulationRate() * city.getPopulation() * (100 + city.getEpidemicPopulationModifier()) / 100;
 	if (iTemp != 0)
 	{
 		iSum = iSum + iTemp;
@@ -683,6 +683,8 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	// total value of the above modifiers
 	if (iCount != 0)
 	{
+		iSum = std::min(iSum, GC.getDefineINT("EPIDEMIC_MAX_CHANCE"));
+		iSum = std::max(iSum, GC.getDefineINT("EPIDEMIC_MIN_CHANCE"));
 		szTempBuffer.Format(L"%d", iSum*100/iRandBase);
 		szBuffer.append(NEWLINE);
 		szBuffer.append(NEWLINE);
@@ -4981,8 +4983,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 void createTestFontString(CvWStringBuffer& szString)
 {
 	int iI;
-	szString.assign(L"!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[×]^_`abcdefghijklmnopqrstuvwxyz\n");
-	szString.append(L"{}~\\ßÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖØÙÚÛÜİŞŸßàáâãäåæçèéêëìíîïğñòóôõö÷øùúûüışÿ¿¡«»°ŠŒšœ™©®€£¢”‘“…’");
+	szString.assign(L"!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[Ã—]^_`abcdefghijklmnopqrstuvwxyz\n");
+	szString.append(L"{}~\\ÃŸÃ€ÃÃ‚ÃƒÃ„Ã…Ã†Ã‡ÃˆÃ‰ÃŠÃ‹ÃŒÃÃÃÃÃ‘Ã’Ã“Ã”Ã•Ã–Ã˜Ã™ÃšÃ›ÃœÃÃÅ¸ÃŸÃ Ã¡Ã¢Ã£Ã¤Ã¥Ã¦Ã§Ã¨Ã©ÃªÃ«Ã¬Ã­Ã®Ã¯Ã°Ã±Ã²Ã³Ã´ÃµÃ¶Ã·Ã¸Ã¹ÃºÃ»Ã¼Ã½Ã¾Ã¿Â¿Â¡Â«Â»Â°Å Å’Å½Å¡Å“Å¾â„¢Â©Â®â‚¬Â£Â¢â€â€˜â€œâ€¦â€™");
 	for (iI=0;iI<NUM_YIELD_TYPES;++iI)
 		szString.append(CvWString::format(L"%c", GC.getYieldInfo((YieldTypes) iI).getChar()));
 

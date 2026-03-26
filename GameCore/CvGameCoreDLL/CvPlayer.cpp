@@ -498,7 +498,7 @@ void CvPlayer::init(PlayerTypes eID)
 //
 // Copy of CvPlayer::init but with modifications for use in the middle of a game
 //
-void CvPlayer::initInGame(PlayerTypes eID)
+void CvPlayer::initInGame(PlayerTypes eID, bool bReturn)
 {
 	LeaderHeadTypes eBestPersonality;
 	int iValue;
@@ -802,7 +802,7 @@ void CvPlayer::initInGame(PlayerTypes eID)
 		}
 	}
 
-	resetPlotAndCityData();
+	resetPlotAndCityData(bReturn);
 
 	AI_init();
 }
@@ -810,7 +810,7 @@ void CvPlayer::initInGame(PlayerTypes eID)
 //
 // Reset all data for this player stored in plot and city objects
 //
-void CvPlayer::resetPlotAndCityData( )
+void CvPlayer::resetPlotAndCityData( bool bReturn )
 {
 	CvPlot* pLoopPlot;
 	CvCity* pLoopCity;
@@ -818,13 +818,21 @@ void CvPlayer::resetPlotAndCityData( )
 	{
 		pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iPlot);
 
-		pLoopPlot->setCulture(getID(), 0, false, false);
+		if (!bReturn)
+		{
+			pLoopPlot->setCulture(getID(), 0, false, false);			
+		}
+		
 		pLoopPlot->setFoundValue(getID(), 0);
 
 		pLoopCity = pLoopPlot->getPlotCity();
 		if( pLoopCity != NULL )
 		{
-			pLoopCity->setCulture(getID(), 0, false, false);
+			if (!bReturn)
+			{
+				pLoopCity->setCulture(getID(), 0, false, false);
+			}
+			
 			pLoopCity->changeNumRevolts(getID(), -pLoopCity->getNumRevolts(getID()));
 			pLoopCity->setEverOwned(getID(), false);
 			pLoopCity->setTradeRoute(getID(), false);

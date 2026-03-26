@@ -49427,7 +49427,6 @@
 			<PrereqVictory>NONE</PrereqVictory>
 			<PrereqStateReligion>NONE</PrereqStateReligion>
 			<PrereqReligion>NONE</PrereqReligion>
-			<RequiredGameOption>GAMEOPTION_NO_ESPIONAGE</RequiredGameOption>
 			<bRequiredGameOptionOn>0</bRequiredGameOptionOn>			
 			<PrereqCorporation>NONE</PrereqCorporation>
 			<bPrereqPower>0</bPrereqPower>

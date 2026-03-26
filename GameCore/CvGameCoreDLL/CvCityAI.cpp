@@ -8673,9 +8673,17 @@ int CvCityAI::AI_getImprovementValue(CvPlot* pPlot, ImprovementTypes eImprovemen
 				// Presumablly the original author wanted to subtract 1000 if eBestBuild would take away the bonus; not ... the nonsense they actually wrote.
 				if (kOwner.doesImprovementConnectBonus(pPlot->getImprovementType(), eNonObsoleteBonus))
 				{
-					// By the way, AI_bonusVal is typically 10 for the first bonus, and 2 for subsequent.
-					iValue -= (kOwner.AI_bonusVal(eNonObsoleteBonus, -1) * 50);
-					iValue -= 100;
+					if (GC.getDefineINT("WORKER_PROTECT_RESOURCE_IMPROVEMENTS") == 1)
+					{
+						iValue -= 10000;	
+					}
+
+					else
+					{
+						// By the way, AI_bonusVal is typically 10 for the first bonus, and 2 for subsequent.
+						iValue -= (kOwner.AI_bonusVal(eNonObsoleteBonus, -1) * 50);
+						iValue -= 100;
+					}
 				}
 			}
 		}

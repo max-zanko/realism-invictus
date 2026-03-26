@@ -9734,7 +9734,7 @@ bool CvGame::hasSkippedSaveChecksum() const
 	return gDLL->hasSkippedSaveChecksum();
 }
 
-void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, CivilizationTypes eCiv)
+void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, CivilizationTypes eCiv, bool bReturn)
 {
 	// UNOFFICIAL_PATCH Start
 	// * Fixed bug with colonies who occupy recycled player slots showing the old leader or civ names.
@@ -9813,7 +9813,7 @@ void CvGame::addPlayer(PlayerTypes eNewPlayer, LeaderHeadTypes eLeader, Civiliza
 */
 	// Team init now handled when appropriate in player initInGame
 	// Standard player init is written for beginning of game, it resets global random events for this player only among other flaws
-	GET_PLAYER(eNewPlayer).initInGame(eNewPlayer);
+	GET_PLAYER(eNewPlayer).initInGame(eNewPlayer, bReturn);
 /********************************************************************************/
 /* 	BETTER_BTS_AI_MOD						END								*/
 /********************************************************************************/

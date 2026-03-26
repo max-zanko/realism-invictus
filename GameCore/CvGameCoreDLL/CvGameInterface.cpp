@@ -3148,7 +3148,11 @@ void CvGame::setScreenDimensions(int iWidth, int iHeight)
 		/*	Do this as soon as we know the screen dimensions, before a
 			plot indicator gets created for the initially selected units. */
 		if (m_iScreenHeight > 0)
+		{
 			smc::BtS_EXE.patchPlotIndicatorSize();
+			smc::BtS_EXE.patchAirMissionFigureOpacity();
+			// A bit of witchcraft that fixes the interception animations broken by 3.18 BtS patch 
+		}
 	}
 }
 
