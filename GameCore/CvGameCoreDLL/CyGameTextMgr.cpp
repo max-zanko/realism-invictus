@@ -89,6 +89,15 @@ std::wstring CyGameTextMgr::getTechHelp(int iTech, bool bCivilopediaText, bool b
 	return szBuffer.getCString();
 }
 
+std::wstring CyGameTextMgr::getTechHelpCiv(int iTech, bool bCivilopediaText, bool bStrategyText, bool bTreeInfo, int iFromTech, int iCivilization)
+{
+	CvWStringBuffer szBuffer;
+	// MOD - START - Improved Help Context
+	GAMETEXT.setTechHelp(szBuffer, (TechTypes)iTech, (CivilizationTypes)iCivilization, NO_PLAYER, bCivilopediaText, bStrategyText, bTreeInfo, (TechTypes)iFromTech);
+	// MOD - END - Improved Help Context
+	return szBuffer.getCString();
+}
+
 std::wstring CyGameTextMgr::getUnitHelp(int iUnit, bool bCivilopediaText, bool bStrategyText, bool bTechChooserText, CyCity* pCity)
 {
 	CvWStringBuffer szBuffer;

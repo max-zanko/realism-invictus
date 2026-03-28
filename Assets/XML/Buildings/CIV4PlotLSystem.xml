@@ -12022,6 +12022,8 @@
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Whalingboat_Ancient/Whalingboat_Ancient.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Whalingboat_Ancient/Whalingboat_Ancient.kfm</Attribute>			
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_WHALING_BOATS">
 			<Attribute Class="Improvement">IMPROVEMENT_WHALING_BOATS</Attribute>
@@ -12031,6 +12033,22 @@
 			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Whalingboat_Modern/WhalingBoat_Modern.nif</Attribute>
 			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Whalingboat_Modern/WhalingBoat_Modern.kfm</Attribute>
 		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_WHALING_BOATS_VIKING">
+			<Attribute Class="Improvement">IMPROVEMENT_WHALING_BOATS</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Whalingboat_Ancient/Whalingboat_Ancient.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Whalingboat_Ancient/Whalingboat_Ancient.kfm</Attribute>			
+		</ArtRef>
+		<ArtRef Name="goal:IMPROVEMENT_WHALING_BOATS_VIKING">
+			<Attribute Class="Improvement">IMPROVEMENT_WHALING_BOATS</Attribute>
+			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
+			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
+			<Attribute Class="Scalar">bApplyRotation:1</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Improvements/Whalingboat_Modern/WhalingBoat_Modern.nif</Attribute>
+			<Attribute Class="Scalar">KFM:Art/Structures/Improvements/Whalingboat_Modern/WhalingBoat_Modern.kfm</Attribute>
+		</ArtRef>		
 	</LNode>
 	<!--- ERA WATERWORKED END -->
 	<LNode Name="Leaf_LandImprovement_4x4">

@@ -20130,3 +20130,12 @@ int CvCity::getCitySeparatismPositives() const
 	iRevolutionPos += getCitySeparatismEspionage();
 	return iRevolutionPos;
 }
+
+int CvCity::getCitySeparatismTotal() const
+{
+	int iRevolutionTotal = 0;
+	iRevolutionTotal += getCitySeparatismPositives();
+	iRevolutionTotal += getCitySeparatismNegatives();
+	iRevolutionTotal += GC.getDefineINT("SEPARATISM_BASE");
+	return iRevolutionTotal;
+}

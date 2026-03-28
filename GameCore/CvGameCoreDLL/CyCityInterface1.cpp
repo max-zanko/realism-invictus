@@ -538,6 +538,7 @@ void CyCityPythonInterface1(python::class_<CyCity>& x)
 		.def("getCitySeparatismBuildingsPositive", &CyCity::getCitySeparatismBuildingsPositive, "int () - city separatism reduction from buildings")	
 		.def("getCitySeparatismEspionage", &CyCity::getCitySeparatismEspionage, "int () - city separatism reduction from espionage")	
 		.def("getCitySeparatismPositives", &CyCity::getCitySeparatismPositives, "int () - total city separatism reduction")			
+		.def("getCitySeparatismTotal", &CyCity::getCitySeparatismTotal, "int () - total city separatism")			
 		.def("getSpecialistYield", &CyCity::getSpecialistYield, "int (int /*SpecialistTypes*/ eSpecialist, int /*YieldTypes*/ eYield) - gets total yield from a specialist type in the city")
 		;
 		

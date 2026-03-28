@@ -11,7 +11,13 @@ class CvPediaViewTechnologiesEra(CvPediaView.CvPediaView):
 	"Civilopedia View"
 
 	def __init__(self, section, eEra):
-		super(CvPediaViewTechnologiesEra, self).__init__(section, CivilopediaViewTypes.CIVILOPEDIA_VIEW_TECHNOLOGIES_ERA, "", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TECHNOLOGY, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, lambda: self.getInfos(gc.getNumTechInfos(), gc.getTechInfo, self.filterTechEra, eEra))
+		modes = [
+			("TXT_KEY_ALL_CIVILIZATIONS", CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL),
+			("TXT_KEY_PEDIA_MODE_CIVILIZATION", CivilopediaModeTypes.CIVILOPEDIA_MODE_CIVILIZATION),
+			("TXT_KEY_PEDIA_MODE_ACTIVE_PLAYER", CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER),
+		]
+
+		super(CvPediaViewTechnologiesEra, self).__init__(section, CivilopediaViewTypes.CIVILOPEDIA_VIEW_TECHNOLOGIES_ERA, "", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TECHNOLOGY, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, lambda: self.getInfos(gc.getNumTechInfos(), gc.getTechInfo, self.filterTechEra, eEra), modes)
 		
 		self.eEra = eEra
 	

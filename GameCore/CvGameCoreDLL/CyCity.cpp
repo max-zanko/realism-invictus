@@ -2510,6 +2510,11 @@ int CyCity::getCitySeparatismPositives()
     return m_pCity ? m_pCity->getCitySeparatismPositives() : 0;
 }
 
+int CyCity::getCitySeparatismTotal()
+{
+    return m_pCity ? m_pCity->getCitySeparatismTotal() : 0;
+}
+
 int CyCity::getSpecialistYield(int /*SpecialistTypes*/ eSpecialist, int /*YieldTypes*/ eYield)
 {
     return m_pCity ? m_pCity->getSpecialistYield((SpecialistTypes) eSpecialist, (YieldTypes) eYield) : 0;

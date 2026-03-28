@@ -1603,6 +1603,7 @@ public:
 	int getCitySeparatismBuildingsPositive() const;												// Exposed to Python
 	int getCitySeparatismEspionage() const;												// Exposed to Python
 	int getCitySeparatismPositives() const;												// Exposed to Python	
+	int getCitySeparatismTotal() const;												// Exposed to Python
 	// MOD - Revolutions - END
 protected:
 	// K-Mod end

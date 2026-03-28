@@ -331,6 +331,58 @@
 			<Path>Art/Interface/Buttons/General/RIGHT.dds</Path>
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_SHRINK</Type>
+			<Path>Art/Interface/Buttons/General/shrink.dds</Path>
+		</InterfaceArtInfo>	
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_EXPAND</Type>
+			<Path>Art/Interface/Buttons/General/expand.dds</Path>
+		</InterfaceArtInfo>	
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_ADD_COLUMN</Type>
+			<Path>Art/Interface/Buttons/General/add_column.dds</Path>
+		</InterfaceArtInfo>	
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_REMOVE_COLUMN</Type>
+			<Path>Art/Interface/Buttons/General/remove_column.dds</Path>
+		</InterfaceArtInfo>	
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_SAVE</Type>
+			<Path>Art/Interface/Buttons/General/save.dds</Path>
+		</InterfaceArtInfo>	
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_LOAD</Type>
+			<Path>Art/Interface/Buttons/General/load.dds</Path>
+		</InterfaceArtInfo>	
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_PLUSMORE</Type>
+			<Path>Art/Interface/Buttons/General/plus2.dds</Path>
+		</InterfaceArtInfo>	
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_MINUSMORE</Type>
+			<Path>Art/Interface/Buttons/General/minus2.dds</Path>
+		</InterfaceArtInfo>	
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_PLUS_SMALL</Type>
+			<Path>Art/Interface/Buttons/General/plus_small.dds</Path>
+		</InterfaceArtInfo>	
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_MINUS_SMALL</Type>
+			<Path>Art/Interface/Buttons/General/minus_small.dds</Path>
+		</InterfaceArtInfo>			
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_EDIT</Type>
+			<Path>Art/Interface/Buttons/General/edit.dds</Path>
+		</InterfaceArtInfo>	
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_RENAME</Type>
+			<Path>Art/Interface/Buttons/General/rename.dds</Path>
+		</InterfaceArtInfo>		
+		<InterfaceArtInfo>
+			<Type>INTERFACE_BUTTONS_SPECIALIST</Type>
+			<Path>Art/Interface/Buttons/General/specialist.dds</Path>
+		</InterfaceArtInfo>			
+		<InterfaceArtInfo>
 			<Type>INTERFACE_BUTTONS_SPLITGROUP</Type>
 			<Path>Art/Interface/Buttons/Actions/SplitUnitGroup.dds</Path>
 		</InterfaceArtInfo>

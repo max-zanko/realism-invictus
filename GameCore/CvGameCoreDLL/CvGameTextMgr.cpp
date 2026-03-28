@@ -10069,13 +10069,13 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, Civi
 	//	Build farm, mine, etc...
 	for (int iI = 0; iI < GC.getNumImprovementInfos(); ++iI)
 	{
-		buildYieldChangeString(szBuffer, eTech, iI, true, bPlayerContext);
+		buildYieldChangeString(szBuffer, eTech, iI, true, bPlayerContext, eCivilization, ePlayer);
 	}
 
 	// MOD - START - Advanced Yield and Commerce Effects
 	for (int iI = 0; iI < GC.getNumImprovementInfos(); ++iI)
 	{
-		buildIrrigatedYieldChangeString(szBuffer, eTech, iI, true, bPlayerContext);
+		buildIrrigatedYieldChangeString(szBuffer, eTech, iI, true, bPlayerContext, eCivilization, ePlayer);
 	}
 	// MOD - END - Advanced Yield and Commerce Effects
 
@@ -17837,39 +17837,71 @@ void CvGameTextMgr::buildSpecialBuildingString(CvWStringBuffer &szBuffer, TechTy
 	}
 }
 
-void CvGameTextMgr::buildYieldChangeString(CvWStringBuffer &szBuffer, TechTypes eTech, int iImprovementType, bool bList, bool bPlayerContext)
+void CvGameTextMgr::buildYieldChangeString(CvWStringBuffer &szBuffer, TechTypes eTech, int iImprovementType, bool bList, bool bPlayerContext, CivilizationTypes eCivilization, PlayerTypes ePlayer)
 {
 	CvImprovementInfo& kImprovement = GC.getImprovementInfo((ImprovementTypes)iImprovementType);
-
-	CvWString szTempBuffer;
-	if (bList)
+	
+	bool bCanBuild = false;
+	
+	if (eCivilization != NO_CIVILIZATION)
+	
+	for (int iI = 0; iI < GC.getNumBuildInfos(); ++iI)
 	{
-		szTempBuffer.Format(L"<link=%s>%s</link>", CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
-	}
-	else
-	{
-		szTempBuffer.Format(L"%c<link=%s>%s</link>", gDLL->getSymbolID(BULLET_CHAR), CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
+		const CvBuildInfo& kBuild = GC.getBuildInfo((BuildTypes)iI);
+		if (kBuild.getImprovement() == iImprovementType && GC.getCivilizationInfo(eCivilization).canBuild(iI))	
+		{
+			bCanBuild = true;
+		}		
 	}
 
-	setYieldChangeHelp(szBuffer, szTempBuffer, L": ", L"", kImprovement.getTechYieldChangesArray(eTech), false, bList);
+	if (eCivilization == NO_CIVILIZATION || bCanBuild)
+	{
+		CvWString szTempBuffer;
+		if (bList)
+		{
+			szTempBuffer.Format(L"<link=%s>%s</link>", CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
+		}
+		else
+		{
+			szTempBuffer.Format(L"%c<link=%s>%s</link>", gDLL->getSymbolID(BULLET_CHAR), CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
+		}
+
+		setYieldChangeHelp(szBuffer, szTempBuffer, L": ", L"", kImprovement.getTechYieldChangesArray(eTech), false, bList);
+	}
 }
 
 // MOD - START - Advanced Yield and Commerce Effects
-void CvGameTextMgr::buildIrrigatedYieldChangeString( CvWStringBuffer& szBuffer, TechTypes eTech, int iImprovementType, bool bList, bool bPlayerContext )
+void CvGameTextMgr::buildIrrigatedYieldChangeString( CvWStringBuffer& szBuffer, TechTypes eTech, int iImprovementType, bool bList, bool bPlayerContext, CivilizationTypes eCivilization, PlayerTypes ePlayer)
 {
 	CvImprovementInfo& kImprovement = GC.getImprovementInfo((ImprovementTypes)iImprovementType);
-
-	CvWString szTempBuffer;
-	if (bList)
+	
+	bool bCanBuild = false;
+	
+	if (eCivilization != NO_CIVILIZATION)
+	
+	for (int iI = 0; iI < GC.getNumBuildInfos(); ++iI)
 	{
-		szTempBuffer.Format(L"<link=%s>%s</link>", CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
-	}
-	else
-	{
-		szTempBuffer.Format(L"%c<link=%s>%s</link>", gDLL->getSymbolID(BULLET_CHAR), CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
-	}
+		const CvBuildInfo& kBuild = GC.getBuildInfo((BuildTypes)iI);
+		if (kBuild.getImprovement() == iImprovementType && GC.getCivilizationInfo(eCivilization).canBuild(iI))	
+		{
+			bCanBuild = true;
+		}		
+	}	
 
-	setYieldChangeHelp(szBuffer, szTempBuffer, L": ", gDLL->getText("TXT_KEY_MISC_WITH_IRRIGATION_QUALIFIER").c_str(), kImprovement.getTechIrrigatedYieldChangeArray(eTech), false, bList);
+	if (eCivilization == NO_CIVILIZATION || bCanBuild)
+	{
+		CvWString szTempBuffer;
+		if (bList)
+		{
+			szTempBuffer.Format(L"<link=%s>%s</link>", CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
+		}
+		else
+		{
+			szTempBuffer.Format(L"%c<link=%s>%s</link>", gDLL->getSymbolID(BULLET_CHAR), CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
+		}
+
+		setYieldChangeHelp(szBuffer, szTempBuffer, L": ", gDLL->getText("TXT_KEY_MISC_WITH_IRRIGATION_QUALIFIER").c_str(), kImprovement.getTechIrrigatedYieldChangeArray(eTech), false, bList);
+	}
 }
 // MOD - END - Advanced Yield and Commerce Effects
 

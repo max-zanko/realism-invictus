@@ -251,12 +251,12 @@ class CvEspionageAdvisor:
 			self.H_LEADER = 128
 
 			self.W_NAME_PANEL = 220
-			self.H_NAME_PANEL = 40
+			self.H_NAME_PANEL = 40		
 
 			iPlayerLoop = 0
 
 			self.aszLeaderImages = []
-			self.aszLeaderNamePanels = []
+			self.aszLeaderNamePanels = []		
 			self.aszNameTexts = []
 			self.aszPointsTexts = []
 			self.aszSpendingTexts = []
@@ -273,7 +273,7 @@ class CvEspionageAdvisor:
 				iTargetTeam = pTargetPlayer.getTeam()
 
 				iX = 0
-				iY = 14 #+ (148 * iPlayerLoop)#(110 * iPlayerLoop)
+				iY = 16 #+ (148 * iPlayerLoop)#(110 * iPlayerLoop)
 
 				attach = "LeaderContainer%d" % (iPlayerID)
 
@@ -299,7 +299,7 @@ class CvEspionageAdvisor:
 				self.aszLeaderNamePanels.append(szName)
 				screen.attachPanelAt( attach, szName, "", "", true, false, PanelStyles.PANEL_STYLE_MAIN,
 					iX + 5, iY-17, self.W_NAME_PANEL, self.H_NAME_PANEL, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-
+					
 				szName = "NameText%d" %(iPlayerID)
 				self.aszNameTexts.append(szName)
 				szTempBuffer = u"<color=%d,%d,%d,%d>%s (%s)</color>" %(pTargetPlayer.getPlayerTextColorR(), pTargetPlayer.getPlayerTextColorG(), pTargetPlayer.getPlayerTextColorB(), pTargetPlayer.getPlayerTextColorA(), pTargetPlayer.getName(), self.getMultiplierAgainstTarget(iPlayerID))
@@ -338,21 +338,21 @@ class CvEspionageAdvisor:
 
 				screen.setLabelAt( szName, attach, szText, 0, 3, iY - 9, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
 
-				iSize = 16
+				iSize = 32
 				self.iIncreaseButtonID2 = 557
-				screen.setImageButtonAt("IncreaseButton%d" %(iPlayerID), attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUS").getPath(), 53, iY + 7, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iIncreaseButtonID2, iPlayerID );
+				screen.setImageButtonAt("IncreaseButton%d" %(iPlayerID), attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUSMORE").getPath(), 53, iY + 5, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iIncreaseButtonID2, iPlayerID );
 				self.iIncreaseButtonID = 555
 				szName += "IncreaseButton%d" %(iPlayerID)
 				self.aszIncreaseButtons.append(szName)
-				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUS").getPath(), 68, iY + 7, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iIncreaseButtonID, iPlayerID );
+				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUS_SMALL").getPath(), 53 + iSize, iY + 5, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iIncreaseButtonID, iPlayerID );
 				self.iDecreaseButtonID = 556
 				szName = "DecreaseButton%d" %(iPlayerID)
 				self.aszDecreaseButtons.append(szName)
-				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUS").getPath(), 83, iY + 7, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iDecreaseButtonID, iPlayerID );
+				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUS_SMALL").getPath(), 53 + (iSize*2), iY + 5, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iDecreaseButtonID, iPlayerID );
 				self.iDecreaseButtonID3 = 558
 				szName += "DecreaseButton%d" %(iPlayerID)
 				self.aszDecreaseButtons.append(szName)
-				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUS").getPath(), 98, iY + 7, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iDecreaseButtonID3, iPlayerID );
+				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUSMORE").getPath(), 53 + (iSize*3), iY + 5, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iDecreaseButtonID3, iPlayerID );
 
 
 				iPlayerLoop += 1
@@ -412,7 +412,7 @@ class CvEspionageAdvisor:
 				self.aszSpendingTexts.append(szName)
 				szText = u"<font=1>" + localText.getText("TXT_KEY_ESPIONAGE_SCREEN_SPENDING_WEIGHT", ()) + ": %d</font>" %(pActivePlayer.getEspionageSpendingWeightAgainstTeam(iTargetTeam))
 				screen.deleteWidget(szName)
-				screen.setLabelAt( szName, attach, szText, 0, 115, iY + 3, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
+				screen.setLabelAt( szName, attach, szText, 0, 185, iY + 13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
 
 				szName = "AmountText%d" %(iPlayerID)
 
@@ -482,6 +482,7 @@ class CvEspionageAdvisor:
 				screen.setTableColumnHeader(szEffectsTable, 1, "", self.W_TABLE_1)
 				screen.setTableColumnHeader(szEffectsTable, 2, "", self.W_TABLE_2)
 				screen.setTableColumnHeader(szEffectsTable, 3, "", self.W_TABLE_3)
+				screen.setStyle(szEffectsTable, "Table_StandardCiv_Style")
 
 				szMissionsTable = self.getNextWidgetName()
 				szHelpText = localText.getText("TXT_KEY_ESPIONAGE_MISSIONS_SPY", ())
@@ -490,6 +491,7 @@ class CvEspionageAdvisor:
 				screen.setTableColumnHeader(szMissionsTable, 1, "", self.W_TABLE_1)
 				screen.setTableColumnHeader(szMissionsTable, 2, "", self.W_TABLE_2)
 				screen.setTableColumnHeader(szMissionsTable, 3, "", self.W_TABLE_3)
+				screen.setStyle(szMissionsTable, "Table_StandardCiv_Style")
 
 
 				# Loop through all Missions
@@ -523,11 +525,16 @@ class CvEspionageAdvisor:
 								if (pMission.getTechPrereq() != -1):
 									pTeam = gc.getTeam(pActivePlayer.getTeam())
 									if (not pTeam.isHasTech(pMission.getTechPrereq())):
-										szText = u"<color=255,0,0,0>%s</color>" %(szText)
+										szText = u"<color=255,0,0,0>%s</color></font>" %(szText)
+										
+								szText = u"<font=3>%s</font>" %(szText)
+								
+								szCost = str(iCost)
+								szCost = u"<font=3>%s</font>" %(szCost)
 
 								iRow = screen.appendTableRow(szEffectsTable)
 								screen.setTableText(szEffectsTable, 0, iRow, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-								screen.setTableText(szEffectsTable, 2, iRow, str(iCost), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+								screen.setTableText(szEffectsTable, 2, iRow, szCost, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
 
 						# Active Mission
 						else:
@@ -553,11 +560,16 @@ class CvEspionageAdvisor:
 								pTeam = gc.getTeam(pActivePlayer.getTeam())
 								if (not pTeam.isHasTech(pMission.getTechPrereq())):
 									szText = u"<color=255,0,0,0>%s</color>" %(szText)
+									
+							szText = u"<font=3>%s</font>" %(szText)	
+
+							szCost = str(iCost)
+							szCost = u"<font=3>%s</font>" %(szCost)							
 
 							iRow = screen.appendTableRow(szMissionsTable)
 							screen.setTableText(szMissionsTable, 0, iRow, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 							if iCost > 0:
-								screen.setTableText(szMissionsTable, 2, iRow, str(iCost), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+								screen.setTableText(szMissionsTable, 2, iRow, szCost, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
 
 		return 0
 

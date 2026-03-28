@@ -20,9 +20,15 @@ class CvPediaSectionTechnologies(CvPediaSection):
 	def __init__(self, main):
 		super(CvPediaSectionTechnologies, self).__init__(main, CivilopediaSectionTypes.CIVILOPEDIA_SECTION_TECHNOLOGIES, "TXT_KEY_PEDIA_SECTION_TECHNOLOGIES", "Technologies")
 		
+		techModes = [
+			("TXT_KEY_ALL_CIVILIZATIONS", CivilopediaModeTypes.CIVILOPEDIA_MODE_ALL),
+			("TXT_KEY_PEDIA_MODE_CIVILIZATION", CivilopediaModeTypes.CIVILOPEDIA_MODE_CIVILIZATION),
+			("TXT_KEY_PEDIA_MODE_ACTIVE_PLAYER", CivilopediaModeTypes.CIVILOPEDIA_MODE_ACTIVE_PLAYER),
+		]
+
 		self.views = [
 			CvPediaViewTechGraph(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_TECHNOLOGIES_GRAPH, "TXT_KEY_PEDIA_VIEW_TECHNOLOGIES_GRAPH"),
-			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_TECHNOLOGIES_ALL, "TXT_KEY_PEDIA_VIEW_TECHNOLOGIES_ALL", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TECHNOLOGY, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, lambda: self.getInfos(gc.getNumTechInfos(), gc.getTechInfo))
+			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_TECHNOLOGIES_ALL, "TXT_KEY_PEDIA_VIEW_TECHNOLOGIES_ALL", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TECHNOLOGY, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, lambda: self.getInfos(gc.getNumTechInfos(), gc.getTechInfo), techModes)
 		]
 		
 		for eEra in range(gc.getNumEraInfos()):

@@ -235,9 +235,9 @@ public:
 	void buildTerrainTradeString( CvWStringBuffer& szBuffer, TechTypes eTech, int iTerrainType, bool bList = false, bool bPlayerContext = false );
 	void buildRiverTradeString( CvWStringBuffer& szBuffer, TechTypes eTech, bool bList = false, bool bPlayerContext = false );
 	void buildSpecialBuildingString( CvWStringBuffer& szBuffer, TechTypes eTech, int iBuildingType, bool bList = false, bool bPlayerContext = false );
-	void buildYieldChangeString( CvWStringBuffer& szBuffer, TechTypes eTech, int iImprovementType, bool bList = false, bool bPlayerContext = false );
+	void buildYieldChangeString( CvWStringBuffer& szBuffer, TechTypes eTech, int iImprovementType, bool bList = false, bool bPlayerContext = false, CivilizationTypes eCivilization = NO_CIVILIZATION, PlayerTypes ePlayer = NO_PLAYER);
 	// MOD - START - Advanced Yield and Commerce Effects
-	void buildIrrigatedYieldChangeString( CvWStringBuffer& szBuffer, TechTypes eTech, int iImprovementType, bool bList = false, bool bPlayerContext = false );
+	void buildIrrigatedYieldChangeString( CvWStringBuffer& szBuffer, TechTypes eTech, int iImprovementType, bool bList = false, bool bPlayerContext = false, CivilizationTypes eCivilization = NO_CIVILIZATION, PlayerTypes ePlayer = NO_PLAYER);
 	// MOD - END - Advanced Yield and Commerce Effects
 	bool buildBonusRevealString( CvWStringBuffer& szBuffer, TechTypes eTech, int iBonusType, bool bFirst, bool bList = false, bool bPlayerContext = false );
 	bool buildCivicRevealString( CvWStringBuffer& szBuffer, TechTypes eTech, int iCivicType, bool bFirst, bool bList = false, bool bPlayerContext = false );

@@ -445,5 +445,10 @@
 		<Tag>TXT_KEY_PEDIA_MODE_SCENARIO_ONLY</Tag>
 		<English>Scenario Only</English>
 		<German>Nur Szenario</German>
-	</TEXT>		
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_IMPROVEMENTS_ENABLED</Tag>
+		<English>Improvements Enabled</English>
+		<German>Verbesserungen freigeschaltet</German>
+	</TEXT>
 </Civ4GameText>

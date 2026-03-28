@@ -548,7 +548,8 @@ public:
 	int getCitySeparatismCivics();
 	int getCitySeparatismBuildingsPositive();
 	int getCitySeparatismEspionage();
-	int getCitySeparatismPositives();	
+	int getCitySeparatismPositives();
+	int getCitySeparatismTotal();	
 	int getSpecialistYield(int /*SpecialistTypes*/ eSpecialist, int /*YieldTypes*/ eYield);
 	
 private:
