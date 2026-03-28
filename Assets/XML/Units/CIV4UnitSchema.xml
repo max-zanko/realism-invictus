@@ -1130,6 +1130,12 @@
 		<element type="FeatureDamageImmunities"/>
 		<!-- MOD - END - Feature Damage Immunity -->
 		<element type="UnitCombats"/>
+		<!-- MOD - START - Aid -->
+		<element type="AidType" minOccurs="0"/>
+		<!-- MOD - END - Aid -->
+		<!-- MOD - START - Detriments -->
+		<element type="DetrimentType" minOccurs="0"/>
+		<!-- MOD - END - Detriments -->
 		<!-- MOD - START - Improved Civilopedia -->
 		<element type="HotKeyClasses" minOccurs="0"/>
 		<!-- MOD - END - Improved Civilopedia -->

@@ -13696,6 +13696,22 @@ int CvUnit::getAidAmount(AidTypes eAid) const
 				break;
 			}
 		}
+
+		// MOD - START - Aid and Detriments
+		for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		{
+			if (isHasPromotion((PromotionTypes)iI))
+			{
+				const CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
+				AidTypes ePromoAid = (AidTypes)kPromotion.getAidType();
+				if (ePromoAid == eAid)
+				{
+					iAidAmount -= getAidContribution(GC.getAidInfo(eAid).getAidStyleType());
+					break;
+				}
+			}
+		}
+		// MOD - END - Aid and Detriments
 	}
 
 	FAssert(iAidAmount > -1);
@@ -13742,6 +13758,35 @@ void CvUnit::changeAidSuppliedByUnit(CvPlot* pPlot, bool bApply)
 
 				pPlot->changeAidSuppliedFromPlot(eTeam, eLoopAid, iChange);
 			}
+
+			// MOD - START - Aid and Detriments
+			for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+			{
+				if (isHasPromotion((PromotionTypes)iI))
+				{
+					const CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
+					AidTypes ePromoAid = (AidTypes)kPromotion.getAidType();
+
+					if (ePromoAid != NO_AID)
+					{
+						CvAidInfo& kAidInfo = GC.getAidInfo(ePromoAid);
+						int iChange = getAidContribution(kAidInfo.getAidStyleType());
+
+						if (iChange <= 0)
+						{
+							continue;
+						}
+
+						if (!bApply)
+						{
+							iChange = -iChange;
+						}
+
+						pPlot->changeAidSuppliedFromPlot(eTeam, ePromoAid, iChange);
+					}
+				}
+			}
+			// MOD - END - Aid and Detriments
 		}
 	}
 }
@@ -13971,6 +14016,35 @@ void CvUnit::changeDetrimentsSuppliedByUnit(CvPlot* pPlot, TeamTypes eAffectedTe
 
 				pPlot->changeDetrimentSuppliedFromPlot(eAffectedTeam, eLoopDetriment, iChange);
 			}
+
+			// MOD - START - Aid and Detriments
+			for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+			{
+				if (isHasPromotion((PromotionTypes)iI))
+				{
+					const CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
+					DetrimentTypes ePromoDetriment = (DetrimentTypes)kPromotion.getDetrimentType();
+
+					if (ePromoDetriment != NO_DETRIMENT)
+					{
+						CvDetrimentInfo& detrimentInfo = GC.getDetrimentInfo(ePromoDetriment);
+						int iChange = getDetrimentContribution(detrimentInfo.getDetrimentStyleType());
+
+						if (iChange <= 0)
+						{
+							continue;
+						}
+
+						if (!bApply)
+						{
+							iChange = -iChange;
+						}
+
+						pPlot->changeDetrimentSuppliedFromPlot(eAffectedTeam, ePromoDetriment, iChange);
+					}
+				}
+			}
+			// MOD - END - Aid and Detriments
 		}
 	}
 }

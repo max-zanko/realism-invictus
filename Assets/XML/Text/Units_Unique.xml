@@ -130,9 +130,9 @@
   </TEXT>
    <TEXT>
     <Tag>TXT_KEY_UNIT_AUSTRONESIA_PEPPER_FUSILIER</Tag>
-    <English>Prajurit Wirobrojo</English>
+    <English>Kraton Guard</English>
     <German>
-      <Text>Prajurit Wirobrojo</Text>
+      <Text>Kraton-Wache</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -280,9 +280,9 @@
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_UNIT_DRAVIDIAN_AAIVU</Tag>
-    <English>Aaivu</English>
+    <English>Karaippadaiyilar</English>
     <German>
-      <Text>Aaivu</Text>
+      <Text>Karaippadaiyilar</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>

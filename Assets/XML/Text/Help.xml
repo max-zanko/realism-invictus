@@ -223,5 +223,15 @@
 		<Tag>TXT_KEY_PROMOTION_WORLD_HELP</Tag>
 		<English>[ICON_BULLET]World units start with unique promotions</English>
 		<German>[ICON_BULLET]Welt-Einheiten starten mit einzigartigen Bef&#246;rderungen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FEARSOME_HELP</Tag>
+		<English>[ICON_BULLET]Causes [LINK=PROMOTION_DETRIMENT_FEAR]Fear[\LINK] in nearby enemy units</English>
+		<German>[ICON_BULLET]Verursacht [LINK=PROMOTION_DETRIMENT_FEAR]Angst[\LINK] bei nahen feindlichen Einheiten</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GLORIOUS_HELP</Tag>
+		<English>[ICON_BULLET]Provides [LINK=PROMOTION_AID_MORALE]Inspiration[\LINK] to friendly units</English>
+		<German>[ICON_BULLET]Bietet [LINK=PROMOTION_AID_MORALE]Inspiration[\LINK] für befreundete Einheiten</German>
 	</TEXT>	
 </Civ4GameText>

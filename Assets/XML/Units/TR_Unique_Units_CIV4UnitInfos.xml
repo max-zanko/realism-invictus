@@ -11,7 +11,22 @@
 		<UnitInfo>
 			<Class>UNITCLASS_AMERICA_ONLY</Class>
 			<Type>UNIT_AMERICA_USMC</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>1st Marines "Inchon"</UniqueName>
+				<UniqueName>5th Marines "The Fighting Fifth"</UniqueName>
+				<UniqueName>7th Marines "Magnificent Seventh"</UniqueName>
+				<UniqueName>11th Marines "Cannon Cockers"</UniqueName>
+				<UniqueName>2nd Marines</UniqueName>
+				<UniqueName>6th Marines "Fighting 6th"</UniqueName>
+				<UniqueName>10th Marines "Arm of Decision"</UniqueName>
+				<UniqueName>3rd Marine Littoral Regiment</UniqueName>
+                <UniqueName>4th Marines "The Oldest and the Proudest"</UniqueName>
+				<UniqueName>12th Marine Littoral Regiment</UniqueName>
+				<UniqueName>25th Marines "Cold Steel Warriors"</UniqueName>
+				<UniqueName>26th Marines "The Professionals"</UniqueName>
+				<UniqueName>8th Marines</UniqueName>
+				<UniqueName>9th Marines "Striking Ninth"</UniqueName>
+			</UniqueNames>
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_GUN</Combat>
@@ -233,6 +248,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_PINCH</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -461,6 +480,10 @@
 					<PromotionType>PROMOTION_PACIFICATION3</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -468,7 +491,22 @@
 		<UnitInfo>
 			<Class>UNITCLASS_AMERICA_ONLY_3</Class>
 			<Type>UNIT_AMERICA_USMC_WW1</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>1st Marines "Inchon"</UniqueName>
+				<UniqueName>5th Marines "The Fighting Fifth"</UniqueName>
+				<UniqueName>7th Marines "Magnificent Seventh"</UniqueName>
+				<UniqueName>11th Marines "Cannon Cockers"</UniqueName>
+				<UniqueName>2nd Marines</UniqueName>
+				<UniqueName>6th Marines "Fighting 6th"</UniqueName>
+				<UniqueName>10th Marines "Arm of Decision"</UniqueName>
+				<UniqueName>3rd Marine Littoral Regiment</UniqueName>
+                <UniqueName>4th Marines "The Oldest and the Proudest"</UniqueName>
+				<UniqueName>12th Marine Littoral Regiment</UniqueName>
+				<UniqueName>25th Marines "Cold Steel Warriors"</UniqueName>
+				<UniqueName>26th Marines "The Professionals"</UniqueName>
+				<UniqueName>8th Marines</UniqueName>
+				<UniqueName>9th Marines "Striking Ninth"</UniqueName>
+			</UniqueNames>
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_GUN</Combat>
@@ -690,6 +728,10 @@
 					<PromotionType>PROMOTION_PINCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -697,7 +739,22 @@
 		<UnitInfo>
 			<Class>UNITCLASS_AMERICA_ONLY_4</Class>
 			<Type>UNIT_AMERICA_USMC_WW2</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>1st Marines "Inchon"</UniqueName>
+				<UniqueName>5th Marines "The Fighting Fifth"</UniqueName>
+				<UniqueName>7th Marines "Magnificent Seventh"</UniqueName>
+				<UniqueName>11th Marines "Cannon Cockers"</UniqueName>
+				<UniqueName>2nd Marines</UniqueName>
+				<UniqueName>6th Marines "Fighting 6th"</UniqueName>
+				<UniqueName>10th Marines "Arm of Decision"</UniqueName>
+				<UniqueName>3rd Marine Littoral Regiment</UniqueName>
+                <UniqueName>4th Marines "The Oldest and the Proudest"</UniqueName>
+				<UniqueName>12th Marine Littoral Regiment</UniqueName>
+				<UniqueName>25th Marines "Cold Steel Warriors"</UniqueName>
+				<UniqueName>26th Marines "The Professionals"</UniqueName>
+				<UniqueName>8th Marines</UniqueName>
+				<UniqueName>9th Marines "Striking Ninth"</UniqueName>
+			</UniqueNames>
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_GUN</Combat>
@@ -919,6 +976,10 @@
 					<PromotionType>PROMOTION_PINCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -926,7 +987,22 @@
 		<UnitInfo>
 			<Class>UNITCLASS_AMERICA_ONLY_5</Class>
 			<Type>UNIT_AMERICA_USMC_COLD_WAR</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>1st Marines "Inchon"</UniqueName>
+				<UniqueName>5th Marines "The Fighting Fifth"</UniqueName>
+				<UniqueName>7th Marines "Magnificent Seventh"</UniqueName>
+				<UniqueName>11th Marines "Cannon Cockers"</UniqueName>
+				<UniqueName>2nd Marines</UniqueName>
+				<UniqueName>6th Marines "Fighting 6th"</UniqueName>
+				<UniqueName>10th Marines "Arm of Decision"</UniqueName>
+				<UniqueName>3rd Marine Littoral Regiment</UniqueName>
+                <UniqueName>4th Marines "The Oldest and the Proudest"</UniqueName>
+				<UniqueName>12th Marine Littoral Regiment</UniqueName>
+				<UniqueName>25th Marines "Cold Steel Warriors"</UniqueName>
+				<UniqueName>26th Marines "The Professionals"</UniqueName>
+				<UniqueName>8th Marines</UniqueName>
+				<UniqueName>9th Marines "Striking Ninth"</UniqueName>
+			</UniqueNames>
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_GUN</Combat>
@@ -1134,6 +1210,10 @@
 					<PromotionType>PROMOTION_PINCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -1141,7 +1221,18 @@
 		<UnitInfo>
 			<Class>UNITCLASS_ARABS_ONLY</Class>
 			<Type>UNIT_ARABS_MOBILE_GUARD</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Fursan Quraysh</UniqueName>
+				<UniqueName>Fursan Kinana</UniqueName>
+				<UniqueName>Fursan Thaqif</UniqueName>
+				<UniqueName>Fursan Hudhayl</UniqueName>
+				<UniqueName>Fursan Tamim</UniqueName>
+				<UniqueName>Fursan Hawazin</UniqueName>
+				<UniqueName>Fursan Asad</UniqueName>
+				<UniqueName>Fursan Bajila</UniqueName>
+                <UniqueName>Fursan Shayban</UniqueName>
+				<UniqueName>Fursan Ijl</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
@@ -1381,6 +1472,10 @@
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -1388,7 +1483,18 @@
 		<UnitInfo>
 			<Class>UNITCLASS_ARABS_ONLY_2</Class>
 			<Type>UNIT_ARABS_IRREGULAR_BEDOUIN_CAVALRY</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Nafir al-Huwaytat</UniqueName>
+				<UniqueName>Nafir Juhayna</UniqueName>
+				<UniqueName>Nafir al-Utayba</UniqueName>
+				<UniqueName>Nafir Harb</UniqueName>
+				<UniqueName>Nafir Bani Sakhr</UniqueName>
+				<UniqueName>Nafir al-Ruwala</UniqueName>
+				<UniqueName>Nafir al-Agayl</UniqueName>
+				<UniqueName>Nafir Bani Ali</UniqueName>
+                <UniqueName>Nafir Bani Atiyya</UniqueName>
+				<UniqueName>Nafir Shammar</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED_LIGHT</Combat>
@@ -1644,6 +1750,10 @@
 					<PromotionType>PROMOTION_FLANKING1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -1651,7 +1761,21 @@
 		<UnitInfo>
 			<Class>UNITCLASS_ARMENIA_ONLY</Class>
 			<Type>UNIT_ARMENIA_HEAVY_COMPANION</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Azatagund Syuni</UniqueName>
+				<UniqueName>Azatagund Kadmeatsi</UniqueName>
+				<UniqueName>Azatagund Bdeshkh Gugarats</UniqueName>
+				<UniqueName>Azatagund Kaspetsi</UniqueName>
+				<UniqueName>Azatagund Mamikonean</UniqueName>
+				<UniqueName>Azatagund Artsruni</UniqueName>
+				<UniqueName>Azatagund Rshtuni</UniqueName>
+				<UniqueName>Azatagund Korduatsi</UniqueName>
+                <UniqueName>Azatagund Mokatsi</UniqueName>
+				<UniqueName>Azatagund Gardmanetsi</UniqueName>
+				<UniqueName>Azatagund Vanandatsi</UniqueName>
+				<UniqueName>Azatagund Tzawdeatsi</UniqueName>
+				<UniqueName>Azatagund Uteatsi</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
@@ -1891,6 +2015,10 @@
 					<PromotionType>PROMOTION_TACTICS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -2096,6 +2224,10 @@
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -2103,7 +2235,21 @@
 		<UnitInfo>
 			<Class>UNITCLASS_ARMENIA_ONLY_3</Class>
 			<Type>UNIT_NAKHARAR_ARMENIA</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Azatagund Syuni</UniqueName>
+				<UniqueName>Azatagund Kadmeatsi</UniqueName>
+				<UniqueName>Azatagund Bdeshkh Gugarats</UniqueName>
+				<UniqueName>Azatagund Kaspetsi</UniqueName>
+				<UniqueName>Azatagund Mamikonean</UniqueName>
+				<UniqueName>Azatagund Artsruni</UniqueName>
+				<UniqueName>Azatagund Rshtuni</UniqueName>
+				<UniqueName>Azatagund Korduatsi</UniqueName>
+                <UniqueName>Azatagund Mokatsi</UniqueName>
+				<UniqueName>Azatagund Gardmanetsi</UniqueName>
+				<UniqueName>Azatagund Vanandatsi</UniqueName>
+				<UniqueName>Azatagund Tzawdeatsi</UniqueName>
+				<UniqueName>Azatagund Uteatsi</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
@@ -2337,14 +2483,33 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<FreePromotions/>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
 		<UnitInfo>
 			<Class>UNITCLASS_AUSTRONESIA_ONLY</Class>
 			<Type>UNIT_AUSTRONESIA_OUTRIGGER</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Kawanan Amis</UniqueName>
+				<UniqueName>Kawanan Tao</UniqueName>
+				<UniqueName>Kawanan Lapita</UniqueName>
+				<UniqueName>Kawanan Ivatan</UniqueName>
+				<UniqueName>Kawanan Visaya</UniqueName>
+				<UniqueName>Kawanan Sama</UniqueName>
+				<UniqueName>Kawanan Bajau</UniqueName>
+				<UniqueName>Kawanan Moken</UniqueName>
+                <UniqueName>Kawanan Chamorro</UniqueName>
+				<UniqueName>Kawanan Tongan</UniqueName>
+				<UniqueName>Kawanan Rapanui</UniqueName>
+				<UniqueName>Kawanan Malagasy</UniqueName>
+				<UniqueName>Kawanan Orang Laut</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_NAVAL_SAILING_SHIP</Combat>
@@ -2563,6 +2728,10 @@
 					<PromotionType>PROMOTION_SENTRY</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -2570,7 +2739,18 @@
 		<UnitInfo>
 			<Class>UNITCLASS_AUSTRONESIA_ONLY_2</Class>
 			<Type>UNIT_AUSTRONESIA_PEPPER_FUSILIER</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Bregada Wirobrojo</UniqueName>
+				<UniqueName>Bregada Dhaeng</UniqueName>
+				<UniqueName>Bregada Patangpuluh</UniqueName>
+				<UniqueName>Bregada Jogokaryo</UniqueName>
+				<UniqueName>Bregada Mantrijero</UniqueName>
+				<UniqueName>Bregada Prawirotomo</UniqueName>
+				<UniqueName>Bregada Mantrijero</UniqueName>
+				<UniqueName>Bregada Ketanggung</UniqueName>
+                <UniqueName>Bregada Surokarso</UniqueName>
+				<UniqueName>Bregada Bugis</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_GUN</Combat>
@@ -2806,6 +2986,10 @@
 					<PromotionType>PROMOTION_PINCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -3018,6 +3202,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_PRISONER0</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -3243,6 +3431,10 @@
 					<PromotionType>PROMOTION_PRISONER0</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -3250,7 +3442,18 @@
 		<UnitInfo>
 			<Class>UNITCLASS_BERBER_ONLY</Class>
 			<Type>UNIT_BERBER_BARBARY_CORSAIR</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Ustul Simon Reis</UniqueName>
+				<UniqueName>Ustul Hamidou</UniqueName>
+				<UniqueName>Ustul Kemal Reis</UniqueName>
+				<UniqueName>Ustul Sinan Reis</UniqueName>
+				<UniqueName>Ustul Uluj</UniqueName>
+				<UniqueName>Ustul Hassan</UniqueName>
+				<UniqueName>Ustul Pallache</UniqueName>
+				<UniqueName>Ustul Murat Reis</UniqueName>
+                <UniqueName>Ustul Suleiman Reis</UniqueName>
+				<UniqueName>Ustul Yussuf Reis</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_NAVAL_SAILING_SHIP</Combat>
@@ -3471,6 +3674,10 @@
 					<PromotionType>PROMOTION_LEADERSHIP</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -3478,7 +3685,18 @@
 		<UnitInfo>
 			<Class>UNITCLASS_BERBER_ONLY_2</Class>
 			<Type>UNIT_BERBER_FARFANES</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Farfanes de Reverter</UniqueName>
+				<UniqueName>Farfanes de Juan Diaz</UniqueName>
+				<UniqueName>Farfanes de Fernando de Castro</UniqueName>
+				<UniqueName>Farfanes de Geraldo Sem Pavor</UniqueName>
+				<UniqueName>Farfanes de Tello Fernandez</UniqueName>
+				<UniqueName>Farfanes de Alonso Lopez</UniqueName>
+				<UniqueName>Farfanes de Garcia de los Godos</UniqueName>
+				<UniqueName>Farfanes de Martin Rodriguez</UniqueName>
+                <UniqueName>Farfanes de Lorenzo Perez</UniqueName>
+				<UniqueName>Farfanes de Anton Miguel</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MELEE</Combat>
@@ -3693,6 +3911,10 @@
 					<PromotionType>PROMOTION_MERCENARY</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -3700,7 +3922,12 @@
 		<UnitInfo>
 			<Class>UNITCLASS_BERBER_ONLY_3</Class>
 			<Type>UNIT_BLACK_GUARD</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Abid al-Bukhari</UniqueName>
+				<UniqueName>Abid al-Sultan</UniqueName>
+				<UniqueName>Abid al-Diwan</UniqueName>
+				<UniqueName>Jaysh al-Abid</UniqueName>
+			</UniqueNames>
 			<Special>SPECIALUNIT_INFANTRY</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_GUN</Combat>
@@ -3921,6 +4148,10 @@
 					<PromotionType>PROMOTION_PACIFICATION1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -3928,7 +4159,18 @@
 		<UnitInfo>
 			<Class>UNITCLASS_CARTHAGE_ONLY</Class>
 			<Type>UNIT_CARTHAGE_BARBARY_PIRATE</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Ghaziya Oruc</UniqueName>
+				<UniqueName>Ghaziya Turgut</UniqueName>
+				<UniqueName>Ghaziya Hayreddin</UniqueName>
+				<UniqueName>Ghaziya Murat</UniqueName>
+				<UniqueName>Ghaziya Sayyida</UniqueName>
+				<UniqueName>Ghaziya Dali Mami</UniqueName>
+				<UniqueName>Ghaziya Calafat Hassan</UniqueName>
+				<UniqueName>Ghaziya Kara Hassan</UniqueName>
+                <UniqueName>Ghaziya Salih</UniqueName>
+				<UniqueName>Ghaziya Ayyad</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MELEE</Combat>
@@ -4129,6 +4371,10 @@
 					<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -4136,7 +4382,14 @@
 		<UnitInfo>
 			<Class>UNITCLASS_CARTHAGE_ONLY_2</Class>
 			<Type>UNIT_CARTHAGE_NUMIDIAN_CAVALRY</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Parasim Massylim</UniqueName>
+				<UniqueName>Parasim Masaesylim</UniqueName>
+				<UniqueName>Parasim Musulamim</UniqueName>
+				<UniqueName>Parasim Gaetulim</UniqueName>
+				<UniqueName>Parasim Garamanim</UniqueName>
+				<UniqueName>Parasim Nasamonim</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
@@ -4388,6 +4641,10 @@
 					<PromotionType>PROMOTION_PATROLS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -4395,7 +4652,17 @@
 		<UnitInfo>
 			<Class>UNITCLASS_CELT_ONLY</Class>
 			<Type>UNIT_CELT_FIANNA</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Fian Chlann Baiscne</UniqueName>
+				<UniqueName>Fian Chlann Morna</UniqueName>
+				<UniqueName>Fian Chlann Ronain</UniqueName>
+				<UniqueName>Fian Mhic an Smoil</UniqueName>
+				<UniqueName>Fian O'Navnan</UniqueName>
+				<UniqueName>Fian Dubh-dithribh</UniqueName>
+				<UniqueName>Fian Dubh da Bhoirenn</UniqueName>
+				<UniqueName>Fian Chathbad</UniqueName>
+				<UniqueName>Fian Nessa</UniqueName>
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MELEE</Combat>
@@ -4622,6 +4889,10 @@
 					<PromotionType>PROMOTION_WOODSMAN2</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -4629,7 +4900,19 @@
 		<UnitInfo>
 			<Class>UNITCLASS_CELT_ONLY_2</Class>
 			<Type>UNIT_CELTIC_GALLIC_WARRIOR</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Allobrogon Corios</UniqueName>
+				<UniqueName>Eluetion Corios</UniqueName>
+				<UniqueName>Secuanon Corios</UniqueName>
+				<UniqueName>Aruernon Corios</UniqueName>
+				<UniqueName>Rauricon Corios</UniqueName>
+				<UniqueName>Uocontion Corios</UniqueName>
+				<UniqueName>Ceutronon Corios</UniqueName>
+				<UniqueName>Graiochelon Corios</UniqueName>
+				<UniqueName>Sedunon Corios</UniqueName>
+				<UniqueName>Tigurinon Corios</UniqueName>
+				<UniqueName>Nantuaton Corios</UniqueName>				
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MELEE</Combat>
@@ -4860,6 +5143,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -5116,6 +5403,10 @@
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -5335,6 +5626,10 @@
 					<PromotionType>PROMOTION_CITY_GARRISON4</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -5342,7 +5637,19 @@
 		<UnitInfo>
 			<Class>UNITCLASS_CHINA_ONLY_3</Class>
 			<Type>UNIT_CHINA_IRON_PAGODA</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Wanyan i Cooha</UniqueName>
+				<UniqueName>Pucha i Cooha</UniqueName>
+				<UniqueName>Tudan i Cooha</UniqueName>
+				<UniqueName>Wugulun i Cooha</UniqueName>
+				<UniqueName>Tieli i Cooha</UniqueName>
+				<UniqueName>Punuli i Cooha</UniqueName>
+				<UniqueName>Aolimi i Cooha</UniqueName>
+				<UniqueName>Puali i Cooha</UniqueName>
+				<UniqueName>Ula i Cooha</UniqueName>
+				<UniqueName>Hada i Cooha</UniqueName>
+				<UniqueName>Hoifa i Cooha</UniqueName>				
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
@@ -5584,6 +5891,10 @@
 					<PromotionType>PROMOTION_COVER</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -5811,6 +6122,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_FLANKING1</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -6072,6 +6387,10 @@
 					<PromotionType>PROMOTION_MERCENARY</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -6292,6 +6611,10 @@
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -6299,7 +6622,12 @@
 		<UnitInfo>
 			<Class>UNITCLASS_DRAVIDIAN_ONLY_3</Class>
 			<Type>UNIT_DRAVIDIAN_ROCKET</Type>
-			<UniqueNames/>
+			<UniqueNames>
+				<UniqueName>Srirangapatna Ban-Jouq</UniqueName>
+				<UniqueName>Bangalore Ban-Jouq</UniqueName>
+				<UniqueName>Chitradurg Ban-Jouq</UniqueName>
+				<UniqueName>Haidar Nagar Ban-Jouq</UniqueName>			
+			</UniqueNames>
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_SIEGE</Combat>
@@ -6501,6 +6829,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_PINCH</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -6742,6 +7074,10 @@
 					<PromotionType>PROMOTION_FLANKING1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -6971,6 +7307,10 @@
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -7177,6 +7517,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -7402,6 +7746,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -7659,6 +8007,10 @@
 					<PromotionType>PROMOTION_DRILL2</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -7906,6 +8258,10 @@
 					<PromotionType>PROMOTION_URBAN_COMBAT2</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -8129,6 +8485,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_CITY_RAIDER2</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -8356,6 +8716,10 @@
 					<PromotionType>PROMOTION_DRILL3</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -8571,6 +8935,10 @@
 					<PromotionType>PROMOTION_CITY_GARRISON4</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -8783,6 +9151,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_CITY_GARRISON4</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -9023,6 +9395,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -9285,6 +9661,10 @@
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -9533,6 +9913,10 @@
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -9770,6 +10154,10 @@
 					<PromotionType>PROMOTION_PINCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -9999,6 +10387,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -10245,6 +10637,10 @@
 					<PromotionType>PROMOTION_LAND_TACTICS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -10471,6 +10867,10 @@
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -10681,6 +11081,10 @@
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_LAND_TACTICS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -10902,6 +11306,10 @@
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -11171,6 +11579,10 @@
 					<PromotionType>PROMOTION_SENTRY</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -11400,6 +11812,10 @@
 					<PromotionType>PROMOTION_LEADERSHIP</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -11612,6 +12028,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_DRILL2</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -11839,6 +12259,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_HIT_AND_RUN</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -12344,6 +12768,10 @@
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>				
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -12560,6 +12988,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_COVER</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -12796,6 +13228,10 @@
 					<PromotionType>PROMOTION_DRILL1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -13010,6 +13446,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_RAIDER</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -13239,6 +13679,10 @@
 					<PromotionType>PROMOTION_DRILL1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -13458,6 +13902,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_DRILL4</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -13705,6 +14153,10 @@
 					<PromotionType>PROMOTION_WARMTH2</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -13934,6 +14386,10 @@
 					<PromotionType>PROMOTION_SUPPRESIVE_FIRE</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -14137,6 +14593,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_ENGINEERCORPS3</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -14351,6 +14811,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -14618,6 +15082,10 @@
 					<PromotionType>PROMOTION_PATROLS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -14842,6 +15310,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_DRILL2</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -15082,6 +15554,10 @@
 					<PromotionType>PROMOTION_MARCH</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -15316,6 +15792,10 @@
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_COVER</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -15553,6 +16033,10 @@
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -15798,6 +16282,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_PINCH</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -16057,6 +16545,10 @@
 					<PromotionType>PROMOTION_RAIDER</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -16277,6 +16769,10 @@
 					<PromotionType>PROMOTION_CITY_GARRISON4</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -16478,6 +16974,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_PACIFICATION1</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -16684,6 +17184,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SIEGE_BOMBARDMENT2</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -16914,6 +17418,10 @@
 					<PromotionType>PROMOTION_SIEGE_BOMBARDMENT1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -17112,6 +17620,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SIEGE_BOMBARDMENT2</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -17330,6 +17842,10 @@
 					<PromotionType>PROMOTION_CITY_GARRISON1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -17546,6 +18062,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_LAND_TACTICS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -17817,6 +18337,10 @@
 					<PromotionType>PROMOTION_SENTRY</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -18052,6 +18576,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_DRILL4</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -18292,6 +18820,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_FORMATION</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -18548,6 +19080,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_RAIDER</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -18809,6 +19345,10 @@
 					<PromotionType>PROMOTION_DRILL1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -19040,6 +19580,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MERCENARY</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -19274,6 +19818,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_PILOT</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -19534,6 +20082,10 @@
 					<PromotionType>PROMOTION_TACTICS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -19769,6 +20321,10 @@
 					<PromotionType>PROMOTION_MEDIC1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -19984,6 +20540,10 @@
 					<PromotionType>PROMOTION_DRILL4</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -20189,6 +20749,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -20426,6 +20990,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MARCH</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -20690,6 +21258,10 @@
 					<PromotionType>PROMOTION_MOBILITY</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -20905,8 +21477,8 @@
 				<UnitCombatMod>
 					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 					<iUnitCombatMod>25</iUnitCombatMod>
-				</UnitCombatMod>
-			</UnitCombatMods>
+				</UnitCombatMod>							
+			</UnitCombatMods>			
 			<UnitCombatCollateralImmunes/>
 			<DomainMods/>
 			<BonusProductionModifiers/>
@@ -20953,7 +21525,11 @@
 				<FreePromotion>
 					<PromotionType>PROMOTION_COMMANDO</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
+				</FreePromotion>			
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>				
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -21203,6 +21779,10 @@
 					<PromotionType>PROMOTION_CITY_RAIDER1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -21411,6 +21991,10 @@
 					<PromotionType>PROMOTION_NAVIGATION1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -21612,6 +22196,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_DRILL1</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -21826,6 +22414,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SHOCK</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -22051,6 +22643,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SENTRY</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -22291,6 +22887,10 @@
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -22502,6 +23102,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_DRILL2</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -22775,6 +23379,10 @@
 					<PromotionType>PROMOTION_TACTICS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -22991,6 +23599,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MERCENARY</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -23226,6 +23838,10 @@
 					<PromotionType>PROMOTION_FLANKING1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -23449,6 +24065,10 @@
 					<PromotionType>PROMOTION_DRILL2</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -23652,6 +24272,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_COMMANDO</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -23873,6 +24497,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_RIVER_COMBAT</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -24123,6 +24751,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -24379,6 +25011,10 @@
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -24622,6 +25258,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -24871,6 +25511,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_COMBAT1</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -25124,6 +25768,10 @@
 					<PromotionType>PROMOTION_RAIDER</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -25328,6 +25976,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_CITY_GARRISON4</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -25604,6 +26256,10 @@
 					<PromotionType>PROMOTION_FORMATION</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -25839,6 +26495,10 @@
 					<PromotionType>PROMOTION_PACIFICATION1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -26071,6 +26731,10 @@
 					<PromotionType>PROMOTION_HIT_AND_RUN</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -26283,6 +26947,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_LEADERSHIP</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -26506,6 +27174,10 @@
 					<PromotionType>PROMOTION_LOOSE_FORMATION</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -26701,7 +27373,12 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<FreePromotions/>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
@@ -26915,7 +27592,12 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<FreePromotions/>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
 		</UnitInfo>
@@ -27126,6 +27808,14 @@
 				</FreePromotion>				
 				<FreePromotion>
 					<PromotionType>PROMOTION_LEADERSHIP</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_GLORIOUS</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -27345,6 +28035,10 @@
 					<PromotionType>PROMOTION_HIT_AND_RUN</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEARSOME</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>				
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>

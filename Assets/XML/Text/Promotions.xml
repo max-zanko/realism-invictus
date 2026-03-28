@@ -1558,5 +1558,15 @@
 		<Tag>TXT_KEY_PROMOTION_WORLD6</Tag>
 		<English>Armored Leviathan</English>
 		<German>Gepanzerter Leviathan</German>
-	</TEXT>		
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FEARSOME</Tag>
+		<English>Fearsome Reputation</English>
+		<German>Furchteinflößender Ruf</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GLORIOUS</Tag>
+		<English>Glorious Traditions</English>
+		<German>Glorreiche Traditionen</German>
+	</TEXT>	
 </Civ4GameText>

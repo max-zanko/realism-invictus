@@ -2402,6 +2402,10 @@ m_iExtraBarbarianMaxXPValue(0),
 m_iExtraBarbarianCombatModifier(0),
 // MOD - END - Extra Barbarian Combat Modifier
 m_iKamikazePercent(0),
+// MOD - START - Aid and Detriments
+m_iAidType(NO_AID),
+m_iDetrimentType(NO_DETRIMENT),
+// MOD - END - Aid and Detriments
 // MOD - START - Relation Caching
 m_iNumRelatedDomains(0),
 m_iNumRelatedTerrains(0),
@@ -2705,6 +2709,18 @@ int CvPromotionInfo::getKamikazePercent() const
 {
 	return m_iKamikazePercent;
 }
+
+// MOD - START - Aid and Detriments
+int CvPromotionInfo::getAidType() const
+{
+	return m_iAidType;
+}
+
+int CvPromotionInfo::getDetrimentType() const
+{
+	return m_iDetrimentType;
+}
+// MOD - END - Aid and Detriments
 
 // MOD - START - Relation Caching
 int CvPromotionInfo::getNumRelatedDomains() const
@@ -3242,6 +3258,13 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - END - Extra Barbarian Combat Modifier
 	pXML->GetChildXmlValByName(&m_iKamikazePercent, "iKamikazePercent");
 
+	// MOD - START - Aid and Detriments
+	m_szAidType = "NONE";
+	pXML->GetChildXmlValByName(m_szAidType, "AidType");
+	m_szDetrimentType = "NONE";
+	pXML->GetChildXmlValByName(m_szDetrimentType, "DetrimentType");
+	// MOD - END - Aid and Detriments
+
 	pXML->SetVariableListTagPair(&m_piTerrainAttackPercent, "TerrainAttacks", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
 	pXML->SetVariableListTagPair(&m_piTerrainDefensePercent, "TerrainDefenses", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
 	pXML->SetVariableListTagPair(&m_piFeatureAttackPercent, "FeatureAttacks", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
@@ -3278,6 +3301,19 @@ bool CvPromotionInfo::readPass2(CvXMLLoadUtility* pXML)
 ** K-Mod end
 */
 
+	return true;
+}
+
+// MOD - START - Aid
+bool CvPromotionInfo::readPass3()
+{
+	m_iAidType = GC.getInfoTypeForString(m_szAidType);
+	m_szAidType.clear();
+	// MOD - END - Aid
+	// MOD - START - Detriments
+	m_iDetrimentType = GC.getInfoTypeForString(m_szDetrimentType);
+	m_szDetrimentType.clear();
+	// MOD - END - Detriments
 	return true;
 }
 

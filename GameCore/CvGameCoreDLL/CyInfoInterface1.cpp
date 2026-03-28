@@ -189,6 +189,10 @@ void CyInfoPythonInterface1()
 		.def("getExtraBarbarianCombatModifier", &CvPromotionInfo::getExtraBarbarianCombatModifier, "int ()")
 		// MOD - END - Extra Barbarian Combat Modifier
 		.def("getKamikazePercent", &CvPromotionInfo::getKamikazePercent, "int ()")
+		// MOD - START - Aid and Detriments
+		.def("getAidType", &CvPromotionInfo::getAidType, "int ()")
+		.def("getDetrimentType", &CvPromotionInfo::getDetrimentType, "int ()")
+		// MOD - END - Aid and Detriments
 		// MOD - START - Relation Caching
 		.def("getNumRelatedDomains", &CvPromotionInfo::getNumRelatedDomains, "int ()")
 		.def("getNumRelatedTerrains", &CvPromotionInfo::getNumRelatedTerrains, "int ()")

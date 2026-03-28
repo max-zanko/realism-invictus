@@ -751,20 +751,22 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	LoadGlobalClassInfo(GC.getAnimationCategoryInfo(), "CIV4AnimationInfos", "Units", "Civ4AnimationInfos/AnimationCategories/AnimationCategory", false);
 	LoadGlobalClassInfo(GC.getAnimationPathInfo(), "CIV4AnimationPathInfos", "Units", "Civ4AnimationPathInfos/AnimationPaths/AnimationPath", false);
 	LoadGlobalClassInfo(GC.getPromotionInfo(), "CIV4PromotionInfos", "Units", "Civ4PromotionInfos/PromotionInfos/PromotionInfo", true, &CvDLLUtilityIFaceBase::createPromotionInfoCacheObject);
-	// MOD - START - Aid
+	// MOD - START - Aid and Detriments
 	LoadGlobalClassInfo(GC.getAidInfo(), "CIV4AidInfos", "Units", "Civ4AidInfos/AidInfos/AidInfo", true);
 	for (int i=0; i < GC.getNumAidInfos(); ++i)
 	{
 		GC.getAidInfo((AidTypes)i).readPass3();
 	}
-	// MOD - END - Aid
-	// MOD - START - Detriments
     LoadGlobalClassInfo(GC.getDetrimentInfo(), "CIV4DetrimentInfos", "Units", "Civ4DetrimentInfos/DetrimentInfos/DetrimentInfo", true);
 	for (int i=0; i < GC.getNumDetrimentInfos(); ++i)
 	{
 		GC.getDetrimentInfo((DetrimentTypes)i).readPass3();
 	}
-	// MOD - END - Detriments
+	for (int i=0; i < GC.getNumPromotionInfos(); ++i)
+	{
+		GC.getPromotionInfo((PromotionTypes)i).readPass3();
+	}
+	// MOD - END - Aid and Detriments
 	// MOD - START - Congestion
     LoadGlobalClassInfo(GC.getCongestionInfo(), "CIV4CongestionInfos", "Units", "Civ4CongestionInfos/CongestionInfos/CongestionInfo", false);
 	// MOD - END - Congestion

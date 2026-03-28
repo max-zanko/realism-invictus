@@ -659,6 +659,10 @@ public:
 	int getExtraBarbarianCombatModifier() const; // Exposed to Python
 	// MOD - END - Extra Barbarian Combat Modifier
 	int getKamikazePercent() const;				// Exposed to Python
+	// MOD - START - Aid and Detriments
+	int getAidType() const; // Exposed to Python
+	int getDetrimentType() const; // Exposed to Python
+	// MOD - END - Aid and Detriments
 	// MOD - START - Relation Caching
 	int getNumRelatedDomains() const; // Exposed to Python
 	int getNumRelatedTerrains() const; // Exposed to Python
@@ -716,6 +720,9 @@ public:
 	#endif
 	bool read(CvXMLLoadUtility* pXML);
 	bool readPass2(CvXMLLoadUtility* pXML);
+	// MOD - START - Aid
+	bool readPass3();
+	// MOD - END - Aid
 
 	// MOD - START - Relation Caching
 	void cacheRelations();
@@ -769,6 +776,12 @@ protected:
 	int m_iExtraBarbarianCombatModifier;
 	// MOD - END - Extra Barbarian Combat Modifier
 	int m_iKamikazePercent;
+	// MOD - START - Aid and Detriments
+	int m_iAidType;
+	CvString m_szAidType;
+	int m_iDetrimentType;
+	CvString m_szDetrimentType;
+	// MOD - END - Aid and Detriments
 	// MOD - START - Relation Caching
 	int m_iNumRelatedDomains;
 	int m_iNumRelatedTerrains;
