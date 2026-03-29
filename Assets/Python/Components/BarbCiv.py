@@ -27,7 +27,7 @@ class BarbCiv:
 		self.iWorker		= gc.getInfoTypeForString("UNITCLASS_WORKER")
 		self.iSettler		= gc.getInfoTypeForString("UNITCLASS_SETTLER")
 		self.cityRadius = 15 ## for new barbarian settles, this is the maximum distance from the capital for other cities to join in
-		self.newWorldChange = 1000 ## The chance to settle in the New World (and elsewhere once all civs on a continent know Shipyards) will be divided by this number
+		self.newWorldChange = 1000 ## The chance to settle in the New World (and elsewhere once all civs on a continent are in Renaissance) will be divided by this number
 		self.newWorldMax = 10
 		self.LOG_BARB_SETTLE = True ## popup alert when new civ is formed from barb cities
 		self.LOG_DEBUG = False  ## enable debug log and functions
@@ -142,7 +142,7 @@ class BarbCiv:
 				iCountAll = 0
 				iCountRen = 0
 
-				# If all civs on the landmass know Shipyards, we're likely in the New World	
+				# If all civs on the landmass are at least in the Renaissance era, we're likely in the New World	
 				if maxListPop > 0:
 					for iPlayer in xrange(gc.getMAX_PLAYERS()): 
 						pPlayer = gc.getPlayer(iPlayer)
@@ -150,7 +150,7 @@ class BarbCiv:
 							if (barbCityTree[maxListIdx][0].GetCy().area().getCitiesPerPlayer(iPlayer) > 0):
 								if (iPlayer != gc.getBARBARIAN_PLAYER()):
 									iCountAll += 1
-									if (gc.getTeam(pPlayer.getTeam()).isHasTech(gc.getInfoTypeForString("TECH_SHIPYARDS"))):
+									if pPlayer.getCurrentEra() > 2:
 										iCountRen += 1
 					if ((iCountAll > 0) and (iCountAll == iCountRen)):
 						bNewWorld = True

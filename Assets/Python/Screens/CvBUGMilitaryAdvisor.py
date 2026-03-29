@@ -1059,7 +1059,7 @@ class CvMilitaryAdvisor:
 			iGroupID += 1
 			bGroup1Selected = iGroupID in self.selectedGroups
 			szDescription = group1.group.title + u" (%d)" % len(units1)
-			szDescription = u"   <b>" + szDescription + u"</b>"
+			szDescription = u"<b>" + szDescription + u"</b>"
 			if (bGroup1Selected):
 				szDescription = u"   <u>" + szDescription + u"</u>"
 			else:
