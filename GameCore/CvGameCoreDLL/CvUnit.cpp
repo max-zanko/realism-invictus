@@ -13640,6 +13640,40 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 			changeExtraDomainModifier(((DomainTypes)iI), (kPromotion.getDomainModifierPercent(iI) * iChange));
 		}
 
+		// MOD - START - Aid and Detriments
+		{
+			AidTypes ePromoAid = (AidTypes)kPromotion.getAidType();
+			if (ePromoAid != NO_AID)
+			{
+				CvPlot* pPlot = plot();
+				if (pPlot != NULL && pPlot->isValidDomainForLocation(*this))
+				{
+					pPlot->changeAidSuppliedFromPlot(getTeam(), ePromoAid, iChange);
+				}
+			}
+		}
+
+		{
+			DetrimentTypes ePromoDetriment = (DetrimentTypes)kPromotion.getDetrimentType();
+			if (ePromoDetriment != NO_DETRIMENT)
+			{
+				CvPlot* pPlot = plot();
+				if (pPlot != NULL && pPlot->isValidDomainForLocation(*this))
+				{
+					CvTeam& kTeam = GET_TEAM(getTeam());
+					for (int iI = 0; iI < MAX_TEAMS; iI++)
+					{
+						TeamTypes eAffectedTeam = (TeamTypes)iI;
+						if (GET_TEAM(eAffectedTeam).isAlive() && kTeam.isAtWar(eAffectedTeam))
+						{
+							pPlot->changeDetrimentSuppliedFromPlot(eAffectedTeam, ePromoDetriment, iChange);
+						}
+					}
+				}
+			}
+		}
+		// MOD - END - Aid and Detriments
+
 		if (IsSelected())
 		{
 			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);

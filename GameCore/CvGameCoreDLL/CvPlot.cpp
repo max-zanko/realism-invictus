@@ -9857,6 +9857,8 @@ void CvPlot::changeDetrimentAmount(TeamTypes eAffectedTeam, DetrimentTypes eDetr
 		}
 
 		m_apaiTeamDetrimentAmount[eAffectedTeam][eDetriment] += iChange;
+		short iNewDetriment = m_apaiTeamDetrimentAmount[eAffectedTeam][eDetriment];
+		m_apaiTeamDetrimentAmount[eAffectedTeam][eDetriment] = std::max((short)0, iNewDetriment);
 
 		FAssertMsg(m_apaiTeamDetrimentAmount[eAffectedTeam][eDetriment] >= 0, "Team detriment amount is expected to be non-negative (invalid value)");
 	}
