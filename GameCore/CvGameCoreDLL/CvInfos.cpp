@@ -10549,6 +10549,7 @@ m_bPrereqNoReligion(false),
 m_bCenterInCity(false),
 m_bStateReligion(false),
 m_bAllowsNukes(false),
+m_bVassalStateTrading(false),
 // MOD - START - Unlimited Conscription
 m_bGlobalUnlimitedConscript(false),
 // MOD - END - Unlimited Conscription
@@ -11869,6 +11870,11 @@ bool CvBuildingInfo::isAllowsNukes() const
 	return m_bAllowsNukes;
 }
 
+bool CvBuildingInfo::isVassalStateTrading() const
+{
+	return m_bVassalStateTrading;
+}
+
 // MOD - START - Unlimited Conscription
 bool CvBuildingInfo::isGlobalUnlimitedConscript() const
 {
@@ -13176,6 +13182,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bCenterInCity);
 	stream->Read(&m_bStateReligion);
 	stream->Read(&m_bAllowsNukes);
+	stream->Read(&m_bVassalStateTrading);
 	// MOD - START - Unlimited Conscription
 	stream->Read(&m_bGlobalUnlimitedConscript);
 	// MOD - END - Unlimited Conscription
@@ -13941,6 +13948,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bCenterInCity);
 	stream->Write(m_bStateReligion);
 	stream->Write(m_bAllowsNukes);
+	stream->Write(m_bVassalStateTrading);
 	// MOD - START - Unlimited Conscription
 	stream->Write(m_bGlobalUnlimitedConscript);
 	// MOD - END - Unlimited Conscription
@@ -14466,6 +14474,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bGovernmentCenter, "bGovernmentCenter");
 	pXML->GetChildXmlValByName(&m_bGoldenAge, "bGoldenAge");
 	pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
+	pXML->GetChildXmlValByName(&m_bVassalStateTrading, "bVassalStateTrading");
 	// MOD - START - Unlimited Conscription
 	pXML->GetChildXmlValByName(&m_bGlobalUnlimitedConscript, "bGlobalUnlimitedConscript");
 	// MOD - END - Unlimited Conscription

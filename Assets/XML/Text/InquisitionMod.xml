@@ -23,7 +23,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_REMOVE_RELIGION_HELP</Tag>
 		<English>This order will consume the [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] unit but removes a religion from the target city.</English>
-		<German>Dieser Befehl wird die Einheit [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] auflösen, aber die ausgewählte Religion aus der Stadt entfernen.</German>
+		<German>Dieser Befehl wird die Einheit [COLOR_UNIT_TEXT]Inquisitor[COLOR_REVERT] aufl&#246;sen, aber die ausgew&#228;hlte Religion aus der Stadt entfernen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_REMOVE_RELIGION</Tag>
@@ -33,7 +33,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_MEMORY_REMOVED_RELIGION_FROM_CITY</Tag>
 		<English>"You removed a religion from one of our cities"</English>
-		<German>"Sie haben eine Religion aus einer Ihrer Städte vertrieben"</German>
+		<German>"Sie haben eine Religion aus einer Ihrer St&#228;dte vertrieben"</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MEMORY_REMOVED_STATE_RELIGION</Tag>
@@ -44,7 +44,7 @@
 		<Tag>TXT_KEY_UNIT_JEWISH_INQUISITOR</Tag>
 		<English>Jewish Inquisitor</English>
 		<German>
-			<Text>Inquisitor (jüdisch)</Text>
+			<Text>Inquisitor (j&#252;disch)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

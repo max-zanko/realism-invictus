@@ -59,12 +59,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_CIVIL_SERVICE</Tag>
 		<English>U.N. Resolution A/RES/21725 A#3 12.423.5 (III/IIa/bis) "Universal Declaration of Regulation of Maintenance of Procedure on which all further Procedures for Establisment of Declarations, Acts, Resolutions etc. are henceforth to be based (see paragraphs 1.1, 1.2, 1.5-1.8, 1.11)" (Global Civic - Civil Service)</English>
-		<German>U.N. Resolution A/RES/21725 A #3 $12 Abs. 423 Sec. 5 (III/IIa/bis) "Allgemeiner Erkl&#228;rung f&#252;r die Regulation der Aufrechterhaltung von Verfahren, von denen sich alle weiteren Verfahren f&#252;r die Einrichtung von Erkl&#228;rungn, Gesetzen, Resolutionen, usw. von nun an abzuleiten haben. (siehe &#167;1, &#167;2.1, &#167;2.5-2.8, &#167;2.11, &#167;381.1b)" (Globale Staatsform - Öffentlicher Dienst)</German>
+		<German>U.N. Resolution A/RES/21725 A #3 $12 Abs. 423 Sec. 5 (III/IIa/bis) "Allgemeiner Erkl&#228;rung f&#252;r die Regulation der Aufrechterhaltung von Verfahren, von denen sich alle weiteren Verfahren f&#252;r die Einrichtung von Erkl&#228;rungn, Gesetzen, Resolutionen, usw. von nun an abzuleiten haben. (siehe &#167;1, &#167;2.1, &#167;2.5-2.8, &#167;2.11, &#167;381.1b)" (Globale Staatsform - &#214;ffentlicher Dienst)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_BUREAUCRACY</Tag>
 		<English>U.N. Resolution A/RES/21725 A#3 12.423.5 (III/IIa/ter) "Universal Declaration of Regulation of Maintenance of Procedure on which all further Procedures for Establisment of Declarations, Acts, Resolutions etc. are henceforth to be based (see paragraphs 1.1, 1.2, 1.5-1.8, 1.11)" (Global Civic - Civil Service)</English>
-		<German>U.N. Resolution A/RES/21725 A #3 $12 Abs. 423 Sec. 5 (III/IIa/bis) "Allgemeiner Erkl&#228;rung f&#252;r die Regulation der Aufrechterhaltung von Verfahren, von denen sich alle weiteren Verfahren f&#252;r die Einrichtung von Erkl&#228;rungn, Gesetzen, Resolutionen, usw. von nun an abzuleiten haben. (siehe &#167;1, &#167;2.1, &#167;2.5-2.8, &#167;2.11, &#167;381.1b)" (Globale Staatsform - Bürokratie)</German>
+		<German>U.N. Resolution A/RES/21725 A #3 $12 Abs. 423 Sec. 5 (III/IIa/bis) "Allgemeiner Erkl&#228;rung f&#252;r die Regulation der Aufrechterhaltung von Verfahren, von denen sich alle weiteren Verfahren f&#252;r die Einrichtung von Erkl&#228;rungn, Gesetzen, Resolutionen, usw. von nun an abzuleiten haben. (siehe &#167;1, &#167;2.1, &#167;2.5-2.8, &#167;2.11, &#167;381.1b)" (Globale Staatsform - B&#252;rokratie)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_ARISTOCRACY</Tag>
@@ -114,7 +114,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_EMANCIPATION</Tag>
 		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on the Elimination of All Forms of Enforced Social Inequalities" (Global Civic - Free Commoners)</English>
-		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Freie Bürger)</German>
+		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Freie B&#252;rger)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_PROLETARIAT</Tag>
@@ -189,7 +189,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_MONASTICISM</Tag>
 		<English>U.N. Resolution A/RES/36/52.1 "Declaration on the Establishment and Protection of Monasteries and Missionaries" (Global Civic - Monasticism)</English>
-		<German>U.N. Resolution (Globale Staatsform - Mönchtum)</German>
+		<German>U.N. Resolution (Globale Staatsform - M&#246;nchtum)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_MILITANCY</Tag>
@@ -209,7 +209,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_CULT_OF_PERSONNALITY</Tag>
 		<English>U.N. Resolution A/RES/36/57 "Declaration on the Highness of the Supreme Leader" (Global Civic - Cult of Personnality)</English>
-		<German>U.N. Resolution (Globale Staatsform - Kult der Persönlichkeit)</German>
+		<German>U.N. Resolution (Globale Staatsform - Kult der Pers&#246;nlichkeit)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_SECRETARY_GENERAL</Tag>
@@ -234,7 +234,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_CHAIRMAN</Tag>
 		<English>Elect the chairman of Communist International</English>
-		<German>Den Vorsitzenden der Kommunistischen Internationale wählen</German>
+		<German>Den Vorsitzenden der Kommunistischen Internationale w&#228;hlen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_WORLD_REVOLUTION</Tag>
@@ -259,7 +259,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DIPLO_VOTE_CIVIC</Tag>
 		<English>[ICON_BULLET]Requires %s1 to qualify for voting</English>
-		<German>[ICON_BULLET]Benötigt %s1, um sich für die Abstimmung zu qualifizieren</German>
+		<German>[ICON_BULLET]Ben&#246;tigt %s1, um sich f&#252;r die Abstimmung zu qualifizieren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_BONUS_APPEARANCE</Tag>
@@ -334,7 +334,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_GLADIATOR_MESSAGE</Tag>
 		<English>A recently captured slave is the new crowd favourite in the Colosseum!</English>
-		<German>Ein kürzlich gefangener Sklave ist der neue Publikumsliebling im Kolosseum!</German>
+		<German>Ein k&#252;rzlich gefangener Sklave ist der neue Publikumsliebling im Kolosseum!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_SLAVE_FREE_MESSAGE</Tag>
@@ -369,12 +369,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNITCOMBAT_MOUNTED_LIGHT</Tag>
 		<English>Ranged Mounted Units</English>
-		<German>Berittene Fernkämpfer</German>
+		<German>Berittene Fernk&#228;mpfer</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNITCOMBAT_MOUNTED</Tag>
 		<English>Charge Mounted Units</English>
-		<German>Berittene Nahkämpfer</German>
+		<German>Berittene Nahk&#228;mpfer</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_SAILING_SHIP</Tag>
@@ -450,14 +450,14 @@
 	<TEXT>
 		<Tag>TXT_KEY_DISTINCTIVE_UNIT</Tag>
 		<English>Distinctive Unit for [LINK=literal]%s1_civ[\LINK]</English>
-		<German>Einzigartige Einheit für [LINK=literal]%s1_civ[\LINK]</German>
+		<German>Einzigartige Einheit f&#252;r [LINK=literal]%s1_civ[\LINK]</German>
 	</TEXT>
 	<!-- MOD - END - Unique Units -->
 	<!-- MOD - START - Unique Buildings -->
 	<TEXT>
 		<Tag>TXT_KEY_DISTINCTIVE_BUILDING</Tag>
 		<English>Distinctive Building for [LINK=literal]%s1_civ[\LINK]</English>
-		<German>Einzigartiges Gebäude für [LINK=literal]%s1_civ[\LINK]</German>
+		<German>Einzigartiges Geb&#228;ude f&#252;r [LINK=literal]%s1_civ[\LINK]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_DISTINCTIVE_NEXT</Tag>
@@ -479,7 +479,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNIQUE_IMPROVEMENT_FOR</Tag>
 		<English>Unique Improvement for [LINK=literal]%s1_civ[\LINK]</English>
-		<German>Einzigartige Verbesserung für [LINK=literal]%s1_civ[\LINK]</German>
+		<German>Einzigartige Verbesserung f&#252;r [LINK=literal]%s1_civ[\LINK]</German>
 	</TEXT>
 	<!-- MOD - END - Unique Improvements -->
 	<!-- MOD - START - Improved Civilopedia -->
@@ -609,13 +609,13 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_CAMP_TIMBER</Tag>
 		<English>Build a [LINK=IMPROVEMENT_CAMP_TIMBER]Logging Camp[\LINK]</English>
-		<German>[LINK=IMPROVEMENT_CAMP_TIMBER]Holzfällerlager[\LINK] bauen</German>
+		<German>[LINK=IMPROVEMENT_CAMP_TIMBER]Holzf&#228;llerlager[\LINK] bauen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_CAMP_TIMBER</Tag>
 		<English>Logging Camp</English>
 		<German>
-			<Text>Holzfällerlager</Text>
+			<Text>Holzf&#228;llerlager</Text>
 			<Gender>female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -637,13 +637,13 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_CAMP_FUR</Tag>
 		<English>Build a [LINK=IMPROVEMENT_CAMP_FUR]Trapper's Lodge[\LINK]</English>
-		<German>[LINK=IMPROVEMENT_CAMP_FUR]Fallenlegerhütte[\LINK] bauen</German>
+		<German>[LINK=IMPROVEMENT_CAMP_FUR]Fallenlegerh&#252;tte[\LINK] bauen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_CAMP_FUR</Tag>
 		<English>Trapper Lodge</English>
 		<German>
-			<Text>Fallenlegerhütte</Text>
+			<Text>Fallenlegerh&#252;tte</Text>
 			<Gender>female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -651,13 +651,13 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_HUNTER_GATHER_CAMP</Tag>
 		<English>Build a [LINK=IMPROVEMENT_HUNTER_GATHER_CAMP]Hunter-Gatherer's Camp[\LINK]</English>
-		<German>[LINK=IMPROVEMENT_HUNTER_GATHER_CAMP]Jäger-Sammler-Lager[\LINK] bauen</German>
+		<German>[LINK=IMPROVEMENT_HUNTER_GATHER_CAMP]J&#228;ger-Sammler-Lager[\LINK] bauen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_HUNTER_GATHER_CAMP</Tag>
 		<English>Hunter-Gatherer Camp</English>
 		<German>
-			<Text>Jäger-Sammler-Lager</Text>
+			<Text>J&#228;ger-Sammler-Lager</Text>
 			<Gender>female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -791,13 +791,13 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_DYE_CULTIVATION</Tag>
 		<English>Build a [LINK=IMPROVEMENT_DYE_CULTIVATION]Dye Works[\LINK]</English>
-		<German>[LINK=IMPROVEMENT_DYE_CULTIVATION]Färberei[\LINK] errichten</German>
+		<German>[LINK=IMPROVEMENT_DYE_CULTIVATION]F&#228;rberei[\LINK] errichten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_DYE_CULTIVATION</Tag>
 		<English>Dye Works</English>
 		<German>
-			<Text>Färberei</Text>
+			<Text>F&#228;rberei</Text>
 			<Gender>female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1145,7 +1145,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_WELL</Tag>
 		<English>Build a [LINK=IMPROVEMENT_WELL_GAS]Oil Well[\LINK]</English>
-		<German>Build a [LINK=IMPROVEMENT_WELL_GAS]Öl-Tiefpumpe[\LINK]</German>
+		<German>Build a [LINK=IMPROVEMENT_WELL_GAS]&#214;l-Tiefpumpe[\LINK]</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_WELL_GAS</Tag>
@@ -1160,7 +1160,7 @@
 		<Tag>TXT_KEY_IMPROVEMENT_WELL</Tag>
 		<English>Oil Well</English>
 		<German>
-			<Text>Öl-Tiefpumpe</Text>
+			<Text>&#214;l-Tiefpumpe</Text>
 			<Gender>female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1183,7 +1183,7 @@
 		<Tag>TXT_KEY_IMPROVEMENT_OFFSHORE_PLATFORM</Tag>
 		<English>Offshore Oil Platform</English>
 		<German>
-			<Text>Öl-Bohrplattform</Text>
+			<Text>&#214;l-Bohrplattform</Text>
 			<Gender>female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1314,7 +1314,7 @@
 		<Tag>TXT_KEY_IMPROVEMENT_PANNING_SITE_LARGE</Tag>
 		<English>Gold Panning Site (Large)</English>
 		<German>
-			<Text>Gold-Schwenk-Platz (Groß)</Text>
+			<Text>Gold-Schwenk-Platz (Gro&#223;)</Text>
 			<Gender>female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1476,7 +1476,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_CONVERTER_DEACTIVATED</Tag>
 		<English>[NUM2:A:Some] %s2_BuildingName in %s1_cityName stopped working because of a %s3_BonusName shortage.</English>
-		<German>[NUM2:A:Some] %s2_BuildingName in %s1_cityName hörte auf zu arbeiten wegen eines Mangels an %s3_BonusName.</German>
+		<German>[NUM2:A:Some] %s2_BuildingName in %s1_cityName h&#246;rte auf zu arbeiten wegen eines Mangels an %s3_BonusName.</German>
 	</TEXT>
 	<!-- MOD - START - Era Effects -->
 	<TEXT>
@@ -1507,12 +1507,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_ERA_HEALTHINESS</Tag>
 		<English>+%d1_Change[ICON_HEALTHY]: "We are healthier thanks to our scientific advancements!"</English>
-		<German>+%d1_Change[ICON_HEALTHY]: "Wir leben gesünder dank unserer wissenschaftlichen Fortschritte!"</German>
+		<German>+%d1_Change[ICON_HEALTHY]: "Wir leben ges&#252;nder dank unserer wissenschaftlichen Fortschritte!"</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ERA_UNHEALTHINESS</Tag>
 		<English>+%d1_Change[ICON_UNHEALTHY]: "We are not as healthy as our rural ancestors!"</English>
-		<German>+%d1_Change[ICON_UNHEALTHY]: "Wir leben nicht so gesund wie unsere ländlichen Vorfahren!"</German>
+		<German>+%d1_Change[ICON_UNHEALTHY]: "Wir leben nicht so gesund wie unsere l&#228;ndlichen Vorfahren!"</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ERA_SPLASH_HEALTHINESS</Tag>
@@ -1529,12 +1529,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_REQUIRES_POWER</Tag>
 		<English>[COLOR_WARNING_TEXT]Requires Power[COLOR_REVERT]</English>
-		<German>[COLOR_WARNING_TEXT]Benötigt Energie[COLOR_REVERT]</German>
+		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt Energie[COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_REQUIRES_HOLY_CITY</Tag>
 		<English>[COLOR_WARNING_TEXT]Requires %F1_RelIcon Holy City[COLOR_REVERT]</English>
-		<German>[COLOR_WARNING_TEXT]Benötigt %F1_RelIcon Heilige Stadt[COLOR_REVERT]</German>
+		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt %F1_RelIcon Heilige Stadt[COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INACTIVE_WITHOUT_CIVIC</Tag>
@@ -1545,12 +1545,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_REQUIRES_NO_RELIGION</Tag>
 		<English>[COLOR_WARNING_TEXT]Requires not having a State [ICON_RELIGION][COLOR_REVERT]</English>
-		<German>[COLOR_WARNING_TEXT]Benötigt keine Staatsreligion [ICON_RELIGION][COLOR_REVERT]</German>
+		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt keine Staatsreligion [ICON_RELIGION][COLOR_REVERT]</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_REQUIRES_SPECIFIC_STATE_RELIGION</Tag>
 		<English>[COLOR_WARNING_TEXT]Requires [LINK=literal]%s1_Name[\LINK] as State [ICON_RELIGION][COLOR_REVERT]</English>
-		<German>[COLOR_WARNING_TEXT]Benötigt [LINK=literal]%s1_Name[\LINK] als Staatsreligion [ICON_RELIGION][COLOR_REVERT]</German>
+		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt [LINK=literal]%s1_Name[\LINK] als Staatsreligion [ICON_RELIGION][COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_NO_HEALTH_FROM_BONUS</Tag>
@@ -1686,7 +1686,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_AMPHIBIOUS_RESTRICTION_HELP</Tag>
 		<English>If enabled, units without the Amphibious promotion may not unload into hostile territory from transports that have moved on the current turn.</English>
-		<German>Wenn diese Option aktiviert ist, dürfen Einheiten ohne die Amphibious-Beförderung nicht von Transporten, die sich in der aktuellen Runde bewegt haben, in feindliches Territorium entladen.</German>
+		<German>Wenn diese Option aktiviert ist, d&#252;rfen Einheiten ohne die Amphibious-Bef&#246;rderung nicht von Transporten, die sich in der aktuellen Runde bewegt haben, in feindliches Territorium entladen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_NEW_WORLD</Tag>
@@ -1788,12 +1788,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_SUBJUGATION_END_MESSAGE</Tag>
 		<English>A permanent civil administration is established in %s1_City to replace the temporary one set up after conquest.</English>
-		<German>Eine permanente Zivilverwaltung wird in %s1_City eingerichtet, um die temporäre, die nach der Eroberung errichtet wurde, zu ersetzen.</German>
+		<German>Eine permanente Zivilverwaltung wird in %s1_City eingerichtet, um die tempor&#228;re, die nach der Eroberung errichtet wurde, zu ersetzen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BRIBE_END_MESSAGE</Tag>
 		<English>The corrupt elites in %s1_City no longer feel they owe us any special allegiance from previous bribes.</English>
-		<German>Die korrupten Eliten in %s1_City haben nicht mehr das Gefühl, dass sie uns wegen früherer Bestechungen eine besondere Treue schulden.</German>
+		<German>Die korrupten Eliten in %s1_City haben nicht mehr das Gef&#252;hl, dass sie uns wegen fr&#252;herer Bestechungen eine besondere Treue schulden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BRIBE_RIOT_MESSAGE</Tag>
@@ -1803,12 +1803,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_REPLACE_END_MESSAGE</Tag>
 		<English>The period of lenient governance in %s1_City is finally over. Production and gold penalties are removed.</English>
-		<German>Die Zeit der milden Regierungsführung in %s1_City ist endlich vorbei. Produktion- und Goldstrafen werden gestrichen.</German>
+		<German>Die Zeit der milden Regierungsf&#252;hrung in %s1_City ist endlich vorbei. Produktion- und Goldstrafen werden gestrichen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_REPLACE_RIOT_MESSAGE</Tag>
 		<English>The new governor of %s1_City was ultimately not enough to win the citizens over, as the rioting broke out again. So much for being nice to them.</English>
-		<German>Der neue Gouverneur von %s1_City war letztlich nicht genug, um die Bürger zu überzeugen, da die Unruhen wieder ausbrachen. So viel, um nett zu ihnen zu sein.</German>
+		<German>Der neue Gouverneur von %s1_City war letztlich nicht genug, um die B&#252;rger zu &#252;berzeugen, da die Unruhen wieder ausbrachen. So viel, um nett zu ihnen zu sein.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HARSH_END_MESSAGE</Tag>
@@ -1818,27 +1818,27 @@
 	<TEXT>
 		<Tag>TXT_KEY_HARSH_RIOT_MESSAGE</Tag>
 		<English>The oppression unleashed on %s1_City seems to have backfired, as the rioting broke out again. Have they no regard for their own lives?</English>
-		<German>Die Unterdrückung, die auf %s1_City entfesselt wurde, scheint nach hinten losgegangen zu sein, als die Unruhen wieder ausbrachen. Haben sie keine Rücksicht auf ihr eigenes Leben?</German>
+		<German>Die Unterdr&#252;ckung, die auf %s1_City entfesselt wurde, scheint nach hinten losgegangen zu sein, als die Unruhen wieder ausbrachen. Haben sie keine R&#252;cksicht auf ihr eigenes Leben?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SERMON_END_MESSAGE</Tag>
 		<English>The faithful of %s1_City have forgotten the lessons of the sermon.</English>
-		<German>Die Gläubigen von %s1_City haben die Lehren aus der Predigt vergessen.</German>
+		<German>Die Gl&#228;ubigen von %s1_City haben die Lehren aus der Predigt vergessen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SERMON_RIOT_MESSAGE</Tag>
 		<English>The sermon in %s1_City failed to touch citizens' hearts, as the rioting broke out again. Do only infidels live there?</English>
-		<German>Die Predigt in %s1_City konnte die Herzen der Bürger nicht berühren, da die Krawalle wieder ausbrachen. Leben dort nur Ungläubige?</German>
+		<German>Die Predigt in %s1_City konnte die Herzen der B&#252;rger nicht ber&#252;hren, da die Krawalle wieder ausbrachen. Leben dort nur Ungl&#228;ubige?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TAX_END_MESSAGE</Tag>
 		<English>The special tax arrangement for %s1_City has come to an end.</English>
-		<German>Die spezielle Steuerregelung für %s1_City ist beendet.</German>
+		<German>Die spezielle Steuerregelung f&#252;r %s1_City ist beendet.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TAX_RIOT_MESSAGE</Tag>
 		<English>The tax break for %s1_City failed to pacify it, as the rioting broke out again. Are they trying to haggle for paying even less?</English>
-		<German>Die Steuererleichterung für %s1_City konnte es nicht beruhigen, da die Unruhen erneut ausbrachen. Versuchen sie zu feilschen um noch weniger zu bezahlen?</German>
+		<German>Die Steuererleichterung f&#252;r %s1_City konnte es nicht beruhigen, da die Unruhen erneut ausbrachen. Versuchen sie zu feilschen um noch weniger zu bezahlen?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MARTIAL_END_MESSAGE</Tag>
@@ -1863,27 +1863,27 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROPAGANDA_END_MESSAGE</Tag>
 		<English>The citizens of %s1_City have forgotten our propaganda slogans.</English>
-		<German>Die Bürger von %s1_City haben unsere Propagandaslogans vergessen.</German>
+		<German>Die B&#252;rger von %s1_City haben unsere Propagandaslogans vergessen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROPAGANDA_RIOT_MESSAGE</Tag>
 		<English>The propaganda campaign in %s1_City was a miserable failure, as the rioting broke out again. This is what you get for choosing the lowest bidder.</English>
-		<German>Die Propagandakampagne in %s1_City war ein erbärmlicher Fehlschlag, als die Unruhen wieder ausbrachen. Das bekommen Sie, wenn Sie den günstigsten Bieter wählen.</German>
+		<German>Die Propagandakampagne in %s1_City war ein erb&#228;rmlicher Fehlschlag, als die Unruhen wieder ausbrachen. Das bekommen Sie, wenn Sie den g&#252;nstigsten Bieter w&#228;hlen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTONOMY_END_MESSAGE</Tag>
 		<English>The wide autonomy granted to %s1_City has been repealed.</English>
-		<German>Die große Autonomie, die %s1_City gewährt wurde, wurde aufgehoben.</German>
+		<German>Die gro&#223;e Autonomie, die %s1_City gew&#228;hrt wurde, wurde aufgehoben.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AUTONOMY_RIOT_MESSAGE</Tag>
 		<English>%s1_City just held an independence referendum, which the pro-independence party won and the rioting broke out again. When will this populist nonsense end?</English>
-		<German>%s1_City hat gerade ein Unabhängigkeitsreferendum abgehalten, das von der Unabhängigkeitspartei gewonnen wurde und die Ausschreitungen erneut ausbrachen. Wann wird dieser populistische Unsinn enden?</German>
+		<German>%s1_City hat gerade ein Unabh&#228;ngigkeitsreferendum abgehalten, das von der Unabh&#228;ngigkeitspartei gewonnen wurde und die Ausschreitungen erneut ausbrachen. Wann wird dieser populistische Unsinn enden?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RELIGION_SHOCK</Tag>
 		<English>The inhabitants of %s1_City doubt their beliefs upon hearing the news of %s2_Religion.</English>
-		<German>e Einwohner von %s1_City bezweifeln ihren Glauben, als sie die Nachricht von %s2_Religion hören.</German>
+		<German>e Einwohner von %s1_City bezweifeln ihren Glauben, als sie die Nachricht von %s2_Religion h&#246;ren.</German>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_UNIT_INTERCEPT_AIRCRAFT</Tag>
@@ -1923,43 +1923,43 @@
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_FENGAGE</Tag>
 		<English>Air Superiority</English>
-		<German>Jägereinsatz</German>
+		<German>J&#228;gereinsatz</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_FENGAGE_PEDIA</Tag>
 		<English>[H1]Air Superiority[\H1][PARAGRAPH:2]Air Superiority allows fighters to attack enemy fighters in the air.[PARAGRAPH:2]</English>
-		<German>[H1]]Jägereinsatz[\H1][PARAGRAPH:2]Jägereinsatz ermöglicht es Jägern, feindliche Jäger in der Luft oder am Boden anzugreifen.[PARAGRAPH:2]</German>
+		<German>[H1]]J&#228;gereinsatz[\H1][PARAGRAPH:2]J&#228;gereinsatz erm&#246;glicht es J&#228;gern, feindliche J&#228;ger in der Luft oder am Boden anzugreifen.[PARAGRAPH:2]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE</Tag>
 		<English>Air Superiority</English>
-		<German>Jägereinsatz</German>
+		<German>J&#228;gereinsatz</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE</Tag>
 		<English>Air Superiority</English>
-		<German>Jägereinsatz</German>
+		<German>J&#228;gereinsatz</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IS_FIGHTER_ENGAGE</Tag>
 		<English>Can be used for Air Superiority</English>
-		<German>Kann Jägereinsatz durchführen</German>
+		<German>Kann J&#228;gereinsatz durchf&#252;hren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE_HELP</Tag>
 		<English>&quot;Air Superiority&quot; allows fighters to attack enemy fighters in the air.</English>
-		<German>&quot;Jägereinsatz&quot; ermöglicht es Jägern, feindliche Jäger in der Luft oder am Boden anzugreifen</German>
+		<German>&quot;J&#228;gereinsatz&quot; erm&#246;glicht es J&#228;gern, feindliche J&#228;ger in der Luft oder am Boden anzugreifen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_FENGAGE</Tag>
 		<English>Air Superiority</English>
-		<German>Jägereinsatz</German>
+		<German>J&#228;gereinsatz</German>
 		<Finnish>Fighter Engagement</Finnish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_FENGAGE_HELP</Tag>
 		<English>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</English>
-		<German>Wählen Sie eine Jägereinheit, wählen Sie die Jägereinsatzmission und anschließend die feindliche Einheit, die angegriffen werden soll.</German>
+		<German>W&#228;hlen Sie eine J&#228;gereinheit, w&#228;hlen Sie die J&#228;gereinsatzmission und anschlie&#223;end die feindliche Einheit, die angegriffen werden soll.</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_ALLIANCES</Tag>
@@ -1969,7 +1969,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_ALLIANCES_HELP</Tag>
 		<English>Two civilizations can form a Military Alliance which works same as vanilla Defensive Pact, but can also be used offensively</English>
-		<German>Zwei Zivilisationen können ein Militärbündnis bilden, das genauso funktioniert wie ein Standard-Verteidigungspakt, aber auch offensiv eingesetzt werden kann</German>
+		<German>Zwei Zivilisationen k&#246;nnen ein Milit&#228;rb&#252;ndnis bilden, das genauso funktioniert wie ein Standard-Verteidigungspakt, aber auch offensiv eingesetzt werden kann</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT_ODDS</Tag>
@@ -1990,8 +1990,8 @@
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW_ODDS</Tag>
 		<English>A %s1_EnUName has withdrawn (odds: %s3_Odds%%) from combat with your %s2_UnitName.</English>
-		<French>L'unit&#233; de combat ennemie (%s1_EnUName) a fui le combat face &#224; votre %s2_UnitName; chances de survie étaient: %s3_Odds%%.</French>
-		<German>Eine Einheit %s1_EnUName hat im Kampf gegen Eure Einheit %s2_UnitName den R&#252;ckzug angetreten (Überlebenschance betrug %s3_Odds%%).</German>
+		<French>L'unit&#233; de combat ennemie (%s1_EnUName) a fui le combat face &#224; votre %s2_UnitName; chances de survie &#233;taient: %s3_Odds%%.</French>
+		<German>Eine Einheit %s1_EnUName hat im Kampf gegen Eure Einheit %s2_UnitName den R&#252;ckzug angetreten (&#220;berlebenschance betrug %s3_Odds%%).</German>
 		<Italian>L'unit&#224; nemica %s1_EnUName si &#232; ritirata  (prob. di sopravvivenza: %s3_Odds%%) dal combattimento contro la tua unit&#224; %s2_UnitName.</Italian>
 		<Spanish>[NUM1:Un:Una:Unos:Unas] %s1_EnUName se [NUM1:ha:ha:han:han] retirado (prob de supervivencia: %s3_Odds%%) del combate contra [NUM2:vuestro:vuestra:vuestros:vuestras] %s2_UnitName.</Spanish>
 	</TEXT>
@@ -2022,15 +2022,15 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AIR_COMBAT_LIMIT</Tag>
 		<English>[ICON_BULLET]Maximum %d1%% damage to enemy on air strike</English>
-		<French>[ICON_BULLET]D&#233;g&#226;ts de %d1%% maximum inflig&#233;s &#224; l'ennemi lors d'une frappe aérienne</French>
+		<French>[ICON_BULLET]D&#233;g&#226;ts de %d1%% maximum inflig&#233;s &#224; l'ennemi lors d'une frappe a&#233;rienne</French>
 		<German>[ICON_BULLET]Maximal %d1%% Angriffsschaden bei Luftangriff</German>
 		<Italian>[ICON_BULLET]Al massimo %d1%% di danni al nemico per attacco aereo</Italian>
-		<Spanish>[ICON_BULLET]Da&#241;o m&#225;ximo de %d1%% al enemigo en ataque aéreo</Spanish>
+		<Spanish>[ICON_BULLET]Da&#241;o m&#225;ximo de %d1%% al enemigo en ataque a&#233;reo</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AIR_COMBAT_LIMIT_LAND</Tag>
 		<English>[ICON_BULLET]Maximum %d1%% damage to enemy on ranged attack</English>
-		<French>[ICON_BULLET]D&#233;g&#226;ts de %d1%% maximum inflig&#233;s &#224; l'ennemi lors d'une attaque à distance</French>
+		<French>[ICON_BULLET]D&#233;g&#226;ts de %d1%% maximum inflig&#233;s &#224; l'ennemi lors d'une attaque &#224; distance</French>
 		<German>[ICON_BULLET]Maximal %d1%% Angriffsschaden bei Fernangriff</German>
 		<Italian>[ICON_BULLET]Al massimo %d1%% di danni al nemico per attacco a distanza</Italian>
 		<Spanish>[ICON_BULLET]Da&#241;o m&#225;ximo de %d1%% al enemigo en ataque a distancia</Spanish>
@@ -2041,7 +2041,7 @@
 		<French>[ICON_BULLET]Requiert une option de jeu de type "%s1_Name"</French>
 		<German>[ICON_BULLET]Erfordert Spieloption "%s1_Name"</German>
 		<Italian>[ICON_BULLET]Richiede l'opzione di gioco "%s1_Name"</Italian>
-		<Spanish>[ICON_BULLET]Requiere un opción de juego "%s1_Name"</Spanish>
+		<Spanish>[ICON_BULLET]Requiere un opci&#243;n de juego "%s1_Name"</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_OFF</Tag>
@@ -2049,7 +2049,7 @@
 		<French>[ICON_BULLET]Requiert aucune option de jeu de type "%s1_Name"</French>
 		<German>[ICON_BULLET]Erfordert keine Spieloption "%s1_Name"</German>
 		<Italian>[ICON_BULLET]Richiede nessuna opzione di gioco "%s1_Name"</Italian>
-		<Spanish>[ICON_BULLET]Requiere sin opción de juego "%s1_Name"</Spanish>
+		<Spanish>[ICON_BULLET]Requiere sin opci&#243;n de juego "%s1_Name"</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_ACTIVE</Tag>
@@ -2057,7 +2057,7 @@
 		<French>[COLOR_WARNING_TEXT][ICON_BULLET]Requiert une option de jeu de type "%s1_Name"[COLOR_REVERT]</French>
 		<German>[COLOR_WARNING_TEXT][ICON_BULLET]Erfordert Spieloption "%s1_Name"[COLOR_REVERT]</German>
 		<Italian>[COLOR_WARNING_TEXT][ICON_BULLET]Richiede l'opzione di gioco "%s1_Name"[COLOR_REVERT]</Italian>
-		<Spanish>[COLOR_WARNING_TEXT][ICON_BULLET]Requiere un opción de juego "%s1_Name"[COLOR_REVERT]</Spanish>
+		<Spanish>[COLOR_WARNING_TEXT][ICON_BULLET]Requiere un opci&#243;n de juego "%s1_Name"[COLOR_REVERT]</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_OFF_ACTIVE</Tag>
@@ -2065,16 +2065,16 @@
 		<French>[COLOR_WARNING_TEXT][ICON_BULLET]Requiert aucune option de jeu de type "%s1_Name"[COLOR_REVERT]</French>
 		<German>[COLOR_WARNING_TEXT][ICON_BULLET]Erfordert keine Spieloption "%s1_Name"[COLOR_REVERT]</German>
 		<Italian>[COLOR_WARNING_TEXT][ICON_BULLET]Richiede nessuna opzione di gioco "%s1_Name"[COLOR_REVERT]</Italian>
-		<Spanish>[COLOR_WARNING_TEXT][ICON_BULLET]Requiere sin opción de juego "%s1_Name"[COLOR_REVERT]</Spanish>
+		<Spanish>[COLOR_WARNING_TEXT][ICON_BULLET]Requiere sin opci&#243;n de juego "%s1_Name"[COLOR_REVERT]</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_VASSAL_MILITARY</Tag>
 		<English>[ICON_BULLET]%D1_Mod%% Military Unit Production for Vassals</English>
-		<German>[ICON_BULLET]%D1_Mod%% Produktion militärischer Einheiten für Vasallen</German>
+		<German>[ICON_BULLET]%D1_Mod%% Produktion milit&#228;rischer Einheiten f&#252;r Vasallen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NO_VASSAL_UPKEEP</Tag>
 		<English>[ICON_BULLET]No [LINK=CONCEPT_MAINTENANCE]Maintenance[\LINK] for Vassal cities</English>
-		<German>[ICON_BULLET]Kein [LINK=CONCEPT_MAINTENANCE]Unterhalt[\LINK] für Vasallenstädte</German>
+		<German>[ICON_BULLET]Kein [LINK=CONCEPT_MAINTENANCE]Unterhalt[\LINK] f&#252;r Vasallenst&#228;dte</German>
 	</TEXT>		
 </Civ4GameText>

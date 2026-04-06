@@ -16,10 +16,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_HOTKEYCLASS_CAMERA</Tag>
 		<English>Camera</English>
-		<French>Caméra</French>
+		<French>Cam&#233;ra</French>
 		<German>Kamerasteuerung</German>
 		<Italian>Camera</Italian>
-		<Spanish>Cámara</Spanish>
+		<Spanish>C&#225;mara</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HOTKEYCLASS_CITY</Tag>
@@ -51,7 +51,7 @@
 		<French>Souris</French>
 		<German>Maussteuerung</German>
 		<Italian>Mouse</Italian>
-		<Spanish>Ratón</Spanish>
+		<Spanish>Rat&#243;n</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HOTKEYCLASS_MULTIPLAYER</Tag>
@@ -64,9 +64,9 @@
 	<TEXT>
 		<Tag>TXT_KEY_HOTKEYCLASS_UNIT</Tag>
 		<English>Units</English>
-		<French>Unités</French>
+		<French>Unit&#233;s</French>
 		<German>Einheiten</German>
-		<Italian>Unità</Italian>
+		<Italian>Unit&#224;</Italian>
 		<Spanish>Unidades</Spanish>
 	</TEXT>
 	<TEXT>

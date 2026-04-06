@@ -147,7 +147,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SCOUT_INCA</Tag>
-		<English>Scout (Chavín)</English>
+		<English>Scout (Chav&#237;n)</English>
 		<German>
 			<Text>Quechua-Sp&#228;her</Text>
 			<Gender>Male</Gender>
@@ -767,7 +767,7 @@
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_GERMAN</Tag>
 		<English>Light Infantry (Jaeger)</English>
 		<German>
-			<Text>Jäger</Text>
+			<Text>J&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -776,7 +776,7 @@
 		<Tag>TXT_KEY_UNIT_LIGHT_INFANTRY_FILIPINO</Tag>
 		<English>Light Infantry (Tagalog)</English>
 		<German>
-			<Text>Tagalog-Jäger</Text>
+			<Text>Tagalog-J&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

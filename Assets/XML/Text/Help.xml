@@ -8,22 +8,22 @@
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_WARLORD_HELP</Tag>
 		<English>Suitable difficulty level for beginning players.</English>
-		<German>Geeigneter Schwierigkeitsgrad für beginnende Spieler.</German>
+		<German>Geeigneter Schwierigkeitsgrad f&#252;r beginnende Spieler.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_TITAN_HELP</Tag>
 		<English>All the difficulty of Diety but AI spawns with one settler instead of two.</English>
-		<German>Selbe Schwierigkeit wie Gottheit, aber KI fängt mit einem Siedler statt zwei an.</German>
+		<German>Selbe Schwierigkeit wie Gottheit, aber KI f&#228;ngt mit einem Siedler statt zwei an.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BARBARIAN_BUILDING_1_HELP</Tag>
 		<English>[ICON_BULLET]+1 Base Strength for Melee Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Archer Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Recon Units Built in this City.</English>
-		<German>[ICON_BULLET]+1 Basisstärke für Nahkampfeinheiten, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisstärke für Bogenschützen, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisstärke für Aufklärungseinheiten, die in dieser Stadt gebaut wurden.</German>
+		<German>[ICON_BULLET]+1 Basisst&#228;rke f&#252;r Nahkampfeinheiten, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisst&#228;rke f&#252;r Bogensch&#252;tzen, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisst&#228;rke f&#252;r Aufkl&#228;rungseinheiten, die in dieser Stadt gebaut wurden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BARBARIAN_BUILDING_2_HELP</Tag>
 		<English>[ICON_BULLET]+1 Base Strength for Mounted Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Mounted Light Units Built in this City.</English>
-		<German>[ICON_BULLET]+1 Basisstärke für berittene Einheiten, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisstärke für leichtgepanzerte berittene Einheiten, die in dieser Stadt gebaut wurden.</German>
+		<German>[ICON_BULLET]+1 Basisst&#228;rke f&#252;r berittene Einheiten, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisst&#228;rke f&#252;r leichtgepanzerte berittene Einheiten, die in dieser Stadt gebaut wurden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BARBARIAN_BUILDING_3_HELP</Tag>
@@ -53,17 +53,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_TRANS3_HELP</Tag>
 		<English>[ICON_BULLET]Provides +1 free specialist with [COLOR_BUILDING_TEXT]Caravanserai[COLOR_REVERT]</English>
-		<German>[ICON_BULLET]Bietet +1 kostenlosen Spezialisten für [COLOR_BUILDING_TEXT]Caravanserai[COLOR_REVERT]</German>
+		<German>[ICON_BULLET]Bietet +1 kostenlosen Spezialisten f&#252;r [COLOR_BUILDING_TEXT]Caravanserai[COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CARAVEL_SPAIN_HELP</Tag>
 		<English>[ICON_BULLET]Unlike regular carracks, can transport all kinds of units</English>
-		<German>[ICON_BULLET]Im Gegensatz zu normalen Carracks können alle Arten von Einheiten transportiert werden</German>
+		<German>[ICON_BULLET]Im Gegensatz zu normalen Carracks k&#246;nnen alle Arten von Einheiten transportiert werden</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EIFFEL_HELP</Tag>
 		<English>[ICON_BULLET]When built, boosts relations with all civilizations by +2</English>
-		<German>[ICON_BULLET]Erhöht nach dem Bau die Beziehungen zu allen Zivilisationen um +2</German>
+		<German>[ICON_BULLET]Erh&#246;ht nach dem Bau die Beziehungen zu allen Zivilisationen um +2</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_STATE_PROPERTY_HELP</Tag>
@@ -73,7 +73,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_KOGGE_BARBARIAN_HELP</Tag>
 		<English>[ICON_BULLET]Can enter ocean tiles</English>
-		<German>[ICON_BULLET]Kann Meeresplättchen betreten</German>
+		<German>[ICON_BULLET]Kann Meerespl&#228;ttchen betreten</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_FARM_HELP</Tag>
@@ -107,17 +107,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_STRATEGIC_HELP</Tag>
 		<English>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</English>
-		<German>[ICON_BULLET]Kann keine Aufklärungsmissionen durchführen[NEWLINE][ICON_BULLET]Kann die Bevölkerung reduzieren (bis ein Minimum von 5), wenn Städte bombardiert werden</German>
+		<German>[ICON_BULLET]Kann keine Aufkl&#228;rungsmissionen durchf&#252;hren[NEWLINE][ICON_BULLET]Kann die Bev&#246;lkerung reduzieren (bis ein Minimum von 5), wenn St&#228;dte bombardiert werden</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_REVOLTING_HELP</Tag>
 		<English>[ICON_BULLET]The strength of spawning revolters equals that of the current irregular unit the relevant civilization is able to build</English>
-		<German>[ICON_BULLET]Die Stärke der entstehenden Revolten entspricht der Stärke der aktuellen irregulären Einheit, die die jeweilige Zivilisation aufbauen kann</German>
+		<German>[ICON_BULLET]Die St&#228;rke der entstehenden Revolten entspricht der St&#228;rke der aktuellen irregul&#228;ren Einheit, die die jeweilige Zivilisation aufbauen kann</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COMMANDO_HELP</Tag>
 		<English>[ICON_BULLET]Can get promotions of both recon and gunpowder units</English>
-		<German>[ICON_BULLET]Kann sowohl für Aufklärungs- als auch für Schießpulvereinheiten befördert werden</German>
+		<German>[ICON_BULLET]Kann sowohl f&#252;r Aufkl&#228;rungs- als auch f&#252;r Schie&#223;pulvereinheiten bef&#246;rdert werden</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PEASANT_SERVITUDE_HELP</Tag>
@@ -167,7 +167,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_COLOSSEUM1_HELP</Tag>
 		<English>[ICON_BULLET]Double chance of capturing a [COLOR_UNIT_TEXT]Slave[COLOR_REVERT] in combat[NEWLINE][ICON_BULLET]Every 10th [COLOR_UNIT_TEXT]Slave[COLOR_REVERT] captured spawns a [COLOR_UNIT_TEXT]Famous Gladiator[COLOR_REVERT] (including retroactively, at least 1)</English>
-		<German>[ICON_BULLET]Doppelte Chance, einen Sklaven im Kampf zu fangen[NEWLINE][ICON_BULLET]Jeder zehnte gefangene [COLOR_UNIT_TEXT]Sklave[COLOR_REVERT] bringt einen [COLOR_UNIT_TEXT]berühmten Gladiator[COLOR_REVERT] hervor (auch rückwirkend, mindestens 1)</German>
+		<German>[ICON_BULLET]Doppelte Chance, einen Sklaven im Kampf zu fangen[NEWLINE][ICON_BULLET]Jeder zehnte gefangene [COLOR_UNIT_TEXT]Sklave[COLOR_REVERT] bringt einen [COLOR_UNIT_TEXT]ber&#252;hmten Gladiator[COLOR_REVERT] hervor (auch r&#252;ckwirkend, mindestens 1)</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SLAVERY_HELP</Tag>
@@ -187,17 +187,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GREENWICH_HELP</Tag>
 		<English>[ICON_BULLET]Provides +2 XP to all [COLOR_UNIT_TEXT]Naval Units[COLOR_REVERT] when constructed</English>
-		<German>[ICON_BULLET]Bietet +2 XP für alle  [COLOR_UNIT_TEXT]Marineeinheiten[COLOR_REVERT], wenn gebaut werden</German>
+		<German>[ICON_BULLET]Bietet +2 XP f&#252;r alle  [COLOR_UNIT_TEXT]Marineeinheiten[COLOR_REVERT], wenn gebaut werden</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FORTIFICATION_HELP</Tag>
 		<English>[ICON_BULLET]Immobile[NEWLINE][ICON_BULLET]Unaffected by land unit logistics limits</English>
-		<German>[ICON_BULLET]Unbeweglich[NEWLINE][ICON_BULLET]Unbeeinflusst von Logistikbeschränkungen für Landeinheiten</German>
+		<German>[ICON_BULLET]Unbeweglich[NEWLINE][ICON_BULLET]Unbeeinflusst von Logistikbeschr&#228;nkungen f&#252;r Landeinheiten</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_AUTOBAHN_HELP</Tag>
 		<English>[ICON_BULLET]All Units Can Move 12 Tiles/Turn</English>
-		<German>[ICON_BULLET]Alle Einheiten können sich 12 Felder pro Runde bewegen</German>
+		<German>[ICON_BULLET]Alle Einheiten k&#246;nnen sich 12 Felder pro Runde bewegen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_NOT_ENFORCED_HELP</Tag>
@@ -212,12 +212,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_NUKE_HELP</Tag>
 		<English>[ICON_BULLET]Cannot be intercepted by conventional means</English>
-		<German>[ICON_BULLET]Kann nicht mit herkömmlichen Mitteln abgefangen werden</German>
+		<German>[ICON_BULLET]Kann nicht mit herk&#246;mmlichen Mitteln abgefangen werden</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_HORDE_HELP</Tag>
 		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Scenario-only, cannot be built in regular games[COLOR_REVERT]</English>
-		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Nur für Szenarien, kann nicht in regulären Spielen erstellt werden.[COLOR_REVERT]</German>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Nur f&#252;r Szenarien, kann nicht in regul&#228;ren Spielen erstellt werden.[COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WORLD_HELP</Tag>
@@ -232,6 +232,11 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GLORIOUS_HELP</Tag>
 		<English>[ICON_BULLET]Provides [LINK=PROMOTION_AID_MORALE]Inspiration[\LINK] to friendly units</English>
-		<German>[ICON_BULLET]Bietet [LINK=PROMOTION_AID_MORALE]Inspiration[\LINK] für befreundete Einheiten</German>
+		<German>[ICON_BULLET]Bietet [LINK=PROMOTION_AID_MORALE]Inspiration[\LINK] f&#252;r befreundete Einheiten</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PAGANISM_HELP</Tag>
+		<English>[ICON_BULLET]Can construct [COLOR_BUILDING_TEXT]Pagan Temples[COLOR_REVERT] without State [ICON_RELIGION] or standard [COLOR_BUILDING_TEXT]Religious Buildings[COLOR_REVERT] with State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]Kann [COLOR_BUILDING_TEXT]heidnische Tempel[COLOR_REVERT] ohne Status [ICON_RELIGION] oder [COLOR_BUILDING_TEXT]Standard-Religionsgeb&#228;ude[COLOR_REVERT] mit Status [ICON_RELIGION] errichten.</German>
 	</TEXT>	
 </Civ4GameText>

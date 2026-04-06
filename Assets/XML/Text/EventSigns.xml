@@ -72,12 +72,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_SIGN_EVENT_TRUFFLES_1</Tag>
 		<English>truffles</English>
-		<German>Trüffel</German>
+		<German>Tr&#252;ffel</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SIGN_EVENT_SEA_TURTLES_1</Tag>
 		<English>sea turtles</English>
-		<German>Meeresschildkröten</German>
+		<German>Meeresschildkr&#246;ten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SIGN_EVENT_TIN_1</Tag>
@@ -87,17 +87,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_SIGN_EVENT_PRAIRIE_DOGS_1</Tag>
 		<English>prairie dogs</English>
-		<German>Präriehunde</German>
+		<German>Pr&#228;riehunde</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SIGN_EVENT_APPLESEED_1</Tag>
 		<English>apple trees</English>
-		<German>Apfelbäume</German>
+		<German>Apfelb&#228;ume</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SIGN_EVENT_FORTY_THIEVES_1</Tag>
 		<English>local legend</English>
-		<German>örtliche Legende</German>
+		<German>&#246;rtliche Legende</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SIGN_EVENT_WATERS_OF_LIFE_1</Tag>
@@ -124,7 +124,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_SIGN_EVENT_TUSK_1</Tag>
 		<English>narwhal tusk</English>
-		<German>Narwal Stoßzahn</German>
+		<German>Narwal Sto&#223;zahn</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SIGN_EVENT_PEAT_1</Tag>

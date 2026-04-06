@@ -5643,8 +5643,22 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 
 	if (kTechInfo.isVassalStateTrading() && !(GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES)))
 	{
-		iValue += 8*iCityCount;
-		// todo: check anyone is small enough to vassalate. Check for conquest / domination strategies.
+		bool bHasPotentialVassal = false;
+		int iOurPower = getPower();
+		for (int iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
+		{
+			const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iJ);
+			if (!kLoopPlayer.isAlive() || kLoopPlayer.isBarbarian() || kLoopPlayer.isMinorCiv()
+				|| kLoopPlayer.getID() == getID()
+				|| !canSeeDemographics(kLoopPlayer.getID()))
+				continue;
+			if (kLoopPlayer.getPower() * 10 <= iOurPower * 7)
+			{
+				bHasPotentialVassal = true;
+				break;
+			}
+		}
+		iValue += 8 * iCityCount * (bHasPotentialVassal ? 2 : 1);
 	}
 
 	// MOD - START - Congestion
@@ -16841,6 +16855,73 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 			}
 		}	
 		iValue += AI_civicValue((CivicTypes)iCurrentAspectCivic);
+	}
+
+	// End-game superpower rivalry:
+	// Once both of the two highest-ranked civs can adopt Planned Economy, one of them is greatly encouraged to, while the other won't.
+	// This rivalry goes away at 2x score difference; whoever is on top has won the superpower rivalry and the other civ will likely (but isn't guaranteed to) adopt their ideology
+	if (kCivic.isCommunist())
+	{
+		PlayerTypes eTop1 = kGame.getRankPlayer(0);
+		PlayerTypes eTop2 = kGame.getRankPlayer(1);
+
+		bool bIsTop1 = (getID() == eTop1);
+		bool bIsTop2 = (getID() == eTop2);
+
+		if (bIsTop1 || bIsTop2)
+		{
+			bool bDominant = false;
+			if (eTop1 != NO_PLAYER && eTop2 != NO_PLAYER)
+			{
+				int iScore1 = kGame.getPlayerScore(eTop1);
+				int iScore2 = kGame.getPlayerScore(eTop2);
+				bDominant = (iScore1 >= 2 * iScore2);
+			}
+
+			// We lost, so no point in sticking to our guns
+			bool bApply = !(bIsTop2 && bDominant);
+
+			if (bApply)
+			{
+				PlayerTypes eOther = bIsTop1 ? eTop2 : eTop1;
+
+				// Skip rivalry logic for vassal relationships - those are handled by the vassal block above
+				bool bVassalRelation = (eOther != NO_PLAYER &&
+					(kTeam.isVassal(GET_PLAYER(eOther).getTeam()) ||
+					 GET_TEAM(GET_PLAYER(eOther).getTeam()).isVassal(getTeam())));
+				if (bVassalRelation)
+				{
+					// fall through without applying any modifier
+				}
+				else
+				{
+
+				bool bOtherHasPE = (eOther != NO_PLAYER && GET_PLAYER(eOther).isCivic(eCivic));
+				bool bSelfHasPE = isCivic(eCivic);
+				const int iAdjustment = iCities * 60;
+
+				if (bSelfHasPE)
+				{
+					// Already communist; we shouldn't abandon the cause
+					iValue += iAdjustment;
+				}
+				else if (bOtherHasPE)
+				{
+					// Our rival is communist; we shouldn't follow suit
+					iValue -= iAdjustment;
+				}
+				else
+				{
+					// If neither of us are communists, but both of us CAN become communist, let's seriously consider it
+					bool bOtherCanPE = (eOther != NO_PLAYER && GET_PLAYER(eOther).canDoCivics(eCivic));
+					if (bOtherCanPE)
+					{
+						iValue += iAdjustment;
+					}
+				}
+				}
+			}
+		}
 	}
 
 	return iValue;

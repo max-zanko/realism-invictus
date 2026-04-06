@@ -150,7 +150,7 @@
 	<!-- BEGIN: LABOR_CIVIC -->
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_FREE_COMMONERS</Tag>
-		<English>Free Commoners</English>
+		<English>Tenant Farmers</English>
 		<German>
 			<Text>Freies Volk</Text>
 			<Gender>Female</Gender>
@@ -252,6 +252,15 @@
 	<!-- END: ECONOMY_CIVIC -->
 	<!-- BEGIN: RELIGION_CIVIC -->
 	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PAGANISM</Tag>
+		<English>Syncretism</English>
+		<German>
+			<Text>Syncretismus</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_CIVIC_ANIMISM</Tag>
 		<English>Animism</English>
 		<German>
@@ -262,9 +271,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_CIVIL_RELIGION</Tag>
-		<English>Civil Religion</English>
+		<English>Confessional State</English>
 		<German>
-			<Text>Zivilreligion</Text>
+			<Text>Konfessionsstaat</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -279,6 +288,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACIFISM</Tag>
+		<English>Toleration</English>
+		<German>
+			<Text>Toleranz</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MILITANCY</Tag>
 		<English>Militancy</English>
 		<German>
@@ -288,10 +306,19 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_CULT_OF_PERSONNALITY</Tag>
-		<English>Cult of Personality</English>
+		<Tag>TXT_KEY_CIVIC_FREE_RELIGION</Tag>
+		<English>Secular State</English>
 		<German>
-			<Text>Personenkult</Text>
+			<Text>S&#228;kularer Staat</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CULT_OF_PERSONNALITY</Tag>
+		<English>Political Religion</English>
+		<German>
+			<Text>Politische Religion</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

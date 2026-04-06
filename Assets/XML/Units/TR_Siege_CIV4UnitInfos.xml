@@ -24407,7 +24407,7 @@
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
 			<PrereqTechs>
-				<TechType>TECH_ADMINISTRATION</TechType>
+				<TechType>TECH_BLACK_POWDER</TechType>
 			</PrereqTechs>
 			<PrereqAndBonuses>
 				<BonusType>BONUS_GUNPOWDER</BonusType>

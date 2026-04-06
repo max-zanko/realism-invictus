@@ -10157,6 +10157,27 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 		}
 	}
 
+	// Vassals inherit access to communist civics from their overlord
+	if (GC.getCivicInfo(eCivic).isCommunist())
+	{
+		TechTypes eTech = (TechTypes)GC.getCivicInfo(eCivic).getTechPrereq();
+		if (eTech != NO_TECH)
+		{
+			CvTeam& kSelfTeam = GET_TEAM(getTeam());
+			for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+			{
+				CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iI);
+				if (kLoopTeam.isAlive() && (TeamTypes)iI != getTeam())
+				{
+					if (kSelfTeam.isVassal((TeamTypes)iI) && kLoopTeam.isHasTech(eTech))
+					{
+						return true;
+					}
+				}
+			}
+		}
+	}
+
 	if (!isHasCivicOption((CivicOptionTypes)(GC.getCivicInfo(eCivic).getCivicOptionType())) && !(GET_TEAM(getTeam()).isHasTech((TechTypes)(GC.getCivicInfo(eCivic).getTechPrereq()))))
 	{
 		return false;

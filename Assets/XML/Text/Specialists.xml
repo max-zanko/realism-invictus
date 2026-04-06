@@ -19,7 +19,7 @@
 		<Tag>TXT_KEY_SPECIALIST_CITIZEN_2_PEDIA</Tag>
 		<English>[BOLD]Citizen[\BOLD][PARAGRAPH:2]Citizens increase a city's production by +1. They do not provide great person generation points, nor do they affect what kind of great person the city generates. Citizens require the construction of no buildings or wonders, and an unlimited number can always be employed. However, it is rarely worthwhile to create large numbers of Citizen specialists! An exception to that would be late-game Planned Economy civic and Collective Farming, which makes Unemployed Citizens almost self-sufficient. </English>
 		<German>
-			<Text>[BOLD]Bürger[\BOLD][PARAGRAPH:2]Citizens increase a city's production by +1. They do not provide great person generation points, nor do they affect what kind of great person the city generates. Citizens require the construction of no buildings or wonders, and an unlimited number can always be employed. However, it is rarely worthwhile to create large numbers of Citizen specialists! An exception to that would be late-game Planned Economy civic and Collective Farming, which makes Unemployed Citizens almost self-sufficient. </Text>
+			<Text>[BOLD]B&#252;rger[\BOLD][PARAGRAPH:2]Citizens increase a city's production by +1. They do not provide great person generation points, nor do they affect what kind of great person the city generates. Citizens require the construction of no buildings or wonders, and an unlimited number can always be employed. However, it is rarely worthwhile to create large numbers of Citizen specialists! An exception to that would be late-game Planned Economy civic and Collective Farming, which makes Unemployed Citizens almost self-sufficient. </Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -195,7 +195,7 @@
 		<Tag>TXT_KEY_SPECIALIST_GREAT_GENERAL_2</Tag>
 		<English>Great Military Instructor</English>
 		<German>
-			<Text>Großer Militärausbilder</Text>
+			<Text>Gro&#223;er Milit&#228;rausbilder</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -204,7 +204,7 @@
 		<Tag>TXT_KEY_SPECIALIST_GREAT_SPY</Tag>
 		<English>Great Spy</English>
 		<German>
-			<Text>Großer Spion</Text>
+			<Text>Gro&#223;er Spion</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

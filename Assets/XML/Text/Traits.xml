@@ -10,7 +10,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_MILITARY_PRODUCTION_MODIFIER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Mod%% Military Unit Production</English>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Mod%% Produktion von Militäreinheiten</German>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Mod%% Produktion von Milit&#228;reinheiten</German>
 	</TEXT>
 	<!-- MOD - START - Trait Coast Trade Routes -->
 	<TEXT>
@@ -48,11 +48,11 @@
 		<English>%D1: "A first impression is a lasting one."</English>
 		<German>%D1: "Der erste Eindruck z&#228;hlt."</German>
 	</TEXT>
-	<!-- advc.sha: Removed the déjà from French translation. -->
+	<!-- advc.sha: Removed the d&#233;j&#224; from French translation. -->
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_TEAM_SIZE</Tag>
 		<English>%D1: "Your team is too big."</English>
-		<German>%D1: "Euer Team ist zu groß."</German>
+		<German>%D1: "Euer Team ist zu gro&#223;."</German>
 	</TEXT>
 	<!-- advc.sha: Text was "Your small civilization is no threat to us".
 		 A bit misleading; it's not a matter of size. -->
@@ -109,7 +109,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GOLDEN_AGE_MODIFIER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to Golden Age length</English>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% zur Länge des Goldenen Zeitalters</German>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% zur L&#228;nge des Goldenen Zeitalters</German>
 	</TEXT>
 	<!-- MOD - END - Trait Golden Age Modifier -->
 	<!-- MOD - START - Trait Worker Speed Modifier -->
@@ -128,14 +128,14 @@
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_FOREIGN_TRADE_ROUTE_MODIFIER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% to foreign trade route income</English>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% zum Einkommen durch Außenhandelswege</German>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1%% zum Einkommen durch Au&#223;enhandelswege</German>
 	</TEXT>
 	<!-- MOD - END - Trait Trade Modifier -->
 	<!-- MOD - START - Trait UnitClass enabled (no prereq Civic) -->
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_UNITCLASS_WITHOUT_CIVIC</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]Enables %s1_Unit without prerequisite Civics</English>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]Enables %s1_Unit ohne Voraussetzung der Staatsbürgerschaft</German>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]Enables %s1_Unit ohne Voraussetzung der Staatsb&#252;rgerschaft</German>
 	</TEXT>
 	<!-- MOD - END - Trait UnitClass enabled (no prereq Civic) -->
 </Civ4GameText>

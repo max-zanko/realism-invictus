@@ -159,7 +159,7 @@
 		<Tag>TXT_KEY_UNIT_TANK_WW1</Tag>
 		<English>Early Tank</English>
 		<German>
-			<Text>Früher Panzer</Text>
+			<Text>Fr&#252;her Panzer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1047,7 +1047,7 @@
 		<Tag>TXT_KEY_UNIT_EARLY_MEDIUM_TANK_HUNGARY</Tag>
 		<English>Medium Tank (40M Tur&#225;n I)</English>
 		<German>
-			<Text>40M Turán I</Text>
+			<Text>40M Tur&#225;n I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1319,7 +1319,7 @@
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_OTTOMAN</Tag>
 		<English>Improved Medium Tank (Pz.IV Ausf F2)</English>
 		<German>
-			<Text>Panzerkampfwagen IV Ausführung F2</Text>
+			<Text>Panzerkampfwagen IV Ausf&#252;hrung F2</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1328,7 +1328,7 @@
 		<Tag>TXT_KEY_UNIT_MEDIUM_TANK_SPAIN</Tag>
 		<English>Improved Medium Tank (Pz.IV Ausf H)</English>
 		<German>
-			<Text>Panzerkampfwagen IV Ausführung H</Text>
+			<Text>Panzerkampfwagen IV Ausf&#252;hrung H</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

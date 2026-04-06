@@ -25,7 +25,7 @@
 		<Tag>TXT_KEY_DESTROYED_WONDER</Tag>
 		<English>%s1 has destroyed the wonder %s2!</English>
 		<French>%s1 has destroyed the wonder %s2!</French>
-		<German>%s1 hat das Wunder %s2 zerstört!</German>
+		<German>%s1 hat das Wunder %s2 zerst&#246;rt!</German>
 		<Italian>%s1 has destroyed the wonder %s2!</Italian>
 		<Spanish>%s1 has destroyed the wonder %s2!</Spanish>
 	</TEXT>
@@ -33,7 +33,7 @@
 		<Tag>TXT_KEY_YOU_DESTROYED_WONDER</Tag>
 		<English>You have destroyed the wonder %s2!</English>
 		<French>You have destroyed the wonder %s2!</French>
-		<German>Ihr habt das Wunder %s2 zerstört!</German>
+		<German>Ihr habt das Wunder %s2 zerst&#246;rt!</German>
 		<Italian>You have destroyed the wonder %s2!</Italian>
 		<Spanish>You have destroyed the wonder %s2!</Spanish>
 	</TEXT>

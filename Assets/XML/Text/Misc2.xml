@@ -144,7 +144,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_AHEAD_HELP</Tag>
 		<English>The cost of technologies will not be adjusted depending on in-game calendar date</English>
-    <German>Die Kosten f&#252;r Technologien werden nicht abhängig vom Kalenderdatum im Spiel angepasst</German>
+    <German>Die Kosten f&#252;r Technologien werden nicht abh&#228;ngig vom Kalenderdatum im Spiel angepasst</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_IDW</Tag>
@@ -154,17 +154,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_IDW_HELP</Tag>
 		<English>Combat wins result in culture shifts; defenceless cities with high culture have a chance to spawn irregulars to defend them</English>
-    <German>Kampfsiege f&#252;hren zu kulturellen Veränderungen; wehrlose St&#228;dte mit hoher Kultur haben die Chance, Freisch&#228;rler zu spawnen, um sie zu verteidigen</German>
+    <German>Kampfsiege f&#252;hren zu kulturellen Ver&#228;nderungen; wehrlose St&#228;dte mit hoher Kultur haben die Chance, Freisch&#228;rler zu spawnen, um sie zu verteidigen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_LEADER_SWITCH</Tag>
 		<English>Switch Leaders Every Era</English>
-		<German>Wechseln die Führungsspitze in jeder Ära</German>
+		<German>Wechseln die F&#252;hrungsspitze in jeder &#196;ra</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_LEADER_SWITCH_HELP</Tag>
 		<English>Both human and AI players can switch to a different leader upon entering a new era</English>
-		<German>Sowohl menschliche als auch KI-Spieler können beim Eintritt in eine neue Ära zu einem anderen Anführer wechseln</German>
+		<German>Sowohl menschliche als auch KI-Spieler k&#246;nnen beim Eintritt in eine neue &#196;ra zu einem anderen Anf&#252;hrer wechseln</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_GRAPHICOPTION_GRAPHICAL_PAGING</Tag>
@@ -649,12 +649,12 @@
   <TEXT>
     <Tag>TXT_KEY_MISC_ENEMY_POP_REDUCED_TO</Tag>
     <English>Our %s1 reduced the population of %s2 to %d3</English>
-    <German>Unser %s1 hat die Bevölkerung von %s2 auf %d3 reduziert</German>
+    <German>Unser %s1 hat die Bev&#246;lkerung von %s2 auf %d3 reduziert</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_YOU_POP_REDUCED_TO</Tag>
     <English>The population of %s2 was reduced to %d3 by enemy %s1!</English>
-    <German>Die Bevölkerung von %s2 wurde durch feindliche %s1 auf %d3 reduziert!</German>
+    <German>Die Bev&#246;lkerung von %s2 wurde durch feindliche %s1 auf %d3 reduziert!</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_PLOT_NUCLEAR_WINTER_EFFECT</Tag>
@@ -664,7 +664,7 @@
   <TEXT>
     <Tag>TXT_KEY_NUCLEAR_WINTER_UNHEALTHINESS</Tag>
     <English>+%d1_Change[ICON_UNHEALTHY]: "We feel the effects of nuclear winter!"</English>
-    <German>+%d1_Change[ICON_UNHEALTHY]: "Wir spüren die Auswirkungen des nuklearen Winters!"</German>
+    <German>+%d1_Change[ICON_UNHEALTHY]: "Wir sp&#252;ren die Auswirkungen des nuklearen Winters!"</German>
   </TEXT>
   <TEXT>
 		<Tag>TXT_KEY_BUILDING_GOLD_PER_GLOBAL</Tag>
@@ -694,14 +694,14 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REQUIRES_WATER</Tag>
 		<English>[NEWLINE][ICON_BULLET]Requires Coast</English>
-		<German>[NEWLINE][ICON_BULLET]Erfordert Küste</German>
+		<German>[NEWLINE][ICON_BULLET]Erfordert K&#252;ste</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATURAL_DEFENSE_MOD</Tag>
 		<English>[ICON_BULLET]%d1_Mod%% Defense (Against All Units)</English>
 		<French>[ICON_BULLET]%d1_Mod%% en d&#233;fense (Contre toutes les unit&#233;s)</French>
 		<German>[ICON_BULLET]%d1_Mod%% Verteidigung (gegen alle Einheiten)</German>
-		<Italian>[ICON_BULLET]%d1_Mod%% alla difesa (Contro tutte le unità)</Italian>
+		<Italian>[ICON_BULLET]%d1_Mod%% alla difesa (Contro tutte le unit&#224;)</Italian>
 		<Spanish>[ICON_BULLET]%d1_Mod%% a la defensa (Contra todas las unidades)</Spanish>
 	</TEXT>	
 	<TEXT>
@@ -712,22 +712,22 @@
 	<TEXT>
 		<Tag>TXT_KEY_CHOOSE_LEADER</Tag>
 		<English>Do you want to pick your leader for this scenario?</English>
-		<German>Möchten Sie Ihren Anführer für dieses Szenario auswählen?</German>
+		<German>M&#246;chten Sie Ihren Anf&#252;hrer f&#252;r dieses Szenario ausw&#228;hlen?</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_RAND_LEADERS</Tag>
 		<English>Do you want to randomize AI leaders for this scenario?</English>
-		<German>Möchten Sie KI-Anführer für dieses Szenario zufällig auswählen?</German>
+		<German>M&#246;chten Sie KI-Anf&#252;hrer f&#252;r dieses Szenario zuf&#228;llig ausw&#228;hlen?</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_RAND_LEADER</Tag>
 		<English>Random leader</English>
-		<German>Zufälliger Anführer</German>
+		<German>Zuf&#228;lliger Anf&#252;hrer</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_NEW_LEADER</Tag>
 		<English>%s1_LeaderName now leads the %s2_CivName!</English>
-		<German>%s1_LeaderName führt jetzt den %s2_CivName an!</German>
+		<German>%s1_LeaderName f&#252;hrt jetzt den %s2_CivName an!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_COLONIAL_MOD</Tag>
@@ -737,47 +737,47 @@
  	<TEXT>
 		<Tag>TXT_KEY_FEUDAL_MODIFIER</Tag>
 		<English>[ICON_BULLET]%s1_change possible [COLOR_BUILDING_TEXT]Noble Family Fief[COLOR_REVERT]</English>
-		<German>[ICON_BULLET]%s1_change mögliches [COLOR_BUILDING_TEXT]Adelsfamilienlehen[COLOR_REVERT]</German>
+		<German>[ICON_BULLET]%s1_change m&#246;gliches [COLOR_BUILDING_TEXT]Adelsfamilienlehen[COLOR_REVERT]</German>
 	</TEXT>
  	<TEXT>
 		<Tag>TXT_KEY_START_WARNING_CRITICAL1</Tag>
 		<English>CRITICAL WARNING: both Tech Trading and Tech Transfer custom options were turned on for this game. These two mechanics were not designed to work with each other. It is highly recommended to restart with Tech Trading switched off. The mod was balanced to be played with Tech Trading turned off and Tech Transfer turned on.</English>
-		<German>KRITISCHE WARNUNG: Für dieses Spiel wurden sowohl die benutzerdefinierten Optionen für Tech Trading als auch für Tech Transfer aktiviert. Diese beiden Mechanismen sind nicht für die Zusammenarbeit konzipiert. Es wird dringend empfohlen, den Mod mit deaktiviertem Tech Trading neu zu starten. Der Mod wurde so ausbalanciert, dass er mit deaktiviertem Tech Trading und aktiviertem Tech Transfer gespielt werden kann.</German>
+		<German>KRITISCHE WARNUNG: F&#252;r dieses Spiel wurden sowohl die benutzerdefinierten Optionen f&#252;r Tech Trading als auch f&#252;r Tech Transfer aktiviert. Diese beiden Mechanismen sind nicht f&#252;r die Zusammenarbeit konzipiert. Es wird dringend empfohlen, den Mod mit deaktiviertem Tech Trading neu zu starten. Der Mod wurde so ausbalanciert, dass er mit deaktiviertem Tech Trading und aktiviertem Tech Transfer gespielt werden kann.</German>
 	</TEXT>	
  	<TEXT>
 		<Tag>TXT_KEY_START_WARNING_CRITICAL2</Tag>
 		<English>CRITICAL WARNING: Pick Religion custom game option is on. It is not normally selectable in this mod and should be off by default. It is recommended you restart another mod or vanilla game you were playing before and deselect it before restarting this mod, as it seems to be a case of custom game options being incorrectly inherited from another mod or vanilla game. The religions in this mod were balanced without the possibility to use this option in mind, and it might lead to extremely unbalanced results.</English>
-		<German>KRITISCHE WARNUNG: Die Option "Religion auswählen" ist aktiviert. Sie ist in diesem Mod normalerweise nicht wählbar und sollte standardmäßig deaktiviert sein. Es wird empfohlen, einen anderen Mod oder ein Vanilla-Spiel, das Sie zuvor gespielt haben, neu zu starten und die Option vor dem Neustart dieses Mods zu deaktivieren, da es sich anscheinend um einen Fall handelt, in dem benutzerdefinierte Spieloptionen fälschlicherweise von einem anderen Mod oder Vanilla-Spiel übernommen wurden. Die Religionen in diesem Mod wurden ohne die Möglichkeit, diese Option zu verwenden, ausbalanciert, was zu extrem unausgewogenen Ergebnissen führen kann.</German>
+		<German>KRITISCHE WARNUNG: Die Option "Religion ausw&#228;hlen" ist aktiviert. Sie ist in diesem Mod normalerweise nicht w&#228;hlbar und sollte standardm&#228;&#223;ig deaktiviert sein. Es wird empfohlen, einen anderen Mod oder ein Vanilla-Spiel, das Sie zuvor gespielt haben, neu zu starten und die Option vor dem Neustart dieses Mods zu deaktivieren, da es sich anscheinend um einen Fall handelt, in dem benutzerdefinierte Spieloptionen f&#228;lschlicherweise von einem anderen Mod oder Vanilla-Spiel &#252;bernommen wurden. Die Religionen in diesem Mod wurden ohne die M&#246;glichkeit, diese Option zu verwenden, ausbalanciert, was zu extrem unausgewogenen Ergebnissen f&#252;hren kann.</German>
 	</TEXT>	
  	<TEXT>
 		<Tag>TXT_KEY_START_WARNING_CRITICAL3</Tag>
 		<English>CRITICAL WARNING: You have selected almost all available player slots while turning on Revolutions. Revolutions component REQUIRES several (preferably over 10) free slots to be available for spawning new civilizations, otherwise it will fail, potentially producing game-breaking errors.</English>
-		<German>KRITISCHE WARNUNG: Sie haben beim Aktivieren von Revolutions fast alle verfügbaren Spielerplätze ausgewählt. Die Revolutionskomponente ERFORDERT mehrere (vorzugsweise über 10) freie Plätze, um neue Zivilisationen zu erschaffen. Andernfalls schlägt sie fehl und kann zu spielentscheidenden Fehlern führen.</German>
+		<German>KRITISCHE WARNUNG: Sie haben beim Aktivieren von Revolutions fast alle verf&#252;gbaren Spielerpl&#228;tze ausgew&#228;hlt. Die Revolutionskomponente ERFORDERT mehrere (vorzugsweise &#252;ber 10) freie Pl&#228;tze, um neue Zivilisationen zu erschaffen. Andernfalls schl&#228;gt sie fehl und kann zu spielentscheidenden Fehlern f&#252;hren.</German>
 	</TEXT>		
  	<TEXT>
 		<Tag>TXT_KEY_START_WARNING_SEVERE1</Tag>
 		<English>SEVERE WARNING: You have selected a very high number of available player slots while turning on Revolutions. Revolutions component REQUIRES several (preferably over 10) free slots to be available for spawning new civilizations, otherwise it will fail, potentially producing game-breaking errors, and the few slots left to it might not be enough</English>
-		<German>WICHTIGE WARNUNG: Sie haben beim Aktivieren von Revolutions eine sehr hohe Anzahl verfügbarer Spielerplätze ausgewählt. Die Revolutionskomponente ERFORDERT mehrere (vorzugsweise über 10) freie Plätze, um neue Zivilisationen zu erschaffen. Andernfalls schlägt sie fehl, was möglicherweise zu spielentscheidenden Fehlern führt, und die wenigen verbleibenden Plätze reichen möglicherweise nicht aus.</German>
+		<German>WICHTIGE WARNUNG: Sie haben beim Aktivieren von Revolutions eine sehr hohe Anzahl verf&#252;gbarer Spielerpl&#228;tze ausgew&#228;hlt. Die Revolutionskomponente ERFORDERT mehrere (vorzugsweise &#252;ber 10) freie Pl&#228;tze, um neue Zivilisationen zu erschaffen. Andernfalls schl&#228;gt sie fehl, was m&#246;glicherweise zu spielentscheidenden Fehlern f&#252;hrt, und die wenigen verbleibenden Pl&#228;tze reichen m&#246;glicherweise nicht aus.</German>
 	</TEXT>	
  	<TEXT>
 		<Tag>TXT_KEY_START_WARNING_SEVERE2</Tag>
 		<English>SEVERE WARNING: You have selected a very high number of starting civilizations. Since some game calculations increase in multiplicative manner from the number of civs, this will likely adversely affect your performance, especially later on. The mod was also not balanced with such a high number of active civs in mind, and as such you may encountered severe balance issues.</English>
-		<German>WICHTIGE WARNUNG: Sie haben eine sehr hohe Anzahl an Startzivilisationen ausgewählt. Da einige Spielberechnungen multiplikativ mit der Anzahl der Zivilisationen zunehmen, wird sich dies wahrscheinlich negativ auf Ihre Leistung auswirken, insbesondere später. Das Mod wurde außerdem nicht für eine so hohe Anzahl aktiver Zivilisationen ausbalanciert, sodass Sie möglicherweise auf schwerwiegende Balanceprobleme stoßen.</German>
+		<German>WICHTIGE WARNUNG: Sie haben eine sehr hohe Anzahl an Startzivilisationen ausgew&#228;hlt. Da einige Spielberechnungen multiplikativ mit der Anzahl der Zivilisationen zunehmen, wird sich dies wahrscheinlich negativ auf Ihre Leistung auswirken, insbesondere sp&#228;ter. Das Mod wurde au&#223;erdem nicht f&#252;r eine so hohe Anzahl aktiver Zivilisationen ausbalanciert, sodass Sie m&#246;glicherweise auf schwerwiegende Balanceprobleme sto&#223;en.</German>
 	</TEXT>	
  	<TEXT>
 		<Tag>TXT_KEY_START_WARNING1</Tag>
 		<English>WARNING: You have selected over twice the recommended player count for this map size. Since some game calculations increase in multiplicative manner from the number of civs, this will likely adversely affect your performance, especially later on. The mod was also not balanced with such a high number of active civs in mind, and as such you may encountered severe balance issues.</English>
-		<German>WARNUNG: Sie haben mehr als die doppelte empfohlene Spieleranzahl für diese Kartengröße ausgewählt. Da einige Spielberechnungen multiplikativ mit der Anzahl der Zivilisationen zunehmen, wird sich dies wahrscheinlich negativ auf Ihre Leistung auswirken, insbesondere später. Das Mod wurde außerdem nicht für eine so hohe Anzahl aktiver Zivilisationen ausbalanciert, sodass Sie möglicherweise auf schwerwiegende Balanceprobleme stoßen.</German>
+		<German>WARNUNG: Sie haben mehr als die doppelte empfohlene Spieleranzahl f&#252;r diese Kartengr&#246;&#223;e ausgew&#228;hlt. Da einige Spielberechnungen multiplikativ mit der Anzahl der Zivilisationen zunehmen, wird sich dies wahrscheinlich negativ auf Ihre Leistung auswirken, insbesondere sp&#228;ter. Das Mod wurde au&#223;erdem nicht f&#252;r eine so hohe Anzahl aktiver Zivilisationen ausbalanciert, sodass Sie m&#246;glicherweise auf schwerwiegende Balanceprobleme sto&#223;en.</German>
 	</TEXT>	
  	<TEXT>
 		<Tag>TXT_KEY_START_WARNING2</Tag>
 		<English>WARNING: you have selected too few civilizations for this map size without any method (barbarian civ or revolutions) for spawning more. This might negatively affect your game's balance.</English>
-		<German>WARNUNG: Sie haben für diese Kartengröße zu wenige Zivilisationen ausgewählt, ohne dass eine Methode (Barbaren-Zivilisation oder Revolutionen) zum Erzeugen weiterer Zivilisationen vorhanden ist. Dies könnte sich negativ auf die Spielbalance auswirken.</German>
+		<German>WARNUNG: Sie haben f&#252;r diese Kartengr&#246;&#223;e zu wenige Zivilisationen ausgew&#228;hlt, ohne dass eine Methode (Barbaren-Zivilisation oder Revolutionen) zum Erzeugen weiterer Zivilisationen vorhanden ist. Dies k&#246;nnte sich negativ auf die Spielbalance auswirken.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_START_WARNING3</Tag>
 		<English>WARNING: both Tech Trading and Tech Transfer custom options were turned off for this game. The game currently has no enabled means of spreading tech progress between civilizations, and this will potentially affect the balance in unpredictable ways. It is recommended to turn on Tech Transfer.</English>
-		<German>WARNUNG: Sowohl der Technologiehandel als auch der Technologietransfer wurden für dieses Spiel deaktiviert. Das Spiel bietet derzeit keine Möglichkeit, den technischen Fortschritt zwischen Zivilisationen zu verbreiten. Dies kann das Gleichgewicht auf unvorhersehbare Weise beeinflussen. Es wird empfohlen, den Technologietransfer zu aktivieren.</German>
+		<German>WARNUNG: Sowohl der Technologiehandel als auch der Technologietransfer wurden f&#252;r dieses Spiel deaktiviert. Das Spiel bietet derzeit keine M&#246;glichkeit, den technischen Fortschritt zwischen Zivilisationen zu verbreiten. Dies kann das Gleichgewicht auf unvorhersehbare Weise beeinflussen. Es wird empfohlen, den Technologietransfer zu aktivieren.</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REQUIRES_NUM_VASSAL</Tag>
@@ -792,7 +792,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_FAVORITE_RELIGION</Tag>
 		<English>%D1: "You have wisely chosen your Religion."</English>
-		<German>%D1: "Ihr habt Eure Religion weise gewählt.</German>
+		<German>%D1: "Ihr habt Eure Religion weise gew&#228;hlt.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_DENIAL_FAVORITE_RELIGION</Tag>
@@ -827,7 +827,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_KOMINTERN_ELECTION</Tag>
 		<English>As the chairman of the Communist International, you can choose a Resolution to put forward for a vote.</English>
-		<German>Als Vorsitzender der Kommunistischen Internationale können Sie eine Resolution auswählen, die zur Abstimmung vorgelegt wird.</German>
+		<German>Als Vorsitzender der Kommunistischen Internationale k&#246;nnen Sie eine Resolution ausw&#228;hlen, die zur Abstimmung vorgelegt wird.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KOMINTERN_CHAIRMAN</Tag>
@@ -840,7 +840,7 @@
 		<French>N'est pas une source de Victoire Diplomatique!</French>
 		<German>Keine Quelle diplomatischer Sieg!</German>
 		<Italian>Non una fonte di Vittoria Diplomatica!</Italian>
-		<Spanish>No es una fuente de Victoria Diplomática!</Spanish>
+		<Spanish>No es una fuente de Victoria Diplom&#225;tica!</Spanish>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_VOLCANO</Tag>
@@ -850,7 +850,7 @@
   <TEXT>
     <Tag>TXT_KEY_MISC_ADDITIONAL_OR</Tag>
     <English>+%d1_Modifier%% research rate from knowing additional prerequisites</English>
-    <German>+%d1_Modifier%% Forschungsrate bei Kenntnis zusätzlicher Voraussetzungen</German>
+    <German>+%d1_Modifier%% Forschungsrate bei Kenntnis zus&#228;tzlicher Voraussetzungen</German>
   </TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITYPROD_NONCOMBAT</Tag>
@@ -875,22 +875,22 @@
 	<TEXT>
 		<Tag>TXT_KEY_CITYPROD_BUILDING_REGULAR</Tag>
 		<English>Regular Buildings</English>
-		<German>Regelmäßige Gebäude</German>
+		<German>Regelm&#228;&#223;ige Geb&#228;ude</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITYPROD_BUILDING_RESOURCE</Tag>
 		<English>Resource Production Buildings</English>
-		<German>Ressourcenproduktionsgebäude</German>
+		<German>Ressourcenproduktionsgeb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_CITYPROD_BUILDING_LIMITED</Tag>
 		<English>Limited Buildings</English>
-		<German>Begrenzte Gebäude</German>
+		<German>Begrenzte Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_CITYPROD_BUILDING_PALACE</Tag>
 		<English>Singular Buildings</English>
-		<German>Einzigartige Gebäude</German>
+		<German>Einzigartige Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_CITYPROD_BUILDING_WONDER</Tag>

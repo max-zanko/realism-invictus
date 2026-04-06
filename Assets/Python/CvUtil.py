@@ -249,140 +249,48 @@ def getIcon(iconEntry):						# returns Font Icons
 	else:
 		return (u"%c" %(191,))
 
+_COMBAT_DETAIL_MODIFIERS = [
+	("iExtraCombatPercent",           "TXT_KEY_COMBAT_MESSAGE_EXTRA_COMBAT_PERCENT"),
+	("iAnimalCombatModifierTA",       "TXT_KEY_COMBAT_MESSAGE_ANIMAL_COMBAT"),
+	("iAIAnimalCombatModifierTA",     "TXT_KEY_COMBAT_MESSAGE_AI_ANIMAL_COMBAT"),
+	("iAnimalCombatModifierAA",       "TXT_KEY_COMBAT_MESSAGE_ANIMAL_COMBAT"),
+	("iAIAnimalCombatModifierAA",     "TXT_KEY_COMBAT_MESSAGE_AI_ANIMAL_COMBAT"),
+	("iBarbarianCombatModifierTB",    "TXT_KEY_COMBAT_MESSAGE_BARBARIAN_COMBAT"),
+	("iAIBarbarianCombatModifierTB",  "TXT_KEY_COMBAT_MESSAGE_BARBARIAN_AI_COMBAT"),
+	("iBarbarianCombatModifierAB",    "TXT_KEY_COMBAT_MESSAGE_BARBARIAN_COMBAT"),
+	("iAIBarbarianCombatModifierAB",  "TXT_KEY_COMBAT_MESSAGE_BARBARIAN_AI_COMBAT"),
+	("iPlotDefenseModifier",          "TXT_KEY_COMBAT_MESSAGE_PLOT_DEFENSE"),
+	("iFortifyModifier",              "TXT_KEY_COMBAT_MESSAGE_FORTIFY"),
+	("iCityDefenseModifier",          "TXT_KEY_COMBAT_MESSAGE_CITY_DEFENSE"),
+	("iHillsAttackModifier",          "TXT_KEY_COMBAT_MESSAGE_HILLS_ATTACK"),
+	("iHillsDefenseModifier",         "TXT_KEY_COMBAT_MESSAGE_HILLS"),
+	("iFeatureAttackModifier",        "TXT_KEY_COMBAT_MESSAGE_FEATURE_ATTACK"),
+	("iFeatureDefenseModifier",       "TXT_KEY_COMBAT_MESSAGE_FEATURE"),
+	("iTerrainAttackModifier",        "TXT_KEY_COMBAT_MESSAGE_TERRAIN_ATTACK"),
+	("iTerrainDefenseModifier",       "TXT_KEY_COMBAT_MESSAGE_TERRAIN"),
+	("iCityAttackModifier",           "TXT_KEY_COMBAT_MESSAGE_CITY_ATTACK"),
+	("iDomainDefenseModifier",        "TXT_KEY_COMBAT_MESSAGE_CITY_DOMAIN_DEFENSE"),
+	("iCityBarbarianDefenseModifier", "TXT_KEY_COMBAT_MESSAGE_CITY_BARBARIAN_DEFENSE"),
+	("iClassDefenseModifier",         "TXT_KEY_COMBAT_MESSAGE_CLASS_DEFENSE"),
+	("iClassAttackModifier",          "TXT_KEY_COMBAT_MESSAGE_CLASS_ATTACK"),
+	("iCombatDefenseModifier",        "TXT_KEY_COMBAT_MESSAGE_COMBAT_DEFENSE"),
+	("iCombatAttackModifier",         "TXT_KEY_COMBAT_MESSAGE_COMBAT_ATTACK"),
+	("iCombatModifierT",              "TXT_KEY_COMBAT_MESSAGE_CLASS_COMBAT"),
+	("iCombatModifierA",              "TXT_KEY_COMBAT_MESSAGE_CLASS_COMBAT"),
+	("iDomainModifierA",              "TXT_KEY_COMBAT_MESSAGE_CLASS_DOMAIN"),
+	("iDomainModifierT",              "TXT_KEY_COMBAT_MESSAGE_CLASS_DOMAIN"),
+	("iAnimalCombatModifierA",        "TXT_KEY_COMBAT_MESSAGE_CLASS_ANIMAL_COMBAT"),
+	("iAnimalCombatModifierT",        "TXT_KEY_COMBAT_MESSAGE_CLASS_ANIMAL_COMBAT"),
+	("iRiverAttackModifier",          "TXT_KEY_COMBAT_MESSAGE_CLASS_RIVER_ATTACK"),
+	("iAmphibAttackModifier",         "TXT_KEY_COMBAT_MESSAGE_CLASS_AMPHIB_ATTACK"),
+]
+
 def combatDetailMessageBuilder(cdUnit, ePlayer, iChange):
-	if (cdUnit.iExtraCombatPercent != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_EXTRA_COMBAT_PERCENT",(cdUnit.iExtraCombatPercent * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iAnimalCombatModifierTA != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_ANIMAL_COMBAT",(cdUnit.iAnimalCombatModifierTA * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iAIAnimalCombatModifierTA != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_AI_ANIMAL_COMBAT",(cdUnit.iAIAnimalCombatModifierTA * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iAnimalCombatModifierAA != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_ANIMAL_COMBAT",(cdUnit.iAnimalCombatModifierAA * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iAIAnimalCombatModifierAA != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_AI_ANIMAL_COMBAT",(cdUnit.iAIAnimalCombatModifierAA * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iBarbarianCombatModifierTB != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_BARBARIAN_COMBAT",(cdUnit.iBarbarianCombatModifierTB * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-		
-	if (cdUnit.iAIBarbarianCombatModifierTB != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_BARBARIAN_AI_COMBAT",(cdUnit.iAIBarbarianCombatModifierTB * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iBarbarianCombatModifierAB != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_BARBARIAN_COMBAT",(cdUnit.iBarbarianCombatModifierAB * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-		
-	if (cdUnit.iAIBarbarianCombatModifierAB != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_BARBARIAN_AI_COMBAT",(cdUnit.iAIBarbarianCombatModifierAB * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iPlotDefenseModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_PLOT_DEFENSE",(cdUnit.iPlotDefenseModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iFortifyModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_FORTIFY",(cdUnit.iFortifyModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iCityDefenseModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CITY_DEFENSE",(cdUnit.iCityDefenseModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-		
-	if (cdUnit.iHillsAttackModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_HILLS_ATTACK",(cdUnit.iHillsAttackModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-		
-	if (cdUnit.iHillsDefenseModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_HILLS",(cdUnit.iHillsDefenseModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-		
-	if (cdUnit.iFeatureAttackModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_FEATURE_ATTACK",(cdUnit.iFeatureAttackModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-		
-	if (cdUnit.iFeatureDefenseModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_FEATURE",(cdUnit.iFeatureDefenseModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-		
-	if (cdUnit.iTerrainAttackModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_TERRAIN_ATTACK",(cdUnit.iTerrainAttackModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iTerrainDefenseModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_TERRAIN",(cdUnit.iTerrainDefenseModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iCityAttackModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CITY_ATTACK",(cdUnit.iCityAttackModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iDomainDefenseModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CITY_DOMAIN_DEFENSE",(cdUnit.iDomainDefenseModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iCityBarbarianDefenseModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CITY_BARBARIAN_DEFENSE",(cdUnit.iCityBarbarianDefenseModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iClassDefenseModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CLASS_DEFENSE",(cdUnit.iClassDefenseModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iClassAttackModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CLASS_ATTACK",(cdUnit.iClassAttackModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	# < Unit Combat Attack Defense Mod Start >
-	if (cdUnit.iCombatDefenseModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_COMBAT_DEFENSE",(cdUnit.iCombatDefenseModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iCombatAttackModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_COMBAT_ATTACK",(cdUnit.iCombatAttackModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-	# < Unit Combat Attack Defense Mod End   >
-
-	if (cdUnit.iCombatModifierT != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CLASS_COMBAT",(cdUnit.iCombatModifierT * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iCombatModifierA != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CLASS_COMBAT",(cdUnit.iCombatModifierA * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iDomainModifierA != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CLASS_DOMAIN",(cdUnit.iDomainModifierA * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iDomainModifierT != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CLASS_DOMAIN",(cdUnit.iDomainModifierT * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iAnimalCombatModifierA != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CLASS_ANIMAL_COMBAT",(cdUnit.iAnimalCombatModifierA * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iAnimalCombatModifierT != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CLASS_ANIMAL_COMBAT",(cdUnit.iAnimalCombatModifierT * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iRiverAttackModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CLASS_RIVER_ATTACK",(cdUnit.iRiverAttackModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
-
-	if (cdUnit.iAmphibAttackModifier != 0):
-		msg=localText.getText("TXT_KEY_COMBAT_MESSAGE_CLASS_AMPHIB_ATTACK",(cdUnit.iAmphibAttackModifier * iChange,))
-		CyInterface().addCombatMessage(ePlayer,msg)
+	for attr, txtKey in _COMBAT_DETAIL_MODIFIERS:
+		value = getattr(cdUnit, attr)
+		if value != 0:
+			msg = localText.getText(txtKey, (value * iChange,))
+			CyInterface().addCombatMessage(ePlayer, msg)
 
 def combatMessageBuilder(cdAttacker, cdDefender, iCombatOdds):
 	combatMessage = ""

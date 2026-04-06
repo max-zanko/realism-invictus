@@ -1818,13 +1818,19 @@ class CvEventManager:
 		cityName = popupReturn.getEditBoxString(0)
 		## Dynamic City Naming ##
 		# removes the new name from the leader-specific city name lists
+		# skipped in MP: this popup callback is client-local (gated by getActivePlayer),
+		# so calling removeNewCityName here would desync lUsedCityNames between clients
+		# and cause OOS in the selectCityName C++ hook which runs on all clients
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_CITY_NAMING):
-			DynamicCityNaming.removeNewCityName(cityName)
+			if not gc.getGame().isNetworkMultiPlayer():
+				DynamicCityNaming.removeNewCityName(cityName)
 		## Dynamic City Naming ##
 		city.setName(cityName, not userData[1])
 ## Platy Builder ##
 		if CyGame().GetWorldBuilderMode() and not CyGame().isInAdvancedStart():
-			WBCityEditScreen.WBCityEditScreen().placeStats()
+			if CyGInterfaceScreen("WBCityEditScreen", 72).isActive():
+				WBCityEditScreen.pCity = city
+				WBCityEditScreen.WBCityEditScreen(CvPlatyBuilderScreen.CvWorldBuilderScreen()).placeStats()
 ## Platy Builder ##
 
 	def __eventPlaceObjectBegin(self, argsList):
@@ -1885,7 +1891,8 @@ class CvEventManager:
 		sScript = popupReturn.getEditBoxString(0)
 		pCity = gc.getPlayer(userData[0]).getCity(userData[1])
 		pCity.setScriptData(CvUtil.convertToStr(sScript))
-		WBCityEditScreen.WBCityEditScreen().placeScript()
+		WBCityEditScreen.pCity = pCity
+		WBCityEditScreen.WBCityEditScreen(CvPlatyBuilderScreen.CvWorldBuilderScreen()).placeScript()
 		return
 
 	def __eventWBUnitScriptPopupApply(self, playerID, userData, popupReturn):

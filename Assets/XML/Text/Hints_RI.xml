@@ -15,77 +15,77 @@
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_INTERFACE_2</Tag>
 		<English>[ALT + S] allows you to make Sticky Notes on tiles.  Just click and type.  Pressing [ALT + S] again, and then clicking on an existing note will remove it.</English>
-		<German>Mit der Tastenkombination [ALT + S] lassen sich Haftnotizen an Geländefeldern anbringen. Eine Haftnotiz lässt sich mit derselben Tastenkombination auch wieder entfernen.</German>
+		<German>Mit der Tastenkombination [ALT + S] lassen sich Haftnotizen an Gel&#228;ndefeldern anbringen. Eine Haftnotiz l&#228;sst sich mit derselben Tastenkombination auch wieder entfernen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_INTERFACE_3</Tag>
 		<English>To cancel all Worker Orders quickly, select 1 worker with orders, and while holding the [ALT] key, click the cancel orders button.</English>
-		<German>Bei gedrückter [ALT]-Taste lassen sich die Missionen aller aktiven Bautrupps per Mausklick auf das Abbrechensymbol eines aktiven Bautrupps abbrechen.</German>
+		<German>Bei gedr&#252;ckter [ALT]-Taste lassen sich die Missionen aller aktiven Bautrupps per Mausklick auf das Abbrechensymbol eines aktiven Bautrupps abbrechen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_INTERFACE_4</Tag>
 		<English>RI has changed the formula for air interception - instead of having a flat chance to intercept and a flat chance to evade, the interception power is tested against evasion power, resulting in interception probability (say, a unit with interception power of 475% will intercept a unit with 400% evasion power with a 75% probability).</English>
-		<German>Mit der Tastenkombination [ALT + E] können dem Protokoll eigene Einträge hinzugefügt werden.</German>
+		<German>Mit der Tastenkombination [ALT + E] k&#246;nnen dem Protokoll eigene Eintr&#228;ge hinzugef&#252;gt werden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_INTERFACE_5</Tag>
 		<English>Clicking on the Scroll button within the Domestic Advisor will allow you to customize it to your playing style.</English>
-		<German>Mit einem Klick auf die gelbe Schriftrolle im "Inlandsberater" lässt sich dieser an den eigenen Spielstil anpassen.</German>
+		<German>Mit einem Klick auf die gelbe Schriftrolle im "Inlandsberater" l&#228;sst sich dieser an den eigenen Spielstil anpassen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_INTERFACE_6</Tag>
 		<English>To create rally points, select the city, or cities, you are building units in, hold down the [SHIFT] key and Right Click on the tile you want your rally point to be at.  You will see a yellow circle showing the rally point.[NEWLINE]To cancel orders select the same city or cities, [SHIFT] and Right click on any city square, and it will cancel the rally orders.</English>
-		<German>Bei gedrückter [UMSCHALT]-Taste in Verbindung mit einem Rechtsklick lässt sich für eine oder mehrere Städte ein Sammelpunkt für Einheiten setzen. Der Sammelpunkt wird durch einen gelben Kreis markiert. Wird bei gedrückter [UMSCHALT]-Taste in Verbindung mit einem Rechtsklick ein Stadtgeländefeld ausgewählt, lässt sich der Sammelpunkt wieder aufheben.</German>
+		<German>Bei gedr&#252;ckter [UMSCHALT]-Taste in Verbindung mit einem Rechtsklick l&#228;sst sich f&#252;r eine oder mehrere St&#228;dte ein Sammelpunkt f&#252;r Einheiten setzen. Der Sammelpunkt wird durch einen gelben Kreis markiert. Wird bei gedr&#252;ckter [UMSCHALT]-Taste in Verbindung mit einem Rechtsklick ein Stadtgel&#228;ndefeld ausgew&#228;hlt, l&#228;sst sich der Sammelpunkt wieder aufheben.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_1</Tag>
 		<English>When a tile is in the City Cross of two different cities, you can change its city ownership by clicking on that tile from the chosen city's City Screen.</English>
-		<German>Befindet sich ein Geländefeld im Einzugsbereich zweier Städte, lässt sich dessen Zugehörigkeit festlegen, indem es im Stadt-Bildschirm der betreffenden Stadt per Mausklick ausgewählt wird.</German>
+		<German>Befindet sich ein Gel&#228;ndefeld im Einzugsbereich zweier St&#228;dte, l&#228;sst sich dessen Zugeh&#246;rigkeit festlegen, indem es im Stadt-Bildschirm der betreffenden Stadt per Mausklick ausgew&#228;hlt wird.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_2</Tag>
 		<English>Resources required by industrial buildings to produce other resources aren't "consumed", and are still available to your civilization for other purposes. For instance, one unit of iron can be used by a steel mill, a canned food factory, and still be available to produce units that require iron.</English>
-		<German>Ressourcen, die von Industriegebäuden zur Produktion anderer Ressourcen benötigt werden, werden nicht "verbraucht" und stehen Ihrer Zivilisation weiterhin für andere Zwecke zur Verfügung. Beispielsweise kann eine Eiseneinheit von einem Stahlwerk und einer Konservenfabrik verwendet werden und dennoch für die Produktion von Einheiten zur Verfügung stehen, die Eisen benötigen.</German>
+		<German>Ressourcen, die von Industriegeb&#228;uden zur Produktion anderer Ressourcen ben&#246;tigt werden, werden nicht "verbraucht" und stehen Ihrer Zivilisation weiterhin f&#252;r andere Zwecke zur Verf&#252;gung. Beispielsweise kann eine Eiseneinheit von einem Stahlwerk und einer Konservenfabrik verwendet werden und dennoch f&#252;r die Produktion von Einheiten zur Verf&#252;gung stehen, die Eisen ben&#246;tigen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_3</Tag>
 		<English>When at war, use fast-moving units to pillage strategic resources such as Iron or Sulfur first, and ideally leave a sentry to prevent the enemy from reconnecting that resource.</English>
-		<German>Während eines Krieges sollten schnelle Einheiten genutzt werden, um zuerst strategische Ressourcen, wie Eisen oder Aluminium, zu plündern. Nachrückende Einheiten können dann deren Bewachung übernehmen, um dem Gegner den Zugang zu diesen Ressourcen dauerhaft zu verwehren.</German>
+		<German>W&#228;hrend eines Krieges sollten schnelle Einheiten genutzt werden, um zuerst strategische Ressourcen, wie Eisen oder Aluminium, zu pl&#252;ndern. Nachr&#252;ckende Einheiten k&#246;nnen dann deren Bewachung &#252;bernehmen, um dem Gegner den Zugang zu diesen Ressourcen dauerhaft zu verwehren.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_4</Tag>
 		<English>Save your promotions for when your unit is injured to speed up healing, and when you promote, use them to tailor your unit for the type of enemy you are facing.</English>
-		<German>Eine verfügbare Beförderung muss einer Einheit nicht sofort verliehen werden. Manchmal lohnt es sich zu warten, um im passenden Moment die bestgeeignete Beförderung und Bonusfähigkeit zu wählen. Eine Beförderung wirkt auf verletzte Einheiten übrigens heilsam.</German>
+		<German>Eine verf&#252;gbare Bef&#246;rderung muss einer Einheit nicht sofort verliehen werden. Manchmal lohnt es sich zu warten, um im passenden Moment die bestgeeignete Bef&#246;rderung und Bonusf&#228;higkeit zu w&#228;hlen. Eine Bef&#246;rderung wirkt auf verletzte Einheiten &#252;brigens heilsam.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_5</Tag>
 		<English>Always consider having siege equipment before attacking a city. Even when city defenses are already at zero, siege units are useful due to the stack aid mechanic.</English>
-		<German>Für die Einnahme einer größeren Stadt sollten genügend Belagerungswaffen zur Verfügung stehen, um die Verteidigungsanlagen niederzureißen und die Verteidiger zu schwächen.</German>
+		<German>F&#252;r die Einnahme einer gr&#246;&#223;eren Stadt sollten gen&#252;gend Belagerungswaffen zur Verf&#252;gung stehen, um die Verteidigungsanlagen niederzurei&#223;en und die Verteidiger zu schw&#228;chen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_6</Tag>
 		<English>Free Market civic works best if there are many civilizations to sign open borders with; conversely, Protectionism does not require any trading partners.</English>
-		<German>Bevor Technolgien erforscht werden, die die Fähigkeiten der Bautrupps erweitern, sollte zunächst das Umland erkundet werden, um die dort verfügbaren Ressourcen möglichst schnell erschließen und nutzen zu können.</German>
+		<German>Bevor Technolgien erforscht werden, die die F&#228;higkeiten der Bautrupps erweitern, sollte zun&#228;chst das Umland erkundet werden, um die dort verf&#252;gbaren Ressourcen m&#246;glichst schnell erschlie&#223;en und nutzen zu k&#246;nnen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_7</Tag>
 		<English>Trade routes with your vassals are considered domestic for the purposes of the Protectionism civic.</English>
-		<German>Handelsrouten mit euren Vasallen werden im Sinne der Staatsform Protektionismus als inländische Handelsrouten betrachtet.</German>
+		<German>Handelsrouten mit euren Vasallen werden im Sinne der Staatsform Protektionismus als inl&#228;ndische Handelsrouten betrachtet.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_8</Tag>
 		<English>Play to your Civilization's traits, and specialize your Empire. No use being Charismatic and Militaristic and never starting a war.</English>
-		<German>Der eigene Spielstil sollte sich an den Eigenschaften des gewählten Staatsoberhaupts orientieren und die eigene Zivilisation entsprechend spezialisiert werden. Die Eigenschaften "Charismatisch" und "Aggressiv" nützen wenig, wenn keine Kriege beabsichtigt sind.</German>
+		<German>Der eigene Spielstil sollte sich an den Eigenschaften des gew&#228;hlten Staatsoberhaupts orientieren und die eigene Zivilisation entsprechend spezialisiert werden. Die Eigenschaften "Charismatisch" und "Aggressiv" n&#252;tzen wenig, wenn keine Kriege beabsichtigt sind.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_9</Tag>
 		<English>One of the best ways for long-term relationship increase with a civ is to give them one or more resources. But be sure that those resources are actually useful and thus valuable to them!</English>
-		<German>Der Verkauf von zwischenzeitlich unbrauchbaren Ressourcen, wie Kupfer oder Eisen, kann langfristig vorteilhaft sein, wenn der Käufer ein momentan noch schwacher Verbündeter ist.</German>
+		<German>Der Verkauf von zwischenzeitlich unbrauchbaren Ressourcen, wie Kupfer oder Eisen, kann langfristig vorteilhaft sein, wenn der K&#228;ufer ein momentan noch schwacher Verb&#252;ndeter ist.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_10</Tag>
 		<English>If you have two or more cities on a landmass different from your where your capital is, you start paying additional "colonial" maintenance costs for those cities.</English>
-		<German>Wenn Sie zwei oder mehr Städte auf einem anderen Landgebiet als dem Ihrer Hauptstadt besitzen, müssen Sie für diese Städte zusätzliche "Kolonial"-Unterhaltskosten zahlen.</German>
+		<German>Wenn Sie zwei oder mehr St&#228;dte auf einem anderen Landgebiet als dem Ihrer Hauptstadt besitzen, m&#252;ssen Sie f&#252;r diese St&#228;dte zus&#228;tzliche "Kolonial"-Unterhaltskosten zahlen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_11</Tag>
@@ -95,37 +95,37 @@
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_12</Tag>
 		<English>Animals can't enter your land, so it can be worth the risk to leave your city undefended and use your warrior for early exploration.</English>
-		<German>Tiere können die Grenzen von Städten nicht überschreiten. Deshalb kann es sinnvoll sein, ein Risiko einzugehen und Städte zunächst unbewacht zu lassen, um mit den ersten Kriegern die Welt schon früh zu erkunden.</German>
+		<German>Tiere k&#246;nnen die Grenzen von St&#228;dten nicht &#252;berschreiten. Deshalb kann es sinnvoll sein, ein Risiko einzugehen und St&#228;dte zun&#228;chst unbewacht zu lassen, um mit den ersten Kriegern die Welt schon fr&#252;h zu erkunden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_13</Tag>
 		<English>Fertile soils are especially important to France (plains), Ethiopia (grassland), Carthage (grassland) and Dravida (both type). These civs can cultivate important luxury resources on fertile soil plots.</English>
-		<German>Zwischen ähnlichen Zivilisationen sollten Handelsverbindungen geknüpft werden, um einen Diplomatiemalus zu vermeiden.</German>
+		<German>Zwischen &#228;hnlichen Zivilisationen sollten Handelsverbindungen gekn&#252;pft werden, um einen Diplomatiemalus zu vermeiden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_14</Tag>
 		<English>If you neglect your military, and your power becomes low compared to other civs, a neighbor WILL attack you.</English>
-		<German>Das Militär sollte nicht vernachlässigt werden. Eine schwache Zivilisation wird gern von benachbarten Zivilisationen angegriffen.</German>
+		<German>Das Milit&#228;r sollte nicht vernachl&#228;ssigt werden. Eine schwache Zivilisation wird gern von benachbarten Zivilisationen angegriffen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_15</Tag>
 		<English>Strength of rebel slaves and serfs is determined by the strength of irregular units currently available to you.</English>
-		<German>Marineeinheiten sollten in der Nähe von Meeres-Ressourcen stationiert und mit dem Auftrag "Seepatrouille" versehen werden, um diese zu verteidigen.</German>
+		<German>Marineeinheiten sollten in der N&#228;he von Meeres-Ressourcen stationiert und mit dem Auftrag "Seepatrouille" versehen werden, um diese zu verteidigen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_16</Tag>
 		<English>Slave rebellions under Slavery are unavoidable (except for turning them off in the custom game settings), so make sure to be prepared to quell them if you are running it. Serf rebellions under Serfdom, on the other hand, will only occur if the city in question has a Manor.</English>
-		<German>Sklavenaufstände sind unter Sklaverei unvermeidbar (außer man deaktiviert sie in den benutzerdefinierten Spieleinstellungen), daher sollte man darauf vorbereitet sein, sie niederzuschlagen, falls man diese Spielweise verwendet. Leibeigenenaufstände unter Leibeigenschaft hingegen treten nur auf, wenn die betreffende Stadt über ein Herrenhaus verfügt.</German>
+		<German>Sklavenaufst&#228;nde sind unter Sklaverei unvermeidbar (au&#223;er man deaktiviert sie in den benutzerdefinierten Spieleinstellungen), daher sollte man darauf vorbereitet sein, sie niederzuschlagen, falls man diese Spielweise verwendet. Leibeigenenaufst&#228;nde unter Leibeigenschaft hingegen treten nur auf, wenn die betreffende Stadt &#252;ber ein Herrenhaus verf&#252;gt.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_17</Tag>
 		<English>A unit will not be able to attack or unload from a transport ship the same turn it enters hostile waters, unless that unit has amphibious attack capability.</English>
-		<German>Anregungen und Hinweise zur "BUG Mod" können bei civfanatics.com im dortigen Forum hinterlassen werden.</German>
+		<German>Anregungen und Hinweise zur "BUG Mod" k&#246;nnen bei civfanatics.com im dortigen Forum hinterlassen werden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_18</Tag>
 		<English>Sometimes it's better to stop a Scout or Explorer on a forest, hill, or jungle tile and lose the extra movement in favor of safety.</English>
-		<German>Es kann sinnvoll sein, einen Späher oder Kundschafter eine Runde auf einem Wald-, Hügel- oder Dschungel-Geländefeld beenden zu lassen, um die überschüssigen Bewegungspunkte gegen größere Sicherheit einzutauschen.</German>
+		<German>Es kann sinnvoll sein, einen Sp&#228;her oder Kundschafter eine Runde auf einem Wald-, H&#252;gel- oder Dschungel-Gel&#228;ndefeld beenden zu lassen, um die &#252;bersch&#252;ssigen Bewegungspunkte gegen gr&#246;&#223;ere Sicherheit einzutauschen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_19</Tag>
@@ -134,7 +134,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_20</Tag>
 		<English>Never go up against a Sicilian when death is on the line.</English>
-		<German>Das Team der BUG Mod dankt Ihnen für Ihr Vertrauen und hofft, dass die Mod Ihnen genauso viel Spaß macht, wie wir bei ihrer Entwicklung hatten!</German>
+		<German>Das Team der BUG Mod dankt Ihnen f&#252;r Ihr Vertrauen und hofft, dass die Mod Ihnen genauso viel Spa&#223; macht, wie wir bei ihrer Entwicklung hatten!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_21</Tag>
@@ -144,7 +144,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_RI_HINT_22</Tag>
 		<English>The cake is a lie.</English>
-		<German>Der Kuchen ist eine Lüge.</German>
+		<German>Der Kuchen ist eine L&#252;ge.</German>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_HINT_1</Tag>
@@ -819,12 +819,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_HINT_68</Tag>
 		<English>A city that is experiencing riots will have a separatism icon on its billboard; a city that can has enough separatism to start rioting will have the symbol on an orange background, and a city that can join ongoing rebellions will have yellow.</English>
-		<German>Zufallsereignisse hängen davon ab, was innerhalb Ihrer Zivilisation geschieht. Wenn Sie alle möglichen Ereignisse erleben wollen, müssen Sie zahlreiche Spiele mit unterschiedlichen Ansätzen und Strategien spielen: Krieg und Frieden, unterschiedliche religiöse Ansätze, Technologiewege, Staatsformen und vieles mehr!</German>
+		<German>Zufallsereignisse h&#228;ngen davon ab, was innerhalb Ihrer Zivilisation geschieht. Wenn Sie alle m&#246;glichen Ereignisse erleben wollen, m&#252;ssen Sie zahlreiche Spiele mit unterschiedlichen Ans&#228;tzen und Strategien spielen: Krieg und Frieden, unterschiedliche religi&#246;se Ans&#228;tze, Technologiewege, Staatsformen und vieles mehr!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_69</Tag>
 		<English>You may be wise to keep some reserve gold in your treasury. You never know when your savings may help mitigate the effects of a disastrous event or grant you access to additional opportunities when a positive event rolls around.</English>
-		<German>Es wäre klug, ein paar Goldreserven in der Schatzkammer zu belassen. Man weiß nie, wann das Ersparte dabei helfen könnte, die Auswirkungen eines verheerenden Ereignisses zu mildern, oder Ihnen zusätzliche Möglichkeiten bei einem positiven Ereignis verschafft.</German>
+		<German>Es w&#228;re klug, ein paar Goldreserven in der Schatzkammer zu belassen. Man wei&#223; nie, wann das Ersparte dabei helfen k&#246;nnte, die Auswirkungen eines verheerenden Ereignisses zu mildern, oder Ihnen zus&#228;tzliche M&#246;glichkeiten bei einem positiven Ereignis verschafft.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_70</Tag>
@@ -844,78 +844,78 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_HINT_INTERFACE_1</Tag>
 		<English>Press [ALT + CTRL + O] to open The Interface Options Screen.</English>
-		<German>Mit der Tastenkombination [STRG + ALT + O] lässt sich das Optionsmenü der BUG Mod aufrufen.</German>
+		<German>Mit der Tastenkombination [STRG + ALT + O] l&#228;sst sich das Optionsmen&#252; der BUG Mod aufrufen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_1</Tag>
 		<English>If your civilization has a National Improvement that is dependent on one resource, you will be able to cultivate that resource.</English>
-		<German>Aquedukte und Krankenhäuser erhöhen Gesundheit, aber öffentliche Verkehrsmittel und Recyclinganlagen verringern Umweltverschmutzung...</German>
+		<German>Aquedukte und Krankenh&#228;user erh&#246;hen Gesundheit, aber &#246;ffentliche Verkehrsmittel und Recyclinganlagen verringern Umweltverschmutzung...</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_2</Tag>
 		<English>The cultural influence of each city extends beyond its border. If you are being culturally pressured by another civilization, consider getting more culture in all nearby cities; not just the cities being pressed.</English>
-		<German>Der kulturelle Einfluss einer Stadt erstreckt sich über ihre Grenzen hinaus. Unter kulturellem Druck bietet es sich daher an, auch in benachbarten Städten mehr Kultur zu produzieren, nicht nur in den betroffenen Städten.</German>
+		<German>Der kulturelle Einfluss einer Stadt erstreckt sich &#252;ber ihre Grenzen hinaus. Unter kulturellem Druck bietet es sich daher an, auch in benachbarten St&#228;dten mehr Kultur zu produzieren, nicht nur in den betroffenen St&#228;dten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_3</Tag>
 		<English>Unit costs increase for each unit of that role already present. This also means that if both old and new unit have the same role, upgrade costs will always be constant.</English>
-		<German>Wälder und Dschungel helfen die Umweltverschmutzung Ihrer Zivilisation auszugleichen. Ziehen Sie in Betracht, sie zu erhalten, um dem Klimawandel entgegenzuwirken.</German>
+		<German>W&#228;lder und Dschungel helfen die Umweltverschmutzung Ihrer Zivilisation auszugleichen. Ziehen Sie in Betracht, sie zu erhalten, um dem Klimawandel entgegenzuwirken.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_4</Tag>
 		<English>If a rival civilization becomes fixated on world domination - beware! They may decide to attack you even if they appear friendly.</English>
-		<German>Wenn eine rivalisierende Zivilisation sich auf Weltherrschaft fixiert - vorsicht! Sie könnten sich entscheiden, Sie anzugreifen, selbst wenn sie freundlich erscheinen.</German>
+		<German>Wenn eine rivalisierende Zivilisation sich auf Weltherrschaft fixiert - vorsicht! Sie k&#246;nnten sich entscheiden, Sie anzugreifen, selbst wenn sie freundlich erscheinen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_5</Tag>
 		<English>A unit can have more than one role, therefore increasing the cost of several unit categories when built.</English>
-		<German>Fabriken und Industriegebiete erzeugen zusätzliche Verschmutzung mit Kohle und Öl. Benötigen Sie ihre fossilen Brennstoffe nicht, ziehen Sie in Betracht, den Zugang zu ihnen abzuschneiden, damit Ihre Bevölkerung gesünder wird.</German>
+		<German>Fabriken und Industriegebiete erzeugen zus&#228;tzliche Verschmutzung mit Kohle und &#214;l. Ben&#246;tigen Sie ihre fossilen Brennstoffe nicht, ziehen Sie in Betracht, den Zugang zu ihnen abzuschneiden, damit Ihre Bev&#246;lkerung ges&#252;nder wird.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_6</Tag>
 		<English>"AI plays to win" custom game option makes AI leaders focus on specific victory conditions, and also removes leader-specific flavours from some of their strategic decisions, sacrificing their personality for efficiency.</English>
-		<German>Einheiten mit der "Kriegsherr"-Beförderung in Städten verringern sehr die Wahrscheinlichkeit von kulturbedingten Revolten.</German>
+		<German>Einheiten mit der "Kriegsherr"-Bef&#246;rderung in St&#228;dten verringern sehr die Wahrscheinlichkeit von kulturbedingten Revolten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_7</Tag>
 		<English>When a Great General chooses to lead a unit as a warlord, it shares an immediate experience boost to all units in the group. More experience points are given to bigger groups.</English>
-		<German>Wenn ein Großer General sich dazu entschließt, eine Einheit als Kriegsherr zu führen, teilt er einmalig einige Erfahrungspunkte mit allen Einheiten der Gruppe.  Größere Gruppen erhalten dabei mehr Punkte als kleine.</German>
+		<German>Wenn ein Gro&#223;er General sich dazu entschlie&#223;t, eine Einheit als Kriegsherr zu f&#252;hren, teilt er einmalig einige Erfahrungspunkte mit allen Einheiten der Gruppe.  Gr&#246;&#223;ere Gruppen erhalten dabei mehr Punkte als kleine.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_8</Tag>
 		<English>Hold down the [ALT] key and point to a building or specialist to see the net effect it would have in the current city.</English>
-		<German>Halte [Alt] gedrückt und zeige auf ein Gebäude oder einen Spezialisten um zu sehen, welchen netto Effekt es oder er in der aktüllen Stadt hätte.</German>
+		<German>Halte [Alt] gedr&#252;ckt und zeige auf ein Geb&#228;ude oder einen Spezialisten um zu sehen, welchen netto Effekt es oder er in der akt&#252;llen Stadt h&#228;tte.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_9</Tag>
 		<English>As religions grow older, they become slightly less likely to spread.</English>
-		<German>Ältere Religionen verbreiten sich ein kleines bisschen langsamer.</German>
+		<German>&#196;ltere Religionen verbreiten sich ein kleines bisschen langsamer.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_10</Tag>
 		<English>If a foreign leader is Pleased with you, they will not mind being asked for a small gift.</English>
-		<German>Zufriedene Anführer anderer Zivilisationen stört es nicht, wenn man sie um etwas bittet.</German>
+		<German>Zufriedene Anf&#252;hrer anderer Zivilisationen st&#246;rt es nicht, wenn man sie um etwas bittet.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_11</Tag>
 		<English>In vanilla Civ 4, sea units can enter all water tiles within their owner's border, even if they wouldn't be able to enter ocean tiles otherwise. In Realism Invictus, this applies to land units as well, as there are certain units normally unable to enter forest and jungle.</English>
-		<German>Von Kriegsherren angeführte Einheiten können umsonst modernisiert werden und verlieren dabei auch keine Erfahrungspunkte.</German>
+		<German>Von Kriegsherren angef&#252;hrte Einheiten k&#246;nnen umsonst modernisiert werden und verlieren dabei auch keine Erfahrungspunkte.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_12</Tag>
 		<English>When a stack of units is attacked, the unit with the best chance of winning will usually defend first - but rookie units will attempt to protect experienced veterans and medics (this can be turned off with "Protect valuable units" custom game option).</English>
-		<German>Wenn ein Einheitenstapel angegriffen wird, verteidigt normalerweise die Einheit mit der besten Siegeschance zuerst - aber grüne Einheiten werden versuchen erfahrene Veteranen und Ärzte zu beschützen.</German>
+		<German>Wenn ein Einheitenstapel angegriffen wird, verteidigt normalerweise die Einheit mit der besten Siegeschance zuerst - aber gr&#252;ne Einheiten werden versuchen erfahrene Veteranen und &#196;rzte zu besch&#252;tzen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_13</Tag>
 		<English>In the city build queue, use [CTRL] and [SHIFT] to move items up and down; and [ALT] to toggle whether or not items should repeat.</English>
-		<German>In der Bauauftragsliste einer Stadt können [Strg] und [Umschalt] benutzt werden um Einträge hoch und runter zu bewegen; und [Alt] um Einträge endlos bauen zu lassen.</German>
+		<German>In der Bauauftragsliste einer Stadt k&#246;nnen [Strg] und [Umschalt] benutzt werden um Eintr&#228;ge hoch und runter zu bewegen; und [Alt] um Eintr&#228;ge endlos bauen zu lassen.</German>
 	</TEXT>
 	<!-- replacement text for the inaccurate barbarian tip (changed english and german only)-->
 	<TEXT>
 		<Tag>TXT_KEY_HINT_12</Tag>
 		<English>Epidemics cannot bring down the population of a city lower than 4, but even smaller cities will suffer significant penalties while the epidemic is in effect.</English>
-		<German>Barbarische Einheiten entstehen nicht auf Geländefeldern, die zwei oder weniger Schritte von Einheiten anderer Spieler entfernt sind. Ein paar gut platzierte Einheiten können so oft ganze Bereiche von Barbaren frei halten.</German>
+		<German>Barbarische Einheiten entstehen nicht auf Gel&#228;ndefeldern, die zwei oder weniger Schritte von Einheiten anderer Spieler entfernt sind. Ein paar gut platzierte Einheiten k&#246;nnen so oft ganze Bereiche von Barbaren frei halten.</German>
 	</TEXT>
 	<!-- replacement text for the double-click tip, because I've changed the functionality of double-click -->
 	<TEXT>
@@ -926,11 +926,11 @@
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_14</Tag>
 		<English>Hold the 'X' key when issuing a command to temporarily suppress automatic unit cycling.</English>
-		<German>Halte 'X' gedrückt um den automatischen Einheitenwechsel zu unterdrücken.</German>
+		<German>Halte 'X' gedr&#252;ckt um den automatischen Einheitenwechsel zu unterdr&#252;cken.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KMOD_HINT_15</Tag>
 		<English>Commerce sliders and espionage weights can be set to max/min quickly by right clicking their +/- buttons.</English>
-		<German>Die Handelsraten und Spinonagegewichtungen können durch einen Rechtsklick auf die Plus- oder Minusknöpfe schnell maximiert beziehungsweise minimiert werden.</German>
+		<German>Die Handelsraten und Spinonagegewichtungen k&#246;nnen durch einen Rechtsklick auf die Plus- oder Minuskn&#246;pfe schnell maximiert beziehungsweise minimiert werden.</German>
 	</TEXT>	
 </Civ4GameText>

@@ -2638,6 +2638,7 @@ public:
 	bool isCenterInCity() const;				// Exposed to Python
 	bool isStateReligion() const;				// Exposed to Python
 	bool isAllowsNukes() const;				// Exposed to Python
+	bool isVassalStateTrading() const;		// Exposed to Python
 	// MOD - START - Unlimited Conscription
 	bool isGlobalUnlimitedConscript() const;				// Exposed to Python
 	// MOD - END - Unlimited Conscription
@@ -3089,6 +3090,7 @@ protected:
 	bool m_bCenterInCity;
 	bool m_bStateReligion;
 	bool m_bAllowsNukes;
+	bool m_bVassalStateTrading;
 	// MOD - START - Unlimited Conscription
 	bool m_bGlobalUnlimitedConscript;
 	// MOD - END - Unlimited Conscription

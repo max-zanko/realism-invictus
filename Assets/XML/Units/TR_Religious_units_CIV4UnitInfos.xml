@@ -4420,9 +4420,7 @@
 				<BuildingClassType>BUILDINGCLASS_JEWISH_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -4597,9 +4595,7 @@
 				<BuildingClassType>BUILDINGCLASS_CHRISTIAN_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -4774,9 +4770,7 @@
 				<BuildingClassType>BUILDINGCLASS_ORTHODOX_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -4951,9 +4945,7 @@
 				<BuildingClassType>BUILDINGCLASS_ISLAMIC_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -5128,9 +5120,7 @@
 				<BuildingClassType>BUILDINGCLASS_HINDU_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -5305,9 +5295,7 @@
 				<BuildingClassType>BUILDINGCLASS_BUDDHIST_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -5482,9 +5470,7 @@
 				<BuildingClassType>BUILDINGCLASS_ZOROASTRIAN_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -5659,9 +5645,7 @@
 				<BuildingClassType>BUILDINGCLASS_TAOIST_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -5836,9 +5820,7 @@
 				<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -6013,9 +5995,7 @@
 				<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -6190,9 +6170,7 @@
 				<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -6367,9 +6345,7 @@
 				<BuildingClassType>BUILDINGCLASS_SOLAR_CULT_COMMUNITIES</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_MINORITY_RIGHTS</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>

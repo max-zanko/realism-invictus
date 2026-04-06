@@ -3080,6 +3080,7 @@
 			</OrPreReqs>
 			<AndPreReqs>
 				<PrereqTech>TECH_STOCK_MARKET</PrereqTech>
+				<PrereqTech>TECH_SOCIAL_CONTRACT</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_LIBERALISM_QUOTE</Quote>
 			<Sound>AS2D_TECH_LIBERALISM</Sound>
@@ -4673,7 +4674,7 @@
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>0</iAITradeModifier>
-			<iCost>3700</iCost>
+			<iCost>3500</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<Era>ERA_RENAISSANCE</Era>
@@ -4706,7 +4707,7 @@
 			<bIrrigation>0</bIrrigation>
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
-			<iGridX>27</iGridX>
+			<iGridX>26</iGridX>
 			<iGridY>5</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
@@ -4731,10 +4732,10 @@
 				</Flavor>
 			</Flavors>
 			<OrPreReqs>
-				<PrereqTech>TECH_SOCIAL_CONTRACT</PrereqTech>
+				<PrereqTech>TECH_ABSOLUTISM</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_ABSOLUTISM</PrereqTech>
+				<PrereqTech>TECH_SCIENTIFIC_EXPERIMENT</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_ENLIGHTMENT_QUOTE</Quote>
 			<Sound>AS2D_TECH_Enlightment</Sound>
@@ -9243,9 +9244,9 @@
 				<PrereqTech>TECH_LABOR_MOVEMENT</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs/>
-			<Quote>TXT_KEY_TECH_DEMOCRACY_QUOTE</Quote>
-			<Sound>AS2D_TECH_DEMOCRACY</Sound>
-			<SoundMP>AS2D_TECH_MP_DEMOCRACY</SoundMP>
+			<Quote>TXT_KEY_TECH_CONSTITUTION_QUOTE</Quote>
+			<Sound>AS2D_TECH_CONSTITUTION</Sound>
+			<SoundMP>AS2D_TECH_MP_CONSTITUTION</SoundMP>
 			<Button>,Art/Interface/Buttons/TechTree/Democracy.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,9</Button>
 		</TechInfo>
 		<TechInfo>
@@ -13322,7 +13323,7 @@
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<iAIWeight>0</iAIWeight>
 			<iAITradeModifier>0</iAITradeModifier>
-			<iCost>3500</iCost>
+			<iCost>3700</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<Era>ERA_RENAISSANCE</Era>
@@ -13355,8 +13356,8 @@
 			<bIrrigation>0</bIrrigation>
 			<bIgnoreIrrigation>0</bIgnoreIrrigation>
 			<bWaterWork>0</bWaterWork>
-			<iGridX>26</iGridX>
-			<iGridY>5</iGridY>
+			<iGridX>27</iGridX>
+			<iGridY>4</iGridY>
 			<DomainExtraMoves/>
 			<CommerceFlexible/>
 			<TerrainTrades/>
@@ -13380,15 +13381,16 @@
 				</Flavor>
 			</Flavors>
 			<OrPreReqs>
-				<PrereqTech>TECH_ADMINISTRATION</PrereqTech>
+				<PrereqTech>TECH_ENLIGHTMENT</PrereqTech>
 			</OrPreReqs>
 			<AndPreReqs>
-				<PrereqTech>TECH_PRINTING_PRESS</PrereqTech>
+				<PrereqTech>TECH_ADMINISTRATION</PrereqTech>
+				<PrereqTech>TECH_LABOR_SPECIALIZATION</PrereqTech>
 			</AndPreReqs>
-			<Quote>TXT_KEY_TECH_CONSTITUTION_QUOTE</Quote>
-			<Sound>AS2D_TECH_CONSTITUTION</Sound>
-			<SoundMP>AS2D_TECH_MP_CONSTITUTION</SoundMP>
-			<Button>,Art/Interface/Buttons/TechTree/Constitution.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,2</Button>
+			<Quote>TXT_KEY_TECH_DEMOCRACY_QUOTE</Quote>
+			<Sound>AS2D_TECH_DEMOCRACY</Sound>
+			<SoundMP>AS2D_TECH_MP_DEMOCRACY</SoundMP>
+			<Button>Art/Interface/Buttons/TechTree/separation.dds</Button>
 		</TechInfo>
 		<TechInfo>
 			<Type>TECH_SPACE_FLIGHT</Type>

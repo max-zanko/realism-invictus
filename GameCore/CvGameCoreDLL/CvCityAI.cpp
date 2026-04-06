@@ -4836,6 +4836,27 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 				iValue += (kBuilding.getDomesticGreatGeneralRateModifier() / 10);
 			}
 
+			if (kBuilding.isVassalStateTrading() && !(GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES))	&& !GET_TEAM(kOwner.getTeam()).isVassalStateTrading())
+			// This is only useful if vassalization is enabled AND we don't have the tech to do it yet; the value logic is the same as with the respective tech
+			{
+				bool bHasPotentialVassal = false;
+				int iOurPower = kOwner.getPower();
+				for (int iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
+				{
+					const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iJ);
+					if (!kLoopPlayer.isAlive() || kLoopPlayer.isBarbarian() || kLoopPlayer.isMinorCiv()
+						|| kLoopPlayer.getID() == kOwner.getID()
+						|| !kOwner.canSeeDemographics(kLoopPlayer.getID()))
+						continue;
+					if (kLoopPlayer.getPower() * 10 <= iOurPower * 7)
+					{
+						bHasPotentialVassal = true;
+						break;
+					}
+				}
+				iValue += 8 * iNumCities * (bHasPotentialVassal ? 2 : 1);
+			}
+
 			if (kBuilding.isAreaBorderObstacle() && !(area()->isBorderObstacle(getTeam())))
 			{
 				if( !GC.getGameINLINE().isOption(GAMEOPTION_NO_BARBARIANS) )

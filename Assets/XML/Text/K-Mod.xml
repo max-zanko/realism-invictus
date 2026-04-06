@@ -15,7 +15,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_ON_PLOT</Tag>
 		<English>[SPACE]on plot</English>
-		<German>[SPACE]auf Geländefeld</German>
+		<German>[SPACE]auf Gel&#228;ndefeld</German>
 	</TEXT>
 	<!-- Percentage modifiers from "Civilization" (eg. from tech) -->
 	<TEXT>
@@ -191,7 +191,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_ENVIRONMENT_GW_CHANGE_RATE</Tag>
 		<English>Change Rate of GW Index</English>
-		<German>Änderungsrate des Erderwärmungsindexes</German>
+		<German>&#196;nderungsrate des Erderw&#228;rmungsindexes</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ENVIRONMENT_RELATIVE_CONTRIBUTION</Tag>
@@ -201,7 +201,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_ENVIRONMENT_GW_INDEX</Tag>
 		<English>Global Warming Index</English>
-		<German>Erderwärmungsindex</German>
+		<German>Erderw&#228;rmungsindex</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ENVIRONMENT_EXPECTED_EVENTS</Tag>
@@ -211,7 +211,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_ENVIRONMENT_EVENT_TALLY</Tag>
 		<English>Event Tally</English>
-		<German>Ereigniszähler</German>
+		<German>Ereignisz&#228;hler</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ENVIRONMENT_LOCAL_ANGER_LEVEL</Tag>
@@ -231,12 +231,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_GW_UNHAPPY_HELP</Tag>
 		<English>[ICON_UNHAPPY] due to global warming.</English>
-		<German>[ICON_UNHAPPY] aufgrund der Erderwärmung.</German>
+		<German>[ICON_UNHAPPY] aufgrund der Erderw&#228;rmung.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SUSTAINABILITY_THRESHOLD_HELP</Tag>
 		<English>The maximum rate of pollution that can be safely absorbed by the environment.</English>
-		<German>Höchste Verschmutzungsrate, die gefahrlos von der Umwelt absorbiert werden kann.</German>
+		<German>H&#246;chste Verschmutzungsrate, die gefahrlos von der Umwelt absorbiert werden kann.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GW_RELATIVE_CONTRIBUTION_HELP</Tag>
@@ -246,12 +246,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_GW_SEVERITY_RATING</Tag>
 		<English>Global warming severity rating</English>
-		<German>Schweregrad der Erderwärmung</German>
+		<German>Schweregrad der Erderw&#228;rmung</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POLLUTION_OFFSETS_HELP</Tag>
 		<English>Effective pollution reductions:</English>
-		<German>Effektive Gegenmaßnahmen:</German>
+		<German>Effektive Gegenma&#223;nahmen:</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POLLUTION</Tag>
@@ -303,12 +303,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_MISC_GLOBAL_WARMING_ACTIVE</Tag>
 		<English>Worldwide pollution has reached the sustainability threshold.</English>
-		<German>Weltweite Umweltverschmutzung hat den Nachhaltigkeitsgrenzwert überschritten.</German>
+		<German>Weltweite Umweltverschmutzung hat den Nachhaltigkeitsgrenzwert &#252;berschritten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_ENVIRONMENTAL_ADVISOR</Tag>
 		<English>Our scientists have theorized that if worldwide pollution output continues to increase, we may be faced with irreversible climate change. See the Economics Advisor for further information.</English>
-		<German>Unsere Wissenschaftler haben errechnet, dass falls die weltweite Umweltverschmutzung weiter ansteigt, wir möglicherweise mit unumkehrbarem Klimawandel rechnen müssen. Mehr Informationen im Wirtschaftsbericht.</German>
+		<German>Unsere Wissenschaftler haben errechnet, dass falls die weltweite Umweltverschmutzung weiter ansteigt, wir m&#246;glicherweise mit unumkehrbarem Klimawandel rechnen m&#252;ssen. Mehr Informationen im Wirtschaftsbericht.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNHEALTHY_POP_MODIFIER</Tag>

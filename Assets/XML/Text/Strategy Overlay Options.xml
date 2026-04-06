@@ -13,7 +13,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_STRATEGYOVERLAY__ENABLED_HOVER</Tag>
 		<English>When checked, the shortcut keys and features of the Strategy Layer are activated.</English>
-		<German>Aktiviert die Tastenkombinationen und Fähigkeiten des Strategie-Overlays</German>
+		<German>Aktiviert die Tastenkombinationen und F&#228;higkeiten des Strategie-Overlays</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_STRATEGYOVERLAY__SHOWDOTMAP_TEXT</Tag>
@@ -23,27 +23,27 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_STRATEGYOVERLAY__SHOWDOTMAP_HOVER</Tag>
 		<English>When checked, the city-planning dot map layer is shown overlaying the terrain.</English>
-		<German>Lässt die Overlay-Karte zur Planung von Stadtgründungen das Gelände überlagern</German>
+		<German>L&#228;sst die Overlay-Karte zur Planung von Stadtgr&#252;ndungen das Gel&#228;nde &#252;berlagern</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_STRATEGYOVERLAY__DOTMAPDRAWDOTS_TEXT</Tag>
 		<English>Draw City Dots</English>
-		<German>Städte markieren</German>
+		<German>St&#228;dte markieren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_STRATEGYOVERLAY__DOTMAPDRAWDOTS_HOVER</Tag>
 		<English>When checked, an icon is drawn in the center of the borders of planned cities.</English>
-		<German>Zeigt im Zentrum der Grenzen von geplanten Städten ein Symbol an</German>
+		<German>Zeigt im Zentrum der Grenzen von geplanten St&#228;dten ein Symbol an</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_STRATEGYOVERLAY__DOTMAPDOTICON_TEXT</Tag>
 		<English>City Dot Icon</English>
-		<German>Städtesymbol</German>
+		<German>St&#228;dtesymbol</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_STRATEGYOVERLAY__DOTMAPDOTICON_HOVER</Tag>
 		<English>The index number of the icon to be placed in the center of the borders of planned cities.</English>
-		<German>Die Indexnummer des Symbols, das im Zentrum der Grenzen von geplanten Städten angezeigt werden soll</German>
+		<German>Die Indexnummer des Symbols, das im Zentrum der Grenzen von geplanten St&#228;dten angezeigt werden soll</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_STRATEGYOVERLAY__DOTMAPBRIGHTNESS_TEXT</Tag>

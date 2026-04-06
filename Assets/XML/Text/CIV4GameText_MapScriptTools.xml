@@ -7,7 +7,7 @@
 		<French>Big Brothers' Doom</French>
 		<German>Big Brothers' Doom</German>
 		<Italian>Big Brothers' Doom</Italian>
-		<Spanish>Perdición del Gran Hermano</Spanish>
+		<Spanish>Perdici&#243;n del Gran Hermano</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_DENT_1_PEAK</Tag>
@@ -23,7 +23,7 @@
 		<French>Watchers' Retreat</French>
 		<German>Watchers' Retreat</German>
 		<Italian>Watchers' Retreat</Italian>
-		<Spanish>Retiro de los Vigías</Spanish>
+		<Spanish>Retiro de los Vig&#237;as</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_DENT_1_WATER</Tag>
@@ -119,7 +119,7 @@
 		<French>Great Spinal Mountains</French>
 		<German>Great Spinal Mountains</German>
 		<Italian>Great Spinal Mountains</Italian>
-		<Spanish>Montañas Espinadas</Spanish>
+		<Spanish>Monta&#241;as Espinadas</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_DENT_4_VOLCANO</Tag>
@@ -143,7 +143,7 @@
 		<French>Paradise Meadow</French>
 		<German>Paradise Meadow</German>
 		<Italian>Paradise Meadow</Italian>
-		<Spanish>Praderas del Paraíso</Spanish>
+		<Spanish>Praderas del Para&#237;so</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_DENT_4_WATER</Tag>
@@ -151,7 +151,7 @@
 		<French>Divine Bath</French>
 		<German>Divine Bath</German>
 		<Italian>Divine Bath</Italian>
-		<Spanish>Baños Divinos</Spanish>
+		<Spanish>Ba&#241;os Divinos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_DENT_4_HILLS</Tag>
@@ -159,7 +159,7 @@
 		<French>Celestial Belt</French>
 		<German>Celestial Belt</German>
 		<Italian>Celestial Belt</Italian>
-		<Spanish>Cinturón Celestial</Spanish>
+		<Spanish>Cintur&#243;n Celestial</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_DENT_5_VOLCANO</Tag>
@@ -231,7 +231,7 @@
 		<French>Satyr's Lake</French>
 		<German>Satyr's Lake</German>
 		<Italian>Satyr's Lake</Italian>
-		<Spanish>Lago del Sátiro</Spanish>
+		<Spanish>Lago del S&#225;tiro</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_DENT_6_HILLS</Tag>
@@ -239,7 +239,7 @@
 		<French>Wizard's Mountains</French>
 		<German>Wizard's Mountains</German>
 		<Italian>Wizard's Mountains</Italian>
-		<Spanish>Montañas de los Magos</Spanish>
+		<Spanish>Monta&#241;as de los Magos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_DENT_PLANETFALL_VOLCANO</Tag>
@@ -255,7 +255,7 @@
 		<French>Highest Ridges</French>
 		<German>Highest Ridges</German>
 		<Italian>Highest Ridges</Italian>
-		<Spanish>Montañas Altas</Spanish>
+		<Spanish>Monta&#241;as Altas</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_DENT_PLANETFALL_FLAT</Tag>
@@ -367,7 +367,7 @@
 		<French>Dregmarsh</French>
 		<German>Dregmarsh</German>
 		<Italian>Dregmarsh</Italian>
-		<Spanish>Ciénaga Oscura</Spanish>
+		<Spanish>Ci&#233;naga Oscura</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_BIGBOG_4_LAKE</Tag>
@@ -399,7 +399,7 @@
 		<French>Atlantis</French>
 		<German>Atlantis</German>
 		<Italian>Atlantis</Italian>
-		<Spanish>Atlántida</Spanish>
+		<Spanish>Atl&#225;ntida</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_LOSTISLE_DEFAULT_3</Tag>
@@ -407,7 +407,7 @@
 		<French>Numenor</French>
 		<German>Numenor</German>
 		<Italian>Numenor</Italian>
-		<Spanish>Númenor</Spanish>
+		<Spanish>N&#250;menor</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_LOSTISLE_DEFAULT_4</Tag>
@@ -487,7 +487,7 @@
 		<French>Forerunners' Station</French>
 		<German>Forerunners' Station</German>
 		<Italian>Forerunners' Station</Italian>
-		<Spanish>Estación de los Antepasados</Spanish>
+		<Spanish>Estaci&#243;n de los Antepasados</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAPSCRIPTTOOLS_LOSTISLE_MARSNOW_5</Tag>
@@ -536,7 +536,7 @@
 		<French>Random map that creates a region of a fantasy type world where much of the world is unknown and irrelevant. It allows terrain to be created on a smaller, more detailed scale than planetary maps.</French>
 		<German>Random map that creates a region of a fantasy type world where much of the world is unknown and irrelevant. It allows terrain to be created on a smaller, more detailed scale than planetary maps.</German>
 		<Italian>Random map that creates a region of a fantasy type world where much of the world is unknown and irrelevant. It allows terrain to be created on a smaller, more detailed scale than planetary maps.</Italian>
-		<Spanish>Generador de mapas que crea una región de un mundo de fantasía en la cual la mayor parte del mundo es desconocido e irrelevante. Permite crear terreno en escalas mayores y más detalladas que los mapas planetarios.</Spanish>
+		<Spanish>Generador de mapas que crea una regi&#243;n de un mundo de fantas&#237;a en la cual la mayor parte del mundo es desconocido e irrelevante. Permite crear terreno en escalas mayores y m&#225;s detalladas que los mapas planetarios.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_FRACTURED_WORLD_DESCR</Tag>
@@ -544,7 +544,7 @@
 		<French>Evolving plate tectonics map. When the eons come and go, the world slowly changes as the continents drift and break apart, and new islands are created that may be driven into the continents.</French>
 		<German>Evolving plate tectonics map. When the eons come and go, the world slowly changes as the continents drift and break apart, and new islands are created that may be driven into the continents.</German>
 		<Italian>Evolving plate tectonics map. When the eons come and go, the world slowly changes as the continents drift and break apart, and new islands are created that may be driven into the continents.</Italian>
-		<Spanish>Generador de mapas que emplea una tectónica de placas cambiante. Conforme los eones pasan, el mundo cambia lentamente; los continentes se mueven y separan, y aparecen nuevas islas que pueden unirse a los continentes.</Spanish>
+		<Spanish>Generador de mapas que emplea una tect&#243;nica de placas cambiante. Conforme los eones pasan, el mundo cambia lentamente; los continentes se mueven y separan, y aparecen nuevas islas que pueden unirse a los continentes.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_INLAND_SEA_DESCR</Tag>
@@ -558,9 +558,9 @@
 		<Tag>TXT_KEY_MAP_SCRIPT_MEDIUM_AND_SMALL_DESCR</Tag>
 		<English>Realistic world with highly random landmasses medium and small. East and west hemispheres are divided by ocean, although rarely an island chain may connect them.</English>
 		<French>Monde r&#233;aliste constitu&#233; de continents dont la taille varie de petite &#224; moyenne. Les h&#233;misph&#232;res est et ouest sont s&#233;par&#233;s par un oc&#233;an et peuvent parfois &#234;tre reli&#233;s par un archipel.</French>
-		<German>Realistische Welt mit zufällig verteilten mittleren und kleinen Landmassen. Osten und Westen sind durch einen Ozean getrennt, allerdings werden sie an ein paar seltenen Stellen durch Inselketten verbunden.</German>
-		<Italian>Un mondo realistico con territori casuali piccoli e medi. Gli emisferi orientale e occidentale sono separati dall'oceano, anche se sporadicamente può comparire un'isola che li collega.</Italian>
-		<Spanish>Un mundo realista con masas continentales medianas y pequeñas completamente al azar. Los hemisferios oriental y occidental están divididos por el océano, aunque algunas veces pueden quedar conectados por una cadena de islas.</Spanish>
+		<German>Realistische Welt mit zuf&#228;llig verteilten mittleren und kleinen Landmassen. Osten und Westen sind durch einen Ozean getrennt, allerdings werden sie an ein paar seltenen Stellen durch Inselketten verbunden.</German>
+		<Italian>Un mondo realistico con territori casuali piccoli e medi. Gli emisferi orientale e occidentale sono separati dall'oceano, anche se sporadicamente pu&#242; comparire un'isola che li collega.</Italian>
+		<Spanish>Un mundo realista con masas continentales medianas y peque&#241;as completamente al azar. Los hemisferios oriental y occidental est&#225;n divididos por el oc&#233;ano, aunque algunas veces pueden quedar conectados por una cadena de islas.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_PANGAEA_DESCR</Tag>
@@ -576,7 +576,7 @@
 		<French>Random map that simulates earth-like plate tectonics, geostrophic and monsoon winds and rainfall.</French>
 		<German>Random map that simulates earth-like plate tectonics, geostrophic and monsoon winds and rainfall.</German>
 		<Italian>Random map that simulates earth-like plate tectonics, geostrophic and monsoon winds and rainfall.</Italian>
-		<Spanish>Mapa aleatorio que simula tectónica de placas similar a la de la tierra, junto con vientos geostróficos y monzónicos así como lluvia.</Spanish>
+		<Spanish>Mapa aleatorio que simula tect&#243;nica de placas similar a la de la tierra, junto con vientos geostr&#243;ficos y monz&#243;nicos as&#237; como lluvia.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_RANDOM_DESCR</Tag>
@@ -605,10 +605,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_TECTONICS_DESCR</Tag>
 		<English>Produces mountain ranges, and simulates plate tectonics, giving more realistic/earthlike terrain (mountain ranges, mountains near coasts like the Andes, or between subcontinents like the Himalaia).</English>
-		<French>Crée des chaînes de montagne et simule la tectonique des plaques, pour un terrain plus réaliste et plus semblable à la Terre (chaînes de montagne, montagnes à proximité des côtes comme les Andes, ou entre différents sous-continents comme l'Himalaya).</French>
-		<German>Erstellt Bergketten und simuliert Plattentektonik für realistischeres/irdischeres Gelände (wie Bergketten, Berge in Küstennähe, wie etwa die Anden, oder zwischen Subkontinenten, wie etwa der Himalaja).</German>
-		<Italian>Produce catene montuose e simula la tettonica a placche fornendo un territorio più realistico e simile a quello della Terra (montagne costiere come le Ande oppure tra subcontinenti come l'Himalaya).</Italian>
-		<Spanish>Produce cadenas montañosas y simula placas tectónicas, lo que da un terreno más realista y similar al terrestre (cadenas montañosas; montañas cerca de la costa, como los Andes, o entre subcontinentes, como el Himalaya).</Spanish>
+		<French>Cr&#233;e des cha&#238;nes de montagne et simule la tectonique des plaques, pour un terrain plus r&#233;aliste et plus semblable &#224; la Terre (cha&#238;nes de montagne, montagnes &#224; proximit&#233; des c&#244;tes comme les Andes, ou entre diff&#233;rents sous-continents comme l'Himalaya).</French>
+		<German>Erstellt Bergketten und simuliert Plattentektonik f&#252;r realistischeres/irdischeres Gel&#228;nde (wie Bergketten, Berge in K&#252;stenn&#228;he, wie etwa die Anden, oder zwischen Subkontinenten, wie etwa der Himalaja).</German>
+		<Italian>Produce catene montuose e simula la tettonica a placche fornendo un territorio pi&#249; realistico e simile a quello della Terra (montagne costiere come le Ande oppure tra subcontinenti come l'Himalaya).</Italian>
+		<Spanish>Produce cadenas monta&#241;osas y simula placas tect&#243;nicas, lo que da un terreno m&#225;s realista y similar al terrestre (cadenas monta&#241;osas; monta&#241;as cerca de la costa, como los Andes, o entre subcontinentes, como el Himalaya).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_TERRA_DESCR</Tag>
@@ -641,7 +641,7 @@
 		<French>Cylindrique (Horizontal wrap)</French>
 		<German>Zylindrisch (Horizontal wrap)</German>
 		<Italian>Cilindrico (Horizontal wrap)</Italian>
-		<Spanish>Cilíndrica (Cobertura horizontal)</Spanish>
+		<Spanish>Cil&#237;ndrica (Cobertura horizontal)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_WORLD_WRAP_TUBULAR</Tag>
@@ -673,7 +673,7 @@
 		<French>Standard</French>
 		<German>Standard</German>
 		<Italian>Standard</Italian>
-		<Spanish>Estándar</Spanish>
+		<Spanish>Est&#225;ndar</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_COASTS_EXPANDED</Tag>
@@ -782,7 +782,7 @@
 			<Plural>0</Plural>
 		</Italian>
 		<Spanish>
-			<Text>Estándar</Text>
+			<Text>Est&#225;ndar</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</Spanish>
@@ -861,7 +861,7 @@
 		<French>Mountains</French>
 		<German>Mountains</German>
 		<Italian>Mountains</Italian>
-		<Spanish>Montañas</Spanish>
+		<Spanish>Monta&#241;as</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_EREBUS_MOUNTAINS_NO_SOFTENING</Tag>
@@ -1134,7 +1134,7 @@
 		<French>Mountainous (25%)</French>
 		<German>Mountainous (25%)</German>
 		<Italian>Mountainous (25%)</Italian>
-		<Spanish>Montañoso (25%)</Spanish>
+		<Spanish>Monta&#241;oso (25%)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_FRACTURED_WORLD_TERRAIN</Tag>
@@ -1246,7 +1246,7 @@
 		<French>Creation</French>
 		<German>Creation</German>
 		<Italian>Creation</Italian>
-		<Spanish>Creación</Spanish>
+		<Spanish>Creaci&#243;n</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_FRACTURED_WORLD_WORLD_AGE_3</Tag>
@@ -1327,7 +1327,7 @@
 		<French>Taille des continents</French>
 		<German>Kontinentgr&#246;&#223;e</German>
 		<Italian>Dimensione dei continenti</Italian>
-		<Spanish>Tamaño de continentes</Spanish>
+		<Spanish>Tama&#241;o de continentes</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_NORMAL_CONTINENTS</Tag>
@@ -1367,7 +1367,7 @@
 		<French>Taille des &#238;les</French>
 		<German>Inselgr&#246;&#223;e</German>
 		<Italian>Dimensione delle isole</Italian>
-		<Spanish>Tamaño de islas</Spanish>
+		<Spanish>Tama&#241;o de islas</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_TINY_ISLANDS</Tag>
@@ -1543,8 +1543,8 @@
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_RANDOM_PANGAEA</Tag>
 		<English>Pangaea</English>
-		<French>Pangée</French>
-		<German>Pangäa</German>
+		<French>Pang&#233;e</French>
+		<German>Pang&#228;a</German>
 		<Italian>Pangea</Italian>
 		<Spanish>Pangea</Spanish>
 	</TEXT>
@@ -1611,7 +1611,7 @@
 		<French>Weak</French>
 		<German>Weak</German>
 		<Italian>Weak</Italian>
-		<Spanish>Débiles</Spanish>
+		<Spanish>D&#233;biles</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_RINGWORLD_REGION_STRENGTH_MODERATE</Tag>
@@ -1683,7 +1683,7 @@
 		<French>Solid ring</French>
 		<German>Solid ring</German>
 		<Italian>Solid ring</Italian>
-		<Spanish>Anillo sólido</Spanish>
+		<Spanish>Anillo s&#243;lido</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_RINGWORLD_SHAPE_CONTINENTS</Tag>
@@ -1708,7 +1708,7 @@
 		<French>Forme montagnes</French>
 		<German>Bergmuster</German>
 		<Italian>Struttura montuosa</Italian>
-		<Spanish>Zonas montañosas</Spanish>
+		<Spanish>Zonas monta&#241;osas</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_SCATTERED</Tag>
@@ -1740,7 +1740,7 @@
 		<French>Densit&#233; montagnes</French>
 		<German>Bergdichte</German>
 		<Italian>Densit&#224; montuosa</Italian>
-		<Spanish>Densidad de montañas</Spanish>
+		<Spanish>Densidad de monta&#241;as</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_DENSE_PEAKS</Tag>
@@ -1772,7 +1772,7 @@
 		<French>Param&#232;tres eau</French>
 		<German>Wassereinstellung</German>
 		<Italian>Impostazione acqua</Italian>
-		<Spanish>Configuración del agua</Spanish>
+		<Spanish>Configuraci&#243;n del agua</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_SMALL_LAKES</Tag>
@@ -1780,7 +1780,7 @@
 		<French>Petits lacs</French>
 		<German>Kleine Seen</German>
 		<Italian>Laghi piccoli</Italian>
-		<Spanish>Lagos pequeños</Spanish>
+		<Spanish>Lagos peque&#241;os</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_LARGE_LAKES</Tag>
@@ -1818,8 +1818,8 @@
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_EARTH_70</Tag>
 		<English>Earthlike (70%% water)</English>
-		<French>Semblable à la Terre (70% d'eau)</French>
-		<German>Erdähnlich (70%% Wasser)</German>
+		<French>Semblable &#224; la Terre (70% d'eau)</French>
+		<German>Erd&#228;hnlich (70%% Wasser)</German>
 		<Italian>Simile alla Terra (70%% acqua)</Italian>
 		<Spanish>Similar a la Tierra (70% agua)</Spanish>
 	</TEXT>
@@ -1834,8 +1834,8 @@
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_PANGAEA</Tag>
 		<English>Pangaea</English>
-		<French>Pangée</French>
-		<German>Pangäa</German>
+		<French>Pang&#233;e</French>
+		<German>Pang&#228;a</German>
 		<Italian>Pangea</Italian>
 		<Spanish>Pangea</Spanish>
 	</TEXT>
@@ -1850,33 +1850,33 @@
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_MEDITERRANEAN</Tag>
 		<English>Mediterranean</English>
-		<French>Méditerranéen</French>
+		<French>M&#233;diterran&#233;en</French>
 		<German>Mediterran</German>
 		<Italian>Mediterraneo</Italian>
-		<Spanish>Mediterráneo</Spanish>
+		<Spanish>Mediterr&#225;neo</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_TERRA</Tag>
 		<English>Randomized Actual Earth</English>
 		<French>Randomisation de la Terre actuelle</French>
-		<German>Zufällige Anordnung der Erde</German>
+		<German>Zuf&#228;llige Anordnung der Erde</German>
 		<Italian>Terra odierna casuale</Italian>
 		<Spanish>Tierra real al azar</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_TERRA_OLD_WORLD_START</Tag>
 		<English>Randomized Actual Earth (Old World Start)</English>
-		<French>Randomisation de la Terre actuelle (départ : Antiquité)</French>
-		<German>Zufällige Anordnung der Erde (Start Alte Welt)</German>
+		<French>Randomisation de la Terre actuelle (d&#233;part : Antiquit&#233;)</French>
+		<German>Zuf&#228;llige Anordnung der Erde (Start Alte Welt)</German>
 		<Italian>Terra odierna casuale (partenza Vecchio Mondo)</Italian>
 		<Spanish>Tierra real al azar (inicio en Viejo Mundo)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_TECTONICS_ARITITY</Tag>
 		<English>Aridity Level</English>
-		<French>Taux d'aridité</French>
-		<German>Dürrestufe</German>
-		<Italian>Livello aridità</Italian>
+		<French>Taux d'aridit&#233;</French>
+		<German>D&#252;rrestufe</German>
+		<Italian>Livello aridit&#224;</Italian>
 		<Spanish>Nivel de aridez</Spanish>
 	</TEXT>
 	<TEXT>
@@ -1885,7 +1885,7 @@
 		<French>Aride</French>
 		<German>Trocken</German>
 		<Italian>Arido</Italian>
-		<Spanish>Árido</Spanish>
+		<Spanish>&#193;rido</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_TECTONICS_ARITITY_NORMAL</Tag>
@@ -1917,7 +1917,7 @@
 		<French>Humide</French>
 		<German>Feucht</German>
 		<Italian>Umido</Italian>
-		<Spanish>Húmedo</Spanish>
+		<Spanish>H&#250;medo</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_SCRIPT_TECTONICS_ARITITY_NO_ICE</Tag>

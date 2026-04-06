@@ -30,15 +30,15 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTBUTTON_HELP_HOVER</Tag>
 		<English>Opens the Realism:Invictus Mod help file. You can hit [ALT + CTRL + F1] from the main interface.</English>
-		<French>Ouvre le fichier d'aide du BUG Mod. Vous pouvez aussi utiliser [ALT + CTRL + F1] dans l'écran principal du jeu.</French>
-		<German>Öffnet die Hilfe-Datei der BUG Mod (Tastenkombination [STRG + ALT + F1] im Hauptbildschirm)</German>
+		<French>Ouvre le fichier d'aide du BUG Mod. Vous pouvez aussi utiliser [ALT + CTRL + F1] dans l'&#233;cran principal du jeu.</French>
+		<German>&#214;ffnet die Hilfe-Datei der BUG Mod (Tastenkombination [STRG + ALT + F1] im Hauptbildschirm)</German>
 		<Italian>Apre il file della Guida del BUG Mod. Puoi utilizzare la scorciatoia [ALT + CTRL + F1] dall'interfaccia principale.</Italian>
-		<Spanish>Abre la ayuda de BUG Mod. También puedes pulsar [ALT + CTRL + F1] desde la pantalla principal.</Spanish>
+		<Spanish>Abre la ayuda de BUG Mod. Tambi&#233;n puedes pulsar [ALT + CTRL + F1] desde la pantalla principal.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTBUTTON_EXIT_HOVER</Tag>
 		<English>Exits the Interface Options screen.</English>
-		<French>Sortir de l'écran d'options du BUG.</French>
+		<French>Sortir de l'&#233;cran d'options du BUG.</French>
 		<German>Den Optionensbildschirm der BUG Mod verlassen</German>
 		<Italian>Esci dalla schermata delle Opzioni del BUG Mod.</Italian>
 		<Spanish>Sale de la pantalla de opciones de BUG.</Spanish>
@@ -59,7 +59,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTTAB_GENERAL</Tag>
 		<English>General</English>
-		<French>Général</French>
+		<French>G&#233;n&#233;ral</French>
 		<German>Allgemein</German>
 		<Italian>Generale</Italian>
 		<Spanish>General</Spanish>
@@ -78,7 +78,7 @@
 		<French>Leaderheads:</French>
 		<German>Oberhaupt-Symbole:</German>
 		<Italian>Leaderheads:</Italian>
-		<Spanish>Retratos de Líderes</Spanish>
+		<Spanish>Retratos de L&#237;deres</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_AUTOSAVE</Tag>
@@ -110,7 +110,7 @@
 		<French>Tech Splash Screen:</French>
 		<German>Technologie-Popup:</German>
 		<Italian>Scheda della scoperta tecnologica:</Italian>
-		<Spanish>Tecnologías:</Spanish>
+		<Spanish>Tecnolog&#237;as:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_BUFFY</Tag>
@@ -126,14 +126,14 @@
 		<French>Miscellaneous:</French>
 		<German>Sonstiges:</German>
 		<Italian>Varie:</Italian>
-		<Spanish>Misceláneo:</Spanish>
+		<Spanish>Miscel&#225;neo:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_INIFILENOTFOUND</Tag>
 		<English>Cannot Find INI File</English>
-		<French>Fichier INI Non Trouvé</French>
+		<French>Fichier INI Non Trouv&#233;</French>
 		<German>INI-Datei nicht gefunden</German>
-		<Italian>Il file 'BUG Mod.ini' non è stato trovato</Italian>
+		<Italian>Il file 'BUG Mod.ini' non &#232; stato trovato</Italian>
 		<Spanish>No se pudo encontrar fichero INI</Spanish>
 	</TEXT>
 	
@@ -153,7 +153,7 @@
 		<French>Strategy Layer:</French>
 		<German>Strategie-Overlay:</German>
 		<Italian>Livello Strategico:</Italian>
-		<Spanish>Mapa Estratégico:</Spanish>
+		<Spanish>Mapa Estrat&#233;gico:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_CITYBAR</Tag>
@@ -167,7 +167,7 @@
 		<Tag>TXT_KEY_BUG_OPTLABEL_TILEHOVER</Tag>
 		<English>Tile Hover:</English>
 		<French>Tile Hover:</French>
-		<German>Geländefeld-Tooltip:</German>
+		<German>Gel&#228;ndefeld-Tooltip:</German>
 		<Italian>Casella Selezionata:</Italian>
 		<Spanish>Texto Flotante Casilla:</Spanish>
 	</TEXT>
@@ -175,7 +175,7 @@
 		<Tag>TXT_KEY_BUG_OPTLABEL_CITYPLOTS</Tag>
 		<English>City Tiles:</English>
 		<French>City Tiles:</French>
-		<German>Stadt-Geländefelder:</German>
+		<German>Stadt-Gel&#228;ndefelder:</German>
 		<Italian>City Tiles:</Italian>
 		<Spanish>City Tiles:</Spanish>
 	</TEXT>
@@ -242,7 +242,7 @@
 		<Tag>TXT_KEY_BUG_OPTLABEL_MILITARY_ADVISOR</Tag>
 		<English>Military [F5]:</English>
 		<French>Militaire [F5]:</French>
-		<German>Militär [F5]:</German>
+		<German>Milit&#228;r [F5]:</German>
 		<Italian>Militare [F5]:</Italian>
 		<Spanish>Militar [F5]:</Spanish>
 	</TEXT>
@@ -252,7 +252,7 @@
 		<French>Technologie [F6]:</French>
 		<German>Technologiebaum [F6]:</German>
 		<Italian>Tecnologico [F6]:</Italian>
-		<Spanish>Tecnología [F6]:</Spanish>
+		<Spanish>Tecnolog&#237;a [F6]:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_RELIGIOUS_ADVISOR</Tag>
@@ -260,7 +260,7 @@
 		<French>Religion [F7]:</French>
 		<German>Religion [F7]:</German>
 		<Italian>Religioso [F7]:</Italian>
-		<Spanish>Religión [F7]:</Spanish>
+		<Spanish>Religi&#243;n [F7]:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_VICTORY_CONDITIONS</Tag>
@@ -298,9 +298,9 @@
 		<Tag>TXT_KEY_BUG_OPTLABEL_ESPIONAGE_RATIO</Tag>
 		<English>Ratio:</English>
 		<French>Pro Rata:</French>
-		<German>Spionagepunktverhältnis:</German>
+		<German>Spionagepunktverh&#228;ltnis:</German>
 		<Italian>Rapporto:</Italian>
-		<Spanish>Proporción:</Spanish>
+		<Spanish>Proporci&#243;n:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_ESPIONAGE_MISSIONS</Tag>
@@ -318,7 +318,7 @@
 		<English>City Screen</English>
 		<French>City Screen</French>
 		<German>Stadt-Bildschirm</German>
-		<Italian>Città</Italian>
+		<Italian>Citt&#224;</Italian>
 		<Spanish>Pantalla de Ciudad</Spanish>
 	</TEXT>
 	<TEXT>
@@ -333,7 +333,7 @@
 		<Tag>TXT_KEY_BUG_OPTLABEL_GREATPERSONBAR</Tag>
 		<English>Great Person Bar:</English>
 		<French>Great Person Bar:</French>
-		<German>Anzeige für Große Persönlichkeit-Punkte:</German>
+		<German>Anzeige f&#252;r Gro&#223;e Pers&#246;nlichkeit-Punkte:</German>
 		<Italian>Barra dei Grandi Personaggi:</Italian>
 		<Spanish>Barra Grandes Personajes:</Spanish>
 	</TEXT>
@@ -341,9 +341,9 @@
 		<Tag>TXT_KEY_BUG_OPTLABEL_BUILDINGEFFECTS</Tag>
 		<English>Building Actual Effects:</English>
 		<French>Building Actual Effects:</French>
-		<German>Effektive Gebäudeerträge:</German>
+		<German>Effektive Geb&#228;udeertr&#228;ge:</German>
 		<Italian>Effetti degli Edifici:</Italian>
-		<Spanish>Efectos Construcción:</Spanish>
+		<Spanish>Efectos Construcci&#243;n:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_PRODUCTIONQUEUE</Tag>
@@ -351,7 +351,7 @@
 		<French>Production Queue:</French>
 		<German>Produktionskette:</German>
 		<Italian>Coda di Produzione:</Italian>
-		<Spanish>Cola de Producción:</Spanish>
+		<Spanish>Cola de Producci&#243;n:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_PRODUCTIONDECAY</Tag>
@@ -367,7 +367,7 @@
 		<French>City Bar Hover:</French>
 		<German>Stadtbalken-Tooltip:</German>
 		<Italian>Testo della Barra Cittadina:</Italian>
-		<Spanish>Información Barra Ciudad:</Spanish>
+		<Spanish>Informaci&#243;n Barra Ciudad:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_CITYANGER</Tag>
@@ -394,7 +394,7 @@
 		<French>Vue Standard:</French>
 		<German>Standardansicht:</German>
 		<Italian>Visualizzazione normale:</Italian>
-		<Spanish>Vista Estándar:</Spanish>
+		<Spanish>Vista Est&#225;ndar:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_NJAGC_ALTERNATE</Tag>
@@ -436,15 +436,15 @@
 		<Tag>TXT_KEY_BUG_OPTLABEL_SCORES_DEAD_CIVS</Tag>
 		<English>Dead Civilizations:</English>
 		<French>Civilisations Mortes:</French>
-		<German>Ausgelöschte Zivilisationen:</German>
-		<Italian>Civiltà scomparse:</Italian>
+		<German>Ausgel&#246;schte Zivilisationen:</German>
+		<Italian>Civilt&#224; scomparse:</Italian>
 		<Spanish>Civilizaciones Eliminadas:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_SCORES_NEW_COLUMNS</Tag>
 		<English>Additional Columns:</English>
 		<French>Additional Columns:</French>
-		<German>Zusätzliche Spalten:</German>
+		<German>Zus&#228;tzliche Spalten:</German>
 		<Italian>Colonne aggiuntive:</Italian>
 		<Spanish>Columnas Adicionales:</Spanish>
 	</TEXT>
@@ -459,7 +459,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_SCORES_GRID</Tag>
 		<English>Advanced Layout:</English>
-		<French>Layout Avancé:</French>
+		<French>Layout Avanc&#233;:</French>
 		<German>Erweitertes Layout:</German>
 		<Italian>Layout avanzato:</Italian>
 		<Spanish>Puntuaciones Avanzadas:</Spanish>
@@ -480,24 +480,24 @@
 		<English>Plot List</English>
 		<French>Plot List</French>
 		<German>Einheitenliste</German>
-		<Italian>Icone Unità</Italian>
+		<Italian>Icone Unit&#224;</Italian>
 		<Spanish>Lista</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_PLE_INDICATORS</Tag>
 		<English>Indicators:</English>
 		<French>Indicators:</French>
-		<German>Zusätzliche Anzeigen:</German>
+		<German>Zus&#228;tzliche Anzeigen:</German>
 		<Italian>Indicatori:</Italian>
 		<Spanish>Indicadores:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_PLE_UNIT_INFO_TOOLTIP</Tag>
 		<English>Unit Info Tooltip:</English>
-		<French>Infobulle d'Info d'Unité:</French>
+		<French>Infobulle d'Info d'Unit&#233;:</French>
 		<German>Info-Tooltip:</German>
-		<Italian>Informazioni sulle Unità:</Italian>
-		<Spanish>Información Unidad:</Spanish>
+		<Italian>Informazioni sulle Unit&#224;:</Italian>
+		<Spanish>Informaci&#243;n Unidad:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_PLE_UPGRADE_COST</Tag>
@@ -505,15 +505,15 @@
 		<French>Upgrade Cost:</French>
 		<German>Modernisierungskosten:</German>
 		<Italian>Costo di avanzamento:</Italian>
-		<Spanish>Coste Actualización:</Spanish>
+		<Spanish>Coste Actualizaci&#243;n:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_PLE_SPECIALTIES</Tag>
 		<English>Unit Specialties:</English>
 		<French>Unit Specialties:</French>
-		<German>Spezialfähigkeiten:</German>
+		<German>Spezialf&#228;higkeiten:</German>
 		<Italian>Caratteristiche:</Italian>
-		<Spanish>Especialización:</Spanish>
+		<Spanish>Especializaci&#243;n:</Spanish>
 	</TEXT>
 	
 	<!-- ACO Tab -->
@@ -523,7 +523,7 @@
 		<English>Odds</English>
 		<French>Odds</French>
 		<German>Siegchancen</German>
-		<Italian>Probabilità</Italian>
+		<Italian>Probabilit&#224;</Italian>
 		<Spanish>Probabilidades</Spanish>
 	</TEXT>
 	
@@ -541,8 +541,8 @@
 		<Tag>TXT_KEY_BUG_OPTLABEL_ALERTS_CITY</Tag>
 		<English>City:</English>
 		<French>Ville:</French>
-		<German>Städte:</German>
-		<Italian>Città:</Italian>
+		<German>St&#228;dte:</German>
+		<Italian>Citt&#224;:</Italian>
 		<Spanish>Ciudad:</Spanish>
 	</TEXT>
 	<TEXT>
@@ -586,20 +586,20 @@
 		<French>Recherche et Construction:</French>
 		<German>Forschung / Bauten:</German>
 		<Italian>Ricerca e costruzioni:</Italian>
-		<Spanish>Investigación y Construcción:</Spanish>
+		<Spanish>Investigaci&#243;n y Construcci&#243;n:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_AUTOLOG_CITIES</Tag>
 		<English>Cities:</English>
 		<French>Villes:</French>
-		<German>Städte:</German>
-		<Italian>Città:</Italian>
+		<German>St&#228;dte:</German>
+		<Italian>Citt&#224;:</Italian>
 		<Spanish>Ciudades:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_AUTOLOG_EVENTS</Tag>
 		<English>Events:</English>
-		<French>Evènements:</French>
+		<French>Ev&#232;nements:</French>
 		<German>Ereignisse:</German>
 		<Italian>Eventi:</Italian>
 		<Spanish>Eventos:</Spanish>
@@ -634,9 +634,9 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTTAB_UNITNAMING</Tag>
 		<English>Unit Naming</English>
-		<French>Noms des Unités</French>
+		<French>Noms des Unit&#233;s</French>
 		<German>Einheitennamen</German>
-		<Italian>Nomi Unità</Italian>
+		<Italian>Nomi Unit&#224;</Italian>
 		<Spanish>Nombres Unidad</Spanish>
 	</TEXT>
 	
@@ -675,7 +675,7 @@
 		<French>Configuration</French>
 		<German>Pfade</German>
 		<Italian>Config</Italian>
-		<Spanish>Configuración</Spanish>
+		<Spanish>Configuraci&#243;n</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_MOD_DIRECTORY</Tag>
@@ -715,14 +715,14 @@
 		<French>Fichiers des Pages CDA:</French>
 		<German>"CDA"-Optionsdatei:</German>
 		<Italian>File di personalizzazione del CDA:</Italian>
-		<Spanish>Páginas CDA:</Spanish>
+		<Spanish>P&#225;ginas CDA:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_UNITNAMING_CONFIG</Tag>
 		<English>Advanced Unit Naming Options File:</English>
 		<French>Fichier d'options Advanced Unit Naming:</French>
 		<German>"Advanced Unit Naming"-Optionsdatei:</German>
-		<Italian>File per la Denominazione avanzata delle Unità:</Italian>
+		<Italian>File per la Denominazione avanzata delle Unit&#224;:</Italian>
 		<Spanish>Fichero de Nombres Avanzados:</Spanish>
 	</TEXT>
 	<TEXT>
@@ -742,7 +742,7 @@
 		<French>Credits</French>
 		<German>Credits</German>
 		<Italian>Crediti</Italian>
-		<Spanish>Créditos</Spanish>
+		<Spanish>Cr&#233;ditos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_BUG_TEAM</Tag>
@@ -772,7 +772,7 @@
 		<Tag>TXT_KEY_BUG_OPTLABEL_TRANSLATORS</Tag>
 		<English>Translators</English>
 		<French>Traducteurs</French>
-		<German>Übersetzer</German>
+		<German>&#220;bersetzer</German>
 		<Italian>Traduttori</Italian>
 		<Spanish>Traductores</Spanish>
 	</TEXT>

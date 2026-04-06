@@ -25,7 +25,7 @@
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_COASTAL_ONLY</Tag>
     <English>Only affects coastal tiles</English>
-    <German>Betrifft nur Küstenfelder</German>
+    <German>Betrifft nur K&#252;stenfelder</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_FEAR</Tag>
@@ -40,16 +40,16 @@
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_SHORE1</Tag>
     <English>Shore Bombardment I</English>
-    <German>Küsten Bombadierung I</German>
+    <German>K&#252;sten Bombadierung I</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_SHORE2</Tag>
     <English>Shore Bombardment II</English>
-    <German>Küsten Bombadierung II</German>
+    <German>K&#252;sten Bombadierung II</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_DETRIMENT_SHORE3</Tag>
     <English>Shore Bombardment III</English>
-    <German>Küsten Bombadierung III</German>
+    <German>K&#252;sten Bombadierung III</German>
   </TEXT>
 </Civ4GameText>

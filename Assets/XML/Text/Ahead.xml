@@ -31,7 +31,7 @@
 	Moderne Technologie: +500%
 	=======================
 
-	Nächste Änderung: 2500 v. Chr
+	N&#228;chste &#196;nderung: 2500 v. Chr
 	Klassische Technologie: +50%</German>
   </TEXT>
   <TEXT>
@@ -54,7 +54,7 @@
 	Moderne Technologie: +400%
 	=======================
 
-	Nächste Änderung: 1200 v. Chr
+	N&#228;chste &#196;nderung: 1200 v. Chr
 	Klassische Technologie: +0%</German>
   </TEXT>
   <TEXT>
@@ -77,7 +77,7 @@
 	Moderne Technologie: +400%
 	=======================
 
-	Nächste Änderung: 0 n. Chr
+	N&#228;chste &#196;nderung: 0 n. Chr
 	Mittelalterliche Technologie: +50%</German>
   </TEXT>
   <TEXT>
@@ -100,7 +100,7 @@
 	Moderne Technologie: +300%
 	=======================
 
-	Nächste Änderung: 400 n. Chr
+	N&#228;chste &#196;nderung: 400 n. Chr
 	Mittelalterliche Technologie: +0%</German>
   </TEXT>
   <TEXT>
@@ -123,7 +123,7 @@
 	Moderne Technologie: +300%
 	=======================
 
-	Nächste Änderung: 1100 n. Chr
+	N&#228;chste &#196;nderung: 1100 n. Chr
 	Renaissance-Technologie: +50%</German>
   </TEXT>
   <TEXT>
@@ -146,7 +146,7 @@
 	Moderne Technologie: +200%
 	=======================
 
-	Nächste Änderung: 1400 n. Chr
+	N&#228;chste &#196;nderung: 1400 n. Chr
 	Renaissance-Technologie: +0%</German>
   </TEXT>
   <TEXT>
@@ -169,7 +169,7 @@
 	Moderne Technologie: +200%
 	=======================
 
-	Nächste Änderung: 1600 n. Chr
+	N&#228;chste &#196;nderung: 1600 n. Chr
 	Industrietechnologie Technologie: +50%</German>
   </TEXT>
   <TEXT>
@@ -192,7 +192,7 @@
 	Moderne Technologie: +100%
 	=======================
 
-	Nächste Änderung: 1750 n. Chr
+	N&#228;chste &#196;nderung: 1750 n. Chr
 	Industrietechnologie Technologie: +0%</German>
   </TEXT>
   <TEXT>
@@ -215,7 +215,7 @@
 	Moderne Technologie: +100%
 	=======================
 
-	Nächste Änderung: 1910 n. Chr
+	N&#228;chste &#196;nderung: 1910 n. Chr
 	Moderne Technologie: +50%</German>
   </TEXT>
   <TEXT>
@@ -238,13 +238,13 @@
 	Moderne Technologie: +50%
 	=======================
 
-	Nächste Änderung: 1945 n. Chr
+	N&#228;chste &#196;nderung: 1945 n. Chr
 	Moderne Technologie: +0%</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_CLAS_50</Tag>
     <English>[TAB]Turns until change: [TAB]%d1</English>
-    <German>[TAB]Wenden bis zur Änderung: %d1</German>
+    <German>[TAB]Wenden bis zur &#196;nderung: %d1</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_WIDGET_AHEAD_OF_TIME_NONE</Tag>
@@ -299,7 +299,7 @@
   <TEXT>
     <Tag>TXT_MOD_ERA_AHEAD</Tag>
     <English>Ever striving forward, the humankind managed to create the greatest wonders and the greatest horrors it has ever known; what lies ahead for the planet? (Modern techs no longer ahead of time)</English>
-    <German>Die Menschheit war stets bem&#252;ht, die gr&#246;ßten Wunder und Schrecken zu erschaffen, die sie je erlebt hat. Was erwartet den Planeten in der Zukunft? (Moderne Techniker sind der Zeit nicht mehr voraus)</German>
+    <German>Die Menschheit war stets bem&#252;ht, die gr&#246;&#223;ten Wunder und Schrecken zu erschaffen, die sie je erlebt hat. Was erwartet den Planeten in der Zukunft? (Moderne Techniker sind der Zeit nicht mehr voraus)</German>
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_TECH_ERA</Tag>

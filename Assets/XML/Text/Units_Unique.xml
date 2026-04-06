@@ -430,7 +430,7 @@
     <Tag>TXT_KEY_UNIT_FRANCE_FOREIGN_LEGION</Tag>
     <English>Foreign Legion</English>
     <German>
-      <Text>Fremdenlegionär</Text>
+      <Text>Fremdenlegion&#228;r</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -539,7 +539,7 @@
 		<Tag>TXT_KEY_UNIT_HUNGARY_HUSZAR</Tag>
 		<English>Armoured Huszar</English>
 		<German>
-			<Text>Gepanzerte Huszár</Text>
+			<Text>Gepanzerte Husz&#225;r</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

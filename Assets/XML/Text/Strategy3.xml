@@ -25,12 +25,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_AUTOCRACY_STRATEGY</Tag>
 		<English>A government civic that focuses on maintaining a large empire and military. In this mod, it encompasses all forms of absolute monarchy, as opposed to Monarchy civic that represents monarchies where the monarch's power is checked.</English>
-		<German>Eine Regierungs-Staatsform, die auf die Aufrechterhaltung eines groﬂen Reiches und Milit&#228;rs ausgerichtet ist. In RI umfasst dies alle Formen absoluter Monarchie, im Gegensatz zur Monarchie-Regierungsform, bei der der Monarch in seiner Machtaus&#252;bung eingeschr&#228;nkt ist.</German>
+		<German>Eine Regierungs-Staatsform, die auf die Aufrechterhaltung eines gro&#223;en Reiches und Milit&#228;rs ausgerichtet ist. In RI umfasst dies alle Formen absoluter Monarchie, im Gegensatz zur Monarchie-Regierungsform, bei der der Monarch in seiner Machtaus&#252;bung eingeschr&#228;nkt ist.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MONARCHY_STRATEGY</Tag>
 		<English>A government civic that focuses on maintaining a large empire and economic growth. In this mod, it encompasses all forms of limited monarchy, as opposed to Autocracy civic that represents monarchies where the monarch's power is unchecked. Examples include feudal, elective or constitutional monarchies.</English>
-		<German>Eine Regierungs-Staatsform, die auf die Aufrechterhaltung eines groﬂen Reiches und wirtschaftliches Wachstum ausgerichtet ist. In RI umfasst dies alle Formen begrenzter Monarchie, im Gegensatz zur Autokratie-Regierungsform, bei der der Monarch in seiner Machtaus&#252;bung nicht eingeschr&#228;nkt ist. Beispiele sind feudale Monarchien, Wahlmonarchien und konstitutionelle Monarchien. </German>
+		<German>Eine Regierungs-Staatsform, die auf die Aufrechterhaltung eines gro&#223;en Reiches und wirtschaftliches Wachstum ausgerichtet ist. In RI umfasst dies alle Formen begrenzter Monarchie, im Gegensatz zur Autokratie-Regierungsform, bei der der Monarch in seiner Machtaus&#252;bung nicht eingeschr&#228;nkt ist. Beispiele sind feudale Monarchien, Wahlmonarchien und konstitutionelle Monarchien. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_OLIGARCHY_STRATEGY</Tag>
@@ -45,12 +45,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_DEMOCRACY_STRATEGY</Tag>
 		<English>A government civic that focuses on maintaining a large empire and economic growth, providing happiness and health to all cities. Greater economic benefits than Monarchy, but war weariness is slightly higher. Later on allows a choice between a federal or a centralist constitution for further specialisation.</English>
-		<German>Eine Regierungs-Staatsform, die auf die Aufrechterhaltung eines groﬂen Reiches und wirtschaftliches Wachstum ausgerichtet ist. Liefert zus&#228;tzliche Zufriedenheit und Gesundheit in allen St&#228;dten. Gr&#246;ﬂere wirtschaftliche Vorteile als bei Monarchie, aber leicht h&#246;here Kriegsm&#252;digkeit. Sp&#228;ter kann mittels einer zentralen oder f&#246;deralen Verfassung eine weitere Spezialisierung gew&#228;hlt werden.</German>
+		<German>Eine Regierungs-Staatsform, die auf die Aufrechterhaltung eines gro&#223;en Reiches und wirtschaftliches Wachstum ausgerichtet ist. Liefert zus&#228;tzliche Zufriedenheit und Gesundheit in allen St&#228;dten. Gr&#246;&#223;ere wirtschaftliche Vorteile als bei Monarchie, aber leicht h&#246;here Kriegsm&#252;digkeit. Sp&#228;ter kann mittels einer zentralen oder f&#246;deralen Verfassung eine weitere Spezialisierung gew&#228;hlt werden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_DICTATORSHIP_STRATEGY</Tag>
 		<English>A government civic well-suited for modern warfare and controlling extensive empires. Provides happiness from military garrisons and additional production of military units as well as reduced unit upkeep.</English>
-		<German>Eine Regierungs-Staatsform, welche gut f&#252;r moderne Kriegsf&#252;hrung und die Kontrolle ausgedehnter Reiche geeignet ist. Liefert Zufriedenheit durch stationierte Milit&#228;reinheiten, erh&#246;hte Produktion von Milit&#228;reinheiten und freien Unterhalt f&#252;r zus&#228;tzliche Einheiten, aber reduziert die Rate an groﬂen Pers&#246;nlichkeiten.</German>
+		<German>Eine Regierungs-Staatsform, welche gut f&#252;r moderne Kriegsf&#252;hrung und die Kontrolle ausgedehnter Reiche geeignet ist. Liefert Zufriedenheit durch stationierte Milit&#228;reinheiten, erh&#246;hte Produktion von Milit&#228;reinheiten und freien Unterhalt f&#252;r zus&#228;tzliche Einheiten, aber reduziert die Rate an gro&#223;en Pers&#246;nlichkeiten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_RULEOFFEAR_STRATEGY</Tag>
@@ -70,7 +70,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_ARISTOCRACY_STRATEGY</Tag>
 		<English>Allows for specialisation of two non-capital cities (three with Heraldry) via noble families. The families may give economic or military benefits, with the possible options depending on the civilization. Furthermore, enables training of knights and foot knights and drafting of one unit per turn.</English>
-		<German>Erm&#246;glicht die Spezialisierung zweier St&#228;dte (auﬂer der Hauptstadt; drei mit Heraldik) mittels Adelsfamilien. Die Adelsfamilien k&#246;nnen wirtschaftliche oder milit&#228;rische Vorteile bringen, wobei die m&#246;glichen Optionen von der Zivilisation abh&#228;ngen. Auﬂerdem k&#246;nnen Ritter sowie abgesessene Ritter ausgebildet werden und eine Einheit pro Runde einberufen werden.</German>
+		<German>Erm&#246;glicht die Spezialisierung zweier St&#228;dte (au&#223;er der Hauptstadt; drei mit Heraldik) mittels Adelsfamilien. Die Adelsfamilien k&#246;nnen wirtschaftliche oder milit&#228;rische Vorteile bringen, wobei die m&#246;glichen Optionen von der Zivilisation abh&#228;ngen. Au&#223;erdem k&#246;nnen Ritter sowie abgesessene Ritter ausgebildet werden und eine Einheit pro Runde einberufen werden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PLUTOCRACY_STRATEGY</Tag>
@@ -80,17 +80,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_REPRESENTATION_STRATEGY</Tag>
 		<English>Extra health, happiness and great people points in all cities. Can draft a moderate amount of units each turn, and all specialists gain an extra point of culture.</English>
-		<German>Zus&#228;tzliche Gesundheit, Zufriedenheit und groﬂe Pers&#246;nlichkeitspunkte in allen St&#228;dten. Eine moderate Anzahl an Einheiten kann jede Runde einberufen werden, und alle Spezialisten geben einen zus&#228;tlichen Kulturpunkt.</German>
+		<German>Zus&#228;tzliche Gesundheit, Zufriedenheit und gro&#223;e Pers&#246;nlichkeitspunkte in allen St&#228;dten. Eine moderate Anzahl an Einheiten kann jede Runde einberufen werden, und alle Spezialisten geben einen zus&#228;tlichen Kulturpunkt.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_COLLECTIVISM_STRATEGY</Tag>
 		<English>Can draft a lot of units every turn, significantly reduced war weariness and additional espionage from informants, but reduced culture and great person points.</English>
-		<German>Erm&#246;glich die Einberufung vieler Einheiten, reduziert die Kriegsm&#252;digkeit signifikant und erh&#246;ht die von Informanten erhaltenen Spionagepunkte, aber reduziert Kultur und die Rate an groﬂen Pers&#246;nlichkeiten.</German>
+		<German>Erm&#246;glich die Einberufung vieler Einheiten, reduziert die Kriegsm&#252;digkeit signifikant und erh&#246;ht die von Informanten erhaltenen Spionagepunkte, aber reduziert Kultur und die Rate an gro&#223;en Pers&#246;nlichkeiten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SOCIAL_JUSTICE_STRATEGY</Tag>
 		<English>Emphasises culture with +100% culture output and unlimited artists, but suffers from high war weariness. Additionally increases commerce from towns.</English>
-		<German>Fokus auf Kultur, mit einem +100% bonus auf Kulturpunkte und unbegrenz vielen K&#252;nstlern, aber leidet an hoher Kriegsm&#252;digkeit. Auﬂerdem geben Gemeinden zus&#228;tzliches Einkommen.</German>
+		<German>Fokus auf Kultur, mit einem +100% bonus auf Kulturpunkte und unbegrenz vielen K&#252;nstlern, aber leidet an hoher Kriegsm&#252;digkeit. Au&#223;erdem geben Gemeinden zus&#228;tzliches Einkommen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SLAVERY_STRATEGY</Tag>
@@ -105,7 +105,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_CASTE_SYSTEM_STRATEGY</Tag>
 		<English>More production and happiness in the cities that share your religion, at a cost of slower GP birth rate.</English>
-		<German>Erh&#246;ht die Produktion und Zufriedenheit in allen St&#228;dten, welche der Staatsreligion folgen, jedoch bei reduzierter Geburtsrate an groﬂen Pers&#246;nlichkeiten.</German>
+		<German>Erh&#246;ht die Produktion und Zufriedenheit in allen St&#228;dten, welche der Staatsreligion folgen, jedoch bei reduzierter Geburtsrate an gro&#223;en Pers&#246;nlichkeiten.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_FREE_COMMONERS_STRATEGY</Tag>
@@ -145,7 +145,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PROTECTIONISM_STRATEGY</Tag>
 		<English>No foreign trade routes, but doubled income from internal trade routes. Craftsmen gain one extra hammer and one gold, merchants and precious mines are improved.</English>
-		<German>Keine Auﬂenhandelsrouten, aber das Einkommen aus Innenhandelsrouten ist verdoppelt. Handwerker geben einen zus&#228;tlichen Hammer sowie ein Gold, H&#228;ndler und Precious Mines (&#252;bersetzung???)</German>
+		<German>Keine Au&#223;enhandelsrouten, aber das Einkommen aus Innenhandelsrouten ist verdoppelt. Handwerker geben einen zus&#228;tlichen Hammer sowie ein Gold, H&#228;ndler und Precious Mines (&#252;bersetzung???)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_FREE_MARKET_STRATEGY</Tag>
@@ -180,7 +180,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PACIFISM_STRATEGY</Tag>
 		<English>Increases the generation of great persons, especially in cities with your state religion, but decreases military production and increases war weariness.</English>
-		<German>Erh&#246;ht die Rate an groﬂen Pers&#246;nlichkeiten, besonders in St&#228;dten mit der Staatsreligion, aber reduziert die Produktion von Milit&#228;reinheiten und erh&#246;ht die Kriegsm&#252;digkeit.</German>
+		<German>Erh&#246;ht die Rate an gro&#223;en Pers&#246;nlichkeiten, besonders in St&#228;dten mit der Staatsreligion, aber reduziert die Produktion von Milit&#228;reinheiten und erh&#246;ht die Kriegsm&#252;digkeit.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MILITANCY_STRATEGY</Tag>

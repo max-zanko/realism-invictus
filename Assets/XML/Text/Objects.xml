@@ -39,7 +39,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Legend‰r (x0.5)</Text>
+			<Text>Legend&#228;r (x0.5)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -821,7 +821,7 @@
 		<Tag>TXT_KEY_BONUS_FERTILIZER</Tag>
 		<English>Fertilizer</English>
 		<French>Fertilizer</French>
-		<German>D¸nger</German>
+		<German>D&#252;nger</German>
 		<Italian>Fertilizer</Italian>
 		<Spanish>Fertilizer</Spanish>
 	</TEXT>
@@ -837,7 +837,7 @@
 		<Tag>TXT_KEY_BONUS_GUNPOWDER</Tag>
 		<English>Black Powder</English>
 		<French>Black Powder</French>
-		<German>Schieﬂpulver</German>
+		<German>Schie&#223;pulver</German>
 		<Italian>Black Powder</Italian>
 		<Spanish>Black Powder</Spanish>
 	</TEXT>
@@ -1402,7 +1402,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Revolution‰r</Text>
+			<Text>Revolution&#228;r</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1450,7 +1450,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Grˆﬂenwahnsinnig</Text>
+			<Text>Gr&#246;&#223;enwahnsinnig</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1474,7 +1474,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Grˆ</Text>
+			<Text>Gr&#246;</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1738,7 +1738,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>‹berm‰ﬂig</Text>
+			<Text>&#220;berm&#228;&#223;ig</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1762,7 +1762,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>‹be</Text>
+			<Text>&#220;be</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1786,7 +1786,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Ausl‰ndisch</Text>
+			<Text>Ausl&#228;ndisch</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2242,7 +2242,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Religiˆse Gemeinschaften</Text>
+			<Text>Religi&#246;se Gemeinschaften</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2494,7 +2494,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Uralt)</Text>
+			<Text>Gro&#223;e Kunstwerke (Uralt)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2518,7 +2518,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Klassisch)</Text>
+			<Text>Gro&#223;e Kunstwerke (Klassisch)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2542,7 +2542,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Mittelalterlich)</Text>
+			<Text>Gro&#223;e Kunstwerke (Mittelalterlich)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2566,7 +2566,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Renaissance)</Text>
+			<Text>Gro&#223;e Kunstwerke (Renaissance)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2590,7 +2590,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Barock)</Text>
+			<Text>Gro&#223;e Kunstwerke (Barock)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2614,7 +2614,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Romantik)</Text>
+			<Text>Gro&#223;e Kunstwerke (Romantik)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2638,7 +2638,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Realismus)</Text>
+			<Text>Gro&#223;e Kunstwerke (Realismus)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2662,7 +2662,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Impressionismus)</Text>
+			<Text>Gro&#223;e Kunstwerke (Impressionismus)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2686,7 +2686,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Post-Impressionismus)</Text>
+			<Text>Gro&#223;e Kunstwerke (Post-Impressionismus)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2710,7 +2710,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Massenkunst)</Text>
+			<Text>Gro&#223;e Kunstwerke (Massenkunst)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2734,7 +2734,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂe Kunstwerke (Zeitgenˆssisch)</Text>
+			<Text>Gro&#223;e Kunstwerke (Zeitgen&#246;ssisch)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2758,7 +2758,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂes wissenschaftliches Werk (alt - klassisch)</Text>
+			<Text>Gro&#223;es wissenschaftliches Werk (alt - klassisch)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2782,7 +2782,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂes wissenschaftliches Werk (Mittelalter)</Text>
+			<Text>Gro&#223;es wissenschaftliches Werk (Mittelalter)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2806,7 +2806,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂes wissenschaftliches Werk (Renaissance)</Text>
+			<Text>Gro&#223;es wissenschaftliches Werk (Renaissance)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2830,7 +2830,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂes wissenschaftliches Werk (fr¸hindustriell)</Text>
+			<Text>Gro&#223;es wissenschaftliches Werk (fr&#252;hindustriell)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2854,7 +2854,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂes wissenschaftliches Werk (sp‰tindustriell)</Text>
+			<Text>Gro&#223;es wissenschaftliches Werk (sp&#228;tindustriell)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2878,7 +2878,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Groﬂes wissenschaftliches Werk (modern)</Text>
+			<Text>Gro&#223;es wissenschaftliches Werk (modern)</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3041,7 +3041,7 @@
 		<Tag>TXT_KEY_PEDIA_AI</Tag>
 		<English>Leader AI Personality</English>
 		<French>Leader AI Personality</French>
-		<German>F¸hrer KI Persˆnlichkeit</German>
+		<German>F&#252;hrer KI Pers&#246;nlichkeit</German>
 		<Italian>Leader AI Personality</Italian>
 		<Spanish>Leader AI Personality</Spanish>
 	</TEXT>
@@ -3077,7 +3077,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_NUCLEAR_WINTER_DECREASE</Tag>
 		<English>As radioactive dust gradually settles down, the effects of the nuclear winter on the [ICON_FOOD] production decrease</English>
-		<German>W‰hrend sich radioaktiver Staub allm‰hlich ablagert, nehmen die Auswirkungen des nuklearen Winters auf die [ICON_FOOD]-Produktion ab</German>
+		<German>W&#228;hrend sich radioaktiver Staub allm&#228;hlich ablagert, nehmen die Auswirkungen des nuklearen Winters auf die [ICON_FOOD]-Produktion ab</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_NUCLEAR_WINTER_INCREASE</Tag>
@@ -3148,6 +3148,6 @@
 	<TEXT>
 		<Tag>TXT_KEY_NO_RANDOM_LEADERS</Tag>
 		<English>Leave preset leaders</English>
-		<German>Belasse die voreingestellten F¸hrungslinien</German>
+		<German>Belasse die voreingestellten F&#252;hrungslinien</German>
 	</TEXT>		
 </Civ4GameText>

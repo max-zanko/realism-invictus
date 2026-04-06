@@ -9,7 +9,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REAPER_PEDIA</Tag>
 		<English>[TAB]This is not real building, this represent epidemic strike in this city.</English>
-		<German>[TAB]Dies ist kein echtes Gebäude, dies symbolisiert nur, daß eine Seuche Ihre Stadt heim sucht.</German>
+		<German>[TAB]Dies ist kein echtes Geb&#228;ude, dies symbolisiert nur, da&#223; eine Seuche Ihre Stadt heim sucht.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_VACCINE_PEDIA</Tag>
@@ -19,7 +19,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_VACCINE_STRATEGY</Tag>
 		<English>Vaccination can make you immune to epidemics.</English>
-		<German>Impfstoffe können Sie gegen Seuchen immun machen!</German>
+		<German>Impfstoffe k&#246;nnen Sie gegen Seuchen immun machen!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REAPER</Tag>
@@ -47,7 +47,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_STRIKE_TRADE</Tag>
 		<English>An epidemic spreads to %s1 through trade network!</English>
-		<German>Über das Handelsnetzwerk breitet sich eine Epidemie auf %s1 aus!</German>
+		<German>&#220;ber das Handelsnetzwerk breitet sich eine Epidemie auf %s1 aus!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_STRIKE_END</Tag>
@@ -57,17 +57,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_KILL</Tag>
 		<English>Citizens died in %s1, city size reduced to %d2.</English>
-		<German>Bürger in %s1 sterben, Stadtgröße auf %d2 gefallen.</German>
+		<German>B&#252;rger in %s1 sterben, Stadtgr&#246;&#223;e auf %d2 gefallen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GLOBAL_EPIDEMIC_MODIFIER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in All Cities</English>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in allen Städten</German>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in allen St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER</Tag>
 		<English>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in All Cities</English>
-		<German>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in allen Städten</German>
+		<German>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in allen St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_EPIDEMIC_MODIFIER</Tag>
@@ -77,12 +77,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_FEATURE_EPIDEMIC</Tag>
 		<English>[NEWLINE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in nearby cities</English>
-		<German>[NEWLINE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in der nächsten Stadt</German>
+		<German>[NEWLINE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in der n&#228;chsten Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_EPIDEMIC_MODIFIER</Tag>
 		<English>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in nearby cities</English>
-		<German>[ICON_BULLET]%s1 [ICON_EPIDEMIC] in der nächsten Stadt</German>
+		<German>[ICON_BULLET]%s1 [ICON_EPIDEMIC] in der n&#228;chsten Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_EPIDEMIC_MODIFIER</Tag>
@@ -117,12 +117,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_EPIDEMIC_POPULATION_RATE</Tag>
 		<English>[ICON_BULLET]Epidemic rate per population: %s1_rate</English>
-		<German>[ICON_BULLET]Seuchenquote pro Bevölkerung: %s1_rate</German>
+		<German>[ICON_BULLET]Seuchenquote pro Bev&#246;lkerung: %s1_rate</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_EPIDEMIC_UNHEALTH_RATE</Tag>
 		<English>[ICON_BULLET]Epidemic rate per unhealthy population: %s1_rate</English>
-		<German>[ICON_BULLET]Seuchenquote pro ungesunder Bevölkerung: %s1_rate</German>
+		<German>[ICON_BULLET]Seuchenquote pro ungesunder Bev&#246;lkerung: %s1_rate</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_EPIDEMIC_TRADE_ROUTE_RATE</Tag>
@@ -132,7 +132,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_MIN_TURNS</Tag>
 		<English>Epidemic for at least %d1 turns !</English>
-		<German>Seuche für (mindestens) %d1 Runden!</German>
+		<German>Seuche f&#252;r (mindestens) %d1 Runden!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_MAX_TURNS</Tag>
@@ -152,32 +152,32 @@
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_BUILDINGS_MODIFIER</Tag>
 		<English>%s1 [ICON_EPIDEMIC] from buildings</English>
-		<German>%s1%% durch Gebäude</German>
+		<German>%s1%% durch Geb&#228;ude</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_TERRAIN_MODIFIER</Tag>
 		<English>%s1 [ICON_EPIDEMIC] from terrain features</English>
-		<German>%s1%% durch Geländeeigenschaften</German>
+		<German>%s1%% durch Gel&#228;ndeeigenschaften</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_PLAYER_MODIFIER</Tag>
 		<English>%s1 [ICON_EPIDEMIC] from global modifiers</English>
-		<German>%s1%% durch globale Einflüsse</German>
+		<German>%s1%% durch globale Einfl&#252;sse</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_TRADE_MODIFIER</Tag>
 		<English>%s1 [ICON_EPIDEMIC] from infected trade routes</English>
-		<German>%s1%% durch die Verbindung mit befallenen Städten</German>
+		<German>%s1%% durch die Verbindung mit befallenen St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_OTHER_MODIFIER</Tag>
 		<English>%s1 [ICON_EPIDEMIC] from other modifiers</English>
-		<German>%s1%% durch andere Einflüsse</German>
+		<German>%s1%% durch andere Einfl&#252;sse</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_POPULATION_RATE</Tag>
 		<English>%s1 [ICON_EPIDEMIC] from population</English>
-		<German>%s1%% durch Bevölkerung</German>
+		<German>%s1%% durch Bev&#246;lkerung</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_IMPROVEMENT_MODIFIER</Tag>

@@ -145,7 +145,7 @@
 		<Tag>TXT_KEY_PROMOTION_HIT_AND_RUN</Tag>
 		<English>Hit and run</English>
 		<German>
-			<Text>Blitzüberfall</Text>
+			<Text>Blitz&#252;berfall</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -181,7 +181,7 @@
 		<Tag>TXT_KEY_PROMOTION_SUPPRESIVE_FIRE</Tag>
 		<English>Suppressive Fire</English>
 		<German>
-			<Text>Unterstützungsfeuer</Text>
+			<Text>Unterst&#252;tzungsfeuer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -316,7 +316,7 @@
 		<Tag>TXT_KEY_PROMOTION_MEDIC3</Tag>
 		<English>Medic III</English>
 		<German>
-			<Text>Sanitäter III</Text>
+			<Text>Sanit&#228;ter III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -334,7 +334,7 @@
 		<Tag>TXT_KEY_PROMOTION_GUERILLA3</Tag>
 		<English>Guerilla III</English>
 		<German>
-			<Text>Hügelkampf III</Text>
+			<Text>H&#252;gelkampf III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -352,7 +352,7 @@
 		<Tag>TXT_KEY_PROMOTION_WARMTH1</Tag>
 		<English>Desert Combat I</English>
 		<German>
-			<Text>Wüstenkampf I</Text>
+			<Text>W&#252;stenkampf I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -361,7 +361,7 @@
 		<Tag>TXT_KEY_PROMOTION_WARMTH2</Tag>
 		<English>Desert Combat II</English>
 		<German>
-			<Text>Wüstenkampf II</Text>
+			<Text>W&#252;stenkampf II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -388,7 +388,7 @@
 		<Tag>TXT_KEY_PROMOTION_CITYRAIDER4</Tag>
 		<English>City Raider IV</English>
 		<German>
-			<Text>Häuserkampf IV</Text>
+			<Text>H&#228;userkampf IV</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -406,7 +406,7 @@
 		<Tag>TXT_KEY_PROMOTION_ACCURACY1</Tag>
 		<English>Precision Bombardment I</English>
 		<German>
-			<Text>Präzisionsbombardierung I</Text>
+			<Text>Pr&#228;zisionsbombardierung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -415,7 +415,7 @@
 		<Tag>TXT_KEY_PROMOTION_ACCURACY2</Tag>
 		<English>Precision Bombardment II</English>
 		<German>
-			<Text>Präzisionsbombardierung II</Text>
+			<Text>Pr&#228;zisionsbombardierung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -424,7 +424,7 @@
 		<Tag>TXT_KEY_PROMOTION_ACCURACY3</Tag>
 		<English>Precision Bombardment III</English>
 		<German>
-			<Text>Präzisionsbombardierung III</Text>
+			<Text>Pr&#228;zisionsbombardierung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -433,7 +433,7 @@
 		<Tag>TXT_KEY_PROMOTION_TACTICAL_FORMATION</Tag>
 		<English>Air Recon Equipment I</English>
 		<German>
-			<Text>Luftaufklärungsausrüstung I</Text>
+			<Text>Luftaufkl&#228;rungsausr&#252;stung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -442,7 +442,7 @@
 		<Tag>TXT_KEY_PROMOTION_TACTICAL_FORMATION2</Tag>
 		<English>Air Recon Equipment II</English>
 		<German>
-			<Text>Luftaufklärungsausrüstung II</Text>
+			<Text>Luftaufkl&#228;rungsausr&#252;stung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -451,7 +451,7 @@
 		<Tag>TXT_KEY_PROMOTION_TACTICAL_FORMATION3</Tag>
 		<English>Air Recon Equipment III</English>
 		<German>
-			<Text>Luftaufklärungsausrüstung III</Text>
+			<Text>Luftaufkl&#228;rungsausr&#252;stung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -541,7 +541,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_RECON1</Tag>
 		<English>Recon Aid I</English>
 		<German>
-			<Text>Aufklärungsunterstützung I</Text>
+			<Text>Aufkl&#228;rungsunterst&#252;tzung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -550,7 +550,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_RECON2</Tag>
 		<English>Recon Aid II</English>
 		<German>
-			<Text>Aufklärungsunterstützung II</Text>
+			<Text>Aufkl&#228;rungsunterst&#252;tzung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -559,7 +559,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_RECON3</Tag>
 		<English>Recon Aid III</English>
 		<German>
-			<Text>Aufklärungsunterstützung III</Text>
+			<Text>Aufkl&#228;rungsunterst&#252;tzung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -568,7 +568,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_ASSAULT1</Tag>
 		<English>Assault Aid I</English>
 		<German>
-			<Text>Angriffsunterstützung I</Text>
+			<Text>Angriffsunterst&#252;tzung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -577,7 +577,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_ASSAULT2</Tag>
 		<English>Assault Aid II</English>
 		<German>
-			<Text>Angriffsunterstützung II</Text>
+			<Text>Angriffsunterst&#252;tzung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -586,7 +586,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_ASSAULT3</Tag>
 		<English>Assault Aid III</English>
 		<German>
-			<Text>Angriffsunterstützung III</Text>
+			<Text>Angriffsunterst&#252;tzung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -595,7 +595,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_RANGED1</Tag>
 		<English>Ranged Aid I</English>
 		<German>
-			<Text>Fernkampfunterstützung I</Text>
+			<Text>Fernkampfunterst&#252;tzung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -604,7 +604,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_RANGED2</Tag>
 		<English>Ranged Aid II</English>
 		<German>
-			<Text>Fernkampfunterstützung II</Text>
+			<Text>Fernkampfunterst&#252;tzung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -613,7 +613,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_RANGED3</Tag>
 		<English>Ranged Aid III</English>
 		<German>
-			<Text>Fernkampfunterstützung III</Text>
+			<Text>Fernkampfunterst&#252;tzung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -622,7 +622,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_MOBILITY1</Tag>
 		<English>Mobility Aid I</English>
 		<German>
-			<Text>Mobilitätsunterstützung I</Text>
+			<Text>Mobilit&#228;tsunterst&#252;tzung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -631,7 +631,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_MOBILITY2</Tag>
 		<English>Mobility Aid II</English>
 		<German>
-			<Text>Mobilitätsunterstützung II</Text>
+			<Text>Mobilit&#228;tsunterst&#252;tzung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -640,7 +640,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_MOBILITY3</Tag>
 		<English>Mobility Aid III</English>
 		<German>
-			<Text>Mobilitätsunterstützung III</Text>
+			<Text>Mobilit&#228;tsunterst&#252;tzung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -649,7 +649,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_COMBINED_ARMS1</Tag>
 		<English>Combined Arms Aid I</English>
 		<German>
-			<Text>Kombinierte Waffenunterstützung I</Text>
+			<Text>Kombinierte Waffenunterst&#252;tzung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -658,7 +658,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_COMBINED_ARMS2</Tag>
 		<English>Combined Arms Aid II</English>
 		<German>
-			<Text>Kombinierte Waffenunterstützung II</Text>
+			<Text>Kombinierte Waffenunterst&#252;tzung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -667,7 +667,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_COMBINED_ARMS3</Tag>
 		<English>Combined Arms Aid III</English>
 		<German>
-			<Text>Kombinierte Waffenunterstützung III</Text>
+			<Text>Kombinierte Waffenunterst&#252;tzung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -676,7 +676,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_INFANTRY_SUPPORT1</Tag>
 		<English>Infantry Support Aid I</English>
 		<German>
-			<Text>Infanterieunterstützung I</Text>
+			<Text>Infanterieunterst&#252;tzung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -685,7 +685,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_INFANTRY_SUPPORT2</Tag>
 		<English>Infantry Support Aid II</English>
 		<German>
-			<Text>Infanterieunterstützung II</Text>
+			<Text>Infanterieunterst&#252;tzung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -694,7 +694,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_INFANTRY_SUPPORT3</Tag>
 		<English>Infantry Support Aid III</English>
 		<German>
-			<Text>Infanterieunterstützung III</Text>
+			<Text>Infanterieunterst&#252;tzung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -703,7 +703,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_ANTI_TANK_GUN1</Tag>
 		<English>Anti-tank Gun Aid I</English>
 		<German>
-			<Text>Panzerabwehrkanonenunterstützung I</Text>
+			<Text>Panzerabwehrkanonenunterst&#252;tzung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -712,7 +712,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_ANTI_TANK_GUN2</Tag>
 		<English>Anti-tank Gun Aid II</English>
 		<German>
-			<Text>Panzerabwehrkanonenunterstützung II</Text>
+			<Text>Panzerabwehrkanonenunterst&#252;tzung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -721,7 +721,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_ANTI_TANK_GUN3</Tag>
 		<English>Anti-tank Gun Aid III</English>
 		<German>
-			<Text>Panzerabwehrkanonenunterstützung III</Text>
+			<Text>Panzerabwehrkanonenunterst&#252;tzung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -730,7 +730,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_ASW1</Tag>
 		<English>ASW Aid I</English>
 		<German>
-			<Text>U-Jagd-Unterstützung I</Text>
+			<Text>U-Jagd-Unterst&#252;tzung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -739,7 +739,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_ASW2</Tag>
 		<English>ASW Aid II</English>
 		<German>
-			<Text>U-Jagd-Unterstützung II</Text>
+			<Text>U-Jagd-Unterst&#252;tzung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -748,7 +748,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_ASW3</Tag>
 		<English>ASW Aid III</English>
 		<German>
-			<Text>U-Jagd-Unterstützung III</Text>
+			<Text>U-Jagd-Unterst&#252;tzung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -757,7 +757,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_BREAKTHROUGH1</Tag>
 		<English>Breakthrough Aid I</English>
 		<German>
-			<Text>Durchbruchsunterstützung I</Text>
+			<Text>Durchbruchsunterst&#252;tzung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -766,7 +766,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_BREAKTHROUGH2</Tag>
 		<English>Breakthrough Aid II</English>
 		<German>
-			<Text>Durchbruchsunterstützung II</Text>
+			<Text>Durchbruchsunterst&#252;tzung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -775,7 +775,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_BREAKTHROUGH3</Tag>
 		<English>Breakthrough Aid III</English>
 		<German>
-			<Text>Durchbruchsunterstützung III</Text>
+			<Text>Durchbruchsunterst&#252;tzung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -784,7 +784,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_SIEGE1</Tag>
 		<English>Siege Aid I</English>
 		<German>
-			<Text>Belagerungsunterstützung I</Text>
+			<Text>Belagerungsunterst&#252;tzung I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -793,7 +793,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_SIEGE2</Tag>
 		<English>Siege Aid II</English>
 		<German>
-			<Text>Belagerungsunterstützung II</Text>
+			<Text>Belagerungsunterst&#252;tzung II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -802,7 +802,7 @@
 		<Tag>TXT_KEY_PROMOTION_AID_SIEGE3</Tag>
 		<English>Siege Aid III</English>
 		<German>
-			<Text>Belagerungsunterstützung III</Text>
+			<Text>Belagerungsunterst&#252;tzung III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -811,7 +811,7 @@
 		<Tag>TXT_KEY_PROMOTION_MERCENARY</Tag>
 		<English>Mercenary</English>
 		<German>
-			<Text>Söldner</Text>
+			<Text>S&#246;ldner</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -847,7 +847,7 @@
 		<Tag>TXT_KEY_PROMOTION_MANOEUVER_WARFARE</Tag>
 		<English>Maneuver Warfare</English>
 		<German>
-			<Text>Manöverkriegsführung</Text>
+			<Text>Man&#246;verkriegsf&#252;hrung</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -856,7 +856,7 @@
 		<Tag>TXT_KEY_PROMOTION_PATROLS</Tag>
 		<English>Patrols I</English>
 		<German>
-			<Text>Spähtrupp I</Text>
+			<Text>Sp&#228;htrupp I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -865,7 +865,7 @@
 		<Tag>TXT_KEY_PROMOTION_PATROLS2</Tag>
 		<English>Patrols II</English>
 		<German>
-			<Text>Spähtrupp II</Text>
+			<Text>Sp&#228;htrupp II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -874,7 +874,7 @@
 		<Tag>TXT_KEY_PROMOTION_PATROLS3</Tag>
 		<English>Patrols III</English>
 		<German>
-			<Text>Spähtrupp III</Text>
+			<Text>Sp&#228;htrupp III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -901,7 +901,7 @@
 		<Tag>TXT_KEY_PROMOTION_SCOUT_PLANES</Tag>
 		<English>Scout Planes</English>
 		<German>
-			<Text>Erkundungsflüge</Text>
+			<Text>Erkundungsfl&#252;ge</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -973,7 +973,7 @@
 		<Tag>TXT_KEY_PROMOTION_RAIDER</Tag>
 		<English>Raider</English>
 		<German>
-			<Text>Plünderer</Text>
+			<Text>Pl&#252;nderer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -981,28 +981,28 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RAIDER_HELP</Tag>
 		<English>[ICON_BULLET]Plunders 4% of Enemy [ICON_GOLD] Reserves on Combat Victory</English>
-		<German>[ICON_BULLET]Plündert 4% des Feindes [ICON_GOLD] nach einem Kampfsieg</German>
+		<German>[ICON_BULLET]Pl&#252;ndert 4% des Feindes [ICON_GOLD] nach einem Kampfsieg</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RAIDER_GOLD1</Tag>
 		<English>[COLOR_SELECTED_TEXT]%s1 has plundered %d2 [ICON_GOLD]![COLOR_REVERT]</English>
-		<German>[COLOR_SELECTED_TEXT]%s1 hat %d2 [ICON_GOLD] geplündert![COLOR_REVERT]</German>
+		<German>[COLOR_SELECTED_TEXT]%s1 hat %d2 [ICON_GOLD] gepl&#252;ndert![COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RAIDER_GOLD2</Tag>
 		<English>[COLOR_SELECTED_TEXT]%s1 has plundered %d2 [ICON_GOLD]![COLOR_REVERT]</English>
-		<German>[COLOR_SELECTED_TEXT]%s1 hat %d2 [ICON_GOLD] geplündert![COLOR_REVERT]</German>
+		<German>[COLOR_SELECTED_TEXT]%s1 hat %d2 [ICON_GOLD] gepl&#252;ndert![COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RAIDER_GOLD3</Tag>
 		<English>[COLOR_SELECTED_TEXT]%s1 has plundered %d2 [ICON_GOLD]![COLOR_REVERT]</English>
-		<German>[COLOR_SELECTED_TEXT]%s1 hat %d2 [ICON_GOLD] geplündert![COLOR_REVERT]</German>
+		<German>[COLOR_SELECTED_TEXT]%s1 hat %d2 [ICON_GOLD] gepl&#252;ndert![COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GUNBATTERY1</Tag>
 		<English>Gun Battery I</English>
 		<German>
-			<Text>Geschützgruppe I</Text>
+			<Text>Gesch&#252;tzgruppe I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1011,7 +1011,7 @@
 		<Tag>TXT_KEY_PROMOTION_GUNBATTERY2</Tag>
 		<English>Gun Battery II</English>
 		<German>
-			<Text>Geschützgruppe II</Text>
+			<Text>Gesch&#252;tzgruppe II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1020,7 +1020,7 @@
 		<Tag>TXT_KEY_PROMOTION_GUNBATTERY3</Tag>
 		<English>Gun Battery III</English>
 		<German>
-			<Text>Geschützgruppe III</Text>
+			<Text>Gesch&#252;tzgruppe III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1056,7 +1056,7 @@
 		<Tag>TXT_KEY_PROMOTION_GUNBOAT_SHIP</Tag>
 		<English>Coastal Ship</English>
 		<German>
-			<Text>Küstenboot</Text>
+			<Text>K&#252;stenboot</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1164,7 +1164,7 @@
 		<Tag>TXT_KEY_PROMOTION_AREA_BOMBARDMENT1</Tag>
 		<English>Area Bombardment I</English>
 		<German>
-			<Text>Flächenschaden I</Text>
+			<Text>Fl&#228;chenschaden I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1173,7 +1173,7 @@
 		<Tag>TXT_KEY_PROMOTION_AREA_BOMBARDMENT2</Tag>
 		<English>Area Bombardment II</English>
 		<German>
-			<Text>Flächenschaden II</Text>
+			<Text>Fl&#228;chenschaden II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1182,7 +1182,7 @@
 		<Tag>TXT_KEY_PROMOTION_AREA_BOMBARDMENT3</Tag>
 		<English>Area Bombardment III</English>
 		<German>
-			<Text>Flächenschaden III</Text>
+			<Text>Fl&#228;chenschaden III</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1191,7 +1191,7 @@
 		<Tag>TXT_KEY_PROMOTION_AREA_BOMBARDMENT4</Tag>
 		<English>Area Bombardment IV</English>
 		<German>
-			<Text>Flächenschaden IV</Text>
+			<Text>Fl&#228;chenschaden IV</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1218,7 +1218,7 @@
 		<Tag>TXT_KEY_PROMOTION_SUPER_CARRIER</Tag>
 		<English>Supercarrier</English>
 		<German>
-			<Text>Flugzeugträger</Text>
+			<Text>Flugzeugtr&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1227,7 +1227,7 @@
 		<Tag>TXT_KEY_PROMOTION_IRREGULAR_1</Tag>
 		<English>Irregular I</English>
 		<German>
-			<Text>Irregulär I</Text>
+			<Text>Irregul&#228;r I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1236,7 +1236,7 @@
 		<Tag>TXT_KEY_PROMOTION_IRREGULAR_2</Tag>
 		<English>Irregular II</English>
 		<German>
-			<Text>Irregulär II</Text>
+			<Text>Irregul&#228;r II</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1264,7 +1264,7 @@
     <Tag>TXT_KEY_PROMOTION_DETRIMENT_FEAR_HORSE</Tag>
     <English>Horses Scared</English>
     <German>
-      <Text>Verängstigte Pferde</Text>
+      <Text>Ver&#228;ngstigte Pferde</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -1273,7 +1273,7 @@
     <Tag>TXT_KEY_PROMOTION_DETRIMENT_SHORE1</Tag>
     <English>Shore Bombardment I</English>
     <German>
-      <Text>Küstenbombardierung I</Text>
+      <Text>K&#252;stenbombardierung I</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -1282,7 +1282,7 @@
     <Tag>TXT_KEY_PROMOTION_DETRIMENT_SHORE2</Tag>
     <English>Shore Bombardment II</English>
     <German>
-      <Text>Küstenbombardierung II</Text>
+      <Text>K&#252;stenbombardierung II</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -1291,7 +1291,7 @@
     <Tag>TXT_KEY_PROMOTION_DETRIMENT_SHORE3</Tag>
     <English>Shore Bombardment III</English>
     <German>
-      <Text>Küstenbombardierung III</Text>
+      <Text>K&#252;stenbombardierung III</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -1300,7 +1300,7 @@
     <Tag>TXT_KEY_PROMOTION_AID_CARRIER</Tag>
     <English>Naval Aviation Support</English>
     <German>
-      <Text>Marine-Luft-Unterstützung</Text>
+      <Text>Marine-Luft-Unterst&#252;tzung</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -1309,7 +1309,7 @@
     <Tag>TXT_KEY_PROMOTION_AID_CAPITAL_SHIP</Tag>
     <English>Long Range Fire Support</English>
     <German>
-      <Text>Langstreckenfeuerunterstützung</Text>
+      <Text>Langstreckenfeuerunterst&#252;tzung</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -1318,7 +1318,7 @@
     <Tag>TXT_KEY_PROMOTION_AID_DESTROYER</Tag>
     <English>Screening Support</English>
     <German>
-      <Text>Abschirmungsunterstützung</Text>
+      <Text>Abschirmungsunterst&#252;tzung</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -1392,7 +1392,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SEA_ROBBER</Tag>
 		<English>Sea Robber</English>
-		<German>Seeräuber</German>
+		<German>Seer&#228;uber</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_PIRACY0</Tag>
@@ -1417,17 +1417,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_PIRATE_HUNTER1</Tag>
 		<English>Pirate Hunter I</English>
-		<German>Piratenjäger I</German>
+		<German>Piratenj&#228;ger I</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_PIRATE_HUNTER2</Tag>
 		<English>Pirate Hunter II</English>
-		<German>Piratenjäger II</German>
+		<German>Piratenj&#228;ger II</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_PIRATE_HUNTER3</Tag>
 		<English>Pirate Hunter III</English>
-		<German>Piratenjäger III</German>
+		<German>Piratenj&#228;ger III</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_BARBARIAN</Tag>
@@ -1442,7 +1442,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_POOR_LEADERSHIP</Tag>
 		<English>Poor Leadership</English>
-		<German>Schlechte Führung</German>
+		<German>Schlechte F&#252;hrung</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_POOR_ORGANIZATION</Tag>
@@ -1532,7 +1532,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WORLD1</Tag>
 		<English>Taker of Cities</English>
-		<German>Eroberer der Städte</German>
+		<German>Eroberer der St&#228;dte</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WORLD2</Tag>
@@ -1547,7 +1547,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WORLD4</Tag>
 		<English>Earth Shaker</English>
-		<German>Erdschüttler</German>
+		<German>Erdsch&#252;ttler</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_WORLD5</Tag>
@@ -1562,7 +1562,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FEARSOME</Tag>
 		<English>Fearsome Reputation</English>
-		<German>Furchteinflößender Ruf</German>
+		<German>Furchteinfl&#246;&#223;ender Ruf</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GLORIOUS</Tag>

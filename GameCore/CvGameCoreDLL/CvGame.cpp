@@ -3278,10 +3278,51 @@ void CvGame::updateSecretaryGeneral()
 {
 	for (int i = 0; i < GC.getNumVoteSourceInfos(); ++i)
 	{
-		TeamTypes eSecretaryGeneral = getSecretaryGeneral((VoteSourceTypes)i);
-		if (NO_TEAM != eSecretaryGeneral && !GET_TEAM(eSecretaryGeneral).isFullMember((VoteSourceTypes)i))
+		VoteSourceTypes eVoteSource = (VoteSourceTypes)i;
+		TeamTypes eSecretaryGeneral = getSecretaryGeneral(eVoteSource);
+		if (NO_TEAM != eSecretaryGeneral && !GET_TEAM(eSecretaryGeneral).isFullMember(eVoteSource))
 		{
-			clearSecretaryGeneral((VoteSourceTypes)i);
+			// Find the highest-scoring full member to take over provisionally
+			TeamTypes eBestTeam = NO_TEAM;
+			int iBestScore = -1;
+			for (int j = 0; j < MAX_CIV_TEAMS; ++j)
+			{
+				CvTeam& kTeam = GET_TEAM((TeamTypes)j);
+				if (kTeam.isAlive() && kTeam.isFullMember(eVoteSource))
+				{
+					int iScore = GET_PLAYER(kTeam.getLeaderID()).calculateScore();
+					if (iScore > iBestScore)
+					{
+						iBestScore = iScore;
+						eBestTeam = (TeamTypes)j;
+					}
+				}
+			}
+
+			if (eBestTeam != NO_TEAM)
+			{
+				// Transfer chairmanship without resetting the timer
+				for (int j = 0; j < GC.getNumVoteInfos(); ++j)
+				{
+					CvVoteInfo& kVote = GC.getVoteInfo((VoteTypes)j);
+					if (kVote.isVoteSourceType(eVoteSource) && kVote.isSecretaryGeneral())
+					{
+						VoteTriggeredData kData;
+						kData.iId = FFreeList::INVALID_INDEX;
+						kData.eVoteSource = eVoteSource;
+						kData.kVoteOption.eVote = (VoteTypes)j;
+						kData.kVoteOption.iCityId = -1;
+						kData.kVoteOption.szText.clear();
+						kData.kVoteOption.ePlayer = NO_PLAYER;
+						setVoteOutcome(kData, (PlayerVoteTypes)eBestTeam);
+						break;
+					}
+				}
+			}
+			else
+			{
+				clearSecretaryGeneral(eVoteSource);
+			}
 		}
 	}
 }

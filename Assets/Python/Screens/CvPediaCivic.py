@@ -20,6 +20,7 @@ class CvPediaCivic(CvPediaPage.CvPediaPage):
 		self.REQUIRES_PANEL_ID = self.szWidget + "RequiresPanel"
 		self.UNIT_PANEL_ID = self.szWidget + "UnitsPanel"
 		self.BUILDING_PANEL_ID = self.szWidget + "BuildingsPanel"
+		self.LEADERS_PANEL_ID = self.szWidget + "LeadersPanel"
 	
 	def getData(self):
 		return (self.eCivic, -1)
@@ -51,14 +52,19 @@ class CvPediaCivic(CvPediaPage.CvPediaPage):
 		self.BUILDING_PANEL_Y = self.REQUIRES_PANEL_Y + self.REQUIRES_PANEL_H + self.main.COMMON_MARGIN_H
 		self.BUILDING_PANEL_W = self.COLUMN1_W
 		self.BUILDING_PANEL_H = self.main.COMMON_ICON_PANEL_SIZE
-		
+
 		self.UNIT_PANEL_X = self.COLUMN2_X
 		self.UNIT_PANEL_Y = self.BUILDING_PANEL_Y
 		self.UNIT_PANEL_W = self.COLUMN2_W
 		self.UNIT_PANEL_H = self.main.COMMON_ICON_PANEL_SIZE
-		
+
+		self.LEADERS_PANEL_X = self.main.PAGE_AREA_X
+		self.LEADERS_PANEL_Y = self.BUILDING_PANEL_Y + self.BUILDING_PANEL_H + self.main.COMMON_MARGIN_H
+		self.LEADERS_PANEL_W = self.main.PAGE_AREA_W
+		self.LEADERS_PANEL_H = self.main.COMMON_ICON_PANEL_SIZE
+
 		self.CIVILOPEDIA_PANEL_X = self.main.PAGE_AREA_X
-		self.CIVILOPEDIA_PANEL_Y = self.BUILDING_PANEL_Y + self.BUILDING_PANEL_H + self.main.COMMON_MARGIN_H
+		self.CIVILOPEDIA_PANEL_Y = self.LEADERS_PANEL_Y + self.LEADERS_PANEL_H + self.main.COMMON_MARGIN_H
 		self.CIVILOPEDIA_PANEL_W = self.main.PAGE_AREA_W
 		self.CIVILOPEDIA_PANEL_H = self.main.PAGE_AREA_Y + self.main.PAGE_AREA_H - self.CIVILOPEDIA_PANEL_Y
 	
@@ -76,6 +82,7 @@ class CvPediaCivic(CvPediaPage.CvPediaPage):
 		self.drawEffects(screen, CyGameTextMgr().parseCivicInfo(self.eCivic, True, False, True)[1:])
 		self.drawUnits(screen, info, ePlayer)
 		self.drawBuildings(screen, info, ePlayer)
+		self.drawLeaders(screen)
 		self.drawCivilopedia(screen, info, "TXT_KEY_PEDIA_BACKGROUND")
 	
 	def drawStats(self, screen, info, ePlayer):
@@ -130,6 +137,18 @@ class CvPediaCivic(CvPediaPage.CvPediaPage):
 						szButton = pLoopUnit.getButton()
 					screen.attachImageButton(self.UNIT_PANEL_ID, "", szButton, self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, eLoopUnit, 1, False)
 	
+	def drawLeaders(self, screen):
+		screen.addPanel(self.record(self.LEADERS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_FAV_CIVIC", ()), "", False, True, self.LEADERS_PANEL_X, self.LEADERS_PANEL_Y, self.LEADERS_PANEL_W, self.LEADERS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
+		screen.attachLabel(self.LEADERS_PANEL_ID, "", "  ")
+		for iLeader in range(gc.getNumLeaderHeadInfos()):
+			if gc.getLeaderHeadInfo(iLeader).getFavoriteCivic() != self.eCivic:
+				continue
+			for iCiv in range(gc.getNumCivilizationInfos()):
+				civInfo = gc.getCivilizationInfo(iCiv)
+				if civInfo.isPlayable() and civInfo.isLeaders(iLeader):
+					screen.attachImageButton(self.LEADERS_PANEL_ID, "", gc.getLeaderHeadInfo(iLeader).getButton(), self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_LEADER, iLeader, -1, False)
+					break
+
 	def drawBuildings(self, screen, info, ePlayer):
 		screen.addPanel(self.record(self.BUILDING_PANEL_ID), localText.getText("TXT_KEY_PEDIA_BUILDINGS_ENABLED", ()), "", false, true, self.BUILDING_PANEL_X, self.BUILDING_PANEL_Y, self.BUILDING_PANEL_W, self.BUILDING_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		

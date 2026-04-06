@@ -35,7 +35,7 @@
 	<TEXT>
 	    <Tag>TXT_KEY_STRATOVERLAY_ADDSIGN_TITLE</Tag>
 		<English>Add Overlay Sign</English>
-		<German>Overlay-Markierung hinzufügen</German>
+		<German>Overlay-Markierung hinzuf&#252;gen</German>
 	</TEXT>
 	<TEXT>
 	    <Tag>TXT_KEY_STRATOVERLAY_ADDSIGN_BODY</Tag>
@@ -45,7 +45,7 @@
 	<TEXT>
 	    <Tag>TXT_KEY_STRATOVERLAY_ADDSIGN</Tag>
 		<English>Add Sign</English>
-		<German>Markierung hinzufügen</German>
+		<German>Markierung hinzuf&#252;gen</German>
 	</TEXT>
 	<TEXT>
 	    <Tag>TXT_KEY_STRATOVERLAY_REMOVESIGN</Tag>

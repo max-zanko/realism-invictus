@@ -486,9 +486,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SOCIAL_CONTRACT</Tag>
-		<English>Social Contract</English>
+		<English>Separation of Powers</English>
 		<German>
-			<Text>Vertragstheorie</Text>
+			<Text>Gewaltenteilung</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -578,7 +578,7 @@
 		<Tag>TXT_KEY_TECH_MARKET_RELATION</Tag>
 		<English>Economics</English>
 		<German>
-			<Text>Klassische Ökonomie</Text>
+			<Text>Klassische &#214;konomie</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -603,7 +603,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ENLIGHTMENT</Tag>
-		<English>Enlightenment</English>
+		<English>Enlightenment Philosophy</English>
 		<German>
 			<Text>Aufkl&#228;rung</Text>
 			<Gender>Female</Gender>
@@ -641,7 +641,7 @@
 		<Tag>TXT_KEY_TECH_MILITARY_THOUGHT</Tag>
 		<English>Military Science</English>
 		<German>
-			<Text>Militärwissenschaft</Text>
+			<Text>Milit&#228;rwissenschaft</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1334,7 +1334,7 @@
 		<Tag>TXT_KEY_TECH_ROADBUILDING</Tag>
 		<English>Roadbuilding</English>
 		<German>
-			<Text>Straßenbau</Text>
+			<Text>Stra&#223;enbau</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1352,7 +1352,7 @@
 		<Tag>TXT_KEY_TECH_GREAT_SCHISM</Tag>
 		<English>Great Schism</English>
 		<German>
-			<Text>Großes Schisma</Text>
+			<Text>Gro&#223;es Schisma</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1388,7 +1388,7 @@
 		<Tag>TXT_KEY_TECH_STIRRUP</Tag>
 		<English>Stirrup</English>
 		<German>
-			<Text>Steigbügel</Text>
+			<Text>Steigb&#252;gel</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>

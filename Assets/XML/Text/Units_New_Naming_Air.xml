@@ -14,7 +14,7 @@
 		<Tag>TXT_KEY_UNIT_EARLY_FIGHTER_AUSTRIA</Tag>
 		<English>Biplane (Phonix DI)</English>
 		<German>
-			<Text>Phönix D.I</Text>
+			<Text>Ph&#246;nix D.I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -356,7 +356,7 @@
 		<Tag>TXT_KEY_UNIT_EARLY_FIGHTER_VIKING</Tag>
 		<English>Biplane (J1 Phonix)</English>
 		<German>
-			<Text>Phönix J.I</Text>
+			<Text>Ph&#246;nix J.I</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -426,7 +426,7 @@
 		<Tag>TXT_KEY_UNIT_FIGHTER_HUNGARY</Tag>
 		<English>Fighter (M&#193;VAG H&#233;ja)</English>
 		<German>
-			<Text>MÁVAG Héja</Text>
+			<Text>M&#193;VAG H&#233;ja</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -444,7 +444,7 @@
 		<Tag>TXT_KEY_UNIT_FIGHTER_SPAIN</Tag>
 		<English>Fighter (Hispano Aviaci&#243;n HA-1112)</English>
 		<German>
-			<Text>Hispano Aviación HA-1112</Text>
+			<Text>Hispano Aviaci&#243;n HA-1112</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -752,7 +752,7 @@
 		<Tag>TXT_KEY_UNIT_EARLY_JET_FIGHTER</Tag>
 		<English>Jet Fighter</English>
 		<German>
-			<Text>Früher D&#252;senj&#228;ger</Text>
+			<Text>Fr&#252;her D&#252;senj&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1159,7 +1159,7 @@
 		<Tag>TXT_KEY_UNIT_EARLY_JET_FIGHTER</Tag>
 		<English>Jet Fighter</English>
 		<German>
-			<Text>Früher D&#252;senj&#228;ger</Text>
+			<Text>Fr&#252;her D&#252;senj&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1557,7 +1557,7 @@
 		<Tag>TXT_KEY_UNIT_JET_FIGHTER</Tag>
 		<English>Supersonic Fighter</English>
 		<German>
-			<Text>Düsenjäger</Text>
+			<Text>D&#252;senj&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2609,7 +2609,7 @@
 		<Tag>TXT_KEY_UNIT_EARLY_BOMBER</Tag>
 		<English>Early Bomber</English>
 		<German>
-			<Text>Früher Bomber</Text>
+			<Text>Fr&#252;her Bomber</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2967,7 +2967,7 @@
 		<Tag>TXT_KEY_UNIT_BOMBER_SPAIN</Tag>
 		<English>Strategic Bomber (Aviaci&#243;n Nacional SM.79)</English>
 		<German>
-			<Text>Aviación Nacional SM.79</Text>
+			<Text>Aviaci&#243;n Nacional SM.79</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3061,7 +3061,7 @@
 		<Tag>TXT_KEY_UNIT_JETBOMBER</Tag>
 		<English>Long Range Bomber</English>
 		<German>
-			<Text>Düsenbomber</Text>
+			<Text>D&#252;senbomber</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3486,7 +3486,7 @@
 		<Tag>TXT_KEY_UNIT_JETBOMBER_TACTICAL</Tag>
 		<English>Tactical Jet Bomber</English>
 		<German>
-			<Text>Taktischer Düsenbomber</Text>
+			<Text>Taktischer D&#252;senbomber</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3495,7 +3495,7 @@
 		<Tag>TXT_KEY_UNIT_JETBOMBER_TACTICAL_FRANCE</Tag>
 		<English>Tactical Jet Bomber (Dassault Mystere)</English>
 		<German>
-			<Text>Dassault Mystère</Text>
+			<Text>Dassault Myst&#232;re</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3504,7 +3504,7 @@
 		<Tag>TXT_KEY_UNIT_JETBOMBER_TACTICAL_ISRAEL</Tag>
 		<English>Tactical Jet Bomber (Dassault Mystere IVA)</English>
 		<German>
-			<Text>Dassault Mystère IVA</Text>
+			<Text>Dassault Myst&#232;re IVA</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3767,7 +3767,7 @@
 		<Tag>TXT_KEY_UNIT_CLOSE_AIR_SUPPORT_FRANCE</Tag>
 		<English>Attack Aircraft (Super &#201;tendard)</English>
 		<German>
-			<Text>Dassault Super Étendard</Text>
+			<Text>Dassault Super &#201;tendard</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

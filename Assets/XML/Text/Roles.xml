@@ -15,7 +15,7 @@
 		<Tag>TXT_KEY_UNITROLE_RANGED</Tag>
 		<English>Ranged Support</English>
 		<French>no translation</French>
-		<German>Fernkampfunterstützung</German>
+		<German>Fernkampfunterst&#252;tzung</German>
 		<Italian>no translation</Italian>
 		<Spanish>no translation</Spanish>
 	</TEXT>
@@ -39,7 +39,7 @@
 		<Tag>TXT_KEY_UNITROLE_RECON</Tag>
 		<English>Recon</English>
 		<French>no translation</French>
-		<German>Aufklärung</German>
+		<German>Aufkl&#228;rung</German>
 		<Italian>no translation</Italian>
 		<Spanish>no translation</Spanish>
 	</TEXT>
@@ -47,7 +47,7 @@
 		<Tag>TXT_KEY_UNITROLE_IRREGULAR</Tag>
 		<English>Irregulars</English>
 		<French>no translation</French>
-		<German>Irreguläre</German>
+		<German>Irregul&#228;re</German>
 		<Italian>no translation</Italian>
 		<Spanish>no translation</Spanish>
 	</TEXT>
@@ -111,7 +111,7 @@
 		<Tag>TXT_KEY_UNITROLE_TACTICAL</Tag>
 		<English>Ground Support</English>
 		<French>no translation</French>
-		<German>Bodenunterstützung</German>
+		<German>Bodenunterst&#252;tzung</German>
 		<Italian>no translation</Italian>
 		<Spanish>no translation</Spanish>
 	</TEXT>
@@ -183,7 +183,7 @@
 		<Tag>TXT_KEY_UNITROLE_SEA_HEAVY</Tag>
 		<English>Naval Superiority</English>
 		<French>no translation</French>
-		<German>Marine Überlegenheit</German>
+		<German>Marine &#220;berlegenheit</German>
 		<Italian>no translation</Italian>
 		<Spanish>no translation</Spanish>
 	</TEXT>
@@ -215,7 +215,7 @@
 		<Tag>TXT_KEY_UNITROLE_SEA_PIRATE</Tag>
 		<English>Commerce Raiding</English>
 		<French>no translation</French>
-		<German>Handelsräuber</German>
+		<German>Handelsr&#228;uber</German>
 		<Italian>no translation</Italian>
 		<Spanish>no translation</Spanish>
 	</TEXT>

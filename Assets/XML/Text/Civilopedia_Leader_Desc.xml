@@ -4,7 +4,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI</Tag>
 		<English>Leader AI personality has the following distinctive qualities:</English>
-		<German>Die Persönlichkeit einer Führungs-KI weist die folgenden besonderen Eigenschaften auf:</German>
+		<German>Die Pers&#246;nlichkeit einer F&#252;hrungs-KI weist die folgenden besonderen Eigenschaften auf:</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ECONOMY</Tag>
@@ -59,27 +59,27 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAXGOLD0</Tag>
 		<English>Unwilling to trade away large lump sums of gold</English>
-		<German>Nicht bereit, große Goldsummen zu verkaufen</German>
+		<German>Nicht bereit, gro&#223;e Goldsummen zu verkaufen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAXGOLD1</Tag>
 		<English>Willing to trade away large lump sums of gold</English>
-		<German>Bereit, große Goldsummen einzutauschen</German>
+		<German>Bereit, gro&#223;e Goldsummen einzutauschen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAXGOLDPT0</Tag>
 		<English>Unwilling to trade away large amounts of gold per turn</English>
-		<German>Nicht bereit, große Mengen Gold pro Runde wegzugeben</German>
+		<German>Nicht bereit, gro&#223;e Mengen Gold pro Runde wegzugeben</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAXGOLDPT1</Tag>
 		<English>Willing to trade away large amounts of gold per turn</English>
-		<German>Bereit, große Mengen Gold pro Runde abzugeben</German>
+		<German>Bereit, gro&#223;e Mengen Gold pro Runde abzugeben</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_IMPROVEMENT</Tag>
 		<English>Favors improvement: </English>
-		<German>Begünstigt Verbesserungen: </German>
+		<German>Beg&#252;nstigt Verbesserungen: </German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_DIPLOMACY</Tag>
@@ -89,42 +89,42 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BASEATTITUDE0</Tag>
 		<English>Tends to initially dislike other leaders</English>
-		<German>Neigt dazu, andere Führungskräfte zunächst nicht zu mögen</German>
+		<German>Neigt dazu, andere F&#252;hrungskr&#228;fte zun&#228;chst nicht zu m&#246;gen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BASEATTITUDE1</Tag>
 		<English>Tends to initially like other leaders</English>
-		<German>Neigt dazu, andere Führungskräfte zunächst zu mögen</German>
+		<German>Neigt dazu, andere F&#252;hrungskr&#228;fte zun&#228;chst zu m&#246;gen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BASEATTITUDE2</Tag>
 		<English>Gets a large initial relations boost with other leaders</English>
-		<German>Erhält einen großen anfänglichen Beziehungsschub zu anderen Führungskräften</German>
+		<German>Erh&#228;lt einen gro&#223;en anf&#228;nglichen Beziehungsschub zu anderen F&#252;hrungskr&#228;ften</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BASEATTITUDE3</Tag>
 		<English>Neutral initial attitude to other leaders</English>
-		<German>Neutrale anfängliche Haltung gegenüber anderen Führungskräften</German>
+		<German>Neutrale anf&#228;ngliche Haltung gegen&#252;ber anderen F&#252;hrungskr&#228;ften</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BASEPEACE0</Tag>
 		<English>Strongly favors warmongers</English>
-		<German>Begünstigt Kriegstreiber stark</German>
+		<German>Beg&#252;nstigt Kriegstreiber stark</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BASEPEACE1</Tag>
 		<English>Strongly favors pacifists</English>
-		<German>Befürwortet Pazifisten stark</German>
+		<German>Bef&#252;rwortet Pazifisten stark</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BASEPEACE2</Tag>
 		<English>Tends to favor more aggressive leaders</English>
-		<German>Neigt dazu, aggressivere Anführer zu bevorzugen</German>
+		<German>Neigt dazu, aggressivere Anf&#252;hrer zu bevorzugen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BASEPEACE3</Tag>
 		<English>Tends to favor more peaceful leaders</English>
-		<German>Neigt dazu, friedlichere Führer zu bevorzugen</German>
+		<German>Neigt dazu, friedlichere F&#252;hrer zu bevorzugen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_PEACEWEIGHTRAND0</Tag>
@@ -139,12 +139,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_REFUSETALK0</Tag>
 		<English>Willing to discuss peace soon after war began</English>
-		<German>Bereitschaft, bald nach Kriegsbeginn über Frieden zu diskutieren</German>
+		<German>Bereitschaft, bald nach Kriegsbeginn &#252;ber Frieden zu diskutieren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_REFUSETALK1</Tag>
 		<English>Unwilling to discuss peace for a long while after war began</English>
-		<German>Lange Zeit nach Kriegsbeginn keine Bereitschaft, über Frieden zu sprechen</German>
+		<German>Lange Zeit nach Kriegsbeginn keine Bereitschaft, &#252;ber Frieden zu sprechen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAKEPEACE0</Tag>
@@ -169,127 +169,127 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WORSERANK0</Tag>
 		<English>Hates weaker civilizations</English>
-		<German>Hasst schwächere Zivilisationen</German>
+		<German>Hasst schw&#228;chere Zivilisationen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WORSERANK1</Tag>
 		<English>Dislikes weaker civilizations</English>
-		<German>Mag schwächere Zivilisationen nicht</German>
+		<German>Mag schw&#228;chere Zivilisationen nicht</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WORSERANK2</Tag>
 		<English>Indifferent to weaker civilizations</English>
-		<German>Gleichgültig gegenüber schwächeren Zivilisationen</German>
+		<German>Gleichg&#252;ltig gegen&#252;ber schw&#228;cheren Zivilisationen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WORSERANK3</Tag>
 		<English>Likes weaker civilizations</English>
-		<German>Mag schwächere Zivilisationen</German>
+		<German>Mag schw&#228;chere Zivilisationen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BETTERRANK0</Tag>
 		<English>Very jealous stronger civilizations</English>
-		<German>Sehr neidisch auf stärkere Zivilisationen</German>
+		<German>Sehr neidisch auf st&#228;rkere Zivilisationen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BETTERRANK1</Tag>
 		<English>Jealous of stronger civilizations</English>
-		<German>Neidisch auf stärkere Zivilisationen</German>
+		<German>Neidisch auf st&#228;rkere Zivilisationen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BETTERRANK2</Tag>
 		<English>Somewhat jealous of stronger civilizations</English>
-		<German>Etwas neidisch auf stärkere Zivilisationen</German>
+		<German>Etwas neidisch auf st&#228;rkere Zivilisationen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_BETTERRANK3</Tag>
 		<English>Indifferent to stronger civilizations</English>
-		<German>Gleichgültig gegenüber stärkeren Zivilisationen</German>
+		<German>Gleichg&#252;ltig gegen&#252;ber st&#228;rkeren Zivilisationen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_CLOSEBORDER0</Tag>
 		<English>As a tribal leader, extremely intolerant to border pressure</English>
-		<German>Als Stammesführer äußerst intolerant gegenüber Grenzdruck</German>
+		<German>Als Stammesf&#252;hrer &#228;u&#223;erst intolerant gegen&#252;ber Grenzdruck</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_CLOSEBORDER1</Tag>
 		<English>Very intolerant to border pressure</English>
-		<German>Sehr intolerant gegenüber Grenzdruck</German>
+		<German>Sehr intolerant gegen&#252;ber Grenzdruck</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_CLOSEBORDER2</Tag>
 		<English>Intolerant to border pressure</English>
-		<German>Intolerant gegenüber Grenzdruck</German>
+		<German>Intolerant gegen&#252;ber Grenzdruck</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_CLOSEBORDER3</Tag>
 		<English>Tolerant to border pressure</English>
-		<German>Tolerant gegenüber Grenzdruck</German>
+		<German>Tolerant gegen&#252;ber Grenzdruck</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_CLOSEBORDER4</Tag>
 		<English>Very tolerant to border pressure</English>
-		<German>Sehr tolerant gegenüber Grenzdruck</German>
+		<German>Sehr tolerant gegen&#252;ber Grenzdruck</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_SAMERELIGION0</Tag>
 		<English>Cares little for leaders following the same state religion</English>
-		<German>Kümmert sich wenig darum, dass Führer derselben Staatsreligion angehören</German>
+		<German>K&#252;mmert sich wenig darum, dass F&#252;hrer derselben Staatsreligion angeh&#246;ren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_SAMERELIGION1</Tag>
 		<English>Cares a lot for leaders following the same state religion</English>
-		<German>Kümmert sich sehr um Führer, die derselben Staatsreligion angehören</German>
+		<German>K&#252;mmert sich sehr um F&#252;hrer, die derselben Staatsreligion angeh&#246;ren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_DIFFERENTRELIGION0</Tag>
 		<English>Hates leaders following a different state religion</English>
-		<German>Hasst Führer, die einer anderen Staatsreligion angehören</German>
+		<German>Hasst F&#252;hrer, die einer anderen Staatsreligion angeh&#246;ren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_DIFFERENTRELIGION1</Tag>
 		<English>Dislikes leaders following a different state religion</English>
-		<German>Mag keine Führer, die einer anderen Staatsreligion angehören</German>
+		<German>Mag keine F&#252;hrer, die einer anderen Staatsreligion angeh&#246;ren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_DIFFERENTRELIGION2</Tag>
 		<English>Cares little for leaders following a different state religion</English>
-		<German>Kümmert sich wenig darum, dass Führer einer anderen Staatsreligion angehören</German>
+		<German>K&#252;mmert sich wenig darum, dass F&#252;hrer einer anderen Staatsreligion angeh&#246;ren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_DIFFERENTIDEO0</Tag>
 		<English>Hates leaders following a different ideology</English>
-		<German>Hasst Führer, die einer anderen Ideologie folgen</German>
+		<German>Hasst F&#252;hrer, die einer anderen Ideologie folgen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_DIFFERENTIDEO1</Tag>
 		<English>Dislikes leaders following a different ideology</English>
-		<German>Mag keine Führer, die einer anderen Ideologie folgen</German>
+		<German>Mag keine F&#252;hrer, die einer anderen Ideologie folgen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_DIFFERENTIDEO2</Tag>
 		<English>Does not care about leaders following a different ideology</English>
-		<German>Kümmert sich nicht darum, dass Führer einer anderen Ideologie folgen</German>
+		<German>K&#252;mmert sich nicht darum, dass F&#252;hrer einer anderen Ideologie folgen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_FAVORITECIVIC0</Tag>
 		<English>Cares very little for other leaders running favorite civic</English>
-		<German>Kümmert sich sehr wenig um andere Führer, die ihre Lieblingsbürgerschaft führen</German>
+		<German>K&#252;mmert sich sehr wenig um andere F&#252;hrer, die ihre Lieblingsb&#252;rgerschaft f&#252;hren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_FAVORITECIVIC1</Tag>
 		<English>Cares little for other leaders running favorite civic</English>
-		<German>Kümmert sich wenig um andere Führer, die ihre Lieblingsbürgerschaft führen</German>
+		<German>K&#252;mmert sich wenig um andere F&#252;hrer, die ihre Lieblingsb&#252;rgerschaft f&#252;hren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_FAVORITECIVIC2</Tag>
 		<English>Loves other leaders running favorite civic</English>
-		<German>Liebt andere Führer, die ihre Lieblingsbürgerschaft führen</German>
+		<German>Liebt andere F&#252;hrer, die ihre Lieblingsb&#252;rgerschaft f&#252;hren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_FAVORITECIVIC3</Tag>
 		<English>Likes other leaders running favorite civic</English>
-		<German>Mag andere Führer, die ihre Lieblingsbürgerschaft führen</German>
+		<German>Mag andere F&#252;hrer, die ihre Lieblingsb&#252;rgerschaft f&#252;hren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_OPENBORDERS0</Tag>
@@ -364,47 +364,47 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WARRAND0</Tag>
 		<English>Extremely likely to declare wars</English>
-		<German>Sehr wahrscheinlich, Kriege zu erklären</German>
+		<German>Sehr wahrscheinlich, Kriege zu erkl&#228;ren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WARRAND1</Tag>
 		<English>Extremely unlikely to declare wars</English>
-		<German>Sehr unwahrscheinlich, Kriege zu erklären</German>
+		<German>Sehr unwahrscheinlich, Kriege zu erkl&#228;ren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WARRAND2</Tag>
 		<English>Very likely to declare wars</English>
-		<German>Wahrscheinlich, Kriege zu erklären</German>
+		<German>Wahrscheinlich, Kriege zu erkl&#228;ren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WARRAND3</Tag>
 		<English>Very unlikely to declare wars</English>
-		<German>Unwahrscheinlich, Kriege zu erklären</German>
+		<German>Unwahrscheinlich, Kriege zu erkl&#228;ren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WARRAND4</Tag>
 		<English>Likely to declare wars</English>
-		<German>Etwa wahrscheinlich, Kriege zu erklären</German>
+		<German>Etwa wahrscheinlich, Kriege zu erkl&#228;ren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WARRAND5</Tag>
 		<English>Unlikely to declare wars</English>
-		<German>Etwa unwahrscheinlich, Kriege zu erklären</German>
+		<German>Etwa unwahrscheinlich, Kriege zu erkl&#228;ren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_WARRAND6</Tag>
 		<English>Average probability to declare wars</English>
-		<German>Durchschnittliche Wahrscheinlichkeit, Kriege zu erklären</German>
+		<German>Durchschnittliche Wahrscheinlichkeit, Kriege zu erkl&#228;ren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAXWARNEARBY0</Tag>
 		<English>Will only attack much weaker neighbors</English>
-		<German>Wird nur viel schwächere Nachbarn angreifen</German>
+		<German>Wird nur viel schw&#228;chere Nachbarn angreifen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAXWARNEARBY1</Tag>
 		<English>Will only attack weaker neighbors</English>
-		<German>Wird nur schwächere Nachbarn angreifen</German>
+		<German>Wird nur schw&#228;chere Nachbarn angreifen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAXWARNEARBY2</Tag>
@@ -419,17 +419,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAXWARDISTANT0</Tag>
 		<English>Unwilling to wage distant wars</English>
-		<German>Nicht bereit, ferne Kriege zu führen</German>
+		<German>Nicht bereit, ferne Kriege zu f&#252;hren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAXWARDISTANT1</Tag>
 		<English>Willing to wage distant wars only against very weak targets</English>
-		<German>Bereit, ferne Kriege nur gegen sehr schwache Ziele zu führen</German>
+		<German>Bereit, ferne Kriege nur gegen sehr schwache Ziele zu f&#252;hren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MAXWARDISTANT2</Tag>
 		<English>Willing to wage distant wars</English>
-		<German>Bereit, ferne Kriege zu führen</German>
+		<German>Bereit, ferne Kriege zu f&#252;hren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_LANDPERCENT0</Tag>
@@ -464,17 +464,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_REBUKEDWAR0</Tag>
 		<English>Will not instantly declare a war over refused tribute</English>
-		<German>Wird nicht sofort einen Krieg wegen verweigertem Tribut erklären</German>
+		<German>Wird nicht sofort einen Krieg wegen verweigertem Tribut erkl&#228;ren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_REBUKEDWAR1</Tag>
 		<English>Unlikely to instantly declare a war over refused tribute</English>
-		<German>Unwahrscheinlich sofort einen Krieg wegen verweigertem Tribut zu erklären</German>
+		<German>Unwahrscheinlich sofort einen Krieg wegen verweigertem Tribut zu erkl&#228;ren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_REBUKEDWAR2</Tag>
 		<English>Likely to instantly declare a war over refused tribute</English>
-		<German>Wahrscheinlich sofort einen Krieg wegen verweigertem Tribut zu erklären</German>
+		<German>Wahrscheinlich sofort einen Krieg wegen verweigertem Tribut zu erkl&#228;ren</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_REBUKEDSNEAK0</Tag>
@@ -499,22 +499,22 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_RAZE0</Tag>
 		<English>Unwilling to raze cities unless absolutely needed</English>
-		<German>Nicht bereit, Städte dem Erdboden gleichzumachen, es sei denn, es ist unbedingt notwendig</German>
+		<German>Nicht bereit, St&#228;dte dem Erdboden gleichzumachen, es sei denn, es ist unbedingt notwendig</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_RAZE1</Tag>
 		<English>Dislikes razing cities</English>
-		<German>Mag es nicht, Städte dem Erdboden gleichzumachen</German>
+		<German>Mag es nicht, St&#228;dte dem Erdboden gleichzumachen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_RAZE2</Tag>
 		<English>Likes razing cities</English>
-		<German>Mag es, Städte dem Erdboden gleichzumachen</German>
+		<German>Mag es, St&#228;dte dem Erdboden gleichzumachen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_RAZE3</Tag>
 		<English>Loves razing cities</English>
-		<German>Liebt es, Städte dem Erdboden gleichzumachen</German>
+		<German>Liebt es, St&#228;dte dem Erdboden gleichzumachen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_OVERCONFIDENT</Tag>
@@ -524,27 +524,27 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ATTACKODDS0</Tag>
 		<English>Bad at estimating combat victory chances</English>
-		<German>Schlechte Einschätzung der Siegchancen im Kampf</German>
+		<German>Schlechte Einsch&#228;tzung der Siegchancen im Kampf</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ATTACKODDS1</Tag>
 		<English>Can sometimes poorly estimate combat victory chances</English>
-		<German>Kann die Siegchancen im Kampf manchmal schlecht einschätzen</German>
+		<German>Kann die Siegchancen im Kampf manchmal schlecht einsch&#228;tzen</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_NOWAR0</Tag>
 		<English>Can declare war on Friendly relations</English>
-		<German>Kann freundschaftlichen Beziehungen den Krieg erklären</German>
+		<German>Kann freundschaftlichen Beziehungen den Krieg erkl&#228;ren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_NOWAR1</Tag>
 		<English>Normally never declares war on Friendly relations</English>
-		<German>Normalerweise erklärt er freundschaftlichen Beziehungen nie den Krieg</German>
+		<German>Normalerweise erkl&#228;rt er freundschaftlichen Beziehungen nie den Krieg</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_NOWARPLEASED</Tag>
 		<English>Normally never declares war on Pleased relations</English>
-		<German>Normalerweise erklärt er zufriedenen Beziehungen nie den Krieg</German>
+		<German>Normalerweise erkl&#228;rt er zufriedenen Beziehungen nie den Krieg</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_UNITPREFS0</Tag>
@@ -564,7 +564,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_UNITPREFS3</Tag>
 		<English>Likes pillaging</English>
-		<German>Plündert gern</German>
+		<German>Pl&#252;ndert gern</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_UNITPREFS4</Tag>
@@ -604,7 +604,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ESPIONAGE0</Tag>
 		<English>Neglects espionage</English>
-		<German>Vernachlässigt Spionage</German>
+		<German>Vernachl&#228;ssigt Spionage</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ESPIONAGE1</Tag>
@@ -614,7 +614,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ESPIONAGE2</Tag>
 		<English>Somewhat neglects espionage</English>
-		<German>Spionage etwas vernachlässigt</German>
+		<German>Spionage etwas vernachl&#228;ssigt</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ESPIONAGE3</Tag>
@@ -624,127 +624,127 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MILITARY0</Tag>
 		<English>Overwhelmingly favors military-oriented civics, techs and buildings</English>
-		<German>Bevorzugt überwiegend militärisch orientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt &#252;berwiegend milit&#228;risch orientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MILITARY1</Tag>
 		<English>Strongly favors military-oriented civics, techs and buildings</English>
-		<German>Bevorzugt stark militärisch orientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt stark milit&#228;risch orientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_MILITARY2</Tag>
 		<English>Favors military-oriented civics, techs and buildings</English>
-		<German>Bevorzugt militärisch orientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt milit&#228;risch orientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_RELIGION0</Tag>
 		<English>Overwhelmingly favors religion-oriented civics, techs and buildings</English>
-		<German>Bevorzugt überwiegend religiös orientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt &#252;berwiegend religi&#246;s orientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_RELIGION1</Tag>
 		<English>Strongly favors religion-oriented civics, techs and buildings</English>
-		<German>Bevorzugt stark religiös orientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt stark religi&#246;s orientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_RELIGION2</Tag>
 		<English>Favors religion-oriented civics, techs and buildings</English>
-		<German>Bevorzugt religiös orientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt religi&#246;s orientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_PRODUCTION0</Tag>
 		<English>Overwhelmingly favors production-oriented civics, techs and buildings</English>
-		<German>Bevorzugt überwiegend produktionsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt &#252;berwiegend produktionsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_PRODUCTION1</Tag>
 		<English>Strongly favors production-oriented civics, techs and buildings</English>
-		<German>Bevorzugt stark produktionsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt stark produktionsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_PRODUCTION2</Tag>
 		<English>Favors production-oriented civics, techs and buildings</English>
-		<German>Bevorzugt produktionsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt produktionsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ECONOMY0</Tag>
 		<English>Overwhelmingly favors economy-oriented civics, techs and buildings</English>
-		<German>Bevorzugt überwiegend wirtschaftsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt &#252;berwiegend wirtschaftsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ECONOMY1</Tag>
 		<English>Strongly favors economy-oriented civics, techs and buildings</English>
-		<German>Bevorzugt stark wirtschaftsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt stark wirtschaftsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ECONOMY2</Tag>
 		<English>Favors economy-oriented civics, techs and buildings</English>
-		<German>Bevorzugt wirtschaftsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt wirtschaftsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_RESEARCH0</Tag>
 		<English>Overwhelmingly favors research-oriented civics, techs and buildings</English>
-		<German>Bevorzugt überwiegend forschungsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt &#252;berwiegend forschungsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_RESEARCH1</Tag>
 		<English>Strongly favors research-oriented civics, techs and buildings</English>
-		<German>Bevorzugt stark forschungsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt stark forschungsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_RESEARCH2</Tag>
 		<English>Favors research-oriented civics, techs and buildings</English>
-		<German>Bevorzugt forschungsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt forschungsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_CULTURE0</Tag>
 		<English>Overwhelmingly favors culture-oriented civics, techs and buildings</English>
-		<German>Bevorzugt überwiegend kulturorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt &#252;berwiegend kulturorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_CULTURE1</Tag>
 		<English>Strongly favors culture-oriented civics, techs and buildings</English>
-		<German>Bevorzugt stark kulturorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt stark kulturorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_CULTURE2</Tag>
 		<English>Favors culture-oriented civics, techs and buildings</English>
-		<German>Bevorzugt kulturorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt kulturorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_GROWTH0</Tag>
 		<English>Overwhelmingly favors growth-oriented civics, techs and buildings</English>
-		<German>Bevorzugt überwiegend wachstumsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt &#252;berwiegend wachstumsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_GROWTH1</Tag>
 		<English>Strongly favors growth-oriented civics, techs and buildings</English>
-		<German>Bevorzugt stark wachstumsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt stark wachstumsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_GROWTH2</Tag>
 		<English>Favors growth-oriented civics, techs and buildings</English>
-		<German>Bevorzugt wachstumsorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt wachstumsorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ESPIONAGECIVIC0</Tag>
 		<English>Overwhelmingly favors espionage-oriented civics, techs and buildings</English>
-		<German>Bevorzugt überwiegend spionageorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt &#252;berwiegend spionageorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ESPIONAGECIVIC1</Tag>
 		<English>Strongly favors espionage-oriented civics, techs and buildings</English>
-		<German>Bevorzugt stark spionageorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt stark spionageorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_ESPIONAGECIVIC2</Tag>
 		<English>Favors espionage-oriented civics, techs and buildings</English>
-		<German>Bevorzugt spionageorientierte Staatsbürgerkunde, Technik und Gebäude</German>
+		<German>Bevorzugt spionageorientierte Staatsb&#252;rgerkunde, Technik und Geb&#228;ude</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_COMMIE0</Tag>
 		<English>Devout communist</English>
-		<German>Gläubiger Kommunist</German>
+		<German>Gl&#228;ubiger Kommunist</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_COMMIE1</Tag>
@@ -759,6 +759,6 @@
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_AI_COMMIE3</Tag>
 		<English>Staunch anti-communist</English>
-		<German>Überzeugter Antikommunist</German>
+		<German>&#220;berzeugter Antikommunist</German>
 	</TEXT>	
 </Civ4GameText>

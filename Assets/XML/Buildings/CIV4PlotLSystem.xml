@@ -11398,6 +11398,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.5</Scale>
+			<Translate>1,0</Translate>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_SLAVE_ROME">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL,ERA_MODERN,ERA_FUTURE</Attribute>
@@ -11438,6 +11439,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>			
 			<Scale>0.85</Scale>
+			<Translate>2,0</Translate>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
@@ -11479,6 +11481,7 @@
 			<Attribute Class="Scalar">bZMode_Ground:1</Attribute>
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Scale>0.5</Scale>
+			<Translate>1,0</Translate>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_EGYPT">
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_RICE,!BONUS_WHEAT,!BONUS_POTATO,!BONUS_CORN</Attribute>
@@ -11517,6 +11520,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Rotate>-45</Rotate>
 			<Scale>0.5</Scale>
+			<Translate>1,0</Translate>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_POLAND">
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_RICE,!BONUS_WHEAT,!BONUS_POTATO,!BONUS_CORN</Attribute>
@@ -11594,6 +11598,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.2</Scale>
+			<Translate>1,0</Translate>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_INDIA">
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_RICE,!BONUS_WHEAT,!BONUS_POTATO,!BONUS_CORN</Attribute>
@@ -11631,6 +11636,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.5</Scale>
+			<Translate>1,0</Translate>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_SOUTH_CHINA">
 			<Attribute Class="Bonus">NO_BONUS,BONUS_ALL,!BONUS_RICE,!BONUS_WHEAT,!BONUS_POTATO,!BONUS_CORN</Attribute>
@@ -11668,6 +11674,7 @@
 			<Attribute Class="Scalar">bIsPartOfImprovement:1</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.5</Scale>
+			<Translate>1,0</Translate>
 		</ArtRef>
 		<!-- medieval farms -->
 		<ArtRef Name="goal:IMPROVEMENT_FARM">
@@ -11712,6 +11719,7 @@
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>2,0</Translate>
 		</ArtRef>
 		<!-- industrial/modern/future farms -->
 		<ArtRef Name="goal:IMPROVEMENT_FARM">
@@ -11756,6 +11764,7 @@
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>1,0</Translate>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_MECHANIZED">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
@@ -11799,6 +11808,7 @@
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>1,0</Translate>
 		</ArtRef>
 		<ArtRef Name="goal:IMPROVEMENT_FARM_MECHANIZED">
 			<Attribute Class="Era">ERA_MODERN,ERA_FUTURE</Attribute>
@@ -11845,6 +11855,7 @@
 			<Attribute Class="Scalar">szForceContourGeometry:Shadow</Attribute>
 			<Attribute Class="Scalar">fTwist:-0.7853981633</Attribute>
 			<Scale>0.25</Scale>
+			<Translate>1,0</Translate>
 		</ArtRef>
 		<!--- corn crop -->
 		<ArtRef Name="goal:BONUS_CORN">
@@ -12696,28 +12707,28 @@
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_POLAND</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>4,10</Translate>
+			<Translate>2,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice2" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_POLAND</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-4,10</Translate>
+			<Translate>-2,10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice3" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_POLAND</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>-4,-10</Translate>
+			<Translate>-2,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice4" From="Node_24x24">
 		<Attribute Class="Improvement">IMPROVEMENT_FARM_POLAND</Attribute>
 		<Attribute Class="Bonus">BONUS_RICE,BONUS_WHEAT,BONUS_POTATO</Attribute>
 		<To Name="Farm_4x4">
-			<Translate>4,-10</Translate>
+			<Translate>2,-10</Translate>
 		</To>
 	</LProduction>
 	<LProduction Name="4x4_Farm_Rice" From="Node_24x24">

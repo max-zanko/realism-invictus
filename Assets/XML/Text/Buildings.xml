@@ -19,7 +19,7 @@
 		<Tag>TXT_KEY_BUILDING_IRONWORKS</Tag>
 		<English>Foundry</English>
 		<German>
-			<Text>Gießerei</Text>
+			<Text>Gie&#223;erei</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1783,7 +1783,7 @@
 		<Tag>TXT_KEY_BUILDING_SALT</Tag>
 		<English>Discourses on Salt and Iron</English>
 		<German>
-			<Text>Diskurse über Salz und Eisen</Text>
+			<Text>Diskurse &#252;ber Salz und Eisen</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1792,7 +1792,7 @@
 		<Tag>TXT_KEY_BUILDING_PROTECT</Tag>
 		<English>The National System of Political Economy</English>
 		<German>
-			<Text>Das nationale System der politischen Ökonomie</Text>
+			<Text>Das nationale System der politischen &#214;konomie</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1819,7 +1819,7 @@
 		<Tag>TXT_KEY_BUILDING_KEYNES</Tag>
 		<English>The General Theory of Employment, Interest and Money</English>
 		<German>
-			<Text>Allgemeine Theorie der Beschäftigung, des Zinses und des Geldes</Text>
+			<Text>Allgemeine Theorie der Besch&#228;ftigung, des Zinses und des Geldes</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2737,7 +2737,7 @@
 		<Tag>TXT_KEY_BUILDING_GREAT_TEMPLE_SOLAR_CULT</Tag>
 		<English>Temple of the Great Jaguar</English>
 		<German>
-			<Text>Tempel des Großen Jaguars</Text>
+			<Text>Tempel des Gro&#223;en Jaguars</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2818,7 +2818,7 @@
 		<Tag>TXT_KEY_BUILDING_LOCAL_HORSES</Tag>
 		<English>Local Horse Breeders</English>
 		<German>
-			<Text>Lokale Pferdezüchter</Text>
+			<Text>Lokale Pferdez&#252;chter</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6234,7 +6234,7 @@
 		<Tag>TXT_KEY_BUILDING_GREENWICH</Tag>
 		<English>Royal Greenwich Observatory</English>
 		<German>
-			<Text>Königliches Observatorium von Greenwich</Text>
+			<Text>K&#246;nigliches Observatorium von Greenwich</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6270,7 +6270,7 @@
 		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN4_LION</Tag>
 		<English>Noble Family - Military Masterminds</English>
 		<German>
-			<Text>Edles Lehen - Militärische Genies</Text>
+			<Text>Edles Lehen - Milit&#228;rische Genies</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6288,7 +6288,7 @@
 		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN6_SUN</Tag>
 		<English>Noble Family - Art Patrons</English>
 		<German>
-			<Text>Edles Lehen - Kunstmäzene</Text>
+			<Text>Edles Lehen - Kunstm&#228;zene</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6297,7 +6297,7 @@
 		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN7_BOOK</Tag>
 		<English>Noble Family - Enlightened Scholars</English>
 		<German>
-			<Text>Edles Lehen - Aufgeklärte Gelehrte</Text>
+			<Text>Edles Lehen - Aufgekl&#228;rte Gelehrte</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6306,7 +6306,7 @@
 		<Tag>TXT_KEY_BUILDING_FEUDAL_GEN8_SHIP</Tag>
 		<English>Noble Family - Enterprising Traders</English>
 		<German>
-			<Text>Edles Lehen - Unternehmungslustige Händler</Text>
+			<Text>Edles Lehen - Unternehmungslustige H&#228;ndler</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6529,9 +6529,9 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FEUDAL_BATHORY</Tag>
-		<English>Great Family - Báthory</English>
+		<English>Great Family - B&#225;thory</English>
 		<German>
-			<Text>Edles Lehen - Báthory</Text>
+			<Text>Edles Lehen - B&#225;thory</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6574,9 +6574,9 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FEUDAL_HULEGU</Tag>
-		<English>Hülegü Ulus Capital</English>
+		<English>H&#252;leg&#252; Ulus Capital</English>
 		<German>
-			<Text>Hülegü Ulus Hauptstadt</Text>
+			<Text>H&#252;leg&#252; Ulus Hauptstadt</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6664,9 +6664,9 @@
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FEUDAL_GUZMAN</Tag>
-		<English>Great Family - Guzmán</English>
+		<English>Great Family - Guzm&#225;n</English>
 		<German>
-			<Text>Edles Lehen - Guzmán</Text>
+			<Text>Edles Lehen - Guzm&#225;n</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6682,9 +6682,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FEUDAL_KOPRULU</Tag>
-		<English>Great Family - Köprülü</English>
+		<English>Great Family - K&#246;pr&#252;l&#252;</English>
 		<German>
-			<Text>Edles Lehen - Köprülü</Text>
+			<Text>Edles Lehen - K&#246;pr&#252;l&#252;</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>

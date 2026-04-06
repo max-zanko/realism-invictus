@@ -639,9 +639,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_HORSEMAN_ENGLAND</Tag>
-		<English>Late Horseman (Chevauchée)</English>
+		<English>Late Horseman (Chevauch&#233;e)</English>
 		<German>
-			<Text>Chevauchée</Text>
+			<Text>Chevauch&#233;e</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

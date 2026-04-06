@@ -22,8 +22,8 @@
 		<English>When checked, uses the BUG Finance Advisor (requires restart).</English>
 		<French>When checked, uses the BUG Finance Advisor (requires restart).</French>
 		<German>Aktiviert den verbesserten Finanzberater der BUG Mod (erfordert Neustart)</German>
-		<Italian>Quando è selezionato, visualizza il Consigliere Economico del BUG mod (è richiesto un  perchè il cambiamento abbia effetto).</Italian>
-		<Spanish>Permite emplear el consejero financiero incluído en BUG (requiere reiniciar).</Spanish>
+		<Italian>Quando &#232; selezionato, visualizza il Consigliere Economico del BUG mod (&#232; richiesto un  perch&#232; il cambiamento abbia effetto).</Italian>
+		<Spanish>Permite emplear el consejero financiero inclu&#237;do en BUG (requiere reiniciar).</Spanish>
 	</TEXT>
 
 <!-- Exotic Foreign Advisor -->
@@ -32,17 +32,17 @@
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__EFAGLANCETAB_TEXT</Tag>
 		<English>Glance Tab</English>
 		<French>Page Coup d'Oeuil</French>
-		<German>Überblick</German>
+		<German>&#220;berblick</German>
 		<Italian>Tabella "Occhiata"</Italian>
-		<Spanish>Pestaña Mirar</Spanish>
+		<Spanish>Pesta&#241;a Mirar</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__EFAGLANCETAB_HOVER</Tag>
 		<English>When checked, displays the 'Glance' tab on the Exotic Foreign Advisor screen.</English>
 		<French>En activant, montre la page 'Coup d'Oeuil' sur la page de l'Adviseur Etranger Exotique.</French>
-		<German>Zeigt einen zusätzlichen Kurzüberblick im Bildschirm des Auslandsberaters an</German>
-		<Italian>Quando è selezionato, visualizza la tabella "Occhiata" nella schermata del Consigliere Estero (utilizzando l'Exotic Foreign Advisor Mod).</Italian>
-		<Spanish>Activa la pestaña 'Mirar' en el consejero de asuntos exteriores.</Spanish>
+		<German>Zeigt einen zus&#228;tzlichen Kurz&#252;berblick im Bildschirm des Auslandsberaters an</German>
+		<Italian>Quando &#232; selezionato, visualizza la tabella "Occhiata" nella schermata del Consigliere Estero (utilizzando l'Exotic Foreign Advisor Mod).</Italian>
+		<Spanish>Activa la pesta&#241;a 'Mirar' en el consejero de asuntos exteriores.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__EFAGLANCEATTITUDES_TEXT</Tag>
@@ -58,15 +58,15 @@
 		<French>Numbers|Smileys|Both</French>
 		<German>Zahlen|Smilies|Beides</German>
 		<Italian>Numeri|Icone|Entrambi</Italian>
-		<Spanish>Números|Iconos|Ambos</Spanish>
+		<Spanish>N&#250;meros|Iconos|Ambos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__EFAGLANCEATTITUDES_HOVER</Tag>
 		<English>Select how to display AI attitudes on the GLANCE tab: numbers, smilies, or both.</English>
-		<French>Sélectionnez le mode d'afficher des attitudes d'AI sur l'onglet GLANCE: nombres, des smileys, ou les deux.</French>
-		<German>Bestimmt, wie im Kurzüberblick die Einstellung anderer Zivilisationen gegenüber der eigenen dargestellt werden</German>
-		<Italian>Selezionare la modalità di visualizzazione atteggiamenti AI sulla scheda OCCHIATA: i numeri, icone, o entrambi.</Italian>
-		<Spanish>Permite seleccionar como mostrar la actitud de la IA en la pestaña 'Mirar'.</Spanish>
+		<French>S&#233;lectionnez le mode d'afficher des attitudes d'AI sur l'onglet GLANCE: nombres, des smileys, ou les deux.</French>
+		<German>Bestimmt, wie im Kurz&#252;berblick die Einstellung anderer Zivilisationen gegen&#252;ber der eigenen dargestellt werden</German>
+		<Italian>Selezionare la modalit&#224; di visualizzazione atteggiamenti AI sulla scheda OCCHIATA: i numeri, icone, o entrambi.</Italian>
+		<Spanish>Permite seleccionar como mostrar la actitud de la IA en la pesta&#241;a 'Mirar'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__EFAIMPROVEDINFO_TEXT</Tag>
@@ -74,21 +74,21 @@
 		<French>Improved Info Tab</French>
 		<German>BUG Info</German>
 		<Italian>Scheda Informazioni migliorata</Italian>
-		<Spanish>Información Mejorada</Spanish>
+		<Spanish>Informaci&#243;n Mejorada</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__EFAIMPROVEDINFO_HOVER</Tag>
 		<English>When checked, uses improved Foreign Advisor 'Info' tab instead of default.</English>
 		<French>When checked, uses improved Foreign Advisor 'Info' tab instead of default.</French>
-		<German>Zeigt die Informationen auf der entsprechenden Seite des Auslandsberaters übersichtlicher an</German>
-		<Italian>Quando è selezionato, utilizza la versione migliorata della scheda Informazioni del Consigliere Estero al posto di quella standard.</Italian>
-		<Spanish>Si se activa, se muestra una versión mejorada de la pestaña 'Info' en el consejero de asuntos exteriores.</Spanish>
+		<German>Zeigt die Informationen auf der entsprechenden Seite des Auslandsberaters &#252;bersichtlicher an</German>
+		<Italian>Quando &#232; selezionato, utilizza la versione migliorata della scheda Informazioni del Consigliere Estero al posto di quella standard.</Italian>
+		<Spanish>Si se activa, se muestra una versi&#243;n mejorada de la pesta&#241;a 'Info' en el consejero de asuntos exteriores.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__EFADEALTURNSLEFT_TEXT</Tag>
 		<English>Deal Turns Left</English>
 		<French>Deal Turns Left</French>
-		<German>Vertragskündigungen</German>
+		<German>Vertragsk&#252;ndigungen</German>
 		<Italian>Turni di Accordo rimasti</Italian>
 		<Spanish>Turnos Restantes</Spanish>
 	</TEXT>
@@ -96,9 +96,9 @@
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__EFADEALTURNSLEFT_HOVER</Tag>
 		<English>When checked, shows how many turns are left before you can cancel each deal on the 'Active' tab.</English>
 		<French>When checked, shows how many turns are left before you can cancel each deal on the 'Active' tab.</French>
-		<German>Zeigt an, wie viele Runden noch verbleiben, bis ein Vertrag im Auslandsberater unter "Aktiv" gekündigt werden kann</German>
-		<Italian>Quando è selezionato, mostra quanti turni sono rimasti prima che si possa annullare un accordo.</Italian>
-		<Spanish>Permite mostrar cuántos turnos quedan antes de que puedas cancelar cada intercambio en la pestaña 'Activo'.</Spanish>
+		<German>Zeigt an, wie viele Runden noch verbleiben, bis ein Vertrag im Auslandsberater unter "Aktiv" gek&#252;ndigt werden kann</German>
+		<Italian>Quando &#232; selezionato, mostra quanti turni sono rimasti prima che si possa annullare un accordo.</Italian>
+		<Spanish>Permite mostrar cu&#225;ntos turnos quedan antes de que puedas cancelar cada intercambio en la pesta&#241;a 'Activo'.</Spanish>
 	</TEXT>
 
 <!-- Military Advisor -->
@@ -107,7 +107,7 @@
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGMA_TEXT</Tag>
 		<English>BUG Military Advisor</English>
 		<French>BUG Military Advisor</French>
-		<German>BUG Militärberater</German>
+		<German>BUG Milit&#228;rberater</German>
 		<Italian>Evoluto</Italian>
 		<Spanish>Consejero Militar BUG</Spanish>
 	</TEXT>
@@ -115,9 +115,9 @@
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGMA_HOVER</Tag>
 		<English>When checked, uses the BUG Militiary Advisor (requires restart).</English>
 		<French>When checked, uses the BUG Militiary Advisor (requires restart).</French>
-		<German>Aktiviert den verbesserten Militärberater der BUG Mod (erfordert Neustart)</German>
-		<Italian>Quando è selezionato, utilizza il Consigliere Militare del BUG Mod (è richiesto un  perchè il cambiamento abbia effetto).</Italian>
-		<Spanish>Permite emplear el consejero militar incluído en BUG (requiere reiniciar)</Spanish>
+		<German>Aktiviert den verbesserten Milit&#228;rberater der BUG Mod (erfordert Neustart)</German>
+		<Italian>Quando &#232; selezionato, utilizza il Consigliere Militare del BUG Mod (&#232; richiesto un  perch&#232; il cambiamento abbia effetto).</Italian>
+		<Spanish>Permite emplear el consejero militar inclu&#237;do en BUG (requiere reiniciar)</Spanish>
 	</TEXT>
 
 <!-- Technology Advisor -->
@@ -128,15 +128,15 @@
 		<French>Recherche des PI</French>
 		<German>GP-Technologien</German>
 		<Italian>Ricerche dei GP</Italian>
-		<Spanish>Investigación de GP</Spanish>
+		<Spanish>Investigaci&#243;n de GP</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__GPTECHPREFS_HOVER</Tag>
 		<English>When checked, displays the technology each type of great person will research.</English>
-		<French>En activant, montre la technologie que chaque Personnage Illustre peut découvrir.</French>
-		<German>Zeigt links neben dem Technologiebaum die Technologien an, die jeder Typ einer Großen Persönlichkeit erforschen kann</German>
-		<Italian>Quando è selezionato, visualizza la tecnologia ricercata da ogni Grande Personaggio nella schermata del Consigliere Tecnologico.</Italian>
-		<Spanish>Si se activa, permite mostrar la tecnología que cada tipo de Gran Persona podría investigar.</Spanish>
+		<French>En activant, montre la technologie que chaque Personnage Illustre peut d&#233;couvrir.</French>
+		<German>Zeigt links neben dem Technologiebaum die Technologien an, die jeder Typ einer Gro&#223;en Pers&#246;nlichkeit erforschen kann</German>
+		<Italian>Quando &#232; selezionato, visualizza la tecnologia ricercata da ogni Grande Personaggio nella schermata del Consigliere Tecnologico.</Italian>
+		<Spanish>Si se activa, permite mostrar la tecnolog&#237;a que cada tipo de Gran Persona podr&#237;a investigar.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__WIDETECHSCREEN_TEXT</Tag>
@@ -149,10 +149,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__WIDETECHSCREEN_HOVER</Tag>
 		<English>When checked, the width of the tech screen will be linked to your screen resolution (requires restart).</English>
-		<French>En activant, la largeur de l'écran de technologie dépendra de votre résolution d'écran (requièrt un redémarrage).</French>
-		<German>Koppelt die Breite des Technologiebaums an die Bildschirmauflösung (erfordert Neustart)</German>
-		<Italian>Quando è selezionato, la larghezza della schermata del Consigliere Tecnologico è legata alla risoluzione dello schermo (è richiesto un riavvio perchè il cambiamento abbia effetto).</Italian>
-		<Spanish>Si se activa, el ancho de la ventana del consejero de tecnología quedará unido a la resolución de pantalla en uso (requiere reiniciar).</Spanish>
+		<French>En activant, la largeur de l'&#233;cran de technologie d&#233;pendra de votre r&#233;solution d'&#233;cran (requi&#232;rt un red&#233;marrage).</French>
+		<German>Koppelt die Breite des Technologiebaums an die Bildschirmaufl&#246;sung (erfordert Neustart)</German>
+		<Italian>Quando &#232; selezionato, la larghezza della schermata del Consigliere Tecnologico &#232; legata alla risoluzione dello schermo (&#232; richiesto un riavvio perch&#232; il cambiamento abbia effetto).</Italian>
+		<Spanish>Si se activa, el ancho de la ventana del consejero de tecnolog&#237;a quedar&#225; unido a la resoluci&#243;n de pantalla en uso (requiere reiniciar).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__SHOWTECHERA_TEXT</Tag>
@@ -166,9 +166,9 @@
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__SHOWTECHERA_HOVER</Tag>
 		<English>When selected, shows the technology's Layer associated Era (needs reload).</English>
 		<French>When selected, shows the technology's associated era.</French>
-		<German>Zeigt jeweils die Epoche an, zu der eine Technologie gehört</German>
+		<German>Zeigt jeweils die Epoche an, zu der eine Technologie geh&#246;rt</German>
 		<Italian>Quando selezionato, Mostra l'era associata alla tecnologia.</Italian>
-		<Spanish>Permite mostrar la era asociada a una tecnología dada.</Spanish>
+		<Spanish>Permite mostrar la era asociada a una tecnolog&#237;a dada.</Spanish>
 	</TEXT>
 
 <!-- Religion Advisor -->
@@ -185,9 +185,9 @@
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGRELIGIOUSTAB_HOVER</Tag>
 		<English>When checked, displays extra information on the Religious tab.</English>
 		<French>When checked, displays extra information on the Religious tab.</French>
-		<German>Zeigt zusätzliche Informationen auf der entsprechenden Seite des Religionsberaters an</German>
-		<Italian>Quando è selezionato, mostra informazioni aggiuntive nella schermata del Consigliere Religioso.</Italian>
-		<Spanish>Si se activa, muestra información extra en la ventana de Religión.</Spanish>
+		<German>Zeigt zus&#228;tzliche Informationen auf der entsprechenden Seite des Religionsberaters an</German>
+		<Italian>Quando &#232; selezionato, mostra informazioni aggiuntive nella schermata del Consigliere Religioso.</Italian>
+		<Spanish>Si se activa, muestra informaci&#243;n extra en la ventana de Religi&#243;n.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__SHOWRELIGIONS_TEXT</Tag>
@@ -201,7 +201,7 @@
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__SHOWRELIGIONS_LIST</Tag>
 		<English>All|Founded|Player's</English>
 		<French>All|Founded|Player's</French>
-		<German>Alle|Gegründete|Eigene</German>
+		<German>Alle|Gegr&#252;ndete|Eigene</German>
 		<Italian>Tutte|Fondate|del Giocatore</Italian>
 		<Spanish>Todas|Fundadas|Jugador</Spanish>
 	</TEXT>
@@ -209,9 +209,9 @@
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__SHOWRELIGIONS_HOVER</Tag>
 		<English>Select which religions should be shown in the top area of the Religion Advisor.</English>
 		<French>Select which religions should be shown in the top area of the Religion Advisor.</French>
-		<German>Bestimmt, welche Religionen in der oberen Hälfte des  Religionsberaters angezeigt werden sollen</German>
+		<German>Bestimmt, welche Religionen in der oberen H&#228;lfte des  Religionsberaters angezeigt werden sollen</German>
 		<Italian>Seleziona quali religioni devono essere mostrate nell'area superiore del Consigliere Religioso.</Italian>
-		<Spanish>Permite seleccionar qué religiones serán mostradas en la parte superior de la ventana del Consejero de Religión.</Spanish>
+		<Spanish>Permite seleccionar qu&#233; religiones ser&#225;n mostradas en la parte superior de la ventana del Consejero de Religi&#243;n.</Spanish>
 	</TEXT>
 
 <!-- Victory Advisor -->
@@ -222,15 +222,15 @@
 		<French>Victories tab</French>
 		<German>BUG Siegbedingungen</German>
 		<Italian>Scheda Vittorie</Italian>
-		<Spanish>Pestaña de Victorias</Spanish>
+		<Spanish>Pesta&#241;a de Victorias</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGVICTORIESTAB_HOVER</Tag>
 		<English>When checked, displays extra information on the Victories tab.</English>
 		<French>When checked, displays extra information on the Victories tab.</French>
-		<German>Zeigt zusätzliche Informationen auf der entsprechenden Seite des Sieg-Bildschirms an</German>
-		<Italian>Quando è selezionato, mostra informazioni aggiuntive nella Scheda delle Vittorie della Schermata Condizioni di Vittoria.</Italian>
-		<Spanish>Muestra información adicional en la pestaña de 'Victorias'.</Spanish>
+		<German>Zeigt zus&#228;tzliche Informationen auf der entsprechenden Seite des Sieg-Bildschirms an</German>
+		<Italian>Quando &#232; selezionato, mostra informazioni aggiuntive nella Scheda delle Vittorie della Schermata Condizioni di Vittoria.</Italian>
+		<Spanish>Muestra informaci&#243;n adicional en la pesta&#241;a de 'Victorias'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGMEMBERSTAB_TEXT</Tag>
@@ -238,15 +238,15 @@
 		<French>Members tab</French>
 		<German>BUG Mitglieder</German>
 		<Italian>Scheda Membri</Italian>
-		<Spanish>Pestaña de Miembros</Spanish>
+		<Spanish>Pesta&#241;a de Miembros</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGMEMBERSTAB_HOVER</Tag>
 		<English>When checked, displays extra information on the Members tab.</English>
 		<French>When checked, displays extra information on the Members tab.</French>
-		<German>Zeigt zusätzliche Informationen auf der entsprechenden Seite des Sieg-Bildschirms an</German>
-		<Italian>Quando è selezionato, mostra informazioni aggiuntive nella Scheda dei Membri della Schermata Condizioni di Vittoria.</Italian>
-		<Spanish>Muestra información adicional en la pestaña 'Miembros'.</Spanish>
+		<German>Zeigt zus&#228;tzliche Informationen auf der entsprechenden Seite des Sieg-Bildschirms an</German>
+		<Italian>Quando &#232; selezionato, mostra informazioni aggiuntive nella Scheda dei Membri della Schermata Condizioni di Vittoria.</Italian>
+		<Spanish>Muestra informaci&#243;n adicional en la pesta&#241;a 'Miembros'.</Spanish>
 	</TEXT>
 
 <!-- Info Screen -->
@@ -257,15 +257,15 @@
 		<French>Graphs tab</French>
 		<German>BUG Diagramme</German>
 		<Italian>Scheda Grafici</Italian>
-		<Spanish>Pestaña Gráfica</Spanish>
+		<Spanish>Pesta&#241;a Gr&#225;fica</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGGRAPHSTAB_HOVER</Tag>
 		<English>When checked, displays graphs in BUG format.</English>
 		<French>When checked, displays graphs in BUG format.</French>
-		<German>Zeigt die Diagramme auf der entsprechenden Seite des Info-Bildschirms in einer übersichtlicheren Anordnung an.</German>
-		<Italian>Quando è selezionato, mostra la Scheda dei Grafici nel formato modificato del BUG Mod.</Italian>
-		<Spanish>Si se activa, las gráficas son mostradas en el formato BUG.</Spanish>
+		<German>Zeigt die Diagramme auf der entsprechenden Seite des Info-Bildschirms in einer &#252;bersichtlicheren Anordnung an.</German>
+		<Italian>Quando &#232; selezionato, mostra la Scheda dei Grafici nel formato modificato del BUG Mod.</Italian>
+		<Spanish>Si se activa, las gr&#225;ficas son mostradas en el formato BUG.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGGRAPHSLOGSCALE_TEXT</Tag>
@@ -273,15 +273,15 @@
 		<French>Graphs Log Scale</French>
 		<German>Log-Skala</German>
 		<Italian>Scala logaritmica</Italian>
-		<Spanish>Escala Logarítmica</Spanish>
+		<Spanish>Escala Logar&#237;tmica</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGGRAPHSLOGSCALE_HOVER</Tag>
 		<English>When checked, displays graphs are displayed in Log(10) scale.</English>
 		<French>When checked, displays graphs are displayed in Log(10) scale.</French>
 		<German>Zeigt Diagramme in einer logarithmischen Darstellung an</German>
-		<Italian>Quando è selezionato, mostra i Grafici in scala logaritmica (su base 10).</Italian>
-		<Spanish>Muestra los gráficos en la escala Log(10).</Spanish>
+		<Italian>Quando &#232; selezionato, mostra i Grafici in scala logaritmica (su base 10).</Italian>
+		<Spanish>Muestra los gr&#225;ficos en la escala Log(10).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGINFOWONDERS_TEXT</Tag>
@@ -295,9 +295,9 @@
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGINFOWONDERS_HOVER</Tag>
 		<English>When checked, displays the BUG version of the Wonders tab.</English>
 		<French>When checked, displays the BUG version of the Wonders tab.</French>
-		<German>Zeigt die entsprechende Seite des Info-Bildschirms in einer übersichtlicheren Anordnung an</German>
-		<Italian>Quando è selezionato, mostra la Scheda delle Meraviglie nel formato modificato del BUG Mod.</Italian>
-		<Spanish>Activa la versión BUG de la información de maravillas.</Spanish>
+		<German>Zeigt die entsprechende Seite des Info-Bildschirms in einer &#252;bersichtlicheren Anordnung an</German>
+		<Italian>Quando &#232; selezionato, mostra la Scheda delle Meraviglie nel formato modificato del BUG Mod.</Italian>
+		<Spanish>Activa la versi&#243;n BUG de la informaci&#243;n de maravillas.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGINFOWONDERSPLAYERCOLOR_TEXT</Tag>
@@ -311,9 +311,9 @@
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGINFOWONDERSPLAYERCOLOR_HOVER</Tag>
 		<English>When checked, displays wonders on the BUG version of the Wonders tab using the owning player's color.</English>
 		<French>When checked, displays wonders on the BUG version of the Wonders tab using the owning player's color.</French>
-		<German>Färbt die Wundernamen auf der von BUG veränderten Wunder-Seite in der Farbe des jeweiligen Spielers ein</German>
+		<German>F&#228;rbt die Wundernamen auf der von BUG ver&#228;nderten Wunder-Seite in der Farbe des jeweiligen Spielers ein</German>
 		<Italian>Quando selezionato, mostra le meraviglie nella versione BUG della tabella meraviglie usando il colore del giocatore che le possiede.</Italian>
-		<Spanish>Muestra las maravillas empleando el color del jugador que las ha construído.</Spanish>
+		<Spanish>Muestra las maravillas empleando el color del jugador que las ha constru&#237;do.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGSTATSTAB_TEXT</Tag>
@@ -321,15 +321,15 @@
 		<French>Improvement Stats</French>
 		<German>BUG Statistiken</German>
 		<Italian>Scheda Statistiche</Italian>
-		<Spanish>Estadísticas de mejoras</Spanish>
+		<Spanish>Estad&#237;sticas de mejoras</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__BUGSTATSTAB_HOVER</Tag>
 		<English>When checked, displays plot improvements on Stats tab.</English>
 		<French>When checked, displays plot improvements on Stats tab.</French>
-		<German>Zeigt die Statistiken auf der entsprechenden Seite des Info-Bildschirms in einer übersichtlicheren Anordnung an</German>
-		<Italian>Quando è selezionato, mostra la Scheda delle Statistiche nella versione migliorata del BUG Mod</Italian>
-		<Spanish>Muestra mejoras de casillas en la pestaña 'Estadísticas'.</Spanish>
+		<German>Zeigt die Statistiken auf der entsprechenden Seite des Info-Bildschirms in einer &#252;bersichtlicheren Anordnung an</German>
+		<Italian>Quando &#232; selezionato, mostra la Scheda delle Statistiche nella versione migliorata del BUG Mod</Italian>
+		<Spanish>Muestra mejoras de casillas en la pesta&#241;a 'Estad&#237;sticas'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__NONZEROSTATSONLY_TEXT</Tag>
@@ -337,22 +337,22 @@
 		<French>Non-Zero Stats Only</French>
 		<German>Nur Nicht-Nullwerte</German>
 		<Italian>Solo statistiche maggiori di zero</Italian>
-		<Spanish>Solo estadísticas que no sean cero</Spanish>
+		<Spanish>Solo estad&#237;sticas que no sean cero</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__NONZEROSTATSONLY_HOVER</Tag>
 		<English>When checked, only non-zero entries are displayed in the Stats tab.</English>
 		<French>When checked, only non-zero entries are displayed in the Stats tab.</French>
 		<German>Wenn aktiviert, werden im Statistiken-Reiter nur von Null verschiedene Werte angezeigt.</German>
-		<Italian>Quando è selezionato, solo le statistiche maggiori di zero sono mostrate nella tabella Statistiche.</Italian>
-		<Spanish>Activada, sólo las entradas que no sean cero son mostradas en la pestaña 'Estadísticas'.</Spanish>
+		<Italian>Quando &#232; selezionato, solo le statistiche maggiori di zero sono mostrate nella tabella Statistiche.</Italian>
+		<Spanish>Activada, s&#243;lo las entradas que no sean cero son mostradas en la pesta&#241;a 'Estad&#237;sticas'.</Spanish>
 	</TEXT>
 <!-- Sevopedia -->
 
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__SEVOPEDIA_TEXT</Tag>
 		<English>Enabled</English>
-		<French>Activé</French>
+		<French>Activ&#233;</French>
 		<German>Aktivieren</German>
 		<Italian>Attivata</Italian>
 		<Spanish>Activado</Spanish>
@@ -360,9 +360,9 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__SEVOPEDIA_HOVER</Tag>
 		<English>When checked, uses the Sevopedia (requires restart).</English>
-		<French>En activant, utilise le Sevopedia (requièrt un redémarrage).</French>
+		<French>En activant, utilise le Sevopedia (requi&#232;rt un red&#233;marrage).</French>
 		<German>Aktiviert die "Sevopedia" (erfordert Neustart)</German>
-		<Italian>Quando è selezionato, viene utilizzata la Sevopedia invece della Civilopedia (è richiesto un riavvio perchè il cambiamento abbia effetto).</Italian>
+		<Italian>Quando &#232; selezionato, viene utilizzata la Sevopedia invece della Civilopedia (&#232; richiesto un riavvio perch&#232; il cambiamento abbia effetto).</Italian>
 		<Spanish>Si se activa, emplea la Sevopedia (requiere reiniciar).</Spanish>
 	</TEXT>
 	<TEXT>
@@ -376,9 +376,9 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_ADVISORS__SEVOPEDIASORTITEMLIST_HOVER</Tag>
 		<English>When checked, the lists of units, buildings, technologies, etc. are sorted.</English>
-		<French>En activant, les listes des unités, bâtiments, technologies, etc. seront triées.</French>
-		<German>Sortiert die Listen der Einheiten, Gebäuden, Technologien etc.</German>
-		<Italian>Quando è selezionato, le liste di Unità, Edifici, Tecnologie ecc. sono ordinate.</Italian>
-		<Spanish>Si se activa esta opción, las listas de la Sevopedia se muestran ordenadas.</Spanish>
+		<French>En activant, les listes des unit&#233;s, b&#226;timents, technologies, etc. seront tri&#233;es.</French>
+		<German>Sortiert die Listen der Einheiten, Geb&#228;uden, Technologien etc.</German>
+		<Italian>Quando &#232; selezionato, le liste di Unit&#224;, Edifici, Tecnologie ecc. sono ordinate.</Italian>
+		<Spanish>Si se activa esta opci&#243;n, las listas de la Sevopedia se muestran ordenadas.</Spanish>
 	</TEXT>
 </Civ4GameText>

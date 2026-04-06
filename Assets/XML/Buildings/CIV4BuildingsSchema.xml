@@ -146,6 +146,7 @@
 	<ElementType name="bGovernmentCenter" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bGoldenAge" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAllowsNukes" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bVassalStateTrading" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - START - Unlimited Conscription -->
 	<ElementType name="bGlobalUnlimitedConscript" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Unlimited Conscription -->
@@ -666,6 +667,7 @@
 		<element type="bGovernmentCenter"/>
 		<element type="bGoldenAge"/>
 		<element type="bAllowsNukes"/>
+		<element type="bVassalStateTrading" minOccurs="0"/>
 		<!-- MOD - START - Unlimited Conscription -->
 		<element type="bGlobalUnlimitedConscript" minOccurs="0"/>
 		<!-- MOD - END - Unlimited Conscription -->

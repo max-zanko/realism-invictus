@@ -140,7 +140,7 @@
 		<Tag>TXT_KEY_UNIT_MUSKETMAN_CELT</Tag>
 		<English>Arquebusier (Gaelic)</English>
 		<German>
-			<Text>Gälischer Arkebusier</Text>
+			<Text>G&#228;lischer Arkebusier</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -230,7 +230,7 @@
 		<Tag>TXT_KEY_UNIT_MUSKETMAN_GERMAN</Tag>
 		<English>Arquebusier (Landsknecht)</English>
 		<German>
-			<Text>Landsknecht-Schütze</Text>
+			<Text>Landsknecht-Sch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -239,7 +239,7 @@
 		<Tag>TXT_KEY_UNIT_MUSKETMAN_AUSTRIA</Tag>
 		<English>Arquebusier (HRE)</English>
 		<German>
-			<Text>Musketier des heiligen römischen Reiches</Text>
+			<Text>Musketier des heiligen r&#246;mischen Reiches</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -293,7 +293,7 @@
 		<Tag>TXT_KEY_UNIT_MUSKETMAN_MAYA</Tag>
 		<English>Arquebusier (Quiriguan)</English>
 		<German>
-			<Text>Quiriguá-Arkebusier</Text>
+			<Text>Quirigu&#225;-Arkebusier</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -311,7 +311,7 @@
 		<Tag>TXT_KEY_UNIT_MUSKETMAN_ARABIA</Tag>
 		<English>Arquebusier (Mideastern)</English>
 		<German>
-			<Text>Mittelöstlicher Arkebusier</Text>
+			<Text>Mittel&#246;stlicher Arkebusier</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -383,7 +383,7 @@
 		<Tag>TXT_KEY_UNIT_MUSKETMAN_CHINA</Tag>
 		<English>Arquebusier (Chedian Chong)</English>
 		<German>
-			<Text>Che Dian Chong-Schütze</Text>
+			<Text>Che Dian Chong-Sch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -392,7 +392,7 @@
 		<Tag>TXT_KEY_UNIT_FRENCH_MUSKETEER</Tag>
 		<English>Arquebusier (Musketeer)</English>
 		<German>
-			<Text>Französischer Musketier</Text>
+			<Text>Franz&#246;sischer Musketier</Text>
 			<Gender>male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -547,7 +547,7 @@
 		<Tag>TXT_KEY_UNIT_FUSILIER_DUTCH</Tag>
 		<English>Line Infantry (Maurician)</English>
 		<German>
-			<Text>Niederländischer Linieninfanterist</Text>
+			<Text>Niederl&#228;ndischer Linieninfanterist</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -718,7 +718,7 @@
 		<Tag>TXT_KEY_UNIT_FUSILIER_AMERICA</Tag>
 		<English>Line Infantry (Continental Army)</English>
 		<German>
-			<Text>Füsilier der Kontinentalarmee</Text>
+			<Text>F&#252;silier der Kontinentalarmee</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -745,7 +745,7 @@
 		<Tag>TXT_KEY_UNIT_FUSILIER_CHINA</Tag>
 		<English>Line Infantry (Green Standard)</English>
 		<German>
-			<Text>Füsilier der grünen Standarte</Text>
+			<Text>F&#252;silier der gr&#252;nen Standarte</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -772,7 +772,7 @@
 		<Tag>TXT_KEY_UNIT_FUSILIER_FRANCE</Tag>
 		<English>Line Infantry (French)</English>
 		<German>
-			<Text>Französischer Linieninfanterist</Text>
+			<Text>Franz&#246;sischer Linieninfanterist</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -781,7 +781,7 @@
 		<Tag>TXT_KEY_UNIT_FUSILIER_GERMAN</Tag>
 		<English>Line Infantry (Prussian)</English>
 		<German>
-			<Text>Preußischer Linieninfanterist</Text>
+			<Text>Preu&#223;ischer Linieninfanterist</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -810,7 +810,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN</Tag>
 		<English>Rifleman</English>
 		<German>
-			<Text>Gewehrschütze</Text>
+			<Text>Gewehrsch&#252;tze</Text>
 			<Gender>male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -819,7 +819,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_AUSTRONESIA</Tag>
 		<English>Rifleman (Aceh)</English>
 		<German>
-			<Text>Aceh-Gewehrschütze</Text>
+			<Text>Aceh-Gewehrsch&#252;tze</Text>
 			<Gender>male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -828,7 +828,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_FILIPINO</Tag>
 		<English>Rifleman (Katipunero)</English>
 		<German>
-			<Text>Katipunero Gewehrschütze</Text>
+			<Text>Katipunero Gewehrsch&#252;tze</Text>
 			<Gender>male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -837,7 +837,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_PERSIA</Tag>
 		<English>Rifleman (Qajar)</English>
 		<German>
-			<Text>Kadscharischer Gewehrschütze</Text>
+			<Text>Kadscharischer Gewehrsch&#252;tze</Text>
 			<Gender>male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -846,7 +846,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_MONGOL</Tag>
 		<English>Rifleman (Steppe)</English>
 		<German>
-			<Text>Steppengewehrschütze</Text>
+			<Text>Steppengewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -855,7 +855,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_ETHIOPIA</Tag>
 		<English>Rifleman (Ras)</English>
 		<German>
-			<Text>Ras-Gewehrschütze</Text>
+			<Text>Ras-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -864,7 +864,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_COLOMBIA</Tag>
 		<English>Rifleman (Colombian)</English>
 		<German>
-			<Text>Kolumbianischer Gewehrschütze</Text>
+			<Text>Kolumbianischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -882,7 +882,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_HUNGARY</Tag>
 		<English>Rifleman (L&#246;v&#233;sz)</English>
 		<German>
-			<Text>Ungarischer Gewehrschütze</Text>
+			<Text>Ungarischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -891,7 +891,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_KHMER</Tag>
 		<English>Rifleman (Cambodian)</English>
 		<German>
-			<Text>Kambodschanischer Gewehrschütze</Text>
+			<Text>Kambodschanischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -900,7 +900,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_PORTUGAL</Tag>
 		<English>Rifleman (Portuguese)</English>
 		<German>
-			<Text>Portugisischer Gewehrschütze</Text>
+			<Text>Portugisischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -909,7 +909,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_ARAB</Tag>
 		<English>Rifleman (Arab)</English>
 		<German>
-			<Text>Arabischer Gewehrschütze</Text>
+			<Text>Arabischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -918,7 +918,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_BERBER</Tag>
 		<English>Rifleman (Moorish)</English>
 		<German>
-			<Text>Maurischer Gewehrschütze</Text>
+			<Text>Maurischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -927,7 +927,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_CHINA</Tag>
 		<English>Rifleman (Qing)</English>
 		<German>
-			<Text>Qing-Gewehrschütze</Text>
+			<Text>Qing-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -936,7 +936,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_SOUTH_CHINA</Tag>
 		<English>Rifleman (Ever Victorious Army)</English>
 		<German>
-			<Text>Ever Victorious Army-Gewehrschütze</Text>
+			<Text>Ever Victorious Army-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -945,7 +945,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_VIKING</Tag>
 		<English>Rifleman (Storregemente)</English>
 		<German>
-			<Text>Nordischer Gewehrschütze</Text>
+			<Text>Nordischer Gewehrsch&#252;tze</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -954,7 +954,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_KOREA</Tag>
 		<English>Rifleman (Donghak)</English>
 		<German>
-			<Text>Donghak-Gewehrschütze</Text>
+			<Text>Donghak-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -963,7 +963,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_POLAND</Tag>
 		<English>Rifleman (Piechota)</English>
 		<German>
-			<Text>Polnischer Gewehrschütze</Text>
+			<Text>Polnischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -972,7 +972,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_GREECE</Tag>
 		<English>Rifleman (Tifekiophoroi)</English>
 		<German>
-			<Text>Griechischer Gewehrschütze</Text>
+			<Text>Griechischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -981,7 +981,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_SPAIN</Tag>
 		<English>Rifleman (Infante)</English>
 		<German>
-			<Text>Spanischer Gewehrschütze</Text>
+			<Text>Spanischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -990,7 +990,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_INCA</Tag>
 		<English>Rifleman (Andean)</English>
 		<German>
-			<Text>Anden-Gewehrschütze</Text>
+			<Text>Anden-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -999,7 +999,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_LA_PLATA</Tag>
 		<English>Rifleman (Argentinian)</English>
 		<German>
-			<Text>Argentinischer Gewehrschütze</Text>
+			<Text>Argentinischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1008,7 +1008,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_JAPAN</Tag>
 		<English>Rifleman (IJA)</English>
 		<German>
-			<Text>IJA-Gewehrschütze</Text>
+			<Text>IJA-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1017,7 +1017,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_OTTOMAN</Tag>
 		<English>Rifleman (Nizam-i Cedid)</English>
 		<German>
-			<Text>Nizâm-i Cedîd</Text>
+			<Text>Niz&#226;m-i Ced&#238;d</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1026,7 +1026,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_TRANSOXIANA</Tag>
 		<English>Rifleman (Bukharan Sarbaz)</English>
 		<German>
-			<Text>Bukhara-Gewehrschütze</Text>
+			<Text>Bukhara-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1035,7 +1035,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_ENGLAND</Tag>
 		<English>Rifleman (British)</English>
 		<German>
-			<Text>Britischer Gewehrschütze</Text>
+			<Text>Britischer Gewehrsch&#252;tze</Text>
 			<Gender>female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1044,7 +1044,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_ZULU</Tag>
 		<English>Rifleman (Griqua)</English>
 		<German>
-			<Text>Griqua-Gewehrschütze</Text>
+			<Text>Griqua-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1053,7 +1053,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_CELT</Tag>
 		<English>Rifleman (Irish)</English>
 		<German>
-			<Text>Irischer Gewehrschütze</Text>
+			<Text>Irischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1062,7 +1062,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_EGYPT</Tag>
 		<English>Rifleman (Mamluk)</English>
 		<German>
-			<Text>Mamlukischer Gewehrschütze</Text>
+			<Text>Mamlukischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1071,7 +1071,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_NUBIA</Tag>
 		<English>Rifleman (Sudanese)</English>
 		<German>
-			<Text>Sudanesischer Gewehrschütze</Text>
+			<Text>Sudanesischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1080,7 +1080,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_AMERICA</Tag>
 		<English>Rifleman (Union)</English>
 		<German>
-			<Text>Amerikanischer Gewehrschütze</Text>
+			<Text>Amerikanischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1089,7 +1089,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_BRAZIL</Tag>
 		<English>Rifleman (Imperial)</English>
 		<German>
-			<Text>Brazilianischer Gewehrschütze</Text>
+			<Text>Brazilianischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1098,7 +1098,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_AZTEC</Tag>
 		<English>Rifleman (Mexican)</English>
 		<German>
-			<Text>Mexikanischer Gewehrschütze</Text>
+			<Text>Mexikanischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1107,7 +1107,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_MAYA</Tag>
 		<English>Rifleman (Guatemalan)</English>
 		<German>
-			<Text>Guatemaltekischer Gewehrschütze</Text>
+			<Text>Guatemaltekischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1116,7 +1116,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_RUSSIA</Tag>
 		<English>Rifleman (Russian)</English>
 		<German>
-			<Text>Russischer Gewehrschütze</Text>
+			<Text>Russischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1125,7 +1125,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_UKRAINE_VOLHYNIA</Tag>
 		<English>Rifleman (Cossack)</English>
 		<German>
-			<Text>Kosak zu Fuß</Text>
+			<Text>Kosak zu Fu&#223;</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1134,7 +1134,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_ARMENIA</Tag>
 		<English>Rifleman (Armenian)</English>
 		<German>
-			<Text>Armenischer Gewehrschütze</Text>
+			<Text>Armenischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1143,7 +1143,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_FRANCE</Tag>
 		<English>Rifleman (Chassepot)</English>
 		<German>
-			<Text>Chassepot-Gewehrschütze</Text>
+			<Text>Chassepot-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1152,7 +1152,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_GERMAN</Tag>
 		<English>Rifleman (Prussian)</English>
 		<German>
-			<Text>Preußischer Gewehrschütze</Text>
+			<Text>Preu&#223;ischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1161,7 +1161,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_AUSTRIA</Tag>
 		<English>Rifleman (K.u.K)</English>
 		<German>
-			<Text>K.u.k.-Gewehrschütze</Text>
+			<Text>K.u.k.-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1170,7 +1170,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_MALI</Tag>
 		<English>Rifleman (Wassoulou)</English>
 		<German>
-			<Text>Wassoulou-Gewehrschütze</Text>
+			<Text>Wassoulou-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1197,7 +1197,7 @@
 		<Tag>TXT_KEY_UNIT_RIFLEMAN_DRAVIDIAN</Tag>
 		<English>Rifleman (Madras)</English>
 		<German>
-			<Text>Madras-Gewehrschütze</Text>
+			<Text>Madras-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3274,7 +3274,7 @@
 		<Tag>TXT_KEY_UNIT_GRENADIER_HUNGARY</Tag>
 		<English>Grenadier (Gr&#225;n&#225;tos)</English>
 		<German>
-			<Text>Gránátos</Text>
+			<Text>Gr&#225;n&#225;tos</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3373,7 +3373,7 @@
 		<Tag>TXT_KEY_UNIT_GRENADIER_VIKING</Tag>
 		<English>Grenadier (Swedish)</English>
 		<German>
-			<Text>Grenadjär</Text>
+			<Text>Grenadj&#228;r</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3499,7 +3499,7 @@
 		<Tag>TXT_KEY_UNIT_GRENADIER_ARABIA</Tag>
 		<English>Grenadier (Mideastern)</English>
 		<German>
-			<Text>Mittelöstlicher</Text>
+			<Text>Mittel&#246;stlicher</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3553,7 +3553,7 @@
 		<Tag>TXT_KEY_UNIT_GRENADIER_FRANCE</Tag>
 		<English>Grenadier (Imperial Guard)</English>
 		<German>
-			<Text>Kaiserlicher Wächter</Text>
+			<Text>Kaiserlicher W&#228;chter</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3589,7 +3589,7 @@
 		<Tag>TXT_KEY_UNIT_GRENADIER_GERMAN</Tag>
 		<English>Grenadier (Prussian)</English>
 		<German>
-			<Text>Preußischer</Text>
+			<Text>Preu&#223;ischer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3946,7 +3946,7 @@
 		<Tag>TXT_KEY_UNIT_IRREGULARS_MIDEAST</Tag>
 		<English>Irregulars (Ikhwan)</English>
 		<German>
-			<Text>Ichwan-Gewehrschütze</Text>
+			<Text>Ichwan-Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3955,7 +3955,7 @@
 		<Tag>TXT_KEY_UNIT_IRREGULARS_JAPAN</Tag>
 		<English>Irregulars (Teppo Peasants)</English>
 		<German>
-			<Text>Teppô-Bauer</Text>
+			<Text>Tepp&#244;-Bauer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -4009,7 +4009,7 @@
 		<Tag>TXT_KEY_UNIT_IRREGULARS_INDIA</Tag>
 		<English>Irregulars (Princely State Levy)</English>
 		<German>
-			<Text>Fürstenstaatheer</Text>
+			<Text>F&#252;rstenstaatheer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -4162,7 +4162,7 @@
 		<Tag>TXT_KEY_UNIT_IRREGULARS_EUROPE</Tag>
 		<English>Irregulars (European)</English>
 		<German>
-			<Text>Europäischer Partisan</Text>
+			<Text>Europ&#228;ischer Partisan</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -4218,7 +4218,7 @@
 		<Tag>TXT_KEY_UNIT_CONSCRIPT_EGYPT</Tag>
 		<English>Conscript (Egypt)</English>
 		<German>
-			<Text>Ägyptischer einberufener Soldat</Text>
+			<Text>&#196;gyptischer einberufener Soldat</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -4485,7 +4485,7 @@
 		<Tag>TXT_KEY_UNIT_FOREIGN_RIFLEMAN</Tag>
 		<English>Foreign-Trained Rifleman</English>
 		<German>
-			<Text>Im Ausland ausgebildeter Gewehrschütze</Text>
+			<Text>Im Ausland ausgebildeter Gewehrsch&#252;tze</Text>
 			<Gender>male</Gender>
 			<Plural>0</Plural>
 		</German>

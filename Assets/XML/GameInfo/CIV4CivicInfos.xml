@@ -728,7 +728,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_DEMOCRACY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_DEMOCRACY_STRATEGY</Strategy>
 			<Button>Art/Interface/Buttons/Civics/democracy.dds</Button>
-			<TechPrereq>TECH_ENLIGHTMENT</TechPrereq>
+			<TechPrereq>TECH_SOCIAL_CONTRACT</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>
 			<Upkeep>UPKEEP_MEDIUM</Upkeep>
 			<iAIWeight>0</iAIWeight>
@@ -1609,7 +1609,7 @@
 			<Civilopedia>TXT_KEY_CIVIC_REPRESENTATION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_REPRESENTATION_STRATEGY</Strategy>
 			<Button>Art/Interface/Buttons/Civics/representation.dds</Button>
-			<TechPrereq>TECH_SOCIAL_CONTRACT</TechPrereq>
+			<TechPrereq>TECH_ADMINISTRATION</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>
 			<Upkeep>UPKEEP_MEDIUM</Upkeep>
 			<iAIWeight>5</iAIWeight>
@@ -4108,7 +4108,8 @@
 			<Description>TXT_KEY_CIVIC_PAGANISM</Description>
 			<Civilopedia>TXT_KEY_CIVIC_PAGANISM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_PAGANISM_STRATEGY</Strategy>
-			<Button>,Art/Interface/Buttons/Civics/Paganism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,4,2</Button>
+			<Help>TXT_KEY_CIVIC_PAGANISM_HELP</Help>
+			<Button>Art/Interface/Buttons/Civics/Syncretism.dds</Button>
 			<TechPrereq>NONE</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
@@ -4763,8 +4764,8 @@
 			<Description>TXT_KEY_CIVIC_FREE_RELIGION</Description>
 			<Civilopedia>TXT_KEY_CIVIC_FREE_RELIGION_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_FREE_RELIGION_STRATEGY</Strategy>
-			<Button>,Art/Interface/Buttons/Civics/Free_Religion.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,1,3</Button>
-			<TechPrereq>TECH_CRITICAL_THOUGHT</TechPrereq>
+			<Button>Art/Interface/Buttons/Civics/churchstate.dds</Button>
+			<TechPrereq>TECH_ENLIGHTMENT</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>
 			<iAIWeight>0</iAIWeight>

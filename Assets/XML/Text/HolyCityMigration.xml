@@ -25,7 +25,7 @@
 		<!--  parameters : s1 = City Names, 2 = Religion Name  -->
 		<Tag>TXT_KEY_RM_HOLYCITY_RESPAWN</Tag>
 		<English>The city of [COLOR_CYAN]%s1[COLOR_REVERT] became the new Holy City of the religion [COLOR_CYAN]%s2[COLOR_REVERT]!</English>
-		<German>Die Stadt [COLOR_CYAN]%s1[COLOR_REVERT] wurde zur neuen Heilgen Stadt der Religion [COLOR_CYAN]%s2[COLOR_REVERT] erklärt!</German>
+		<German>Die Stadt [COLOR_CYAN]%s1[COLOR_REVERT] wurde zur neuen Heilgen Stadt der Religion [COLOR_CYAN]%s2[COLOR_REVERT] erkl&#228;rt!</German>
 	</TEXT>
 	<TEXT>
 		<!--  parameters : s1 = Religion Name  -->

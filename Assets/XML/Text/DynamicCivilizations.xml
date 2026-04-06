@@ -363,7 +363,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_AUSTRIA_MONARCH_DESC</Tag>
 		<English>Archduchy of Austria</English>
-		<German>Erzherzogtum Österreich</German>
+		<German>Erzherzogtum &#214;sterreich</German>
 	</TEXT>
 	
 	<TEXT>
@@ -1156,7 +1156,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_EGYPT_TRI_DESC</Tag>
 		<English>Kemetic Tribes</English>
-		<German>Kemetische Stämme</German>
+		<German>Kemetische St&#228;mme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_EGYPT_RMO_DESC</Tag>
@@ -2369,7 +2369,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLAND_MON_DESC</Tag>
 		<English>Kingdom of Poland</English>
-		<German>Königreich Polen</German>
+		<German>K&#246;nigreich Polen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLAND_DEM_DESC</Tag>
@@ -3040,7 +3040,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_UKRAINE_TRI_DESC</Tag>
 		<English>Pontic Steppe Tribes</English>
-		<German>Pontische Steppenstämme</German>
+		<German>Pontische Steppenst&#228;mme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_UKRAINE_DES_DESC</Tag>
@@ -3050,7 +3050,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_UKRAINE_MED_DESC</Tag>
 		<English>Kingdom of Ruthenia</English>
-		<German>Königreich Ruthenien</German>
+		<German>K&#246;nigreich Ruthenien</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_UKRAINE_MED_ADJ</Tag>
@@ -3065,7 +3065,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_UKRAINE_CON_DESC</Tag>
 		<English>Ruthenian Principalities</English>
-		<German>Ruthenische Fürstentümer</German>
+		<German>Ruthenische F&#252;rstent&#252;mer</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_UKRAINE_REP_DESC</Tag>
@@ -3155,37 +3155,37 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ISRAEL_CON_DESC</Tag>
 		<English>Twelve Tribes of Israel</English>
-		<German>Zwölf Stämme Israels</German>
+		<German>Zw&#246;lf St&#228;mme Israels</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ISRAEL_MON_DESC</Tag>
 		<English>Kingdom of Judah</English>
-		<German>Königreich Juda</German>
+		<German>K&#246;nigreich Juda</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ISRAEL_DES_DESC</Tag>
 		<English>Judean Empire</English>
-		<German>Judäisches Reich</German>
+		<German>Jud&#228;isches Reich</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ISRAEL_ANC_ADJ</Tag>
 		<English>Judean</English>
-		<German>Judäisch</German>
+		<German>Jud&#228;isch</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ISRAEL_ANC_SHORT</Tag>
 		<English>Judea</English>
-		<German>Judäa</German>
+		<German>Jud&#228;a</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ISRAEL_TRI_ADJ</Tag>
 		<English>Hebrew</English>
-		<German>Hebräisch</German>
+		<German>Hebr&#228;isch</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ISRAEL_TRI_SHORT</Tag>
 		<English>Hebrews</English>
-		<German>Hebräer</German>
+		<German>Hebr&#228;er</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ISRAEL_COM_DESC</Tag>
@@ -3195,7 +3195,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ISRAEL_THE_DESC</Tag>
 		<English>Halachic Judea</English>
-		<German>Halachisches Judäa</German>
+		<German>Halachisches Jud&#228;a</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_COLOMBIA_CON_DESC</Tag>
@@ -3215,17 +3215,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_COLOMBIA_DEM_DESC</Tag>
 		<English>Gran Colombia</English>
-		<German>Großkolumbien</German>
+		<German>Gro&#223;kolumbien</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MUGHAL_DEM_DESC</Tag>
 		<English>Republic of Pakistan</English>
-		<German>Großkolumbien</German>
+		<German>Gro&#223;kolumbien</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MUGHAL_FED_DESC</Tag>
 		<English>Pak Commonwealth of Nations</English>
-		<German>Großkolumbien</German>
+		<German>Gro&#223;kolumbien</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MUGHAL_CON_DESC</Tag>
@@ -3330,7 +3330,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_NUBIA_MON_DESC</Tag>
 		<English>Kingdom of Alodia</English>
-		<German>Königreich Alodia</German>
+		<German>K&#246;nigreich Alodia</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_NUBIA_KUSH_ADJ</Tag>
@@ -3360,7 +3360,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_PHI_CON_DESC</Tag>
 		<English>Confederate States of Lanao</English>
-		<German>Konföderierte Staaten von Lanao</German>
+		<German>Konf&#246;derierte Staaten von Lanao</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HORDE_DESC</Tag>
@@ -3375,7 +3375,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_VENICE_MON_DESC</Tag>
 		<English>Kingdom of Illyria</English>
-		<German>Königreich Illyrien</German>
+		<German>K&#246;nigreich Illyrien</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_VENICE_MON_SHORT</Tag>

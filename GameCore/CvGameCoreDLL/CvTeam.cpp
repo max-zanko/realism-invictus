@@ -1169,6 +1169,9 @@ void CvTeam::processBuilding(BuildingTypes eBuilding, int iChange)
 	}
 
 	changeEnemyWarWearinessModifier(GC.getBuildingInfo(eBuilding).getEnemyWarWearinessModifier() * iChange);
+
+	if (GC.getBuildingInfo(eBuilding).isVassalStateTrading())
+		changeVassalTradingCount(iChange);
 }
 
 

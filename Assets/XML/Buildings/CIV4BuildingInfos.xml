@@ -3682,7 +3682,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_FORTIFICATION</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<PrereqAndTechs>
-				<TechType>TECH_ADMINISTRATION</TechType>
+				<TechType>TECH_BLACK_POWDER</TechType>
 			</PrereqAndTechs>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>
