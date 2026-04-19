@@ -8472,6 +8472,18 @@ int CvPlayerAI::AI_getSameReligionAttitude(PlayerTypes ePlayer) const
 		}
 	}
 
+	if (iAttitude > 0)
+	{
+		for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+		{
+			if (GC.getCivicInfo(getCivics((CivicOptionTypes)iI)).isDoublePositiveReligionAttitude())
+			{
+				iAttitude *= 2;
+				break;
+			}
+		}
+	}
+
 	return iAttitude;
 }
 
@@ -16388,6 +16400,25 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 				iValue += 2 * kCivic.getStateReligionGreatPeopleRateModifier() * iTempValue / 100;
 			}
 
+			if (kCivic.getStateReligionHolyCityCommerceModifier() != 0 && hasHolyCity(eBestReligion))
+			{
+				// Shrine gold = globalReligionCommerce * targetCities * 6 * religionPercent / 100
+				int iBaseGoldPerFollower = GC.getReligionInfo(eBestReligion).getGlobalReligionCommerce(COMMERCE_GOLD);
+				if (iBaseGoldPerFollower != 0)
+				{
+					int iShrineGold = iBaseGoldPerFollower
+						* GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6
+						* kGame.calculateReligionPercent(eBestReligion) / 100;
+					int iTempValue = kCivic.getStateReligionHolyCityCommerceModifier() * iShrineGold;
+					iTempValue /= 100;
+					iTempValue *= AI_averageCommerceMultiplier(COMMERCE_GOLD);
+					iTempValue /= 100;
+					iTempValue *= AI_commerceWeight(COMMERCE_GOLD);
+					iTempValue /= 100;
+					iValue += iTempValue * iS;
+				}
+			}
+
 			// apostolic palace
 			for (VoteSourceTypes i = (VoteSourceTypes)0; i < GC.getNumVoteSourceInfos(); i = (VoteSourceTypes)(i+1))
 			{
@@ -16921,6 +16952,39 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 				}
 				}
 			}
+		}
+	}
+
+	if (kCivic.isDoublePositiveReligionAttitude())
+	{
+		ReligionTypes eReligion = (eBestReligion != NO_RELIGION) ? eBestReligion : getStateReligion();
+		if (eReligion != NO_RELIGION)
+		{
+			int iSameReligionCivs = 0;
+			for (PlayerTypes eLoopPlayer = (PlayerTypes)0; eLoopPlayer < MAX_CIV_PLAYERS; eLoopPlayer = (PlayerTypes)(eLoopPlayer + 1))
+			{
+				const CvPlayer& kLoopPlayer = GET_PLAYER(eLoopPlayer);
+				if (eLoopPlayer != getID() && kLoopPlayer.isAlive() && !kLoopPlayer.isMinorCiv())
+				{
+					// Skip vassals — the diplomatic bonus is only meaningful with independent civs
+					if (GET_TEAM(kLoopPlayer.getTeam()).isAVassal())
+						continue;
+
+					if (kLoopPlayer.getStateReligion() == eReligion)
+						iSameReligionCivs++;
+				}
+			}
+			int iReligionModifier = 7;
+			if (GC.getGameINLINE().isOption(GAMEOPTION_AI_PERSONALITY_MATTERS_MORE))
+			{
+				iReligionModifier = AI_getFlavorValue(FLAVOR_RELIGION);
+			}
+			else
+			{
+				iReligionModifier = 3 + (AI_getFlavorValue(FLAVOR_RELIGION)/3);
+			}
+			iValue += iSameReligionCivs * (1 + iReligionModifier);
+			
 		}
 	}
 

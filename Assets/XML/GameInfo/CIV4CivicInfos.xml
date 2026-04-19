@@ -584,6 +584,7 @@
 			<Description>TXT_KEY_CIVIC_THEOCRACY</Description>
 			<Civilopedia>TXT_KEY_CIVIC_THEOCRACY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_THEOCRACY_STRATEGY</Strategy>
+			<Help>TXT_KEY_CIVIC_STATE_RELIGION_HELP</Help>
 			<Button>Art/Interface/Buttons/Civics/Theocracy.dds</Button>
 			<TechPrereq>TECH_THEOCRACY</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>
@@ -628,7 +629,7 @@
 			-->
 			<bBuildingOnlyHealthy>0</bBuildingOnlyHealthy>
 			<iLargestCityHappiness>0</iLargestCityHappiness>
-			<iWarWearinessModifier>-25</iWarWearinessModifier>
+			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iFreeSpecialist>0</iFreeSpecialist>
 			<iTradeRoutes>0</iTradeRoutes>
 			<bNoForeignTrade>0</bNoForeignTrade>
@@ -645,14 +646,14 @@
 			<iStateReligionFreeExperience>0</iStateReligionFreeExperience>
 			<bCanAcquireHolyCityWithoutStateReligion>0</bCanAcquireHolyCityWithoutStateReligion>
 			<bCanMaintainHolyCityWithoutStateReligion>0</bCanMaintainHolyCityWithoutStateReligion>
+			<iStateReligionHolyCityCommerceModifier>200</iStateReligionHolyCityCommerceModifier>
+			<bRequiresStateReligion>1</bRequiresStateReligion>
+			<bLocksReligionConversion>1</bLocksReligionConversion>
+			<bDoublePositiveReligionAttitude>1</bDoublePositiveReligionAttitude>
 			<YieldModifiers/>
 			<CapitalYieldModifiers/>
 			<TradeYieldModifiers/>
-			<CommerceModifiers>
-				<iCommerce>0</iCommerce>
-				<iCommerce>-5</iCommerce>
-				<iCommerce>0</iCommerce>
-			</CommerceModifiers>
+			<CommerceModifiers/>
 			<CapitalCommerceModifiers/>
 			<AllSpecialistCommerces/>
 			<Hurrys/>
@@ -708,16 +709,8 @@
 			<WeLoveTheKing/>
 			<Flavors>
 				<Flavor>
-				  <FlavorType>FLAVOR_MILITARY</FlavorType>
-				  <iFlavor>3</iFlavor>
-				</Flavor>
-				<Flavor>
 				  <FlavorType>FLAVOR_RELIGION</FlavorType>
 				  <iFlavor>12</iFlavor>
-				</Flavor>
-				<Flavor>
-				  <FlavorType>FLAVOR_SCIENCE</FlavorType>
-				  <iFlavor>-4</iFlavor>
 				</Flavor>
 			</Flavors>
 		</CivicInfo>
@@ -4289,6 +4282,7 @@
 			<SpecialistYieldChanges/>
 			<SpecialistCommerceChanges/>
 			<WeLoveTheKing/>
+			<CivicExclusionType>CIVIC_THEOCRACY</CivicExclusionType>
 			<Flavors/>
 		</CivicInfo>
 		<CivicInfo>
@@ -4850,6 +4844,7 @@
 			<SpecialistYieldChanges/>
 			<SpecialistCommerceChanges/>
 			<WeLoveTheKing/>
+			<CivicExclusionType>CIVIC_THEOCRACY</CivicExclusionType>
 			<Flavors>
 				<Flavor>
 				  <FlavorType>FLAVOR_CULTURE</FlavorType>
@@ -4995,6 +4990,7 @@
 			<SpecialistYieldChanges/>
 			<SpecialistCommerceChanges/>
 			<WeLoveTheKing/>
+			<CivicExclusionType>CIVIC_THEOCRACY</CivicExclusionType>
 		  <Flavors>
 				<Flavor>
 				  <FlavorType>FLAVOR_MILITARY</FlavorType>

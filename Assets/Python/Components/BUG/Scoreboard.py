@@ -526,7 +526,7 @@ class TeamScores:
 		self._rank = rank
 		self._playerScores = []
 		#self._isVassal = team.isAVassal()
-		self._isVassal = team.isAVassal() and gc.getTeam(gc.getGame().getActiveTeam()).isHasMet(team.getID()) # K-Mod
+		self._isVassal = team.isAVassal() and (gc.getTeam(gc.getGame().getActiveTeam()).isHasMet(team.getID()) or gc.getGame().isDebugMode()) # K-Mod
 		self._master = None
 		self._vassalTeamScores = []
 		

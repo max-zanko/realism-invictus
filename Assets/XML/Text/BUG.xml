@@ -1560,4 +1560,9 @@
 		<English>Auto Upgrade Farms</English>
 		<German>Farmen automatisch verbessern</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NOT_A_VICTORY</Tag>
+		<English>(not a victory)</English>
+		<German>(kein Sieg)</German>
+	</TEXT>	
 </Civ4GameText>

@@ -1961,6 +1961,7 @@ public:
 	int getFreeSpecialist() const;				// Exposed to Python
 	int getTradeRoutes() const;				// Exposed to Python
 	int getTechPrereq() const;				// Exposed to Python
+	int getCivicExclusion() const;
 	int getCivicPercentAnger() const;				// Exposed to Python
 	int getMaxConscript() const;				// Exposed to Python
 	int getStateReligionHappiness() const;				// Exposed to Python
@@ -1968,6 +1969,7 @@ public:
 	int getStateReligionUnitProductionModifier() const;				// Exposed to Python
 	int getStateReligionBuildingProductionModifier() const;				// Exposed to Python
 	int getStateReligionFreeExperience() const;								// Exposed to Python
+	int getStateReligionHolyCityCommerceModifier() const;					// Exposed to Python
 	int getExpInBorderModifier() const;				// Exposed to Python
 	// MOD - START - Congestion
 	int getInsideCityCongestionThresholdChange() const;
@@ -2006,6 +2008,9 @@ public:
 	bool isCanAcquireHolyCityWithoutStateReligion() const; // Exposed to Python
 	bool isCanMaintainHolyCityWithoutStateReligion() const; // Exposed to Python
 	// MOD - END - Holy City Migration
+	bool isRequiresStateReligion() const; // Exposed to Python
+	bool isLocksReligionConversion() const; // Exposed to Python
+	bool isDoublePositiveReligionAttitude() const; // Exposed to Python
 
 	std::wstring pyGetWeLoveTheKing() { return getWeLoveTheKing(); }			// Exposed to Python
 	const wchar* getWeLoveTheKing();
@@ -2119,7 +2124,8 @@ protected:
 	int m_iWarWearinessModifier;
 	int m_iFreeSpecialist;
 	int m_iTradeRoutes;												
-	int m_iTechPrereq;												
+	int m_iTechPrereq;
+	int m_iCivicExclusion;
 	int m_iCivicPercentAnger;									
 	int m_iMaxConscript;											
 	int m_iStateReligionHappiness;							
@@ -2127,6 +2133,7 @@ protected:
 	int m_iStateReligionUnitProductionModifier;			
 	int m_iStateReligionBuildingProductionModifier;	
 	int m_iStateReligionFreeExperience;
+	int m_iStateReligionHolyCityCommerceModifier;
 	int m_iExpInBorderModifier;
 	// MOD - START - Congestion
 	int m_iInsideCityCongestionThresholdChange;
@@ -2163,6 +2170,9 @@ protected:
 	bool m_bCanAcquireHolyCityWithoutStateReligion;
 	bool m_bCanMaintainHolyCityWithoutStateReligion;
 	// MOD - END - Holy City Migration
+	bool m_bRequiresStateReligion;
+	bool m_bLocksReligionConversion;
+	bool m_bDoublePositiveReligionAttitude;
 
 	CvWString m_szWeLoveTheKingKey;
 

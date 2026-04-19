@@ -844,6 +844,9 @@ public:
 	int getStateReligionFreeExperience() const;																																// Exposed to Python
 	void changeStateReligionFreeExperience(int iChange);
 
+	int getStateReligionHolyCityCommerceModifier() const;																												// Exposed to Python
+	void changeStateReligionHolyCityCommerceModifier(int iChange);
+
 	DllExport CvCity* getCapitalCity() const;																																	// Exposed to Python
 	void setCapitalCity(CvCity* pNewCapitalCity);
 
@@ -1637,6 +1640,7 @@ protected:
 	int m_iStateReligionUnitProductionModifier;
 	int m_iStateReligionBuildingProductionModifier;
 	int m_iStateReligionFreeExperience;
+	int m_iStateReligionHolyCityCommerceModifier;
 	int m_iCapitalCityID;
 	int m_iCitiesLost;
 	int m_iWinsVsBarbs;

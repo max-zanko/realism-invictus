@@ -762,6 +762,10 @@
 	<ElementType name="iHolyCityMigrationPriority" content="textOnly" dt:type="int"/>
 	-->
 	<!-- MOD - END - Holy City Migration -->
+	<ElementType name="iStateReligionHolyCityCommerceModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="bRequiresStateReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bLocksReligionConversion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bDoublePositiveReligionAttitude" content="textOnly" dt:type="boolean"/>		
 	<ElementType name="Upkeep" content="textOnly"/>
 	<ElementType name="iYield" content="textOnly" dt:type="int"/>
 	<ElementType name="YieldModifiers" content="eltOnly">
@@ -876,6 +880,7 @@
 	</ElementType>
 	<!-- MOD - END - Advanced Yield and Commerce Effects -->
 	<ElementType name="WeLoveTheKing" content="textOnly"/>
+	<ElementType name="CivicExclusionType" content="textOnly"/>	
 	<ElementType name="CivicInfo" content="eltOnly">
 		<element type="CivicOptionType"/>
 		<element type="Type"/>
@@ -944,7 +949,7 @@
 		<element type="iNonStateReligionHappiness"/>
 		<element type="iStateReligionUnitProductionModifier"/>
 		<element type="iStateReligionBuildingProductionModifier"/>
-		<element type="iStateReligionFreeExperience"/>
+		<element type="iStateReligionFreeExperience"/>	
 		<!-- MOD - START - Holy City Migration -->
 		<element type="bCanAcquireHolyCityWithoutStateReligion"/>
 		<element type="bCanMaintainHolyCityWithoutStateReligion"/>
@@ -953,6 +958,10 @@
 		<element type="iHolyCityMigrationRate"/>
 		-->
 		<!-- MOD - END - Holy City Migration -->
+		<element type="iStateReligionHolyCityCommerceModifier" minOccurs="0"/>
+		<element type="bRequiresStateReligion" minOccurs="0"/>
+		<element type="bLocksReligionConversion" minOccurs="0"/>
+		<element type="bDoublePositiveReligionAttitude" minOccurs="0"/>			
 		<element type="YieldModifiers"/>
 		<element type="CapitalYieldModifiers"/>
 		<element type="TradeYieldModifiers"/>
@@ -974,6 +983,7 @@
 		<element type="SpecialistCommerceChanges"/>
 		<!-- MOD - END - Advanced Yield and Commerce Effects -->
 		<element type="WeLoveTheKing"/>
+		<element type="CivicExclusionType" minOccurs="0"/>		
 		<!-- Grave's Civic Flavor Mod -->
 		<element type="Flavors"/>
 		<!-- Grave's Civic Flavor Mod -->

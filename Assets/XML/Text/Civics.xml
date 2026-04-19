@@ -415,5 +415,10 @@
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
-	</TEXT>		
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DOUBLE_POSITIVE_RELIGION_ATTITUDE</Tag>
+		<English>[ICON_BULLET]Doubles diplomatic bonus from shared State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]Verdoppelt diplomatischen Bonus durch gemeinsame Staatsreligion [ICON_RELIGION]</German>
+	</TEXT>
 </Civ4GameText>

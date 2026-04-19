@@ -2285,15 +2285,15 @@ class HeightMap :
 
 	def rotateMap(self):
 
+		# This rotates a map east or west so that the map wraps around where
+		# the lowest vertical band is on the map
 		if mc.noRotate != 0:
 			return
 
-			# This rotates a map east or west so that the map wraps around where
-			# the lowest vertical band is on the map
 		low = 0
 		min = 10000.0
 
-	# Find the place on the map with the most water (lowest heightfield)
+		# Find the place on the map with the most water (lowest heightfield)
 		for x in range(mc.hmWidth):
 			sum = 0.0
 			for y in range(mc.hmHeight):
@@ -2303,8 +2303,8 @@ class HeightMap :
 				low = x
 				min = sum
 		#print "low x is %d" % (low) #DEBUG
-	
-	# Rotate the height map so we wrap where there is more water
+
+		# Rotate the height map so we wrap where there is more water
 		for y in range(mc.hmHeight):
 			tempStripe = []
 			for x in range(mc.hmWidth):
@@ -2312,7 +2312,7 @@ class HeightMap :
 			for x in range(mc.hmWidth):
 				self.heightMap[GetHmIndex(x,y)] = tempStripe[((x + low) % mc.hmWidth)]
 
-	# Done
+		# Done
 		return
 
 
@@ -3691,6 +3691,8 @@ class PangaeaBreaker :
 			for direction in range(1,9,1):
 				xx,yy = GetXYFromDirection(x,y,direction)
 				ii = GetHmIndex(xx,yy)
+				if ii == -1:
+					continue
 				neighborDistanceToLand = self.distanceMap[ii]
 				if neighborDistanceToLand > distanceToLand + 1:
 					self.distanceMap[ii] = distanceToLand + 1
@@ -5196,8 +5198,6 @@ class StartingPlotFinder :
 								searchArea.idealNumberOfPlayers *= fRatio
 					else:
 						raise ValueError, "Not enough room on the map to place all players!"
-						bSpaceAvailable = False
-						break
 			iterations -= 1
 		#LM - Done with fractional values, finally.
 		for startingArea in self.startingAreaList:
@@ -5218,7 +5218,6 @@ class StartingPlotFinder :
 							break
 				if iNum == iEntry:
 					raise ValueError, "Not enough room on the map to place all players!"
-					break
 		elif idealTotal > len(shuffledPlayers):
 			iNum = idealTotal - len(shuffledPlayers)
 			while iNum > 0:
@@ -5231,7 +5230,6 @@ class StartingPlotFinder :
 							break
 				if iNum == iEntry:
 					raise ValueError, "Not enough room on the map to place all players!"
-					break
 		#Assign players.
 		for startingArea in self.startingAreaList:
 			for i in range(startingArea.idealNumberOfPlayers):
@@ -7199,7 +7197,7 @@ def addFeatures():
 							if sm.terrainMap[i] == mc.PLAINS:
 								plot.setFeatureType(fSavannah,-1)
 						elif sm.averageTempMap[i] > mc.ForestTemp:
-						   plot.setFeatureType(featureForest,FORESTLEAFY)
+							plot.setFeatureType(featureForest,FORESTLEAFY)
 						elif sm.averageTempMap[i] > mc.TundraTemp:
 							plot.setFeatureType(featureForest,FORESTEVERGREEN)
 						elif sm.averageTempMap[i] > mc.SnowTemp * 0.8:
@@ -7231,8 +7229,8 @@ def createIce():
 				plot.setFeatureType(featureIce,0)
 				if signadded == 0:
 					CyEngine().addSign(plot, -1, mc.serviceString)
-			print "Sign added at %d %d" % (x,y)
-			signadded = 1
+					print "Sign added at %d %d" % (x,y)
+					signadded = 1
 		iceChance *= iceSlope
 	# Make sure the service tag gets added to the map
 	if signadded == 0:

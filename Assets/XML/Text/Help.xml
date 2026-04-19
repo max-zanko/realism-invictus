@@ -203,7 +203,12 @@
 		<Tag>TXT_KEY_CIVIC_NOT_ENFORCED_HELP</Tag>
 		<English>[ICON_BULLET]No effect</English>
 		<German>[ICON_BULLET]Keine Wirkung</German>
-	</TEXT>	
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_STATE_RELIGION_HELP</Tag>
+		<English>[ICON_BULLET]Cannot adopt civics disabling State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]Zivilgesellschaften die die Staats-[ICON_RELIGION] au&#223;er Kraft setzt, kann nicht angenommen werden.</German>
+	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_KOMINTERN_HELP</Tag>
 		<English>[ICON_BULLET]Votes enhance the effect of [COLOR_HIGHLIGHT_TEXT]Planned Economy[COLOR_REVERT] civic[NEWLINE][ICON_BULLET]Does not have an associated diplomatic victory</English>
@@ -238,5 +243,11 @@
 		<Tag>TXT_KEY_CIVIC_PAGANISM_HELP</Tag>
 		<English>[ICON_BULLET]Can construct [COLOR_BUILDING_TEXT]Pagan Temples[COLOR_REVERT] without State [ICON_RELIGION] or standard [COLOR_BUILDING_TEXT]Religious Buildings[COLOR_REVERT] with State [ICON_RELIGION]</English>
 		<German>[ICON_BULLET]Kann [COLOR_BUILDING_TEXT]heidnische Tempel[COLOR_REVERT] ohne Status [ICON_RELIGION] oder [COLOR_BUILDING_TEXT]Standard-Religionsgeb&#228;ude[COLOR_REVERT] mit Status [ICON_RELIGION] errichten.</German>
-	</TEXT>	
+	</TEXT>
+	<TEXT>
+		<!-- parameters: s1 = Excluded Civic Name -->
+		<Tag>TXT_KEY_CIVIC_EXCLUSION</Tag>
+		<English>Cannot be adopted while running [COLOR_WARNING_TEXT]%s1[COLOR_REVERT]</English>
+		<German>Kann nicht angenommen werden, solange [COLOR_WARNING_TEXT]%s1[COLOR_REVERT] aktiv ist</German>
+	</TEXT>
 </Civ4GameText>

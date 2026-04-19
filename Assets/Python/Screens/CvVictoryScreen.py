@@ -72,12 +72,12 @@ class CvVictoryScreen:
 		self.W_AREA = 1010
 		self.H_AREA = 650
 
-		self.TABLE_WIDTH_0 = 260
+		self.TABLE_WIDTH_0 = 360
 		self.TABLE_WIDTH_1 = 30
 		self.TABLE_WIDTH_2 = 180
-		self.TABLE_WIDTH_3 = 180
-		self.TABLE_WIDTH_4 = 180
-		self.TABLE_WIDTH_5 = 180
+		self.TABLE_WIDTH_3 = 150
+		self.TABLE_WIDTH_4 = 150
+		self.TABLE_WIDTH_5 = 140
 
 		self.TABLE2_WIDTH_0 = 740
 		self.TABLE2_WIDTH_1 = 265
@@ -1310,7 +1310,10 @@ class CvVictoryScreen:
 				if (victory.isDiploVote()):
 					for (iVoteBuilding, iUNTeam, bUnknown) in aiVoteBuilding:
 						iRow = screen.appendTableRow(szTable)
-						screen.setTableText(szTable, 0, iRow, localText.getText("TXT_KEY_VICTORY_SCREEN_ELECTION", (gc.getBuildingInfo(iVoteBuilding).getDescription(), )), gc.getBuildingInfo(iVoteBuilding).getButton(), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+						szElectionText = localText.getText("TXT_KEY_VICTORY_SCREEN_ELECTION", (gc.getBuildingInfo(iVoteBuilding).getDescription(), ))
+						if iVoteBuilding == gc.getInfoTypeForString("BUILDING_KOMINTERN"):
+							szElectionText += u" " + localText.getText("TXT_KEY_NOT_A_VICTORY", ())
+						screen.setTableText(szTable, 0, iRow, szElectionText, gc.getBuildingInfo(iVoteBuilding).getButton(), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 						if (iUNTeam != -1):
 							if bUnknown:
 								szName = localText.getText("TXT_KEY_TOPCIVS_UNKNOWN", ())

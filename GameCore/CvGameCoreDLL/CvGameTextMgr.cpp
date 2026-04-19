@@ -8887,6 +8887,14 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		}
 	}
 
+	// Civic Exclusion
+	CivicTypes eExclusion = (CivicTypes)kCivic.getCivicExclusion();
+	if (eExclusion != NO_CIVIC)
+	{
+		szHelpText.append(NEWLINE);
+		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_EXCLUSION", GC.getCivicInfo(eExclusion).getTextKeyWide()));
+	}
+
 	// Special Building Not Required...
 	for (int iI = 0; iI < GC.getNumSpecialBuildingInfos(); ++iI)
 	{
@@ -9406,6 +9414,12 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_CAN_MAINTAIN_HOLY_CITY_WITHOUT_STATE_RELIGION"));
 	}
 	// MOD - END - Holy City Migration
+
+	if (kCivic.isDoublePositiveReligionAttitude())
+	{
+		szHelpText.append(NEWLINE);
+		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_DOUBLE_POSITIVE_RELIGION_ATTITUDE"));
+	}
 
 	//	Yield Modifiers
 	setYieldChangeHelp(szHelpText, L"", L"", gDLL->getText("TXT_KEY_CIVIC_IN_ALL_CITIES").GetCString(), kCivic.getYieldModifierArray(), true);
@@ -12601,9 +12615,14 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	if (kBuilding.getGlobalReligionCommerce() != NO_RELIGION)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_GOLD_PER_GLOBAL", (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6)));
-		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_RELIGION_PERCENTAGE_WITH", GC.getReligionInfo((ReligionTypes) kBuilding.getGlobalReligionCommerce()).getChar()));
-	
+		ReligionTypes eGlobalReligion = (ReligionTypes)kBuilding.getGlobalReligionCommerce();
+		int iMaxGold = GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * 6;
+		if (ePlayer != NO_PLAYER && GET_PLAYER(ePlayer).getStateReligion() == eGlobalReligion)
+		{
+			iMaxGold = iMaxGold * (100 + GET_PLAYER(ePlayer).getStateReligionHolyCityCommerceModifier()) / 100;
+		}
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_GOLD_PER_GLOBAL", iMaxGold));
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_RELIGION_PERCENTAGE_WITH", GC.getReligionInfo(eGlobalReligion).getChar()));
 	}
 
 	if (NO_CORPORATION != kBuilding.getFoundsCorporation())
@@ -21191,6 +21210,20 @@ void CvGameTextMgr::setConvertHelp(CvWStringBuffer& szBuffer, PlayerTypes ePlaye
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_ANOTHER_REVOLUTION_RECENTLY"));
 		szBuffer.append(L". ");
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_WAIT_MORE_TURNS", GET_PLAYER(ePlayer).getConversionTimer()));
+	}
+	else
+	{
+		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+		{
+			CivicTypes eCurrentCivic = kPlayer.getCivics((CivicOptionTypes)iI);
+			if (eCurrentCivic != NO_CIVIC && GC.getCivicInfo(eCurrentCivic).isLocksReligionConversion())
+			{
+				szBuffer.append(L". ");
+				szBuffer.append(gDLL->getText("TXT_KEY_MISC_THEOCRACY_LOCKS_RELIGION"));
+				break;
+			}
+		}
 	}
 }
 

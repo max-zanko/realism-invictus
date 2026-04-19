@@ -173,8 +173,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_PAGANISM</Tag>
-		<English>U.N. Resolution A/RES/36/51 "Declaration on the Elimination of All Forms of Organized Religious Belief" (Global Civic - Paganism)</English>
-		<German>U.N. Resolution (Globale Staatsform - Heidentum)</German>
+		<English>U.N. Resolution A/RES/36/51 "Declaration on the Protected Status of Folk Religions" (Global Civic - Syncretism)</English>
+		<German>U.N. Resolution (Globale Staatsform - Syncretismus)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_ANIMISM</Tag>
@@ -183,8 +183,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_CIVIL_RELIGION</Tag>
-		<English>U.N. Resolution A/RES/36/53 "Declaration on the Establishment and Protection of Organized Religious Belief" (Global Civic - Civil Religion)</English>
-		<German>U.N. Resolution (Globale Staatsform - Zivilreligion)</German>
+		<English>U.N. Resolution A/RES/36/53 "Declaration on the Establishment and Protection of Organized Religious Belief" (Global Civic - Confessional State)</English>
+		<German>U.N. Resolution (Globale Staatsform - Konfessionsstaat)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_MONASTICISM</Tag>
@@ -198,18 +198,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_PACIFISM</Tag>
-		<English>U.N. Resolution A/RES/36/55 "Declaration on the Elimination of All Forms of Agression Inherent in Religion or Belief" (Global Civic - Pacifism)</English>
-		<German>U.N. Resolution (Globale Staatsform - Pazifismus)</German>
+		<English>U.N. Resolution A/RES/36/55 "Declaration on the Elimination of All Forms of Agression Inherent in Religion or Belief" (Global Civic - Toleration)</English>
+		<German>U.N. Resolution (Globale Staatsform - Toleranz)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_FREE_RELIGION</Tag>
-		<English>U.N. Resolution A/RES/36/55 "Declaration on the Elimination of All Forms of Intolerance and of Discrimination Based on Religion or Belief" (Global Civic - Free Religion)</English>
-		<German>U.N. Resolution A/RES/36/55 "Erkl&#228;rung zur Beseitigung von allen Formen der religi&#246;sen Intoleranz und Diskiminierung" (Globale Staatsform - Religionsfreiheit)</German>
+		<English>U.N. Resolution A/RES/36/55 "Declaration on the Elimination of All Forms of Intolerance and of Discrimination Based on Religion or Belief" (Global Civic - Secular State)</English>
+		<German>U.N. Resolution A/RES/36/55 "Erkl&#228;rung zur Beseitigung von allen Formen der religi&#246;sen Intoleranz und Diskiminierung" (Globale Staatsform - S&#228;kularer Staat)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_CULT_OF_PERSONNALITY</Tag>
-		<English>U.N. Resolution A/RES/36/57 "Declaration on the Highness of the Supreme Leader" (Global Civic - Cult of Personnality)</English>
-		<German>U.N. Resolution (Globale Staatsform - Kult der Pers&#246;nlichkeit)</German>
+		<English>U.N. Resolution A/RES/36/57 "Declaration on the Highness of the Supreme Leader" (Global Civic - Political Religion)</English>
+		<German>U.N. Resolution (Globale Staatsform - Politische Religion)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_SECRETARY_GENERAL</Tag>
@@ -2077,4 +2077,8 @@
 		<English>[ICON_BULLET]No [LINK=CONCEPT_MAINTENANCE]Maintenance[\LINK] for Vassal cities</English>
 		<German>[ICON_BULLET]Kein [LINK=CONCEPT_MAINTENANCE]Unterhalt[\LINK] f&#252;r Vasallenst&#228;dte</German>
 	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_MISC_THEOCRACY_LOCKS_RELIGION</Tag>
+		<English>Your Theocratic government forbids changing the state religion</English>
+	</TEXT>
 </Civ4GameText>

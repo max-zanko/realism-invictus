@@ -1081,6 +1081,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iStateReligionUnitProductionModifier = 0;
 	m_iStateReligionBuildingProductionModifier = 0;
 	m_iStateReligionFreeExperience = 0;
+	m_iStateReligionHolyCityCommerceModifier = 0;
 	m_iCapitalCityID = FFreeList::INVALID_INDEX;
 	m_iCitiesLost = 0;
 	m_iWinsVsBarbs = 0;
@@ -10201,6 +10202,17 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 		return false;
 	}
 
+	if (GC.getCivicInfo(eCivic).isRequiresStateReligion() && getStateReligion() == NO_RELIGION)
+	{
+		return false;
+	}
+
+	CivicTypes eExclusion = (CivicTypes)GC.getCivicInfo(eCivic).getCivicExclusion();
+	if (eExclusion != NO_CIVIC && isCivic(eExclusion))
+	{
+		return false;
+	}
+
 	return true;
 }
 
@@ -10409,6 +10421,15 @@ bool CvPlayer::canConvert(ReligionTypes eReligion) const
 	if (eReligion != NO_RELIGION)
 	{
 		if (!canDoReligion(eReligion))
+		{
+			return false;
+		}
+	}
+
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		CivicTypes eCurrentCivic = getCivics((CivicOptionTypes)iI);
+		if (eCurrentCivic != NO_CIVIC && GC.getCivicInfo(eCurrentCivic).isLocksReligionConversion())
 		{
 			return false;
 		}
@@ -12888,7 +12909,28 @@ void CvPlayer::changeStateReligionHappiness(int iChange)
 }
 
 
-int CvPlayer::getNonStateReligionHappiness() const 
+int CvPlayer::getStateReligionHolyCityCommerceModifier() const
+{
+	return m_iStateReligionHolyCityCommerceModifier;
+}
+
+
+void CvPlayer::changeStateReligionHolyCityCommerceModifier(int iChange)
+{
+	if (iChange != 0)
+	{
+		m_iStateReligionHolyCityCommerceModifier += iChange;
+
+		int iLoop;
+		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			pLoopCity->updateBuildingCommerce();
+		}
+	}
+}
+
+
+int CvPlayer::getNonStateReligionHappiness() const
 {
 	return m_iNonStateReligionHappiness;
 }
@@ -21430,6 +21472,7 @@ void CvPlayer::processCivics(CivicTypes eCivic, int iChange)
 	changeStateReligionUnitProductionModifier(kCivic.getStateReligionUnitProductionModifier() * iChange);
 	changeStateReligionBuildingProductionModifier(kCivic.getStateReligionBuildingProductionModifier() * iChange);
 	changeStateReligionFreeExperience(kCivic.getStateReligionFreeExperience() * iChange);
+	changeStateReligionHolyCityCommerceModifier(kCivic.getStateReligionHolyCityCommerceModifier() * iChange);
 	changeExpInBorderModifier(kCivic.getExpInBorderModifier() * iChange);
 	// MOD - START - Congestion
 	changeInsideCityCongestionThreshold(kCivic.getInsideCityCongestionThresholdChange());

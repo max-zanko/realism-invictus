@@ -268,7 +268,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_25</Tag>
-		<English>Remember that Civil Religion and especially Militancy generate unrest from non-state religions present in the city. If you consider sticking to Militancy, you might want to use inquisitors to remove non-state religions from your cities.</English>
+		<English>Remember that Confessional State and especially Militancy generate unrest from non-state religions present in the city. If you consider sticking to Militancy, you might want to use inquisitors to remove non-state religions from your cities.</English>
 		<German>Haben Sie eine Staatsreligion, sollten Sie daf&#252;r sorgen, dass diese in allen St&#228;dten Einzug h&#228;lt. &#220;berdies funktionieren religi&#246;se Staatsformen nur in St&#228;dten mit Staatsreligion.</German>
 	</TEXT>
 	<TEXT>
@@ -403,7 +403,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_8</Tag>
-		<English>Sticking to Paganism for a while can be a good thing - doubly so if you have Stonehenge, Pyramids and/or Statue of Zeus.</English>
+		<English>Sticking to Syncretism for a while can be a good thing - doubly so if you have Stonehenge, Pyramids and/or Statue of Zeus.</English>
 		<German>Halten Sie STRG gedr&#252;ckt und klicken Sie auf einen Stapel, um alle Einheiten eines Typs auszuw&#228;hlen.</German>
 	</TEXT>
 	<TEXT>
@@ -458,8 +458,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_19</Tag>
-		<English>Not all World Wonders are useful all the time; for example, you won't benefit from the Statue of Zeus if you plan on founding a religion shortly afterwards.</English>
-		<German>Dr&#252;cken Sie [P], um die Karte anzupingen und Ihren Teammitgliedern Informationen zu senden.</German>
+		<English>Adopting Theocracy requires you have a state religion and prevents from switching out of it while you run Theocracy. This includes disabling switching to civics that would cause you to lose your state religion.</English>
+		<German>Die Einf&#252;hrung einer Theokratie erfordert eine Staatsreligion und verhindert, dass diese w&#228;hrend der Laufzeit der Theokratie gewechselt werden kann. Dies schlie&#223;t auch die Deaktivierung des Wechsels zu Staatsformen ein, die zum Verlust der Staatsreligion f&#252;hren w&#252;rden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_20</Tag>

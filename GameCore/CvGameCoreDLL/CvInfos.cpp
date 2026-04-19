@@ -8225,6 +8225,7 @@ m_iWarWearinessModifier(0),
 m_iFreeSpecialist(0),
 m_iTradeRoutes(0),
 m_iTechPrereq(NO_TECH),
+m_iCivicExclusion(NO_CIVIC),
 m_iCivicPercentAnger(0),
 m_iMaxConscript(0),
 m_iStateReligionHappiness(0),
@@ -8232,6 +8233,7 @@ m_iNonStateReligionHappiness(0),
 m_iStateReligionUnitProductionModifier(0),
 m_iStateReligionBuildingProductionModifier(0),
 m_iStateReligionFreeExperience(0),
+m_iStateReligionHolyCityCommerceModifier(0),
 m_iExpInBorderModifier(0),
 // MOD - START - Congestion
 m_iInsideCityCongestionThresholdChange(0),
@@ -8267,6 +8269,9 @@ m_bNoNonStateReligionSpread(false),
 m_bCanAcquireHolyCityWithoutStateReligion(false),
 m_bCanMaintainHolyCityWithoutStateReligion(false),
 // MOD - END - Holy City Migration
+m_bRequiresStateReligion(false),
+m_bLocksReligionConversion(false),
+m_bDoublePositiveReligionAttitude(false),
 m_piYieldModifier(NULL),
 m_piCapitalYieldModifier(NULL),
 m_piTradeYieldModifier(NULL),
@@ -8527,6 +8532,11 @@ int CvCivicInfo::getTechPrereq() const
 	return m_iTechPrereq;
 }
 
+int CvCivicInfo::getCivicExclusion() const
+{
+	return m_iCivicExclusion;
+}
+
 int CvCivicInfo::getCivicPercentAnger() const
 {
 	return m_iCivicPercentAnger;
@@ -8545,6 +8555,11 @@ int CvCivicInfo::getStateReligionHappiness() const
 int CvCivicInfo::getNonStateReligionHappiness() const
 {
 	return m_iNonStateReligionHappiness;
+}
+
+int CvCivicInfo::getStateReligionHolyCityCommerceModifier() const
+{
+	return m_iStateReligionHolyCityCommerceModifier;
 }
 
 int CvCivicInfo::getStateReligionUnitProductionModifier() const
@@ -8716,6 +8731,21 @@ bool CvCivicInfo::isCanMaintainHolyCityWithoutStateReligion() const
 	return m_bCanMaintainHolyCityWithoutStateReligion;
 }
 // MOD - END - Holy City Migration
+
+bool CvCivicInfo::isRequiresStateReligion() const
+{
+	return m_bRequiresStateReligion;
+}
+
+bool CvCivicInfo::isLocksReligionConversion() const
+{
+	return m_bLocksReligionConversion;
+}
+
+bool CvCivicInfo::isDoublePositiveReligionAttitude() const
+{
+	return m_bDoublePositiveReligionAttitude;
+}
 
 const wchar* CvCivicInfo::getWeLoveTheKing()
 {
@@ -9056,6 +9086,7 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iFreeSpecialist);
 	stream->Read(&m_iTradeRoutes);
 	stream->Read(&m_iTechPrereq);
+	stream->Read(&m_iCivicExclusion);
 	stream->Read(&m_iCivicPercentAnger);
 	stream->Read(&m_iMaxConscript);
 	stream->Read(&m_iStateReligionHappiness);
@@ -9087,6 +9118,8 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bCanAcquireHolyCityWithoutStateReligion);
 	stream->Read(&m_bCanMaintainHolyCityWithoutStateReligion);
 	// MOD - END - Holy City Migration
+	stream->Read(&m_bRequiresStateReligion);
+	stream->Read(&m_bLocksReligionConversion);
 
 	// Arrays
 
@@ -9321,6 +9354,7 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iFreeSpecialist);
 	stream->Write(m_iTradeRoutes);
 	stream->Write(m_iTechPrereq);
+	stream->Write(m_iCivicExclusion);
 	stream->Write(m_iCivicPercentAnger);
 	stream->Write(m_iMaxConscript);
 	stream->Write(m_iStateReligionHappiness);
@@ -9352,6 +9386,8 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bCanAcquireHolyCityWithoutStateReligion);
 	stream->Write(m_bCanMaintainHolyCityWithoutStateReligion);
 	// MOD - END - Holy City Migration
+	stream->Write(m_bRequiresStateReligion);
+	stream->Write(m_bLocksReligionConversion);
 
 	// Arrays
 
@@ -9469,6 +9505,9 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "TechPrereq");
 	m_iTechPrereq = pXML->FindInInfoClass(szTextVal);
 
+	pXML->GetChildXmlValByName(szTextVal, "CivicExclusionType");
+	m_iCivicExclusion = pXML->FindInInfoClass(szTextVal);
+
 	pXML->GetChildXmlValByName(&m_iAnarchyLength, "iAnarchyLength");
 
 	pXML->GetChildXmlValByName(szTextVal, "Upkeep");
@@ -9526,11 +9565,15 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bCanAcquireHolyCityWithoutStateReligion, "bCanAcquireHolyCityWithoutStateReligion");
 	pXML->GetChildXmlValByName(&m_bCanMaintainHolyCityWithoutStateReligion, "bCanMaintainHolyCityWithoutStateReligion");
 	// MOD - END - Holy City Migration
+	pXML->GetChildXmlValByName(&m_bRequiresStateReligion, "bRequiresStateReligion");
+	pXML->GetChildXmlValByName(&m_bLocksReligionConversion, "bLocksReligionConversion");
+	pXML->GetChildXmlValByName(&m_bDoublePositiveReligionAttitude, "bDoublePositiveReligionAttitude");
 	pXML->GetChildXmlValByName(&m_iStateReligionHappiness, "iStateReligionHappiness");
 	pXML->GetChildXmlValByName(&m_iNonStateReligionHappiness, "iNonStateReligionHappiness");
 	pXML->GetChildXmlValByName(&m_iStateReligionUnitProductionModifier, "iStateReligionUnitProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionBuildingProductionModifier, "iStateReligionBuildingProductionModifier");
 	pXML->GetChildXmlValByName(&m_iStateReligionFreeExperience, "iStateReligionFreeExperience");
+	pXML->GetChildXmlValByName(&m_iStateReligionHolyCityCommerceModifier, "iStateReligionHolyCityCommerceModifier");
 	pXML->GetChildXmlValByName(&m_iExpInBorderModifier, "iExpInBorderModifier");
 	// MOD - START - Congestion
 	pXML->GetChildXmlValByName(&m_iInsideCityCongestionThresholdChange, "iInsideCityCongestionThresholdChange");
