@@ -130,7 +130,7 @@
 			<Description>TXT_KEY_SPECIALBUILDING_COMMUNITIES</Description>
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
-			<TechPrereq>TECH_MINORITY_RIGHTS</TechPrereq>
+			<TechPrereq>NONE</TechPrereq>
 			<TechPrereqAnyone>NONE</TechPrereqAnyone>
 			<bValid>1</bValid>
 			<bExclusive>0</bExclusive>

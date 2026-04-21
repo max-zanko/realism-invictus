@@ -244,7 +244,7 @@ Strong Against: All earlier Air Units (decisively), Strategic Bombers (slightly)
 Weak Against: Jet Fighters (very), Mobile AA, Strategic Jet Bomber, Tactical Jet Bomber (slightly), Destroyers (slightly)
 Recommended Use: A massive improvement over the experimental first Air Units, the primary importance of the Fighter is to achieve air superiority by clearing the enemy skies or defending your own, but it is also capable in reconnaissance missions and is also of some use in softening enemy ground and naval targets. It is in its day that the decisive power of aerial bombing first comes to maturity, so use Fighters to pave the way for your bombing runs and to forbid those of your enemy.</English>
 </TEXT>
-<TEXT><Tag>TXT_KEY_UNIT_JET_FIGHTER_STRATEGY</Tag>
+<TEXT><Tag>TXT_KEY_UNIT_EARLY_JET_FIGHTER_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Air Superiority 
 Category: Air Unit
 Strong Against: All propeller-driven Air Units (very), Tactical Jet Bomber, Strategic Jet Bomber 
