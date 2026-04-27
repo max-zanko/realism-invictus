@@ -272,8 +272,8 @@ class CvEventManager:
 				iPlayer = CyGame().getActivePlayer()
 				CyInterface().addMessage(iPlayer,True,30,CyInterface().getHelpString(),'',0, '', -1, -1, -1, True,True)
 				return 1
-## Platy Helpers ##	
-						
+## Platy Helpers ##
+
 			if (self.bAllowCheats):
 				# Shift - T (Debug - No MP)
 				if (theKey == int(InputTypes.KB_T)):
@@ -1789,7 +1789,16 @@ class CvEventManager:
 					# Launch Place Object Event
 					self.beginEvent( CvUtil.EventPlaceObject, (px, py) )
 					return 1
-			
+
+				elif CyInterface().getInterfaceMode() == InterfaceModeTypes.INTERFACEMODE_SIGN:
+					pPlot = CyMap().plot(px, py)
+					if not pPlot.isNone():
+						for i in xrange(CyEngine().getNumSigns()):
+							pSign = CyEngine().getSignByIndex(i)
+							if pSign.getPlayerType() == -1:
+								CyEngine().removeLandmark(pPlot)
+								return 1
+
 		if ( eventType == self.EventBack ):
 			return CvScreensInterface.handleBack(screens)
 		elif ( eventType == self.EventForward ):

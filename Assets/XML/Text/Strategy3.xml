@@ -347,7 +347,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PROPAGANDA_STRATEGY</Tag>
-		<English>This building depends on Cult of Personality, lowers war exhaustion and raises military unit production.</English>
+		<English>This building depends on Political Religion, lowers war exhaustion and raises military unit production.</English>
 		<German>H&#246;rt die Nachricht Euerer Regierung... Sie verk&#252;ndet Gro&#223;es!</German>
 	</TEXT>
 	<TEXT>
@@ -1512,7 +1512,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_COMMUNITIES_STRATEGY</Tag>
-		<English>These [COLOR_HIGHLIGHT_TEXT]Religious Community[COLOR_REVERT] buildings are only available under [COLOR_HIGHLIGHT_TEXT]Free Religion[COLOR_REVERT] civic. They give a small bonus in your cities, depending on the beliefs of their citizens.</English>
+		<English>These [COLOR_HIGHLIGHT_TEXT]Religious Community[COLOR_REVERT] buildings are only available under [COLOR_HIGHLIGHT_TEXT]Secular State[COLOR_REVERT] civic. They give a small bonus in your cities, depending on the beliefs of their citizens.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>

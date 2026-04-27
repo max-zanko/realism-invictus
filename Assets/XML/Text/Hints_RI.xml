@@ -183,7 +183,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_8</Tag>
-		<English>In Realism Invictus you may only build temples, monasteries and cathedrals of your state religion. This also means that you can't build any while running Free Religion or Cult of Personality! To compensate for that, Free Religion gets its own set of religious buildings.</English>
+		<English>In Realism Invictus you may only build temples, monasteries and cathedrals of your state religion. This also means that you can't build any while running Secular State or Political Religion! To compensate for that, Secular State gets its own set of religious buildings.</English>
 		<German>Verzweifeln Sie angesichts gro&#223;er Feindverb&#228;nde nicht. Katapulte richten zwar nichts gegen die Kavallerie aus, k&#246;nnen feindlichen Truppen aber schwere Sch&#228;den zuf&#252;gen.</German>
 	</TEXT>
 	<TEXT>
@@ -348,7 +348,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_41</Tag>
-		<English>Under Free Religion you can construct religious communities, they allow the construction of representatives that can spread religion! Note that the ability to construct communities comes later in the tech tree than the civic itself.</English>
+		<English>Under Secular State you can construct religious communities, they allow the construction of representatives that can spread religion! Note that the ability to construct communities comes later in the tech tree than the civic itself.</English>
 		<German>Weltwunder haben einzigartige Vorteile und inspirieren Ihre Untertanen. Aus diesem Grund bringen St&#228;dte, in denen Sie Weltwunder oder Nationale Wunder errichten, mehr Gro&#223;e Pers&#246;nlichkeiten hervor.</German>
 	</TEXT>
 	<TEXT>
@@ -393,12 +393,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_6</Tag>
-		<English>Founding more than one religion is generally not a very good idea - unless you plan on running Free Religion later on, and won't use Theocracy - or if you're desperate to deny its founding to your neighbors.</English>
+		<English>Founding more than one religion is generally not a very good idea - unless you plan on running Secular State later on, and won't use Theocracy - or if you're desperate to deny its founding to your neighbors.</English>
 		<German>Doppelklicken Sie auf mehrere Einheiten, um diese zu gruppieren.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_INTERFACE_7</Tag>
-		<English>Free Religion is excellent for civs that have many religions in their cities; conversely, Cult of Personality works best if there is only one (or better still, no religion at all - but that's very hard to achieve by the time it is available).</English>
+		<English>Secular State is excellent for civs that have many religions in their cities; conversely, Political Religion works best if there is only one (or better still, no religion at all - but that's very hard to achieve by the time it is available).</English>
 		<German>Halten Sie ALT gedr&#252;ckt und klicken Sie auf einen Stapel, um alle Einheiten auszuw&#228;hlen.</German>
 	</TEXT>
 	<TEXT>
@@ -738,7 +738,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_50</Tag>
-		<English>The Jail, Palace, Tavern and Castle, as well as several pagan temples, increase the number of Espionage Points the player will receive each turn.</English>
+		<English>Some buildings, such as the Jail, Palace, Tavern, as well as certain pagan temples, increase the number of Espionage Points the player will receive each turn.</English>
 		<German>Das Gerichtsgeb&#228;ude, das Gef&#228;ngnis, der Palast und das Schloss erh&#246;hen die Anzahl der Spionagepunkte, die der Besitzer in jeder Runde erh&#228;lt.</German>
 	</TEXT>
 	<TEXT>

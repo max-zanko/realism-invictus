@@ -19,6 +19,7 @@
 #include "FProfiler.h"
 #include "FVariableSystem.h"
 #include "CvInitCore.h"
+#include "SelfMod.h"
 
 #define COPY(dst, src, typeName) \
 	{ \
@@ -450,7 +451,6 @@ void CvGlobals::init()
 	};
 
 	FAssertMsg(gDLL != NULL, "Civ app needs to set gDLL");
-
 	m_VarSystem = new FVariableSystem;
 	m_asyncRand = new CvRandom;
 	m_initCore = new CvInitCore;

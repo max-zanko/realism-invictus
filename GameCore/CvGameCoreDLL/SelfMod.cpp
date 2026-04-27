@@ -6,6 +6,13 @@
 // ... and this in FAssert.h, but let's try to keep our changes local. */
 #define FErrorMsg(msg) FAssertMsg(false, msg)
 
+Civ4BeyondSwordMods::Civ4BeyondSwordMods()
+	: m_bPlotIndicatorSizePatched(false)
+	, m_bAirMissionOpacityPatched(false)
+	, m_bBuildingRenderLayerPatched(false)
+{
+}
+
 Civ4BeyondSwordMods smc::BtS_EXE;
 
 namespace
@@ -489,6 +496,96 @@ public:
 	}
 };
 
+/*	In FUN_00437920 (building sort loop), after FUN_0043d810 succeeds, EDI holds
+	the L-System scene node for the building. The unit path (FUN_00611110) calls
+	vtable slot +8 with arg 5 on its entity to set the render layer below the water
+	surface. Buildings never get this call, so they are always clipped at the waterline.
+
+	We inject the same call here via a code cave, replacing 7 bytes at 0x004379CF:
+	  004379CF  D9 47 44        FLD  dword ptr [EDI+0x44]   <- displaced
+	  004379D2  8B 54 24 64     MOV  EDX, [ESP+0x64]        <- displaced
+	with JMP to cave + 2 NOPs, and executing the displaced instructions in the cave
+	before jumping back to 0x004379D6.
+
+	Cave layout (23 bytes):
+	  8B 07           MOV  EAX, [EDI]          ; vtable ptr
+	  8B CF           MOV  ECX, EDI            ; this ptr (__thiscall)
+	  6A 05           PUSH 5                   ; render layer (below water)
+	  FF 50 08        CALL [EAX+8]             ; vtable slot +8, callee cleans arg
+	  D9 47 44        FLD  dword ptr [EDI+0x44]; displaced instr 1
+	  8B 54 24 64     MOV  EDX, [ESP+0x64]     ; displaced instr 2
+	  B8 D6 79 43 00  MOV  EAX, 0x004379D6    ; absolute return address
+	  FF E0           JMP  EAX                 ; return to after patch site       */
+class BuildingRenderLayerPatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		//	Validate 7 bytes at patch site
+		byte aExpected[] = {
+			0xD9, 0x47, 0x44,			// FLD  dword ptr [EDI+0x44]
+			0x8B, 0x54, 0x24, 0x64		// MOV  EDX, [ESP+0x64]
+		};
+		byte* pPatch = reinterpret_cast<byte*>(0x004379CF);
+		for (int i = 0; i < ARRAYSIZE(aExpected); i++)
+		{
+			if (pPatch[i] != aExpected[i])
+			{
+				char szMsg[256];
+				sprintf(szMsg,
+					"BuildingRenderLayerPatch: validation FAILED at byte %d"
+					" (expected 0x%02X, got 0x%02X)",
+					i, aExpected[i], pPatch[i]);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				FErrorMsg("BuildingRenderLayerPatch: unexpected code layout");
+				return;
+			}
+		}
+
+		//	Allocate executable code cave
+		byte* pCave = reinterpret_cast<byte*>(
+			VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+		if (pCave == NULL)
+		{
+			gDLL->logMsg("SelfMod.log", "BuildingRenderLayerPatch: VirtualAlloc FAILED");
+			FErrorMsg("BuildingRenderLayerPatch: VirtualAlloc failed");
+			return;
+		}
+
+		//	Write cave
+		int ic = 0;
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x07;			// MOV EAX, [EDI]
+		pCave[ic++] = 0x8B; pCave[ic++] = 0xCF;			// MOV ECX, EDI
+		pCave[ic++] = 0x6A; pCave[ic++] = 0x05;			// PUSH 5
+		pCave[ic++] = 0xFF; pCave[ic++] = 0x50; pCave[ic++] = 0x08;	// CALL [EAX+8]
+		pCave[ic++] = 0xD9; pCave[ic++] = 0x47; pCave[ic++] = 0x44;	// FLD [EDI+0x44]
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x54;			// MOV EDX,
+		pCave[ic++] = 0x24; pCave[ic++] = 0x64;			//   [ESP+0x64]
+		pCave[ic++] = 0xB8;								// MOV EAX,
+		*reinterpret_cast<DWORD*>(pCave + ic) = 0x004379D6;		//   0x004379D6
+		ic += 4;
+		pCave[ic++] = 0xFF; pCave[ic++] = 0xE0;			// JMP EAX
+		//	ic == 23
+
+		//	Patch original site: JMP to cave + 2 NOPs
+		if (!unprotectPage(reinterpret_cast<LPVOID>(pPatch), 7))
+		{
+			gDLL->logMsg("SelfMod.log", "BuildingRenderLayerPatch: unprotectPage FAILED");
+			VirtualFree(pCave, 0, MEM_RELEASE);
+			return;
+		}
+		INT32 iRel = static_cast<INT32>(pCave - (pPatch + 5));
+		pPatch[0] = 0xE9;
+		*reinterpret_cast<INT32*>(pPatch + 1) = iRel;
+		pPatch[5] = 0x90;  // NOP
+		pPatch[6] = 0x90;  // NOP
+
+		char szMsg[128];
+		sprintf(szMsg, "BuildingRenderLayerPatch: applied; cave at 0x%p", pCave);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+};
+
 } // (end of unnamed namespace)
 
 
@@ -503,6 +600,16 @@ void Civ4BeyondSwordMods::patchPlotIndicatorSize()
 	// (If we fail past here, there won't be a point in trying again.)
 	m_bPlotIndicatorSizePatched = true;
 	PlotIndicatorSizePatch patch(iScreenHeight);
+	patch.apply();
+}
+
+
+void Civ4BeyondSwordMods::patchBuildingRenderLayer()
+{
+	if (m_bBuildingRenderLayerPatched)
+		return;
+	m_bBuildingRenderLayerPatched = true;
+	BuildingRenderLayerPatch patch;
 	patch.apply();
 }
 

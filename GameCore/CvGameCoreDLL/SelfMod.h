@@ -8,13 +8,16 @@
 class Civ4BeyondSwordMods
 {
 public:
+	Civ4BeyondSwordMods();
 	// (Unused for now)
 	bool isPlotIndicatorSizePatched() const { return m_bPlotIndicatorSizePatched; }
 	void patchPlotIndicatorSize();
 	void patchAirMissionFigureOpacity();
+	void patchBuildingRenderLayer();
 private:
 	bool m_bPlotIndicatorSizePatched;
 	bool m_bAirMissionOpacityPatched;
+	bool m_bBuildingRenderLayerPatched;
 };
 
 namespace smc

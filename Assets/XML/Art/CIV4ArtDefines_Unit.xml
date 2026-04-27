@@ -70377,7 +70377,7 @@
 			<Type>ART_DEF_UNIT_CLOSE_AIR_SUPPORT_VIKING</Type>
 			<Button>Art/Interface/Buttons/Units/close_air_support_viking (j32 lansen).dds</Button>
 			<fScale>0.65</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/ground_attack_j32_lansen/groundattack.nif</NIF>
@@ -77745,7 +77745,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/NM_CR_WW2_France/la_galissonniere.nif</NIF>
-			<KFM>Art/Units/Destroyer/Destroyer.kfm</KFM>
+			<KFM>Art/Units/Unique/Default/NM_CR_WW2/Brooklyn.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/French/NM_CR_WW2_France/la_galissonniere.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/DestroyerShadow.nif</ShadowNIF>
@@ -79412,13 +79412,13 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BATTLESHIP_GERMAN</Type>
 			<Button>Art/Interface/Buttons/Units/battleship_german.dds</Button>
-			<fScale>0.95</fScale>
+			<fScale>1.0</fScale>
 			<fInterfaceScale>0.5</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/German/Bismarck_v2/bismark.nif</NIF>
-			<KFM>Art/Units/Unique/German/Bismarck_v2/bismark.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/German/Bismarck_v2/bismark.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/German/Bismarck_v2/battleship.nif</NIF>
+			<KFM>Art/Units/Unique/German/Bismarck_v2/battleship.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/German/Bismarck_v2/battleship.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -79569,7 +79569,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Russia/Battleship_Oktyabrskaya_Revolutsiya/Battleship.nif</NIF>
-			<KFM>Art/Units/Destroyer/Destroyer.kfm</KFM>
+			<KFM>Art/Units/Battleship/Battleship.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Russia/Battleship_Oktyabrskaya_Revolutsiya/Battleship.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BattleshipShadow.nif</ShadowNIF>
