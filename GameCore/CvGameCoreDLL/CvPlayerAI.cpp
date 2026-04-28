@@ -23699,7 +23699,7 @@ void CvPlayerAI::AI_updateStrategyHash()
 				}
 				else if (kVictory.getCityCulture() > 0)
 				{
-					if (m_iStrategyHash & AI_VICTORY_CULTURE1)
+					if (m_iVictoryStrategyHash & AI_VICTORY_CULTURE1)
 					{
 						iAchieveVictories++;
 					}

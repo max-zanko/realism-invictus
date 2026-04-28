@@ -10,6 +10,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	: m_bPlotIndicatorSizePatched(false)
 	, m_bAirMissionOpacityPatched(false)
 	, m_bBuildingRenderLayerPatched(false)
+	, m_bPlotHelpWidthPatched(false)
 {
 }
 
@@ -586,6 +587,54 @@ public:
 	}
 };
 
+/*	The plot-help panel width is set by a single PUSH imm8 instruction in the EXE.
+	The immediate byte (0x1D = 29 by default) is the panel width in character units;
+	the pixel width is approximately charUnits * (pointSize / 1.4).
+	Known addresses per EXE version (instruction address; operand is at address+1):
+	  Pre-steam BtS 3.19 / GoG : 0x00559A91
+	  Beta Steam / Steamless   : 0x0055AD51
+	The civfanatics.com/threads/693581 thread reports only one occurrence of this
+	instruction in the EXE, so the two-byte validation below is sufficient, but you
+	can harden it with surrounding context bytes found via Ghidra. */
+class PlotHelpWidthPatch : RuntimePatch
+{
+public:
+	PlotHelpWidthPatch(int iCharUnits) : m_iCharUnits(iCharUnits) {}
+	void apply() // override
+	{
+		byte const iStockVal = 0x1D;
+		byte const iNewVal = static_cast<byte>(std::max(1, std::min(m_iCharUnits, 127)));
+		if (iNewVal == iStockVal)
+			return;
+
+		byte* pInstr = NULL;
+		uint const aInstrAddresses[] = { 0x00559A91, 0x0055AD51 };
+		for (int i = 0; i < ARRAYSIZE(aInstrAddresses); i++)
+		{
+			byte* p = reinterpret_cast<byte*>(aInstrAddresses[i]);
+			if (p[0] == 0x6A && p[1] == iStockVal)
+			{
+				pInstr = p;
+				break;
+			}
+		}
+		if (pInstr == NULL)
+		{
+			FErrorMsg("PlotHelpWidthPatch: could not locate push instruction");
+			return;
+		}
+		if (!unprotectPage(reinterpret_cast<LPVOID>(pInstr + 1), 1))
+			return;
+		pInstr[1] = iNewVal;
+		char szMsg[128];
+		sprintf(szMsg, "PlotHelpWidthPatch: patched 0x1D -> 0x%02X at 0x%p",
+				iNewVal, pInstr + 1);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+private:
+	int m_iCharUnits;
+};
+
 } // (end of unnamed namespace)
 
 
@@ -610,6 +659,19 @@ void Civ4BeyondSwordMods::patchBuildingRenderLayer()
 		return;
 	m_bBuildingRenderLayerPatched = true;
 	BuildingRenderLayerPatch patch;
+	patch.apply();
+}
+
+
+void Civ4BeyondSwordMods::patchPlotHelpWidth()
+{
+	if (m_bPlotHelpWidthPatched)
+		return;
+	m_bPlotHelpWidthPatched = true;
+	int const iCharUnits = GC.getDefineINT("PLOT_HELP_WIDTH");
+	if (iCharUnits <= 0)
+		return;
+	PlotHelpWidthPatch patch(iCharUnits);
 	patch.apply();
 }
 

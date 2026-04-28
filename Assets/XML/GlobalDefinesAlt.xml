@@ -681,4 +681,8 @@
 		<DefineName>WORKER_PROTECT_RESOURCE_IMPROVEMENTS</DefineName>
 		<iDefineIntVal>1</iDefineIntVal> <!-- when 1, AI/automated workers never replace an improvement that connects a resource with one that doesn't -->
 	</Define>
+	<Define>
+		<DefineName>PLOT_HELP_WIDTH</DefineName>
+		<iDefineIntVal>48</iDefineIntVal> <!-- character units; BtS default is 29 (~290 px at font size 16); 35 gives ~350 px -->
+	</Define>
 </Civ4Defines>

@@ -14,10 +14,12 @@ public:
 	void patchPlotIndicatorSize();
 	void patchAirMissionFigureOpacity();
 	void patchBuildingRenderLayer();
+	void patchPlotHelpWidth();
 private:
 	bool m_bPlotIndicatorSizePatched;
 	bool m_bAirMissionOpacityPatched;
 	bool m_bBuildingRenderLayerPatched;
+	bool m_bPlotHelpWidthPatched;
 };
 
 namespace smc
