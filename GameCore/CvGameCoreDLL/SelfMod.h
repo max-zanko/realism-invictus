@@ -15,11 +15,13 @@ public:
 	void patchAirMissionFigureOpacity();
 	void patchBuildingRenderLayer();
 	void patchPlotHelpWidth();
+	void patchCityBucket();
 private:
 	bool m_bPlotIndicatorSizePatched;
 	bool m_bAirMissionOpacityPatched;
 	bool m_bBuildingRenderLayerPatched;
 	bool m_bPlotHelpWidthPatched;
+	bool m_bCityBucketPatched;
 };
 
 namespace smc

@@ -11,6 +11,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bAirMissionOpacityPatched(false)
 	, m_bBuildingRenderLayerPatched(false)
 	, m_bPlotHelpWidthPatched(false)
+	, m_bCityBucketPatched(false)
 {
 }
 
@@ -365,8 +366,8 @@ public:
 			// 0x4044F0 — null check:
 			0x3B, 0xC3,                            // CMP  EAX, EBX
 			0x74, 0x17,                            // JZ   0x40450B
-			// 0x4044F4 — FLD [0xB16780] (offset 0x0E: the 6 bytes we change):
-			0xD9, 0x05, 0x80, 0x67, 0xB1, 0x00,   // FLD  DWORD PTR [0x00B16780]
+			// 0x4044F4 — FLD [abs] (offset 0x0E: the 6 bytes we change):
+			0xD9, 0x05, 0x80, 0x67, 0xB1, 0x00,   // FLD  DWORD PTR [abs] (primary: 0x00B16780)
 			// 0x4044FA — vtable store:
 			0xC7, 0x00, 0x18, 0x90, 0xAE, 0x00,   // MOV  [EAX], 0AE9018h
 			// 0x404500 — FMUL / MOV ESI / FSTP:
@@ -375,30 +376,53 @@ public:
 			0xD9, 0x58, 0x04                       // FSTP DWORD PTR [EAX+4]
 		};
 		byte* pCode = reinterpret_cast<byte*>(0x004044E6);
+		bool bValidated = true;
 		for (int i = 0; i < ARRAYSIZE(aExpected); i++)
 		{
 			if (pCode[i] != aExpected[i])
 			{
-				char szMsg[256];
-				sprintf(szMsg,
-					"AirMissionFigureHidePatch: validation FAILED at byte %d"
-					" (expected 0x%02X, got 0x%02X)",
-					i, aExpected[i], pCode[i]);
-				gDLL->logMsg("SelfMod.log", szMsg);
-				FErrorMsg("Air mission figure hide patch: unexpected code layout");
+				bValidated = false;
+				break;
+			}
+		}
+		if (!bValidated)
+		{
+			/*	Needle: position-independent tail of the expected sequence
+				(FMUL/MOV/FSTP — no abs addresses). Primary location: 0x404500.
+				pCode = needle - 26 restores the base used by the patch offsets. */
+			byte aNeedle[] = {
+				0xD8, 0x64, 0x24, 0x28,  // FMUL DWORD PTR [ESP+28h]
+				0x8B, 0xF0,              // MOV  ESI, EAX
+				0xD9, 0x58, 0x04         // FSTP DWORD PTR [EAX+4]
+			};
+			int const iRange = 64 * 1024;
+			int const iLowBound = 0x00400000;
+			byte* pBase = reinterpret_cast<byte*>(0x00404500);
+			int const iSubtrahend = std::min(iRange,
+					static_cast<int>((int)pBase - iLowBound));
+			byte* pSearchStart = pBase - iSubtrahend;
+			byte* pSearchEnd   = pBase + iRange;
+			byte* pos = std::search(pSearchStart, pSearchEnd,
+					aNeedle, aNeedle + ARRAYSIZE(aNeedle));
+			if (pos == pSearchEnd)
+			{
+				FErrorMsg("AirMissionFigureHidePatch: could not locate code");
 				return;
 			}
+			pCode = pos - 26;
 		}
 		gDLL->logMsg("SelfMod.log",
 			"AirMissionFigureHidePatch: validation passed; unprotecting...");
-		//	Unprotect from 0x4044F4 (FLD site) through 0x404503 (end of FMUL):
-		if (!unprotectPage(reinterpret_cast<LPVOID>(0x004044F4), 16))
+		//	Unprotect from FLD site (pCode+0x0E) through end of FMUL (16 bytes):
+		if (!unprotectPage(reinterpret_cast<LPVOID>(pCode + 0x0E), 16))
 		{
 			gDLL->logMsg("SelfMod.log",
 				"AirMissionFigureHidePatch: unprotectPage FAILED");
 			return;
 		}
-		//	Replace FLD [0xB16780] (offset +0x0E, 6 bytes) with FLD1 + 4 NOPs:
+		//	Read the FLD source address before overwriting (for the log):
+		uint uiFLDAddr = *reinterpret_cast<uint*>(pCode + 0x10);
+		//	Replace FLD [abs] (offset +0x0E, 6 bytes) with FLD1 + 4 NOPs:
 		pCode[0x0E] = 0xD9; pCode[0x0F] = 0xE8;  // FLD1
 		pCode[0x10] = 0x90; pCode[0x11] = 0x90;  // NOP; NOP
 		pCode[0x12] = 0x90; pCode[0x13] = 0x90;  // NOP; NOP
@@ -408,10 +432,10 @@ public:
 		pCode[0x1A] = 0x90; pCode[0x1B] = 0x90;  // NOP; NOP
 		pCode[0x1C] = 0x90; pCode[0x1D] = 0x90;  // NOP; NOP
 		char szResult[128];
-		float fMult = *reinterpret_cast<float*>(0x00B16780);
+		float fMult = *reinterpret_cast<float*>(uiFLDAddr);
 		sprintf(szResult,
 			"AirMissionFigureHidePatch: patched FLD1 + NOP-FMUL;"
-			" [0xB16780]=%.4f", fMult);
+			" [0x%08X]=%.4f", uiFLDAddr, fMult);
 		gDLL->logMsg("SelfMod.log", szResult);
 	}
 };
@@ -440,19 +464,41 @@ public:
 			0xEC, 0x51, 0x38, 0x3E         // 0x3E3851EC (~0.18)
 		};
 		byte* pCode = reinterpret_cast<byte*>(0x00404011);
+		bool bValidated = true;
 		for (int i = 0; i < ARRAYSIZE(aExpected); i++)
 		{
 			if (pCode[i] != aExpected[i])
 			{
-				FErrorMsg("Air mission figure opacity patch: unexpected code layout");
-				return;
+				bValidated = false;
+				break;
 			}
 		}
+		if (!bValidated)
+		{
+			/*	All bytes are position-independent; aExpected doubles as the needle. */
+			int const iRange = 64 * 1024;
+			int const iLowBound = 0x00400000;
+			byte* pBase = reinterpret_cast<byte*>(0x00404011);
+			int const iSubtrahend = std::min(iRange,
+					static_cast<int>((int)pBase - iLowBound));
+			byte* pSearchStart = pBase - iSubtrahend;
+			byte* pSearchEnd   = pBase + iRange;
+			byte* pos = std::search(pSearchStart, pSearchEnd,
+					aExpected, aExpected + ARRAYSIZE(aExpected));
+			if (pos == pSearchEnd)
+			{
+				FErrorMsg("AirMissionFigureOpacityPatch: could not locate code");
+				return;
+			}
+			pCode = pos;
+		}
 		// Both floats live on the same 4 KB page; one unprotect call covers both.
-		if (!unprotectPage(reinterpret_cast<LPVOID>(0x0040401A), 12))
+		if (!unprotectPage(reinterpret_cast<LPVOID>(pCode + 9), 12))
 			return;
-		*reinterpret_cast<float*>(0x0040401A) = 1.0f;	// was ~0.12
-		*reinterpret_cast<float*>(0x00404022) = 1.0f;	// was ~0.18
+		*reinterpret_cast<float*>(pCode + 9)  = 1.0f;  // was ~0.12
+		*reinterpret_cast<float*>(pCode + 17) = 1.0f;  // was ~0.18
+		gDLL->logMsg("SelfMod.log",
+			"AirMissionFigureOpacityPatch: patched opacity floats to 1.0");
 	}
 };
 /*	In the PARADROP handler of FUN_00402EA0, each SAM figure is
@@ -470,20 +516,37 @@ public:
 		// Validate the MOV BYTE PTR [EAX+8], 0x1 at 0x4032F4
 		byte aExpected[] = { 0xC6, 0x40, 0x08, 0x01 };
 		byte* pInstr = reinterpret_cast<byte*>(0x004032F4);
+		bool bValidated = true;
 		for (int i = 0; i < ARRAYSIZE(aExpected); i++)
 		{
 			if (pInstr[i] != aExpected[i])
 			{
-				char szMsg[128];
-				sprintf(szMsg,
-					"AirMissionSingleFigurePatch: validation FAILED"
-					" at byte %d (expected 0x%02X, got 0x%02X)",
-					i, aExpected[i], pInstr[i]);
-				gDLL->logMsg("SelfMod.log", szMsg);
-				return;
+				bValidated = false;
+				break;
 			}
 		}
-		byte* pImmediate = reinterpret_cast<byte*>(0x004032F7);
+		if (!bValidated)
+		{
+			/*	4-byte needle; use a narrow ±8 KB window to reduce false-positive risk. */
+			int const iRange = 8 * 1024;
+			int const iLowBound = 0x00400000;
+			byte* pBase = reinterpret_cast<byte*>(0x004032F4);
+			int const iSubtrahend = std::min(iRange,
+					static_cast<int>((int)pBase - iLowBound));
+			byte* pSearchStart = pBase - iSubtrahend;
+			byte* pSearchEnd   = pBase + iRange;
+			byte* pos = std::search(pSearchStart, pSearchEnd,
+					aExpected, aExpected + ARRAYSIZE(aExpected));
+			if (pos == pSearchEnd)
+			{
+				gDLL->logMsg("SelfMod.log",
+					"AirMissionSingleFigurePatch: could not locate"
+					" MOV BYTE PTR [EAX+8],1 near 0x004032F4");
+				return;
+			}
+			pInstr = pos;
+		}
+		byte* pImmediate = pInstr + 3;
 		if (!unprotectPage(pImmediate, 1))
 		{
 			gDLL->logMsg("SelfMod.log",
@@ -491,9 +554,11 @@ public:
 			return;
 		}
 		*pImmediate = 0x00;  // lock byte 1->0: figures never hidden
-		gDLL->logMsg("SelfMod.log",
-			"AirMissionSingleFigurePatch: patched lock byte at 0x4032F7"
-			" from 0x01 to 0x00");
+		char szMsg[128];
+		sprintf(szMsg,
+			"AirMissionSingleFigurePatch: patched lock byte at 0x%p"
+			" from 0x01 to 0x00", pImmediate);
+		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 };
 
@@ -502,7 +567,7 @@ public:
 	vtable slot +8 with arg 5 on its entity to set the render layer below the water
 	surface. Buildings never get this call, so they are always clipped at the waterline.
 
-	We inject the same call here via a code cave, replacing 7 bytes at 0x004379CF:
+	We inject the same call here via a code cave, replacing 7 bytes at 0x004379CF or 0x00437DFF:
 	  004379CF  D9 47 44        FLD  dword ptr [EDI+0x44]   <- displaced
 	  004379D2  8B 54 24 64     MOV  EDX, [ESP+0x64]        <- displaced
 	with JMP to cave + 2 NOPs, and executing the displaced instructions in the cave
@@ -635,6 +700,45 @@ private:
 	int m_iCharUnits;
 };
 
+/*	DAT_00c8a5d0 holds the render bucket index used for city geometry.
+	Default value 0x10 (standard opaque pass). Writing 0x04 places city
+	geometry in the underwater render pass, making below-water building
+	portions visible through the translucent water surface.
+	This is a writable data address; no VirtualProtect is needed. */
+class CityBucketPatch
+{
+public:
+	void apply()
+	{
+		unsigned int const uiExpected = 0x10;
+		uint const aCandidates[] = { 0x00C8A5D0, 0x00C2D5C8 };
+		unsigned int* pBucket = NULL;
+		for (int i = 0; i < ARRAYSIZE(aCandidates); i++)
+		{
+			unsigned int* p = reinterpret_cast<unsigned int*>(aCandidates[i]);
+			if (*p == uiExpected)
+			{
+				pBucket = p;
+				break;
+			}
+		}
+		if (pBucket == NULL)
+		{
+			char szMsg[256];
+			sprintf(szMsg,
+				"CityBucketPatch: could not locate city bucket global"
+				" (checked 0x%08X, 0x%08X); skipping",
+				aCandidates[0], aCandidates[1]);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		*pBucket = 0x04;
+		char szMsg[128];
+		sprintf(szMsg, "CityBucketPatch: city bucket 0x10 -> 0x04 at 0x%p", pBucket);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+};
+
 } // (end of unnamed namespace)
 
 
@@ -672,6 +776,16 @@ void Civ4BeyondSwordMods::patchPlotHelpWidth()
 	if (iCharUnits <= 0)
 		return;
 	PlotHelpWidthPatch patch(iCharUnits);
+	patch.apply();
+}
+
+
+void Civ4BeyondSwordMods::patchCityBucket()
+{
+	if (m_bCityBucketPatched)
+		return;
+	m_bCityBucketPatched = true;
+	CityBucketPatch patch;
 	patch.apply();
 }
 

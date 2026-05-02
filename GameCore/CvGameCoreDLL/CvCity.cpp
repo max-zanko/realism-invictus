@@ -1,6 +1,7 @@
 // city.cpp
 
 #include "CvGameCoreDLL.h"
+#include "SelfMod.h"
 #include "CvGlobals.h"
 #include "CvCity.h"
 #include "CvArea.h"
@@ -893,33 +894,7 @@ void CvCity::setupGraphical()
 
 	CvDLLEntity::setup();
 
-	/* More memory-patch black magic! WaterClipCityBucket writes TEST_BUCKET into DAT_00c8a5d0 (city bucket global) once at first city setupGraphical.
-
-	   Bucket 0x02 puts city geometry into the underwater render pass: below-water building portions are now visible through the translucent water plane, while above-water portions render normally.
-
-	   Default city bucket is 0x10 (16 / standard opaque pass).  Default unit bucket is 0x15 (21).  Bucket 22 is a unit-special-effects override.  Bucket 2 maps to what is most likely the engine's "underwater terrain" 
-	   pass (drawn before water without depth-write, allowing water to alpha-blend on top correctly).
-
-	   This is a one-shot global write.  Persists for the session; restart Civ4 to revert.
-
-	   Log tag: "WaterClipCityBucket:".                       */
-	{
-		static const unsigned int TEST_BUCKET = 0x04;  /* no idea what specific values mean, but low values seem to work while everything above 5 doesn't */
-		static bool s_done = false;
-		if (!s_done && gDLL != NULL)
-		{
-			unsigned int* pCityBucket = (unsigned int*)0x00C8A5D0;
-			unsigned int oldVal = *pCityBucket;
-			*pCityBucket = TEST_BUCKET;
-			char szMsg[256];
-			sprintf(szMsg,
-				"WaterClipCityBucket: DAT_00c8a5d0 was "
-				"0x%08X, now 0x%08X",
-				oldVal, *pCityBucket);
-			gDLL->logMsg("SelfMod.log", szMsg);
-			s_done = true;
-		}
-	}
+	smc::BtS_EXE.patchCityBucket();
 
 	setInfoDirty(true);
 	setLayoutDirty(true);
@@ -14040,6 +14015,20 @@ void CvCity::changeFreshWaterSourceCount(int iChange)
 
 		if (bOldFreshWaterSource != isFreshWaterSource())
 		{
+			// MOD - START - Fresh Water Aquifer Irrigation Fix
+			// Update adjacent potential irrigation plots first so that farms next to
+			// this fresh water source initiate their own flood fills, propagating the
+			// irrigation chain past the first ring (mirrors CvMap::updateIrrigated
+			// on tech research and setImprovementType on the rebuild workaround).
+			for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+			{
+				CvPlot* pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+				if (pAdjacentPlot != NULL && pAdjacentPlot->isPotentialIrrigation())
+				{
+					pAdjacentPlot->updateIrrigated();
+				}
+			}
+			// MOD - END - Fresh Water Aquifer Irrigation Fix
 			plot()->updateIrrigated();
 			updateFreshWaterHealth();
 

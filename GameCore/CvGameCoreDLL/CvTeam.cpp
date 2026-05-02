@@ -1729,7 +1729,7 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, 
 			{
 				const CvTeamAI& kTeam_j = GET_TEAM(kPlayer_j.getTeam());
 
-				if (kTeam_j.isHasMet(eTeam) && !kTeam_j.isAtWar(eTeam))
+				if (bPrimaryDoW && kTeam_j.isHasMet(eTeam) && !kTeam_j.isAtWar(eTeam))
 				{
 					if (kTeam_j.AI_getAttitude(eTeam) >= ATTITUDE_PLEASED)
 					{

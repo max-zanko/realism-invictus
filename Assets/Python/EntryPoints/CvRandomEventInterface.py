@@ -798,28 +798,48 @@ def applyVolcano1(argsList):
 
 	iRuins = gc.getInfoTypeForString("IMPROVEMENT_CITY_RUINS")
 	iVolcano = gc.getInfoTypeForString("IMPROVEMENT_VOLCANO")
-	
+
+	iPlotX = kTriggeredData.iPlotX
+	iPlotY = kTriggeredData.iPlotY
+	bNewVolcano = True
+	if gc.getGame().getSorenRandNum(2, "Volcano pick existing") == 0:
+		existingVolcanoes = []
+		pPlayer = gc.getPlayer(kTriggeredData.ePlayer)
+		pCity, iter = pPlayer.firstCity(False)
+		while pCity:
+			for i in range(gc.getNUM_CITY_PLOTS()):
+				loopPlot = pCity.getCityIndexPlot(i)
+				if not loopPlot.isNone() and loopPlot.getImprovementType() == iVolcano:
+					existingVolcanoes.append(loopPlot)
+			pCity, iter = pPlayer.nextCity(iter, False)
+		if len(existingVolcanoes) > 0:
+			chosen = existingVolcanoes[gc.getGame().getSorenRandNum(len(existingVolcanoes), "Volcano pick existing plot")]
+			iPlotX = chosen.getX()
+			iPlotY = chosen.getY()
+			bNewVolcano = False
+
 	listPlots = []
 	for iDX in range(-1, 2):
 		for iDY in range(-1, 2):
-			loopPlot = plotXY(kTriggeredData.iPlotX, kTriggeredData.iPlotY, iDX, iDY)
+			loopPlot = plotXY(iPlotX, iPlotY, iDX, iDY)
 			if not loopPlot.isNone():
 				if (iDX != 0 or iDY != 0):
 					if loopPlot.getImprovementType() != -1:
 						if loopPlot.getImprovementType() != iVolcano:
 							listPlots.append(loopPlot)
-					
+
 	listRuins = []
 	## K-Mod: I don't think cottages and hamlets are big enough to leave "city ruins"
 	#listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_COTTAGE"))
 	#listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_HAMLET"))
 	listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_VILLAGE"))
 	listRuins.append(gc.getInfoTypeForString("IMPROVEMENT_TOWN"))
-	
-	gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY).setImprovementType(iVolcano)
+
+	if bNewVolcano:
+		gc.getMap().plot(iPlotX, iPlotY).setImprovementType(iVolcano)
 	print "VOLCANO PLACED"
-	print "X %d"%(kTriggeredData.iPlotX)
-	print "Y %d"%(kTriggeredData.iPlotY)	
+	print "X %d"%(iPlotX)
+	print "Y %d"%(iPlotY)
 
 	for i in range(3):
 		if len(listPlots) > 0:
@@ -851,8 +871,8 @@ def applyVolcano1(argsList):
 	listPlots = []
 	for iDX in range(-1, 2):
 		for iDY in range(-1, 2):
-			loopPlot = plotXY(kTriggeredData.iPlotX, kTriggeredData.iPlotY, iDX, iDY)
-			if not loopPlot.isNone() and not loopPlot.isWater():
+			loopPlot = plotXY(iPlotX, iPlotY, iDX, iDY)
+			if not loopPlot.isNone() and not loopPlot.isWater() and not loopPlot.isImpassable():
 				if (iDX != 0 or iDY != 0):
 					if gc.getGame().getPlotExtraYield(loopPlot.getX(), loopPlot.getY(), YieldTypes.YIELD_FOOD) == 0:
 						listPlots.append(loopPlot)

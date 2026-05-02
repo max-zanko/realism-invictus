@@ -1377,7 +1377,7 @@
 			<Type>CIVIC_ARISTOCRACY</Type>
 			<Description>TXT_KEY_CIVIC_ARISTOCRACY</Description>
 			<Civilopedia>TXT_KEY_CIVIC_ARISTOCRACY_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIVIC_VASSALAGE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_CIVIC_ARISTOCRACY_STRATEGY</Strategy>
 			<Button>Art/Interface/Buttons/Civics/aristocracy.dds</Button>
 			<TechPrereq>TECH_FEUDAL_CONTRACT</TechPrereq>
 			<iAnarchyLength>1</iAnarchyLength>
