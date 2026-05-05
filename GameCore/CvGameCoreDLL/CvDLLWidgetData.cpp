@@ -725,6 +725,10 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 		break;
 	// MOD - END - Advanced Yield and Commerce Effects
 	//K-Mod end
+
+	case WIDGET_WAR_STATUS:
+		parseWarStatusHelp(widgetDataStruct, szBuffer);
+		break;
 	}
 }
 
@@ -6164,6 +6168,232 @@ void CvDLLWidgetData::parseDescriptionHelp(CvWidgetDataStruct &widgetDataStruct,
 	default:
 		break;
 	}
+}
+
+void CvDLLWidgetData::parseWarStatusHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
+{
+	PlayerTypes eEnemy = (PlayerTypes)widgetDataStruct.m_iData1;
+	PlayerTypes eActive = GC.getGameINLINE().getActivePlayer();
+
+	if (!GET_PLAYER(eEnemy).isAlive() || eActive == NO_PLAYER)
+		return;
+
+	TeamTypes eEnemyTeam = GET_PLAYER(eEnemy).getTeam();
+	TeamTypes eActiveTeam = GET_PLAYER(eActive).getTeam();
+	CvTeamAI& kEnemyTeam = GET_TEAM(eEnemyTeam);
+	CvTeamAI& kActiveTeam = GET_TEAM(eActiveTeam);
+	// ---- Computation ----
+
+	// endWarVal for both sides
+	int iOurEndWarVal = std::max(1, kActiveTeam.AI_endWarVal(eEnemyTeam));
+	int iTheirEndWarVal = std::max(1, kEnemyTeam.AI_endWarVal(eActiveTeam));
+
+	// Least valuable enemy city (including capital) + city count
+	int iMinEnemyCityVal = 1;
+	int iEnemyCityCount = 0;
+	bool bFirstCity = true;
+	{
+		int iLoop;
+		for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+			if (kPlayer.isAlive() && kPlayer.getTeam() == eEnemyTeam)
+			{
+				CvCity* pLoopCity;
+				for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+				{
+					iEnemyCityCount++;
+					int iCityVal = GET_PLAYER(eActive).AI_cityTradeVal(pLoopCity);
+					if (bFirstCity || iCityVal < iMinEnemyCityVal)
+					{
+						iMinEnemyCityVal = iCityVal;
+						bFirstCity = false;
+					}
+				}
+			}
+		}
+	}
+
+	// Belligerence (in gold-equivalent units)
+	int iBelligerence = (iOurEndWarVal - iTheirEndWarVal) / 2;
+	CvWString szBelligerence;
+	if (iBelligerence > 0)
+		szBelligerence.Format(SETCOLR L"+%d" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"), iBelligerence);
+	else if (iBelligerence < 0)
+		szBelligerence.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT"), iBelligerence);
+	else
+		szBelligerence.Format(L"0");
+
+	// War score: N/A if enemy has only one city; otherwise normalized to least-valuable city
+	CvWString szWarScoreLine;
+	if (iEnemyCityCount <= 1)
+	{
+		szWarScoreLine = gDLL->getText("TXT_KEY_BUG_SCORE_WAR_SCORE_NA");
+	}
+	else
+	{
+		int iWarScore = std::max(-100, std::min(100, (iTheirEndWarVal - iOurEndWarVal) * 100 / iMinEnemyCityVal));
+		CvWString szWarScore;
+		if (iWarScore > 0)
+			szWarScore.Format(SETCOLR L"+%d%%" ENDCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT"), iWarScore);
+		else if (iWarScore < 0)
+			szWarScore.Format(SETCOLR L"%d%%" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"), iWarScore);
+		else
+			szWarScore.Format(L"0%%");
+		szWarScoreLine = gDLL->getText("TXT_KEY_BUG_SCORE_WAR_SCORE", szWarScore.GetCString());
+	}
+
+	// Negotiation status line
+	CvWString szNegLine;
+	if (GET_PLAYER(eEnemy).isHuman())
+	{
+		szNegLine = gDLL->getText("TXT_KEY_BUG_SCORE_WAR_HUMAN");
+	}
+	else
+	{
+		CvPlayerAI& kEnemy = GET_PLAYER(eEnemy);
+		bool bWillingToTalk = kEnemy.AI_isWillingToTalk(eActive);
+		TradeData item;
+		item.m_eItemType = TRADE_PEACE_TREATY;
+		item.m_iData = 0;
+		item.m_bOffering = false;
+		item.m_bHidden = false;
+		DenialTypes eDenial = kEnemy.getTradeDenial(eActive, item);
+		if (!bWillingToTalk)
+		{
+			int iThreshold = GC.getLeaderHeadInfo(kEnemy.getPersonalityType()).getRefuseToTalkWarThreshold();
+			int iAtWarCounter = kEnemyTeam.AI_getAtWarCounter(eActiveTeam);
+			bool bChosenWar = kEnemyTeam.AI_isChosenWar(eActiveTeam);
+			int iRefuseDuration = iThreshold * (bChosenWar ? 2 : 1);
+			int iNegEnemySuccess = 1 + kEnemyTeam.AI_getWarSuccess(eActiveTeam);
+			int iNegOurSuccess = 1 + kActiveTeam.AI_getWarSuccess(eEnemyTeam);
+			if (iNegOurSuccess > iNegEnemySuccess * 2)
+				iRefuseDuration = iRefuseDuration * (20 + (80 * iNegEnemySuccess * 2) / iNegOurSuccess) / 100;
+			int iRemaining = std::max(0, iRefuseDuration - iAtWarCounter);
+			if (iRemaining == 0)
+			{
+				const char* szKey = (eDenial == DENIAL_VICTORY)
+					? "TXT_KEY_BUG_SCORE_WAR_REFUSES_CONQUEST"
+					: "TXT_KEY_BUG_SCORE_WAR_REFUSES";
+				szNegLine.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"),
+					gDLL->getText(szKey).GetCString());
+			}
+			else
+			{
+				const char* szKey = bChosenWar
+					? "TXT_KEY_BUG_SCORE_WAR_NOT_WILLING_THEIR_WAR"
+					: "TXT_KEY_BUG_SCORE_WAR_NOT_WILLING";
+				CvWString szRemaining;
+				szRemaining.Format(L"%d", iRemaining);
+				szNegLine.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"),
+					gDLL->getText(szKey, szRemaining.GetCString()).GetCString());
+			}
+		}
+		else
+		{
+			if (eDenial == DENIAL_VICTORY)
+				szNegLine.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_WARNING_TEXT"),
+					gDLL->getText("TXT_KEY_BUG_SCORE_WAR_WILLING_REFUSES_PEACE").GetCString());
+			else
+				szNegLine.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT"),
+					gDLL->getText("TXT_KEY_BUG_SCORE_WAR_WILLING").GetCString());
+		}
+	}
+
+	// War success totals and breakdowns
+	int iEnemySuccess = kEnemyTeam.AI_getWarSuccess(eActiveTeam);
+	int iOurSuccess = kActiveTeam.AI_getWarSuccess(eEnemyTeam);
+	CvWString szOurs, szTheirs;
+	if (iOurSuccess > iEnemySuccess)
+	{
+		szOurs.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT"), iOurSuccess);
+		szTheirs.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"), iEnemySuccess);
+	}
+	else if (iEnemySuccess > iOurSuccess)
+	{
+		szOurs.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"), iOurSuccess);
+		szTheirs.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT"), iEnemySuccess);
+	}
+	else
+	{
+		szOurs.Format(L"%d", iOurSuccess);
+		szTheirs.Format(L"%d", iEnemySuccess);
+	}
+
+	int iOurBattles = kActiveTeam.AI_getWarSuccessFromBattles(eEnemyTeam);
+	int iTheirBattles = kEnemyTeam.AI_getWarSuccessFromBattles(eActiveTeam);
+	CvWString szOurBattles, szTheirBattles;
+	if (iOurBattles > iTheirBattles)
+	{
+		szOurBattles.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT"), iOurBattles);
+		szTheirBattles.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"), iTheirBattles);
+	}
+	else if (iTheirBattles > iOurBattles)
+	{
+		szOurBattles.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"), iOurBattles);
+		szTheirBattles.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT"), iTheirBattles);
+	}
+	else
+	{
+		szOurBattles.Format(L"%d", iOurBattles);
+		szTheirBattles.Format(L"%d", iTheirBattles);
+	}
+
+	int iOurCities = kActiveTeam.AI_getWarSuccessFromCities(eEnemyTeam);
+	int iTheirCities = kEnemyTeam.AI_getWarSuccessFromCities(eActiveTeam);
+	CvWString szOurCities, szTheirCities;
+	if (iOurCities > iTheirCities)
+	{
+		szOurCities.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT"), iOurCities);
+		szTheirCities.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"), iTheirCities);
+	}
+	else if (iTheirCities > iOurCities)
+	{
+		szOurCities.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"), iOurCities);
+		szTheirCities.Format(SETCOLR L"%d" ENDCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT"), iTheirCities);
+	}
+	else
+	{
+		szOurCities.Format(L"%d", iOurCities);
+		szTheirCities.Format(L"%d", iTheirCities);
+	}
+
+	// ---- Output ----
+
+	// Row 1: Belligerence
+	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_BELLIGERENCE", szBelligerence.GetCString()));
+	szBuffer.append(NEWLINE);
+
+	// Row 2: War score
+	szBuffer.append(szWarScoreLine);
+
+	// Separator between headline rows and detail rows
+	szBuffer.append(SEPARATOR);
+	szBuffer.append(NEWLINE);
+
+	// Negotiation status
+	szBuffer.append(szNegLine);
+
+	// War duration
+	szBuffer.append(NEWLINE);
+	CvWString szAtWarCounter;
+	szAtWarCounter.Format(L"%d", kEnemyTeam.AI_getAtWarCounter(eActiveTeam));
+	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_DURATION", szAtWarCounter.GetCString()));
+
+	// War success (total, then sub-items with bullet prefix)
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_SUCCESS", szOurs.GetCString(), szTheirs.GetCString()));
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_SUCCESS_BATTLES", szOurBattles.GetCString(), szTheirBattles.GetCString()));
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_SUCCESS_CITIES", szOurCities.GetCString(), szTheirCities.GetCString()));
+
+	if (!GET_PLAYER(eEnemy).isHuman())
+		GAMETEXT.getAttitudeString(szBuffer, eEnemy, eActive);
+
+	szBuffer.append(SEPARATOR);
+	szBuffer.append(NEWLINE);
+	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_HINT"));
 }
 
 void CvDLLWidgetData::parseKillDealHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)

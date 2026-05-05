@@ -142,7 +142,12 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		if (info.getAirRange() > 0):
 			szRange = localText.getText("TXT_KEY_PEDIA_RANGE", ( info.getAirRange(), ) )
 			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szRange.upper() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
-			
+
+		iPower = info.getPowerValue()
+		if iPower > 0:
+			szPower = localText.getText("TXT_KEY_PEDIA_POWER", (iPower,))
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szPower.upper() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+
 		screen.updateListBox(self.STATS_ID)
 
 	def drawRequires(self, screen, info, ePlayer):

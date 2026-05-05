@@ -182,6 +182,12 @@ public:
 	void AI_setWarSuccess(TeamTypes eIndex, int iNewValue);
 	void AI_changeWarSuccess(TeamTypes eIndex, int iChange);
 
+	int AI_getWarSuccessFromBattles(TeamTypes eIndex) const;
+	void AI_changeWarSuccessFromBattles(TeamTypes eIndex, int iChange);
+
+	int AI_getWarSuccessFromCities(TeamTypes eIndex) const;
+	void AI_changeWarSuccessFromCities(TeamTypes eIndex, int iChange);
+
 	int AI_getEnemyPeacetimeTradeValue(TeamTypes eIndex) const;
 	void AI_setEnemyPeacetimeTradeValue(TeamTypes eIndex, int iNewValue);
 	void AI_changeEnemyPeacetimeTradeValue(TeamTypes eIndex, int iChange);
@@ -243,6 +249,8 @@ protected:
 	int* m_aiDefensivePactCounter;
 	int* m_aiShareWarCounter;
 	int* m_aiWarSuccess;
+	int* m_aiWarSuccessFromBattles;
+	int* m_aiWarSuccessFromCities;
 	int* m_aiEnemyPeacetimeTradeValue;
 	int* m_aiEnemyPeacetimeGrantValue;
 	// MOD - START - Border Statistics Cache

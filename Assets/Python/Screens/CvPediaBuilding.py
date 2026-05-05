@@ -131,6 +131,11 @@ class CvPediaBuilding(CvPediaPage.CvPediaPage):
 				szCost = localText.getText("TXT_KEY_PEDIA_COST", (gc.getPlayer(ePlayer).getBuildingProductionNeeded(self.eBuilding),))
 			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szCost.upper() + u" %c" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
 
+		iPower = info.getPowerValue()
+		if iPower > 0:
+			szPower = localText.getText("TXT_KEY_PEDIA_POWER", (iPower,))
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szPower.upper() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+
 		for k in range(YieldTypes.NUM_YIELD_TYPES):
 			iYieldChange = info.getYieldChange(k)
 			if (iYieldChange != 0):

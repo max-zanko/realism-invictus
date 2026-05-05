@@ -238,7 +238,7 @@ class Scoreboard:
 		self._set(CITIES, smallText(value))
 		
 	def setWar(self):
-		self._set(WAR, WAR_ICON)
+		self._set(WAR, WAR_ICON, (WidgetTypes.WIDGET_WAR_STATUS, self._currPlayerScore.getID(), -1))
 		
 	def setPeace(self):
 		self._set(WAR, PEACE_ICON, self._getDealWidget(TradeableItems.TRADE_PEACE_TREATY))

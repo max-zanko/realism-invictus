@@ -111,4 +111,8 @@
 		<German>Doktrinen und Traditionen</German>
 	</TEXT>
 	<!-- MOD - END - Doctrines -->
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_POWER</Tag>
+		<English>Military Power: %d1</English>
+	</TEXT>
 </Civ4GameText>

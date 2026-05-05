@@ -56,6 +56,8 @@ CvTeamAI::CvTeamAI()
 	m_aiDefensivePactCounter = new int[MAX_TEAMS];
 	m_aiShareWarCounter = new int[MAX_TEAMS];
 	m_aiWarSuccess = new int[MAX_TEAMS];
+	m_aiWarSuccessFromBattles = new int[MAX_TEAMS];
+	m_aiWarSuccessFromCities = new int[MAX_TEAMS];
 	m_aiEnemyPeacetimeTradeValue = new int[MAX_TEAMS];
 	m_aiEnemyPeacetimeGrantValue = new int[MAX_TEAMS];
 	m_aeWarPlan = new WarPlanTypes[MAX_TEAMS];
@@ -79,6 +81,8 @@ CvTeamAI::~CvTeamAI()
 	SAFE_DELETE_ARRAY(m_aiDefensivePactCounter);
 	SAFE_DELETE_ARRAY(m_aiShareWarCounter);
 	SAFE_DELETE_ARRAY(m_aiWarSuccess);
+	SAFE_DELETE_ARRAY(m_aiWarSuccessFromBattles);
+	SAFE_DELETE_ARRAY(m_aiWarSuccessFromCities);
 	SAFE_DELETE_ARRAY(m_aiEnemyPeacetimeTradeValue);
 	SAFE_DELETE_ARRAY(m_aiEnemyPeacetimeGrantValue);
 	// MOD - START - Border Statistics Cache
@@ -130,6 +134,8 @@ void CvTeamAI::AI_reset(bool bConstructor)
 		m_aiDefensivePactCounter[iI] = 0;
 		m_aiShareWarCounter[iI] = 0;
 		m_aiWarSuccess[iI] = 0;
+		m_aiWarSuccessFromBattles[iI] = 0;
+		m_aiWarSuccessFromCities[iI] = 0;
 		m_aiEnemyPeacetimeTradeValue[iI] = 0;
 		m_aiEnemyPeacetimeGrantValue[iI] = 0;
 		// MOD - START - Border Statistics Cache
@@ -149,6 +155,8 @@ void CvTeamAI::AI_reset(bool bConstructor)
 			kLoopTeam.m_aiDefensivePactCounter[getID()] = 0;
 			kLoopTeam.m_aiShareWarCounter[getID()] = 0;
 			kLoopTeam.m_aiWarSuccess[getID()] = 0;
+			kLoopTeam.m_aiWarSuccessFromBattles[getID()] = 0;
+			kLoopTeam.m_aiWarSuccessFromCities[getID()] = 0;
 			kLoopTeam.m_aiEnemyPeacetimeTradeValue[getID()] = 0;
 			kLoopTeam.m_aiEnemyPeacetimeGrantValue[getID()] = 0;
 			// MOD - START - Border Statistics Cache
@@ -4651,6 +4659,11 @@ void CvTeamAI::AI_setWarSuccess(TeamTypes eIndex, int iNewValue)
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
 	m_aiWarSuccess[eIndex] = iNewValue;
+	if (iNewValue == 0)
+	{
+		m_aiWarSuccessFromBattles[eIndex] = 0;
+		m_aiWarSuccessFromCities[eIndex] = 0;
+	}
 	FAssert(AI_getWarSuccess(eIndex) >= 0);
 }
 
@@ -4658,6 +4671,40 @@ void CvTeamAI::AI_setWarSuccess(TeamTypes eIndex, int iNewValue)
 void CvTeamAI::AI_changeWarSuccess(TeamTypes eIndex, int iChange)
 {
 	AI_setWarSuccess(eIndex, (AI_getWarSuccess(eIndex) + iChange));
+}
+
+
+int CvTeamAI::AI_getWarSuccessFromBattles(TeamTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_aiWarSuccessFromBattles[eIndex];
+}
+
+
+void CvTeamAI::AI_changeWarSuccessFromBattles(TeamTypes eIndex, int iChange)
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	m_aiWarSuccessFromBattles[eIndex] += iChange;
+	FAssert(m_aiWarSuccessFromBattles[eIndex] >= 0);
+}
+
+
+int CvTeamAI::AI_getWarSuccessFromCities(TeamTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_aiWarSuccessFromCities[eIndex];
+}
+
+
+void CvTeamAI::AI_changeWarSuccessFromCities(TeamTypes eIndex, int iChange)
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < MAX_TEAMS, "eIndex is expected to be within maximum bounds (invalid Index)");
+	m_aiWarSuccessFromCities[eIndex] += iChange;
+	FAssert(m_aiWarSuccessFromCities[eIndex] >= 0);
 }
 
 
@@ -4891,6 +4938,8 @@ void CvTeamAI::read(FDataStreamBase* pStream)
 	pStream->Read(MAX_TEAMS, m_aiDefensivePactCounter);
 	pStream->Read(MAX_TEAMS, m_aiShareWarCounter);
 	pStream->Read(MAX_TEAMS, m_aiWarSuccess);
+	pStream->Read(MAX_TEAMS, m_aiWarSuccessFromBattles);
+	pStream->Read(MAX_TEAMS, m_aiWarSuccessFromCities);
 	pStream->Read(MAX_TEAMS, m_aiEnemyPeacetimeTradeValue);
 	pStream->Read(MAX_TEAMS, m_aiEnemyPeacetimeGrantValue);
 
@@ -4923,6 +4972,8 @@ void CvTeamAI::write(FDataStreamBase* pStream)
 	pStream->Write(MAX_TEAMS, m_aiDefensivePactCounter);
 	pStream->Write(MAX_TEAMS, m_aiShareWarCounter);
 	pStream->Write(MAX_TEAMS, m_aiWarSuccess);
+	pStream->Write(MAX_TEAMS, m_aiWarSuccessFromBattles);
+	pStream->Write(MAX_TEAMS, m_aiWarSuccessFromCities);
 	pStream->Write(MAX_TEAMS, m_aiEnemyPeacetimeTradeValue);
 	pStream->Write(MAX_TEAMS, m_aiEnemyPeacetimeGrantValue);
 

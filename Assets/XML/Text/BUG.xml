@@ -1564,5 +1564,65 @@
 		<Tag>TXT_KEY_NOT_A_VICTORY</Tag>
 		<English>(not a victory)</English>
 		<German>(kein Sieg)</German>
-	</TEXT>	
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_HUMAN</Tag>
+		<English>Human player</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_REFUSES_CONQUEST</Tag>
+		<English>Refuses to negotiate (conquest/domination victory)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_REFUSES</Tag>
+		<English>Refuses to negotiate</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_NOT_WILLING</Tag>
+		<English>Not willing to negotiate for %s1 more turns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_NOT_WILLING_THEIR_WAR</Tag>
+		<English>Not willing to negotiate for %s1 more turns (their war)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_WILLING_REFUSES_PEACE</Tag>
+		<English>Willing to talk, but refuses peace (conquest/domination)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_WILLING</Tag>
+		<English>Willing to negotiate peace</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_DURATION</Tag>
+		<English>War duration: %s1 turns</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_SUCCESS</Tag>
+		<English>War success - Ours: %s1  Theirs: %s2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_SUCCESS_BATTLES</Tag>
+		<English>[ICON_BULLET]From battles: Ours: %s1  Theirs: %s2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_SUCCESS_CITIES</Tag>
+		<English>[ICON_BULLET]From cities: Ours: %s1  Theirs: %s2</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_BELLIGERENCE</Tag>
+		<English>[BOLD]Belligerence: %s1[\BOLD]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_SCORE</Tag>
+		<English>[BOLD]War score: %s1[\BOLD]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_SCORE_NA</Tag>
+		<English>[BOLD]War score: N/A (one city)[\BOLD]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_HINT</Tag>
+		<English>1 belligerence = willingness to give/ask 1 gold; [NEWLINE]100% war score = willingness to give away least valuable city</English>
+	</TEXT>
 </Civ4GameText>

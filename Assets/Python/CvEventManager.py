@@ -588,7 +588,7 @@ class CvEventManager:
 			if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_AGGRESSIVE_AI):
 				iResearchModifier -= 10				
 			if gc.getMap().getMapScriptName().endswith("Triassic Period Earth Map Scenario.CivBeyondSwordWBSave"):
-				iResearchModifier -= 5
+				iResearchModifier += 5
 			if gc.getMap().getMapScriptName().endswith("Crusades Historical Scenario.CivBeyondSwordWBSave"):
 				iResearchModifier -= 30
 			if gc.getMap().getMapScriptName().endswith("RI Huge World Map Scenario.CivBeyondSwordWBSave"):
