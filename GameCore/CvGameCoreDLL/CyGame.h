@@ -335,6 +335,7 @@ public:
 	int getNuclearWinterLevel() const;
 	// MOD - END - Better Nukes
 	int getSeparatismEra() const;
+	void setWarFlagMode(bool bWar);
 protected:
 	CvGame* m_pGame;
 };

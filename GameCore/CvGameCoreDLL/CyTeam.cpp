@@ -6,6 +6,7 @@
 #include "CyTeam.h"
 #include "CyArea.h"
 #include "CvTeam.h"
+#include "CvTeamAI.h"
 
 CyTeam::CyTeam() : m_pTeam(NULL)
 {
@@ -1069,4 +1070,9 @@ int CyTeam::AI_getAtPeaceCounter(int /*TeamTypes*/ eTeam) const
 int CyTeam::AI_getWarSuccess(int /*TeamTypes*/ eIndex) const
 {
 	return m_pTeam ? m_pTeam->AI_getWarSuccess((TeamTypes)eIndex) : -1;
+}
+
+int CyTeam::AI_endWarVal(int /*TeamTypes*/ eTeam) const
+{
+	return m_pTeam ? ((CvTeamAI*)m_pTeam)->AI_endWarVal((TeamTypes)eTeam) : 0;
 }

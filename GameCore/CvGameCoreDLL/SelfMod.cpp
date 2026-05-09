@@ -12,10 +12,18 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bBuildingRenderLayerPatched(false)
 	, m_bPlotHelpWidthPatched(false)
 	, m_bCityBucketPatched(false)
+	, m_bFlagArtKeyPatched(false)
 {
 }
 
 Civ4BeyondSwordMods smc::BtS_EXE;
+
+/*	One mutable buffer per era.  After patchFlagArtKey() succeeds the EXE's
+	era-selector function reads from these buffers instead of its own .rdata
+	literals, so setWarFlagKey() can swap all three on the fly. */
+static char g_flagArtAncient[64]  = "ART_UNITGROUP_FLAG_ANCIENT";
+static char g_flagArtMedieval[64] = "ART_UNITGROUP_FLAG_MEDIEVAL";
+static char g_flagArtModern[64]   = "ART_UNITGROUP_FLAG_MODERN";
 
 namespace
 {
@@ -739,6 +747,92 @@ public:
 	}
 };
 
+/*	FUN_00602050 in Civ4BeyondSword.exe selects the flag NIF art key based on the player's era.  Each of the three era branches contains a PUSH imm32 instruction whose 4-byte immediate is the address of the string literal
+	in .rdata.  We replace all three immediates with the addresses of our mutable per-era buffers so setWarFlagKey() can swap every era at once.
+
+	All instructions are PUSH imm32 (opcode 0x68), so the patch site for each entry is always xref + 1 (the immediate field).
+	
+	Currently used in war indicators in the UI - the flags there would have a long pole at the bottom if not patched.
+
+	Era order in the arrays below: 0 = ANCIENT, 1 = MEDIEVAL, 2 = MODERN.
+
+	V1 (GoG / non-Steam BtS 3.19):
+	  ANCIENT  xref 0x006020C2  str 0x00CA961C
+	  MEDIEVAL xref 0x006020AC  str 0x00CA9638
+	  MODERN   xref 0x0060207F  str 0x00CA9654
+	V2 (Steam / beta Steam):
+	  ANCIENT  xref 0x00601F02  str 0x00C4C65C
+	  MEDIEVAL xref 0x00601EEC  str 0x00C4C678
+	  MODERN   xref 0x00601EBF  str 0x00C4C694  */
+class FlagArtKeyPatch : public RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		// Parallel arrays — avoid local-struct / ARRAYSIZE template issues on MSVC2010
+		static const DWORD kXrefsV1[3] = { 0x006020C2u, 0x006020ACu, 0x0060207Fu };
+		static const DWORD kStrsV1[3]  = { 0x00CA961Cu, 0x00CA9638u, 0x00CA9654u };
+		static const DWORD kXrefsV2[3] = { 0x00601F02u, 0x00601EECu, 0x00601EBFu };
+		static const DWORD kStrsV2[3]  = { 0x00C4C65Cu, 0x00C4C678u, 0x00C4C694u };
+		static const char* const kNames[3] = { "ANCIENT", "MEDIEVAL", "MODERN" };
+		char* const kBufs[3] = { g_flagArtAncient, g_flagArtMedieval, g_flagArtModern };
+
+		// Detect EXE version via the MEDIEVAL entry (idx 1); patch site = xref + 1
+		const DWORD* kXrefs = NULL;
+		const DWORD* kStrs  = NULL;
+		int iVersion = -1;
+		if (*reinterpret_cast<DWORD*>(kXrefsV1[1] + 1) == kStrsV1[1])
+		{
+			kXrefs = kXrefsV1; kStrs = kStrsV1; iVersion = 1;
+		}
+		else if (*reinterpret_cast<DWORD*>(kXrefsV2[1] + 1) == kStrsV2[1])
+		{
+			kXrefs = kXrefsV2; kStrs = kStrsV2; iVersion = 2;
+		}
+
+		if (!kXrefs)
+		{
+			gDLL->logMsg("SelfMod.log",
+				"FlagArtKeyPatch: EXE version not recognised; aborting");
+			return;
+		}
+
+		char szMsg[256];
+		sprintf(szMsg, "FlagArtKeyPatch: V%d detected", iVersion);
+		gDLL->logMsg("SelfMod.log", szMsg);
+
+		for (int e = 0; e < 3; ++e)
+		{
+			DWORD* pSite = reinterpret_cast<DWORD*>(kXrefs[e] + 1);
+
+			if (*pSite != kStrs[e])
+			{
+				sprintf(szMsg,
+					"FlagArtKeyPatch: %s validation FAILED"
+					" (expected 0x%08X at 0x%p, got 0x%08X)",
+					kNames[e], kStrs[e], pSite, *pSite);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				continue;
+			}
+
+			if (!unprotectPage(reinterpret_cast<LPVOID>(pSite), sizeof(DWORD)))
+			{
+				sprintf(szMsg, "FlagArtKeyPatch: unprotectPage FAILED for %s", kNames[e]);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				continue;
+			}
+
+			*pSite = reinterpret_cast<DWORD>(kBufs[e]);
+			FlushInstructionCache(GetCurrentProcess(), pSite, sizeof(DWORD));
+
+			sprintf(szMsg,
+				"FlagArtKeyPatch: %s xref+1 at 0x%p (was 0x%08X) -> buffer 0x%p",
+				kNames[e], pSite, kStrs[e], kBufs[e]);
+			gDLL->logMsg("SelfMod.log", szMsg);
+		}
+	}
+};
+
 } // (end of unnamed namespace)
 
 
@@ -802,4 +896,24 @@ void Civ4BeyondSwordMods::patchAirMissionFigureOpacity()
 	opacityPatch.apply();
 	AirMissionSingleFigurePatch singleFigurePatch;
 	singleFigurePatch.apply();
+}
+
+
+void Civ4BeyondSwordMods::patchFlagArtKey()
+{
+	if (m_bFlagArtKeyPatched)
+		return;
+	m_bFlagArtKeyPatched = true;
+	FlagArtKeyPatch patch;
+	patch.apply();
+}
+
+
+void Civ4BeyondSwordMods::setWarFlagKey(bool bWar)
+{
+	if (!m_bFlagArtKeyPatched)
+		return;
+	strcpy(g_flagArtAncient,  bWar ? "ART_UNITGROUP_FLAG_ANCIENT_WAR"  : "ART_UNITGROUP_FLAG_ANCIENT");
+	strcpy(g_flagArtMedieval, bWar ? "ART_UNITGROUP_FLAG_MEDIEVAL_WAR" : "ART_UNITGROUP_FLAG_MEDIEVAL");
+	strcpy(g_flagArtModern,   bWar ? "ART_UNITGROUP_FLAG_MODERN_WAR"   : "ART_UNITGROUP_FLAG_MODERN");
 }

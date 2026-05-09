@@ -365,11 +365,21 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__BIGGERLOWERRIGHT_TEXT</Tag>
 		<English>Bigger lower right panel</English>
-		<German>Einfache [Umschalt]-Einheitenauswahl</German>
+		<German>Gr&#246;&#223;eres unteres rechtes Bedienfeld</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__BIGGERLOWERRIGHT_HOVER</Tag>
 		<English>When checked, increases the height of lower right panel to match that of the minimap.</English>
-		<German>Beim Einheitenausw&#228;hlen unter Gedr&#252;ckthalten der [Umschalt]-Taste wird immer nur eine Einheit zus&#228;tzlich ausgew&#228;hlt.</German>
+		<German>Wenn diese Option aktiviert ist, wird die H&#246;he des unteren rechten Bedienfelds an die H&#246;he der Minikarte angepasst.</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__WARINDICATORS_TEXT</Tag>
+		<English>Display war indicators</English>
+		<German>Kriegsindikatoren anzeigen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__WARINDICATORS_HOVER</Tag>
+		<English>When checked, displays the icons for each active war in the upper right corner.</English>
+		<German>Wenn diese Option aktiviert ist, werden in der oberen rechten Ecke die Symbole f&#252;r jeden aktiven Krieg angezeigt.</German>
+	</TEXT>		
 </Civ4GameText>

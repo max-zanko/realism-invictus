@@ -261,6 +261,7 @@ public:
 	int AI_getAtWarCounter(int /*TeamTypes*/ eTeam) const;
 	int AI_getAtPeaceCounter(int /*TeamTypes*/ eTeam) const;
 	int AI_getWarSuccess(int /*TeamTypes*/ eIndex) const;
+	int AI_endWarVal(int /*TeamTypes*/ eTeam) const;
 
 protected:
 

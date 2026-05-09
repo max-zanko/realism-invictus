@@ -4,6 +4,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CyGame.h"
+#include "SelfMod.h"
 #include "CvGameAI.h"
 #include "CyGlobalContext.h"
 #include "CyPlayer.h"
@@ -1406,4 +1407,9 @@ int CyGame::getNuclearWinterLevel() const
 int CyGame::getSeparatismEra() const
 {
 	return (NULL != m_pGame ? m_pGame->getSeparatismEra() : -1);
+}
+
+void CyGame::setWarFlagMode(bool bWar)
+{
+	smc::BtS_EXE.setWarFlagKey(bWar);
 }

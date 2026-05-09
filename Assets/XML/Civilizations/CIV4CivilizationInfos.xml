@@ -1675,10 +1675,6 @@
 					<UnitType>UNIT_HUSSAR_ARMENIA</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
-					<UnitType>UNIT_LEVY_EUROPEAN</UnitType>
-				</Unit>
-				<Unit>
 					<UnitClassType>UNITCLASS_IRREGULARS</UnitClassType>
 					<UnitType>UNIT_IRREGULARS_EUROPE</UnitType>
 				</Unit>
@@ -9782,6 +9778,10 @@
 					<UnitType>UNIT_MILITIA_MIDEAST</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
+					<UnitType>UNIT_LEVY_MEDI</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_HYAPIST</UnitClassType>
 					<UnitType>UNIT_HYAPIST_GREECE</UnitType>
 				</Unit>
@@ -16581,6 +16581,10 @@
 					<UnitClassType>UNITCLASS_CRUSADER</UnitClassType>
 					<UnitType>UNIT_CRUSADER_STJOHN</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
+					<UnitType>UNIT_LEVY_MEDI</UnitType>
+				</Unit>				
 				<Unit>
 					<UnitClassType>UNITCLASS_IRREGULARS</UnitClassType>
 					<UnitType>UNIT_IRREGULARS_ROME</UnitType>

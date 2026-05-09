@@ -2537,7 +2537,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AXEMAN_VIKING</Tag>
-		<English>Axeman (Nordic)</English>
+		<English>Axeman (Vendel)</English>
 		<German>
 			<Text>Nordischer Axtk&#228;mpfer</Text>
 			<Gender>Male</Gender>
@@ -4287,6 +4287,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_LEVY_MEDI</Tag>
+		<English>Levy (Mediterranean)</English>
+		<German>
+			<Text>Mittelmeerrekrut</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_LEVY_ISRAEL</Tag>
 		<English>Levy (Jewish)</English>
 		<German>
@@ -4441,7 +4450,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LEVY_NORDIC</Tag>
-		<English>Levy (Nordic)</English>
+		<English>Levy (Bondi)</English>
 		<German>
 			<Text>Nordischer Rekrut</Text>
 			<Gender>Male</Gender>

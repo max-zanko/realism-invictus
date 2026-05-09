@@ -120,7 +120,12 @@
 			<!-- Bigger lower right panel -->	
 			<option id="BiggerLowerRight" key="Bigger Lower Right Panel"
 					type="boolean" default="False"
-					get="isBiggerLowerRight" dirtyBit="InfoPane"/>			
+					get="isBiggerLowerRight" dirtyBit="InfoPane"/>	
+
+			<!-- War indicators -->	
+			<option id="WarIndicators" key="Display War Indicators"
+					type="boolean" default="True"
+					get="isWarIndicators" dirtyBit="MiscButtons"/>							
 		</section>
 	</options>
 	

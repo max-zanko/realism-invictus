@@ -161,6 +161,13 @@
 			<KFM>Art/Units/Flags/Ancient_Flag.kfm</KFM>
 		</MiscArtInfo>
 		<MiscArtInfo>
+			<Type>ART_UNITGROUP_FLAG_ANCIENT_WAR</Type>
+			<Path>None</Path>
+			<fScale>0.8</fScale>
+			<NIF>Art/Units/Flags_war/Ancient_Flag.nif</NIF>
+			<KFM>Art/Units/Flags_War/Ancient_Flag.kfm</KFM>
+		</MiscArtInfo>		
+		<MiscArtInfo>
 			<Type>ART_UNITGROUP_FLAG_MEDIEVAL</Type>
 			<Path>None</Path>
 			<fScale>0.8</fScale>
@@ -168,12 +175,26 @@
 			<KFM>Art/Units/Flags/Medieval_Flag.kfm</KFM>
 		</MiscArtInfo>
 		<MiscArtInfo>
+			<Type>ART_UNITGROUP_FLAG_MEDIEVAL_WAR</Type>
+			<Path>None</Path>
+			<fScale>0.8</fScale>
+			<NIF>Art/Units/Flags_War/Medieval_Flag.nif</NIF>
+			<KFM>Art/Units/Flags_War/Medieval_Flag.kfm</KFM>
+		</MiscArtInfo>		
+		<MiscArtInfo>
 			<Type>ART_UNITGROUP_FLAG_MODERN</Type>
 			<Path>None</Path>
 			<fScale>0.8</fScale>
 			<NIF>Art/Units/Flags/Modern_Flag.nif</NIF>
 			<KFM>Art/Units/Flags/Modern_Flag.kfm</KFM>
 		</MiscArtInfo>
+		<MiscArtInfo>
+			<Type>ART_UNITGROUP_FLAG_MODERN_WAR</Type>
+			<Path>None</Path>
+			<fScale>0.8</fScale>
+			<NIF>Art/Units/Flags_war/Modern_Flag.nif</NIF>
+			<KFM>Art/Units/Flags_War/Modern_Flag.kfm</KFM>
+		</MiscArtInfo>		
 		<MiscArtInfo>
 			<Type>ART_UNITGROUP_FLAG_GLOW</Type>
 			<Path>None</Path>

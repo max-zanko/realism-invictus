@@ -636,6 +636,10 @@
 					<UnitType>UNIT_LATE_SWORDSMAN_PORTUGAL</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
+					<UnitType>UNIT_LEVY_MEDI</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_MACEMAN</UnitClassType>
 					<UnitType>UNIT_MACEMAN_PORTUGAL</UnitType>
 				</Unit>
@@ -6215,6 +6219,10 @@
 					<UnitType>UNIT_FOOT_KNIGHT_PORTUGAL</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
+					<UnitType>UNIT_LEVY_MEDI</UnitType>
+				</Unit>					
+				<Unit>
 					<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
 					<UnitType>UNIT_SPEARMAN_PORTUGAL</UnitType>
 				</Unit>
@@ -8115,6 +8123,10 @@
 					<UnitClassType>UNITCLASS_IRREGULARS</UnitClassType>
 					<UnitType>UNIT_IRREGULARS_ROME</UnitType>
 				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_LEVY</UnitClassType>
+					<UnitType>UNIT_LEVY_MEDI</UnitType>
+				</Unit>					
 				<Unit>
 					<UnitClassType>UNITCLASS_PARAMILITARY</UnitClassType>
 					<UnitType>UNIT_PARAMILITARY_EUROPE</UnitType>

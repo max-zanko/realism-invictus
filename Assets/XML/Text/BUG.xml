@@ -1568,61 +1568,116 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_HUMAN</Tag>
 		<English>Human player</English>
+		<German>Mensch</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_REFUSES_CONQUEST</Tag>
 		<English>Refuses to negotiate (conquest/domination victory)</English>
+		<German>Verweigert Verhandlungen (Erob.-/Dominanzssieg)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_REFUSES</Tag>
 		<English>Refuses to negotiate</English>
+		<German>Verweigert Verhandlungen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_NOT_WILLING</Tag>
 		<English>Not willing to negotiate for %s1 more turns</English>
+		<German>Nicht verhandlungsbereit für %s1 weitere Runden</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_NOT_WILLING_THEIR_WAR</Tag>
 		<English>Not willing to negotiate for %s1 more turns (their war)</English>
+		<German>Nicht verhandlungsbereit für %s1 weitere Runden (ihr Krieg)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_WILLING_REFUSES_PEACE</Tag>
 		<English>Willing to talk, but refuses peace (conquest/domination)</English>
+		<German>Gesprächsbereit, verweigert jedoch Frieden (Erob./Dominanz)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_WILLING</Tag>
 		<English>Willing to negotiate peace</English>
+		<German>Bereit, Frieden zu verhandeln</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_DURATION</Tag>
 		<English>War duration: %s1 turns</English>
+		<German>Kriegsdauer: %s1 Runden</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_SUCCESS</Tag>
 		<English>War success - Ours: %s1  Theirs: %s2</English>
+		<German>Kriegserfolg - Unser: %s1  Ihrer: %s2</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_SUCCESS_BATTLES</Tag>
 		<English>[ICON_BULLET]From battles: Ours: %s1  Theirs: %s2</English>
+		<German>[ICON_BULLET]Aus Schlachten: Unser: %s1  Ihrer: %s2</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_SUCCESS_CITIES</Tag>
 		<English>[ICON_BULLET]From cities: Ours: %s1  Theirs: %s2</English>
+		<German>[ICON_BULLET]Aus Städten: Unser: %s1  Ihrer: %s2</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_BELLIGERENCE</Tag>
 		<English>[BOLD]Belligerence: %s1[\BOLD]</English>
+		<German>[BOLD]Kriegslust: %s1[\BOLD]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_SCORE</Tag>
 		<English>[BOLD]War score: %s1[\BOLD]</English>
+		<German>[BOLD]Kriegswertung: %s1[\BOLD]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_SCORE_NA</Tag>
 		<English>[BOLD]War score: N/A (one city)[\BOLD]</English>
+		<German>[BOLD]Kriegswertung: N/V (eine Stadt)[\BOLD]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_HINT</Tag>
 		<English>1 belligerence = willingness to give/ask 1 gold; [NEWLINE]100% war score = willingness to give away least valuable city</English>
+		<German>1 Kriegslust = Bereitschaft, 1 Gold zu geben/fordern; [NEWLINE]100% Kriegswertung = Bereitschaft, die am wenigsten wertvolle Stadt abzugeben</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_WILLING</Tag>
+		<English>Willing to capitulate</English>
+		<German>Bereit zu kapitulieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_JOKING</Tag>
+		<English>Not beaten enough to capitulate (war success gap: +%s1)</English>
+		<German>Noch nicht genug geschlagen zum Kapitulieren (Kriegserfolg-Lücke: +%s1)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_POWER_US</Tag>
+		<English>Too powerful to capitulate (power ratio: %s1%% of threshold)</English>
+		<German>Zu mächtig zum Kapitulieren (Machtverhältnis: %s1%% des Schwellenwerts)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_ENEMIES</Tag>
+		<English>Your enemies make capitulation too risky</English>
+		<German>Eure Feinde machen Kapitulation zu riskant</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_VICTORY</Tag>
+		<English>Close to winning alone</English>
+		<German>Nahe daran, allein zu siegen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_POWER_YOU</Tag>
+		<English>You threaten a domination victory</English>
+		<German>Ihr bedroht einen Dominanzsieg</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_NO_PEACE</Tag>
+		<English>Cannot break existing peace treaty</English>
+		<German>Kann bestehenden Friedensvertrag nicht brechen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_REFUSES</Tag>
+		<English>Refuses to capitulate</English>
+		<German>Verweigert Kapitulation</German>
 	</TEXT>
 </Civ4GameText>

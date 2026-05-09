@@ -298,6 +298,10 @@ class CvMainInterface:
 		self.iField_View_Prev = -1
 # BUG - field of view slider - end
 
+		# War enemy flags
+		self.activeWarFlagCount = 0
+		self.MAX_WAR_FLAGS = 12
+
                 # Platy ScoreBoard
                 self.iScoreRows = 0
                 self.iScoreWidth = 170
@@ -981,8 +985,14 @@ class CvMainInterface:
 			self.CIVILIZATION_FLAG_X = self.SCREEN_W - 288 + self.MINI_MAP_ADJUST
 			self.CIVILIZATION_FLAG_Y = self.SCREEN_H - 158 # Was 138
 			self.CIVILIZATION_FLAG_W = 68
-			self.CIVILIZATION_FLAG_H = 250	
-		
+			self.CIVILIZATION_FLAG_H = 250
+
+		# War enemy flags – each slot is 64x64, flag is half-width centered within it
+		self.WAR_FLAG_W = self.CIVILIZATION_FLAG_W / 2
+		self.WAR_FLAG_H = 128
+		self.WAR_FLAG_Y = 80
+		self.WAR_SLOT_SIZE = 64
+
 		self.CITY_SCROLL_MINUS_ID = "CityScrollMinus"
 		self.CITY_SCROLL_MINUS_X = 274 - self.MINI_MAP_ADJUST
 		self.CITY_SCROLL_MINUS_Y = 32
@@ -2559,6 +2569,8 @@ class CvMainInterface:
 
 		screen.updateMinimapVisibility()
 
+		self.updateWarFlags()
+
 		return 0
 
 	# Update plot List Buttons
@@ -3020,6 +3032,87 @@ class CvMainInterface:
 
 		return 0
 # BUG - BUG unit plot draw method - end
+
+	def updateWarFlags(self):
+		"""Draw or hide per-enemy-civ flag widgets in the upper-right corner."""
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+		eActivePlayer = gc.getGame().getActivePlayer()
+		if eActivePlayer < 0:
+			return
+		eActiveTeam = gc.getPlayer(eActivePlayer).getTeam()
+		
+		if MainOpt.isWarIndicators():
+
+			# One player per enemy team currently at war with us
+			seenTeams = set()
+			enemies = []
+			for iPlayer in xrange(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if not pPlayer.isAlive():
+					continue
+				eTeam = pPlayer.getTeam()
+				if eTeam == eActiveTeam or eTeam in seenTeams:
+					continue
+				if gc.getTeam(eActiveTeam).isAtWar(eTeam) and not gc.getTeam(eTeam).isAVassal():
+					enemies.append(iPlayer)
+					seenTeams.add(eTeam)
+
+			bShow = (CyInterface().shouldDisplayFlag() and
+					 CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW)
+
+			iCount = min(len(enemies), self.MAX_WAR_FLAGS)
+			for i in xrange(iCount):
+				eEnemy = enemies[i]
+				eEnemyTeam = gc.getPlayer(eEnemy).getTeam()
+				iSlotX = self.xResolution - self.WAR_SLOT_SIZE * (i + 1)
+				iFlagX = iSlotX - 1 + (self.WAR_SLOT_SIZE - self.WAR_FLAG_W) / 2
+				# Underlay background (drawn first so flag renders on top)
+				screen.addDDSGFC("WarEnemyUnderlay%d" % i,"Art/Interface/MainScreen/war_underlay.dds",iSlotX, self.WAR_FLAG_Y + 17, self.WAR_SLOT_SIZE, self.WAR_SLOT_SIZE, WidgetTypes.WIDGET_WAR_STATUS, eEnemy, -1)
+				# Flag widget — swap NIF key to war model for this call only
+				gc.getGame().setWarFlagMode(True)
+				screen.addFlagWidgetGFC("WarEnemyFlag%d" % i, iFlagX, self.WAR_FLAG_Y, self.WAR_FLAG_W, self.WAR_FLAG_H, eEnemy, WidgetTypes.WIDGET_WAR_STATUS, eEnemy, -1)
+				gc.getGame().setWarFlagMode(False)
+				iOurVal   = max(1, gc.getTeam(eActiveTeam).AI_endWarVal(eEnemyTeam))
+				iTheirVal = max(1, gc.getTeam(eEnemyTeam).AI_endWarVal(eActiveTeam))
+				iBellig   = (iOurVal - iTheirVal) / 2
+				if   iBellig > 0: szBellig = u"<color=255,64,64,255>+%d</color>"  % iBellig
+				elif iBellig < 0: szBellig = u"<color=64,200,64,255>%d</color>"   % iBellig
+				else:             szBellig = u"0"
+				# Semi-opaque backdrop sized to fit the text, centered in the slot
+				iBgW = 52
+				iBgH = 30
+				iBgX = iSlotX + (self.WAR_SLOT_SIZE - iBgW) / 2
+				iBgY = self.WAR_FLAG_Y + self.WAR_SLOT_SIZE - 20
+				screen.addPanel("WarEnemyBelligBg%d" % i, u"", u"", False, False, iBgX, iBgY, iBgW, iBgH, PanelStyles.PANEL_STYLE_HUD_HELP)
+				screen.setLabel("WarEnemyBellig%d" % i, "",szBellig,CvUtil.FONT_CENTER_JUSTIFY, iSlotX + self.WAR_SLOT_SIZE / 2, iBgY + 7, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_WAR_STATUS, eEnemy, -1)
+				if bShow:
+					screen.show("WarEnemyUnderlay%d" % i)
+					screen.show("WarEnemyFlag%d" % i)
+					screen.show("WarEnemyBelligBg%d" % i)
+					screen.show("WarEnemyBellig%d" % i)
+				else:
+					screen.hide("WarEnemyUnderlay%d" % i)
+					screen.hide("WarEnemyFlag%d" % i)
+					screen.hide("WarEnemyBelligBg%d" % i)
+					screen.hide("WarEnemyBellig%d" % i)
+
+			# Hide slots no longer in use
+			for i in xrange(iCount, self.activeWarFlagCount):
+				screen.hide("WarEnemyUnderlay%d" % i)
+				screen.hide("WarEnemyFlag%d" % i)
+				screen.hide("WarEnemyBelligBg%d" % i)
+				screen.hide("WarEnemyBellig%d" % i)
+				
+		else:
+			# Hide all slots
+			iCount = 0
+			for i in xrange(iCount, self.activeWarFlagCount):
+				screen.hide("WarEnemyUnderlay%d" % i)
+				screen.hide("WarEnemyFlag%d" % i)
+				screen.hide("WarEnemyBelligBg%d" % i)
+				screen.hide("WarEnemyBellig%d" % i)			
+
+		self.activeWarFlagCount = iCount
 
 	# This will update the flag widget for SP hotseat and debugging
 	def updateFlag( self ):

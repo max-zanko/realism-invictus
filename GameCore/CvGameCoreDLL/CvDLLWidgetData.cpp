@@ -843,6 +843,10 @@ bool CvDLLWidgetData::executeAction( CvWidgetDataStruct &widgetData )
 		doContactCiv(widgetData);
 		break;
 
+	case WIDGET_WAR_STATUS:
+		doContactCiv(widgetData);
+		break;
+
 	case WIDGET_END_TURN:
 		GC.getGameINLINE().doControl(CONTROL_FORCEENDTURN);
 		break;
@@ -6387,6 +6391,73 @@ void CvDLLWidgetData::parseWarStatusHelp(CvWidgetDataStruct &widgetDataStruct, C
 	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_SUCCESS_BATTLES", szOurBattles.GetCString(), szTheirBattles.GetCString()));
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_SUCCESS_CITIES", szOurCities.GetCString(), szTheirCities.GetCString()));
+
+	// Capitulation willingness (only when vassal states are enabled and enemy is AI)
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES) &&
+		!GET_PLAYER(eEnemy).isHuman())
+	{
+		DenialTypes eEnemyCapitulates = kEnemyTeam.AI_surrenderTrade(eActiveTeam);
+
+		const char* szCapKey = NULL;
+		CvWString szCapLine;
+
+		switch (eEnemyCapitulates)
+		{
+		case NO_DENIAL:
+			szCapKey = "TXT_KEY_BUG_SCORE_WAR_CAPITULATE_WILLING";
+			break;
+		case DENIAL_JOKING:
+		{
+			int iGap = kEnemyTeam.AI_getWarSuccess(eActiveTeam)
+				+ std::min(kEnemyTeam.getNumCities(), 4) * GC.getWAR_SUCCESS_CITY_CAPTURING()
+				- kActiveTeam.AI_getWarSuccess(eEnemyTeam);
+			CvWString szGap;
+			szGap.Format(L"%d", iGap);
+			szCapLine.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"),
+				gDLL->getText("TXT_KEY_BUG_SCORE_WAR_CAPITULATE_JOKING", szGap.GetCString()).GetCString());
+			break;
+		}
+		case DENIAL_POWER_US:
+		{
+			int iTheirSuccess = std::max(10, kActiveTeam.AI_getWarSuccess(eEnemyTeam));
+			int iEnemySuccess = std::max(10, kEnemyTeam.AI_getWarSuccess(eActiveTeam));
+			int iAdjOurPower  = (2 * kActiveTeam.getPower(false) * iTheirSuccess)
+								/ (iTheirSuccess + iEnemySuccess);
+			int iRatioPct     = (3 * kEnemyTeam.getPower(true) * 100)
+								/ (2 * std::max(1, iAdjOurPower));
+			CvWString szRatio;
+			szRatio.Format(L"%d", iRatioPct);
+			szCapLine.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT"),
+				gDLL->getText("TXT_KEY_BUG_SCORE_WAR_CAPITULATE_POWER_US", szRatio.GetCString()).GetCString());
+			break;
+		}
+		case DENIAL_POWER_YOUR_ENEMIES:
+			szCapKey = "TXT_KEY_BUG_SCORE_WAR_CAPITULATE_ENEMIES";
+			break;
+		case DENIAL_VICTORY:
+			szCapKey = "TXT_KEY_BUG_SCORE_WAR_CAPITULATE_VICTORY";
+			break;
+		case DENIAL_POWER_YOU:
+			szCapKey = "TXT_KEY_BUG_SCORE_WAR_CAPITULATE_POWER_YOU";
+			break;
+		case DENIAL_PEACE_NOT_POSSIBLE_US:
+			szCapKey = "TXT_KEY_BUG_SCORE_WAR_CAPITULATE_NO_PEACE";
+			break;
+		default:
+			szCapKey = "TXT_KEY_BUG_SCORE_WAR_CAPITULATE_REFUSES";
+			break;
+		}
+
+		if (szCapKey != NULL)
+		{
+			szCapLine.Format(SETCOLR L"%s" ENDCOLR,
+				TEXT_COLOR(eEnemyCapitulates == NO_DENIAL ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"),
+				gDLL->getText(szCapKey).GetCString());
+		}
+
+		szBuffer.append(NEWLINE);
+		szBuffer.append(szCapLine);
+	}
 
 	if (!GET_PLAYER(eEnemy).isHuman())
 		GAMETEXT.getAttitudeString(szBuffer, eEnemy, eActive);

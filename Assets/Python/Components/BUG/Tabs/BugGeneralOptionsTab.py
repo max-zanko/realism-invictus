@@ -96,3 +96,4 @@ class BugGeneralOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addCheckbox(screen, panel, "MainInterface__RapidUnitCycling")
 		self.addCheckbox(screen, panel, "MainInterface__SimpleSelection")
 		self.addCheckbox(screen, panel, "MainInterface__BiggerLowerRight")
+		self.addCheckbox(screen, panel, "MainInterface__WarIndicators")

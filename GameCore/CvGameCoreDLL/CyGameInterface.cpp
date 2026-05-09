@@ -323,7 +323,8 @@ void CyGamePythonInterface()
 		// MOD - START - Better Nukes
 		.def("getNuclearWinterLevel", &CyGame::getNuclearWinterLevel, "int ()")
 		// MOD - END - Better Nukes
-		.def("getSeparatismEra", &CyGame::getSeparatismEra, "int ()")		
+		.def("getSeparatismEra", &CyGame::getSeparatismEra, "int ()")
+		.def("setWarFlagMode", &CyGame::setWarFlagMode, "void (bool)")
 		;
 
 	python::class_<CyDeal>("CyDeal")
