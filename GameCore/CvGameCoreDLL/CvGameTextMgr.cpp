@@ -2494,7 +2494,7 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, CvPlot* pPlot, bo
 	// Note: Original code deleted
 	if (pPlot->isVisible(GC.getGameINLINE().getActiveTeam(), true))
 	{
-		static const int iMaxNumUnits = 15;
+		const int iMaxNumUnits = GC.getDefineINT("PLOT_HELP_MAX_INDIVIDUAL_UNITS");
 		static std::vector<CvUnit *> plotUnits;
 		GC.getGameINLINE().getPlotUnits(pPlot, plotUnits);
 		int iNumVisibleUnits = (int)plotUnits.size();

@@ -446,6 +446,7 @@ void CvPlot::pageGraphicsOut()
 void CvPlot::notePageRenderStart(int iRenderArea)
 {
 	iRenderStartSeq = std::max(0,iCurrentSeq-iRenderArea);
+	bFoundEvictable = true;
 }
 
 void CvPlot::setShouldHaveFullGraphics(bool bShouldHaveFullGraphics)

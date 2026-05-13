@@ -294,6 +294,13 @@
 			<KFM>None</KFM>
 		</MiscArtInfo>
 		<MiscArtInfo>
+			<Type>WOOD_BRIDGE</Type>
+			<Path>Art/Terrain/Routes/Bridge/Bridge_wood.nif</Path>
+			<fScale>0.8</fScale>
+			<NIF>None</NIF>
+			<KFM>None</KFM>
+		</MiscArtInfo>		
+		<MiscArtInfo>
 			<Type>ROUTE_BRIDGE</Type>
 			<Path>Art/Terrain/Routes/Bridge/Bridge.nif</Path>
 			<fScale>0.8</fScale>
@@ -307,6 +314,20 @@
 			<NIF>None</NIF>
 			<KFM>None</KFM>
 		</MiscArtInfo>
+		<MiscArtInfo>
+			<Type>AUTO_BRIDGE</Type>
+			<Path>Art/Terrain/Routes/Bridge/Bridge_auto.nif</Path>
+			<fScale>0.8</fScale>
+			<NIF>None</NIF>
+			<KFM>None</KFM>
+		</MiscArtInfo>	
+		<MiscArtInfo>
+			<Type>AB_BRIDGE</Type>
+			<Path>Art/Terrain/Routes/Bridge/Bridge_ab.nif</Path>
+			<fScale>0.8</fScale>
+			<NIF>None</NIF>
+			<KFM>None</KFM>
+		</MiscArtInfo>		
 		<MiscArtInfo>
 			<Type>ROUTE_DOCK</Type>
 			<Path>Art/Terrain/Routes/Dock/Dock.nif</Path>

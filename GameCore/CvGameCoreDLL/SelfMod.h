@@ -22,6 +22,10 @@ public:
 	// Write "ART_UNITGROUP_FLAG_xxx_WAR" (true) or restore (false).
 	// No-op until patchFlagArtKey() has succeeded.
 	void setWarFlagKey(bool bWar);
+	// Routes per-tile bridge art through g_pBridgeArtKey so all six Realism
+	// route types reach their correct bridge NIF slot instead of defaulting
+	// to ROUTE_BRIDGE.  Call once after gDLL is valid.
+	void patchBridgeRouteType();
 private:
 	bool m_bPlotIndicatorSizePatched;
 	bool m_bAirMissionOpacityPatched;
@@ -29,6 +33,7 @@ private:
 	bool m_bPlotHelpWidthPatched;
 	bool m_bCityBucketPatched;
 	bool m_bFlagArtKeyPatched;
+	bool m_bBridgeRouteTypePatched;
 };
 
 namespace smc

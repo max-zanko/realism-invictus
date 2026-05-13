@@ -13,6 +13,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bPlotHelpWidthPatched(false)
 	, m_bCityBucketPatched(false)
 	, m_bFlagArtKeyPatched(false)
+	, m_bBridgeRouteTypePatched(false)
 {
 }
 
@@ -24,6 +25,19 @@ Civ4BeyondSwordMods smc::BtS_EXE;
 static char g_flagArtAncient[64]  = "ART_UNITGROUP_FLAG_ANCIENT";
 static char g_flagArtMedieval[64] = "ART_UNITGROUP_FLAG_MEDIEVAL";
 static char g_flagArtModern[64]   = "ART_UNITGROUP_FLAG_MODERN";
+
+/*	One 64-byte art-key buffer per route type (indices match CIV4RouteInfos.xml).
+	FUN_005f89a0 reads through g_pBridgeArtKey, which code caves in FUN_005f8ef0
+	update to point at the right row before each bridge NIF lookup. */
+static char g_bridgeArtKeys[6][64] = {
+	"WOOD_BRIDGE",     // 0  ROUTE_TRACK
+	"WOOD_BRIDGE",     // 1  ROUTE_ROAD
+	"ROUTE_BRIDGE",     // 2  ROUTE_PAVED
+	"RAILROAD_BRIDGE",  // 3  ROUTE_RAILROAD
+	"AUTO_BRIDGE",  // 4  ROUTE_RAILROAD_ELECTRIC
+	"AB_BRIDGE",     // 5  ROUTE_MODERN_ROAD
+};
+static char* g_pBridgeArtKey = g_bridgeArtKeys[0];
 
 namespace
 {
@@ -833,6 +847,286 @@ public:
 	}
 };
 
+/*	Routes the per-tile bridge art key through a mutable global so Realism's six
+	route types each reach their own bridge NIF slot.
+
+	Two-part patch using a single VirtualAlloc block of 8 caves:
+
+	(a) FUN_005f89a0 PUSH sites — four PUSH imm32 (5 bytes each) are replaced
+	    with JMP to a 14-byte cave:
+	        50           PUSH EAX
+	        A1 [ptr]     MOV EAX, [g_pBridgeArtKey]
+	        87 04 24     XCHG [ESP], EAX              ; put ptr on stack, EAX restored
+	        E9 [rel32]   JMP push_site+5
+	    Note: PUSH dword ptr [mem32] (FF 35 ...) encodes as 6 bytes, not 5, so
+	    in-place patching is impossible; a cave is required.
+
+	(b) FUN_005f8ef0 sites — four JMP-to-cave patches that compute
+	    g_pBridgeArtKey = g_bridgeArtKeys[route_type], preserving EAX, then
+	    re-execute the displaced CMP/MOV/JNZ bytes.
+
+	Cave block layout: [0..63] four 16-byte PUSH caves; [64..255] four 48-byte
+	FUN_005f8ef0 caves (40 bytes EBP, 43 bytes EDI).
+
+	V1 addresses (GoG / non-Steam BtS 3.19):
+	  PUSH sites:  005f8a10, 005f8a87 (imm 0x00CA9130)
+	               005f8acc, 005f8b33 (imm 0x00CA9120)
+	  EF sites:    005f9042 EBP 13b → 005f904f
+	               005f9064 EDI 16b → 005f9074
+	               005f9158 EBP 13b → 005f9165
+	               005f917a EDI 16b → 005f918a
+	V2 addresses (Steam / beta Steam):
+	  PUSH sites:  005f8a90, 005f8b07 (imm 0x00C4C170)
+	               005f8b4c, 005f8bb3 (imm 0x00C4C160)
+	  EF sites:    005f90c2 EBP 13b → 005f90cf
+	               005f90e4 EDI 16b → 005f90f4
+	               005f91d8 EBP 13b → 005f91e5
+	               005f91fa EDI 16b → 005f920a                                  */
+class BridgeRouteTypePatch : public RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		char szMsg[256];
+
+		// ---- Address tables — V1 (GoG / non-Steam BtS 3.19) ----
+
+		static const uint  kPushSitesV1[4] = {
+			0x005f8a10u, 0x005f8a87u, 0x005f8accu, 0x005f8b33u
+		};
+		static const DWORD kPushImmsV1[4] = {
+			0x00CA9130u, 0x00CA9130u, 0x00CA9120u, 0x00CA9120u
+		};
+		static const uint  kEfPatchV1[4]  = {
+			0x005f9042u, 0x005f9064u, 0x005f9158u, 0x005f917au
+		};
+		static const uint  kEfReturnV1[4] = {
+			0x005f904fu, 0x005f9074u, 0x005f9165u, 0x005f918au
+		};
+
+		// ---- Address tables — V2 (Steam / beta Steam) ----
+
+		static const uint  kPushSitesV2[4] = {
+			0x005f8a90u, 0x005f8b07u, 0x005f8b4cu, 0x005f8bb3u
+		};
+		static const DWORD kPushImmsV2[4] = {
+			0x00C4C170u, 0x00C4C170u, 0x00C4C160u, 0x00C4C160u
+		};
+		static const uint  kEfPatchV2[4]  = {
+			0x005f90c2u, 0x005f90e4u, 0x005f91d8u, 0x005f91fau
+		};
+		static const uint  kEfReturnV2[4] = {
+			0x005f90cfu, 0x005f90f4u, 0x005f91e5u, 0x005f920au
+		};
+
+		static const int kEfDisplace[4] = { 13, 16, 13, 16 };
+
+		//	Version detection via PUSH site 0
+		const uint*  kPushSites = NULL;
+		const DWORD* kPushImms  = NULL;
+		const uint*  kEfPatch   = NULL;
+		const uint*  kEfReturn  = NULL;
+		int iVersion = 0;
+		{
+			byte* p1 = reinterpret_cast<byte*>(kPushSitesV1[0]);
+			if (p1[0] == 0x68 && *reinterpret_cast<DWORD*>(p1 + 1) == kPushImmsV1[0])
+			{
+				kPushSites = kPushSitesV1; kPushImms = kPushImmsV1;
+				kEfPatch   = kEfPatchV1;   kEfReturn = kEfReturnV1;
+				iVersion   = 1;
+			}
+			else
+			{
+				byte* p2 = reinterpret_cast<byte*>(kPushSitesV2[0]);
+				if (p2[0] == 0x68 && *reinterpret_cast<DWORD*>(p2 + 1) == kPushImmsV2[0])
+				{
+					kPushSites = kPushSitesV2; kPushImms = kPushImmsV2;
+					kEfPatch   = kEfPatchV2;   kEfReturn = kEfReturnV2;
+					iVersion   = 2;
+				}
+			}
+		}
+		if (!kPushSites)
+		{
+			gDLL->logMsg("SelfMod.log",
+				"BridgeRouteTypePatch: PUSH sites not recognised (V1/V2); aborting");
+			return;
+		}
+		sprintf(szMsg, "BridgeRouteTypePatch: V%d detected", iVersion);
+		gDLL->logMsg("SelfMod.log", szMsg);
+
+		DWORD const uiPtrAddr     = reinterpret_cast<DWORD>(&g_pBridgeArtKey);
+		DWORD const uiArtKeysBase = reinterpret_cast<DWORD>(g_bridgeArtKeys);
+
+		//	Single allocation: 4×16 PUSH caves then 4×48 EF caves = 256 bytes
+		static const int kPushCaveStride = 16;  // 14 bytes used
+		static const int kEfCaveStride   = 48;  // 43 bytes used (EDI max)
+		byte* const pCaveBlock = reinterpret_cast<byte*>(VirtualAlloc(
+			NULL,
+			4 * kPushCaveStride + 4 * kEfCaveStride,
+			MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+		if (!pCaveBlock)
+		{
+			gDLL->logMsg("SelfMod.log",
+				"BridgeRouteTypePatch: VirtualAlloc FAILED; aborting");
+			return;
+		}
+		byte* const pPushCaveBase = pCaveBlock;
+		byte* const pEfCaveBase   = pCaveBlock + 4 * kPushCaveStride;
+
+		// ================================================================
+		// Part 1 — PUSH-site caves in FUN_005f89a0
+		// ================================================================
+
+		int iPushPatched = 0;
+		for (int i = 0; i < 4; i++)
+		{
+			byte* pSite = reinterpret_cast<byte*>(kPushSites[i]);
+			if (pSite[0] != 0x68 ||
+				*reinterpret_cast<DWORD*>(pSite + 1) != kPushImms[i])
+			{
+				sprintf(szMsg,
+					"BridgeRouteTypePatch: PUSH site %d at 0x%08X:"
+					" unexpected bytes; skipping", i, kPushSites[i]);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				continue;
+			}
+
+			byte* pCave = pPushCaveBase + i * kPushCaveStride;
+			int ic = 0;
+
+			pCave[ic++] = 0x50;                                          // PUSH EAX
+			pCave[ic++] = 0xA1;                                          // MOV EAX, [imm32]
+			*reinterpret_cast<DWORD*>(pCave + ic) = uiPtrAddr; ic += 4;
+			pCave[ic++] = 0x87; pCave[ic++] = 0x04; pCave[ic++] = 0x24; // XCHG [ESP], EAX
+			pCave[ic++] = 0xE9;                                          // JMP rel32
+			DWORD const uiRetPush = kPushSites[i] + 5;
+			*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+				uiRetPush - (reinterpret_cast<DWORD>(pCave + ic) + 4)); ic += 4;
+			//	ic == 14
+
+			FAssert(ic <= kPushCaveStride);
+
+			if (!unprotectPage(reinterpret_cast<LPVOID>(pSite), 5))
+			{
+				sprintf(szMsg,
+					"BridgeRouteTypePatch: unprotectPage FAILED for PUSH site %d"
+					" at 0x%08X", i, kPushSites[i]);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				continue;
+			}
+			pSite[0] = 0xE9;
+			*reinterpret_cast<INT32*>(pSite + 1) = static_cast<INT32>(
+				reinterpret_cast<DWORD>(pCave) - (kPushSites[i] + 5));
+			FlushInstructionCache(GetCurrentProcess(), pSite, 5);
+
+			sprintf(szMsg,
+				"BridgeRouteTypePatch: PUSH cave %d at 0x%p, patch 0x%08X,"
+				" return 0x%08X", i, pCave, kPushSites[i], uiRetPush);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			iPushPatched++;
+		}
+		sprintf(szMsg, "BridgeRouteTypePatch: installed %d/4 PUSH caves in FUN_005f89a0",
+				iPushPatched);
+		gDLL->logMsg("SelfMod.log", szMsg);
+
+		// ================================================================
+		// Part 2 — g_pBridgeArtKey update caves in FUN_005f8ef0
+		//
+		//  EBP (13 bytes displaced):
+		//    83 BD 84 00 00 00 01  CMP dword ptr [EBP+0x84], 1
+		//    B1 01  75 02  8A D1   MOV CL,1 / JNZ+2 / MOV DL,CL
+		//  EDI (16 bytes displaced):
+		//    83 BF 84 00 00 00 01  CMP dword ptr [EDI+0x84], 1
+		//    C6 44 24 12 01        MOV [ESP+0x12], 1
+		//    75 02  B2 01           JNZ+2 / MOV DL,1
+		//
+		//  Cave: PUSH EAX; MOV EAX,[reg+84]; SHL 6; ADD base; MOV[ptr],EAX;
+		//        POP EAX; [displaced]; PUSH ret; RET
+		// ================================================================
+
+		static const byte kEBPBytes[13] = {
+			0x83, 0xBD, 0x84, 0x00, 0x00, 0x00, 0x01,
+			0xB1, 0x01, 0x75, 0x02, 0x8A, 0xD1
+		};
+		static const byte kEDIBytes[16] = {
+			0x83, 0xBF, 0x84, 0x00, 0x00, 0x00, 0x01,
+			0xC6, 0x44, 0x24, 0x12, 0x01,
+			0x75, 0x02, 0xB2, 0x01
+		};
+
+		int iEfPatched = 0;
+		for (int i = 0; i < 4; i++)
+		{
+			byte*       pPatch    = reinterpret_cast<byte*>(kEfPatch[i]);
+			bool        bEBP      = (kEfDisplace[i] == 13);
+			int         iDisplace = kEfDisplace[i];
+			const byte* pExpected = bEBP ? kEBPBytes : kEDIBytes;
+
+			bool bValid = true;
+			for (int j = 0; j < iDisplace && bValid; j++)
+				bValid = (pPatch[j] == pExpected[j]);
+			if (!bValid)
+			{
+				sprintf(szMsg,
+					"BridgeRouteTypePatch: EF cave %d at 0x%08X:"
+					" validation FAILED; skipping", i, kEfPatch[i]);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				continue;
+			}
+
+			byte* pCave = pEfCaveBase + i * kEfCaveStride;
+			int ic = 0;
+
+			pCave[ic++] = 0x50;                                           // PUSH EAX
+			pCave[ic++] = 0x8B;
+			pCave[ic++] = bEBP ? (byte)0x85 : (byte)0x87;                // MOV EAX, [EBP/EDI+...]
+			*reinterpret_cast<DWORD*>(pCave + ic) = 0x00000084u; ic += 4;
+			pCave[ic++] = 0xC1; pCave[ic++] = 0xE0; pCave[ic++] = 0x06; // SHL EAX, 6
+			pCave[ic++] = 0x05;
+			*reinterpret_cast<DWORD*>(pCave + ic) = uiArtKeysBase; ic += 4; // ADD EAX, base
+			pCave[ic++] = 0xA3;
+			*reinterpret_cast<DWORD*>(pCave + ic) = uiPtrAddr;    ic += 4; // MOV [ptr], EAX
+			pCave[ic++] = 0x58;                                            // POP EAX
+
+			for (int j = 0; j < iDisplace; j++)
+				pCave[ic++] = pPatch[j];                                   // displaced bytes
+
+			pCave[ic++] = 0x68;
+			*reinterpret_cast<DWORD*>(pCave + ic) = kEfReturn[i]; ic += 4; // PUSH ret
+			pCave[ic++] = 0xC3;                                            // RET
+
+			FAssert(ic <= kEfCaveStride);
+
+			if (!unprotectPage(reinterpret_cast<LPVOID>(pPatch), iDisplace))
+			{
+				sprintf(szMsg,
+					"BridgeRouteTypePatch: unprotectPage FAILED for EF cave %d"
+					" at 0x%08X", i, kEfPatch[i]);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				continue;
+			}
+			INT32 iRel = static_cast<INT32>(
+				reinterpret_cast<DWORD>(pCave) - (kEfPatch[i] + 5));
+			pPatch[0] = 0xE9;
+			*reinterpret_cast<INT32*>(pPatch + 1) = iRel;
+			for (int j = 5; j < iDisplace; j++)
+				pPatch[j] = 0x90;
+			FlushInstructionCache(GetCurrentProcess(), pPatch, iDisplace);
+
+			sprintf(szMsg,
+				"BridgeRouteTypePatch: EF cave %d at 0x%p, patch 0x%08X"
+				" (%d bytes), return 0x%08X",
+				i, pCave, kEfPatch[i], iDisplace, kEfReturn[i]);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			iEfPatched++;
+		}
+		sprintf(szMsg, "BridgeRouteTypePatch: installed %d/4 caves in FUN_005f8ef0",
+				iEfPatched);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+};
+
 } // (end of unnamed namespace)
 
 
@@ -905,6 +1199,16 @@ void Civ4BeyondSwordMods::patchFlagArtKey()
 		return;
 	m_bFlagArtKeyPatched = true;
 	FlagArtKeyPatch patch;
+	patch.apply();
+}
+
+
+void Civ4BeyondSwordMods::patchBridgeRouteType()
+{
+	if (m_bBridgeRouteTypePatched)
+		return;
+	m_bBridgeRouteTypePatched = true;
+	BridgeRouteTypePatch patch;
 	patch.apply();
 }
 

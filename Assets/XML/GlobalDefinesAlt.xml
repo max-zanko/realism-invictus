@@ -685,4 +685,8 @@
 		<DefineName>PLOT_HELP_WIDTH</DefineName>
 		<iDefineIntVal>48</iDefineIntVal> <!-- character units; BtS default is 29 (~290 px at font size 16); 35 gives ~350 px -->
 	</Define>
+	<Define>
+		<DefineName>PLOT_HELP_MAX_INDIVIDUAL_UNITS</DefineName>
+		<iDefineIntVal>15</iDefineIntVal> <!-- if there are more units on a tile than this number, they start getting grouped by unit class -->
+	</Define>	
 </Civ4Defines>
