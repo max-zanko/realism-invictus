@@ -120,38 +120,49 @@ int CvGameTextMgr::getCurrentLanguage()
 void CvGameTextMgr::setYearStr(CvWString& szString, int iGameTurn, bool bSave, CalendarTypes eCalendar, int iStartYear, GameSpeedTypes eSpeed)
 {
 	int iTurnYear = getTurnYearForGame(iGameTurn, iStartYear, eCalendar, eSpeed);
-
+	// <advc.002k>
+	enum NotationTypes { AD_PREFIX, AD_POSTFIX, COMMON_ERA };
+	NotationTypes eNotation = (NotationTypes)getBugOptionINT("NJAGC__YearNotation", 0);
+	// </advc.002k>
 	if (iTurnYear < 0)
 	{
 		if (bSave)
 		{
-			szString = gDLL->getText("TXT_KEY_TIME_BC_SAVE", CvWString::format(L"%04d", -iTurnYear).GetCString());
+			szString = gDLL->getText( // <advc.002k>
+					eNotation == COMMON_ERA ?
+					"TXT_KEY_TIME_BCE_SAVE" : // </advc.002k>
+					"TXT_KEY_TIME_BC_SAVE",
+					CvWString::format(L"%04d", -iTurnYear).GetCString());
 		}
 		else
 		{
-			szString = gDLL->getText("TXT_KEY_TIME_BC", -(iTurnYear));
+			szString = gDLL->getText( // <advc.002k>
+					eNotation == COMMON_ERA ?
+					"TXT_KEY_TIME_BCE" : // </advc.002k>
+					"TXT_KEY_TIME_BC", -iTurnYear);
 		}
 	}
-	else if (iTurnYear > 0)
+	else // advc.002k: Melded the if(iTurnYear > 0)...else branches
 	{
 		if (bSave)
 		{
-			szString = gDLL->getText("TXT_KEY_TIME_AD_SAVE", CvWString::format(L"%04d", iTurnYear).GetCString());
+			szString = gDLL->getText(
+					eNotation == COMMON_ERA ? "TXT_KEY_TIME_CE_SAVE" : // advc.002k
+					"TXT_KEY_TIME_AD_SAVE",
+					iTurnYear > 0 ?
+					CvWString::format(L"%04d", iTurnYear).GetCString() :
+					L"0001");
 		}
 		else
-		{
-			szString = gDLL->getText("TXT_KEY_TIME_AD", iTurnYear);
-		}
-	}
-	else
-	{
-		if (bSave)
-		{
-			szString = gDLL->getText("TXT_KEY_TIME_AD_SAVE", L"0001");
-		}
-		else
-		{
-			szString = gDLL->getText("TXT_KEY_TIME_AD", 1);
+		{	// <advc.002k>
+			CvWString szTag;
+			switch(eNotation)
+			{
+			case AD_POSTFIX: szTag = "TXT_KEY_TIME_AD"; break;
+			case COMMON_ERA: szTag = "TXT_KEY_TIME_CE"; break;
+			default: szTag = "TXT_KEY_AD_TIME"; break;
+			} // </advc.002k>
+			szString = gDLL->getText(szTag, std::max(1, iTurnYear));
 		}
 	}
 }

@@ -999,6 +999,9 @@ public:
 	int getGreatPeopleUnitProgress(UnitTypes eIndex) const;							// Exposed to Python
 	void setGreatPeopleUnitProgress(UnitTypes eIndex, int iNewValue);				// Exposed to Python
 	void changeGreatPeopleUnitProgress(UnitTypes eIndex, int iChange);			// Exposed to Python
+	// advc.001c:
+	int GPTurnsLeft() const;
+	void GPProjection(std::vector<std::pair<UnitTypes,int> >& aeiProjection) const;
 
 	int getSpecialistCount(SpecialistTypes eIndex) const;								// Exposed to Python
 	void setSpecialistCount(SpecialistTypes eIndex, int iNewValue);

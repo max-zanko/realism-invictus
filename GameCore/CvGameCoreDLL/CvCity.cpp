@@ -7696,6 +7696,69 @@ int CvCity::getAdditionalStarvation(int iSpoiledFood) const
 }
 // BUG - Actual Effects - end
 
+// <advc.001c> These two functions are based on code extracted from
+//   CvGameTextMgr::parseGreatPeopleHelp.
+int CvCity::GPTurnsLeft() const
+{
+	long iRate = getGreatPeopleRate(); // base * totalModifier (100x scaled)
+	if (iRate <= 0)
+		return -1;
+	int iGPPLeft = GET_PLAYER(getOwnerINLINE()).greatPeopleThreshold(false) - getGreatPeopleProgress();
+	if (iGPPLeft <= 0)
+		return 0;
+	long iResult = (long)iGPPLeft * 100 / iRate;
+	if (iResult * iRate < (long)iGPPLeft * 100)
+		iResult++;
+	return (int)iResult;
+}
+
+void CvCity::GPProjection(std::vector<std::pair<UnitTypes,int> >& aeiProjection) const
+{
+	if (isDisorder())
+		return;
+	int iTurnsLeft = GPTurnsLeft();
+	if (iTurnsLeft < 0) // no GP rate
+		return;
+	// Sum current per-unit progress (can't use getGreatPeopleProgress() because
+	// old saves may have accumulated per-unit totals without the modifier fix).
+	int iTotalUnitProgress = 0;
+	for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
+		iTotalUnitProgress += getGreatPeopleUnitProgress((UnitTypes)iI);
+	int iModifier = getTotalGreatPeopleRateModifier();
+	// Projected GPP total at the birth turn
+	int iProjectedTotal = iTotalUnitProgress + iTurnsLeft * getBaseGreatPeopleRate() * iModifier / 100;
+	if (iProjectedTotal <= 0)
+		return;
+	int iRoundedPercentages = 0;
+	for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
+	{
+		UnitTypes eUnit = (UnitTypes)iI;
+		int iUnitProjected = getGreatPeopleUnitProgress(eUnit)
+				+ iTurnsLeft * getGreatPeopleUnitRate(eUnit) * iModifier / 100;
+		if (iUnitProjected > 0)
+		{
+			int iPercent = std::min(100, iUnitProjected * 100 / iProjectedTotal);
+			iRoundedPercentages += iPercent;
+			aeiProjection.push_back(std::make_pair(eUnit, iPercent));
+		}
+	}
+	// Assign any rounding shortfall to the GP type with the largest projected share
+	if (!aeiProjection.empty() && iRoundedPercentages < 100)
+	{
+		int iTotalError = 100 - iRoundedPercentages;
+		size_t iArgmax = 0;
+		int iMax = 0;
+		for (size_t i = 0; i < aeiProjection.size(); i++)
+		{
+			if (aeiProjection[i].second > iMax)
+			{
+				iMax = aeiProjection[i].second;
+				iArgmax = i;
+			}
+		}
+		aeiProjection[iArgmax].second += iTotalError;
+	}
+} // </advc.001c>
 
 int CvCity::getBuildingGoodHealth() const
 {
@@ -17041,9 +17104,11 @@ void CvCity::doGreatPeople()
 
 	changeGreatPeopleProgress(getGreatPeopleRate());
 
+	// advc.001c: Apply rate modifier to per-unit progress, matching how total progress is accumulated.
+	int iTotalGreatPeopleRateModifier = getTotalGreatPeopleRateModifier();
 	for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
 	{
-		changeGreatPeopleUnitProgress(((UnitTypes)iI), getGreatPeopleUnitRate((UnitTypes)iI));
+		changeGreatPeopleUnitProgress(((UnitTypes)iI), getGreatPeopleUnitRate((UnitTypes)iI) * iTotalGreatPeopleRateModifier / 100);
 	}
 
 	if (getGreatPeopleProgress() >= GET_PLAYER(getOwnerINLINE()).greatPeopleThreshold(false))

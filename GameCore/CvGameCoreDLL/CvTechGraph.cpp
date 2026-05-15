@@ -725,8 +725,10 @@ void CvTechGraphPanel::update(CivilizationTypes eCivilization, PlayerTypes ePlay
 	{
 		TerrainTypes eTerrain = (TerrainTypes) iTerrain;
 		if (kTech.isTerrainTrade(eTerrain) && (eTeam == NO_TEAM || !GET_TEAM(eTeam).isTerrainTrade(eTerrain)))
-		{
-			m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo("INTERFACE_TECH_WATERTRADE")->getPath(), WIDGET_HELP_TERRAIN_TRADE, m_eTech, iTerrain, false, false));
+		{	// advc.002d: distinct icon for ocean vs. coastal trade
+			const char* szWaterTradeArt = (iTerrain == GC.getDefineINT("DEEP_WATER_TERRAIN"))
+					? "INTERFACE_TECH_DEEPWATERTRADE" : "INTERFACE_TECH_WATERTRADE";
+			m_aIcons.push_back(CvTechGraphIcon(ARTFILEMGR.getInterfaceArtInfo(szWaterTradeArt)->getPath(), WIDGET_HELP_TERRAIN_TRADE, m_eTech, iTerrain, false, false));
 		}
 	}
 

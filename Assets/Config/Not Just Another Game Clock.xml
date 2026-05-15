@@ -24,12 +24,21 @@
 					get="isShowEra" set="setShowEra" dirtyBit="GameData" 
 					label="Display Era" 
 					help="When checked, the current era is displayed to the left of the research bar."/>
-			<option id="ShowEraColor" key="Show Reflect Era In Turn Color" 
-					type="boolean" default="False" 
-					get="isUseEraColor" set="setUseEraColor" dirtyBit="GameData" 
-					label="Use Era-Related Colors" 
+			<option id="ShowEraColor" key="Show Reflect Era In Turn Color"
+					type="boolean" default="False"
+					get="isUseEraColor" set="setUseEraColor" dirtyBit="GameData"
+					label="Use Era-Related Colors"
 					help="When checked, the game date and era are displayed using a color for each era."/>
-			
+			<!-- advc.002k: No dirty-bit needed; the time display is constantly updated. -->
+			<list id="YearNotation" key="Year Notation"
+					type="int" default="2" listType="string"
+					values="AD Prefix|AD Postfix|Common Era"
+					get="getYearNotation">
+				<choice id="ADPrefix"/>
+				<choice id="ADPostfix"/>
+				<choice id="CommonEra"/>
+			</list>
+
 			<list   id="Color_ERA_ANCIENT" key="ERA_ANCIENT" 
 					type="color" default="COLOR_RED" 
 					get="getAncientEraColor" set="setAncientEraColor" dirtyBit="GameData" 

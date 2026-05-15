@@ -379,14 +379,14 @@
 	</TEXT>
 	
 	<!-- Clock Tab -->
-	
+	<!-- advc.002k: Year notation doesn't fit under "Clock" -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTTAB_NJAGC</Tag>
-		<English>Clock</English>
-		<French>Horloge</French>
-		<German>Uhr</German>
-		<Italian>Orologio</Italian>
-		<Spanish>Reloj</Spanish>
+		<English>Time</English>
+		<French>Temps</French>
+		<German>Zeit</German>
+		<Italian>Tempo</Italian>
+		<Spanish>Tiempo</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_NJAGC_REGULAR</Tag>

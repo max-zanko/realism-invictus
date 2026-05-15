@@ -1472,20 +1472,21 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 				}
 			
 			if (pDefender->getCombatFirstStrikes() == 0)
-			{
-				if (std::min(GC.getMAX_HIT_POINTS(), pDefender->getDamage() + iDefenderDamage) > combatLimit())
+			{	// <advc.001l>
+				int iDamage = iDefenderDamage;
+				bool const bLimitReached = (std::min(GC.getMAX_HIT_POINTS() - 1,
+						pDefender->getDamage() + iDamage) >= combatLimit());
+				if (bLimitReached)
 				{
+					iDamage = combatLimit() - pDefender->getDamage();
 					// MOD - START - Advanced Experience Limits
 					//changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
 					changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
 					// MOD - END - Advanced Experience Limits
-					combat_log.push_back(combatLimit() - pDefender->getDamage()); // K-Mod
-					pDefender->setDamage(combatLimit(), getOwnerINLINE());
-					break;
-				}
+				} // </advc.001l>
 
-				pDefender->changeDamage(iDefenderDamage, getOwnerINLINE());
-				combat_log.push_back(iDefenderDamage); // K-Mod
+				pDefender->changeDamage(iDamage, getOwnerINLINE());
+				combat_log.push_back(iDamage); // K-Mod
 
 				/* if (getCombatFirstStrikes() > 0 && isRanged())
 				{
@@ -1505,9 +1506,11 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 					pyArgs.add(gDLL->getPythonIFace()->makePythonObject(&cdAttackerDetails));
 					pyArgs.add(gDLL->getPythonIFace()->makePythonObject(&cdDefenderDetails));
 					pyArgs.add(0);
-					pyArgs.add(iDefenderDamage);
+					pyArgs.add(iDamage); // advc.001l: was iDefenderDamage
 					CvEventReporter::getInstance().genericEvent("combatLogHit", pyArgs.makeFunctionArgs());
 				}
+				if (bLimitReached) // advc.001l
+					break;
 			}
 			// K-Mod
 			else if (bVisible && !combat_log.empty())

@@ -5508,6 +5508,7 @@
 			<bWater>1</bWater>
 			<bGoody>0</bGoody>
 			<bPermanent>0</bPermanent>
+			<bUseLSystem>1</bUseLSystem>
 			<iAdvancedStartCost>30</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iTilesPerGoody>0</iTilesPerGoody>
@@ -5565,6 +5566,7 @@
 			<bWater>1</bWater>
 			<bGoody>0</bGoody>
 			<bPermanent>0</bPermanent>
+			<bUseLSystem>1</bUseLSystem>
 			<iAdvancedStartCost>30</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iTilesPerGoody>0</iTilesPerGoody>

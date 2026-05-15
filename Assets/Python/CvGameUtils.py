@@ -496,7 +496,7 @@ class CvGameUtils:
 				elif iData2 == 20:
 					return CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_RELIGION",())
 				elif iData2 == 21:
-					return CyTranslator().getText("TXT_KEY_CONCEPT_CORPORATIONS",())
+					return CyTranslator().getText("TXT_KEY_WB_SCRIPT_DATA",())
 				elif iData2 == 22:
 					return CyTranslator().getText("TXT_KEY_ESPIONAGE_CULTURE",())
 				elif iData2 == 23:

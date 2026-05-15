@@ -9796,7 +9796,7 @@ void CvUnitAI::AI_attackAirMove()
 	//int iDX, iDY;
 
 	// Check for sufficient defenders to stay
-	int iDefenders = plot()->plotCount(PUF_canDefend, -1, -1, plot()->getOwner());
+	int iDefenders = plot()->plotCount(PUF_canDefend, -1, -1, plot()->getOwner(), NO_TEAM, PUF_isDomainType, DOMAIN_LAND); // advc.001s
 
 	int iAttackAirCount = plot()->plotCount(PUF_canAirAttack, -1, -1, NO_PLAYER, getTeam());
 	iAttackAirCount += 2 * plot()->plotCount(PUF_isUnitAIType, UNITAI_ICBM, -1, NO_PLAYER, getTeam());
@@ -17125,7 +17125,7 @@ bool CvUnitAI::AI_leaveAttack(int iRange, int iOddsThreshold, int iStrengthThres
 				// K-Mod end
 					return false;
 			}
-			if (plot()->plotCount(PUF_canDefendGroupHead, -1, -1, getOwnerINLINE()) <= getGroup()->getNumUnits())
+			if (plot()->plotCount(PUF_canDefendGroupHead, -1, -1, getOwnerINLINE(), NO_TEAM, PUF_isDomainType, DOMAIN_LAND) <= getGroup()->getNumUnits()) // advc.001s
 			{
 				return false;
 			}
@@ -23066,7 +23066,7 @@ int CvUnitAI::AI_airOffenseBaseValue( CvPlot* pPlot )
 	CvPlot* pLoopPlot = NULL;
 	CvCity* pCity = pPlot->getPlotCity();
 
-	int iDefenders = pPlot->plotCount(PUF_canDefend, -1, -1, pPlot->getOwner());
+	int iDefenders = pPlot->plotCount(PUF_canDefend, -1, -1, pPlot->getOwner(), NO_TEAM, PUF_isDomainType, DOMAIN_LAND); // advc.001s
 
 	int iAttackAirCount = pPlot->plotCount(PUF_canAirAttack, -1, -1, NO_PLAYER, getTeam());
 	iAttackAirCount += 2 * pPlot->plotCount(PUF_isUnitAIType, UNITAI_ICBM, -1, NO_PLAYER, getTeam());
@@ -25779,7 +25779,7 @@ bool CvUnitAI::AI_defendPlot(CvPlot* pPlot)
 	}
 	else
 	{
-		if (pPlot->plotCount(PUF_canDefendGroupHead, -1, -1, getOwnerINLINE()) <= ((atPlot(pPlot)) ? 1 : 0))
+		if (pPlot->plotCount(PUF_canDefendGroupHead, -1, -1, getOwnerINLINE(), NO_TEAM, PUF_isDomainType, getDomainType()) <= ((atPlot(pPlot)) ? 1 : 0)) // advc.001s
 		{
 			if (pPlot->plotCount(PUF_cannotDefend, -1, -1, getOwnerINLINE()) > 0)
 			{

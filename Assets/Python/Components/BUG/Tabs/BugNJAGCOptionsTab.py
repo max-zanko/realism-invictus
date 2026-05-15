@@ -21,6 +21,11 @@ class BugNJAGCOptionsTab(BugOptionsTab.BugOptionsTab):
 		
 		#leftPanel, centerPanel, rightPanel = self.addThreeColumnLayout(screen, upperPanel, "EraColors")
 		
+		# <advc.002k>
+		self.addTextDropdown(screen, upperPanel, upperPanel, "NJAGC__YearNotation", True)
+		self.addSpacer(screen, upperPanel, "Clock_Tab_Top1")
+		screen.attachHSeparator(upperPanel, upperPanel + "Sep")
+		# </advc.002k>
 		leftPanel, rightPanel = self.addTwoColumnLayout(screen, upperPanel, "Views")
 		self.addCheckbox(screen, leftPanel, "NJAGC__Enabled")
 		#self.addCheckbox(screen, leftPanel, "NJAGC__ShowEra")

@@ -394,6 +394,14 @@
 		<Spanish>Datos de script</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_WB_SCRIPT_DATA_TOO_LARGE</Tag>
+		<English>Script data is too large to edit directly (%s1 bytes).</English>
+		<French>Script data is too large to edit directly (%s1 bytes).</French>
+		<German>Die Skriptdaten sind zu gro&#223;, um direkt bearbeitet zu werden. (%s1 bytes).</German>
+		<Italian>Script data is too large to edit directly (%s1 bytes).</Italian>
+		<Spanish>Script data is too large to edit directly (%s1 bytes).</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_WB_START_YEAR</Tag>
 		<English>Start Year</English>
 		<French>Ann&#233;e de d&#233;part</French>

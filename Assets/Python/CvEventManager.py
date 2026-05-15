@@ -201,6 +201,7 @@ class CvEventManager:
 			CvUtil.EventWBLandmarkPopup : ('WBLandmarkPopup', self.__eventWBLandmarkPopupApply, self.__eventWBScriptPopupBegin),
 			CvUtil.EventShowWonder: ('ShowWonder', self.__eventShowWonderApply, self.__eventShowWonderBegin),
 			1111 : ('WBPlayerScript', self.__eventWBPlayerScriptPopupApply, self.__eventWBScriptPopupBegin),
+			1112 : ('WBPlayerScriptTooLarge', self.__eventWBScriptTooLargeApply, self.__eventWBScriptPopupBegin),
 			2222 : ('WBCityScript', self.__eventWBCityScriptPopupApply, self.__eventWBScriptPopupBegin),
 			3333 : ('WBUnitScript', self.__eventWBUnitScriptPopupApply, self.__eventWBScriptPopupBegin),
 			4444 : ('WBGameScript', self.__eventWBGameScriptPopupApply, self.__eventWBScriptPopupBegin),
@@ -1892,8 +1893,24 @@ class CvEventManager:
 
 	def __eventWBPlayerScriptPopupApply(self, playerID, userData, popupReturn):
 		sScript = popupReturn.getEditBoxString(0)
-		gc.getPlayer(userData[0]).setScriptData(CvUtil.convertToStr(sScript))
-		WBPlayerScreen.WBPlayerScreen().placeScript()
+		if isinstance(sScript, unicode):
+			sScript = sScript.encode("ascii", "replace")
+		result = ""
+		i = 0
+		hexchars = "0123456789abcdefABCDEF"
+		while i < len(sScript):
+			if (sScript[i] == "%" and
+					i + 2 < len(sScript) and
+					sScript[i+1] in hexchars and
+					sScript[i+2] in hexchars):
+				result += chr(int(sScript[i+1:i+3], 16))
+				i += 3
+			else:
+				result += sScript[i]
+				i += 1
+		gc.getPlayer(userData[0]).setScriptData(result)
+		import WBCorporationScreen
+		WBCorporationScreen.WBCorporationScreen().placeScript()
 		return
 
 	def __eventWBCityScriptPopupApply(self, playerID, userData, popupReturn):
@@ -1912,6 +1929,9 @@ class CvEventManager:
 		return
 
 	def __eventWBScriptPopupBegin(self):
+		return
+
+	def __eventWBScriptTooLargeApply(self, playerID, userData, popupReturn):
 		return
 
 	def __eventWBGameScriptPopupApply(self, playerID, userData, popupReturn):

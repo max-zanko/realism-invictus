@@ -694,6 +694,11 @@
 			<Type>INTERFACE_TECH_WATERTRADE</Type>
 			<Path>,Art/Interface/Screens/TechTree/Ocean_Trade.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,3</Path>
 		</InterfaceArtInfo>
+		<!-- advc.002d: separate icon for ocean (deep water) trade -->
+		<InterfaceArtInfo>
+			<Type>INTERFACE_TECH_DEEPWATERTRADE</Type>
+			<Path>,Art/Interface/Screens/TechTree/Ocean_Trade.dds,Art/Interface/Buttons/Mainmenu_Techscreen_Worldbuilder_Popups_Atlas.dds,1,3</Path>
+		</InterfaceArtInfo>
 		<InterfaceArtInfo>
 			<Type>INTERFACE_TECH_RIVERTRADE</Type>
 			<Path>,Art/Interface/Screens/TechTree/Ocean_Trade.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,6</Path>

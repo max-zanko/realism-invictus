@@ -234,32 +234,13 @@ def getCityTurns(city):
 	return None
 
 def calcPercentages(city):
-	# Calc total rate
-	iTotal = 0
-	# MOD - START - Realism
-	"""
-	for iUnit in g_gpUnitTypes:
-		iTotal += city.getGreatPeopleUnitProgress(iUnit)
-	"""
-	global g_gpTypes
-	for i in g_gpTypes:
-		iUnit = getUnitType(i)
-		iTotal += city.getGreatPeopleUnitProgress(iUnit)
-	# MOD - END - Realism
-	# Calc individual percentages based on rates and total
+	# advc.001c: Use GPProjection() which projects forward to the birth turn
+	# and accounts for rate modifiers, instead of dividing current accumulated progress.
 	percents = []
-	if (iTotal > 0):
-		iLeftover = 100
-		for iUnit in range(gc.getNumUnitInfos()):
-#			iUnit = getUnitType(gpType)
-			iProgress = city.getGreatPeopleUnitProgress(iUnit)
-			if (iProgress > 0):
-				iPercent = 100 * iProgress / iTotal
-				iLeftover -= iPercent
-				percents.append((iPercent, iUnit))
-		# Add remaining from 100 to first in list to match Civ4
-		if (iLeftover > 0):
-			percents[0] = (percents[0][0] + iLeftover, percents[0][1])
+	for iUnit in range(gc.getNumUnitInfos()):
+		iPercent = city.GPProjection(iUnit)
+		if iPercent > 0:
+			percents.append((iPercent, iUnit))
 	return percents
 
 

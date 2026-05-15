@@ -2081,4 +2081,54 @@
 		<Tag>TXT_KEY_MISC_THEOCRACY_LOCKS_RELIGION</Tag>
 		<English>Your Theocratic government forbids changing the state religion</English>
 	</TEXT>
+
+	<!-- advc.002k: Year notation display strings -->
+	<TEXT>
+		<Tag>TXT_KEY_AD_TIME</Tag>
+		<English>AD %d1_Date</English>
+		<French>%d1_Date ap. J.C</French>
+		<German>%d1_Date n. Chr.</German>
+		<Italian>%d1_Date d.C.</Italian>
+		<Spanish>%d1_Date d. C.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIME_CE</Tag>
+		<English>%d1_Date CE</English>
+		<French>%d1_Date EC</French>
+		<German>%d1_Date u. Z.</German>
+		<Italian>%d1_Date e.v.</Italian>
+		<Spanish>%d1_Date EC</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIME_BCE</Tag>
+		<English>%d1_Date BCE</English>
+		<French>%d1_Date AEC</French>
+		<German>%d1_Date v.u.Z.</German>
+		<Italian>%d1_Date a.e.v.</Italian>
+		<Spanish>%d1_Date AEC</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIME_BCE_SAVE</Tag>
+		<English>BCE-%s1_Date</English>
+		<French>%s1_Date AEC</French>
+		<German>v.u.Z.-%s1_Date</German>
+		<Italian>a.e.v. - %s1_Date</Italian>
+		<Spanish>%s1_Date AEC</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIME_CE_SAVE</Tag>
+		<English>CE-%s1_Date</English>
+		<French>%s1_Date EC</French>
+		<German>u. Z.-%s1_Date</German>
+		<Italian>e.v. - %s1_Date</Italian>
+		<Spanish>%s1_Date EC</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIME_AD_SAVE</Tag>
+		<English>AD-%s1_Date</English>
+		<French>%s1_Date ap. J.C</French>
+		<German>n. Chr.-%s1_Date</German>
+		<Italian>d.C. - %s1_Date</Italian>
+		<Spanish>%s1_Date d. C.</Spanish>
+	</TEXT>
 </Civ4GameText>

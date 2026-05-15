@@ -239,7 +239,7 @@ void CvPlayer::init(PlayerTypes eID)
 	LeaderHeadTypes eBestPersonality;
 	int iValue;
 	int iBestValue;
-	int iI, iJ;
+	int iI, iJ, iK;
 
 	//--------------------------------
 	// Init saved data
@@ -278,10 +278,27 @@ void CvPlayer::init(PlayerTypes eID)
 				iBestValue = 0;
 				eBestPersonality = NO_LEADER;
 
+				bool bCivPlayable = GC.getCivilizationInfo(getCivilizationType()).isPlayable();
+
 				for (iI = 0; iI < GC.getNumLeaderHeadInfos(); iI++)
 				{
 					if (iI != GC.getDefineINT("BARBARIAN_LEADER")) // XXX minor civ???
 					{
+						bool bPersonalityPlayable = false;
+						for (iK = 0; iK < GC.getNumCivilizationInfos(); iK++)
+						{
+							if (GC.getCivilizationInfo((CivilizationTypes)iK).isPlayable() &&
+								GC.getCivilizationInfo((CivilizationTypes)iK).isLeaders(iI))
+							{
+								bPersonalityPlayable = true;
+								break;
+							}
+						}
+						if (bPersonalityPlayable != bCivPlayable)
+						{
+							continue;
+						}
+
 						iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "Choosing Personality"));
 
 						for (iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
@@ -503,7 +520,7 @@ void CvPlayer::initInGame(PlayerTypes eID, bool bReturn)
 	LeaderHeadTypes eBestPersonality;
 	int iValue;
 	int iBestValue;
-	int iI, iJ;
+	int iI, iJ, iK;
 
 	//--------------------------------
 	// Init saved data
@@ -566,10 +583,27 @@ void CvPlayer::initInGame(PlayerTypes eID, bool bReturn)
 				iBestValue = 0;
 				eBestPersonality = NO_LEADER;
 
+				bool bCivPlayable = GC.getCivilizationInfo(getCivilizationType()).isPlayable();
+
 				for (iI = 0; iI < GC.getNumLeaderHeadInfos(); iI++)
 				{
 					if (iI != GC.getDefineINT("BARBARIAN_LEADER")) // XXX minor civ???
 					{
+						bool bPersonalityPlayable = false;
+						for (iK = 0; iK < GC.getNumCivilizationInfos(); iK++)
+						{
+							if (GC.getCivilizationInfo((CivilizationTypes)iK).isPlayable() &&
+								GC.getCivilizationInfo((CivilizationTypes)iK).isLeaders(iI))
+							{
+								bPersonalityPlayable = true;
+								break;
+							}
+						}
+						if (bPersonalityPlayable != bCivPlayable)
+						{
+							continue;
+						}
+
 						iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "Choosing Personality"));
 
 						for (iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
@@ -1823,7 +1857,7 @@ void CvPlayer::changePersonalityType( )
 	LeaderHeadTypes eBestPersonality;
 	int iValue;
 	int iBestValue;
-	int iI, iJ;
+	int iI, iJ, iK;
 
 	if (GC.getGameINLINE().isOption(GAMEOPTION_RANDOM_PERSONALITIES))
 	{
@@ -1832,10 +1866,27 @@ void CvPlayer::changePersonalityType( )
 			iBestValue = 0;
 			eBestPersonality = NO_LEADER;
 
+			bool bCivPlayable = GC.getCivilizationInfo(getCivilizationType()).isPlayable();
+
 			for (iI = 0; iI < GC.getNumLeaderHeadInfos(); iI++)
 			{
 				if (iI != GC.getDefineINT("BARBARIAN_LEADER")) // XXX minor civ???
 				{
+					bool bPersonalityPlayable = false;
+					for (iK = 0; iK < GC.getNumCivilizationInfos(); iK++)
+					{
+						if (GC.getCivilizationInfo((CivilizationTypes)iK).isPlayable() &&
+							GC.getCivilizationInfo((CivilizationTypes)iK).isLeaders(iI))
+						{
+							bPersonalityPlayable = true;
+							break;
+						}
+					}
+					if (bPersonalityPlayable != bCivPlayable)
+					{
+						continue;
+					}
+
 					iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "Choosing Personality"));
 
 					for (iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
@@ -3551,7 +3602,7 @@ void CvPlayer::disbandUnit(bool bAnnounce)
 						iValue += (pLoopUnit->getExperience() * 20);
 						iValue += (pLoopUnit->getLevel() * 100);
 
-						if (pLoopUnit->canDefend() && pLoopUnit->plot()->isCity())
+						if (pLoopUnit->canDefend() && pLoopUnit->plot()->isCity() && pLoopUnit->getDomainType() == DOMAIN_LAND) // advc.001s
 						{
 							iValue *= 2;
 						}

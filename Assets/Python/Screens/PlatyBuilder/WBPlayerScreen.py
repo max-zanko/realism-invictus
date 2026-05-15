@@ -10,7 +10,6 @@ import WBReligionScreen
 import WBCorporationScreen
 import WBInfoScreen
 import CvPlatyBuilderScreen
-import Popup
 gc = CyGlobalContext()
 iChange = 1
 
@@ -41,7 +40,7 @@ class WBPlayerScreen:
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_PROJECT", ()), 2, 2, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_TECH", ()), 3, 3, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_RELIGION", ()), 8, 8, False)
-		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_CONCEPT_CORPORATIONS", ()), 9, 9, False)
+		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_WB_SCRIPT_DATA", ()), 9, 9, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_PEDIA_CATEGORY_UNIT", ()) + " + " + CyTranslator().getText("TXT_KEY_CONCEPT_CITIES", ()), 4, 4, False)
 		screen.addPullDownString("CurrentPage", CyTranslator().getText("TXT_KEY_INFO_SCREEN", ()), 11, 11, False)
 
@@ -72,6 +71,16 @@ class WBPlayerScreen:
 		for i in xrange(gc.getNumEraInfos()):
 			screen.addPullDownString("CurrentEra", gc.getEraInfo(i).getDescription(), i, i, i == pPlayer.getCurrentEra())
 
+		iY += 30
+		screen.addDropDownBoxGFC("CurrentLeader", 20, iY, screen.getXResolution()/5, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		iCurrentLeader = pPlayer.getLeaderType()
+		lLeaders = []
+		for i in xrange(gc.getNumLeaderHeadInfos()):
+			lLeaders.append([gc.getLeaderHeadInfo(i).getDescription(), i])
+		lLeaders.sort()
+		for item in lLeaders:
+			screen.addPullDownString("CurrentLeader", item[0], item[1], item[1], item[1] == iCurrentLeader)
+
 		global lReligions
 
 		lReligions = []
@@ -84,7 +93,6 @@ class WBPlayerScreen:
 		self.placeCivics()
 		self.placeReligions()
 		self.placeResearch()
-		self.placeScript()
 
 	def placeStats(self):
 		screen = CyGInterfaceScreen( "WBPlayerScreen", CvScreenEnums.WB_PLAYER)
@@ -109,7 +117,7 @@ class WBPlayerScreen:
 		screen.setLabel("PlayerName", "Background", "<font=4b>" + sText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, 20, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		screen.setLabel("CivilizationName", "Background", "<font=4b>" + pPlayer.getCivilizationDescription(0) + "</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, 50, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		
-		iY = 110
+		iY = 140
 		screen.setButtonGFC("PlayerGoldPlus", "", "", 20, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1030, -1, ButtonStyles.BUTTON_STYLE_CITY_PLUS)
 		screen.setButtonGFC("PlayerGoldMinus", "", "", 45, iY, 24, 24, WidgetTypes.WIDGET_PYTHON, 1031, -1, ButtonStyles.BUTTON_STYLE_CITY_MINUS)
 		sText = u"%s %s%c" %(CyTranslator().getText("TXT_KEY_WB_GOLD", ()), CvPlatyBuilderScreen.CvWorldBuilderScreen().addComma(pPlayer.getGold()), gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar())
@@ -159,23 +167,13 @@ class WBPlayerScreen:
 			screen.setText("AdjustCommerceFlexible" + gc.getCommerceInfo(i).getType(), "Background", "<font=3>" + sText + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iX + 50, iY + 1, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_PYTHON, 7881, i)
 			iY += 30
 
-	def placeScript(self):
-		screen = CyGInterfaceScreen("WBPlayerScreen", CvScreenEnums.WB_PLAYER)
-		iX = screen.getXResolution()/4
-		iY = screen.getYResolution()/2 - 55
-		iWidth = screen.getXResolution()/2
-		iHeight = 50
-		sText = CyTranslator().getText("[COLOR_SELECTED_TEXT]", ()) + "<font=3b>" + CyTranslator().getText("TXT_KEY_WB_SCRIPT_DATA", ()) + "</color></font>"
-		screen.setText("PlayerEditScriptData", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, iY, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		screen.addPanel("ScriptPanel", "", "", False, False, iX, iY + 25, iWidth, iHeight, PanelStyles.PANEL_STYLE_IN)
-		screen.addMultilineText("PlayerScriptDataText", pPlayer.getScriptData().decode("utf-8", "ignore"), iX, iY + 25, iWidth, iHeight, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-
 	def placeResearch(self):
 		screen = CyGInterfaceScreen("WBPlayerScreen", CvScreenEnums.WB_PLAYER)
 		iX = screen.getXResolution()/4
 		iY = 110 + self.iIconSize
 		iWidth = screen.getXResolution()/2
-		iHeight = (screen.getYResolution()/2 - 55 - iY)/24 * 24 + 2
+		iRelHeight = (screen.getYResolution()/2 - 80) / 24 * 24 + 2
+		iHeight = (50 + iRelHeight + 54 - iY) / 24 * 24 + 2
 		nColumns = iWidth/240
 		screen.addTableControlGFC("WBPlayerResearch", nColumns, iX, iY, iWidth, iHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
 		for i in xrange(nColumns):
@@ -328,6 +326,14 @@ class WBPlayerScreen:
 		elif inputClass.getFunctionName() == "CurrentEra":
 			pPlayer.setCurrentEra(screen.getPullDownData("CurrentEra", screen.getSelectedPullDownID("CurrentEra")))
 
+		elif inputClass.getFunctionName() == "CurrentLeader":
+			iLeader = screen.getPullDownData("CurrentLeader", screen.getSelectedPullDownID("CurrentLeader"))
+			bCustomName = gc.getLeaderHeadInfo(pPlayer.getLeaderType()).getDescription() != pPlayer.getName()
+			pPlayer.changeLeader(iLeader)
+			if not bCustomName:
+				pPlayer.setName(gc.getLeaderHeadInfo(iLeader).getDescription())
+			self.interfaceScreen(iPlayer)
+
 		elif inputClass.getFunctionName().find("PlayerGold") > -1:
 			if inputClass.getData1() == 1030:
 				pPlayer.changeGold(iChange)
@@ -429,14 +435,6 @@ class WBPlayerScreen:
 			if pPlayer.canDoCivics(iCivic):
 				pPlayer.setCivics(gc.getCivicInfo(iCivic).getCivicOptionType(), iCivic)
 			self.interfaceScreen(iPlayer)
-
-		elif inputClass.getFunctionName() == "PlayerEditScriptData":
-			popup = Popup.PyPopup(1111, EventContextTypes.EVENTCONTEXT_ALL)
-			popup.setHeaderString(CyTranslator().getText("TXT_KEY_WB_SCRIPT", ()))
-			popup.setUserData((pPlayer.getID(),))
-			popup.createEditBox(pPlayer.getScriptData())
-			popup.launch()
-			return
 
 		return 1
 
