@@ -24039,9 +24039,12 @@ void CvPlayerAI::AI_updateGoldToUpgradeAllUnits()
 		UnitTypes eUnitType = pLoopUnit->getUnitType();
 		CvUnitInfo& kUnit = pLoopUnit->getUnitInfo();
 		bool bIrregular = kUnit.isFoodProduction();
+		bool bWarlordLed = (pLoopUnit->getLeaderUnitType() != NO_UNIT);
+		bool bIrregularWarlord = bIrregular && bWarlordLed;
 
 		// check cached value for this unit type
-		int iCachedUnitGold = aiUnitUpgradePrice[eUnitType];
+		// warlord-led irregulars skip the cache — their upgrade eligibility differs from the same type without a warlord
+		int iCachedUnitGold = bIrregularWarlord ? 0 : aiUnitUpgradePrice[eUnitType];
 		if (iCachedUnitGold != 0)
 		{
 			// if positive, add it to the sum
@@ -24110,8 +24113,9 @@ void CvPlayerAI::AI_updateGoldToUpgradeAllUnits()
 		{
 			CvUnitInfo& kUpgradeUnit = GC.getUnitInfo(*it);
 			bool bIrregularUpgrade = kUpgradeUnit.isFoodProduction();
-			// we only upgrade irregulars to irregulars and regulars to regulars!
-			if (bIrregular == bIrregularUpgrade)
+			// we only upgrade irregulars to irregulars and regulars to regulars,
+			// unless the irregular unit is led by a warlord
+			if (bIrregular == bIrregularUpgrade || (bIrregularWarlord && !bIrregularUpgrade))
 			{
 				// is it better?
 				int iUpgradeValue = AI_unitValue(*it, eUnitAIType, pUnitArea);
@@ -24148,8 +24152,9 @@ void CvPlayerAI::AI_updateGoldToUpgradeAllUnits()
 		{
 			iUnitGold /= iUnitUpgradePossibilities;
 
-			// add to cache
-			aiUnitUpgradePrice[eUnitType] = iUnitGold;
+			// add to cache (skip for warlord-led irregulars — result is instance-specific)
+			if (!bIrregularWarlord)
+				aiUnitUpgradePrice[eUnitType] = iUnitGold;
 
 			// add to sum
 			iTotalGold += iUnitGold;
@@ -24157,7 +24162,8 @@ void CvPlayerAI::AI_updateGoldToUpgradeAllUnits()
 		else
 		{
 			// add to cache, dont upgrade to this type
-			aiUnitUpgradePrice[eUnitType] = -1;
+			if (!bIrregularWarlord)
+				aiUnitUpgradePrice[eUnitType] = -1;
 		}
 	}
 

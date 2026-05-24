@@ -30664,9 +30664,10 @@
 			<bWater>0</bWater>
 			<bRiver>1</bRiver>
 			<bFreshWaterSource>0</bFreshWaterSource>
-			<bPower>1</bPower>
+			<bPower>0</bPower>
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
+			<bCleanPower>1</bCleanPower>
 			<DiploVoteType>NONE</DiploVoteType>
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>
@@ -30717,7 +30718,7 @@
 			<iHealRateChange>0</iHealRateChange>
 			<iSeparatism>0</iSeparatism>
 			<iGlobalSeparatism>0</iGlobalSeparatism>
-			<iHealth>2</iHealth>
+			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
 			<iHappiness>0</iHappiness>
@@ -30869,6 +30870,7 @@
 			<bPower>0</bPower>
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
+			<bCleanPower>1</bCleanPower>
 			<DiploVoteType>NONE</DiploVoteType>
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>
@@ -63470,9 +63472,10 @@
 			<bWater>0</bWater>
 			<bRiver>0</bRiver>
 			<bFreshWaterSource>0</bFreshWaterSource>
-			<bPower>1</bPower>
+			<bPower>0</bPower>
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
+			<bCleanPower>1</bCleanPower>
 			<DiploVoteType>NONE</DiploVoteType>
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>
@@ -63523,7 +63526,7 @@
 			<iHealRateChange>0</iHealRateChange>
 			<iSeparatism>0</iSeparatism>
 			<iGlobalSeparatism>0</iGlobalSeparatism>
-			<iHealth>2</iHealth>
+			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
 			<iHappiness>0</iHappiness>

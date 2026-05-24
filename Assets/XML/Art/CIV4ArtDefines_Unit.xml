@@ -74190,7 +74190,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/NS_Sloop_Orient/redseal.nif</NIF>
-			<KFM>Art/Units/Unique/Artstyle_Orient/NS_Sloop_Orient/EE2_Barque.kfm</KFM>
+			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/NS_Sloop_Orient/redseal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CaravelShadow.nif</ShadowNIF>
@@ -78073,7 +78073,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/NS_SotL_Orient/Large War Junk.nif</NIF>
-			<KFM>Art/Units/Frigate/Frigate.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/SotL/Ship_of_the_Line.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/NS_SotL_Orient/Large War Junk.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/FrigateShadow.nif</ShadowNIF>

@@ -172,8 +172,9 @@ public:
 	// Epidemic system by Mexico
 	int getBonusEpidemicModifier(BonusTypes eBonus) const;
 	// MOD - END - Epidemics
-	int getBonusPower(BonusTypes eBonus, bool bDirty) const;										// Exposed to Python 
-	int getBonusYieldRateModifier(YieldTypes eIndex, BonusTypes eBonus) const;	// Exposed to Python 
+	int getBonusPower(BonusTypes eBonus, bool bDirty) const;									// Exposed to Python
+	int getBonusCleanPower(BonusTypes eBonus) const;
+	int getBonusYieldRateModifier(YieldTypes eIndex, BonusTypes eBonus) const;	// Exposed to Python
 
 	void processBonus(BonusTypes eBonus, int iChange);
 	// MOD - START - Religion Affected Bonuses
@@ -663,7 +664,9 @@ public:
 	bool isAreaCleanPower() const;												// Exposed to Python
 	int getDirtyPowerCount() const;
 	bool isDirtyPower() const;													// Exposed to Python
+	int getCleanPowerCount() const;
 	void changePowerCount(int iChange, bool bDirty);
+	void changeCleanPowerCount(int iChange);
 
 	bool isAreaBorderObstacle() const;											// Exposed to Python
 
@@ -1413,6 +1416,7 @@ protected:
 	int m_iFreeSpecialist;
 	int m_iPowerCount;
 	int m_iDirtyPowerCount;
+	int m_iCleanPowerCount;
 	int m_iDefenseDamage;
 	int m_iLastDefenseDamage;
 	int m_iOccupationTimer;

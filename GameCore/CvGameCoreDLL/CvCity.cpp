@@ -549,6 +549,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iFreeSpecialist = 0;
 	m_iPowerCount = 0;
 	m_iDirtyPowerCount = 0;
+	m_iCleanPowerCount = 0;
 	m_iDefenseDamage = 0;
 	m_iLastDefenseDamage = 0;
 	m_iOccupationTimer = 0;
@@ -4227,7 +4228,7 @@ int CvCity::getBonusPower(BonusTypes eBonus, bool bDirty) const
 			if (iNumBuildings > 0)
 			{
 				const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
-				if (kLoopBuilding.getPowerBonus() == eBonus)
+				if (kLoopBuilding.getPowerBonus() == eBonus && !kLoopBuilding.isCleanPower())
 				{
 					if (kLoopBuilding.isDirtyPower() == bDirty)
 					{
@@ -4298,6 +4299,38 @@ int CvCity::getBonusYieldRateModifier(YieldTypes eIndex, BonusTypes eBonus) cons
 // MOD - END - Advanced Yield and Commerce Effects
 
 
+int CvCity::getBonusCleanPower(BonusTypes eBonus) const
+{
+	const CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
+	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
+
+	int iCount = 0;
+
+	// MOD - START - Relation Caching
+	for (int iRel = 0; iRel < kBonus.getNumRelatedBuildingClasses(); iRel++)
+	{
+		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBonus.getRelatedBuildingClasses(iRel);
+		BuildingTypes eLoopBuilding = (BuildingTypes)(kCivilization.getCivilizationBuildings(eLoopBuildingClass));
+
+		if (eLoopBuilding != NO_BUILDING)
+		{
+			int iNumBuildings = getNumActiveBuilding(eLoopBuilding);
+			if (iNumBuildings > 0)
+			{
+				const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+				if (kLoopBuilding.getPowerBonus() == eBonus && kLoopBuilding.isCleanPower())
+				{
+					iCount += iNumBuildings;
+				}
+			}
+		}
+	}
+	// MOD - END - Relation Caching
+
+	return iCount;
+}
+
+
 void CvCity::processBonus(BonusTypes eBonus, int iChange)
 {
 	const CvBonusInfo& kBonus = GC.getBonusInfo(eBonus);
@@ -4323,6 +4356,7 @@ void CvCity::processBonus(BonusTypes eBonus, int iChange)
 
 	changePowerCount((getBonusPower(eBonus, true) * iChange), true);
 	changePowerCount((getBonusPower(eBonus, false) * iChange), false);
+	changeCleanPowerCount(getBonusCleanPower(eBonus) * iChange);
 
 	// MOD - START - Advanced Yield and Commerce Effects
 	/*
@@ -4674,6 +4708,10 @@ void CvCity::processBuildingActivation(BuildingTypes eBuilding, int iChange)
 		changeFreshWaterSourceCount(kBuilding.isFreshWaterSource() ? iChange : 0);
 		// MOD - END - Fresh Water Aquifers
 		changePowerCount(((kBuilding.isPower()) ? iChange : 0), kBuilding.isDirtyPower());
+		if (kBuilding.isCleanPower() && kBuilding.getPowerBonus() == NO_BONUS)
+		{
+			changeCleanPowerCount(iChange);
+		}
 		changeGovernmentCenterCount((kBuilding.isGovernmentCenter()) ? iChange : 0);
 		changeNoUnhappinessCount((kBuilding.isNoUnhappiness()) ? iChange : 0);
 		//changeNoUnhealthyPopulationCount((kBuilding.isNoUnhealthyPopulation()) ? iChange : 0);
@@ -4795,7 +4833,10 @@ void CvCity::processBuildingActivation(BuildingTypes eBuilding, int iChange)
 
 				if (kBuilding.getPowerBonus() == eLoopBonus)
 				{
-					changePowerCount(iChange, kBuilding.isDirtyPower());
+					if (kBuilding.isCleanPower())
+						changeCleanPowerCount(iChange);
+					else
+						changePowerCount(iChange, kBuilding.isDirtyPower());
 				}
 
 				// MOD - START - Advanced Yield and Commerce Effects
@@ -7861,7 +7902,7 @@ void CvCity::updatePowerHealth()
 	iNewGoodHealth = 0;
 	iNewBadHealth = 0;
 
-	if (isPower())
+	if (getPowerCount() > 0)
 	{
 		int iPowerHealth = GC.getDefineINT("POWER_HEALTH_CHANGE");
 		if (iPowerHealth > 0)
@@ -8323,10 +8364,11 @@ int CvCity::getAdditionalHealthByBuilding(BuildingTypes eBuilding, int& iGood, i
 	int iStartingBad = iBad;
 
 	int iBuildingOnlyHealthyChange = kBuilding.isBuildingOnlyHealthy() ? 1 : 0;
-	bool bBuildingSuppliesPower = kBuilding.isPower() || (kBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kBuilding.getPowerBonus()));
+	bool bBuildingSuppliesPower = (kBuilding.isPower() || (kBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kBuilding.getPowerBonus()))) && !kBuilding.isCleanPower();
 	int iPowerCountChange = bBuildingSuppliesPower ? 1 : 0;
 	int iDirtyPowerCountChange = bBuildingSuppliesPower && kBuilding.isDirtyPower() ? 1 : 0;
 	int iAreaCleanPowerChange = kBuilding.isAreaCleanPower() ? 1 : 0;
+	int iCleanPowerCountChange = (kBuilding.isCleanPower() && (kBuilding.getPowerBonus() == NO_BONUS || hasBonus((BonusTypes)kBuilding.getPowerBonus()))) ? 1 : 0;
 	int iUnhealthyPopulationModifier = kBuilding.getUnhealthyPopulationModifier();
 
 	int iLostBonusGood = 0;
@@ -8374,10 +8416,11 @@ int CvCity::getAdditionalHealthByBuilding(BuildingTypes eBuilding, int& iGood, i
 			// MOD - END - Relation Caching
 
 			// Power
-			bBuildingSuppliesPower = kReplacedBuilding.isPower() || (kReplacedBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kReplacedBuilding.getPowerBonus()));
+			bBuildingSuppliesPower = (kReplacedBuilding.isPower() || (kReplacedBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kReplacedBuilding.getPowerBonus()))) && !kReplacedBuilding.isCleanPower();
 			iPowerCountChange -= bBuildingSuppliesPower ? iNumBuildings : 0;
 			iDirtyPowerCountChange -= bBuildingSuppliesPower && kReplacedBuilding.isDirtyPower() ? iNumBuildings : 0;
 			iAreaCleanPowerChange -= kReplacedBuilding.isAreaCleanPower() ? iNumBuildings : 0;
+			iCleanPowerCountChange -= (kReplacedBuilding.isCleanPower() && (kReplacedBuilding.getPowerBonus() == NO_BONUS || hasBonus((BonusTypes)kReplacedBuilding.getPowerBonus()))) ? iNumBuildings : 0;
 
 			// Modified unhealthiness from population
 			iUnhealthyPopulationModifier -= kReplacedBuilding.getUnhealthyPopulationModifier() * iNumBuildings;
@@ -8441,19 +8484,23 @@ int CvCity::getAdditionalHealthByBuilding(BuildingTypes eBuilding, int& iGood, i
 	// Power
 	int iPowerCount = getPowerCount() + iPowerCountChange;
 	int iDirtyPowerCount = getDirtyPowerCount() + iDirtyPowerCountChange;
+	int iCleanPowerCount = getCleanPowerCount() + iCleanPowerCountChange;
 
 	bool bIsAreaCleanPower = (area() != NULL) && (area()->getCleanPowerCount(getTeam()) + iAreaCleanPowerChange > 0);
-	bool bIsPower = (iPowerCount > 0) || bIsAreaCleanPower;
-	bool bIsDirtyPower = bIsPower && (iDirtyPowerCount == iPowerCount) && !bIsAreaCleanPower;
-	
-	if (!isPower() && bIsPower)
+	bool bIsPower = (iPowerCount > 0) || (iCleanPowerCount > 0) || bIsAreaCleanPower;
+	bool bIsDirtyPower = bIsPower && (iPowerCount > 0) && (iDirtyPowerCount == iPowerCount) && !bIsAreaCleanPower;
+
+	// POWER_HEALTH_CHANGE tracks regular (non-clean) power only
+	bool bOldHasRegularPower = (getPowerCount() > 0);
+	bool bNewHasRegularPower = (iPowerCount > 0);
+	if (!bOldHasRegularPower && bNewHasRegularPower)
 	{
-		// Adding power
+		// Adding regular power for the first time
 		addGoodOrBad(GC.getDefineINT("POWER_HEALTH_CHANGE"), iGood, iBad);
 	}
-	else if (isPower() && !bIsPower)
+	else if (bOldHasRegularPower && !bNewHasRegularPower)
 	{
-		// Losing power
+		// Losing all regular power (may still have clean power)
 		subtractGoodOrBad(GC.getDefineINT("POWER_HEALTH_CHANGE"), iGood, iBad);
 	}
 
@@ -9431,7 +9478,7 @@ int CvCity::getPowerCount() const
 
 bool CvCity::isPower() const
 {
-	return ((getPowerCount() > 0) || isAreaCleanPower());
+	return ((getPowerCount() > 0) || (getCleanPowerCount() > 0) || isAreaCleanPower());
 }
 
 
@@ -9452,9 +9499,15 @@ int CvCity::getDirtyPowerCount() const
 }
 
 
+int CvCity::getCleanPowerCount() const
+{
+	return m_iCleanPowerCount;
+}
+
+
 bool CvCity::isDirtyPower() const
 {
-	return (isPower() && (getDirtyPowerCount() == getPowerCount()) && !isAreaCleanPower());
+	return (isPower() && getPowerCount() > 0 && (getDirtyPowerCount() == getPowerCount()) && !isAreaCleanPower());
 }
 
 
@@ -9495,6 +9548,36 @@ void CvCity::changePowerCount(int iChange, bool bDirty)
 		if (bOldDirtyPower != isDirtyPower() || bOldPower != isPower())
 		{
 			updatePowerHealth();
+		}
+	}
+}
+
+
+void CvCity::changeCleanPowerCount(int iChange)
+{
+	bool bOldPower;
+
+	if (iChange != 0)
+	{
+		bOldPower = isPower();
+
+		m_iCleanPowerCount = (m_iCleanPowerCount + iChange);
+		FAssert(getCleanPowerCount() >= 0);
+
+		if (bOldPower != isPower())
+		{
+			GET_PLAYER(getOwnerINLINE()).invalidateYieldRankCache();
+
+			// MOD - START - Advanced Building Prerequisites (Power)
+			updatePowerBuildings();
+			// MOD - END - Advanced Building Prerequisites (Power)
+
+			updateCommerce();
+
+			if (getTeam() == GC.getGameINLINE().getActiveTeam())
+			{
+				setInfoDirty(true);
+			}
 		}
 	}
 }
@@ -10526,9 +10609,10 @@ int CvCity::getAdditionalYieldRateModifierByBuilding(YieldTypes eIndex, Building
 	int iExtraModifier = 0;
 
 	// Power
-	bool bBuildingSuppliesPower = kBuilding.isPower() || (kBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kBuilding.getPowerBonus()));
+	bool bBuildingSuppliesPower = (kBuilding.isPower() || (kBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kBuilding.getPowerBonus()))) && !kBuilding.isCleanPower();
 	int iPowerCountChange = bBuildingSuppliesPower ? 1 : 0;
 	int iAreaCleanPowerChange = kBuilding.isAreaCleanPower() ? 1 : 0;
+	int iCleanPowerCountChange = (kBuilding.isCleanPower() && (kBuilding.getPowerBonus() == NO_BONUS || hasBonus((BonusTypes)kBuilding.getPowerBonus()))) ? 1 : 0;
 	int iLostPowerYieldModifier = 0;
 
 	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings(); iRep++)
@@ -10544,9 +10628,10 @@ int CvCity::getAdditionalYieldRateModifierByBuilding(YieldTypes eIndex, Building
 			iExtraModifier -= kReplacedBuilding.getYieldModifier(eIndex) * iNumBuildings;
 
 			// Power
-			bBuildingSuppliesPower = kReplacedBuilding.isPower() || (kReplacedBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kReplacedBuilding.getPowerBonus()));
+			bBuildingSuppliesPower = (kReplacedBuilding.isPower() || (kReplacedBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kReplacedBuilding.getPowerBonus()))) && !kReplacedBuilding.isCleanPower();
 			iPowerCountChange -= bBuildingSuppliesPower ? iNumBuildings : 0;
 			iAreaCleanPowerChange -= kReplacedBuilding.isAreaCleanPower() ? iNumBuildings : 0;
+			iCleanPowerCountChange -= (kReplacedBuilding.isCleanPower() && (kReplacedBuilding.getPowerBonus() == NO_BONUS || hasBonus((BonusTypes)kReplacedBuilding.getPowerBonus()))) ? iNumBuildings : 0;
 			iLostPowerYieldModifier -= kReplacedBuilding.getPowerYieldModifier(eIndex) * iNumBuildings;
 
 			// Production Modifiers
@@ -10584,9 +10669,10 @@ int CvCity::getAdditionalYieldRateModifierByBuilding(YieldTypes eIndex, Building
 
 	// Power
 	int iPowerCount = getPowerCount() + iPowerCountChange;
+	int iCleanPowerCount = getCleanPowerCount() + iCleanPowerCountChange;
 
 	bool bIsAreaCleanPower = (area() != NULL) && (area()->getCleanPowerCount(getTeam()) + iAreaCleanPowerChange > 0);
-	bool bIsPower = (iPowerCount > 0) || bIsAreaCleanPower;
+	bool bIsPower = (iPowerCount > 0) || (iCleanPowerCount > 0) || bIsAreaCleanPower;
 
 	if (bIsPower)
 	{
@@ -17432,6 +17518,7 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iFreeSpecialist);
 	pStream->Read(&m_iPowerCount);
 	pStream->Read(&m_iDirtyPowerCount);
+	pStream->Read(&m_iCleanPowerCount);
 	pStream->Read(&m_iDefenseDamage);
 	pStream->Read(&m_iLastDefenseDamage);
 	pStream->Read(&m_iOccupationTimer);
@@ -17758,6 +17845,7 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iFreeSpecialist);
 	pStream->Write(m_iPowerCount);
 	pStream->Write(m_iDirtyPowerCount);
+	pStream->Write(m_iCleanPowerCount);
 	pStream->Write(m_iDefenseDamage);
 	pStream->Write(m_iLastDefenseDamage);
 	pStream->Write(m_iOccupationTimer);

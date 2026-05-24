@@ -2012,6 +2012,14 @@ void CvPlayer::changeLeader( LeaderHeadTypes eNewLeader )
 	}
 
 	AI_init();
+
+	// Trigger zero-duration revolution to update dynamic civ name/flag
+	CivicTypes* paeCurrentCivics = new CivicTypes[GC.getNumCivicOptionInfos()];
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+		paeCurrentCivics[iI] = getCivics((CivicOptionTypes)iI);
+	revolution(paeCurrentCivics, true);
+	delete[] paeCurrentCivics;
+	setRevolutionTimer(0);
 }
 /************************************************************************************************/
 /* CHANGE_PLAYER                           END                                                  */

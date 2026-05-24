@@ -10573,6 +10573,7 @@ m_bFreshWaterSource(false),
 m_bPower(false),
 m_bDirtyPower(false),
 m_bAreaCleanPower(false),
+m_bCleanPower(false),
 m_bAreaBorderObstacle(false),
 m_bForceTeamVoteEligible(false),
 m_bCapital(false),
@@ -11817,6 +11818,11 @@ bool CvBuildingInfo::isDirtyPower() const
 bool CvBuildingInfo::isAreaCleanPower() const
 {
 	return m_bAreaCleanPower;
+}
+
+bool CvBuildingInfo::isCleanPower() const
+{
+	return m_bCleanPower;
 }
 
 bool CvBuildingInfo::isAreaBorderObstacle() const
@@ -13208,6 +13214,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bPower);
 	stream->Read(&m_bDirtyPower);
 	stream->Read(&m_bAreaCleanPower);
+	stream->Read(&m_bCleanPower);
 	stream->Read(&m_bAreaBorderObstacle);
 	stream->Read(&m_bForceTeamVoteEligible);
 	stream->Read(&m_bCapital);
@@ -13974,6 +13981,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bPower);
 	stream->Write(m_bDirtyPower);
 	stream->Write(m_bAreaCleanPower);
+	stream->Write(m_bCleanPower);
 	stream->Write(m_bAreaBorderObstacle);
 	stream->Write(m_bForceTeamVoteEligible);
 	stream->Write(m_bCapital);
@@ -14511,6 +14519,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bPower, "bPower");
 	pXML->GetChildXmlValByName(&m_bDirtyPower, "bDirtyPower");
 	pXML->GetChildXmlValByName(&m_bAreaCleanPower, "bAreaCleanPower");
+	pXML->GetChildXmlValByName(&m_bCleanPower, "bCleanPower");
 	pXML->GetChildXmlValByName(&m_bAreaBorderObstacle, "bBorderObstacle");
 	pXML->GetChildXmlValByName(&m_bForceTeamVoteEligible, "bForceTeamVoteEligible");
 	pXML->GetChildXmlValByName(&m_bCapital, "bCapital");

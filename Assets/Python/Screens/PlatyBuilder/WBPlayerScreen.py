@@ -10,6 +10,7 @@ import WBReligionScreen
 import WBCorporationScreen
 import WBInfoScreen
 import CvPlatyBuilderScreen
+import DynamicCivNaming
 gc = CyGlobalContext()
 iChange = 1
 
@@ -434,6 +435,7 @@ class WBPlayerScreen:
 			iCivic = inputClass.getData2()
 			if pPlayer.canDoCivics(iCivic):
 				pPlayer.setCivics(gc.getCivicInfo(iCivic).getCivicOptionType(), iCivic)
+				DynamicCivNaming.DynamicCivNaming().nameStart(iPlayer)
 			self.interfaceScreen(iPlayer)
 
 		return 1

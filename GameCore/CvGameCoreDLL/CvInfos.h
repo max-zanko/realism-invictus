@@ -2626,6 +2626,7 @@ public:
 	bool isPower() const;				// Exposed to Python
 	bool isDirtyPower() const;				// Exposed to Python
 	bool isAreaCleanPower() const;		// Exposed to Python
+	bool isCleanPower() const;			// Exposed to Python
 	bool isAreaBorderObstacle() const;		// Exposed to Python
 	bool isForceTeamVoteEligible() const;				// Exposed to Python
 	bool isCapital() const;				// Exposed to Python
@@ -3083,6 +3084,7 @@ protected:
 	bool m_bPower;								
 	bool m_bDirtyPower;
 	bool m_bAreaCleanPower;
+	bool m_bCleanPower;
 	bool m_bAreaBorderObstacle;
 	bool m_bForceTeamVoteEligible;
 	bool m_bCapital;

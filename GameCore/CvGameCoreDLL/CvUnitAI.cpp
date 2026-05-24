@@ -616,9 +616,10 @@ void CvUnitAI::AI_upgrade()
 	for (std::vector<UnitTypes>::const_iterator it = aUpgradeUnits.begin(); it != aUpgradeUnits.end(); ++it)
 	{
 		CvUnitInfo& kUpgradeUnit = GC.getUnitInfo(*it);
-		bool bIrregularUpgrade = kUpgradeUnit.isFoodProduction();		
-		// we only upgrade irregulars to irregulars and regulars to regulars!
-		if (bIrregular == bIrregularUpgrade)
+		bool bIrregularUpgrade = kUpgradeUnit.isFoodProduction();
+		// we only upgrade irregulars to irregulars and regulars to regulars,
+		// unless the irregular unit is led by a warlord
+		if (bIrregular == bIrregularUpgrade || (bIrregular && !bIrregularUpgrade && getLeaderUnitType() != NO_UNIT))
 		{
 			int iValue = kPlayer.AI_unitValue(*it, eUnitAI, pArea);
 			// use a random factor. less than 100, so that the upgrade must be better than the current unit.
@@ -19698,6 +19699,7 @@ bool CvUnitAI::AI_settlerSeaFerry()
 
 	int iBestValue = 0;
 	CvPlot* pBestPlot = NULL;
+	CvPlot* pBestIslandPlot = NULL; // advc.040
 	
 	CvCity* pLoopCity;
 	int iLoop;
@@ -19735,7 +19737,89 @@ bool CvUnitAI::AI_settlerSeaFerry()
 		}
 	}
 	
-	if (pBestPlot != NULL)
+	// <advc.040> Also target unimproved bonus plots on small disconnected islands
+	{
+		for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+		{
+			CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+			if (pLoopPlot->isWater())
+				continue;
+			if (pLoopPlot->getOwnerINLINE() != getOwnerINLINE())
+				continue;
+			CvArea* pLandArea = pLoopPlot->area();
+			if (pLandArea->getNumTiles() >= 4)
+				continue;
+			if (pLandArea->getCitiesPerPlayer(getOwnerINLINE()) > 0)
+				continue;
+			if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_FOUND, getGroup()) > 0)
+				continue;
+			BuildTypes eBestBuild = NO_BUILD;
+			CvCity* pWorkingCity = pLoopPlot->getWorkingCity();
+			if (pWorkingCity != NULL)
+			{
+				// Within a city's working radius -- use the full cached AI evaluation
+				int iTileIndex = pWorkingCity->getCityPlotIndex(pLoopPlot);
+				int iBuildTemp = pWorkingCity->AI_getBestBuild(iTileIndex);
+				if (iBuildTemp != NO_BUILD)
+					eBestBuild = (BuildTypes)iBuildTemp;
+			}
+			else
+			{
+				// Remote island -- only a bonus resource trade-connection justifies the trip
+				BonusTypes eBonus = pLoopPlot->getNonObsoleteBonusType(getTeam());
+				if (eBonus != NO_BONUS)
+				{
+					CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+					for (int iBuild = 0; iBuild < GC.getNumBuildInfos() && eBestBuild == NO_BUILD; iBuild++)
+					{
+						ImprovementTypes eImpr = (ImprovementTypes)GC.getBuildInfo((BuildTypes)iBuild).getImprovement();
+						if (eImpr == NO_IMPROVEMENT)
+							continue;
+						if (!kOwner.doesImprovementConnectBonus(eImpr, eBonus))
+							continue;
+						if (pLoopPlot->getImprovementType() != eImpr)
+							eBestBuild = (BuildTypes)iBuild;
+					}
+				}
+			}
+			if (eBestBuild == NO_BUILD)
+				continue;
+			int iPathTurns;
+			if (!generatePath(pLoopPlot, 0, true, &iPathTurns))
+				continue;
+			int iValue = 500;
+			iValue /= 4 + iPathTurns;
+			iValue += GC.getGame().getSorenRandNum(50, "AI settler sea ferry island");
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestIslandPlot = pLoopPlot;
+				pBestPlot = getPathEndTurnPlot();
+			}
+		}
+	}
+
+	if (pBestIslandPlot != NULL)
+	{
+		if (atPlot(pBestIslandPlot))
+		{
+			unloadAll(); // XXX is this dangerous (not pushing a mission...) XXX air units?
+			getGroup()->setActivityType(ACTIVITY_AWAKE); // K-Mod
+			return true;
+		}
+		else if (stepDistance(pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(),
+				 pBestIslandPlot->getX_INLINE(), pBestIslandPlot->getY_INLINE()) <= 1)
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pBestIslandPlot->getX_INLINE(), pBestIslandPlot->getY_INLINE(), 0, false, false, MISSIONAI_FOUND, pBestIslandPlot);
+			return true;
+		}
+		else
+		{
+			getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_FOUND, pBestIslandPlot);
+			return true;
+		}
+	}
+	else if (pBestPlot != NULL)
 	{
 		if (atPlot(pBestPlot))
 		{
@@ -20554,6 +20638,28 @@ bool CvUnitAI::AI_connectPlot(CvPlot* pPlot, int iRange)
 						}
 					}
 				}
+
+				// <advc.040> Small island with no cities -- just build a road on the target tile. isBonusNetwork requires a route; isTradeNetworkConnected (bBonusFromSmallIsland) handles the ocean plot-group connection.
+				if (pPlot->area()->getNumTiles() < 4 &&
+					pPlot->area()->getCitiesPerPlayer(getOwnerINLINE()) == 0)
+				{
+					BuildTypes eRoadBuild = NO_BUILD;
+					if (getGroup()->getBestBuildRoute(pPlot, &eRoadBuild) != NO_ROUTE)
+					{
+						FAssert(eRoadBuild != NO_BUILD);
+						if (atPlot(pPlot))
+						{
+							getGroup()->pushMission(MISSION_BUILD, eRoadBuild, -1, 0, false, false, MISSIONAI_BUILD, pPlot);
+						}
+						else
+						{
+							getGroup()->pushMission(MISSION_MOVE_TO, pPlot->getX_INLINE(), pPlot->getY_INLINE(), MOVE_SAFE_TERRITORY, false, false, MISSIONAI_BUILD, pPlot);
+							getGroup()->pushMission(MISSION_BUILD, eRoadBuild, -1, 0, true, false, MISSIONAI_BUILD, pPlot);
+						}
+						return true;
+					}
+				}
+				// </advc.040>
 			}
 		}
 	}
