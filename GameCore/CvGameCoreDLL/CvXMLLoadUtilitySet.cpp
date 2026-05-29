@@ -700,10 +700,6 @@ bool CvXMLLoadUtility::LoadBasicInfos()
 	// MOD - START - Core Game Events
 	LoadGlobalClassInfo(GC.getGameEventInfo(), "CIV4GameEventInfos", "BasicInfos", "CIV4GameEventInfos/GameEventInfos/GameEventInfo", false);
 	// MOD - END - Core Game Events
-	// MOD - START - Population Metrics
-	LoadGlobalClassInfo(GC.getContributionInfo(), "CIV4ContributionInfos", "BasicInfos", "CIV4ContributionInfos/ContributionInfos/ContributionInfo", false);
-	// MOD - END - Population Metrics
-
 	DestroyFXml();
 	return true;
 }
@@ -808,11 +804,6 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	{
 		GC.getBuildingClassInfo((BuildingClassTypes)i).readPass3();
 	}
-	// MOD - START - Population Metrics
-	LoadGlobalClassInfo(GC.getMetricClassInfo(), "CIV4MetricClassInfos", "Metrics", "Civ4MetricClassInfos/MetricClassInfos/MetricClassInfo", false);
-	LoadGlobalClassInfo(GC.getMetricInfo(), "CIV4MetricInfos", "Metrics", "Civ4MetricInfos/MetricInfos/MetricInfo", false);
-	LoadGlobalClassInfo(GC.getMetricFactorInfo(), "CIV4MetricFactorInfos", "Metrics", "Civ4MetricFactorInfos/MetricFactorInfos/MetricFactorInfo", false);
-	// MOD - END - Population Metrics
 	LoadGlobalClassInfo(GC.getLeaderHeadInfo(), "CIV4LeaderHeadInfos", "Civilizations", "Civ4LeaderHeadInfos/LeaderHeadInfos/LeaderHeadInfo", false, &CvDLLUtilityIFaceBase::createLeaderHeadInfoCacheObject);
 	// MOD - START - Advanced Yield and Commerce Effects
 	//LoadGlobalClassInfo(GC.getColorInfo(), "CIV4ColorVals", "Interface", "Civ4ColorVals/ColorVals/ColorVal", false);
@@ -965,17 +956,6 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	}
 	// MOD - END - Core Game Events
 
-	// MOD - START - Population Metrics
-	for (int i=0; i < GC.getNumMetricClassInfos(); ++i)
-	{
-		GC.getMetricClassInfo((MetricClassTypes)i).cacheRelations();
-	}
-
-	for (int i=0; i < GC.getNumMetricInfos(); ++i)
-	{
-		GC.getMetricInfo((MetricTypes)i).cacheRelations();
-	}
-	// MOD - END - Population Metrics
 	// MOD - END - Relation Caching
 
 	// MOD - START - Improved Civilopedia

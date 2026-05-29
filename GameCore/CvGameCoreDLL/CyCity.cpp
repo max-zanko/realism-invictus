@@ -2337,44 +2337,6 @@ int CyCity::visiblePopulation(void)
 	return 0;
 }
 
-// MOD - START - Population Metrics
-int CyCity::getMetricValue(int /*MetricTypes*/ eMetric) const
-{
-	return m_pCity ? m_pCity->getMetricValue((MetricTypes)eMetric) : 0;
-}
-
-void CyCity::setMetricValue(int /*MetricTypes*/ eMetric, int iValue)
-{
-	if (m_pCity)
-	{
-		m_pCity->setMetricValue((MetricTypes)eMetric, iValue);
-	}
-}
-
-void CyCity::changeMetricValue(int /*MetricTypes*/ eMetric, int iChange)
-{
-	if (m_pCity)
-	{
-		m_pCity->changeMetricValue((MetricTypes)eMetric, iChange);
-	}
-}
-
-int CyCity::getMetricTurnValue(int /*MetricTypes*/ eMetric, int iTurn) const
-{
-	return m_pCity ? m_pCity->getMetricTurnValue((MetricTypes)eMetric, iTurn) : 0;
-}
-
-int CyCity::getMetricMinValue(int /*MetricTypes*/ eMetric) const
-{
-	return m_pCity ? m_pCity->getMetricMinValue((MetricTypes)eMetric) : 0;
-}
-
-int CyCity::getMetricMaxValue(int /*MetricTypes*/ eMetric) const
-{
-	return m_pCity ? m_pCity->getMetricMaxValue((MetricTypes)eMetric) : 0;
-}
-// MOD - END - Population Metrics
-
 int CyCity::getBuildingYieldChange(int /*BuildingClassTypes*/ eBuildingClass, int /*YieldTypes*/ eYield) const
 {
 	return m_pCity ? m_pCity->getBuildingYieldChange((BuildingClassTypes)eBuildingClass, (YieldTypes)eYield) : 0;

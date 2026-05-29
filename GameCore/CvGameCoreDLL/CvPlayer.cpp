@@ -5857,6 +5857,23 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 		{
 			GET_TEAM(getTeam()).AI_setWarPlan(GET_PLAYER(ePlayer).getTeam(), WARPLAN_PREPARING_LIMITED);
 		}
+
+		// Synced war roll: replaces the async Python-side AI_demandRebukedWar check in CvDiplomacy.py.
+		// The Python still calls AI_demandRebukedWar (async) for the UI comment only, but the actual
+		// war declaration is decided here with synced RNG so all clients reach the same result.
+		if (!isHuman())
+		{
+			if (GC.getGameINLINE().getSorenRandNum(100, "AI Demand Rebuked War") < GC.getLeaderHeadInfo(getPersonalityType()).getDemandRebukedWarProb())
+			{
+				if (GET_TEAM(getTeam()).getPower(true) > GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getDefensivePower(getTeam()))
+				{
+					if (GET_TEAM(getTeam()).AI_isAllyLandTarget(GET_PLAYER(ePlayer).getTeam()))
+					{
+						GET_TEAM(getTeam()).declareWar(GET_PLAYER(ePlayer).getTeam(), false, WARPLAN_LIMITED);
+					}
+				}
+			}
+		}
 		break;
 
 	case DIPLOEVENT_DEMAND_WAR:
@@ -21985,6 +22002,8 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	{
 		int iNumElts;
 		pStream->Read(&iNumElts);
+		FAssertMsg(iNumElts >= 0 && iNumElts <= GC.getNumBuildingClassInfos() * NUM_YIELD_TYPES, "CvPlayer::read: invalid building yield change count");
+		if (iNumElts < 0 || iNumElts > GC.getNumBuildingClassInfos() * NUM_YIELD_TYPES) iNumElts = 0;
 		m_aBuildingYieldChange.clear();
 		m_aBuildingYieldChange.reserve(iNumElts);
 		for (int i = 0; i < iNumElts; ++i)
@@ -21998,6 +22017,8 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	{
 		int iNumElts;
 		pStream->Read(&iNumElts);
+		FAssertMsg(iNumElts >= 0 && iNumElts <= GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES, "CvPlayer::read: invalid building commerce change count");
+		if (iNumElts < 0 || iNumElts > GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES) iNumElts = 0;
 		m_aBuildingCommerceChange.clear();
 		m_aBuildingCommerceChange.reserve(iNumElts);
 		for (int i = 0; i < iNumElts; ++i)
@@ -23009,18 +23030,6 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 		CvEventReporter::getInstance().greatPersonBorn(pGreatPeopleUnit, getID(), pCity);
 	}
 }
-
-
-// MOD - START - Population Metrics
-void CvPlayer::updateMetricTurnValues()
-{
-	int iLoop;
-	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-	{
-		pLoopCity->updateMetricTurnValues();
-	}
-}
-// MOD - END - Population Metrics
 
 
 const EventTriggeredData* CvPlayer::getEventOccured(EventTypes eEvent) const

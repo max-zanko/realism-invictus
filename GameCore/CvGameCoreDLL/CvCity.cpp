@@ -20,10 +20,6 @@
 #include "CyArgsList.h"
 #include "FProfiler.h"
 #include "CvGameTextMgr.h"
-// MOD - START - Population Metrics
-#include "CvStructs.inl"
-// MOD - END - Population Metrics
-
 // interfaces used
 #include "CvDLLEngineIFaceBase.h"
 #include "CvDLLPythonIFaceBase.h"
@@ -127,10 +123,6 @@ CvCity::CvCity()
 	// MOD - START - City Messages
 	m_paiNumActiveBuildingChange = NULL;
 	// MOD - END - City Messages
-
-	// MOD - START - Population Metrics
-	m_paiMetricValues = NULL;
-	// MOD - END - Population Metrics
 
 	m_pabWorkingPlot = NULL;
 	m_pabHasReligion = NULL;
@@ -440,10 +432,6 @@ void CvCity::uninit()
 	// MOD - START - City Messages
 	SAFE_DELETE_ARRAY(m_paiNumActiveBuildingChange);
 	// MOD - END - City Messages
-	// MOD - START - Population Metrics
-	SAFE_DELETE_ARRAY(m_paiMetricValues);
-	// MOD - END - Population Metrics
-
 	SAFE_DELETE_ARRAY(m_pabWorkingPlot);
 	SAFE_DELETE_ARRAY(m_pabHasReligion);
 	SAFE_DELETE_ARRAY(m_pabHasCorporation);
@@ -833,15 +821,6 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		}
 		// MOD - END - Building Heal Rate
 
-		// MOD - START - Population Metrics
-		FAssertMsg((0 < GC.getNumMetricInfos()),  "GC.getNumMetrics() is not greater than zero but an array is being allocated in CvCity::reset");
-		m_paiMetricValues = new int[GC.getNumMetricInfos()];
-		for (iI = 0; iI < GC.getNumMetricInfos(); iI++)
-		{
-			m_paiMetricValues[iI] = 0;
-		}
-		// MOD - END - Population Metrics
-
 		FAssertMsg((0 < NUM_CITY_PLOTS),  "NUM_CITY_PLOTS is not greater than zero but an array is being allocated in CvCity::reset");
 		m_pabWorkingPlot = new bool[NUM_CITY_PLOTS];
 		for (iI = 0; iI < NUM_CITY_PLOTS; iI++)
@@ -859,9 +838,6 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		// MOD - START - Bonus Converters
 		m_bonusConverters.clear();
 		// MOD - END - Bonus Converters
-		// MOD - START - Population Metrics
-		m_kMetricTurnValues.clear();
-		// MOD - END - Population Metrics
 		m_aEventsOccured.clear();
 		// MOD - START - Advanced Yield and Commerce Effects
 		m_aSpecialistYieldChange.clear();
@@ -9922,7 +9898,7 @@ void CvCity::setProductionAutomated(bool bNewValue, bool bClear)
 			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
 
 			// if automated and not network game and all 3 modifiers down, clear the queue and choose again
-			if (bNewValue && bClear)
+			if (bNewValue && bClear && !GC.getGameINLINE().isNetworkMultiPlayer())
 			{
 				clearOrderQueue();
 			}
@@ -17665,12 +17641,9 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(NUM_COMMERCE_TYPES, m_aiCommerceRank);
 	pStream->Read(NUM_COMMERCE_TYPES, m_abCommerceRankValid);
 
-	// MOD - START - Population Metrics
-	pStream->Read(GC.getNumMetricInfos(), m_paiMetricValues);
-	m_kMetricTurnValues.read(pStream);
-	// MOD - END - Population Metrics
-
 	pStream->Read(&iNumElts);
+	FAssertMsg(iNumElts >= 0 && iNumElts <= GC.getNumEventInfos(), "CvCity::read: invalid event count");
+	if (iNumElts < 0 || iNumElts > GC.getNumEventInfos()) iNumElts = 0;
 	m_aEventsOccured.clear();
 	for (int i = 0; i < iNumElts; ++i)
 	{
@@ -17681,6 +17654,8 @@ void CvCity::read(FDataStreamBase* pStream)
 
 	// MOD - START - Advanced Yield and Commerce Effects
 	pStream->Read(&iNumElts);
+	FAssertMsg(iNumElts >= 0 && iNumElts <= GC.getNumSpecialistInfos() * NUM_YIELD_TYPES, "CvCity::read: invalid specialist yield change count");
+	if (iNumElts < 0 || iNumElts > GC.getNumSpecialistInfos() * NUM_YIELD_TYPES) iNumElts = 0;
 	m_aSpecialistYieldChange.clear();
 	m_aSpecialistYieldChange.reserve(iNumElts);
 	for (int i = 0; i < iNumElts; ++i)
@@ -17691,6 +17666,8 @@ void CvCity::read(FDataStreamBase* pStream)
 	}
 
 	pStream->Read(&iNumElts);
+	FAssertMsg(iNumElts >= 0 && iNumElts <= GC.getNumSpecialistInfos() * NUM_COMMERCE_TYPES, "CvCity::read: invalid specialist commerce change count");
+	if (iNumElts < 0 || iNumElts > GC.getNumSpecialistInfos() * NUM_COMMERCE_TYPES) iNumElts = 0;
 	m_aSpecialistCommerceChange.clear();
 	m_aSpecialistCommerceChange.reserve(iNumElts);
 	for (int i = 0; i < iNumElts; ++i)
@@ -17701,6 +17678,8 @@ void CvCity::read(FDataStreamBase* pStream)
 	}
 
 	pStream->Read(&iNumElts);
+	FAssertMsg(iNumElts >= 0 && iNumElts <= GC.getNumImprovementInfos() * NUM_YIELD_TYPES, "CvCity::read: invalid improvement yield change count");
+	if (iNumElts < 0 || iNumElts > GC.getNumImprovementInfos() * NUM_YIELD_TYPES) iNumElts = 0;
 	m_aImprovementYieldChange.clear();
 	m_aImprovementYieldChange.reserve(iNumElts);
 	for (int i = 0; i < iNumElts; ++i)
@@ -17712,6 +17691,8 @@ void CvCity::read(FDataStreamBase* pStream)
 	// MOD - END - Advanced Yield and Commerce Effects
 
 	pStream->Read(&iNumElts);
+	FAssertMsg(iNumElts >= 0 && iNumElts <= GC.getNumBuildingClassInfos() * NUM_YIELD_TYPES, "CvCity::read: invalid building yield change count");
+	if (iNumElts < 0 || iNumElts > GC.getNumBuildingClassInfos() * NUM_YIELD_TYPES) iNumElts = 0;
 	m_aBuildingYieldChange.clear();
 	for (int i = 0; i < iNumElts; ++i)
 	{
@@ -17721,6 +17702,8 @@ void CvCity::read(FDataStreamBase* pStream)
 	}
 
 	pStream->Read(&iNumElts);
+	FAssertMsg(iNumElts >= 0 && iNumElts <= GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES, "CvCity::read: invalid building commerce change count");
+	if (iNumElts < 0 || iNumElts > GC.getNumBuildingClassInfos() * NUM_COMMERCE_TYPES) iNumElts = 0;
 	m_aBuildingCommerceChange.clear();
 	for (int i = 0; i < iNumElts; ++i)
 	{
@@ -17730,6 +17713,8 @@ void CvCity::read(FDataStreamBase* pStream)
 	}
 
 	pStream->Read(&iNumElts);
+	FAssertMsg(iNumElts >= 0 && iNumElts <= GC.getNumBuildingClassInfos(), "CvCity::read: invalid building happy change count");
+	if (iNumElts < 0 || iNumElts > GC.getNumBuildingClassInfos()) iNumElts = 0;
 	m_aBuildingHappyChange.clear();
 	for (int i = 0; i < iNumElts; ++i)
 	{
@@ -17741,6 +17726,8 @@ void CvCity::read(FDataStreamBase* pStream)
 	}
 
 	pStream->Read(&iNumElts);
+	FAssertMsg(iNumElts >= 0 && iNumElts <= GC.getNumBuildingClassInfos(), "CvCity::read: invalid building health change count");
+	if (iNumElts < 0 || iNumElts > GC.getNumBuildingClassInfos()) iNumElts = 0;
 	m_aBuildingHealthChange.clear();
 	for (int i = 0; i < iNumElts; ++i)
 	{
@@ -17990,11 +17977,6 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(NUM_YIELD_TYPES, m_abYieldRankValid);
 	pStream->Write(NUM_COMMERCE_TYPES, m_aiCommerceRank);
 	pStream->Write(NUM_COMMERCE_TYPES, m_abCommerceRankValid);
-
-	// MOD - START - Population Metrics
-	pStream->Write(GC.getNumMetricInfos(), m_paiMetricValues);
-	m_kMetricTurnValues.write(pStream);
-	// MOD - END - Population Metrics
 
 	pStream->Write(m_aEventsOccured.size());
 	for (std::vector<EventTypes>::iterator it = m_aEventsOccured.begin(); it != m_aEventsOccured.end(); ++it)
@@ -18403,235 +18385,9 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 // MOD - START - Core Game Events
 void CvCity::applyGameEvent(GameEventTypes eGameEvent, int iGameEventContext)
 {
-	const CvGameEventInfo& kGameEvent = GC.getGameEventInfo(eGameEvent);
-	// MOD - START - Population Metrics
-	if (iGameEventContext == -1)
-	{
-		for (int iMem = 0; iMem < kGameEvent.getNumMetricFactors(); iMem++)
-		{
-			applyMetricFactor((MetricFactorTypes)kGameEvent.getMetricFactors(iMem));
-		}
-	}
-	else
-	{
-		for (int iMem = 0; iMem < kGameEvent.getNumMetricFactors(); iMem++)
-		{
-			MetricFactorTypes eLoopFactor = (MetricFactorTypes)kGameEvent.getMetricFactors(iMem);
-			const CvMetricFactorInfo& kFactor = GC.getMetricFactorInfo(eLoopFactor);
-			if (kFactor.getGameEventContext() == iGameEventContext)
-			{
-				applyMetricFactor(eLoopFactor);
-			}
-		}
-	}
-	// MOD - END - Population Metrics
 }
 // MOD - END - Core Game Events
 
-// MOD - START - Population Metrics
-bool CvCity::canApplyMetricFactor(MetricFactorTypes eFactor) const
-{
-	const CvMetricFactorInfo& kFactor = GC.getMetricFactorInfo(eFactor);
-	const CvTeam& kTeam = GET_TEAM(getTeam());
-	const CvPlayer& kPlayer = GET_PLAYER(getOwnerINLINE());
-
-	for (int iPre = 0; iPre < kFactor.getNumPrereqAndTechs(); iPre++)
-	{
-		if (!kTeam.isHasTech((TechTypes)kFactor.getPrereqAndTechs(iPre)))
-		{
-			return false;
-		}
-	}
-
-	for (int iPre = 0; iPre < kFactor.getNumObsoleteTechs(); iPre++)
-	{
-		if (kTeam.isHasTech((TechTypes)kFactor.getObsoleteTechs(iPre)))
-		{
-			return false;
-		}
-	}
-
-	for (int iPre = 0; iPre < kFactor.getNumPrereqAndCivics(); iPre++)
-	{
-		if (!kPlayer.isCivic((CivicTypes)kFactor.getPrereqAndCivics(iPre)))
-		{
-			return false;
-		}
-	}
-
-	for (int iPre = 0; iPre < kFactor.getNumObsoleteCivics(); iPre++)
-	{
-		if (kPlayer.isCivic((CivicTypes)kFactor.getObsoleteCivics(iPre)))
-		{
-			return false;
-		}
-	}
-
-	if (kFactor.getMinEra() != NO_ERA)
-	{
-		if (kPlayer.getCurrentEra() < kFactor.getMinEra())
-		{
-			return false;
-		}
-	}
-
-	if (kFactor.getMaxEra() != NO_ERA)
-	{
-		if (kPlayer.getCurrentEra() > kFactor.getMaxEra())
-		{
-			return false;
-		}
-	}
-
-	if (kFactor.getMinPopulation() > 0)
-	{
-		if (getPopulation() < kFactor.getMinPopulation())
-		{
-			return false;
-		}
-	}
-
-	if (kFactor.getMaxPopulation() > -1)
-	{
-		if (getPopulation() > kFactor.getMaxPopulation())
-		{
-			return false;
-		}
-	}
-
-	return true;
-}
-
-void CvCity::applyMetricFactor(MetricFactorTypes eFactor)
-{
-	if (!canApplyMetricFactor(eFactor))
-	{
-		return;
-	}
-
-	const CvMetricFactorInfo& kFactor = GC.getMetricFactorInfo(eFactor);
-
-	int iSpeedPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getMetricChangePercent();
-	int iHandicapPercent = isHuman() ? GC.getHandicapInfo(getHandicapType()).getMetricChangePercent() : GC.getHandicapInfo(getHandicapType()).getAIMetricChangePercent();
-
-	for (int iI = 0; iI < kFactor.getNumMetricChanges(); iI++)
-	{
-		MetricTypes eMetric = (MetricTypes)kFactor.getMetricChangeMetrics(iI);
-		ContributionTypes eType = (ContributionTypes)kFactor.getMetricChangeContributionTypes(iI);
-		int iAmount = kFactor.getMetricChangeAmounts(iI);
-		int iSpeedModifier = kFactor.getMetricChangeSpeedModifiers(iI);
-		int iHandicapModifier = kFactor.getMetricChangeHandicapModifiers(iI);
-
-		switch (eType)
-		{
-		case CONTRIBUTION_FIXED:
-			break;
-		case CONTRIBUTION_PERCENT_CHANGE:
-			iAmount = getMetricValue(eMetric) * iAmount / 100;
-			break;
-		case CONTRIBUTION_PERCENT_CHANGE_TIMES_100:
-			iAmount = getMetricValue(eMetric) * iAmount / 10000;
-			break;
-		case CONTRIBUTION_POPULATION:
-			iAmount *= getPopulation();
-			break;
-		case CONTRIBUTION_ANGRY_POPULATION:
-			iAmount *= angryPopulation();
-			break;
-		case CONTRIBUTION_UNHEALTHY_POPULATION:
-			iAmount *= unhealthyPopulation();
-			break;
-		case CONTRIBUTION_RELIGION:
-			iAmount *= getReligionCount();
-			break;
-		case CONTRIBUTION_STATE_RELIGION:
-		case CONTRIBUTION_NONSTATE_RELIGION:
-		case CONTRIBUTION_MILITARY_PRESENCE:
-			iAmount *= getMilitaryHappinessUnits();
-			break;
-		case CONTRIBUTION_SUPERIOR_MILITARY_POWER_RATIO:
-		case CONTRIBUTION_INFERIOR_MILITARY_POWER_RATIO:
-		case CONTRIBUTION_FOREIGN_CULTURE:
-		case CONTRIBUTION_EMERGENT_CULTURE:
-			break;
-		}
-
-		// Perform a linear interpolation of the speed and handicap effects, using their respective modifiers as the weights
-		iAmount = (iAmount > 100 ? 0 : iAmount * (100 - iSpeedModifier) / 100) + iAmount * iSpeedPercent * iSpeedModifier / 10000;
-		iAmount = (iAmount > 100 ? 0 : iAmount * (100 - iHandicapModifier) / 100) + iAmount * iHandicapPercent * iHandicapModifier / 10000;
-
-		changeMetricValue(eMetric, iAmount);
-	}
-}
-
-int CvCity::getMetricValue(MetricTypes eMetric) const
-{
-	FASSERT_BOUNDS(0, GC.getNumMetricInfos(), eMetric, "CvCity::setMetricValue");
-	return m_paiMetricValues[eMetric];
-}
-
-void CvCity::setMetricValue(MetricTypes eMetric, int iValue)
-{
-	FASSERT_BOUNDS(0, GC.getNumMetricInfos(), eMetric, "CvCity::setMetricValue");
-	m_paiMetricValues[eMetric] = iValue;
-	setMetricTurnValue(eMetric, GC.getGame().getGameTurn(), iValue);
-}
-
-void CvCity::changeMetricValue(MetricTypes eMetric, int iChange)
-{
-	FASSERT_BOUNDS(0, GC.getNumMetricInfos(), eMetric, "CvCity::setMetricValue");
-	if (iChange != 0)
-	{
-		m_paiMetricValues[eMetric] = iChange;
-		setMetricTurnValue(eMetric, GC.getGame().getGameTurn(), m_paiMetricValues[eMetric]);
-	}
-}
-
-void CvCity::updateMetricTurnValues()
-{
-	// Ensure all non-zero metrics are recorded for the current turn
-	int iTurn = GC.getGameINLINE().getGameTurn();
-	for (int iI = 0; iI < GC.getNumMetricInfos(); iI++)
-	{
-		MetricTypes eLoopMetric = (MetricTypes)iI;
-		int iValue = getMetricValue(eLoopMetric);
-		if (iValue != 0)
-		{
-			setMetricTurnValue(eLoopMetric, iTurn, iValue);
-		}
-	}
-}
-
-int CvCity::getMetricTurnValue(MetricTypes eMetric, int iTurn) const
-{
-	FASSERT_BOUNDS(0, GC.getNumMetricInfos(), eMetric, "CvCity::getMetricTurnValue");
-	return m_kMetricTurnValues.getTurnValue(eMetric, iTurn);
-}
-
-void CvCity::setMetricTurnValue(MetricTypes eMetric, int iTurn, int iValue)
-{
-	FASSERT_BOUNDS(0, GC.getNumMetricInfos(), eMetric, "CvCity::setMetricTurnValue");
-	m_kMetricTurnValues.setTurnValue(eMetric, iTurn, iValue);
-}
-
-void CvCity::changeMetricTurnValue(MetricTypes eMetric, int iTurn, int iChange)
-{
-	FASSERT_BOUNDS(0, GC.getNumMetricInfos(), eMetric, "CvCity::changeMetricTurnValue");
-	m_kMetricTurnValues.changeTurnValue(eMetric, iTurn, iChange);
-}
-
-int CvCity::getMetricMinValue(MetricTypes eMetric) const
-{
-	FASSERT_BOUNDS(0, GC.getNumMetricInfos(), eMetric, "CvCity::getMetricMinValue");
-	return m_kMetricTurnValues.getMinValue(eMetric);
-}
-
-int CvCity::getMetricMaxValue(MetricTypes eMetric) const
-{
-	FASSERT_BOUNDS(0, GC.getNumMetricInfos(), eMetric, "CvCity::getMetricMaxValue");
-	return m_kMetricTurnValues.getMaxValue(eMetric);
-}
-// MOD - END - Population Metrics
 
 int CvCity::getTriggerValue(EventTriggerTypes eTrigger) const
 {

@@ -2600,87 +2600,6 @@ CvGameEventInfo& CvGlobals::getGameEventInfo(GameEventTypes eGameEvent)
 }
 // MOD - END - Core Game Events
 
-// MOD - START - Population Metrics
-int CvGlobals::getNumContributionInfos() const
-{
-	return (int)m_paContributionInfo.size();
-}
-
-std::vector<CvInfoBase*>& CvGlobals::getContributionInfo()
-{
-	return m_paContributionInfo;
-}
-
-CvInfoBase& CvGlobals::getContributionInfo(ContributionTypes eContribution)
-{
-	FASSERT_BOUNDS(0, getNumContributionInfos(), eContribution, "CvGlobals::getContributionInfo");
-	return *(m_paContributionInfo[eContribution]);
-}
-
-int CvGlobals::getNumSocialStabilityInfos() const
-{
-	return (int)m_paSocialStabilityInfo.size();
-}
-
-std::vector<CvSocialStabilityInfo*>& CvGlobals::getSocialStabilityInfo()
-{
-	return m_paSocialStabilityInfo;
-}
-
-CvSocialStabilityInfo& CvGlobals::getSocialStabilityInfo(SocialStabilityTypes eSocialStability)
-{
-	FASSERT_BOUNDS(0, getNumSocialStabilityInfos(), eSocialStability, "CvGlobals::getSocialStabilityInfo");
-	return *(m_paSocialStabilityInfo[eSocialStability]);
-}
-
-int CvGlobals::getNumMetricClassInfos() const
-{
-	return (int)m_paMetricClassInfo.size();
-}
-
-std::vector<CvMetricClassInfo*>& CvGlobals::getMetricClassInfo()
-{
-	return m_paMetricClassInfo;
-}
-
-CvMetricClassInfo& CvGlobals::getMetricClassInfo(MetricClassTypes eMetricClass)
-{
-	FASSERT_BOUNDS(0, getNumMetricClassInfos(), eMetricClass, "CvGlobals::getMetricClassInfo");
-	return *(m_paMetricClassInfo[eMetricClass]);
-}
-
-int CvGlobals::getNumMetricInfos() const
-{
-	return (int)m_paMetricInfo.size();
-}
-
-std::vector<CvMetricInfo*>& CvGlobals::getMetricInfo()
-{
-	return m_paMetricInfo;
-}
-
-CvMetricInfo& CvGlobals::getMetricInfo(MetricTypes eMetric)
-{
-	FASSERT_BOUNDS(0, getNumMetricInfos(), eMetric, "CvGlobals::getMetricInfo");
-	return *(m_paMetricInfo[eMetric]);
-}
-
-int CvGlobals::getNumMetricFactorInfos() const
-{
-	return (int)m_paMetricFactorInfo.size();
-}
-
-std::vector<CvMetricFactorInfo*>& CvGlobals::getMetricFactorInfo()
-{
-	return m_paMetricFactorInfo;
-}
-
-CvMetricFactorInfo& CvGlobals::getMetricFactorInfo(MetricFactorTypes eMetricFactor)
-{
-	FASSERT_BOUNDS(0, getNumMetricFactorInfos(), eMetricFactor, "CvGlobals::CvMetricFactorInfo");
-	return *(m_paMetricFactorInfo[eMetricFactor]);
-}
-// MOD - END - Population Metrics
 
 int CvGlobals::getNumEventTriggerInfos()
 {
@@ -3249,10 +3168,6 @@ void CvGlobals::cacheAttributes()
 	aReligiousBuildingClasses.clear();
 	// MOD - END - Advanced Building Prerequisites (Religion)
 
-	// MOD - START - Population Metrics
-	// TODO: Cache metric factors by game event
-	// NOTE: We don't need to do that if we create a CvGameEventInfo and cache them within that structure.
-	// MOD - END - Population Metrics
 }
 // MOD - START - Attribute Caching
 
@@ -4125,13 +4040,6 @@ void CvGlobals::deleteInfoArrays()
 	// MOD - START - Core Game Events
 	deleteInfoArray(m_paGameEventInfos);
 	// MOD - END - Core Game Events
-	// MOD - START - Population Metrics
-	deleteInfoArray(m_paContributionInfo);
-	deleteInfoArray(m_paMetricClassInfo);
-	deleteInfoArray(m_paMetricInfo);
-	deleteInfoArray(m_paMetricFactorInfo);
-	// MOD - END - Population Metrics
-
 	deleteInfoArray(m_paEventInfo);
 	deleteInfoArray(m_paEventTriggerInfo);
 	deleteInfoArray(m_paEspionageMissionInfo);

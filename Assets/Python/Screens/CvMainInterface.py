@@ -823,21 +823,6 @@ class CvMainInterface:
 		self.CITY_NATIONALITY_BAR_TEXT_X = self.CITY_NATIONALITY_BAR_X + (self.CITY_NATIONALITY_BAR_W / 2)
 		self.CITY_NATIONALITY_BAR_TEXT_Y = self.CITY_NATIONALITY_BAR_Y + 2
 		
-		# MOD - START - Population Metrics
-		self.CITY_STABILITY_BAR_ID = "CityStabilityBar"
-		self.CITY_STABILITY_BAR_X = 6
-		self.CITY_STABILITY_BAR_Y = self.SCREEN_H - 260
-		if self.SCREEN_W == 1024:
-			self.CITY_STABILITY_BAR_W = 290  
-		else: 
-			self.CITY_STABILITY_BAR_W = 390
-		self.CITY_STABILITY_BAR_H = self.COMMON_STACKED_BAR_H
-		
-		self.CITY_STABILITY_BAR_TEXT_ID = "CityStabilityBarText"
-		self.CITY_STABILITY_BAR_TEXT_X = self.CITY_STABILITY_BAR_X + (self.CITY_STABILITY_BAR_W / 2)
-		self.CITY_STABILITY_BAR_TEXT_Y = self.CITY_STABILITY_BAR_Y
-		# MOD - END - Population Metrics
-		
 		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_ID = "CityBuildingListHeaderBackground"
 		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_X = 10
 		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_Y = 287
@@ -1527,14 +1512,6 @@ class CvMainInterface:
 
 		screen.addStackedBarGFC( self.CITY_NATIONALITY_BAR_ID, self.CITY_NATIONALITY_BAR_X, self.CITY_NATIONALITY_BAR_Y - iAddedHeight, self.CITY_NATIONALITY_BAR_W, self.CITY_NATIONALITY_BAR_H, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_NATIONALITY, -1, -1 )
 		screen.hide( self.CITY_NATIONALITY_BAR_ID )
-		
-		# MOD - START - Population Metrics
-		# JDS 2015-12-24: Disabled for now
-		"""
-		screen.addStackedBarGFC( self.CITY_STABILITY_BAR_ID, self.CITY_STABILITY_BAR_X, self.CITY_STABILITY_BAR_Y, self.CITY_STABILITY_BAR_W, self.CITY_STABILITY_BAR_H, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_CITY_STABILITY, -1, -1 )
-		screen.hide( self.CITY_STABILITY_BAR_ID )
-		"""
-		# MOD - END - Population Metrics
 		
 		# Bottom "<" and ">" inside city screen
 		screen.setButtonGFC( self.CITY_SCROLL_MINUS_ID, u"", "", self.CITY_SCROLL_MINUS_X, self.CITY_SCROLL_MINUS_Y, self.CITY_SCROLL_MINUS_W, self.CITY_SCROLL_MINUS_H, WidgetTypes.WIDGET_CITY_SCROLL, -1, -1, ButtonStyles.BUTTON_STYLE_ARROW_LEFT )
@@ -3116,8 +3093,15 @@ class CvMainInterface:
 
 	# This will update the flag widget for SP hotseat and debugging
 	def updateFlag( self ):
+		# Reset art key to the standard NIF for this frame (in case the previous
+		# call left it pointing at a _UI variant).  MIPMAPLODBIAS is handled
+		# automatically by the SetPixelShader hook in SelfMod.cpp every frame.
+		gc.getGame().setUIFlagMode(False)
 		if ( CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_MINIMAP_ONLY and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_ADVANCED_START ):
 			screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
+			# Switch to _UI NIF variant (improved cloth/pole filtering) before
+			# queuing the widget; art key stays set until the next updateFlag call.
+			gc.getGame().setUIFlagMode(True)
 			screen.addFlagWidgetGFC( self.CIVILIZATION_FLAG_ID, self.CIVILIZATION_FLAG_X, self.CIVILIZATION_FLAG_Y, self.CIVILIZATION_FLAG_W, self.CIVILIZATION_FLAG_H, gc.getGame().getActivePlayer(), WidgetTypes.WIDGET_FLAG, gc.getGame().getActivePlayer(), -1)
 		
 	# Will hide and show the selection buttons and their associated buttons
@@ -4957,13 +4941,6 @@ class CvMainInterface:
 			screen.hide( "RevolutionText" )
 			screen.hide( "RevolutionBar" )
 ## Revolutions ##
-# MOD - START - Population Metrics
-# JDS 2015-12-24: Disabled for now
-		"""
-		screen.hide( self.CITY_STABILITY_BAR_TEXT_ID )
-		screen.hide( self.CITY_STABILITY_BAR_ID )
-		"""
-# MOD - END - Population Metrics
 # MOD - START - Epidemics
 		screen.hide( "EpidemicText" )
 		screen.hide( "EpidemicIcon" )
@@ -6329,18 +6306,6 @@ class CvMainInterface:
 						screen.setStackedBarColors("RevolutionBar", InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_NEGATIVE_TEXT"))
 					screen.setBarPercentage( "RevolutionBar", 0, float(iRevolution) / gc.getDefineINT("SEPARATISM_MAXTHRESHOLD"))
 ## Revolutions ##
-
-				# MOD - START - Population Metrics
-				# JDS 2015-12-24: Disabled for now
-				"""
-				#szBuffer = u"%d%% %s" %(pHeadSelectedCity.plot().calculateCulturePercent(pHeadSelectedCity.getOwner()), gc.getPlayer(pHeadSelectedCity.getOwner()).getCivilizationAdjective(0) )
-				szBuffer = u"Revolt Status"
-				screen.setLabel( self.CITY_STABILITY_BAR_TEXT_ID, "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_STABILITY_BAR_TEXT_X, self.CITY_STABILITY_BAR_TEXT_Y, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-				screen.setHitTest( self.CITY_STABILITY_BAR_TEXT_ID, HitTestTypes.HITTEST_NOHIT )
-				screen.show( self.CITY_STABILITY_BAR_TEXT_ID )
-				screen.show( self.CITY_STABILITY_BAR_ID )
-				"""
-				# MOD - END - Population Metrics
 
 				# MOD - START - Epidemics
 				iEpidemicProbability = pHeadSelectedCity.getEpidemicProbabilityPercent()

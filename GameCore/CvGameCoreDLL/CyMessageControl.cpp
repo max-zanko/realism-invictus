@@ -22,15 +22,18 @@ void CyMessageControl::sendTurnComplete()
 
 void CyMessageControl::sendUpdateCivics(boost::python::list& iCivics)
 {
-	int *PYiCivics = NULL;		//	do not delete this memory
-	gDLL->getPythonIFace()->putSeqInArray(iCivics.ptr(), &PYiCivics);
-	std::vector<CivicTypes> aiCivics;
-	for (int i = 0; i < GC.getNumCivicOptionInfos(); ++i)
+	int *PYiCivics = NULL;
+	int iLength = gDLL->getPythonIFace()->putSeqInArray(iCivics.ptr(), &PYiCivics);
+	if (iLength == GC.getNumCivicOptionInfos() && PYiCivics != NULL)
 	{
-		aiCivics.push_back((CivicTypes) PYiCivics[i]);
+		std::vector<CivicTypes> aiCivics;
+		for (int i = 0; i < GC.getNumCivicOptionInfos(); ++i)
+		{
+			aiCivics.push_back((CivicTypes) PYiCivics[i]);
+		}
+		CvMessageControl::getInstance().sendUpdateCivics(aiCivics);
 	}
-	CvMessageControl::getInstance().sendUpdateCivics(aiCivics);
-	delete PYiCivics;
+	delete[] PYiCivics;
 }
 
 void CyMessageControl::sendConvert(int  iReligion)

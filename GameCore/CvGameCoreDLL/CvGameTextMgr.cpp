@@ -1156,21 +1156,6 @@ void CvGameTextMgr::setMaxCongestionHelp(CvWStringBuffer &szBuffer, const CvPlot
 // MOD - END - Congestion
 
 
-// MOD - START - Population Metrics
-void CvGameTextMgr::setCityStabilityHelp(CvWStringBuffer &szBuffer, CvCity& city)
-{
-	CvWString szTempBuffer;
-
-	szBuffer.append(gDLL->getText("TXT_KEY_CITY_STABILITY"));
-	szBuffer.append(DOUBLE_SEPARATOR);
-	szBuffer.append(NEWLINE);
-	szBuffer.append(L"TODO: Display quick population breakdown");
-
-	// TODO: Display some sort of quick metric breakdown
-}
-// MOD - END - Population Metrics
-
-
 void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, bool bOneLine, bool bShort)
 {
 	PROFILE_FUNC();

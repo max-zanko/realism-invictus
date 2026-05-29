@@ -22,6 +22,9 @@ public:
 	// Write "ART_UNITGROUP_FLAG_xxx_WAR" (true) or restore (false).
 	// No-op until patchFlagArtKey() has succeeded.
 	void setWarFlagKey(bool bWar);
+	// Write "ART_UNITGROUP_FLAG_xxx_UI" (true) or restore (false).
+	// No-op until patchFlagArtKey() has succeeded.
+	void setUIFlagKey(bool bUI);
 	// Routes per-tile bridge art through g_pBridgeArtKey so all six Realism
 	// route types reach their correct bridge NIF slot instead of defaulting
 	// to ROUTE_BRIDGE.  Call once after gDLL is valid.

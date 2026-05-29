@@ -59,11 +59,6 @@ public:
 	void doRefreshMilitaryAdvisor(CvWidgetDataStruct &widgetDataStruct);
 	void doMenu( void );
 	void doLaunch(CvWidgetDataStruct &widgetDataStruct);
-	// MOD - START - Population Advisor
-	void doPopulationAdvisor();
-	void doPopulationAdvisor(CvWidgetDataStruct &widgetDataStruct);
-	void doPopulationAdvisor(PlayerTypes ePlayer, int iCityID);
-	// MOD - END - Population Advisor
 	// MOD - START - Improved Civilopedia
 	void doPediaBack();
 	void doPediaForward();
@@ -232,9 +227,6 @@ public:
 	void parseCongestionInsideCityThresholdChangeHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer);
 	void parseCongestionOutsideCityThresholdChangeHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer);
 	// MOD - END - Congestion
-	// MOD - START - Population Metrics
-	void parseCityStabilityHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer);
-	// MOD - END - Population Metrics
 /*
 ** K-Mod, 5/jan/11, karadoc
 ** Environmental advisor mouse-over text

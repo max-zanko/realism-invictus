@@ -3770,9 +3770,6 @@ public:
 	int getCorporationMaintenancePercent() const;				// Exposed to Python
 	int getCivicUpkeepPercent() const;				// Exposed to Python
 	int getInflationPercent() const;				// Exposed to Python
-	// MOD - START - Population Metrics
-	int getMetricChangePercent() const; // Exposed to Python
-	// MOD - END - Population Metrics
 	// MOD - START - Epidemics
 	int getEpidemicBaseRate() const; // Exposed to Python
 	int getEpidemicPopulationRate() const; // Exposed to Python
@@ -3821,9 +3818,6 @@ public:
 	int getAIWarWearinessPercent() const;				// Exposed to Python
 	int getAIPerEraModifier() const;						// Exposed to Python
 	int getAIAdvancedStartPercent() const;						// Exposed to Python
-	// MOD - START - Population Metrics
-	int getAIMetricChangePercent() const; // Exposed to Python
-	// MOD - END - Population Metrics
 	int getNumGoodies() const;				// Exposed to Python
 
 	// Arrays
@@ -3859,9 +3853,6 @@ protected:
 	int m_iCorporationMaintenancePercent;				
 	int m_iCivicUpkeepPercent;								
 	int m_iInflationPercent;
-	// MOD - START - Population Metrics
-	int m_iMetricChangePercent;
-	// MOD - END - Population Metrics
 	// MOD - START - Epidemics
 	int m_iEpidemicBaseRate;
 	int m_iEpidemicPopulationRate;
@@ -3910,9 +3901,6 @@ protected:
 	int m_iAIWarWearinessPercent;
 	int m_iAIPerEraModifier;
 	int m_iAIAdvancedStartPercent;
-	// MOD - START - Population Metrics
-	int m_iAIMetricChangePercent;
-	// MOD - END - Population Metrics
 	int m_iNumGoodies;
 
 	CvString m_szHandicapName;
@@ -3962,9 +3950,6 @@ public:
 	int getHurryConscriptAngerPercent() const;	// Exposed to Python
 	int getInflationOffset() const;					// Exposed to Python
 	int getInflationPercent() const;				// Exposed to Python
-	// MOD - START - Population Metrics
-	int getMetricChangePercent() const; // Exposed to Python
-	// MOD - END - Population Metrics
 	int getVictoryDelayPercent() const;				// Exposed to Python
 	// MOD - START - Holy City Migration
 	int getHolyCityInfluenceRate() const; // Exposed to Python
@@ -3999,9 +3984,6 @@ protected:
 	int m_iHurryConscriptAngerPercent;
 	int m_iInflationOffset;
 	int m_iInflationPercent;
-	// MOD - START - Population Metrics
-	int m_iMetricChangePercent;
-	// MOD - END - Population Metrics
 	int m_iVictoryDelayPercent;
 	// MOD - START - Holy City Migration
 	int m_iHolyCityInfluenceRate;
@@ -7853,172 +7835,14 @@ public:
 	CvGameEventInfo();
 	virtual ~CvGameEventInfo();
 
-	int getNumMetricFactors() const; // Exposed to Python
-
-	// Arrays
-
-	int getMetricFactors(int i) const; // Exposed to Python
-
 	bool read(CvXMLLoadUtility* pXML);
 
 	void cacheRelations();
 
 private:
-	int m_iNumMetricFactors;
-
-	int* m_piMetricFactors;
 };
 // MOD - END - Core Game Events
 
-// MOD - START - Population Metrics
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-//
-//  class : CvSocialStabilityInfo
-//
-//
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-class CvSocialStabilityInfo :
-	public CvInfoBase
-{
-public:
-	CvSocialStabilityInfo();
-	virtual ~CvSocialStabilityInfo();
-
-	int getMaxThreshold() const; // Exposed to Python
-	int getColorType() const; // Exposed to Python
-
-	// Arrays
-
-	bool read(CvXMLLoadUtility* pXML);
-
-private:
-	int m_iMaxThreshold;
-	int m_iColorType;
-};
-
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-//
-//  class : CvMetricClassInfo
-//
-//
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-class CvMetricClassInfo :
-	public CvInfoBase
-{
-public:
-	CvMetricClassInfo();
-	virtual ~CvMetricClassInfo();
-
-	int getNumMetrics() const; // Exposed to Python
-
-	// Arrays
-
-	int getMetrics(int i) const; // Exposed to Python
-
-	bool read(CvXMLLoadUtility* pXML);
-
-	void cacheRelations();
-
-private:
-	int m_iNumMetrics;
-
-	int* m_piMetrics;
-};
-
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-//
-//  class : CvMetricInfo
-//
-//
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-class CvMetricInfo :
-	public CvInfoBase
-{
-public:
-	CvMetricInfo();
-	virtual ~CvMetricInfo();
-	
-	int getMetricClass() const; // Exposed to Python
-	int getNumMetricFactors() const; // Exposed to Python
-
-	// Arrays
-
-	int getMetricFactors(int i) const; // Exposed to Python
-
-	bool read(CvXMLLoadUtility* pXML);
-
-	void cacheRelations();
-
-private:
-	int m_iMetricClass;
-	int m_iNumMetricFactors;
-
-	int* m_piMetricFactors;
-};
-
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-//
-//  class : CvMetricFactorInfo
-//
-//
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-class CvMetricFactorInfo :
-	public CvInfoBase
-{
-public:
-	CvMetricFactorInfo();
-	virtual ~CvMetricFactorInfo();
-
-	int getGameEvent() const; // Exposed to Python
-	int getGameEventContext() const; // Exposed to Python
-	int getMinEra() const; // Exposed to Python
-	int getMaxEra() const; // Exposed to Python
-	int getMinPopulation() const; // Exposed to Python
-	int getMaxPopulation() const; // Exposed to Python
-
-	int getNumPrereqAndTechs() const; // Exposed to Python
-	int getNumPrereqAndCivics() const; // Exposed to Python
-	int getNumObsoleteTechs() const; // Exposed to Python
-	int getNumObsoleteCivics() const; // Exposed to Python
-	int getNumMetricChanges() const; // Exposed to Python
-
-	// Arrays
-
-	int getPrereqAndTechs(int i) const; // Exposed to Python
-	int getPrereqAndCivics(int i) const; // Exposed to Python
-	int getObsoleteTechs(int i) const; // Exposed to Python
-	int getObsoleteCivics(int i) const; // Exposed to Python
-	int getMetricChangeMetrics(int i) const; // Exposed to Python
-	int getMetricChangeAmounts(int i) const; // Exposed to Python
-	int getMetricChangeContributionTypes(int i) const; // Exposed to Python
-	int getMetricChangeSpeedModifiers(int i) const; // Exposed to Python
-	int getMetricChangeHandicapModifiers(int i) const; // Exposed to Python
-
-	bool read(CvXMLLoadUtility* pXML);
-
-private:
-	int m_iGameEvent;
-	int m_iGameEventContext;
-	int m_iMinEra;
-	int m_iMaxEra;
-	int m_iMinPopulation;
-	int m_iMaxPopulation;
-
-	int m_iNumPrereqAndTechs;
-	int m_iNumPrereqAndCivics;
-	int m_iNumObsoleteTechs;
-	int m_iNumObsoleteCivics;
-	int m_iNumMetricChanges;
-
-	int* m_piPrereqAndTechs;
-	int* m_piPrereqAndCivics;
-	int* m_piObsoleteTechs;
-	int* m_piObsoleteCivics;
-
-	MetricChange* m_paMetricChanges;
-
-};
-// MOD - END - Population Metrics
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //

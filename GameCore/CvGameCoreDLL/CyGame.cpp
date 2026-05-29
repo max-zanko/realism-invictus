@@ -1413,3 +1413,8 @@ void CyGame::setWarFlagMode(bool bWar)
 {
 	smc::BtS_EXE.setWarFlagKey(bWar);
 }
+
+void CyGame::setUIFlagMode(bool bUI)
+{
+	smc::BtS_EXE.setUIFlagKey(bUI);
+}

@@ -336,6 +336,7 @@ public:
 	// MOD - END - Better Nukes
 	int getSeparatismEra() const;
 	void setWarFlagMode(bool bWar);
+	void setUIFlagMode(bool bUI);
 protected:
 	CvGame* m_pGame;
 };

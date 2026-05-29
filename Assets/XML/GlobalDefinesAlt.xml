@@ -688,5 +688,17 @@
 	<Define>
 		<DefineName>PLOT_HELP_MAX_INDIVIDUAL_UNITS</DefineName>
 		<iDefineIntVal>15</iDefineIntVal> <!-- if there are more units on a tile than this number, they start getting grouped by unit class -->
+	</Define>
+	<Define>
+		<DefineName>LOD_BIAS_DEFAULT</DefineName>
+		<fDefineFloatVal>-0.6</fDefineFloatVal> <!-- NO PERFORMANCE IMPACT. Offset the used MIP map level by this value; Civ 4 enging is rather conserviative by default, so 0.6 seems to improve resulting texture resolution without causing too much shimmer; increasing further may increase shimmer/visual noise; set to 0 for no effect -->
+	</Define>
+	<Define>
+		<DefineName>LOD_BIAS_UI_FLAG</DefineName>
+		<fDefineFloatVal>-1.2</fDefineFloatVal> <!-- NO PERFORMANCE IMPACT. Same as above but specifically for the flag near the "End turn" button. Since its position on the screen is fixed, it won't move around causing shimmering, and LOD bias can be forced much more aggressively -->
+	</Define>
+	<Define>
+		<DefineName>LOD_ANISOTROPY</DefineName>
+		<iDefineIntVal>16</iDefineIntVal> <!-- SOME PERFORMANCE IMPACT. Improves texture detail on surfaces that are at an angle to the camera, such as distant terrain; might be somewhat costly on performance, but should be fine on most modern systems. Valid settings 0, 1 (vanilla), 2, 4, 8, 16; other settings will be ignored. -->
 	</Define>	
 </Civ4Defines>

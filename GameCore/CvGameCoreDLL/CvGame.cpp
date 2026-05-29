@@ -6552,9 +6552,6 @@ void CvGame::doTurn()
 			kPlayer.updateOpenBordersCommerce();
 			// MOD - END - Open Borders Commerce
 
-			// MOD - START - Population Metrics
-			kPlayer.updateMetricTurnValues();
-			// MOD - END - Population Metrics
 		}
 	}
 

@@ -625,15 +625,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_FUSILIER_LA_PLATA</Tag>
-		<English>Line Infantry (Argentinian)</English>
-		<German>
-			<Text>Argentinischer Linieninfanterist</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_FUSILIER_VIKING</Tag>
 		<English>Line Infantry (Swedish)</English>
 		<German>
@@ -991,15 +982,6 @@
 		<English>Rifleman (Andean)</English>
 		<German>
 			<Text>Anden-Gewehrsch&#252;tze</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_RIFLEMAN_LA_PLATA</Tag>
-		<English>Rifleman (Argentinian)</English>
-		<German>
-			<Text>Argentinischer Gewehrsch&#252;tze</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -3419,15 +3401,6 @@
 		<English>Grenadier (Bolivian)</English>
 		<German>
 			<Text>Bolivianischer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_GRENADIER_LA_PLATA</Tag>
-		<English>Grenadier (Argentinian)</English>
-		<German>
-			<Text>Argentinischer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

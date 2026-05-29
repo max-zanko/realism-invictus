@@ -1168,26 +1168,6 @@ public:
 	void applyGameEvent(GameEventTypes eGameEvent, int iGameEventContext = -1);
 	// MOD - END - Core Game Events
 
-	// MOD - START - Population Metrics
-	//SocialStabilityTypes getSocialStability() const;
-
-	bool canApplyMetricFactor(MetricFactorTypes eFactor) const;
-	void applyMetricFactor(MetricFactorTypes eFactor);
-
-	int getMetricValue(MetricTypes eMetric) const; // Exposed to Python
-	void setMetricValue(MetricTypes eMetric, int iValue); // Exposed to Python
-	void changeMetricValue(MetricTypes eMetric, int iChange); // Exposed to Python
-
-	void updateMetricTurnValues();
-	int getMetricTurnValue(MetricTypes eMetric, int iTurn) const; // Exposed to Python
-protected:
-	void setMetricTurnValue(MetricTypes eMetric, int iTurn, int iValue);
-	void changeMetricTurnValue(MetricTypes eMetric, int iTurn, int iChange);
-public:
-	int getMetricMinValue(MetricTypes eMetric) const;
-	int getMetricMaxValue(MetricTypes eMetric) const;
-	// MOD - END - Population Metrics
-
 	int getTriggerValue(EventTriggerTypes eTrigger) const;
 	bool canApplyEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredData) const;
 	void applyEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredData, bool bClear);
@@ -1540,10 +1520,6 @@ protected:
 	// MOD - START - City Messages
 	int* m_paiNumActiveBuildingChange;
 	// MOD - END - City Messages
-	// MOD - START - Population Metrics
-	int* m_paiMetricValues;
-	// MOD - END - Population Metrics
-
 	bool* m_pabWorkingPlot;
 	bool* m_pabHasReligion;
 	bool* m_pabHasCorporation;
@@ -1557,10 +1533,6 @@ protected:
 	// MOD - END - Bonus Converters
 
 	std::vector< std::pair < float, float> > m_kWallOverridePoints;
-
-	// MOD - START - Population Metrics
-	TurnValueMap<MetricTypes> m_kMetricTurnValues;
-	// MOD - END - Population Metrics
 
 	std::vector<EventTypes> m_aEventsOccured;
 	// MOD - START - Advanced Yield and Commerce Effects

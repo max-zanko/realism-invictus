@@ -140,13 +140,6 @@ public:
 	// MOD - START - Core Game Events
 	CvGameEventInfo* getGameEventInfo(int i) const;
 	// MOD - END - Core Game Events
-	// MOD - START - Population Metrics
-	CvInfoBase* getContributionInfo(int i) const;
-	CvSocialStabilityInfo* getSocialStabilityInfo(int i) const;
-	CvMetricClassInfo* getMetricClassInfo(int i) const;
-	CvMetricInfo* getMetricInfo(int i) const;
-	CvMetricFactorInfo* getMetricFactorInfo(int i) const;
-	// MOD - END - Population Metrics
 	CvEventTriggerInfo* getEventTriggerInfo(int i) const;
 	CvEventInfo* getEventInfo(int i) const;
 	CvEspionageMissionInfo* getEspionageMissionInfo(int i) const;
@@ -271,13 +264,6 @@ public:
 	// MOD - START - Core Game Events
 	int getNumGameEventInfos() const { return GC.getNumGameEventInfos(); }
 	// MOD - END - Core Game Events
-	// MOD - START - Population Metrics
-	int getNumContributionInfos() const { return GC.getNumContributionInfos(); }
-	int getNumSocialStabilityInfos() const { return GC.getNumSocialStabilityInfos(); }
-	int getNumMetricClassInfos() const { return GC.getNumMetricClassInfos(); }
-	int getNumMetricInfos() const { return GC.getNumMetricInfos(); }
-	int getNumMetricFactorInfos() const { return GC.getNumMetricFactorInfos(); }
-	// MOD - END - Population Metrics
 	int getNumEventTriggerInfos() const { return GC.getNumEventTriggerInfos(); }
 	int getNumEventInfos() const { return GC.getNumEventInfos(); }
 	int getNumEspionageMissionInfos() const { return GC.getNumEspionageMissionInfos(); }

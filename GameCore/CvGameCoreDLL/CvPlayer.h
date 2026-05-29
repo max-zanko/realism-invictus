@@ -1370,10 +1370,6 @@ public:
 	DllExport const CvString getSmtpHost() const;
 	DllExport void setSmtpHost(const char* szHost);
 
-	// MOD - START - Population Metrics
-	void updateMetricTurnValues();
-	// MOD - END - Population Metrics
-
 	const EventTriggeredData* getEventOccured(EventTypes eEvent) const;			// Exposed to python
 	bool isTriggerFired(EventTriggerTypes eEventTrigger) const;
 	void setEventOccured(EventTypes eEvent, const EventTriggeredData& kEventTriggered, bool bOthers = true);

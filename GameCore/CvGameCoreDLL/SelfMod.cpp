@@ -3,6 +3,8 @@
 #include "SelfMod.h"
 // This should arguably go in CvGameCoreDLL.h instead ...
 #include <algorithm>
+#include <map>
+#include <vector>
 // ... and this in FAssert.h, but let's try to keep our changes local. */
 #define FErrorMsg(msg) FAssertMsg(false, msg)
 
@@ -38,6 +40,14 @@ static char g_bridgeArtKeys[6][64] = {
 	"AB_BRIDGE",     // 5  ROUTE_MODERN_ROAD
 };
 static char* g_pBridgeArtKey = g_bridgeArtKeys[0];
+
+/*	Detected BtS EXE variant: 0 = not yet detected, 1 = V1 (GoG / non-Steam
+	BtS 3.19), 2 = V2 (Steam / beta Steam).  Populated by FlagArtKeyPatch
+	(or BridgeRouteTypePatch, whichever runs first); read by getD3DDevice()
+	to choose the correct NiDX9Renderer singleton address.  At file scope
+	because the two anonymous namespaces in this file (patches block vs.
+	D3D9-hook block) can't share variables otherwise. */
+static int g_iExeVersion = 0;
 
 namespace
 {
@@ -814,6 +824,7 @@ public:
 		char szMsg[256];
 		sprintf(szMsg, "FlagArtKeyPatch: V%d detected", iVersion);
 		gDLL->logMsg("SelfMod.log", szMsg);
+		g_iExeVersion = iVersion;
 
 		for (int e = 0; e < 3; ++e)
 		{
@@ -954,6 +965,7 @@ public:
 		}
 		sprintf(szMsg, "BridgeRouteTypePatch: V%d detected", iVersion);
 		gDLL->logMsg("SelfMod.log", szMsg);
+		g_iExeVersion = iVersion;
 
 		DWORD const uiPtrAddr     = reinterpret_cast<DWORD>(&g_pBridgeArtKey);
 		DWORD const uiArtKeysBase = reinterpret_cast<DWORD>(g_bridgeArtKeys);
@@ -1220,4 +1232,651 @@ void Civ4BeyondSwordMods::setWarFlagKey(bool bWar)
 	strcpy(g_flagArtAncient,  bWar ? "ART_UNITGROUP_FLAG_ANCIENT_WAR"  : "ART_UNITGROUP_FLAG_ANCIENT");
 	strcpy(g_flagArtMedieval, bWar ? "ART_UNITGROUP_FLAG_MEDIEVAL_WAR" : "ART_UNITGROUP_FLAG_MEDIEVAL");
 	strcpy(g_flagArtModern,   bWar ? "ART_UNITGROUP_FLAG_MODERN_WAR"   : "ART_UNITGROUP_FLAG_MODERN");
+}
+
+
+/*	D3D9 runtime hook to sharpen the UI flag-widget rendering — no d3d9.h /
+	DirectX SDK dependency needed.  All vtable slot numbers and constants
+	are from the public D3D9 API spec.
+
+	Problem:
+	  Civ4 BtS treats the UI flag widget as a 3D object at a virtual
+	  distance.  The GPU's automatic mip selection picks mip 1–2 of the
+	  9-mip civ-insignia texture, making the UI flag noticeably blurrier
+	  than its source resolution would imply.  Stripping mips from the DDS
+	  is not an option — the same texture is also sampled by 3D world unit
+	  flags, where the full mip chain is needed to avoid shimmer at
+	  distance.
+
+	Architecture:
+	  1.  setUIFlagKey() (called from Python around the flag-widget render)
+	      toggles g_bInUIFlagContext.  First invocation also lazily installs
+	      the D3D9 vtable hooks on the live IDirect3DDevice9.
+	  2.  HookedDIP (slot 82) intercepts every DrawIndexedPrimitive.  For
+	      each draw it calls CheckAndInjectFlagDecalBias to decide whether
+	      to apply the UI-flag override.
+	  3.  Detection has two paths in CheckAndInjectFlagDecalBias:
+	        Path A — PS-based.  If the bound pixel shader's CTAB contains
+	          the string "DecalSampler", it's FlagPS_11.  Currently dormant
+	          on the test hardware (the engine falls back to the
+	          fixed-function technique and never compiles FlagPS_11), but
+	          retained for portability.
+	        Path B — fixed-function fingerprint.  If pShader == NULL,
+	          g_bInUIFlagContext is true, AND the texture on stage 1 has
+	          ≥9 mip levels, we have an insignia draw via the
+	          TFlagShader_2TPP_01 technique (FF fallback).
+	      Either path must additionally pass the off-screen-RT
+	      discriminator: the current render target pointer must NOT equal
+	      g_pMainBackBuffer.  The UI flag widget renders to a small
+	      off-screen RT (~96x350); 3D world unit flags render directly to
+	      the main back buffer.  Without this check, every map flag draw
+	      that happens while g_bInUIFlagContext is true would also be
+	      affected — the widget stays "open" for the lifetime of the
+	      panel, far longer than the actual flag paint.
+	  4.  Every DIP/DP gets sampler overrides on stages 0–3 before forwarding
+	      to the original call, restored afterwards:
+	        - MIPMAPLODBIAS: g_dwLodBiasDefault (LOD_BIAS_DEFAULT) on every
+	          draw; g_dwLodBiasUIFlag (LOD_BIAS_UI_FLAG) instead when
+	          CheckAndInjectFlagDecalBias returns true. Civ4's automatic mip
+	          selection is generally too aggressive, so a mild negative bias
+	          sharpens scene-wide and a stronger one sharpens the UI flag.
+	        - MINFILTER → anisotropic at g_dwMaxAniso (LOD_ANISOTROPY) on
+	          stages whose bound texture has mip levels. Anisotropy reduces
+	          the shimmer that the negative bias would otherwise amplify,
+	          without rolling back to a coarser mip. 1-mip stages are left
+	          untouched (no shimmer, often deliberately point-sampled).
+	      All three values load once at install from GlobalDefines XML
+	      (loadRenderTuningFromDefines); missing/zero entries leave the
+	      corresponding override inert, so the DLL ships opinion-free.
+	      HookedSSS (slot 69) holds the UI-flag MIPMAPLODBIAS override in
+	      place if anything inside origDIP rewrites it (gated by
+	      g_bInFlagDraw). NOTE: the analogous protection for the scene-wide
+	      bias/aniso on shader (D3DX-effect) draws is not yet in place —
+	      the EngineDefault/FilterPersist one-shot diagnostics measure
+	      whether it's needed.
+	  5.  HookedReset (slot 16) re-acquires g_pMainBackBuffer after device
+	      resets (resolution change, fullscreen toggle), so the off-screen
+	      RT discriminator survives those events.
+	  6.  HookedPresent (slot 17) and HookedDP (slot 81) are pure
+	      pass-throughs; the slots are patched only so they exist as
+	      intercept points if needed in the future.
+
+	Why this design:
+	  - Hooking at DrawIndexedPrimitive (not SetPixelShader) because D3DX
+	    effects cache the current PS and skip redundant SetPixelShader
+	    calls, so a slot-107 hook misses redraws.
+	  - Hooking SetSamplerState in addition to writing the bias before
+	    origDIP because some rendering paths re-write sampler states inside
+	    origDIP (e.g. D3DX effect BeginPass state blocks).  HookedSSS
+	    catches those overwrites and keeps the bias in place.
+	  - Comparing render target pointer rather than dimensions for the
+	    UI-widget vs main-RT discriminator because pointer comparison is
+	    O(1) and unambiguous; dimension thresholds break at unusual screen
+	    resolutions.
+
+	EXE addresses (V1 = GoG/non-Steam BtS 3.19; V2 = Steam/beta Steam):
+	  V1: 0x00BCA6F0  NiDX9Renderer* ms_pkRenderer  (confirmed via Ghidra)
+	  V2: 0x00B80FE8  NiDX9Renderer* ms_pkRenderer  (located by Ghidra
+	                                                 byte-pattern match)
+	  Both:  +0x84   IDirect3DDevice9*    (assumed same offset; flag any
+	                                       NULL-device crashes if not)
+	Version is published in g_iExeVersion by FlagArtKeyPatch /
+	BridgeRouteTypePatch (whichever runs first); getD3DDevice() picks
+	the matching singleton address. */
+namespace
+{
+	static const DWORD kD3DSAMP_MAGFILTER         = 5;
+	static const DWORD kD3DSAMP_MINFILTER         = 6;
+	static const DWORD kD3DSAMP_MIPFILTER         = 7;
+	static const DWORD kD3DSAMP_MIPMAPLODBIAS     = 8;	// D3DSAMPLERSTATETYPE
+	static const DWORD kD3DSAMP_MAXANISOTROPY     = 10;
+	static const DWORD kD3DTEXF_LINEAR            = 2;	// D3DTEXTUREFILTERTYPE
+	static const DWORD kD3DTEXF_ANISOTROPIC       = 3;
+	/*	Runtime render-tuning values, populated once at install time by loadRenderTuningFromDefines() from GlobalDefines XML:
+		  LOD_BIAS_DEFAULT  — MIPMAPLODBIAS applied to every DIP/DP
+		  LOD_BIAS_UI_FLAG  — MIPMAPLODBIAS for the UI flag DIP, overrides default
+		  LOD_ANISOTROPY    — MAXANISOTROPY applied to every mipped stage (1 = off)
+		Bias initial 0 (DWORD) == 0.0f == "no bias"; aniso initial 1 == disabled. Missing/zero XML entries leave the mod a pass-through. Tuning lives in XML; the C++ side has no opinion about the right values. */
+	static DWORD                    g_dwLodBiasDefault       = 0;
+	static DWORD                    g_dwLodBiasUIFlag        = 0;
+	static DWORD                    g_dwMaxAniso             = 1;
+	static const DWORD kNiRendererSingletonV1     = 0x00BCA6F0u;
+	static const DWORD kNiRendererSingletonV2     = 0x00B80FE8u;
+	/*	Byte offset of the IDirect3DDevice9* field inside the NiDX9Renderer
+		struct.  Assumed identical between V1 and V2 since both BtS builds
+		ship the same Gamebryo binary; verify by running the mod on V2 — a
+		mismatch shows up as immediate crashes / NULL device on flag widget. */
+	static const DWORD kD3DDeviceOffsetInRenderer = 0x84u;
+
+	typedef HRESULT (__stdcall *FN_DrawIndexedPrimitive)(
+		void* pDev, DWORD Type, INT BaseVertexIndex,
+		UINT MinVertexIndex, UINT NumVertices,
+		UINT StartIndex, UINT PrimitiveCount);
+	typedef HRESULT (__stdcall *FN_DrawPrimitive)(
+		void* pDev, DWORD Type, UINT StartVertex, UINT PrimitiveCount);
+	typedef HRESULT (__stdcall *FN_GetTexture      )(void* pDev, DWORD Stage, void** ppTexture);
+	typedef HRESULT (__stdcall *FN_GetRenderTarget )(void* pDev, DWORD RenderTargetIndex, void** ppSurface);
+	typedef HRESULT (__stdcall *FN_GetBackBuffer   )(void* pDev, UINT iSwapChain, UINT iBackBuffer, DWORD Type, void** ppBackBuffer);
+	typedef HRESULT (__stdcall *FN_GetDeviceCaps   )(void* pDev, void* pCaps);
+	typedef HRESULT (__stdcall *FN_GetPixelShader  )(void* pDev, void** ppShader);
+	typedef HRESULT (__stdcall *FN_SetSamplerState)(void* pDev, DWORD Stage, DWORD Type, DWORD Value);
+	typedef HRESULT (__stdcall *FN_GetSamplerState)(void* pDev, DWORD Stage, DWORD Type, DWORD* pValue);
+	/*	IDirect3DPixelShader9::GetFunction — COM vtable slot 4 on the shader object. IDirect3DPixelShader9::Release  — COM vtable slot 2. */
+	typedef HRESULT (__stdcall *FN_GetPSFunction   )(void* pShader, void* pData, UINT* pSizeOfData);
+	typedef ULONG   (__stdcall *FN_PSRelease       )(void* pShader);
+	typedef HRESULT (__stdcall *FN_Present         )(void* pDev, const RECT* pSrc, const RECT* pDst, HWND hWnd, const void* pDirty);
+	typedef HRESULT (__stdcall *FN_Reset           )(void* pDev, void* pPresentationParameters);
+
+	static FN_DrawIndexedPrimitive  g_pfnOrigDIP            = NULL;
+	static FN_DrawPrimitive         g_pfnOrigDP              = NULL;
+	static FN_GetTexture            g_pfnGetTexture          = NULL;
+	static FN_GetRenderTarget       g_pfnGetRenderTarget     = NULL;
+	static FN_GetBackBuffer         g_pfnGetBackBuffer       = NULL;
+	static FN_GetDeviceCaps         g_pfnGetDeviceCaps       = NULL;
+	/*	Cached pointer (no refcount held) of the swap chain back buffer surface.  Stable for the device lifetime barring a Reset call. Used to distinguish off-screen RT (UI widget) from main RT (map). */
+	static void*                    g_pMainBackBuffer        = NULL;
+	static FN_GetPixelShader        g_pfnGetPixelShader      = NULL;
+	static FN_SetSamplerState       g_pfnSetSamplerState     = NULL;
+	static FN_GetSamplerState       g_pfnGetSamplerState     = NULL;
+	static FN_Present               g_pfnOrigPresent         = NULL;
+	static FN_Reset                 g_pfnOrigReset           = NULL;
+	/*	Cached handle of the FlagDecal PS once identified; pointer comparison replaces the full fingerprint scan on every subsequent draw call. */
+	static void*                    g_hFlagDecalPS           = NULL;
+	static bool                     g_bHooksInstalled        = false;
+	/*	Set to true by setUIFlagKey(true) just before addFlagWidgetGFC is called, cleared by setUIFlagKey(false) at the top of the next frame. */
+	static bool                     g_bInUIFlagContext       = false;
+	/*	Set to true for the duration of a UI flag DIP call so HookedSSS can intercept any BeginPass-triggered MIPMAPLODBIAS reset. */
+	static bool                     g_bInFlagDraw            = false;
+
+	/*	Cache of shader-object pointer -> isFlagDecal, populated lazily. Fires at most once per unique PS handle per game session. */
+	static std::map<void*, bool> g_psHandleCache;
+
+	/*	Returns true if pShader is FlagPS_11 from Civ4FlagDecal.fx.
+		Searches the bytecode for "DecalSampler", which is one of FlagPS_11's sampler variable names and is embedded in the compiled D3DX constant table.  Other Civ4 shaders use different sampler names ("DecalBase", "WaveBase", "TerrainBase0", etc.) — only FlagPS_11 contains the exact "DecalSampler" string. This path is currently dormant on the test hardware (the engine compiles only the fixed-function fallback technique for the flag and never compiles FlagPS_11), but kept in place for portability. Result is cached so each unique PS handle is scanned at most once. */
+	static bool IsFlagDecalShader(void* pShader)
+	{
+		if (!pShader) return false;
+		std::map<void*, bool>::iterator it = g_psHandleCache.find(pShader);
+		if (it != g_psHandleCache.end()) return it->second;
+
+		FN_GetPSFunction pfnGet =
+			reinterpret_cast<FN_GetPSFunction>((*(DWORD**)pShader)[4]);
+		UINT sz = 0;
+		pfnGet(pShader, NULL, &sz);
+
+		bool bResult = false;
+		std::vector<BYTE> buf;
+		if (sz >= 16)
+		{
+			buf.resize(sz);
+			pfnGet(pShader, &buf[0], &sz);
+			static const char kTag[] = "DecalSampler";
+			static const UINT kTagLen = sizeof(kTag) - 1;
+			for (UINT i = 0; i + kTagLen <= sz; ++i)
+			{
+				if (memcmp(&buf[i], kTag, kTagLen) == 0)
+				{
+					bResult = true;
+					break;
+				}
+			}
+		}
+		g_psHandleCache[pShader] = bResult;
+		return bResult;
+	}
+
+	/*	Core identification — returns true when the caller should apply the MIPMAPLODBIAS override for this draw.
+
+		Two detection paths, evaluated in order:
+		  (A) Legacy PS-based.  If a pixel shader is bound and its compiled D3DX constant table contains the string "DecalSampler", treat it as FlagPS_11.  Currently dormant on the test hardware (the engine compiles only fixed-function fallback techniques for the flag and never binds FlagPS_11), retained for portability.
+		  (B) Fixed-function fingerprint.  If pShader == NULL, g_bInUIFlagContext is true, and the texture on stage 1 has ≥9 mip levels — this is the TFlagShader_2TPP_01 binding, with the 9-mip DecalTexture insignia on stage 1 (Civ4FlagDecal.fx lines 392-395).
+		Path B additionally requires the current RT to be off-screen (not the main back buffer) — without that check, every 3D map flag draw also fires while g_bInUIFlagContext stays open. Both paths require g_bInUIFlagContext == true before returning true. */
+	static bool CheckAndInjectFlagDecalBias(void* pDev)
+	{
+		void* pShader = NULL;
+		g_pfnGetPixelShader(pDev, &pShader);
+
+		bool bIsFlag = false;
+
+		if (pShader != NULL)
+		{
+			// Path (A) — PS-based detection
+			if (g_hFlagDecalPS != NULL)
+				bIsFlag = (pShader == g_hFlagDecalPS);
+			else
+			{
+				bIsFlag = IsFlagDecalShader(pShader);
+				if (bIsFlag) g_hFlagDecalPS = pShader;	// cache; lifetime == device
+			}
+			/* Release the reference added by GetPixelShader (COM vtable slot 2). */
+			reinterpret_cast<FN_PSRelease>((*(DWORD**)pShader)[2])(pShader);
+		}
+		else if (g_bInUIFlagContext && g_pfnGetTexture)
+		{
+			// Path (B) — fixed-function fingerprint
+			void* pTex1 = NULL;
+			g_pfnGetTexture(pDev, 1, &pTex1);
+			if (pTex1)
+			{
+				DWORD nLevels = reinterpret_cast<DWORD (__stdcall*)(void*)>(
+					(*(DWORD**)pTex1)[13])(pTex1);
+				reinterpret_cast<ULONG (__stdcall*)(void*)>(
+					(*(DWORD**)pTex1)[2])(pTex1);
+				if (nLevels >= 9)
+				{
+					/*	Texture pattern matches a flag draw. Now confirm this is the off-screen UI widget RT, not the main back buffer (map flag). Without this check, every 3D-world flag draw fires the override while the UI panel stays open. */
+					bool bIsMainBB = false;
+					if (g_pMainBackBuffer && g_pfnGetRenderTarget)
+					{
+						void* pCurrentRT = NULL;
+						g_pfnGetRenderTarget(pDev, 0, &pCurrentRT);
+						if (pCurrentRT)
+						{
+							bIsMainBB = (pCurrentRT == g_pMainBackBuffer);
+							reinterpret_cast<ULONG (__stdcall*)(void*)>(
+								(*(DWORD**)pCurrentRT)[2])(pCurrentRT);
+						}
+					}
+					if (bIsMainBB)
+					{
+						static bool s_bSkipDiag = false;
+						if (!s_bSkipDiag)
+						{
+							s_bSkipDiag = true;
+							gDLL->logMsg("SelfMod.log",
+								"FFFlagSkipMainBB: map-flag draw on main back "
+								"buffer skipped (left at natural mip selection)");
+						}
+						// fall through with bIsFlag still false
+					}
+					else
+					{
+						bIsFlag = true;
+						static bool s_bFFDiag = false;
+						if (!s_bFFDiag)
+						{
+							s_bFFDiag = true;
+							char sz[128];
+							sprintf(sz,
+								"Ctx1FFFlagDIP: fixed-function UI flag draw "
+								"detected (s1 Levels=%lu, off-screen RT)",
+								nLevels);
+							gDLL->logMsg("SelfMod.log", sz);
+						}
+					}
+				}
+			}
+		}
+
+		if (!bIsFlag) return false;
+
+		/*	Path B already gates on g_bInUIFlagContext (and on the off-screen RT discriminator).  This check covers path A — if FlagPS_11 is ever compiled and matched, we still only want to override UI draws, not 3D world flag draws using the same PS. */
+		if (!g_bInUIFlagContext) return false;
+
+		return true;
+	}
+
+	/*	Shared by HookedDIP/HookedDP. Sets the LOD bias on stages 0–3, and on
+		stages whose bound texture has mip levels (>1) also switches MINFILTER
+		to anisotropic at g_dwMaxAniso. Each aniso'd stage's prior MINFILTER /
+		MAXANISOTROPY is saved into the caller's arrays so restore writes the
+		*exact* original back — guessing a default would soften stages the
+		engine deliberately point-sampled (pixel UI, masks). 1-mip textures are
+		left untouched: they don't shimmer and are the usual point case. */
+	static void applyLodAndAniso(void* pDev, DWORD dwBias,
+		DWORD origMin[4], DWORD origAniso[4], bool bAniso[4])
+	{
+		for (DWORD st = 0; st < 4; ++st)
+		{
+			g_pfnSetSamplerState(pDev, st, kD3DSAMP_MIPMAPLODBIAS, dwBias);
+			bAniso[st] = false;
+			if (g_dwMaxAniso > 1 && g_pfnGetTexture && g_pfnGetSamplerState)
+			{
+				void* pTex = NULL;
+				g_pfnGetTexture(pDev, st, &pTex);
+				if (pTex)
+				{
+					DWORD nLevels = reinterpret_cast<DWORD (__stdcall*)(void*)>(
+						(*(DWORD**)pTex)[13])(pTex);            // GetLevelCount
+					reinterpret_cast<ULONG (__stdcall*)(void*)>(
+						(*(DWORD**)pTex)[2])(pTex);             // Release
+					if (nLevels > 1)
+					{
+						g_pfnGetSamplerState(pDev, st, kD3DSAMP_MINFILTER, &origMin[st]);
+						g_pfnGetSamplerState(pDev, st, kD3DSAMP_MAXANISOTROPY, &origAniso[st]);
+						g_pfnSetSamplerState(pDev, st, kD3DSAMP_MINFILTER, kD3DTEXF_ANISOTROPIC);
+						g_pfnSetSamplerState(pDev, st, kD3DSAMP_MAXANISOTROPY, g_dwMaxAniso);
+						bAniso[st] = true;
+					}
+				}
+			}
+		}
+	}
+
+	static void restoreLodAndAniso(void* pDev,
+		const DWORD origMin[4], const DWORD origAniso[4], const bool bAniso[4])
+	{
+		for (DWORD st = 0; st < 4; ++st)
+		{
+			g_pfnSetSamplerState(pDev, st, kD3DSAMP_MIPMAPLODBIAS, 0);
+			if (bAniso[st])
+			{
+				g_pfnSetSamplerState(pDev, st, kD3DSAMP_MINFILTER, origMin[st]);
+				g_pfnSetSamplerState(pDev, st, kD3DSAMP_MAXANISOTROPY, origAniso[st]);
+			}
+		}
+	}
+
+	/*	DrawIndexedPrimitive hook (slot 82).
+		On every DIP: set MIPMAPLODBIAS on stages 0–3 (UI flag → g_dwLodBiasUIFlag,
+		everything else → g_dwLodBiasDefault) and, when LOD_ANISOTROPY > 1,
+		switch mipped stages to anisotropic filtering. Restored after origDIP.
+		For flag draws, g_bInFlagDraw is held true around origDIP so HookedSSS
+		rewrites any MIPMAPLODBIAS the engine sets inside (e.g. D3DX BeginPass). */
+	static HRESULT __stdcall HookedDIP(
+		void* pDev, DWORD Type, INT BaseVertexIndex,
+		UINT MinVertexIndex, UINT NumVertices,
+		UINT StartIndex, UINT PrimitiveCount)
+	{
+		bool bFlagDecal = CheckAndInjectFlagDecalBias(pDev);
+
+		/*	One-shot: log the engine's untouched sampler defaults for the first
+			non-flag mipped draw (terrain/units), read at hook entry before we
+			override anything. The engine sets its sampler/texture state then
+			calls DIP, so this is the genuine pre-override state. Resolves
+			whether the 3D scene is plain trilinear / no-aniso (as inferred
+			from the .fx sampler declarations) or something else. */
+		static bool s_bEngineDefaultDiag = false;
+		if (!s_bEngineDefaultDiag && !bFlagDecal &&
+			g_pfnGetTexture && g_pfnGetSamplerState)
+		{
+			void* pTex = NULL;
+			g_pfnGetTexture(pDev, 0, &pTex);
+			if (pTex)
+			{
+				DWORD nLevels = reinterpret_cast<DWORD (__stdcall*)(void*)>(
+					(*(DWORD**)pTex)[13])(pTex);
+				reinterpret_cast<ULONG (__stdcall*)(void*)>(
+					(*(DWORD**)pTex)[2])(pTex);
+				if (nLevels > 1)
+				{
+					s_bEngineDefaultDiag = true;
+					DWORD mn=99, mp=99, mg=99, an=99, bs=0;
+					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MINFILTER, &mn);
+					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MIPFILTER, &mp);
+					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MAGFILTER, &mg);
+					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MAXANISOTROPY, &an);
+					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MIPMAPLODBIAS, &bs);
+					char sz[200];
+					sprintf(sz,
+						"EngineDefault(s0 Levels=%lu): MIN=%lu MIP=%lu MAG=%lu "
+						"MAXANISO=%lu BIAS=0x%08lX",
+						nLevels, mn, mp, mg, an, bs);
+					gDLL->logMsg("SelfMod.log", sz);
+				}
+			}
+		}
+
+		DWORD origMin[4] = { 0, 0, 0, 0 }, origAniso[4] = { 0, 0, 0, 0 };
+		bool  bAniso[4]  = { false, false, false, false };
+
+		if (g_pfnSetSamplerState)
+		{
+			if (bFlagDecal) g_bInFlagDraw = true;
+			applyLodAndAniso(pDev,
+				bFlagDecal ? g_dwLodBiasUIFlag : g_dwLodBiasDefault,
+				origMin, origAniso, bAniso);
+		}
+
+		HRESULT hr = g_pfnOrigDIP(pDev, Type, BaseVertexIndex,
+			MinVertexIndex, NumVertices, StartIndex, PrimitiveCount);
+
+		if (g_pfnSetSamplerState)
+		{
+			if (bFlagDecal)
+			{
+				g_bInFlagDraw = false;
+				/*	One-shot: read MIPMAPLODBIAS on all 4 stages after origDIP to confirm the UI flag override persists into the draw. */
+				static bool s_bPersistDiag = false;
+				if (!s_bPersistDiag)
+				{
+					s_bPersistDiag = true;
+					DWORD rb[4] = { 0, 0, 0, 0 };
+					for (DWORD st = 0; st < 4; ++st)
+						g_pfnGetSamplerState(pDev, st, kD3DSAMP_MIPMAPLODBIAS, &rb[st]);
+					char sz[160];
+					sprintf(sz,
+						"BiasPersist: 0x%08lX/0x%08lX/0x%08lX/0x%08lX (want 0x%08lX)",
+						rb[0], rb[1], rb[2], rb[3], g_dwLodBiasUIFlag);
+					gDLL->logMsg("SelfMod.log", sz);
+				}
+			}
+			else
+			{
+				/*	One-shot: first non-flag draw where we applied aniso to
+					stage 0. Reads MINFILTER/MAXANISO/BIAS back after origDIP to
+					see whether the engine's own per-draw sampler setup (e.g. a
+					D3DX BeginPass on shader draws) overwrote our overrides
+					before the GPU sampled — the open question for 3D draws. */
+				static bool s_bFilterPersistDiag = false;
+				if (!s_bFilterPersistDiag && bAniso[0] && g_pfnGetSamplerState)
+				{
+					s_bFilterPersistDiag = true;
+					DWORD mn = 99, an = 99, bs = 0;
+					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MINFILTER, &mn);
+					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MAXANISOTROPY, &an);
+					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MIPMAPLODBIAS, &bs);
+					char sz[200];
+					sprintf(sz,
+						"FilterPersist(s0): MINFILTER=%lu (want %lu) MAXANISO=%lu (want %lu) "
+						"BIAS=0x%08lX (want 0x%08lX)",
+						mn, kD3DTEXF_ANISOTROPIC, an, g_dwMaxAniso, bs, g_dwLodBiasDefault);
+					gDLL->logMsg("SelfMod.log", sz);
+				}
+			}
+			restoreLodAndAniso(pDev, origMin, origAniso, bAniso);
+		}
+
+		return hr;
+	}
+
+	/*	DrawPrimitive hook (slot 81).
+		Applies the same LOD-bias + anisotropy overrides as HookedDIP, using
+		the default bias (g_dwLodBiasDefault), then restores after origDP.
+		Does not run flag detection — flag draws always come through
+		DrawIndexedPrimitive (mesh geometry); a future Civ4 path that drew
+		flags via DP would just get the default bias, not the UI override. */
+	static HRESULT __stdcall HookedDP(
+		void* pDev, DWORD Type, UINT StartVertex, UINT PrimitiveCount)
+	{
+		DWORD origMin[4] = { 0, 0, 0, 0 }, origAniso[4] = { 0, 0, 0, 0 };
+		bool  bAniso[4]  = { false, false, false, false };
+		if (g_pfnSetSamplerState)
+			applyLodAndAniso(pDev, g_dwLodBiasDefault, origMin, origAniso, bAniso);
+		HRESULT hr = g_pfnOrigDP(pDev, Type, StartVertex, PrimitiveCount);
+		if (g_pfnSetSamplerState)
+			restoreLodAndAniso(pDev, origMin, origAniso, bAniso);
+		return hr;
+	}
+
+	/*	Present hook (slot 17) — pure pass-through.
+		Kept installed so the vtable slot remains patched (removing it would require un-patching logic we don't have).  Bias injection now happens per-draw in HookedDIP so it targets the flag draw call precisely rather than globally. */
+	static HRESULT __stdcall HookedPresent(
+		void* pDev,
+		const RECT* pSrcRect, const RECT* pDstRect,
+		HWND hWnd, const void* pDirty)
+	{
+		return g_pfnOrigPresent(pDev, pSrcRect, pDstRect, hWnd, pDirty);
+	}
+
+	/*	Reset hook (slot 16).
+		The swap-chain back buffer surface is destroyed and recreated whenever the device is reset (resolution change, fullscreen toggle, etc.).  Our cached g_pMainBackBuffer pointer becomes stale on Reset and the RT discriminator stops working until we refresh it. Invalidate the cache before forwarding, refresh after success. */
+	static HRESULT __stdcall HookedReset(
+		void* pDev, void* pPresentationParameters)
+	{
+		g_pMainBackBuffer = NULL;
+		HRESULT hr = g_pfnOrigReset(pDev, pPresentationParameters);
+		if (hr >= 0 && g_pfnGetBackBuffer)
+		{
+			void* pBB = NULL;
+			HRESULT hrBB = g_pfnGetBackBuffer(
+				pDev, 0, 0, 0 /*D3DBACKBUFFER_TYPE_MONO*/, &pBB);
+			if (hrBB >= 0 && pBB != NULL)
+			{
+				g_pMainBackBuffer = pBB;
+				reinterpret_cast<ULONG (__stdcall*)(void*)>(
+					(*(DWORD**)pBB)[2])(pBB); // Release our ref
+				char sz[96];
+				sprintf(sz, "Re-cached main back buffer after Reset: 0x%p", pBB);
+				gDLL->logMsg("SelfMod.log", sz);
+			}
+		}
+		return hr;
+	}
+
+	/*	SetSamplerState hook (slot 69).
+		While g_bInFlagDraw is set, any in-flight SetSamplerState call on stages 0–3 targeting MIPMAPLODBIAS has its value replaced with g_dwLodBiasUIFlag (LOD_BIAS_UI_FLAG from GlobalDefines, default -1.5f).  Other state types pass through unchanged. */
+	static HRESULT __stdcall HookedSSS(
+		void* pDev, DWORD Stage, DWORD Type, DWORD Value)
+	{
+		if (g_bInFlagDraw && Stage <= 3 && Type == kD3DSAMP_MIPMAPLODBIAS)
+			Value = g_dwLodBiasUIFlag;
+		return g_pfnSetSamplerState(pDev, Stage, Type, Value);
+	}
+
+	/*	Reads the render-tuning GlobalDefines once at install time.
+		LOD_BIAS_DEFAULT / LOD_BIAS_UI_FLAG are stored as DWORDs (the raw IEEE
+		754 float bit pattern, which is the format SetSamplerState expects for
+		MIPMAPLODBIAS). LOD_ANISOTROPY is clamped to the device's MaxAnisotropy
+		cap. Missing or 0.0/0 entries leave the corresponding override inert. */
+	static void loadRenderTuningFromDefines(void* pDev)
+	{
+		float fDefault = GC.getDefineFLOAT("LOD_BIAS_DEFAULT");
+		float fUIFlag  = GC.getDefineFLOAT("LOD_BIAS_UI_FLAG");
+		memcpy(&g_dwLodBiasDefault, &fDefault, sizeof(DWORD));
+		memcpy(&g_dwLodBiasUIFlag,  &fUIFlag,  sizeof(DWORD));
+
+		/*	Anisotropy: requested level from XML, clamped to the device cap.
+			GetDeviceCaps (vtable slot 7) fills a D3DCAPS9; MaxAnisotropy is at
+			offset 0x6C. The cap is itself clamped to [1,16] so even a wrong
+			offset read can't feed an absurd value into SetSamplerState. */
+		int iReqAniso = GC.getDefineINT("LOD_ANISOTROPY");  // 0/1 = off
+		DWORD dwCap = 1;
+		if (g_pfnGetDeviceCaps)
+		{
+			BYTE caps[512];
+			memset(caps, 0, sizeof(caps));
+			if (g_pfnGetDeviceCaps(pDev, caps) >= 0)
+				dwCap = *reinterpret_cast<DWORD*>(caps + 0x6C);
+		}
+		if (dwCap < 1)  dwCap = 1;
+		if (dwCap > 16) dwCap = 16;
+		if (iReqAniso < 1) iReqAniso = 1;
+		g_dwMaxAniso = (DWORD)iReqAniso;
+		if (g_dwMaxAniso > dwCap) g_dwMaxAniso = dwCap;
+
+		char sz[224];
+		sprintf(sz,
+			"Render tuning: LOD default=%.3f (0x%08lX), UI flag=%.3f (0x%08lX); "
+			"anisotropy req=%d cap=%lu effective=%lu",
+			fDefault, g_dwLodBiasDefault, fUIFlag, g_dwLodBiasUIFlag,
+			iReqAniso, dwCap, g_dwMaxAniso);
+		gDLL->logMsg("SelfMod.log", sz);
+	}
+
+	static bool patchSlot(DWORD* pVtbl, int iSlot, void* pfnHook, void** ppOrig)
+	{
+		DWORD* const pSlot = pVtbl + iSlot;
+		DWORD dwOld;
+		if (!VirtualProtect(pSlot, sizeof(DWORD), PAGE_EXECUTE_READWRITE, &dwOld))
+			return false;
+		*ppOrig = reinterpret_cast<void*>(*pSlot);
+		*pSlot  = reinterpret_cast<DWORD>(pfnHook);
+		VirtualProtect(pSlot, sizeof(DWORD), dwOld, &dwOld);
+		FlushInstructionCache(GetCurrentProcess(), pSlot, sizeof(DWORD));
+		return true;
+	}
+
+	/*	Installs Present (17), DrawIndexedPrimitive (82), and DrawPrimitive (81)
+		vtable hooks and caches read-only function pointers. */
+	static bool installHooks(void* pDev)
+	{
+		DWORD* const pVtbl  = *reinterpret_cast<DWORD**>(pDev);
+		g_pfnGetTexture       = reinterpret_cast<FN_GetTexture     >(pVtbl[64]);
+		g_pfnGetRenderTarget  = reinterpret_cast<FN_GetRenderTarget>(pVtbl[38]);
+		g_pfnGetBackBuffer    = reinterpret_cast<FN_GetBackBuffer  >(pVtbl[18]);
+		g_pfnGetDeviceCaps    = reinterpret_cast<FN_GetDeviceCaps  >(pVtbl[7]);
+		g_pfnGetSamplerState  = reinterpret_cast<FN_GetSamplerState  >(pVtbl[68]);
+		g_pfnSetSamplerState  = reinterpret_cast<FN_SetSamplerState  >(pVtbl[69]);
+		g_pfnGetPixelShader   = reinterpret_cast<FN_GetPixelShader   >(pVtbl[108]);
+
+		/*	Read XML tuning now that the GetDeviceCaps pointer is cached
+			(loadRenderTuningFromDefines queries the anisotropy cap). */
+		loadRenderTuningFromDefines(pDev);
+
+		bool bReset = patchSlot(pVtbl, 16, &HookedReset,
+			reinterpret_cast<void**>(&g_pfnOrigReset));
+		bool bPresent = patchSlot(pVtbl, 17, &HookedPresent,
+			reinterpret_cast<void**>(&g_pfnOrigPresent));
+		bool bSSS = patchSlot(pVtbl, 69, &HookedSSS,
+			reinterpret_cast<void**>(&g_pfnSetSamplerState));
+		bool bDIP = patchSlot(pVtbl, 82, &HookedDIP,
+			reinterpret_cast<void**>(&g_pfnOrigDIP));
+		bool bDP  = patchSlot(pVtbl, 81, &HookedDP,
+			reinterpret_cast<void**>(&g_pfnOrigDP));
+
+		/*	Cache the main swap-chain back buffer pointer so we can distinguish	off-screen RT draws (UI flag widget) from main-RT draws (3D map). We only keep the pointer for comparison; the COM reference is	released immediately so we don't pin the surface. */
+		if (g_pfnGetBackBuffer)
+		{
+			void* pBB = NULL;
+			HRESULT hr = g_pfnGetBackBuffer(pDev, 0, 0, 0 /*D3DBACKBUFFER_TYPE_MONO*/, &pBB);
+			if (hr >= 0 && pBB != NULL)
+			{
+				g_pMainBackBuffer = pBB;
+				reinterpret_cast<ULONG (__stdcall*)(void*)>(
+					(*(DWORD**)pBB)[2])(pBB); // Release our ref
+				char sz[96];
+				sprintf(sz, "Cached main back buffer pointer: 0x%p", pBB);
+				gDLL->logMsg("SelfMod.log", sz);
+			}
+		}
+
+		return bReset && bPresent && bSSS && bDIP && bDP;
+	}
+
+	static void* getD3DDevice()
+	{
+		/*	Pick the singleton address for the detected EXE version.  If
+			detection hasn't run yet (g_iExeVersion == 0), fall back to V1
+			— that's the historical default and preserves the original
+			behavior for pre-V2 testing. */
+		DWORD addr = (g_iExeVersion == 2)
+			? kNiRendererSingletonV2
+			: kNiRendererSingletonV1;
+		BYTE* pRenderer = *reinterpret_cast<BYTE**>(addr);
+		if (pRenderer == NULL)
+			return NULL;
+		return *reinterpret_cast<void**>(pRenderer + kD3DDeviceOffsetInRenderer);
+	}
+}
+
+
+/*	Called from Python around the UI flag widget render to gate the D3D9 hook's UI-flag detection.  On the first call, also installs the D3D9 vtable hooks (done here rather than in patchFlagArtKey() so the device is guaranteed to be live).*/
+void Civ4BeyondSwordMods::setUIFlagKey(bool bUI)
+{
+	g_bInUIFlagContext = bUI;
+	{ char szCtx[64];
+	  sprintf(szCtx, "setUIFlagKey: context -> %d", bUI ? 1 : 0);
+	  gDLL->logMsg("SelfMod.log", szCtx); }
+
+	void* const pDev = getD3DDevice();
+	if (!g_bHooksInstalled && pDev != NULL)
+	{
+		g_bHooksInstalled = installHooks(pDev);
+		char szMsg[128];
+		sprintf(szMsg,
+			"setUIFlagKey: hooks %s (Reset/Present/SSS/DIP/DP slots 16/17/69/82/81), dev=0x%p",
+			g_bHooksInstalled ? "installed" : "FAILED", pDev);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
 }

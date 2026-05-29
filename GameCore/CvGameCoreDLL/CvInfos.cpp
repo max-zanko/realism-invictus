@@ -17028,9 +17028,6 @@ m_iMaxColonyMaintenance(0),
 m_iCorporationMaintenancePercent(0),
 m_iCivicUpkeepPercent(0),
 m_iInflationPercent(0),
-// MOD - START - Population Metrics
-m_iMetricChangePercent(0),
-// MOD - END - Population Metrics
 // MOD - START - Epidemics
 m_iEpidemicBaseRate(0),
 m_iEpidemicPopulationRate(0),
@@ -17078,9 +17075,6 @@ m_iAIInflationPercent(0),
 m_iAIWarWearinessPercent(0),
 m_iAIPerEraModifier(0),
 m_iAIAdvancedStartPercent(0),
-// MOD - START - Population Metrics
-m_iAIMetricChangePercent(0),
-// MOD - END - Population Metrics
 m_iNumGoodies(0),
 m_piGoodies(NULL),
 m_pbFreeTechs(NULL),
@@ -17188,13 +17182,6 @@ int CvHandicapInfo::getInflationPercent() const
 {
 	return m_iInflationPercent;
 }
-
-// MOD - START - Population Metrics
-int CvHandicapInfo::getMetricChangePercent() const
-{
-	return m_iMetricChangePercent;
-}
-// MOD - END - Population Metrics
 
 // MOD - START - Epidemics
 int CvHandicapInfo::getEpidemicBaseRate() const
@@ -17423,13 +17410,6 @@ int CvHandicapInfo::getAIAdvancedStartPercent() const
 	return m_iAIAdvancedStartPercent;
 }
 
-// MOD - START - Population Metrics
-int CvHandicapInfo::getAIMetricChangePercent() const
-{
-	return m_iAIMetricChangePercent;
-}
-// MOD - END - Population Metrics
-
 int CvHandicapInfo::getNumGoodies() const
 {
 	return m_iNumGoodies;
@@ -17484,9 +17464,6 @@ void CvHandicapInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iCorporationMaintenancePercent);
 	stream->Read(&m_iCivicUpkeepPercent);
 	stream->Read(&m_iInflationPercent);
-	// MOD - START - Population Metrics
-	stream->Read(&m_iMetricChangePercent);
-	// MOD - END - Population Metrics
 	// MOD - START - Epidemics
 	stream->Read(&m_iEpidemicBaseRate);
 	stream->Read(&m_iEpidemicPopulationRate);
@@ -17535,9 +17512,6 @@ void CvHandicapInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iAIWarWearinessPercent);
 	stream->Read(&m_iAIPerEraModifier);
 	stream->Read(&m_iAIAdvancedStartPercent);
-	// MOD - START - Population Metrics
-	stream->Read(&m_iAIMetricChangePercent);
-	// MOD - END - Population Metrics
 	stream->Read(&m_iNumGoodies);
 
 	stream->ReadString(m_szHandicapName);
@@ -17583,9 +17557,6 @@ void CvHandicapInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iCorporationMaintenancePercent);
 	stream->Write(m_iCivicUpkeepPercent);
 	stream->Write(m_iInflationPercent);
-	// MOD - START - Population Metrics
-	stream->Write(m_iMetricChangePercent);
-	// MOD - END - Population Metrics
 	// MOD - START - Epidemics
 	stream->Write(m_iEpidemicBaseRate);
 	stream->Write(m_iEpidemicPopulationRate);
@@ -17634,9 +17605,6 @@ void CvHandicapInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iAIWarWearinessPercent);
 	stream->Write(m_iAIPerEraModifier);
 	stream->Write(m_iAIAdvancedStartPercent);
-	// MOD - START - Population Metrics
-	stream->Write(m_iAIMetricChangePercent);
-	// MOD - END - Population Metrics
 	stream->Write(m_iNumGoodies);
 
 	stream->WriteString(m_szHandicapName);
@@ -17676,9 +17644,6 @@ bool CvHandicapInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iCorporationMaintenancePercent, "iCorporationMaintenancePercent");
 	pXML->GetChildXmlValByName(&m_iCivicUpkeepPercent, "iCivicUpkeepPercent");
 	pXML->GetChildXmlValByName(&m_iInflationPercent, "iInflationPercent");
-	// MOD - START - Population Metrics
-	pXML->GetChildXmlValByName(&m_iMetricChangePercent, "iMetricChangePercent");
-	// MOD - END - Population Metrics
 	// MOD - START - Epidemics
 	pXML->GetChildXmlValByName(&m_iEpidemicBaseRate, "iEpidemicBaseRate");
 	pXML->GetChildXmlValByName(&m_iEpidemicPopulationRate, "iEpidemicPopulationRate");
@@ -17726,9 +17691,6 @@ bool CvHandicapInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iAIWarWearinessPercent, "iAIWarWearinessPercent");
 	pXML->GetChildXmlValByName(&m_iAIPerEraModifier, "iAIPerEraModifier");
 	pXML->GetChildXmlValByName(&m_iAIAdvancedStartPercent, "iAIAdvancedStartPercent");
-	// MOD - START - Population Metrics
-	pXML->GetChildXmlValByName(&m_iAIMetricChangePercent, "iAIMetricChangePercent");
-	// MOD - END - Population Metrics
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Goodies"))
 	{
@@ -17792,9 +17754,6 @@ m_iHurryPercent(0),
 m_iHurryConscriptAngerPercent(0),
 m_iInflationOffset(0),
 m_iInflationPercent(0),
-// MOD - START - Population Metrics
-m_iMetricChangePercent(0),
-// MOD - END - Population Metrics
 m_iVictoryDelayPercent(0),
 // MOD - START - Holy City Migration
 m_iHolyCityInfluenceRate(0),
@@ -17916,13 +17875,6 @@ int CvGameSpeedInfo::getInflationPercent() const
 	return m_iInflationPercent;
 }
 
-// MOD - START - Population Metrics
-int CvGameSpeedInfo::getMetricChangePercent() const
-{
-	return m_iMetricChangePercent;
-}
-// MOD - END - Population Metrics
-
 int CvGameSpeedInfo::getVictoryDelayPercent() const
 {
 	return m_iVictoryDelayPercent;
@@ -17979,9 +17931,6 @@ bool CvGameSpeedInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iHurryConscriptAngerPercent, "iHurryConscriptAngerPercent");
 	pXML->GetChildXmlValByName(&m_iInflationOffset, "iInflationOffset");
 	pXML->GetChildXmlValByName(&m_iInflationPercent, "iInflationPercent");
-	// MOD - START - Population Metrics
-	pXML->GetChildXmlValByName(&m_iMetricChangePercent, "iMetricChangePercent");
-	// MOD - END - Population Metrics
 	pXML->GetChildXmlValByName(&m_iVictoryDelayPercent, "iVictoryDelayPercent");
 	// MOD - START - Holy City Migration
 	pXML->GetChildXmlValByName(&m_iHolyCityInfluenceRate, "iHolyCityInfluenceRate");
@@ -29204,26 +29153,12 @@ bool CvGraphicOptionInfo::read(CvXMLLoadUtility* pXML)
 //======================================================================================================
 //					CvGameEventInfo
 //======================================================================================================
-CvGameEventInfo::CvGameEventInfo() :
-m_iNumMetricFactors(0),
-m_piMetricFactors(NULL)
+CvGameEventInfo::CvGameEventInfo()
 {
 }
 
 CvGameEventInfo::~CvGameEventInfo()
 {
-	SAFE_DELETE_ARRAY(m_piMetricFactors);
-}
-
-int CvGameEventInfo::getNumMetricFactors() const
-{
-	return m_iNumMetricFactors;
-}
-
-int CvGameEventInfo::getMetricFactors(int i) const
-{
-	FASSERT_BOUNDS(0, getNumMetricFactors(), i, "CvGameEventInfo::getMetricFactors");
-	return m_piMetricFactors ? m_piMetricFactors[i] : -1;
 }
 
 bool CvGameEventInfo::read(CvXMLLoadUtility* pXML)
@@ -29238,431 +29173,9 @@ bool CvGameEventInfo::read(CvXMLLoadUtility* pXML)
 
 void CvGameEventInfo::cacheRelations()
 {
-	GameEventTypes eGameEvent = (GameEventTypes)GC.getInfoTypeForString(getType());
-	
-	std::vector<MetricFactorTypes> aMetricFactors;
-	for (int iI = 0; iI < GC.getNumMetricFactorInfos(); iI++)
-	{
-		MetricFactorTypes eLoopMetricFactor = (MetricFactorTypes)iI;
-		if (GC.getMetricFactorInfo(eLoopMetricFactor).getGameEvent() == eGameEvent)
-		{
-			aMetricFactors.push_back(eLoopMetricFactor);
-		}
-	}
-
-	m_iNumMetricFactors = (int)aMetricFactors.size();
-	SAFE_DELETE_ARRAY(m_piMetricFactors);
-	if (m_iNumMetricFactors > 0)
-	{
-		m_piMetricFactors = new int[m_iNumMetricFactors];
-		int iRel = 0;
-		for (std::vector<MetricFactorTypes>::const_iterator it=aMetricFactors.begin(); it!=aMetricFactors.end(); ++it)
-		{
-			m_piMetricFactors[iRel++] = *it;
-		}
-	}
-	aMetricFactors.clear();
 }
 // MOD - END - Core Game Events
 
-// MOD - START - Population Metrics
-//======================================================================================================
-//					CvSocialStabilityInfo
-//======================================================================================================
-CvSocialStabilityInfo::CvSocialStabilityInfo() :
-m_iMaxThreshold(0),
-m_iColorType(NO_COLOR)
-{
-}
-
-CvSocialStabilityInfo::~CvSocialStabilityInfo()
-{
-}
-
-int CvSocialStabilityInfo::getMaxThreshold() const
-{
-	return m_iMaxThreshold;
-}
-
-int CvSocialStabilityInfo::getColorType() const
-{
-	return m_iColorType;
-}
-
-bool CvSocialStabilityInfo::read(CvXMLLoadUtility* pXML)
-{
-	if (!CvInfoBase::read(pXML))
-	{
-		return false;
-	}
-
-	CvString szTextVal;
-	
-	pXML->GetChildXmlValByName(&m_iMaxThreshold, "iMaxThreshold");
-	pXML->GetChildXmlValByName(szTextVal, "ColorType");
-	m_iColorType = pXML->FindInInfoClass(szTextVal);
-
-	return true;
-}
-
-//======================================================================================================
-//					CvMetricClassInfo
-//======================================================================================================
-CvMetricClassInfo::CvMetricClassInfo() :
-m_iNumMetrics(0),
-m_piMetrics(NULL)
-{
-}
-
-CvMetricClassInfo::~CvMetricClassInfo()
-{
-	SAFE_DELETE_ARRAY(m_piMetrics);
-}
-
-int CvMetricClassInfo::getNumMetrics() const
-{
-	return m_iNumMetrics;
-}
-
-int CvMetricClassInfo::getMetrics(int i) const
-{
-	FASSERT_BOUNDS(0, getNumMetrics(), i, "CvMetricClassInfo::getMetrics");
-	return m_piMetrics ? m_piMetrics[i] : -1;
-}
-
-bool CvMetricClassInfo::read(CvXMLLoadUtility* pXML)
-{
-	if (!CvInfoBase::read(pXML))
-	{
-		return false;
-	}
-
-	return true;
-}
-
-void CvMetricClassInfo::cacheRelations()
-{
-	MetricClassTypes eMetricClass = (MetricClassTypes)GC.getInfoTypeForString(getType());
-	
-	std::vector<MetricTypes> aMetrics;
-	for (int iI = 0; iI < GC.getNumMetricInfos(); iI++)
-	{
-		MetricTypes eLoopMetric = (MetricTypes)iI;
-		if (GC.getMetricInfo(eLoopMetric).getMetricClass() == eMetricClass)
-		{
-			aMetrics.push_back(eLoopMetric);
-		}
-	}
-
-	m_iNumMetrics = (int)aMetrics.size();
-	SAFE_DELETE_ARRAY(m_piMetrics);
-	if (m_iNumMetrics > 0)
-	{
-		m_piMetrics = new int[m_iNumMetrics];
-		int iRel = 0;
-		for (std::vector<MetricTypes>::const_iterator it=aMetrics.begin(); it!=aMetrics.end(); ++it)
-		{
-			m_piMetrics[iRel++] = *it;
-		}
-	}
-	aMetrics.clear();
-}
-
-//======================================================================================================
-//					CvMetricInfo
-//======================================================================================================
-CvMetricInfo::CvMetricInfo() :
-m_iMetricClass(0),
-m_iNumMetricFactors(0),
-m_piMetricFactors(NULL)
-{
-}
-
-CvMetricInfo::~CvMetricInfo()
-{
-	SAFE_DELETE_ARRAY(m_piMetricFactors);
-}
-
-int CvMetricInfo::getMetricClass() const
-{
-	return m_iMetricClass;
-}
-
-int CvMetricInfo::getNumMetricFactors() const
-{
-	return m_iNumMetricFactors;
-}
-
-int CvMetricInfo::getMetricFactors(int i) const
-{
-	FASSERT_BOUNDS(0, getNumMetricFactors(), i, "CvMetricInfo::getMetricFactors");
-	return m_piMetricFactors ? m_piMetricFactors[i] : -1;
-}
-
-bool CvMetricInfo::read(CvXMLLoadUtility* pXML)
-{
-	if (!CvInfoBase::read(pXML))
-	{
-		return false;
-	}
-
-	CvString szTextVal;
-
-	pXML->GetChildXmlValByName(szTextVal, "MetricClass");
-	m_iMetricClass = pXML->FindInInfoClass(szTextVal);
-
-	return true;
-}
-
-void CvMetricInfo::cacheRelations()
-{
-	MetricTypes eMetric = (MetricTypes)GC.getInfoTypeForString(getType());
-	
-	std::set<MetricFactorTypes> aMetricFactors;
-	for (int iI = 0; iI < GC.getNumMetricFactorInfos(); iI++)
-	{
-		MetricFactorTypes eLoopMetricFactor = (MetricFactorTypes)iI;
-		const CvMetricFactorInfo& kMetricFactor = GC.getMetricFactorInfo(eLoopMetricFactor);
-		for (int iMem = 0; iMem < kMetricFactor.getNumMetricChanges(); iMem++)
-		{
-			if (kMetricFactor.getMetricChangeMetrics(iMem) == eMetric)
-			{
-				aMetricFactors.insert(eLoopMetricFactor);
-			}
-		}
-	}
-
-	m_iNumMetricFactors = (int)aMetricFactors.size();
-	SAFE_DELETE_ARRAY(m_piMetricFactors);
-	if (m_iNumMetricFactors > 0)
-	{
-		m_piMetricFactors = new int[m_iNumMetricFactors];
-		int iRel = 0;
-		for (std::set<MetricFactorTypes>::const_iterator it=aMetricFactors.begin(); it!=aMetricFactors.end(); ++it)
-		{
-			m_piMetricFactors[iRel++] = *it;
-		}
-	}
-	aMetricFactors.clear();
-}
-
-//======================================================================================================
-//					CvMetricFactorInfo
-//======================================================================================================
-CvMetricFactorInfo::CvMetricFactorInfo() :
-m_iGameEvent(0),
-m_iGameEventContext(0),
-m_iMinEra(0),
-m_iMaxEra(0),
-m_iMinPopulation(0),
-m_iMaxPopulation(0),
-m_iNumPrereqAndTechs(0),
-m_iNumPrereqAndCivics(0),
-m_iNumObsoleteTechs(0),
-m_iNumObsoleteCivics(0),
-m_piPrereqAndTechs(NULL),
-m_piPrereqAndCivics(NULL),
-m_piObsoleteTechs(NULL),
-m_piObsoleteCivics(NULL),
-m_paMetricChanges(NULL)
-{
-}
-
-CvMetricFactorInfo::~CvMetricFactorInfo()
-{
-	SAFE_DELETE_ARRAY(m_piPrereqAndTechs);
-	SAFE_DELETE_ARRAY(m_piPrereqAndCivics);
-	SAFE_DELETE_ARRAY(m_piObsoleteTechs);
-	SAFE_DELETE_ARRAY(m_piObsoleteCivics);
-	SAFE_DELETE_ARRAY(m_paMetricChanges);
-}
-
-int CvMetricFactorInfo::getGameEvent() const
-{
-	return m_iGameEvent;
-}
-
-int CvMetricFactorInfo::getGameEventContext() const
-{
-	return m_iGameEventContext;
-}
-
-int CvMetricFactorInfo::getMinEra() const
-{
-	return m_iMinEra;
-}
-
-int CvMetricFactorInfo::getMaxEra() const
-{
-	return m_iMaxEra;
-}
-
-int CvMetricFactorInfo::getMinPopulation() const
-{
-	return m_iMinPopulation;
-}
-
-int CvMetricFactorInfo::getMaxPopulation() const
-{
-	return m_iMaxPopulation;
-}
-
-int CvMetricFactorInfo::getNumPrereqAndTechs() const
-{
-	return m_iNumPrereqAndTechs;
-}
-
-int CvMetricFactorInfo::getNumPrereqAndCivics() const
-{
-	return m_iNumPrereqAndCivics;
-}
-
-int CvMetricFactorInfo::getNumObsoleteTechs() const
-{
-	return m_iNumObsoleteTechs;
-}
-
-int CvMetricFactorInfo::getNumObsoleteCivics() const
-{
-	return m_iNumObsoleteCivics;
-}
-
-int CvMetricFactorInfo::getNumMetricChanges() const
-{
-	return m_iNumMetricChanges;
-}
-
-int CvMetricFactorInfo::getPrereqAndTechs(int i) const
-{
-	FASSERT_BOUNDS(0, getNumPrereqAndTechs(), i, "CvMetricFactorInfo::getPrereqAndTechs");
-	return m_piPrereqAndTechs ? m_piPrereqAndTechs[i] : -1;
-}
-
-int CvMetricFactorInfo::getPrereqAndCivics(int i) const
-{
-	FASSERT_BOUNDS(0, getNumPrereqAndCivics(), i, "CvMetricFactorInfo::getPrereqAndCivics");
-	return m_piPrereqAndCivics ? m_piPrereqAndCivics[i] : -1;
-}
-
-int CvMetricFactorInfo::getObsoleteTechs(int i) const
-{
-	FASSERT_BOUNDS(0, getNumObsoleteTechs(), i, "CvMetricFactorInfo::getObsoleteTechs");
-	return m_piObsoleteTechs ? m_piObsoleteTechs[i] : -1;
-}
-
-int CvMetricFactorInfo::getObsoleteCivics(int i) const
-{
-	FASSERT_BOUNDS(0, getNumObsoleteCivics(), i, "CvMetricFactorInfo::getObsoleteCivics");
-	return m_piObsoleteCivics ? m_piObsoleteCivics[i] : -1;
-}
-
-int CvMetricFactorInfo::getMetricChangeMetrics(int i) const
-{
-	FASSERT_BOUNDS(0, getNumMetricChanges(), i, "CvMetricFactorInfo::getMetricChangeMetrics");
-	return m_paMetricChanges ? m_paMetricChanges[i].eMetric : -1;
-}
-
-int CvMetricFactorInfo::getMetricChangeAmounts(int i) const
-{
-	FASSERT_BOUNDS(0, getNumMetricChanges(), i, "CvMetricFactorInfo::getMetricChangeAmounts");
-	return m_paMetricChanges ? m_paMetricChanges[i].iAmount : -1;
-}
-
-int CvMetricFactorInfo::getMetricChangeContributionTypes(int i) const
-{
-	FASSERT_BOUNDS(0, getNumMetricChanges(), i, "CvMetricFactorInfo::getMetricChangeContributionTypes");
-	return m_paMetricChanges ? m_paMetricChanges[i].eContributionType : -1;
-}
-
-int CvMetricFactorInfo::getMetricChangeSpeedModifiers(int i) const
-{
-	FASSERT_BOUNDS(0, getNumMetricChanges(), i, "CvMetricFactorInfo::getMetricChangeSpeedModifiers");
-	return m_paMetricChanges ? m_paMetricChanges[i].iSpeedModifier : -1;
-}
-
-int CvMetricFactorInfo::getMetricChangeHandicapModifiers(int i) const
-{
-	FASSERT_BOUNDS(0, getNumMetricChanges(), i, "CvMetricFactorInfo::getMetricChangeHandicapModifiers");
-	return m_paMetricChanges ? m_paMetricChanges[i].iHandicapModifier : -1;
-}
-
-bool CvMetricFactorInfo::read(CvXMLLoadUtility* pXML)
-{
-	if (!CvInfoBase::read(pXML))
-	{
-		return false;
-	}
-
-	CvString szTextVal;
-	
-	pXML->GetChildXmlValByName(szTextVal, "GameEvent");
-	m_iGameEvent = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(szTextVal, "GameEventContext");
-	m_iGameEventContext = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(szTextVal, "MinEra");
-	m_iMinEra = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(szTextVal, "MaxEra");
-	m_iMaxEra = pXML->FindInInfoClass(szTextVal);
-	pXML->GetChildXmlValByName(&m_iMinPopulation, "iMinPopulation");
-	pXML->GetChildXmlValByName(&m_iMaxPopulation, "iMaxPopulation");
-
-	pXML->SetInfoArray(&m_iNumPrereqAndTechs, &m_piPrereqAndTechs, "PrereqAndTechs");
-	pXML->SetInfoArray(&m_iNumPrereqAndCivics, &m_piPrereqAndCivics, "PrereqAndCivics");
-	pXML->SetInfoArray(&m_iNumObsoleteTechs, &m_piObsoleteTechs, "ObsoleteTechs");
-	pXML->SetInfoArray(&m_iNumObsoleteCivics, &m_piObsoleteCivics, "ObsoleteCivics");
-
-	m_iNumMetricChanges = 0;
-	SAFE_DELETE_ARRAY(m_paMetricChanges);
-
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "MetricChanges"))
-	{
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "MetricChange"))
-		{
-			std::vector<MetricChange> aValues;
-
-			do
-			{
-				CvString szMetricInfo;
-				CvString szContributionInfo;
-				int iAmount;
-				int iSpeedModifier;
-				int iHandicapModifier;
-
-				if (pXML->GetChildXmlValByName(szMetricInfo, "MetricType") &&
-					pXML->GetChildXmlValByName(szContributionInfo, "ContributionType") &&
-					pXML->GetChildXmlValByName(&iAmount, "iAmount"))
-				{
-					pXML->GetChildXmlValByName(&iSpeedModifier, "iSpeedModifier", 100);
-					pXML->GetChildXmlValByName(&iHandicapModifier, "iHandicapModifier", 100);
-
-					MetricTypes eMetric = (MetricTypes)pXML->FindInInfoClass(szMetricInfo);
-					ContributionTypes eContribution = (ContributionTypes)pXML->FindInInfoClass(szContributionInfo);
-					if (eMetric > -1 && eContribution > -1 && eContribution < NUM_CONTRIBUTION_TYPES && iAmount != 0)
-					{
-						MetricChange kMetricChange = { eMetric, eContribution, iAmount, iSpeedModifier, iHandicapModifier };
-						aValues.push_back(kMetricChange);
-					}
-				}
-			} while(gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "MetricChange"));
-
-			if (aValues.size() > 0)
-			{
-				m_iNumMetricChanges = (int)aValues.size();
-				m_paMetricChanges = new MetricChange[m_iNumMetricChanges];
-				for (uint i = 0; i < aValues.size(); i++)
-				{
-					m_paMetricChanges[i] = aValues[i];
-				}
-			}
-
-			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-		}
-		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
-	}
-
-	return true;
-}
-// MOD - END - Population Metrics
 
 //////////////////////////////////////////////////////////////////////////
 //

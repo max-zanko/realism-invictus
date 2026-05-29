@@ -325,6 +325,7 @@ void CyGamePythonInterface()
 		// MOD - END - Better Nukes
 		.def("getSeparatismEra", &CyGame::getSeparatismEra, "int ()")
 		.def("setWarFlagMode", &CyGame::setWarFlagMode, "void (bool)")
+		.def("setUIFlagMode", &CyGame::setUIFlagMode, "void (bool)")
 		;
 
 	python::class_<CyDeal>("CyDeal")

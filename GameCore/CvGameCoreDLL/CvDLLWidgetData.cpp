@@ -533,12 +533,6 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 		break;
 	// MOD - END - Congestion
 
-	// MOD - START - Population Metrics
-	case WIDGET_HELP_CITY_STABILITY:
-		parseCityStabilityHelp(widgetDataStruct, szBuffer);
-		break;
-	// MOD - END - Population Metrics
-
 	// MOD - START - Improved Civilopedia
 	case WIDGET_PEDIA_MAIN:
 		break;
@@ -916,18 +910,6 @@ bool CvDLLWidgetData::executeAction( CvWidgetDataStruct &widgetData )
 
 	case WIDGET_ZOOM_CITY:
 		break;
-
-	// MOD - START - Population Advisor
-	case WIDGET_HELP_CITY_STABILITY:
-		doPopulationAdvisor();
-		break;
-	// MOD - END - Population Advisor
-
-	// MOD - START - Population Advisor
-	case WIDGET_POPULATION_ADVISOR:
-		doPopulationAdvisor(widgetData);
-		break;
-	// MOD - END - Population Advisor
 
 	// MOD - START - Improved Civilopedia
 	case WIDGET_PEDIA_BACK:
@@ -1796,37 +1778,6 @@ void CvDLLWidgetData::doForeignAdvisor(CvWidgetDataStruct &widgetDataStruct)
 	gDLL->getPythonIFace()->callFunction(PYScreensModule, "showForeignAdvisorScreen", argsList.makeFunctionArgs());
 }
 
-// MOD - START - Population Advisor
-void CvDLLWidgetData::doPopulationAdvisor()
-{
-	CvCity* pHeadSelectedCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
-
-	if (pHeadSelectedCity != NULL)
-	{
-		doPopulationAdvisor(pHeadSelectedCity->getOwnerINLINE(), pHeadSelectedCity->getID());
-	}
-	else
-	{
-		doPopulationAdvisor(GC.getGameINLINE().getActivePlayer(), -1);
-	}
-}
-
-void CvDLLWidgetData::doPopulationAdvisor(CvWidgetDataStruct &widgetDataStruct)
-{
-	CyArgsList argsList;
-	argsList.add(widgetDataStruct.m_iData1);
-	argsList.add(widgetDataStruct.m_iData2);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "showPopulationAdvisor", argsList.makeFunctionArgs());	
-}
-
-void CvDLLWidgetData::doPopulationAdvisor(PlayerTypes ePlayer, int iCityID)
-{
-	CyArgsList argsList;
-	argsList.add(ePlayer);
-	argsList.add(iCityID);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "showPopulationAdvisor", argsList.makeFunctionArgs());	
-}
-// MOD - END - Population Advisor
 
 // MOD - START - Improved Civilopedia
 void CvDLLWidgetData::doPediaBack()
@@ -6660,19 +6611,6 @@ void CvDLLWidgetData::parseCongestionOutsideCityThresholdChangeHelp(CvWidgetData
 }
 // MOD - END - Congestion
 
-// MOD - START - Population Metrics
-void CvDLLWidgetData::parseCityStabilityHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
-{
-	CvCity* pHeadSelectedCity;
-
-	pHeadSelectedCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
-
-	if (pHeadSelectedCity != NULL)
-	{
-		GAMETEXT.setCityStabilityHelp(szBuffer, *pHeadSelectedCity);
-	}
-}
-// MOD - END - Population Metrics
 
 
 /*

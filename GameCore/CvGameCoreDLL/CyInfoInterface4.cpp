@@ -12,51 +12,8 @@ void CyInfoPythonInterface4()
 
 	// MOD - START - Core Game Events
 	python::class_<CvGameEventInfo, python::bases<CvInfoBase> >("CvGameEventInfo")
-		.def("getNumMetricFactors", &CvGameEventInfo::getNumMetricFactors, "int ()")
-		.def("getMetricFactors", &CvGameEventInfo::getMetricFactors, "int (int)")
 		;
 	// MOD - END - Core Game Events
-
-	// MOD - START - Population Metrics
-	python::class_<CvSocialStabilityInfo, python::bases<CvInfoBase> >("CvSocialStabilityInfo")
-		.def("getMaxThreshold", &CvSocialStabilityInfo::getMaxThreshold, "int ()")
-		.def("getColorType", &CvSocialStabilityInfo::getColorType, "int ()")
-		;
-
-	python::class_<CvMetricClassInfo, python::bases<CvInfoBase> >("CvMetricClassInfo")
-		.def("getNumMetrics", &CvMetricClassInfo::getNumMetrics, "int ()")
-		.def("getMetrics", &CvMetricClassInfo::getMetrics, "int (intgetColorType)")
-		;
-
-	python::class_<CvMetricInfo, python::bases<CvInfoBase> >("CvMetricInfo")
-		.def("getMetricClass", &CvMetricInfo::getMetricClass, "int ()")
-		.def("getNumMetricFactors", &CvMetricInfo::getNumMetricFactors, "int ()")
-		.def("getMetricFactors", &CvMetricInfo::getMetricFactors, "int (int)")
-		;
-
-	python::class_<CvMetricFactorInfo, python::bases<CvInfoBase> >("CvMetricFactorInfo")
-		.def("getGameEvent", &CvMetricFactorInfo::getGameEvent, "int ()")
-		.def("getGameEventContext", &CvMetricFactorInfo::getGameEventContext, "int ()")
-		.def("getMinEra", &CvMetricFactorInfo::getMinEra, "int ()")
-		.def("getMaxEra", &CvMetricFactorInfo::getMaxEra, "int ()")
-		.def("getMinPopulation", &CvMetricFactorInfo::getMinPopulation, "int ()")
-		.def("getMaxPopulation", &CvMetricFactorInfo::getMaxPopulation, "int ()")
-		.def("getNumPrereqAndTechs", &CvMetricFactorInfo::getNumPrereqAndTechs, "int ()")
-		.def("getNumPrereqAndCivics", &CvMetricFactorInfo::getNumPrereqAndCivics, "int ()")
-		.def("getNumObsoleteTechs", &CvMetricFactorInfo::getNumObsoleteTechs, "int ()")
-		.def("getNumObsoleteCivics", &CvMetricFactorInfo::getNumObsoleteCivics, "int ()")
-		.def("getNumMetricChanges", &CvMetricFactorInfo::getNumMetricChanges, "int ()")
-		.def("getPrereqAndTechs", &CvMetricFactorInfo::getPrereqAndTechs, "int (int)")
-		.def("getPrereqAndCivics", &CvMetricFactorInfo::getPrereqAndCivics, "int (int)")
-		.def("getObsoleteTechs", &CvMetricFactorInfo::getObsoleteTechs, "int (int)")
-		.def("getObsoleteCivics", &CvMetricFactorInfo::getObsoleteCivics, "int (int)")
-		.def("getMetricChangeMetrics", &CvMetricFactorInfo::getMetricChangeMetrics, "int (int)")
-		.def("getMetricChangeAmounts", &CvMetricFactorInfo::getMetricChangeAmounts, "int (int)")
-		.def("getMetricChangeContributionTypes", &CvMetricFactorInfo::getMetricChangeContributionTypes, "int (int)")
-		.def("getMetricChangeSpeedModifiers", &CvMetricFactorInfo::getMetricChangeSpeedModifiers, "int (int)")
-		.def("getMetricChangeHandicapModifiers", &CvMetricFactorInfo::getMetricChangeHandicapModifiers, "int (int)")
-		;
-	// MOD - END - Population Metrics
 
 	python::class_<CvEventTriggerInfo, python::bases<CvInfoBase> >("CvEventTriggerInfo")
 		.def("getPercentGamesActive", &CvEventTriggerInfo::getPercentGamesActive, "int ()")

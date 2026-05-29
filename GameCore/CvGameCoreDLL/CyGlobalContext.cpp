@@ -589,38 +589,6 @@ CvGameEventInfo* CyGlobalContext::getGameEventInfo(int i) const
 // MOD - END - Core Game Events
 
 
-// MOD - START - Population Metrics
-CvInfoBase* CyGlobalContext::getContributionInfo(int i) const
-{
-	return (i>=0 && i<GC.getNumContributionInfos()) ? &GC.getContributionInfo((ContributionTypes)i) : NULL;
-}
-
-
-CvSocialStabilityInfo* CyGlobalContext::getSocialStabilityInfo(int i) const
-{
-	return (i>=0 && i<GC.getNumSocialStabilityInfos()) ? &GC.getSocialStabilityInfo((SocialStabilityTypes)i) : NULL;
-}
-
-
-CvMetricClassInfo* CyGlobalContext::getMetricClassInfo(int i) const
-{
-	return (i>=0 && i<GC.getNumMetricClassInfos()) ? &GC.getMetricClassInfo((MetricClassTypes)i) : NULL;
-}
-
-
-CvMetricInfo* CyGlobalContext::getMetricInfo(int i) const
-{
-	return (i>=0 && i<GC.getNumMetricInfos()) ? &GC.getMetricInfo((MetricTypes)i) : NULL;
-}
-
-
-CvMetricFactorInfo* CyGlobalContext::getMetricFactorInfo(int i) const
-{
-	return (i>=0 && i<GC.getNumMetricFactorInfos()) ? &GC.getMetricFactorInfo((MetricFactorTypes)i) : NULL;
-}
-// MOD - END - Population Metrics
-
-
 CvEventTriggerInfo* CyGlobalContext::getEventTriggerInfo(int i) const
 {
 	return (i>=0 && i<GC.getNumEventTriggerInfos()) ? &GC.getEventTriggerInfo((EventTriggerTypes)i) : NULL;

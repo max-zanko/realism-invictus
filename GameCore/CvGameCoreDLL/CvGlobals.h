@@ -153,12 +153,6 @@ class CvTutorialInfo;
 // MOD - START - Core Game Events
 class CvGameEventInfo;
 // MOD - END - Core Game Events
-// MOD - START - Population Metrics
-class CvSocialStabilityInfo;
-class CvMetricClassInfo;
-class CvMetricInfo;
-class CvMetricFactorInfo;
-// MOD - END - Population Metrics
 class CvEventTriggerInfo;
 class CvEventInfo;
 class CvEspionageMissionInfo;
@@ -703,28 +697,6 @@ public:
 	CvGameEventInfo& getGameEventInfo(GameEventTypes eGameEvent);
 	// MOD - END - Core Game Events
 
-	// MOD - START - Population Metrics
-	int getNumContributionInfos() const;
-	std::vector<CvInfoBase*>& getContributionInfo();
-	CvInfoBase& getContributionInfo(ContributionTypes eContribution);
-
-	int getNumSocialStabilityInfos() const;
-	std::vector<CvSocialStabilityInfo*>& getSocialStabilityInfo();
-	CvSocialStabilityInfo& getSocialStabilityInfo(SocialStabilityTypes eSocialStability);
-
-	int getNumMetricClassInfos() const;
-	std::vector<CvMetricClassInfo*>& getMetricClassInfo();
-	CvMetricClassInfo& getMetricClassInfo(MetricClassTypes eMetricClass);
-
-	int getNumMetricInfos() const;
-	std::vector<CvMetricInfo*>& getMetricInfo();
-	CvMetricInfo& getMetricInfo(MetricTypes eMetric);
-
-	int getNumMetricFactorInfos() const;
-	std::vector<CvMetricFactorInfo*>& getMetricFactorInfo();
-	CvMetricFactorInfo& getMetricFactorInfo(MetricFactorTypes eMetricFactor);
-	// MOD - END - Population Metrics
-
 	int getNumEventTriggerInfos();
 	std::vector<CvEventTriggerInfo*>& getEventTriggerInfo();
 	CvEventTriggerInfo& getEventTriggerInfo(EventTriggerTypes eEventTrigger);
@@ -1264,13 +1236,6 @@ protected:
 	// MOD - START - Core Game Events
 	std::vector<CvGameEventInfo*> m_paGameEventInfos;
 	// MOD - END - Core Game Events
-	// MOD - START - Population Metrics
-	std::vector<CvInfoBase*> m_paContributionInfo;
-	std::vector<CvSocialStabilityInfo*> m_paSocialStabilityInfo;
-	std::vector<CvMetricClassInfo*> m_paMetricClassInfo;
-	std::vector<CvMetricInfo*> m_paMetricInfo;
-	std::vector<CvMetricFactorInfo*> m_paMetricFactorInfo;
-	// MOD - END - Population Metrics
 	std::vector<CvEventTriggerInfo*> m_paEventTriggerInfo;
 	std::vector<CvEventInfo*> m_paEventInfo;
 	std::vector<CvEspionageMissionInfo*> m_paEspionageMissionInfo;

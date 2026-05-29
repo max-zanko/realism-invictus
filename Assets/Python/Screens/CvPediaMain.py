@@ -111,6 +111,8 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		self.section.update(fDelta)
 	
 	def pediaShow(self):
+		# Ensure the D3D9 render hooks (LOD bias / anisotropy) are installed even when the Civilopedia is opened straight from the Main Menu, before any in-game HUD has called setUIFlagMode. Idempotent: clears the UI-flag context and installs the hooks on first call only.
+		gc.getGame().setUIFlagMode(False)
 		screen = self.getScreen()
 		
 		if (screen.getXResolution() != self.SCREEN_W or screen.getYResolution() != self.SCREEN_H):

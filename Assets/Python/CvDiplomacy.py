@@ -644,10 +644,10 @@ class CvDiplomacy:
 		# If we reject their demand
 		elif (self.isComment(eComment, "USER_DIPLOCOMMENT_REJECT_DEMAND")):
 			diploScreen.diploEvent(DiploEventTypes.DIPLOEVENT_REJECTED_DEMAND, -1, -1)
-			
+			# War decision is now made with synced RNG inside DIPLOEVENT_REJECTED_DEMAND in C++.
+			# AI_demandRebukedWar (async) is kept here only to select the appropriate UI comment.
 			if (gc.getPlayer(self.diploScreen.getWhoTradingWith()).AI_demandRebukedWar(gc.getGame().getActivePlayer())):
 				self.setAIComment(self.getCommentID("AI_DIPLOCOMMENT_DECLARE_WAR"))
-				diploScreen.diploEvent(DiploEventTypes.DIPLOEVENT_DEMAND_WAR, -1, -1)
 			else:
 				self.setAIComment(self.getCommentID("AI_DIPLOCOMMENT_DEMAND_REJECTED"))
 

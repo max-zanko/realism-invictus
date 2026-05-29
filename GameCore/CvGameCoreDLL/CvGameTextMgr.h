@@ -181,10 +181,6 @@ public:
 	void setBelowMinimumCongestionHelp(CvWStringBuffer &szBuffer, const CvPlot* pPlot, TeamTypes eTeam, DomainTypes eDomain = DOMAIN_LAND);
 	void setMaxCongestionHelp(CvWStringBuffer &szBuffer, const CvPlot* pPlot, TeamTypes eTeam, DomainTypes eDomain = DOMAIN_LAND);
 	// MOD - END - Congestion
-	// MOD - START - Population Metrics
-	void setCityStabilityHelp(CvWStringBuffer &szBuffer, CvCity& city);
-	// MOD - END - Population Metrics
-
 	// MOD - START - Building Discontinuation
 	void buildDiscontinueString(CvWStringBuffer& szBuffer, BuildingTypes eBuilding, bool bList = false, bool bPlayerContext = false);
 	void buildDiscontinueSpecialString(CvWStringBuffer &szBuffer, SpecialBuildingTypes eSpecialBuilding, bool bList = false, bool bPlayerContext = false);

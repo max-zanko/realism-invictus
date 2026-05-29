@@ -81,23 +81,6 @@ void CyGlobalContextPythonInterface4(python::class_<CyGlobalContext>& x)
 		.def("getGameEventInfo", &CyGlobalContext::getGameEventInfo, python::return_value_policy<python::reference_existing_object>(), "CvGameEventInfo (int GameEventID) - Returns info object")
 		// MOD - END - Core Game Events
 
-		// MOD - START - Population Metrics
-		.def("getNumContributionInfos", &CyGlobalContext::getNumContributionInfos, "int () - Returns number of ContributionInfos")
-		.def("getContributionInfo", &CyGlobalContext::getContributionInfo, python::return_value_policy<python::reference_existing_object>(), "CvInfoBase (int ContributionID) - Returns info object")
-
-		.def("getNumSocialStabilityInfos", &CyGlobalContext::getNumSocialStabilityInfos, "int () - Returns number of SocialStabilityInfos")
-		.def("getSocialStabilityInfo", &CyGlobalContext::getSocialStabilityInfo, python::return_value_policy<python::reference_existing_object>(), "CvSocialStabilityInfo (int SocialStabilityID) - Returns info object")
-
-		.def("getNumMetricClassInfos", &CyGlobalContext::getNumMetricClassInfos, "int () - Returns number of MetricClassInfos")
-		.def("getMetricClassInfo", &CyGlobalContext::getMetricClassInfo, python::return_value_policy<python::reference_existing_object>(), "CvMetricClassInfo (int MetricClassID) - Returns info object")
-
-		.def("getNumMetricInfos", &CyGlobalContext::getNumMetricInfos, "int () - Returns number of MetricInfos")
-		.def("getMetricInfo", &CyGlobalContext::getMetricInfo, python::return_value_policy<python::reference_existing_object>(), "CvMetricInfo (int MetricID) - Returns info object")
-
-		.def("getNumMetricFactorInfos", &CyGlobalContext::getNumMetricFactorInfos, "int () - Returns number of MetricFactorInfos")
-		.def("getMetricFactorInfo", &CyGlobalContext::getMetricFactorInfo, python::return_value_policy<python::reference_existing_object>(), "CvMetricFactorInfo (int MetricFactorID) - Returns info object")
-		// MOD - END - Population Metrics
-
 		.def("getNumEventTriggerInfos", &CyGlobalContext::getNumEventTriggerInfos, "int () - Returns number of EventTriggerInfos")
 		.def("getEventTriggerInfo", &CyGlobalContext::getEventTriggerInfo, python::return_value_policy<python::reference_existing_object>(), "EventTriggerInfo () - Returns info object")
 

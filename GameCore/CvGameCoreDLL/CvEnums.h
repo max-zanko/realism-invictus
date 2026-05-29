@@ -572,12 +572,6 @@ enum WidgetTypes					// Exposed to Python
 	WIDGET_CONGESTION_INSIDE_CITY_THRESHOLD_CHANGE,
 	WIDGET_CONGESTION_OUTSIDE_CITY_THRESHOLD_CHANGE,
 	// MOD - END - Congestion
-	// MOD - START - Population Metrics
-	WIDGET_HELP_CITY_STABILITY,
-	// MOD - END - Population Metrics
-	// MOD - START - Population Advisor
-	WIDGET_POPULATION_ADVISOR,
-	// MOD - END - Population Advisor
 	// MOD - START - Improved Civilopedia
 	WIDGET_PEDIA_CLEAR_SEARCH_FILTER,
 	WIDGET_PEDIA_TOGGLE_PLAYABLE_FILTER,
@@ -3142,66 +3136,6 @@ enum GameEventTypes // Exposed to Python
 #endif
 };
 // MOD - END - Core Game Events
-
-// MOD - START - Population Metrics
-enum ContributionTypes // Exposed to Python
-{
-	NO_CONTRIBUTION = -1,
-
-	CONTRIBUTION_FIXED,
-	CONTRIBUTION_PERCENT_CHANGE,
-	CONTRIBUTION_PERCENT_CHANGE_TIMES_100,
-	CONTRIBUTION_POPULATION,
-	CONTRIBUTION_ANGRY_POPULATION,
-	CONTRIBUTION_UNHEALTHY_POPULATION,
-	CONTRIBUTION_RELIGION,
-	CONTRIBUTION_STATE_RELIGION,
-	CONTRIBUTION_NONSTATE_RELIGION,
-	CONTRIBUTION_MILITARY_PRESENCE,
-	CONTRIBUTION_SUPERIOR_MILITARY_POWER_RATIO,
-	CONTRIBUTION_INFERIOR_MILITARY_POWER_RATIO,
-	CONTRIBUTION_FOREIGN_CULTURE,
-	CONTRIBUTION_EMERGENT_CULTURE,
-
-#ifdef _USRDLL
-	NUM_CONTRIBUTION_TYPES
-#endif
-};
-
-/*
-enum DecayTypes // Exposed to Python
-{
-	NO_DECAY = -1,
-
-	DECAY_FIXED,
-	DECAY_PERCENT_TIMES_100,
-
-#ifdef _USRDLL
-	NUM_DECAY_TYPES
-#endif
-};
-*/
-
-enum SocialStabilityTypes // Exposed to Python
-{
-	NO_SOCIALSTABILITY = -1,
-};
-
-enum MetricClassTypes // Exposed to Python
-{
-	NO_METRICCLASS = -1,
-};
-
-enum MetricTypes // Exposed to Python
-{
-	NO_METRIC = -1,
-};
-
-enum MetricFactorTypes // Exposed to Python
-{
-	NO_METRICCONTRIBUTION = -1,
-};
-// MOD - END - Population Metrics
 
 enum EventTypes		// Exposed to Python
 {

@@ -21,8 +21,6 @@ import IconGrid_BUG
 ##########################################
 
 import CvForeignAdvisor
-import DomPyHelpers
-import TechTree
 import AttitudeUtil
 import BugCore
 import BugDll
@@ -37,9 +35,6 @@ import TradeUtil
 gc = CyGlobalContext()
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
-
-PyPlayer = DomPyHelpers.DomPyPlayer
-PyCity = DomPyHelpers.DomPyCity
 
 AdvisorOpt = BugCore.game.Advisors
 
@@ -224,8 +219,6 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 
 		self.WAR_ICON = smallSymbol(FontSymbols.WAR_CHAR)
 		self.PEACE_ICON = smallSymbol(FontSymbols.PEACE_CHAR)
-
-		self.objTechTree = TechTree.TechTree()
 
 		if (iScreen < 0):
 			if (self.iScreen < 0):

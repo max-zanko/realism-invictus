@@ -11,10 +11,6 @@ import CvReligionScreen
 import CvCivicsScreen
 import CvVictoryScreen
 import CvEspionageAdvisor
-# MOD - START - Population Advisor
-import CvPopulationAdvisor
-# MOD - END - Population Advisor
-
 import CvOptionsScreen
 import CvReplayScreen
 import CvHallOfFameScreen
@@ -317,13 +313,6 @@ def showGreatPersonScreen(argsList):
 	CvGreatPersonScreen.CvGreatPersonScreen().interfaceScreen(argsList[0])
 # MOD - END - Great Person Mod for Warlords
 
-# MOD - START - Population Advisor
-populationAdvisor = CvPopulationAdvisor.CvPopulationAdvisor()
-def showPopulationAdvisor(argsList):
-	populationAdvisor.interfaceScreen(argsList[0], argsList[1])
-
-# MOD - END - Population Advisor
-
 # MOD - START - Improved Civilopedia
 pediaScreen = None
 def createCivilopedia():
@@ -372,18 +361,6 @@ def linkToPedia(argsList):
 	#CvUtil.pyPrint("LINK: " + str(argsList[0]))
 	# Links are now handled entirely by the game core
 	doPediaLink(argsList[0])
-
-"""
-def pediaShowHistorical(argsList):
-	if (bUsingSevopedia):
-		if (argsList[0] == CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT_NEW):
-			pediaScreen.pediaJump(SevoScreenEnums.PEDIA_BTS_CONCEPTS, argsList[1], True, False)
-		else:
-			pediaScreen.pediaJump(SevoScreenEnums.PEDIA_CONCEPTS, argsList[1], True, False)
-	else:
-		iEntryId = pediaScreen.pediaHistorical.getIdFromEntryInfo(argsList[0], argsList[1])
-		pediaScreen.pediaJump(PEDIA_HISTORY, iEntryId, True)
-"""
 
 def updatePlayerContext():
 	CvUtil.pyPrint("updatePlayerContext")

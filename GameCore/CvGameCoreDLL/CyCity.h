@@ -504,16 +504,6 @@ public:
 	void setWallOverridePoints(const python::tuple& kPoints); /* points are given in world space ... i.e. PlotXToPointX, etc */
 	python::tuple getWallOverridePoints() const;
 
-	// MOD - START - Population Metrics
-	int getMetricValue(int /*MetricTypes*/ eMetric) const; // Exposed to Python
-	void setMetricValue(int /*MetricTypes*/ eMetric, int iValue); // Exposed to Python
-	void changeMetricValue(int /*MetricTypes*/ eMetric, int iChange); // Exposed to Python
-
-	int getMetricTurnValue(int /*MetricTypes*/ eMetric, int iTurn) const; // Exposed to Python
-	int getMetricMinValue(int /*MetricTypes*/ eMetric) const; // Exposed to Python
-	int getMetricMaxValue(int /*MetricTypes*/ eMetric) const; // Exposed to Python
-	// MOD - END - Population Metrics
-
 	int getBuildingYieldChange(int /*BuildingClassTypes*/ eBuildingClass, int /*YieldTypes*/ eYield) const;
 	void setBuildingYieldChange(int /*BuildingClassTypes*/ eBuildingClass, int /*YieldTypes*/ eYield, int iChange);
 	int getBuildingCommerceChange(int /*BuildingClassTypes*/ eBuildingClass, int /*CommerceTypes*/ eCommerce) const;
