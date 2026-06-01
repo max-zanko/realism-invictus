@@ -156,6 +156,15 @@ class BugOptionsScreen:
 	def close(self):
 		# TODO: check for error
 		self.options.write()
+		# RI: re-apply runtime render tuning (LOD bias / anisotropy from the
+		# Graphics tab) when the options screen closes. The DLL caches these
+		# and re-reads them in setUIFlagMode; without this nudge a change only
+		# takes effect after some other screen (e.g. Civilopedia) triggers the
+		# re-read. Guarded so it can never break the options screen close.
+		try:
+			CyGlobalContext().getGame().setUIFlagMode(False)
+		except:
+			pass
 		self.pTabControl.destroy()
 		self.pTabControl = None
 		if self.reopen:

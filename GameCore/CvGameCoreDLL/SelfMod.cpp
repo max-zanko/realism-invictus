@@ -1,6 +1,7 @@
 // smcpoc: New implementation file; see comment in header.
 #include "CvGameCoreDLL.h"
 #include "SelfMod.h"
+#include "CvBugOptions.h"	// getBugOptionINT — render tuning read from BUG options
 // This should arguably go in CvGameCoreDLL.h instead ...
 #include <algorithm>
 #include <map>
@@ -1235,94 +1236,37 @@ void Civ4BeyondSwordMods::setWarFlagKey(bool bWar)
 }
 
 
-/*	D3D9 runtime hook to sharpen the UI flag-widget rendering — no d3d9.h /
-	DirectX SDK dependency needed.  All vtable slot numbers and constants
-	are from the public D3D9 API spec.
+/*	D3D9 runtime hook to sharpen the UI flag-widget rendering — no d3d9.h /	DirectX SDK dependency needed. All vtable slot numbers and constants are from the public D3D9 API spec.
 
 	Problem:
-	  Civ4 BtS treats the UI flag widget as a 3D object at a virtual
-	  distance.  The GPU's automatic mip selection picks mip 1–2 of the
-	  9-mip civ-insignia texture, making the UI flag noticeably blurrier
-	  than its source resolution would imply.  Stripping mips from the DDS
-	  is not an option — the same texture is also sampled by 3D world unit
-	  flags, where the full mip chain is needed to avoid shimmer at
-	  distance.
+	  Civ4 BtS treats the UI flag widget as a 3D object at a virtual distance. The GPU's automatic mip selection picks mip 1–2 of the 9-mip civ-insignia texture, making the UI flag noticeably blurrier than its source resolution would imply. Stripping mips from the DDS is not an option — the same texture is also sampled by 3D world unit flags, where the full mip chain is needed to avoid shimmer at distance.
 
 	Architecture:
-	  1.  setUIFlagKey() (called from Python around the flag-widget render)
-	      toggles g_bInUIFlagContext.  First invocation also lazily installs
-	      the D3D9 vtable hooks on the live IDirect3DDevice9.
-	  2.  HookedDIP (slot 82) intercepts every DrawIndexedPrimitive.  For
-	      each draw it calls CheckAndInjectFlagDecalBias to decide whether
-	      to apply the UI-flag override.
+	  1.  setUIFlagKey() (called from Python around the flag-widget render) toggles g_bInUIFlagContext.  First invocation also lazily installs the D3D9 vtable hooks on the live IDirect3DDevice9.
+	  2.  HookedDIP (slot 82) intercepts every DrawIndexedPrimitive. For each draw it calls CheckAndInjectFlagDecalBias to decide whether to apply the UI-flag override.
 	  3.  Detection has two paths in CheckAndInjectFlagDecalBias:
-	        Path A — PS-based.  If the bound pixel shader's CTAB contains
-	          the string "DecalSampler", it's FlagPS_11.  Currently dormant
-	          on the test hardware (the engine falls back to the
-	          fixed-function technique and never compiles FlagPS_11), but
-	          retained for portability.
-	        Path B — fixed-function fingerprint.  If pShader == NULL,
-	          g_bInUIFlagContext is true, AND the texture on stage 1 has
-	          ≥9 mip levels, we have an insignia draw via the
-	          TFlagShader_2TPP_01 technique (FF fallback).
-	      Either path must additionally pass the off-screen-RT
-	      discriminator: the current render target pointer must NOT equal
-	      g_pMainBackBuffer.  The UI flag widget renders to a small
-	      off-screen RT (~96x350); 3D world unit flags render directly to
-	      the main back buffer.  Without this check, every map flag draw
-	      that happens while g_bInUIFlagContext is true would also be
-	      affected — the widget stays "open" for the lifetime of the
-	      panel, far longer than the actual flag paint.
+	        Path A — PS-based.  If the bound pixel shader's CTAB contains the string "DecalSampler", it's FlagPS_11. Currently dormant on the test hardware (the engine falls back to the fixed-function technique and never compiles FlagPS_11), but retained for portability.
+	        Path B — fixed-function fingerprint.  If pShader == NULL, g_bInUIFlagContext is true, AND the texture on stage 1 has ≥9 mip levels, we have an insignia draw via the TFlagShader_2TPP_01 technique (FF fallback).
+	      Either path must additionally pass the off-screen-RT discriminator: the current render target pointer must NOT equal g_pMainBackBuffer.  The UI flag widget renders to a small off-screen RT (~96x350); 3D world unit flags render directly to the main back buffer.  Without this check, every map flag draw that happens while g_bInUIFlagContext is true would also be affected — the widget stays "open" for the lifetime of the panel, far longer than the actual flag paint.
 	  4.  Every DIP/DP gets sampler overrides on stages 0–3 before forwarding
 	      to the original call, restored afterwards:
-	        - MIPMAPLODBIAS: g_dwLodBiasDefault (LOD_BIAS_DEFAULT) on every
-	          draw; g_dwLodBiasUIFlag (LOD_BIAS_UI_FLAG) instead when
-	          CheckAndInjectFlagDecalBias returns true. Civ4's automatic mip
-	          selection is generally too aggressive, so a mild negative bias
-	          sharpens scene-wide and a stronger one sharpens the UI flag.
-	        - MINFILTER → anisotropic at g_dwMaxAniso (LOD_ANISOTROPY) on
-	          stages whose bound texture has mip levels. Anisotropy reduces
-	          the shimmer that the negative bias would otherwise amplify,
-	          without rolling back to a coarser mip. 1-mip stages are left
-	          untouched (no shimmer, often deliberately point-sampled).
-	      All three values load once at install from GlobalDefines XML
-	      (loadRenderTuningFromDefines); missing/zero entries leave the
-	      corresponding override inert, so the DLL ships opinion-free.
-	      HookedSSS (slot 69) holds the UI-flag MIPMAPLODBIAS override in
-	      place if anything inside origDIP rewrites it (gated by
-	      g_bInFlagDraw). NOTE: the analogous protection for the scene-wide
-	      bias/aniso on shader (D3DX-effect) draws is not yet in place —
-	      the EngineDefault/FilterPersist one-shot diagnostics measure
-	      whether it's needed.
-	  5.  HookedReset (slot 16) re-acquires g_pMainBackBuffer after device
-	      resets (resolution change, fullscreen toggle), so the off-screen
-	      RT discriminator survives those events.
-	  6.  HookedPresent (slot 17) and HookedDP (slot 81) are pure
-	      pass-throughs; the slots are patched only so they exist as
-	      intercept points if needed in the future.
+	        - MIPMAPLODBIAS: g_dwLodBiasDefault (LOD_BIAS_DEFAULT) on every draw; g_dwLodBiasUIFlag (LOD_BIAS_UI_FLAG) instead when CheckAndInjectFlagDecalBias returns true. Civ4's automatic mip selection is generally too aggressive, so a mild negative bias sharpens scene-wide and a stronger one sharpens the UI flag.
+	        - MINFILTER → anisotropic at g_dwMaxAniso (LOD_ANISOTROPY) on stages whose bound texture has mip levels. Anisotropy reduces the shimmer that the negative bias would otherwise amplify, without rolling back to a coarser mip. 1-mip stages are left untouched (no shimmer, often deliberately point-sampled).
+	      All three values come from BUG options (the in-game Graphics tab) via loadRenderTuning() — read at install and re-read from setUIFlagKey so changes apply on the next HUD redraw. Defaults are -0.3 / -1.2 / 16x; aniso is clamped to the device cap.
+	      HookedSSS (slot 69) holds the UI-flag MIPMAPLODBIAS override in place if anything inside origDIP rewrites it (gated by g_bInFlagDraw). NOTE: the analogous protection for the scene-wide bias/aniso on shader (D3DX-effect) draws is not in place; in practice the overrides have held without it.
+	  5.  HookedReset (slot 16) re-acquires g_pMainBackBuffer after device resets (resolution change, fullscreen toggle), so the off-screen RT discriminator survives those events.
+	  6.  HookedPresent (slot 17) and HookedDP (slot 81) are pure pass-throughs; the slots are patched only so they exist as intercept points if needed in the future.
 
 	Why this design:
-	  - Hooking at DrawIndexedPrimitive (not SetPixelShader) because D3DX
-	    effects cache the current PS and skip redundant SetPixelShader
-	    calls, so a slot-107 hook misses redraws.
-	  - Hooking SetSamplerState in addition to writing the bias before
-	    origDIP because some rendering paths re-write sampler states inside
-	    origDIP (e.g. D3DX effect BeginPass state blocks).  HookedSSS
-	    catches those overwrites and keeps the bias in place.
-	  - Comparing render target pointer rather than dimensions for the
-	    UI-widget vs main-RT discriminator because pointer comparison is
-	    O(1) and unambiguous; dimension thresholds break at unusual screen
-	    resolutions.
+	  - Hooking at DrawIndexedPrimitive (not SetPixelShader) because D3DX effects cache the current PS and skip redundant SetPixelShader calls, so a slot-107 hook misses redraws.
+	  - Hooking SetSamplerState in addition to writing the bias before origDIP because some rendering paths re-write sampler states inside origDIP (e.g. D3DX effect BeginPass state blocks). HookedSSS catches those overwrites and keeps the bias in place.
+	  - Comparing render target pointer rather than dimensions for the UI-widget vs main-RT discriminator because pointer comparison is O(1) and unambiguous; dimension thresholds break at unusual screen resolutions.
 
 	EXE addresses (V1 = GoG/non-Steam BtS 3.19; V2 = Steam/beta Steam):
 	  V1: 0x00BCA6F0  NiDX9Renderer* ms_pkRenderer  (confirmed via Ghidra)
-	  V2: 0x00B80FE8  NiDX9Renderer* ms_pkRenderer  (located by Ghidra
-	                                                 byte-pattern match)
-	  Both:  +0x84   IDirect3DDevice9*    (assumed same offset; flag any
-	                                       NULL-device crashes if not)
-	Version is published in g_iExeVersion by FlagArtKeyPatch /
-	BridgeRouteTypePatch (whichever runs first); getD3DDevice() picks
-	the matching singleton address. */
+	  V2: 0x00B80FE8  NiDX9Renderer* ms_pkRenderer  (located by Ghidra byte-pattern match)
+	  Both:  +0x84   IDirect3DDevice9*    (assumed same offset; flag any NULL-device crashes if not)
+	Version is published in g_iExeVersion by FlagArtKeyPatch /BridgeRouteTypePatch (whichever runs first); getD3DDevice() picks	the matching singleton address. */
 namespace
 {
 	static const DWORD kD3DSAMP_MAGFILTER         = 5;
@@ -1332,20 +1276,19 @@ namespace
 	static const DWORD kD3DSAMP_MAXANISOTROPY     = 10;
 	static const DWORD kD3DTEXF_LINEAR            = 2;	// D3DTEXTUREFILTERTYPE
 	static const DWORD kD3DTEXF_ANISOTROPIC       = 3;
-	/*	Runtime render-tuning values, populated once at install time by loadRenderTuningFromDefines() from GlobalDefines XML:
-		  LOD_BIAS_DEFAULT  — MIPMAPLODBIAS applied to every DIP/DP
-		  LOD_BIAS_UI_FLAG  — MIPMAPLODBIAS for the UI flag DIP, overrides default
-		  LOD_ANISOTROPY    — MAXANISOTROPY applied to every mipped stage (1 = off)
-		Bias initial 0 (DWORD) == 0.0f == "no bias"; aniso initial 1 == disabled. Missing/zero XML entries leave the mod a pass-through. Tuning lives in XML; the C++ side has no opinion about the right values. */
+	/*	Runtime render-tuning values, populated by loadRenderTuning() from BUG options (the in-game Graphics tab; ids RIRENDER__LodBiasDefault / LodBiasUIFlag / Anisotropy):
+		  g_dwLodBiasDefault — MIPMAPLODBIAS applied to every DIP/DP
+		  g_dwLodBiasUIFlag  — MIPMAPLODBIAS for the UI flag DIP, overrides default
+		  g_dwMaxAniso       — MAXANISOTROPY applied to every mipped stage (1 = off)
+		Bias is stored as the raw float bit pattern (the form SetSamplerState wants for MIPMAPLODBIAS). Initial 0 == 0.0f == "no bias"; aniso initial 1 == disabled, so before the first read the mod is a pass-through. */
 	static DWORD                    g_dwLodBiasDefault       = 0;
 	static DWORD                    g_dwLodBiasUIFlag        = 0;
 	static DWORD                    g_dwMaxAniso             = 1;
+	/*	Device MaxAnisotropy cap, queried once at install. loadRenderTuning() clamps the user's requested level to this; kept separate so re-reads don't have to re-query GetDeviceCaps. */
+	static DWORD                    g_dwAnisoCap             = 1;
 	static const DWORD kNiRendererSingletonV1     = 0x00BCA6F0u;
 	static const DWORD kNiRendererSingletonV2     = 0x00B80FE8u;
-	/*	Byte offset of the IDirect3DDevice9* field inside the NiDX9Renderer
-		struct.  Assumed identical between V1 and V2 since both BtS builds
-		ship the same Gamebryo binary; verify by running the mod on V2 — a
-		mismatch shows up as immediate crashes / NULL device on flag widget. */
+	/*	Byte offset of the IDirect3DDevice9* field inside the NiDX9Renderer	struct.  Assumed identical between V1 and V2 since both BtS builds ship the same Gamebryo binary; verify by running the mod on V2 — a mismatch shows up as immediate crashes / NULL device on flag widget. */
 	static const DWORD kD3DDeviceOffsetInRenderer = 0x84u;
 
 	typedef HRESULT (__stdcall *FN_DrawIndexedPrimitive)(
@@ -1366,6 +1309,12 @@ namespace
 	typedef ULONG   (__stdcall *FN_PSRelease       )(void* pShader);
 	typedef HRESULT (__stdcall *FN_Present         )(void* pDev, const RECT* pSrc, const RECT* pDst, HWND hWnd, const void* pDirty);
 	typedef HRESULT (__stdcall *FN_Reset           )(void* pDev, void* pPresentationParameters);
+	/*	Culture-border secondary-colour feature: runtime ps_2_0 substitution. */
+	typedef HRESULT (__stdcall *FN_CreatePixelShader )(void* pDev, const DWORD* pFunction, void** ppShader);
+	typedef HRESULT (__stdcall *FN_SetPixelShader    )(void* pDev, void* pShader);
+	typedef HRESULT (__stdcall *FN_D3DXAssembleShader )(const char* pSrc, UINT srcLen, const void* pDefines, void* pInclude, DWORD flags, void** ppShader, void** ppErrorMsgs);
+	typedef HRESULT (__stdcall *FN_SetPixelShaderConstantF)(void* pDev, UINT StartReg, const float* pData, UINT Vec4Count);
+	typedef HRESULT (__stdcall *FN_GetPixelShaderConstantF)(void* pDev, UINT StartReg, float* pData, UINT Vec4Count);
 
 	static FN_DrawIndexedPrimitive  g_pfnOrigDIP            = NULL;
 	static FN_DrawPrimitive         g_pfnOrigDP              = NULL;
@@ -1376,6 +1325,10 @@ namespace
 	/*	Cached pointer (no refcount held) of the swap chain back buffer surface.  Stable for the device lifetime barring a Reset call. Used to distinguish off-screen RT (UI widget) from main RT (map). */
 	static void*                    g_pMainBackBuffer        = NULL;
 	static FN_GetPixelShader        g_pfnGetPixelShader      = NULL;
+	static FN_CreatePixelShader     g_pfnCreatePixelShader   = NULL;	// border feature
+	static FN_SetPixelShader        g_pfnSetPixelShader      = NULL;	// border feature
+	static FN_SetPixelShaderConstantF g_pfnSetPSConstF       = NULL;	// border feature
+	static FN_GetPixelShaderConstantF g_pfnGetPSConstF       = NULL;	// border feature
 	static FN_SetSamplerState       g_pfnSetSamplerState     = NULL;
 	static FN_GetSamplerState       g_pfnGetSamplerState     = NULL;
 	static FN_Present               g_pfnOrigPresent         = NULL;
@@ -1390,6 +1343,31 @@ namespace
 
 	/*	Cache of shader-object pointer -> isFlagDecal, populated lazily. Fires at most once per unique PS handle per game session. */
 	static std::map<void*, bool> g_psHandleCache;
+
+	/*	Culture-border secondary-colour feature. At each culture-border draw the hook substitutes our ps_2_0 (g_hBorderTestPS) for the stock ps_1_1: it reproduces the stock two-layer compositing + FOW exactly, then adds the	civ's secondary colour in the selected style (see ensureBorderTestPS). Gated by the BUG master switch g_borderEnabled. */
+	static std::map<void*, bool> g_borderPsCache;   // pShader -> isBorderShader (cache)
+	static void* g_hBorderTestPS    = NULL;          // our replacement ps_2_0
+	static bool  g_bBorderTestTried = false;         // assemble attempted (once)
+
+	/*	Per-game lookup: a civ's primary border colour (quantized RGB) -> its secondary colour (RGBA floats). Built once from PlayerColorInfo. Used	to inject the secondary into spare PS constants c4/c5 for the border dot feature. */
+	struct RGBA4 { float c[4]; };
+	static std::map<DWORD, RGBA4> g_secByPrimary;
+	static bool g_bColorTableBuilt = false;
+	/*	Border-style tunables (injected into c6 = {freq, fraction, threshold, style} and c7 = {1/transition, 0.5}). Read from BUG options in loadRenderTuning() so they apply live on options-close, no DLL rebuild	or restart.
+		  freq       : pattern repetitions along the border texcoord (dots/stripes)
+		  fraction   : duty cycle 0..1 (dot/stripe mark size)
+		  threshold  : across-border alpha split point (two-tone band; dot line gate)
+		  transition : width of the smooth primary<->secondary bleed zone
+		  blend      : 0..1, how far the secondary regions go toward the secondary colour (1 = pure secondary, <1 = a primary/secondary mix)
+		  style      : 0 = dots on the line, 1 = sandwich line, 2 = diagonal stripes
+		g_borderEnabled is the master switch: when false the hook leaves the stock ps_1_1 border shader bound (true vanilla, nothing swapped). */
+	static float g_borderDotFreq    = 10.0f;
+	static float g_borderDotFrac    = 0.2f;
+	static float g_borderThreshold  = 0.5f;
+	static float g_borderTransition = 0.1f;		// colour-bleed zone width (shader uses k=1/this)
+	static float g_borderBlend      = 1.0f;		// secondary strength: 1 = pure, <1 = mix with primary
+	static int   g_borderStyle      = 0;		// 0 = dots, 1 = two-tone band, 2 = diagonal stripes
+	static bool  g_borderEnabled    = true;
 
 	/*	Returns true if pShader is FlagPS_11 from Civ4FlagDecal.fx.
 		Searches the bytecode for "DecalSampler", which is one of FlagPS_11's sampler variable names and is embedded in the compiled D3DX constant table.  Other Civ4 shaders use different sampler names ("DecalBase", "WaveBase", "TerrainBase0", etc.) — only FlagPS_11 contains the exact "DecalSampler" string. This path is currently dormant on the test hardware (the engine compiles only the fixed-function fallback technique for the flag and never compiles FlagPS_11), but kept in place for portability. Result is cached so each unique PS handle is scanned at most once. */
@@ -1423,6 +1401,228 @@ namespace
 		}
 		g_psHandleCache[pShader] = bResult;
 		return bResult;
+	}
+
+	/*	Quantize a 0..1 RGB to a 24-bit key for the primary->secondary table. */
+	static DWORD quantizeRGB(float r, float g, float b)
+	{
+		int ri = (int)(r * 255.0f + 0.5f); if (ri < 0) ri = 0; if (ri > 255) ri = 255;
+		int gi = (int)(g * 255.0f + 0.5f); if (gi < 0) gi = 0; if (gi > 255) gi = 255;
+		int bi = (int)(b * 255.0f + 0.5f); if (bi < 0) bi = 0; if (bi > 255) bi = 255;
+		return ((DWORD)ri << 16) | ((DWORD)gi << 8) | (DWORD)bi;
+	}
+
+	/*	Border feature: build the primary->secondary colour table once from	PlayerColorInfo. Player colours are unique per game, so keying by the primary RGB is unambiguous. */
+	static void buildColorTable()
+	{
+		if (g_bColorTableBuilt) return;
+		g_bColorTableBuilt = true;
+		int n = GC.getNumPlayerColorInfos();
+		for (int i = 0; i < n; ++i)
+		{
+			CvPlayerColorInfo& pci = GC.getPlayerColorInfo((PlayerColorTypes)i);
+			int ctP = pci.getColorTypePrimary();
+			int ctS = pci.getColorTypeSecondary();
+			if (ctP < 0 || ctS < 0) continue;
+			const NiColorA& cp = GC.getColorInfo((ColorTypes)ctP).getColor();
+			const NiColorA& cs = GC.getColorInfo((ColorTypes)ctS).getColor();
+			RGBA4 v; v.c[0] = cs.r; v.c[1] = cs.g; v.c[2] = cs.b; v.c[3] = cs.a;
+			g_secByPrimary[quantizeRGB(cp.r, cp.g, cp.b)] = v;
+		}
+	}
+
+	/*	Look up the secondary colour for a given primary (the 4 floats of a	f4BorderColor constant). On miss, passes the primary through UNCHANGED:	this is correct for the engine's "no border on this layer" sentinel	(colour 0,0,0,0) — base*primary keeps alpha 0 so the layer stays invisible and never wins the alpha selection, exactly as stock. Any genuinely-unmapped real colour likewise just renders normally (no secondary), never an artifact. */
+	static void lookupSecondary(const float* prim, float* out)
+	{
+		DWORD key = quantizeRGB(prim[0], prim[1], prim[2]);
+		std::map<DWORD, RGBA4>::iterator it = g_secByPrimary.find(key);
+		if (it != g_secByPrimary.end())
+		{
+			out[0] = it->second.c[0]; out[1] = it->second.c[1];
+			out[2] = it->second.c[2]; out[3] = it->second.c[3];
+		}
+		else
+		{
+			out[0] = prim[0]; out[1] = prim[1]; out[2] = prim[2]; out[3] = prim[3];
+		}
+	}
+
+	/*	True if pShader is a CultureBorderShader pixel shader (its compiled CTAB contains the sampler name "CultureBorderBase"). Cached per handle. */
+	static bool IsBorderShader(void* pShader)
+	{
+		if (!pShader) return false;
+		std::map<void*, bool>::iterator it = g_borderPsCache.find(pShader);
+		if (it != g_borderPsCache.end()) return it->second;
+		FN_GetPSFunction pfnGet =
+			reinterpret_cast<FN_GetPSFunction>((*(DWORD**)pShader)[4]);
+		UINT sz = 0; pfnGet(pShader, NULL, &sz);
+		bool bResult = false;
+		std::vector<BYTE> buf;
+		if (sz >= 16)
+		{
+			buf.resize(sz);
+			pfnGet(pShader, &buf[0], &sz);
+			static const char kTag[] = "CultureBorderBase";
+			static const UINT kTagLen = sizeof(kTag) - 1;
+			for (UINT i = 0; i + kTagLen <= sz; ++i)
+				if (memcmp(&buf[i], kTag, kTagLen) == 0) { bResult = true; break; }
+		}
+		g_borderPsCache[pShader] = bResult;
+		return bResult;
+	}
+
+	/*	The border feature ps_2_0. Faithful stock logic (two layers, pick higher alpha, FOW-modulate) PLUS a selectable primary->secondary pattern. The	chosen layer's primary (c0/c1, engine-set) and the civ's secondary (c4/c5, injected by the hook) are blended by a factor that depends on the active style, then modulated by FOW. Only the COLOUR is blended —	alpha stays = shape*primary so the alpha-0 null-layer sentinel and the alpha-based layer selection match stock exactly (the magenta-artifact lesson). c6 = {freq, fraction, threshold, style}, c7 = {1/transition, 0.5, blend}; the periodic styles add a per-civ phase offset (dot of the primary colour with c22) so adjacent civs' patterns stagger instead of lining up, and the final blend factor is scaled by c7.z so the secondary regions can be a primary/secondary MIX rather than pure secondary:
+		  style 0 = dots on the border line (periodic mark along u+v, gated to the high-alpha line; interior stays primary), 
+		  1 = sandwich line (primary/secondary/primary across the width: secondary on the alpha PEAK where alpha >= threshold+0.45, primary on both flanks + fill; smooth ramp, uses transition width), 
+		  2 = diagonal stripes (periodic mark along u+v).
+		  The on/off choice is the separate g_borderEnabled master switch.
+		Each style produces a blend factor t in [0,1] with a SMOOTH boundary (t = saturate(signedDist/transition + 0.5)) so primary and secondary bleed over a tunable transition zone. Styles are computed branchlessly and mask-selected by the style index (ps_2_0 has no dynamic flow control). Constraints respected: <=12 temps (r0-r11) and one unique constant register read per instruction (engine c0/c1 + injected c4/c5/c6/c7 are staged into temps before mixing). Built once via D3DXAssembleShader + CreatePixelShader; serves both passes. */
+	static void ensureBorderTestPS(void* pDev)
+	{
+		if (g_bBorderTestTried) return;
+		g_bBorderTestTried = true;
+		char sz[160];
+		if (!g_pfnCreatePixelShader)
+		{ gDLL->logMsg("SelfMod.log", "Border: no CreatePixelShader ptr"); return; }
+		HMODULE hD3DX = GetModuleHandleA("d3dx9_33.dll");
+		if (!hD3DX)
+		{ gDLL->logMsg("SelfMod.log", "Border: d3dx9_33.dll not loaded"); return; }
+		FN_D3DXAssembleShader pAsm = reinterpret_cast<FN_D3DXAssembleShader>(
+			GetProcAddress(hD3DX, "D3DXAssembleShader"));
+		if (!pAsm)
+		{ gDLL->logMsg("SelfMod.log", "Border: no D3DXAssembleShader export"); return; }
+
+		static const char kAsm[] =
+			"ps_2_0\n"
+			// Literal helper constants (def is inline, no engine binding needed):
+			//   c20 = {0, 1, 0.45, -} .x/.y = cmp sources (0=primary,1=secondary);
+			//                          .z = sandwich cutoff bias added to threshold
+			//                          (default 0.5 -> 0.95) so secondary sits on a
+			//                          THIN top of the alpha PEAK, primary flanks+fill
+			//   c21 = {0.5, 1.5, 2.5, 1}  style-index band edges
+			"def c20, 0.0, 1.0, 0.45, 0.0\n"
+			"def c21, 0.5, 1.5, 2.5, 1.0\n"
+			"def c22, 1.0, 2.3, 5.7, 0.0\n"		// phase weights: per-civ pattern stagger (dot prim.rgb)
+			"def c24, 64.0, 0.0, 0.0, 0.0\n"	// .x = world-scale for FOW-based diagonal (t2 varies slowly)
+			"dcl t0\n"							// layer A texcoord
+			"dcl t1\n"							// layer B texcoord
+			"dcl t2\n"							// FOW texcoord
+			"dcl_2d s0\n"						// CultureBorderBase (A)
+			"dcl_2d s1\n"						// CultureBorderBase (B)
+			"dcl_2d s2\n"						// TerrainFOWar
+			// --- sample + stock two-layer selection (pick higher-alpha layer) ---
+			"texld r0, t0, s0\n"				// baseA  (rgb~white, w=border shape)
+			"texld r1, t1, s1\n"				// baseB
+			"texld r2, t2, s2\n"				// FOW    (rgb used to modulate)  [persist]
+			"mul r3.w, r0.w, c0.w\n"			// alphaA = baseA.w * primA.w
+			"mul r4.w, r1.w, c1.w\n"			// alphaB = baseB.w * primB.w
+			"add r5.w, r4.w, -r3.w\n"			// sel = alphaB - alphaA  (>=0 => choose B)
+			"cmp r10, r5.w, r1, r0\n"			// chosenBase (r10.w = shape alpha) [persist]
+			"mov r6, t0\n"						// stage t0 (1 texcoord read per instr)
+			"cmp r11, r5.w, t1, r6\n"			// chosen UV (r11.xy)              [persist]
+			"mov r6, c0\n"						// stage primA  (1 const read per instr)
+			"mov r7, c1\n"						// stage primB
+			"cmp r8, r5.w, r7, r6\n"			// chosenPrim (rgba)              [persist]
+			"mov r6, c4\n"						// stage secA
+			"mov r7, c5\n"						// stage secB
+			"cmp r9, r5.w, r7, r6\n"			// chosenSec (rgba)               [persist]
+			// c6 = {freq, fraction, threshold, style};  c7 = {k=1/transition, 0.5, -, -}
+			// Each style yields t in [0,1] (0=primary, 1=secondary) with a SMOOTH
+			// boundary: t = saturate(signedDist * k + 0.5), so the two colours
+			// bleed across a transition zone of width ~1/k (the transition-width
+			// option). k->large reproduces the old hard edge.
+			// --- per-civ phase: decorrelates adjacent civs' patterns ---
+			"dp3 r5.x, r8, c22\n"				// per-civ phase = dot(primary.rgb, weights)
+			// --- world-space periodic mask from the FOW texcoord (t2): a CONSTANT
+			//   direction that is continuous and non-mirrored across tiles (unlike
+			//   the per-tile border u+v, whose sprite mirroring flips "/" <-> "\"
+			//   and makes both dots and stripes diagonal/inconsistent). Shared by
+			//   Dots (gated to the line) and Diagonal stripes (whole ribbon). t2
+			//   varies slowly, so scale by c24.x before freq; net period =
+			//   1/(freq*scale) in FOW units (freq still fine-tunes). ---
+			"mov r6, t2\n"						// stage FOW texcoord (1 texcoord read/instr)
+			"add r6.x, r6.x, r6.y\n"			// world diagonal coord = t2.x + t2.y
+			"mul r6.x, r6.x, c24.x\n"			// * world-scale (compensate slow FOW uv)
+			"mul r6.x, r6.x, c6.x\n"			// * freq (fine tune)
+			"add r6.x, r6.x, r5.x\n"			// + per-civ phase
+			"frc r6.x, r6.x\n"					// p
+			"add r6.x, r6.x, -c21.x\n"			// p - 0.5
+			"max r6.x, r6.x, -r6.x\n"			// |p-0.5|
+			"add r6.x, r6.x, r6.x\n"			// d = 2*|p-0.5|
+			"add r6.x, c6.y, -r6.x\n"			// fraction - d  (>0 inside the mark)
+			"mad_sat r6.x, r6.x, c7.x, c7.y\n"	// worldMask (shared)  [= t_diag]
+			// --- dots: gate the world mask to the crisp high-alpha line ---
+			"add r1.x, r10.w, -c6.z\n"			// alpha - threshold
+			"cmp r1.x, r1.x, c20.y, c20.x\n"	// lineGate (near line -> 1)
+			"mul r1.x, r6.x, r1.x\n"			// t_dots = worldMask * lineGate
+			// --- sandwich line: primary / secondary / primary across the width ---
+			//   The border alpha is a PEAK (bright line) over a ~0.5 fill, so a
+			//   single high cutoff puts secondary on the central peak and primary
+			//   on BOTH descending flanks (and the fill) -> primary/secondary/
+			//   primary with primary territory. cutoff = threshold + 0.45 (default
+			//   0.5 -> 0.95); higher cutoff = narrower central band + wider primary
+			//   flanks. Smooth ramp (uses the transition width) to anti-alias the
+			//   thin stripe.
+			"add r0.x, r10.w, -c6.z\n"			// alpha - threshold
+			"add r0.x, r0.x, -c20.z\n"			// - 0.45  => alpha - cutoff
+			"mad_sat r0.x, r0.x, c7.x, c7.y\n"	// t_band = sat((alpha-cutoff)*k + 0.5)  (smooth)
+			// --- select t for the active style (c6.w): 0=dots, 1=sandwich, 2=diagonal ---
+			"mov r3.x, c6.w\n"					// style
+			"add r3.y, r3.x, -c21.x\n"			// style - 0.5
+			"cmp r3.y, r3.y, c20.y, c20.x\n"	// ge0.5
+			"add r3.z, r3.x, -c21.y\n"			// style - 1.5
+			"cmp r3.z, r3.z, c20.y, c20.x\n"	// ge1.5
+			"add r4.x, c20.y, -r3.y\n"			// m_dots = 1 - ge0.5       (style==0)
+			"add r4.y, r3.y, -r3.z\n"			// m_sand = ge0.5 - ge1.5    (style==1)
+			"mul r4.z, r4.x, r1.x\n"			// m_dots * t_dots
+			"mad r4.z, r4.y, r0.x, r4.z\n"		// + m_sand * t_band
+			"mad r4.z, r3.z, r6.x, r4.z\n"		// + m_diag(ge1.5) * t_diag(world, r6.x)  => final t
+			"mul r4.z, r4.z, c7.z\n"			// * blend: secondary regions become lerp(prim,sec,blend)
+			// --- blend primary<->secondary by t, modulate as stock, keep stock alpha ---
+			"lrp r5, r4.z, r9, r8\n"			// lerp(primary, secondary, t)
+			"mul r5.xyz, r5, r10\n"				// * base.rgb  (stock multiplies base*color)
+			"mul r5.xyz, r5, r2\n"				// * FOW       (rgb = FOW*base*blendedColor)
+			"mul r5.w, r10.w, r8.w\n"			// alpha = shape * primary.w  (= stock)
+			"mov oC0, r5\n";
+		void* pCode = NULL; void* pErr = NULL;
+		HRESULT hr = pAsm(kAsm, (UINT)(sizeof(kAsm) - 1), NULL, NULL, 0, &pCode, &pErr);
+		if (hr < 0 || !pCode)
+		{
+			sprintf(sz, "Border: D3DXAssembleShader FAILED hr=0x%08lX", (DWORD)hr);
+			gDLL->logMsg("SelfMod.log", sz);
+			if (pErr)
+			{
+				// Log the assembler's error text (ID3DXBuffer::GetBufferPointer = slot 3).
+				const char* etxt = reinterpret_cast<const char* (__stdcall*)(void*)>(
+					(*(DWORD**)pErr)[3])(pErr);
+				char eline[256]; int ei = 0;
+				for (int i = 0; etxt && etxt[i] && i < 4000; ++i)
+				{
+					char c = etxt[i];
+					if (c == '\n' || c == '\r')
+					{ if (ei > 0) { eline[ei] = 0; char m[300];
+						sprintf(m, "BorderAsmErr: %s", eline); gDLL->logMsg("SelfMod.log", m); ei = 0; } }
+					else if (ei < 255) eline[ei++] = c;
+				}
+				if (ei > 0) { eline[ei] = 0; char m[300];
+					sprintf(m, "BorderAsmErr: %s", eline); gDLL->logMsg("SelfMod.log", m); }
+				reinterpret_cast<ULONG (__stdcall*)(void*)>((*(DWORD**)pErr)[2])(pErr);
+			}
+			return;
+		}
+		// ID3DXBuffer::GetBufferPointer == vtable slot 3.
+		const DWORD* pBytes = reinterpret_cast<const DWORD* (__stdcall*)(void*)>(
+			(*(DWORD**)pCode)[3])(pCode);
+		HRESULT hr2 = g_pfnCreatePixelShader(pDev, pBytes, &g_hBorderTestPS);
+		// ID3DXBuffer::Release == slot 2.
+		reinterpret_cast<ULONG (__stdcall*)(void*)>((*(DWORD**)pCode)[2])(pCode);
+		if (pErr) reinterpret_cast<ULONG (__stdcall*)(void*)>((*(DWORD**)pErr)[2])(pErr);
+		if (hr2 < 0)
+		{
+			g_hBorderTestPS = NULL;
+			sprintf(sz, "Border: CreatePixelShader FAILED hr=0x%08lX", (DWORD)hr2);
+			gDLL->logMsg("SelfMod.log", sz);
+		}
 	}
 
 	/*	Core identification — returns true when the caller should apply the MIPMAPLODBIAS override for this draw.
@@ -1479,30 +1679,12 @@ namespace
 					}
 					if (bIsMainBB)
 					{
-						static bool s_bSkipDiag = false;
-						if (!s_bSkipDiag)
-						{
-							s_bSkipDiag = true;
-							gDLL->logMsg("SelfMod.log",
-								"FFFlagSkipMainBB: map-flag draw on main back "
-								"buffer skipped (left at natural mip selection)");
-						}
-						// fall through with bIsFlag still false
+						// map-flag draw on the main back buffer: leave it at the
+						// engine's natural mip selection (bIsFlag stays false)
 					}
 					else
 					{
-						bIsFlag = true;
-						static bool s_bFFDiag = false;
-						if (!s_bFFDiag)
-						{
-							s_bFFDiag = true;
-							char sz[128];
-							sprintf(sz,
-								"Ctx1FFFlagDIP: fixed-function UI flag draw "
-								"detected (s1 Levels=%lu, off-screen RT)",
-								nLevels);
-							gDLL->logMsg("SelfMod.log", sz);
-						}
+						bIsFlag = true;	// off-screen UI flag widget -> apply override
 					}
 				}
 			}
@@ -1580,43 +1762,6 @@ namespace
 	{
 		bool bFlagDecal = CheckAndInjectFlagDecalBias(pDev);
 
-		/*	One-shot: log the engine's untouched sampler defaults for the first
-			non-flag mipped draw (terrain/units), read at hook entry before we
-			override anything. The engine sets its sampler/texture state then
-			calls DIP, so this is the genuine pre-override state. Resolves
-			whether the 3D scene is plain trilinear / no-aniso (as inferred
-			from the .fx sampler declarations) or something else. */
-		static bool s_bEngineDefaultDiag = false;
-		if (!s_bEngineDefaultDiag && !bFlagDecal &&
-			g_pfnGetTexture && g_pfnGetSamplerState)
-		{
-			void* pTex = NULL;
-			g_pfnGetTexture(pDev, 0, &pTex);
-			if (pTex)
-			{
-				DWORD nLevels = reinterpret_cast<DWORD (__stdcall*)(void*)>(
-					(*(DWORD**)pTex)[13])(pTex);
-				reinterpret_cast<ULONG (__stdcall*)(void*)>(
-					(*(DWORD**)pTex)[2])(pTex);
-				if (nLevels > 1)
-				{
-					s_bEngineDefaultDiag = true;
-					DWORD mn=99, mp=99, mg=99, an=99, bs=0;
-					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MINFILTER, &mn);
-					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MIPFILTER, &mp);
-					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MAGFILTER, &mg);
-					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MAXANISOTROPY, &an);
-					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MIPMAPLODBIAS, &bs);
-					char sz[200];
-					sprintf(sz,
-						"EngineDefault(s0 Levels=%lu): MIN=%lu MIP=%lu MAG=%lu "
-						"MAXANISO=%lu BIAS=0x%08lX",
-						nLevels, mn, mp, mg, an, bs);
-					gDLL->logMsg("SelfMod.log", sz);
-				}
-			}
-		}
-
 		DWORD origMin[4] = { 0, 0, 0, 0 }, origAniso[4] = { 0, 0, 0, 0 };
 		bool  bAniso[4]  = { false, false, false, false };
 
@@ -1628,52 +1773,70 @@ namespace
 				origMin, origAniso, bAniso);
 		}
 
+		/*	--- ps_2_0 border style swap ---
+			For every culture-border draw, swap in our ps_2_0 (ensureBorderTestPS)
+			which reproduces the stock compositing and adds the selected
+			primary->secondary style. Gated by g_borderEnabled (the BUG master
+			switch): when off, the engine's stock ps_1_1 stays bound — true
+			vanilla, nothing swapped. The original PS, plus constants c4-c7, are
+			saved and restored around origDIP so nothing leaks into other draws. */
+		void* pBorderOrig = NULL;
+		bool  bBorderSwap = false;
+		bool  bSecInjected = false;
+		float savedBorderC[16] = { 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0 };
+		if (g_pfnGetPixelShader && g_pfnSetPixelShader)
+		{
+			g_pfnGetPixelShader(pDev, &pBorderOrig);
+			if (pBorderOrig && g_borderEnabled && IsBorderShader(pBorderOrig))
+			{
+				ensureBorderTestPS(pDev);
+				if (g_hBorderTestPS)
+				{
+					/*	Inject each layer's secondary colour into c4/c5: read the
+						engine's primaries from c0/c1, map primary->secondary, save
+						the old c4/c5 and write the secondaries. Restored after the
+						draw so we never leak c4/c5 into other shaders. */
+					if (g_pfnGetPSConstF && g_pfnSetPSConstF)
+					{
+						float prim[8] = { 0,0,0,0, 0,0,0,0 };
+						g_pfnGetPSConstF(pDev, 0, prim, 2);          // c0, c1 (primaries)
+						float inj[16];
+						lookupSecondary(&prim[0], &inj[0]);          // c4 = secondary A
+						lookupSecondary(&prim[4], &inj[4]);          // c5 = secondary B
+						inj[8]  = g_borderDotFreq;               // c6.x = freq
+						inj[9]  = g_borderDotFrac;               // c6.y = fraction
+						inj[10] = g_borderThreshold;             // c6.z = across-border split
+						inj[11] = (float)g_borderStyle;          // c6.w = active style
+						float w = g_borderTransition;            // colour-bleed zone width
+						if (w < 0.01f) w = 0.01f;                // floor: avoid div-by-0 (near-hard edge)
+						inj[12] = 1.0f / w;                      // c7.x = k = 1/transition
+						inj[13] = 0.5f;                          // c7.y = ramp centre
+						inj[14] = g_borderBlend;                 // c7.z = secondary blend strength
+						inj[15] = 0.0f;                          // c7.w unused
+						g_pfnGetPSConstF(pDev, 4, savedBorderC, 4);  // save c4,c5,c6,c7
+						g_pfnSetPSConstF(pDev, 4, inj, 4);           // inject secondaries + style params
+						bSecInjected = true;
+					}
+					g_pfnSetPixelShader(pDev, g_hBorderTestPS);
+					bBorderSwap = true;
+				}
+			}
+		}
+
 		HRESULT hr = g_pfnOrigDIP(pDev, Type, BaseVertexIndex,
 			MinVertexIndex, NumVertices, StartIndex, PrimitiveCount);
+
+		if (bBorderSwap)
+			g_pfnSetPixelShader(pDev, pBorderOrig);	// restore the engine's PS
+		if (bSecInjected)
+			g_pfnSetPSConstF(pDev, 4, savedBorderC, 4);	// restore c4/c5/c6/c7
+		if (pBorderOrig)
+			reinterpret_cast<FN_PSRelease>((*(DWORD**)pBorderOrig)[2])(pBorderOrig);
 
 		if (g_pfnSetSamplerState)
 		{
 			if (bFlagDecal)
-			{
 				g_bInFlagDraw = false;
-				/*	One-shot: read MIPMAPLODBIAS on all 4 stages after origDIP to confirm the UI flag override persists into the draw. */
-				static bool s_bPersistDiag = false;
-				if (!s_bPersistDiag)
-				{
-					s_bPersistDiag = true;
-					DWORD rb[4] = { 0, 0, 0, 0 };
-					for (DWORD st = 0; st < 4; ++st)
-						g_pfnGetSamplerState(pDev, st, kD3DSAMP_MIPMAPLODBIAS, &rb[st]);
-					char sz[160];
-					sprintf(sz,
-						"BiasPersist: 0x%08lX/0x%08lX/0x%08lX/0x%08lX (want 0x%08lX)",
-						rb[0], rb[1], rb[2], rb[3], g_dwLodBiasUIFlag);
-					gDLL->logMsg("SelfMod.log", sz);
-				}
-			}
-			else
-			{
-				/*	One-shot: first non-flag draw where we applied aniso to
-					stage 0. Reads MINFILTER/MAXANISO/BIAS back after origDIP to
-					see whether the engine's own per-draw sampler setup (e.g. a
-					D3DX BeginPass on shader draws) overwrote our overrides
-					before the GPU sampled — the open question for 3D draws. */
-				static bool s_bFilterPersistDiag = false;
-				if (!s_bFilterPersistDiag && bAniso[0] && g_pfnGetSamplerState)
-				{
-					s_bFilterPersistDiag = true;
-					DWORD mn = 99, an = 99, bs = 0;
-					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MINFILTER, &mn);
-					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MAXANISOTROPY, &an);
-					g_pfnGetSamplerState(pDev, 0, kD3DSAMP_MIPMAPLODBIAS, &bs);
-					char sz[200];
-					sprintf(sz,
-						"FilterPersist(s0): MINFILTER=%lu (want %lu) MAXANISO=%lu (want %lu) "
-						"BIAS=0x%08lX (want 0x%08lX)",
-						mn, kD3DTEXF_ANISOTROPIC, an, g_dwMaxAniso, bs, g_dwLodBiasDefault);
-					gDLL->logMsg("SelfMod.log", sz);
-				}
-			}
 			restoreLodAndAniso(pDev, origMin, origAniso, bAniso);
 		}
 
@@ -1744,23 +1907,13 @@ namespace
 		return g_pfnSetSamplerState(pDev, Stage, Type, Value);
 	}
 
-	/*	Reads the render-tuning GlobalDefines once at install time.
-		LOD_BIAS_DEFAULT / LOD_BIAS_UI_FLAG are stored as DWORDs (the raw IEEE
-		754 float bit pattern, which is the format SetSamplerState expects for
-		MIPMAPLODBIAS). LOD_ANISOTROPY is clamped to the device's MaxAnisotropy
-		cap. Missing or 0.0/0 entries leave the corresponding override inert. */
-	static void loadRenderTuningFromDefines(void* pDev)
+	/*	Queries the device MaxAnisotropy cap into g_dwAnisoCap. Called once
+		from installHooks (after g_pfnGetDeviceCaps is cached). GetDeviceCaps
+		(vtable slot 7) fills a D3DCAPS9; MaxAnisotropy is at offset 0x6C. The
+		cap is clamped to [1,16] so even a wrong offset read can't feed an
+		absurd value into SetSamplerState. */
+	static void queryAnisoCap(void* pDev)
 	{
-		float fDefault = GC.getDefineFLOAT("LOD_BIAS_DEFAULT");
-		float fUIFlag  = GC.getDefineFLOAT("LOD_BIAS_UI_FLAG");
-		memcpy(&g_dwLodBiasDefault, &fDefault, sizeof(DWORD));
-		memcpy(&g_dwLodBiasUIFlag,  &fUIFlag,  sizeof(DWORD));
-
-		/*	Anisotropy: requested level from XML, clamped to the device cap.
-			GetDeviceCaps (vtable slot 7) fills a D3DCAPS9; MaxAnisotropy is at
-			offset 0x6C. The cap is itself clamped to [1,16] so even a wrong
-			offset read can't feed an absurd value into SetSamplerState. */
-		int iReqAniso = GC.getDefineINT("LOD_ANISOTROPY");  // 0/1 = off
 		DWORD dwCap = 1;
 		if (g_pfnGetDeviceCaps)
 		{
@@ -1771,17 +1924,134 @@ namespace
 		}
 		if (dwCap < 1)  dwCap = 1;
 		if (dwCap > 16) dwCap = 16;
-		if (iReqAniso < 1) iReqAniso = 1;
-		g_dwMaxAniso = (DWORD)iReqAniso;
-		if (g_dwMaxAniso > dwCap) g_dwMaxAniso = dwCap;
+		g_dwAnisoCap = dwCap;
+	}
 
-		char sz[224];
-		sprintf(sz,
-			"Render tuning: LOD default=%.3f (0x%08lX), UI flag=%.3f (0x%08lX); "
-			"anisotropy req=%d cap=%lu effective=%lu",
-			fDefault, g_dwLodBiasDefault, fUIFlag, g_dwLodBiasUIFlag,
-			iReqAniso, dwCap, g_dwMaxAniso);
-		gDLL->logMsg("SelfMod.log", sz);
+	/*	Reads the render-tuning INI directly into a key->value map. Used to seed
+		loadRenderTuning()'s defaults so the saved values apply even at the
+		front-end Civilopedia, where BUG's Python option store isn't initialised
+		yet (it gates on CyGame::isFinalInitialized) and getBugOption*() returns
+		its default. In-game the live BUG value still wins; this only changes
+		what "the default" is when BUG is down.
+
+		Path mirrors BugPath: <My Documents>\My Games\Beyond the Sword\<modName>\
+		Settings\Realism Render Config.ini. SHGetFolderPathA is loaded
+		dynamically from shell32 (same style as the d3dx9 calls) to avoid adding
+		a link dependency. Caveats: the "Beyond the Sword" app-folder and the
+		"Realism" mod name are hardcoded (match BugPath's own defaults / the
+		mod's CvModName), and CvAltRoot root-redirection is not honoured — if the
+		INI isn't found, callers fall back to the hardcoded shipping defaults. */
+	static void readRenderIni(std::map<CvString, CvString>& out)
+	{
+		typedef HRESULT (__stdcall *FN_SHGetFolderPathA)(HWND, int, HANDLE, DWORD, char*);
+		HMODULE hShell = LoadLibraryA("shell32.dll");
+		if (!hShell) return;
+		FN_SHGetFolderPathA pGet = reinterpret_cast<FN_SHGetFolderPathA>(
+			GetProcAddress(hShell, "SHGetFolderPathA"));
+		char docs[MAX_PATH]; docs[0] = 0;
+		// CSIDL_PERSONAL = 0x0005 (My Documents); SHGFP_TYPE_CURRENT = 0.
+		bool bGot = (pGet && pGet(NULL, 0x0005, NULL, 0, docs) >= 0 && docs[0]);
+		FreeLibrary(hShell);
+		if (!bGot) return;
+
+		char path[MAX_PATH * 2];
+		_snprintf(path, sizeof(path) - 1,
+			"%s\\My Games\\Beyond the Sword\\Realism\\Settings\\Realism Render Config.ini", docs);
+		path[sizeof(path) - 1] = 0;
+
+		FILE* fp = fopen(path, "r");
+		if (!fp) return;
+		char line[512];
+		while (fgets(line, sizeof(line), fp))
+		{
+			char* p = line;
+			while (*p == ' ' || *p == '\t') ++p;
+			if (*p == '#' || *p == '[' || *p == '\r' || *p == '\n' || *p == 0) continue;
+			char* eq = strchr(p, '=');
+			if (!eq) continue;
+			// key = trim(left), val = trim(right)
+			char* kEnd = eq;
+			while (kEnd > p && (kEnd[-1] == ' ' || kEnd[-1] == '\t')) --kEnd;
+			char* v = eq + 1;
+			while (*v == ' ' || *v == '\t') ++v;
+			char* vEnd = v + strlen(v);
+			while (vEnd > v && (vEnd[-1] == ' ' || vEnd[-1] == '\t' ||
+				vEnd[-1] == '\r' || vEnd[-1] == '\n')) --vEnd;
+			*kEnd = 0; *vEnd = 0;
+			out[CvString(p)] = CvString(v);
+		}
+		fclose(fp);
+	}
+
+	/*	Reads the render-tuning settings from BUG options and updates the
+		cached globals. Cheap arithmetic + a few getBugOption* calls (each a
+		Python round-trip — fine here, never in the per-draw path). Called at
+		install and re-called from setUIFlagKey so changes apply on the next
+		HUD redraw without a restart. The INI is read first and supplies the
+		per-option defaults (see readRenderIni) so the saved values still apply
+		at the front-end Civilopedia before BUG is initialised.
+
+		Encoding (see Realism Render.xml / the Graphics options tab):
+		  RIRENDER__LodBiasDefault : string text → the literal MIPMAPLODBIAS
+		  RIRENDER__LodBiasUIFlag  : string text → ditto (UI flag only)
+		  (string, not float: a float text-edit float()s every keystroke and
+		   throws on the partial "-" of a negative; string + atof is robust)
+		  RIRENDER__Anisotropy     : list index 0..4 → {1,2,4,8,16}, capped
+		Bias is read as a string and atof'd, so any sign/precision the user
+		types works: negative = sharper, positive = blurrier, 0 = engine
+		default. Before BUG is up, the INI-seeded defaults apply (readRenderIni);
+		absent an INI, the shipping fallbacks -0.3 / -1.2 / 16x. */
+	static void loadRenderTuning()
+	{
+		/*	Read the INI once and use each saved value as the DEFAULT passed to
+			getBugOption*(): in-game the live BUG value wins; at the front-end
+			Pedia (BUG down) the call no-ops and the INI value is returned. The
+			ini[] keys are BUG's INI labels; the hardcoded strings are the
+			shipping fallbacks used when the INI (or a key) is absent. */
+		std::map<CvString, CvString> ini;
+		readRenderIni(ini);
+		std::map<CvString, CvString>::iterator e = ini.end();
+		#define INI_DEF(key, fallback) \
+			(ini.find(key) != e ? ini[key].c_str() : (fallback))
+
+		CvString sDef = getBugOptionSTRING("RIRENDER__LodBiasDefault", INI_DEF("LOD Bias Default", "-0.3"));
+		CvString sUI  = getBugOptionSTRING("RIRENDER__LodBiasUIFlag",  INI_DEF("LOD Bias UI Flag", "-1.2"));
+		float fDefault = (float)atof(sDef.c_str());
+		float fUIFlag  = (float)atof(sUI.c_str());
+		memcpy(&g_dwLodBiasDefault, &fDefault, sizeof(DWORD));
+		memcpy(&g_dwLodBiasUIFlag,  &fUIFlag,  sizeof(DWORD));
+
+		static const DWORD kAnisoLevels[5] = { 1, 2, 4, 8, 16 };
+		int idx = getBugOptionINT("RIRENDER__Anisotropy", atoi(INI_DEF("Anisotropy", "4")));  // list index; 4 = 16x
+		if (idx < 0) idx = 0;
+		if (idx > 4) idx = 4;
+		DWORD dwReq = kAnisoLevels[idx];
+		g_dwMaxAniso = (dwReq > g_dwAnisoCap) ? g_dwAnisoCap : dwReq;
+
+		/*	Border-style options (see Realism Render.xml / the Graphics tab).
+			BorderEnabled is the master switch (vanilla vs our ps_2_0); Style is
+			a list index 0..2; the floats are string text fields atof'd (string
+			not float so a partial "-"/"." while typing never crashes the
+			setter). Injected into the border PS as c6/c7 on the next frame. The
+			INI stores BorderEnabled as "True"/"False"; map it to a bool default. */
+		bool bEnDef = true;
+		if (ini.find("Border Enabled") != e)
+			bEnDef = (ini["Border Enabled"] == "True" || ini["Border Enabled"] == "1");
+		g_borderEnabled = getBugOptionBOOL("RIRENDER__BorderEnabled", bEnDef);
+		g_borderStyle   = getBugOptionINT("RIRENDER__BorderStyle", atoi(INI_DEF("Border Style", "0")));
+		if (g_borderStyle < 0) g_borderStyle = 0;
+		if (g_borderStyle > 2) g_borderStyle = 2;	// rolled back: only styles 0-2 (dots/sandwich/diagonal)
+		CvString sFreq = getBugOptionSTRING("RIRENDER__BorderFreq",       INI_DEF("Border Freq", "10.0"));
+		CvString sFrac = getBugOptionSTRING("RIRENDER__BorderFraction",   INI_DEF("Border Fraction", "0.2"));
+		CvString sThr  = getBugOptionSTRING("RIRENDER__BorderThreshold",  INI_DEF("Border Threshold", "0.5"));
+		CvString sTrn  = getBugOptionSTRING("RIRENDER__BorderTransition", INI_DEF("Border Transition", "0.1"));
+		CvString sBln  = getBugOptionSTRING("RIRENDER__BorderBlend",      INI_DEF("Border Blend", "1.0"));
+		g_borderDotFreq    = (float)atof(sFreq.c_str());
+		g_borderDotFrac    = (float)atof(sFrac.c_str());
+		g_borderThreshold  = (float)atof(sThr.c_str());
+		g_borderTransition = (float)atof(sTrn.c_str());
+		g_borderBlend      = (float)atof(sBln.c_str());
+		#undef INI_DEF
 	}
 
 	static bool patchSlot(DWORD* pVtbl, int iSlot, void* pfnHook, void** ppOrig)
@@ -1809,10 +2079,16 @@ namespace
 		g_pfnGetSamplerState  = reinterpret_cast<FN_GetSamplerState  >(pVtbl[68]);
 		g_pfnSetSamplerState  = reinterpret_cast<FN_SetSamplerState  >(pVtbl[69]);
 		g_pfnGetPixelShader   = reinterpret_cast<FN_GetPixelShader   >(pVtbl[108]);
+		g_pfnCreatePixelShader = reinterpret_cast<FN_CreatePixelShader>(pVtbl[106]);	// border feature
+		g_pfnSetPixelShader    = reinterpret_cast<FN_SetPixelShader   >(pVtbl[107]);	// border feature
+		g_pfnSetPSConstF       = reinterpret_cast<FN_SetPixelShaderConstantF>(pVtbl[109]);	// border feature
+		g_pfnGetPSConstF       = reinterpret_cast<FN_GetPixelShaderConstantF>(pVtbl[110]);	// border feature
+		buildColorTable();	// border feature: primary->secondary lookup
 
-		/*	Read XML tuning now that the GetDeviceCaps pointer is cached
-			(loadRenderTuningFromDefines queries the anisotropy cap). */
-		loadRenderTuningFromDefines(pDev);
+		/*	Query the anisotropy cap (needs the GetDeviceCaps pointer just
+			cached), then read the BUG render-tuning options into the globals. */
+		queryAnisoCap(pDev);
+		loadRenderTuning();
 
 		bool bReset = patchSlot(pVtbl, 16, &HookedReset,
 			reinterpret_cast<void**>(&g_pfnOrigReset));
@@ -1846,10 +2122,7 @@ namespace
 
 	static void* getD3DDevice()
 	{
-		/*	Pick the singleton address for the detected EXE version.  If
-			detection hasn't run yet (g_iExeVersion == 0), fall back to V1
-			— that's the historical default and preserves the original
-			behavior for pre-V2 testing. */
+		/*	Pick the singleton address for the detected EXE version. If	detection hasn't run yet (g_iExeVersion == 0), fall back to V1 — that's the historical default and preserves the original behavior for pre-V2 testing. */
 		DWORD addr = (g_iExeVersion == 2)
 			? kNiRendererSingletonV2
 			: kNiRendererSingletonV1;
@@ -1872,11 +2145,16 @@ void Civ4BeyondSwordMods::setUIFlagKey(bool bUI)
 	void* const pDev = getD3DDevice();
 	if (!g_bHooksInstalled && pDev != NULL)
 	{
-		g_bHooksInstalled = installHooks(pDev);
+		g_bHooksInstalled = installHooks(pDev);	// also queries cap + loads tuning
 		char szMsg[128];
 		sprintf(szMsg,
 			"setUIFlagKey: hooks %s (Reset/Present/SSS/DIP/DP slots 16/17/69/82/81), dev=0x%p",
 			g_bHooksInstalled ? "installed" : "FAILED", pDev);
 		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+	else if (g_bHooksInstalled)
+	{
+		/*	Re-read the BUG render-tuning options so changes made in the Graphics options tab apply on the next HUD redraw (which calls	this) without a restart. Three Python reads — negligible at HUD	cadence; the per-draw hot path only ever touches cached globals. */
+		loadRenderTuning();
 	}
 }

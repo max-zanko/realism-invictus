@@ -16175,7 +16175,9 @@
 			</PrereqAndTechs>
 			<PrereqAndCivics/>
 			<PrereqAndBonuses/>
-			<PrereqOrBonuses/>
+			<PrereqOrBonuses>
+				<BonusType>BONUS_MICROCHIPS</BonusType>
+			</PrereqOrBonuses>
 			<PrereqGlobalBuildings/>
 			<PrereqAndBuildings/>
 			<PrereqVictory>VICTORY_SPACE_RACE</PrereqVictory>
@@ -16244,7 +16246,7 @@
 			<iTeamsPrereq>0</iTeamsPrereq>
 			<iLevelPrereq>0</iLevelPrereq>
 			<iMinLatitude>0</iMinLatitude>
-			<iMaxLatitude>30</iMaxLatitude>
+			<iMaxLatitude>0</iMaxLatitude>
 			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
 			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
 			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
@@ -22528,6 +22530,7 @@
 			<iMilitaryProductionModifier>0</iMilitaryProductionModifier>
 			<iSpaceProductionModifier>0</iSpaceProductionModifier>
 			<iGlobalSpaceProductionModifier>0</iGlobalSpaceProductionModifier>
+			<iSpaceVictoryDelayModifier>-50</iSpaceVictoryDelayModifier>
 			<iTradeRoutes>0</iTradeRoutes>
 			<iCoastalTradeRoutes>0</iCoastalTradeRoutes>
 			<iGlobalTradeRoutes>0</iGlobalTradeRoutes>
@@ -23100,7 +23103,7 @@
 			<bNukeImmune>0</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>200</iCost>
+			<iCost>250</iCost>
 			<iHurryCostModifier>100</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -23216,7 +23219,24 @@
 			<GlobalSpecialistCommerceChanges/>
 			<GlobalBuildingYieldChanges/>
 			<GlobalBuildingCommerceChanges/>
-			<GlobalImprovementYieldChanges/>
+			<GlobalImprovementYieldChanges>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_PRECIOUS</ImprovementType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</YieldChanges>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_SPAIN</ImprovementType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</YieldChanges>
+				</ImprovementYieldChange>				
+			</GlobalImprovementYieldChanges>
 			<SpecialistYieldChanges/>
 			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
@@ -23318,7 +23338,7 @@
 			<bNukeImmune>0</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>200</iCost>
+			<iCost>250</iCost>
 			<iHurryCostModifier>100</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -23430,7 +23450,24 @@
 			<GlobalSpecialistCommerceChanges/>
 			<GlobalBuildingYieldChanges/>
 			<GlobalBuildingCommerceChanges/>
-			<GlobalImprovementYieldChanges/>
+			<GlobalImprovementYieldChanges>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_PRECIOUS</ImprovementType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</YieldChanges>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_SPAIN</ImprovementType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</YieldChanges>
+				</ImprovementYieldChange>				
+			</GlobalImprovementYieldChanges>
 			<SpecialistYieldChanges/>
 			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
@@ -23532,7 +23569,7 @@
 			<bNukeImmune>0</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>200</iCost>
+			<iCost>250</iCost>
 			<iHurryCostModifier>100</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -23644,7 +23681,24 @@
 			<GlobalSpecialistCommerceChanges/>
 			<GlobalBuildingYieldChanges/>
 			<GlobalBuildingCommerceChanges/>
-			<GlobalImprovementYieldChanges/>
+			<GlobalImprovementYieldChanges>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_PRECIOUS</ImprovementType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</YieldChanges>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_SPAIN</ImprovementType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</YieldChanges>
+				</ImprovementYieldChange>				
+			</GlobalImprovementYieldChanges>
 			<SpecialistYieldChanges/>
 			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>
@@ -23746,7 +23800,7 @@
 			<bNukeImmune>0</bNukeImmune>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>200</iCost>
+			<iCost>250</iCost>
 			<iHurryCostModifier>100</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -23862,7 +23916,24 @@
 			<GlobalSpecialistCommerceChanges/>
 			<GlobalBuildingYieldChanges/>
 			<GlobalBuildingCommerceChanges/>
-			<GlobalImprovementYieldChanges/>
+			<GlobalImprovementYieldChanges>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_PRECIOUS</ImprovementType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</YieldChanges>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_MINE_SPAIN</ImprovementType>
+					<YieldChanges>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</YieldChanges>
+				</ImprovementYieldChange>				
+			</GlobalImprovementYieldChanges>
 			<SpecialistYieldChanges/>
 			<SpecialistCommerceChanges/>
 			<BuildingYieldChanges/>

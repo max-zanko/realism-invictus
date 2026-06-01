@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!--
+	Realism Invictus - Render Tuning options.
+
+	Surfaces the SelfMod.cpp D3D9 render-tuning knobs (mip LOD bias and
+	anisotropic filtering) as in-game BUG options. Read from the DLL via
+	getBugOptionINT("RIRENDER__...") in loadRenderTuning().
+
+	Encoding notes (must stay in sync with SelfMod.cpp):
+	  LodBiasDefault / LodBiasUIFlag : type="string" text fields holding the
+	      literal MIPMAPLODBIAS. DLL reads the string and atof's it. (String,
+	      not float: a float text edit calls float() on every keystroke and
+	      crashes on the intermediate "-" while typing a negative; a string
+	      edit stores raw text and atof tolerates anything.) Negative =
+	      sharper, positive = blurrier, 0 = engine default. Defaults -0.3
+	      and -1.2.
+	  Anisotropy : int list with string labels, so the stored value is the
+	      selected INDEX (0..4). DLL maps index to {1,2,4,8,16}, then clamps
+	      to the GPU MaxAnisotropy. Default index 4 = 16x. Its display labels
+	      come from TXT_KEY_BUG_OPT_RIRENDER__ANISOTROPY_LIST in
+	      Assets/XML/Text/Realism Render Options.xml (string lists require
+	      that text key; the values= attribute is only a fallback).
+
+	Bias defaults are -0.3 (world) / -1.2 (UI flag); anisotropy ships at 16x
+	and does most of the sharpening, so the world bias stays mild. Keep this
+	file ASCII only: BUG's XML parser
+	rejects non-ASCII bytes (e.g. em dashes) inside comments.
+
+	Border colour style (DLL reads these in loadRenderTuning, injects them into
+	the culture-border ps_2_0 as c6 = {freq, fraction, threshold, style} and
+	c7 = {1/transition, 0.5}):
+	  BorderEnabled  : boolean master switch. Off = stock vanilla ps_1_1 border
+	      (nothing swapped). On = our ps_2_0 replacement with the style below.
+	  BorderStyle    : int list (stored INDEX). 0 Dots on line, 1 Sandwich line,
+	      2 Diagonal stripes. (No Off entry - the master switch above is the off.)
+	      Needs the text key TXT_KEY_BUG_OPT_RIRENDER__BORDERSTYLE_LIST.
+	  BorderFreq     : string float, pattern repetitions along the border
+	      (dots/stripes; unused by Sandwich line). BorderFraction : string float
+	      0..1, dot/stripe mark size (unused by Sandwich line). BorderThreshold :
+	      string float 0..1, across-border alpha position (dot line gate; Sandwich
+	      line = cutoff for the central secondary band, biased +0.45 onto the
+	      alpha peak - higher = narrower centre / wider primary flanks).
+	      BorderTransition : string
+	      float, width of the smooth primary<->secondary bleed zone (small =
+	      near-hard edge, larger = longer fade). BorderBlend : string float 0..1,
+	      secondary strength (1 = pure secondary, <1 = mix with primary, injected
+	      as c7.z). String not float for the same typing-crash reason as the bias
+	      fields. Changes apply on options-close. (The periodic styles also add a
+	      per-civ phase offset in the shader so adjacent civs' patterns stagger;
+	      that is always on, no option.)
+-->
+<mod id="RIRENDER" name="Realism Invictus Render Tuning" author="RI" version="1.0">
+
+	<options id="RIRENDER" file="Realism Render Config.ini">
+		<section id="Render">
+
+			<option id="LodBiasDefault" key="LOD Bias Default"
+					type="string" default="-0.3" dirtyBit="GameData"
+					label="Texture sharpening (world)"
+					help="No performance impact. Mip LOD bias for world textures. Negative is sharper (Civ4 is conservative by default, so e.g. -0.3 improves apparent resolution); 0 = engine default; positive is blurrier. Too negative may shimmer or add visual noise on minified surfaces. With anisotropic filtering on, a mild value is enough."/>
+
+			<option id="LodBiasUIFlag" key="LOD Bias UI Flag"
+					type="string" default="-1.2" dirtyBit="GameData"
+					label="Texture sharpening (UI flag)"
+					help="No performance impact. As above but only for the civilization flag near the End Turn button. Its on-screen position is fixed, so it never shimmers and can be sharpened (more negative) more aggressively."/>
+
+			<list id="Anisotropy" key="Anisotropy"
+					type="int" listType="string"
+					values="Off|2x|4x|8x|16x" default="4" dirtyBit="GameData"
+					label="Anisotropic filtering"
+					help="Some performance impact (usually fine on modern systems). Improves texture detail on surfaces angled to the camera, such as distant terrain, and reduces their shimmer without blurring. Clamped to your GPU maximum supported level.">
+				<choice id="Off"/>
+				<choice id="2x"/>
+				<choice id="4x"/>
+				<choice id="8x"/>
+				<choice id="16x"/>
+			</list>
+
+			<option id="BorderEnabled" key="Border Enabled"
+					type="boolean" default="1" dirtyBit="GameData"
+					label="Custom culture borders"
+					help="Off = stock game borders (primary colour only). On = enhanced borders that add each civ's secondary colour using the style below, to tell apart civs with similar primary colours."/>
+
+			<list id="BorderStyle" key="Border Style"
+					type="int" listType="string"
+					values="Dots on line|Sandwich line|Diagonal stripes" default="0" dirtyBit="GameData"
+					label="Style"
+					help="How the secondary colour is added. Dots on line = secondary dashes along the border edge (drawn diagonally; interior stays primary). Sandwich line = a thin secondary stripe inlaid within the border line (primary / secondary / primary across the width). Diagonal stripes = secondary stripes across the whole border. Only used when Custom culture borders is on.">
+				<choice id="Dots on line"/>
+				<choice id="Sandwich line"/>
+				<choice id="Diagonal stripes"/>
+			</list>
+
+			<option id="BorderFreq" key="Border Freq"
+					type="string" default="10.0" dirtyBit="GameData"
+					label="Pattern frequency"
+					help="Dots/stripes per border segment (higher = more, smaller repetitions). Affects the Dots and Diagonal styles."/>
+
+			<option id="BorderFraction" key="Border Fraction"
+					type="string" default="0.2" dirtyBit="GameData"
+					label="Pattern size"
+					help="Mark size 0..1: how much of each repetition is the secondary dot (Dots) or stripe (Diagonal). 0.5 = equal-width stripes. Not used by Sandwich line (its width comes from the across-width position)."/>
+
+			<option id="BorderThreshold" key="Border Threshold"
+					type="string" default="0.5" dirtyBit="GameData"
+					label="Across-width position"
+					help="0..1 across-border alpha position. Sandwich line: sets the cutoff for the central secondary band - HIGHER = narrower secondary centre and wider primary lines on either side; lower = wider secondary. (Biased to sit on the bright line so the territory stays primary.) Dots: how much of the crisp edge counts as the line the dots sit on."/>
+
+			<option id="BorderTransition" key="Border Transition"
+					type="string" default="0.1" dirtyBit="GameData"
+					label="Colour transition width"
+					help="Width of the smooth bleed zone between primary and secondary colour. Small (e.g. 0.05) = near-hard edges; larger (e.g. 0.4) = the two colours fade into each other over a wider band. Applies to all styles."/>
+
+			<option id="BorderBlend" key="Border Blend"
+					type="string" default="1.0" dirtyBit="GameData"
+					label="Secondary strength"
+					help="0..1. How far the secondary areas go toward the actual secondary colour. 1 = pure secondary; lower values mix it with the primary so the accent is a blended in-between hue (e.g. 0.5 = halfway). Applies to all styles."/>
+
+		</section>
+	</options>
+
+</mod>

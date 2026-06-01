@@ -121,6 +121,9 @@
     
 	<event type="OnLoad" module="CvTechChooser" function="resetTechPrefs"/>
 	<event type="GameStart" module="CvTechChooser" function="resetTechPrefs"/>
+
+	<event type="GameStart" module="RIMapOptions" function="onGameStart"/>
+	<event type="OnLoad"    module="RIMapOptions" function="onLoad"/>
 	
 	
 	<!-- Mods -->
@@ -175,15 +178,19 @@
 	<load mod="Advanced Combat Odds"/>
 	
 	<!-- BUFFY -->
-	
+
 	<load mod="BUFFY"/>
-	
-	
+
+	<!-- Realism Invictus render tuning (LOD bias / anisotropy) -->
+	<load mod="Realism Render"/>
+
+
 	<!-- Options Screen -->
 	
 	<screen id="BUGFull">
 		<tab module="BugGeneralOptionsTab"/>
 		<tab module="BugMapOptionsTab"/>
+		<tab module="BugRealismRenderOptionsTab"/>
 		<tab module="BugCityScreenOptionsTab"/>
 		
 		<tab module="BugAdvisorOptionsTab"/>

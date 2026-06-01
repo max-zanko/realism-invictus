@@ -7,6 +7,10 @@
 -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__MINIMAPWATERMODE_LIST</Tag>
+		<English>Semi-transparent|Full colour|Off</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__OPTIONSKEY_TEXT</Tag>
 		<English>Options Shortcut Reminder</English>
 		<French>Rappel du Raccourci des Options</French>

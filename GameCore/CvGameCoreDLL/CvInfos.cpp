@@ -10463,6 +10463,7 @@ m_iWorkerSpeedModifier(0),
 m_iMilitaryProductionModifier(0),
 m_iSpaceProductionModifier(0),
 m_iGlobalSpaceProductionModifier(0),
+m_iSpaceVictoryDelayModifier(0),
 m_iTradeRoutes(0),
 m_iCoastalTradeRoutes(0),
 m_iGlobalTradeRoutes(0),
@@ -11208,6 +11209,11 @@ int CvBuildingInfo::getSpaceProductionModifier() const
 int CvBuildingInfo::getGlobalSpaceProductionModifier() const
 {
 	return m_iGlobalSpaceProductionModifier;
+}
+
+int CvBuildingInfo::getSpaceVictoryDelayModifier() const
+{
+	return m_iSpaceVictoryDelayModifier;
 }
 
 int CvBuildingInfo::getTradeRoutes() const
@@ -13129,6 +13135,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iMilitaryProductionModifier);
 	stream->Read(&m_iSpaceProductionModifier);
 	stream->Read(&m_iGlobalSpaceProductionModifier);
+	stream->Read(&m_iSpaceVictoryDelayModifier);
 	stream->Read(&m_iTradeRoutes);
 	stream->Read(&m_iCoastalTradeRoutes);
 	stream->Read(&m_iGlobalTradeRoutes);
@@ -13898,6 +13905,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iMilitaryProductionModifier);
 	stream->Write(m_iSpaceProductionModifier);
 	stream->Write(m_iGlobalSpaceProductionModifier);
+	stream->Write(m_iSpaceVictoryDelayModifier);
 	stream->Write(m_iTradeRoutes);
 	stream->Write(m_iCoastalTradeRoutes);
 	stream->Write(m_iGlobalTradeRoutes);
@@ -14606,6 +14614,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iMilitaryProductionModifier, "iMilitaryProductionModifier");
 	pXML->GetChildXmlValByName(&m_iSpaceProductionModifier, "iSpaceProductionModifier");
 	pXML->GetChildXmlValByName(&m_iGlobalSpaceProductionModifier, "iGlobalSpaceProductionModifier");
+	pXML->GetChildXmlValByName(&m_iSpaceVictoryDelayModifier, "iSpaceVictoryDelayModifier");
 	pXML->GetChildXmlValByName(&m_iTradeRoutes, "iTradeRoutes");
 	pXML->GetChildXmlValByName(&m_iCoastalTradeRoutes, "iCoastalTradeRoutes");
 	pXML->GetChildXmlValByName(&m_iGlobalTradeRoutes, "iGlobalTradeRoutes");

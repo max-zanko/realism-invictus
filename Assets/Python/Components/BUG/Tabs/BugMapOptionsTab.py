@@ -40,6 +40,10 @@ class BugMapOptionsTab(BugOptionsTab.BugOptionsTab):
 		#self.addCheckbox(screen, center, "MiscHover__PartialBuilds")
 		
 		
+		self.addLabel(screen, left, "Minimap", "Minimap:")
+		leftL, leftR = self.addTwoColumnLayout(screen, left, "MinimapCols")
+		self.addTextDropdown(screen, leftL, leftR, "MainInterface__MinimapWaterMode")
+
 		self.addLabel(screen, right, "Misc", "Misc:")
 		self.addCheckbox(screen, right, "MainInterface__FieldOfView")
 		self.addCheckbox(screen, right, "MainInterface__FieldOfView_Remember", True)

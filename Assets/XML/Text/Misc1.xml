@@ -2081,6 +2081,16 @@
 		<Tag>TXT_KEY_MISC_THEOCRACY_LOCKS_RELIGION</Tag>
 		<English>Your Theocratic government forbids changing the state religion</English>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PROVIDES_CLEAN_POWER</Tag>
+		<English>[ICON_BULLET]Provides Clean Power ([ICON_POWER])</English>
+		<German>[ICON_BULLET]Liefert saubere Energie ([ICON_POWER])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PROVIDES_CLEAN_POWER_WITH</Tag>
+		<English>[ICON_BULLET]Provides Clean Power ([ICON_POWER], requires %s1)</English>
+		<German>[ICON_BULLET]Liefert saubere Energie ([ICON_POWER], benötigt %s1)</German>
+	</TEXT>	
 
 	<!-- advc.002k: Year notation display strings -->
 	<TEXT>

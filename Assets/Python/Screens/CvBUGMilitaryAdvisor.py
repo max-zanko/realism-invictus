@@ -915,6 +915,8 @@ class CvMilitaryAdvisor:
 		screen.initMinimap(self.X_MAP + self.MAP_MARGIN, self.X_MAP + self.W_MAP - self.MAP_MARGIN, self.Y_MAP + self.MAP_MARGIN, self.Y_MAP + self.H_MAP - self.MAP_MARGIN, self.Z_CONTROLS)
 		screen.updateMinimapSection(False, False)
 		screen.updateMinimapColorFromMap(MinimapModeTypes.MINIMAPMODE_TERRITORY, 0.6)
+		import RIMapOptions
+		RIMapOptions.applyWaterModeToScreen(screen, 0.6)
 		screen.setMinimapMode(MinimapModeTypes.MINIMAPMODE_MILITARY)
 
 		self.UL_setMinimapVisibility(screen, True)

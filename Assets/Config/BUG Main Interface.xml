@@ -122,10 +122,22 @@
 					type="boolean" default="False"
 					get="isBiggerLowerRight" dirtyBit="InfoPane"/>	
 
-			<!-- War indicators -->	
+			<!-- War indicators -->
 			<option id="WarIndicators" key="Display War Indicators"
 					type="boolean" default="True"
-					get="isWarIndicators" dirtyBit="MiscButtons"/>							
+					get="isWarIndicators" dirtyBit="MiscButtons"/>
+
+			<!-- Sea-border display on minimap -->
+			<list id="MinimapWaterMode" key="Minimap Water Mode"
+					type="int" listType="string"
+					values="Semi-transparent|Full colour|Off" default="0"
+					label="Sea borders on minimap"
+					help="How civ-colour territory borders are drawn over ocean tiles on the minimap. Semi-transparent: reduced opacity (Realism default). Full colour: full opacity (vanilla). Off: not drawn over sea.">
+				<choice id="Semi-transparent"/>
+				<choice id="Full colour"/>
+				<choice id="Off"/>
+				<change module="RIMapOptions" function="applyMinimapWaterMode"/>
+			</list>
 		</section>
 	</options>
 	

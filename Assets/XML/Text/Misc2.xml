@@ -734,6 +734,11 @@
 		<English>[ICON_BULLET]%D1_Mod%% Colonial Maintenance in all cities</English>
 		<German>[ICON_BULLET]%D1_Mod%% Kolonial Unterhalt</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SPACE_VICTORY_DELAY_MOD</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Spaceship Travel Time</English>
+		<German>[ICON_BULLET]%D1_Mod%% Raumschiffreisezeit</German>
+	</TEXT>
  	<TEXT>
 		<Tag>TXT_KEY_FEUDAL_MODIFIER</Tag>
 		<English>[ICON_BULLET]%s1_change possible [COLOR_BUILDING_TEXT]Noble Family Fief[COLOR_REVERT]</English>

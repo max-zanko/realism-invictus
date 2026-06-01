@@ -13233,6 +13233,12 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_SPACESHIP_MOD_ALL_CITIES", kBuilding.getGlobalSpaceProductionModifier()));
 	}
 
+	if (kBuilding.getSpaceVictoryDelayModifier() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_SPACE_VICTORY_DELAY_MOD", kBuilding.getSpaceVictoryDelayModifier()));
+	}
+
 	if (kBuilding.getTradeRoutes() != 0)
 	{
 		szBuffer.append(NEWLINE);

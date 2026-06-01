@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!--
+	Realism Invictus - Render Tuning options game text.
+
+-->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__ANISOTROPY_LIST</Tag>
+		<English>Off|2x|4x|8x|16x</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERSTYLE_LIST</Tag>
+		<English>Dots on line|Composite line|Diagonal stripes</English>
+	</TEXT>
+</Civ4GameText>

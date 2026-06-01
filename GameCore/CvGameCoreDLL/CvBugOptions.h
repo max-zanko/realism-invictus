@@ -31,5 +31,6 @@ int getDefineINT(const char* xmlKey, int iDefault = 0);
 
 bool getBugOptionBOOL(const char* id, bool bDefault = true, const char* xmlKey = NULL);
 int getBugOptionINT(const char* id, int iDefault = 0, const char* xmlKey = NULL);
+CvString getBugOptionSTRING(const char* id, const char* szDefault = "", const char* xmlKey = NULL);
 
 #endif

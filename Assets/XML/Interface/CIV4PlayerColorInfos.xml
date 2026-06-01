@@ -51,7 +51,7 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_DARK_PINK</Type>
 			<ColorTypePrimary>COLOR_X_FIREBRICK</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_DARK_YELLOW</ColorTypeSecondary> 
+			<ColorTypeSecondary>COLOR_PLAYER_BLACK</ColorTypeSecondary> 
 			<TextColorType>COLOR_PLAYER_DARK_PINK_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
@@ -63,7 +63,7 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_DARK_RED</Type>
 			<ColorTypePrimary>COLOR_PLAYER_DARK_RED</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_WHITE</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_GOLDENROD</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_DARK_RED_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
@@ -81,7 +81,7 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_LIGHT_GRAY</Type>
 			<ColorTypePrimary>COLOR_X_OLIVEDRAB</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_BLACK</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_BLUE</ColorTypeSecondary>
 			<TextColorType>COLOR_X_OLIVEDRAB</TextColorType>
 		</PlayerColorInfo>
 		<!-- @Artist: 	<Type>PLAYERCOLOR_DARK_GRAY</Type> is used twice!
@@ -95,7 +95,7 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_GREEN</Type>
 			<ColorTypePrimary>COLOR_PLAYER_GREEN</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_BLACK</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_RED</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_GREEN_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
@@ -119,7 +119,7 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_PURPLE</Type>
 			<ColorTypePrimary>COLOR_PLAYER_PURPLE</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_BLACK</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_RED</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_PURPLE_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
@@ -137,25 +137,25 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_YELLOW</Type>
 			<ColorTypePrimary>COLOR_PLAYER_YELLOW</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_DARK_RED</ColorTypeSecondary> 
+			<ColorTypeSecondary>COLOR_PLAYER_RED</ColorTypeSecondary> 
 			<TextColorType>COLOR_PLAYER_YELLOW_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_LIGHT_GREEN</Type>
 			<ColorTypePrimary>COLOR_PLAYER_LIGHT_GREEN</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_DARK_BLUE</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_RED</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_LIGHT_GREEN_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_LIGHT_BLUE</Type>
 			<ColorTypePrimary>COLOR_PLAYER_LIGHT_BLUE</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_BLACK</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_BLUE</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_LIGHT_BLUE_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_LIGHT_YELLOW</Type>
 			<ColorTypePrimary>COLOR_PLAYER_LIGHT_YELLOW</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_BLACK</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_CYAN</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_LIGHT_YELLOW_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
@@ -185,13 +185,13 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_MIDDLE_GREEN</Type>
 			<ColorTypePrimary>COLOR_PLAYER_MIDDLE_GREEN</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_CYAN_TEXT</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_RED</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_MIDDLE_GREEN_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_DARK_LEMON</Type>
 			<ColorTypePrimary>COLOR_PLAYER_DARK_LEMON</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_BLACK</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_RUST</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_DARK_LEMON_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
@@ -365,7 +365,7 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_HUNGARY</Type>
 			<ColorTypePrimary>COLOR_PLAYER_HUNGARY</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_WHITE</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_DARK_BLUE</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_HUNGARY</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>
@@ -413,7 +413,7 @@
 		<PlayerColorInfo>
 			<Type>PLAYERCOLOR_ARMENIAN_RED</Type>
 			<ColorTypePrimary>COLOR_PLAYER_ARMENIAN_RED</ColorTypePrimary>
-			<ColorTypeSecondary>COLOR_PLAYER_DARK_YELLOW</ColorTypeSecondary>
+			<ColorTypeSecondary>COLOR_PLAYER_ORANGE</ColorTypeSecondary>
 			<TextColorType>COLOR_PLAYER_ARMENIAN_RED_TEXT</TextColorType>
 		</PlayerColorInfo>
 		<PlayerColorInfo>

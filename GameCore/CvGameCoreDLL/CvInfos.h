@@ -2500,6 +2500,7 @@ public:
 	int getMilitaryProductionModifier() const;				// Exposed to Python
 	int getSpaceProductionModifier() const;				// Exposed to Python
 	int getGlobalSpaceProductionModifier() const;				// Exposed to Python
+	int getSpaceVictoryDelayModifier() const;				// Exposed to Python
 	int getTradeRoutes() const;				// Exposed to Python
 	int getCoastalTradeRoutes() const;				// Exposed to Python
 	int getGlobalTradeRoutes() const;				// Exposed to Python
@@ -2966,7 +2967,8 @@ protected:
 	int m_iWorkerSpeedModifier;
 	int m_iMilitaryProductionModifier;
 	int m_iSpaceProductionModifier;
-	int m_iGlobalSpaceProductionModifier;	
+	int m_iGlobalSpaceProductionModifier;
+	int m_iSpaceVictoryDelayModifier;
 	int m_iTradeRoutes;
 	int m_iCoastalTradeRoutes;
 	int m_iGlobalTradeRoutes;

@@ -5811,7 +5811,26 @@ int CvTeam::getVictoryDelay(VictoryTypes eVictory) const
 		}
 	}
 
-	return (GC.getGameINLINE().victoryDelay(eVictory)  * (100 + iExtraDelayPercent)) / 100;
+	int iBuildingDelayModifier = 0;
+	for (int iI = 0; iI < MAX_PLAYERS; ++iI)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kPlayer.isAlive() && kPlayer.getTeam() == getID())
+		{
+			CvCity* pLoopCity;
+			int iLoop;
+			for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+			{
+				for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); ++iBuilding)
+				{
+					if (pLoopCity->getNumBuilding((BuildingTypes)iBuilding) > 0)
+						iBuildingDelayModifier += GC.getBuildingInfo((BuildingTypes)iBuilding).getSpaceVictoryDelayModifier();
+				}
+			}
+		}
+	}
+
+	return (GC.getGameINLINE().victoryDelay(eVictory) * (100 + iExtraDelayPercent) / 100 * (100 + iBuildingDelayModifier)) / 100;
 }
 
 void CvTeam::setCanLaunch(VictoryTypes eVictory, bool bCan)
