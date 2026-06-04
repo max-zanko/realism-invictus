@@ -32,7 +32,8 @@ class BugGeneralOptionsTab(BugOptionsTab.BugOptionsTab):
 		#self.createActionsPanel(screen, center)
 
 		self.createInfoPanePanel(screen, center)
-		#self.addSpacer(screen, right, "General4")
+		self.addSpacer(screen, center, "General4")
+		self.createPlotTooltipPanel(screen, center)
 		self.createMiscellaneousPanel(screen, right)
 #		if Buffy.isEnabled():
 #			self.addSpacer(screen, right, "General5")
@@ -75,6 +76,47 @@ class BugGeneralOptionsTab(BugOptionsTab.BugOptionsTab):
 #		self.addLabel(screen, panel, "BUFFY", "BUFFY:")
 #		self.addCheckbox(screen, panel, "BUFFY__WarningsDawnOfMan")
 #		self.addCheckbox(screen, panel, "BUFFY__WarningsSettings")
+
+	def addNarrowTextEdit(self, screen, labelPanel, controlPanel, name):
+		# Like addTextEdit, but the edit box hugs its content (LAYOUT_SIZE_HMIN)
+		# instead of stretching full width, so short numeric values get a tight
+		# box. Mirrors BugRealismRenderOptionsTab.addNarrowTextEdit; the option is
+		# type="string" so partial input while typing never crashes the setter
+		# (the DLL validates the text and reverts nonsense to the engine default).
+		# Label and edit go in separate panels (two column layout) so they line up.
+		option = self.getOption(name)
+		if (option is None):
+			self.addMissingOption(screen, labelPanel, name)
+			return
+		label = name + "Label"
+		screen.attachLabel(labelPanel, label, option.getTitle())
+		screen.setControlFlag(label, "CF_LABEL_DEFAULTSIZE")
+		control = name + "Edit"
+		screen.attachEdit(controlPanel, control, str(option.getValue()),
+				self.callbackIFace, "handleBugTextEditChange", name)
+		screen.setToolTip(control, option.getTooltip())
+		screen.setLayoutFlag(control, "LAYOUT_SIZE_HMIN")
+		if not option.isEnabled():
+			screen.setEnabled(control, False)
+		return control
+
+	def createPlotTooltipPanel(self, screen, panel):
+		# Tile (plot) hover help tunables, formerly the GlobalDefines
+		# PLOT_HELP_WIDTH / PLOT_HELP_MAX_INDIVIDUAL_UNITS. Read by the DLL via
+		# getBugOptionSTRING("MainInterface__...") in SelfMod.cpp::refreshPlotHelp().
+		# Max-units applies on options-close (read per-tooltip); width takes
+		# effect only on reload (the EXE caches the help-box width at interface
+		# load), so its help text tells the user a reload is needed.
+		self.addLabel(screen, panel, "PlotTooltip", "Plot Tooltip:")
+		# Three columns: labels | edits | spacer. The column hbox is
+		# HPREFERREDEXPANDING, so without a spacer the leftover width is dumped
+		# into the last (edit) column and stretches the boxes wide enough to
+		# overflow the tab. Making the empty third column the expanding one soaks
+		# up that slack, leaving the labels and edits at their content width.
+		left, mid, right = self.addThreeColumnLayout(screen, panel, "PlotTooltipCols")
+		self.addNarrowTextEdit(screen, left, mid, "MainInterface__PlotHelpWidth")
+		self.addNarrowTextEdit(screen, left, mid, "MainInterface__PlotHelpMaxIndividualUnits")
+		screen.setLayoutFlag(right, "LAYOUT_SIZE_HPREFERREDEXPANDING")
 
 	def createInfoPanePanel(self, screen, panel):
 		self.addLabel(screen, panel, "InfoPane", "Unit/Stack Info:")

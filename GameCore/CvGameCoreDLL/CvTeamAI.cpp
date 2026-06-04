@@ -2836,7 +2836,7 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 		
 		if (isAVassal())
 		{
-			if (3*iVassalPower > 2*iAveragePower) // If we're already a vassal, we can stay one a while longer
+			if (iVassalPower > iAveragePower) // If we're already a vassal, we can stay one a while longer.
 			{
 				return DENIAL_POWER_US;
 			}
@@ -2918,7 +2918,9 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 
 		AttitudeTypes eAttitude = AI_getAttitude(eTeam, false);
 
-		AttitudeTypes eModifiedAttitude = CvPlayerAI::AI_getAttitudeFromValue(AI_getAttitudeVal(eTeam, false) + iAttitudeModifier);
+		// Once already a vassal, tolerate a slightly worse attitude before breaking off (hysteresis on the attitude gate).
+		int iVassalStayBuffer = isAVassal() ? GC.getDefineINT("VASSAL_STAY_ATTITUDE_BUFFER") : 0;
+		AttitudeTypes eModifiedAttitude = CvPlayerAI::AI_getAttitudeFromValue(AI_getAttitudeVal(eTeam, false) + iAttitudeModifier + iVassalStayBuffer);
 
 		// MOD - START - Cached Team Members (poyuzhe)
 		for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
@@ -3226,6 +3228,80 @@ int CvTeamAI::AI_getRivalAirPower( ) const
 	return iEnemyAirPower + iRivalAirPower / std::max(1, iTeamCount);
 }
 
+// RI: pressured-peace helpers. This one is a simple power check.
+bool CvTeamAI::AI_enemyIsMuchStronger(TeamTypes eEnemy) const
+{
+	return 100 * getPower(true) <= 80 * GET_TEAM(eEnemy).getPower(true);
+}
+
+// This one checks if we're actually fighting a more powerful enemy; used to check and try ending other wars
+bool CvTeamAI::AI_isFightingStrongerEnemy() const
+{
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		const CvTeam& kEnemy = GET_TEAM((TeamTypes)iI);
+		if (iI != getID() && isAtWar((TeamTypes)iI) && kEnemy.isAlive() && !kEnemy.isMinorCiv()
+			&& AI_enemyIsMuchStronger((TeamTypes)iI))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// This one understands how MUCH of a threat this more powerful neighbour is, based on our relationship
+bool CvTeamAI::AI_isThreateningPower(TeamTypes eTeam) const
+{
+	int iThresholdPercent; // threat if our power <= iThresholdPercent% of theirs
+	if (isAtWar(eTeam))
+	{
+		iThresholdPercent = 100; // already shooting: equal-or-stronger is a threat
+	}
+	else
+	{
+		switch (AI_getAttitude(eTeam))
+		{
+		case ATTITUDE_FURIOUS:  iThresholdPercent = 100; break;
+		case ATTITUDE_ANNOYED:  iThresholdPercent = 80;  break;
+		case ATTITUDE_CAUTIOUS: iThresholdPercent = 65;  break;
+		default: return false; // pleased / friendly: not a threat
+		}
+	}
+	return 100 * getPower(true) <= iThresholdPercent * GET_TEAM(eTeam).getPower(true);
+}
+
+// And here we ultimately decide if we're currently afraid of anyone
+bool CvTeamAI::AI_isThreatenedByStrongerPower() const
+{
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		const CvTeam& kThreat = GET_TEAM((TeamTypes)iI);
+		if (iI != getID() && kThreat.isAlive() && !kThreat.isMinorCiv()
+			&& isHasMet((TeamTypes)iI)
+			&& !isVassal((TeamTypes)iI) && !kThreat.isVassal(getID())
+			&& AI_isThreateningPower((TeamTypes)iI))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// This is a sanity check so that we don't sign pacts with half the world the moment we're afraid : full (2) at 0 pacts, halved (1) at 1, none (0) at 2+
+int CvTeamAI::AI_threatPactRelaxation() const
+{
+	if (!AI_isThreatenedByStrongerPower())
+	{
+		return 0;
+	}
+	switch (getDefensivePactCount())
+	{
+	case 0: return 2;  // full effect
+	case 1: return 1;  // -50%
+	default: return 0; // 2+ pacts: no effect
+	}
+}
+
 // K-Mod
 bool CvTeamAI::AI_refusePeace(TeamTypes ePeaceTeam) const
 {
@@ -3281,6 +3357,12 @@ bool CvTeamAI::AI_acceptSurrender( TeamTypes eSurrenderTeam ) const
 	}
 
 	if( !isAtWar(eSurrenderTeam) )
+	{
+		return true;
+	}
+
+	// RI: when pressured by a much stronger enemy, accept peace/capitulation from non-threat enemies.
+	if (AI_isFightingStrongerEnemy() && !AI_enemyIsMuchStronger(eSurrenderTeam))
 	{
 		return true;
 	}
@@ -3783,6 +3865,12 @@ DenialTypes CvTeamAI::AI_makePeaceTrade(TeamTypes ePeaceTeam, TeamTypes eTeam) c
 	if (!canChangeWarPeace(ePeaceTeam))
 	{
 		return DENIAL_VASSAL;
+	}
+
+	// RI: when pressured by a much stronger enemy, don't refuse peace with our other (non-threat) war enemies.
+	if (AI_isFightingStrongerEnemy() && !AI_enemyIsMuchStronger(ePeaceTeam))
+	{
+		return NO_DENIAL;
 	}
 
 	if (AI_endWarVal(ePeaceTeam) > (GET_TEAM(ePeaceTeam).AI_endWarVal(getID()) * 2))
@@ -4377,12 +4465,15 @@ DenialTypes CvTeamAI::AI_defensivePactTrade(TeamTypes eTeam) const
 		return DENIAL_WORST_ENEMY;
 	}
 
+	// RI: if feeling threatened and not having any pacts, go shopping for some. If we already have some, relax and don't feel threatened.
+	int iThreatRelax = AI_isThreateningPower(eTeam) ? 0 : AI_threatPactRelaxation();
+
 	eAttitude = AI_getAttitude(eTeam);
 
 	// MOD - START - Cached Team Members (poyuzhe)
 	for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
 	{
-		if (eAttitude <= GC.getLeaderHeadInfo(GET_PLAYER(*it).getPersonalityType()).getDefensivePactRefuseAttitudeThreshold())
+		if ((int)eAttitude <= (int)GC.getLeaderHeadInfo(GET_PLAYER(*it).getPersonalityType()).getDefensivePactRefuseAttitudeThreshold() - iThreatRelax)
 		{
 			return DENIAL_ATTITUDE;
 		}

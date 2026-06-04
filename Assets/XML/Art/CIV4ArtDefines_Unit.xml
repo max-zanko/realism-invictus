@@ -5707,7 +5707,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SKIRMISHER_AUSTRONESIA</Type>
-			<Button>Art/Interface/Buttons/Units/skirmisher.dds</Button>
+			<Button>Art/Interface/Buttons/Units/skirmisher_asian.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -5827,7 +5827,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SKIRMISHER_CELTIC_MEDIEVAL</Type>
-			<Button>Art/Interface/Buttons/Units/skirmisher.dds</Button>
+			<Button>Art/Interface/Buttons/Units/skirmisher_western.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -5851,7 +5851,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SKIRMISHER_ASIAN</Type>
-			<Button>Art/Interface/Buttons/Units/skirmisher.dds</Button>
+			<Button>Art/Interface/Buttons/Units/skirmisher_asian.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -5875,7 +5875,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SKIRMISHER_INDIAN</Type>
-			<Button>Art/Interface/Buttons/Units/skirmisher.dds</Button>
+			<Button>Art/Interface/Buttons/Units/skirmisher_asian.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -5923,7 +5923,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SKIRMISHER_ENGLAND</Type>
-			<Button>Art/Interface/Buttons/Units/skirmisher.dds</Button>
+			<Button>Art/Interface/Buttons/Units/skirmisher_western.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -5971,7 +5971,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SKIRMISHER_WESTERN</Type>
-			<Button>Art/Interface/Buttons/Units/skirmisher.dds</Button>
+			<Button>Art/Interface/Buttons/Units/skirmisher_western.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -5995,7 +5995,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SKIRMISHER_WESTERN_MEDIEVAL</Type>
-			<Button>Art/Interface/Buttons/Units/skirmisher.dds</Button>
+			<Button>Art/Interface/Buttons/Units/skirmisher_western.dds</Button>
 			<fScale>0.44</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -31626,7 +31626,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KNIGHT_CHINA</Type>
-			<Button>Art/Interface/Buttons/Units/Knight_korea.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Knight_china.dds</Button>
 			<fScale>0.42</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -31650,7 +31650,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KNIGHT_SOUTH_CHINA</Type>
-			<Button>Art/Interface/Buttons/Units/Knight_korea.dds</Button>
+			<Button>Art/Interface/Buttons/Units/Knight_china.dds</Button>
 			<fScale>0.42</fScale>
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
@@ -38516,7 +38516,7 @@
 			<Type>ART_DEF_UNIT_RAM</Type>
 			<Button>Art/Interface/Buttons/Units/ram_improved.dds</Button>
 			<fScale>0.50</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LS_Ram/ram.nif</NIF>

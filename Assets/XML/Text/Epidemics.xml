@@ -61,33 +61,33 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GLOBAL_EPIDEMIC_MODIFIER</Tag>
-		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in All Cities</English>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in allen St&#228;dten</German>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change %s2 in All Cities</English>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change %s2 in allen St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GLOBAL_EPIDEMIC_MODIFIER</Tag>
-		<English>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in All Cities</English>
-		<German>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in allen St&#228;dten</German>
+		<English>[ICON_BULLET]%s1_change %s2 in All Cities</English>
+		<German>[ICON_BULLET]%s1_change %s2 in allen St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_EPIDEMIC_MODIFIER</Tag>
-		<English>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in the city</English>
-		<German>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in der Stadt</German>
+		<English>[ICON_BULLET]%s1_change %s2 in the city</English>
+		<German>[ICON_BULLET]%s1_change %s2 in der Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FEATURE_EPIDEMIC</Tag>
-		<English>[NEWLINE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in nearby cities</English>
-		<German>[NEWLINE][ICON_BULLET]%s1_change [ICON_EPIDEMIC] in der n&#228;chsten Stadt</German>
+		<English>[NEWLINE][ICON_BULLET]%s1_change %s2 in nearby cities</English>
+		<German>[NEWLINE][ICON_BULLET]%s1_change %s2 in der n&#228;chsten Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_EPIDEMIC_MODIFIER</Tag>
-		<English>[ICON_BULLET]%s1_change [ICON_EPIDEMIC] in nearby cities</English>
-		<German>[ICON_BULLET]%s1 [ICON_EPIDEMIC] in der n&#228;chsten Stadt</German>
+		<English>[ICON_BULLET]%s1_change %s2 in nearby cities</English>
+		<German>[ICON_BULLET]%s1 %s2 in der n&#228;chsten Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_EPIDEMIC_MODIFIER</Tag>
-		<English>[ICON_BULLET]%s1 [ICON_EPIDEMIC]</English>
-		<German>[ICON_BULLET]%s1 [ICON_EPIDEMIC]</German>
+		<English>[ICON_BULLET]%s1 %s2</English>
+		<German>[ICON_BULLET]%s1 %s2</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_PROBABILITY</Tag>
@@ -141,57 +141,57 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_BASE_RATE</Tag>
-		<English>%s1 [ICON_EPIDEMIC] base rate</English>
+		<English>%s1 %s2 base rate</English>
 		<German>%s1%% als Grundwahrscheinlichkeit</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_UNHEALTH_RATE</Tag>
-		<English>%s1 [ICON_EPIDEMIC] from unhealthiness</English>
+		<English>%s1 %s2 from unhealthiness</English>
 		<German>%s1%% durch Krankheiten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_BUILDINGS_MODIFIER</Tag>
-		<English>%s1 [ICON_EPIDEMIC] from buildings</English>
+		<English>%s1 %s2 from buildings</English>
 		<German>%s1%% durch Geb&#228;ude</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_TERRAIN_MODIFIER</Tag>
-		<English>%s1 [ICON_EPIDEMIC] from terrain features</English>
+		<English>%s1 %s2 from terrain features</English>
 		<German>%s1%% durch Gel&#228;ndeeigenschaften</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_PLAYER_MODIFIER</Tag>
-		<English>%s1 [ICON_EPIDEMIC] from global modifiers</English>
+		<English>%s1 %s2 from global modifiers</English>
 		<German>%s1%% durch globale Einfl&#252;sse</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_TRADE_MODIFIER</Tag>
-		<English>%s1 [ICON_EPIDEMIC] from infected trade routes</English>
+		<English>%s1 %s2 from infected trade routes</English>
 		<German>%s1%% durch die Verbindung mit befallenen St&#228;dten</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_OTHER_MODIFIER</Tag>
-		<English>%s1 [ICON_EPIDEMIC] from other modifiers</English>
+		<English>%s1 %s2 from other modifiers</English>
 		<German>%s1%% durch andere Einfl&#252;sse</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_POPULATION_RATE</Tag>
-		<English>%s1 [ICON_EPIDEMIC] from population</English>
+		<English>%s1 %s2 from population</English>
 		<German>%s1%% durch Bev&#246;lkerung</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_IMPROVEMENT_MODIFIER</Tag>
-		<English>%s1 [ICON_EPIDEMIC] from improvements</English>
+		<English>%s1 %s2 from improvements</English>
 		<German>%s1%% durch Verbesserungen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_BONUS_MODIFIER</Tag>
-		<English>%s1 [ICON_EPIDEMIC] from resources</English>
+		<English>%s1 %s2 from resources</English>
 		<German>%s1%% durch Ressourcen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_EPIDEMIC_TOTAL_MODIFIERS</Tag>
-		<English>Total rate: %s1 [ICON_EPIDEMIC]</English>
+		<English>Total rate: %s1 %s2</English>
 		<German>Gesamtwert der Modifikatoren: %s1%%</German>
 	</TEXT>
 	<TEXT>

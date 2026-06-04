@@ -573,7 +573,7 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 /************************************************************************************************/
 
 	CvPlot* pLastUpgradePlot = NULL;
-	for (iPass = 0; iPass < 4; iPass++)
+	for (iPass = 0; iPass < 5; iPass++)
 	{
 		for(pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
 		{
@@ -612,6 +612,13 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 				}
 				break;
 			case 2:
+				// Warlord-led units are upgraded before other budget units
+				if (pLoopUnit->getLeaderUnitType() != NO_UNIT)
+				{
+					bValid = iStartingGold - getGold() < iUpgradeBudget;
+				}
+				break;
+			case 3:
 				/* original BTS code
 				if (pLoopUnit->cargoSpace() > 0)
 				{
@@ -630,7 +637,7 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 				}
 				
 				break;
-			case 3:
+			case 4:
 				/* original BTS code
 				bValid = true; */
 				bValid = iStartingGold - getGold() < iUpgradeBudget;
@@ -786,6 +793,59 @@ void CvPlayerAI::AI_doPeace()
 								FAssertMsg(!(GET_PLAYER((PlayerTypes)iI).isBarbarian()), "(GET_PLAYER((PlayerTypes)iI).isBarbarian()) did not return false as expected");
 								FAssertMsg(iI != getID(), "iI is not expected to be equal with getID()");
 								FAssert(GET_PLAYER((PlayerTypes)iI).getTeam() != getTeam());
+
+								// RI: if at war with a much stronger enemy, quickly get rid of all other distracting wars, even if they are going our way
+								if (GET_TEAM(getTeam()).AI_isFightingStrongerEnemy()
+									&& !GET_TEAM(getTeam()).AI_enemyIsMuchStronger(GET_PLAYER((PlayerTypes)iI).getTeam())
+									&& AI_getContactTimer((PlayerTypes)iI, CONTACT_PEACE_TREATY) == 0)
+								{
+									setTradeItem(&item, TRADE_PEACE_TREATY);
+									if (canTradeItem((PlayerTypes)iI, item, true) && GET_PLAYER((PlayerTypes)iI).canTradeItem(getID(), item, true))
+									{
+										int iPpOurValue = GET_TEAM(getTeam()).AI_endWarVal(GET_PLAYER((PlayerTypes)iI).getTeam());
+										int iPpTheirValue = GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).AI_endWarVal(getTeam());
+										// We are willing to buy the peace if needed
+										int iPpGap = std::max(0, iPpOurValue - iPpTheirValue);
+										int iPpGold = std::min(iPpGap, AI_maxGoldTrade((PlayerTypes)iI));
+
+										if (iPpGap <= iPpGold)
+										{
+											ourList.clear();
+											theirList.clear();
+											setTradeItem(&item, TRADE_PEACE_TREATY);
+											ourList.insertAtEnd(item);
+											theirList.insertAtEnd(item);
+											if (iPpGold > 0)
+											{
+												setTradeItem(&item, TRADE_GOLD, iPpGold);
+												ourList.insertAtEnd(item);
+											}
+
+											if (GET_PLAYER((PlayerTypes)iI).isHuman())
+											{
+												if (!(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
+												{
+													AI_changeContactTimer((PlayerTypes)iI, CONTACT_PEACE_TREATY, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_PEACE_TREATY));
+													pDiplo = new CvDiploParameters(getID());
+													pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_PEACE"));
+													pDiplo->setAIContact(true);
+													pDiplo->setOurOfferList(theirList);
+													pDiplo->setTheirOfferList(ourList);
+													gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+													abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
+												}
+											}
+											else
+											{
+												char szPpMsg[256];
+												sprintf(szPpMsg, "AI_doPeace(pressured): %S makes peace with %S, paying %d gold", getCivilizationDescription(0), GET_PLAYER((PlayerTypes)iI).getCivilizationDescription(0), iPpGold);
+												gDLL->logMsg("RI_AI.log", szPpMsg);
+												GC.getGameINLINE().implementDeal(getID(), (PlayerTypes)iI, &ourList, &theirList);
+											}
+											continue;
+										}
+									}
+								}
 
 								if (GET_TEAM(getTeam()).AI_getAtWarCounter(GET_PLAYER((PlayerTypes)iI).getTeam()) > 10)
 								{
@@ -20083,7 +20143,8 @@ void CvPlayerAI::AI_doDiplo()
 									{
 										if (AI_getContactTimer(((PlayerTypes)iI), CONTACT_DEFENSIVE_PACT) == 0)
 										{
-											if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_DEFENSIVE_PACT), "AI Diplo Defensive Pact") == 0)
+											if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_DEFENSIVE_PACT), "AI Diplo Defensive Pact") == 0
+													|| GET_TEAM(getTeam()).AI_threatPactRelaxation() > 0) // RI: seek security when threatened (capped by existing pacts)
 											{
 												setTradeItem(&item, TRADE_DEFENSIVE_PACT);
 

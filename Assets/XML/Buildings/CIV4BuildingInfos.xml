@@ -5904,7 +5904,7 @@
 			<Civilopedia>TXT_KEY_BUILDING_ARSENAL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_ARSENAL_ROME_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ARSENAL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_ARSENAL_ROME</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
 			<PrereqAndTechs>
 				<TechType>TECH_BLACK_POWDER</TechType>
@@ -10336,7 +10336,7 @@
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
-			<iEpidemicModifier>-15</iEpidemicModifier>
+			<iEpidemicModifier>-20</iEpidemicModifier>
 			<iHappiness>0</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
 			<iGlobalHappiness>0</iGlobalHappiness>

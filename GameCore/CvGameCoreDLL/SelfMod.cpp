@@ -1,6 +1,7 @@
 // smcpoc: New implementation file; see comment in header.
 #include "CvGameCoreDLL.h"
 #include "SelfMod.h"
+#include "CvDLLInterfaceIFaceBase.h"
 #include "CvBugOptions.h"	// getBugOptionINT — render tuning read from BUG options
 // This should arguably go in CvGameCoreDLL.h instead ...
 #include <algorithm>
@@ -13,10 +14,12 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	: m_bPlotIndicatorSizePatched(false)
 	, m_bAirMissionOpacityPatched(false)
 	, m_bBuildingRenderLayerPatched(false)
-	, m_bPlotHelpWidthPatched(false)
+	, m_pPlotHelpWidthOperand(NULL)
+	, m_iPlotHelpMaxIndividualUnits(15) // default matches former GlobalDefines value
 	, m_bCityBucketPatched(false)
 	, m_bFlagArtKeyPatched(false)
 	, m_bBridgeRouteTypePatched(false)
+	, m_bWASDScrollPatched(false)
 {
 }
 
@@ -694,43 +697,24 @@ public:
 	The civfanatics.com/threads/693581 thread reports only one occurrence of this
 	instruction in the EXE, so the two-byte validation below is sufficient, but you
 	can harden it with surrounding context bytes found via Ghidra. */
-class PlotHelpWidthPatch : RuntimePatch
+/*	Writes a single operand byte into the EXE, unprotecting the page for the
+	write and restoring its protection on destruction (RuntimePatch dtor). The
+	plot-help width operand is located once and cached by setPlotHelpWidth();
+	this just (re)writes it, so it can be re-applied live when the BUG option
+	changes. */
+class PlotHelpWidthWrite : RuntimePatch
 {
 public:
-	PlotHelpWidthPatch(int iCharUnits) : m_iCharUnits(iCharUnits) {}
+	PlotHelpWidthWrite(byte* pOperand, byte iVal) : m_pOperand(pOperand), m_iVal(iVal) {}
 	void apply() // override
 	{
-		byte const iStockVal = 0x1D;
-		byte const iNewVal = static_cast<byte>(std::max(1, std::min(m_iCharUnits, 127)));
-		if (iNewVal == iStockVal)
+		if (!unprotectPage(reinterpret_cast<LPVOID>(m_pOperand), 1))
 			return;
-
-		byte* pInstr = NULL;
-		uint const aInstrAddresses[] = { 0x00559A91, 0x0055AD51 };
-		for (int i = 0; i < ARRAYSIZE(aInstrAddresses); i++)
-		{
-			byte* p = reinterpret_cast<byte*>(aInstrAddresses[i]);
-			if (p[0] == 0x6A && p[1] == iStockVal)
-			{
-				pInstr = p;
-				break;
-			}
-		}
-		if (pInstr == NULL)
-		{
-			FErrorMsg("PlotHelpWidthPatch: could not locate push instruction");
-			return;
-		}
-		if (!unprotectPage(reinterpret_cast<LPVOID>(pInstr + 1), 1))
-			return;
-		pInstr[1] = iNewVal;
-		char szMsg[128];
-		sprintf(szMsg, "PlotHelpWidthPatch: patched 0x1D -> 0x%02X at 0x%p",
-				iNewVal, pInstr + 1);
-		gDLL->logMsg("SelfMod.log", szMsg);
+		*m_pOperand = m_iVal;
 	}
 private:
-	int m_iCharUnits;
+	byte* m_pOperand;
+	byte m_iVal;
 };
 
 /*	DAT_00c8a5d0 holds the render bucket index used for city geometry.
@@ -1168,16 +1152,87 @@ void Civ4BeyondSwordMods::patchBuildingRenderLayer()
 }
 
 
-void Civ4BeyondSwordMods::patchPlotHelpWidth()
+void Civ4BeyondSwordMods::setPlotHelpWidth(int iCharUnits)
 {
-	if (m_bPlotHelpWidthPatched)
+	byte const iNewVal = static_cast<byte>(std::max(1, std::min(iCharUnits, 127)));
+	/*	Locate the push-imm operand once (the valid address is EXE-version
+		dependent), then cache it. Match the stock instruction (push 0x1D) so we
+		only ever patch the right site; afterwards we reuse the cached address. */
+	if (m_pPlotHelpWidthOperand == NULL)
+	{
+		byte const iStockVal = 0x1D;
+		uint const aInstrAddresses[] = { 0x00559A91, 0x0055AD51 };
+		for (int i = 0; i < ARRAYSIZE(aInstrAddresses); i++)
+		{
+			byte* p = reinterpret_cast<byte*>(aInstrAddresses[i]);
+			if (p[0] == 0x6A && p[1] == iStockVal)
+			{
+				m_pPlotHelpWidthOperand = p + 1;
+				break;
+			}
+		}
+		if (m_pPlotHelpWidthOperand == NULL)
+		{
+			FErrorMsg("setPlotHelpWidth: could not locate push instruction");
+			return;
+		}
+	}
+	if (*m_pPlotHelpWidthOperand == iNewVal)
 		return;
-	m_bPlotHelpWidthPatched = true;
-	int const iCharUnits = GC.getDefineINT("PLOT_HELP_WIDTH");
-	if (iCharUnits <= 0)
-		return;
-	PlotHelpWidthPatch patch(iCharUnits);
+	PlotHelpWidthWrite patch(m_pPlotHelpWidthOperand, iNewVal);
 	patch.apply();
+	char szMsg[128];
+	sprintf(szMsg, "setPlotHelpWidth: operand -> 0x%02X at 0x%p",
+			iNewVal, m_pPlotHelpWidthOperand);
+	gDLL->logMsg("SelfMod.log", szMsg);
+}
+
+
+/*	Parses a strictly-numeric positive integer from a plot-help BUG option
+	string, returning iEngineDefault for any "nonsense" input — empty,
+	non-digit characters, leading/trailing junk, a non-positive value, or an
+	absurdly large one. (atoi is too lenient: "abc" -> 0, "48xyz" -> 48.)
+	Surrounding whitespace is tolerated. */
+static int parsePlotHelpInt(const char* s, int iEngineDefault)
+{
+	while (*s == ' ' || *s == '\t')
+		s++;
+	if (*s < '0' || *s > '9') // must start with a digit
+		return iEngineDefault;
+	int iVal = 0;
+	while (*s >= '0' && *s <= '9')
+	{
+		iVal = iVal * 10 + (*s - '0');
+		if (iVal > 100000) // absurd -> nonsense
+			return iEngineDefault;
+		s++;
+	}
+	while (*s == ' ' || *s == '\t')
+		s++;
+	if (*s != '\0') // trailing junk after the number
+		return iEngineDefault;
+	if (iVal <= 0)
+		return iEngineDefault;
+	return iVal;
+}
+
+
+void Civ4BeyondSwordMods::refreshPlotHelp()
+{
+	/*	Plot-help (tile hover) tunables, formerly the GlobalDefines
+		PLOT_HELP_WIDTH / PLOT_HELP_MAX_INDIVIDUAL_UNITS, now BUG options on the
+		General options tab. Stored as strings (text edits); nonsense input
+		reverts to the engine default (stock EXE width 29; original
+		plot-summary cap 15) rather than applying garbage. The shipping mod
+		values (config default= 48 / 15) are used when an option is absent. */
+	int const kWidthEngineDefault = 29;    // stock BtS push operand (0x1D)
+	int const kMaxUnitsEngineDefault = 15; // original "up to 15" cap
+
+	CvString sWidth = getBugOptionSTRING("MainInterface__PlotHelpWidth", "48");
+	setPlotHelpWidth(parsePlotHelpInt(sWidth.c_str(), kWidthEngineDefault));
+
+	CvString sMaxUnits = getBugOptionSTRING("MainInterface__PlotHelpMaxIndividualUnits", "15");
+	m_iPlotHelpMaxIndividualUnits = parsePlotHelpInt(sMaxUnits.c_str(), kMaxUnitsEngineDefault);
 }
 
 
@@ -1223,6 +1278,131 @@ void Civ4BeyondSwordMods::patchBridgeRouteType()
 	m_bBridgeRouteTypePatched = true;
 	BridgeRouteTypePatch patch;
 	patch.apply();
+}
+
+
+/*	WASD camera scroll.  This EXE reads the keyboard via plain Windows
+	messages - no DirectInput, no Raw Input, and the scroll does not poll
+	GetKeyState/GetAsyncKeyState (all verified at runtime).  So we subclass
+	the game window and translate bare W/A/S/D key messages into arrow-key
+	messages, upstream of the engine's FInputDevice/scroll plumbing; the
+	engine then scrolls natively (smooth) while WASD are held.
+
+	Gated so it never interferes: skipped when any Ctrl/Alt/Shift is held
+	(Ctrl+W WorldBuilder, Shift+S, etc. survive) and when an edit widget or
+	popup has focus (so W/A/S/D still type into city/save names). */
+static WNDPROC g_pOrigWndProc = NULL;
+static bool g_bWndDiag = false;
+
+static int wasdToArrowVK(int vk)
+{
+	switch (vk)
+	{
+		case 'W': return VK_UP;
+		case 'A': return VK_LEFT;
+		case 'S': return VK_DOWN;
+		case 'D': return VK_RIGHT;
+	}
+	return 0;
+}
+
+static UINT arrowScanCode(int arrowVK)
+{
+	switch (arrowVK)
+	{
+		case VK_UP:    return 0x48;
+		case VK_DOWN:  return 0x50;
+		case VK_LEFT:  return 0x4B;
+		case VK_RIGHT: return 0x4D;
+	}
+	return 0;
+}
+
+static bool anyModifierDown()
+{
+	return ((GetKeyState(VK_CONTROL) & 0x8000) != 0)
+		|| ((GetKeyState(VK_MENU)    & 0x8000) != 0)
+		|| ((GetKeyState(VK_SHIFT)   & 0x8000) != 0);
+}
+
+static bool uiWantsKeys()   // true => leave WASD alone (text entry / popup)
+{
+	if (gDLL == NULL)
+		return true;
+	CvDLLInterfaceIFaceBase* pUI = gDLL->getInterfaceIFace();
+	if (pUI == NULL)
+		return true;
+	return pUI->isFocused() || pUI->isPopupUp();
+}
+
+static LRESULT CALLBACK WASDWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+	if (msg == WM_KEYDOWN || msg == WM_KEYUP)
+	{
+		int arrowVK = wasdToArrowVK((int)wParam);
+		if (arrowVK != 0 && !anyModifierDown() && !uiWantsKeys())
+		{
+			if (!g_bWndDiag)
+			{ g_bWndDiag = true; gDLL->logMsg("SelfMod.log", "WASDScroll: WndProc translating WASD->arrow"); }
+			LPARAM lp = (lParam & 0x0000FFFF)
+					  | ((LPARAM)arrowScanCode(arrowVK) << 16)
+					  | ((LPARAM)1 << 24)
+					  | (lParam & 0xE0000000);
+			return CallWindowProc(g_pOrigWndProc, hWnd, msg, (WPARAM)arrowVK, lp);
+		}
+	}
+	else if (msg == WM_CHAR)
+	{
+		int c = (int)wParam;
+		if ((c == 'w' || c == 'a' || c == 's' || c == 'd' ||
+			 c == 'W' || c == 'A' || c == 'S' || c == 'D')
+				&& !anyModifierDown() && !uiWantsKeys())
+			return 0;	// swallow the stray char paired with a translated key
+	}
+	return CallWindowProc(g_pOrigWndProc, hWnd, msg, wParam, lParam);
+}
+
+static BOOL CALLBACK findMainWindowProc(HWND hWnd, LPARAM lParam)
+{
+	DWORD pid = 0;
+	GetWindowThreadProcessId(hWnd, &pid);
+	if (pid == GetCurrentProcessId() && IsWindowVisible(hWnd)
+			&& GetWindow(hWnd, GW_OWNER) == NULL)
+	{
+		*(HWND*)lParam = hWnd;
+		return FALSE;
+	}
+	return TRUE;
+}
+
+void Civ4BeyondSwordMods::patchWASDScroll()
+{
+	if (m_bWASDScrollPatched)
+		return;
+
+	HWND hWnd = NULL;
+	EnumWindows(findMainWindowProc, (LPARAM)&hWnd);
+	if (hWnd == NULL)
+		hWnd = GetActiveWindow();
+
+	char szMsg[256];
+	if (hWnd == NULL)
+	{
+		gDLL->logMsg("SelfMod.log", "WASDScroll: game window not found; will retry");
+		return;	// not latched - retry on a later setScreenDimensions
+	}
+
+	WNDPROC pOrig = (WNDPROC)SetWindowLongPtr(hWnd, GWLP_WNDPROC, (LONG_PTR)WASDWndProc);
+	if (pOrig == NULL)
+	{
+		sprintf(szMsg, "WASDScroll: SetWindowLongPtr FAILED (err %lu)", GetLastError());
+		gDLL->logMsg("SelfMod.log", szMsg);
+		return;
+	}
+	g_pOrigWndProc = pOrig;
+	m_bWASDScrollPatched = true;
+	sprintf(szMsg, "WASDScroll: subclassed window 0x%p (orig proc 0x%p)", hWnd, pOrig);
+	gDLL->logMsg("SelfMod.log", szMsg);
 }
 
 
@@ -2141,6 +2321,12 @@ void Civ4BeyondSwordMods::setUIFlagKey(bool bUI)
 	{ char szCtx[64];
 	  sprintf(szCtx, "setUIFlagKey: context -> %d", bUI ? 1 : 0);
 	  gDLL->logMsg("SelfMod.log", szCtx); }
+
+	/*	Re-read the plot-help BUG options here (HUD redraw / options-close
+		cadence) so changes on the General options tab apply live without a
+		restart. Independent of the D3D9 hooks below — the width write is a cheap
+		CPU byte patch. */
+	refreshPlotHelp();
 
 	void* const pDev = getD3DDevice();
 	if (!g_bHooksInstalled && pDev != NULL)

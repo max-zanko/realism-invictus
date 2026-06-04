@@ -3149,6 +3149,28 @@ void CvUnitAI::AI_attackCityMove()
 		}
 	}
 
+	// MOD - START - Realism: a count-sized stack isn't truly "ready" if it can't realistically take the city it is mustering against. Compare it to the area's target city using the same
+	// post-bombard estimate the assault logic uses (so it's bombard-aware -- a siege-poor stack gets no wall credit and is correctly judged not ready vs a fortified city, while no fortified-city
+	// deadlock arises for a siege-capable one). Require at least ~2/3 of the attack ratio; full ratio is only reached after bombarding at the gate, so a fraction here leaves room for that. Below it,
+	// the stack stays in defensive/massing posture instead of marching out underpowered to be slaughtered. Barb-hunting and target-less operations keep the plain count-based readiness.
+	if (bReadyToAttack && !bHuntBarbs)
+	{
+		CvCity* pReadyTarget = area()->getTargetCity(getOwnerINLINE());
+		if (pReadyTarget != NULL && pReadyTarget->area() == area())
+		{
+			int iReadyCompare = getGroup()->AI_compareStacks(pReadyTarget->plot(), true);
+			int iReadyBombardTurns = getGroup()->getBombardTurns(pReadyTarget);
+			int iReadyDefMod = pReadyTarget->getDefenseModifier(false);
+			int iReadyReducedMod = iReadyDefMod * std::min(20, iReadyBombardTurns) / 20;
+			int iReadyBase = 210 + (pReadyTarget->plot()->isHills() ? GC.getHILLS_EXTRA_DEFENSE() : 0);
+			iReadyCompare = iReadyCompare * iReadyBase / std::max(1, iReadyBase + iReadyReducedMod - iReadyDefMod);
+
+			if (3 * iReadyCompare < 2 * GC.getBBAI_ATTACK_CITY_STACK_RATIO()) // below ~2/3 of the attack ratio
+				bReadyToAttack = false;
+		}
+	}
+	// MOD - END - Realism
+
 	// K-Mod. Try to be consistent in our usage of move flags, so that we don't cause unnecessary pathfinder resets.
 	int iMoveFlags = MOVE_AVOID_ENEMY_WEIGHT_2 | (bReadyToAttack ? MOVE_ATTACK_STACK | MOVE_DECLARE_WAR : 0);
 
@@ -3216,6 +3238,24 @@ void CvUnitAI::AI_attackCityMove()
 		}
 	}
 
+	// RI: Decide whether sitting in enemy territory is justified, or whether we should pull back. Camping is only worthwhile while we actually wait for nearby actual reinforcements (not abstract "when we build some"), and only with a healthy stack.
+	int iInboundReinforcements;
+	{
+		MissionAITypes eReinforceMissionAI = MISSIONAI_GROUP;
+		iInboundReinforcements = kOwner.AI_unitTargetMissionAIs(this, &eReinforceMissionAI, 1, getGroup(), 4); // within 4 turns
+	}
+	int iHurtCount = 0;
+	for (CLLNode<IDInfo>* pHurtNode = getGroup()->headUnitNode(); pHurtNode != NULL; pHurtNode = getGroup()->nextUnitNode(pHurtNode))
+	{
+		if (::getUnit(pHurtNode->m_data)->getDamage() > 0)
+			iHurtCount++;
+	}
+	bool bReinforcementsInbound = (iInboundReinforcements >= 2 || 3 * iInboundReinforcements >= getGroup()->getNumUnits());
+	bool bStackHurt = (3 * iHurtCount >= getGroup()->getNumUnits()); // a third or more of the stack wounded
+	// Pull back unless help is close AND we're in shape to hold. Damaged stacks always go home to heal.
+	bool bShouldRetreat = (!bReinforcementsInbound || bStackHurt);
+	bool bAbandonSiege = bReadyToAttack && bShouldRetreat;
+
 	bool bTargetTooStrong = false; // K-Mod. This is used to prevent the AI from oscillating between moving to attack moving to pillage.
 	int iStepDistToTarget = MAX_INT;
 	// Note. I've rearranged some parts of the code below, sometimes without comment.
@@ -3275,6 +3315,15 @@ void CvUnitAI::AI_attackCityMove()
 					return;
 				}	
 
+				// RI: if we're nowhere near the fighting shape, don't sit around waiting to be slaughtered, but just pull back to our territory
+				if (!bReadyToAttack && !bReinforcementsInbound && 2 * iComparePostBombard < iAttackRatio)
+				{
+					if (AI_moveToStagingCity())
+						return;
+					if (AI_retreatToCity())
+						return;
+				}
+
 				FAssert(getDomainType() == DOMAIN_LAND);
 				int iOurOffense = kOwner.AI_localAttackStrength(plot(), getTeam(), DOMAIN_LAND, 1, false);
 				int iEnemyOffense = kOwner.AI_localAttackStrength(plot(), NO_TEAM, DOMAIN_LAND, 2, false);
@@ -3289,12 +3338,11 @@ void CvUnitAI::AI_attackCityMove()
 
 					if (iAttackRatio/2 > iComparePostBombard && 4*iEnemyOffense/5 > kOwner.AI_localDefenceStrength(plot(), getTeam()))
 					{
-						// we don't have anywhere near enough attack power, and we are in serious danger.
-						// unfortunately, if we are "bReadyToAttack", we'll probably end up coming straight back here...
-						if (!bReadyToAttack && AI_retreatToCity())
-						{	
+						// we don't have anywhere near enough attack power, and we are in serious danger. Which means we definitely shouldn't stick around
+						if ((!bReadyToAttack || bShouldRetreat) && AI_retreatToCity())
+						{
 							return;
-						}	
+						}
 					}
 					if (getGroup()->AI_getMissionAIType() == MISSIONAI_PILLAGE && plot()->defenseModifier(getTeam(), false) > 0)
 					{
@@ -3305,7 +3353,8 @@ void CvUnitAI::AI_attackCityMove()
 						}
 					}
 
-					if (AI_choke(2, true, iMoveFlags))
+					// RI: only dig in on defensive ground if reinforcements are actually on the way.
+					if (!bAbandonSiege && AI_choke(2, true, iMoveFlags))
 					{
 						return;
 					}
@@ -3479,14 +3528,16 @@ void CvUnitAI::AI_attackCityMove()
 				return;
 		}
 
-		// choke the city.
-		if (iStepDistToTarget <= 2 && AI_choke(1, false, iMoveFlags))
-			return;
+		// choke the city -- only worthwhile if we mean to stay (reinforcements inbound, stack healthy).
+		if (!bAbandonSiege)
+		{
+			if (iStepDistToTarget <= 2 && AI_choke(1, false, iMoveFlags))
+				return;
 
-		// if we're already standing right next to the city, then goToTargetCity can fail
-		// - and we might end up doing something stupid instead. So try again to choke.
-		if (iStepDistToTarget <= 1 && AI_choke(3, false, iMoveFlags))
-			return;
+			// if we're already standing right next to the city, then goToTargetCity can fail - and we might end up doing something stupid instead. So try again to choke.
+			if (iStepDistToTarget <= 1 && AI_choke(3, false, iMoveFlags))
+				return;
+		}
 	}
 
 	// one more thing. Sometimes a single step can cause the AI to change its target city;
@@ -3568,6 +3619,18 @@ void CvUnitAI::AI_attackCityMove()
 				return;
 			}
 			// K-Mod end
+
+			// MOD - RI: also wait briefly for a drafted medic to catch up, especially since we're likely still in the mustering city anyway
+			if (iMaxWaitTurns > 0)
+			{
+				MissionAITypes eMedicMission = MISSIONAI_SHADOW;
+				if (kOwner.AI_unitTargetMissionAIs(this, &eMedicMission, 1, getGroup(), iMaxWaitTurns) > 0
+					&& healRate(plot(), false, true) <= 0)
+				{
+					getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_GROUP);
+					return;
+				}
+			}
 		}
 		else
 		{
@@ -3755,7 +3818,12 @@ void CvUnitAI::AI_attackCityMove()
 					if (bTargetTooStrong && iStepDistToTarget == 1)
 					{
 						// we're standing outside the city already, but we can't capture it and we can't pillage or choke it.
-						// I guess we'll just wait for reinforcements to arrive.
+						// RI: don't do the annoying thing where you just sit there glaring menacingly
+						if (bAbandonSiege && AI_retreatToCity())
+							return;
+						// Reinforcements are close: hold, but loot something rather than sit idle.
+						if (AI_pillageRange(2, 0, iMoveFlags))
+							return;
 						if (AI_safety())
 							return;
 						getGroup()->pushMission(MISSION_SKIP);
@@ -5590,16 +5658,217 @@ void CvUnitAI::AI_scientistMove()
 }
 
 
+// MOD - RI: group-centric medic drafting. Rather than each general grabbing its nearest stack (assignment then depends on unit-processing order), each qualifying offensive stack "drafts" the
+// closest AVAILABLE medic-general. This general acts only if it's that closest one for some stack; otherwise it defers, so the nearest general wins regardless of processing order. Distance is cheap
+// step-distance; the actual move still paths with MOVE_IGNORE_DANGER.
+bool CvUnitAI::AI_medicDraftAndShadow(int iMaxPath)
+{
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iLoop;
+
+	// Available medic-generals: reserved half, heal-capable, NOT already escorting a forward stack.
+	// A general on home city-defense counts as available (assault outranks garrison duty); one already shadowing a deployed stack does not (assault stacks don't steal each other's medics).
+	std::vector<CvUnit*> aMedics;
+	for (CvUnit* pU = kOwner.firstUnit(&iLoop); pU != NULL; pU = kOwner.nextUnit(&iLoop))
+	{
+		if (pU->AI_getUnitAIType() != UNITAI_GENERAL)
+			continue;
+		if (pU->getSameTileHeal() <= 0 && pU->getAdjacentTileHeal() <= 0)
+			continue;
+		if (((CvUnitAI*)pU)->AI_getBirthmark() % 2 != 0)
+			continue;
+		if (pU->getGroup()->AI_getMissionAIType() == MISSIONAI_SHADOW && pU->plot()->getTeam() != pU->getTeam())
+			continue; // already escorting a forward stack
+		aMedics.push_back(pU);
+	}
+
+	CvUnit* pBestTarget = NULL;
+	int iBestDist = MAX_INT;
+	for (CvSelectionGroup* pGroup = kOwner.firstSelectionGroup(&iLoop); pGroup != NULL; pGroup = kOwner.nextSelectionGroup(&iLoop))
+	{
+		CvUnit* pHead = pGroup->getHeadUnit();
+		if (pHead == NULL)
+			continue;
+		MissionAITypes eMissionAI = pGroup->AI_getMissionAIType();
+		bool bQualifies = (eMissionAI == MISSIONAI_ASSAULT || eMissionAI == MISSIONAI_COUNTER_ATTACK || eMissionAI == MISSIONAI_CHOKE);
+		// In territory that isn't ours, a stack still consolidating (MISSIONAI_GROUP) is likely an
+		// attack stack being reinforced, and one healing (MISSIONAI_HEAL) is a hurt forward stack --
+		// both want a medic. (At home these are just mustering/resting, so they don't qualify.)
+		if (!bQualifies && (eMissionAI == MISSIONAI_GROUP || eMissionAI == MISSIONAI_HEAL) && pHead->plot()->getTeam() != getTeam())
+			bQualifies = true;
+		if (!bQualifies)
+			continue;
+		if (pGroup->baseMoves() > getGroup()->baseMoves())                          // can't keep up
+			continue;
+		if (pHead->plot()->isVisibleEnemyUnit(this))                                // enemy on its tile
+			continue;
+		if (kOwner.AI_unitTargetMissionAIs(pHead, MISSIONAI_SHADOW, getGroup()) > 0) // already has a medic
+			continue;
+
+		// Closest available medic to this stack (tie-break: lower unit id).
+		CvUnit* pClosest = NULL;
+		int iClosest = MAX_INT;
+		for (int i = 0; i < (int)aMedics.size(); i++)
+		{
+			CvUnit* pU = aMedics[i];
+			if (pU->area() != pHead->area())   // land general can't reach another landmass
+				continue;
+			int d = stepDistance(pU->getX_INLINE(), pU->getY_INLINE(), pHead->getX_INLINE(), pHead->getY_INLINE());
+			if (pClosest == NULL || d < iClosest || (d == iClosest && pU->getID() < pClosest->getID()))
+			{
+				iClosest = d;
+				pClosest = pU;
+			}
+		}
+		if (pClosest != this)   // we are not the drafted general for this stack
+			continue;
+
+		int d = stepDistance(getX_INLINE(), getY_INLINE(), pHead->getX_INLINE(), pHead->getY_INLINE());
+		if (d < iBestDist)      // among stacks we're drafted for, take the nearest
+		{
+			iBestDist = d;
+			pBestTarget = pHead;
+		}
+	}
+
+	if (pBestTarget == NULL)
+		return false;
+
+	if (atPlot(pBestTarget->plot()))
+	{
+		getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_SHADOW, NULL, pBestTarget);
+		return true;
+	}
+	if (generatePath(pBestTarget->plot(), MOVE_IGNORE_DANGER, true, NULL, iMaxPath))
+	{
+		getGroup()->pushMission(MISSION_MOVE_TO_UNIT, pBestTarget->getOwnerINLINE(), pBestTarget->getID(), MOVE_IGNORE_DANGER, false, false, MISSIONAI_SHADOW, NULL, pBestTarget);
+		return true;
+	}
+	return false;
+}
+
+
 void CvUnitAI::AI_generalMove()
 {
 	PROFILE_FUNC();
 
 	std::vector<UnitAITypes> aeUnitAITypes;
 	int iDanger = GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2);
-	
+
 	bool bOffenseWar = (area()->getAreaAIType(getTeam()) == AREAAI_OFFENSIVE);
-	
-	
+
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	int birthmark = AI_getBirthmark();
+
+	// Until ordinary units can earn a medic-type promotion, reserve half of our Great Generals to follow attack stacks as same-tile medics (using their free Medic promotion) instead of being consumed as leaders.
+	bool bUnitMedicsAvailable = false;
+	for (int iPromo = 0; iPromo < GC.getNumPromotionInfos(); iPromo++)
+	{
+		const CvPromotionInfo& kPromo = GC.getPromotionInfo((PromotionTypes)iPromo);
+		if (kPromo.isLeader() || kPromo.isTemporary())
+		{
+			// skip the GG's own leader promo and auto-applied Aid/Congestion promotions (e.g. PROMOTION_AID_FORT1 grants same-tile heal but is not a unit medic promotion)
+			continue;
+		}
+		if (kPromo.getSameTileHealChange() > 0 || kPromo.getAdjacentTileHealChange() > 0)
+		{
+			TechTypes ePrereq = (TechTypes)kPromo.getTechPrereq();
+			if (ePrereq == NO_TECH || GET_TEAM(getTeam()).isHasTech(ePrereq))
+			{
+				bUnitMedicsAvailable = true;
+				break;
+			}
+		}
+	}
+
+	// Only units that actually provide stack healing should act as roaming medics. UNITAI_GENERAL is shared with construct-only units (e.g. gladiators) that have no Medic promotion and would be useless shadowing a stack
+	bool bCanMedic = (getSameTileHeal() > 0 || getAdjacentTileHeal() > 0);
+
+	if (!bUnitMedicsAvailable && bCanMedic && !kOwner.isBarbarian() && (birthmark % 2 == 0))
+	{
+		const int iMedicRange = 25; // wide enough for a rear GG to march to a committed assault
+
+		// Retention: if we're already shadowing a stack and we're forward (not on our own/ territory), stay glued to that same unit even if its orders are no longer an explicit city assault -- UNLESS it is retreating home, in which case a faster, undefended GG is safer breaking off on its own.
+		if (getGroup()->AI_getMissionAIType() == MISSIONAI_SHADOW && plot()->getTeam() != getTeam())
+		{
+			CvUnit* pShadowed = getGroup()->AI_getMissionAIUnit();
+			if (pShadowed != NULL)
+			{
+				if (pShadowed->getGroup()->AI_getMissionAIType() == MISSIONAI_RETREAT)
+				{
+					if (AI_safety())
+					{
+						return;
+					}
+					if (AI_retreatToCity())
+					{
+						return;
+					}
+					getGroup()->pushMission(MISSION_SKIP);
+					return;
+				}
+				// keep shadowing the same unit, preserving the MISSIONAI_SHADOW tag so other medics still see this stack as already covered (iMax = 1 below)
+				if (atPlot(pShadowed->plot()))
+				{
+					getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_SHADOW, NULL, pShadowed);
+					return;
+				}
+				if (generatePath(pShadowed->plot(), 0, true, NULL, iMedicRange))
+				{
+					getGroup()->pushMission(MISSION_MOVE_TO_UNIT, pShadowed->getOwnerINLINE(), pShadowed->getID(), 0, false, false, MISSIONAI_SHADOW, NULL, pShadowed);
+					return;
+				}
+			}
+		}
+
+		// Acquire a stack that is fighting or about to fight (assault / counter-attack / choke), by group-centric drafting: each qualifying stack picks the closest AVAILABLE medic-general,
+		// and this general acts only if it is that one -- so the nearest general wins regardless of unit-processing order. (PILLAGE is excluded: often a lone suicide raider.) MOVE_IGNORE_DANGER
+		// inside lets a lone GG (canFight()==false) path through hostile ground to reach a deployed stack, which pathValid_source would otherwise forbid.
+		if (AI_medicDraftAndShadow(iMedicRange))
+		{
+			return;
+		}
+
+		// Naval invasions need medics too: embark with the assault fleet (we provide healing once the force disembarks; the land logic above re-acquires the beachhead stack).
+		if (AI_load(UNITAI_ASSAULT_SEA, MISSIONAI_LOAD_ASSAULT, UNITAI_ATTACK_CITY, -1, -1, -1, -1, MOVE_SAFE_TERRITORY, iMedicRange))
+		{
+			return;
+		}
+
+		// No assault to join: provide defensive medical support instead. iMax = 1 means a second idle medic skips a garrison that already has one and moves to a different city's stack,
+		// so medics spread across cities rather than piling into one. MISSIONAI_SHADOW is not counted as a defender, so this does not corrupt garrison/defender bookkeeping.
+		if (AI_shadow(UNITAI_CITY_DEFENSE, 1, -1, false, false, iMedicRange))
+		{
+			return;
+		}
+
+		// Still nothing to do: build if useful, else stay safe. Never lead, and do NOT use AI_moveToStagingCity here -- it parks the GG in a rear city and holds it, which prevents
+		// it from marching out to a deployed stack and causes medics to pile up in one city.
+		if (AI_construct(MAX_INT, 1, 1))
+		{
+			return;
+		}
+		if (AI_construct(3))
+		{
+			return;
+		}
+		if (AI_retreatToCity())
+		{
+			return;
+		}
+		if (AI_handleStranded())
+		{
+			return;
+		}
+		if (AI_safety())
+		{
+			return;
+		}
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
+	// MOD - END - RI
+
 	if (iDanger > 0)
 	{
 		aeUnitAITypes.clear();
@@ -5684,9 +5953,6 @@ void CvUnitAI::AI_generalMove()
 	{
 		return;
 	}
-
-	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
-	int birthmark = AI_getBirthmark();
 
 	// MOD - START - Barbarian Great General Logic
 	// Barbarians have no strategy flags and no buildings to construct, so force AI_lead() unconditionally
@@ -11677,7 +11943,7 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 
 
 // Returns true if a mission was pushed...
-bool CvUnitAI::AI_shadow(UnitAITypes eUnitAI, int iMax, int iMaxRatio, bool bWithCargoOnly, bool bOutsideCityOnly, int iMaxPath)
+bool CvUnitAI::AI_shadow(UnitAITypes eUnitAI, int iMax, int iMaxRatio, bool bWithCargoOnly, bool bOutsideCityOnly, int iMaxPath, MissionAITypes eMissionAI, int iFlags)
 {
 	PROFILE_FUNC();
 
@@ -11701,9 +11967,10 @@ bool CvUnitAI::AI_shadow(UnitAITypes eUnitAI, int iMax, int iMaxRatio, bool bWit
 				{
 					if (!(pLoopUnit->isCargo()))
 					{
-						if (pLoopUnit->AI_getUnitAIType() == eUnitAI)
+						if (eUnitAI == NO_UNITAI || pLoopUnit->AI_getUnitAIType() == eUnitAI)
 						{
-							if (pLoopUnit->getGroup()->baseMoves() <= getGroup()->baseMoves())
+							if ((eMissionAI == NO_MISSIONAI || pLoopUnit->getGroup()->AI_getMissionAIType() == eMissionAI)
+								&& pLoopUnit->getGroup()->baseMoves() <= getGroup()->baseMoves())
 							{
 								if (!bWithCargoOnly || pLoopUnit->getGroup()->hasCargo())
 								{
@@ -11726,7 +11993,7 @@ bool CvUnitAI::AI_shadow(UnitAITypes eUnitAI, int iMax, int iMaxRatio, bool bWit
 									{
 										if (!(pLoopUnit->plot()->isVisibleEnemyUnit(this)))
 										{
-											if (generatePath(pLoopUnit->plot(), 0, true, &iPathTurns, iMaxPath))
+											if (generatePath(pLoopUnit->plot(), iFlags, true, &iPathTurns, iMaxPath))
 											{
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      12/08/08                                jdog5000      */
@@ -11772,7 +12039,7 @@ bool CvUnitAI::AI_shadow(UnitAITypes eUnitAI, int iMax, int iMaxRatio, bool bWit
 		}
 		else
 		{
-			getGroup()->pushMission(MISSION_MOVE_TO_UNIT, pBestUnit->getOwnerINLINE(), pBestUnit->getID(), 0, false, false, MISSIONAI_SHADOW, NULL, pBestUnit);
+			getGroup()->pushMission(MISSION_MOVE_TO_UNIT, pBestUnit->getOwnerINLINE(), pBestUnit->getID(), iFlags, false, false, MISSIONAI_SHADOW, NULL, pBestUnit);
 			return true;
 		}
 	}
@@ -11849,10 +12116,8 @@ bool CvUnitAI::AI_omniGroup(UnitAITypes eUnitAI, int iMaxGroup, int iMaxOwnUnitA
 							&& (!bIgnoreBusyTransports || !pLoopGroup->hasCargo() || (pLoopGroup->AI_getMissionAIType() != MISSIONAI_ASSAULT && pLoopGroup->AI_getMissionAIType() != MISSIONAI_REINFORCE))
 							&& (iMinUnitAI == -1 || pLoopGroup->countNumUnitAIType(eUnitAI) >= iMinUnitAI)
 							&& (iMaxOwnUnitAI == -1 || (bMergeGroups ? std::max(0, getGroup()->countNumUnitAIType(AI_getUnitAIType()) - 1) : 0) + pLoopGroup->countNumUnitAIType(AI_getUnitAIType()) <= iMaxOwnUnitAI + (bStackOfDoom ? AI_stackOfDoomExtra() : 0))
-							// MOD - START - Congestion
-							// TODO: Consider re-implementing this
-							// NOTE: Add a check for getUnitCombatType() != NO_UNITCOMBAT to prevent non-military units from being hampered
-							// if ((iMaxGroup == -1) || ((pLoopGroup->getNumUnits() + GET_PLAYER(getOwnerINLINE()).AI_unitTargetMissionAIs(pLoopUnit, MISSIONAI_GROUP, getGroup())) <=  std::min(iUncrowdedStackSize,(iMaxGroup + ((bStackOfDoom) ? AI_stackOfDoomExtra() : 0)))))
+							// MOD - START - Congestion (RI): weigh stack congestion when merging
+							&& AI_allowCongestionMerge(pPlot)
 							// MOD - END - Congestion
 							&& (iMaxGroup == -1 || (bMergeGroups ? getGroup()->getNumUnits() - 1 : 0) + pLoopGroup->getNumUnits() + GET_PLAYER(getOwnerINLINE()).AI_unitTargetMissionAIs(pLoopUnit, MISSIONAI_GROUP, getGroup()) <= iMaxGroup + (bStackOfDoom ? AI_stackOfDoomExtra() : 0))
 							&& (pLoopGroup->AI_getMissionAIType() != MISSIONAI_GUARD_CITY || !pLoopGroup->plot()->isCity() || pLoopGroup->plot()->plotCount(PUF_isMissionAIType, MISSIONAI_GUARD_CITY, -1, getOwnerINLINE()) > pLoopGroup->plot()->getPlotCity()->AI_minDefenders())
@@ -26546,6 +26811,108 @@ int CvUnitAI::AI_stackOfDoomExtra() const
 	return AI_getBirthmark() % ((kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH) ? 2 : 1) + iEra + (iEra+1)*iFlavourExtra/std::max(1, GC.getNumEraInfos())) + 4;
 	// K-Mod end
 }
+
+// MOD - START - Congestion (Realism)
+// Role-based: a stack's congestion tolerance follows what it's FOR, not where it currently stands; a city attack stack will likely find itself in enemy territory, while a city defender stack likely won't.
+bool CvUnitAI::AI_isStackRoleOffensive() const
+{
+	switch (AI_getUnitAIType())
+	{
+	case UNITAI_ATTACK_CITY:
+	case UNITAI_ATTACK_CITY_LEMMING:
+	case UNITAI_ATTACK:
+	case UNITAI_PILLAGE:
+		return true;
+	default:
+		break;
+	}
+	AreaAITypes eAreaAI = area()->getAreaAIType(getTeam());
+	return (eAreaAI == AREAAI_OFFENSIVE || eAreaAI == AREAAI_ASSAULT
+		|| eAreaAI == AREAAI_ASSAULT_MASSING || eAreaAI == AREAAI_MASSING);
+}
+
+// Max (own-team, land) combat units we want on pPlot under RI's Congestion system.
+// Offensive: deepest band that still HEALS in enemy territory (medics on the plot raise it).
+// Defensive: tolerate up to ~L4 (-20% combat). MAX_INT when congestion doesn't apply.
+int CvUnitAI::AI_congestionUnitCap(const CvPlot* pPlot, bool bOffensive) const
+{
+	if (getDomainType() != DOMAIN_LAND)
+		return MAX_INT;
+
+	TeamTypes eTeam = getTeam();
+	bool bIsCity = pPlot->isCity(true, eTeam);
+	const CvDomainInfo& kDomain = GC.getDomainInfo(DOMAIN_LAND);
+	int iNumTypes = kDomain.getNumCongestionTypes(bIsCity);
+	if (iNumTypes == 0)
+		return MAX_INT;
+
+	int iThreshold = bIsCity ? GET_TEAM(eTeam).getInsideCityCongestionThreshold()
+	                         : GET_TEAM(eTeam).getOutsideCityCongestionThreshold();
+
+	int iMinCombat = bOffensive ? -15 : -20;
+
+	int iCap = -1;
+	int iLowestMin = MAX_INT;
+	for (int iI = 0; iI < iNumTypes; iI++)
+	{
+		const CvCongestionInfo& kCongestion = GC.getCongestionInfo((CongestionTypes)kDomain.getCongestionTypes(bIsCity, iI));
+		const CvPromotionInfo& kPromo = GC.getPromotionInfo((PromotionTypes)kCongestion.getPromotionType());
+
+		iLowestMin = std::min(iLowestMin, kCongestion.getMinUnits() + iThreshold);
+
+		if (kPromo.getCombatPercent() >= iMinCombat)
+		{
+			int iMax = (kCongestion.getMaxUnits() == MAX_UNSIGNED_SHORT)
+				? MAX_INT : kCongestion.getMaxUnits() + iThreshold;
+			iCap = std::max(iCap, iMax);
+		}
+	}
+
+	if (iCap < 0) // even the mildest band is unacceptable -> stay below all congestion
+		return std::max(0, iLowestMin - 1);
+	return iCap;
+}
+
+bool CvUnitAI::AI_allowCongestionMerge(const CvPlot* pTargetPlot) const
+{
+	if (getDomainType() != DOMAIN_LAND || pTargetPlot == NULL)
+		return true;
+
+	int iCap = AI_congestionUnitCap(pTargetPlot, AI_isStackRoleOffensive());
+	if (iCap == MAX_INT)
+		return true;
+
+	int iCurrent = pTargetPlot->getCombatUnitDomainCount(getTeam(), DOMAIN_LAND);
+
+	int iOurs = 0; // our land combat units that would join the plot
+	CLLNode<IDInfo>* pUnitNode = getGroup()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = getGroup()->nextUnitNode(pUnitNode);
+		if (pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->getUnitCombatType() != NO_UNITCOMBAT)
+			iOurs++;
+	}
+
+	if (iCurrent + iOurs <= iCap)
+		return true; // stays within our acceptable congestion band
+
+	// Above the acceptable band: allow only if the plot is ALREADY at the terminal band, where extra units add no further penalty.
+	bool bIsCity = pTargetPlot->isCity(true, getTeam());
+	const CvDomainInfo& kDomain = GC.getDomainInfo(DOMAIN_LAND);
+	int iThreshold = bIsCity ? GET_TEAM(getTeam()).getInsideCityCongestionThreshold()
+	                         : GET_TEAM(getTeam()).getOutsideCityCongestionThreshold();
+	int iNumTypes = kDomain.getNumCongestionTypes(bIsCity);
+	for (int iI = 0; iI < iNumTypes; iI++)
+	{
+		const CvCongestionInfo& kCongestion = GC.getCongestionInfo((CongestionTypes)kDomain.getCongestionTypes(bIsCity, iI));
+		if (kCongestion.getMaxUnits() == MAX_UNSIGNED_SHORT
+			&& iCurrent >= kCongestion.getMinUnits() + iThreshold)
+			return true;
+	}
+	return false;
+}
+// MOD - END - Congestion
 
 // This function has been significantly modified for K-Mod
 bool CvUnitAI::AI_stackAttackCity(int iPowerThreshold)

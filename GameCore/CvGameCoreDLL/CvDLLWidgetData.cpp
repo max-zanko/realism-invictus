@@ -6343,8 +6343,8 @@ void CvDLLWidgetData::parseWarStatusHelp(CvWidgetDataStruct &widgetDataStruct, C
 	szBuffer.append(NEWLINE);
 	szBuffer.append(gDLL->getText("TXT_KEY_BUG_SCORE_WAR_SUCCESS_CITIES", szOurCities.GetCString(), szTheirCities.GetCString()));
 
-	// Capitulation willingness (only when vassal states are enabled and enemy is AI)
-	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_VASSAL_STATES) &&
+	// Capitulation willingness (only when the active team can accept a vassal, and enemy is AI)
+	if (kActiveTeam.isVassalStateTrading() &&
 		!GET_PLAYER(eEnemy).isHuman())
 	{
 		DenialTypes eEnemyCapitulates = kEnemyTeam.AI_surrenderTrade(eActiveTeam);

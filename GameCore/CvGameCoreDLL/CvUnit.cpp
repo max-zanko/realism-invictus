@@ -15066,7 +15066,8 @@ bool CvUnit::rangeStrike(int iX, int iY)
 	// MOD - START - Ranged Combat Experience
 	// MOD - START - Advanced Experience Limits
 	// Note: Ranged attacks provide the same amount of experience as a withdrawl
-	changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isAnimal());
+	// Ranged XP does NOT grant Great General points (too easy to farm), so bUpdateGlobal = false
+	changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), false);
 	// MOD - END - Advanced Experience Limits
 	// MOD - END - Ranged Combat Experience
 

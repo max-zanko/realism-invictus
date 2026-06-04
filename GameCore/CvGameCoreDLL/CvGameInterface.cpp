@@ -3151,9 +3151,10 @@ void CvGame::setScreenDimensions(int iWidth, int iHeight)
 		{
 			smc::BtS_EXE.patchPlotIndicatorSize();
 			smc::BtS_EXE.patchAirMissionFigureOpacity();
-			smc::BtS_EXE.patchPlotHelpWidth();
+			smc::BtS_EXE.refreshPlotHelp(); // initial apply of plot-help width/max-units BUG options
 			smc::BtS_EXE.patchFlagArtKey();
 			smc::BtS_EXE.patchBridgeRouteType();
+			smc::BtS_EXE.patchWASDScroll();
 			//smc::BtS_EXE.patchBuildingRenderLayer(); // disabled: L-System nodes don't share CvDLLEntity vtable
 			// A bit of witchcraft that fixes the interception animations broken by 3.18 BtS patch 
 		}

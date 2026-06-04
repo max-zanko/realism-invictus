@@ -14247,7 +14247,10 @@ int CvCity::getEpidemicProbability(int iExtra) const
 
 	// Population
 	//iProbability += GC.getDefineINT("EPIDEMIC_POPULATION_RATE") * getPopulation();
-	iProbability += kHandicap.getEpidemicPopulationRate() * (getPopulation() + iExtra) * (100 + getEpidemicPopulationModifier()) / 100;
+	int iPopulation = kHandicap.getEpidemicPopulationRate() * (getPopulation() + iExtra) * (100 + getEpidemicPopulationModifier()) / 100;
+	// Round to the nearest whole displayed point (always >= 0) so the result stays integral
+	iPopulation = ((iPopulation + 5) / 10) * 10;
+	iProbability += iPopulation;
 
 	// Unhealthiness
 	// We must negate this, because healthRate returns negative points

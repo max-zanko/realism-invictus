@@ -2752,7 +2752,7 @@
 			</HotKeyClasses>
 			<HotKey>KB_S</HotKey>
 			<bAltDown>0</bAltDown>
-			<bShiftDown>0</bShiftDown>
+			<bShiftDown>1</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>1</iHotKeyPriority>
 			<Button>,Art/Interface/Buttons/Builds/BuildScrubFallout.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,8</Button>
@@ -2846,7 +2846,7 @@
 			<HotKeyClasses>
 				<HotKeyClass>HOTKEYCLASS_WORKER</HotKeyClass>
 			</HotKeyClasses>
-			<HotKey>KB_S</HotKey>
+			<HotKey>KB_I</HotKey>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>

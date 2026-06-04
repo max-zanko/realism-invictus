@@ -288,6 +288,16 @@
 			<Button>Art/Interface/Buttons/Buildings/Arsenal.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_ARSENAL_ROME</Type>
+			<LSystem>LSYSTEM_ARSENAL</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>1.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Arsenal_rome/arsenal_rome.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/Arsenal.dds</Button>
+		</BuildingArtInfo>		
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_ELEPHANT_STABLE</Type>
 			<LSystem>LSYSTEM_ELEPHANT_STABLE</LSystem>
 			<bAnimated>0</bAnimated>

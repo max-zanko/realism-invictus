@@ -238,7 +238,7 @@
 			</HotKeyClasses>
 			<HotKey>KB_S</HotKey>
 			<bAltDown>0</bAltDown>
-			<bShiftDown>0</bShiftDown>
+			<bShiftDown>1</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<iOrderPriority>12</iOrderPriority>
@@ -395,7 +395,7 @@
 			<HotKeyClasses>
 				<HotKeyClass>HOTKEYCLASS_UNIT</HotKeyClass>
 			</HotKeyClasses>
-			<HotKey>KB_S</HotKey>
+			<HotKey/>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
@@ -421,7 +421,7 @@
 			<HotKeyClasses>
 				<HotKeyClass>HOTKEYCLASS_UNIT</HotKeyClass>
 			</HotKeyClasses>
-			<HotKey>KB_D</HotKey>
+			<HotKey/>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
@@ -447,9 +447,9 @@
 			<HotKeyClasses>
 				<HotKeyClass>HOTKEYCLASS_UNIT</HotKeyClass>
 			</HotKeyClasses>
-			<HotKey>KB_S</HotKey>
+			<HotKey/>
 			<bAltDown>0</bAltDown>
-			<bShiftDown>1</bShiftDown>
+			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<HotKeyAlt/>

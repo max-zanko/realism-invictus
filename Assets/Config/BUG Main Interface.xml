@@ -27,10 +27,33 @@
 					get="isShowOptionsButton" set="setShowOptionsButton" dirtyBit="GameData"/>
 
 			<!-- Gold Rate Warning -->
-			<option id="GoldRateWarning" key="Gold Rate Warning" 
-					type="boolean" default="True" 
+			<option id="GoldRateWarning" key="Gold Rate Warning"
+					type="boolean" default="True"
 					get="isGoldRateWarning" dirtyBit="GameData"/>
-			
+
+			<!-- Plot (tile hover) help tunables. Formerly the GlobalDefines
+			     PLOT_HELP_WIDTH / PLOT_HELP_MAX_INDIVIDUAL_UNITS; read by the DLL
+			     via getBugOptionSTRING("MainInterface__...") in
+			     SelfMod.cpp::refreshPlotHelp(). Max-units applies on
+			     options-close (read per-tooltip); width takes effect only on
+			     game reload, because the EXE caches the help-box width when it
+			     builds the help panel at interface load (the width is a baked
+			     "push 0x1D" operand, not a per-tooltip read). type="string"
+			     (not int) so a partial/empty value while typing does not crash
+			     the setter; the DLL validates the text and reverts nonsense
+			     (non-numeric / non-positive) to the engine default (width 29,
+			     max-units 15). config default= (48 / 15) is the shipping value
+			     used when an option is absent. -->
+			<option id="PlotHelpWidth" key="Plot Help Width"
+					type="string" default="48" dirtyBit="GameData"
+					label="Width"
+					help="Width of the tile (plot) hover help box, in character units. Higher = wider box, fewer line wraps. Valid numbers are clamped to 1-127; non-numeric input reverts to the stock game value (29). The mod default is 48. NOTE: takes effect after you reload or restart the game (the game caches the tooltip box width when the interface loads, so this one cannot apply on the fly)."/>
+
+			<option id="PlotHelpMaxIndividualUnits" key="Plot Help Max Individual Units"
+					type="string" default="15" dirtyBit="GameData"
+					label="Max listed units"
+					help="How many units on a tile are listed individually in the hover help before the rest are grouped by unit class. Higher = longer, more detailed list. Non-numeric input reverts to the default (15). Applies when you close the options screen."/>
+
 			<!-- Great Person Progress Bar by Impaler[WrG], EmperorFool -->
 			<option id="GPBar" key="GP Progress Bar" 
 					type="boolean" default="True" 

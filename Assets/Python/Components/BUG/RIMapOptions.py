@@ -44,6 +44,40 @@ def applyWaterModeToScreen(screen, fBaseAlpha):
 					fBaseAlpha / 2.3)
 
 
+def restorePlotColorOnScreen(screen, pPlot, fBaseAlpha):
+	"""Repaint one plot with its base territory colour on a minimap screen.
+
+	Mirrors the per-plot result of updateMinimapColorFromMap + applyWaterModeToScreen
+	so a temporary overlay (e.g. a military unit dot) can be erased without punching
+	a hole through the owner's territory colour.
+	"""
+	iX, iY = pPlot.getX(), pPlot.getY()
+	if pPlot.isWater():
+		iMode = gc.getDefineINT("MINIMAP_WATER_MODE")
+		if iMode == 3:  # Off
+			screen.setMinimapColor(MinimapModeTypes.MINIMAPMODE_TERRITORY,
+					iX, iY, gc.getInfoTypeForString("COLOR_CLEAR"), 0.0)
+			return
+		if iMode != 4:  # Semi-transparent (6)
+			screen.setMinimapColor(MinimapModeTypes.MINIMAPMODE_TERRITORY,
+					iX, iY, _getTerritoryColor(pPlot), fBaseAlpha / 2.3)
+			return
+	screen.setMinimapColor(MinimapModeTypes.MINIMAPMODE_TERRITORY,
+			iX, iY, _getTerritoryColor(pPlot), fBaseAlpha)
+
+
+def paintTerritoryOnScreen(screen, fBaseAlpha):
+	"""Paint every plot's territory colour on a minimap screen (debug-aware).
+
+	updateMinimapColorFromMap only colours the active player's explored plots.  In
+	debug mode the whole map is revealed, so this repaints all plots using
+	_getTerritoryColor (which honours bDebug) to colour owned-but-unexplored land.
+	"""
+	pMap = gc.getMap()
+	for i in range(pMap.numPlots()):
+		restorePlotColorOnScreen(screen, pMap.plotByIndex(i), fBaseAlpha)
+
+
 def applyMinimapWaterMode(*args):
 	idx = BugOptions.getOption("MainInterface__MinimapWaterMode").getValue()
 	gc.setDefineINT("MINIMAP_WATER_MODE", _MODE_MAP.get(idx, 6))

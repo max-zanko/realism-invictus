@@ -162,6 +162,7 @@ class CvMilitaryAdvisor:
 		self.iActivePlayer = -1
 
 		self.minimapInitialized = False
+		self.minimapColoredPlots = []   # plots painted in MINIMAPMODE_MILITARY, cleared each refresh
 		self.iScreen = UNIT_LOCATION_SCREEN
 
 		# icongrid constants
@@ -913,10 +914,14 @@ class CvMilitaryAdvisor:
 		szPanel_ID = self.MINIMAP_PANEL
 		screen.addPanel(szPanel_ID, u"", "", False, False, self.X_MAP, self.Y_MAP, self.W_MAP, self.H_MAP, PanelStyles.PANEL_STYLE_MAIN)
 		screen.initMinimap(self.X_MAP + self.MAP_MARGIN, self.X_MAP + self.W_MAP - self.MAP_MARGIN, self.Y_MAP + self.MAP_MARGIN, self.Y_MAP + self.H_MAP - self.MAP_MARGIN, self.Z_CONTROLS)
-		screen.updateMinimapSection(False, False)
+		# In debug mode the whole map is revealed, so build the minimap base from
+		# the entire map rather than only the active player's explored region.
+		screen.updateMinimapSection(gc.getGame().isDebugMode(), False)
 		screen.updateMinimapColorFromMap(MinimapModeTypes.MINIMAPMODE_TERRITORY, 0.6)
 		import RIMapOptions
 		RIMapOptions.applyWaterModeToScreen(screen, 0.6)
+		if gc.getGame().isDebugMode():
+			RIMapOptions.paintTerritoryOnScreen(screen, 0.6)
 		screen.setMinimapMode(MinimapModeTypes.MINIMAPMODE_MILITARY)
 
 		self.UL_setMinimapVisibility(screen, True)
@@ -996,7 +1001,16 @@ class CvMilitaryAdvisor:
 	def UL_refreshUnitSelection(self, bReload, bRedraw):
 		screen = self.getScreen()
 		screen.minimapClearAllFlashingTiles()
-		
+		# Restore tiles painted with a unit dot on the previous refresh back to
+		# their base territory colour, so units no longer displayed (e.g. after
+		# switching the viewed player in debug mode) leave neither a stale dot nor
+		# a hole in the owner's territory.
+		import RIMapOptions
+		pMap = gc.getMap()
+		for (iPlotX, iPlotY) in self.minimapColoredPlots:
+			RIMapOptions.restorePlotColorOnScreen(screen, pMap.plot(iPlotX, iPlotY), 0.6)
+		self.minimapColoredPlots = []
+
 		if (bRedraw):
 			iBtn_X = self.X_TEXT + self.MAP_MARGIN
 			iBtn_Y = self.Y_TEXT + self.MAP_MARGIN / 2
@@ -1025,7 +1039,13 @@ class CvMilitaryAdvisor:
 					if not bVisible:
 						continue
 					if unit.getVisualOwner() in self.selectedLeaders:
-						self.stats.processUnit(activePlayer, activeTeam, unit)
+						# Classify location (domestic/friendly/enemy territory) from the
+						# perspective of the unit's own owner rather than the active
+						# player.  Otherwise, when viewing another player's units in
+						# debug mode, their own land is mislabelled as enemy territory.
+						ownerPlayer = gc.getPlayer(unit.getVisualOwner())
+						ownerTeam = gc.getTeam(ownerPlayer.getTeam())
+						self.stats.processUnit(ownerPlayer, ownerTeam, unit)
 			self.timer.log("process units")
 		
 		iGroupID = 1
@@ -1125,6 +1145,7 @@ class CvMilitaryAdvisor:
 					player = PyPlayer(iPlayer)
 					iColor = gc.getPlayerColorInfo(gc.getPlayer(iPlayer).getPlayerColor()).getColorTypePrimary()
 					screen.setMinimapColor(MinimapModeTypes.MINIMAPMODE_MILITARY, loopUnit.getX(), loopUnit.getY(), iColor, 0.6)
+					self.minimapColoredPlots.append((loopUnit.getX(), loopUnit.getY()))
 					if (bUnitSelected or bGroup2Selected) and iPlayer in self.selectedLeaders:
 						
 						if (player.getTeam().isAtWar(gc.getPlayer(self.iActivePlayer).getTeam())):

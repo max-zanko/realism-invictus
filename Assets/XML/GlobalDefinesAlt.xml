@@ -336,6 +336,10 @@
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
 	<Define>
+		<DefineName>VASSAL_STAY_ATTITUDE_BUFFER</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
 		<DefineName>MIN_CITY_ATTACK_MODIFIER_FOR_SIEGE_TOWER</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
@@ -407,7 +411,7 @@
 	</Define>
 	<Define>
 		<DefineName>EPIDEMIC_TURN_RATE_IMMUNIZE</DefineName>
-		<iDefineIntVal>15</iDefineIntVal>
+		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>EPIDEMIC_TURN_IMMUNE</DefineName>
@@ -680,13 +684,5 @@
 	<Define>
 		<DefineName>WORKER_PROTECT_RESOURCE_IMPROVEMENTS</DefineName>
 		<iDefineIntVal>1</iDefineIntVal> <!-- when 1, AI/automated workers never replace an improvement that connects a resource with one that doesn't -->
-	</Define>
-	<Define>
-		<DefineName>PLOT_HELP_WIDTH</DefineName>
-		<iDefineIntVal>48</iDefineIntVal> <!-- character units; BtS default is 29 (~290 px at font size 16); 35 gives ~350 px -->
-	</Define>
-	<Define>
-		<DefineName>PLOT_HELP_MAX_INDIVIDUAL_UNITS</DefineName>
-		<iDefineIntVal>15</iDefineIntVal> <!-- if there are more units on a tile than this number, they start getting grouped by unit class -->
 	</Define>
 </Civ4Defines>

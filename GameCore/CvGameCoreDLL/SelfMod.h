@@ -14,7 +14,18 @@ public:
 	void patchPlotIndicatorSize();
 	void patchAirMissionFigureOpacity();
 	void patchBuildingRenderLayer();
-	void patchPlotHelpWidth();
+	// Reads the MainInterface__PlotHelp* BUG options (General options tab) and
+	// applies them: writes the tile-hover help width into the EXE (idempotent
+	// byte patch) and caches the max-individual-units value. Safe to call
+	// repeatedly; called from the screen-dims hook and from setUIFlagKey().
+	// Max-units changes apply live (read per-tooltip). The width byte is
+	// rewritten too, but the EXE only reads it when it builds the help-panel
+	// widget (at interface load), so width changes take visible effect only
+	// after a reload/restart, not on options-close.
+	void refreshPlotHelp();
+	// Max units listed individually in plot help before grouping by unit class.
+	// Refreshed by refreshPlotHelp(); read by CvGameTextMgr::setPlotHelp.
+	int getPlotHelpMaxIndividualUnits() const { return m_iPlotHelpMaxIndividualUnits; }
 	void patchCityBucket();
 	// Redirects the EXE's flag-NIF art-key selector to a mutable buffer.
 	// Call once after gDLL is valid (e.g. from setScreenDimensions).
@@ -29,14 +40,22 @@ public:
 	// route types reach their correct bridge NIF slot instead of defaulting
 	// to ROUTE_BRIDGE.  Call once after gDLL is valid.
 	void patchBridgeRouteType();
+	// Mirrors WASD onto the arrow keys via an IAT hook on GetKeyState/
+	// GetAsyncKeyState, so the engine's native camera scroll responds to WASD.
+	void patchWASDScroll();
 private:
+	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
+	// Locates the operand once, caches its address, then re-applies idempotently.
+	void setPlotHelpWidth(int iCharUnits);
 	bool m_bPlotIndicatorSizePatched;
 	bool m_bAirMissionOpacityPatched;
 	bool m_bBuildingRenderLayerPatched;
-	bool m_bPlotHelpWidthPatched;
+	unsigned char* m_pPlotHelpWidthOperand; // cached push-imm operand addr (NULL until located)
+	int m_iPlotHelpMaxIndividualUnits;
 	bool m_bCityBucketPatched;
 	bool m_bFlagArtKeyPatched;
 	bool m_bBridgeRouteTypePatched;
+	bool m_bWASDScrollPatched;
 };
 
 namespace smc

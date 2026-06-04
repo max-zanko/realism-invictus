@@ -1655,6 +1655,7 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, 
 	{
 		gDLL->getInterfaceIFace()->setDirty(Score_DIRTY_BIT, true);
 		gDLL->getInterfaceIFace()->setDirty(CityInfo_DIRTY_BIT, true);
+		gDLL->getInterfaceIFace()->setDirty(MiscButtons_DIRTY_BIT, true); // refresh top-right war banners
 	}
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
@@ -2063,6 +2064,7 @@ void CvTeam::makePeace(TeamTypes eTeam, bool bBumpUnits)
 		{
 			gDLL->getInterfaceIFace()->setDirty(Score_DIRTY_BIT, true);
 			gDLL->getInterfaceIFace()->setDirty(CityInfo_DIRTY_BIT, true);
+			gDLL->getInterfaceIFace()->setDirty(MiscButtons_DIRTY_BIT, true); // refresh top-right war banners
 		}
 
 		for (iI = 0; iI < MAX_PLAYERS; iI++)

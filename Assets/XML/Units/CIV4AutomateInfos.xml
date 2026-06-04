@@ -14,7 +14,7 @@
 				<HotKeyClass>HOTKEYCLASS_UNIT</HotKeyClass>
 			</HotKeyClasses>
 			<HotKey>KB_A</HotKey>
-			<bAltDown>0</bAltDown>
+			<bAltDown>1</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>

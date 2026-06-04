@@ -348,7 +348,7 @@
 			<HotKeyClasses>
 				<HotKeyClass>HOTKEYCLASS_UNIT</HotKeyClass>
 			</HotKeyClasses>
-			<HotKey>KB_S</HotKey>
+			<HotKey>KB_X</HotKey>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
@@ -449,7 +449,7 @@
 			<Help>TXT_KEY_INTERFACEMODE_FENGAGE_HELP</Help>
 			<CursorType>CURSOR_AIRSTRIKE</CursorType>
 			<Mission>MISSION_FENGAGE</Mission>
-			<HotKey>KB_S</HotKey>
+			<HotKey>KB_Y</HotKey>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
