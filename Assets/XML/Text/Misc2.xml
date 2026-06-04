@@ -939,11 +939,31 @@
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_AI_PERSONALITY_MATTERS_MORE</Tag>
 		<English>AI Personality Matters More</English>
-    <German>KI-Pers&#246;nlichkeit spielt eine gr&#246;&#223;ere Rolle</German>
+    	<German>KI-Pers&#246;nlichkeit spielt eine gr&#246;&#223;ere Rolle</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_AI_PERSONALITY_MATTERS_MORE_HELP</Tag>
 		<English>AI personalities influence their decisions, such as research choices, more</English>
-    <German>KI-Anf&#252;hrer nutzen ihre Pers&#246;nlichkeitsmerkmale, um Technikpr&#228;ferenzen, Staatsformen und diplomatische Haltungen st&#228;rker zu beeinflussen</German>
+    	<German>KI-Anf&#252;hrer nutzen ihre Pers&#246;nlichkeitsmerkmale, um Technikpr&#228;ferenzen, Staatsformen und diplomatische Haltungen st&#228;rker zu beeinflussen</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_FLEXIBLE_DIFFICULTY</Tag>
+		<English>Flexible Difficulty</English>
+    	<German>Flexibler Schwierigkeitsgrad</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_FLEXIBLE_DIFFICULTY_HELP</Tag>
+		<English>Difficulty level will dynamically change, depending on player performance</English>
+    	<German>Der Schwierigkeitsgrad &#228;ndert sich dynamisch in Abh&#228;ngigkeit von der Spielerleistung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_NO_VOLUNTARY_VASSAL</Tag>
+		<English>No Voluntary Vassals</English>
+    	<German>Keine freiwilligen Vasallen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_NO_VOLUNTARY_VASSAL_HELP</Tag>
+		<English>Civilizations cannot peacefully become vassals; capitulation through war is still possible</English>
+    	<German>Zivilisationen k&#246;nnen nicht freiwillig zu Vasallen werden; die Kapitulation durch Krieg ist weiterhin m&#246;glich</German>
+	</TEXT>
 </Civ4GameText>

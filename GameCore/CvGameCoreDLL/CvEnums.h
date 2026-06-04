@@ -861,6 +861,10 @@ enum GameOptionTypes				// Exposed to Python
 	// MOD - START - AI Personality Matters More
 	GAMEOPTION_AI_PERSONALITY_MATTERS_MORE,
 	// MOD - END - AI Personality Matters More
+	// MOD - START - Flexible Difficulty
+	GAMEOPTION_FLEXIBLE_DIFFICULTY,
+	// MOD - END - Flexible Difficulty
+	GAMEOPTION_NO_VOLUNTARY_VASSAL,
 #ifdef _USRDLL
 	NUM_GAMEOPTION_TYPES
 #endif

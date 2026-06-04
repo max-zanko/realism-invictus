@@ -6490,6 +6490,10 @@ void CvGame::doTurn()
 
 	updateScore();
 
+	// MOD - START - Flexible Difficulty
+	doFlexibleDifficulty();
+	// MOD - END - Flexible Difficulty
+
 	doDeals();
 
 	/* original bts code
@@ -6658,6 +6662,89 @@ void CvGame::doDeals()
 	}
 	// K-Mod end
 }
+
+// MOD - START - Flexible Difficulty
+void CvGame::doFlexibleDifficulty()
+{
+	if (isOption(GAMEOPTION_FLEXIBLE_DIFFICULTY))
+	{
+		int iTurn = getGameTurn();
+
+		if (iTurn == 0 || (iTurn % getDefineINT("FLEXIBLE_DIFFICULTY_TURN_INTERVAL")) != 0)
+		{
+			return;
+		}
+
+		int iPlayersAlive = countCivPlayersAlive();
+		int iUpperPercent = getDefineINT("FLEXIBLE_DIFFICULTY_UPPER_PERCENT");
+		int iLowerPercent = getDefineINT("FLEXIBLE_DIFFICULTY_LOWER_PERCENT");
+		int iMaxChangeUp = getDefineINT("FLEXIBLE_DIFFICULTY_MAX_CHANGE_UP");
+		int iMaxChangeDown = getDefineINT("FLEXIBLE_DIFFICULTY_MAX_CHANGE_DOWN");
+
+		for (int iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+			CvPlayer& kLoopPlayer = GET_PLAYER(eLoopPlayer);
+
+			if (kLoopPlayer.isAlive() && kLoopPlayer.isHuman())
+			{
+				CvWString szMessageKey;
+
+				int iRank = getPlayerRank(eLoopPlayer);
+				int iRankPercent = (iRank * 100) / iPlayersAlive;
+				int iHandicapCurrent = GC.getInitCore().getHandicap(eLoopPlayer);
+				int iDeltaCurrent = kLoopPlayer.getFlexibleDifficultyDelta();
+				int iDelta = 0;
+
+				if (iRankPercent <= iUpperPercent)
+				{
+					if (iDeltaCurrent < iMaxChangeUp && iHandicapCurrent < (GC.getNumHandicapInfos() - 1))
+					{
+						iDelta = 1;
+						szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_UP";
+					}
+				}
+				else if (iRankPercent >= iLowerPercent)
+				{
+					if (iDeltaCurrent > iMaxChangeDown && iHandicapCurrent > 0)
+					{
+						iDelta = -1;
+						szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_DOWN";
+					}
+				}
+				else
+				{
+					if (iDeltaCurrent > 0)
+					{
+						iDelta = -1;
+					}
+					else if (iDeltaCurrent < 0)
+					{
+						iDelta = 1;
+					}
+
+					szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_EQUALIZATION";
+				}
+
+				if (iDelta != 0)
+				{
+					int iHandicapNew = iHandicapCurrent + iDelta;
+					CvHandicapInfo& kHandicapCurrentInfo = GC.getHandicapInfo((HandicapTypes)iHandicapCurrent);
+					CvHandicapInfo& kHandicapNewInfo = GC.getHandicapInfo((HandicapTypes)iHandicapNew);
+
+					kLoopPlayer.setFlexibleDifficultyDelta(iDeltaCurrent + iDelta);
+					
+					GC.getInitCore().setHandicap(eLoopPlayer, (HandicapTypes)(iHandicapNew));
+					setHandicapType((HandicapTypes)(iHandicapNew));
+
+					CvWString szBuffer = gDLL->getText(szMessageKey, kHandicapCurrentInfo.getText(), kHandicapNewInfo.getText());
+					gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+				}
+			}
+		}
+	}
+}
+// MOD - END - Flexible Difficulty
 
 // TODO: Consider enabling the new global warming system
 /*

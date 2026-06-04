@@ -793,6 +793,11 @@ protected:
 
 	void doTurn();
 	void doDeals();
+
+	// MOD - START - Flexible Difficulty
+	void doFlexibleDifficulty();
+	// END - START - Flexible Difficulty
+
 	void doGlobalWarming();
 
 	// MOD - START - Better Nukes

@@ -581,6 +581,11 @@ public:
 	void changeNukesUsed(int iChange);
 	// MOD - END - Better Nukes
 
+	// MOD - START - Flexible Difficulty
+	int getFlexibleDifficultyDelta() const;
+	void setFlexibleDifficultyDelta(int iDelta);
+	// MOD - END - Flexible Difficulty
+
 	// MOD - START - RI Revolution	
 	int getRevModifier() const;
 	void changeRevModifier(int iChange);
@@ -1668,6 +1673,10 @@ protected:
 	// MOD - START - Better Nukes
 	int m_iNukesUsed;
 	// MOD - END - Better Nukes
+
+	// MOD - START - Flexible Difficulty
+	int m_iFlexibleDifficultyDelta;
+	// MOD - END - Flexible Difficulty
 
 	uint m_uiStartTime;  // XXX save these?
 

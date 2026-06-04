@@ -685,4 +685,24 @@
 		<DefineName>WORKER_PROTECT_RESOURCE_IMPROVEMENTS</DefineName>
 		<iDefineIntVal>1</iDefineIntVal> <!-- when 1, AI/automated workers never replace an improvement that connects a resource with one that doesn't -->
 	</Define>
+	<Define>
+		<DefineName>FLEXIBLE_DIFFICULTY_TURN_INTERVAL</DefineName>
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>FLEXIBLE_DIFFICULTY_UPPER_PERCENT</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>FLEXIBLE_DIFFICULTY_LOWER_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>FLEXIBLE_DIFFICULTY_MAX_CHANGE_UP</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>FLEXIBLE_DIFFICULTY_MAX_CHANGE_DOWN</DefineName>
+		<iDefineIntVal>-3</iDefineIntVal>
+	</Define>
 </Civ4Defines>

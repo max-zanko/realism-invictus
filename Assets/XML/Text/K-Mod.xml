@@ -386,4 +386,19 @@
 		<English>%s1.</English>
 		<!-- same for all languages -->
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_UP</Tag>
+		<English>Your civilization is performing exceptionally well. Difficulty has been increased from [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] to [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT].</English>
+		<German>Deine Zivilisation entwickelt sich au&#223;ergew&#246;hnlich gut. Der Schwierigkeitsgrad wurde von [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] auf [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] erh&#246;ht.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_DOWN</Tag>
+		<English>Your civilization has fallen behind. Difficulty has been decreased from [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] to [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT].</English>
+		<German>Deine Zivilisation ist zur&#252;ckgefallen. Der Schwierigkeitsgrad wurde von [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] auf [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] gesenkt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_EQUALIZATION</Tag>
+		<English>Your civilization is performing near expectations. Difficulty has been adjusted back from [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] to [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT].</English>
+		<German>Deine Zivilisation entwickelt sich wie erwartet. Der Schwierigkeitsgrad wurde wieder von [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] auf [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] angepasst.</German>
+	</TEXT>
 </Civ4GameText>

@@ -837,9 +837,6 @@ void CvPlayerAI::AI_doPeace()
 											}
 											else
 											{
-												char szPpMsg[256];
-												sprintf(szPpMsg, "AI_doPeace(pressured): %S makes peace with %S, paying %d gold", getCivilizationDescription(0), GET_PLAYER((PlayerTypes)iI).getCivilizationDescription(0), iPpGold);
-												gDLL->logMsg("RI_AI.log", szPpMsg);
 												GC.getGameINLINE().implementDeal(getID(), (PlayerTypes)iI, &ourList, &theirList);
 											}
 											continue;

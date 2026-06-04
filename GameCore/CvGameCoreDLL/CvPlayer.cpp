@@ -1149,6 +1149,10 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iNukesUsed = 0;
 	// MOD - END - Better Nukes
 
+	// MOD - START - Flexible Difficulty
+	m_iFlexibleDifficultyDelta = 0;
+	// MOD - END - Flexible Difficulty
+
 	m_bAlive = false;
 	m_bEverAlive = false;
 	m_bTurnActive = false;
@@ -6230,7 +6234,8 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 						return true;
 					}
 
-					if (!kMasterTeam.isAtWar(getTeam()) && item.m_eItemType == TRADE_VASSAL)
+					if (!kMasterTeam.isAtWar(getTeam()) && item.m_eItemType == TRADE_VASSAL
+						&& !GC.getGameINLINE().isOption(GAMEOPTION_NO_VOLUNTARY_VASSAL))
 					{
 						return true;
 					}
@@ -22352,6 +22357,10 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	// MOD - START - Better Nukes
 	pStream->Read(&m_iNukesUsed);
 	// MOD - END - Better Nukes
+
+	// MOD - START - Flexible Difficulty
+	pStream->Read(&m_iFlexibleDifficultyDelta);
+	// MOD - END - Flexible Difficulty
 }
 
 //
@@ -22942,6 +22951,10 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	// MOD - START - Better Nukes
 	pStream->Write(m_iNukesUsed);
 	// MOD - END - Better Nukes
+
+	// MOD - START - Flexible Difficulty
+	pStream->Write(m_iFlexibleDifficultyDelta);
+	// MOD - END - Flexible Difficulty
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)
@@ -28341,7 +28354,6 @@ void CvPlayer::changeOutsideCityCongestionThreshold(int iChange)
 }
 // MOD - END - Congestion
 
-
 // MOD - START - Better Nukes
 int CvPlayer::getNukesUsed() const
 {
@@ -28353,6 +28365,18 @@ void CvPlayer::changeNukesUsed(int iChange)
 	m_iNukesUsed += iChange;
 }
 // MOD - END - Better Nukes
+
+// MOD - START - Flexible Difficulty
+int CvPlayer::getFlexibleDifficultyDelta() const
+{
+	return m_iFlexibleDifficultyDelta;
+}
+
+void CvPlayer::setFlexibleDifficultyDelta(int iDelta)
+{
+	m_iFlexibleDifficultyDelta = iDelta;
+}
+// MOD - END - Flexible Difficulty
 
 // MOD - START - RI Revolution
 int CvPlayer::getRevModifier() const
