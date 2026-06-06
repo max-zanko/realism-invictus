@@ -5760,26 +5760,8 @@ void CvUnitAI::AI_generalMove()
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
 	int birthmark = AI_getBirthmark();
 
-	// Until ordinary units can earn a medic-type promotion, reserve half of our Great Generals to follow attack stacks as same-tile medics (using their free Medic promotion) instead of being consumed as leaders.
-	bool bUnitMedicsAvailable = false;
-	for (int iPromo = 0; iPromo < GC.getNumPromotionInfos(); iPromo++)
-	{
-		const CvPromotionInfo& kPromo = GC.getPromotionInfo((PromotionTypes)iPromo);
-		if (kPromo.isLeader() || kPromo.isTemporary())
-		{
-			// skip the GG's own leader promo and auto-applied Aid/Congestion promotions (e.g. PROMOTION_AID_FORT1 grants same-tile heal but is not a unit medic promotion)
-			continue;
-		}
-		if (kPromo.getSameTileHealChange() > 0 || kPromo.getAdjacentTileHealChange() > 0)
-		{
-			TechTypes ePrereq = (TechTypes)kPromo.getTechPrereq();
-			if (ePrereq == NO_TECH || GET_TEAM(getTeam()).isHasTech(ePrereq))
-			{
-				bUnitMedicsAvailable = true;
-				break;
-			}
-		}
-	}
+	// Until ordinary units can earn a medic-type promotion, reserve half of our Great Generals to follow attack stacks as same-tile medics instead of being consumed as leaders. 
+	bool bUnitMedicsAvailable = kOwner.AI_areUnitMedicsAvailable();
 
 	// Only units that actually provide stack healing should act as roaming medics. UNITAI_GENERAL is shared with construct-only units (e.g. gladiators) that have no Medic promotion and would be useless shadowing a stack
 	bool bCanMedic = (getSameTileHeal() > 0 || getAdjacentTileHeal() > 0);

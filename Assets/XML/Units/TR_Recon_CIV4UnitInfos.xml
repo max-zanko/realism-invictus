@@ -12073,6 +12073,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_DUTCH</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SKIRMISHER_WESTERN_MEDIEVAL</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

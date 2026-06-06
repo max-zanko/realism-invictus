@@ -24,6 +24,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 }
 
 Civ4BeyondSwordMods smc::BtS_EXE;
+bool smc::g_bInSaveLoad = false;
 
 /*	One mutable buffer per era.  After patchFlagArtKey() succeeds the EXE's
 	era-selector function reads from these buffers instead of its own .rdata
@@ -35,13 +36,14 @@ static char g_flagArtModern[64]   = "ART_UNITGROUP_FLAG_MODERN";
 /*	One 64-byte art-key buffer per route type (indices match CIV4RouteInfos.xml).
 	FUN_005f89a0 reads through g_pBridgeArtKey, which code caves in FUN_005f8ef0
 	update to point at the right row before each bridge NIF lookup. */
-static char g_bridgeArtKeys[6][64] = {
-	"WOOD_BRIDGE",     // 0  ROUTE_TRACK
-	"WOOD_BRIDGE",     // 1  ROUTE_ROAD
-	"ROUTE_BRIDGE",     // 2  ROUTE_PAVED
-	"RAILROAD_BRIDGE",  // 3  ROUTE_RAILROAD
-	"AUTO_BRIDGE",  // 4  ROUTE_RAILROAD_ELECTRIC
-	"AB_BRIDGE",     // 5  ROUTE_MODERN_ROAD
+static char g_bridgeArtKeys[7][64] = {
+	"WOOD_BRIDGE",     // 0  ROUTE_TRACK	
+	"WOOD_BRIDGE",     // 1  ROUTE_TRACK
+	"WOOD_BRIDGE",     // 2  ROUTE_ROAD
+	"ROUTE_BRIDGE",     // 3  ROUTE_PAVED
+	"RAILROAD_BRIDGE",  // 4  ROUTE_RAILROAD
+	"AUTO_BRIDGE",  // 5  ROUTE_RAILROAD_ELECTRIC
+	"AB_BRIDGE",     // 6  ROUTE_MODERN_ROAD
 };
 static char* g_pBridgeArtKey = g_bridgeArtKeys[0];
 
@@ -1292,7 +1294,6 @@ void Civ4BeyondSwordMods::patchBridgeRouteType()
 	(Ctrl+W WorldBuilder, Shift+S, etc. survive) and when an edit widget or
 	popup has focus (so W/A/S/D still type into city/save names). */
 static WNDPROC g_pOrigWndProc = NULL;
-static bool g_bWndDiag = false;
 
 static int wasdToArrowVK(int vk)
 {
@@ -1327,6 +1328,8 @@ static bool anyModifierDown()
 
 static bool uiWantsKeys()   // true => leave WASD alone (text entry / popup)
 {
+	if (smc::g_bInSaveLoad)
+		return true;	// native save/load screen is open
 	if (gDLL == NULL)
 		return true;
 	CvDLLInterfaceIFaceBase* pUI = gDLL->getInterfaceIFace();
@@ -1339,11 +1342,11 @@ static LRESULT CALLBACK WASDWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
 {
 	if (msg == WM_KEYDOWN || msg == WM_KEYUP)
 	{
+		if (msg == WM_KEYDOWN && wParam == VK_ESCAPE)
+			smc::g_bInSaveLoad = false;	// Esc closes the save/load screen
 		int arrowVK = wasdToArrowVK((int)wParam);
 		if (arrowVK != 0 && !anyModifierDown() && !uiWantsKeys())
 		{
-			if (!g_bWndDiag)
-			{ g_bWndDiag = true; gDLL->logMsg("SelfMod.log", "WASDScroll: WndProc translating WASD->arrow"); }
 			LPARAM lp = (lParam & 0x0000FFFF)
 					  | ((LPARAM)arrowScanCode(arrowVK) << 16)
 					  | ((LPARAM)1 << 24)
@@ -1377,21 +1380,22 @@ static BOOL CALLBACK findMainWindowProc(HWND hWnd, LPARAM lParam)
 
 void Civ4BeyondSwordMods::patchWASDScroll()
 {
-	if (m_bWASDScrollPatched)
-		return;
-
+	/*	No one-time latch: this is called from setScreenDimensions, which also
+		fires on resolution changes that recreate the game window.  Re-subclass
+		whenever the current window isn't already ours - this handles window
+		recreation, and the GetWindowLongPtr check prevents a recursive
+		self-subclass when called repeatedly on the same window. */
 	HWND hWnd = NULL;
 	EnumWindows(findMainWindowProc, (LPARAM)&hWnd);
 	if (hWnd == NULL)
 		hWnd = GetActiveWindow();
+	if (hWnd == NULL)
+		return;	// window not ready yet; retry on a later setScreenDimensions
+
+	if ((WNDPROC)GetWindowLongPtr(hWnd, GWLP_WNDPROC) == WASDWndProc)
+		return;	// already subclassed this window
 
 	char szMsg[256];
-	if (hWnd == NULL)
-	{
-		gDLL->logMsg("SelfMod.log", "WASDScroll: game window not found; will retry");
-		return;	// not latched - retry on a later setScreenDimensions
-	}
-
 	WNDPROC pOrig = (WNDPROC)SetWindowLongPtr(hWnd, GWLP_WNDPROC, (LONG_PTR)WASDWndProc);
 	if (pOrig == NULL)
 	{
@@ -1401,8 +1405,6 @@ void Civ4BeyondSwordMods::patchWASDScroll()
 	}
 	g_pOrigWndProc = pOrig;
 	m_bWASDScrollPatched = true;
-	sprintf(szMsg, "WASDScroll: subclassed window 0x%p (orig proc 0x%p)", hWnd, pOrig);
-	gDLL->logMsg("SelfMod.log", szMsg);
 }
 
 

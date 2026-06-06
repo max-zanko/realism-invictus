@@ -43,6 +43,12 @@ public:
 
 	void AI_doTurnPre();
 	void AI_doTurnPost();
+
+	// MOD - Realism: cached, one-way per-civ flag -- true once ordinary units can be medics (the
+	// Medicine line, or any trainable land unit with a free heal promotion). Recomputed once per turn
+	// only while still false; never re-checked once true. Not serialized (cheap to recompute on load).
+	bool AI_areUnitMedicsAvailable() const { return m_bUnitMedicsAvailable; }
+	void AI_updateUnitMedicsAvailable();
 	void AI_doTurnUnitsPre();
 	void AI_doTurnUnitsPost();
 
@@ -527,6 +533,7 @@ protected:
 	int m_iReligionTimer;
 	int m_iExtraGoldTarget;
 	int m_iCityTargetTimer; // K-Mod
+	bool m_bUnitMedicsAvailable; // MOD - Realism (not serialized; recomputed once/turn while false)
 
 	/* original bts code
 	mutable int m_iStrategyHash;

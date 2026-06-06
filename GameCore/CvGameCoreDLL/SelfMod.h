@@ -61,6 +61,10 @@ private:
 namespace smc
 {
 	extern Civ4BeyondSwordMods BtS_EXE;
+	// True while the native save/load screen is up: set in CvGame::doControl's
+	// save/load cases, cleared by any other control.  Gates WASD scroll so
+	// W/A/S/D type into the filename field instead of acting as arrows.
+	extern bool g_bInSaveLoad;
 };
 
 #endif

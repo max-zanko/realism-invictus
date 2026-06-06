@@ -1,6 +1,7 @@
 // game.cpp
 
 #include "CvGameCoreDLL.h"
+#include "SelfMod.h"		// smc::g_bInSaveLoad (WASD-scroll gate)
 #include "CvGameCoreUtils.h"
 #include "CvGame.h"
 #include "CvGameAI.h"
@@ -117,6 +118,11 @@ void CvGame::init(HandicapTypes eHandicap)
 
 	//--------------------------------
 	// Init other game data
+
+	// RI: stamp the SVN revision this game was created under (new-game path only).
+	cacheCurrentRevision();
+	m_iStartedRevision = m_iCurrentRevision;
+	m_iSavedRevision = m_iCurrentRevision;
 
 	// Turn off all MP options if it's a single player game
 	if (GC.getInitCore().getType() == GAME_SP_NEW ||
@@ -456,6 +462,9 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 
 	m_iElapsedGameTurns = 0;
 	m_iStartTurn = 0;
+	m_iStartedRevision = -1;
+	m_iSavedRevision = -1;
+	m_iCurrentRevision = -1;
 	m_iStartYear = 0;
 	m_iEstimateEndTurn = 0;
 	m_iTurnSlice = 0;
@@ -3897,6 +3906,35 @@ int CvGame::getStartTurn() const
 void CvGame::setStartTurn(int iNewValue)
 {
 	m_iStartTurn = iNewValue;
+}
+
+
+int CvGame::getStartedRevision() const
+{
+	return m_iStartedRevision;
+}
+
+
+int CvGame::getSavedRevision() const
+{
+	return m_iSavedRevision;
+}
+
+
+int CvGame::getCurrentRevision() const
+{
+	return m_iCurrentRevision;
+}
+
+
+// RI: read the on-disk SVN revision from CvModName.py (svn:keywords Revision -> $Rev$).
+// The DLL is not rebuilt for every SVN revision, so the number must come from a keyword-expanded Python file at runtime, not a compiled-in constant. The on-disk revision cannot change while the game runs, so caching it once per session is safe.
+void CvGame::cacheCurrentRevision()
+{
+	long lResult = -1;
+	CyArgsList argsList;
+	gDLL->getPythonIFace()->callFunction("CvModName", "getRevisionInt", argsList.makeFunctionArgs(), &lResult);
+	m_iCurrentRevision = (int)lResult;
 }
 
 
@@ -9539,14 +9577,28 @@ void CvGame::read(FDataStreamBase* pStream)
 	// MOD - END - Better Nukes
 	
 	pStream->Read(&m_iSeparatismEra);
+
+	// RI: SVN build-revision tracking (added at save version 2). Older saves leave
+	// the stored revisions at -1 (rendered as "unknown"). Re-read the live on-disk
+	// revision for this session regardless of save version.
+	if (uiFlag >= 2)
+	{
+		pStream->Read(&m_iStartedRevision);
+		pStream->Read(&m_iSavedRevision);
+	}
+	cacheCurrentRevision();
 }
 
 
 void CvGame::write(FDataStreamBase* pStream)
 {
+	// WASD-scroll gate: a save just committed, so the save screen is closing ->
+	// clear the flag and let WASD scrolling resume.
+	smc::g_bInSaveLoad = false;
+
 	int iI;
 
-	uint uiFlag=1;
+	uint uiFlag=2; // RI: bumped to 2 for SVN build-revision tracking
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iElapsedGameTurns);
@@ -9730,6 +9782,13 @@ void CvGame::write(FDataStreamBase* pStream)
 	// MOD - END - Better Nukes
 	
 	pStream->Write(m_iSeparatismEra);
+
+	// RI: SVN build-revision tracking. Stamp the saved-at revision with this
+	// session's on-disk revision right before serializing it, so every save
+	// records the revision it was actually written under.
+	m_iSavedRevision = m_iCurrentRevision;
+	pStream->Write(m_iStartedRevision);
+	pStream->Write(m_iSavedRevision);
 }
 
 void CvGame::writeReplay(FDataStreamBase& stream, PlayerTypes ePlayer)

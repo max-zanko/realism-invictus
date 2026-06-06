@@ -1392,6 +1392,9 @@ void CvGame::handleAction(int iAction)
 		return;
 	}
 
+	// WASD-scroll gate: handling any action = gameplay input has resumed (the modal save/load screen consumes input, so this never runs while it's up). If the action is the save control, doControl below re-sets the flag.
+	smc::g_bInSaveLoad = false;
+
 	if (GC.getActionInfo(iAction).getControlType() != NO_CONTROL)
 	{
 		doControl((ControlTypes)(GC.getActionInfo(iAction).getControlType()));
@@ -1640,6 +1643,12 @@ void CvGame::doControl(ControlTypes eControl)
 		return;
 	}
 
+	// WASD-scroll gate: any non-save/load control means gameplay has resumed,
+	// so clear the "in save/load screen" flag (the save/load cases re-set it).
+	if (eControl != CONTROL_SAVE_NORMAL && eControl != CONTROL_SAVE_GROUP
+			&& eControl != CONTROL_LOAD_GAME)
+		smc::g_bInSaveLoad = false;
+
 	switch (eControl)
 	{
 	case CONTROL_CENTERONSELECTION:
@@ -1841,6 +1850,7 @@ void CvGame::doControl(ControlTypes eControl)
 		break;
 
 	case CONTROL_LOAD_GAME:
+		smc::g_bInSaveLoad = true;
 		gDLL->LoadGame();
 		break;
 
@@ -1862,10 +1872,12 @@ void CvGame::doControl(ControlTypes eControl)
 		break;
 
 	case CONTROL_SAVE_GROUP:
+		smc::g_bInSaveLoad = true;
 		gDLL->SaveGame(SAVEGAME_GROUP);
 		break;
 
 	case CONTROL_SAVE_NORMAL:
+		smc::g_bInSaveLoad = true;
 		gDLL->SaveGame(SAVEGAME_NORMAL);
 		break;
 

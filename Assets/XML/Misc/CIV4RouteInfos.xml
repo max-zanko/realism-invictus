@@ -7,6 +7,23 @@
 <Civ4RouteInfos xmlns="x-schema:CIV4MiscSchema.xml">
 	<RouteInfos>
 		<RouteInfo>
+			<Type>ROUTE_PLACEHOLDER</Type>
+			<Description>TXT_KEY_ROUTE_TRACK</Description>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<iValue>0</iValue>
+			<iAdvancedStartCost>-1</iAdvancedStartCost>
+			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+			<iMovement>100</iMovement>
+			<iFlatMovement>100</iFlatMovement>
+			<bUnique>0</bUnique>
+			<iAirBombDefense>0</iAirBombDefense>
+			<BonusType>NONE</BonusType>
+			<PrereqOrBonuses/>
+			<Yields/>
+			<TechMovementChanges/>
+			<Button/>
+		</RouteInfo>
+		<RouteInfo>
 			<Type>ROUTE_TRACK</Type>
 			<Description>TXT_KEY_ROUTE_TRACK</Description>
 			<iValue>1</iValue>

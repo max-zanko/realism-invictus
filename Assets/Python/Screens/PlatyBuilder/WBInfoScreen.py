@@ -460,6 +460,7 @@ class WBInfoScreen:
 			iData1 = 6788
 			for i in xrange(gc.getNumRouteInfos()):
 				Info = gc.getRouteInfo(i)
+				if Info.isGraphicalOnly(): continue
 				lItems.append([Info.getDescription(), 0, 0, i, Info.getButton(), []])
 			for i in xrange(CyMap().numPlots()):
 				pPlot = CyMap().plotByIndex(i)

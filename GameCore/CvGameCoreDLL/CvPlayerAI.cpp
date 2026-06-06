@@ -203,6 +203,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iReligionTimer = 0;
 	m_iExtraGoldTarget = 0;
 	m_iCityTargetTimer = 0; // K-Mod
+	m_bUnitMedicsAvailable = false; // MOD - RI
 
 /************************************************************************************************/
 /* CHANGE_PLAYER                         06/08/09                                 jdog5000      */
@@ -446,6 +447,53 @@ void CvPlayerAI::AI_doTurnPre()
 	if (isMinorCiv())
 	{
 		return;
+	}
+}
+
+
+// MOD - RI: Do we have access to medics that aren't great generals?
+void CvPlayerAI::AI_updateUnitMedicsAvailable()
+{
+	if (m_bUnitMedicsAvailable)
+		return; // you can't unlearn to field medics -- once available, never re-checked
+
+	// Non-leader, non-temporary promotions that grant tile healing (the Medicine line: MEDIC1/2/3,...).
+	std::vector<int> aHealPromos;
+	for (int iPromo = 0; iPromo < GC.getNumPromotionInfos(); iPromo++)
+	{
+		const CvPromotionInfo& kPromo = GC.getPromotionInfo((PromotionTypes)iPromo);
+		if (kPromo.isLeader() || kPromo.isTemporary())
+			continue;
+		if (kPromo.getSameTileHealChange() > 0 || kPromo.getAdjacentTileHealChange() > 0)
+		{
+			aHealPromos.push_back(iPromo);
+			TechTypes ePrereq = (TechTypes)kPromo.getTechPrereq();
+			if (ePrereq == NO_TECH || GET_TEAM(getTeam()).isHasTech(ePrereq))
+			{
+				m_bUnitMedicsAvailable = true;
+				return; // available the usual way once its tech is researched
+			}
+		}
+	}
+
+	// Some land units carry one of those as a FREE promotion (civ/religion/tech-gated specials), so unit medics can exist before the Medicine line. If we can train such a unit now, medics exist.
+	for (int iUnit = 0; iUnit < GC.getNumUnitInfos(); iUnit++)
+	{
+		const CvUnitInfo& kUnit = GC.getUnitInfo((UnitTypes)iUnit);
+		if (kUnit.getDomainType() != DOMAIN_LAND)
+			continue; 
+		for (size_t iH = 0; iH < aHealPromos.size(); iH++)
+		{
+			if (kUnit.getFreePromotions(aHealPromos[iH]))
+			{
+				if (canTrain((UnitTypes)iUnit))
+				{
+					m_bUnitMedicsAvailable = true;
+					return;
+				}
+				break; // heals but not trainable by us; move on to the next unit
+			}
+		}
 	}
 }
 
@@ -20906,6 +20954,7 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	// K-Mod end
 	//pStream->Read(MAX_PLAYERS, m_aiCloseBordersAttitudeCache);
 	pStream->Read(MAX_PLAYERS, &m_aiCloseBordersAttitudeCache[0]); // K-Mod
+	pStream->Read(&m_bUnitMedicsAvailable); // MOD - Realism (no version guard: a format change deliberately invalidates old saves)
 }
 
 
@@ -21013,6 +21062,7 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	// K-Mod end
 	//pStream->Write(MAX_PLAYERS, m_aiCloseBordersAttitudeCache);
 	pStream->Write(MAX_PLAYERS, &m_aiCloseBordersAttitudeCache[0]); // K-Mod
+	pStream->Write(m_bUnitMedicsAvailable); // MOD - Realism (appended unconditionally; old saves are deliberately invalidated)
 }
 
 // (K-Mod note: this should be roughly in units of commerce.)

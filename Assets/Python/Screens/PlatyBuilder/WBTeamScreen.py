@@ -91,6 +91,7 @@ class WBTeamScreen:
 		lRoutes = []
 		for i in xrange(gc.getNumRouteInfos()):
 			ItemInfo = gc.getRouteInfo(i)
+			if ItemInfo.isGraphicalOnly(): continue
 			lRoutes.append([ItemInfo.getDescription(), i])
 		lRoutes.sort()
 

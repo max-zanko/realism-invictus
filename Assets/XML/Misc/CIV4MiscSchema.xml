@@ -34,9 +34,11 @@
 	<ElementType name="iFlatMovement" content="textOnly" dt:type="int"/>
 	<ElementType name="bUnique" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iAirBombDefense" content="textOnly" dt:type="int"/>	
+	<ElementType name="bGraphicalOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="RouteInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
+		<element type="bGraphicalOnly" minOccurs="0"/>
 		<element type="iValue"/>
 		<element type="iAdvancedStartCost"/>
 		<element type="iAdvancedStartCostIncrease"/>

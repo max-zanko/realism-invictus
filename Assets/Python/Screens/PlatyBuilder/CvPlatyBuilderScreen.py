@@ -1391,6 +1391,7 @@ class CvWorldBuilderScreen:
 			lItems = []
 			for i in xrange(gc.getNumRouteInfos()):
 				ItemInfo = gc.getRouteInfo(i)
+				if ItemInfo.isGraphicalOnly(): continue
 				lItems.append([ItemInfo.getDescription(), i])
 			lItems.sort()
 

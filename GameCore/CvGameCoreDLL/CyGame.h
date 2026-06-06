@@ -101,6 +101,9 @@ public:
 	int getNumAdvancedStartPoints() const;
 	void setNumAdvancedStartPoints(int iNewValue);
 	int getStartTurn() const;
+	int getStartedRevision() const;
+	int getSavedRevision() const;
+	int getCurrentRevision() const;
 	int getStartYear() const;
 	void setStartYear(int iNewValue);
 	int getEstimateEndTurn() const;

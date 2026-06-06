@@ -6201,6 +6201,14 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 
 		if (isHasTech(eIndex))
 		{
+			// MOD - RI: does this tech allow us to build a unit with medical promos?
+			for (int iMedicP = 0; iMedicP < MAX_PLAYERS; iMedicP++)
+			{
+				CvPlayerAI& kMedicPlayer = GET_PLAYER((PlayerTypes)iMedicP);
+				if (kMedicPlayer.isAlive() && kMedicPlayer.getTeam() == getID())
+					kMedicPlayer.AI_updateUnitMedicsAvailable();
+			}
+
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      10/02/09                                jdog5000      */
 /*                                                                                              */

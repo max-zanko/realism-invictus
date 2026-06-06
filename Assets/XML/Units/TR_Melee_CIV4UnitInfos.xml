@@ -102403,7 +102403,9 @@
 				<BuildingClassType>BUILDINGCLASS_BUDDHIST_CATHEDRAL</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs/>
+			<PrereqTechs>
+				<TechType>TECH_CHURCH_ARCHITECTURE</TechType>
+			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -102578,7 +102580,9 @@
 				<BuildingClassType>BUILDINGCLASS_BUDDHIST_CATHEDRAL</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs/>
+			<PrereqTechs>
+				<TechType>TECH_CHURCH_ARCHITECTURE</TechType>
+			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -102762,7 +102766,9 @@
 				<BuildingClassType>BUILDINGCLASS_BUDDHIST_CATHEDRAL</BuildingClassType>
 			</PrereqAndBuildings>
 			<PrereqOrBuildings/>
-			<PrereqTechs/>
+			<PrereqTechs>
+				<TechType>TECH_CHURCH_ARCHITECTURE</TechType>
+			</PrereqTechs>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>

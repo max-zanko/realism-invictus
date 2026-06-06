@@ -190,6 +190,11 @@ public:
 	int getStartTurn() const;																			// Exposed to Python
 	void setStartTurn(int iNewValue);
 
+	int getStartedRevision() const;																// Exposed to Python - RI SVN rev at game creation
+	int getSavedRevision() const;																	// Exposed to Python - RI SVN rev of last save
+	int getCurrentRevision() const;																// Exposed to Python - RI on-disk SVN rev this session
+	void cacheCurrentRevision();
+
 	int getStartYear() const;																			// Exposed to Python
 	void setStartYear(int iNewValue);															// Exposed to Python
 
@@ -660,6 +665,9 @@ public:
 protected:
 	int m_iElapsedGameTurns;
 	int m_iStartTurn;
+	int m_iStartedRevision; // RI: SVN revision the game was created under (serialized)
+	int m_iSavedRevision;   // RI: SVN revision of the session that last wrote the save (serialized)
+	int m_iCurrentRevision; // RI: this session's on-disk SVN revision (transient, re-read each session)
 	int m_iStartYear;
 	int m_iEstimateEndTurn;
 	int m_iTurnSlice;

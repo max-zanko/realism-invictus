@@ -358,6 +358,21 @@ int CyGame::getStartTurn() const
 	return (NULL != m_pGame ? m_pGame->getStartTurn() : -1);
 }
 
+int CyGame::getStartedRevision() const
+{
+	return (NULL != m_pGame ? m_pGame->getStartedRevision() : -1);
+}
+
+int CyGame::getSavedRevision() const
+{
+	return (NULL != m_pGame ? m_pGame->getSavedRevision() : -1);
+}
+
+int CyGame::getCurrentRevision() const
+{
+	return (NULL != m_pGame ? m_pGame->getCurrentRevision() : -1);
+}
+
 int CyGame::getStartYear() const
 {
 	return (NULL != m_pGame ? m_pGame->getStartYear() : -1);
