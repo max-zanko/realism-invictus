@@ -83,28 +83,28 @@
 
 			<list id="BorderStyle" key="Border Style"
 					type="int" listType="string"
-					values="Dots on line|Sandwich line|Diagonal stripes" default="0" dirtyBit="GameData"
+					values="Dots on line|Composite line|Diagonal stripes" default="0" dirtyBit="GameData"
 					label="Style"
-					help="How the secondary colour is added. Dots on line = secondary dashes along the border edge (drawn diagonally; interior stays primary). Sandwich line = a thin secondary stripe inlaid within the border line (primary / secondary / primary across the width). Diagonal stripes = secondary stripes across the whole border. Only used when Custom culture borders is on.">
+					help="Only used when Custom culture borders is on. How the secondary colour is added. Dots on line = secondary dashes along the border edge (drawn diagonally; interior stays primary). Composite line = a thin secondary stripe inlaid within the border line (primary / secondary / primary across the width). Diagonal stripes = secondary stripes across the whole border.">
 				<choice id="Dots on line"/>
-				<choice id="Sandwich line"/>
+				<choice id="Composite line"/>
 				<choice id="Diagonal stripes"/>
 			</list>
 
 			<option id="BorderFreq" key="Border Freq"
 					type="string" default="10.0" dirtyBit="GameData"
 					label="Pattern frequency"
-					help="Dots/stripes per border segment (higher = more, smaller repetitions). Affects the Dots and Diagonal styles."/>
+					help="Dots/stripes per border segment (higher = more). Affects the Dots on line and Diagonal stripes styles. Composite line N/A."/>
 
 			<option id="BorderFraction" key="Border Fraction"
 					type="string" default="0.2" dirtyBit="GameData"
 					label="Pattern size"
-					help="Mark size 0..1: how much of each repetition is the secondary dot (Dots) or stripe (Diagonal). 0.5 = equal-width stripes. Not used by Sandwich line (its width comes from the across-width position)."/>
+					help="Relative width of secondary colour dots (Dots on line) or stripes (Diagonal stripes). 0.5 = equal-width stripes. Composite line N/A."/>
 
 			<option id="BorderThreshold" key="Border Threshold"
 					type="string" default="0.5" dirtyBit="GameData"
 					label="Across-width position"
-					help="0..1 across-border alpha position. Sandwich line: sets the cutoff for the central secondary band - HIGHER = narrower secondary centre and wider primary lines on either side; lower = wider secondary. (Biased to sit on the bright line so the territory stays primary.) Dots: how much of the crisp edge counts as the line the dots sit on."/>
+					help="Composite line: Width of central secondary band (higher = narrower secondary centre, lower = wider secondary). Dots on line: how wide is the line the dots sit on. Diagonal stripes N/A"/>
 
 			<option id="BorderTransition" key="Border Transition"
 					type="string" default="0.1" dirtyBit="GameData"
@@ -114,7 +114,7 @@
 			<option id="BorderBlend" key="Border Blend"
 					type="string" default="1.0" dirtyBit="GameData"
 					label="Secondary strength"
-					help="0..1. How far the secondary areas go toward the actual secondary colour. 1 = pure secondary; lower values mix it with the primary so the accent is a blended in-between hue (e.g. 0.5 = halfway). Applies to all styles."/>
+					help="How much primary colour is blended into secondary: 1 = pure secondary colour, 0 = pure primary, 0.5 = 50% blend of both. Applies to all styles."/>
 
 		</section>
 	</options>

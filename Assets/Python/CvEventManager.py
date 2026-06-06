@@ -33,6 +33,7 @@ if not CyGlobalContext().getGame().isOption(GameOptionTypes.GAMEOPTION_NO_CITY_N
 ## Stored Data Handling ##
 from StoredData import sd
 ## Stored Data Handling ##
+import CvModName
 ## Revolutions ##
 import Revolutions
 ## Revolutions ##
@@ -370,6 +371,10 @@ class CvEventManager:
 		sd.load() # load & unpickle script data
 		## Stored Data Handling ##
 
+		## SVN revision tracking - push the on-disk rev into the DLL (started/saved come from the save) ##
+		CyGame().setCurrentRevision(CvModName.getRevisionInt())
+		## SVN revision tracking ##
+
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):		
 			CyGame().setAheadOfTimeEra(0)
 			AheadOfTime.AheadOfTime().setAhead()
@@ -379,6 +384,11 @@ class CvEventManager:
 
 	def onGameStart(self, argsList):
 		'Called at the start of the game'
+		## SVN revision tracking - new game: stamp creation rev and current rev ##
+		iRev = CvModName.getRevisionInt()
+		CyGame().setStartedRevision(iRev)
+		CyGame().setCurrentRevision(iRev)
+		## SVN revision tracking ##
 		iTeamCount = 0
 		for iTeam in range(gc.getMAX_TEAMS()):
 			team = gc.getTeam(iTeam)

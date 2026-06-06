@@ -52,7 +52,15 @@ def clearAllTranslations(argsList=None):
 
 def handleBugExitButtonInput(argsList):
 	"Exits the screen after saving the options to disk"
-	#szName = argsList[0]
+	# RI: the border "reset to defaults" button is routed here on purpose. The
+	# BtS button bridge only fires callback NAMES that existed when the options
+	# screen registered its handlers, so a newly-added handler name never fires.
+	# Piggyback on this shipped handler instead and branch on the clicked
+	# button's name (the callback passes it as argsList[0], e.g.
+	# 'RIRENDER_ResetBorders_Button').
+	if argsList and str(argsList[0]).startswith("RIRENDER_ResetBorders"):
+		handleBugResetBorderDefaults(argsList)
+		return 1
 	getOptionsScreen().close()
 	return 1
 		
@@ -95,6 +103,39 @@ def handleBugColorDropdownChange(argsList):
 def handleBugSliderChanged(argsList):
 	value, name = argsList
 	getOptionsScreen().setOptionValue(name, value)
+	return 1
+
+## RI: reset the Realism Invictus border options to their XML defaults.
+## Resets the option values, then closes and re-opens the Options screen so the
+## controls redraw with the defaults (BUG has no working in-place refresh - the
+## reopen flag/createTabs i%2 path is dead code). The Graphics-tab close hook
+## (setUIFlagMode) then re-applies the render tuning, so the map updates too.
+RIRENDER_BORDER_OPTION_IDS = (
+	"RIRENDER__BorderEnabled",
+	"RIRENDER__BorderStyle",
+	"RIRENDER__BorderFreq",
+	"RIRENDER__BorderFraction",
+	"RIRENDER__BorderThreshold",
+	"RIRENDER__BorderTransition",
+	"RIRENDER__BorderBlend",
+)
+
+def handleBugResetBorderDefaults(argsList):
+	# Reset the RI border options to their XML defaults, then close the screen:
+	# close() writes the INI and fires the Graphics close hook (setUIFlagMode ->
+	# the DLL re-reads), so the map updates and the controls show the defaults on
+	# the next open. (BUG has no reliable in-place refresh.)
+	import BugOptions
+	opts = BugOptions.getOptions()
+	for sId in RIRENDER_BORDER_OPTION_IDS:
+		try:
+			opts.getOption(sId).resetValue()
+		except Exception, e:
+			pass
+	try:
+		getOptionsScreen().close()
+	except Exception, e:
+		pass
 	return 1
 
 def handleLanguagesDropdownBoxInput(argsList):

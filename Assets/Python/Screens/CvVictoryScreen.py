@@ -33,7 +33,7 @@ localText = CyTranslator()
 def formatRev(iRev):
 	# RI: -1 means the on-disk SVN revision could not be determined (keyword not set yet)
 	if iRev < 0:
-		return "unknown"
+		return localText.getText("TXT_KEY_RI_SVN_REV_UNKNOWN", ())
 	return str(iRev)
 
 VICTORY_CONDITION_SCREEN = 0
@@ -837,9 +837,9 @@ class CvVictoryScreen:
 
 		# RI: SVN build-revision tracking. Compare these to spot a mid-game svn update.
 		screen.appendListBoxStringNoUpdate(szSettingsTable, " ", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
-		screen.appendListBoxStringNoUpdate(szSettingsTable, "SVN revision (running): " + formatRev(gc.getGame().getCurrentRevision()), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
-		screen.appendListBoxStringNoUpdate(szSettingsTable, "Game started at rev: " + formatRev(gc.getGame().getStartedRevision()), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
-		screen.appendListBoxStringNoUpdate(szSettingsTable, "Last saved at rev: " + formatRev(gc.getGame().getSavedRevision()), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+		screen.appendListBoxStringNoUpdate(szSettingsTable, localText.getText("TXT_KEY_RI_SVN_REV_RUNNING", (formatRev(gc.getGame().getCurrentRevision()), )), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+		screen.appendListBoxStringNoUpdate(szSettingsTable, localText.getText("TXT_KEY_RI_SVN_REV_STARTED", (formatRev(gc.getGame().getStartedRevision()), )), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+		screen.appendListBoxStringNoUpdate(szSettingsTable, localText.getText("TXT_KEY_RI_SVN_REV_SAVED", (formatRev(gc.getGame().getSavedRevision()), )), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 
 		screen.updateListBox(szSettingsTable)
 

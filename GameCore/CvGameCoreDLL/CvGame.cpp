@@ -119,11 +119,6 @@ void CvGame::init(HandicapTypes eHandicap)
 	//--------------------------------
 	// Init other game data
 
-	// RI: stamp the SVN revision this game was created under (new-game path only).
-	cacheCurrentRevision();
-	m_iStartedRevision = m_iCurrentRevision;
-	m_iSavedRevision = m_iCurrentRevision;
-
 	// Turn off all MP options if it's a single player game
 	if (GC.getInitCore().getType() == GAME_SP_NEW ||
 		GC.getInitCore().getType() == GAME_SP_SCENARIO)
@@ -3927,14 +3922,18 @@ int CvGame::getCurrentRevision() const
 }
 
 
-// RI: read the on-disk SVN revision from CvModName.py (svn:keywords Revision -> $Rev$).
-// The DLL is not rebuilt for every SVN revision, so the number must come from a keyword-expanded Python file at runtime, not a compiled-in constant. The on-disk revision cannot change while the game runs, so caching it once per session is safe.
-void CvGame::cacheCurrentRevision()
+void CvGame::setStartedRevision(int iNewValue)
 {
-	long lResult = -1;
-	CyArgsList argsList;
-	gDLL->getPythonIFace()->callFunction("CvModName", "getRevisionInt", argsList.makeFunctionArgs(), &lResult);
-	m_iCurrentRevision = (int)lResult;
+	m_iStartedRevision = iNewValue;
+}
+
+
+// RI: the on-disk SVN revision is pushed in from Python (onGameStart / onLoadGame),
+// because CvModName lives in Components/ which is not reliably importable from the
+// DLL at game-init time. Python reads CvModName.getRevisionInt() and calls this.
+void CvGame::setCurrentRevision(int iNewValue)
+{
+	m_iCurrentRevision = iNewValue;
 }
 
 
@@ -9586,7 +9585,7 @@ void CvGame::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iStartedRevision);
 		pStream->Read(&m_iSavedRevision);
 	}
-	cacheCurrentRevision();
+	// m_iCurrentRevision is pushed in from Python (onLoadGame) after this read.
 }
 
 

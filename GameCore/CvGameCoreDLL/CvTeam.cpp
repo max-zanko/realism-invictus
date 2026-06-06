@@ -5188,12 +5188,16 @@ void CvTeam::changeProjectCount(ProjectTypes eIndex, int iChange)
 				szBuffer = gDLL->getText("TXT_KEY_MISC_COMPLETES_PROJECT", getReplayName().GetCString(), kProject.getTextKeyWide());
 				GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getLeaderID(), szBuffer, -1, -1, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 
-				for (iI = 0; iI < MAX_PLAYERS; iI++)
+				// Only broadcast the live completion popup to everyone if the project opts in (e.g. medical projects suppress it to avoid notification spam). The owner still receives their own completion message from CvCity::popOrder, and the replay log entry above is recorded regardless.
+				if (kProject.isGlobalCompletionMessage())
 				{
-					if (GET_PLAYER((PlayerTypes)iI).isAlive())
+					for (iI = 0; iI < MAX_PLAYERS; iI++)
 					{
-						szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_HAS_COMPLETED", getName().GetCString(), kProject.getTextKeyWide());
-						gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PROJECT_COMPLETED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+						if (GET_PLAYER((PlayerTypes)iI).isAlive())
+						{
+							szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_HAS_COMPLETED", getName().GetCString(), kProject.getTextKeyWide());
+							gDLL->getInterfaceIFace()->addHumanMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PROJECT_COMPLETED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+						}
 					}
 				}
 			}

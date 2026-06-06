@@ -238,9 +238,14 @@
 			</HotKeyClasses>
 			<HotKey>KB_S</HotKey>
 			<bAltDown>0</bAltDown>
-			<bShiftDown>1</bShiftDown>
+			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt>KB_S</HotKeyAlt>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>1</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
 			<iOrderPriority>12</iOrderPriority>
 			<bVisible>1</bVisible>
 			<Button>,Art/Interface/Buttons/Actions/Sentry.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,4,4</Button>

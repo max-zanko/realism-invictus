@@ -92,6 +92,10 @@ class BugRealismRenderOptionsTab(BugOptionsTab.BugOptionsTab):
 		left, right = self.addTwoColumnLayout(screen, column, "RIRENDER_Page", True)
 
 		# ===== LEFT: texture sharpening, then anisotropy =====
+		# Header/button text lives in Assets/XML/Text/Graphics Options.xml
+		# (TXT_KEY_BUG_OPTLABEL_<NAME> / TXT_KEY_BUG_OPTBUTTON_<NAME>[_HOVER]),
+		# which addLabel/addButton resolve from the control name; the literal
+		# passed here is only the fallback if the key is missing.
 		self.addLabel(screen, left, "RIRENDER_HdrSharp", "Texture sharpening:")
 		ind = self._indent(screen, left, "RIRENDER_Sharp")
 		a, b = self.addTwoColumnLayout(screen, ind, "RIRENDER_SharpC")
@@ -117,3 +121,24 @@ class BugRealismRenderOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addNarrowTextEdit(screen, a, b, "RIRENDER__BorderThreshold")
 		self.addNarrowTextEdit(screen, a, b, "RIRENDER__BorderTransition")
 		self.addNarrowTextEdit(screen, a, b, "RIRENDER__BorderBlend")
+
+		# Reset-to-defaults button, placed in the border column under its fields.
+		# Routed through handleBugExitButtonInput (an EXISTING, registered callback
+		# - a newly-added callback NAME never fires on this CyGTabCtrl), which
+		# branches on this button's name ("...ResetBorders...") to run the reset.
+		# (The earlier belief that scroll-panel buttons don't click was a red
+		# herring - that test used the unregistered callback; with the registered
+		# one a button in this column works.)
+		# Title + tooltip come from TXT_KEY_BUG_OPTBUTTON_RIRENDER_RESETBORDERS
+		# [_HOVER] in Graphics Options.xml; the literals here are only fallbacks.
+		self.addSpacer(screen, right, "RIRENDER_ResetSp")
+		# Indent via the same _indent helper as the fields above (so the button
+		# lines up with them), then a left-aligned HBox inside it so the button
+		# hugs its label instead of stretching the full column width.
+		ind = self._indent(screen, right, "RIRENDER_Reset")
+		resetRow = "RIRENDER_ResetRow"
+		screen.attachHBox(ind, resetRow)
+		screen.setLayoutFlag(resetRow, "LAYOUT_LEFT")
+		self.addButton(screen, resetRow, "RIRENDER_ResetBorders",
+				"handleBugExitButtonInput", "Reset settings to defaults",
+				"Restores the culture-border options to their default values. Closes the Options screen; reopen to see the reset values.")

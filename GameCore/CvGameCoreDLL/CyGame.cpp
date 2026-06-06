@@ -373,6 +373,18 @@ int CyGame::getCurrentRevision() const
 	return (NULL != m_pGame ? m_pGame->getCurrentRevision() : -1);
 }
 
+void CyGame::setStartedRevision(int iNewValue)
+{
+	if (NULL != m_pGame)
+		m_pGame->setStartedRevision(iNewValue);
+}
+
+void CyGame::setCurrentRevision(int iNewValue)
+{
+	if (NULL != m_pGame)
+		m_pGame->setCurrentRevision(iNewValue);
+}
+
 int CyGame::getStartYear() const
 {
 	return (NULL != m_pGame ? m_pGame->getStartYear() : -1);

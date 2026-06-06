@@ -23151,8 +23151,8 @@
 		<ScriptID>AS3D_UN_HORNET</ScriptID>
 		<SoundID>SND_HORNET</SoundID>
 		<SoundType>GAME_SFX</SoundType>
-		<iMinVolume>60</iMinVolume>
-		<iMaxVolume>80</iMaxVolume>
+		<iMinVolume>40</iMinVolume>
+		<iMaxVolume>60</iMaxVolume>
 		<iPitchChangeDown>-7000</iPitchChangeDown>
 		<iPitchChangeUp>7000</iPitchChangeUp>
 		<bLooping>0</bLooping>
@@ -23174,7 +23174,7 @@
 		<fMaxDryLevel>1.0</fMaxDryLevel>
 		<fMinWetLevel>0.5</fMinWetLevel>
 		<fMaxWetLevel>0.5</fMaxWetLevel>
-		<iNotPlayPercent>0</iNotPlayPercent>
+		<iNotPlayPercent>75</iNotPlayPercent>
 	</Script3DSound>
 	<Script3DSound>
 		<ScriptID>AS3D_UN_SHOTGUN</ScriptID>

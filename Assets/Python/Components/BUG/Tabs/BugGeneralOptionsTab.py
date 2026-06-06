@@ -139,3 +139,4 @@ class BugGeneralOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addCheckbox(screen, panel, "MainInterface__SimpleSelection")
 		self.addCheckbox(screen, panel, "MainInterface__BiggerLowerRight")
 		self.addCheckbox(screen, panel, "MainInterface__WarIndicators")
+		self.addCheckbox(screen, panel, "MainInterface__WASDScroll")

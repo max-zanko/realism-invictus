@@ -732,8 +732,8 @@
 			<iDistanceMaintenanceModifier>0</iDistanceMaintenanceModifier>
 			<iNumCitiesMaintenanceModifier>-25</iNumCitiesMaintenanceModifier>
 			<iCorporationMaintenanceModifier>0</iCorporationMaintenanceModifier>
-			<iExtraHealth>2</iExtraHealth>
-			<iExtraHappiness>1</iExtraHappiness>
+			<iExtraHealth>3</iExtraHealth>
+			<iExtraHappiness>2</iExtraHappiness>
 			<iFreeExperience>0</iFreeExperience>
 			<iWonderCostModifier>0</iWonderCostModifier>
 			<iWorkerSpeedModifier>0</iWorkerSpeedModifier>

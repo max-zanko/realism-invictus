@@ -5767,6 +5767,7 @@ public:
 
 	bool isSpaceship() const;											// Exposed to Python
 	bool isAllowsNukes() const;											// Exposed to Python
+	bool isGlobalCompletionMessage() const;								// NOT exposed to Python
 	const char* getMovieArtDef() const;						// Exposed to Python
 
 	const TCHAR* getCreateSound() const;					// Exposed to Python
@@ -5805,6 +5806,7 @@ protected:
 
 	bool m_bSpaceship;
 	bool m_bAllowsNukes;
+	bool m_bGlobalCompletionMessage;
 
 	CvString m_szCreateSound;
 	CvString m_szMovieArtDef;

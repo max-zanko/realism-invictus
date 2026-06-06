@@ -80,9 +80,23 @@
 			</option>
 			
 			<!-- City Cycle Arrows by SimCutie -->
-			<option id="CityArrows" key="City Cycle Arrows" 
-					type="boolean" default="True" 
+			<option id="CityArrows" key="City Cycle Arrows"
+					type="boolean" default="True"
 					get="isShowCityCycleArrows" dirtyBit="MiscButtons"/>
+
+			<!-- WASD camera scroll master toggle. Read only by the DLL via
+			     getBugOptionBOOL("MainInterface__WASDScroll") in
+			     SelfMod.cpp::refreshPlotHelp(); the WndProc subclass translates
+			     bare W/A/S/D into arrow-key camera panning while this is on. When
+			     off, bare W/A/S/D fall through to their normal unit hotkeys (the
+			     keys are dual-bound in the Control/Automate/Mission/InterfaceMode
+			     XML, so the on-screen action shortcuts keep working either way).
+			     Applies live (no reload needed). No get= : value lives in the
+			     INI and is read solely from the DLL, like the PlotHelp options. -->
+			<option id="WASDScroll" key="WASD Camera Scroll"
+					type="boolean" default="True" dirtyBit="GameData"
+					label="WASD camera scroll"
+					help="Pan the map camera with the W, A, S and D keys (like the arrow keys). When off, those keys keep their normal unit-command shortcuts. Holding Ctrl, Alt or Shift, or typing into a text box, always bypasses scrolling. Applies immediately."/>
 
 			<!-- Progress Bar Tick Marks -->
 			<option id="ProgressBarsTickMarks" key="Tick Marks" 

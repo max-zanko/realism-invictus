@@ -438,6 +438,7 @@ bool CvHotkeyInfo::read(CvXMLLoadUtility* pXML)
 	int iVal;
 	bool bVal;
 	CvString szTextVal;
+	CvString szTextValAlt;	// Realism: holds the HotKeyAlt string for the tooltip
 
 	if (!CvInfoBase::read(pXML))
 	{
@@ -469,6 +470,7 @@ bool CvHotkeyInfo::read(CvXMLLoadUtility* pXML)
 
 	if (pXML->GetChildXmlValByName(szTextVal, "HotKeyAlt"))
 	{
+		szTextValAlt = szTextVal;	// Realism: remember for the dual-key tooltip
 		iVal = pXML->GetHotKeyInt(szTextVal);
 	}
 	else
@@ -543,7 +545,15 @@ bool CvHotkeyInfo::read(CvXMLLoadUtility* pXML)
 		setOrderPriority(5);
 	}
 
-	setHotKeyDescription(getTextKeyWide(), NULL, pXML->CreateHotKeyFromDescription(getHotKey(), m_bShiftDown, m_bAltDown, m_bCtrlDown));
+	/*	RI: show BOTH the primary <HotKey> and the secondary <HotKeyAlt> in	the tooltip, e.g. "<S> <SHIFT+S>". Needed by the WASD camera-scroll
+		dual-binds, where the bare WASD primary scrolls and the alt key fires the action; without this only the primary (often the scroll key) was shown.
+		Actions with an empty HotKeyAlt are unaffected (only the primary shows). */
+	CvWString szHotKeyDesc = pXML->CreateHotKeyFromDescription(getHotKey(), m_bShiftDown, m_bAltDown, m_bCtrlDown);
+	if (!szTextValAlt.empty())
+	{
+		szHotKeyDesc += pXML->CreateHotKeyFromDescription(szTextValAlt, m_bShiftDownAlt, m_bAltDownAlt, m_bCtrlDownAlt);
+	}
+	setHotKeyDescription(getTextKeyWide(), NULL, szHotKeyDesc);
 
 	return true;
 }
@@ -24037,6 +24047,7 @@ m_iVictoryDelayPercent(0),
 m_iSuccessRate(0),
 m_bSpaceship(false),
 m_bAllowsNukes(false),
+m_bGlobalCompletionMessage(true),
 m_piBonusProductionModifier(NULL),
 m_piVictoryThreshold(NULL),
 m_piVictoryMinThreshold(NULL),
@@ -24147,6 +24158,11 @@ bool CvProjectInfo::isAllowsNukes() const
 	return m_bAllowsNukes;
 }
 
+bool CvProjectInfo::isGlobalCompletionMessage() const
+{
+	return m_bGlobalCompletionMessage;
+}
+
 const char* CvProjectInfo::getMovieArtDef() const
 {
 	return m_szMovieArtDef;
@@ -24231,6 +24247,7 @@ bool CvProjectInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(&m_bSpaceship, "bSpaceship");
 	pXML->GetChildXmlValByName(&m_bAllowsNukes, "bAllowsNukes");
+	pXML->GetChildXmlValByName(&m_bGlobalCompletionMessage, "bGlobalCompletionMessage", true);
 	pXML->GetChildXmlValByName(m_szMovieArtDef, "MovieDefineTag");
 
 	pXML->SetVariableListTagPair(&m_piBonusProductionModifier, "BonusProductionModifiers", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());

@@ -193,7 +193,8 @@ public:
 	int getStartedRevision() const;																// Exposed to Python - RI SVN rev at game creation
 	int getSavedRevision() const;																	// Exposed to Python - RI SVN rev of last save
 	int getCurrentRevision() const;																// Exposed to Python - RI on-disk SVN rev this session
-	void cacheCurrentRevision();
+	void setStartedRevision(int iNewValue);												// Exposed to Python
+	void setCurrentRevision(int iNewValue);												// Exposed to Python
 
 	int getStartYear() const;																			// Exposed to Python
 	void setStartYear(int iNewValue);															// Exposed to Python

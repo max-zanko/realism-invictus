@@ -542,6 +542,7 @@
 	<ElementType name="EveryoneSpecialBuilding" content="textOnly"/>
 	<ElementType name="bSpaceship" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAllowsNukes" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bGlobalCompletionMessage" content="textOnly" dt:type="boolean"/>
 	<ElementType name="ProjectType" content="textOnly"/>
 	<ElementType name="iNeeded" content="textOnly" dt:type="int"/>
 	<ElementType name="PrereqProject" content="eltOnly">
@@ -605,6 +606,7 @@
 		<element type="EveryoneSpecialBuilding"/>
 		<element type="bSpaceship"/>
 		<element type="bAllowsNukes"/>
+		<element type="bGlobalCompletionMessage" minOccurs="0"/>
 		<element type="Button"/>
 		<element type="PrereqProjects"/>
 		<element type="VictoryThresholds"/>

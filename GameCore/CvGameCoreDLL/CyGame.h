@@ -104,6 +104,8 @@ public:
 	int getStartedRevision() const;
 	int getSavedRevision() const;
 	int getCurrentRevision() const;
+	void setStartedRevision(int iNewValue);
+	void setCurrentRevision(int iNewValue);
 	int getStartYear() const;
 	void setStartYear(int iNewValue);
 	int getEstimateEndTurn() const;

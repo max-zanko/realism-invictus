@@ -7525,6 +7525,16 @@
 			<Button>Art/Interface/Buttons/Buildings/movie_finos.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_MOVIE_COMPANY_HUNGARY</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.5</fScale>
+			<fInterfaceScale>1.65</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Movie_studio2/movie_pannonia.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/movie_pannonia.dds</Button>
+		</BuildingArtInfo>		
+		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_MOVIE_COMPANY_INDIA</Type>
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>

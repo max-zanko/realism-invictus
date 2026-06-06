@@ -5897,6 +5897,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MOVIE_COMPANY_HUNGARY</Tag>
+		<English>Pannonia Film Studio</English>
+		<German>
+			<Text>Pannonia Film Studio</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MOVIE_COMPANY_INDIA</Tag>
 		<English>R.K. Films</English>
 		<German>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Game Text - SVN build-revision tracking (Victory screen -> Settings tab) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+  <TEXT>
+    <Tag>TXT_KEY_RI_SVN_REV_RUNNING</Tag>
+    <English>SVN revision (running): %s1</English>
+    <German>SVN-Revision (laufend): %s1</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_RI_SVN_REV_STARTED</Tag>
+    <English>Started at rev: %s1</English>
+    <German>Gestartet bei Rev.: %s1</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_RI_SVN_REV_SAVED</Tag>
+    <English>Last saved at rev: %s1</English>
+    <German>Zuletzt gespeichert bei Rev.: %s1</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_RI_SVN_REV_UNKNOWN</Tag>
+    <English>unknown</English>
+    <German>unbekannt</German>
+  </TEXT>
+</Civ4GameText>

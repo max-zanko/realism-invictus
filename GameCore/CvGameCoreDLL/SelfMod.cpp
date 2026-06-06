@@ -1219,6 +1219,14 @@ static int parsePlotHelpInt(const char* s, int iEngineDefault)
 }
 
 
+/*	Master on/off for WASD camera scroll (BUG option MainInterface__WASDScroll).
+	Refreshed in refreshPlotHelp() so the toggle applies live. When false the
+	WndProc passes bare W/A/S/D straight through, so their XML HotKey bindings
+	(cycle/automate/sentry/airstrike/fengage/break-ice/scrub) act normally.
+	Declared here (above its first use in refreshPlotHelp); the WndProc below
+	reads this cached bool, never the BUG option directly. */
+static bool g_bWASDScrollEnabled = true;
+
 void Civ4BeyondSwordMods::refreshPlotHelp()
 {
 	/*	Plot-help (tile hover) tunables, formerly the GlobalDefines
@@ -1235,6 +1243,11 @@ void Civ4BeyondSwordMods::refreshPlotHelp()
 
 	CvString sMaxUnits = getBugOptionSTRING("MainInterface__PlotHelpMaxIndividualUnits", "15");
 	m_iPlotHelpMaxIndividualUnits = parsePlotHelpInt(sMaxUnits.c_str(), kMaxUnitsEngineDefault);
+
+	/*	WASD camera scroll master toggle (cached; the WndProc reads the bool, never
+		the option directly). refreshPlotHelp() runs on the screen-dims hook and on
+		setUIFlagKey(), so flipping the checkbox applies without a restart. */
+	g_bWASDScrollEnabled = getBugOptionBOOL("MainInterface__WASDScroll", true);
 }
 
 
@@ -1345,7 +1358,7 @@ static LRESULT CALLBACK WASDWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
 		if (msg == WM_KEYDOWN && wParam == VK_ESCAPE)
 			smc::g_bInSaveLoad = false;	// Esc closes the save/load screen
 		int arrowVK = wasdToArrowVK((int)wParam);
-		if (arrowVK != 0 && !anyModifierDown() && !uiWantsKeys())
+		if (g_bWASDScrollEnabled && arrowVK != 0 && !anyModifierDown() && !uiWantsKeys())
 		{
 			LPARAM lp = (lParam & 0x0000FFFF)
 					  | ((LPARAM)arrowScanCode(arrowVK) << 16)
@@ -1357,8 +1370,9 @@ static LRESULT CALLBACK WASDWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
 	else if (msg == WM_CHAR)
 	{
 		int c = (int)wParam;
-		if ((c == 'w' || c == 'a' || c == 's' || c == 'd' ||
-			 c == 'W' || c == 'A' || c == 'S' || c == 'D')
+		if (g_bWASDScrollEnabled
+				&& (c == 'w' || c == 'a' || c == 's' || c == 'd' ||
+					c == 'W' || c == 'A' || c == 'S' || c == 'D')
 				&& !anyModifierDown() && !uiWantsKeys())
 			return 0;	// swallow the stray char paired with a translated key
 	}
