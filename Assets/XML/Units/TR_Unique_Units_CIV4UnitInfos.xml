@@ -19557,14 +19557,17 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_VIKING_BESERKER</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_VIKING_BESERKER_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_VIKING_BESERKER1</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_VIKING_BESERKER_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_VIKING_BESERKER2</EarlyArtDefineTag>
+					<RennArtDefineTag>ART_DEF_UNIT_VIKING_BESERKER_REN</RennArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
