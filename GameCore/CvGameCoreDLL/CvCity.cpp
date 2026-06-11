@@ -551,6 +551,8 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	// MOD - START - Epidemics
 	// Epidemic system by Mexico
 	m_iEpidemicTurns = 0;
+	m_iEpidemicStaticModifier = 0;
+	m_bEpidemicStaticModifierValid = false;
 	// MOD - END - Epidemics
 	m_aDecimalTradeRouteCommerce = 0;
 
@@ -1111,6 +1113,7 @@ void CvCity::doTurn()
 
 	// MOD - START - Epidemics
 	// Epidemic system by Mexico
+	invalidateEpidemicStaticModifier();
 	doEpidemic();
 	// MOD - END - Epidemics
 
@@ -6264,6 +6267,10 @@ void CvCity::changeNumActiveBuilding(BuildingTypes eBuilding, int iChange)
 
 	FAssert(getNumActiveBuilding(eBuilding) >= 0);
 	FAssert(getNumActiveBuilding(eBuilding) <= getNumBuilding(eBuilding));
+
+	// MOD - START - Epidemics
+	invalidateEpidemicStaticModifier();
+	// MOD - END - Epidemics
 
 	// MOD - START - City Messages
 	changeNumActiveBuildingChange(eBuilding, iChange);
@@ -13293,6 +13300,10 @@ void CvCity::changeNumBonuses(BonusTypes eIndex, int iChange)
 
 		if (bOldHasBonus != hasBonus(eIndex))
 		{
+			// MOD - START - Epidemics
+			invalidateEpidemicStaticModifier();
+			// MOD - END - Epidemics
+
 			if (hasBonus(eIndex))
 			{
 				processBonus(eIndex, 1);
@@ -14208,17 +14219,13 @@ void CvCity::changeEpidemicTurns(int iChange)
 
 int CvCity::getEpidemicProbabilityPercent(int iExtra) const
 {
-	return ((getEpidemicProbability(iExtra) * 100) / GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+	return ((getEpidemicProbability(iExtra) * 100) / GC.getEPIDEMIC_RAND_BASE());
 }
 
 
 int CvCity::getEpidemicProbability(int iExtra) const
 {
-	BuildingTypes eLoopBuilding;
 	CvCity* pLoopCity;
-	CvPlot* pLoopPlot;
-	FeatureTypes eFeature;
-	ImprovementTypes eImprovement;
 	int iProbability;
 
 	// Check for immunity
@@ -14228,13 +14235,13 @@ int CvCity::getEpidemicProbability(int iExtra) const
 	}
 
 	// Check for minimum turns
-	if (isEpidemic() && (GC.getDefineINT("EPIDEMIC_MIN_TURNS")!= -1) && (getEpidemicTurns() < GC.getDefineINT("EPIDEMIC_MIN_TURNS")))
+	if (isEpidemic() && (GC.getEPIDEMIC_MIN_TURNS() != -1) && (getEpidemicTurns() < GC.getEPIDEMIC_MIN_TURNS()))
 	{
-		return (GC.getDefineINT("EPIDEMIC_RAND_BASE"));
+		return (GC.getEPIDEMIC_RAND_BASE());
 	}
 
 	// Check for maximum turns
-	if (isEpidemic() && (GC.getDefineINT("EPIDEMIC_MAX_TURNS")!= -1) && (getEpidemicTurns() >= GC.getDefineINT("EPIDEMIC_MAX_TURNS")))
+	if (isEpidemic() && (GC.getEPIDEMIC_MAX_TURNS() != -1) && (getEpidemicTurns() >= GC.getEPIDEMIC_MAX_TURNS()))
 	{
 		return 0;
 	}
@@ -14257,15 +14264,8 @@ int CvCity::getEpidemicProbability(int iExtra) const
 	//iProbability += (-(healthRate(false,0))) * GC.getDefineINT("EPIDEMIC_UNHEALTH_RATE");
 	iProbability += (-(healthRate(false,0))) * kHandicap.getEpidemicUnhealthRate();
 
-	// Buildings/wonders
-	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
-	{
-		eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI)));
-		if (eLoopBuilding != NO_BUILDING)
-		{
-			iProbability += getNumActiveBuilding(eLoopBuilding) * GC.getBuildingInfo(eLoopBuilding).getEpidemicModifier();
-		}
-	}
+	// Buildings/wonders, nearby features and improvements, bonuses (cached)
+	iProbability += getEpidemicStaticModifier();
 
 	// Player global modifier (trait/projects/tech/civic/wonder)
 	iProbability += GET_PLAYER(getOwnerINLINE()).getGlobalEpidemicModifier();
@@ -14274,7 +14274,8 @@ int CvCity::getEpidemicProbability(int iExtra) const
 	iProbability += GET_TEAM(getTeam()).getGlobalEpidemicModifier();
 
 	// Trade routes with infected cities
-	for (int iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+	int iMaxTradeRoutes = GC.getMAX_TRADE_ROUTES();
+	for (int iI = 0; iI < iMaxTradeRoutes; iI++)
 	{
 		pLoopCity = getTradeCity(iI);
 		if (pLoopCity != NULL)
@@ -14294,54 +14295,87 @@ int CvCity::getEpidemicProbability(int iExtra) const
 		}
 	}
 
-	// Nearby features and improvements
-	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
-	{
-		pLoopPlot = getCityIndexPlot(iI);
-
-		if (pLoopPlot != NULL)
-		{
-			eFeature = pLoopPlot->getFeatureType();
-			if (eFeature != NO_FEATURE)
-			{
-				iProbability += GC.getFeatureInfo(eFeature).getEpidemicModifier();
-			}
-
-			eImprovement = pLoopPlot->getImprovementType();
-			if (eImprovement != NO_IMPROVEMENT)
-			{
-				iProbability += GC.getImprovementInfo(eImprovement).getEpidemicModifier();
-			}
-		}
-	}
-
-	// Bonuses
-	for (int iI = 0; iI < GC.getNumBonusInfos(); iI++)
-	{
-		if (hasBonus((BonusTypes)iI))
-		{
-			iProbability += getBonusEpidemicModifier((BonusTypes)iI);
-		}
-	}
-
 	// Number of turns
 	if (isEpidemic())
 	{
-		if ( getEpidemicTurns() <  GC.getDefineINT("EPIDEMIC_TURN_IMMUNE"))
+		if ( getEpidemicTurns() <  GC.getEPIDEMIC_TURN_IMMUNE())
 		{
-			iProbability += GC.getDefineINT("EPIDEMIC_TURN_RATE_SPREAD");
+			iProbability += GC.getEPIDEMIC_TURN_RATE_SPREAD();
 		}
 		else
 		{
-			iProbability -= GC.getDefineINT("EPIDEMIC_TURN_RATE_IMMUNIZE");
+			iProbability -= GC.getEPIDEMIC_TURN_RATE_IMMUNIZE();
 		}
 	}
 
 	// Limits
-	iProbability = std::min(iProbability, GC.getDefineINT("EPIDEMIC_MAX_CHANCE"));
-	iProbability = std::max(iProbability, GC.getDefineINT("EPIDEMIC_MIN_CHANCE"));
+	iProbability = std::min(iProbability, GC.getEPIDEMIC_MAX_CHANCE());
+	iProbability = std::max(iProbability, GC.getEPIDEMIC_MIN_CHANCE());
 
 	return iProbability;
+}
+
+
+// The component of the epidemic probability that only changes on discrete events
+// (building activation, nearby feature/improvement changes, bonus connections).
+// Recomputed lazily after invalidateEpidemicStaticModifier().
+int CvCity::getEpidemicStaticModifier() const
+{
+	if (!m_bEpidemicStaticModifierValid)
+	{
+		int iModifier = 0;
+
+		// Buildings/wonders
+		for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+		{
+			BuildingTypes eLoopBuilding = ((BuildingTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(iI)));
+			if (eLoopBuilding != NO_BUILDING)
+			{
+				iModifier += getNumActiveBuilding(eLoopBuilding) * GC.getBuildingInfo(eLoopBuilding).getEpidemicModifier();
+			}
+		}
+
+		// Nearby features and improvements
+		for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+		{
+			CvPlot* pLoopPlot = getCityIndexPlot(iI);
+
+			if (pLoopPlot != NULL)
+			{
+				FeatureTypes eFeature = pLoopPlot->getFeatureType();
+				if (eFeature != NO_FEATURE)
+				{
+					iModifier += GC.getFeatureInfo(eFeature).getEpidemicModifier();
+				}
+
+				ImprovementTypes eImprovement = pLoopPlot->getImprovementType();
+				if (eImprovement != NO_IMPROVEMENT)
+				{
+					iModifier += GC.getImprovementInfo(eImprovement).getEpidemicModifier();
+				}
+			}
+		}
+
+		// Bonuses
+		for (int iI = 0; iI < GC.getNumBonusInfos(); iI++)
+		{
+			if (hasBonus((BonusTypes)iI))
+			{
+				iModifier += getBonusEpidemicModifier((BonusTypes)iI);
+			}
+		}
+
+		m_iEpidemicStaticModifier = iModifier;
+		m_bEpidemicStaticModifierValid = true;
+	}
+
+	return m_iEpidemicStaticModifier;
+}
+
+
+void CvCity::invalidateEpidemicStaticModifier()
+{
+	m_bEpidemicStaticModifierValid = false;
 }
 // MOD - END - Epidemics
 
@@ -15472,7 +15506,7 @@ int CvCity::getTradeRoutes() const
 	}
 	iTradeRoutes += getExtraTradeRoutes();
 
-	return std::min(iTradeRoutes, GC.getDefineINT("MAX_TRADE_ROUTES"));
+	return std::min(iTradeRoutes, GC.getMAX_TRADE_ROUTES());
 }
 
 
@@ -15481,7 +15515,7 @@ void CvCity::clearTradeRoutes()
 	CvCity* pLoopCity;
 	int iI;
 
-	for (iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+	for (iI = 0; iI < GC.getMAX_TRADE_ROUTES(); iI++)
 	{
 		pLoopCity = getTradeCity(iI);
 
@@ -15507,9 +15541,9 @@ void CvCity::updateTradeRoutes()
 	int iLoop;
 	int iI, iJ, iK;
 
-	paiBestValue = new int[GC.getDefineINT("MAX_TRADE_ROUTES")];
+	paiBestValue = new int[GC.getMAX_TRADE_ROUTES()];
 
-	for (iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+	for (iI = 0; iI < GC.getMAX_TRADE_ROUTES(); iI++)
 	{
 		paiBestValue[iI] = 0;
 	}
@@ -15563,7 +15597,7 @@ void CvCity::updateTradeRoutes()
 	iTradeProfit = 0;
 	iTradeProfitTrunk = 0;
 
-	for (iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+	for (iI = 0; iI < GC.getMAX_TRADE_ROUTES(); iI++)
 	{
 		pLoopCity = getTradeCity(iI);
 
@@ -16495,7 +16529,7 @@ void CvCity::doCulture()
 		// so that we avoid excessive calls to change culture and reduce rounding errors
 		int iTradeCultureTimes100[MAX_PLAYERS] = {};
 
-		for (iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+		for (iI = 0; iI < GC.getMAX_TRADE_ROUTES(); iI++)
 		{
 			pLoopCity = getTradeCity(iI);
 
@@ -17296,11 +17330,11 @@ void CvCity::doEpidemic()
 	}
 
 	int randRate = 0;
-	int rounds = std::max(1,GC.getDefineINT("EPIDEMIC_RANDOM_ROUND"));
+	int rounds = std::max(1,GC.getEPIDEMIC_RANDOM_ROUND());
 
 	for (int i=0; i<rounds; i++)
 	{
-		randRate += GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("EPIDEMIC_RAND_BASE"),"Epidemic spread chance generator");
+		randRate += GC.getGameINLINE().getSorenRandNum(GC.getEPIDEMIC_RAND_BASE(),"Epidemic spread chance generator");
 	}
 	randRate /= rounds;
 
@@ -17313,7 +17347,7 @@ void CvCity::doEpidemic()
 		CvCity* pLoopCity;		
 		if (getEpidemicTurns() == 0)
 		{
-			for (int iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+			for (int iI = 0; iI < GC.getMAX_TRADE_ROUTES(); iI++)
 			{
 
 				pLoopCity = getTradeCity(iI);

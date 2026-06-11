@@ -2085,7 +2085,7 @@ int getCombatOdds(const CvUnit* pAttacker, const CvUnit* pDefender)
 // K-Mod
 int estimateCollateralWeight(const CvPlot* pPlot, TeamTypes eAttackTeam, TeamTypes eDefenceTeam)
 {
-	int iBaseCollateral = GC.getDefineINT("COLLATERAL_COMBAT_DAMAGE"); // note: the default xml value is "10"
+	int iBaseCollateral = GC.getCOLLATERAL_COMBAT_DAMAGE(); // note: the default xml value is "10"
 
 	// Collateral damage does not depend on any kind of strength bonus - so when a unit takes collateral damage, their bonuses are effectively wasted.
 	// Therefore, I'm going to inflate the value of collateral damage based on a rough estimate of the defenders bonuses might be.

@@ -1306,9 +1306,6 @@
 		<ArtRef Name="building:LSYSTEM_VI_LEGENDARY_SAGA">
 			<Scale>1</Scale>
 		</ArtRef>
-		<ArtRef Name="building:LSYSTEM_CARTHAGE_TEMPLE">
-			<Scale>3.29</Scale>
-		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_PERSIAN_TEMPLE">
 			<Scale>0.08</Scale>
 		</ArtRef>
@@ -3637,6 +3634,9 @@
 		<ArtRef Name="building:LSYSTEM_PERUN_TEMPLE">
 			<Scale>1.0</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_CARTHAGE_TEMPLE">
+			<Scale>3.29</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_GREEK_TEMPLE">
 			<Scale>1.9</Scale>
 		</ArtRef>
@@ -6322,7 +6322,7 @@
 			<Scale>2.7</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_FORUM2">
-			<Scale>2.0</Scale>
+			<Scale>1.7</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_AGORA">
 			<Scale>1.0</Scale>

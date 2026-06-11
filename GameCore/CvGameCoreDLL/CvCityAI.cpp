@@ -547,7 +547,7 @@ int CvCityAI::AI_getPotentialSpecialistEstimate(SpecialistTypes eSpecialist) con
 	// Estimate 1/4 of the non-specialist population as potential specialists
 	int iPotentialPopulation = std::max(getPopulation() - getSpecialistPopulation(), 0) / 4;
 
-	if (GET_PLAYER(getOwnerINLINE()).isSpecialistValid(eSpecialist) || eSpecialist == GC.getDefineINT("DEFAULT_SPECIALIST"))
+	if (GET_PLAYER(getOwnerINLINE()).isSpecialistValid(eSpecialist) || eSpecialist == GC.getDEFAULT_SPECIALIST())
 	{
 		return iPotentialPopulation;
 	}
@@ -4519,9 +4519,14 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 			}
 			*/
 			// MOD - END - Stock Global Warming
-			iValue += -kBuilding.getEpidemicModifier() * (getEpidemicProbability() + 1) / 10;
-			iValue += -kBuilding.getGlobalEpidemicModifier() * iNumCities * (getEpidemicProbability() + 1) / 10;
-			iValue += getPopulation() * (-kBuilding.getEpidemicPopulationModifier()) / 10 * 3 * (getEpidemicProbability() + 1);
+			// MOD - START - Epidemics (performance: compute the probability once)
+			{
+				int iEpidemicProbabilityPlusOne = getEpidemicProbability() + 1;
+				iValue += -kBuilding.getEpidemicModifier() * iEpidemicProbabilityPlusOne / 10;
+				iValue += -kBuilding.getGlobalEpidemicModifier() * iNumCities * iEpidemicProbabilityPlusOne / 10;
+				iValue += getPopulation() * (-kBuilding.getEpidemicPopulationModifier()) / 10 * 3 * iEpidemicProbabilityPlusOne;
+			}
+			// MOD - END - Epidemics (performance: compute the probability once)
 
 			iValue += kBuilding.getAreaHealth() * (iNumCitiesInArea-1) * 4;
 			iValue += kBuilding.getGlobalHealth() * iNumCities * 4;
@@ -4678,7 +4683,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 			// K-Mod. (original code deleted)
 			int iSpecialistsValue = 0;
 			//int iUnusedSpecialists = 0;
-			SpecialistTypes eDefaultSpecialist = (SpecialistTypes)GC.getDefineINT("DEFAULT_SPECIALIST");
+			SpecialistTypes eDefaultSpecialist = (SpecialistTypes)GC.getDEFAULT_SPECIALIST();
 			int iAvailableWorkers = iFoodDifference/2 + (eDefaultSpecialist == NO_SPECIALIST ? 0 : getSpecialistCount(eDefaultSpecialist));
 			// MOD - START - Relation Caching
 			for (int iRel = 0; iRel < kBuilding.getNumRelatedSpecialists(); iRel++)
@@ -10301,16 +10306,16 @@ bool CvCityAI::AI_removeWorstCitizen(SpecialistTypes eIgnoreSpecialist)
 	if (extraFreeSpecialists() < 0)
 	{
 		// does generic 'citizen' specialist exist?
-		if (GC.getDefineINT("DEFAULT_SPECIALIST") != NO_SPECIALIST)
+		if (GC.getDEFAULT_SPECIALIST() != NO_SPECIALIST)
 		{
 			// is ignore something other than generic citizen?
-			if (eIgnoreSpecialist != GC.getDefineINT("DEFAULT_SPECIALIST"))
+			if (eIgnoreSpecialist != GC.getDEFAULT_SPECIALIST())
 			{
 				// do we have at least one more generic citizen than we are forcing?
-				if (getSpecialistCount((SpecialistTypes)(GC.getDefineINT("DEFAULT_SPECIALIST"))) > getForceSpecialistCount((SpecialistTypes)(GC.getDefineINT("DEFAULT_SPECIALIST"))))
+				if (getSpecialistCount((SpecialistTypes)(GC.getDEFAULT_SPECIALIST())) > getForceSpecialistCount((SpecialistTypes)(GC.getDEFAULT_SPECIALIST())))
 				{
 					// remove the extra generic citzen
-					changeSpecialistCount(((SpecialistTypes)(GC.getDefineINT("DEFAULT_SPECIALIST"))), -1);
+					changeSpecialistCount(((SpecialistTypes)(GC.getDEFAULT_SPECIALIST())), -1);
 					return true;
 				}
 			}
@@ -11267,7 +11272,7 @@ int CvCityAI::AI_yieldValue(short* piYields, short* piCommerceYields, bool bRemo
 
 					// MOD - START - City Growth Limits
 					// MOD - START - Epidemics
-					int iMinEpidemicPop = GC.getDefineINT("EPIDEMIC_MIN_CITY_SIZE");
+					int iMinEpidemicPop = GC.getEPIDEMIC_MIN_CITY_SIZE();
 					bool bAcceptableEpidemicLevel = (getPopulation()+1 <= iMinEpidemicPop) || getEpidemicProbabilityPercent(1) <= kOwner.getAcceptableEpidemicPercent();
 					if (!bAcceptableEpidemicLevel)
 					{
@@ -11772,7 +11777,7 @@ int CvCityAI::AI_jobChangeValue(std::pair<bool, int> new_job, std::pair<bool, in
 		// Devalue generic citizens (for no specific reason). (cf. AI_specialistValue)
 		/* if (no gpp)
 		{
-			SpecialistTypes eGenericCitizen = (SpecialistTypes) GC.getDefineINT("DEFAULT_SPECIALIST");
+			SpecialistTypes eGenericCitizen = (SpecialistTypes) GC.getDEFAULT_SPECIALIST();
 
 			if (eGenericCitizen != NO_SPECIALIST)
 			{
@@ -11959,7 +11964,7 @@ int CvCityAI::AI_growthValuePerFood() const
 	for (SpecialistTypes i = (SpecialistTypes)0; i < GC.getNumSpecialistInfos(); i = (SpecialistTypes)(i+1))
 	{
 		// cf. CvCity::isSpecialistValid
-		int iAvailable = (kOwner.isSpecialistValid(i) || i == GC.getDefineINT("DEFAULT_SPECIALIST"))
+		int iAvailable = (kOwner.isSpecialistValid(i) || i == GC.getDEFAULT_SPECIALIST())
 			? 3
 			: std::min(3, getMaxSpecialistCount(i) - getSpecialistCount(i));
 
@@ -13402,7 +13407,7 @@ int CvCityAI::AI_countGoodSpecialists(bool bHealthy) const
 		{
 			//iCount += getMaxSpecialistCount(eSpecialist);
 			// K-Mod
-			if (kPlayer.isSpecialistValid(eSpecialist) || eSpecialist == GC.getDefineINT("DEFAULT_SPECIALIST"))
+			if (kPlayer.isSpecialistValid(eSpecialist) || eSpecialist == GC.getDEFAULT_SPECIALIST())
 				return getPopulation(); // unlimited
 			iCount += getMaxSpecialistCount(eSpecialist) - getSpecialistCount(eSpecialist);
 			// K-Mod end

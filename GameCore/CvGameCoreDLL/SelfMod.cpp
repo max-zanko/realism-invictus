@@ -37,23 +37,99 @@ static char g_flagArtModern[64]   = "ART_UNITGROUP_FLAG_MODERN";
 	FUN_005f89a0 reads through g_pBridgeArtKey, which code caves in FUN_005f8ef0
 	update to point at the right row before each bridge NIF lookup. */
 static char g_bridgeArtKeys[7][64] = {
-	"WOOD_BRIDGE",     // 0  ROUTE_TRACK	
-	"WOOD_BRIDGE",     // 1  ROUTE_TRACK
-	"WOOD_BRIDGE",     // 2  ROUTE_ROAD
+	"WOOD_BRIDGE",      // 0  ROUTE_PLACEHOLDER (dummy route; z-fight fix)
+	"WOOD_BRIDGE",      // 1  ROUTE_TRACK
+	"WOOD_BRIDGE",      // 2  ROUTE_ROAD
 	"ROUTE_BRIDGE",     // 3  ROUTE_PAVED
 	"RAILROAD_BRIDGE",  // 4  ROUTE_RAILROAD
-	"AUTO_BRIDGE",  // 5  ROUTE_RAILROAD_ELECTRIC
-	"AB_BRIDGE",     // 6  ROUTE_MODERN_ROAD
+	"AUTO_BRIDGE",      // 5  ROUTE_RAILROAD_ELECTRIC
+	"AB_BRIDGE",        // 6  ROUTE_MODERN_ROAD
 };
 static char* g_pBridgeArtKey = g_bridgeArtKeys[0];
 
-/*	Detected BtS EXE variant: 0 = not yet detected, 1 = V1 (GoG / non-Steam
-	BtS 3.19), 2 = V2 (Steam / beta Steam).  Populated by FlagArtKeyPatch
-	(or BridgeRouteTypePatch, whichever runs first); read by getD3DDevice()
-	to choose the correct NiDX9Renderer singleton address.  At file scope
-	because the two anonymous namespaces in this file (patches block vs.
-	D3D9-hook block) can't share variables otherwise. */
+/*	Detected BtS EXE variant: 0 = not detected / unrecognised, 1 = V1 (GoG /
+	non-Steam BtS 3.19), 2 = V2 (Steam / beta Steam).  Written only by
+	detectExeVersion() below; consumers (FlagArtKeyPatch, BridgeRouteTypePatch,
+	getD3DDevice) call that instead of reading this directly, so no run-order
+	contract exists between them. */
 static int g_iExeVersion = 0;
+
+/*	True if [pAddr, pAddr+uiSize) lies in committed memory whose protection
+	matches uiProtectMask (a combination of PAGE_* constants). Guards accesses
+	at hardcoded addresses that may not be mapped — or not writable — in
+	unrecognized EXE variants; probing those blindly crashes instead of letting
+	a patch skip gracefully. */
+static bool memHasProtection(void const* pAddr, SIZE_T uiSize, DWORD uiProtectMask)
+{
+	byte const* p = static_cast<byte const*>(pAddr);
+	byte const* const pEnd = p + uiSize;
+	while (p < pEnd)
+	{
+		MEMORY_BASIC_INFORMATION mbi;
+		if (VirtualQuery(p, &mbi, sizeof(mbi)) != sizeof(mbi))
+			return false;
+		if (mbi.State != MEM_COMMIT || (mbi.Protect & PAGE_GUARD) != 0 ||
+			(mbi.Protect & uiProtectMask) == 0)
+		{
+			return false;
+		}
+		p = static_cast<byte const*>(mbi.BaseAddress) + mbi.RegionSize;
+	}
+	return true;
+}
+
+static bool isReadableMem(void const* pAddr, SIZE_T uiSize)
+{
+	return memHasProtection(pAddr, uiSize,
+			PAGE_READONLY | PAGE_READWRITE | PAGE_WRITECOPY |
+			PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY);
+}
+
+static bool isWritableMem(void const* pAddr, SIZE_T uiSize)
+{
+	return memHasProtection(pAddr, uiSize,
+			PAGE_READWRITE | PAGE_WRITECOPY |
+			PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY);
+}
+
+/*	Detects the BtS 3.19 EXE variant (latched after the first call). The
+	discriminator is the era-selector function's MEDIEVAL flag-art xref (see
+	FlagArtKeyPatch): a PUSH imm32 whose operand is the .rdata address of the
+	"ART_UNITGROUP_FLAG_MEDIEVAL" literal — distinct per variant and a cheap
+	fingerprint of the whole code layout. The readability guards matter for
+	binaries that aren't the game EXE at all (e.g. PitBoss), where these
+	addresses may not even be mapped. */
+static int detectExeVersion()
+{
+	static bool bDetectionDone = false;
+	if (bDetectionDone)
+		return g_iExeVersion;
+	bDetectionDone = true;
+	// V1 (GoG / non-Steam 3.19): PUSH 0x00CA9638 at 0x006020AC
+	// V2 (Steam / beta Steam):   PUSH 0x00C4C678 at 0x00601EEC
+	byte const* const p1 = reinterpret_cast<byte const*>(0x006020AC);
+	byte const* const p2 = reinterpret_cast<byte const*>(0x00601EEC);
+	if (isReadableMem(p1, 5) && p1[0] == 0x68 &&
+		*reinterpret_cast<DWORD const*>(p1 + 1) == 0x00CA9638u)
+	{
+		g_iExeVersion = 1;
+	}
+	else if (isReadableMem(p2, 5) && p2[0] == 0x68 &&
+		*reinterpret_cast<DWORD const*>(p2 + 1) == 0x00C4C678u)
+	{
+		g_iExeVersion = 2;
+	}
+	else
+	{
+		gDLL->logMsg("SelfMod.log",
+			"detectExeVersion: EXE not recognised (neither V1 nor V2)");
+		return 0;
+	}
+	char szMsg[64];
+	sprintf(szMsg, "detectExeVersion: V%d", g_iExeVersion);
+	gDLL->logMsg("SelfMod.log", szMsg);
+	return g_iExeVersion;
+}
 
 namespace
 {
@@ -118,6 +194,30 @@ private:
 		}
 	}
 };
+
+/*	Byte-pattern utilities for locating patch sites. aMask: 0xFF = byte must
+	match, 0x00 = wildcard (version-dependent immediates/displacements);
+	NULL = every byte must match. */
+static bool matchBytes(byte const* p, byte const* aPattern, byte const* aMask, int n)
+{
+	for (int i = 0; i < n; i++)
+	{
+		if ((aMask == NULL || aMask[i] != 0) && p[i] != aPattern[i])
+			return false;
+	}
+	return true;
+}
+// First masked match in [pStart, pEnd - n], or NULL.
+static byte* findBytes(byte* pStart, byte* pEnd,
+	byte const* aPattern, byte const* aMask, int n)
+{
+	for (byte* p = pStart; p + n <= pEnd; p++)
+	{
+		if (matchBytes(p, aPattern, aMask, n))
+			return p;
+	}
+	return NULL;
+}
 
 class PlotIndicatorSizePatch : RuntimePatch
 {
@@ -262,25 +362,21 @@ public:
 						uiStartAddress - iLowAddressBound));
 				int const iMaxAddend = std::min(iMaxAbsOffset, static_cast<int>(
 						iHighAddressBound - uiStartAddress));
-				int const iHaystackBytes = iMaxSubtrahend + iMaxAddend;
-				byte* pHaystackBytes = new byte[iHaystackBytes];
-				for (int iOffset = -iMaxSubtrahend; iOffset < iMaxAddend; iOffset++)
-				{
-					pHaystackBytes[iOffset + iMaxSubtrahend] =
-							reinterpret_cast<byte*>(uiStartAddress)[iOffset];
-				}
-				// No std::begin, std::end until C++11
-				byte* const pHaystackEnd = pHaystackBytes + iHaystackBytes;
+				// Search the EXE image in place; it's ordinary readable memory.
+				byte* const pSearchStart =
+						reinterpret_cast<byte*>(uiStartAddress) - iMaxSubtrahend;
+				byte* const pSearchEnd =
+						reinterpret_cast<byte*>(uiStartAddress) + iMaxAddend;
 				byte* pos = std::search(
-						pHaystackBytes, pHaystackEnd,
+						pSearchStart, pSearchEnd,
 						aNeedleBytes, aNeedleBytes + ARRAYSIZE(aNeedleBytes));
-				if (pos == pHaystackEnd)
+				if (pos == pSearchEnd)
 				{
 					FErrorMsg("Failed to locate plot indicator code bytes in EXE");
 					return;
 				}
-				iNeedleOffset = ((int)std::distance(pHaystackBytes, pos))
-						- iMaxSubtrahend;
+				iNeedleOffset = (int)
+						(pos - reinterpret_cast<byte*>(uiStartAddress));
 			}
 			else FErrorMsg("uiStartAddress doesn't look like a code address");
 			/*	Run our initial test again to be on the safe side?
@@ -365,115 +461,148 @@ private:
 };
 
 /*	In FUN_00403a80 (air mission animation loop), the air-intercept code path
-	for DOMAIN_LAND units (e.g. SAM infantry) reaches VA 0x4044E6, where it
-	allocates an 8-byte opacity command and stores its result field as:
+	for DOMAIN_LAND units (e.g. SAM infantry) allocates an 8-byte opacity
+	command and stores its result field as:
 
-	      [0xB16780]  ×  [ESP+28h]
+	      [fMult]  -  [ESP+28h]
 
-	[0xB16780] is a runtime float multiplier; [ESP+28h] holds the target
-	opacity for non-active figures.  If [0xB16780] is near zero at animation
-	build time the product is ~0.0, making figures 1 and 2 fully transparent
-	at animation start.  (Figure 0 is the active attacker and takes a
-	different branch, so it stays visible.)
+	(FSUB — an earlier revision of these comments misread the D8 64 encoding
+	as FMUL; the patch behavior is the same either way.)
+	[fMult] is a runtime float global (V1 0x00B16780, V2 0x00AD0E08);
+	[ESP+28h] holds the target opacity for non-active figures.  If [fMult] is
+	near zero at animation build time the result is ~0.0, making figures 1
+	and 2 fully transparent at animation start.  (Figure 0 is the active
+	attacker and takes a different branch, so it stays visible.)
 
-	Code layout at VA 0x4044E6 (validation window) / 0x4044F4 (patch site):
-	  6A 08               PUSH 8h                     ; allocate 8 bytes
-	  E8 33 FE 4E 00      CALL <allocator>
-	  83 C4 04            ADD  ESP, 4
-	  3B C3               CMP  EAX, EBX               ; null check
-	  74 17               JZ   0x40450B               ; skip if null
-	  D9 05 80 67 B1 00   FLD  [0x00B16780]           ; ← patch target (+0Eh)
-	  C7 00 18 90 AE 00   MOV  [EAX], 0AE9018h        ; set vtable
-	  D8 64 24 28         FMUL DWORD PTR [ESP+28h]
-	  8B F0               MOV  ESI, EAX
-	  D9 58 04            FSTP DWORD PTR [EAX+4]      ; store opacity
+	Code layout (V1 at 0x4044E6, V2 at 0x4040DD; Ghidra-verified in both):
+	  6A 08                 PUSH 8h                    ; allocate 8 bytes
+	  E8 <rel32>            CALL <allocator>
+	  83 C4 04              ADD  ESP, 4
+	  3B C3                 CMP  EAX, EBX              ; null check
+	  74 17 / 0F 84 <rel32> JZ   (rel8 on V1, rel32 on V2)
+	  D9 05 <abs32>         FLD  [fMult]               ; <- patch target
+	  C7 00 <imm32>         MOV  [EAX], <cmd vtable>
+	  D8 64 24 28           FSUB DWORD PTR [ESP+28h]   ; <- NOPed too
+	  8B F0                 MOV  ESI, EAX
+	  D9 58 04              FSTP DWORD PTR [EAX+4]     ; store opacity
 
-	Patch: replace the 6-byte FLD [0xB16780] with FLD1 (D9 E8) + 4 NOPs so
-	the FMUL always sees 1.0 on the FPU stack, producing 1.0 × [ESP+28h]
-	as the opacity — keeping non-active SAM figures visible from T=0. */
+	Patch: replace the 6-byte FLD [fMult] with FLD1 (D9 E8) + 4 NOPs and NOP
+	out the FSUB, so a constant 1.0 is stored as the opacity — keeping
+	non-active SAM figures visible from T=0.  The FLD..FSTP stretch is
+	contiguous and byte-identical in both versions (apart from the two
+	immediates), so all patch offsets are relative to the FLD; only the
+	block prologue differs (the JZ encoding). */
 class AirMissionFigureHidePatch : RuntimePatch
 {
 public:
 	void apply() // override
 	{
-		byte aExpected[] = {
-			// 0x4044E6 — allocation:
-			0x6A, 0x08,                            // PUSH 8h
-			0xE8, 0x33, 0xFE, 0x4E, 0x00,         // CALL <allocator>
-			0x83, 0xC4, 0x04,                      // ADD  ESP, 4
-			// 0x4044F0 — null check:
-			0x3B, 0xC3,                            // CMP  EAX, EBX
-			0x74, 0x17,                            // JZ   0x40450B
-			// 0x4044F4 — FLD [abs] (offset 0x0E: the 6 bytes we change):
-			0xD9, 0x05, 0x80, 0x67, 0xB1, 0x00,   // FLD  DWORD PTR [abs] (primary: 0x00B16780)
-			// 0x4044FA — vtable store:
-			0xC7, 0x00, 0x18, 0x90, 0xAE, 0x00,   // MOV  [EAX], 0AE9018h
-			// 0x404500 — FMUL / MOV ESI / FSTP:
-			0xD8, 0x64, 0x24, 0x28,               // FMUL DWORD PTR [ESP+28h]
-			0x8B, 0xF0,                            // MOV  ESI, EAX
-			0xD9, 0x58, 0x04                       // FSTP DWORD PTR [EAX+4]
+		static const byte aExpectedV1[] = {
+			0x6A, 0x08,                          // PUSH 8h
+			0xE8, 0x33, 0xFE, 0x4E, 0x00,        // CALL 0x008F4320
+			0x83, 0xC4, 0x04,                    // ADD  ESP, 4
+			0x3B, 0xC3,                          // CMP  EAX, EBX
+			0x74, 0x17,                          // JZ   short 0x40450B
+			0xD9, 0x05, 0x80, 0x67, 0xB1, 0x00,  // FLD  [0x00B16780]    <- +14
+			0xC7, 0x00, 0x18, 0x90, 0xAE, 0x00,  // MOV  [EAX], 0AE9018h
+			0xD8, 0x64, 0x24, 0x28,              // FSUB DWORD PTR [ESP+28h]
+			0x8B, 0xF0,                          // MOV  ESI, EAX
+			0xD9, 0x58, 0x04                     // FSTP DWORD PTR [EAX+4]
 		};
-		byte* pCode = reinterpret_cast<byte*>(0x004044E6);
-		bool bValidated = true;
-		for (int i = 0; i < ARRAYSIZE(aExpected); i++)
+		static const byte aExpectedV2[] = {
+			0x6A, 0x08,                          // PUSH 8h
+			0xE8, 0x10, 0x20, 0x4F, 0x00,        // CALL 0x008F60F4
+			0x83, 0xC4, 0x04,                    // ADD  ESP, 4
+			0x3B, 0xC3,                          // CMP  EAX, EBX
+			0x0F, 0x84, 0x1B, 0x03, 0x00, 0x00,  // JZ   near 0x40440A
+			0xD9, 0x05, 0x08, 0x0E, 0xAD, 0x00,  // FLD  [0x00AD0E08]    <- +18
+			0xC7, 0x00, 0xB0, 0x35, 0xAA, 0x00,  // MOV  [EAX], 0AA35B0h
+			0xD8, 0x64, 0x24, 0x28,              // FSUB DWORD PTR [ESP+28h]
+			0x8B, 0xF0,                          // MOV  ESI, EAX
+			0xD9, 0x58, 0x04                     // FSTP DWORD PTR [EAX+4]
+		};
+		byte* pFld = NULL;	// patch base: the FLD instruction
+		const char* szHow = NULL;
+		if (matchBytes(reinterpret_cast<byte*>(0x004044E6),
+			aExpectedV1, NULL, ARRAYSIZE(aExpectedV1)))
 		{
-			if (pCode[i] != aExpected[i])
-			{
-				bValidated = false;
-				break;
-			}
+			pFld = reinterpret_cast<byte*>(0x004044E6) + 14;
+			szHow = "V1 site validated";
 		}
-		if (!bValidated)
+		else if (matchBytes(reinterpret_cast<byte*>(0x004040DD),
+			aExpectedV2, NULL, ARRAYSIZE(aExpectedV2)))
 		{
-			/*	Needle: position-independent tail of the expected sequence
-				(FMUL/MOV/FSTP — no abs addresses). Primary location: 0x404500.
-				pCode = needle - 26 restores the base used by the patch offsets. */
-			byte aNeedle[] = {
-				0xD8, 0x64, 0x24, 0x28,  // FMUL DWORD PTR [ESP+28h]
-				0x8B, 0xF0,              // MOV  ESI, EAX
-				0xD9, 0x58, 0x04         // FSTP DWORD PTR [EAX+4]
+			pFld = reinterpret_cast<byte*>(0x004040DD) + 18;
+			szHow = "V2 site validated";
+		}
+		else
+		{
+			/*	Unknown variant: search for the version-stable middle of the
+				block — FLD/MOV with immediates wildcarded, then FSUB through
+				FSTP. The match position IS the FLD (no rebasing offset that
+				could silently go stale). */
+			static const byte aPattern[] = {
+				0xD9, 0x05, 0x00, 0x00, 0x00, 0x00,  // FLD  [<abs32>]
+				0xC7, 0x00, 0x00, 0x00, 0x00, 0x00,  // MOV  [EAX], <imm32>
+				0xD8, 0x64, 0x24, 0x28,              // FSUB DWORD PTR [ESP+28h]
+				0x8B, 0xF0,                          // MOV  ESI, EAX
+				0xD9, 0x58, 0x04                     // FSTP DWORD PTR [EAX+4]
+			};
+			static const byte aMask[] = {
+				0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+				0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+				0xFF, 0xFF, 0xFF, 0xFF,
+				0xFF, 0xFF,
+				0xFF, 0xFF, 0xFF
 			};
 			int const iRange = 64 * 1024;
-			int const iLowBound = 0x00400000;
-			byte* pBase = reinterpret_cast<byte*>(0x00404500);
+			byte* const pBase = reinterpret_cast<byte*>(0x004044F4);
 			int const iSubtrahend = std::min(iRange,
-					static_cast<int>((int)pBase - iLowBound));
-			byte* pSearchStart = pBase - iSubtrahend;
-			byte* pSearchEnd   = pBase + iRange;
-			byte* pos = std::search(pSearchStart, pSearchEnd,
-					aNeedle, aNeedle + ARRAYSIZE(aNeedle));
-			if (pos == pSearchEnd)
+					static_cast<int>((int)pBase - 0x00400000));
+			pFld = findBytes(pBase - iSubtrahend, pBase + iRange,
+					aPattern, aMask, ARRAYSIZE(aPattern));
+			if (pFld == NULL)
 			{
 				FErrorMsg("AirMissionFigureHidePatch: could not locate code");
 				return;
 			}
-			pCode = pos - 26;
+			szHow = "located via masked pattern search";
 		}
-		gDLL->logMsg("SelfMod.log",
-			"AirMissionFigureHidePatch: validation passed; unprotecting...");
-		//	Unprotect from FLD site (pCode+0x0E) through end of FMUL (16 bytes):
-		if (!unprotectPage(reinterpret_cast<LPVOID>(pCode + 0x0E), 16))
+		char szMsg[128];
+		sprintf(szMsg, "AirMissionFigureHidePatch: %s; FLD at 0x%p", szHow, pFld);
+		gDLL->logMsg("SelfMod.log", szMsg);
+		//	Unprotect from the FLD through the end of the FSUB (16 bytes):
+		if (!unprotectPage(pFld, 16))
 		{
 			gDLL->logMsg("SelfMod.log",
 				"AirMissionFigureHidePatch: unprotectPage FAILED");
 			return;
 		}
 		//	Read the FLD source address before overwriting (for the log):
-		uint uiFLDAddr = *reinterpret_cast<uint*>(pCode + 0x10);
-		//	Replace FLD [abs] (offset +0x0E, 6 bytes) with FLD1 + 4 NOPs:
-		pCode[0x0E] = 0xD9; pCode[0x0F] = 0xE8;  // FLD1
-		pCode[0x10] = 0x90; pCode[0x11] = 0x90;  // NOP; NOP
-		pCode[0x12] = 0x90; pCode[0x13] = 0x90;  // NOP; NOP
-		//	NOP out FMUL [ESP+28h] (offset +0x1A, 4 bytes) so ST(0)=1.0 from
-		//	FLD1 above is stored directly as the opacity instead of being
-		//	multiplied by [ESP+28h] (which is ~0.0 at animation start):
-		pCode[0x1A] = 0x90; pCode[0x1B] = 0x90;  // NOP; NOP
-		pCode[0x1C] = 0x90; pCode[0x1D] = 0x90;  // NOP; NOP
+		uint uiFLDAddr = *reinterpret_cast<uint*>(pFld + 2);
+		//	Replace FLD [abs32] (6 bytes) with FLD1 + 4 NOPs:
+		pFld[0] = 0xD9; pFld[1] = 0xE8;          // FLD1
+		pFld[2] = 0x90; pFld[3] = 0x90;          // NOP; NOP
+		pFld[4] = 0x90; pFld[5] = 0x90;          // NOP; NOP
+		//	NOP out FSUB [ESP+28h] (at +12, 4 bytes) so ST(0)=1.0 from FLD1
+		//	above is stored directly as the opacity:
+		pFld[12] = 0x90; pFld[13] = 0x90;        // NOP; NOP
+		pFld[14] = 0x90; pFld[15] = 0x90;        // NOP; NOP
 		char szResult[128];
-		float fMult = *reinterpret_cast<float*>(uiFLDAddr);
-		sprintf(szResult,
-			"AirMissionFigureHidePatch: patched FLD1 + NOP-FMUL;"
-			" [0x%08X]=%.4f", uiFLDAddr, fMult);
+		/*	uiFLDAddr came out of code bytes; don't dereference it blindly
+			(a wrong pattern match would make this read crash, not just mislog). */
+		if (isReadableMem(reinterpret_cast<void*>(uiFLDAddr), sizeof(float)))
+		{
+			sprintf(szResult,
+				"AirMissionFigureHidePatch: patched FLD1 + NOP-FSUB;"
+				" [0x%08X]=%.4f", uiFLDAddr, *reinterpret_cast<float*>(uiFLDAddr));
+		}
+		else
+		{
+			sprintf(szResult,
+				"AirMissionFigureHidePatch: patched FLD1 + NOP-FSUB;"
+				" [0x%08X]=<unreadable>", uiFLDAddr);
+		}
 		gDLL->logMsg("SelfMod.log", szResult);
 	}
 };
@@ -482,7 +611,7 @@ public:
 	opacity to non-active figures of the attacking unit.  For multi-figure
 	DOMAIN_LAND units (e.g. SAM infantry) this makes idle figures disappear.
 
-	Code at 0x404011:
+	Code (V1 at 0x404011, V2 at 0x403FF1; bytes identical in both):
 	  C7 44 24 38 [f1]  MOV [ESP+38h], 0x3DF5C28F  ; ~0.12
 	  C7 44 24 3C [f2]  MOV [ESP+3Ch], 0x3E3851EC  ; ~0.18
 
@@ -493,7 +622,7 @@ class AirMissionFigureOpacityPatch : RuntimePatch
 public:
 	void apply() // override
 	{
-		byte aExpected[] = {
+		static const byte aExpected[] = {
 			0x83, 0xF8, 0x01,              // CMP EAX, 1
 			0x74, 0x10,                    // JE +0x10
 			0xC7, 0x44, 0x24, 0x38,        // MOV [ESP+38h],
@@ -501,37 +630,34 @@ public:
 			0xC7, 0x44, 0x24, 0x3C,        // MOV [ESP+3Ch],
 			0xEC, 0x51, 0x38, 0x3E         // 0x3E3851EC (~0.18)
 		};
-		byte* pCode = reinterpret_cast<byte*>(0x00404011);
-		bool bValidated = true;
-		for (int i = 0; i < ARRAYSIZE(aExpected); i++)
+		static const uint aSites[] = { 0x00404011u, 0x00403FF1u }; // V1, V2
+		byte* pCode = NULL;
+		for (int i = 0; i < ARRAYSIZE(aSites); i++)
 		{
-			if (pCode[i] != aExpected[i])
+			byte* p = reinterpret_cast<byte*>(aSites[i]);
+			if (matchBytes(p, aExpected, NULL, ARRAYSIZE(aExpected)))
 			{
-				bValidated = false;
+				pCode = p;
 				break;
 			}
 		}
-		if (!bValidated)
+		if (pCode == NULL)
 		{
 			/*	All bytes are position-independent; aExpected doubles as the needle. */
 			int const iRange = 64 * 1024;
-			int const iLowBound = 0x00400000;
-			byte* pBase = reinterpret_cast<byte*>(0x00404011);
+			byte* const pBase = reinterpret_cast<byte*>(aSites[0]);
 			int const iSubtrahend = std::min(iRange,
-					static_cast<int>((int)pBase - iLowBound));
-			byte* pSearchStart = pBase - iSubtrahend;
-			byte* pSearchEnd   = pBase + iRange;
-			byte* pos = std::search(pSearchStart, pSearchEnd,
-					aExpected, aExpected + ARRAYSIZE(aExpected));
-			if (pos == pSearchEnd)
+					static_cast<int>((int)pBase - 0x00400000));
+			pCode = findBytes(pBase - iSubtrahend, pBase + iRange,
+					aExpected, NULL, ARRAYSIZE(aExpected));
+			if (pCode == NULL)
 			{
 				FErrorMsg("AirMissionFigureOpacityPatch: could not locate code");
 				return;
 			}
-			pCode = pos;
 		}
 		// Both floats live on the same 4 KB page; one unprotect call covers both.
-		if (!unprotectPage(reinterpret_cast<LPVOID>(pCode + 9), 12))
+		if (!unprotectPage(pCode + 9, 12))
 			return;
 		*reinterpret_cast<float*>(pCode + 9)  = 1.0f;  // was ~0.12
 		*reinterpret_cast<float*>(pCode + 17) = 1.0f;  // was ~0.18
@@ -541,50 +667,69 @@ public:
 };
 /*	In the PARADROP handler of FUN_00402EA0, each SAM figure is
 	lock/hidden (byte=1) then unlock/restored (byte=0) in sequence,
-	causing a visible cycling effect.  The lock command is at:
-		004032EE  C7 00 F0 8E AE 00  MOV [EAX], PTR_LAB_00ae8ef0
-		004032F4  C6 40 08 01        MOV BYTE PTR [EAX+8], 0x1   <- hide
-	Patching the immediate 0x01->0x00 at 0x4032F7 makes the "lock"
-	command a no-op unlock, so figures are never hidden.              */
+	causing a visible cycling effect.  The lock command (V1 at 0x4032EE,
+	V2 at 0x4032CE; Ghidra-verified in both):
+		C7 00 <imm32>   MOV [EAX], <cmd vtable>  ; V1 0x00AE8EF0, V2 0x00AA3538
+		C6 40 08 01     MOV BYTE PTR [EAX+8], 0x1   <- hide
+	Patching the immediate 0x01->0x00 makes the "lock" command a no-op
+	unlock, so figures are never hidden.                              */
 class AirMissionSingleFigurePatch : RuntimePatch
 {
 public:
 	void apply() // override
 	{
-		// Validate the MOV BYTE PTR [EAX+8], 0x1 at 0x4032F4
-		byte aExpected[] = { 0xC6, 0x40, 0x08, 0x01 };
-		byte* pInstr = reinterpret_cast<byte*>(0x004032F4);
-		bool bValidated = true;
-		for (int i = 0; i < ARRAYSIZE(aExpected); i++)
+		/*	Block from the ADD ESP,4 after the allocator call through the
+			XOR EAX,EAX merge point; byte-identical in V1/V2 except for the
+			command-vtable imm32 (wildcarded). Lock-byte instruction at +16. */
+		static const byte aPattern[] = {
+			0x83, 0xC4, 0x04,                    // ADD ESP, 4
+			0x3B, 0xC5,                          // CMP EAX, EBP
+			0x74, 0x0F,                          // JZ  short (alloc failed)
+			0x89, 0x68, 0x04,                    // MOV [EAX+4], EBP
+			0xC7, 0x00, 0x00, 0x00, 0x00, 0x00,  // MOV [EAX], <cmd vtable>
+			0xC6, 0x40, 0x08, 0x01,              // MOV BYTE PTR [EAX+8], 1
+			0xEB, 0x02,                          // JMP short
+			0x33, 0xC0                           // XOR EAX, EAX
+		};
+		static const byte aMask[] = {
+			0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF,
+			0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF,
+			0xFF, 0xFF
+		};
+		int const iLockOffset = 16; // MOV BYTE PTR [EAX+8],1 within the block
+		static const uint aSites[] = { 0x004032E4u, 0x004032C4u }; // V1, V2
+		byte* pBlock = NULL;
+		for (int i = 0; i < ARRAYSIZE(aSites); i++)
 		{
-			if (pInstr[i] != aExpected[i])
+			byte* p = reinterpret_cast<byte*>(aSites[i]);
+			if (matchBytes(p, aPattern, aMask, ARRAYSIZE(aPattern)))
 			{
-				bValidated = false;
+				pBlock = p;
 				break;
 			}
 		}
-		if (!bValidated)
+		if (pBlock == NULL)
 		{
-			/*	4-byte needle; use a narrow ±8 KB window to reduce false-positive risk. */
 			int const iRange = 8 * 1024;
-			int const iLowBound = 0x00400000;
-			byte* pBase = reinterpret_cast<byte*>(0x004032F4);
+			byte* const pBase = reinterpret_cast<byte*>(aSites[0]);
 			int const iSubtrahend = std::min(iRange,
-					static_cast<int>((int)pBase - iLowBound));
-			byte* pSearchStart = pBase - iSubtrahend;
-			byte* pSearchEnd   = pBase + iRange;
-			byte* pos = std::search(pSearchStart, pSearchEnd,
-					aExpected, aExpected + ARRAYSIZE(aExpected));
-			if (pos == pSearchEnd)
+					static_cast<int>((int)pBase - 0x00400000));
+			pBlock = findBytes(pBase - iSubtrahend, pBase + iRange,
+					aPattern, aMask, ARRAYSIZE(aPattern));
+			if (pBlock == NULL)
 			{
 				gDLL->logMsg("SelfMod.log",
-					"AirMissionSingleFigurePatch: could not locate"
-					" MOV BYTE PTR [EAX+8],1 near 0x004032F4");
+					"AirMissionSingleFigurePatch: could not locate the"
+					" lock-command block near 0x004032E4");
 				return;
 			}
-			pInstr = pos;
 		}
-		byte* pImmediate = pInstr + 3;
+		byte* pImmediate = pBlock + iLockOffset + 3;
 		if (!unprotectPage(pImmediate, 1))
 		{
 			gDLL->logMsg("SelfMod.log",
@@ -596,6 +741,193 @@ public:
 		sprintf(szMsg,
 			"AirMissionSingleFigurePatch: patched lock byte at 0x%p"
 			" from 0x01 to 0x00", pImmediate);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+};
+
+/*	In FUN_00403a80 (air-mission animation loop), the post-interception WIN branch
+	stores the winning combatant's AnimationPathType as a hardcoded
+	0x14 = ANIMATIONPATH_AIRSTRIKE. For an air unit that resolves ANIMCAT_AIRSTRIKE
+	(BaseID 42) -> no loop-1042 clip on fighters -> fallback RANGED_STRIKE ->
+	loop 1032 = the bomb run. So an air-superiority / interception winner plays the
+	bomb clip instead of its Intercept (loop 1022) clip.
+
+	This win store is reached ONLY by air-to-air combats that put a defender on the
+	mission: DCM CvUnit::fighterEngage (MISSION_AIRSTRIKE + defender fighter) and
+	CvUnit::updateAirCombat's kInterceptMission (MISSION_AIR_INTERCEPT + defender).
+	Ground airstrikes use DEFENDER=NULL and take a different (non-interception)
+	store. So retargeting this immediate to 0x29 = ANIMATIONPATH_AIR_INTERCEPT is
+	safe and self-discriminating via the engine's fallback chain: fighters have
+	loop 1022 (Intercept) and play it; bombers lack 1022 and fall through
+	AIR_INTERCEPT -> AIRSTRIKE -> RANGED_STRIKE -> their own 1032 Bomb. Hence an
+	unconditional single-byte change (no cave, no role test needed).
+
+	Win-branch store (V1 block 0x004040B4 / V2 0x00404094; Ghidra-verified):
+	  89 58 04                 MOV [EAX+4], EBX
+	  C7 00 <abs32>            MOV [EAX], <cmd vtable>   ; V1 0xAE8EC8, V2 0xAA3510
+	  C7 40 08 14 00 00 00     MOV [EAX+8], 0x14         ; <- patch 0x14 -> 0x29
+	The cmd-vtable imm32 is wildcarded; the immediate to patch is at block + 12. */
+class AirInterceptClipPatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		static const byte aPattern[] = {
+			0x89, 0x58, 0x04,                          // MOV [EAX+4], EBX
+			0xC7, 0x00, 0x00, 0x00, 0x00, 0x00,        // MOV [EAX], <cmd vtable>
+			0xC7, 0x40, 0x08, 0x14, 0x00, 0x00, 0x00   // MOV [EAX+8], 0x14
+		};
+		static const byte aMask[] = {
+			0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+		};
+		int const iImmOffset = 12; // the 0x14 immediate within the block
+
+		byte* pBlock = NULL;
+		const char* szHow = NULL;
+		if (matchBytes(reinterpret_cast<byte*>(0x004040B4),
+			aPattern, aMask, ARRAYSIZE(aPattern)))
+		{
+			pBlock = reinterpret_cast<byte*>(0x004040B4);
+			szHow = "V1 site validated";
+		}
+		else if (matchBytes(reinterpret_cast<byte*>(0x00404094),
+			aPattern, aMask, ARRAYSIZE(aPattern)))
+		{
+			pBlock = reinterpret_cast<byte*>(0x00404094);
+			szHow = "V2 site validated";
+		}
+		else
+		{
+			int const iRange = 8 * 1024;
+			byte* const pBase = reinterpret_cast<byte*>(0x004040B4);
+			int const iSubtrahend = std::min(iRange,
+					static_cast<int>((int)pBase - 0x00400000));
+			pBlock = findBytes(pBase - iSubtrahend, pBase + iRange,
+					aPattern, aMask, ARRAYSIZE(aPattern));
+			if (pBlock == NULL)
+			{
+				gDLL->logMsg("SelfMod.log",
+					"AirInterceptClipPatch: could not locate the win-branch"
+					" AnimationPath store near 0x004040B4");
+				return;
+			}
+			szHow = "pattern search";
+		}
+
+		byte* pImm = pBlock + iImmOffset;
+		if (*pImm != 0x14)
+		{
+			gDLL->logMsg("SelfMod.log",
+				"AirInterceptClipPatch: immediate not 0x14, aborting");
+			return;
+		}
+		if (!unprotectPage(pImm, 1))
+		{
+			gDLL->logMsg("SelfMod.log", "AirInterceptClipPatch: unprotectPage FAILED");
+			return;
+		}
+		*pImm = 0x29; // ANIMATIONPATH_AIRSTRIKE(20) -> ANIMATIONPATH_AIR_INTERCEPT(41)
+
+		char szMsg[128];
+		sprintf(szMsg, "AirInterceptClipPatch: %s; patched 0x14->0x29 at 0x%p",
+			szHow, pImm);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+};
+
+/*	In FUN_00402EA0 (air-mission dispatcher), after both air combatants are
+	animated, the EXE fires a MISSION_BEGIN_COMBAT (0x25) reaction on
+	getBestDefender(targetPlot) - the city's strongest defender, NOT the actual
+	air opponent. For air-to-air combat (CvUnit::fighterEngage and
+	CvUnit::updateAirCombat both put a real BATTLE_UNIT_DEFENDER on the mission)
+	this plays a stray combat clip on a bystander (e.g. a bomber parked in the
+	city). For a genuine ground airstrike the mission has DEFENDER=NULL and the
+	city defender SHOULD react, so that case must be left alone.
+
+	Fix: skip the reaction block when the mission has a BATTLE_UNIT_DEFENDER. The
+	mission def is at [ESP+0x10] here (loaded into ECX for getUnit just below);
+	BATTLE_UNIT_DEFENDER = m_aUnits[1] at +8 (CvMissionDefinition has no vtable:
+	type@0, units@4/8, time@12, plot@16). EAX (=pDefender) is preserved; ECX is
+	dead at the patch point (the original reloads it at the fall-through); ESP is
+	unchanged across the patch point so [ESP+0x10] is still the mission def.
+
+	Site (V1 at 0x00403106; Ghidra-verified):
+	  00403100  FF 15 <abs32>      CALL getBestDefender   ; EAX = pDefender
+	  00403106  85 C0              TEST EAX, EAX          ; <- patch (8 bytes)
+	  00403108  0F 84 11 07 00 00  JZ   0x0040381F        ;    replaced by JMP cave
+	  0040310E  8B 4C 24 14 ...    (reaction block continues)
+	Replace the 8-byte TEST+JZ with JMP-to-cave + 3 NOPs; cave (24 bytes):
+	  85 C0              TEST EAX,EAX
+	  74 0F              JZ  do_skip            ; pDefender == NULL -> original skip
+	  8B 4C 24 10        MOV ECX,[ESP+0x10]     ; mission def
+	  83 79 08 00        CMP [ECX+8], 0         ; BATTLE_UNIT_DEFENDER present?
+	  75 05              JNZ do_skip            ; air-to-air -> skip the reaction
+	  E9 <rel32>         JMP 0x0040310E         ; ground airstrike -> run the reaction
+	do_skip:
+	  E9 <rel32>         JMP 0x0040381F         ; after the reaction block             */
+class BystanderReactionPatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		static const byte aExpected[] = {
+			0x85, 0xC0,                          // TEST EAX, EAX
+			0x0F, 0x84, 0x11, 0x07, 0x00, 0x00   // JZ 0x0040381F
+		};
+		byte* const pSite = reinterpret_cast<byte*>(0x00403106);
+		if (!matchBytes(pSite, aExpected, NULL, ARRAYSIZE(aExpected)))
+		{
+			gDLL->logMsg("SelfMod.log",
+				"BystanderReactionPatch: site not matched at 0x00403106"
+				" (V2/unknown EXE?); skipped");
+			return;
+		}
+		byte* const pContinue = reinterpret_cast<byte*>(0x0040310E); // run the reaction
+		byte* const pSkip     = reinterpret_cast<byte*>(0x0040381F); // skip it
+
+		byte* pCave = reinterpret_cast<byte*>(
+			VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+		if (pCave == NULL)
+		{
+			gDLL->logMsg("SelfMod.log", "BystanderReactionPatch: VirtualAlloc FAILED");
+			FErrorMsg("BystanderReactionPatch: VirtualAlloc failed");
+			return;
+		}
+
+		//	Write cave (24 bytes)
+		int ic = 0;
+		pCave[ic++] = 0x85; pCave[ic++] = 0xC0;                                          // TEST EAX,EAX
+		pCave[ic++] = 0x74; pCave[ic++] = 0x0F;                                          // JZ  do_skip
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x4C; pCave[ic++] = 0x24; pCave[ic++] = 0x10;  // MOV ECX,[ESP+0x10]
+		pCave[ic++] = 0x83; pCave[ic++] = 0x79; pCave[ic++] = 0x08; pCave[ic++] = 0x00;  // CMP [ECX+8],0
+		pCave[ic++] = 0x75; pCave[ic++] = 0x05;                                          // JNZ do_skip
+		pCave[ic++] = 0xE9;                                                              // JMP continue
+		*reinterpret_cast<INT32*>(pCave + ic) =
+			static_cast<INT32>(pContinue - (pCave + ic + 4));
+		ic += 4;
+		pCave[ic++] = 0xE9;                                                              // do_skip: JMP skip
+		*reinterpret_cast<INT32*>(pCave + ic) =
+			static_cast<INT32>(pSkip - (pCave + ic + 4));
+		ic += 4;
+		//	ic == 24
+
+		//	Patch site: JMP to cave + 3 NOPs
+		if (!unprotectPage(pSite, 8))
+		{
+			gDLL->logMsg("SelfMod.log", "BystanderReactionPatch: unprotectPage FAILED");
+			VirtualFree(pCave, 0, MEM_RELEASE);
+			return;
+		}
+		INT32 iRel = static_cast<INT32>(pCave - (pSite + 5));
+		pSite[0] = 0xE9;
+		*reinterpret_cast<INT32*>(pSite + 1) = iRel;
+		pSite[5] = 0x90; pSite[6] = 0x90; pSite[7] = 0x90; // NOP x3
+
+		char szMsg[128];
+		sprintf(szMsg, "BystanderReactionPatch: applied at 0x%p; cave at 0x%p",
+			pSite, pCave);
 		gDLL->logMsg("SelfMod.log", szMsg);
 	}
 };
@@ -735,6 +1067,10 @@ public:
 		for (int i = 0; i < ARRAYSIZE(aCandidates); i++)
 		{
 			unsigned int* p = reinterpret_cast<unsigned int*>(aCandidates[i]);
+			/*	On an unrecognized EXE variant the candidate address may not be
+				mapped, or may sit in a read-only section (we write it below). */
+			if (!isWritableMem(p, sizeof(*p)))
+				continue;
 			if (*p == uiExpected)
 			{
 				pBucket = p;
@@ -788,30 +1124,21 @@ public:
 		static const char* const kNames[3] = { "ANCIENT", "MEDIEVAL", "MODERN" };
 		char* const kBufs[3] = { g_flagArtAncient, g_flagArtMedieval, g_flagArtModern };
 
-		// Detect EXE version via the MEDIEVAL entry (idx 1); patch site = xref + 1
-		const DWORD* kXrefs = NULL;
-		const DWORD* kStrs  = NULL;
-		int iVersion = -1;
-		if (*reinterpret_cast<DWORD*>(kXrefsV1[1] + 1) == kStrsV1[1])
-		{
-			kXrefs = kXrefsV1; kStrs = kStrsV1; iVersion = 1;
-		}
-		else if (*reinterpret_cast<DWORD*>(kXrefsV2[1] + 1) == kStrsV2[1])
-		{
-			kXrefs = kXrefsV2; kStrs = kStrsV2; iVersion = 2;
-		}
-
-		if (!kXrefs)
+		// Patch site for each entry = xref + 1 (the PUSH imm32 operand).
+		// detectExeVersion() uses the MEDIEVAL xref as its discriminator, so a
+		// recognised version implies that entry is intact; the loop below
+		// still validates every site individually before writing.
+		int const iVersion = detectExeVersion();
+		if (iVersion == 0)
 		{
 			gDLL->logMsg("SelfMod.log",
 				"FlagArtKeyPatch: EXE version not recognised; aborting");
 			return;
 		}
+		const DWORD* const kXrefs = (iVersion == 2 ? kXrefsV2 : kXrefsV1);
+		const DWORD* const kStrs  = (iVersion == 2 ? kStrsV2  : kStrsV1);
 
 		char szMsg[256];
-		sprintf(szMsg, "FlagArtKeyPatch: V%d detected", iVersion);
-		gDLL->logMsg("SelfMod.log", szMsg);
-		g_iExeVersion = iVersion;
 
 		for (int e = 0; e < 3; ++e)
 		{
@@ -919,40 +1246,19 @@ public:
 
 		static const int kEfDisplace[4] = { 13, 16, 13, 16 };
 
-		//	Version detection via PUSH site 0
-		const uint*  kPushSites = NULL;
-		const DWORD* kPushImms  = NULL;
-		const uint*  kEfPatch   = NULL;
-		const uint*  kEfReturn  = NULL;
-		int iVersion = 0;
-		{
-			byte* p1 = reinterpret_cast<byte*>(kPushSitesV1[0]);
-			if (p1[0] == 0x68 && *reinterpret_cast<DWORD*>(p1 + 1) == kPushImmsV1[0])
-			{
-				kPushSites = kPushSitesV1; kPushImms = kPushImmsV1;
-				kEfPatch   = kEfPatchV1;   kEfReturn = kEfReturnV1;
-				iVersion   = 1;
-			}
-			else
-			{
-				byte* p2 = reinterpret_cast<byte*>(kPushSitesV2[0]);
-				if (p2[0] == 0x68 && *reinterpret_cast<DWORD*>(p2 + 1) == kPushImmsV2[0])
-				{
-					kPushSites = kPushSitesV2; kPushImms = kPushImmsV2;
-					kEfPatch   = kEfPatchV2;   kEfReturn = kEfReturnV2;
-					iVersion   = 2;
-				}
-			}
-		}
-		if (!kPushSites)
+		/*	Version comes from the central detector; every PUSH/EF site below
+			is still validated individually before being written. */
+		int const iVersion = detectExeVersion();
+		if (iVersion == 0)
 		{
 			gDLL->logMsg("SelfMod.log",
-				"BridgeRouteTypePatch: PUSH sites not recognised (V1/V2); aborting");
+				"BridgeRouteTypePatch: EXE version not recognised; aborting");
 			return;
 		}
-		sprintf(szMsg, "BridgeRouteTypePatch: V%d detected", iVersion);
-		gDLL->logMsg("SelfMod.log", szMsg);
-		g_iExeVersion = iVersion;
+		const uint*  const kPushSites = (iVersion == 2 ? kPushSitesV2 : kPushSitesV1);
+		const DWORD* const kPushImms  = (iVersion == 2 ? kPushImmsV2  : kPushImmsV1);
+		const uint*  const kEfPatch   = (iVersion == 2 ? kEfPatchV2   : kEfPatchV1);
+		const uint*  const kEfReturn  = (iVersion == 2 ? kEfReturnV2  : kEfReturnV1);
 
 		DWORD const uiPtrAddr     = reinterpret_cast<DWORD>(&g_pBridgeArtKey);
 		DWORD const uiArtKeysBase = reinterpret_cast<DWORD>(g_bridgeArtKeys);
@@ -1062,10 +1368,7 @@ public:
 			int         iDisplace = kEfDisplace[i];
 			const byte* pExpected = bEBP ? kEBPBytes : kEDIBytes;
 
-			bool bValid = true;
-			for (int j = 0; j < iDisplace && bValid; j++)
-				bValid = (pPatch[j] == pExpected[j]);
-			if (!bValid)
+			if (!matchBytes(pPatch, pExpected, NULL, iDisplace))
 			{
 				sprintf(szMsg,
 					"BridgeRouteTypePatch: EF cave %d at 0x%08X:"
@@ -1273,6 +1576,14 @@ void Civ4BeyondSwordMods::patchAirMissionFigureOpacity()
 	opacityPatch.apply();
 	AirMissionSingleFigurePatch singleFigurePatch;
 	singleFigurePatch.apply();
+	//	Retarget the air-to-air winner's clip from ANIMATIONPATH_AIRSTRIKE (bomb run)
+	//	to ANIMATIONPATH_AIR_INTERCEPT so fighters play their Intercept (1022) clip.
+	AirInterceptClipPatch interceptClipPatch;
+	interceptClipPatch.apply();
+	//	Suppress the engine's getBestDefender "begin combat" reaction (a stray clip
+	//	on a city bystander) for air-to-air combats that carry a real defender.
+	BystanderReactionPatch bystanderReactionPatch;
+	bystanderReactionPatch.apply();
 }
 
 
@@ -1462,7 +1773,7 @@ void Civ4BeyondSwordMods::setWarFlagKey(bool bWar)
 	  V1: 0x00BCA6F0  NiDX9Renderer* ms_pkRenderer  (confirmed via Ghidra)
 	  V2: 0x00B80FE8  NiDX9Renderer* ms_pkRenderer  (located by Ghidra byte-pattern match)
 	  Both:  +0x84   IDirect3DDevice9*    (assumed same offset; flag any NULL-device crashes if not)
-	Version is published in g_iExeVersion by FlagArtKeyPatch /BridgeRouteTypePatch (whichever runs first); getD3DDevice() picks	the matching singleton address. */
+	Version comes from detectExeVersion(); getD3DDevice() picks the matching singleton address. */
 namespace
 {
 	static const DWORD kD3DSAMP_MAGFILTER         = 5;
@@ -1565,13 +1876,16 @@ namespace
 	static int   g_borderStyle      = 0;		// 0 = dots, 1 = two-tone band, 2 = diagonal stripes
 	static bool  g_borderEnabled    = true;
 
-	/*	Returns true if pShader is FlagPS_11 from Civ4FlagDecal.fx.
-		Searches the bytecode for "DecalSampler", which is one of FlagPS_11's sampler variable names and is embedded in the compiled D3DX constant table.  Other Civ4 shaders use different sampler names ("DecalBase", "WaveBase", "TerrainBase0", etc.) — only FlagPS_11 contains the exact "DecalSampler" string. This path is currently dormant on the test hardware (the engine compiles only the fixed-function fallback technique for the flag and never compiles FlagPS_11), but kept in place for portability. Result is cached so each unique PS handle is scanned at most once. */
-	static bool IsFlagDecalShader(void* pShader)
+	/*	True if pShader's compiled bytecode contains szTag — identifies engine
+		pixel shaders by a sampler variable name embedded in the D3DX constant
+		table (CTAB). Result cached per shader handle in the given map, so each
+		unique PS is scanned at most once per session. */
+	static bool psBytecodeContainsTag(void* pShader, const char* szTag,
+		std::map<void*, bool>& cache)
 	{
 		if (!pShader) return false;
-		std::map<void*, bool>::iterator it = g_psHandleCache.find(pShader);
-		if (it != g_psHandleCache.end()) return it->second;
+		std::map<void*, bool>::iterator it = cache.find(pShader);
+		if (it != cache.end()) return it->second;
 
 		FN_GetPSFunction pfnGet =
 			reinterpret_cast<FN_GetPSFunction>((*(DWORD**)pShader)[4]);
@@ -1584,19 +1898,29 @@ namespace
 		{
 			buf.resize(sz);
 			pfnGet(pShader, &buf[0], &sz);
-			static const char kTag[] = "DecalSampler";
-			static const UINT kTagLen = sizeof(kTag) - 1;
-			for (UINT i = 0; i + kTagLen <= sz; ++i)
+			UINT const uiTagLen = (UINT)strlen(szTag);
+			for (UINT i = 0; i + uiTagLen <= sz; ++i)
 			{
-				if (memcmp(&buf[i], kTag, kTagLen) == 0)
+				if (memcmp(&buf[i], szTag, uiTagLen) == 0)
 				{
 					bResult = true;
 					break;
 				}
 			}
 		}
-		g_psHandleCache[pShader] = bResult;
+		cache[pShader] = bResult;
 		return bResult;
+	}
+
+	/*	Returns true if pShader is FlagPS_11 from Civ4FlagDecal.fx:
+		"DecalSampler" is one of FlagPS_11's sampler variable names; other Civ4
+		shaders use different names ("DecalBase", "WaveBase", "TerrainBase0",
+		etc.). This path is currently dormant on the test hardware (the engine
+		compiles only the fixed-function fallback technique for the flag and
+		never compiles FlagPS_11), but kept in place for portability. */
+	static bool IsFlagDecalShader(void* pShader)
+	{
+		return psBytecodeContainsTag(pShader, "DecalSampler", g_psHandleCache);
 	}
 
 	/*	Quantize a 0..1 RGB to a 24-bit key for the primary->secondary table. */
@@ -1646,25 +1970,7 @@ namespace
 	/*	True if pShader is a CultureBorderShader pixel shader (its compiled CTAB contains the sampler name "CultureBorderBase"). Cached per handle. */
 	static bool IsBorderShader(void* pShader)
 	{
-		if (!pShader) return false;
-		std::map<void*, bool>::iterator it = g_borderPsCache.find(pShader);
-		if (it != g_borderPsCache.end()) return it->second;
-		FN_GetPSFunction pfnGet =
-			reinterpret_cast<FN_GetPSFunction>((*(DWORD**)pShader)[4]);
-		UINT sz = 0; pfnGet(pShader, NULL, &sz);
-		bool bResult = false;
-		std::vector<BYTE> buf;
-		if (sz >= 16)
-		{
-			buf.resize(sz);
-			pfnGet(pShader, &buf[0], &sz);
-			static const char kTag[] = "CultureBorderBase";
-			static const UINT kTagLen = sizeof(kTag) - 1;
-			for (UINT i = 0; i + kTagLen <= sz; ++i)
-				if (memcmp(&buf[i], kTag, kTagLen) == 0) { bResult = true; break; }
-		}
-		g_borderPsCache[pShader] = bResult;
-		return bResult;
+		return psBytecodeContainsTag(pShader, "CultureBorderBase", g_borderPsCache);
 	}
 
 	/*	The border feature ps_2_0. Faithful stock logic (two layers, pick higher alpha, FOW-modulate) PLUS a selectable primary->secondary pattern. The	chosen layer's primary (c0/c1, engine-set) and the civ's secondary (c4/c5, injected by the hook) are blended by a factor that depends on the active style, then modulated by FOW. Only the COLOUR is blended —	alpha stays = shape*primary so the alpha-0 null-layer sentinel and the alpha-based layer selection match stock exactly (the magenta-artifact lesson). c6 = {freq, fraction, threshold, style}, c7 = {1/transition, 0.5, blend}; the periodic styles add a per-civ phase offset (dot of the primary colour with c22) so adjacent civs' patterns stagger instead of lining up, and the final blend factor is scaled by c7.z so the secondary regions can be a primary/secondary MIX rather than pure secondary:
@@ -2253,6 +2559,13 @@ namespace
 	static bool patchSlot(DWORD* pVtbl, int iSlot, void* pfnHook, void** ppOrig)
 	{
 		DWORD* const pSlot = pVtbl + iSlot;
+		/*	Already patched by a previous (partially failed) installHooks
+			attempt: keep the original captured back then. Capturing the
+			current slot value here would store our own hook as the "original"
+			and make the hook call itself — infinite recursion on the next
+			draw. */
+		if (*pSlot == reinterpret_cast<DWORD>(pfnHook))
+			return true;
 		DWORD dwOld;
 		if (!VirtualProtect(pSlot, sizeof(DWORD), PAGE_EXECUTE_READWRITE, &dwOld))
 			return false;
@@ -2273,7 +2586,10 @@ namespace
 		g_pfnGetBackBuffer    = reinterpret_cast<FN_GetBackBuffer  >(pVtbl[18]);
 		g_pfnGetDeviceCaps    = reinterpret_cast<FN_GetDeviceCaps  >(pVtbl[7]);
 		g_pfnGetSamplerState  = reinterpret_cast<FN_GetSamplerState  >(pVtbl[68]);
-		g_pfnSetSamplerState  = reinterpret_cast<FN_SetSamplerState  >(pVtbl[69]);
+		/*	g_pfnSetSamplerState is captured by patchSlot(69) below, NOT read
+			here: on an installHooks retry after a partial failure, pVtbl[69]
+			already holds HookedSSS, and caching that would make HookedSSS
+			(and applyLodAndAniso) call itself. */
 		g_pfnGetPixelShader   = reinterpret_cast<FN_GetPixelShader   >(pVtbl[108]);
 		g_pfnCreatePixelShader = reinterpret_cast<FN_CreatePixelShader>(pVtbl[106]);	// border feature
 		g_pfnSetPixelShader    = reinterpret_cast<FN_SetPixelShader   >(pVtbl[107]);	// border feature
@@ -2318,12 +2634,22 @@ namespace
 
 	static void* getD3DDevice()
 	{
-		/*	Pick the singleton address for the detected EXE version. If	detection hasn't run yet (g_iExeVersion == 0), fall back to V1 — that's the historical default and preserves the original behavior for pre-V2 testing. */
-		DWORD addr = (g_iExeVersion == 2)
+		/*	Pick the singleton address for the detected EXE version. On an
+			unrecognised variant, don't guess: the V1 address can yield a
+			garbage non-NULL pointer and the second dereference crashes. The
+			D3D9 hooks then simply stay uninstalled. */
+		int const iVersion = detectExeVersion();
+		if (iVersion == 0)
+			return NULL;
+		DWORD const addr = (iVersion == 2)
 			? kNiRendererSingletonV2
 			: kNiRendererSingletonV1;
 		BYTE* pRenderer = *reinterpret_cast<BYTE**>(addr);
 		if (pRenderer == NULL)
+			return NULL;
+		/*	The +0x84 device offset is verified on V1 but only assumed on V2
+			(see kD3DDeviceOffsetInRenderer); don't read through it blindly. */
+		if (!isReadableMem(pRenderer + kD3DDeviceOffsetInRenderer, sizeof(void*)))
 			return NULL;
 		return *reinterpret_cast<void**>(pRenderer + kD3DDeviceOffsetInRenderer);
 	}

@@ -808,6 +808,28 @@ public:
 	void setDefineSTRING( const char * szName, const char * szValue );
 
 	inline int getEXTRA_YIELD() { return m_iEXTRA_YIELD; } // K-Mod (why aren't all these functions inline?)
+	// MOD - START - Cached hot-path defines (performance)
+	inline int getMAX_TRADE_ROUTES() { return m_iMAX_TRADE_ROUTES; }
+	inline int getPLOT_VISIBILITY_RANGE() { return m_iPLOT_VISIBILITY_RANGE; }
+	inline int getUNIT_VISIBILITY_RANGE() { return m_iUNIT_VISIBILITY_RANGE; }
+	inline int getLAND_UNITS_CAN_ATTACK_WATER_CITIES() { return m_iLAND_UNITS_CAN_ATTACK_WATER_CITIES; }
+	inline int getCITY_BARBARIAN_DEFENSE_MODIFIER() { return m_iCITY_BARBARIAN_DEFENSE_MODIFIER; }
+	// Note: getCOMBAT_DAMAGE() already exists (UncutDragon, declared further below)
+	inline int getCOLLATERAL_COMBAT_DAMAGE() { return m_iCOLLATERAL_COMBAT_DAMAGE; }
+	inline int getDEFAULT_SPECIALIST() { return m_iDEFAULT_SPECIALIST; }
+	// MOD - START - Epidemics
+	inline int getEPIDEMIC_RAND_BASE() { return m_iEPIDEMIC_RAND_BASE; }
+	inline int getEPIDEMIC_MIN_TURNS() { return m_iEPIDEMIC_MIN_TURNS; }
+	inline int getEPIDEMIC_MAX_TURNS() { return m_iEPIDEMIC_MAX_TURNS; }
+	inline int getEPIDEMIC_TURN_IMMUNE() { return m_iEPIDEMIC_TURN_IMMUNE; }
+	inline int getEPIDEMIC_TURN_RATE_SPREAD() { return m_iEPIDEMIC_TURN_RATE_SPREAD; }
+	inline int getEPIDEMIC_TURN_RATE_IMMUNIZE() { return m_iEPIDEMIC_TURN_RATE_IMMUNIZE; }
+	inline int getEPIDEMIC_MAX_CHANCE() { return m_iEPIDEMIC_MAX_CHANCE; }
+	inline int getEPIDEMIC_MIN_CHANCE() { return m_iEPIDEMIC_MIN_CHANCE; }
+	inline int getEPIDEMIC_MIN_CITY_SIZE() { return m_iEPIDEMIC_MIN_CITY_SIZE; }
+	inline int getEPIDEMIC_RANDOM_ROUND() { return m_iEPIDEMIC_RANDOM_ROUND; }
+	// MOD - END - Epidemics
+	// MOD - END - Cached hot-path defines (performance)
 	int getMOVE_DENOMINATOR();
 	// MOD - START - Advanced Unit Prerequisites (Bonus)
 	//int getNUM_UNIT_PREREQ_OR_BONUSES();
@@ -1311,6 +1333,28 @@ protected:
 	FVariableSystem* m_VarSystem;
 
 	int m_iEXTRA_YIELD; // K-Mod
+	// MOD - START - Cached hot-path defines (performance)
+	int m_iMAX_TRADE_ROUTES;
+	int m_iPLOT_VISIBILITY_RANGE;
+	int m_iUNIT_VISIBILITY_RANGE;
+	int m_iLAND_UNITS_CAN_ATTACK_WATER_CITIES;
+	int m_iCITY_BARBARIAN_DEFENSE_MODIFIER;
+	// Note: m_iCOMBAT_DAMAGE already exists (UncutDragon, declared further below)
+	int m_iCOLLATERAL_COMBAT_DAMAGE;
+	int m_iDEFAULT_SPECIALIST;
+	// MOD - START - Epidemics
+	int m_iEPIDEMIC_RAND_BASE;
+	int m_iEPIDEMIC_MIN_TURNS;
+	int m_iEPIDEMIC_MAX_TURNS;
+	int m_iEPIDEMIC_TURN_IMMUNE;
+	int m_iEPIDEMIC_TURN_RATE_SPREAD;
+	int m_iEPIDEMIC_TURN_RATE_IMMUNIZE;
+	int m_iEPIDEMIC_MAX_CHANCE;
+	int m_iEPIDEMIC_MIN_CHANCE;
+	int m_iEPIDEMIC_MIN_CITY_SIZE;
+	int m_iEPIDEMIC_RANDOM_ROUND;
+	// MOD - END - Epidemics
+	// MOD - END - Cached hot-path defines (performance)
 	int m_iMOVE_DENOMINATOR;
 	// MOD - START - Advanced Unit Prerequisites (Bonus)
 	//int m_iNUM_UNIT_PREREQ_OR_BONUSES;

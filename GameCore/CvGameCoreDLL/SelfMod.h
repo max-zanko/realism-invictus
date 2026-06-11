@@ -2,8 +2,9 @@
 #ifndef SELF_MOD_H
 #define SELF_MOD_H
 
-/*	smcpoc: Let's put all runtime patches for Civ4BeyondSword.exe (v3.19)
-	in a single place. (But, so far, there's only one.) */
+/*	smcpoc: All runtime patches for Civ4BeyondSword.exe (v3.19) in a single
+	place. Supports two EXE variants: V1 = GoG / non-Steam 3.19, V2 = Steam /
+	beta Steam (see detectExeVersion in SelfMod.cpp). */
 
 class Civ4BeyondSwordMods
 {
@@ -33,15 +34,20 @@ public:
 	// Write "ART_UNITGROUP_FLAG_xxx_WAR" (true) or restore (false).
 	// No-op until patchFlagArtKey() has succeeded.
 	void setWarFlagKey(bool bWar);
-	// Write "ART_UNITGROUP_FLAG_xxx_UI" (true) or restore (false).
-	// No-op until patchFlagArtKey() has succeeded.
+	// Gates the D3D9 hook's UI-flag detection: true while the flag widget
+	// renders, false at the top of the next frame (called from Python).
+	// First call installs the D3D9 vtable hooks; every call re-reads the
+	// BUG render-tuning and plot-help options so they apply live.
 	void setUIFlagKey(bool bUI);
 	// Routes per-tile bridge art through g_pBridgeArtKey so all six Realism
 	// route types reach their correct bridge NIF slot instead of defaulting
 	// to ROUTE_BRIDGE.  Call once after gDLL is valid.
 	void patchBridgeRouteType();
-	// Mirrors WASD onto the arrow keys via an IAT hook on GetKeyState/
-	// GetAsyncKeyState, so the engine's native camera scroll responds to WASD.
+	// Subclasses the game window and translates bare W/A/S/D key messages
+	// into arrow-key messages, so the engine's native camera scroll responds
+	// to WASD. Gated by the MainInterface__WASDScroll BUG option and skipped
+	// during text entry (see uiWantsKeys in SelfMod.cpp). Call from
+	// setScreenDimensions; re-subclasses after window recreation.
 	void patchWASDScroll();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.

@@ -1083,6 +1083,8 @@ public:
 
 	int getEpidemicProbabilityPercent(int iExtra = 0) const;
 	int getEpidemicProbability(int iExtra = 0) const;
+	int getEpidemicStaticModifier() const;
+	void invalidateEpidemicStaticModifier();
 	// MOD - END - Epidemics
 
 	// MOD - START - City Growth Limits
@@ -1410,6 +1412,10 @@ protected:
 	// MOD - START - Epidemics
 	// Epidemic system by Mexico
 	int m_iEpidemicTurns;
+	// Cache for the slow-changing component of getEpidemicProbability (buildings,
+	// nearby features/improvements, bonuses). Not serialized; rebuilt on demand.
+	mutable int m_iEpidemicStaticModifier;
+	mutable bool m_bEpidemicStaticModifierValid;
 	// MOD - END - Epidemics
 	int m_aDecimalTradeRouteCommerce;
 

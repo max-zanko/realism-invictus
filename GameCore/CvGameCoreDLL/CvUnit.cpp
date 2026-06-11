@@ -1251,18 +1251,15 @@ void CvUnit::updateAirCombat(bool bQuick)
 				}
 				else
 				{
-					// Air interceptor: both it and the attacker use MISSION_AIR_INTERCEPT
-					// so the air branch triggers ANIMCAT_MELEE_STRIKE (event 1022 =
-					// "Intercept" on fighter KFMs) instead of the bomb-run animation.
-					kAirMission.setMissionType(MISSION_AIR_INTERCEPT);
-
-					CvAirMissionDefinition kInterceptMission;
-					kInterceptMission.setMissionType(MISSION_AIR_INTERCEPT);
-					kInterceptMission.setUnit(BATTLE_UNIT_ATTACKER, pInterceptor);
-					kInterceptMission.setUnit(BATTLE_UNIT_DEFENDER, this);
-					kInterceptMission.setPlot(pPlot);
-					kInterceptMission.setMissionTime(GC.getMissionInfo(MISSION_AIR_INTERCEPT).getTime() * gDLL->getSecsPerTurn());
-					gDLL->getEntityIFace()->AddMission(&kInterceptMission);
+					// Air interceptor: keep it as the DEFENDER on the single
+					// MISSION_AIRSTRIKE (re-set here; the line above nulled it for the
+					// SAM case). The engine's airstrike choreography then flies the
+					// interceptor out to meet the attacker AND renders the combat -
+					// MISSION_AIR_INTERCEPT is a mod-added mission index the EXE does
+					// not render (interception showed nothing). The Intercept (1022)
+					// clip is supplied by AirInterceptClipPatch (SelfMod.cpp), which
+					// retargets the winner's hardcoded AIRSTRIKE path to AIR_INTERCEPT.
+					kAirMission.setUnit(BATTLE_UNIT_DEFENDER, pInterceptor);
 				}
 				gDLL->getEntityIFace()->AddMission(&kAirMission);
 			}
@@ -2908,7 +2905,7 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 	case DOMAIN_LAND:
 		if (pPlot->isWater() && !canMoveAllTerrain())
 		{
-			if (!pPlot->isCity() || 0 == GC.getDefineINT("LAND_UNITS_CAN_ATTACK_WATER_CITIES"))
+			if (!pPlot->isCity() || 0 == GC.getLAND_UNITS_CAN_ATTACK_WATER_CITIES())
 			{
 				//if (bIgnoreLoad || !isHuman() || plot()->isWater() || !canLoad(pPlot))
 				if (bIgnoreLoad || plot()->isWater() || !canLoad(pPlot)) // K-Mod. (AI might want to load into a boat on the coast)
@@ -8967,7 +8964,7 @@ bool CvUnit::isHuman() const
 
 int CvUnit::visibilityRange() const
 {
-	return (GC.getDefineINT("UNIT_VISIBILITY_RANGE") + getExtraVisibilityRange());
+	return (GC.getUNIT_VISIBILITY_RANGE() + getExtraVisibilityRange());
 }
 
 
@@ -9700,7 +9697,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 
 			if (pAttacker->isBarbarian())
 			{
-				iExtraModifier = GC.getDefineINT("CITY_BARBARIAN_DEFENSE_MODIFIER");
+				iExtraModifier = GC.getCITY_BARBARIAN_DEFENSE_MODIFIER();
 				iTempModifier += iExtraModifier;
 				if (pCombatDetails != NULL)
 				{
@@ -10023,7 +10020,7 @@ bool CvUnit::canDefend(const CvPlot* pPlot, bool bAirStrike) const
 		{
 			// If a ship can intercept in a city, it can be airstruck (airstricken?!?) in a city
 		}
-		else if (GC.getDefineINT("LAND_UNITS_CAN_ATTACK_WATER_CITIES") == 0)
+		else if (GC.getLAND_UNITS_CAN_ATTACK_WATER_CITIES() == 0)
 		{
 			return false;
 		}
@@ -14614,7 +14611,7 @@ void CvUnit::collateralCombat(const CvPlot* pPlot, CvUnit* pSkipUnit)
 
 			int iStrengthFactor = ((iCollateralStrength + iTheirStrength + 1) / 2);
 
-			int iCollateralDamage = (GC.getDefineINT("COLLATERAL_COMBAT_DAMAGE") * (iCollateralStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor);
+			int iCollateralDamage = (GC.getCOLLATERAL_COMBAT_DAMAGE() * (iCollateralStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor);
 
 			iCollateralDamage *= 100 + getExtraCollateralDamage();
 
@@ -14748,8 +14745,8 @@ bool CvUnit::interceptTest(const CvPlot* pPlot)
 
 	if (pInterceptor != NULL)
 	{
-		// RI - new formula for interception probability 
-		if (GC.getGameINLINE().getSorenRandNum(100, "Intercept Rand (Air)") < std::min((pInterceptor->currInterceptionProbability() - evasionProbability()),95)) 
+		// RI - new formula for interception probability
+		if (GC.getGameINLINE().getSorenRandNum(100, "Intercept Rand (Air)") < std::min((pInterceptor->currInterceptionProbability() - evasionProbability()),95))
 		{
 			fightInterceptor(pPlot, false);
 

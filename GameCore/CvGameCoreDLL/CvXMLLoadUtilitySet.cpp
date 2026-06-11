@@ -399,6 +399,12 @@ bool CvXMLLoadUtility::SetPostGlobalsGlobalDefines()
 		idx = FindInInfoClass(szVal);
 		GC.getDefinesVarSystem()->SetValue("BARBARIAN_LEADER", idx);
 
+		// MOD - START - Cached hot-path defines (performance)
+		// Refresh the cached defines: the values written above (e.g. DEFAULT_SPECIALIST)
+		// bypass setDefineINT and would otherwise leave the cache stale.
+		GC.cacheGlobals();
+		// MOD - END - Cached hot-path defines (performance)
+
 		return true;
 	}
 

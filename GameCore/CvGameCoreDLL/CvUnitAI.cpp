@@ -28978,7 +28978,7 @@ bool CvUnitAI::AI_fighterEngage()
 					if (iPotentialAttackers > 0 || pLoopPlot->isAdjacentTeam(getTeam()))
 					{
 						pDefender = pLoopPlot->getBestDefender(NO_PLAYER, getOwnerINLINE(), this, true);
-						iDamage = std::max(1, ((GC.getDefineINT("COMBAT_DAMAGE") * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));
+						iDamage = std::max(1, ((GC.getCOMBAT_DAMAGE() * (currFirepower(NULL, NULL) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))) / (pDefender->currFirepower(pLoopPlot, this) + ((currFirepower(NULL, NULL) + pDefender->currFirepower(NULL, NULL) + 1) / 2))));
 						iValue += (iDamage * pLoopPlot->getNumVisibleEnemyDefenders(this));
 					}
 					iValue *= GC.getGameINLINE().getSorenRandNum(5, "AI FEngage");

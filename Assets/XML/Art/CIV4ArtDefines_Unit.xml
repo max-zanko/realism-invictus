@@ -27636,7 +27636,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/Viking_Chariot/VikingChariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Viking/Viking_Chariot/VikingChariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -27671,7 +27671,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LC_Chariot_Arabia/chariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Arabia/LC_Chariot_Arabia/chariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -27741,7 +27741,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia chariot/polynesianchariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Austronesia/austronesia chariot/polynesianchariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -27776,7 +27776,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Philippines/LC_Chariot_Filipino/FilipinoChariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Philippines/LC_Chariot_Filipino/FilipinoChariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -27846,7 +27846,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Chariot/BerberChariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Berber/Berber Chariot/BerberChariot_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -27880,9 +27880,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
-			<SHADERNIF>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic_FX.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -28005,7 +28005,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ethiopia/Ethiopian Chariot/EthiopianChariotfinal.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Ethiopia/Ethiopian Chariot/EthiopianChariotfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28040,7 +28040,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LC_Chariot_France/FrankishChariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/French/LC_Chariot_France/FrankishChariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28075,7 +28075,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/gerch/Chariot_Celtic.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/German/gerch/Chariot_Celtic_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28110,7 +28110,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Hungary/hungarian_chariot/chariot_magyarfinal.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_chariot/chariot_magyarfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28145,7 +28145,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/inca/Inca_Chariot/Inca_Chariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/inca/Inca_Chariot/Inca_Chariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28207,7 +28207,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Japan/Chariot_Japan/Chariot_Celtic.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Japan/Chariot_Japan/Chariot_Celtic_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28277,7 +28277,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LC_Chariot_Africa/Chariot_African.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Artstyle_African/LC_Chariot_Africa/Chariot_African_FX.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28312,7 +28312,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Maya/Mayan Chariot/MayanChariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Maya/Mayan Chariot/MayanChariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28452,7 +28452,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Poland/ChariotPoland/Early/Chariot_Magyarfinal.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Poland/ChariotPoland/Early/Chariot_Magyarfinal.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -28476,7 +28476,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Russia/Russianchariot/Chariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Russia/Russianchariot/Chariot_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28546,7 +28546,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Spain/Spanish_Chariot/IberianChariotNew.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Spain/Spanish_Chariot/IberianChariotNew.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28581,7 +28581,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Transoxiana/Sogdian Chariot/IndoSakaChariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Transoxiana/Sogdian Chariot/IndoSakaChariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -28640,7 +28640,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dutch/chariot_dutch/chariot_celtic.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Dutch/chariot_dutch/chariot_celtic_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28675,7 +28675,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Nubia/Nubian Chariot/NubianChariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Nubia/Nubian Chariot/NubianChariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28710,7 +28710,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Portugal/Chariot_portugal/CelticIberianChariotNew.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Portugal/Chariot_portugal/CelticIberianChariotNew.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28745,7 +28745,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Tartar/Khazar Chariot/KhazarChariotNew.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Tartar/Khazar Chariot/KhazarChariotNew.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28780,7 +28780,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Bantu/bantu chariot/nubianchariot.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Bantu/bantu chariot/nubianchariot_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -28815,7 +28815,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Hun/Hun Chariot/Chariot_Celtic.nif</NIF>
-			<KFM>Art/Units/EDUnits/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Hun/Hun Chariot/Chariot_Celtic.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
@@ -36505,7 +36505,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/WarElephant_Carthage/WarElephant_Carthage.nif</NIF>
 			<KFM>Art/Units/WarElephant_Carthage/WarElephant_Carthage.kfm</KFM>
-			<SHADERNIF>Art/Units/WarElephant_Carthage/WarElephant_Carthage_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/WarElephant_Carthage/WarElephant_Carthage.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/WarElephantShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
