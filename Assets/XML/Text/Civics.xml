@@ -421,4 +421,60 @@
 		<English>[ICON_BULLET]Doubles diplomatic bonus from shared State [ICON_RELIGION]</English>
 		<German>[ICON_BULLET]Verdoppelt diplomatischen Bonus durch gemeinsame Staatsreligion [ICON_RELIGION]</German>
 	</TEXT>
+	<TEXT>
+		<!-- parameters: s1 = Excluded Civic Name -->
+		<Tag>TXT_KEY_CIVIC_EXCLUSION</Tag>
+		<English>Cannot be adopted while running [COLOR_WARNING_TEXT]%s1[COLOR_REVERT]</English>
+		<German>Kann nicht angenommen werden, solange [COLOR_WARNING_TEXT]%s1[COLOR_REVERT] aktiv ist</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_NOT_ENFORCED_HELP</Tag>
+		<English>[ICON_BULLET]No effect</English>
+		<German>[ICON_BULLET]Keine Wirkung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PAGANISM_HELP</Tag>
+		<English>[ICON_BULLET]Can construct [COLOR_BUILDING_TEXT]Pagan Temples[COLOR_REVERT] without State [ICON_RELIGION] or standard [COLOR_BUILDING_TEXT]Religious Buildings[COLOR_REVERT] with State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]Kann [COLOR_BUILDING_TEXT]heidnische Tempel[COLOR_REVERT] ohne Status [ICON_RELIGION] oder [COLOR_BUILDING_TEXT]Standard-Religionsgeb&#228;ude[COLOR_REVERT] mit Status [ICON_RELIGION] errichten.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SLAVERY_HELP</Tag>
+		<English>[ICON_BULLET]10% chance of capturing a Slave in combat[NEWLINE][ICON_BULLET]0.5% chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn per city</English>
+		<German>[ICON_BULLET]10% Chance, einen Sklaven im Kampf zu fangen[NEWLINE][ICON_BULLET]0,5% Chance auf einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde pro Stadt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_STATE_PROPERTY_HELP</Tag>
+		<English>[ICON_BULLET]Mutually decreases relations with civilizations not running this civic</English>
+		<German>[ICON_BULLET]Verringert die Beziehungen zu Zivilisationen, die diese Zivilgesellschaft nicht betreiben</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_STATE_RELIGION_HELP</Tag>
+		<English>[ICON_BULLET]Cannot adopt civics disabling State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET]Zivilgesellschaften die die Staats-[ICON_RELIGION] au&#223;er Kraft setzt, kann nicht angenommen werden.</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_FEATURE_HAPPINESS</Tag>
+		<English>[ICON_BULLET]%D1_Change%F2_HappOrUnhapp from[SPACE]</English>
+		<German>[ICON_BULLET]%D1_Change%F2_HappOrUnhapp durch Gel&#228;ndeart[SPACE]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITARY_SUPPORT_COSTS</Tag>
+		<English>Support Cost per Military Unit</English>
+		<German>Unterhaltskosten pro Milit&#228;reinheit</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SUPPORT_COSTS</Tag>
+		<English>Support Cost per Unit</English>
+		<German>Unterhaltskosten pro Einheit</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WE_LOVE_CONSUL</Tag>
+		<English>"We Love the Consul Day"</English>
+		<German>"Es lebe der Konsul Tag"</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_UPKEEP_PERCENT</Tag>
+		<English>[ICON_BULLET]%d1_Percent%% maintenance costs from civics</English>
+    <German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten durch B&#252;rger</German>
+	</TEXT>
 </Civ4GameText>

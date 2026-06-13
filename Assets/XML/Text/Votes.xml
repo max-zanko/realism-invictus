@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by  () -->
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Objects -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_ANIMISM</Tag>
+		<English>U.N. Resolution A/RES/36/52 "Declaration on the Reverence of Earth Mother" (Global Civic - Animism)</English>
+		<German>U.N. Resolution (Globale Staatsform - Animismus)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_ARISTOCRACY</Tag>
+		<English>U.N. Resolution A/RES/147 A (III) "Universal Declaration of Aristocrats' Rights and Duties" (Global Civic - Feudal Aristocracy)</English>
+		<German>U.N. Resolution (Globale Staatsform - Aristokratie)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_AUTOCRACY</Tag>
+		<English>U.N. Resolution A/RES/2263 A (XXI) "Declaration of Autocrat rule" (Global Civic - Despotism)</English>
+		<German>U.N. Resolution A/RES/2263 A (XXI) "Internationale Verpflichtung zu b&#252;rgelichen und politischen Rechten von freien St&#228;dten" (Globale Staatsform - Despotismus)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_BOLSHEVIZATION</Tag>
+		<English>Enforce Communist Dogma - Bolshevisation</English>
+		<German>Kommunistisches Dogma durchsetzen: Bolschewisierung</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_BUREAUCRACY</Tag>
+		<English>U.N. Resolution A/RES/21725 A#3 12.423.5 (III/IIa/ter) "Universal Declaration of Regulation of Maintenance of Procedure on which all further Procedures for Establisment of Declarations, Acts, Resolutions etc. are henceforth to be based (see paragraphs 1.1, 1.2, 1.5-1.8, 1.11)" (Global Civic - Civil Service)</English>
+		<German>U.N. Resolution A/RES/21725 A #3 $12 Abs. 423 Sec. 5 (III/IIa/bis) "Allgemeiner Erkl&#228;rung f&#252;r die Regulation der Aufrechterhaltung von Verfahren, von denen sich alle weiteren Verfahren f&#252;r die Einrichtung von Erkl&#228;rungn, Gesetzen, Resolutionen, usw. von nun an abzuleiten haben. (siehe &#167;1, &#167;2.1, &#167;2.5-2.8, &#167;2.11, &#167;381.1b)" (Globale Staatsform - B&#252;rokratie)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CASTE_SYSTEM</Tag>
+		<English>U.N. Resolution A/RES/1876 A (XX) "International Convention on the Elimination of All Forms of Unwanted Social Mobility" (Global Civic - Caste System)</English>
+		<German>U.N. Resolution (Globale Staatsform - Kastensystem)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CHAIRMAN</Tag>
+		<English>Elect the chairman of Communist International</English>
+		<German>Den Vorsitzenden der Kommunistischen Internationale w&#228;hlen</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CIVIL_RELIGION</Tag>
+		<English>U.N. Resolution A/RES/36/53 "Declaration on the Establishment and Protection of Organized Religious Belief" (Global Civic - Confessional State)</English>
+		<German>U.N. Resolution (Globale Staatsform - Konfessionsstaat)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CIVIL_SERVICE</Tag>
+		<English>U.N. Resolution A/RES/21725 A#3 12.423.5 (III/IIa/bis) "Universal Declaration of Regulation of Maintenance of Procedure on which all further Procedures for Establisment of Declarations, Acts, Resolutions etc. are henceforth to be based (see paragraphs 1.1, 1.2, 1.5-1.8, 1.11)" (Global Civic - Civil Service)</English>
+		<German>U.N. Resolution A/RES/21725 A #3 $12 Abs. 423 Sec. 5 (III/IIa/bis) "Allgemeiner Erkl&#228;rung f&#252;r die Regulation der Aufrechterhaltung von Verfahren, von denen sich alle weiteren Verfahren f&#252;r die Einrichtung von Erkl&#228;rungn, Gesetzen, Resolutionen, usw. von nun an abzuleiten haben. (siehe &#167;1, &#167;2.1, &#167;2.5-2.8, &#167;2.11, &#167;381.1b)" (Globale Staatsform - &#214;ffentlicher Dienst)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_COLLECTIVISM</Tag>
+		<English>U.N. Resolution A/RES/207 A (III) "Declaration on State Control Policies enforcement" (Global Civic - Collectivism)</English>
+		<German>U.N. Resolution A/RES/207 A (III) "Allgemeine Regulation von Zwangarbeitsverh&#228;ltnissen" (Globale Staatsform - Kollektivismus)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_CULT_OF_PERSONNALITY</Tag>
+		<English>U.N. Resolution A/RES/36/57 "Declaration on the Highness of the Supreme Leader" (Global Civic - Political Religion)</English>
+		<German>U.N. Resolution (Globale Staatsform - Politische Religion)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_DECENTRALIZATION</Tag>
+		<English>U.N. Resolution A/RES/3255 (XXIX) "Ban on All Centralized Economic Regulation" (Global Civic - Agrarian Economy)</English>
+		<German>U.N. Resolution (Globale Staatsform - Agrarwirtschaft)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_DEMOCRACY</Tag>
+		<English>U.N. Resolution A/RES/117 A (III) "Universal Declaration of National Self-Determination Rights" (Global Civic - Democracy)</English>
+		<German>U.N. Resolution (Globale Staatsform - Demokratie)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_DESPOTISM</Tag>
+		<English>U.N. Resolution A/RES/22 A (I) "International Covenant on Tribal Power" (Global Civic - Tribal Union)</English>
+		<German>U.N. Resolution A/RES/22 A (I) "Internationales Abkommen f&#252;r uneingeschr&#228;nkte Macht des Herrschers" (Globale Staatsform - Stammesunion)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_DICTATORSHIP</Tag>
+		<English>U.N. Resolution A/RES/2400 A (XXII) "International Covenant on Abolition of All Civil and Political Rights" (Global Civic - Dictatorship)</English>
+		<German>U.N. Resolution A/RES/2400 A (XXII) "Internationales Abkommen zur Aufhebung der B&#252;rgerrechte" (Globale Staatsform - Diktatur)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_EMANCIPATION</Tag>
+		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on the Elimination of All Forms of Enforced Social Inequalities" (Global Civic - Free Commoners)</English>
+		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Freie B&#252;rger)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_FEDERALISM</Tag>
+		<English>U.N. Resolution A/RES/2200 A (XXI) "International Covenant on Civil and Political Rights" (Global Civic - Federalism)</English>
+		<German>U.N. Resolution A/RES/2200 A (XXI) "Internationale Verpflichtung zu b&#252;rgelichen und politischen Rechten" (Globale Staatsform - F&#246;deralismus)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_FORCED_LABOR</Tag>
+		<English>U.N. Resolution A/RES/2106 A (XX) "Declaration on the right to establish Forced Labor" (Global Civic - Forced Labor)</English>
+		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Zwangsarbeit)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_FREE_MARKET</Tag>
+		<English>U.N. Resolution A/RES/3246 (XXIX) "Establishment of World Trade Organization (WTO)" (Global Civic - Free Market)</English>
+		<German>U.N. Resolution (Globale Staatsform - Freie Marktwirtschaft)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_FREE_RELIGION</Tag>
+		<English>U.N. Resolution A/RES/36/55 "Declaration on the Elimination of All Forms of Intolerance and of Discrimination Based on Religion or Belief" (Global Civic - Secular State)</English>
+		<German>U.N. Resolution A/RES/36/55 "Erkl&#228;rung zur Beseitigung von allen Formen der religi&#246;sen Intoleranz und Diskiminierung" (Globale Staatsform - S&#228;kularer Staat)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_FREE_TRADE</Tag>
+		<English>U.N. Resolution A/RES/3281 (XXIX) "Establishment of World Trade Organization" (Trade Routes ([ICON_TRADE]) with All Foreign Cities)</English>
+		<German>U.N. Resolution  A/RES/3281 (XXIX) "Charter f&#252;r &#246;konomische Rechte und Z&#246;lle der Staaten" (Handelsverbindungen ([ICON_TRADE]) mit allen fremden St&#228;dten)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_GUILD</Tag>
+		<English>U.N. Resolution A/RES/3234 (XXIX) "Charter of Economic Rights and Duties of Independent Guilds" (Global Civic - Guild Monopoly)</English>
+		<German>U.N. Resolution (Globale Staatsform - Zunftwesen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_HEREDITARY_RULE</Tag>
+		<English>U.N. Resolution A/RES/220 A (XI) "International Covenant on Preservation of Royal Dynasties" (Global Civic - Monarchy)</English>
+		<German>U.N. Resolution A/RES/220 A (XI) "Internationales Abkommen zur Wahrung der k&#246;niglichen Erbfolge" (Globale Staatsform - Erbrecht)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_LABOR_UNION</Tag>
+		<English>U.N. Resolution A/RES/2406 A (XX) "Establishment and Protection of Global Union Movement" (Global Civic - Labor Union)</English>
+		<German>U.N. Resolution (Globale Staatsform - Gewerkschaft)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_MERCANTILISM</Tag>
+		<English>U.N. Resolution A/RES/3262 (XXIX) "Charter of Protection in Economic Life of Sovereign States"(Global Civic - Protectionism)</English>
+		<German>U.N. Resolution (Globale Staatsform - Protektionismus)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_MERCHANT_PRINCES</Tag>
+		<English>U.N. Resolution A/RES/3264 (XXIX) "Charter of Economic Rights and Duties of Merchant Families" (Global Civic - Merchant Princes)</English>
+		<German>U.N. Resolution (Globale Staatsform - Handelsfamilien)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_MILITANCY</Tag>
+		<English>U.N. Resolution A/RES/36/52.2 "Declaration on the Elimination of All Forms of Heresy and Blasphemy" (Global Civic - Militancy)</English>
+		<German>U.N. Resolution (Globale Staatsform - Militanz)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_MONASTICISM</Tag>
+		<English>U.N. Resolution A/RES/36/52.1 "Declaration on the Establishment and Protection of Monasteries and Missionaries" (Global Civic - Monasticism)</English>
+		<German>U.N. Resolution (Globale Staatsform - M&#246;nchtum)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_NOBILITY</Tag>
+		<English>U.N. Resolution A/RES/200 A (XII) "International Covenant on the Protection of Traditional Legal Systems" (Global Civic - Traditional Custom)</English>
+		<German>U.N. Resolution A/RES/200 A (XII) "Internationales Abkommen f&#252;r die Einschr&#228;nkung der b&#252;rgerlichen und politischen Rechte der Armung und St&#228;rkung der Reichen" (Globale Staatsform - Traditionelle Sitten)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_NO_NUKES</Tag>
+		<English>U.N. Resolution A/RES/2373 (XXII) "Treaty on the Non-Proliferation of Nuclear Weapons" (Cannot Build Nuclear Weapons)</English>
+		<German>U.N. Resolution A/RES/2373 (XXII) "Vertrag &#252;ber die Nichtverbreitung von Kernwaffen" (Bau atomarer Waffen nicht m&#246;glich)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_PACIFISM</Tag>
+		<English>U.N. Resolution A/RES/36/55 "Declaration on the Elimination of All Forms of Agression Inherent in Religion or Belief" (Global Civic - Toleration)</English>
+		<German>U.N. Resolution (Globale Staatsform - Toleranz)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_PAGANISM</Tag>
+		<English>U.N. Resolution A/RES/36/51 "Declaration on the Protected Status of Folk Religions" (Global Civic - Syncretism)</English>
+		<German>U.N. Resolution (Globale Staatsform - Syncretismus)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_PASTORAL_NOMADISM</Tag>
+		<English>U.N. Resolution A/RES/3255 (XXIX) "Ban Agriculture, Install Pastoral Nomadism" (Global Civic - Pastoral Nomadism)</English>
+		<German>U.N. Resolution (Globale Staatsform - Pastoraler Nomadismus)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_PLUTOCRACY</Tag>
+		<English>U.N. Resolution A/RES/267 A (III) "Universal Declaration of Investor Rights" (Global Civic - Plutocracy)</English>
+		<German>U.N. Resolution A/RES/267 A (III) "Allgemeine Erkl&#228;rung f&#252;r b&#252;rgerliches Selbstbestimmungsrecht" (Globale Staatsform - Parlamentarismus)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_POPULAR_FRONT</Tag>
+		<English>Enforce Communist Dogma - Popular Front</English>
+		<German>Kommunistisches Dogma durchsetzen: Volksfront</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_PROLETARIAT</Tag>
+		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on the Etablishment of a Laborer Class" (Global Civic - Working Class)</English>
+		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Arbeiterklasse)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_REPRESENTATION</Tag>
+		<English>U.N. Resolution A/RES/2100 A (XX) "Establishment of International Parliamentary Committee" (Global Civic - Representation)</English>
+		<German>U.N. Resolution A/RES/2100 A (XX)  "Internationales Abkommen f&#252;r parlamentarische Gremien" (Globale Staatsform - Repr&#228;sentation)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_REPUBLIC</Tag>
+		<English>U.N. Resolution A/RES/117 A (III) "Universal Declaration of Citizen Self-Determination Rights" (Global Civic - Republic)</English>
+		<German>U.N. Resolution (Globale Staatsform - Plutocracy)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_RULEOFFEAR</Tag>
+		<English>U.N. Resolution A/RES/7 A (III) "Might Makes Right" (Global Civic - Rule of fear)</English>
+		<German>U.N. Resolution (Globale Staatsform - Schreckensherrschaft)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SECRETARY_GENERAL</Tag>
+		<English>U.N. Election (Secretary-General - Can Propose U.N. Resolutions)</English>
+		<German>U.N. Wahl (Generalsekret&#228;r - Kann U.N.-Resolutionen vorschlagen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SERFDOM</Tag>
+		<English>U.N. Resolution A/RES/1646 A (XX) "International Convention on the Status of Indentured Agricultural Workers" (Global Civic - Serfdom)</English>
+		<German>U.N. Resolution (Globale Staatsform - Leibeigenschaft)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SINGLE_CURRENCY</Tag>
+		<English>U.N. Resolution A/RES/3201 (S-VI)  "Establishment of International Monetary Fund" (+1 Trade Route ([ICON_TRADE]) in All Cities)</English>
+		<German>U.N. Resolution A/RES/3201 (S-VI) "Erkl&#228;hrung zur Einf&#252;hrung einer Einheitsw&#228;hrung" (+1 Handelsverbindung ([ICON_TRADE]) in allen St&#228;dten)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SLAVERY</Tag>
+		<English>U.N. Resolution A/RES/1406 A (XX) "International Convention on the Protection of Right to Own Personal Slaves" (Global Civic - Slavery)</English>
+		<German>U.N. Resolution (Globale Staatsform - Sklaverei)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_SOCIAL_JUSTICE</Tag>
+		<English>U.N. Resolution A/RES/217 A (III) "Universal Declaration of Human Rights" (Global Civic - Social Justice)</English>
+		<German>U.N. Resolution A/RES/217 A (III) "Allgemeine Erkl&#228;rung der Menschenrechte" (Globale Staatsform - Soziale Gerechtigkeit)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_STATE_PROPERTY</Tag>
+		<English>U.N. Resolution A/RES/3275 (XXIX) "Declaration of Centralized and Planned Economy" (Global Civic - Planned Economy)</English>
+		<German>U.N. Resolution (Globale Staatsform - Planwirtschaft)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_THEOCRACY</Tag>
+		<English>U.N. Resolution A/RES/36/54 "Declaration on the Supremacy of the Clergy" (Global Civic - Theocracy)</English>
+		<German>U.N. Resolution (Globale Staatsform - Theokratie)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_TRIBALISM</Tag>
+		<English>U.N. Resolution A/RES/1106 A (XX) "International Convention on the Elimination of All Forms of Labor Relations" (Global Civic - Tribalism)</English>
+		<German>U.N. Resolution A/RES/1106 A (XX) "Internationales Abkommen zur Beseitung aller Formen von Arbeitsverh&#228;ltnissen" (Globale Staatsform - Stammessystem)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_UNITED_WORKERS_FRONT</Tag>
+		<English>Enforce Communist Dogma - United Workers Front</English>
+		<German>Kommunistisches Dogma durchsetzen: Vereinigte Arbeiterfront</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_WELFARE_STATE</Tag>
+		<English>U.N. Resolution A/RES/3278 (XXIX) "Social protection, free public schools and health care for all" (Global Civic - Welfare State)</English>
+		<German>U.N.-Resolution A/RES/1375 "Allgemeine Erkl&#228;rung zum Schutz Bed&#252;rftiger, staatlich finanziertem Schulwesen und allgemeinem Gesundheitswesen" (Globale Staatsform - Wohlfahrtsstaat)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VOTE_WORLD_REVOLUTION</Tag>
+		<English>Enforce Communist Dogma - World Revolution</English>
+		<German>Kommunistisches Dogma durchsetzen: Weltrevolution</German>
+	</TEXT>
+
+</Civ4GameText>

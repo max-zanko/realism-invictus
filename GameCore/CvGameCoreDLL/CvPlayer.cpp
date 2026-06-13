@@ -271,6 +271,11 @@ void CvPlayer::init(PlayerTypes eID)
 	{
 		setAlive(true);
 
+		// MOD - START - Flexible Difficulty
+		// Stagger flexible difficulty evaluations of AI players across the turn interval
+		m_iFlexibleDifficultyTurnOffset = GC.getGameINLINE().getSorenRandNum(std::max(1, GC.getDefineINT("FLEXIBLE_DIFFICULTY_TURN_INTERVAL")), "Flexible Difficulty Turn Offset");
+		// MOD - END - Flexible Difficulty
+
 		if (GC.getGameINLINE().isOption(GAMEOPTION_RANDOM_PERSONALITIES))
 		{
 			if (!isBarbarian() && !isMinorCiv())
@@ -575,6 +580,11 @@ void CvPlayer::initInGame(PlayerTypes eID, bool bReturn)
 	if ((GC.getInitCore().getSlotStatus(getID()) == SS_TAKEN) || (GC.getInitCore().getSlotStatus(getID()) == SS_COMPUTER))
 	{
 		setAlive(true);
+
+		// MOD - START - Flexible Difficulty
+		// Stagger flexible difficulty evaluations of AI players across the turn interval
+		m_iFlexibleDifficultyTurnOffset = GC.getGameINLINE().getSorenRandNum(std::max(1, GC.getDefineINT("FLEXIBLE_DIFFICULTY_TURN_INTERVAL")), "Flexible Difficulty Turn Offset");
+		// MOD - END - Flexible Difficulty
 
 		if (GC.getGameINLINE().isOption(GAMEOPTION_RANDOM_PERSONALITIES))
 		{
@@ -1151,6 +1161,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 
 	// MOD - START - Flexible Difficulty
 	m_iFlexibleDifficultyDelta = 0;
+	m_iFlexibleDifficultyTurnOffset = 0;
 	// MOD - END - Flexible Difficulty
 
 	m_bAlive = false;
@@ -8462,6 +8473,11 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 
 		iProductionNeeded *= std::max(0, ((GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIPerEraModifier() * getCurrentEra()) + 100));
 		iProductionNeeded /= 100;
+
+		// MOD - START - Flexible Difficulty
+		iProductionNeeded *= std::max(0, 100 + getFlexibleDifficultyCostModifier());
+		iProductionNeeded /= 100;
+		// MOD - END - Flexible Difficulty
 	}
 
 	iProductionNeeded += getUnitExtraCost(eUnitClass);
@@ -8516,6 +8532,11 @@ int CvPlayer::getProductionNeeded(BuildingTypes eBuilding) const
 
 		iProductionNeeded *= std::max(0, ((GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIPerEraModifier() * getCurrentEra()) + 100));
 		iProductionNeeded /= 100;
+
+		// MOD - START - Flexible Difficulty
+		iProductionNeeded *= std::max(0, 100 + getFlexibleDifficultyCostModifier());
+		iProductionNeeded /= 100;
+		// MOD - END - Flexible Difficulty
 	}
 
 	// MOD - START - Wonder production cost modifier
@@ -8567,6 +8588,11 @@ int CvPlayer::getProductionNeeded(ProjectTypes eProject) const
 
 		iProductionNeeded *= std::max(0, ((GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIPerEraModifier() * getCurrentEra()) + 100));
 		iProductionNeeded /= 100;
+
+		// MOD - START - Flexible Difficulty
+		iProductionNeeded *= std::max(0, 100 + getFlexibleDifficultyCostModifier());
+		iProductionNeeded /= 100;
+		// MOD - END - Flexible Difficulty
 	}
 
 	return std::max(1, iProductionNeeded);
@@ -22360,6 +22386,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 
 	// MOD - START - Flexible Difficulty
 	pStream->Read(&m_iFlexibleDifficultyDelta);
+	pStream->Read(&m_iFlexibleDifficultyTurnOffset);
 	// MOD - END - Flexible Difficulty
 }
 
@@ -22954,6 +22981,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 
 	// MOD - START - Flexible Difficulty
 	pStream->Write(m_iFlexibleDifficultyDelta);
+	pStream->Write(m_iFlexibleDifficultyTurnOffset);
 	// MOD - END - Flexible Difficulty
 }
 
@@ -27159,6 +27187,11 @@ int CvPlayer::getGrowthThreshold(int iPopulation) const
 
 		iThreshold *= std::max(0, ((GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIPerEraModifier() * getCurrentEra()) + 100));
 		iThreshold /= 100;
+
+		// MOD - START - Flexible Difficulty
+		iThreshold *= std::max(0, 100 + getFlexibleDifficultyCostModifier());
+		iThreshold /= 100;
+		// MOD - END - Flexible Difficulty
 	}
 
 	return std::max(1, iThreshold);
@@ -28375,6 +28408,22 @@ int CvPlayer::getFlexibleDifficultyDelta() const
 void CvPlayer::setFlexibleDifficultyDelta(int iDelta)
 {
 	m_iFlexibleDifficultyDelta = iDelta;
+}
+
+int CvPlayer::getFlexibleDifficultyTurnOffset() const
+{
+	return m_iFlexibleDifficultyTurnOffset;
+}
+
+// Gradual cost modifier for AI players, in percent; each delta step is roughly one difficulty level
+int CvPlayer::getFlexibleDifficultyCostModifier() const
+{
+	if (!isHuman() && GC.getGameINLINE().isOption(GAMEOPTION_FLEXIBLE_DIFFICULTY_AI))
+	{
+		return m_iFlexibleDifficultyDelta * GC.getDefineINT("FLEXIBLE_DIFFICULTY_AI_PERCENT_PER_STEP");
+	}
+
+	return 0;
 }
 // MOD - END - Flexible Difficulty
 

@@ -1402,4 +1402,56 @@
 			<Plural>1</Plural>
 		</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ADMINISTRATION_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebel slaves and serfs will have 10[ICON_STRENGTH] (if Flintlock is also known)[COLOR_REVERT]</English>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebellensklaven und Leibeigene haben 10[ICON_STRENGTH] (sofern auch das Steinschloss bekannt ist)[COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_TECH_FLINTLOCK_MUSKET_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebel slaves and serfs will have 10[ICON_STRENGTH] (if Administration is also known)[COLOR_REVERT]</English>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebellensklaven und Leibeigene haben 10[ICON_STRENGTH] (sofern auch die Verwaltung bekannt ist)[COLOR_REVERT]</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_TECH_GLOBALIZATION_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebel slaves and serfs will have 20[ICON_STRENGTH] (if Liquid-Fuelled Rocket is also known)[COLOR_REVERT]</English>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebellensklaven und Leibeigene haben 20[ICON_STRENGTH] (sofern auch die Fl&#252;ssig Betriebene Rakete bekannt ist)[COLOR_REVERT]</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_TECH_MASS_CONSCRIPTION_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebel slaves and serfs will have 16[ICON_STRENGTH][COLOR_REVERT]</English>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebellensklaven und Leibeigene haben 16[ICON_STRENGTH][COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_TECH_PEASANT_SERVITUDE_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebel slaves and serfs will have 6[ICON_STRENGTH][COLOR_REVERT]</English>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebellensklaven und Leibeigene haben 6[ICON_STRENGTH][COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_TECH_ROCKET_PROJECTILE_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebel slaves and serfs will have 20[ICON_STRENGTH] (if Globalization is also known)[COLOR_REVERT]</English>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Rebellensklaven und Leibeigene haben 20[ICON_STRENGTH] (sofern auch die Globalisierung bekannt ist)[COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_TECH_DISCONTINUES</Tag>
+		<!-- s1_Name = Building Name -->
+		<English>[COLOR_WARNING_TEXT]Discontinues [LINK=literal]%s1_Name[\LINK][COLOR_REVERT]</English>
+    <German>[COLOR_WARNING_TEXT]Unterbricht [LINK=literal]%s1_Name[\LINK][COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_DISCONTINUES_NO_LINK</Tag>
+		<!-- s1_Name = Building Name -->
+		<English>[COLOR_WARNING_TEXT]Discontinues %s1_Name[COLOR_REVERT]</English>
+    <German>[COLOR_WARNING_TEXT]Unterbricht %s1_Name[COLOR_REVERT]</German>
+	</TEXT>
+ 	<TEXT>
+		<Tag>TXT_KEY_TECH_TRANSFER_MODIFIER</Tag>
+		<English>[ICON_BULLET]%s1_change%% Tech Transfer benefit</English>
+		<German>[ICON_BULLET]%s1_change%% Vorteile des Technologietransfers</German>
+	</TEXT>	  
+ 	<TEXT>
+		<Tag>TXT_KEY_TECH_TRANSFER_MODIFIER_BLD</Tag>
+		<English>[ICON_BULLET]x%s1_change Tech Transfer benefit</English>
+		<German>[ICON_BULLET]x%s1_change Vorteile des Technologietransfers</German>
+	</TEXT>	 
 </Civ4GameText>

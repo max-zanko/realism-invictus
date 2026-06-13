@@ -1,0 +1,1005 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by  () -->
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Objects -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_AUTOBAHN_HELP</Tag>
+		<English>[ICON_BULLET]All Units Can Move 12 Tiles/Turn</English>
+		<German>[ICON_BULLET]Alle Einheiten k&#246;nnen sich 12 Felder pro Runde bewegen</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_COTTAGE_HELP</Tag>
+		<English>[ICON_BULLET]Can be built on any tile producing at least 1 [ICON_FOOD]</English>
+		<German>[ICON_BULLET]Kann auf jeder Fliese gebaut werden und erzeugt mindestens 1 [ICON_FOOD]</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CULTIVATES</Tag>
+		<English>[ICON_BULLET]Places[SPACE]</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CULTIVATION_HELP</Tag>
+		<English>[ICON_BULLET]Replaces fertile soil with the relevant resource</English>
+		<German>[ICON_BULLET]Ersetzt fruchtbaren Boden durch die entsprechende Ressource</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_HELP</Tag>
+		<English>[ICON_BULLET]Can be built on a flat plain, grassland, or a riverside producing at least 1 [ICON_FOOD]</English>
+		<German>[ICON_BULLET]Kann auf einer flachen Ebene, Grasland oder an einem Flussufer mit mindestens 1 [ICON_FOOD] errichtet werden</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TRANS3_HELP</Tag>
+		<English>[ICON_BULLET]Provides +1 free specialist with [COLOR_BUILDING_TEXT]Caravanserai[COLOR_REVERT]</English>
+		<German>[ICON_BULLET]Bietet +1 kostenlosen Spezialisten f&#252;r [COLOR_BUILDING_TEXT]Caravanserai[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_AUTOBAHN</Tag>
+		<English>Build an Autobahn (route)</English>
+		<German>Autobahn bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_BREAK_ICE</Tag>
+		<English>Break [LINK=FEATURE_ICE]Ice[\LINK]</English>
+		<German>[LINK=FEATURE_ICE]Eis[\LINK] brechen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CAMP_FUR</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CAMP_FUR]Trapper's Lodge[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_CAMP_FUR]Fallenlegerh&#252;tte[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CAMP_IVORY</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CAMP_IVORY]Mahout's Camp[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_CAMP_IVORY]Mahutlager[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CAMP_TIMBER</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CAMP_TIMBER]Logging Camp[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_CAMP_TIMBER]Holzf&#228;llerlager[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CATTLE_RANCH</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CATTLE_RANCH]Ranch[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_CATTLE_RANCH]Ranch[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CATTLE_TREK</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CATTLE_TREK]Cattle Trek[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_CATTLE_TREK]Viehwanderung[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CHINAMPA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CHINAMPA]Chinampa[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_CHINAMPA]Chinampa[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CHINESE_CANAL</Tag>
+		<English>Build a [LINK=IMPROVEMENT_CHINESE_CANAL]Canal[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_CHINESE_CANAL]Kanal[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_COFFEE_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_COFFEE_CULTIVATION]Cultivate[\LINK] Coffee</English>
+		<German>[LINK=IMPROVEMENT_COFFEE_CULTIVATION]Kaffee[\LINK] anbauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_CORN_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_CORN_CULTIVATION]Cultivate[\LINK] Corn</English>
+		<German>[LINK=IMPROVEMENT_CORN_CULTIVATION]Mais[\LINK] anbauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_DRAIN_SWAMP</Tag>
+		<English>Drain Swamp</English>
+		<German>Moor Trocken legen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_DYE_CULTIVATION</Tag>
+		<English>Build a [LINK=IMPROVEMENT_DYE_CULTIVATION]Dye Works[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_DYE_CULTIVATION]F&#228;rberei[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_EGYPT</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_EGYPT]Kemet Farm[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FARM_EGYPT]Fruchtbarer Bauernhof[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_INDIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_INDIA]Pancakrsti Field[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FARM_INDIA]Pancakrsti Feld[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_KOREA</Tag>
+		<English>Build [LINK=IMPROVEMENT_FARM_KOREA]Communal Farming[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FARM_KOREA]Kollektive Landwirtschaft[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_MECHANIZED</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_MECHANIZED]Mechanized Farm[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FARM_MECHANIZED]Mechanisierte Farm[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_POLAND</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_POLAND]Folwark[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FARM_POLAND]Folwark[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_SLAVE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_SLAVE]Slave Farm[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FARM_SLAVE]Sklavenfarm[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_SLAVE_ROME</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_SLAVE_ROME]Latifundia[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FARM_SLAVE_ROME]Latifundien[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_SOUTH_CHINA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FARM_SOUTH_CHINA]Wugu Farm[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FARM_SOUTH_CHINA]Wugu Farm[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FISHING_BOATS_AUSTRONESIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FISHING_BOATS_AUSTRONESIA]Proa Fishing Boats[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FISHING_BOATS_AUSTRONESIA]Proa Fischerboot[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FISHING_BOATS_JAPAN</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FISHING_BOATS_JAPAN]Traditional Fishing[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FISHING_BOATS_JAPAN]Traditionelles Fischerboot[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FISHING_BOATS_VIKING</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FISHING_BOATS_VIKING]Fishing Vessel[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FISHING_BOATS_VIKING]Fischereifahrzeug[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FORTIFIED_MONASTERY_CELT</Tag>
+		<English>Build a [LINK=IMPROVEMENT_FORTIFIED_MONASTERY_CELT]Fortified Monastery[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_FORTIFIED_MONASTERY_CELT]Befestigtes Kloster[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_GRAZING_GROUND</Tag>
+		<English>Build a [LINK=IMPROVEMENT_GRAZING_GROUND]Grazing Ground[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_GRAZING_GROUND]Weideland[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HORSE_BREEDER</Tag>
+		<English>Build a [LINK=IMPROVEMENT_HORSE_BREEDER]Horse Breeder[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_HORSE_BREEDER]Pferdezuchtfarm[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HOTSPRINGS_PARK</Tag>
+		<English>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Hot Springs Park[\LINK]</English>
+		<German>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Hot-Springs-Park[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HOTSPRINGS_PARK_GERMANY</Tag>
+		<English>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Thermalbad[\LINK]</English>
+		<German>Build a [LINK=IMPROVEMENT_HOTSPRINGS_PARK]Thermalbad[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUNTER_CAMP_RUSSIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_HUNTER_CAMP_RUSSIA]Lovischche[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_HUNTER_CAMP_RUSSIA]Lovischche[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUNTER_GATHER_CAMP</Tag>
+		<English>Build a [LINK=IMPROVEMENT_HUNTER_GATHER_CAMP]Hunter-Gatherer's Camp[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_HUNTER_GATHER_CAMP]J&#228;ger-Sammler-Lager[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_INCAN_TERRACE</Tag>
+		<English>Build an [LINK=IMPROVEMENT_INCAN_TERRACE]Anden[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_INCAN_TERRACE]Anden[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_MINE_PRECIOUS</Tag>
+		<English>Build a [LINK=IMPROVEMENT_MINE_PRECIOUS]Precious Mine[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_MINE_PRECIOUS]Kostbares Bergwerk[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_MINE_SPAIN</Tag>
+		<English>Build a [LINK=IMPROVEMENT_MINE_SPAIN]Mineria[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_MINE_SPAIN]Minergie[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_OFFSHORE_PLATFORM_GAS</Tag>
+		<English>Build a [LINK=IMPROVEMENT_OFFSHORE_PLATFORM_GAS]Offshore Gas Platform[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_OFFSHORE_PLATFORM_GAS]Bohrplattform[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_OLIVES</Tag>
+		<English>Plant an [LINK=IMPROVEMENT_WATERMILL_GREECE]Olive Grove[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_WATERMILL_GREECE]Olivenhain[\LINK] pflanzen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PANNING_SITE_LARGE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PANNING_SITE]Gold Panning Site (Large)[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_PANNING_SITE]Gold-Schwenk-Platz[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PASTURE_ARMENIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PASTURE_ARMENIA]Highland Pasture[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_PASTURE_ARMENIA]Hochlandweide[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PET_KOT_MAYA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PET_KOT_MAYA]Pet Kot[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_PET_KOT_MAYA]Pet Kot[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_CARTHAGE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_CARTHAGE]Trading Colony[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_PLANTATION_CARTHAGE]Handelskolonie[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_DRAVIDIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_DRAVIDIA]Pepper Plantation[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_PLANTATION_DRAVIDIA]Paprika Plantage[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_ETHIOPIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_ETHIOPIA]Coffee Plantation[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_PLANTATION_ETHIOPIA]Kaffee Plantage[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_FOOD</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_FOOD]Food Crops Plantation[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_PLANTATION_FOOD]Food Crops Plantage[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_INDUSTRIAL</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_INDUSTRIAL]Industrial Plantation[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_PLANTATION_INDUSTRIAL]Industrielle Plantage[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_PERSIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_PERSIA]Commercial Plantation[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_PLANTATION_PERSIA]Kommerzielle Plantage[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_PLANTATION_TRANSOXIANA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_PLANTATION_TRANSOXIANA]Silk Road Waystation[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_PLANTATION_TRANSOXIANA]Seidenstra&#223;e Station[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_POTATO_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_POTATO_CULTIVATION]Cultivate[\LINK] Potato</English>
+		<German>[LINK=IMPROVEMENT_POTATO_CULTIVATION]Kartoffeln[\LINK] anbauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_QUARRY_SALT</Tag>
+		<English>Build a [LINK=IMPROVEMENT_QUARRY_SALT]Salt Pit[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_QUARRY_SALT]Salzgrube[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_REMOVE_SAVANNA</Tag>
+		<English>Clear a [LINK=FEATURE_SAVANNA]Savanna[\LINK]</English>
+		<German>[LINK=FEATURE_SAVANNA]Savanne[\LINK] entfernen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_RICE_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_RICE_CULTIVATION]Cultivate[\LINK] Rice</English>
+		<German>[LINK=IMPROVEMENT_RICE_CULTIVATION]Reis[\LINK] anbauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SETTLEMENT</Tag>
+		<English>Build a [LINK=IMPROVEMENT_SETTLEMENT]Settlement[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_SETTLEMENT]Siedlung[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SETTLEMENT_ARABIA</Tag>
+		<English>Build a [LINK=IMPROVEMENT_SETTLEMENT_ARABIA]Bedouin Camp[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_SETTLEMENT_ARABIA]Beduinenlager[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SETTLEMENT_BERBER</Tag>
+		<English>Build a [LINK=IMPROVEMENT_SETTLEMENT_BERBER]Ksar[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_SETTLEMENT_BERBER]Ksar[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SHIPWRECK_ENGLAND</Tag>
+		<English>Recover [LINK=IMPROVEMENT_SHIPWRECK_ENGLAND]Flotsam[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_SHIPWRECK_ENGLAND]Treibgut[\LINK] einsammeln</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SLASH_AND_FIRE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_SLASH_AND_FIRE]Slash and Burn[\LINK] Farm</English>
+		<German>[LINK=IMPROVEMENT_SLASH_AND_FIRE]Lagerfeuer[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_SPICE_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_SPICE_CULTIVATION]Cultivate[\LINK] Pepper</English>
+		<German>Build a [LINK=IMPROVEMENT_SPICE_CULTIVATION]Paprika[\LINK] anbauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TIMAR_OTTOMAN</Tag>
+		<English>Build a [LINK=IMPROVEMENT_TIMAR_OTTOMAN]Timar[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_TIMAR_OTTOMAN]Timar[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WATERMILL_GREECE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_WATERMILL_GREECE]Water Wheel[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_WATERMILL_GREECE]Wasserrad[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WELL</Tag>
+		<English>Build a [LINK=IMPROVEMENT_WELL_GAS]Oil Well[\LINK]</English>
+		<German>Build a [LINK=IMPROVEMENT_WELL_GAS]&#214;l-Tiefpumpe[\LINK]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WELL_GAS</Tag>
+		<English>Build a [LINK=IMPROVEMENT_WELL_GAS]Natural Gas Well[\LINK]</English>
+		<German>Build a [LINK=IMPROVEMENT_WELL_GAS]Gasaufbereitungsanlage[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WHALING_BOATS_VIKING</Tag>
+		<English>Build a [LINK=IMPROVEMENT_WHALING_BOATS_VIKING]Whaling Vessel[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_WHALING_BOATS_VIKING]Walfangschiff[\LINK] bauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WHEAT_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_WHEAT_CULTIVATION]Cultivate[\LINK] Wheat</English>
+		<German>[LINK=IMPROVEMENT_WHEAT_CULTIVATION]Weizen[\LINK] anbauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WINERY_FRANCE</Tag>
+		<English>Build a [LINK=IMPROVEMENT_WINERY_FRANCE]Terroir Vineyard[\LINK]</English>
+		<German>[LINK=IMPROVEMENT_WINERY_FRANCE]Terroir-Weinberg[\LINK] errichten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_WINE_CULTIVATION</Tag>
+		<English>[LINK=IMPROVEMENT_WINE_CULTIVATION]Cultivate[\LINK] Grapes</English>
+		<German>[LINK=IMPROVEMENT_WINE_CULTIVATION]Wein[\LINK] anbauen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CULTIVATION_SUCCESS</Tag>
+		<English>Your %s2 was successful, a new %s1 resource appeared!</English>
+		<German>Ihr %s2 war erfolgreich, eine neue %s1 Ressource ist erschienen!</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CAMP_FUR</Tag>
+		<English>Trapper Lodge</English>
+		<German>
+			<Text>Fallenlegerh&#252;tte</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CAMP_IVORY</Tag>
+		<English>Mahout Camp</English>
+		<German>
+			<Text>Mahutlager</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CAMP_TIMBER</Tag>
+		<English>Logging Camp</English>
+		<German>
+			<Text>Holzf&#228;llerlager</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CATTLE_RANCH</Tag>
+		<English>Ranch</English>
+		<German>
+			<Text>Ranch</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CATTLE_TREK</Tag>
+		<English>Cattle Trek</English>
+		<German>
+			<Text>Viehwanderung</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CHINAMPA</Tag>
+		<English>Chinampa</English>
+		<German>
+			<Text>Chinampa</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CHINESE_CANAL</Tag>
+		<English>Canal</English>
+		<German>
+			<Text>Kanal</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_COFFEE_CULTIVATION</Tag>
+		<English>Coffee Cultivation</English>
+		<German>
+			<Text>Kaffeeanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CORN_CULTIVATION</Tag>
+		<English>Corn Cultivation</English>
+		<German>
+			<Text>Maisanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_DYE_CULTIVATION</Tag>
+		<English>Dye Works</English>
+		<German>
+			<Text>F&#228;rberei</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_EVOLVES</Tag>
+		<English>[ICON_BULLET]Becomes a [COLOR_HIGHLIGHT_TEXT][LINK=%s1_ImpType]%s2_ImpName[\LINK][COLOR_REVERT] in %d3_Num [NUM3:Turn:Turns]</English>
+		<German>[ICON_BULLET]Wird in %d3_Num [NUM3:Runde:Runden] zu der Modernisierung [COLOR_HIGHLIGHT_TEXT][LINK=%s1_ImpType]%s2_ImpName[\LINK][COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_EGYPT</Tag>
+		<English>Kemet Farm</English>
+		<German>
+			<Text>Fruchtbarer Bauernhof</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_INDIA</Tag>
+		<English>Pancakrsti Field</English>
+		<German>
+			<Text>Pancakrsti Feld</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_KOREA</Tag>
+		<English>Communal Farming</English>
+		<German>
+			<Text>Kollektive Landwirtschaft</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_MECHANIZED</Tag>
+		<English>Mechanized Farm</English>
+		<German>
+			<Text>Mechanisierte Farm</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_POLAND</Tag>
+		<English>Folwark</English>
+		<German>
+			<Text>Folwark</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_SLAVE</Tag>
+		<English>Slave Farm</English>
+		<German>
+			<Text>Sklavenfarm</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_SLAVE_ROME</Tag>
+		<English>Latifundia</English>
+		<German>
+			<Text>Latifundien</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_SOUTH_CHINA</Tag>
+		<English>Wugu Farm</English>
+		<German>
+			<Text>Wugu Farm</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_BOATS_AUSTRONESIA</Tag>
+		<English>Proa Fishing Boats</English>
+		<German>
+			<Text>Proa Fischerboot</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_BOATS_JAPAN</Tag>
+		<English>Traditional Fishing</English>
+		<German>
+			<Text>Traditionelles Fischerboot</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_BOATS_VIKING</Tag>
+		<English>Fishing Vessel</English>
+		<German>
+			<Text>Fischereifahrzeug</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_FLEET_VIKING</Tag>
+		<English>Fishing Fleet</English>
+		<German>
+			<Text>Fischereiflotte</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_FLOTILLA_VIKING</Tag>
+		<English>Fishing Flotilla</English>
+		<German>
+			<Text>Fischerflottille</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FORTIFIED_MONASTERY_CELT</Tag>
+		<English>Fortified Monastery</English>
+		<German>
+			<Text>Befestigtes Kloster</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_GRAZING_GROUND</Tag>
+		<English>Grazing Ground</English>
+		<German>
+			<Text>Weideland</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HORSE_BREEDER</Tag>
+		<English>Horse Breeder</English>
+		<German>
+			<Text>Pferdezuchtfarm</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HOTSPRINGS_PARK</Tag>
+		<English>Hot Springs Park</English>
+		<German>
+			<Text>Hot-Springs-Park</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HOTSPRINGS_PARK_GERMANY</Tag>
+		<English>Thermalbad</English>
+		<German>
+			<Text>Thermalbad</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUNTER_CAMP_RUSSIA</Tag>
+		<English>Lovischche</English>
+		<German>
+			<Text>Lovischche</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUNTER_GATHER_CAMP</Tag>
+		<English>Hunter-Gatherer Camp</English>
+		<German>
+			<Text>J&#228;ger-Sammler-Lager</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_INCAN_TERRACE</Tag>
+		<English>Anden</English>
+		<German>
+			<Text>Anden</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_MINE_PRECIOUS</Tag>
+		<English>Precious Mine</English>
+		<German>
+			<Text>Precious Mine</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_MINE_SPAIN</Tag>
+		<English>Mineria</English>
+		<German>
+			<Text>Minergie</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_OFFSHORE_PLATFORM</Tag>
+		<English>Offshore Oil Platform</English>
+		<German>
+			<Text>&#214;l-Bohrplattform</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_OFFSHORE_PLATFORM_GAS</Tag>
+		<English>Offshore Gas Platform</English>
+		<German>
+			<Text>Gas-Bohrplattform</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PANNING_SITE_DEPLETED</Tag>
+		<English>Gold Panning Site (Depleted)</English>
+		<German>
+			<Text>Gold-Schwenk-Platz (Aufgebraucht)</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PANNING_SITE_LARGE</Tag>
+		<English>Gold Panning Site (Large)</English>
+		<German>
+			<Text>Gold-Schwenk-Platz (Gro&#223;)</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PANNING_SITE_SMALL</Tag>
+		<English>Gold Panning Site (Small)</English>
+		<German>
+			<Text>Gold-Schwenk-Platz (Klein)</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PASTURE_ARMENIA</Tag>
+		<English>Highland Pasture</English>
+		<German>
+			<Text>Hochlandweide</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PET_KOT_MAYA</Tag>
+		<English>Pet Kot</English>
+		<German>
+			<Text>Pet Kot</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_CARTHAGE</Tag>
+		<English>Trading Colony</English>
+		<German>
+			<Text>Handelskolonie</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_DRAVIDIA</Tag>
+		<English>Pepper Plantation</English>
+		<German>
+			<Text>Paprika Plantage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_ETHIOPIA</Tag>
+		<English>Coffee Plantation</English>
+		<German>
+			<Text>Kaffee Plantage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_FOOD</Tag>
+		<English>Food Crops Plantation</English>
+		<German>
+			<Text>Food Crops Plantage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_INDUSTRIAL</Tag>
+		<English>Industrial Plantation</English>
+		<German>
+			<Text>Industrielle Plantage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_PERSIA</Tag>
+		<English>Commercial Plantation</English>
+		<German>
+			<Text>Kommerzielle Plantage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_TRANSOXIANA1</Tag>
+		<English>Silk Road Waystation</English>
+		<German>
+			<Text>Seidenstra&#223;e Station</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_TRANSOXIANA2</Tag>
+		<English>Silk Road Trade Post</English>
+		<German>
+			<Text>Seidenstra&#223;e Handelsposten</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_PLANTATION_TRANSOXIANA3</Tag>
+		<English>Silk Road Trading Town</English>
+		<German>
+			<Text>Seidenstra&#223;e Handelsstadt</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_POTATO_CULTIVATION</Tag>
+		<English>Potato Cultivation</English>
+		<German>
+			<Text>Kartoffelanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_QUARRY_SALT</Tag>
+		<English>Salt Pit</English>
+		<German>
+			<Text>Salzgrube</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_RICE_CULTIVATION</Tag>
+		<English>Rice Cultivation</English>
+		<German>
+			<Text>Reisanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SETTLEMENT</Tag>
+		<English>Settlement</English>
+		<German>
+			<Text>Siedlung</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SETTLEMENT_ARABIA</Tag>
+		<English>Bedouin Camp</English>
+		<German>
+			<Text>Beduinenlager</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SETTLEMENT_BERBER</Tag>
+		<English>Ksar</English>
+		<German>
+			<Text>Ksar</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SHIPWRECK_ENGLAND</Tag>
+		<English>Flotsam Recovery</English>
+		<German>
+			<Text>Treibgut</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SLASH_AND_FIRE</Tag>
+		<English>Slash and Burn Farm</English>
+		<German>
+			<Text>Lagerfeuer</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_SPICE_CULTIVATION</Tag>
+		<English>Spice Cultivation</English>
+		<German>
+			<Text>Paprikaanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TIMAR_OTTOMAN</Tag>
+		<English>Timar</English>
+		<German>
+			<Text>Timar</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WATERMILL_GREECE</Tag>
+		<English>Water Wheel</English>
+		<German>
+			<Text>Water Wheel</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WELL</Tag>
+		<English>Oil Well</English>
+		<German>
+			<Text>&#214;l-Tiefpumpe</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WELL_GAS</Tag>
+		<English>Natural Gas Well</English>
+		<German>
+			<Text>Gasaufbereitungsanlage</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WHALING_BOATS_VIKING</Tag>
+		<English>Whaling Vessel</English>
+		<German>
+			<Text>Walfangschiff</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WHEAT_CULTIVATION</Tag>
+		<English>Wheat Cultivation</English>
+		<German>
+			<Text>Weizenanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WINERY_FRANCE</Tag>
+		<English>Terroir Vineyard</English>
+		<German>
+			<Text>Terroir-Weinberg</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WINE_CULTIVATION</Tag>
+		<English>Grape Cultivation</English>
+		<German>
+			<Text>Weinanbau</Text>
+			<Gender>female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WITH_ROUTE</Tag>
+		<English>[ICON_BULLET]%D1_Change%F2_YieldIcon with [COLOR_HIGHLIGHT_TEXT]%s3_RouteName[COLOR_REVERT]</English>
+		<German>[ICON_BULLET]%D1_Change%F2_YieldIcon mit [COLOR_HIGHLIGHT_TEXT]%s3_RouteName[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_VOLCANO</Tag>
+		<English>Volcano</English>
+		<German>Vulkan</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FOREST_PRESERVE</Tag>
+		<English>Designate a [LINK=IMPROVEMENT_FOREST_PRESERVE]Nature Conservation Area[\LINK]</English>
+		<French>D&#233;signer une [LINK=IMPROVEMENT_FOREST_PRESERVE]R&#233;serve Naturelle[\LINK]</French>
+		<German>[LINK=IMPROVEMENT_FOREST_PRESERVE]Naturschutzgebiet[\LINK] ausweisen</German>
+		<Italian>Designare la [LINK=IMPROVEMENT_FOREST_PRESERVE]Riserva Naturale[\LINK]</Italian>
+		<Spanish>Designar [LINK=IMPROVEMENT_FOREST_PRESERVE]Reserva Natural[\LINK]</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FOREST_PRESERVE</Tag>
+		<English>Nature Conservation Area</English>
+		<French>
+			<Text>R&#233;serve naturelle:R&#233;serves Naturelles</Text>
+			<Gender>Female</Gender>
+			<Plural>0:1</Plural>
+		</French>
+		<German>
+			<Text>Naturschutzgebiet</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Riserva naturale:Riserve naturali</Text>
+			<Gender>Female</Gender>
+			<Plural>0:1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Reserva natural:Reservas naturales</Text>
+			<Gender>Female</Gender>
+			<Plural>0:1</Plural>
+		</Spanish>
+	</TEXT>	
+
+</Civ4GameText>

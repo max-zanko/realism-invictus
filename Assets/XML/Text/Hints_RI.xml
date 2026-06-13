@@ -913,13 +913,13 @@
 	</TEXT>
 	<!-- replacement text for the inaccurate barbarian tip (changed english and german only)-->
 	<TEXT>
-		<Tag>TXT_KEY_HINT_12</Tag>
+		<Tag>TXT_KEY_HINT_55</Tag>
 		<English>Epidemics cannot bring down the population of a city lower than 4, but even smaller cities will suffer significant penalties while the epidemic is in effect.</English>
 		<German>Barbarische Einheiten entstehen nicht auf Gel&#228;ndefeldern, die zwei oder weniger Schritte von Einheiten anderer Spieler entfernt sind. Ein paar gut platzierte Einheiten k&#246;nnen so oft ganze Bereiche von Barbaren frei halten.</German>
 	</TEXT>
 	<!-- replacement text for the double-click tip, because I've changed the functionality of double-click -->
 	<TEXT>
-		<Tag>TXT_KEY_HINT_INTERFACE_6</Tag>
+		<Tag>TXT_KEY_HINT_57</Tag>
 		<English>Unlike vanilla Civ 4, in Realism Invictus fractional amounts of commerce and GP points are counted rather than rounded, so none of it will ever be lost from rounding down.</English>
 		<German>Ein Doppelklick auf einen Einheitenstapel weckt sie alle auf.</German>
 	</TEXT>

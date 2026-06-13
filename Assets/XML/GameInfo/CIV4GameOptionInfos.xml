@@ -305,9 +305,16 @@
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
 		<GameOptionInfo>
-			<Type>GAMEOPTION_AI_FLEXIBLE_DIFFICULTY</Type>
+			<Type>GAMEOPTION_FLEXIBLE_DIFFICULTY</Type>
 			<Description>TXT_KEY_GAME_OPTION_FLEXIBLE_DIFFICULTY</Description>
 			<Help>TXT_KEY_GAME_OPTION_FLEXIBLE_DIFFICULTY_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_FLEXIBLE_DIFFICULTY_AI</Type>
+			<Description>TXT_KEY_GAME_OPTION_FLEXIBLE_DIFFICULTY_AI</Description>
+			<Help>TXT_KEY_GAME_OPTION_FLEXIBLE_DIFFICULTY_AI_HELP</Help>
 			<bDefault>0</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>

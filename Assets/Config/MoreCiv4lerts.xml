@@ -59,8 +59,20 @@
 					type="boolean" default="True" and="Enabled" 
 					get="isShowPeaceTradeAlert" set="setShowPeaceTradeAlert"/>
 			
+			<!-- Game. Read only by the DLL via
+			     getBugOptionBOOL("MoreCiv4lerts__DynamicDifficulty") in
+			     CvGame::doFlexibleDifficulty(); gates the per-AI adjustment
+			     messages of the Dynamic Difficulty (AI) game option. Not tied to
+			     Civ4lerts__Enabled because the messages come from the DLL, not
+			     the Civ4lerts event system. No get= : value lives in the INI and
+			     is read solely from the DLL, like MainInterface__WASDScroll. -->
+			<option id="DynamicDifficulty" key="Dynamic Difficulty Changes"
+					type="boolean" default="True"
+					label="Dynamic Difficulty (AI) Changes"
+					help="When checked, displays an alert when an AI civilization's dynamic difficulty changes. Alerts about your own difficulty changes are always shown. Useful to turn off in games with many civilizations."/>
+
 			<!-- Victory -->
-			<option id="DomPop" key="CheckForDomPopVictory" 
+			<option id="DomPop" key="CheckForDomPopVictory"
 					type="boolean" default="True" and="Enabled" 
 					get="isShowDomPopAlert" set="setShowDomPopAlert" 
 					label="Domination: Population" 

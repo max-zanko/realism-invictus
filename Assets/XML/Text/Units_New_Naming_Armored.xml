@@ -1750,15 +1750,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_MBT_ARABIA</Tag>
-		<English>MBT (T-54/55)</English>
-		<German>
-			<Text>T-54/55</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_BABYLON</Tag>
 		<English>MBT (T-55 Enigma)</English>
 		<German>

@@ -1598,6 +1598,13 @@ int /* HandicapTypes */ CyPlayer::getHandicapType()
 	return m_pPlayer ? (int) m_pPlayer->getHandicapType() : -1;
 }
 
+// MOD - START - Flexible Difficulty
+int CyPlayer::getFlexibleDifficultyDelta()
+{
+	return m_pPlayer ? m_pPlayer->getFlexibleDifficultyDelta() : 0;
+}
+// MOD - END - Flexible Difficulty
+
 int /* CivilizationTypes */  CyPlayer::getCivilizationType() 
 {
 	return m_pPlayer ? (int) m_pPlayer->getCivilizationType() : NO_CIVILIZATION;

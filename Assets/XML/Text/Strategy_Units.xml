@@ -584,14 +584,6 @@ The cheapest and fastest military vessel of its generation.</English>
 		<Italian>Escort your convoys and hunt the subs...</Italian>
 		<Spanish>Escort your convoys and hunt the subs...</Spanish>
 	</TEXT>
-<TEXT><Tag>TXT_KEY_UNIT_CARRIER_STRATEGY</Tag>
-		<English>[NEWLINE]Role: Power Projection
-Category: Aircraft Carrier Unit
-Strong Against: Corvettes (in ocean), but not intended for direct naval engagement
-Weak Against: All but the very first and weakest of metal ships, aerial bombardment (without defending fighters set to intercept) 
-Recommended Use: Expensive and highly vulnerable to nearly all naval units it is likely to encounter, it is imperative to protect the Carrier; however, its provision of air power projection at sea with its ability to carry fighters is a potent asset. Include them in your fleet and equip them with fighters to achieve air superiority away from land bases and to protect your own ships from enemy aerial attacks, which are otherwise threatening to surface fleets.
-</English>
-</TEXT>
 <TEXT><Tag>TXT_KEY_UNIT_NUCLEAR_CARRIER_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Power Projection	
 Category: Aircraft Carrier Unit
@@ -605,13 +597,6 @@ Category: Transport Unit
 Strong Against: Most sailing units
 Weak Against: Ships of the Line, any metal ship
 Recommended Use: Arriving at the end of the Age of Sail, the Paddlewheeler occupies an interesting strategic niche as a transport unit capable of ferrying land units, but one also decently well-equipped to defend itself against most contemporary challengers at sea when state of the art. This edge expires immediately as soon as steam-powered ships are encountered, however, and the strongest of sailing ships still remain somewhat threatening, so it is wise to provide some escort regardless. Remember that transported units lacking the Amphibious promotion are unable to disembark the turn they enter enemy waters, allowing the opponent an opportunity to intercept your invading fleet with their own.</English>
-</TEXT>
-<TEXT><Tag>TXT_KEY_UNIT_TRANSPORT_STRATEGY</Tag>
-		<English>[NEWLINE]Role: Naval Transport
-Category: Transport Unit
-Strong Against: Nothing; not intended for combat
-Weak Against: Every combat vessel aside from Sailing Units
-Recommended Use: Transport Units serve the important role of carrying land units overseas, but must be escorted with combat ships, as they are virtually defenseless on their own and the units aboard will go down with them if sunk, so protect them carefully! It is also important to remember that units lacking the Amphibious promotion are unable to disembark the turn they enter enemy waters, allowing the opponent an opportunity to intercept your invading fleet with their own.</English>
 </TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GUNBOAT_AMERICA_STRATEGY</Tag>
@@ -2077,25 +2062,6 @@ Weak Against: Fighters, Point-Defense Infantry
 Recommended Use: Having a shorter range and less resilience to interception than the Strategic Bomber, this unit is nevertheless superior when it comes to targetted strikes against units and as such inflicts greater collateral damage and lacks the former's penalty against naval units. Use it conjunction with your ground forces to powerful effect.
 
 The [COLOR_UNIT_TEXT]Tactical Bomber[COLOR_REVERT] is a bomber aircraft with an intended primary role of tactical bombing-attacking tactical targets, such as enemy's troops and military equipment. This implies that either aircraft's range or ordnance is insufficient to use it effectively as a strategic bomber.</English>
-		<French> Not translated. </French>
-		<German> Not translated. </German>
-		<Italian> Not translated. </Italian>
-		<Spanish> Not translated. </Spanish>
-	</TEXT>
-<TEXT><Tag>TXT_KEY_UNIT_SUBMARINE_STRATEGY</Tag>
-<English>[NEWLINE]Role: Submarine
-Category: Submarine
-Strong Against: Capital Ships
-Weak Against: Destroyers
-Recommended Use: No longer confined to the coasts, use this second-generation submarine to attack enemy surface vessels while hidden in the deep, but beware its vulnerability to Destroyers, which have been specifically designed to hunt them.</English>
-</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_AIR_SUPERIORITY_STRATEGY</Tag>
-		<English>[NEWLINE]Role: Air Superiority (fighter)
-Category: Air Unit
-Strong Against: Inferior fighters, contemporary (and earlier!) bombers
-Weak Against: Superior fighters, advanced SAM
-Recommended Use: Achieving air superiority to prevent enemy bombing raids or facilitate your own, striking and destroying enemy tile improvements.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>

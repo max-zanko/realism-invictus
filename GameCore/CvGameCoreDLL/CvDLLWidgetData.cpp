@@ -3854,6 +3854,18 @@ void CvDLLWidgetData::parseContactCivHelp(CvWidgetDataStruct &widgetDataStruct, 
 		}
 	}
 
+	// MOD - START - Flexible Difficulty
+	if (!kPlayer.isHuman() && (kActiveTeam.isHasMet(eTeam) || GC.getGameINLINE().isDebugMode()))
+	{
+		int iCostModifier = kPlayer.getFlexibleDifficultyCostModifier();
+		if (iCostModifier != 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_FLEXIBLE_DIFFICULTY_CONTACT", iCostModifier));
+		}
+	}
+	// MOD - END - Flexible Difficulty
+
 	if (kPlayer.isHuman())
 	{
 //		szBuffer += "\n(<SHIFT> to Send Chat Message)";

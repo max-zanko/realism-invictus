@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by  () -->
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Objects -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_HANDICAP_TITAN_HELP</Tag>
+		<English>All the difficulty of Diety but AI spawns with one settler instead of two.</English>
+		<German>Selbe Schwierigkeit wie Gottheit, aber KI f&#228;ngt mit einem Siedler statt zwei an.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HANDICAP_WARLORD_HELP</Tag>
+		<English>Suitable difficulty level for beginning players.</English>
+		<German>Geeigneter Schwierigkeitsgrad f&#252;r beginnende Spieler.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_ANGER</Tag>
+		<English>+%d1_Change[ICON_UNHAPPY]: "We have higher standards than our fathers!"</English>
+		<German>+%d1_Change[ICON_UNHAPPY]: "Unsere W&#252;nsche sind gr&#246;&#223;er als die unserer V&#228;ter!"</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_CHANGE</Tag>
+		<English>[ICON_BULLET]Entering this era brings %D1%F2 to all cities.</English>
+		<German>[ICON_BULLET]Fortschreiten in dieses Zeitalter gibt %D1%F2 in jeder Stadt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_HAPPINESS</Tag>
+		<English>+%d1_Change[ICON_HAPPY]: "We celebrate a new era of progress and prosperity!"</English>
+		<German>+%d1_Change[ICON_HAPPY]: "Wir leben in einer besseren Zeit als unsere Vorfahren!"</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_HEALTHINESS</Tag>
+		<English>+%d1_Change[ICON_HEALTHY]: "We are healthier thanks to our scientific advancements!"</English>
+		<German>+%d1_Change[ICON_HEALTHY]: "Wir leben ges&#252;nder dank unserer wissenschaftlichen Fortschritte!"</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_SPLASH_ANGER</Tag>
+		<English>[ICON_BULLET]Entering this era brings +%d1[ICON_UNHAPPY] to all of our cities.</English>
+		<German>[ICON_BULLET]Die Menschen werden anspruchsvoller. Fortschreiten in dieses Zeitalter f&#252;hrt zu +d1[ICON_UNHAPPY] in allen St&#228;dten.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_SPLASH_HAPPINESS</Tag>
+		<English>[ICON_BULLET]Entering this era brings +%d1[ICON_HAPPY] to all of our cities.</English>
+		<German>[ICON_BULLET]Fortschreiten in dieses Zeitalter gibt +%d1[ICON_HAPPY] in jeder Stadt!</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_SPLASH_HEALTHINESS</Tag>
+		<English>[ICON_BULLET]Entering this era brings +%d1[ICON_HEALTHY] to all of our cities.</English>
+		<German>[ICON_BULLET]Fortschreiten in dieses Zeitalter gibt +%d1[ICON_HEALTHY] in jeder Stadt!</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_SPLASH_UNHEALTHINESS</Tag>
+		<English>[ICON_BULLET]Entering this era brings +%d1[ICON_UNHEALTHY] to all of our cities.</English>
+		<German>[ICON_BULLET]Fortschreiten in dieses Zeitalter gibt +%d1[ICON_UNHEALTHY] in jeder Stadt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ERA_UNHEALTHINESS</Tag>
+		<English>+%d1_Change[ICON_UNHEALTHY]: "We are not as healthy as our rural ancestors!"</English>
+		<German>+%d1_Change[ICON_UNHEALTHY]: "Wir leben nicht so gesund wie unsere l&#228;ndlichen Vorfahren!"</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_SCRIPT_DEFAULT_BIOME</Tag>
+		<English>Default Biome</English>
+		<German>Standard Biome</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIME_AD_SAVE</Tag>
+		<English>AD-%s1_Date</English>
+		<French>%s1_Date ap. J.C</French>
+		<German>n. Chr.-%s1_Date</German>
+		<Italian>d.C. - %s1_Date</Italian>
+		<Spanish>%s1_Date d. C.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIME_BCE</Tag>
+		<English>%d1_Date BCE</English>
+		<French>%d1_Date AEC</French>
+		<German>%d1_Date v.u.Z.</German>
+		<Italian>%d1_Date a.e.v.</Italian>
+		<Spanish>%d1_Date AEC</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIME_BCE_SAVE</Tag>
+		<English>BCE-%s1_Date</English>
+		<French>%s1_Date AEC</French>
+		<German>v.u.Z.-%s1_Date</German>
+		<Italian>a.e.v. - %s1_Date</Italian>
+		<Spanish>%s1_Date AEC</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIME_CE</Tag>
+		<English>%d1_Date CE</English>
+		<French>%d1_Date EC</French>
+		<German>%d1_Date u. Z.</German>
+		<Italian>%d1_Date e.v.</Italian>
+		<Spanish>%d1_Date EC</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TIME_CE_SAVE</Tag>
+		<English>CE-%s1_Date</English>
+		<French>%s1_Date EC</French>
+		<German>u. Z.-%s1_Date</German>
+		<Italian>e.v. - %s1_Date</Italian>
+		<Spanish>%s1_Date EC</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HANDICAP_AI_ERA_MOD</Tag>
+		<English>[ICON_BULLET]%D1_EraMod%% AI costs per era</English>
+    <German>[ICON_BULLET]%D1_EraMod%% KI Kosten pro &#196;ra</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RAND_LEADERS</Tag>
+		<English>Do you want to randomize AI leaders for this scenario?</English>
+		<German>M&#246;chten Sie KI-Anf&#252;hrer f&#252;r dieses Szenario zuf&#228;llig ausw&#228;hlen?</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SETTINGS_DIFFICULTY_FLEXIBLE</Tag>
+		<English>Difficulty: %s1 (starting) / %s2 (current)</English>
+    	<German>Schwierigkeitsgrad: %s1 (Start) / %s2 (aktuell)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WORLD_SIZE_DIMENSIONS</Tag>
+		<English>%d1_Width x %d2_Height</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_DOUBLE</Tag>
+		<English>Fast-paced (x2 faster)</English>
+		<French>
+			<Text>Realiste</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Hektisch (x2)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Realistic</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Realistic</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_EPIC</Tag>
+		<English>Legendary (x0.5 slower)</English>
+		<French>
+			<Text>Legendary</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Legend&#228;r (x0.5)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Legendary</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Legendary</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_RC</Tag>
+		<English>Rollercoaster (x5 faster)</English>
+		<French>
+			<Text>Realiste</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Achterbahn (x5)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Realistic</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Realistic</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_REALISM</Tag>
+		<English>Realistic (recommended)</English>
+		<French>
+			<Text>Realiste</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Realistisch (x1.0)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Realistic</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Realistic</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_SEMI</Tag>
+		<English>Semi-Realistic (x1.5 faster)</English>
+		<French>
+			<Text>Realiste</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Fast Realistisch (x1,5)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Realistic</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Realistic</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_HANDICAP_TITAN</Tag>
+    <English>Titan</English>
+    <French>
+      <Text>Titan</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </French>
+    <German>
+      <Text>Titan</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </German>
+    <Italian>
+      <Text>Titan</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </Italian>
+    <Spanish>
+      <Text>Titan</Text>
+      <Gender>Male</Gender>
+      <Plural>0</Plural>
+    </Spanish>
+  </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HANDICAP_WARLORD</Tag>
+		<English>Warlord</English>
+		<French>
+			<Text>Warlord</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kriegsherr</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Warlord</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Warlord</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RANDOM_LEADERS</Tag>
+		<English>Randomize</English>
+		<German>Randomisieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WORLD_GIANT</Tag>
+		<English>Giant</English>
+		<French>
+			<Text>Giant</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gigantisch</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Giant</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Giant</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WORLD_SPECIAL</Tag>
+		<English>(Don't Select)</English>
+		<French>
+			<Text>(Don't Select)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>(Nicht Ausw&#228;hlen)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>(Don't Select)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>(Don't Select)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+
+</Civ4GameText>

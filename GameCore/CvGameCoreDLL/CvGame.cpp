@@ -6703,79 +6703,189 @@ void CvGame::doDeals()
 // MOD - START - Flexible Difficulty
 void CvGame::doFlexibleDifficulty()
 {
-	if (isOption(GAMEOPTION_FLEXIBLE_DIFFICULTY))
-	{
-		int iTurn = getGameTurn();
+	bool bPlayerOption = isOption(GAMEOPTION_FLEXIBLE_DIFFICULTY);
+	bool bAIOption = isOption(GAMEOPTION_FLEXIBLE_DIFFICULTY_AI);
 
-		if (iTurn == 0 || (iTurn % getDefineINT("FLEXIBLE_DIFFICULTY_TURN_INTERVAL")) != 0)
+	if (!bPlayerOption && !bAIOption)
+	{
+		return;
+	}
+
+	int iTurn = getGameTurn();
+	int iInterval = std::max(1, getDefineINT("FLEXIBLE_DIFFICULTY_TURN_INTERVAL"));
+
+	// Everyone gets their first evaluation only after a full interval of play
+	if (iTurn < iInterval)
+	{
+		return;
+	}
+
+	// Score anchors: top and median score of living major civs (rank order is maintained by updateScore)
+	int aiScores[MAX_CIV_PLAYERS];
+	int iNumMajorsAlive = 0;
+
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		PlayerTypes eRankPlayer = getRankPlayer(iI);
+
+		if (eRankPlayer != NO_PLAYER)
 		{
-			return;
+			CvPlayer& kRankPlayer = GET_PLAYER(eRankPlayer);
+
+			if (kRankPlayer.isAlive() && !kRankPlayer.isMinorCiv())
+			{
+				aiScores[iNumMajorsAlive] = getPlayerScore(eRankPlayer);
+				iNumMajorsAlive++;
+			}
+		}
+	}
+
+	if (iNumMajorsAlive <= 1)
+	{
+		return;
+	}
+
+	int iTopScore = aiScores[0];
+	int iMedianScore = aiScores[iNumMajorsAlive / 2];
+	int iUpperMedianPercent = getDefineINT("FLEXIBLE_DIFFICULTY_UPPER_MEDIAN_PERCENT");
+	int iLowerTopPercent = getDefineINT("FLEXIBLE_DIFFICULTY_LOWER_TOP_PERCENT");
+	int iMaxChangeUp = getDefineINT("FLEXIBLE_DIFFICULTY_MAX_CHANGE_UP");
+	int iMaxChangeDown = getDefineINT("FLEXIBLE_DIFFICULTY_MAX_CHANGE_DOWN");
+
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		PlayerTypes eLoopPlayer = (PlayerTypes)iI;
+		CvPlayer& kLoopPlayer = GET_PLAYER(eLoopPlayer);
+
+		if (!kLoopPlayer.isAlive())
+		{
+			continue;
 		}
 
-		int iPlayersAlive = countCivPlayersAlive();
-		int iUpperPercent = getDefineINT("FLEXIBLE_DIFFICULTY_UPPER_PERCENT");
-		int iLowerPercent = getDefineINT("FLEXIBLE_DIFFICULTY_LOWER_PERCENT");
-		int iMaxChangeUp = getDefineINT("FLEXIBLE_DIFFICULTY_MAX_CHANGE_UP");
-		int iMaxChangeDown = getDefineINT("FLEXIBLE_DIFFICULTY_MAX_CHANGE_DOWN");
+		bool bHuman = kLoopPlayer.isHuman();
 
-		for (int iI = 0; iI < MAX_PLAYERS; iI++)
+		if (bHuman)
 		{
-			PlayerTypes eLoopPlayer = (PlayerTypes)iI;
-			CvPlayer& kLoopPlayer = GET_PLAYER(eLoopPlayer);
+			// Human players are all evaluated on the interval itself
+			if (!bPlayerOption || (iTurn % iInterval) != 0)
+			{
+				continue;
+			}
+		}
+		else
+		{
+			// Each AI is evaluated at its own offset within the interval, so adjustments don't all land on the same turn
+			if (!bAIOption || kLoopPlayer.isMinorCiv() || (iTurn % iInterval) != (kLoopPlayer.getFlexibleDifficultyTurnOffset() % iInterval))
+			{
+				continue;
+			}
+		}
 
-			if (kLoopPlayer.isAlive() && kLoopPlayer.isHuman())
+		int iScore = getPlayerScore(eLoopPlayer);
+		int iDeltaCurrent = kLoopPlayer.getFlexibleDifficultyDelta();
+		int iDelta = 0;
+		bool bEqualization = false;
+
+		if (100 * iScore >= iUpperMedianPercent * iMedianScore)
+		{
+			// Running away from the pack
+			if (iDeltaCurrent < iMaxChangeUp)
+			{
+				iDelta = 1;
+			}
+		}
+		else if (100 * iScore <= iLowerTopPercent * iTopScore)
+		{
+			// Fallen far behind the leader
+			if (iDeltaCurrent > iMaxChangeDown)
+			{
+				iDelta = -1;
+			}
+		}
+		else
+		{
+			// Performing near expectations: drift back toward the starting level
+			if (iDeltaCurrent > 0)
+			{
+				iDelta = -1;
+			}
+			else if (iDeltaCurrent < 0)
+			{
+				iDelta = 1;
+			}
+
+			bEqualization = true;
+		}
+
+		if (iDelta == 0)
+		{
+			continue;
+		}
+
+		if (bHuman)
+		{
+			int iHandicapCurrent = GC.getInitCore().getHandicap(eLoopPlayer);
+			int iHandicapNew = iHandicapCurrent + iDelta;
+
+			if (iHandicapNew < 0 || iHandicapNew > (GC.getNumHandicapInfos() - 1))
+			{
+				continue;
+			}
+
+			CvWString szMessageKey;
+			if (bEqualization)
+			{
+				szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_EQUALIZATION";
+			}
+			else if (iDelta > 0)
+			{
+				szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_UP";
+			}
+			else
+			{
+				szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_DOWN";
+			}
+
+			kLoopPlayer.setFlexibleDifficultyDelta(iDeltaCurrent + iDelta);
+
+			GC.getInitCore().setHandicap(eLoopPlayer, (HandicapTypes)iHandicapNew);
+			setHandicapType((HandicapTypes)iHandicapNew);
+
+			CvWString szBuffer = gDLL->getText(szMessageKey, GC.getHandicapInfo((HandicapTypes)iHandicapCurrent).getText(), GC.getHandicapInfo((HandicapTypes)iHandicapNew).getText());
+			gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+		}
+		else
+		{
+			kLoopPlayer.setFlexibleDifficultyDelta(iDeltaCurrent + iDelta);
+
+			// Per-client alert toggle (Alerts tab); messages are UI-only, so reading a local BUG option is MP-safe
+			if (getBugOptionBOOL("MoreCiv4lerts__DynamicDifficulty", true))
 			{
 				CvWString szMessageKey;
-
-				int iRank = getPlayerRank(eLoopPlayer);
-				int iRankPercent = (iRank * 100) / iPlayersAlive;
-				int iHandicapCurrent = GC.getInitCore().getHandicap(eLoopPlayer);
-				int iDeltaCurrent = kLoopPlayer.getFlexibleDifficultyDelta();
-				int iDelta = 0;
-
-				if (iRankPercent <= iUpperPercent)
+				if (bEqualization)
 				{
-					if (iDeltaCurrent < iMaxChangeUp && iHandicapCurrent < (GC.getNumHandicapInfos() - 1))
-					{
-						iDelta = 1;
-						szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_UP";
-					}
+					szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_AI_EQUALIZATION";
 				}
-				else if (iRankPercent >= iLowerPercent)
+				else if (iDelta > 0)
 				{
-					if (iDeltaCurrent > iMaxChangeDown && iHandicapCurrent > 0)
-					{
-						iDelta = -1;
-						szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_DOWN";
-					}
+					szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_AI_UP";
 				}
 				else
 				{
-					if (iDeltaCurrent > 0)
-					{
-						iDelta = -1;
-					}
-					else if (iDeltaCurrent < 0)
-					{
-						iDelta = 1;
-					}
-
-					szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_EQUALIZATION";
+					szMessageKey = "TXT_KEY_FLEXIBLE_DIFFICULTY_AI_DOWN";
 				}
 
-				if (iDelta != 0)
+				CvWString szBuffer = gDLL->getText(szMessageKey, kLoopPlayer.getCivilizationShortDescriptionKey(), kLoopPlayer.getFlexibleDifficultyCostModifier());
+
+				// Only humans who have met this AI are notified
+				for (int iJ = 0; iJ < MAX_CIV_PLAYERS; iJ++)
 				{
-					int iHandicapNew = iHandicapCurrent + iDelta;
-					CvHandicapInfo& kHandicapCurrentInfo = GC.getHandicapInfo((HandicapTypes)iHandicapCurrent);
-					CvHandicapInfo& kHandicapNewInfo = GC.getHandicapInfo((HandicapTypes)iHandicapNew);
+					CvPlayer& kObserver = GET_PLAYER((PlayerTypes)iJ);
 
-					kLoopPlayer.setFlexibleDifficultyDelta(iDeltaCurrent + iDelta);
-					
-					GC.getInitCore().setHandicap(eLoopPlayer, (HandicapTypes)(iHandicapNew));
-					setHandicapType((HandicapTypes)(iHandicapNew));
-
-					CvWString szBuffer = gDLL->getText(szMessageKey, kHandicapCurrentInfo.getText(), kHandicapNewInfo.getText());
-					gDLL->getInterfaceIFace()->addHumanMessage(eLoopPlayer, false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					if (kObserver.isAlive() && kObserver.isHuman() && GET_TEAM(kObserver.getTeam()).isHasMet(kLoopPlayer.getTeam()))
+					{
+						gDLL->getInterfaceIFace()->addHumanMessage((PlayerTypes)iJ, false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, NULL, MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					}
 				}
 			}
 		}

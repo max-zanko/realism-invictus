@@ -1157,7 +1157,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_VOLCANO_1_HELP</Tag>
-		<English>[ICON_BULLET]Suffer loss of plot improvements near the eruption</English>
+		<English>[ICON_BULLET]Suffer loss of plot improvements near the eruption[NEWLINE][ICON_BULLET]Chance of +1[ICON_FOOD] on plots near the eruption</English>
 		<German>[ICON_BULLET]Verlust der Gel&#228;ndefeld-Modernisierungen in der N&#228;he der Eruption</German>
 	</TEXT>
 	<TEXT>
@@ -4573,4 +4573,9 @@
 		<Tag>TXT_KEY_EVENTTRIGGER_MONGOL</Tag>
 		<English>Koreans have capitulated before the Mongol invaders!</English>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_VOLCANO_FERTILITY</Tag>
+		<English>Volcanic ash has improved the soil fertility.</English>
+		<German>Vulkanische Asche verbessert die Bodenfruchtbarkeit.</German>
+	</TEXT>
 </Civ4GameText>

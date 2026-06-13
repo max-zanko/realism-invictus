@@ -6718,4 +6718,29 @@
 		<English>They don't come any better than %s1! (Friendly)</English>
 		<German>Keiner ist besser als %s1! (Freundlich)</German>
 	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_WARPLAN_1</Tag>
+		<English>Against whom?</English>
+		<German>Gegen wen?</German>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_WARPLAN_CANCEL_1</Tag>
+		<English>OK, we'll cancel our war preparations.</English>
+		<German>Gut, wir beenden unsere Kriegsvorbereitungen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>USER_DIPLO_WARPLAN_1</Tag>
+		<English>Join us in preparing for war...</English>
+		<German>Bereiten Sie sich auf den Krieg vor...</German>
+	</TEXT>
+	<TEXT>
+		<Tag>USER_DIPLO_WARPLAN_CANCEL_1</Tag>
+		<English>Your war preparations are no longer required.</English>
+		<German>Ihre Kriegsvorbereitungen sind nicht mehr erforderlich.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>USER_DIPLO_WARPLAN_TARGET_1</Tag>
+		<English>%s1.</English>
+		<!-- same for all languages -->
+	</TEXT>
 </Civ4GameText>

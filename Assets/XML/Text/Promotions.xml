@@ -1569,4 +1569,44 @@
 		<English>Glorious Traditions</English>
 		<German>Glorreiche Traditionen</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FEARSOME_HELP</Tag>
+		<English>[ICON_BULLET]Causes [LINK=PROMOTION_DETRIMENT_FEAR]Fear[\LINK] in nearby enemy units</English>
+		<German>[ICON_BULLET]Verursacht [LINK=PROMOTION_DETRIMENT_FEAR]Angst[\LINK] bei nahen feindlichen Einheiten</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GLORIOUS_HELP</Tag>
+		<English>[ICON_BULLET]Provides [LINK=PROMOTION_AID_MORALE]Inspiration[\LINK] to friendly units</English>
+		<German>[ICON_BULLET]Bietet [LINK=PROMOTION_AID_MORALE]Inspiration[\LINK] f&#252;r befreundete Einheiten</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PENALTY_HELP</Tag>
+		<English>[ICON_BULLET]Removed after the first combat victory</English>
+		<German>[ICON_BULLET]Nach dem ersten Kampfsieg entfernt</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WORLD_HELP</Tag>
+		<English>[ICON_BULLET]World units start with unique promotions</English>
+		<German>[ICON_BULLET]Welt-Einheiten starten mit einzigartigen Bef&#246;rderungen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CITY_ATTACK_TEXT</Tag>
+		<English>[ICON_BULLET]%D1_Bonus%% City Attack</English> 
+		<German>[ICON_BULLET]%D1_Bonus%% Stadtangriff</German>
+	</TEXT> 
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DISORGANIZED</Tag>
+		<English>Disorganized</English>
+		<German>Unorganisiert</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_VERSUS_TEXT</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% vs. [LINK=%s2_AgainstType]%s3_AgainstName[\LINK]</English>
+		<German>[ICON_BULLET]%D1_Mod%% gegen [LINK=%s2_AgainstType]%s3_AgainstName[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_EXTRA_BARBARIAN_XP_VALUE_TEXT</Tag>
+		<English>[ICON_BULLET]Can gain %d1_Change additional experience points from Barbarians</English>
+    <German>[ICON_BULLET]Kann %d1_Change zus&#228;tzliche Erfahrungspunkte von Barbaren erhalten</German>
+	</TEXT>
 </Civ4GameText>

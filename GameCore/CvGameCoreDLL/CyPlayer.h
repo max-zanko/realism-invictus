@@ -399,6 +399,9 @@ public:
 
 	int getID();
 	int /* HandicapTypes */ getHandicapType();
+	// MOD - START - Flexible Difficulty
+	int getFlexibleDifficultyDelta();
+	// MOD - END - Flexible Difficulty
 	int /* CivilizationTypes */ getCivilizationType();
 	int /*LeaderHeadTypes*/ getLeaderType();
 	int /*LeaderHeadTypes*/ getPersonalityType();

@@ -6583,15 +6583,25 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 				}
 			}
 			
-			if ((getStateReligion() != NO_RELIGION) && bNotFavourite)
+			if (bNotFavourite)
 			{
-				CvCity* pHolyCity = GC.getGame().getHolyCity(getStateReligion());
-				if (pHolyCity)
+				// Do we own the holy city of our favourite religion? If so, our top
+				// religious priority is already secured - be especially unwilling to found more.
+				ReligionTypes eFavorite = (ReligionTypes)GC.getLeaderHeadInfo(getLeaderType()).getFavoriteReligion();
+				CvCity* pFavoriteHolyCity = (eFavorite != NO_RELIGION) ? GC.getGame().getHolyCity(eFavorite) : NULL;
+
+				if (pFavoriteHolyCity != NULL && pFavoriteHolyCity->getOwnerINLINE() == getID())
 				{
-					if (pHolyCity->getOwnerINLINE() == getID())
+					// We already hold our favourite religion's holy city; strongly avoid founding any other.
+					iReligionValue = -8 * iReligionValue;
+				}
+				else if (getStateReligion() != NO_RELIGION)
+				{
+					// Actively avoid founding more religions if we already have a holy city of a religion we're practicing, unless that's our favourite religion
+					CvCity* pHolyCity = GC.getGame().getHolyCity(getStateReligion());
+					if (pHolyCity != NULL && pHolyCity->getOwnerINLINE() == getID())
 					{
 						iReligionValue = -4 * iReligionValue;
-						// Actively avoid founding more religions if we already have a holy city of a religion we're practicing, unless that's our favourite religion
 					}
 				}
 			}

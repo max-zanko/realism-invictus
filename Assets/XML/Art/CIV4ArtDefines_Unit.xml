@@ -9770,7 +9770,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/RI_region_flavor_south_america/SouthAmerica_Warrior/warrior.nif</NIF>
 			<KFM>Art/Units/Warrior/Warrior.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_south_america/SouthAmerica_Warrior/warrior_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/RI_region_flavor_south_america/SouthAmerica_Warrior/warrior.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -9794,7 +9794,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/RI_region_flavor_south_america/SouthAmerica_Warrior/warrior2.nif</NIF>
 			<KFM>Art/Units/Warrior/Warrior.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_south_america/SouthAmerica_Warrior/warrior_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/RI_region_flavor_south_america/SouthAmerica_Warrior/warrior2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -9818,7 +9818,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/RI_region_flavor_south_america/SouthAmerica_Warrior/warrior3.nif</NIF>
 			<KFM>Art/Units/Warrior/Warrior.kfm</KFM>
-			<SHADERNIF>Art/Units/RI_region_flavor_south_america/SouthAmerica_Warrior/warrior_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/RI_region_flavor_south_america/SouthAmerica_Warrior/warrior3.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -16874,7 +16874,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Apache/LA_Axe_Apache/warrior.nif</NIF>
 			<KFM>Art/Units/Warrior/Warrior.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Apache/LA_Axe_Apache/warrior_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Apache/LA_Axe_Apache/warrior.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -30788,7 +30788,7 @@
 			<Type>ART_DEF_UNIT_IMPROVED_HORSEMAN_ENGLAND</Type>
 			<Button>Art/Interface/Buttons/Units/improved_horseman.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/LC_Horseman_Late_England/MountedInfantry.nif</NIF>
@@ -55901,7 +55901,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_AUSTRONESIA</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_india.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Austronesia/austronesia horseman/polynesiahorsemannew.nif</NIF>
@@ -55925,7 +55925,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_FILIPINO</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_india.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Philippines/LC_Horseman_Filipino/FilipinoHorseman.nif</NIF>
@@ -55997,7 +55997,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_CARTHAGE</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_carthage.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/carthage/Punic_Horseman/Horseman_Eurasian.nif</NIF>
@@ -56021,7 +56021,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_CELT</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_europe_west.dds</Button>
 			<fScale>0.43</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Celt/Horseman_Celtic/Horseman_Eurasian.nif</NIF>
@@ -56117,7 +56117,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_ETHIOPIA</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_africa.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.85</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ethiopia/Ethiopian Horseman/EthiopiaHorsefinalx.nif</NIF>
@@ -56141,7 +56141,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_FRANCE</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_south.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.85</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LC_Horseman_France/companion_cavalry.nif</NIF>
@@ -56213,7 +56213,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_GERMAN</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_europe.dds</Button>
 			<fScale>0.43</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/Horseman_German_late/Horseman_Eurasian.nif</NIF>
@@ -56237,7 +56237,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_GERMAN_EARLY</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_europe_west.dds</Button>
 			<fScale>0.43</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/Horseman_German/Horseman_Eurasian.nif</NIF>
@@ -56357,7 +56357,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_POLAND_EARLY</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_europe_west.dds</Button>
 			<fScale>0.43</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Poland/Horseman_Poland_early/Horseman_Eurasian.nif</NIF>
@@ -56669,7 +56669,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_DUTCH</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_europe_west.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dutch/Horseman_Holland/scout.nif</NIF>
@@ -56698,7 +56698,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Nubia/Nubian Horseman (horse archer)/light_cavalry.nif</NIF>
 			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Nubia/Nubian Horseman (horse archer)/light_cavalry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Nubia/Nubian Horseman (horse archer)/light_cavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -85886,54 +85886,6 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_AMERICA_ALLIED_NATIVES_V1</Type>
-			<Button>Art/Interface/Buttons/Units/NU_america_allied_native.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/America/NU_America_Allied_natives/allied_iroquois_musketman/Native_American_Musketman.nif</NIF>
-			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/America/NU_America_Allied_natives/allied_iroquois_musketman/Native_American_Musketman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
-			<Type>ART_DEF_UNIT_AMERICA_ALLIED_NATIVES_V2</Type>
-			<Button>Art/Interface/Buttons/Units/NU_america_allied_native.dds</Button>
-			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<bActAsLand>0</bActAsLand>
-			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/America/NU_America_Allied_natives/allied_sioux_musketman/Native_American_Musketman.nif</NIF>
-			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/America/NU_America_Allied_natives/allied_sioux_musketman/Native_American_Musketman.nif</SHADERNIF>
-			<ShadowDef>
-				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
-			</ShadowDef>
-			<fBattleDistance>0.35</fBattleDistance>
-			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
-			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
-			</AudioRunSounds>
-		</UnitArtInfo>
-		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_ARABS_MOBILE_GUARD</Type>
 			<Button>Art/Interface/Buttons/Units/NU_arabia_mobile_guard.dds</Button>
 			<fScale>0.42</fScale>
@@ -102017,7 +101969,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Apache/LI_Conscript_Apache/native_musketman.nif</NIF>
-			<KFM>Art/Units/Unique/Apache/LI_Conscript_Apache/native_musketman.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Native_Musket/Native_Musketman.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Apache/LI_Conscript_Apache/native_musketman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>

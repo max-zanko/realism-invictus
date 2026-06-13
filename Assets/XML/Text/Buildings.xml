@@ -6771,4 +6771,907 @@
 		</German>
 	</TEXT>	
 
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BARBARIAN_BUILDING_1_HELP</Tag>
+		<English>[ICON_BULLET]+1 Base Strength for Melee Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Archer Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Recon Units Built in this City.</English>
+		<German>[ICON_BULLET]+1 Basisst&#228;rke f&#252;r Nahkampfeinheiten, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisst&#228;rke f&#252;r Bogensch&#252;tzen, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisst&#228;rke f&#252;r Aufkl&#228;rungseinheiten, die in dieser Stadt gebaut wurden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BARBARIAN_BUILDING_2_HELP</Tag>
+		<English>[ICON_BULLET]+1 Base Strength for Mounted Units Built in this City.[NEWLINE][ICON_BULLET]+1 Base Strength for Mounted Light Units Built in this City.</English>
+		<German>[ICON_BULLET]+1 Basisst&#228;rke f&#252;r berittene Einheiten, die in dieser Stadt gebaut wurden.[NEWLINE][ICON_BULLET]+1 Basisst&#228;rke f&#252;r leichtgepanzerte berittene Einheiten, die in dieser Stadt gebaut wurden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BARBARIAN_BUILDING_3_HELP</Tag>
+		<English>[ICON_BULLET]Builds 2 similar Melee Combat Units simultaneously[NEWLINE][ICON_BULLET]Experience is split equally.</English>
+		<German>[ICON_BULLET]Builds 2 similar Melee Combat Units simultaneously[NEWLINE][ICON_BULLET]Experience is split equally.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BOMB_SHELTER_HELP</Tag>
+		<English>[ICON_BULLET]Can only be constructed if [COLOR_UNIT_TEXT]Nuclear Weapons[COLOR_REVERT] are enabled</English>
+		<German>[ICON_BULLET]Kann nur gebaut werden, wenn [COLOR_UNIT_TEXT]Atomwaffen[COLOR_REVERT] aktiviert sind</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COLOSSEUM1_HELP</Tag>
+		<English>[ICON_BULLET]Double chance of capturing a [COLOR_UNIT_TEXT]Slave[COLOR_REVERT] in combat[NEWLINE][ICON_BULLET]Every 10th [COLOR_UNIT_TEXT]Slave[COLOR_REVERT] captured spawns a [COLOR_UNIT_TEXT]Famous Gladiator[COLOR_REVERT] (including retroactively, at least 1)</English>
+		<German>[ICON_BULLET]Doppelte Chance, einen Sklaven im Kampf zu fangen[NEWLINE][ICON_BULLET]Jeder zehnte gefangene [COLOR_UNIT_TEXT]Sklave[COLOR_REVERT] bringt einen [COLOR_UNIT_TEXT]ber&#252;hmten Gladiator[COLOR_REVERT] hervor (auch r&#252;ckwirkend, mindestens 1)</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GALLERY_HELP</Tag>
+		<English>[ICON_BULLET]+4[ICON_GOLD] to all [COLOR_BUILDING_TEXT]Great Works of Art[COLOR_REVERT]</English>
+		<German>[ICON_BULLET]+0,5% Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GLADIATOR_SCHOOL_HELP</Tag>
+		<English>[ICON_BULLET]Double chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn</English>
+		<German>[ICON_BULLET]Doppelte  Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_GREENWICH_HELP</Tag>
+		<English>[ICON_BULLET]Provides +2 XP to all [COLOR_UNIT_TEXT]Naval Units[COLOR_REVERT] when constructed</English>
+		<German>[ICON_BULLET]Bietet +2 XP f&#252;r alle  [COLOR_UNIT_TEXT]Marineeinheiten[COLOR_REVERT], wenn gebaut werden</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_KOMINTERN_HELP</Tag>
+		<English>[ICON_BULLET]Votes enhance the effect of [COLOR_HIGHLIGHT_TEXT]Planned Economy[COLOR_REVERT] civic[NEWLINE][ICON_BULLET]Does not have an associated diplomatic victory</English>
+		<German>[ICON_BULLET]Keine Wirkung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MANOR_HELP</Tag>
+		<English>[ICON_BULLET]0.5% chance of [COLOR_NEGATIVE_TEXT]peasant rebellion[COLOR_REVERT] per turn</English>
+		<German>[ICON_BULLET]0,5% Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Bauernaufstand[COLOR_REVERT] pro Runde</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_MIT'A_HELP</Tag>
+		<English>[ICON_BULLET]Can be built by [LINK=UNIT_INCA_CHASQUI]Chasqui[\LINK]</English>
+		<German>[ICON_BULLET]Kann von [LINK=UNIT_INCA_CHASQUI]Chasqui[\LINK] gebaut werden</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NATIONAL_WONDER_ALLOWED</Tag>
+		<English>[ICON_BULLET]Limited Building (%d1_Num Allowed)</English>
+		<German>[ICON_BULLET]Nationales Wunder (%d1_Num zul&#228;ssig)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NATIONAL_WONDER_LEFT</Tag>
+		<English>[SPACE](Limited Building: %d1_Num Left)</English>
+		<German>[SPACE](Nationales Wunder: %d1_Num &#252;brig)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SLAVE_MARKET_HELP</Tag>
+		<English>[ICON_BULLET]+0.5% chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn</English>
+		<German>[ICON_BULLET]+0,5% Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CLASS_DEFENSE</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Defense against %s2 (%s3)</English>
+		<German>[ICON_BULLET]%D1_Mod%% Verteidigung gegen %s2 (%s3)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COMBAT_DEFENSE</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Defense against %s2</English>
+		<German>[ICON_BULLET]%D1_Mod%% Verteidigung gegen %s2</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DIPLO_VOTE_CIVIC</Tag>
+		<English>[ICON_BULLET]Requires %s1 to qualify for voting</English>
+		<German>[ICON_BULLET]Ben&#246;tigt %s1, um sich f&#252;r die Abstimmung zu qualifizieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FREE_IN_CITY</Tag>
+		<!-- %s2_Name = TXT_KEY_BUILDING_ -->
+		<English>[ICON_BULLET]Free [COLOR_BUILDING_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] in Every City</English>
+		<German>[ICON_BULLET]Freies Geb&#228;ude [COLOR_BUILDING_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] in jeder Stadt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FREE_PROMOTION</Tag>
+		<!-- %s2_Name = TXT_KEY_PROMOTION_ -->
+		<English>[ICON_BULLET]Free [COLOR_HIGHLIGHT_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] Promotion for Units Built in this City</English>
+		<German>[ICON_BULLET]Freie Bef&#246;rderung zu [COLOR_HIGHLIGHT_TEXT][LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT] f&#252;r die in dieser Stadt errichteten Einheiten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NO_VASSAL_UPKEEP</Tag>
+		<English>[ICON_BULLET]No [LINK=CONCEPT_MAINTENANCE]Maintenance[\LINK] for Vassal cities</English>
+		<German>[ICON_BULLET]Kein [LINK=CONCEPT_MAINTENANCE]Unterhalt[\LINK] f&#252;r Vasallenst&#228;dte</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OBSOLETE_WITH</Tag>
+		<English>[COLOR_WARNING_TEXT]Obsolete with [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Veraltet durch die Technologie [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OR_REQUIRED_TO_TRAIN</Tag>
+		<English>[ICON_BULLET]Probably required to Train[SPACE]</English>
+		<German>[ICON_BULLET]wahrscheinlich ben&#246;tigt zum Trainieren[SPACE]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PROVIDES</Tag>
+		<English>[ICON_BULLET]Provides %d1_Num [COLOR_HIGHLIGHT_TEXT][LINK=%s2_BonusType]%s3_BonusName[\LINK][COLOR_REVERT] (%F4_BonusIcon)</English>
+		<German>[ICON_BULLET]Liefert %d1_Num des Bonusguts [COLOR_HIGHLIGHT_TEXT][LINK=%s2_BonusType]%s3_BonusName[\LINK][COLOR_REVERT] (%F4_BonusIcon)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PROVIDES_CLEAN_POWER</Tag>
+		<English>[ICON_BULLET]Provides Clean Power ([ICON_POWER])</English>
+		<German>[ICON_BULLET]Liefert saubere Energie ([ICON_POWER])</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PROVIDES_CLEAN_POWER_WITH</Tag>
+		<English>[ICON_BULLET]Provides Clean Power ([ICON_POWER], requires %s1)</English>
+		<German>[ICON_BULLET]Liefert saubere Energie ([ICON_POWER], benötigt %s1)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION</Tag>
+		<English>[ICON_BULLET]"%s1_Name" Game Option must be Enabled</English>
+		<French>[ICON_BULLET]Requiert une option de jeu de type "%s1_Name"</French>
+		<German>[ICON_BULLET]Erfordert Spieloption "%s1_Name"</German>
+		<Italian>[ICON_BULLET]Richiede l'opzione di gioco "%s1_Name"</Italian>
+		<Spanish>[ICON_BULLET]Requiere un opci&#243;n de juego "%s1_Name"</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_ACTIVE</Tag>
+		<English>[COLOR_WARNING_TEXT][ICON_BULLET]"%s1_Name" Game Option must be Enabled[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT][ICON_BULLET]Requiert une option de jeu de type "%s1_Name"[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT][ICON_BULLET]Erfordert Spieloption "%s1_Name"[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT][ICON_BULLET]Richiede l'opzione di gioco "%s1_Name"[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT][ICON_BULLET]Requiere un opci&#243;n de juego "%s1_Name"[COLOR_REVERT]</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_OFF</Tag>
+		<English>[ICON_BULLET]Can't be constructed if "%s1_Name" Game Option Enabled</English>
+		<French>[ICON_BULLET]Requiert aucune option de jeu de type "%s1_Name"</French>
+		<German>[ICON_BULLET]Erfordert keine Spieloption "%s1_Name"</German>
+		<Italian>[ICON_BULLET]Richiede nessuna opzione di gioco "%s1_Name"</Italian>
+		<Spanish>[ICON_BULLET]Requiere sin opci&#243;n de juego "%s1_Name"</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION_OFF_ACTIVE</Tag>
+		<English>[COLOR_WARNING_TEXT][ICON_BULLET]Can't be constructed if "%s1_Name" Game Option Enabled[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT][ICON_BULLET]Requiert aucune option de jeu de type "%s1_Name"[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT][ICON_BULLET]Erfordert keine Spieloption "%s1_Name"[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT][ICON_BULLET]Richiede nessuna opzione di gioco "%s1_Name"[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT][ICON_BULLET]Requiere sin opci&#243;n de juego "%s1_Name"[COLOR_REVERT]</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TIMER</Tag>
+		<English>Lasts for %d1 turns. Will be removed from city after %d2 turn(s)</English>
+		<German>Halt %d1 Runden an. Wird nach %d2 Runde(n) aus der Stadt entfernt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TIMER_PEDIA</Tag>
+		<English>Lasts for %d1 turns</English>
+		<German>wird nach %d1 Runde(n) aus der Stadt entfernt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TIMER_THIS</Tag>
+		<English>Lasts for %d1 turns. Will be removed from city this turn</English>
+		<German>Halt %d1 Runden an. Wird in dieser Runde aus der Stadt entfernt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_VASSAL_MILITARY</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Military Unit Production for Vassals</English>
+		<German>[ICON_BULLET]%D1_Mod%% Produktion milit&#228;rischer Einheiten f&#252;r Vasallen</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COLONIAL_MOD</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Colonial Maintenance in all cities</English>
+		<German>[ICON_BULLET]%D1_Mod%% Kolonial Unterhalt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DISABLED</Tag>
+		<English>[COLOR_WARNING_TEXT]Disabled[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Deaktiviert[COLOR_REVERT]</German>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_BUILDING_DISCONTINUED_WITH</Tag>
+    <!-- s1_Name = Tech Name -->
+    <English>[COLOR_WARNING_TEXT]Discontinued with [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</English>
+    <German>[COLOR_WARNING_TEXT]Unterbrochen mit [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</German>
+  </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_EXCLUSIVE</Tag>
+		<English>[COLOR_WARNING_TEXT]Only one %s1_Special per city[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Veraltet durch die Technologie %s1_TechName[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL</Tag>
+		<English>[COLOR_WARNING_TEXT]Can construct %d1 in total[COLOR_REVERT][NEWLINE][COLOR_WARNING_TEXT]Cannot be built in the Capital[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Kann insgesamt %d1 konstruieren[COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FEUDAL_PLAYER</Tag>
+		<English>[COLOR_WARNING_TEXT]Can construct %d1 in total (%d2 built)[COLOR_REVERT][NEWLINE][COLOR_WARNING_TEXT]Cannot be built in the Capital[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Kann insgesamt %d1 konstruieren (%d2 gebaut)[COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FROM_SOURCE</Tag>
+		<English>[SPACE]to [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in the city</English>
+    <German>[SPACE]zu [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in der Stadt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES</Tag>
+		<English>[SPACE]to [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in All Cities</English>
+    <German>[SPACE]zu [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in allen St&#228;dten</German>
+	</TEXT>
+  <TEXT>
+		<Tag>TXT_KEY_BUILDING_GOLD_PER_GLOBAL</Tag>
+		<English>[SPACE]Up to %d1[ICON_GOLD] per turn (based on map size)</English>
+		<German>[SPACE]pro Stadt mit der Religion %F1_RelIcon</German>
+	</TEXT>   
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_INACTIVE</Tag>
+		<English>[COLOR_WARNING_TEXT]Inactive[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Inaktiv[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NATURAL_DEFENSE_MOD</Tag>
+		<English>[ICON_BULLET]%d1_Mod%% Defense (Against All Units)</English>
+		<French>[ICON_BULLET]%d1_Mod%% en d&#233;fense (Contre toutes les unit&#233;s)</French>
+		<German>[ICON_BULLET]%d1_Mod%% Verteidigung (gegen alle Einheiten)</German>
+		<Italian>[ICON_BULLET]%d1_Mod%% alla difesa (Contro tutte le unit&#224;)</Italian>
+		<Spanish>[ICON_BULLET]%d1_Mod%% a la defensa (Contra todas las unidades)</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_OBSOLETE</Tag>
+		<English>[COLOR_WARNING_TEXT]Obsolete[COLOR_REVERT]</English>
+    <German>[COLOR_WARNING_TEXT]Veraltet[COLOR_REVERT]</German>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_BUILDING_OBSOLETES</Tag>
+    <!-- s1_Name = Building Name -->
+    <English>[COLOR_WARNING_TEXT]Obsoletes [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</English>
+    <German>[COLOR_WARNING_TEXT]Veraltet: [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</German></TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PROVIDES_FRESH_WATER</Tag>
+		<English>[NEWLINE][ICON_BULLET]Provides a source of Fresh Water</English>
+    <German>[NEWLINE][ICON_BULLET]Stellt eine Frischwasserquelle zur Verf&#252;gung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_RELIGION_PERCENTAGE_WITH</Tag>
+		<English>[SPACE]from world % of %F1_RelIcon</English>
+		<German>[SPACE]pro Stadt mit der Religion %F1_RelIcon</German>
+	</TEXT>  
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_NUM_VASSAL</Tag>
+		<English>[COLOR_WARNING_TEXT] or in every city (%d1_NumCities, vassals only)[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT] oder in jeder Stadt (%d1_NumCities, nur Vasallen)[COLOR_REVERT]</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_RIVER</Tag>
+		<English>[NEWLINE][ICON_BULLET]Requires River</English>
+		<German>[NEWLINE][ICON_BULLET]Erfordert Fluss</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REQUIRES_WATER</Tag>
+		<English>[NEWLINE][ICON_BULLET]Requires Coast</English>
+		<German>[NEWLINE][ICON_BULLET]Erfordert K&#252;ste</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SPACE_VICTORY_DELAY_MOD</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% Spaceship Travel Time</English>
+		<German>[ICON_BULLET]%D1_Mod%% Raumschiffreisezeit</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_UNLIMITED_CONSCRIPTION_ALL_CITIES</Tag>
+		<English>[ICON_BULLET]Can draft an unlimited number of units</English>
+    <German>[ICON_BULLET]Kann eine unbegrenzte Anzahl von Einheiten erstellen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_UNLIMITED_SCIENCE_WORKS_ALL_CITIES</Tag>
+		<English>[ICON_BULLET]Can build unlimited number of Great Works of Science in any city</English>
+    <German>[ICON_BULLET]Kann in jeder Stadt eine unbegrenzte Anzahl grosser Werke der Wissenschaft errichten</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WARTIME_CONSCRIPTION</Tag>
+		<English>[ICON_BULLET]Conscripts %d1 [NUM1:unit:units] in the city upon declaration of war</English>
+    <German>[ICON_BULLET]%d1 [NUM1:unit:units] nach Kriegserkl&#228;rung einberufen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WARTIME_CONSCRIPTION_ALL_CITIES</Tag>
+		<English>[ICON_BULLET]Conscripts %d1 [NUM1:unit:units] in all cities upon declaration of war</English>
+    <German>[ICON_BULLET]%d1 [NUM1:unit:units] in allen St&#228;dten nach Kriegserkl&#228;rung einberufen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WATER_PLOTS</Tag>
+		<English>This city Water Tiles</English>
+		<German>Wasser-Gel&#228;ndefelder</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DOMAIN_HEAL_MOD</Tag>
+		<English>[ICON_BULLET]Heals %s1_domain Extra %d2_Mod%% Damage/Turn</English>
+		<French>[ICON_BULLET]Heals %s1_domain Extra %d2_Mod%% Damage/Turn</French>
+		<German>[ICON_BULLET]Heilt %s1_domain Extra %d2_Mod%% Schaden/Runde</German>
+		<Italian>[ICON_BULLET]Heals %s1_domain Extra %d2_Mod%% Damage/Turn</Italian>
+		<Spanish>[ICON_BULLET]Heals %s1_domain Extra %d2_Mod%% Damage/Turn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_UNIT_CLASS_HEAL_MOD</Tag>
+		<English>[ICON_BULLET]Heals %s1_unitclass Extra %d2_Mod%% Damage/Turn</English>
+		<French>[ICON_BULLET]Heals %s1_unitclass Extra %d2_Mod%% Damage/Turn</French>
+		<German>[ICON_BULLET]Heilt %s1_unitclass Extra %d2_Mod%% Schaden/Runde</German>
+		<Italian>[ICON_BULLET]Heals %s1_unitclass Extra %d2_Mod%% Damage/Turn</Italian>
+		<Spanish>[ICON_BULLET]Heals %s1_unitclass Extra %d2_Mod%% Damage/Turn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_UNIT_COMBAT_HEAL_MOD</Tag>
+		<English>[ICON_BULLET]Heals %s1_unitcombat Extra %d2_Mod%% Damage/Turn</English>
+		<French>[ICON_BULLET]Heals %s1_unitcombat Extra %d2_Mod%% Damage/Turn</French>
+		<German>[ICON_BULLET]Heilt %s1_unitcombat Extra %d2_Mod%% Schaden/Runde</German>
+		<Italian>[ICON_BULLET]Heals %s1_unitcombat Extra %d2_Mod%% Damage/Turn</Italian>
+		<Spanish>[ICON_BULLET]Heals %s1_unitcombat Extra %d2_Mod%% Damage/Turn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROCESS_LOCAL_CRAFTS</Tag>
+		<English>Local Crafts</English>
+		<French>
+			<Text>Local Crafts</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Handwerk</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Local Crafts</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Local Crafts</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_COMMUNITIES</Tag>
+		<English>Religious Communities</English>
+		<French>
+			<Text>Religious Communities</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Religi&#246;se Gemeinschaften</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Religious Communities</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Religious Communities</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_CONSTITUTION</Tag>
+		<English>Constitution</English>
+		<French>
+			<Text>Constitution</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Konstitution</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Constitution</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Constitution</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_FEUDAL</Tag>
+		<English>Noble Family Fief</English>
+		<French>
+			<Text>Fief de famille noble</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Lehen einer Adelsfamilie</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Feudo di famiglia nobile</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Feudo de familia noble</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_TEMPLE</Tag>
+		<English>Great Temple</English>
+		<French>
+			<Text>Great Temple</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;er Tempel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Temple</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Temple</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_ANCIENT</Tag>
+		<English>Great Work of Art (Ancient)</English>
+		<French>
+			<Text>Great Works (Ancient)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Uralt)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Ancient)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Ancient)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_ART_MASS</Tag>
+		<English>Great Work of Art (Mass Art)</English>
+		<French>
+			<Text>Great Works (Mass Art)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Massenkunst)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Mass Art)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Mass Art)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_BAROQUE</Tag>
+		<English>Great Work of Art (Baroque)</English>
+		<French>
+			<Text>Great Works (Baroque)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Barock)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Baroque)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Baroque)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_CLASSICAL</Tag>
+		<English>Great Work of Art (Classical)</English>
+		<French>
+			<Text>Great Works (Classical)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Klassisch)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Classical)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Classical)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_CONTEMPORARY</Tag>
+		<English>Great Work of Art (Contemporary)</English>
+		<French>
+			<Text>Great Works (Contemporary)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Zeitgen&#246;ssisch)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Contemporary)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Contemporary)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_IMPRESSIONISM</Tag>
+		<English>Great Work of Art (Impressionism)</English>
+		<French>
+			<Text>Great Works (Impressionism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Impressionismus)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Impressionism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Impressionism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_MEDIEVAL</Tag>
+		<English>Great Work of Art (Medieval)</English>
+		<French>
+			<Text>Great Works (Medieval)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Mittelalterlich)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Medieval)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Medieval)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_POSTIMPRESSIONISM</Tag>
+		<English>Great Work of Art (Postimpressionism)</English>
+		<French>
+			<Text>Great Works (Postimpressionism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Post-Impressionismus)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Postimpressionism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Postimpressionism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_REALISM</Tag>
+		<English>Great Work of Art (Realism)</English>
+		<French>
+			<Text>Great Works (Realism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Realismus)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Realism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Realism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_RENAISSANCE</Tag>
+		<English>Great Work of Art (Renaissance)</English>
+		<French>
+			<Text>Great Works (Renaissance)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Renaissance)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Renaissance)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Renaissance)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_GREAT_WORKS_ROMANTICISM</Tag>
+		<English>Great Work of Art (Romanticism)</English>
+		<French>
+			<Text>Great Works (Romanticism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;e Kunstwerke (Romantik)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Great Works (Romanticism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Great Works (Romanticism)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_HOLY_PLACE</Tag>
+		<English>Holy Place</English>
+		<French>
+			<Text>Holy Place</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Heiliger Ort</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Holy Place</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Holy Place</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_PAGAN_TEMPLE</Tag>
+		<English>Pagan Temple</English>
+		<French>
+			<Text>Pagan Temple</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Heidnischer Tempel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Pagan Temple</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Pagan Temple</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_SCIENCE_ANCIENT_CLASSICAL</Tag>
+		<English>Great Work of Science (Ancient - Classical)</English>
+		<French>
+			<Text>Science Ancient - Classical</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;es wissenschaftliches Werk (alt - klassisch)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Science Ancient - Classical</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Science Ancient - Classical</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_SCIENCE_INDUSTRIAL_EARLY</Tag>
+		<English>Great Work of Science (Early Industrial)</English>
+		<French>
+			<Text>Science Industrial (Early)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;es wissenschaftliches Werk (fr&#252;hindustriell)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Science Industrial (Early)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Science Industrial (Early)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_SCIENCE_INDUSTRIAL_LATE</Tag>
+		<English>Great Work of Science (Late Industrial)</English>
+		<French>
+			<Text>Science Industrial (Late)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;es wissenschaftliches Werk (sp&#228;tindustriell)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Science Industrial (Late)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Science Industrial (Late)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_SCIENCE_MEDIEVAL</Tag>
+		<English>Great Work of Science (Medieval)</English>
+		<French>
+			<Text>Science Medieval</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;es wissenschaftliches Werk (Mittelalter)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Science Medieval</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Science Medieval</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_SCIENCE_MODERN</Tag>
+		<English>Great Work of Science (Modern)</English>
+		<French>
+			<Text>Science Modern</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;es wissenschaftliches Werk (modern)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Science Modern</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Science Modern</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALBUILDING_SCIENCE_RENAISSANCE</Tag>
+		<English>Great Work of Science (Renaissance)</English>
+		<French>
+			<Text>Science Renaissance</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Gro&#223;es wissenschaftliches Werk (Renaissance)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Science Renaissance</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Science Renaissance</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
 </Civ4GameText>

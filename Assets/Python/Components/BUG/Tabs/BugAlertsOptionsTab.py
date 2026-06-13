@@ -50,6 +50,10 @@ class BugAlertsOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addCheckbox(screen, center, "MoreCiv4lerts__VassalTrade")
 		self.addCheckbox(screen, center, "MoreCiv4lerts__PeaceTrade")
 		self.addCheckbox(screen, center, "MoreCiv4lerts__SurrenderTrade")
+
+		# Game
+		self.addLabel(screen, center, "Alerts_Game", "Game:")
+		self.addCheckbox(screen, center, "MoreCiv4lerts__DynamicDifficulty")
 		
 		# Trades
 		self.addLabel(screen, right, "Alerts_Trade", "Trading:")

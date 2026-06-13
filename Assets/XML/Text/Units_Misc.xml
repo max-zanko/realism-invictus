@@ -708,4 +708,268 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMMANDO_HELP</Tag>
+		<English>[ICON_BULLET]Can get promotions of both recon and gunpowder units</English>
+		<German>[ICON_BULLET]Kann sowohl f&#252;r Aufkl&#228;rungs- als auch f&#252;r Schie&#223;pulvereinheiten bef&#246;rdert werden</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FORTIFICATION_HELP</Tag>
+		<English>[ICON_BULLET]Immobile[NEWLINE][ICON_BULLET]Unaffected by land unit logistics limits</English>
+		<German>[ICON_BULLET]Unbeweglich[NEWLINE][ICON_BULLET]Unbeeinflusst von Logistikbeschr&#228;nkungen f&#252;r Landeinheiten</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HORDE_HELP</Tag>
+		<English>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Scenario-only, cannot be built in regular games[COLOR_REVERT]</English>
+		<German>[ICON_BULLET][COLOR_NEGATIVE_TEXT]Nur f&#252;r Szenarien, kann nicht in regul&#228;ren Spielen erstellt werden.[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KOGGE_BARBARIAN_HELP</Tag>
+		<English>[ICON_BULLET]Can enter ocean tiles</English>
+		<German>[ICON_BULLET]Kann Meerespl&#228;ttchen betreten</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_REVOLTING_HELP</Tag>
+		<English>[ICON_BULLET]The strength of spawning revolters equals that of the current irregular unit the relevant civilization is able to build</English>
+		<German>[ICON_BULLET]Die St&#228;rke der entstehenden Revolten entspricht der St&#228;rke der aktuellen irregul&#228;ren Einheit, die die jeweilige Zivilisation aufbauen kann</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STRATEGIC_HELP</Tag>
+		<English>[ICON_BULLET]Cannot do Recon missions[NEWLINE][ICON_BULLET]Can reduce population (to a minimum of 5) when bombing cities</English>
+		<German>[ICON_BULLET]Kann keine Aufkl&#228;rungsmissionen durchf&#252;hren[NEWLINE][ICON_BULLET]Kann die Bev&#246;lkerung reduzieren (bis ein Minimum von 5), wenn St&#228;dte bombardiert werden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GREAT_WORK</Tag>
+		<English>[ICON_BULLET]Can Create a Great Work (%D1_Change[ICON_CULTURE] per era)</English>
+		<German>[ICON_BULLET]Kann ein Gro&#223;es Bauwerk errichten (%D1_Change[ICON_CULTURE] pro zeitalter)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NATIONAL_UNIT_LEFT</Tag>
+		<English>National Unit: %d1_Num Left</English>
+		<German>Nationale Einheit: %d1_Num &#252;brig</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NATIONAL_UNIT_ROLE_LEFT</Tag>
+		<English>National Unit: %d1_Num Left (including related units)</English>
+		<German>Nationale Einheit: %d1_Num &#252;brig</German>
+	</TEXT>	
+ <TEXT>
+		<Tag>TXT_KEY_UNIT_ROME_PRAETORIAN</Tag>
+		<English>Legion</English>
+		<German>
+			<Text>Legion</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEAM_UNIT_LEFT</Tag>
+		<English>Team Unit: %d1_Num Left</English>
+		<German>Teameinheit: %d1_Num &#252;brig</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WORLD_UNIT_LEFT</Tag>
+		<English>World Unit: %d1_Num Left</English>
+		<German>Welteinheit: %d1_Num &#252;brig</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DISTINCTIVE_BUILDING</Tag>
+		<English>Distinctive Building for [LINK=literal]%s1_civ[\LINK]</English>
+		<German>Einzigartiges Geb&#228;ude f&#252;r [LINK=literal]%s1_civ[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DISTINCTIVE_NEXT</Tag>
+		<English>, [LINK=literal]%s1_civ[\LINK]</English>
+		<German>, [LINK=literal]%s1_civ[\LINK]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_DISTINCTIVE_UNIT</Tag>
+		<English>Distinctive Unit for [LINK=literal]%s1_civ[\LINK]</English>
+		<German>Einzigartige Einheit f&#252;r [LINK=literal]%s1_civ[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_MOUNTED</Tag>
+		<English>Charge Mounted Units</English>
+		<German>Berittene Nahk&#228;mpfer</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_MOUNTED_LIGHT</Tag>
+		<English>Ranged Mounted Units</English>
+		<German>Berittene Fernk&#228;mpfer</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL</Tag>
+		<English>Transport Units</English>
+		<German>Transportschiffe</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_CAPITAL_SHIP</Tag>
+		<English>Capital Ship Units</English>
+		<German>Gro&#223;kampfschiffe</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_CARRIER</Tag>
+		<English>Aircraft Carrier Units</English>
+		<German>Tr&#228;ger</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_CRUISER</Tag>
+		<English>Cruiser Units</English>
+		<German>Kreuzer</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_DESTROYER</Tag>
+		<English>Escort Units</English>
+		<German>Zerst&#246;rer</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_SAILING_SHIP</Tag>
+		<English>Sailing Units</English>
+		<German>Segelschiffe</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_SUBMARINE</Tag>
+		<English>Submarine Units</English>
+		<German>U-Boote</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_NAVAL_TORPEDO_BOAT</Tag>
+		<English>Patrol Boat Units</English>
+		<German>Torpedoboote</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AIR_COMBAT_LIMIT</Tag>
+		<English>[ICON_BULLET]Maximum %d1%% damage to enemy on air strike</English>
+		<French>[ICON_BULLET]D&#233;g&#226;ts de %d1%% maximum inflig&#233;s &#224; l'ennemi lors d'une frappe a&#233;rienne</French>
+		<German>[ICON_BULLET]Maximal %d1%% Angriffsschaden bei Luftangriff</German>
+		<Italian>[ICON_BULLET]Al massimo %d1%% di danni al nemico per attacco aereo</Italian>
+		<Spanish>[ICON_BULLET]Da&#241;o m&#225;ximo de %d1%% al enemigo en ataque a&#233;reo</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_AIR_COMBAT_LIMIT_LAND</Tag>
+		<English>[ICON_BULLET]Maximum %d1%% damage to enemy on ranged attack</English>
+		<French>[ICON_BULLET]D&#233;g&#226;ts de %d1%% maximum inflig&#233;s &#224; l'ennemi lors d'une attaque &#224; distance</French>
+		<German>[ICON_BULLET]Maximal %d1%% Angriffsschaden bei Fernangriff</German>
+		<Italian>[ICON_BULLET]Al massimo %d1%% di danni al nemico per attacco a distanza</Italian>
+		<Spanish>[ICON_BULLET]Da&#241;o m&#225;ximo de %d1%% al enemigo en ataque a distancia</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ATTACK_MOD_VS_CLASS</Tag>
+		<!-- %s2_Type = TXT_KEY_UNITCOMBAT_ -->
+		<English>[ICON_BULLET]%D1_Change%% Attack vs. [LINK=%s2_Type]%s3_Name[\LINK]</English>
+		<German>[ICON_BULLET]%D1_Change%% Angriff gegen [LINK=%s2_Type]%s3_Name[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BOMB_RATE</Tag>
+		<English>[ICON_BULLET]Can Bomb City Defenses (-%d1_Mod%%/Turn)</English>
+		<German>[ICON_BULLET]Kann Stadtverteidigungen bombardieren (-%d1_Mod%%/Runde)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BOMB_STRATEGIC_RATE</Tag>
+		<English>[ICON_BULLET]Can Destroy Routes, Tile Improvements and Bomb City Defenses (-%d1_Mod%%/Turn)</English>
+		<German>[ICON_BULLET]Kann Gel&#228;ndefeld-Modernisierungen zerst&#246;ren und Stadtverteidigungen bombardieren (-%d1_Mod%%/Runde)</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BUILD_KILL</Tag>
+		<English>[ICON_BULLET]%d1_kill%% chance that unit is "consumed" after improvement is built</English>
+		<German>[ICON_BULLET]%d1_kill%% Chance, dass die Einheit nach Bau einer Verbesserung "Verbraucht" wird</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COLLATERAL_DAMAGE</Tag>
+		<English>[ICON_BULLET]Causes Collateral Damage (max. %d1%%, %d2 targets)</English>
+		<German>[ICON_BULLET]Verursacht Kollateralschaden (max. %d1%%, %d2 Ziele)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COLLATERAL_DAMAGE_SINGLE</Tag>
+		<English>[ICON_BULLET]Causes Collateral Damage (max. %d1%%, single target)</English>
+		<German>[ICON_BULLET]Verursacht Kollateralschaden (max. %d1%%, einzelnes Ziel)</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DEFENSE_MOD_VS_CLASS</Tag>
+		<!-- %s2_Type = TXT_KEY_UNIT_ -->
+		<English>[ICON_BULLET]%D1_Change%% Defense vs. [LINK=%s2_Type]%s3_Name[\LINK]</English>
+		<German>[ICON_BULLET]%D1_Change%% Verteidigung gegen [LINK=%s2_Type]%s3_Name[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EVADE_INTERCEPTION</Tag>
+		<English>[ICON_BULLET]Can Evade Interception (%d1_Amount%% Evasion Power)</English>
+		<German>[ICON_BULLET]Kann Abfangman&#246;ver abwehren (Wahrscheinlichkeit: %d1_Amount%%)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FLAT_MOVEMENT</Tag>
+		<English>[ICON_BULLET]Flat movement (ignore terrain)</English>
+		<German>[ICON_BULLET] (ignoriert Gel&#228;nde)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FLYING</Tag>
+		<English>[ICON_BULLET]Can fly</English>
+		<German>[ICON_BULLET]Fliegt</German>
+	</TEXT>
+		<TEXT>
+		<Tag>TXT_KEY_UNIT_INTERCEPT_AIRCRAFT</Tag>
+		<English>[ICON_BULLET]Can Intercept Aircraft (%d1_Amount%% Interception Power)</English>
+		<German>[ICON_BULLET]Kann Luftfahrzeuge abfangen (Wahrscheinlichkeit: %d1_Amount%%)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INTERCEPT_LETHALITY</Tag>
+		<English>[ICON_BULLET]Intercepts Are Lethal (%d1_Amount%% Chance)</English>
+		<German>[ICON_BULLET]Abfangen ist t&#246;dlich (%d1_Amount%% Chance)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INTERCEPT_NONLETHAL</Tag>
+		<English>[ICON_BULLET]Intercepts Deal Up To %d1_Amount%% Damage</English>
+		<German>[ICON_BULLET]Abfangen verursacht bis zu %d1_Amount%% Schaden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MOD_VS_TYPE</Tag>
+		<!-- %s3_Type = TXT_KEY_UNITCOMBAT_ -->
+		<English>[ICON_BULLET]%D1_Change%% vs. [LINK=%s2_Type]%s3_Name[\LINK]</English>
+		<German>[ICON_BULLET]%D1_Change%% gegen [LINK=%s2_Type]%s3_Name[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NO_TRANSPORT</Tag>
+		<English>[ICON_BULLET]Cannot Be Transported</English>
+		<German>[ICON_BULLET]Kann nicht transportiert werden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OBSOLETE_WITH</Tag>
+		<English>[COLOR_WARNING_TEXT]Obsolete with [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Veraltet mit [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STRATEGIC</Tag>
+		<English>[ICON_BULLET]Strategic bomber</English>
+		<German>[ICON_BULLET]Strategischer Bomber</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALUNIT_PEOPLE</Tag>
+		<English>Explorers and their upgrades, Missionaries, Spies, Great People</English>
+		<German>
+			<Text>Kundschafter und ihre Verbesserungen, Missionare, Spione, gro&#223;e Pers&#246;nlichkeiten</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ATTACK_MOD_VS_COMBAT</Tag>
+		<!-- %s2_Type = TXT_KEY_UNITCOMBAT_ -->
+		<English>[ICON_BULLET]%D1_Change%% Attack vs. [LINK=%s2_Type]%s3_Name[\LINK]</English>
+		<German>[ICON_BULLET]%D1_Change%% Angriff gegen Einheit [LINK=%s2_Type]%s3_Name[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COST_PERCENT</Tag>
+		<English>[ICON_BULLET]%d1_Percent%% maintenance costs from units</English>
+    <German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten von Einheiten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DEFENSE_MOD_VS_COMBAT</Tag>
+		<!-- %s2_Type = TXT_KEY_UNIT_ -->
+		<English>[ICON_BULLET]%D1_Change%% Defense vs. [LINK=%s2_Type]%s3_Name[\LINK]</English>
+		<German>[ICON_BULLET]%D1_Change%% Verteidigung gegen [LINK=%s2_Type]%s3_Name[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ROLE_COST_MOD</Tag>
+		<English>Each Unit in Play Increases Role Costs by %d1%%</English>
+    <German>Jede Einheit im Spiel erh&#246;ht die Rollenkosten um %d1%%</German>
+	</TEXT>
 </Civ4GameText>

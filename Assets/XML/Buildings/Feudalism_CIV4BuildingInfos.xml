@@ -3752,7 +3752,7 @@
 			<SpecialBuildingType>NONE</SpecialBuildingType>
 			<Description>TXT_KEY_BUILDING_FEUDAL_TRIPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_FEUDAL_TRIPLE_PEDIA</Civilopedia>
-			<Strategy>BUILDING_FEUDAL_TRIPLE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_FEUDAL_TRIPLE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_FEUDAL_TRIPLE0</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -3969,7 +3969,7 @@
 			<SpecialBuildingType>SPECIALBUILDING_FEUDAL</SpecialBuildingType>
 			<Description>TXT_KEY_BUILDING_FEUDAL_TRIPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_FEUDAL_TRIPLE_PEDIA</Civilopedia>
-			<Strategy>BUILDING_FEUDAL_TRIPLE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_FEUDAL_TRIPLE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_FEUDAL_TRIPLE1</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -4184,7 +4184,7 @@
 			<SpecialBuildingType>SPECIALBUILDING_FEUDAL</SpecialBuildingType>
 			<Description>TXT_KEY_BUILDING_FEUDAL_TRIPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_FEUDAL_TRIPLE_PEDIA</Civilopedia>
-			<Strategy>BUILDING_FEUDAL_TRIPLE_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_BUILDING_FEUDAL_TRIPLE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_FEUDAL_TRIPLE2</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>

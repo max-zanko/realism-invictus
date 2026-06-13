@@ -1,0 +1,1194 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by  () -->
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Objects -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_MISC_SHIFT_ALT_PREPARE_WAR</Tag>
+		<English>(&lt;SHIFT>+&lt;ALT> to toggle War Plan)</English>
+		<French>(&lt;SHIFT>+&lt;ALT> pour commuter le plan de guerre)</French>
+		<German>(&lt;SHIFT>+&lt;ALT> Kriegs-Plan umschalten)</German>
+		<Italian>(&lt;SHIFT>+&lt;ALT> per commutare programma di guerra)</Italian>
+		<Spanish>(&lt;SHIFT>+&lt;ALT> para mostrar el plan de la guerra)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CARAVEL_SPAIN_HELP</Tag>
+		<English>[ICON_BULLET]Unlike regular carracks, can transport all kinds of units</English>
+		<German>[ICON_BULLET]Im Gegensatz zu normalen Carracks k&#246;nnen alle Arten von Einheiten transportiert werden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EIFFEL_HELP</Tag>
+		<English>[ICON_BULLET]When built, boosts relations with all civilizations by +2</English>
+		<German>[ICON_BULLET]Erh&#246;ht nach dem Bau die Beziehungen zu allen Zivilisationen um +2</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_HURRY_PRODUCTION_HELP</Tag>
+		<English>This order will hurry production on the city's current effort. It consumes the unit.</English>
+		<German>Opfern Sie die Gro&#223;e Pers&#246;nlichkeit, um die aktuelle Produktion der Stadt zu beschleunigen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NUKE_HELP</Tag>
+		<English>[ICON_BULLET]Cannot be intercepted by conventional means</English>
+		<German>[ICON_BULLET]Kann nicht mit herk&#246;mmlichen Mitteln abgefangen werden</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_ANGER_GLOBAL_WARMING</Tag>
+		<English>+%d1_Change[ICON_UNHAPPY]: "Save the planet!"</English>
+		<German>+%d1_Change[ICON_UNHAPPY]: "Rettet die Erde!"</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CHANCES</Tag>
+		<English>Chances</English>
+		<German>Wahrscheinlichkeiten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ECONOMICS_ADVISOR_ENVIRONMENT_TAB</Tag>
+		<English>Environment</English>
+		<German>Umwelt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ECONOMICS_ADVISOR_FINANCE_TAB</Tag>
+		<English>Finance</English>
+		<German>Finanzen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_DOMESTIC</Tag>
+		<English>Domestic</English>
+		<German>Inland</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_EFFECTS</Tag>
+		<English>Effects</English>
+		<German>Effekte</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_EVENT_TALLY</Tag>
+		<English>Event Tally</English>
+		<German>Ereignisz&#228;hler</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_EXPECTED_EVENTS</Tag>
+		<English>Expected Events per Turn</English>
+		<German>Erwartete Ereignisse pro Runde</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_GLOBAL</Tag>
+		<English>Global</English>
+		<German>Weltweit</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_GW_CHANGE_RATE</Tag>
+		<English>Change Rate of GW Index</English>
+		<German>&#196;nderungsrate des Erderw&#228;rmungsindexes</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_GW_INDEX</Tag>
+		<English>Global Warming Index</English>
+		<German>Erderw&#228;rmungsindex</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_LOCAL_ANGER_LEVEL</Tag>
+		<English>Local Anger Level</English>
+		<German>Lokales Unmutsniveau</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_LOCAL_THRESHOLD</Tag>
+		<English>Local Sustainability Threshold</English>
+		<German>Lokaler Nachhaltigkeitsgrenzwert</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_RELATIVE_CONTRIBUTION</Tag>
+		<English>Our Relative Contribution</English>
+		<German>Unser relativer Beitrag</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_THRESHOLD</Tag>
+		<English>Sustainability Threshold</English>
+		<German>Nachhaltigkeitsgrenzwert</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_TOTAL_IMPACT</Tag>
+		<English>Total Impact</English>
+		<German>Gesamteinfluss</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_TOTAL_OFFSETS</Tag>
+		<English>Total Offsets</English>
+		<German>Gesamtausgleich</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ENVIRONMENT_TOTAL_POLLUTION</Tag>
+		<English>Total Pollution</English>
+		<German>Gesamtverschmutzung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_UNIT_COST</Tag>
+		<English>[NEWLINE]%d3[ICON_GOLD]: Unit cost for %d1 [NUM1:unit:units] (free support for %d2)</English>
+		<German>[NEWLINE]%d3[ICON_GOLD]: Einheitenkosten f&#252;r %d1 [NUM1:Einheit:Einheiten] (freier Unterhalt f&#252;r %d2)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_UNIT_COST_2</Tag>
+		<English>[NEWLINE]%d3[ICON_GOLD]: Military Supply cost for %d1 [NUM1:unit:units] (free support for %d2)</English>
+		<German>[NEWLINE]%d3[ICON_GOLD]: Milit&#228;rkosten f&#252;r %d1 Einheiten (freier Unterhalt f&#252;r %d2)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCIAL_ADVISOR_TITLE</Tag>
+		<English>Economics Advisor</English>
+		<German>Wirtschaftsberater</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_AI_DOWN</Tag>
+		<English>%s1 has fallen behind. Its dynamic difficulty cost modifier has been lowered to [COLOR_HIGHLIGHT_TEXT]%d2%%[COLOR_REVERT].</English>
+		<German>%s1 ist zur&#252;ckgefallen. Der dynamische Kostenmodifikator wurde auf [COLOR_HIGHLIGHT_TEXT]%d2%%[COLOR_REVERT] gesenkt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_AI_EQUALIZATION</Tag>
+		<English>%s1 is performing near expectations. Its dynamic difficulty cost modifier has been adjusted back to [COLOR_HIGHLIGHT_TEXT]%d2%%[COLOR_REVERT].</English>
+		<German>%s1 entwickelt sich wie erwartet. Der dynamische Kostenmodifikator wurde wieder auf [COLOR_HIGHLIGHT_TEXT]%d2%%[COLOR_REVERT] angepasst.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_AI_UP</Tag>
+		<English>%s1 is performing exceptionally well. Its dynamic difficulty cost modifier has been raised to [COLOR_HIGHLIGHT_TEXT]%d2%%[COLOR_REVERT].</English>
+		<German>%s1 entwickelt sich au&#223;ergew&#246;hnlich gut. Der dynamische Kostenmodifikator wurde auf [COLOR_HIGHLIGHT_TEXT]%d2%%[COLOR_REVERT] erh&#246;ht.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_CONTACT</Tag>
+		<English>Dynamic Difficulty: %D1%% costs</English>
+		<German>Dynamischer Schwierigkeitsgrad: %D1%% Kosten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_DOWN</Tag>
+		<English>Your civilization has fallen behind. Difficulty has been decreased from [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] to [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT].</English>
+		<German>Deine Zivilisation ist zur&#252;ckgefallen. Der Schwierigkeitsgrad wurde von [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] auf [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] gesenkt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_EQUALIZATION</Tag>
+		<English>Your civilization is performing near expectations. Difficulty has been adjusted back from [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] to [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT].</English>
+		<German>Deine Zivilisation entwickelt sich wie erwartet. Der Schwierigkeitsgrad wurde wieder von [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] auf [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] angepasst.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLEXIBLE_DIFFICULTY_UP</Tag>
+		<English>Your civilization is performing exceptionally well. Difficulty has been increased from [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] to [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT].</English>
+		<German>Deine Zivilisation entwickelt sich au&#223;ergew&#246;hnlich gut. Der Schwierigkeitsgrad wurde von [COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT] auf [COLOR_HIGHLIGHT_TEXT]%s2[COLOR_REVERT] erh&#246;ht.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GW_INDEX_HELP</Tag>
+		<English>Total accumulated pollution above the sustainability threshold.</English>
+		<German>Gesamtverschmutzung oberhalb des Nachhaltigkeitsgrenzwertes</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GW_RELATIVE_CONTRIBUTION_HELP</Tag>
+		<English>Our pollution rate relative to the global average.</English>
+		<German>Unsere Verschmutzungsrate im Vergleich zum globalen Durchschnitt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GW_SEVERITY_RATING</Tag>
+		<English>Global warming severity rating</English>
+		<German>Schweregrad der Erderw&#228;rmung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GW_UNHAPPY_HELP</Tag>
+		<English>[ICON_UNHAPPY] due to global warming.</English>
+		<German>[ICON_UNHAPPY] aufgrund der Erderw&#228;rmung.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_CONTACT_LEADER</Tag>
+		<English>Contact [COLOR_HIGHLIGHT_TEXT]%s1_PlyrName of %s2_CivName[COLOR_REVERT]</English>
+		<German>[COLOR_HIGHLIGHT_TEXT]%s1_PlyrName[COLOR_REVERT] von der Zivilisation [COLOR_HIGHLIGHT_TEXT]%s2_CivName[COLOR_REVERT] kontaktieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GLOBAL_WARMING_ACTIVE</Tag>
+		<English>Worldwide pollution has reached the sustainability threshold.</English>
+		<German>Weltweite Umweltverschmutzung hat den Nachhaltigkeitsgrenzwert &#252;berschritten.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_MODIFIER_FROM_CIV</Tag>
+		<English>[ICON_BULLET]%D1%%%F2 from Civilization</English>
+		<German>[ICON_BULLET]%D1%%%F2 durch Zivilisation</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_RELIGION_REMOVE</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]%s1_RelName[COLOR_REVERT] has died out in %s2_CityName.</English>
+		<German>Die Religion [COLOR_HIGHLIGHT_TEXT]%s1_RelName[COLOR_REVERT] ist aus %s2_CityName entfernt worden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOUR_UNIT_DIED_BY_FLANKING</Tag>
+		<English>Your %s1_UnitName has been killed by a %s3_civilization %s2_EnUName flank attack</English>
+		<German>Eure Einheit %s1_UnitName ist bei einem Flankenangriff der %s3:2_civilization Einheit %s2_EnUName umgekommen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NUCLEAR_WINTER_LEVEL</Tag>
+		<English>Nuclear Winter severity</English>
+		<German>Schwere des nuklearen Winters</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_OFFSET_PER_FEATURE</Tag>
+		<English>[ICON_BULLET]%d1_Num per %s2_FeatName</English>
+		<German>[ICON_BULLET]%d1_Num pro %s2_FeatName</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POLLUTION</Tag>
+		<English>Pollution</English>
+		<German>Umweltverschmutzung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POLLUTION_FROM_BONUSES</Tag>
+		<English>[ICON_BULLET]%d1_Num per [ICON_UNHEALTHY] from Bonuses</English>
+		<German>[ICON_BULLET]%d1_Num pro [ICON_UNHEALTHY] durch Boni</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POLLUTION_FROM_BUILDINGS</Tag>
+		<English>[ICON_BULLET]%d1_Num per [ICON_UNHEALTHY] from Buildings</English>
+		<German>[ICON_BULLET]%d1_Num pro [ICON_UNHEALTHY] durch Geb&#228;ude</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POLLUTION_FROM_POPULATION</Tag>
+		<English>[ICON_BULLET]%d1_Num per [ICON_UNHEALTHY] from Population</English>
+		<German>[ICON_BULLET]%d1_Num pro [ICON_UNHEALTHY] durch Bev&#246;lkerung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POLLUTION_FROM_POWER</Tag>
+		<English>[ICON_BULLET]%d1_Num per [ICON_UNHEALTHY] from Power</English>
+		<German>[ICON_BULLET]%d1_Num pro [ICON_UNHEALTHY] durch Energie</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POLLUTION_OFFSETS_HELP</Tag>
+		<English>Effective pollution reductions:</English>
+		<German>Effektive Gegenma&#223;nahmen:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_ENVIRONMENTAL_ADVISOR</Tag>
+		<English>Our scientists have theorized that if worldwide pollution output continues to increase, we may be faced with irreversible climate change. See the Economics Advisor for further information.</English>
+		<German>Unsere Wissenschaftler haben errechnet, dass falls die weltweite Umweltverschmutzung weiter ansteigt, wir m&#246;glicherweise mit unumkehrbarem Klimawandel rechnen m&#252;ssen. Mehr Informationen im Wirtschaftsbericht.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SUSTAINABILITY_THRESHOLD_HELP</Tag>
+		<English>The maximum rate of pollution that can be safely absorbed by the environment.</English>
+		<German>H&#246;chste Verschmutzungsrate, die gefahrlos von der Umwelt absorbiert werden kann.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TOTAL</Tag>
+		<English>Total</English>
+		<German>Insgesamt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRANSFER_GAME_DATA_TITLE</Tag>
+		<English>Transferring Game Data</English>
+		<German>Spieldaten werden &#252;bertragen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNHEALTHY_POP_MODIFIER</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% [ICON_UNHEALTHY] from Population</English>
+		<German>[ICON_BULLET]%D1_Mod%% [ICON_UNHEALTHY] durch Bev&#246;lkerung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WAR_WEAR_HELP</Tag>
+		<English>War Weariness</English>
+		<German>Kriegsm&#252;digkeit</German>
+	</TEXT>
+    <TEXT>
+		<Tag>TXT_KEY_CAPTURED_WONDER</Tag>
+		<English>%s1 has captured the wonder %s2!</English>
+		<French>%s1 has captured the wonder %s2!</French>
+		<German>%s1 hat das Wunder %s2 erobert!</German>
+		<Italian>%s1 has captured the wonder %s2!</Italian>
+		<Spanish>%s1 has captured the wonder %s2!</Spanish>
+	</TEXT>
+	 <TEXT>
+		<Tag>TXT_KEY_DESTROYED_WONDER</Tag>
+		<English>%s1 has destroyed the wonder %s2!</English>
+		<French>%s1 has destroyed the wonder %s2!</French>
+		<German>%s1 hat das Wunder %s2 zerst&#246;rt!</German>
+		<Italian>%s1 has destroyed the wonder %s2!</Italian>
+		<Spanish>%s1 has destroyed the wonder %s2!</Spanish>
+	</TEXT>
+  <TEXT>
+		<Tag>TXT_KEY_YOU_CAPTURED_WONDER</Tag>
+		<English>You have captured the wonder %s2!</English>
+		<French>You have captured the wonder %s2!</French>
+		<German>Ihr habt das Wunder %s2 erobert!</German>
+		<Italian>You have captured the wonder %s2!</Italian>
+		<Spanish>You have captured the wonder %s2!</Spanish>
+	</TEXT>
+  <TEXT>
+		<Tag>TXT_KEY_YOU_DESTROYED_WONDER</Tag>
+		<English>You have destroyed the wonder %s2!</English>
+		<French>You have destroyed the wonder %s2!</French>
+		<German>Ihr habt das Wunder %s2 zerst&#246;rt!</German>
+		<Italian>You have destroyed the wonder %s2!</Italian>
+		<Spanish>You have destroyed the wonder %s2!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_BECOMES_IMP</Tag>
+		<English>[ICON_BULLET]Becomes a [LINK=%s1_ImpType]%s2_ImpName[\LINK] in %d3_Num [NUM3:Turn:Turns]</English>
+		<German>[ICON_BULLET]Wird in %d3_Num [NUM3:Runde:Runden] zur Modernisierung [LINK=%s1_ImpType]%s2_ImpName[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AD_TIME</Tag>
+		<English>AD %d1_Date</English>
+		<French>%d1_Date ap. J.C</French>
+		<German>%d1_Date n. Chr.</German>
+		<Italian>%d1_Date d.C.</Italian>
+		<Spanish>%d1_Date d. C.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BUILDING_REMOVED</Tag>
+		<English>%s1 removed from %s2</English>
+		<German>%s1 entfernt aus %s2</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_BUILDING_MOD</Tag>
+		<English>[ICON_BULLET]%D1_Bonus%% from City buildings</English>
+		<German>[ICON_BULLET]%D1_Bonus%% von Stadteinrichtungen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GLOBELAYER_RESOURCES_STRATEGIC</Tag>
+		<English>Strategic</English>
+		<German>Strategisch</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GOODY_MILITIA</Tag>
+		<English>The villagers have provided you with a Militia!</English>
+		<German>Die Bewohner haben Euch einen Krieger zur Verf&#252;gung gestellt!</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INACTIVE_WITHOUT_CIVIC</Tag>
+		<English>[COLOR_WARNING_TEXT]Inactive without required Civic[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Inaktiv ohne erforderliche Staatsform[COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE</Tag>
+		<English>Air Superiority</English>
+		<German>J&#228;gereinsatz</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INTERFACEMODE_FENGAGE_HELP</Tag>
+		<English>&quot;Air Superiority&quot; allows fighters to attack enemy fighters in the air.</English>
+		<German>&quot;J&#228;gereinsatz&quot; erm&#246;glicht es J&#228;gern, feindliche J&#228;ger in der Luft oder am Boden anzugreifen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IS_FIGHTER_ENGAGE</Tag>
+		<English>Can be used for Air Superiority</English>
+		<German>Kann J&#228;gereinsatz durchf&#252;hren</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW_ODDS</Tag>
+		<English>A %s1_EnUName has withdrawn (odds: %s3_Odds%%) from combat with your %s2_UnitName.</English>
+		<French>L'unit&#233; de combat ennemie (%s1_EnUName) a fui le combat face &#224; votre %s2_UnitName; chances de survie &#233;taient: %s3_Odds%%.</French>
+		<German>Eine Einheit %s1_EnUName hat im Kampf gegen Eure Einheit %s2_UnitName den R&#252;ckzug angetreten (&#220;berlebenschance betrug %s3_Odds%%).</German>
+		<Italian>L'unit&#224; nemica %s1_EnUName si &#232; ritirata  (prob. di sopravvivenza: %s3_Odds%%) dal combattimento contro la tua unit&#224; %s2_UnitName.</Italian>
+		<Spanish>[NUM1:Un:Una:Unos:Unas] %s1_EnUName se [NUM1:ha:ha:han:han] retirado (prob de supervivencia: %s3_Odds%%) del combate contra [NUM2:vuestro:vuestra:vuestros:vuestras] %s2_UnitName.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_THEOCRACY_LOCKS_RELIGION</Tag>
+		<English>Your Theocratic government forbids changing the state religion</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_UNIT_CONSUMED</Tag>
+		<English>Your %s1_unit died after improvement was built.</English>
+		<German>Deine %s1_unit starb nachdem die Verbesserung gebaut wurde.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT_ODDS</Tag>
+		<English>While defending, your %s1_UnitName has killed a %s3_owner_adjective %s2_EnUName (attacker's odds: %s4_Odds%%).</English>
+		<French>En se d&#233;fendant, votre %s1_UnitName a &#233;limin&#233; [NUM2:un:une:des:des] %s2_EnUName (%s3_owner_adjective); chances de l'attaquant: %s4_Odds%%.</French>
+		<German>Eure Einheit %s1_UnitName hat w&#228;hrend eines Verteidigungsman&#246;vers eine Einheit %s2_EnUName (%s3_owner_adjective) vernichtet (Chance des Angreifers: %s4_Odds%%).</German>
+		<Italian>Difendendo, la tua unit&#224; %s1_UnitName ha ucciso l'unit&#224; nemica %s2_EnUName (%s3_owner_adjective); prob. dell'attaccante: %s4_Odds%%.</Italian>
+		<Spanish>Mientras se [NUM1:defend&#237;a:defend&#237;a:defend&#237;an:defend&#237;an], [NUM1:vuestro:vuestra:vuestros:vuestras] %s1_UnitName [NUM1:ha:ha:han:han] acabado con [NUM2:un:una:unos:unas] %s2_EnUName (%s3_owner_adjective); prob. del atacante: %s4_Odds%%.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_UNIT_DESTROYED_ENEMY_ODDS</Tag>
+		<English>Your %s1_UnitName has destroyed a %s2_EnUName (your odds: %s3_Odds%%)!</English>
+		<French>Votre %s1_UnitName a vaincu 1 %s2_EnUName; vos chances: %s3_Odds%% !</French>
+		<German>Eure Einheit %s1_UnitName hat eine Einheit %s2_EnUName vernichtet (Euer Chance: %s3_Odds%%)!</German>
+		<Italian>La tua unit&#224; %s1_UnitName ha distrutto l'unit&#224; nemica %s2_EnUName; tua prob.: %s3_Odds%%!</Italian>
+		<Spanish>[NUM1:Vuestro:Vuestra:Vuestros:Vuestras] %s1_UnitName [NUM1:ha:ha:han:han] destruido [NUM2:un:una:unos:unas] %s2_EnUName; vuestra prob.: %s3_Odds%%.</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING_ODDS</Tag>
+		<English>Your %s1_UnitName has died trying to attack a %s2_EnUName (your odds: %s3_Odds%%)!</English>
+		<French>Votre %s1_UnitName a p&#233;ri en attaquant [NUM2:un:une:des:des] %s2_EnUName; vos chances: %s3_Odds%% !</French>
+		<German>Eure Einheit %s1_UnitName ist bei dem Versuch, eine Einheit %s2_EnUName anzugreifen, umgekommen (Euer Chance: %s3_Odds%%)!</German>
+		<Italian>La tua unit&#224; di %s1_UnitName &#232; [NUM1:morto:morta] attaccando %s2_EnUName); tua prob.: %s3_Odds%%!</Italian>
+		<Spanish>[NUM1:Vuestro:Vuestra:Vuestros:Vuestras] %s1_UnitName [NUM1:ha:ha:han:han] muerto intentando atacar a [NUM2:un:una:unos:unas] %s2_EnUName; vuestra prob.: %s3_Odds%%.</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_ODDS</Tag>
+		<English>While defending, your %s1_UnitName was destroyed by a %s3_owner_adjective %s2_EnUName (attacker's odds: %s4_Odds%%).</English>
+		<French>En se d&#233;fendant, votre unit&#233; "%s1_UnitName" a &#233;t&#233; d&#233;truite par [NUM2:un:une:des:des] %s2_EnUName (%s3_owner_adjective); chances de l'attaquant: %s4_Odds%%.</French>
+		<German>Eure Einheit %s1_UnitName wurde w&#228;hrend eines Verteidigungsman&#246;vers von einer Einheit %s2_EnUName (%s3_owner_adjective) vernichtet (Chance des Angreifers: %s4_Odds%%).</German>
+		<Italian>Difendendo, la tua unit&#224; %s1_UnitName &#232; stata distrutta dall'unit&#224; nemica %s2_EnUName (%s3_owner_adjective); prob. dell'attaccante: %s4_Odds%%.</Italian>
+		<Spanish>Mientras se [NUM1:defend&#237;a:defend&#237;a:defend&#237;an:defend&#237;an], [NUM1:vuestro:vuestra:vuestros:vuestras] %s1_UnitName [NUM1:ha sido destruido:ha sido destruida:han sido destruidos:han sido destruidas] por [NUM2:un:una:unos:unas] %s2_EnUName (%s3_owner_adjective); prob. del atacante: %s4_Odds%%.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED_UNKNOWN_ODDS</Tag>
+		<English>While defending, your %s1_UnitName was destroyed by a %s2_EnUName (attacker's odds: %s3_Odds%%).</English>
+		<French>En se d&#233;fendant, votre unit&#233; "%s1_UnitName" a &#233;t&#233; d&#233;truite par l'unit&#233; ennemie : %s2_EnUName (chances de l'attaquant: %s3_Odds%%).</French>
+		<German>Eure Einheit %s1_UnitName wurde w&#228;hrend eines Verteidigungsman&#246;vers von einer Einheit %s2_EnUName vernichtet (Chance des Angreifers: %s3_Odds%%).</German>
+		<Italian>Difendendo, la tua unit&#224; %s1_UnitName &#232; stata distrutta dall'unit&#224; nemica %s2_EnUName (prob. dell'attaccante: %s3_Odds%%).</Italian>
+		<Spanish>Mientras se [NUM1:defend&#237;a:defend&#237;a:defend&#237;an:defend&#237;an], [NUM1:vuestro:vuestra:vuestros:vuestras] %s1_UnitName [NUM1:ha sido destruido:ha sido destruida:han sido destruidos:han sido destruidas] por [NUM2:un:una:unos:unas] %s2_EnUName (prob. del atacante: %s3_Odds%%).</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_FENGAGE</Tag>
+		<English>Air Superiority</English>
+		<German>J&#228;gereinsatz</German>
+		<Finnish>Fighter Engagement</Finnish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_FENGAGE_HELP</Tag>
+		<English>Select a fighter unit, select the fighter engagement mission and then select the enemy unit to attack.</English>
+		<German>W&#228;hlen Sie eine J&#228;gereinheit, w&#228;hlen Sie die J&#228;gereinsatzmission und anschlie&#223;end die feindliche Einheit, die angegriffen werden soll.</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_NO_HAPPY_FROM_BONUS</Tag>
+		<English>[ICON_BULLET]No [ICON_HAPPY] from %s1, if adopted as State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Keine [ICON_HAPPY] von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_NO_HEALTH_FROM_BONUS</Tag>
+		<English>[ICON_BULLET]No [ICON_HEALTHY] from %s1, if adopted as State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Keine [ICON_HEALTHY] von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_SHOCK</Tag>
+		<English>The inhabitants of %s1_City doubt their beliefs upon hearing the news of %s2_Religion.</English>
+		<German>e Einwohner von %s1_City bezweifeln ihren Glauben, als sie die Nachricht von %s2_Religion h&#246;ren.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REPLACED_BY_UNIT</Tag>
+		<English>Replaced by [LINK=literal]%s1_default_unit[\LINK]</English>
+		<German>Ersetzt durch [LINK=literal]%s1_default_unit[\LINK]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REQUIRES_HOLY_CITY</Tag>
+		<English>[COLOR_WARNING_TEXT]Requires %F1_RelIcon Holy City[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt %F1_RelIcon Heilige Stadt[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REQUIRES_NO_RELIGION</Tag>
+		<English>[COLOR_WARNING_TEXT]Requires not having a State [ICON_RELIGION][COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt keine Staatsreligion [ICON_RELIGION][COLOR_REVERT]</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_REQUIRES_POWER</Tag>
+		<English>[COLOR_WARNING_TEXT]Requires Power[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt Energie[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REQUIRES_SPECIFIC_STATE_RELIGION</Tag>
+		<English>[COLOR_WARNING_TEXT]Requires [LINK=literal]%s1_Name[\LINK] as State [ICON_RELIGION][COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT]Ben&#246;tigt [LINK=literal]%s1_Name[\LINK] als Staatsreligion [ICON_RELIGION][COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SCORE_BREAKDOWN_WITH_NEGATIVE_MODIFIERS</Tag>
+		<English>%d1 from Population (%d2_pop/%d3_pop_max)[NEWLINE]%d4 from Land (%d5_land/%d6_land_max)[NEWLINE]%d7 from Technology (%d8_tech/%d9_tech_max)[NEWLINE]%d10 from Wonders (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Total Score = %d14[NEWLINE]Score by winning this turn = %d15</English>
+		<German>%d1 f&#252;r Bev&#246;lkerung (%d2_pop/%d3_pop_max)[NEWLINE]%d4 f&#252;r Land (%d5_land/%d6_land_max)[NEWLINE]%d7 f&#252;r Technologie (%d8_tech/%d9_tech_max)[NEWLINE]%d10 f&#252;r Wunder (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Gesamtpunkte = %d14[NEWLINE]Punkte f&#252;r Sieg in dieser Runde = %d15</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SCORE_BREAKDOWN_WITH_POSITIVE_MODIFIERS</Tag>
+		<English>%d1 from Population (%d2_pop/%d3_pop_max)[NEWLINE]%d4 from Land (%d5_land/%d6_land_max)[NEWLINE]%d7 from Technology (%d8_tech/%d9_tech_max)[NEWLINE]%d10 from Wonders (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]+%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Total Score = %d14[NEWLINE]Score by winning this turn = %d15</English>
+		<German>%d1 f&#252;r Bev&#246;lkerung (%d2_pop/%d3_pop_max)[NEWLINE]%d4 f&#252;r Land (%d5_land/%d6_land_max)[NEWLINE]%d7 f&#252;r Technologie (%d8_tech/%d9_tech_max)[NEWLINE]%d10 f&#252;r Wunder (%d11_wonder/%d12_wonder_max)[NEWLINE]------------------------[NEWLINE]+%d13%% from Handicap[NEWLINE]------------------------[NEWLINE]Gesamtpunkte = %d14[NEWLINE]Punkte f&#252;r Sieg in dieser Runde = %d15</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIQUE_IMPROVEMENTS</Tag>
+		<English>Unique Improvements</English>
+		<German>Einzigartige Verbesserungen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIQUE_IMPROVEMENTS_NO</Tag>
+		<English>No Unique Improvements</English>
+		<German>Keine einzigartigen Verbesserungen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIQUE_IMPROVEMENT_FOR</Tag>
+		<English>Unique Improvement for [LINK=literal]%s1_civ[\LINK]</English>
+		<German>Einzigartige Verbesserung f&#252;r [LINK=literal]%s1_civ[\LINK]</German>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_CIVIC_UPKEEP_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI maintenance costs from civics</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Unterhaltskosten durch B&#252;rger</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_CONSTRUCT_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI building costs</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Geb&#228;udekosten</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_CREATE_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI project costs</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Projektkosten</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_INFLATION_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI inflation</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Inflation</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_TRAIN_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI unit training costs</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Einheiten Produktionskosten</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_UNIT_COST_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI maintenence costs from units</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Unterhaltskosten durch Einheiten</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_UNIT_SUPPLY_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI unit supply costs</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Einheitenversorgungskosten</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_UNIT_UPGRADE_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI unit upgrade costs</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Einheitenaufwertungskosten</German>
+  </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AI_WAR_WEARINESS_MOD</Tag>
+		<English>[ICON_BULLET]%D1_WarWearMod%% AI War [ICON_UNHAPPY]</English>
+    <German>[ICON_BULLET]%D1_WarWearMod%% KI Krieg [ICON_UNHAPPY]</German>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_WORLD_CONSTRUCT_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI world wonder costs</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Weltwunderkosten</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_WORLD_CREATE_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI world project costs</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Weltprojektkosten</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_AI_WORLD_TRAIN_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% AI world unit training costs</English>
+	<German>[ICON_BULLET]%d1_Percent%% KI Welteinheiten Produktionskosten</German>
+  </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ALL_CIVILIZATIONS</Tag>
+		<English>All Civilizations</English>
+    <German>Alle Zivilsationen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ANGER_OCCUPIED</Tag>
+		<English>+%d1_Change[ICON_UNHAPPY]: "We resent being ruled by a foreign culture."</English>
+		<German>+%d1_Change[ICON_UNHAPPY]: "Wir lehnen es ab, von einer fremden Kultur beherrscht zu werden."</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AVAILABLE</Tag>
+		<English>available</English>
+		<German>verf&#252;gbar</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CHOOSE_LEADER</Tag>
+		<English>Do you want to pick your leader for this scenario?</English>
+		<German>M&#246;chten Sie Ihren Anf&#252;hrer f&#252;r dieses Szenario ausw&#228;hlen?</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_AIR</Tag>
+		<English>Air Units</English>
+		<German>Lufteinheiten</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_BUILDING_LIMITED</Tag>
+		<English>Limited Buildings</English>
+		<German>Begrenzte Geb&#228;ude</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_BUILDING_PALACE</Tag>
+		<English>Singular Buildings</English>
+		<German>Einzigartige Geb&#228;ude</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_BUILDING_REGULAR</Tag>
+		<English>Regular Buildings</English>
+		<German>Regelm&#228;&#223;ige Geb&#228;ude</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_BUILDING_RESOURCE</Tag>
+		<English>Resource Production Buildings</English>
+		<German>Ressourcenproduktionsgeb&#228;ude</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_BUILDING_WONDER</Tag>
+		<English>World Wonders</English>
+		<German>Weltwunder</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_LAND</Tag>
+		<English>Land Units</English>
+		<German>Landeinheiten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_MISSILE</Tag>
+		<English>Missiles</English>
+		<German>Raketen</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_NAVAL</Tag>
+		<English>Naval Units</English>
+		<German>Marineeinheiten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_NONCOMBAT</Tag>
+		<English>Non-combat Units</English>
+		<German>Nichtkampfeinheiten</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_POWER</Tag>
+		<English>Power Plants</English>
+		<German>Kraftwerke</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_PROCESS</Tag>
+		<English>Processes</English>
+		<German>Prozesse</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_CITYPROD_PROJECTS</Tag>
+		<English>Projects</English>
+		<German>Projekte</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_COLONY_MAINT_PERCENT</Tag>
+		<English>[ICON_BULLET]%d1_Percent%% colony maintenance costs</English>
+    <German>[ICON_BULLET]%d1_Percent%% Kolonie Unterhaltskosten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_MESSAGE_COMBAT_ATTACK</Tag>
+		<English>(Combat Attack: %D1%%)</English>
+		<German>(Angriff Kampf: %D1%%)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_MESSAGE_COMBAT_DEFENSE</Tag>
+		<English>(Combat Defense: %D1%%)</English>
+		<German>(Verteidigung Kampf: %D1%%)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMERCE_CHANGE_FROM</Tag>
+		<English>[ICON_BULLET]%D1_Change%F2_Icon from[SPACE]</English>
+		<German>[ICON_BULLET]%D1_Change%F2_Icon durch die Modernisierung[SPACE]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONSUMES</Tag>
+		<English>Requires[SPACE]</English>
+		<German>Verbraucht[SPACE]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DENIAL_CONVERTER</Tag>
+		<English>"Our industries depend on this resource!"</English>
+		<German>"Unsere Industrien sind auf diese Ressource angewiesen!"</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_DENIAL_FAVORITE_RELIGION</Tag>
+		<English>"We never give up our faith!"</English>
+		<German>"Wir werden unseren Glauben niemals aufgeben!"</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DISTANCE_MAINT_PERCENT</Tag>
+		<English>[ICON_BULLET]%d1_Percent%% maintenance costs from distance to palace</English>
+    <German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten wegen Entfernung zum Palast</German>
+	</TEXT>
+ 	<TEXT>
+		<Tag>TXT_KEY_FEUDAL_MODIFIER</Tag>
+		<English>[ICON_BULLET]%s1_change possible [COLOR_BUILDING_TEXT]Noble Family Fief[COLOR_REVERT]</English>
+		<German>[ICON_BULLET]%s1_change m&#246;gliches [COLOR_BUILDING_TEXT]Adelsfamilienlehen[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FROM_BUILDING</Tag>
+		<English>[SPACE]from [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in the city</English>
+    <German>[SPACE]von [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in der Stadt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FROM_BUILDING_ALL_CITIES</Tag>
+		<English>[SPACE]from [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in All Cities</English>
+    <German>[SPACE]von [COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in allen St&#228;dten</German>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_INFLATION_PERCENT</Tag>
+    <English>[ICON_BULLET]%d1_Percent%% inflation</English>
+	<German>[ICON_BULLET]%d1_Percent%% Inflation</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_INTERFACEMODE_AIRBOMB_HELP</Tag>
+    <English>Order the air unit to bomb the city, improvement or route in the selected tile</English>
+    <German>Order the air unit to bomb the city, improvement or route in the selected tile</German></TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KOMINTERN_CHAIRMAN</Tag>
+		<English>Comintern Chairman</English>
+		<German>Vorsitzender der Comintern</German>
+	</TEXT>	
+  <TEXT>
+    <Tag>TXT_KEY_MISC_ADDITIONAL_OR</Tag>
+    <English>+%d1_Modifier%% research rate from knowing additional prerequisites</English>
+    <German>+%d1_Modifier%% Forschungsrate bei Kenntnis zus&#228;tzlicher Voraussetzungen</German>
+  </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DIFFERENT_IDEOLOGY_THEMCOM</Tag>
+		<English>%D1: "You are an enemy of the free world."</English>
+		<German>%D1: "Sie sind Feinde der freien Welt."</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DIFFERENT_IDEOLOGY_USCOM</Tag>
+		<English>%D1: "You are an enemy of the working class."</English>
+		<German>%D1: "Sie sind Feinde der Arbeiterklasse."</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_FAVORITE_RELIGION</Tag>
+		<English>%D1: "You have wisely chosen your Religion."</English>
+		<German>%D1: "Ihr habt Eure Religion weise gew&#228;hlt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_BUILDING_EFFECT</Tag>
+		<English>[COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in the city</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES</Tag>
+		<English>[COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] (All Cities)</English>
+    <German>[COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] (Alle St&#228;dte)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_CIVIC_EFFECT</Tag>
+		<English>[LINK=literal]%s1_CivicName[\LINK]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_CIV_DESTROYED</Tag>
+		<English>The %s1_CivAdj civilization has been conquered!!</English>
+		<German>Die %s1:3_CivAdj Zivilisation wurde erobert!!</German>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_MISC_ENEMY_POP_REDUCED_TO</Tag>
+    <English>Our %s1 reduced the population of %s2 to %d3</English>
+    <German>Unser %s1 hat die Bev&#246;lkerung von %s2 auf %d3 reduziert</German>
+  </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENEMY_UNITS_CONSCRIPTED_FOR_WAR</Tag>
+		<English>The %s1_EnemyCivAdjective people have rallied troops for their war with us!</English>
+    <German>Die %s1_EnemyCivAdjective Leute haben Truppen f&#252;r ihren Krieg mit uns gesammelt!</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_FEATURE_DAMAGE_IMMUNITY</Tag>
+		<English>[ICON_BULLET]Immune to damage from</English>
+    <German>[ICON_BULLET]Immun gegen Schaden von</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_FREE_BARBARIAN_WIN</Tag>
+		<English>Your %s1_UnitName has miraculously prevailed over a %s3_owner_adjective %s2_EnUName!</English>
+		<German>Eure Einheit %s1_UnitName hat sich wie durch ein Wunder gegen ein %s2_EnUName (%s3_owner_adjective) durchgesetzt!</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GP_BORN</Tag>
+		<English>%s2_CityName is now home to %s1_GPName!</English>
+		<German>Die Gro&#223;e Pers&#246;nlichkeit %s1_GPName wurde in %s2_CityName geboren!</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GP_BORN_SOMEWHERE</Tag>
+		<English>A faraway city became the home of %s1_GPName!</English>
+		<German>Die Gro&#223;e Pers&#246;nlichkeit %s1_GPName wurde in einem fernen Land geboren!</German>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_MISC_HELP_OPEN_BORDERS_FREE_CITY_COMMERCE</Tag>
+    <English>[ICON_BULLET]%D1%F2 from Open Borders</English>
+    <German>[ICON_BULLET]%D1%F2 durch Offenen Grenzen</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_MISC_HELP_TECH_TRANSFER_FREE_CITY_COMMERCE</Tag>
+    <English>[ICON_BULLET]%D1%F2 from Tech Transfer</English>
+    <German>[ICON_BULLET]%D1%F2 durch Technologietransfer</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_MISC_HELP_YIELD_OPEN_BORDERS</Tag>
+    <English>[ICON_BULLET]%D1%%%F2 from Open Borders</English>
+    <German>[ICON_BULLET]%D1%%%F2 durch Offenen Grenzen</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER</Tag>
+    <English>[ICON_BULLET]%D1%%%F2 from Tech Transfer</English>
+    <German>[ICON_BULLET]%D1%%%F2 durch Technologietransfer</German>
+  </TEXT>
+ <TEXT>
+    <Tag>TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER_ADD</Tag>
+    <English>[ICON_BULLET]%D1%% Tech Transfer benefit</English>
+    <German>[ICON_BULLET]%D1%% Vorteile des Technologietransfers</German>
+  </TEXT>  
+	<TEXT>
+		<Tag>TXT_KEY_MISC_OUR_UNITS_CONSCRIPTED_FOR_WAR</Tag>
+		<English>Our people have heard the call of the motherland! %d1_UnitsConscripted [NUM1:unit has:units have] been drafted for our war with %s2_EnemyTeamName!</English>
+    <German>Unsere Leute haben den Ruf des Mutterlandes geh&#246;rt! %d1_UnitsConscripted [NUM1:unit has:units have] wurden f&#252;r unseren Krieg mit %s2_EnemyTeamName entworfen!</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PLOT_CULTURE_FLIPS_LOST</Tag>
+		<English>A part of our territory has been lost to the %s1_CivName due to cultural pressure!</English>
+		<German>Ein Teil unseres Territoriums ist aufgrund kulturellen Drucks an %s1_CivName verloren gegangen!</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PLOT_CULTURE_FLIPS_LOST_BONUS</Tag>
+		<English>%s1_BonusName has been lost to the %s2_CivName due to cultural pressure!</English>
+		<German>%s1_BonusName ist aufgrund kulturellen Drucks an %s2_CivName verloren gegangen!</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PLOT_CULTURE_FLIPS_WON</Tag>
+		<English>We have gained territory from the %s1_CivName due to cultural pressure!</English>
+		<German>Aufgrund des kulturellen Drucks haben wir von %s1_CivName Territorium gewonnen!</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_MISC_PLOT_CULTURE_FLIPS_WON_BONUS</Tag>
+		<English>We gained %s1_BonusName from the %s2_CivName due to cultural pressure!</English>
+		<German>Wir haben %s1_BonusName vom %s2_CivName aufgrund kulturellen Drucks erhalten!</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ROUTE_EFFECT</Tag>
+		<English>[LINK=literal]%s1_RouteName[\LINK]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TECH_EFFECT</Tag>
+		<English>[LINK=literal]%s1_CivicName[\LINK]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_TRAIT_EFFECT</Tag>
+		<English>[LINK=literal]%s1_TraitName[\LINK]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_WITH_IRRIGATION_QUALIFIER</Tag>
+		<English>(with Irrigation)</English>
+    <German>(mit Bew&#228;sserung)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_WITH_IRRIGATION_WITH_TECH</Tag>
+		<English>[SPACE]with Irrigation and [LINK=%s1_TechType][COLOR_TECH_TEXT]%s2_TechName[COLOR_REVERT][\LINK]</English>
+    <German>[SPACE]mit Bew&#228;sserung und [LINK=%s1_TechType][COLOR_TECH_TEXT]%s2_TechName[COLOR_REVERT][\LINK]</German>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_MISC_YOU_POP_REDUCED_TO</Tag>
+    <English>The population of %s2 was reduced to %d3 by enemy %s1!</English>
+    <German>Die Bev&#246;lkerung von %s2 wurde durch feindliche %s1 auf %d3 reduziert!</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_MISC_YOU_ROUTE_WAS_DESTROYED</Tag>
+    <English>A %s1_RouteName has been destroyed by a %s3_civ_adjective %s2_UnitName!</English>
+    <German>Eine Modernisierung %s1_RouteName wurde zerst&#246;rt - %s2_UnitName (%s3_civ_adjective)!</German></TEXT>
+	  <TEXT>
+    <Tag>TXT_KEY_MISC_YOU_UNIT_DESTROYED_ROUTE</Tag>
+    <English>Your %s1_UnitName has destroyed a %s2_RouteName!</English>
+    <German>Eure Einheit %s1_UnitName hat eine Modernisierung %s2_RouteName zerst&#246;rt!</German></TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_ROUTE</Tag>
+    <English>Your %s1_UnitName has failed to destroy the %s2_RouteName!</English>
+    <German>Eurer Einheit %s1_UnitName ist es nicht gelungen, die Modernisierung %s2_RouteName zu zerst&#246;ren!</German></TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NEW_LEADER</Tag>
+		<English>%s1_LeaderName now leads the %s2_CivName!</English>
+		<German>%s1_LeaderName f&#252;hrt jetzt den %s2_CivName an!</German>
+	</TEXT>	
+  <TEXT>
+    <Tag>TXT_KEY_NUCLEAR_WINTER_UNHEALTHINESS</Tag>
+    <English>+%d1_Change[ICON_UNHEALTHY]: "We feel the effects of nuclear winter!"</English>
+    <German>+%d1_Change[ICON_UNHEALTHY]: "Wir sp&#252;ren die Auswirkungen des nuklearen Winters!"</German>
+  </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NUM_CITIES_MAINT_PERCENT</Tag>
+		<English>[ICON_BULLET]%d1_Percent%% maintenance costs from number of cities</English>
+    <German>[ICON_BULLET]%d1_Percent%% Unterhaltskosten wegen Anzahl der St&#228;dte</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PER_CITY_RESEARCH_COST_MODIFIER</Tag>
+		<English>[ICON_BULLET]%d1_Modifier%% increased research cost per city</English>
+    <German>[ICON_BULLET]%d1_Modifier%% erh&#246;ht Forschungskosten pro Stadt</German>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_PLOT_NUCLEAR_WINTER_EFFECT</Tag>
+    <English>Nuclear winter effect</English>
+    <German>Nuklearer Wintereffekt</German>
+  </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_KOMINTERN_ELECTION</Tag>
+		<English>As the chairman of the Communist International, you can choose a Resolution to put forward for a vote.</English>
+		<German>Als Vorsitzender der Kommunistischen Internationale k&#246;nnen Sie eine Resolution ausw&#228;hlen, die zur Abstimmung vorgelegt wird.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRODUCES</Tag>
+		<English>Produces[SPACE]</English>
+		<German>Produziert[SPACE]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RESEARCH_PERCENT</Tag>
+		<English>[ICON_BULLET]%d1_Percent%% research costs</English>
+    <German>[ICON_BULLET]%d1_Percent%% Forschungskosten</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STARTING_FREE_UNITS</Tag>
+		<English>[ICON_BULLET]Free support for %d1_Units units</English>
+    <German>[ICON_BULLET]Freie Unterhaltskosten f&#252;r %d1_Units Einheiten</German>
+	</TEXT>
+ 	<TEXT>
+		<Tag>TXT_KEY_START_WARNING1</Tag>
+		<English>WARNING: You have selected over twice the recommended player count for this map size. Since some game calculations increase in multiplicative manner from the number of civs, this will likely adversely affect your performance, especially later on. The mod was also not balanced with such a high number of active civs in mind, and as such you may encountered severe balance issues.</English>
+		<German>WARNUNG: Sie haben mehr als die doppelte empfohlene Spieleranzahl f&#252;r diese Kartengr&#246;&#223;e ausgew&#228;hlt. Da einige Spielberechnungen multiplikativ mit der Anzahl der Zivilisationen zunehmen, wird sich dies wahrscheinlich negativ auf Ihre Leistung auswirken, insbesondere sp&#228;ter. Das Mod wurde au&#223;erdem nicht f&#252;r eine so hohe Anzahl aktiver Zivilisationen ausbalanciert, sodass Sie m&#246;glicherweise auf schwerwiegende Balanceprobleme sto&#223;en.</German>
+	</TEXT>	
+ 	<TEXT>
+		<Tag>TXT_KEY_START_WARNING2</Tag>
+		<English>WARNING: you have selected too few civilizations for this map size without any method (barbarian civ or revolutions) for spawning more. This might negatively affect your game's balance.</English>
+		<German>WARNUNG: Sie haben f&#252;r diese Kartengr&#246;&#223;e zu wenige Zivilisationen ausgew&#228;hlt, ohne dass eine Methode (Barbaren-Zivilisation oder Revolutionen) zum Erzeugen weiterer Zivilisationen vorhanden ist. Dies k&#246;nnte sich negativ auf die Spielbalance auswirken.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_START_WARNING3</Tag>
+		<English>WARNING: both Tech Trading and Tech Transfer custom options were turned off for this game. The game currently has no enabled means of spreading tech progress between civilizations, and this will potentially affect the balance in unpredictable ways. It is recommended to turn on Tech Transfer.</English>
+		<German>WARNUNG: Sowohl der Technologiehandel als auch der Technologietransfer wurden f&#252;r dieses Spiel deaktiviert. Das Spiel bietet derzeit keine M&#246;glichkeit, den technischen Fortschritt zwischen Zivilisationen zu verbreiten. Dies kann das Gleichgewicht auf unvorhersehbare Weise beeinflussen. Es wird empfohlen, den Technologietransfer zu aktivieren.</German>
+	</TEXT>	
+ 	<TEXT>
+		<Tag>TXT_KEY_START_WARNING_CRITICAL1</Tag>
+		<English>CRITICAL WARNING: both Tech Trading and Tech Transfer custom options were turned on for this game. These two mechanics were not designed to work with each other. It is highly recommended to restart with Tech Trading switched off. The mod was balanced to be played with Tech Trading turned off and Tech Transfer turned on.</English>
+		<German>KRITISCHE WARNUNG: F&#252;r dieses Spiel wurden sowohl die benutzerdefinierten Optionen f&#252;r Tech Trading als auch f&#252;r Tech Transfer aktiviert. Diese beiden Mechanismen sind nicht f&#252;r die Zusammenarbeit konzipiert. Es wird dringend empfohlen, den Mod mit deaktiviertem Tech Trading neu zu starten. Der Mod wurde so ausbalanciert, dass er mit deaktiviertem Tech Trading und aktiviertem Tech Transfer gespielt werden kann.</German>
+	</TEXT>	
+ 	<TEXT>
+		<Tag>TXT_KEY_START_WARNING_CRITICAL2</Tag>
+		<English>CRITICAL WARNING: Pick Religion custom game option is on. It is not normally selectable in this mod and should be off by default. It is recommended you restart another mod or vanilla game you were playing before and deselect it before restarting this mod, as it seems to be a case of custom game options being incorrectly inherited from another mod or vanilla game. The religions in this mod were balanced without the possibility to use this option in mind, and it might lead to extremely unbalanced results.</English>
+		<German>KRITISCHE WARNUNG: Die Option "Religion ausw&#228;hlen" ist aktiviert. Sie ist in diesem Mod normalerweise nicht w&#228;hlbar und sollte standardm&#228;&#223;ig deaktiviert sein. Es wird empfohlen, einen anderen Mod oder ein Vanilla-Spiel, das Sie zuvor gespielt haben, neu zu starten und die Option vor dem Neustart dieses Mods zu deaktivieren, da es sich anscheinend um einen Fall handelt, in dem benutzerdefinierte Spieloptionen f&#228;lschlicherweise von einem anderen Mod oder Vanilla-Spiel &#252;bernommen wurden. Die Religionen in diesem Mod wurden ohne die M&#246;glichkeit, diese Option zu verwenden, ausbalanciert, was zu extrem unausgewogenen Ergebnissen f&#252;hren kann.</German>
+	</TEXT>	
+ 	<TEXT>
+		<Tag>TXT_KEY_START_WARNING_CRITICAL3</Tag>
+		<English>CRITICAL WARNING: You have selected almost all available player slots while turning on Revolutions. Revolutions component REQUIRES several (preferably over 10) free slots to be available for spawning new civilizations, otherwise it will fail, potentially producing game-breaking errors.</English>
+		<German>KRITISCHE WARNUNG: Sie haben beim Aktivieren von Revolutions fast alle verf&#252;gbaren Spielerpl&#228;tze ausgew&#228;hlt. Die Revolutionskomponente ERFORDERT mehrere (vorzugsweise &#252;ber 10) freie Pl&#228;tze, um neue Zivilisationen zu erschaffen. Andernfalls schl&#228;gt sie fehl und kann zu spielentscheidenden Fehlern f&#252;hren.</German>
+	</TEXT>		
+ 	<TEXT>
+		<Tag>TXT_KEY_START_WARNING_SEVERE1</Tag>
+		<English>SEVERE WARNING: You have selected a very high number of available player slots while turning on Revolutions. Revolutions component REQUIRES several (preferably over 10) free slots to be available for spawning new civilizations, otherwise it will fail, potentially producing game-breaking errors, and the few slots left to it might not be enough</English>
+		<German>WICHTIGE WARNUNG: Sie haben beim Aktivieren von Revolutions eine sehr hohe Anzahl verf&#252;gbarer Spielerpl&#228;tze ausgew&#228;hlt. Die Revolutionskomponente ERFORDERT mehrere (vorzugsweise &#252;ber 10) freie Pl&#228;tze, um neue Zivilisationen zu erschaffen. Andernfalls schl&#228;gt sie fehl, was m&#246;glicherweise zu spielentscheidenden Fehlern f&#252;hrt, und die wenigen verbleibenden Pl&#228;tze reichen m&#246;glicherweise nicht aus.</German>
+	</TEXT>	
+ 	<TEXT>
+		<Tag>TXT_KEY_START_WARNING_SEVERE2</Tag>
+		<English>SEVERE WARNING: You have selected a very high number of starting civilizations. Since some game calculations increase in multiplicative manner from the number of civs, this will likely adversely affect your performance, especially later on. The mod was also not balanced with such a high number of active civs in mind, and as such you may encountered severe balance issues.</English>
+		<German>WICHTIGE WARNUNG: Sie haben eine sehr hohe Anzahl an Startzivilisationen ausgew&#228;hlt. Da einige Spielberechnungen multiplikativ mit der Anzahl der Zivilisationen zunehmen, wird sich dies wahrscheinlich negativ auf Ihre Leistung auswirken, insbesondere sp&#228;ter. Das Mod wurde au&#223;erdem nicht f&#252;r eine so hohe Anzahl aktiver Zivilisationen ausbalanciert, sodass Sie m&#246;glicherweise auf schwerwiegende Balanceprobleme sto&#223;en.</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_PROFIT_PERCENT</Tag>
+		<English>[ICON_BULLET]%d1_Percent%% trade profit</English>
+    <German>[ICON_BULLET]%d1_Percent%%Handelsgewinn</German>
+	</TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNOWNED_TILES_PER_BARBARIAN_CITY</Tag>
+    <English>[ICON_BULLET]Barbarian city density: 1 per %d1_Tiles</English>
+	<German>[ICON_BULLET]Barbarenstadtdichte: 1 pro %d1_Tiles</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNOWNED_TILES_PER_BARBARIAN_UNIT</Tag>
+    <English>[ICON_BULLET]Barbarian unit density: 1 per %d1_Tiles</English>
+	<German>[ICON_BULLET]Barbareneinheitendichte: 1 pro %d1_Tiles</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNOWNED_TILES_PER_GAME_ANIMAL</Tag>
+    <English>[ICON_BULLET]Animal density: 1 per %d1_Tiles</English>
+	<German>[ICON_BULLET]Tierdichte: 1 pro %d1_Tiles</German>
+  </TEXT>
+  <TEXT>
+    <Tag>TXT_KEY_UNOWNED_WATER_TILES_PER_BARBARIAN_UNIT</Tag>
+    <English>[ICON_BULLET]Barbarian boat density: 1 per %d1_Tiles</English>
+	<German>[ICON_BULLET]Barbarenbootedichte: 1 pro %d1_Tiles</German>
+  </TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VICTORY_DIPLOMATIC_NOT</Tag>
+		<English>Not a Diplomatic Victory source!</English>
+		<French>N'est pas une source de Victoire Diplomatique!</French>
+		<German>Keine Quelle diplomatischer Sieg!</German>
+		<Italian>Non una fonte di Vittoria Diplomatica!</Italian>
+		<Spanish>No es una fuente de Victoria Diplom&#225;tica!</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_WAR_WEARINESS_MOD</Tag>
+		<English>[ICON_BULLET]%D1_WarWearMod%% War [ICON_UNHAPPY]</English>
+		<German>[ICON_BULLET]%D1_WarWearMod%% [ICON_UNHAPPY] wegen Krieg</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WORKER_SPEED_MODIFIER_FASTER</Tag>
+		<English>[ICON_BULLET]Workers Build Improvements %d1_Mod%% Faster</English>
+		<German>[ICON_BULLET]Bautrupps errichten Modernisierungen %d1_Mod%% schneller</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WORKER_SPEED_MODIFIER_SLOWER</Tag>
+		<English>[ICON_BULLET]Workers Build Improvements %d1_Mod%% Slower</English>
+    <German>[ICON_BULLET]Arbeiter bauen Modernisierungen %d1_Mod%% langsamer</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_YIELD_CHANGE_FROM</Tag>
+		<English>[ICON_BULLET]%D1_Change%F2_Icon from[SPACE]</English>
+		<German>[ICON_BULLET]%D1_Change%F2_Icon durch die Modernisierung[SPACE]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DENIAL_NOT_ALLIED</Tag>
+		<English>"We haven't been allied or shared a war for long enough."</English>
+		<French>"Nous n'avons pas sign&#233; de pacte de d&#233;fense ou combattu ensemble depuis assez longtemps.'"</French>
+		<German>"Wir haben lange genug kein Verteidigungsb&#252;ndnis geschlossen oder sind gemeinsam in den Krieg gezogen."</German>
+		<Italian>"Non abbiamo avuto un'alleanza difensiva o combattuto una guerra insieme da troppo tempo."</Italian>
+		<Spanish>"No hemos firmado un acuerdo de protecci&#243;n ni guerreado el tiempo suficiente."</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_TARGET_STEAL_TREASURY</Tag>
+		<English>%d1[ICON_GOLD] has been looted from our state treasury by enemy infiltrators!</English>
+		<French>>%d1[ICON_GOLD] a &#233;t&#233; pill&#233;e de notre tr&#233;sor par des ennemis infiltr&#233;s !</French>
+		<German>%d1[ICON_GOLD] wurde aus unserem Staatsschatz von feindliche Spionen erbeutet!</German>
+		<Italian>Infiltrati nemici hanno rubato %d1[ICON_GOLD] dal nostro tesoro di stato!</Italian>
+		<Spanish>&#161;Los enemigos infiltrados han saqueado %d1[ICON_GOLD] de nuestro tesoro!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCIAL_ADVISOR_INFLATION</Tag>
+		<English>Total Inflation</English>
+		<French>Total Inflation</French>
+		<German>Totale Inflation</German>
+		<Italian>Total Inflation</Italian>
+		<Spanish>Total Inflation</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INVISIBLE_SPY</Tag>
+		<English>Spies</English>
+		<French>
+			<Text>Spies</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</French>
+		<German>
+			<Text>Spione</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Spies</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Spies</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_DEFENSIVE_PACT</Tag>
+		<English>%D1: "Our Alliance proves that we are close friends."</English>
+		<French>%D1 : "Notre pacte de d&#233;fense prouve la solidit&#233; de notre amiti&#233;."</French>
+		<German>%D1: "Unser Verteidigungsb&#252;ndnis unterstreicht unsere freundschaftliche Verbundenheit."</German>
+		<Italian>%D1: "La nostra alleanza difensiva dimostra che siamo buoni amici."</Italian>
+		<Spanish>%D1: "Nuestro acuerdo de protecci&#243;n demuestra que somos muy amigos."</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_RIVAL_DEFENSIVE_PACT</Tag>
+		<English>%D1: "We are upset that you are allied to our rivals."</English>
+		<French>%D1 : "Nous sommes contrari&#233;s d'apprendre que vous avez sign&#233; un pacte de d&#233;fense avec nos ennemis."</French>
+		<German>%D1: "Wir sch&#228;tzen es gar nicht, dass Ihr Verteidigungsb&#252;ndnisse mit unseren Gegnern schlie&#223;t!"</German>
+		<Italian>%D1: "Siamo sconvolti dal fatto che tu abbia firmato alleanze difensive con i nostri rivali."</Italian>
+		<Spanish>%D1: "Nos trastorna que hay&#225;is firmado acuerdos de protecci&#243;n con nuestros rivales."</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_DEFENSIVE_PACT</Tag>
+		<English>Alliance</English>
+		<French>Pacte de d&#233;fense</French>
+		<German>Verteidigungsb&#252;ndnis</German>
+		<Italian>Alleanza difensiva</Italian>
+		<Spanish>Acuerdo de protecci&#243;n</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ENABLES_DEFENSIVE_PACTS</Tag>
+		<English>[ICON_BULLET]Enables Alliances</English>
+		<French>[ICON_BULLET]Permet les pactes de d&#233;fense</French>
+		<German>[ICON_BULLET]Erm&#246;glicht Verteidigungsb&#252;ndnisse</German>
+		<Italian>[ICON_BULLET]Abilita le alleanze difensive</Italian>
+		<Spanish>[ICON_BULLET]Permite los acuerdos de protecci&#243;n</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_GREATPEOPLE_FINAL</Tag>
+		<English>Final Great Person Rate = +%s1[ICON_GREATPEOPLE]</English>
+		<French>Taux final Personnage illustre = +%s1[ICON_GREATPEOPLE]</French>
+		<German>Endg&#252;ltiger Wert f&#252;r Gro&#223;e Pers&#246;nlichkeiten = +%s1[ICON_GREATPEOPLE]</German>
+		<Italian>Ritmo finale dei Grandi Personaggi = +%s1[ICON_GREATPEOPLE]</Italian>
+		<Spanish>Tasa final de grandes personajes = +%s1[ICON_GREATPEOPLE]</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_NO_RANDOM_LEADERS</Tag>
+		<English>Leave preset leaders</English>
+		<German>Belasse die voreingestellten F&#252;hrungslinien</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_NUCLEAR_WINTER_DECREASE</Tag>
+		<English>As radioactive dust gradually settles down, the effects of the nuclear winter on the [ICON_FOOD] production decrease</English>
+		<German>W&#228;hrend sich radioaktiver Staub allm&#228;hlich ablagert, nehmen die Auswirkungen des nuklearen Winters auf die [ICON_FOOD]-Produktion ab</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_NUCLEAR_WINTER_INCREASE</Tag>
+		<English>Clouds of radioactive dust block the sun, decreasing [ICON_FOOD] production!</English>
+		<German>Wolken aus radioaktivem Staub blockieren die Sonne und verringern die [ICON_FOOD]-Produktion!</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_TOP_CITIES_SCREEN_NATIONAL_WONDERS</Tag>
+		<English>Limited Buildings</English>
+		<French>
+			<Text>Merveilles nationales</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</French>
+		<German>
+			<Text>Nationale Wunder</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Meraviglie Nazionali</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Maravillas nacionales</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_DEFENSIVE_PACT</Tag>
+		<English>An Alliance - Each Party Agrees to Automatically Declare War if the Other Party is Attacked by or Attacks a Third Party</English>
+		<French>Pacte d'assistance mutuelle : chaque partie accepte de d&#233;clarer automatiquement la guerre si l'autre est attaqu&#233;e (remarque : ce pacte est automatiquement annul&#233; si l'une des civilisations d&#233;clare la guerre &#224; une troisi&#232;me).</French>
+		<German>Ein Verteidigungsb&#252;ndnis - Beide Parteien stimmen zu, den Angreifern der anderen Partei automatisch den Krieg zu erkl&#228;ren. (Hinweis: Dieses B&#252;ndnis wird automatisch hinf&#228;llig, wenn eine der beiden Zivilisationen einer dritten Partei den Krieg erkl&#228;rt.)</German>
+		<Italian>Un patto di protezione reciproca: ogni civilt&#224; accetta di dichiarare automaticamente guerra se la civilt&#224; alleata viene attaccata (Nota: il patto viene automaticamente annullato se una delle due civilt&#224; dichiara guerra a una terza nazione.)</Italian>
+		<Spanish>Un acuerdo de protecci&#243;n mutua: cada parte accede a declarar autom&#225;ticamente la guerra si alguien ataca a la otra (nota: este pacto queda revocado autom&#225;ticamente si cualquier parte le declara la guerra a un tercero).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_DEFENSIVE_PACT_STRING</Tag>
+		<English>Alliance</English>
+		<French>
+			<Text>Pacte de d&#233;fense</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Verteidigungsb&#252;ndnis</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Alleanza difensiva</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Acuerdo de protecci&#243;n</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_ROUTE_MOD_FOREIGN_TRAITS</Tag>
+		<English>%D1%%: for Foreign Trade (from Traits)</English>
+		<German>%D1%%: f&#252;r Au&#223;enhandel (aus Eigenschaften)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TERRAIN_TURN_DAMAGE</Tag>
+		<English>[NEWLINE][ICON_BULLET]%D1%% damage/turn</English>
+		<German>[NEWLINE][ICON_BULLET]%D1%% Schaden/Runde</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TERRAIN_TURN_HEALING</Tag>
+		<English>[NEWLINE][ICON_BULLET]%D1%% healing/turn</English>
+		<German>[NEWLINE][ICON_BULLET]%D1%% Heilung/Runde</German>
+	</TEXT>
+
+</Civ4GameText>

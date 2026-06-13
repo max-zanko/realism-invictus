@@ -19136,7 +19136,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_TRIREME_MIDDLE_EAST</Description>
-			<Civilopedia>CHANGED_TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_TRIREME_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -19343,7 +19343,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_TRIREME_MEDITERRANEAN</Description>
-			<Civilopedia>CHANGED_TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_TRIREME_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -19757,7 +19757,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_TRIREME_MESO_AMERICA</Description>
-			<Civilopedia>CHANGED_TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_TRIREME_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -20181,7 +20181,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_TRIREME_NORDIC</Description>
-			<Civilopedia>CHANGED_TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_TRIREME_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -20388,7 +20388,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_TRIREME_ASIAN</Description>
-			<Civilopedia>CHANGED_TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_TRIREME_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -20595,7 +20595,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_TRIREME_EGYPT</Description>
-			<Civilopedia>CHANGED_TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_TRIREME_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>
@@ -21873,7 +21873,7 @@
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
 			<Description>TXT_KEY_UNIT_TRIREME_BARBARIAN</Description>
-			<Civilopedia>CHANGED_TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_UNIT_TRIREME_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_TRIREME_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<bAnimal>0</bAnimal>

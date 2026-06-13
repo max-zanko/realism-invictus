@@ -818,7 +818,13 @@ class CvVictoryScreen:
 		screen.appendListBoxStringNoUpdate(szSettingsTable, " ", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 		#screen.appendListBoxStringNoUpdate(szSettingsTable, localText.getText("TXT_KEY_SETTINGS_DIFFICULTY", (gc.getHandicapInfo(activePlayer.getHandicapType()).getTextKey(), )), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 		# K-Mod. In multiplayer games, show both the game difficulty and the player difficulty
-		if activePlayer.getHandicapType() == gc.getGame().getHandicapType():
+		# MOD - START - Flexible Difficulty
+		if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_FLEXIBLE_DIFFICULTY) and activePlayer.getFlexibleDifficultyDelta() != 0:
+			iCurrentHandicap = activePlayer.getHandicapType()
+			iStartingHandicap = iCurrentHandicap - activePlayer.getFlexibleDifficultyDelta()
+			screen.appendListBoxStringNoUpdate(szSettingsTable, localText.getText("TXT_KEY_SETTINGS_DIFFICULTY_FLEXIBLE", (gc.getHandicapInfo(iStartingHandicap).getTextKey(), gc.getHandicapInfo(iCurrentHandicap).getTextKey())), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+		elif activePlayer.getHandicapType() == gc.getGame().getHandicapType():
+		# MOD - END - Flexible Difficulty
 			screen.appendListBoxStringNoUpdate(szSettingsTable, localText.getText("TXT_KEY_SETTINGS_DIFFICULTY", (gc.getHandicapInfo(activePlayer.getHandicapType()).getTextKey(), )), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 		else:
 			szBuffer = "%s :\n  %s (%s) / %s (%s)" % (localText.getText("TXT_KEY_PITBOSS_DIFFICULTY", ()), gc.getHandicapInfo(activePlayer.getHandicapType()).getText(), localText.getText("TXT_KEY_MAIN_MENU_PLAYER", ()), gc.getHandicapInfo(gc.getGame().getHandicapType()).getText(), localText.getText("TXT_KEY_OPTIONS_GAME", ()))

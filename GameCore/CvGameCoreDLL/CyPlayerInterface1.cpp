@@ -383,6 +383,9 @@ void CyPlayerPythonInterface1(python::class_<CyPlayer>& x)
 
 		.def("getID", &CyPlayer::getID, "int ()")
 		.def("getHandicapType", &CyPlayer::getHandicapType, "int ()")
+		// MOD - START - Flexible Difficulty
+		.def("getFlexibleDifficultyDelta", &CyPlayer::getFlexibleDifficultyDelta, "int ()")
+		// MOD - END - Flexible Difficulty
 		.def("getCivilizationType", &CyPlayer::getCivilizationType, "int ()")
 		.def("getLeaderType", &CyPlayer::getLeaderType, "int ()")
 		.def("getPersonalityType", &CyPlayer::getPersonalityType, "int ()")

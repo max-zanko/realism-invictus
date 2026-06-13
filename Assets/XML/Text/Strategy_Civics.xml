@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by  () -->
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Objects -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ANIMISM_STRATEGY</Tag>
+		<English>Extra health and production from jungle tiles, at the cost of not being able to run a religion or construct pagan temples.</English>
+		<German>Mehr Gesundheit und Produktion von Dschungelfeldern, es kann jedoch keiner Religion gefolgt werden und keine heidnischen Tempel gebaut werden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_ARISTOCRACY_STRATEGY</Tag>
+		<English>Allows for specialisation of two non-capital cities (three with Heraldry) via noble families. The families may give economic or military benefits, with the possible options depending on the civilization. Furthermore, enables training of knights and foot knights and drafting of one unit per turn.</English>
+		<German>Erm&#246;glicht die Spezialisierung zweier St&#228;dte (au&#223;er der Hauptstadt; drei mit Heraldik) mittels Adelsfamilien. Die Adelsfamilien k&#246;nnen wirtschaftliche oder milit&#228;rische Vorteile bringen, wobei die m&#246;glichen Optionen von der Zivilisation abh&#228;ngen. Au&#223;erdem k&#246;nnen Ritter sowie abgesessene Ritter ausgebildet werden und eine Einheit pro Runde einberufen werden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_AUTOCRACY_STRATEGY</Tag>
+		<English>A government civic that focuses on maintaining a large empire and military. In this mod, it encompasses all forms of absolute monarchy, as opposed to Monarchy civic that represents monarchies where the monarch's power is checked.</English>
+		<German>Eine Regierungs-Staatsform, die auf die Aufrechterhaltung eines gro&#223;en Reiches und Milit&#228;rs ausgerichtet ist. In RI umfasst dies alle Formen absoluter Monarchie, im Gegensatz zur Monarchie-Regierungsform, bei der der Monarch in seiner Machtaus&#252;bung eingeschr&#228;nkt ist.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CASTE_SYSTEM_STRATEGY</Tag>
+		<English>More production and happiness in the cities that share your religion, at a cost of slower GP birth rate.</English>
+		<German>Erh&#246;ht die Produktion und Zufriedenheit in allen St&#228;dten, welche der Staatsreligion folgen, jedoch bei reduzierter Geburtsrate an gro&#223;en Pers&#246;nlichkeiten.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CIVIL_RELIGION_STRATEGY</Tag>
+		<English>With a State Religion, boosts production of buildings. Espionage capacities are increased, and priests yield an extra hammer, but causes unhappiness from foreign religions.</English>
+		<German>Mit einer Staatsreligion wird die Produktion von Geb&#228;uden beschleunigt. Spionage wird erh&#246;ht und Priester geben einen zus&#228;tzlichen Hammer, aber fremde Religionen f&#252;hren zu Ungl&#252;cklichkeit.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CIVIL_SERVICE_STRATEGY</Tag>
+		<English>Increases the production of your cities. Later, a further increase in productions is possible with local bureaucracies, and the development of new cities can be accelerated with civil servants.</English>
+		<German>Erh&#246;ht die Produktion Ihrer St&#228;dte. Sp&#228;ter kann die Produktion mittels lokaler B&#252;rokratie weiter erh&#246;ht werden und die Entwicklung neuer St&#228;dte durch Regierungsbeamte beschleunigt werden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_COLLECTIVISM_STRATEGY</Tag>
+		<English>Can draft a lot of units every turn, significantly reduced war weariness and additional espionage from informants, but reduced culture and great person points.</English>
+		<German>Erm&#246;glich die Einberufung vieler Einheiten, reduziert die Kriegsm&#252;digkeit signifikant und erh&#246;ht die von Informanten erhaltenen Spionagepunkte, aber reduziert Kultur und die Rate an gro&#223;en Pers&#246;nlichkeiten.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_CULT_OF_PERSONNALITY_STRATEGY</Tag>
+		<English>Lots of happiness from different buildings, but no state religion and unhappiness for any religion. Unlimited informants and reduced war weariness via propaganda towers.</English>
+		<German>Viel Zufriedenheit von verschiedenen Geb&#228;ude, aber keine Staatsreligion und jede Religion f&#252;hrt zu Unzufriedenheit. Unbegrenzt viele Informaten und reduzierte Kriegsm&#252;digkeit mit Propagandat&#252;rmen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DEMOCRACY_STRATEGY</Tag>
+		<English>A government civic that focuses on maintaining a large empire and economic growth, providing happiness and health to all cities. Greater economic benefits than Monarchy, but war weariness is slightly higher. Later on allows a choice between a federal or a centralist constitution for further specialisation.</English>
+		<German>Eine Regierungs-Staatsform, die auf die Aufrechterhaltung eines gro&#223;en Reiches und wirtschaftliches Wachstum ausgerichtet ist. Liefert zus&#228;tzliche Zufriedenheit und Gesundheit in allen St&#228;dten. Gr&#246;&#223;ere wirtschaftliche Vorteile als bei Monarchie, aber leicht h&#246;here Kriegsm&#252;digkeit. Sp&#228;ter kann mittels einer zentralen oder f&#246;deralen Verfassung eine weitere Spezialisierung gew&#228;hlt werden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_DICTATORSHIP_STRATEGY</Tag>
+		<English>A government civic well-suited for modern warfare and controlling extensive empires. Provides happiness from military garrisons and additional production of military units as well as reduced unit upkeep.</English>
+		<German>Eine Regierungs-Staatsform, welche gut f&#252;r moderne Kriegsf&#252;hrung und die Kontrolle ausgedehnter Reiche geeignet ist. Liefert Zufriedenheit durch stationierte Milit&#228;reinheiten, erh&#246;hte Produktion von Milit&#228;reinheiten und freien Unterhalt f&#252;r zus&#228;tzliche Einheiten, aber reduziert die Rate an gro&#223;en Pers&#246;nlichkeiten.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_FORCED_LABOR_STRATEGY</Tag>
+		<English>These modern slaves boost your production in mines and quarries and increase the improvement construction rate. Labour Camps provide a reduction in war weariness and further increase the production of craftsmen. Population can be sacrificed to rush production instead of using cash and all cities suffer from extra unhealth.</English>
+		<German>Diese modernen Sklaven erh&#246;hen Ihre Produktion in Minen und Steinbr&#252;chen und der Gel&#228;ndeausbau ist beschleunigt. Arbeitslager reduzieren die Kriegsm&#252;digkeit und geben Handwerkern eine weitere Produktionssteigerung. Allerdings muss statt Geld f&#252;r die Produktionsbeschleunigung Bev&#246;lkerung geopfert werden und alle St&#228;dte leiden an erh&#246;hter Krankheit.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_FREE_COMMONERS_STRATEGY</Tag>
+		<English>An extra hammer from craftsmen, faster town growth and additional commerce from villages and towns.</English>
+		<German>Ein zus&#228;tzlicher Hammer von Handwerkern, schnelleres Wachstum von H&#252;tten und zus&#228;tzliches Einkommen von D&#246;rfern und Gemeinden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_FREE_MARKET_STRATEGY</Tag>
+		<English>An extra trade route in each city, trade route income is greatly increased, unlimited merchant slots.</English>
+		<German>Eine zus&#228;tzliche Handelsroute in jeder Stadt, Handelsrouteneinkommen ist stark erh&#246;ht und unbegrenzt viele H&#228;ndler k&#246;nnen eingestellt werden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_GUILD_STRATEGY</Tag>
+		<English>Craftsmen yield an extra hammer. Allows construction of the Guild Halls which add further hammers to sawmills, quarries and the cottage improvement line.</English>
+		<German>Handwerker liefern einen zus&#228;tzlichen Hammer. Erm&#246;glicht die Konstruktion von Gildenhallen, welche weitere H&#228;mmer f&#252;r S&#228;gewerke, Steinbr&#252;che und H&#252;tten (und die folgenden Stufen) liefern.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_LABOR_UNION_STRATEGY</Tag>
+		<English>Extra happiness and health in all cities. Mines and quarries provide less hammers, but towns provide extra hammers and commerce. Specialist yields can be improved like at Working Class, but craftsmen will cost a piece of gold to maintain. Causes unhappiness to those Civilization who don't follow this civic.</English>
+		<German>Zus&#228;tzliche Zufriedenheit und Gesundheit in allen St&#228;dten. Minen und Steinbr&#252;che liefern weniger H&#228;mmer, aber Gemeinden liefern zus&#228;tzliche H&#228;mmer und Einkommen. Die Ertr&#228;ge von Spezialisten k&#246;nnen wie bei Proletariat verbessert werden, aber Handwerker kosten dann eine Einheit Gold im Unterhalt. Verursacht Unzufriedenheit bei den B&#252;rgern der Zivilisationen, welche dieser Staatsform nicht folgen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MERCHANT_PRINCES_STRATEGY</Tag>
+		<English>Gives each city one more trade route, reduces maintenance costs from distance to palace and slightly improves your plantations and merchants.</English>
+		<German>Gibt jeder Stadt eine zus&#228;tzliche Handelsroute, reduziert die Unterhaltskosten durch Distanz zur Hauptstadt und verbessert Plantagen und H&#228;ndler geringf&#252;gig.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MILITANCY_STRATEGY</Tag>
+		<English>+2 experience points for new units in cities with the state religion, but significantly reduced research and culture. Allows creation of inquisitors to remove non-state-religions from your cities.</English>
+		<German>+2 Erfahrungspunkte f&#252;r neue Einheiten in St&#228;dten mit der Staatsreligion, aber reduziert die Forschung und Kultur stark. Erlaubt die Ausbildung von Inquisitoren, welche nicht-Staatsreligionen aus St&#228;dten entfernen k&#246;nnen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MONARCHY_STRATEGY</Tag>
+		<English>A government civic that focuses on maintaining a large empire and economic growth. In this mod, it encompasses all forms of limited monarchy, as opposed to Autocracy civic that represents monarchies where the monarch's power is unchecked. Examples include feudal, elective or constitutional monarchies.</English>
+		<German>Eine Regierungs-Staatsform, die auf die Aufrechterhaltung eines gro&#223;en Reiches und wirtschaftliches Wachstum ausgerichtet ist. In RI umfasst dies alle Formen begrenzter Monarchie, im Gegensatz zur Autokratie-Regierungsform, bei der der Monarch in seiner Machtaus&#252;bung nicht eingeschr&#228;nkt ist. Beispiele sind feudale Monarchien, Wahlmonarchien und konstitutionelle Monarchien. </German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_MONASTICISM_STRATEGY</Tag>
+		<English>Allow missionaries without monasteries and boosts your culture. Can later establish monastic orders for further small bonuses.</English>
+		<German>Erm&#246;glicht die Ausbildung von Missionaren ohne Kl&#246;ster und erh&#246;ht die Kulturpunkte. Sp&#228;ter k&#246;nnen M&#246;chsorden f&#252;r weitere kleine Boni gebaut werden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_OLIGARCHY_STRATEGY</Tag>
+		<English>A government civic focused on running an overextended empire, sacrificing some military and economic aspects. In this mod, it encompasses all instances where a civilization is historically represented by many independent entities - collections of city states, confederacies and leagues.</English>
+		<German>Eine Regierungs-Staatsform, welche sich auf den Unterhalt eines &#252;berdehnten Reiches, wof&#252;r milit&#228;rische und wirtschaftliche Aspekte zur&#252;ckgestellt werden.In RI umfasst dies alle F&#228;lle, in denen eine Zivilisation historisch durch mehrere, unabh&#228;ngige Gebilde repr&#228;sentiert wurde - Ansammlungen von Stadtstaaten, Konf&#246;rderationen und B&#252;nde.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PACIFISM_STRATEGY</Tag>
+		<English>Increases the generation of great persons, especially in cities with your state religion, but decreases military production and increases war weariness.</English>
+		<German>Erh&#246;ht die Rate an gro&#223;en Pers&#246;nlichkeiten, besonders in St&#228;dten mit der Staatsreligion, aber reduziert die Produktion von Milit&#228;reinheiten und erh&#246;ht die Kriegsm&#252;digkeit.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PASTORAL_NOMADISM_STRATEGY</Tag>
+		<English>Raising of livestock will boost the yields of your pastures, but lower the yield of your farms. Wonders are much more expensive to build.</English>
+		<German>Ein Fokus auf Viehzucht erh&#246;ht die Nahrungsproduktion von Weideland, aber verringert die Nahrungsproduktion von Farmen. Weltwunder sind erheblich teurer im Bau.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PLANNED_ECONOMY_STRATEGY</Tag>
+		<English>Strong focus on production over commerce, with extra hammers from sawmills, watermills and for military units. Craftsmen can gain extra hammers and/or food production from special economic initiatives, which can also make rushing of production much cheaper. The Comintern can be formed to organise the world revolution and modify the effects of this civic for everyone.</English>
+		<German>Starker Fokus auf Produktion statt Geld, mit zus&#228;tzlichen H&#228;mmern von S&#228;gewerken, Wasserm&#252;hlen und f&#252;r Milit&#228;reinheiten. Handwerker k&#246;nnen zus&#228;tzliche H&#228;mmer und/oder Nahrungsproduktion mittels spezieller &#246;konomischer Initiativen erhalten, welche ebenfalls die Beschleunigung von Produktion deutlich billiger machen. Die Komintern kann etabliert werden, um die Weltrevolution zu organisieren und die Effekte dieser Staatsform f&#252;r jeden zu modifizieren.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PLUTOCRACY_STRATEGY</Tag>
+		<English>Increased gold income in all cities via a series of income-boosting buildings and further increased gold income, espionage and production in the capital.</English>
+		<German>Erh&#246;htes Goldeinkommen in allen St&#228;dten mittels einer Reihen an speziellen Geb&#228;uden sowie zus&#228;tzlich erh&#246;htes Goldeinkommen, Spionage und Produktion in der Hauptstadt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PROLETARIAT_STRATEGY</Tag>
+		<English>An extra hammer from craftsmen, faster terrain improvement and settlements grow significantly faster. Later, specialist yields can be improved nationwide via a limited building.</English>
+		<German>Ein zus&#228;tzlicher Hammer von Handwerkern, schnellere Gel&#228;ndeverbesserungen und deutlich schnelleres Wachstum von H&#252;tten. Sp&#228;ter k&#246;nnen die Ertr&#228;ge von Spezialisten mittels eines limitierten Geb&#228;udes landesweit verbessert werden.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PROTECTIONISM_STRATEGY</Tag>
+		<English>No foreign trade routes, but doubled income from internal trade routes. Craftsmen gain one extra hammer and one gold, merchants and precious mines are improved.</English>
+		<German>Keine Au&#223;enhandelsrouten, aber das Einkommen aus Innenhandelsrouten ist verdoppelt. Handwerker geben einen zus&#228;tlichen Hammer sowie ein Gold, H&#228;ndler und Precious Mines (&#252;bersetzung???)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_REPRESENTATION_STRATEGY</Tag>
+		<English>Extra health, happiness and great people points in all cities. Can draft a moderate amount of units each turn, and all specialists gain an extra point of culture.</English>
+		<German>Zus&#228;tzliche Gesundheit, Zufriedenheit und gro&#223;e Pers&#246;nlichkeitspunkte in allen St&#228;dten. Eine moderate Anzahl an Einheiten kann jede Runde einberufen werden, und alle Spezialisten geben einen zus&#228;tlichen Kulturpunkt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_REPUBLIC_STRATEGY</Tag>
+		<English>A government civic focused on effectively running smaller empires, both economically and militarily. In this mod, it encompasses all forms of early governments not ruled as monarchies - be it Greek-style direct democracies, Venice-style merchant republics, or early federations.</English>
+		<German>Eine Regierungs-Staatsform, welche sich auf die effektive F&#252;hrung eines kleineren Reiches fokussiert, sowohl wirtschaftlich als auch milit&#228;risch. In RI umfasst dies alle Formen fr&#252;her Regierungen, welche nicht als Monarchien regiert wurden - ob direkte Demokratien im griechischen Stil, Handelsrepubliken im venezianischen Stil, oder fr&#252;he F&#246;rderationen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_RULEOFFEAR_STRATEGY</Tag>
+		<English>Unlike most initial civics, this one can be useful throughout the entire span of the game.</English>
+		<German>Anders als die meisten anf&#228;nglichen Staatsformen kann diese das ganze Spiel &#252;ber n&#252;tzlich sein.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SERFDOM_STRATEGY</Tag>
+		<English>Additional commerce and food from farms and faster terrain improvement, at a cost of revolt risk.</English>
+		<German>Zus&#228;tzliche Nahrung von Sklavenfarmen, Produktion von Minen und Einkommen von Plantagen mittels eines neuen Geb&#228;udes, zum Preis eines Revoltenrisikos.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SLAVERY_STRATEGY</Tag>
+		<English>Additional food from slave farms, production from mines and commerce from plantations via a new commercial building, at a cost of revolt risk.</English>
+		<German>Zus&#228;tzliche Nahrung von Sklavenfarmen, Produktion von Minen und Einkommen von Plantagen mittels eines neuen Geb&#228;udes, zum Preis eines Revoltenrisikos.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SOCIAL_JUSTICE_STRATEGY</Tag>
+		<English>Emphasises culture with +100% culture output and unlimited artists, but suffers from high war weariness. Additionally increases commerce from towns.</English>
+		<German>Fokus auf Kultur, mit einem +100% bonus auf Kulturpunkte und unbegrenz vielen K&#252;nstlern, aber leidet an hoher Kriegsm&#252;digkeit. Au&#223;erdem geben Gemeinden zus&#228;tzliches Einkommen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TRADITION_STRATEGY</Tag>
+		<English>Small bonus to culture, health and one experience point for new units. No outstanding bonuses, but able to complement other civics well due to its multi-faceted nature.</English>
+		<German>Ein kleiner Bonus zu Kultur und Gesundheit sowie ein Erfahrungspunkt f&#252;r neue Einheiten. Keine besonders hervorstehenden Boni, aber kann durch ihre vielf&#228;ltigen Effekte andere Staatsformen gut erg&#228;nzen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TRIBAL_UNION_STRATEGY</Tag>
+		<English>The most basic of government civics, to be abandoned at the earliest convenience.</English>
+		<German>Die grundlegendste Regierungs-Staatsform, sollte sobald wie m&#246;glich verlassen werden. </German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_WELFARE_STATE_STRATEGY</Tag>
+		<English>Provides huge amounts of health and happiness, but maintenance costs for cities are increased significantly and war weariness is high.</English>
+		<German>Liefert sehr hohe Mengen an Zufriedenheit und Gesundheit, aber die Unterhaltskosten von St&#228;dten sind deutlich erh&#246;ht und die Kriegsm&#252;digkeit ist extrem hoch.</German>
+	</TEXT>
+
+</Civ4GameText>

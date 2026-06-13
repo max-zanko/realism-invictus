@@ -861,11 +861,6 @@
 		<German>Rovaniemi</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_LAPPEENRANTA</Tag>
-		<English>Lappeenranta</English>
-		<German>Lappeenranta</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_VAASA</Tag>
 		<English>Vaasa</English>
 		<German>Vaasa</German>
@@ -2167,11 +2162,6 @@
 		<Tag>TXT_KEY_CITY_NAME_GURGANJ</Tag>
 		<English>Gurganj</English>
 		<German>Gurganj</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CITY_NAME_URGENCH</Tag>
-		<English>Urgench</English>
-		<German>Urgench</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JIZZAKH</Tag>

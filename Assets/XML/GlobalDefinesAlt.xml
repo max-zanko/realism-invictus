@@ -690,12 +690,16 @@
 		<iDefineIntVal>200</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>FLEXIBLE_DIFFICULTY_UPPER_PERCENT</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<DefineName>FLEXIBLE_DIFFICULTY_UPPER_MEDIAN_PERCENT</DefineName>
+		<iDefineIntVal>150</iDefineIntVal> <!-- difficulty rises when a civ's score reaches this percentage of the median score (runaway detection) -->
 	</Define>
 	<Define>
-		<DefineName>FLEXIBLE_DIFFICULTY_LOWER_PERCENT</DefineName>
-		<iDefineIntVal>50</iDefineIntVal>
+		<DefineName>FLEXIBLE_DIFFICULTY_LOWER_TOP_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal> <!-- difficulty drops when a civ's score falls to this percentage of the top score (fallen behind the leader) -->
+	</Define>
+	<Define>
+		<DefineName>FLEXIBLE_DIFFICULTY_AI_PERCENT_PER_STEP</DefineName>
+		<iDefineIntVal>10</iDefineIntVal> <!-- per-step cost modifier (percent) for AI players under Dynamic Difficulty (AI); one step is roughly one difficulty level -->
 	</Define>
 	<Define>
 		<DefineName>FLEXIBLE_DIFFICULTY_MAX_CHANGE_UP</DefineName>

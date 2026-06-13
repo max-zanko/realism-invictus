@@ -394,11 +394,6 @@
 		<German>Bevorzugte Staatsformen</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_PEDIA_FAV_RELIGION</Tag>
-		<English>Favorite Religion</English>
-		<German>Lieblingsreligion</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_PEDIA_DESCRIPTION</Tag>
 		<English>Description</English>
 		<German>Beschreibung</German>
@@ -407,11 +402,6 @@
 		<Tag>TXT_KEY_PEDIA_FILTER_PLAYABLE_ONLY</Tag>
 		<English>Playable Only</English>
 		<German>Nur spielbar</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_PEDIA_FAV_CIVIC_AND_RELIGION</Tag>
-		<English>Favorite Civic and Religion</English>
-		<German>Bevorzugte Staatsform und Religion</German>
 	</TEXT>
 	<!-- MOD - START - Tech Graph -->
 	<TEXT>
@@ -450,5 +440,108 @@
 		<Tag>TXT_KEY_PEDIA_IMPROVEMENTS_ENABLED</Tag>
 		<English>Improvements Enabled</English>
 		<German>Verbesserungen freigeschaltet</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_WORLD_NACIONAL_WONDERS</Tag>
+		<English>[ICON_STAR] World Wonder [ICON_SILVER_STAR] National Wonder</English>
+		<German>[ICON_STAR] Weltwunder [ICON_SILVER_STAR] Nationales Wunder</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_BONUS_APPEARANCE</Tag>
+		<English>Reveals</English>
+		<German>Enth&#252;llt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_BONUS_TRADE</Tag>
+		<English>Enables</English>
+		<German>Erlaubt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_FAV_RELIGION</Tag>
+		<English>Favorite Religion</English>
+		<German>Bevorzugte Religion</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_AI</Tag>
+		<English>Leader AI Personality</English>
+		<French>Leader AI Personality</French>
+		<German>F&#252;hrer KI Pers&#246;nlichkeit</German>
+		<Italian>Leader AI Personality</Italian>
+		<Spanish>Leader AI Personality</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CATEGORY_AID</Tag>
+		<English>Aid</English>
+		<German>Unterst&#252;tzungen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CATEGORY_CONCEPT_NEW</Tag>
+		<English>BTS Concepts</English>
+		<French>Conceptes BTS</French>
+		<German>Beyond the Sword-Konzepte</German>
+		<Italian>Concetti di BTS</Italian>
+		<Spanish>Conceptos BtS</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CATEGORY_DETRIMENTS</Tag>
+		<English>Detriments</English>
+		<German>Sch&#228;digungen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CATEGORY_GREAT_WONDERS</Tag>
+		<English>Great Wonders</English>
+		<French>Merveilles Mondiales</French>
+		<German>Weltwunder</German>
+		<Italian>Grandi Merav.</Italian>
+		<Spanish>Maravillas del Mundo</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CATEGORY_NATIONAL_WONDERS</Tag>
+		<English>Limited Buildings</English>
+		<French>Merveilles Nationales</French>
+		<German>Nationalwunder</German>
+		<Italian>Merav. Naz.</Italian>
+		<Spanish>Maravillas Nacionales</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CATEGORY_PROMOTION_TREE</Tag>
+		<English>Promotion Tree</English>
+		<French>Arborescence des Promotions</French>
+		<German>Bef&#246;rderungsbaum</German>
+		<Italian>Albero Promoz.</Italian>
+		<Spanish>&#193;rbol de ascensos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CATEGORY_UNIT_UPGRADES</Tag>
+		<English>Unit Upgrades</English>
+		<French>Am&#233;liorations des Unit&#233;s</French>
+		<German>Modernisierungen</German>
+		<Italian>Avanzamenti</Italian>
+		<Spanish>Modernizaciones</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_FAV_CIVIC_AND_RELIGION</Tag>
+		<English>Favorite Civic and Religion</English>
+		<French>Doctrine et Religion Pr&#233;f&#233;r&#233;e</French>
+		<German>Bevorzugte Staatsform und Religion</German>
+		<Italian>Forme di governo e Religioni preferite</Italian>
+		<Spanish>Principio y religi&#243;n favoritos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_POWER</Tag>
+		<English>Military Power: %d1</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIQUE_BUILDINGS</Tag>
+		<English>Unique Buildings</English>
+		<French>B&#226;timents Uniques</French>
+		<German>Einzigartige Geb&#228;ude</German>
+		<Italian>Edifici Unici</Italian>
+		<Spanish>Edificios &#218;nicos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_CATEGORY_STRATEGY</Tag>
+		<English>Strategy Guides</English>
+		<German>Strategien</German>
 	</TEXT>
 </Civ4GameText>

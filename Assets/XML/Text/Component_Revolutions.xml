@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Game Text - New -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_START_REVOLUTION</Tag>
+		<English>An uprising has occurred in %s1! The rebels proclaim independence as %s2.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_START_REVOLUTION_OLD</Tag>
+		<English>An uprising has occurred in %s1! The rebels rejoin %s2.</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_JOIN_REVOLUTION</Tag>
+		<English>[COLOR_NEGATIVE_TEXT]%s1 has joined in the revolution![COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REVOLUTION_WATCH</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Revolution Tracker[COLOR_REVERT][NEWLINE]Tracks Revolution Counter of Cities</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REVOLUTION_HEADER</Tag>
+		<English>REVOLUTION TRACKER</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REVOLUTION_TOTAL</Tag>
+		<English>Total</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REVOLUTION_ADJUSTED</Tag>
+		<English>Adjusted</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REVOLUTION_CIVIC_HELP</Tag>
+		<English>[ICON_BULLET]%D1_Change%F2_Separatism in All Cities</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REVOLUTION_BUILDING_HELP</Tag>
+		<English>[ICON_BULLET]%D1_Change%F2_Separatism</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_REVOLUTION_COUNTER</Tag>
+		<English>Separatism: %d1%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_GLOBAL</Tag>
+		<English>Global separatism modifier: +%d1%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_GLOBAL_NEG</Tag>
+		<English>Global separatism modifier: %d1%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_GLOBAL_DOMINATION</Tag>
+		<English>World domination (your score is higher than anybody else's): +%d1%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_GLOBAL_MILITARISM</Tag>
+		<English>Militarism (your military power is far stronger than anybody else's): +%d1%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_GLOBAL_WE</Tag>
+		<English>War Weariness: +%d1%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_GLOBAL_EOH</Tag>
+		<English>Resistance is useless (one player is at least 75% ahead of others, and the number of independent players dropped below half the starting number): %d1%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_GLOBAL_EOH_OTHER</Tag>
+		<English>United against external threat (one player is at least 75% ahead of others, and the number of independent players dropped below half the starting number): %d1%</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE</Tag>
+		<English> from culture</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_RELIGION</Tag>
+		<English> from religion</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_UNITS</Tag>
+		<English> from each military unit</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_LANDMASS</Tag>
+		<English> on different landmasses</English>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_UNHAPPINESS</Tag>
+		<English> from unhappiness</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY1</Tag>
+		<English>Sovereignty definition: tribal kinship</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY2</Tag>
+		<English>Sovereignty definition: client state system</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY3</Tag>
+		<English>Sovereignty definition: feudal contract</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY4</Tag>
+		<English>Sovereignty definition: Westphalian sovereignty</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY5</Tag>
+		<English>Sovereignty definition: national self-determination</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY6</Tag>
+		<English>Sovereignty definition: international recognition</English>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY7</Tag>
+		<English>Sovereignty definition: supranational authorities</English>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_NEW_BARBIE</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]%s1 has united the Barbarians and formed a new empire![COLOR_REVERT]</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ARRESTS_RIOT_MESSAGE</Tag>
+		<English>Obviously, wrong people have been arrested in %s1_City, as the rioting broke out again. Someone is getting fired.</English>
+		<German>Offensichtlich wurden in %s1_City falsche Leute verhaftet, als die Unruhen wieder ausbrachen. Jemand wird gefeuert.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AUTONOMY_RIOT_MESSAGE</Tag>
+		<English>%s1_City just held an independence referendum, which the pro-independence party won and the rioting broke out again. When will this populist nonsense end?</English>
+		<German>%s1_City hat gerade ein Unabh&#228;ngigkeitsreferendum abgehalten, das von der Unabh&#228;ngigkeitspartei gewonnen wurde und die Ausschreitungen erneut ausbrachen. Wann wird dieser populistische Unsinn enden?</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BRIBE_RIOT_MESSAGE</Tag>
+		<English>The bribes in %s1_City ultimately had no effect, as the rioting broke out again. Has their greed no limits?</English>
+		<German>Die Bestechungsgelder in %s1_City hatten letztlich keine Wirkung, da die Krawalle wieder ausbrachen. Hat ihre Gier keine Grenzen?</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HARSH_RIOT_MESSAGE</Tag>
+		<English>The oppression unleashed on %s1_City seems to have backfired, as the rioting broke out again. Have they no regard for their own lives?</English>
+		<German>Die Unterdr&#252;ckung, die auf %s1_City entfesselt wurde, scheint nach hinten losgegangen zu sein, als die Unruhen wieder ausbrachen. Haben sie keine R&#252;cksicht auf ihr eigenes Leben?</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MARTIAL_RIOT_MESSAGE</Tag>
+		<English>The curfew in %s1_City failed today, as the rioting broke out again. There will be consequences.</English>
+		<German>Die Ausgangssperre in %s1_City scheiterte heute, als die Unruhen wieder ausbrachen. Das wird Konsequenzen haben.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROPAGANDA_RIOT_MESSAGE</Tag>
+		<English>The propaganda campaign in %s1_City was a miserable failure, as the rioting broke out again. This is what you get for choosing the lowest bidder.</English>
+		<German>Die Propagandakampagne in %s1_City war ein erb&#228;rmlicher Fehlschlag, als die Unruhen wieder ausbrachen. Das bekommen Sie, wenn Sie den g&#252;nstigsten Bieter w&#228;hlen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REPLACE_RIOT_MESSAGE</Tag>
+		<English>The new governor of %s1_City was ultimately not enough to win the citizens over, as the rioting broke out again. So much for being nice to them.</English>
+		<German>Der neue Gouverneur von %s1_City war letztlich nicht genug, um die B&#252;rger zu &#252;berzeugen, da die Unruhen wieder ausbrachen. So viel, um nett zu ihnen zu sein.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SERMON_RIOT_MESSAGE</Tag>
+		<English>The sermon in %s1_City failed to touch citizens' hearts, as the rioting broke out again. Do only infidels live there?</English>
+		<German>Die Predigt in %s1_City konnte die Herzen der B&#252;rger nicht ber&#252;hren, da die Krawalle wieder ausbrachen. Leben dort nur Ungl&#228;ubige?</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TAX_RIOT_MESSAGE</Tag>
+		<English>The tax break for %s1_City failed to pacify it, as the rioting broke out again. Are they trying to haggle for paying even less?</English>
+		<German>Die Steuererleichterung f&#252;r %s1_City konnte es nicht beruhigen, da die Unruhen erneut ausbrachen. Versuchen sie zu feilschen um noch weniger zu bezahlen?</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNREST_END_MESSAGE</Tag>
+		<English>The unrest is over in %s1_City! The order is restored.</English>
+		<German>Unruhen sind in %s1_City vorbei! Die Ordnung wieder hergestellt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNREST_MESSAGE</Tag>
+		<English>Rioting broke out in %s1_City!</English>
+		<German>In %s1_City begann der Aufruhr!</German>
+	</TEXT>
+</Civ4GameText>

@@ -21871,6 +21871,21 @@ void CvGameTextMgr::setScoreHelp(CvWStringBuffer &szString, PlayerTypes ePlayer)
 		}
 		// MOD - END - Handicap Score Modifier
 		// MOD - END - GameCore Scoring
+
+		// MOD - START - Flexible Difficulty
+		// AI handicaps never move under Dynamic Difficulty (they get a cost modifier instead), so starting/current only makes sense for humans
+		if (player.isHuman() && GC.getGameINLINE().isOption(GAMEOPTION_FLEXIBLE_DIFFICULTY))
+		{
+			int iDelta = player.getFlexibleDifficultyDelta();
+			if (iDelta != 0)
+			{
+				HandicapTypes eCurrentHandicap = player.getHandicapType();
+				HandicapTypes eStartingHandicap = (HandicapTypes)(eCurrentHandicap - iDelta);
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_SETTINGS_DIFFICULTY_FLEXIBLE", GC.getHandicapInfo(eStartingHandicap).getText(), GC.getHandicapInfo(eCurrentHandicap).getText()));
+			}
+		}
+		// MOD - END - Flexible Difficulty
 	}
 }
 

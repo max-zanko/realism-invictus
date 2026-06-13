@@ -582,8 +582,10 @@ public:
 	// MOD - END - Better Nukes
 
 	// MOD - START - Flexible Difficulty
-	int getFlexibleDifficultyDelta() const;
+	int getFlexibleDifficultyDelta() const;																// Exposed to Python
 	void setFlexibleDifficultyDelta(int iDelta);
+	int getFlexibleDifficultyTurnOffset() const;
+	int getFlexibleDifficultyCostModifier() const;
 	// MOD - END - Flexible Difficulty
 
 	// MOD - START - RI Revolution	
@@ -1676,6 +1678,7 @@ protected:
 
 	// MOD - START - Flexible Difficulty
 	int m_iFlexibleDifficultyDelta;
+	int m_iFlexibleDifficultyTurnOffset;
 	// MOD - END - Flexible Difficulty
 
 	uint m_uiStartTime;  // XXX save these?

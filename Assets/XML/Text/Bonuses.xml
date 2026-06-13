@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by  () -->
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by XMLSPY 2004 Professional Ed. Release 2, Installed Multi + SMP for 3 users (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Objects -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_OBSOLETE</Tag>
+		<English>[COLOR_LIGHT_GREY][SPACE](Obsolete)[SPACE][COLOR_REVERT]</English>
+		<German>[COLOR_LIGHT_GREY][SPACE](Obsolet)[SPACE][COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_ON_PLOT</Tag>
+		<English>[SPACE]on plot</English>
+		<German>[SPACE]auf Gel&#228;ndefeld</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_CONVERTER_ACTIVATED</Tag>
+		<English>[NUM2:A:Some] %s2_BuildingName in %s1_cityName started working thanks to a supply of %s3_BonusName.</English>
+		<German>[NUM2:A:Some] %s2_BuildingName in %s1_cityName fing an zu arbeiten dank einer Lieferung von %s3_BonusName.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_CONVERTER_DEACTIVATED</Tag>
+		<English>[NUM2:A:Some] %s2_BuildingName in %s1_cityName stopped working because of a %s3_BonusName shortage.</English>
+		<German>[NUM2:A:Some] %s2_BuildingName in %s1_cityName h&#246;rte auf zu arbeiten wegen eines Mangels an %s3_BonusName.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_NO_HAPPY_WITH_RELIGION</Tag>
+		<English>[ICON_BULLET]No [ICON_HAPPY] from %s1 if adopted as State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Keine [ICON_HAPPY] von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_NO_HEALTH_WITH_RELIGION</Tag>
+		<English>[ICON_BULLET]No [ICON_HEALTHY] from %s1if adopted as State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Keine [ICON_HEALTHY] von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_AMBER</Tag>
+		<English>Sea Amber</English>
+		<French>Sea Amber</French>
+		<German>Meerbernstein</German>
+		<Italian>Sea Amber</Italian>
+		<Spanish>Sea Amber</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_ARCHIPELAGO</Tag>
+		<English>Archipelago</English>
+		<French>
+			<Text>Archipel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Archipel</Text>
+			<Gender>Male</Gender>
+			<Plural>1</Plural>
+		</German>
+		<Italian>
+			<Text>Arcipelago</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Archipielago</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_ARTILLERY</Tag>
+		<English>Artillery</English>
+		<French>Canons d'artillerie</French>
+		<German>Artilleriekanonen</German>
+		<Italian>Artillery Guns</Italian>
+		<Spanish>Artillery Guns</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_BAUXITE</Tag>
+		<English>Bauxite</English>
+		<French>Bauxite</French>
+		<German>Bauxit</German>
+		<Italian>Bauxite</Italian>
+		<Spanish>Bauxite</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_BOOK</Tag>
+		<English>Alcohol</English>
+		<French>
+			<Text>Livres</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Alkohol</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Book</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Book</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_BRONZE</Tag>
+		<English>Bronze</English>
+		<French>Bronze</French>
+		<German>Bronze</German>
+		<Italian>Bronze</Italian>
+		<Spanish>Bronze</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_CANNABIS</Tag>
+		<English>Hemp</English>
+		<French>
+			<Text>Chanvre</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Hanf</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Canapa</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Canamo</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_CANNED_FOOD</Tag>
+		<English>Canned Food</English>
+		<French>Canned Food</French>
+		<German>Konserven</German>
+		<Italian>Canned Food</Italian>
+		<Spanish>Canned Food</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_CARS</Tag>
+		<English>Motor Vehicles</English>
+		<French>Automobiles</French>
+		<German>Kraftfahrzeuge</German>
+		<Italian>Cars</Italian>
+		<Spanish>Cars</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_CEMENT</Tag>
+		<English>Cement</English>
+		<French>Cement</French>
+		<German>Zement</German>
+		<Italian>Cement</Italian>
+		<Spanish>Cement</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_CLOTHES</Tag>
+		<English>Clothes</English>
+		<French>Tissus et V&#232;tements</French>
+		<German>Kleidung</German>
+		<Italian>Clothes</Italian>
+		<Spanish>Clothes</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_COFFEE</Tag>
+		<English>Coffee</English>
+		<French>
+			<Text>Cafe</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kaffee</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Caffe</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Cafe</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_CONSUMER_ELECTRICS</Tag>
+		<English>Home Appliances</English>
+		<French>Consumer Electrics</French>
+		<German>Haushaltsger&#228;te</German>
+		<Italian>Consumer Electrics</Italian>
+		<Spanish>Consumer Electrics</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_COTTON</Tag>
+		<English>Cotton</English>
+		<French>
+			<Text>Coton</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Baumwolle</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Cotone</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Algodon</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_COW</Tag>
+		<English>Cattle</English>
+		<French>Cattle</French>
+		<German>Rinder</German>
+		<Italian>Cattle</Italian>
+		<Spanish>Cattle</Spanish>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_ELECTRIC_GEAR</Tag>
+		<English>Electric Gear</English>
+		<French>Mat&#233;riel Electrique</French>
+		<German>Elektrisches Ger&#228;t</German>
+		<Italian>Electric Gear</Italian>
+		<Spanish>Electric Gear</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_FABRIC</Tag>
+		<English>Fabric</English>
+		<French>Fabric</French>
+		<German>Fabrik</German>
+		<Italian>Fabric</Italian>
+		<Spanish>Fabric</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_FERTILIZER</Tag>
+		<English>Fertilizer</English>
+		<French>Fertilizer</French>
+		<German>D&#252;nger</German>
+		<Italian>Fertilizer</Italian>
+		<Spanish>Fertilizer</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_FIREARMS</Tag>
+		<English>Firearms</English>
+		<French>Armes l&#233;g&#232;res</French>
+		<German>Feuerwaffen</German>
+		<Italian>Firearms</Italian>
+		<Spanish>Firearms</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_FIREARMS2</Tag>
+		<English>Semi-Automatic Firearms</English>
+		<French>Black Powder</French>
+		<German>Halbautomatische Feuerwaffen</German>
+		<Italian>Black Powder</Italian>
+		<Spanish>Black Powder</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_FIREARMS3</Tag>
+		<English>Assault Rifles</English>
+		<French>Black Powder</French>
+		<German>Sturmgewehre</German>
+		<Italian>Black Powder</Italian>
+		<Spanish>Black Powder</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_FUEL</Tag>
+		<English>Fuel</English>
+		<French>Essence et fioul</French>
+		<German>Benzin</German>
+		<Italian>Fuel</Italian>
+		<Spanish>Fuel</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_FURNITURE</Tag>
+		<English>Furniture</English>
+		<French>Furniture</French>
+		<German>M&#246;bel</German>
+		<Italian>Furniture</Italian>
+		<Spanish>Furnitures</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_GLASSWARE</Tag>
+		<English>Glassware</English>
+		<French>Glassware</French>
+		<German>Glaswaren</German>
+		<Italian>Glassware</Italian>
+		<Spanish>Glassware</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_GUNPOWDER</Tag>
+		<English>Black Powder</English>
+		<French>Black Powder</French>
+		<German>Schie&#223;pulver</German>
+		<Italian>Black Powder</Italian>
+		<Spanish>Black Powder</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_HORSE</Tag>
+		<English>Horses</English>
+		<French>Horses</French>
+		<German>Pferde</German>
+		<Italian>Horses</Italian>
+		<Spanish>Horses</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_ISLAND</Tag>
+		<English>Island</English>
+		<French>
+			<Text>Ile</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Insel</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Isola</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Isla</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_IVORY</Tag>
+		<English>Elephants</English>
+		<French>Elephants</French>
+		<German>Elefanten</German>
+		<Italian>Elephants</Italian>
+		<Spanish>Elephants</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_LEMON</Tag>
+		<English>Citrus Fruit</English>
+		<French>
+			<Text>Citrons</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Zitronen</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</German>
+		<Italian>
+			<Text>Limoni</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Limones</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_MASONRY</Tag>
+		<English>Masonry Materials</English>
+		<French>Masonry Materials</French>
+		<German>Mauerwerkstoffe</German>
+		<Italian>Masonry Materials</Italian>
+		<Spanish>Masonry Materials</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_MICROCHIPS</Tag>
+		<English>Microchips</English>
+		<French>Composants</French>
+		<German>Mikrochips</German>
+		<Italian>Microchips</Italian>
+		<Spanish>Microchips</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_MISSILES</Tag>
+		<English>Rockets</English>
+		<French>Fus&#233;es et missiles</French>
+		<German>Raketen</German>
+		<Italian>Rockets and missiles</Italian>
+		<Spanish>Rockets and missiles</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_NATURAL_GAS</Tag>
+		<English>Natural Gas</English>
+		<French>
+			<Text>Gaz Naturel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Erdgas</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Natural Gas</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Gas Natural</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_NAVAL</Tag>
+		<English>Naval Supplies</English>
+		<French>Naval Supplies</French>
+		<German>Seefahrtszubeh&#246;r</German>
+		<Italian>Naval Supplies</Italian>
+		<Spanish>Naval Supplies</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_NUCLEAR_FUEL</Tag>
+		<English>Nuclear Fuel</English>
+		<French>Combustible Nucl&#233;aire</French>
+		<German>Kernbrennstoff</German>
+		<Italian>Nuclear Fuel</Italian>
+		<Spanish>Nuclear Fuel</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_OLIVES</Tag>
+		<English>Olives</English>
+		<French>
+			<Text>Olives</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</French>
+		<German>
+			<Text>Oliven</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Olives</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Aceitunas</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_PEARLS</Tag>
+		<English>Pearls</English>
+		<French>
+			<Text>Perles</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Perlen</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</German>
+		<Italian>
+			<Text>Perlen</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Perlas</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_PIG</Tag>
+		<English>Pigs</English>
+		<French>Pigs</French>
+		<German>Schweine</German>
+		<Italian>Pigs</Italian>
+		<Spanish>Pigs</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_PILLS</Tag>
+		<English>Pharmaceuticals</English>
+		<French>Pharmaceuticals</French>
+		<German>Arzneimittel</German>
+		<Italian>Pharmaceuticals</Italian>
+		<Spanish>Pharmaceuticals</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_PLASTIC</Tag>
+		<English>Plastic</English>
+		<French>Plastic</French>
+		<German>Plastik</German>
+		<Italian>Plastic</Italian>
+		<Spanish>Plastic</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_POTATO</Tag>
+		<English>Potatoes</English>
+		<French>
+			<Text>Pommes de terre</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Kartoffeln</Text>
+			<Gender>Female</Gender>
+			<Plural>1</Plural>
+		</German>
+		<Italian>
+			<Text>Patate</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Papas</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_ROCKY_ISLAND</Tag>
+		<English>Rocky Island</English>
+		<French>
+			<Text>Ile Rocheuse</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Felseninsel</Text>
+			<Gender>Female</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Isola</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Isla</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_SALT</Tag>
+		<English>Salt</English>
+		<French>
+			<Text>Sel</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Salz</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Sale</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Sal</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_SALTPETER</Tag>
+		<English>Sulfur</English>
+		<French>
+			<Text>Soufre</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Salpeter</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Sulfur</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Sulfur</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_STEEL</Tag>
+		<English>Steel</English>
+		<French>Acier</French>
+		<German>Stahl</German>
+		<Italian>Steel</Italian>
+		<Spanish>Steel</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_STONE</Tag>
+		<English>Limestone</English>
+		<French>Limestone</French>
+		<German>Kalkstein</German>
+		<Italian>Limestone</Italian>
+		<Spanish>Limestone</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_TIMBER</Tag>
+		<English>Prime Timber</English>
+		<French>
+			<Text>Bois</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Bauholz</Text>
+			<Gender>Neuter</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Prime Timber</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Prime Timber</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_TOBACCO</Tag>
+		<English>Tobacco</English>
+		<French>
+			<Text>Tobacco</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Tabak</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Tobacco</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Tobacco</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_TUNA</Tag>
+		<English>Tuna</English>
+		<French>
+			<Text>Thon</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</French>
+		<German>
+			<Text>Thunfisch</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+		<Italian>
+			<Text>Tuna</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Italian>
+		<Spanish>
+			<Text>Tuna</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</Spanish>
+	</TEXT>
+
+</Civ4GameText>
