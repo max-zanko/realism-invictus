@@ -38,24 +38,52 @@ def init():
 		BugUtil.warn("BugInit - init() already running")
 		return
 	g_initRunning = True
-	
-	BugUtil.debug("BugInit - initializing...")
-	timer = BugUtil.Timer("BUG init")
-	
-	BugPath.init()
-	timer.log("init paths").start()
-	
-	loadMod("init")
-	BugCore.initDone()
-	timer.log("read configs").start()
-	
-	callInits()
-	timer.log("call inits/events")
-	
-	timer.logTotal()
-	
-	g_initDone = True
-	g_initRunning = False
+
+	# Detect a live Python reload vs. the first init of the process. `sys` survives the
+	# engine's module reloads (g_initDone, a module global, does not), so a flag stashed
+	# there tells us this init is re-running because a .py was edited mid-game. On a
+	# reload we (1) park the cyclic collector - it faults (Objects/listobject.c:243)
+	# when it fires during the reload's churn - and (2) raise the log level so the heavy
+	# per-unit/-tech DEBUG dumps in components like UnitUtil short-circuit; their
+	# Boost.Python arguments are otherwise evaluated even when the line is never written,
+	# which alone can stall a reload for 10+ seconds. Both are scoped to reload only -
+	# a normal game start/load runs this with bReload False and is untouched. Restored
+	# in finally.
+	import sys
+	bReload = getattr(sys, "_bugHasInitedOnce", False)
+	sys._bugHasInitedOnce = True
+	savedLogLevel = BugUtil.minimumLogLevel
+	if bReload:
+		import gc
+		gc.disable()
+		if BugUtil.minimumLogLevel < BugUtil.WARN:
+			BugUtil.minimumLogLevel = BugUtil.WARN
+	try:
+		BugUtil.debug("BugInit - initializing...")
+		timer = BugUtil.Timer("BUG init")
+
+		BugPath.init()
+		timer.log("init paths").start()
+
+		loadMod("init")
+		BugCore.initDone()
+		timer.log("read configs").start()
+
+		callInits()
+		timer.log("call inits/events")
+
+		timer.logTotal()
+
+		g_initDone = True
+	finally:
+		g_initRunning = False
+		BugUtil.minimumLogLevel = savedLogLevel
+		if bReload:
+			try:
+				import gc
+				gc.collect()
+			except:
+				pass
 	return True
 
 def loadMod(name):

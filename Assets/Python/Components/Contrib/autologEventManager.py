@@ -144,6 +144,8 @@ class AutoLogEvent(AbstractAutoLogEvent):
 
 		eventManager.addEventHandler("kbdEvent", self.onKbdEvent)
 		eventManager.addEventHandler("OnLoad", self.onLoadGame)
+		# Re-establish state after a live Python reload (GameStart/OnLoad don't fire then).
+		eventManager.addEventHandler("PythonReloaded", self.onLoadGame)
 		eventManager.addEventHandler("GameStart", self.onGameStart)
 		eventManager.addEventHandler("GameEnd", self.onGameEnd)
 		eventManager.addEventHandler("EndGameTurn", self.onEndGameTurn)

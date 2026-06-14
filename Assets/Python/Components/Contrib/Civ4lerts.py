@@ -168,6 +168,12 @@ class AbstractStatefulAlert:
 	def __init__(self, eventManager):
 		eventManager.addEventHandler("GameStart", self.onGameStart)
 		eventManager.addEventHandler("OnLoad", self.onLoadGame)
+		# After a live Python reload these alert instances are recreated, but neither
+		# GameStart nor OnLoad fires, so _init()/_reset() would never run and the
+		# per-turn handlers would raise AttributeError (no maxGoldTrade/enemies/etc).
+		# PythonReloaded fires right after BUG reinitializes on reload, so rebuild state
+		# there too. (Same pattern as ReminderEventManager and SpyUtil.)
+		eventManager.addEventHandler("PythonReloaded", self.onLoadGame)
 
 	def onGameStart(self, argsList):
 		self._init()

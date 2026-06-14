@@ -127,10 +127,17 @@ class Table(object):
 			BugUtil.debug("BugData - %s not dirty", self)
 	def _save(self):
 		pass
-	def __del__(self):
-		if self.dirty:
-			BugUtil.warn("Data not saved: %s", self)
-	
+	# NOTE: No __del__ here on purpose. Table/ChildTable form a parent<->child
+	# reference cycle (parent.children[key] -> child, child.parent -> parent). In
+	# CPython 2.4 a cycle that contains an object with __del__ is UNCOLLECTABLE: the
+	# cyclic GC cannot order the finalizers, so it routes the objects through the
+	# gc.garbage finalizer path instead of freeing them. On a live Python reload the
+	# previous run's tables are orphaned but cannot be collected, they accumulate,
+	# and the GC's garbage-list machinery faults (listobject.c:243 "bad argument to
+	# internal function") -> crash to desktop. Without a finalizer the cycle is fully
+	# collectable and the fault cannot occur. (The old __del__ only logged a debug
+	# warning for unsaved dirty data; real persistence happens via BugData.save().)
+
 	def setData(self, data):
 		self.data = data
 		self.dirty = True

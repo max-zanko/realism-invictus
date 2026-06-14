@@ -19569,12 +19569,27 @@ PlayerTypes CvCity::getLiberationPlayer(bool bConquest) const
 		if (!kLoopPlayer.canReceiveTradeCity())
 			continue;
 
-		if (!isEverOwned(kLoopPlayer.getID()))
-			continue;
-
 		CvCity* pCapital = kLoopPlayer.getCapitalCity();
 		if (pCapital == NULL)
 			continue;
+
+		// Realism Invictus: the liberating player's own vassals get strong priority.
+		bool bOwnerVassal = (kLoopPlayer.getTeam() != getTeam())
+			&& GET_TEAM(kLoopPlayer.getTeam()).isVassal(getTeam());
+
+		if (!isEverOwned(kLoopPlayer.getID()))
+		{
+			// Non-owners are normally excluded, but an own vassal may receive a
+			// city it never held if its capital sits on this same landmass.
+			// Restricted to the conquest path (bConquest): we don't want
+			// never-owned cities showing up in the manual "return city" popup,
+			// which would bypass the circumstances under which you couldn't
+			// return the city manually. Also exclude cities the liberating
+			// player founded, so we don't route your own cities to a vassal.
+			if (bConquest || !bOwnerVassal || pCapital->area() != area()
+				|| getOriginalOwner() == getOwnerINLINE())
+				continue;
+		}
 
 		int iCapitalDistance = ::plotDistance(getX_INLINE(), getY_INLINE(), pCapital->getX_INLINE(), pCapital->getY_INLINE());
 		if (area() != pCapital->area())
@@ -19610,6 +19625,12 @@ PlayerTypes CvCity::getLiberationPlayer(bool bConquest) const
 
 		//int iValue = std::max(100, iCultureTimes100) / std::max(1, iCapitalDistance);
 		int iValue = iCultureTimes100 / std::max(1, iCapitalDistance); // K-Mod (minimum culture moved higher up)
+
+		// Realism Invictus: strong (but non-absolute) bias toward the owner's own vassals.
+		if (bOwnerVassal)
+		{
+			iValue *= 8;
+		}
 
 		if (iValue > iBestValue)
 		{

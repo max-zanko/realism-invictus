@@ -495,6 +495,8 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	if (city.isImmune())
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_EPIDEMIC_PROBABILITY_IMMUNE"));
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_EPIDEMIC_PROBABILITY_IMMUNE_TURNS", -city.getEpidemicTurns()));
 		szBuffer.append(L"\n-----------------------\n");
 	}
 	// check for minimum turns

@@ -65,6 +65,8 @@ class MoreCiv4lertsEvent( AbstractMoreCiv4lertsEvent):
 		
 		eventManager.addEventHandler("GameStart", self.reset)
 		eventManager.addEventHandler("OnLoad", self.reset)
+		# Re-establish state after a live Python reload (GameStart/OnLoad don't fire then).
+		eventManager.addEventHandler("PythonReloaded", self.reset)
 
 		self.eventMgr = eventManager
 		self.options = BugCore.game.MoreCiv4lerts

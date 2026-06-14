@@ -106,8 +106,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EPIDEMIC_PROBABILITY_IMMUNE_TURNS</Tag>
-		<English>The city is immune: (%d1 turns remaining)</English>
-		<German>Die Stadt ist gegen Seuchen immun (%d1 verbleibende Runden)</German>
+		<English>Turns remaining: %d1</English>
+		<German>Verbleibende Runden: %d1</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_EPIDEMIC_BASE_RATE</Tag>

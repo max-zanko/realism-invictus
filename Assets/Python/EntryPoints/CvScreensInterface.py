@@ -107,6 +107,12 @@ def showMainInterface():
 	mainInterface.interfaceScreen()
 
 def reinitMainInterface():
+	# Rebuild every instance/layout variable the screen needs, not just initState().
+	# calculateLayout() is pure computation (no screen.* draws) and sets layout vars
+	# such as MINI_MAP_DISPLAY_LEFT that updateScreen()/redraw() read every frame;
+	# initState() sets the rest (iField_View, etc.). This mirrors interfaceScreen()
+	# minus the actual drawing, which the engine's forceScreenRedraw handles.
+	mainInterface.calculateLayout()
 	mainInterface.initState()
 
 def numPlotListButtons():
@@ -810,3 +816,19 @@ def init():
 	createCivilopedia()
 	createTechSplash()
 # BUG - Options - end
+
+
+# After a live Python reload, this module is re-imported and a fresh CvMainInterface
+# instance is created above (mainInterface = ...), but nothing rebuilds its state: the
+# normal build runs in CvAppInterface.preGameStart(), which does not fire on reload.
+# Running reinitMainInterface() here - at the tail of the module, where both the
+# function and the instance are guaranteed defined - rebuilds it without the
+# circular-import race that bites CvEventInterface.initAfterReload() (which runs while
+# this module is only partway imported). On first launch the game is not finalized yet,
+# so this no-ops and preGameStart builds the interface as usual. Guarded so a failure
+# here can never abort the module import and break event handling.
+try:
+	if CyGame().isFinalInitialized() and not CyGame().isPitbossHost():
+		reinitMainInterface()
+except:
+	pass

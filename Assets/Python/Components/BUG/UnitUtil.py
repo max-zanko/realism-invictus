@@ -62,9 +62,14 @@ def init():
 	#NUM_OR_BONUSES = gc.getNUM_UNIT_PREREQ_OR_BONUSES()
 	#NUM_AND_TECHS = gc.getNUM_UNIT_AND_TECH_PREREQS()
 	# MOD - END - Advanced Prerequisites
+	# Only evaluate the verbose per-unit debug strings when DEBUG file logging is
+	# actually on. Without this guard the getDescription()/getBonusInfo() Boost.Python
+	# calls below run as debug() ARGUMENTS even when the line is never written - ~15k
+	# calls that stall a live Python reload (which re-runs this init) for seconds.
+	bDbg = (BugUtil.minimumLogLevel <= BugUtil.DEBUG)
 	for eUnit in range(NUM_UNITS):
 		unitInfo = gc.getUnitInfo(eUnit)
-		BugUtil.debug("==== %s ====", unitInfo.getDescription())
+		if bDbg: BugUtil.debug("==== %s ====", unitInfo.getDescription())
 		
 		# generic unit
 		classInfo = gc.getUnitClassInfo(unitInfo.getUnitClassType())
@@ -75,7 +80,7 @@ def init():
 			genericUnitIDs[eUnit] = eGenericUnit
 			if eUnit == eGenericUnit:
 				genericUnits.add(eUnit)
-			else:
+			elif bDbg:
 				BugUtil.debug("  unique of %s",
 						gc.getUnitInfo(eGenericUnit).getDescription())
 		# MOD - START - Realism
@@ -99,7 +104,7 @@ def init():
 			if eBonus != -1:
 				found = True
 				strategicBonuses.add(eBonus)
-				BugUtil.debug("  requires %s", gc.getBonusInfo(eBonus).getDescription())
+				if bDbg: BugUtil.debug("  requires %s", gc.getBonusInfo(eBonus).getDescription())
 		# MOD - START - Advanced Prerequisites
 		#for i in range(NUM_OR_BONUSES):
 		for i in range(unitInfo.getNumPrereqOrBonuses()):
@@ -108,7 +113,7 @@ def init():
 			if eBonus != -1:
 				found = True
 				strategicBonuses.add(eBonus)
-				BugUtil.debug("  requires %s", gc.getBonusInfo(eBonus).getDescription())
+				if bDbg: BugUtil.debug("  requires %s", gc.getBonusInfo(eBonus).getDescription())
 		if found:
 			unitsWithBonuses.add(eUnit)
 		else:
@@ -129,8 +134,9 @@ def init():
 			eTech = unitInfo.getPrereqAndTechs(i)
 			if eTech != -1:
 				techs.add(eTech)
-		for eTech in techs:
-			BugUtil.debug("  requires %s", gc.getTechInfo(eTech).getDescription())
+		if bDbg:
+			for eTech in techs:
+				BugUtil.debug("  requires %s", gc.getTechInfo(eTech).getDescription())
 		
 	# upgrade maps
 	for eUnit in range(NUM_UNITS):

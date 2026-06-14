@@ -1753,8 +1753,8 @@ void Civ4BeyondSwordMods::setWarFlagKey(bool bWar)
 	  2.  HookedDIP (slot 82) intercepts every DrawIndexedPrimitive. For each draw it calls CheckAndInjectFlagDecalBias to decide whether to apply the UI-flag override.
 	  3.  Detection has two paths in CheckAndInjectFlagDecalBias:
 	        Path A — PS-based.  If the bound pixel shader's CTAB contains the string "DecalSampler", it's FlagPS_11. Currently dormant on the test hardware (the engine falls back to the fixed-function technique and never compiles FlagPS_11), but retained for portability.
-	        Path B — fixed-function fingerprint.  If pShader == NULL, g_bInUIFlagContext is true, AND the texture on stage 1 has ≥9 mip levels, we have an insignia draw via the TFlagShader_2TPP_01 technique (FF fallback).
-	      Either path must additionally pass the off-screen-RT discriminator: the current render target pointer must NOT equal g_pMainBackBuffer.  The UI flag widget renders to a small off-screen RT (~96x350); 3D world unit flags render directly to the main back buffer.  Without this check, every map flag draw that happens while g_bInUIFlagContext is true would also be affected — the widget stays "open" for the lifetime of the panel, far longer than the actual flag paint.
+	        Path B — fixed-function fingerprint.  If pShader == NULL AND the texture on stage 1 has ≥9 mip levels, we have an insignia draw via the TFlagShader_2TPP_01 technique (FF fallback).
+	      Either path must additionally pass the off-screen-RT discriminator: the current render target pointer must NOT equal g_pMainBackBuffer.  The UI flag widget renders to a small off-screen RT (~96x350); 3D world unit flags render directly to the main back buffer.  That RT check (not g_bInUIFlagContext) is what separates UI flag from map flag for path B — the context flag is briefly cleared by the options-close re-read, so relying on it made the flag/model lose their bias after closing the options screen. Lower-left unit/building model preview (its own 304x274 off-screen RT, IsModelPreviewRT) gets the same UI-flag bias.
 	  4.  Every DIP/DP gets sampler overrides on stages 0–3 before forwarding
 	      to the original call, restored afterwards:
 	        - MIPMAPLODBIAS: g_dwLodBiasDefault (LOD_BIAS_DEFAULT) on every draw; g_dwLodBiasUIFlag (LOD_BIAS_UI_FLAG) instead when CheckAndInjectFlagDecalBias returns true. Civ4's automatic mip selection is generally too aggressive, so a mild negative bias sharpens scene-wide and a stronger one sharpens the UI flag.
@@ -2131,8 +2131,8 @@ namespace
 
 		Two detection paths, evaluated in order:
 		  (A) Legacy PS-based.  If a pixel shader is bound and its compiled D3DX constant table contains the string "DecalSampler", treat it as FlagPS_11.  Currently dormant on the test hardware (the engine compiles only fixed-function fallback techniques for the flag and never binds FlagPS_11), retained for portability.
-		  (B) Fixed-function fingerprint.  If pShader == NULL, g_bInUIFlagContext is true, and the texture on stage 1 has ≥9 mip levels — this is the TFlagShader_2TPP_01 binding, with the 9-mip DecalTexture insignia on stage 1 (Civ4FlagDecal.fx lines 392-395).
-		Path B additionally requires the current RT to be off-screen (not the main back buffer) — without that check, every 3D map flag draw also fires while g_bInUIFlagContext stays open. Both paths require g_bInUIFlagContext == true before returning true. */
+		  (B) Fixed-function fingerprint.  If pShader == NULL and the texture on stage 1 has ≥9 mip levels — this is the TFlagShader_2TPP_01 binding, with the 9-mip DecalTexture insignia on stage 1 (Civ4FlagDecal.fx lines 392-395).
+		Path B additionally requires the current RT to be off-screen (not the main back buffer); that RT check is the real UI-vs-map discriminator, so path B does NOT use g_bInUIFlagContext. (It must not: the options-close re-read briefly clears that flag via setUIFlagMode(False), which previously made the flag/model snap to the default bias.)  Only path A still gates on g_bInUIFlagContext, since FlagPS_11 — if ever compiled — matches both UI and 3D-world flag draws. */
 	static bool CheckAndInjectFlagDecalBias(void* pDev)
 	{
 		void* pShader = NULL;
@@ -2153,9 +2153,14 @@ namespace
 			/* Release the reference added by GetPixelShader (COM vtable slot 2). */
 			reinterpret_cast<FN_PSRelease>((*(DWORD**)pShader)[2])(pShader);
 		}
-		else if (g_bInUIFlagContext && g_pfnGetTexture)
+		else if (g_pfnGetTexture)
 		{
-			// Path (B) — fixed-function fingerprint
+			// Path (B) — fixed-function fingerprint. NOTE: no longer gated on
+			// g_bInUIFlagContext — the off-screen-RT check below is the real
+			// UI-vs-map discriminator, and the context flag is briefly cleared
+			// by the options-close re-read (setUIFlagMode(False)), which used to
+			// make the flag/model snap to the default bias until the HUD set it
+			// true again. The 9-mip + off-screen-RT combination is specific.
 			void* pTex1 = NULL;
 			g_pfnGetTexture(pDev, 1, &pTex1);
 			if (pTex1)
@@ -2194,8 +2199,12 @@ namespace
 
 		if (!bIsFlag) return false;
 
-		/*	Path B already gates on g_bInUIFlagContext (and on the off-screen RT discriminator).  This check covers path A — if FlagPS_11 is ever compiled and matched, we still only want to override UI draws, not 3D world flag draws using the same PS. */
-		if (!g_bInUIFlagContext) return false;
+		/*	Path A (FlagPS_11) is dormant on test hardware; if it ever fires it
+			matches both UI and 3D-world flag draws using that PS, so still gate
+			it on the UI context to avoid biasing map flags. Path B is already
+			discriminated by the off-screen-RT check, so it does NOT need the
+			context gate (and must not have it — see the path-B note above). */
+		if (pShader != NULL && !g_bInUIFlagContext) return false;
 
 		return true;
 	}
@@ -2251,18 +2260,67 @@ namespace
 		}
 	}
 
+	/*	True if the current render target is the unit/building MODEL PREVIEW
+		widget (the rotatable 3D model in the lower-left HUD, added in Python via
+		addUnitGraphicGFC "InterfaceUnitModel"). Like the flag widget, it renders
+		every frame to its own off-screen render target — empirically 304x274 —
+		so its unit textures (full mip chains) get sampled at too coarse a mip
+		for that small target and look blurry. We give it the same UI-flag LOD
+		bias + anisotropy treatment.
+
+		Identified by the exact off-screen RT size 304x274 (NOT the 96x350 flag
+		RT, NOT the 512x512 scratch buffer, NOT the full-screen main back buffer).
+		Brittle by choice: if a future RI build resizes the widget this silently
+		stops matching — re-find the size with the ModelRecon diagnostic (git
+		history) if the corner model ever goes blurry again.
+
+		NOT gated on g_bInUIFlagContext: that flag is briefly cleared by the
+		options-close re-read (setUIFlagMode(False)), which would make the model
+		snap to the default bias until the HUD set it true again (the same bug the
+		flag path had). The exact 304x274 off-screen RT is a specific enough
+		discriminator on its own. Cost is bounded: the pRT==main-back-buffer early
+		out returns fast for all 3D-scene draws; GetDesc runs only for the rare
+		off-screen RTs (flag, model, scratch buffer). */
+	static const DWORD kModelPreviewRTWidth  = 304;
+	static const DWORD kModelPreviewRTHeight = 274;
+	static bool IsModelPreviewRT(void* pDev)
+	{
+		if (!g_pfnGetRenderTarget) return false;
+
+		void* pRT = NULL;
+		g_pfnGetRenderTarget(pDev, 0, &pRT);
+		if (!pRT) return false;
+		if (pRT == g_pMainBackBuffer)
+		{
+			reinterpret_cast<ULONG (__stdcall*)(void*)>((*(DWORD**)pRT)[2])(pRT);
+			return false;
+		}
+		DWORD desc[8]; memset(desc, 0, sizeof(desc));
+		// IDirect3DSurface9::GetDesc == vtable slot 12; Width/Height at [6]/[7].
+		reinterpret_cast<HRESULT (__stdcall*)(void*, void*)>(
+			(*(DWORD**)pRT)[12])(pRT, desc);
+		reinterpret_cast<ULONG (__stdcall*)(void*)>((*(DWORD**)pRT)[2])(pRT);
+		return desc[6] == kModelPreviewRTWidth && desc[7] == kModelPreviewRTHeight;
+	}
+
 	/*	DrawIndexedPrimitive hook (slot 82).
-		On every DIP: set MIPMAPLODBIAS on stages 0–3 (UI flag → g_dwLodBiasUIFlag,
-		everything else → g_dwLodBiasDefault) and, when LOD_ANISOTROPY > 1,
-		switch mipped stages to anisotropic filtering. Restored after origDIP.
-		For flag draws, g_bInFlagDraw is held true around origDIP so HookedSSS
-		rewrites any MIPMAPLODBIAS the engine sets inside (e.g. D3DX BeginPass). */
+		On every DIP: set MIPMAPLODBIAS on stages 0–3 (UI flag / model preview →
+		g_dwLodBiasUIFlag, everything else → g_dwLodBiasDefault) and, when
+		LOD_ANISOTROPY > 1, switch mipped stages to anisotropic filtering.
+		Restored after origDIP. For the UI-flag draw, g_bInFlagDraw is held true
+		around origDIP so HookedSSS rewrites any MIPMAPLODBIAS the engine sets
+		inside (e.g. D3DX BeginPass). */
 	static HRESULT __stdcall HookedDIP(
 		void* pDev, DWORD Type, INT BaseVertexIndex,
 		UINT MinVertexIndex, UINT NumVertices,
 		UINT StartIndex, UINT PrimitiveCount)
 	{
 		bool bFlagDecal = CheckAndInjectFlagDecalBias(pDev);
+		// The lower-left unit/building model preview is also a UI-embedded 3D
+		// render (its own 304x274 off-screen RT) whose textures sample too coarse
+		// a mip -> blurry, same as the flag. Give it the same UI-flag bias.
+		bool bModelPreview = !bFlagDecal && IsModelPreviewRT(pDev);
+		bool bUISharpen = bFlagDecal || bModelPreview;
 
 		DWORD origMin[4] = { 0, 0, 0, 0 }, origAniso[4] = { 0, 0, 0, 0 };
 		bool  bAniso[4]  = { false, false, false, false };
@@ -2271,7 +2329,7 @@ namespace
 		{
 			if (bFlagDecal) g_bInFlagDraw = true;
 			applyLodAndAniso(pDev,
-				bFlagDecal ? g_dwLodBiasUIFlag : g_dwLodBiasDefault,
+				bUISharpen ? g_dwLodBiasUIFlag : g_dwLodBiasDefault,
 				origMin, origAniso, bAniso);
 		}
 

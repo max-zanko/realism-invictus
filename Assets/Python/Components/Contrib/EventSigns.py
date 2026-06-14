@@ -449,6 +449,8 @@ class EventSignsEventHandler:
 		## Init event handlers
 		eventManager.addEventHandler("GameStart", self.onGameStart)
 		eventManager.addEventHandler("OnLoad", self.onLoadGame)
+		# Re-establish state after a live Python reload (GameStart/OnLoad don't fire then).
+		eventManager.addEventHandler("PythonReloaded", self.onLoadGame)
 		eventManager.addEventHandler("OnPreSave", self.onPreSave)
 		eventManager.addEventHandler("plotRevealed", self.onPlotRevealed)
 		eventManager.addEventHandler("BeginActivePlayerTurn", self.onBeginActivePlayerTurn)

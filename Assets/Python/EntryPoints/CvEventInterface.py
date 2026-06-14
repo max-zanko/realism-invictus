@@ -38,21 +38,40 @@ def beginEvent(context, argsList = -1):
 
 def initAfterReload():
 	"""
-	Initialize BUG and fires PythonReloaded event after reloading Python modules while game is still running.
-	
-	The first time this module is loaded after the game launches, the global context is not yet ready,
-	and thus BUG cannot be initialized. When the Python modules are reloaded after being changed, however,
-	this will reinitialize BUG and the main interface.
+	Initialize BUG and fire the PythonReloaded event after the engine reloads the
+	Python modules while the game is still running.
+
+	The first time this module is loaded after the game launches, the global context
+	is not yet ready, so BugInit.init() does nothing and we return - the normal
+	PreGameStart/OnLoad path initializes BUG. When the modules are reloaded after a
+	file change, however, init() runs fully and we rebuild the interface.
+
+	The reload-specific handling (parking the cyclic collector to dodge the
+	Objects/listobject.c:243 fault during the reload churn, and quieting verbose DEBUG
+	dumps so the reinit stays fast) lives in BugInit.init() itself, so it applies to
+	every caller of init() on a reload, not just this one. Here we only rebuild the
+	main interface and fire PythonReloaded once init() has run.
 	"""
-	import BugInit
 	import BugPath
-	if not BugPath.isMac() and BugInit.init():
-		try:
-			import CvScreensInterface
+	if BugPath.isMac():
+		return
+
+	import BugInit
+	if not BugInit.init():
+		# Initial launch (or PitBoss host): not a live reload.
+		return
+
+	try:
+		import CvScreensInterface
+		# CvScreensInterface imports CvEventInterface, so during a reload it may run us
+		# before it has defined reinitMainInterface / rebuilt mainInterface. In that
+		# partial-import case its module tail does the rebuild once it finishes.
+		if hasattr(CvScreensInterface, "reinitMainInterface"):
 			CvScreensInterface.reinitMainInterface()
-		except:
-			import BugUtil
-			BugUtil.error("BugInit - failure rebuilding main interface after reloading Python modules")
-		getEventManager().fireEvent("PythonReloaded")
+	except:
+		import BugUtil
+		BugUtil.error("BugInit - failure rebuilding main interface after reloading Python modules")
+
+	getEventManager().fireEvent("PythonReloaded")
 
 initAfterReload()
