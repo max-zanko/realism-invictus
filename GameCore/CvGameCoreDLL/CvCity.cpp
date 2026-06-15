@@ -1410,9 +1410,12 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 		break;
 
 	case TASK_GIFT:
-		if (getLiberationPlayer(false) == iData1)
+		// bOption carries the manual vassal-gift flag (set by the conquest popup;
+		// false for trade-deal gifts), so a conquest gift to a never-owned vassal
+		// runs full liberation while trades stay strict.
+		if (getLiberationPlayer(false, bOption) == iData1)
 		{
-			liberate(false);
+			liberate(false, bOption);
 		}
 		else
 		{
@@ -1421,7 +1424,7 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 		break;
 
 	case TASK_LIBERATE:
-		liberate(iData1 != 0);
+		liberate(iData1 != 0, true);
 		break;
 
 	case TASK_SET_AUTOMATED_CITIZENS:
@@ -5126,7 +5129,27 @@ int CvCity::getHolyCityCandidateValue(ReligionTypes eReligion) const
 {
 	if (isHasReligion(eReligion))
 	{
-		return getPopulation();
+		int iValue = getPopulation();
+
+		// MOD - START - Holy City Migration
+		// A city that already contains this religion's shrine gets absolute
+		// priority as the holy-city location, so the holy city stays anchored
+		// to its shrine whenever all other conditions are met. The bonus far
+		// exceeds any achievable population, so a shrine city always outranks a
+		// shrineless rival; only one shrine per religion can exist, so two
+		// shrine cities can never tie.
+		for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
+		{
+			if (getNumBuilding((BuildingTypes)iBuilding) > 0 &&
+				GC.getBuildingInfo((BuildingTypes)iBuilding).getGlobalReligionCommerce() == eReligion)
+			{
+				iValue += 100000;
+				break;
+			}
+		}
+		// MOD - END - Holy City Migration
+
+		return iValue;
 	}
 
 	return 0;
@@ -19437,10 +19460,10 @@ int CvCity::getBuildingHealthChange(BuildingClassTypes eBuildingClass) const
 	return 0;
 }
 
-void CvCity::liberate(bool bConquest)
+void CvCity::liberate(bool bConquest, bool bVassalGift)
 {
 	CvPlot* pPlot = plot();
-	PlayerTypes ePlayer = getLiberationPlayer(bConquest);
+	PlayerTypes ePlayer = getLiberationPlayer(bConquest, bVassalGift);
 	PlayerTypes eOwner = getOwnerINLINE();
 
 	if (NO_PLAYER != ePlayer)
@@ -19508,7 +19531,7 @@ void CvCity::liberate(bool bConquest)
 	}
 }
 
-PlayerTypes CvCity::getLiberationPlayer(bool bConquest) const
+PlayerTypes CvCity::getLiberationPlayer(bool bConquest, bool bVassalGift) const
 {
 	if (isCapital())
 	{
@@ -19581,12 +19604,12 @@ PlayerTypes CvCity::getLiberationPlayer(bool bConquest) const
 		{
 			// Non-owners are normally excluded, but an own vassal may receive a
 			// city it never held if its capital sits on this same landmass.
-			// Restricted to the conquest path (bConquest): we don't want
-			// never-owned cities showing up in the manual "return city" popup,
-			// which would bypass the circumstances under which you couldn't
-			// return the city manually. Also exclude cities the liberating
-			// player founded, so we don't route your own cities to a vassal.
-			if (bConquest || !bOwnerVassal || pCapital->area() != area()
+			// Restricted to active manual assignment (bVassalGift): we don't
+			// want never-owned cities leaking into the passive "return city"
+			// popup or diplomacy, which would bypass the circumstances under
+			// which you couldn't return the city manually. Also exclude cities
+			// the liberating player founded, so we don't route our own cities.
+			if (!bVassalGift || !bOwnerVassal || pCapital->area() != area()
 				|| getOriginalOwner() == getOwnerINLINE())
 				continue;
 		}
@@ -19626,8 +19649,9 @@ PlayerTypes CvCity::getLiberationPlayer(bool bConquest) const
 		//int iValue = std::max(100, iCultureTimes100) / std::max(1, iCapitalDistance);
 		int iValue = iCultureTimes100 / std::max(1, iCapitalDistance); // K-Mod (minimum culture moved higher up)
 
-		// Realism Invictus: strong (but non-absolute) bias toward the owner's own vassals.
-		if (bOwnerVassal)
+		// Realism Invictus: strong (but non-absolute) bias toward the owner's own
+		// vassals, in active manual assignment only (not passive/diplomacy paths).
+		if (bVassalGift && bOwnerVassal)
 		{
 			iValue *= 8;
 		}

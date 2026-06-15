@@ -5251,10 +5251,10 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HIMEJI</Type>
-			<LSystem>LSYSTEM_2x2</LSystem>
+			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>3.6</fScale>
-			<fInterfaceScale>0.7</fInterfaceScale>
+			<fScale>5.4</fScale>
+			<fInterfaceScale>0.45</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/himeji/forts.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/himeji_castle.dds</Button>

@@ -225,6 +225,26 @@
 		<German>Schwere des nuklearen Winters</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_NUCLEAR_WINTER_LEVEL_NONE</Tag>
+		<English>None</English>
+		<German>Keiner</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NUCLEAR_WINTER_LEVEL_LOW</Tag>
+		<English>Low</English>
+		<German>Niedrig</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NUCLEAR_WINTER_LEVEL_MEDIUM</Tag>
+		<English>Medium</English>
+		<German>Medium</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NUCLEAR_WINTER_LEVEL_HIGH</Tag>
+		<English>High</English>
+		<German>Hoch</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_OFFSET_PER_FEATURE</Tag>
 		<English>[ICON_BULLET]%d1_Num per %s2_FeatName</English>
 		<German>[ICON_BULLET]%d1_Num pro %s2_FeatName</German>

@@ -513,7 +513,7 @@ public:
 	int getBuildingHealthChange(int /*BuildingClassTypes*/ eBuildingClass) const;
 	void setBuildingHealthChange(int /*BuildingClassTypes*/ eBuildingClass, int iChange);
 
-	int getLiberationPlayer(bool bConquest);
+	int getLiberationPlayer(bool bConquest, bool bVassalGift);
 	void liberate(bool bConquest);
 
 	//bool AI_avoidGrowth();

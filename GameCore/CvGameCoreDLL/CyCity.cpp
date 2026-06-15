@@ -2389,9 +2389,9 @@ void CyCity::setBuildingHealthChange(int /*BuildingClassTypes*/ eBuildingClass, 
 	}
 }
 
-int CyCity::getLiberationPlayer(bool bConquest)
+int CyCity::getLiberationPlayer(bool bConquest, bool bVassalGift)
 {
-	return (m_pCity ? m_pCity->getLiberationPlayer(bConquest) : -1);
+	return (m_pCity ? m_pCity->getLiberationPlayer(bConquest, bVassalGift) : -1);
 }
 
 void CyCity::liberate(bool bConquest)

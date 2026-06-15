@@ -6548,7 +6548,8 @@ void CvGame::doTurn()
 
 	createBarbarianUnits();
 
-	doGlobalWarming();
+	// Global warming is not supported
+	// doGlobalWarming();
 
 	doNuclearWinter();
 

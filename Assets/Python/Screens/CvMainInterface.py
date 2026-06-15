@@ -833,7 +833,7 @@ class CvMainInterface:
 		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_H = 30
 		
 		self.CITY_BUILDING_LIST_HEADER_LABEL_ID = "CityBuildingListHeader"
-		self.CITY_BUILDING_LIST_HEADER_LABEL_X = 155
+		self.CITY_BUILDING_LIST_HEADER_LABEL_X = 205
 		self.CITY_BUILDING_LIST_HEADER_LABEL_Y = 295
 		
 		self.CITY_BUILDING_LIST_TABLE_ID = "CityBuildingListTable"
@@ -1577,7 +1577,7 @@ class CvMainInterface:
 		screen.hide( "TradeRouteListLabel" )
 		
 # BUG - Raw Yields - start
-		nX = 10 + 24
+		nX = 10 + 5
 		nY = 157 + 5
 		nSize = 24
 		nDist = 24
@@ -5404,9 +5404,9 @@ class CvMainInterface:
 						screen.setTableColumnHeader( "TradeRouteTable", 0, u"", 198 )
 						#screen.setTableColumnHeader( "TradeRouteTable", 1, u"", 98 )
 						#hide culture over trade routes
-						screen.setTableColumnHeader( "TradeRouteTable", 1, u"", 125 )
+						screen.setTableColumnHeader( "TradeRouteTable", 1, u"", 58 )
 # K-Mod: Trade culture end					
-						screen.setTableColumnHeader( "TradeRouteTable", 2, u"", 58 )
+						screen.setTableColumnHeader( "TradeRouteTable", 2, u"", 125 )
 					screen.setTableColumnRightJustify( "TradeRouteTable", 1 )
 # BUG - Raw Yields - end
 #Adjust of text space of buildings inside city screen
@@ -5431,9 +5431,9 @@ class CvMainInterface:
 					sText += str(pHeadSelectedCity.getNumNationalWonders() + pHeadSelectedCity.getNumTeamWonders()) + CyTranslator().getText("[ICON_SILVER_STAR]", ())
 				if int(pHeadSelectedCity.getNumWorldWonders()) or int(pHeadSelectedCity.getNumNationalWonders() + pHeadSelectedCity.getNumTeamWonders()) >= 1:
 					sText += ")"
-					screen.setLabel( self.CITY_BUILDING_LIST_HEADER_LABEL_ID, "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 154, 295, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_INFO_WORLD_NACIONAL_WONDERS, -1, -1 )
+					screen.setLabel( self.CITY_BUILDING_LIST_HEADER_LABEL_ID, "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_BUILDING_LIST_HEADER_LABEL_X, self.CITY_BUILDING_LIST_HEADER_LABEL_Y, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_INFO_WORLD_NACIONAL_WONDERS, -1, -1 )
 				else:
-					screen.setLabel( self.CITY_BUILDING_LIST_HEADER_LABEL_ID, "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 154, 295, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+					screen.setLabel( self.CITY_BUILDING_LIST_HEADER_LABEL_ID, "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, self.CITY_BUILDING_LIST_HEADER_LABEL_X, self.CITY_BUILDING_LIST_HEADER_LABEL_Y, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 	
 ## Wonder Count ##
 				screen.show( self.CITY_BUILDING_LIST_HEADER_LABEL_ID )
@@ -5722,7 +5722,7 @@ class CvMainInterface:
 							screen.appendTableRow( "TradeRouteTable" )
 							iCiv = player.getCivilizationType()
 							screen.setTableText( "TradeRouteTable", 0, iNumTradeRoutes, "<font=2>" + szLeftBuffer + "</font>", gc.getCivilizationInfo(iCiv).getButton(), WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, i, -1, CvUtil.FONT_LEFT_JUSTIFY )
-							screen.setTableText( "TradeRouteTable", 1, iNumTradeRoutes, "<font=2>" + szRightBuffer + "</font>", "", WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, i, -1, CvUtil.FONT_RIGHT_JUSTIFY )
+							screen.setTableText( "TradeRouteTable", 2, iNumTradeRoutes, "<font=2>" + szRightBuffer + "</font>", "", WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, i, -1, CvUtil.FONT_RIGHT_JUSTIFY )
 ## Platy City Display Raw Yields ##
 # BUG - Raw Yields - end
 						
@@ -5737,21 +5737,21 @@ class CvMainInterface:
 					if pHeadSelectedCity.hasBonus(i):
 						lBonus.append(i)
 				if len(lBonus) > 0:
-					sText = CyTranslator().getText("<font=2>[ICON_HEALTHY]                [ICON_HEALTHY]  [ICON_HAPPY]</font>", ())
-					screen.setLabel("BonusTableHeader", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, xResolution - 140, 70, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+					sText = CyTranslator().getText("<font=2>[ICON_HEALTHY]                [ICON_HEALTHY]   [ICON_HAPPY]</font>", ())
+					screen.setLabel("BonusTableHeader", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, xResolution - 140, 68, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 					sTableHeight = yResolution - 225 - 206
 					#sTableHeight -= (self.iFreeSpecialistRow + self.iMaxPerColumn) * 26 + 6
 					sTableHeight -= (8) * 26 + 6
-					sTableHeight -= 30
+					sTableHeight -= 25
 					#screen.addTableControlGFC( "BonusTable", nColumn * 3, xResolution - 252, 85, 250, min(sTableHeight, nRow * 26), False, True, 0, 0, TableStyles.TABLE_STYLE_STANDARD )
-					screen.addTableControlGFC( "BonusTable", 6, xResolution - 252, 85, 250, sTableHeight, False, True, 0, 0, TableStyles.TABLE_STYLE_CITY )
-					screen.setTableColumnHeader("BonusTable", 0, u"", (242 - 27 * 3) /3)
-					screen.setTableColumnHeader("BonusTable", 1, u"", (242 - 27 * 3) /3)
-					screen.setTableColumnHeader("BonusTable", 2, "", 27)
-					screen.setTableColumnHeader("BonusTable", 3, u"", (242 - 27 * 3) /3)
-					screen.setTableColumnHeader("BonusTable", 4, "", 27)
-					screen.setTableColumnHeader("BonusTable", 5, "", 27)
+					screen.addTableControlGFC( "BonusTable", 6, xResolution - 252, 90, 259, sTableHeight, False, True, 0, 0, TableStyles.TABLE_STYLE_CITY )
+					screen.setTableColumnHeader("BonusTable", 0, u"", (248 - 30 * 3) / 3)
+					screen.setTableColumnHeader("BonusTable", 1, u"", (248 - 30 * 3) / 3)
+					screen.setTableColumnHeader("BonusTable", 2, "", 30)
+					screen.setTableColumnHeader("BonusTable", 3, u"", (248 - 30 * 3) / 3)
+					screen.setTableColumnHeader("BonusTable", 4, "", 30)
+					screen.setTableColumnHeader("BonusTable", 5, "", 30)
 
 					iRow0 = 0
 					iRow1 = 0

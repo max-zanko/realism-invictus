@@ -510,7 +510,7 @@ void CyCityPythonInterface1(python::class_<CyCity>& x)
 		.def("getBuildingHealthChange", &CyCity::getBuildingHealthChange, "int (int /*BuildingClassTypes*/ eBuildingClass)")
 		.def("setBuildingHealthChange", &CyCity::setBuildingHealthChange, "void (int /*BuildingClassTypes*/ eBuildingClass, int iChange)")
 
-		.def("getLiberationPlayer", &CyCity::getLiberationPlayer, "int ()")
+		.def("getLiberationPlayer", &CyCity::getLiberationPlayer, "int (bool bConquest, bool bVassalGift)")
 		.def("liberate", &CyCity::liberate, "void ()")
 
 		.def("getCitySeparatism", &CyCity::getCitySeparatism, "int () - total city separatism")

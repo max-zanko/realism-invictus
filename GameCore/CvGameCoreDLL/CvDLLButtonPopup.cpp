@@ -338,7 +338,8 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 				CvEventReporter::getInstance().cityAcquiredAndKept(GC.getGameINLINE().getActivePlayer(), pCity);
 			}
 
-			CvMessageControl::getInstance().sendDoTask(info.getData1(), TASK_GIFT, info.getData2(), -1, false, false, false, false);
+			// bOption=true: flag this as a manual vassal-eligible gift (see CvCity::doTask TASK_GIFT)
+			CvMessageControl::getInstance().sendDoTask(info.getData1(), TASK_GIFT, info.getData2(), -1, true, false, false, false);
 		}
 		else if (pPopupReturn->getButtonClicked() == 3)
 		{
@@ -2703,7 +2704,7 @@ bool CvDLLButtonPopup::launchFreeColonyPopup(CvPopup* pPopup, CvPopupInfo &info)
 		}
 */
 		// Avoid potential variable name conflict
-		PlayerTypes eLibPlayer = pLoopCity->getLiberationPlayer(false);
+		PlayerTypes eLibPlayer = pLoopCity->getLiberationPlayer(false, true);
 		if (NO_PLAYER != eLibPlayer)
 		{
 			// Don't offer liberation during war

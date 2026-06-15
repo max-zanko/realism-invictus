@@ -52,7 +52,7 @@
 #  CONSEQUENTIAL DAMAGES RESULTING FROM POSSESSION, USE OR MALFUNCTION OF THE SOFTWARE, INCLUDING 
 #  DAMAGES TO PROPERTY, LOSS OF GOODWILL, COMPUTER FAILURE OR MALFUNCTION AND, TO THE EXTENT PERMITTED 
 #  BY LAW, DAMAGES FOR PERSONAL INJURIES, EVEN IF THE AUTHOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH 
-#  DAMAGES. THE AUTHOR’S LIABILITY SHALL NOT EXCEED THE ACTUAL PRICE PAID FOR USE OF THE MATERIAL. SOME 
+#  DAMAGES. THE AUTHOR'S LIABILITY SHALL NOT EXCEED THE ACTUAL PRICE PAID FOR USE OF THE MATERIAL. SOME 
 #  STATES/COUNTRIES DO NOT ALLOW LIMITATIONS ON HOW LONG AN IMPLIED WARRANTY LASTS AND/OR THE EXCLUSION 
 #  OR LIMITATION OF INCIDENTAL OR CONSEQUENTIAL DAMAGES, SO THE ABOVE LIMITATIONS AND/OR EXCLUSION OR 
 #  LIMITATION OF LIABILITY MAY NOT APPLY TO YOU. THIS WARRANTY GIVES YOU SPECIFIC LEGAL RIGHTS, AND 
@@ -908,7 +908,7 @@ class CvCustomizableDomesticAdvisor:
 			self.bCanLiberate = false
 			(loopCity, iter) = player.firstCity(false)
 			while (loopCity):
-				if loopCity.getLiberationPlayer(false) != -1:
+				if loopCity.getLiberationPlayer(false, true) != -1:
 					self.bCanLiberate = true
 					break
 				(loopCity, iter) = player.nextCity(iter, false)
@@ -1665,7 +1665,7 @@ class CvCustomizableDomesticAdvisor:
 
 	def canLiberate (self, city, szKey, arg):
 
-		if city.getLiberationPlayer(False) != -1:
+		if city.getLiberationPlayer(False, True) != -1:
 			return self.objectHave
 		else:
 			return self.objectNotPossible

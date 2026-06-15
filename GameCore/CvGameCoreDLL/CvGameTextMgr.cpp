@@ -531,10 +531,15 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	iTemp = ((iTemp + 5) / 10) * 10;
 	if (iTemp != 0)
 	{
+		if (iCount > 0)
+		{
+			szBuffer.append(NEWLINE);
+		}
+
 		iSum = iSum + iTemp;
 		iCount++;
 		szTempBuffer.Format(L"%+d", iTemp*100/iRandBase);
-		szBuffer.append(NEWLINE);
+
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_POPULATION_RATE", szTempBuffer.GetCString(), iTemp < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 
@@ -544,10 +549,15 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	iTemp = (-(city.healthRate(false,0))) * kHandicap.getEpidemicUnhealthRate();
 	if (iTemp != 0)
 	{
+		if (iCount > 0)
+		{
+			szBuffer.append(NEWLINE);
+		}
+
 		iSum = iSum + iTemp;
 		iCount++;
 		szTempBuffer.Format(L"%+d", iTemp*100/iRandBase);
-		szBuffer.append(NEWLINE);
+
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_UNHEALTH_RATE", szTempBuffer.GetCString(), iTemp < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 
@@ -563,10 +573,15 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	}
 	if (iTemp != 0)
 	{
+		if (iCount > 0)
+		{
+			szBuffer.append(NEWLINE);
+		}
+
 		iSum = iSum + iTemp;
 		iCount++;
 		szTempBuffer.Format(L"%+d", iTemp*100/iRandBase);
-		szBuffer.append(NEWLINE);
+
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_BUILDINGS_MODIFIER", szTempBuffer.GetCString(), iTemp < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 
@@ -586,10 +601,15 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	}
 	if (iTemp != 0)
 	{
+		if (iCount > 0)
+		{
+			szBuffer.append(NEWLINE);
+		}
+
 		iSum = iSum + iTemp;
 		iCount++;
 		szTempBuffer.Format(L"%+d", iTemp*100/iRandBase);
-		szBuffer.append(NEWLINE);
+
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_TERRAIN_MODIFIER", szTempBuffer.GetCString(), iTemp < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 
@@ -609,10 +629,15 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	}
 	if (iTemp != 0)
 	{
+		if (iCount > 0)
+		{
+			szBuffer.append(NEWLINE);
+		}
+
 		iSum = iSum + iTemp;
 		iCount++;
 		szTempBuffer.Format(L"%+d", iTemp*100/iRandBase);
-		szBuffer.append(NEWLINE);
+
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_IMPROVEMENT_MODIFIER", szTempBuffer.GetCString(), iTemp < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 
@@ -627,10 +652,15 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	}
 	if (iTemp != 0)
 	{
+		if (iCount > 0)
+		{
+			szBuffer.append(NEWLINE);
+		}
+
 		iSum = iSum + iTemp;
 		iCount++;
 		szTempBuffer.Format(L"%+d", iTemp*100/iRandBase);
-		szBuffer.append(NEWLINE);
+
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_BONUS_MODIFIER", szTempBuffer.GetCString(), iTemp < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 
@@ -638,10 +668,15 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	iTemp = GET_PLAYER(city.getOwnerINLINE()).getGlobalEpidemicModifier() + GET_TEAM(city.getTeam()).getGlobalEpidemicModifier();
 	if (iTemp != 0)
 	{
+		if (iCount > 0)
+		{
+			szBuffer.append(NEWLINE);
+		}
+
 		iSum = iSum + iTemp;
 		iCount++;
 		szTempBuffer.Format(L"%+d", iTemp*100/iRandBase);
-		szBuffer.append(NEWLINE);
+
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_PLAYER_MODIFIER", szTempBuffer.GetCString(), iTemp < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 
@@ -668,10 +703,15 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	}
 	if (iTemp != 0)
 	{
+		if (iCount > 0)
+		{
+			szBuffer.append(NEWLINE);
+		}
+
 		iSum = iSum + iTemp;
 		iCount++;
 		szTempBuffer.Format(L"%+d", iTemp*100/iRandBase);
-		szBuffer.append(NEWLINE);
+
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_TRADE_MODIFIER", szTempBuffer.GetCString(), iTemp < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 
@@ -689,10 +729,15 @@ void CvGameTextMgr::setEpidemicHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	}
 	if (iTemp != 0)
 	{
+		if (iCount > 0)
+		{
+			szBuffer.append(NEWLINE);
+		}
+
 		iSum = iSum + iTemp;
 		iCount++;
 		szTempBuffer.Format(L"%+d", iTemp*100/iRandBase);
-		szBuffer.append(NEWLINE);
+		
 		szBuffer.append(gDLL->getText("TXT_KEY_HELP_EPIDEMIC_OTHER_MODIFIER", szTempBuffer.GetCString(), iTemp < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 	}
 

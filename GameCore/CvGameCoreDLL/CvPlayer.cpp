@@ -3328,7 +3328,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 			else
 			{
 				//popup raze option
-				eHighestCulturePlayer = pNewCity->getLiberationPlayer(true);
+				eHighestCulturePlayer = pNewCity->getLiberationPlayer(true, true);
 				bRaze = canRaze(pNewCity);
 				bGift = ((eHighestCulturePlayer != NO_PLAYER) 
 						&& (eHighestCulturePlayer != getID()) 
@@ -26880,7 +26880,7 @@ bool CvPlayer::isVotingMember(VoteSourceTypes eVoteSource) const
 
 PlayerTypes CvPlayer::pickConqueredCityOwner(const CvCity& kCity) const
 {
-	PlayerTypes eBestPlayer = kCity.getLiberationPlayer(true);
+	PlayerTypes eBestPlayer = kCity.getLiberationPlayer(true, true);
 
 	if (NO_PLAYER != eBestPlayer)
 	{

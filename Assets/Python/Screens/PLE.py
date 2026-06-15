@@ -2092,7 +2092,8 @@ class PLE:
 			y = self.CFG_INFOPANE_Y2
 		dx = 0
 		if ( CyInterface().isCityScreenUp()):
-			dx = 260
+			dx = 410
+			y -= 20
 		
 		screen.addPanel( self.UNIT_INFO_PANE, u"", u"", True, True, \
 						PleOpt.getInfoPaneX() + dx, y - dy, self.CFG_INFOPANE_DX, dy, \

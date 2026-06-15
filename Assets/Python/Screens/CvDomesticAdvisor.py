@@ -70,9 +70,9 @@ class CvDomesticAdvisor:
 		bCanLiberate = false
 		(loopCity, iter) = player.firstCity(false)
 		while(loopCity):
-			if loopCity.getLiberationPlayer(false) != -1:
+			if loopCity.getLiberationPlayer(false, true) != -1:
 				# UNOFFICIAL_PATCH begin
-				if not gc.getTeam(gc.getPlayer(loopCity.getLiberationPlayer(false)).getTeam()).isAtWar(CyGame().getActiveTeam()) :
+				if not gc.getTeam(gc.getPlayer(loopCity.getLiberationPlayer(false, true)).getTeam()).isAtWar(CyGame().getActiveTeam()) :
 					bCanLiberate = true
 					break
 				# UNOFFICIAL_PATCH end
@@ -290,9 +290,9 @@ class CvDomesticAdvisor:
 		screen.setTableText( "CityListBackground", 15, i, pLoopCity.getProductionName() + " (" + str(pLoopCity.getGeneralProductionTurnsLeft()) + ")", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 
 		# Liberation
-		if pLoopCity.getLiberationPlayer(false) != -1:
+		if pLoopCity.getLiberationPlayer(false, true) != -1:
 			# UNOFFICIAL_PATCH begin
-			if not gc.getTeam(gc.getPlayer(pLoopCity.getLiberationPlayer(false)).getTeam()).isAtWar(CyGame().getActiveTeam()) :
+			if not gc.getTeam(gc.getPlayer(pLoopCity.getLiberationPlayer(false, true)).getTeam()).isAtWar(CyGame().getActiveTeam()) :
 				screen.setTableText( "CityListBackground", 16, i, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.OCCUPATION_CHAR)) + "</font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 			# UNOFFICIAL_PATCH end
 		

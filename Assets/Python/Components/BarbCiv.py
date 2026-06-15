@@ -219,12 +219,12 @@ class BarbCiv:
 									if pCiv.isEverAlive():
 										(civCity, iter) = pCiv.firstCity(False)
 										while (civCity): 
-											if civCity.getLiberationPlayer(False)!=-1:
+											if civCity.getLiberationPlayer(False, False)!=-1:
 												lCity.append(civCity)
 											(civCity, iter) = pCiv.nextCity(iter, False)
 										if len(lCity) > 0:
 											pCity = lCity[0]
-											iPotentialCiv = pCity.getLiberationPlayer(False)
+											iPotentialCiv = pCity.getLiberationPlayer(False, False)
 											lCiv.append(iPotentialCiv)
 										del lCity[:]
 						if len(lCiv) > 0:
