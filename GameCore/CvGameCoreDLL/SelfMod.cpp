@@ -2718,9 +2718,6 @@ namespace
 void Civ4BeyondSwordMods::setUIFlagKey(bool bUI)
 {
 	g_bInUIFlagContext = bUI;
-	{ char szCtx[64];
-	  sprintf(szCtx, "setUIFlagKey: context -> %d", bUI ? 1 : 0);
-	  gDLL->logMsg("SelfMod.log", szCtx); }
 
 	/*	Re-read the plot-help BUG options here (HUD redraw / options-close
 		cadence) so changes on the General options tab apply live without a

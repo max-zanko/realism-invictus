@@ -12046,6 +12046,9 @@ int CvPlayer::getTypicalUnitValue(UnitAITypes eUnitAI, DomainTypes eDomain) cons
 		UnitTypes eLoopUnit = ((UnitTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI)));
 
 		if (eLoopUnit != NO_UNIT &&
+			// MOD - RI: a "typical" unit is mass-producible; skip limited-instance classes (per-civ/per-game caps) such as the
+			// foreign-trained units, which player-level canTrain wrongly admits because it ignores their bonus/building prerequisites.
+			!isLimitedUnitClass((UnitClassTypes)iI) &&
 			(eUnitAI == NO_UNITAI || GC.getUnitInfo(eLoopUnit).getUnitAIType(eUnitAI)) &&
 			(eDomain == NO_DOMAIN || GC.getUnitInfo(eLoopUnit).getDomainType() == eDomain) &&
 			canTrain(eLoopUnit))

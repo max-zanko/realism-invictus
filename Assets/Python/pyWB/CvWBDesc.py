@@ -278,7 +278,9 @@ class CvTeamDesc:
 		self.bWaterWork = 0
 		self.bExtraWaterSeeFrom = 0
 		self.iNukeInterception = 0
+		self.bNukeInterceptionSet = False
 		self.iEnemyWarWeariness = 0
+		self.bEnemyWarWearinessSet = False
 		self.lDomainMoves = []
 		self.lRouteMoves = []
 		self.lImprovementYield = []
@@ -553,10 +555,12 @@ class CvTeamDesc:
 				v = parser.findTokenValue(toks, "NukeInterception")
 				if v!=-1:
 					self.iNukeInterception = int(v)
+					self.bNukeInterceptionSet = True
 					continue
 				v = parser.findTokenValue(toks, "EnemyWarWeariness")
 				if v!=-1:
 					self.iEnemyWarWeariness = int(v)
+					self.bEnemyWarWearinessSet = True
 					continue
 				v = parser.findTokenValue(toks, "DomainType")
 				if v!=-1:
@@ -620,8 +624,11 @@ class CvPlayerDesc:
 		self.iAnarchy = 0
 		self.iCombatXP = 0
 		self.iCoastalTradeRoute = 0
+		self.bCoastalTradeRouteSet = False
 		self.iStateReligionUnit = 0
+		self.bStateReligionUnitSet = False
 		self.iStateReligionBuilding = 0
+		self.bStateReligionBuildingSet = False
 		self.sScriptData = ""
 
 	def write(self, f, idx):
@@ -852,14 +859,17 @@ class CvPlayerDesc:
 				v = parser.findTokenValue(toks, "CoastalTradeRoute")
 				if v!=-1:
 					self.iCoastalTradeRoute = int(v)
+					self.bCoastalTradeRouteSet = True
 					continue
 				v = parser.findTokenValue(toks, "StateReligionUnit")
 				if v!=-1:
 					self.iStateReligionUnit = int(v)
+					self.bStateReligionUnitSet = True
 					continue
 				v = parser.findTokenValue(toks, "StateReligionBuilding")
 				if v!=-1:
 					self.iStateReligionBuilding = int(v)
+					self.bStateReligionBuildingSet = True
 					continue
 				v = parser.findTokenValue(toks, "ScriptData")
 				if v!=-1:
@@ -1112,6 +1122,7 @@ class CvCityDesc:
 		self.iExtraHappiness = 0
 		self.iExtraHealth = 0
 		self.iExtraTrade = 0
+		self.bExtraTradeSet = False
 		self.lBuildingYield = []
 		self.lBuildingCommerce = []
 		self.lBuildingHappy = []
@@ -1315,6 +1326,7 @@ class CvCityDesc:
 			v=parser.findTokenValue(toks, "ExtraTrade")
 			if v!=-1:
 				self.iExtraTrade = int(v)
+				self.bExtraTradeSet = True
 				continue
 			v = parser.findTokenValue(toks, "ModifiedBuilding")
 			if v != -1:
@@ -1416,7 +1428,10 @@ class CvCityDesc:
 		if bSpecial:
 			self.city.changeExtraHappiness(self.iExtraHappiness - self.city.getExtraHappiness())
 			self.city.changeExtraHealth(self.iExtraHealth - self.city.getExtraHealth())
-			self.city.changeExtraTradeRoutes(self.iExtraTrade - self.city.getExtraTradeRoutes())
+			# Only override trade routes when the scenario explicitly stored a value;
+			# otherwise the building-derived total (already applied above) would be clobbered to 0.
+			if self.bExtraTradeSet:
+				self.city.changeExtraTradeRoutes(self.iExtraTrade - self.city.getExtraTradeRoutes())
 			for item in self.lBuildingYield:
 				self.city.setBuildingYieldChange(item[0], item[1], item[2] - self.city.getBuildingYieldChange(item[0], item[1]))
 			for item in self.lBuildingCommerce:
@@ -2090,8 +2105,10 @@ class CvWBDesc:
 				pTeam.changeIrrigationCount(pWBTeam.bIrrigation)
 				pTeam.changeIgnoreIrrigationCount(pWBTeam.bIgnoreIrrigation)
 				pTeam.changeWaterWorkCount(pWBTeam.bWaterWork)
-				pTeam.changeNukeInterception(pWBTeam.iNukeInterception - pTeam.getNukeInterception())
-				pTeam.changeEnemyWarWearinessModifier(pWBTeam.iEnemyWarWeariness- pTeam.getEnemyWarWearinessModifier())
+				if pWBTeam.bNukeInterceptionSet:
+					pTeam.changeNukeInterception(pWBTeam.iNukeInterception - pTeam.getNukeInterception())
+				if pWBTeam.bEnemyWarWearinessSet:
+					pTeam.changeEnemyWarWearinessModifier(pWBTeam.iEnemyWarWeariness- pTeam.getEnemyWarWearinessModifier())
 				for item in pWBTeam.lDomainMoves:
 					pTeam.changeExtraMoves(item[0], item[1] - pTeam.getExtraMoves(item[0]))
 				for item in pWBTeam.lRouteMoves:
@@ -2106,9 +2123,12 @@ class CvWBDesc:
 				pPlayer.changeGoldenAgeTurns(pWBPlayer.iGoldenAge - pPlayer.getGoldenAgeTurns())
 				pPlayer.changeAnarchyTurns(pWBPlayer.iAnarchy - pPlayer.getAnarchyTurns())
 				pPlayer.setCombatExperience(pWBPlayer.iCombatXP)
-				pPlayer.changeCoastalTradeRoutes(pWBPlayer.iCoastalTradeRoute - pPlayer.getCoastalTradeRoutes())
-				pPlayer.changeStateReligionUnitProductionModifier(pWBPlayer.iStateReligionUnit - pPlayer.getStateReligionUnitProductionModifier())
-				pPlayer.changeStateReligionBuildingProductionModifier(pWBPlayer.iStateReligionBuilding - pPlayer.getStateReligionBuildingProductionModifier())
+				if pWBPlayer.bCoastalTradeRouteSet:
+					pPlayer.changeCoastalTradeRoutes(pWBPlayer.iCoastalTradeRoute - pPlayer.getCoastalTradeRoutes())
+				if pWBPlayer.bStateReligionUnitSet:
+					pPlayer.changeStateReligionUnitProductionModifier(pWBPlayer.iStateReligionUnit - pPlayer.getStateReligionUnitProductionModifier())
+				if pWBPlayer.bStateReligionBuildingSet:
+					pPlayer.changeStateReligionBuildingProductionModifier(pWBPlayer.iStateReligionBuilding - pPlayer.getStateReligionBuildingProductionModifier())
 
 		for iPlotLoop in range(self.mapDesc.numPlotsWritten):
 			pWBPlot = self.plotDesc[iPlotLoop]

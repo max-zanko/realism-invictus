@@ -661,17 +661,17 @@ class CvMainInterface:
 		self.CONGESTION_PREVIOUS_LEVEL_TEXT_ID = "CongestionPreviousLevelText"
 		self.CONGESTION_PREVIOUS_LEVEL_TEXT_W = 12
 		self.CONGESTION_PREVIOUS_LEVEL_TEXT_X = self.CONGESTION_CONTEXT_ICON_X + self.CONGESTION_CONTEXT_ICON_W + 5 + (self.CONGESTION_PREVIOUS_LEVEL_TEXT_W / 2) # Center Justified
-		self.CONGESTION_PREVIOUS_LEVEL_TEXT_Y = 5
+		self.CONGESTION_PREVIOUS_LEVEL_TEXT_Y = 3
 		
 		self.CONGESTION_CURRENT_LEVEL_TEXT_ID = "CongestionCombatUnitCountText"
 		self.CONGESTION_CURRENT_LEVEL_TEXT_W = 12
 		self.CONGESTION_CURRENT_LEVEL_TEXT_X = self.CONGESTION_PREVIOUS_LEVEL_TEXT_X + self.CONGESTION_PREVIOUS_LEVEL_TEXT_W + 5 + (self.CONGESTION_CURRENT_LEVEL_TEXT_W / 2) # Center Justified
-		self.CONGESTION_CURRENT_LEVEL_TEXT_Y = 5
+		self.CONGESTION_CURRENT_LEVEL_TEXT_Y = 3
 		
 		self.CONGESTION_NEXT_LEVEL_TEXT_ID = "CongestionNextLevelText"
 		self.CONGESTION_NEXT_LEVEL_TEXT_W = 12
 		self.CONGESTION_NEXT_LEVEL_TEXT_X = self.CONGESTION_CURRENT_LEVEL_TEXT_X + self.CONGESTION_CURRENT_LEVEL_TEXT_W + 5 + (self.CONGESTION_NEXT_LEVEL_TEXT_W / 2) # Center Justified
-		self.CONGESTION_NEXT_LEVEL_TEXT_Y = 5
+		self.CONGESTION_NEXT_LEVEL_TEXT_Y = 3
 		
 		self.CONGESTION_BAR_ID = "CongestionBar"
 		self.CONGESTION_BAR_X = self.CONGESTION_NEXT_LEVEL_TEXT_X + self.CONGESTION_NEXT_LEVEL_TEXT_W + 5
@@ -719,7 +719,7 @@ class CvMainInterface:
 		
 		self.MAIN_RESEARCH_BAR_TEXT_ID = "ResearchBarText"
 		if (self.SCREEN_W > 1600 and (MainOpt.isShowGGProgressBar() or MainOpt.isShowGPProgressBar())):
-			self.MAIN_RESEARCH_BAR_TEXT_X = self.MAIN_RESEARCH_BAR_X + (self.MAIN_RESEARCH_BAR_W / 2)
+			self.MAIN_RESEARCH_BAR_TEXT_X = self.MAIN_RESEARCH_BAR_X + (self.MAIN_RESEARCH_BAR_W / 2) + 12
 		else:
 			self.MAIN_RESEARCH_BAR_TEXT_X = screen.centerX(512) # Is this really necessary? What does it do?
 		self.MAIN_RESEARCH_BAR_TEXT_Y = self.MAIN_RESEARCH_BAR_Y + 4
@@ -745,8 +745,8 @@ class CvMainInterface:
 		self.MAIN_GREAT_GENERAL_BAR_H = self.COMMON_STACKED_BAR_H
 		
 		self.MAIN_GREAT_GENERAL_BAR_TEXT_ID = "MainGreatGeneralBarText"
-		self.MAIN_GREAT_GENERAL_BAR_TEXT_X = self.MAIN_GREAT_GENERAL_BAR_X + (self.MAIN_GREAT_GENERAL_BAR_W / 2)
-		self.MAIN_GREAT_GENERAL_BAR_TEXT_Y = self.MAIN_GREAT_GENERAL_BAR_Y + 6
+		self.MAIN_GREAT_GENERAL_BAR_TEXT_X = self.MAIN_GREAT_GENERAL_BAR_X + (self.MAIN_GREAT_GENERAL_BAR_W / 2) - 12
+		self.MAIN_GREAT_GENERAL_BAR_TEXT_Y = self.MAIN_GREAT_GENERAL_BAR_Y + 3
 		
 		self.MAIN_GREAT_PEOPLE_BAR_ID = "MainGreatPeopleBar"
 		if (self.SCREEN_W < 1650):
@@ -979,13 +979,13 @@ class CvMainInterface:
 		self.WAR_SLOT_SIZE = 64
 
 		self.CITY_SCROLL_MINUS_ID = "CityScrollMinus"
-		self.CITY_SCROLL_MINUS_X = 274 - self.MINI_MAP_ADJUST
+		self.CITY_SCROLL_MINUS_X = 274
 		self.CITY_SCROLL_MINUS_Y = 32
 		self.CITY_SCROLL_MINUS_W = 32
 		self.CITY_SCROLL_MINUS_H = 32
 		
 		self.CITY_SCROLL_PLUS_ID = "CityScrollPlus"
-		self.CITY_SCROLL_PLUS_X = 288 - self.MINI_MAP_ADJUST
+		self.CITY_SCROLL_PLUS_X = 288
 		self.CITY_SCROLL_PLUS_Y = 32
 		self.CITY_SCROLL_PLUS_W = 32
 		self.CITY_SCROLL_PLUS_H = 32
@@ -1806,7 +1806,7 @@ class CvMainInterface:
 		global g_bShowTimeTextAlt
 		if (CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_MINIMAP_ONLY  and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_ADVANCED_START):
 			if (ClockOpt.isEnabled()):
-				if (ClockOpt.isShowEra()):
+				if (ClockOpt.isShowEra() and not CyInterface().isCityScreenUp()):
 					screen.show( "EraText" )
 				else:
 					screen.hide( "EraText" )
@@ -4510,7 +4510,6 @@ class CvMainInterface:
 					screen.setText(self.CITY_FREE_SPECIALIST_COUNT_ID + str(i), "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, iX + 20 , iY, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 ## GP Specialist Count ##
 
-
 		for i in range( gc.getNumSpecialistInfos() ):
 			
 			bHandled = False
@@ -4651,7 +4650,7 @@ class CvMainInterface:
 # BUG - Min/Max Sliders - end
 							screen.show( szString )
 
-						iCount = iCount + 1;
+						iCount = iCount + 1
 
 			self.updateTimeText()
 			screen.setLabel( "TimeText", "Background", g_szTimeText, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 56, 6, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
@@ -4694,59 +4693,58 @@ class CvMainInterface:
 					screen.show( "GoldText" )
 
 # BUG - NJAGC - start
-				if (ClockOpt.isEnabled()
-				and ClockOpt.isShowEra()):
-					szText = localText.getText("TXT_KEY_BUG_ERA", (gc.getEraInfo(gc.getPlayer(ePlayer).getCurrentEra()).getDescription(), ))
-					if(ClockOpt.isUseEraColor()):
-						iEraColor = ClockOpt.getEraColor(gc.getEraInfo(gc.getPlayer(ePlayer).getCurrentEra()).getType())
-						if (iEraColor >= 0):
-							szText = localText.changeTextColor(szText, iEraColor)
-					if self.SCREEN_W == 1024:
-						screen.setLabel( "EraText", "Background", szText, CvUtil.FONT_RIGHT_JUSTIFY, 250, 6, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-					else:
-						screen.setLabel( "EraText", "Background", szText, CvUtil.FONT_RIGHT_JUSTIFY, 300, 6, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-					screen.show( "EraText" )
+				if (not CyInterface().isCityScreenUp()):
+					if (ClockOpt.isEnabled() and ClockOpt.isShowEra()):
+						szText = localText.getText("TXT_KEY_BUG_ERA", (gc.getEraInfo(gc.getPlayer(ePlayer).getCurrentEra()).getDescription(), ))
+						if(ClockOpt.isUseEraColor()):
+							iEraColor = ClockOpt.getEraColor(gc.getEraInfo(gc.getPlayer(ePlayer).getCurrentEra()).getType())
+							if (iEraColor >= 0):
+								szText = localText.changeTextColor(szText, iEraColor)
+						if self.SCREEN_W == 1024:
+							screen.setLabel( "EraText", "Background", szText, CvUtil.FONT_RIGHT_JUSTIFY, 250, 6, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+						else:
+							screen.setLabel( "EraText", "Background", szText, CvUtil.FONT_RIGHT_JUSTIFY, 344, 6, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+						screen.show( "EraText" )
 # BUG - NJAGC - end
-				
-				if (gc.getPlayer(ePlayer).isAnarchy()):
-					szText = localText.getText("INTERFACE_ANARCHY", (gc.getPlayer(ePlayer).getAnarchyTurns(), ))
-					screen.setText( self.MAIN_RESEARCH_BAR_TEXT_ID, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, self.MAIN_RESEARCH_BAR_TEXT_X, self.MAIN_RESEARCH_BAR_TEXT_Y - 5, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_RESEARCH, -1, -1 )
-				elif (gc.getPlayer(ePlayer).getCurrentResearch() != -1):
-					szText = CyGameTextMgr().getResearchStr(ePlayer)
-					screen.setText( self.MAIN_RESEARCH_BAR_TEXT_ID, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, self.MAIN_RESEARCH_BAR_TEXT_X, self.MAIN_RESEARCH_BAR_TEXT_Y - 5, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_RESEARCH, -1, -1 )
-					screen.show( self.MAIN_RESEARCH_BAR_TEXT_ID )
-					
-					researchProgress = gc.getTeam(gc.getPlayer(ePlayer).getTeam()).getResearchProgress(gc.getPlayer(ePlayer).getCurrentResearch())
-					overflowResearch = (gc.getPlayer(ePlayer).getOverflowResearch() * gc.getPlayer(ePlayer).calculateResearchModifier(gc.getPlayer(ePlayer).getCurrentResearch()))/100
-					researchCost = gc.getTeam(gc.getPlayer(ePlayer).getTeam()).getResearchCost(gc.getPlayer(ePlayer).getCurrentResearch())
-					researchRate = gc.getPlayer(ePlayer).calculateResearchRate(-1)
-					
-					screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, float(researchProgress + overflowResearch) / researchCost )
-					if ( researchCost >  researchProgress + overflowResearch):
-						screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, float(researchRate) / (researchCost - researchProgress - overflowResearch))
-					else:
-						screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, 0.0 )
-					
-					# MOD - START - Tech Transfer
-					if (gc.getPlayer(gc.getGame().getActivePlayer()).isCurrentResearchTechTransfer()):
-						screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_TECH_TRANSFER_RESEARCH_STORED") )
-						screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString("COLOR_TECH_TRANSFER_RESEARCH_RATE") )
-					else:
-						screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_RESEARCH_STORED") )
-						screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString("COLOR_RESEARCH_RATE") )
-					# MOD - END - Tech Transfer
-					
-					screen.show( self.MAIN_RESEARCH_BAR_ID )
-					if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
-						iTechEra = CyGame().getAheadOfTimeEra() + 1
-						sTechEraIcon = "AHEAD_ERA" + str(iTechEra)
-						screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo(sTechEraIcon).getPath())
-						screen.show( self.MAIN_AHEAD_ID )
-						screen.moveToFront( self.MAIN_AHEAD_ID )
+					if (gc.getPlayer(ePlayer).isAnarchy()):
+						szText = localText.getText("INTERFACE_ANARCHY", (gc.getPlayer(ePlayer).getAnarchyTurns(), ))
+						screen.setText( self.MAIN_RESEARCH_BAR_TEXT_ID, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, self.MAIN_RESEARCH_BAR_TEXT_X, self.MAIN_RESEARCH_BAR_TEXT_Y - 5, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_RESEARCH, -1, -1 )
+					elif (gc.getPlayer(ePlayer).getCurrentResearch() != -1):
+						szText = CyGameTextMgr().getResearchStr(ePlayer)
+						screen.setText( self.MAIN_RESEARCH_BAR_TEXT_ID, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, self.MAIN_RESEARCH_BAR_TEXT_X, self.MAIN_RESEARCH_BAR_TEXT_Y - 5, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_RESEARCH, -1, -1 )
+						screen.show( self.MAIN_RESEARCH_BAR_TEXT_ID )
+						
+						researchProgress = gc.getTeam(gc.getPlayer(ePlayer).getTeam()).getResearchProgress(gc.getPlayer(ePlayer).getCurrentResearch())
+						overflowResearch = (gc.getPlayer(ePlayer).getOverflowResearch() * gc.getPlayer(ePlayer).calculateResearchModifier(gc.getPlayer(ePlayer).getCurrentResearch()))/100
+						researchCost = gc.getTeam(gc.getPlayer(ePlayer).getTeam()).getResearchCost(gc.getPlayer(ePlayer).getCurrentResearch())
+						researchRate = gc.getPlayer(ePlayer).calculateResearchRate(-1)
+						
+						screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, float(researchProgress + overflowResearch) / researchCost )
+						if ( researchCost >  researchProgress + overflowResearch):
+							screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, float(researchRate) / (researchCost - researchProgress - overflowResearch))
+						else:
+							screen.setBarPercentage( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, 0.0 )
+						
+						# MOD - START - Tech Transfer
+						if (gc.getPlayer(gc.getGame().getActivePlayer()).isCurrentResearchTechTransfer()):
+							screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_TECH_TRANSFER_RESEARCH_STORED") )
+							screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString("COLOR_TECH_TRANSFER_RESEARCH_RATE") )
+						else:
+							screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_RESEARCH_STORED") )
+							screen.setStackedBarColors( self.MAIN_RESEARCH_BAR_ID, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString("COLOR_RESEARCH_RATE") )
+						# MOD - END - Tech Transfer
+						
+						screen.show( self.MAIN_RESEARCH_BAR_ID )
+						if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
+							iTechEra = CyGame().getAheadOfTimeEra() + 1
+							sTechEraIcon = "AHEAD_ERA" + str(iTechEra)
+							screen.changeDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo(sTechEraIcon).getPath())
+							screen.show( self.MAIN_AHEAD_ID )
+							screen.moveToFront( self.MAIN_AHEAD_ID )
 					
 # BUG - Progress Bar - Tick Marks - start
-					if MainOpt.isShowpBarTickMarks():
-						self.pBarResearchBar.drawTickMarks(screen, researchProgress + overflowResearch, researchCost, researchRate, researchRate, False)
+						if MainOpt.isShowpBarTickMarks():
+							self.pBarResearchBar.drawTickMarks(screen, researchProgress + overflowResearch, researchCost, researchRate, researchRate, False)
 # BUG - Progress Bar - Tick Marks - end
 
 # BUG - Great Person Bar - start
@@ -4802,7 +4800,7 @@ class CvMainInterface:
 			
 			szText = u"<font=2>%s</font>" %(GGUtil.getGreatGeneralText(iNeededExp))
 			
-			screen.setLabel( self.MAIN_GREAT_GENERAL_BAR_TEXT_ID, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, self.MAIN_GREAT_GENERAL_BAR_TEXT_X, self.MAIN_GREAT_GENERAL_BAR_TEXT_Y - 5, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_GREAT_GENERAL, -1, -1 )
+			screen.setLabel( self.MAIN_GREAT_GENERAL_BAR_TEXT_ID, "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, self.MAIN_GREAT_GENERAL_BAR_TEXT_X, self.MAIN_GREAT_GENERAL_BAR_TEXT_Y, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_GREAT_GENERAL, -1, -1 )
 			screen.show( self.MAIN_GREAT_GENERAL_BAR_TEXT_ID )
 			
 			fProgress = float(iCombatExp) / float(iThresholdExp)
@@ -5346,7 +5344,7 @@ class CvMainInterface:
 							szBuffer = szBuffer + szTempBuffer
 
 						szName = "CityPercentText" + str(iCount)
-						screen.setLabel( szName, "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 220, 45 + (19 * iCount) + 4, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_COMMERCE_MOD_HELP, eCommerce, -1 )
+						screen.setLabel( szName, "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 245, 45 + (19 * iCount) + 4, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_COMMERCE_MOD_HELP, eCommerce, -1 )
 						screen.show( szName )
 						iCount = iCount + 1
 
@@ -5880,7 +5878,7 @@ class CvMainInterface:
 				screen.show( "MaintenanceText" )
 				
 				szBuffer = u"-%d.%02d %c" %(iMaintenance/100, iMaintenance%100, gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar())
-				screen.setLabel( "MaintenanceAmountText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 220, 125, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_MAINTENANCE, -1, -1 )
+				screen.setLabel( "MaintenanceAmountText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 245, 125, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_MAINTENANCE, -1, -1 )
 				screen.show( "MaintenanceAmountText" )
 				
 # BUG - Raw Yields - start

@@ -418,10 +418,14 @@ def doSpicy2(argsList):
 	kTriggeredData = argsList[1]
 
 	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
-	
+
 	if not plot.isNone():
+		# Clear any feature (jungle/forest/etc.) so the auto-built plantation isn't left wooded,
+		# matching BUILD_PLANTATION which removes every feature it builds through.
+		if plot.getFeatureType() != FeatureTypes.NO_FEATURE:
+			plot.setFeatureType(FeatureTypes.NO_FEATURE, -1)
 		plot.setImprovementType(gc.getInfoTypeForString("IMPROVEMENT_PLANTATION"))
-	
+
 	return 1
 
 def getHelpSpicy2(argsList):
@@ -432,6 +436,21 @@ def getHelpSpicy2(argsList):
 	szHelp = localText.getText("TXT_KEY_EVENT_IMPROVEMENT_GROWTH", ( gc.getImprovementInfo(iPlantation).getTextKey(), ))
 
 	return szHelp
+
+######## PASTURE BUILT ###########
+
+def applyPastureBuilt1(argsList):
+#	Clear any feature (forest/jungle/etc.) so the auto-built pasture isn't left wooded,
+#	matching BUILD_PASTURE which removes every feature it builds through.
+	iEvent = argsList[0]
+	kTriggeredData = argsList[1]
+
+	plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
+
+	if not plot.isNone() and plot.getFeatureType() != FeatureTypes.NO_FEATURE:
+		plot.setFeatureType(FeatureTypes.NO_FEATURE, -1)
+
+	return 1
 
 ######## BABY BOOM ###########
 

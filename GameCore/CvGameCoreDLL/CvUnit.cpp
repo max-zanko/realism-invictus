@@ -15055,6 +15055,24 @@ bool CvUnit::rangeStrike(int iX, int iY)
 	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", getNameKey(), pDefender->getNameKey(), -(((iUnitDamage - pDefender->getDamage()) * 100) / pDefender->maxHitPoints()));
 	gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
+	// Queue animation before applying damage: setDamage() calls kill() immediately on a
+	// lethal hit, removing the entity and leaving pDefender stale for AddMission().
+	// Check attacker-plot visibility (matching bombard()) and respect showMoves() so AI
+	// attacks don't animate when Show Enemy Moves is off.
+	if (plot()->isActiveVisible(false) && (isHuman() || getGroup()->showMoves()))
+	{
+		CvMissionDefinition kDefiniton;
+		kDefiniton.setMissionTime(GC.getMissionInfo(MISSION_RANGE_ATTACK).getTime() * gDLL->getSecsPerTurn());
+		kDefiniton.setMissionType(MISSION_RANGE_ATTACK);
+		kDefiniton.setPlot(pDefender->plot());
+		kDefiniton.setUnit(BATTLE_UNIT_ATTACKER, this);
+		kDefiniton.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
+		gDLL->getEntityIFace()->AddMission(&kDefiniton);
+		// Delay the defender's group so the hit/death animation has time to render.
+		// showMoves() already returns false for simultaneous-turns MP, so no OOS risk.
+		pDefender->getGroup()->setMissionTimer(GC.getMissionInfo(MISSION_RANGE_ATTACK).getTime());
+	}
+
 	collateralCombat(pPlot, pDefender);
 
 	//set damage but don't update entity damage visibility
@@ -15067,34 +15085,6 @@ bool CvUnit::rangeStrike(int iX, int iY)
 	changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), false);
 	// MOD - END - Advanced Experience Limits
 	// MOD - END - Ranged Combat Experience
-
-	if (pPlot->isActiveVisible(false))
-	{
-		// Range strike entity mission
-		CvMissionDefinition kDefiniton;
-		kDefiniton.setMissionTime(GC.getMissionInfo(MISSION_RANGE_ATTACK).getTime() * gDLL->getSecsPerTurn());
-		kDefiniton.setMissionType(MISSION_RANGE_ATTACK);
-		kDefiniton.setPlot(pDefender->plot());
-		kDefiniton.setUnit(BATTLE_UNIT_ATTACKER, this);
-		kDefiniton.setUnit(BATTLE_UNIT_DEFENDER, pDefender);
-		gDLL->getEntityIFace()->AddMission(&kDefiniton);
-
-		//delay death
-/************************************************************************************************/
-/* UNOFFICIAL_PATCH                       05/10/10                             jdog5000         */
-/*                                                                                              */
-/* Bugfix                                                                                       */
-/************************************************************************************************/
-/* original bts code
-		pDefender->getGroup()->setMissionTimer(GC.getMissionInfo(MISSION_RANGE_ATTACK).getTime());
-*/
-		// mission timer is not used like this in any other part of code, so it might cause OOS
-		// issues ... at worst I think unit dies before animation is complete, so no real
-		// harm in commenting it out.
-/************************************************************************************************/
-/* UNOFFICIAL_PATCH                        END                                                  */
-/************************************************************************************************/
-	}
 
 	return true;
 }

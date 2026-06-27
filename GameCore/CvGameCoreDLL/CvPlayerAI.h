@@ -44,11 +44,15 @@ public:
 	void AI_doTurnPre();
 	void AI_doTurnPost();
 
-	// MOD - Realism: cached, one-way per-civ flag -- true once ordinary units can be medics (the
+	// MOD - RI: cached, one-way per-civ flag -- true once ordinary units can be medics (the
 	// Medicine line, or any trainable land unit with a free heal promotion). Recomputed once per turn
 	// only while still false; never re-checked once true. Not serialized (cheap to recompute on load).
 	bool AI_areUnitMedicsAvailable() const { return m_bUnitMedicsAvailable; }
 	void AI_updateUnitMedicsAvailable();
+	// MOD - RI: deduced defence of an enemy city we can't see, so target/readiness logic doesn't read it as undefended
+	int AI_estimateCityDefence(const CvCity* pCity) const;
+	int AI_getBestCityDefenderCombat() const { return m_iBestCityDefenderCombat; }
+	void AI_updateBestCityDefenderCombat();
 	void AI_doTurnUnitsPre();
 	void AI_doTurnUnitsPost();
 
@@ -534,6 +538,7 @@ protected:
 	int m_iExtraGoldTarget;
 	int m_iCityTargetTimer; // K-Mod
 	bool m_bUnitMedicsAvailable; // MOD - Realism (not serialized; recomputed once/turn while false)
+	int m_iBestCityDefenderCombat; // MOD - Realism (serialized; refreshed on tech via setHasTech)
 
 	/* original bts code
 	mutable int m_iStrategyHash;

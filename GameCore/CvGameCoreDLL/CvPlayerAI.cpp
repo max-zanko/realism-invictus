@@ -204,6 +204,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iExtraGoldTarget = 0;
 	m_iCityTargetTimer = 0; // K-Mod
 	m_bUnitMedicsAvailable = false; // MOD - RI
+	m_iBestCityDefenderCombat = 0; // MOD - RI
 
 /************************************************************************************************/
 /* CHANGE_PLAYER                         06/08/09                                 jdog5000      */
@@ -495,6 +496,40 @@ void CvPlayerAI::AI_updateUnitMedicsAvailable()
 			}
 		}
 	}
+}
+
+// MOD - RI: deduced defensive strength of an enemy city we can't currently see, so target/readiness logic stops
+// treating unseen cities as undefended. Fit from game telemetry: garrison ~= defenders * 170 * bestCityDefenderCombat,
+// with defenders rising with era (~4..11) and roughly doubling for capitals. Result is in AI_localDefenceStrength units.
+int CvPlayerAI::AI_estimateCityDefence(const CvCity* pCity) const
+{
+	const CvPlayerAI& kCityOwner = GET_PLAYER(pCity->getOwnerINLINE());
+	int iBestDef = kCityOwner.AI_getBestCityDefenderCombat();
+	if (iBestDef <= 0)
+		iBestDef = std::max(1, GC.getGameINLINE().getBestLandUnitCombat());
+	int iDefenders = std::min(11, 4 + 3 * (int)kCityOwner.getCurrentEra()); // 4,7,10,11,11... matches observed nDef
+	if (pCity->isCapital())
+		iDefenders *= 2; // capitals carry ~2x defenders
+	return iDefenders * 170 * iBestDef; // 170 = x100 internal strength scale x ~1.7 fortification/walls/promotions
+}
+
+// Best base combat among non-limited land city-defence units we can currently build. Refreshed on tech (setHasTech), so
+// it tracks the defender's tech level without per-call unit iteration. Excludes limited-instance classes (resource exports
+// etc.) which player-level canTrain would otherwise admit because it ignores their bonus/building gate.
+void CvPlayerAI::AI_updateBestCityDefenderCombat()
+{
+	int iBest = 0;
+	for (int iU = 0; iU < GC.getNumUnitInfos(); iU++)
+	{
+		const CvUnitInfo& kU = GC.getUnitInfo((UnitTypes)iU);
+		if (kU.getDomainType() != DOMAIN_LAND || !kU.getUnitAIType(UNITAI_CITY_DEFENSE))
+			continue;
+		if (isLimitedUnitClass((UnitClassTypes)kU.getUnitClassType()))
+			continue;
+		if (canTrain((UnitTypes)iU))
+			iBest = std::max(iBest, kU.getCombat());
+	}
+	m_iBestCityDefenderCombat = iBest;
 }
 
 
@@ -20965,6 +21000,7 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	//pStream->Read(MAX_PLAYERS, m_aiCloseBordersAttitudeCache);
 	pStream->Read(MAX_PLAYERS, &m_aiCloseBordersAttitudeCache[0]); // K-Mod
 	pStream->Read(&m_bUnitMedicsAvailable); // MOD - Realism (no version guard: a format change deliberately invalidates old saves)
+	pStream->Read(&m_iBestCityDefenderCombat); // MOD - Realism
 }
 
 
@@ -21073,6 +21109,7 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	//pStream->Write(MAX_PLAYERS, m_aiCloseBordersAttitudeCache);
 	pStream->Write(MAX_PLAYERS, &m_aiCloseBordersAttitudeCache[0]); // K-Mod
 	pStream->Write(m_bUnitMedicsAvailable); // MOD - Realism (appended unconditionally; old saves are deliberately invalidated)
+	pStream->Write(m_iBestCityDefenderCombat); // MOD - Realism
 }
 
 // (K-Mod note: this should be roughly in units of commerce.)
@@ -26262,7 +26299,7 @@ int CvPlayerAI::AI_bestCityUnitAIValue(UnitAITypes eUnitAI, CvCity* pCity, UnitT
 		{
 			//if (!isHuman() || (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == eUnitAI)) // disabled by K-Mod
 			{
-				if (NULL == pCity ? canTrain(eLoopUnit) : pCity->canTrain(eLoopUnit))
+				if (NULL == pCity ? (!isLimitedUnitClass((UnitClassTypes)iI) && canTrain(eLoopUnit)) : pCity->canTrain(eLoopUnit))
 				{
 					iValue = AI_unitValue(eLoopUnit, eUnitAI, (pCity == NULL) ? NULL : pCity->area());
 					if (iValue > iBestValue)

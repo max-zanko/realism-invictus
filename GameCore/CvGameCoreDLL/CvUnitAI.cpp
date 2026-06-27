@@ -3028,6 +3028,7 @@ void CvUnitAI::AI_paratrooperMove()
 }
 
 // This function has been heavily edited by K-Mod and by BBAI
+
 void CvUnitAI::AI_attackCityMove()
 {
 	PROFILE_FUNC();
@@ -3164,6 +3165,16 @@ void CvUnitAI::AI_attackCityMove()
 			int iReadyReducedMod = iReadyDefMod * std::min(20, iReadyBombardTurns) / 20;
 			int iReadyBase = 210 + (pReadyTarget->plot()->isHills() ? GC.getHILLS_EXTRA_DEFENSE() : 0);
 			iReadyCompare = iReadyCompare * iReadyBase / std::max(1, iReadyBase + iReadyReducedMod - iReadyDefMod);
+
+			// MOD - RI: if we can't actually see the target, AI_compareStacks ran on empty/stale memory and over-rated
+			// us; fold in the deduced garrison so an unscouted city isn't read as a soft touch (this is what keeps a stack
+			// from marching out -- or pulling it up short en route -- against a city its tech-level should be defending well).
+			if (!pReadyTarget->isVisible(getTeam(), false))
+			{
+				int iEstDef = kOwner.AI_estimateCityDefence(pReadyTarget);
+				if (iEstDef > 0)
+					iReadyCompare = std::min(iReadyCompare, 100 * getGroup()->AI_sumStrength(pReadyTarget->plot()) / iEstDef);
+			}
 
 			if (3 * iReadyCompare < 2 * GC.getBBAI_ATTACK_CITY_STACK_RATIO()) // below ~2/3 of the attack ratio
 				bReadyToAttack = false;
@@ -3304,6 +3315,7 @@ void CvUnitAI::AI_attackCityMove()
 		}
 
 		bTargetTooStrong = iComparePostBombard < iAttackRatio;
+
 
 		if (iStepDistToTarget <= 2)
 		{
@@ -3790,6 +3802,8 @@ void CvUnitAI::AI_attackCityMove()
 				//FAssertMsg(false, "failed to find path to target city."); // AI_pickTargetCity now allows boat-only paths, so this assertion no longer holds.
 				iPathTurns = 100;
 			}
+
+
 			if (!pTargetCity->isBarbarian() || iPathTurns < (bAnyWarPlan ? 7 : 12)) // don't bother with long-distance barb attacks
 			{
 				// See if we can get there faster by boat..
@@ -5661,6 +5675,27 @@ void CvUnitAI::AI_scientistMove()
 // MOD - RI: group-centric medic drafting. Rather than each general grabbing its nearest stack (assignment then depends on unit-processing order), each qualifying offensive stack "drafts" the
 // closest AVAILABLE medic-general. This general acts only if it's that closest one for some stack; otherwise it defers, so the nearest general wins regardless of processing order. Distance is cheap
 // step-distance; the actual move still paths with MOVE_IGNORE_DANGER.
+// Count at which RI's Congestion system first penalises a (eTeam, land) stack -- i.e. the onset of any logistic penalty --
+// under the in- or out-of-city rules the CALLER selects to match the stack's ROLE (not its current tile): a city-attack
+// stack fights in the open field, so it is bound by the out-of-city onset even while still mustering inside a city; a
+// defender is bound by the in-city onset. MAX_INT when congestion doesn't apply.
+static int RI_congestionOnset(TeamTypes eTeam, bool bIsCity)
+{
+	const CvDomainInfo& kDomain = GC.getDomainInfo(DOMAIN_LAND);
+	int iNumTypes = kDomain.getNumCongestionTypes(bIsCity);
+	if (iNumTypes == 0)
+		return MAX_INT;
+	int iThreshold = bIsCity ? GET_TEAM(eTeam).getInsideCityCongestionThreshold()
+	                         : GET_TEAM(eTeam).getOutsideCityCongestionThreshold();
+	int iLowestMin = MAX_INT;
+	for (int iI = 0; iI < iNumTypes; iI++)
+	{
+		const CvCongestionInfo& kCongestion = GC.getCongestionInfo((CongestionTypes)kDomain.getCongestionTypes(bIsCity, iI));
+		iLowestMin = std::min(iLowestMin, kCongestion.getMinUnits() + iThreshold);
+	}
+	return iLowestMin;
+}
+
 bool CvUnitAI::AI_medicDraftAndShadow(int iMaxPath)
 {
 	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
@@ -5698,6 +5733,18 @@ bool CvUnitAI::AI_medicDraftAndShadow(int iMaxPath)
 			bQualifies = true;
 		if (!bQualifies)
 			continue;
+		// Guard: never newly target a stack already in enemy territory -- a lone GG can't safely reach it. (One already
+		// shadowing the stack before it crossed over stays glued via the AI_generalMove retention path.)
+		if (isEnemy(pHead->plot()->getTeam(), pHead->plot()))
+			continue;
+		// Guard: only bother with stacks big enough to actually suffer Congestion penalties. A sub-onset stack is undersized
+		// -- more likely to be wiped (taking the lone GG with it) and doesn't really need the healing. A city-attack stack is
+		// bound by the OUT-of-city onset (it fights in the open field), even while still mustering inside a city.
+		{
+			int iOnset = RI_congestionOnset(getTeam(), false);
+			if (iOnset != MAX_INT && pHead->plot()->getCombatUnitDomainCount(getTeam(), DOMAIN_LAND) < iOnset)
+				continue;
+		}
 		if (pGroup->baseMoves() > getGroup()->baseMoves())                          // can't keep up
 			continue;
 		if (pHead->plot()->isVisibleEnemyUnit(this))                                // enemy on its tile
@@ -5788,6 +5835,46 @@ void CvUnitAI::AI_generalMove()
 					}
 					getGroup()->pushMission(MISSION_SKIP);
 					return;
+				}
+				// Guard 3: stuck forward with this stack, not retreating, and it's battered (>=half its units heavily wounded)
+				// yet still a real force (>=5 units) AND under immediate threat -- adjacent enemies of at least its own strength.
+				// The GG is likely lost here regardless, so commit it as a warlord on a front-line unit (survival boost for both)
+				// rather than just shadow. Excludes battered-but-safe (e.g. just took a city -> no adjacent threat -> heal on).
+				if (atPlot(pShadowed->plot()))
+				{
+					CvSelectionGroup* pStackGroup = pShadowed->getGroup();
+					if (pStackGroup->getNumUnits() >= 5)
+					{
+						int iWounded = 0;
+						for (CLLNode<IDInfo>* pWN = pStackGroup->headUnitNode(); pWN != NULL; pWN = pStackGroup->nextUnitNode(pWN))
+							if (::getUnit(pWN->m_data)->getDamage() >= 40)
+								iWounded++;
+						if (2 * iWounded >= pStackGroup->getNumUnits() &&
+							kOwner.AI_localAttackStrength(pShadowed->plot(), NO_TEAM, DOMAIN_LAND, 1, false) >= pStackGroup->AI_sumStrength(pShadowed->plot()))
+						{
+							CvUnit* pLeadTarget = NULL;
+							int iBestStr = 0;
+							for (CLLNode<IDInfo>* pLN = pShadowed->plot()->headUnitNode(); pLN != NULL; pLN = pShadowed->plot()->nextUnitNode(pLN))
+							{
+								CvUnit* pU = ::getUnit(pLN->m_data);
+								if (pU->getOwnerINLINE() != getOwnerINLINE() || pU->combatLimit() != 100)
+									continue;
+								if (canLead(pU->plot(), pU->getID()) <= 0)
+									continue;
+								int iStr = pU->currCombatStr(NULL, NULL);
+								if (iStr > iBestStr)
+								{
+									iBestStr = iStr;
+									pLeadTarget = pU;
+								}
+							}
+							if (pLeadTarget != NULL)
+							{
+								getGroup()->pushMission(MISSION_LEAD, pLeadTarget->getID());
+								return;
+							}
+						}
+					}
 				}
 				// keep shadowing the same unit, preserving the MISSIONAI_SHADOW tag so other medics still see this stack as already covered (iMax = 1 below)
 				if (atPlot(pShadowed->plot()))

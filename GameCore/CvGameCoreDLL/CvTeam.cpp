@@ -6210,7 +6210,10 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 			{
 				CvPlayerAI& kMedicPlayer = GET_PLAYER((PlayerTypes)iMedicP);
 				if (kMedicPlayer.isAlive() && kMedicPlayer.getTeam() == getID())
+				{
 					kMedicPlayer.AI_updateUnitMedicsAvailable();
+					kMedicPlayer.AI_updateBestCityDefenderCombat();
+				}
 			}
 
 /************************************************************************************************/

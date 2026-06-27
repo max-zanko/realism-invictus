@@ -58952,9 +58952,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/cavalry.nif</NIF>
+			<NIF>Art/Units/Unique/Artstyle_NorthAmerica/LC_Hussar_NANative/cavalry.nif</NIF>
 			<KFM>Art/Units/Cavalry/Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/cavalry.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_NorthAmerica/LC_Hussar_NANative/cavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91419,7 +91419,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LI_Fus_Late_America/usfus.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/America/LI_Fus_Late_America/usfus_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/America/LI_Fus_Late_America/usfus.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -108549,7 +108549,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LN_Gen_Anc_Africa/Warlord_Ancient.nif</NIF>
 			<KFM>Art/Units/Warlord_Ancient/Warlord_Ancient.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Gen_Anc_Africa/Warlord_Ancient_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Gen_Anc_Africa/Warlord_Ancient.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Pelvis</ShadowAttachNode>

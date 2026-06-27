@@ -330,7 +330,7 @@ def getGreatPeopleText(city, iGPTurns, iGPBarWidth, bGPBarTypesNone, bGPBarTypes
 				for iPercent, iUnit in lPercents:
 					szNewTypes = szTypes + u" %c%d%%" % (getUnitIcon(iUnit), iPercent)
 					szNewText = szText + u"<font=2> -%s</font>" % szTypes
-					if (CyInterface().determineWidth(szNewText) > iGPBarWidth - 10):
+					if (CyInterface().determineWidth(szNewText) > iGPBarWidth - 20):
 						# Keep under width
 						break
 					szTypes = szNewTypes
