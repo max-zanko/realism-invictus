@@ -2438,6 +2438,9 @@ m_bSpecial(false),
 // MOD - START - Temporary Promotions
 m_bTemporary(false),
 // MOD - END - Temporary Promotions
+// MOD - START - RI - Promotions Affect Power
+m_iPowerModifier(0),
+// MOD - END - RI - Promotions Affect Power
 m_piTerrainAttackPercent(NULL),
 m_piTerrainDefensePercent(NULL),
 m_piFeatureAttackPercent(NULL),
@@ -2871,6 +2874,13 @@ bool CvPromotionInfo::isTemporary() const
 {
 	return m_bTemporary;
 }
+
+// MOD - START - RI - Promotions Affect Power
+int CvPromotionInfo::getPowerModifier() const
+{
+	return m_iPowerModifier;
+}
+// MOD - END - RI - Promotions Affect Power
 // MOD - END - Temporary Promotions
 
 const TCHAR* CvPromotionInfo::getSound() const
@@ -3056,6 +3066,9 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	// MOD - START - Temporary Promotions
 	stream->Read(&m_bTemporary);
 	// MOD - END - Temporary Promotions
+	// MOD - START - RI - Promotions Affect Power
+	stream->Read(&m_iPowerModifier);
+	// MOD - END - RI - Promotions Affect Power
 
 	stream->ReadString(m_szSound);
 
@@ -3172,6 +3185,9 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	// MOD - START - Temporary Promotions
 	stream->Write(m_bTemporary);
 	// MOD - END - Temporary Promotions
+	// MOD - START - RI - Promotions Affect Power
+	stream->Write(m_iPowerModifier);
+	// MOD - END - RI - Promotions Affect Power
 
 	stream->WriteString(m_szSound);
 
@@ -3231,6 +3247,9 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - START - Temporary Promotions
 	pXML->GetChildXmlValByName(&m_bTemporary, "bTemporary");
 	// MOD - END - Temporary Promotions
+	// MOD - START - RI - Promotions Affect Power
+	pXML->GetChildXmlValByName(&m_iPowerModifier, "iPowerModifier");
+	// MOD - END - RI - Promotions Affect Power
 
 	pXML->GetChildXmlValByName(&m_iVisibilityChange, "iVisibilityChange");
 	pXML->GetChildXmlValByName(&m_iMovesChange, "iMovesChange");

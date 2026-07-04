@@ -53,6 +53,10 @@ public:
 	int AI_estimateCityDefence(const CvCity* pCity) const;
 	int AI_getBestCityDefenderCombat() const { return m_iBestCityDefenderCombat; }
 	void AI_updateBestCityDefenderCombat();
+	// MOD - RI: whether a unit type is a "real" city attacker in this area -- value-based (at least
+	// AI_CITY_ATTACK_CAPABLE_PERCENT of the best trainable UNITAI_ATTACK_CITY value), so a retagged
+	// escort doesn't count and siege does. Memoized per turn.
+	bool AI_isCapableCityAttacker(UnitTypes eUnit, CvArea* pArea) const;
 	void AI_doTurnUnitsPre();
 	void AI_doTurnUnitsPost();
 
@@ -539,6 +543,10 @@ protected:
 	int m_iCityTargetTimer; // K-Mod
 	bool m_bUnitMedicsAvailable; // MOD - Realism (not serialized; recomputed once/turn while false)
 	int m_iBestCityDefenderCombat; // MOD - Realism (serialized; refreshed on tech via setHasTech)
+	// MOD - RI: per-turn memo for AI_isCapableCityAttacker (not serialized; rebuilt lazily)
+	mutable int m_iCityAttackCapableCacheTurn;
+	mutable std::map<int, int> m_aiBestCityAttackValueCache;              // area ID -> best trainable UNITAI_ATTACK_CITY value
+	mutable std::map<std::pair<int, int>, bool> m_cityAttackCapableCache; // (area ID, unit type) -> verdict
 
 	/* original bts code
 	mutable int m_iStrategyHash;

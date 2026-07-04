@@ -34,6 +34,11 @@
 
 #define FOUND_RANGE				(7)
 
+// MOD - START - RI - City Attack Stack Composition
+// (defined near AI_goToTargetCity; used by AI_attackCityMove readiness and the AI_omniGroup join gate)
+static int countCapableCityAttackers(const CvSelectionGroup* pGroup);
+// MOD - END - RI - City Attack Stack Composition
+
 // Public Functions...
 
 CvUnitAI::CvUnitAI()
@@ -2748,8 +2753,16 @@ void CvUnitAI::AI_attackMove()
 			// K-Mod. If we're feeling aggressive, then try to get closer to the enemy.
 			if (bAttackCity && getGroup()->getNumUnits() > 1)
 			{
-				if (AI_goToTargetCity(0, 12))
-					return;
+				// MOD - START - RI - City Attack Stack Composition: junk-pair probes accomplish nothing --
+				// But only if we actually have something useful for the war effort
+				// Incapable groups fall through to the defensive fallbacks below instead.
+				if (countCapableCityAttackers(getGroup()) > 0)
+				{
+					AI_trimNonCapableCityAttackers();
+					if (AI_goToTargetCity(0, 12))
+						return;
+				}
+				// MOD - END - City Attack Stack Composition
 			}
 			// K-Mod end
 		}
@@ -3106,10 +3119,45 @@ void CvUnitAI::AI_attackCityMove()
 		}
 	}
 
+	// MOD - START - RI - City Attack Stack Composition: while in our own territory, shed junk down to the
+	// composition floor (post-merge blobs, attrition/obsolescence leftovers). Shed units get fresh
+	// orders on their next update (typically city defense). In enemy territory keep the stack whole --
+	// cohesion is what keeps it alive out there.
+	if (!isBarbarian() && getGroup()->getNumUnits() > 1 && plot()->getOwnerINLINE() == getOwnerINLINE()
+		&& !kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH))
+	{
+		AI_trimNonCapableCityAttackers();
+	}
+	// Let's make sure we're actually ready. The composition flag shared by the launch floor and the
+	// near-target march paths below -- true when at least AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT of
+	// the stack is capable city attackers, judged by today's standard (which also holds back stacks
+	// degraded by attrition or obsolescence). Barbarians exempt. Under CRUSH we still throw (nearly)
+	// everything, but the wave must carry a real spearhead: half the normal floor instead of the old
+	// full exemption -- validated 1500-turn runs showed all-junk crush waves at ~14%% capable carrying
+	// 65%% of all marched volume. Computed after the trim above so a freshly-trimmed stack passes.
+	bool bCompositionOK = true;
+	if (!isBarbarian())
+	{
+		int iMinPercent = GC.getDefineINT("AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT");
+		if (kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH))
+		{
+			iMinPercent /= 2;
+		}
+		int iCapable = countCapableCityAttackers(getGroup());
+		bCompositionOK = 100 * iCapable >= iMinPercent * getGroup()->getNumUnits();
+	}
+	// MOD - END - RI - City Attack Stack Composition
+
 	bool bReadyToAttack = false;
 	if( !bTurtle )
 	{
 		bReadyToAttack = getGroup()->getNumUnits() >= (bHuntBarbs ? 3 : AI_stackOfDoomExtra());
+		// MOD - START - RI - City Attack Stack Composition: hard composition floor at launch
+		if (!bCompositionOK)
+		{
+			bReadyToAttack = false;
+		}
+		// MOD - END - RI - City Attack Stack Composition
 	}
 
 	if( isBarbarian() )
@@ -3413,7 +3461,8 @@ void CvUnitAI::AI_attackCityMove()
 					if ((getGroup()->canBombard(plot()) && iBombardTurns > 2) ||
 						(plot()->isRiverCrossing(directionXY(plot(), pTargetCity->plot())) && 150 * iComparePostBombard >= (150 + GC.getRIVER_ATTACK_MODIFIER()) * iAttackRatio))
 					{
-						if (AI_goToTargetCity(iMoveFlags, 2, pTargetCity))
+						// MOD - RI - City Attack Stack Composition: near-target repositioning also respects the composition floor
+						if (bCompositionOK && AI_goToTargetCity(iMoveFlags, 2, pTargetCity))
 							return;
 					}
 					// Note: bombard may skip if stack is powerful enough
@@ -3449,7 +3498,10 @@ void CvUnitAI::AI_attackCityMove()
 				}
 			}
 
-			if (iComparePostBombard >= iAttackRatio && AI_goToTargetCity(iMoveFlags, 4, pTargetCity))
+			// MOD - City Attack Stack Composition: this near-target march only checks raw strength vs the
+			// city, which lets all-junk border stacks out of the gate (the round-2 leak) -- so it also
+			// respects the composition floor now. Blocked stacks fall through to pillage/choke/retreat.
+			if (iComparePostBombard >= iAttackRatio && bCompositionOK && AI_goToTargetCity(iMoveFlags, 4, pTargetCity))
 				return;
 			// K-Mod end
 		}
@@ -12190,6 +12242,9 @@ bool CvUnitAI::AI_omniGroup(UnitAITypes eUnitAI, int iMaxGroup, int iMaxOwnUnitA
 							// MOD - END - Congestion
 							&& (iMaxGroup == -1 || (bMergeGroups ? getGroup()->getNumUnits() - 1 : 0) + pLoopGroup->getNumUnits() + GET_PLAYER(getOwnerINLINE()).AI_unitTargetMissionAIs(pLoopUnit, MISSIONAI_GROUP, getGroup()) <= iMaxGroup + (bStackOfDoom ? AI_stackOfDoomExtra() : 0))
 							&& (pLoopGroup->AI_getMissionAIType() != MISSIONAI_GUARD_CITY || !pLoopGroup->plot()->isCity() || pLoopGroup->plot()->plotCount(PUF_isMissionAIType, MISSIONAI_GUARD_CITY, -1, getOwnerINLINE()) > pLoopGroup->plot()->getPlotCity()->AI_minDefenders())
+							// MOD - START - RI - City Attack Stack Composition: don't dilute city attack stacks below the capable-attacker floor
+							&& (eUnitAI != UNITAI_ATTACK_CITY || AI_allowCityAttackStackJoin(pLoopGroup, bMergeGroups))
+							// MOD - END - RI - City Attack Stack Composition
 							)
 						{
 							FAssert(!pPlot->isVisibleEnemyUnit(this))
@@ -16819,6 +16874,121 @@ CvCity* CvUnitAI::AI_pickTargetCity(int iFlags, int iMaxPathTurns, bool bHuntBar
 	return pBestCity;
 }
 
+// MOD - START - RI - City Attack Stack Composition
+// Helpers for steering the composition of AI city attack stacks, built around the capability
+// predicate CvPlayerAI::AI_isCapableCityAttacker. They drive the AI_omniGroup join gate, the
+// AI_attackCityMove launch floor and trim, and the naval assault cargo floor.
+
+// Number of units in the group that are capable city attackers per CvPlayerAI::AI_isCapableCityAttacker.
+static int countCapableCityAttackers(const CvSelectionGroup* pGroup)
+{
+	const CvPlayerAI& kOwner = GET_PLAYER(pGroup->getOwnerINLINE());
+	int iCount = 0;
+	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && kOwner.AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pLoopUnit->area()))
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+// A join/merge into a city attack stack must not push its share of capable city attackers below
+// AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT. Exempt for barbarians (limited unit pool) and under
+// AI_STRATEGY_CRUSH (deliberately throwing everything we have, composition is moot). One non-capable
+// unit is always allowed, so a small gathering nucleus can still pick up its first escort.
+bool CvUnitAI::AI_allowCityAttackStackJoin(const CvSelectionGroup* pTargetGroup, bool bMergeGroups) const
+{
+	if (isBarbarian())
+	{
+		return true;
+	}
+
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH))
+	{
+		return true;
+	}
+
+	int iJoiningTotal;
+	int iJoiningCapable;
+	if (bMergeGroups)
+	{
+		iJoiningTotal = getGroup()->getNumUnits();
+		iJoiningCapable = countCapableCityAttackers(getGroup());
+	}
+	else
+	{
+		iJoiningTotal = 1;
+		iJoiningCapable = kOwner.AI_isCapableCityAttacker(getUnitType(), area()) ? 1 : 0;
+	}
+
+	// Adding only capable units can never lower the ratio.
+	if (iJoiningCapable == iJoiningTotal)
+	{
+		return true;
+	}
+
+	int iTargetTotal = pTargetGroup->getNumUnits();
+	int iTargetCapable = countCapableCityAttackers(pTargetGroup);
+	int iTotal = iJoiningTotal + iTargetTotal;
+	int iCapable = iJoiningCapable + iTargetCapable;
+
+	if (iTotal - iCapable <= 1)
+	{
+		return true;
+	}
+
+	if (100 * iCapable >= GC.getDefineINT("AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT") * iTotal)
+	{
+		return true;
+	}
+
+	// Below the floor: still allow merges that don't worsen either side's capable share, so
+	// equal-quality fragments (e.g. two attrition-hit stacks) can recombine. The launch floor in
+	// AI_attackCityMove keeps the result from marching while below par, and the home-territory
+	// trim sheds its excess junk once regrouped.
+	return iCapable * iTargetTotal >= iTargetCapable * iTotal
+		&& iCapable * iJoiningTotal >= iJoiningCapable * iTotal;
+}
+
+// Split non-capable units off the group until it meets the capable-attacker floor. Never splits
+// this unit itself, and does nothing when the group has no capable core to trim down to (an
+// all-junk group stays together as de facto garrison -- the launch floor keeps it home anyway).
+// Split units form their own groups and get fresh orders on their next AI update.
+void CvUnitAI::AI_trimNonCapableCityAttackers()
+{
+	CvSelectionGroup* pGroup = getGroup();
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	int iTotal = pGroup->getNumUnits();
+	int iCapable = countCapableCityAttackers(pGroup);
+	if (iCapable == 0)
+	{
+		return;
+	}
+
+	int iMinPercent = GC.getDefineINT("AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT");
+	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL && 100 * iCapable < iMinPercent * iTotal)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+
+		if (pLoopUnit != NULL && pLoopUnit != this
+			&& !kOwner.AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pLoopUnit->area()))
+		{
+			pLoopUnit->joinGroup(NULL);
+			iTotal--;
+		}
+	}
+}
+// MOD - END - RI - City Attack Stack Composition
+
 // Returns true if a mission was pushed...
 bool CvUnitAI::AI_goToTargetCity(int iFlags, int iMaxPathTurns, CvCity* pTargetCity )
 {
@@ -18891,6 +19061,72 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 	} */ // disabled by K-Mod. (this is now checked in AI_assaultGoTo)
 
 	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	// MOD - START - RI - City Attack Stack Composition: invasion cargo respects the same composition floor
+	// as land stacks (half under CRUSH; barbarians exempt via the enclosing check). In a home port,
+	// eject junk down to the floor first -- ejected units get fresh orders, typically garrison duty --
+	// and with no capable core at all unload everything, freeing the transports. If the hold is still
+	// below the floor (e.g. at sea after a mauling), decline to pick an assault target this turn and
+	// fall through to AI_assaultSeaMove's other options.
+	if (!isBarbarian())
+	{
+		int iMinPercent = GC.getDefineINT("AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT");
+		if (kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH))
+		{
+			iMinPercent /= 2;
+		}
+
+		int iTotal = 0;
+		int iCapable = 0;
+		std::vector<CvUnit*> aJunkCargo;
+		CLLNode<IDInfo>* pCargoNode = plot()->headUnitNode();
+		while (pCargoNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pCargoNode->m_data);
+			pCargoNode = plot()->nextUnitNode(pCargoNode);
+			if (pLoopUnit != NULL)
+			{
+				CvUnit* pTransport = pLoopUnit->getTransportUnit();
+				if (pTransport != NULL && pTransport->getGroup() == getGroup())
+				{
+					iTotal++;
+					if (kOwner.AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pLoopUnit->area()))
+					{
+						iCapable++;
+					}
+					else
+					{
+						aJunkCargo.push_back(pLoopUnit);
+					}
+				}
+			}
+		}
+
+		if (iTotal > 0 && 100 * iCapable < iMinPercent * iTotal)
+		{
+			if (plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE())
+			{
+				for (size_t i = 0; i < aJunkCargo.size(); i++)
+				{
+					if (iCapable > 0 && 100 * iCapable >= iMinPercent * iTotal)
+					{
+						break;
+					}
+					if (aJunkCargo[i]->canUnload())
+					{
+						aJunkCargo[i]->unload();
+						iTotal--;
+					}
+				}
+			}
+
+			if (iTotal == 0 || 100 * iCapable < iMinPercent * iTotal)
+			{
+				return false;
+			}
+		}
+	}
+	// MOD - END - RI - City Attack Stack Composition
 
 	int iLimitedAttackers = 0;
 	int iAmphibiousAttackers = 0;

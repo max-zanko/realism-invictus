@@ -994,6 +994,9 @@
 	<!-- MOD - START - Temporary Promotions -->
 	<ElementType name="bTemporary" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Temporary Promotions -->
+	<!-- MOD - START - Promotions Affect Power -->
+	<ElementType name="iPowerModifier" content="textOnly" dt:type="int"/>
+	<!-- MOD - END - Promotions Affect Power -->
 	<ElementType name="bIgnoreCollateral" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bLeader" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bBlitz" content="textOnly" dt:type="boolean"/>
@@ -1074,6 +1077,9 @@
 		<!-- MOD - START - Temporary Promotions -->
 		<element type="bTemporary"/>
 		<!-- MOD - END - Temporary Promotions -->
+		<!-- MOD - START - Promotions Affect Power -->
+		<element type="iPowerModifier" minOccurs="0"/>
+		<!-- MOD - END - Promotions Affect Power -->
 		<element type="bIgnoreCollateral"/>
 		<element type="bLeader"/>
 		<element type="bBlitz"/>

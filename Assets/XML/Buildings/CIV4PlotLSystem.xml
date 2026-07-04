@@ -4353,7 +4353,7 @@
 			<Attribute Class="Improvement">IMPROVEMENT_COTTAGE,IMPROVEMENT_HAMLET,IMPROVEMENT_VILLAGE,IMPROVEMENT_TOWN</Attribute>
 			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
 			<Attribute Class="Scalar">szBatchGroup:buildings_ren_Iberia</Attribute>
-			<Scale>0.20</Scale>
+			<Scale>0.15</Scale>
 		</ArtRef>
 		<ArtRef Name="art:building">
 			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
@@ -4363,47 +4363,17 @@
 			<Attribute Class="Improvement">IMPROVEMENT_COTTAGE,IMPROVEMENT_HAMLET,IMPROVEMENT_VILLAGE,IMPROVEMENT_TOWN</Attribute>
 			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
 			<Attribute Class="Scalar">szBatchGroup:buildings_ren_Iberia</Attribute>
-			<Scale>0.20</Scale>
-		</ArtRef>
-		<ArtRef Name="art:building">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_MESOAMERICA</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Cities/ren_Iberia.nif::2x1x2_01</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_COTTAGE,IMPROVEMENT_HAMLET,IMPROVEMENT_VILLAGE,IMPROVEMENT_TOWN</Attribute>
-			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:buildings_ren_Iberia</Attribute>
-			<Scale>0.20</Scale>
-		</ArtRef>
-		<ArtRef Name="art:building">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_MESOAMERICA</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Cities/ren_Iberia.nif::2x1x2_02</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_COTTAGE,IMPROVEMENT_HAMLET,IMPROVEMENT_VILLAGE,IMPROVEMENT_TOWN</Attribute>
-			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:buildings_ren_Iberia</Attribute>
-			<Scale>0.20</Scale>
-		</ArtRef>
-		<ArtRef Name="art:building">
-			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_MESOAMERICA</Attribute>
-			<Attribute Class="Scalar">NIF:Art/Structures/Cities/ren_Iberia.nif::2x1x2_03</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
-			<Attribute Class="Improvement">IMPROVEMENT_COTTAGE,IMPROVEMENT_HAMLET,IMPROVEMENT_VILLAGE,IMPROVEMENT_TOWN</Attribute>
-			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
-			<Attribute Class="Scalar">szBatchGroup:buildings_ren_Iberia</Attribute>
-			<Scale>0.20</Scale>
+			<Scale>0.15</Scale>
 		</ArtRef>
 		<ArtRef Name="art:building">
 			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_MESOAMERICA</Attribute>
 			<Attribute Class="Scalar">NIF:Art/Structures/Cities/ren_Iberia.nif::2x1x2_04</Attribute>
-			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Rotation">90,20</Attribute>
 			<Attribute Class="Improvement">IMPROVEMENT_COTTAGE,IMPROVEMENT_HAMLET,IMPROVEMENT_VILLAGE,IMPROVEMENT_TOWN</Attribute>
 			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
 			<Attribute Class="Scalar">szBatchGroup:buildings_ren_Iberia</Attribute>
-			<Scale>0.20</Scale>
+			<Scale>0.15</Scale>
 		</ArtRef>
 		<ArtRef Name="art:building">
 			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
@@ -5669,7 +5639,36 @@
 			<Attribute Class="Scalar">szBatchGroup:buildings_an_eu</Attribute>
 			<Scale>0.20</Scale>
 		</ArtRef>
-		
+		<ArtRef Name="art:building">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_MESOAMERICA</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Cities/ren_Iberia.nif::2x1x2_01</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_COTTAGE,IMPROVEMENT_HAMLET,IMPROVEMENT_VILLAGE,IMPROVEMENT_TOWN</Attribute>
+			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:buildings_ren_Iberia</Attribute>
+			<Scale>0.12</Scale>
+		</ArtRef>
+		<ArtRef Name="art:building">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_MESOAMERICA</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Cities/ren_Iberia.nif::2x1x2_02</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_COTTAGE,IMPROVEMENT_HAMLET,IMPROVEMENT_VILLAGE,IMPROVEMENT_TOWN</Attribute>
+			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:buildings_ren_Iberia</Attribute>
+			<Scale>0.12</Scale>
+		</ArtRef>
+		<ArtRef Name="art:building">
+			<Attribute Class="Era">ERA_RENAISSANCE,ERA_INDUSTRIAL</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_MESOAMERICA</Attribute>
+			<Attribute Class="Scalar">NIF:Art/Structures/Cities/ren_Iberia.nif::2x1x2_03</Attribute>
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="Improvement">IMPROVEMENT_COTTAGE,IMPROVEMENT_HAMLET,IMPROVEMENT_VILLAGE,IMPROVEMENT_TOWN</Attribute>
+			<Attribute Class="Scalar">szForceContourNode:BUILDING</Attribute>
+			<Attribute Class="Scalar">szBatchGroup:buildings_ren_Iberia</Attribute>
+			<Scale>0.12</Scale>
+		</ArtRef>		
 		<ArtRef Name="art:building">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_EGYPT</Attribute>

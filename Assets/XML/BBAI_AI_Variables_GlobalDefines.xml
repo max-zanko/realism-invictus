@@ -42,4 +42,16 @@
 		<DefineName>BBAI_MINIMUM_FOUND_VALUE</DefineName>
 		<iDefineIntVal>800</iDefineIntVal>
 	</Define>
+	<Define>
+		<!-- A unit counts as a capable city attacker if its UNITAI_ATTACK_CITY value is at least this
+		percentage of the best such value among units its owner can currently train in the area. (RI) -->
+		<DefineName>AI_CITY_ATTACK_CAPABLE_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Minimum percentage of capable city attackers a city attack stack must keep for further
+		escorts to be allowed to join it. (RI) -->
+		<DefineName>AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
 </Civ4Defines>

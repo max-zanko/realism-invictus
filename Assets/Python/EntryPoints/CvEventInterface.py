@@ -56,6 +56,11 @@ def initAfterReload():
 	if BugPath.isMac():
 		return
 
+	# Note: a live reload leaves sys.stdout/stderr as the engine's ASCII-only default
+	# (the reset lands after this module finishes re-importing, so restoring it here
+	# is clobbered). BugEventManager.handleEvent re-establishes the Redirect* wrappers
+	# on subsequent game events instead - see the note there.
+
 	import BugInit
 	if not BugInit.init():
 		# Initial launch (or PitBoss host): not a live reload.

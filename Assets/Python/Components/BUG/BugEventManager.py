@@ -341,6 +341,22 @@ class BugEventManager(CvEventManager.CvEventManager):
 
 	def handleEvent(self, argsList):
 		"""Handles events by calling all installed handlers."""
+		# A live Python reload leaves sys.stdout/stderr as the engine's ASCII-only
+		# default (the reset lands after module re-import, and the engine may re-apply
+		# it on later events), so non-ASCII debug prints (onCityGrowth, onUnitKilled,
+		# ... - several are hardcoded on) raise UnicodeEncodeError. Cheaply re-establish
+		# the Redirect* wrappers whenever they aren't in place; they route unicode via
+		# debugMsgWide. isinstance is a no-op once restored, so this costs ~nothing in
+		# normal (never-reloaded) play, and is robust to whenever/however often the
+		# engine resets the streams.
+		import sys, CvUtil
+		if not isinstance(sys.stdout, CvUtil.RedirectDebug):
+			try:
+				sys.stdout = CvUtil.RedirectDebug()
+				sys.stderr = CvUtil.RedirectError()
+				sys.excepthook = CvUtil.myExceptHook
+			except:
+				pass
 		self.bDbg, self.bMultiPlayer, self.bAlt, self.bCtrl, self.bShift, self.bAllowCheats = argsList[-6:]
 		self._dispatchEvent(argsList[0], argsList[1:-6])
 	

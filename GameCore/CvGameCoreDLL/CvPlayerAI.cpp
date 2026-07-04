@@ -205,6 +205,10 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iCityTargetTimer = 0; // K-Mod
 	m_bUnitMedicsAvailable = false; // MOD - RI
 	m_iBestCityDefenderCombat = 0; // MOD - RI
+	// MOD - RI: city attack capability memo
+	m_iCityAttackCapableCacheTurn = -1;
+	m_aiBestCityAttackValueCache.clear();
+	m_cityAttackCapableCache.clear();
 
 /************************************************************************************************/
 /* CHANGE_PLAYER                         06/08/09                                 jdog5000      */
@@ -23437,7 +23441,12 @@ void CvPlayerAI::AI_updateStrategyHash()
             {
 				CvUnitInfo& kLoopUnit = GC.getUnitInfo(eLoopUnit);
 
-                if ((GC.getUnitClassInfo((UnitClassTypes)iI).getDefaultUnitIndex()) != (GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI)))
+				// This check is K-Mod native and was absolutely bonkers in RI: nearly every unit class has a
+				// civ-styled variant, so every civ scored dozens of false "unique units" (+660..+1060 vs
+				// the 100 threshold), putting even Gandhi in permanent early-rush posture. Same fix as
+				// the other two audit sites: only actual unique units count.
+                //if ((GC.getUnitClassInfo((UnitClassTypes)iI).getDefaultUnitIndex()) != (GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI)))
+				if (kLoopUnit.isUniqueUnit())
                 {
 
                 	bool bIsDefensive = (kLoopUnit.getUnitAIType(UNITAI_CITY_DEFENSE) &&
@@ -24656,7 +24665,12 @@ void CvPlayerAI::AI_convertUnitAITypesForCrush()
 	std::vector<std::pair<int, int> >::iterator it;
 	for (it = unit_list.begin(); it != unit_list.end(); ++it)
 	{
-		if (it->first > 0 && spare_units[getUnit(it->second)->area()->getID()] > 0)
+		//if (it->first > 0 && spare_units[getUnit(it->second)->area()->getID()] > 0)
+		// MOD - City Attack Stack Composition: only convert units that are actually capable city
+		// attackers -- retagging garrison junk (any positive value qualified) just fed sub-par
+		// crush waves that the composition floor then holds at home.
+		if (it->first > 0 && AI_isCapableCityAttacker(getUnit(it->second)->getUnitType(), getUnit(it->second)->area())
+			&& spare_units[getUnit(it->second)->area()->getID()] > 0)
 		{
 			if (gPlayerLogLevel >= 2)
 			{
@@ -26317,6 +26331,57 @@ int CvPlayerAI::AI_bestCityUnitAIValue(UnitAITypes eUnitAI, CvCity* pCity, UnitT
 
 	return iBestValue;
 }
+
+// MOD - START - City Attack Stack Composition
+// A city attack stack isn't just any stack of units you happen to have sitting around!
+// A unit type is a "capable" city attacker if its UNITAI_ATTACK_CITY value is at least
+// AI_CITY_ATTACK_CAPABLE_PERCENT of the best such value among units we can currently train in this
+// area. Value-based rather than AI-type-based, so a converted Archer doesn't count and siege units
+// do. Memoized per turn -- AI_unitValue and the best-in-area scan are too heavy for the grouping loops.
+bool CvPlayerAI::AI_isCapableCityAttacker(UnitTypes eUnit, CvArea* pArea) const
+{
+	if (eUnit == NO_UNIT || pArea == NULL)
+	{
+		return false;
+	}
+
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	if (iTurn != m_iCityAttackCapableCacheTurn)
+	{
+		m_aiBestCityAttackValueCache.clear();
+		m_cityAttackCapableCache.clear();
+		m_iCityAttackCapableCacheTurn = iTurn;
+	}
+
+	std::pair<int, int> cacheKey(pArea->getID(), (int)eUnit);
+	std::map<std::pair<int, int>, bool>::const_iterator itVerdict = m_cityAttackCapableCache.find(cacheKey);
+	if (itVerdict != m_cityAttackCapableCache.end())
+	{
+		return itVerdict->second;
+	}
+
+	int iBestValue;
+	std::map<int, int>::const_iterator itBest = m_aiBestCityAttackValueCache.find(pArea->getID());
+	if (itBest != m_aiBestCityAttackValueCache.end())
+	{
+		iBestValue = itBest->second;
+	}
+	else
+	{
+		iBestValue = AI_bestAreaUnitAIValue(UNITAI_ATTACK_CITY, pArea);
+		m_aiBestCityAttackValueCache[pArea->getID()] = iBestValue;
+	}
+
+	int iValue = AI_unitValue(eUnit, UNITAI_ATTACK_CITY, pArea);
+	// If we can't currently train anything for the role, any unit with a positive value counts.
+	bool bCapable = (iBestValue <= 0)
+		? (iValue > 0)
+		: (100 * iValue >= GC.getDefineINT("AI_CITY_ATTACK_CAPABLE_PERCENT") * iBestValue);
+
+	m_cityAttackCapableCache[cacheKey] = bCapable;
+	return bCapable;
+}
+// MOD - END - City Attack Stack Composition
 
 int CvPlayerAI::AI_calculateTotalBombard(DomainTypes eDomain) const
 {

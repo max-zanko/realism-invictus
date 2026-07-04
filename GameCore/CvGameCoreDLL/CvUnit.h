@@ -505,6 +505,10 @@ public:
 	void changeMoves(int iChange);																														// Exposed to Python
 	void finishMoves();																																				// Exposed to Python
 
+	// MOD - START - RI - Promotions Affect Power
+	int getPower() const;
+	// MOD - END - RI - Promotions Affect Power
+
 	int getExperience() const;																											// Exposed to Python
 	void setExperience(int iNewValue, int iMax = -1);																// Exposed to Python
 	void changeExperience(int iChange, int iMax = -1, bool bFromCombat = false, bool bInBorders = false, bool bUpdateGlobal = false);																				// Exposed to Python
@@ -957,6 +961,11 @@ protected:
 	int m_iMoves;
 	int m_iExperience;
 	int m_iLevel;
+	// MOD - START - RI - Promotions Affect Power
+	// Unit power is stored multiplied by 10 so that per-promotion percent
+	// increments are not lost to integer truncation on low-power units.
+	int m_iPowerTimes10;
+	// MOD - END - RI - Promotions Affect Power
 	int m_iCargo;
 	int m_iCargoCapacity;
 	int m_iAttackPlotX;

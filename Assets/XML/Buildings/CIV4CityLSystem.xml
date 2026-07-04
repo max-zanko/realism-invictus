@@ -4906,6 +4906,7 @@
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_TAVERN">
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">!ARTSTYLE_AFRICAN,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_MONGOLIA,!ARTSTYLE_GRECO_ROMAN,!ARTSTYLE_SOUTH_EUROPEAN,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_INDIA,!ARTSTYLE_EGYPT,!ARTSTYLE_ASIAN</Attribute>
 			<Scale>0.9</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_BEERHALL">
@@ -4918,6 +4919,12 @@
 			<Scale>1.0</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_TAVERN">
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Tavern/african_tavern.nif</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN</Attribute>
+			<Scale>4.9</Scale>
+		</ArtRef>		
+		<ArtRef Name="building:LSYSTEM_TAVERN">
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Tavern/tavern_mideast.nif</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_INDIA,ARTSTYLE_EGYPT</Attribute>
@@ -4926,7 +4933,7 @@
 		<ArtRef Name="building:LSYSTEM_TAVERN">
 			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Tavern/bld_house7_am.nif</Attribute>
 			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
-			<Attribute Class="ArtStyle">ARTSTYLE_AFRICAN,ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_MONGOLIA</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_MESOAMERICA,ARTSTYLE_SOUTH_AMERICA,ARTSTYLE_MONGOLIA</Attribute>
 			<Scale>1.0</Scale>
 		</ArtRef>
 		<ArtRef Name="building:LSYSTEM_TAVERN">

@@ -688,6 +688,9 @@ public:
 	// MOD - START - Temporary Promotions
 	bool isTemporary() const;
 	// MOD - END - Temporary Promotions
+	// MOD - START - RI - Promotions Affect Power
+	int getPowerModifier() const;				// Exposed to Python
+	// MOD - END - RI - Promotions Affect Power
 
 	const TCHAR* getSound() const;				// Exposed to Python
 	void setSound(const TCHAR* szVal);
@@ -806,6 +809,9 @@ protected:
 	// MOD - START - Temporary Promotions
 	bool m_bTemporary;
 	// MOD - END - Temporary Promotions
+	// MOD - START - RI - Promotions Affect Power
+	int m_iPowerModifier;
+	// MOD - END - RI - Promotions Affect Power
 
 	CvString m_szSound;
 

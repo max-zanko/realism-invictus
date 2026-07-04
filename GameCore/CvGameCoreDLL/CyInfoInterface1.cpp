@@ -219,6 +219,10 @@ void CyInfoPythonInterface1()
 		.def("isTemporary", &CvPromotionInfo::isTemporary, "bool ()")
 		// MOD - END - Temporary Promotions
 
+		// MOD - START - RI - Promotions Affect Power
+		.def("getPowerModifier", &CvPromotionInfo::getPowerModifier, "int ()")
+		// MOD - END - RI - Promotions Affect Power
+
 		.def("getSound", &CvPromotionInfo::getSound, "string ()")
 
 		// Arrays

@@ -375,9 +375,11 @@ class CvEventManager:
 		CyGame().setCurrentRevision(CvModName.getRevisionInt())
 		## SVN revision tracking ##
 
-		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):		
+		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
 			CyGame().setAheadOfTimeEra(0)
 			AheadOfTime.AheadOfTime().setAhead()
+		else:
+			AheadOfTime.AheadOfTime().clearAhead()
 
 		CvAdvisorUtils.resetNoLiberateCities()
 		return 0
@@ -397,7 +399,9 @@ class CvEventManager:
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_AHEAD):
 			CyGame().setAheadOfTimeEra(0)
 			AheadOfTime.AheadOfTime().setAhead()
-		
+		else:
+			AheadOfTime.AheadOfTime().clearAhead()
+
 		## Stabilizer ##
 		for i in xrange(gc.getNumGameOptionInfos()):
 			Info = gc.getGameOptionInfo(i)

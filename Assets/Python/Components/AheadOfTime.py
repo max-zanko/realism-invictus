@@ -56,3 +56,8 @@ class AheadOfTime:
 			iTechEra = TechInfo.getEra()
 			if iTechEra > 0:
 				TechInfo.setAheadOfTime(Eras[iChangeEra][iTechEra])
+
+	def clearAhead(self):
+		CyGame().setAheadOfTimeEra(0)
+		for iTech in xrange(gc.getNumTechInfos()):
+			gc.getTechInfo(iTech).setAheadOfTime(0)

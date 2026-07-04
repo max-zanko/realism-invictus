@@ -199,7 +199,9 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 
 	GET_PLAYER(getOwnerINLINE()).changeAssets(m_pUnitInfo->getAssetValue());
 
-	GET_PLAYER(getOwnerINLINE()).changePower(m_pUnitInfo->getPowerValue());
+	// MOD - START - RI - Promotions Affect Power
+	GET_PLAYER(getOwnerINLINE()).changePower(getPower());
+	// MOD - END - RI - Promotions Affect Power
 
 	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 	{
@@ -422,6 +424,9 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_eUnitType = eUnit;
 	m_pUnitInfo = (NO_UNIT != m_eUnitType) ? &GC.getUnitInfo(m_eUnitType) : NULL;
 	m_iBaseCombat = (NO_UNIT != m_eUnitType) ? m_pUnitInfo->getCombat() : 0;
+	// MOD - START - RI - Promotions Affect Power
+	m_iPowerTimes10 = (NO_UNIT != m_eUnitType) ? m_pUnitInfo->getPowerValue() * 10 : 0;
+	// MOD - END - RI - Promotions Affect Power
 	m_eLeaderUnitType = NO_UNIT;
 	m_iCargoCapacity = (NO_UNIT != m_eUnitType) ? m_pUnitInfo->getCargoSpace() : 0;
 
@@ -735,7 +740,9 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 
 	GET_PLAYER(getOwnerINLINE()).changeAssets(-(m_pUnitInfo->getAssetValue()));
 
-	GET_PLAYER(getOwnerINLINE()).changePower(-(m_pUnitInfo->getPowerValue()));
+	// MOD - START - RI - Promotions Affect Power
+	GET_PLAYER(getOwnerINLINE()).changePower(-(getPower()));
+	// MOD - END - RI - Promotions Affect Power
 
 	GET_PLAYER(getOwnerINLINE()).AI_changeNumAIUnits(AI_getUnitAIType(), -1);
 
@@ -11324,7 +11331,9 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		pOldPlot->changeAdjacentSight(getTeam(), visibilityRange(), false, this, true);
 
 		pOldPlot->area()->changeUnitsPerPlayer(getOwnerINLINE(), -1);
-		pOldPlot->area()->changePower(getOwnerINLINE(), -(m_pUnitInfo->getPowerValue()));
+		// MOD - START - RI - Promotions Affect Power
+		pOldPlot->area()->changePower(getOwnerINLINE(), -(getPower()));
+		// MOD - END - RI - Promotions Affect Power
 
 		if (AI_getUnitAIType() != NO_UNITAI)
 		{
@@ -11473,7 +11482,9 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		pNewPlot->addUnit(this, bUpdate && !hasCargo());
 
 		pNewPlot->area()->changeUnitsPerPlayer(getOwnerINLINE(), 1);
-		pNewPlot->area()->changePower(getOwnerINLINE(), m_pUnitInfo->getPowerValue());
+		// MOD - START - RI - Promotions Affect Power
+		pNewPlot->area()->changePower(getOwnerINLINE(), getPower());
+		// MOD - END - RI - Promotions Affect Power
 
 		if (AI_getUnitAIType() != NO_UNITAI)
 		{
@@ -13563,6 +13574,13 @@ bool CvUnit::isHasPromotion(PromotionTypes eIndex) const
 }
 
 
+// MOD - START - RI - Promotions Affect Power
+int CvUnit::getPower() const
+{
+	return (m_iPowerTimes10 / 10);
+}
+// MOD - END - RI - Promotions Affect Power
+
 void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 {
 	if (isHasPromotion(eIndex) != bNewValue)
@@ -13572,6 +13590,32 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 		int iChange = ((isHasPromotion(eIndex)) ? 1 : -1);
 
 		const CvPromotionInfo &kPromotion = GC.getPromotionInfo(eIndex);
+
+		// MOD - START - RI - Promotions Affect Power
+		if (kPromotion.getPowerModifier() != 0)
+		{
+			int iOldPower = getPower();
+			int iPowerModifierSum = 0;
+			for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+			{
+				if (m_pabHasPromotion[iI])
+				{
+					iPowerModifierSum += GC.getPromotionInfo((PromotionTypes)iI).getPowerModifier();
+				}
+			}
+			m_iPowerTimes10 = std::max(0, (m_pUnitInfo->getPowerValue() * 10 * (100 + iPowerModifierSum)) / 100);
+			int iPowerChange = getPower() - iOldPower;
+			if (iPowerChange != 0)
+			{
+				GET_PLAYER(getOwnerINLINE()).changePower(iPowerChange);
+				CvPlot* pPowerPlot = plot();
+				if (pPowerPlot != NULL)
+				{
+					pPowerPlot->area()->changePower(getOwnerINLINE(), iPowerChange);
+				}
+			}
+		}
+		// MOD - END - RI - Promotions Affect Power
 
 		changeBlitzCount((kPromotion.isBlitz()) ? iChange : 0);
 		changeAmphibCount((kPromotion.isAmphib()) ? iChange : 0);
@@ -14405,6 +14449,10 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumFeatureInfos(), m_paiExtraFeatureAttackPercent);
 	pStream->Read(GC.getNumFeatureInfos(), m_paiExtraFeatureDefensePercent);
 	pStream->Read(GC.getNumUnitCombatInfos(), m_paiExtraUnitCombatModifier);
+
+	// MOD - START - RI - Promotions Affect Power
+	pStream->Read(&m_iPowerTimes10);
+	// MOD - END - RI - Promotions Affect Power
 }
 
 
@@ -14533,6 +14581,10 @@ void CvUnit::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumFeatureInfos(), m_paiExtraFeatureAttackPercent);
 	pStream->Write(GC.getNumFeatureInfos(), m_paiExtraFeatureDefensePercent);
 	pStream->Write(GC.getNumUnitCombatInfos(), m_paiExtraUnitCombatModifier);
+
+	// MOD - START - RI - Promotions Affect Power
+	pStream->Write(m_iPowerTimes10);
+	// MOD - END - RI - Promotions Affect Power
 }
 
 // Protected Functions...

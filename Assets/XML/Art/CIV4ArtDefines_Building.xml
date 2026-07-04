@@ -5403,8 +5403,8 @@
 			<Type>ART_DEF_BUILDING_BIXI</Type>
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>2.5</fScale>
-			<fInterfaceScale>2.5</fInterfaceScale>
+			<fScale>7</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Bixi/1.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/Bixi.dds</Button>

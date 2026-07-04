@@ -20,6 +20,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -163,6 +164,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -306,6 +308,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -449,6 +452,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>20</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -592,6 +596,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>25</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -735,6 +740,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>30</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -874,6 +880,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -993,6 +1000,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -1112,6 +1120,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -1232,6 +1241,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -1311,6 +1321,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -1406,6 +1417,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>1</bBlitz>
@@ -1497,6 +1509,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -1572,6 +1585,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -1671,6 +1685,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -1802,6 +1817,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -1933,6 +1949,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2028,6 +2045,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2111,6 +2129,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2210,6 +2229,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2301,6 +2321,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2404,6 +2425,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2507,6 +2529,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2586,6 +2609,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2665,6 +2689,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2745,6 +2770,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2857,6 +2883,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -2932,6 +2959,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -3007,6 +3035,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -3082,6 +3111,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -3157,6 +3187,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -3232,6 +3263,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -3655,6 +3687,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -3762,6 +3795,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -3869,6 +3903,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -3976,6 +4011,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4076,6 +4112,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4168,6 +4205,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4256,6 +4294,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4356,6 +4395,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4440,6 +4480,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4520,6 +4561,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4620,6 +4662,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4712,6 +4755,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4804,6 +4848,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4904,6 +4949,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -4996,6 +5042,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -5088,6 +5135,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -5192,6 +5240,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -5284,6 +5333,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -5376,6 +5426,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -5476,6 +5527,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -5564,6 +5616,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -5652,6 +5705,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -5752,6 +5806,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -5840,6 +5895,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -5928,6 +5984,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6007,6 +6064,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6086,6 +6144,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6161,6 +6220,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6236,6 +6296,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6320,6 +6381,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6404,6 +6466,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6500,6 +6563,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6584,6 +6648,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6675,6 +6740,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6766,6 +6832,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6857,6 +6924,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>20</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -6948,6 +7016,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -7035,6 +7104,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -7122,6 +7192,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -7205,6 +7276,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>20</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -7288,6 +7360,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -7411,6 +7484,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -7534,6 +7608,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -7657,6 +7732,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>20</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -7781,6 +7857,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -7889,6 +7966,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -7988,6 +8066,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -8087,6 +8166,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -8186,6 +8266,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>1</bBlitz>
@@ -8282,6 +8363,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -8378,6 +8460,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -8482,6 +8565,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>1</bBlitz>
@@ -8578,6 +8662,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -8670,6 +8755,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -8758,6 +8844,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>1</bBlitz>
@@ -8858,6 +8945,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -8950,6 +9038,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9038,6 +9127,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9121,6 +9211,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9200,6 +9291,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9275,6 +9367,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9378,6 +9471,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9477,6 +9571,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9560,6 +9655,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9655,6 +9751,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9743,6 +9840,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9834,6 +9932,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -9935,6 +10034,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10041,6 +10141,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10121,6 +10222,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10196,6 +10298,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10271,6 +10374,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10346,6 +10450,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10421,6 +10526,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10496,6 +10602,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10571,6 +10678,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10646,6 +10754,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10721,6 +10830,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10796,6 +10906,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>20</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10871,6 +10982,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -10946,6 +11058,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11021,6 +11134,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11096,6 +11210,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11171,6 +11286,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11246,6 +11362,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11321,6 +11438,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11424,6 +11542,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11527,6 +11646,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11630,6 +11750,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>20</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11733,6 +11854,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11808,6 +11930,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11883,6 +12006,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -11958,6 +12082,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12033,6 +12158,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12108,6 +12234,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12183,6 +12310,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>20</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12259,6 +12387,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12350,6 +12479,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12441,6 +12571,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12532,6 +12663,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12637,6 +12769,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12751,6 +12884,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12856,6 +12990,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -12987,6 +13122,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -13132,6 +13268,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -13245,6 +13382,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -13503,6 +13641,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -13642,6 +13781,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -13781,6 +13921,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -13921,6 +14062,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -13991,6 +14133,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -14102,6 +14245,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -14189,6 +14333,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -14276,6 +14421,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -14346,6 +14492,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -14416,6 +14563,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -14499,6 +14647,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -14594,6 +14743,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -20259,6 +20409,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -20334,6 +20485,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -20409,6 +20561,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -20484,6 +20637,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -20563,6 +20717,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -20638,6 +20793,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -20713,6 +20869,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -20868,6 +21025,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -20981,6 +21139,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -21094,6 +21253,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -21282,6 +21442,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -21362,6 +21523,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -21442,6 +21604,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -21601,6 +21764,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -21685,6 +21849,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -21769,6 +21934,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>1</bBlitz>
@@ -21928,6 +22094,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -22017,6 +22184,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -22106,6 +22274,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -22280,6 +22449,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -22389,6 +22559,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -22498,6 +22669,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -22682,6 +22854,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -22757,6 +22930,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -22832,6 +23006,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -22982,6 +23157,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -23062,6 +23238,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -23142,6 +23319,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -23301,6 +23479,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -23385,6 +23564,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -23469,6 +23649,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -23628,6 +23809,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -23708,6 +23890,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -23788,6 +23971,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -23951,6 +24135,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -24047,6 +24232,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -24152,6 +24338,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -24332,6 +24519,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -24425,6 +24613,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -24523,6 +24712,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -24688,6 +24878,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -24763,6 +24954,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -24838,6 +25030,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -24988,6 +25181,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -25101,6 +25295,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -25214,6 +25409,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -25402,6 +25598,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>1</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>1</bBlitz>
@@ -25482,6 +25679,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>1</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -25562,6 +25760,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>1</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -25642,6 +25841,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -25828,6 +26028,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -25903,6 +26104,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -25978,6 +26180,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -26053,6 +26256,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -26240,6 +26444,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -26343,6 +26548,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -26446,6 +26652,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -26628,6 +26835,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -26716,6 +26924,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -26804,6 +27013,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -26892,6 +27102,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -26985,6 +27196,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -27098,6 +27310,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -27356,6 +27569,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -27436,6 +27650,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -27516,6 +27731,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>0</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>15</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -27596,6 +27812,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>-5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -27679,6 +27896,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>-5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -27766,6 +27984,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>-5</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -27854,6 +28073,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>-10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -27925,6 +28145,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -27996,6 +28217,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -28067,6 +28289,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -28148,6 +28371,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -28219,6 +28443,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -28290,6 +28515,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>10</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -28361,6 +28587,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>30</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>
@@ -28433,6 +28660,7 @@
 			<StateReligionPrereq>NONE</StateReligionPrereq>
 			<bSpecial>1</bSpecial>
 			<bTemporary>0</bTemporary>
+			<iPowerModifier>30</iPowerModifier>
 			<bIgnoreCollateral>0</bIgnoreCollateral>
 			<bLeader>0</bLeader>
 			<bBlitz>0</bBlitz>

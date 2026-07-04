@@ -719,7 +719,7 @@ class CvMainInterface:
 		
 		self.MAIN_RESEARCH_BAR_TEXT_ID = "ResearchBarText"
 		if (self.SCREEN_W > 1600 and (MainOpt.isShowGGProgressBar() or MainOpt.isShowGPProgressBar())):
-			self.MAIN_RESEARCH_BAR_TEXT_X = self.MAIN_RESEARCH_BAR_X + (self.MAIN_RESEARCH_BAR_W / 2) + 12
+			self.MAIN_RESEARCH_BAR_TEXT_X = self.MAIN_RESEARCH_BAR_X + (self.MAIN_RESEARCH_BAR_W / 2) + 14
 		else:
 			self.MAIN_RESEARCH_BAR_TEXT_X = screen.centerX(512) # Is this really necessary? What does it do?
 		self.MAIN_RESEARCH_BAR_TEXT_Y = self.MAIN_RESEARCH_BAR_Y + 4
@@ -745,7 +745,7 @@ class CvMainInterface:
 		self.MAIN_GREAT_GENERAL_BAR_H = self.COMMON_STACKED_BAR_H
 		
 		self.MAIN_GREAT_GENERAL_BAR_TEXT_ID = "MainGreatGeneralBarText"
-		self.MAIN_GREAT_GENERAL_BAR_TEXT_X = self.MAIN_GREAT_GENERAL_BAR_X + (self.MAIN_GREAT_GENERAL_BAR_W / 2) - 12
+		self.MAIN_GREAT_GENERAL_BAR_TEXT_X = self.MAIN_GREAT_GENERAL_BAR_X + (self.MAIN_GREAT_GENERAL_BAR_W / 2) - 11
 		self.MAIN_GREAT_GENERAL_BAR_TEXT_Y = self.MAIN_GREAT_GENERAL_BAR_Y + 3
 		
 		self.MAIN_GREAT_PEOPLE_BAR_ID = "MainGreatPeopleBar"
@@ -762,7 +762,7 @@ class CvMainInterface:
 		self.MAIN_GREAT_PEOPLE_BAR_H = self.COMMON_STACKED_BAR_H
 		
 		self.MAIN_GREAT_PEOPLE_BAR_TEXT_ID = "MainGreatPeopleBarText"
-		self.MAIN_GREAT_PEOPLE_BAR_TEXT_X = self.MAIN_GREAT_PEOPLE_BAR_X + (self.MAIN_GREAT_PEOPLE_BAR_W / 2)
+		self.MAIN_GREAT_PEOPLE_BAR_TEXT_X = self.MAIN_GREAT_PEOPLE_BAR_X + (self.MAIN_GREAT_PEOPLE_BAR_W / 2) - 2
 		self.MAIN_GREAT_PEOPLE_BAR_TEXT_Y = self.MAIN_GREAT_PEOPLE_BAR_Y + 6
 		
 		if self.SCREEN_W == 1024:

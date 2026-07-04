@@ -3269,7 +3269,9 @@ int CvPlot::getUnitPower(PlayerTypes eOwner) const
 
 		if ((eOwner == NO_PLAYER) || (pLoopUnit->getOwnerINLINE() == eOwner))
 		{
-			iCount += pLoopUnit->getUnitInfo().getPowerValue();
+			// MOD - START - RI - Promotions Affect Power
+			iCount += pLoopUnit->getPower();
+			// MOD - END - RI - Promotions Affect Power
 		}
 	}
 
