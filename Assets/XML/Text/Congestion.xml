@@ -3,153 +3,191 @@
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_INSIDE_CITY</Tag>
 		<English>Logistics (Urban)</English>
+		<German>Logistik (Stadt)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_OUTSIDE_CITY</Tag>
 		<English>Logistics (Rural)</English>
+		<German>Logistik (Land)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_PREVIOUS_LEVEL</Tag>
 		<English>Previous Logistics Level</English>
+		<German>Vorherige Logistikstufe</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_CURRENT_LEVEL</Tag>
 		<English>Current Logistics Level</English>
+		<German>Aktuelle Logistikstufe</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_NEXT_LEVEL</Tag>
 		<English>Next Logistics Level</English>
+		<German>N&#228;chste Logistikstufe</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_NONE_INSIDE_CITY</Tag>
 		<English>None</English>
+		<German>Keine</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_NONE_OUTSIDE_CITY</Tag>
 		<English>None</English>
+		<German>Keine</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_BELOW_MINIMUM_INSIDE_CITY</Tag>
 		<English>Fully Supplied</English>
+		<German>Voll versorgt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_BELOW_MINIMUM_OUTSIDE_CITY</Tag>
 		<English>Unrestricted Movement</English>
+		<German>Uneingeschr&#228;nkte Bewegung</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_MAX_INSIDE_CITY</Tag>
 		<English>Maximum Reached</English>
+		<German>Maximum erreicht</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_MAX_OUTSIDE_CITY</Tag>
 		<English>Maximum Reached</English>
+		<German>Maximum erreicht</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_DOMAIN_COMBAT_UNITS</Tag>
 		<English>Combat %s1_Domain: %d2_Count</English>
+		<German>Kampfeinheiten (%s1_Domain): %d2_Count</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_COMBAT_UNIT_RANGE</Tag>
 		<English>%d1 - %d2</English>
+		<German>%d1 - %d2</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_COMBAT_UNIT_RANGE_SINGLE</Tag>
 		<English>%d1</English>
+		<German>%d1</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_COMBAT_UNIT_RANGE_GREATER_THAN</Tag>
 		<English>%d1 or more</English>
+		<German>%d1 oder mehr</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_INSIDE_CITY_THRESHOLD</Tag>
 		<English>Urban Threshold: %D1_Threshold</English>
+		<German>Schwellenwert (Stadt): %D1_Threshold</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_OUTSIDE_CITY_THRESHOLD</Tag>
 		<English>Rural Threshold: %D1_Threshold</English>
+		<German>Schwellenwert (Land): %D1_Threshold</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_INSIDE_CITY_THRESHOLD_CHANGE</Tag>
 		<English>[ICON_BULLET]%D1_Change to Urban Logistics</English>
+		<German>[ICON_BULLET]%D1_Change Logistik (Stadt)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_OUTSIDE_CITY_THRESHOLD_CHANGE</Tag>
 		<English>[ICON_BULLET]%D1_Change to Rural Logistics</English>
+		<German>[ICON_BULLET]%D1_Change Logistik (Land)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CONGESTION_THRESHOLD_CHANGE</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change to Logistics</English>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change Logistik</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CONGESTION_INSIDE_CITY_THRESHOLD_CHANGE</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change to Urban Logistics</English>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change Logistik (Stadt)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CONGESTION_OUTSIDE_CITY_THRESHOLD_CHANGE</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change to Rural Logistics</English>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%D1_Change Logistik (Land)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CONGESTION_THRESHOLD_CHANGE</Tag>
 		<English>[ICON_BULLET]%D1_Change to Logistics</English>
+		<German>[ICON_BULLET]%D1_Change Logistik</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CONGESTION_INSIDE_CITY_THRESHOLD_CHANGE</Tag>
 		<English>[ICON_BULLET]%D1_Change to Urban Logistics</English>
+		<German>[ICON_BULLET]%D1_Change Logistik (Stadt)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CONGESTION_OUTSIDE_CITY_THRESHOLD_CHANGE</Tag>
 		<English>[ICON_BULLET]%D1_Change to Rural Logistics</English>
+		<German>[ICON_BULLET]%D1_Change Logistik (Land)</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_THRESHOLD_CHANGE</Tag>
 		<English>[ICON_BULLET]%D1_Change to Logistics</English>
+		<German>[ICON_BULLET]%D1_Change Logistik</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_LAND1</Tag>
 		<English>Minor Congestion</English>
+		<German>Leichte Logistikprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_LAND2</Tag>
 		<English>Minor Congestion</English>
+		<German>Leichte Logistikprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_LAND3</Tag>
 		<English>Moderate Congestion</English>
+		<German>M&#228;&#223;ige Logistikprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_LAND4</Tag>
 		<English>Moderate Congestion</English>
+		<German>M&#228;&#223;ige Logistikprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_LAND5</Tag>
 		<English>Major Congestion</English>
+		<German>Schwere Logistikprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_LAND6</Tag>
 		<English>Major Congestion</English>
+		<German>Schwere Logistikprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_CITY1</Tag>
 		<English>Minor City Congestion</English>
+		<German>Leichte Versorgungsprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_CITY2</Tag>
 		<English>Minor City Congestion</English>
+		<German>Leichte Versorgungsprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_CITY3</Tag>
 		<English>Moderate City Congestion</English>
+		<German>M&#228;&#223;ige Versorgungsprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_CITY4</Tag>
 		<English>Moderate City Congestion</English>
+		<German>M&#228;&#223;ige Versorgungsprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_CITY5</Tag>
 		<English>Major City Congestion</English>
+		<German>Schwere Versorgungsprobleme</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONGESTION_CITY6</Tag>
 		<English>Major City Congestion</English>
+		<German>Schwere Versorgungsprobleme</German>
 	</TEXT>
 </Civ4GameText>

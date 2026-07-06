@@ -6741,6 +6741,7 @@
 	<TEXT>
 		<Tag>USER_DIPLO_WARPLAN_TARGET_1</Tag>
 		<English>%s1.</English>
+		<German>%s1.</German>
 		<!-- same for all languages -->
 	</TEXT>
 </Civ4GameText>

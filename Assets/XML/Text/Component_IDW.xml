@@ -4,25 +4,31 @@
 	<TEXT>
 		<Tag>TXT_AUTO_DRAFT</Tag>
 		<English>Citizens have formed a unit of %s1 in %s2!</English>
+		<German>B&#252;rger haben in %s2 eine Einheit %s1 aufgestellt!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_PENALTY</Tag>
 		<English>Citizen Militia</English>
+		<German>B&#252;rgermiliz</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IDW_DISORDER</Tag>
 		<English>IDW: no defenders will spawn, as the city is in disorder</English>
+		<German>IDW: Es erscheinen keine Verteidiger, da sich die Stadt in Aufruhr befindet</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IDW_NO_DRAFT</Tag>
 		<English>IDW: no defenders will spawn, as the population is at or below %d1</English>
+		<German>IDW: Es erscheinen keine Verteidiger, da die Bev&#246;lkerung h&#246;chstens %d1 betr&#228;gt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IDW_DRAFT_CHANCE</Tag>
 		<English>IDW: chance to spawn defenders: %d1%%</English>
+		<German>IDW: Wahrscheinlichkeit f&#252;r das Erscheinen von Verteidigern: %d1%%</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IDW_DEBUG</Tag>
 		<English>IDW debug: iCityLevel %d1, iPlotCulture %d2, iIDWChance %d3</English>
+		<German>IDW-Debug: iCityLevel %d1, iPlotCulture %d2, iIDWChance %d3</German>
 	</TEXT>
 </Civ4GameText>

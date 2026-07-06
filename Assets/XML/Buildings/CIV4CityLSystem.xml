@@ -3479,10 +3479,17 @@
 		<ArtRef Name="building:LSYSTEM_TAX_FARM">
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT,!ARTSTYLE_AFRICAN,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_ASIAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_RUSSIAN,!ARTSTYLE_INDIA,!ARTSTYLE_NATIVE</Attribute>
-			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Tax/west_tax.nif</Attribute>
-			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL,ERA_RENAISSANCE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Tax/medieval_house2.nif</Attribute>
+			<Attribute Class="Era">ERA_ANCIENT,ERA_CLASSICAL,ERA_MEDIEVAL</Attribute>
 			<Scale>1.2</Scale>
 		</ArtRef>
+		<ArtRef Name="building:LSYSTEM_TAX_FARM">
+			<Attribute Class="Rotation">0,180</Attribute>
+			<Attribute Class="ArtStyle">ARTSTYLE_ALL,!ARTSTYLE_MIDDLE_EAST,!ARTSTYLE_EGYPT,!ARTSTYLE_AFRICAN,!ARTSTYLE_MESOAMERICA,!ARTSTYLE_SOUTH_AMERICA,!ARTSTYLE_ASIAN,!ARTSTYLE_MONGOLIA,!ARTSTYLE_RUSSIAN,!ARTSTYLE_INDIA,!ARTSTYLE_NATIVE</Attribute>
+			<Attribute Class="Scalar">szNIF:Art/Structures/Buildings/Tax/west_tax.nif</Attribute>
+			<Attribute Class="Era">ERA_RENAISSANCE</Attribute>
+			<Scale>1.2</Scale>
+		</ArtRef>		
 		<ArtRef Name="building:LSYSTEM_TAX_FARM">
 			<Attribute Class="Rotation">0,180</Attribute>
 			<Attribute Class="ArtStyle">ARTSTYLE_MIDDLE_EAST,ARTSTYLE_EGYPT</Attribute>

@@ -460,8 +460,8 @@ void CyCityPythonInterface1(python::class_<CyCity>& x)
 		.def("setEpidemicTurns", &CyCity::setEpidemicTurns, "void (int) - set new value how long is city affected by epidemic / how long will be immune (if < 0) ")
 		.def("changeEpidemicTurns", &CyCity::changeEpidemicTurns, "void (int) - change value how long is city affected by epidemic / how long will be immune (if < 0) ")
 
-		.def("getEpidemicProbabilityPercent", &CyCity::getEpidemicProbabilityPercent, "int () - return relative value (in %) of epidemic probability")
-        .def("getEpidemicProbability", &CyCity::getEpidemicProbability, "int () - return absolute value of epidemic probability (depend on base)")
+		.def("getEpidemicProbabilityPercent", &CyCity::getEpidemicProbabilityPercent, "int () - return epidemic power")
+        .def("getEpidemicProbability", &CyCity::getEpidemicProbability, "int (bool) - return absolute value of epidemic power (depend on base)")
 		// MOD - END - Epidemics
 
 		// MOD - START - City Growth Limits

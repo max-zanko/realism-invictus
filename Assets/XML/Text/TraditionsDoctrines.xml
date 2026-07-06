@@ -9,10 +9,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MILITARY_TRADITION_STRATEGY</Tag>
 		<English>Traditions provide a small bonus to all newly constructed units of a particular type. There are no special prerequisites to be able to establish a tradition, except for being able to construct units of a given type.</English>
+		<German>Traditionen gew&#228;hren allen neu ausgebildeten Einheiten eines bestimmten Typs einen kleinen Bonus. Es gibt keine besonderen Voraussetzungen, um eine Tradition zu begr&#252;nden - au&#223;er der F&#228;higkeit, Einheiten des jeweiligen Typs auszubilden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MILITARY_DOCTRINE_STRATEGY</Tag>
 		<English>Doctrines unlock a new line of promotions that generally are more powerful than conventional promotions. These promotions are only available to new units of the type affected by the doctrine.</English>
+		<German>Doktrinen schalten eine neue Reihe von Bef&#246;rderungen frei, die im Allgemeinen st&#228;rker sind als herk&#246;mmliche Bef&#246;rderungen. Diese Bef&#246;rderungen stehen nur neuen Einheiten des von der Doktrin betroffenen Typs zur Verf&#252;gung.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_MELEE_TRADITION</Tag>

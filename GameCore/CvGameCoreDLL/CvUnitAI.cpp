@@ -3364,6 +3364,22 @@ void CvUnitAI::AI_attackCityMove()
 
 		bTargetTooStrong = iComparePostBombard < iAttackRatio;
 
+		if (pTargetCity->isBarbarian() && !isBarbarian())
+		{
+			int iBarbCompare = iComparePostBombard;
+			if (!pTargetCity->isVisible(getTeam(), false))
+			{
+				int iEstDef = kOwner.AI_estimateCityDefence(pTargetCity);
+				if (iEstDef > 0)
+					iBarbCompare = std::min(iBarbCompare, 100 * getGroup()->AI_sumStrength(pTargetCity->plot()) / iEstDef);
+			}
+			if (iBarbCompare < iAttackRatio)
+			{
+				pTargetCity = NULL;
+				bTargetTooStrong = false;
+				iStepDistToTarget = MAX_INT;
+			}
+		}
 
 		if (iStepDistToTarget <= 2)
 		{

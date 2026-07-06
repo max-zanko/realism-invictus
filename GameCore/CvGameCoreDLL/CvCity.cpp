@@ -1125,6 +1125,10 @@ void CvCity::doTurn()
 
 	doCulture();
 
+	// MOD - START - RI - Dynamic City Art Style
+	updateArtStyleType();
+	// MOD - END - RI - Dynamic City Art Style
+
 	//doPlotCulture(false, getOwnerINLINE(), getCommerceRate(COMMERCE_CULTURE));
 	doPlotCultureTimes100(false, getOwnerINLINE(), getCommerceRateTimes100(COMMERCE_CULTURE), true); // K-Mod
 
@@ -5045,6 +5049,68 @@ void CvCity::setArtStyleType(ArtStyleTypes eArtStyle)
 }
 /***************************************************************************/
 // MOD - END - Captured City Highest Culture Art (DPII 2008-07-28)
+
+// MOD - START - RI - Dynamic City Art Style
+// Re-evaluate the city's visual style each turn: the city takes the art style
+// of whoever currently holds the most culture in it. Once a conqueror's culture
+// overtakes the previous owner's, the architecture flips to match. Setting the
+// layout dirty makes the EXE re-lay the buildings, re-reading getArtStyleType()
+// to pick the new NIFs.
+//
+// The switch is sticky: a challenging style must beat the culture backing the
+// current (incumbent) style by ART_STYLE_FLIP_GRACE_PERCENT before the city
+// re-skins, so two near-even cultures don't flip-flop the architecture turn
+// after turn. The incumbent's backing is the strongest single culture sharing
+// its style. City culture never decays in BtS, so that backing is a permanent
+// floor (a wiped civ still keeps its culture here, and isEverAlive counts it):
+// the style only flips when a rival out-accumulates it past the grace margin,
+// and having flipped, effectively won't flip back.
+void CvCity::updateArtStyleType()
+{
+	const int iGracePercent = 10; // ART_STYLE_FLIP_GRACE_PERCENT
+
+	ArtStyleTypes eCurrentStyle = getArtStyleType();
+
+	int iIncumbentCulture = 0;  // best culture backing the current style
+	int iChallengerCulture = 0; // best culture of any *other* style
+	PlayerTypes eChallenger = NO_PLAYER;
+
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kPlayer.isEverAlive())
+		{
+			continue;
+		}
+
+		int iCulture = getCultureTimes100((PlayerTypes)iI);
+		if (iCulture <= 0)
+		{
+			continue;
+		}
+
+		if (kPlayer.getArtStyleType() == eCurrentStyle)
+		{
+			if (iCulture > iIncumbentCulture)
+			{
+				iIncumbentCulture = iCulture;
+			}
+		}
+		else if (iCulture > iChallengerCulture)
+		{
+			iChallengerCulture = iCulture;
+			eChallenger = (PlayerTypes)iI;
+		}
+	}
+
+	if ((eChallenger != NO_PLAYER) &&
+		(iChallengerCulture * 100 > iIncumbentCulture * (100 + iGracePercent)))
+	{
+		setArtStyleType(GET_PLAYER(eChallenger).getArtStyleType());
+		setLayoutDirty(true);
+	}
+}
+// MOD - END - RI - Dynamic City Art Style
 
 CitySizeTypes CvCity::getCitySizeType() const
 {
@@ -14240,13 +14306,13 @@ void CvCity::changeEpidemicTurns(int iChange)
 }
 
 
-int CvCity::getEpidemicProbabilityPercent(int iExtra) const
+int CvCity::getEpidemicProbabilityPercent(int iExtra, bool bNoFloor) const
 {
-	return ((getEpidemicProbability(iExtra) * 100) / GC.getEPIDEMIC_RAND_BASE());
+	return ((getEpidemicProbability(iExtra, bNoFloor) * 100) / GC.getEPIDEMIC_RAND_BASE());
 }
 
 
-int CvCity::getEpidemicProbability(int iExtra) const
+int CvCity::getEpidemicProbability(int iExtra, bool bNoFloor) const
 {
 	CvCity* pLoopCity;
 	int iProbability;
@@ -14333,7 +14399,10 @@ int CvCity::getEpidemicProbability(int iExtra) const
 
 	// Limits
 	iProbability = std::min(iProbability, GC.getEPIDEMIC_MAX_CHANCE());
-	iProbability = std::max(iProbability, GC.getEPIDEMIC_MIN_CHANCE());
+	if (!bNoFloor)
+	{
+		iProbability = std::max(iProbability, GC.getEPIDEMIC_MIN_CHANCE());		
+	}
 
 	return iProbability;
 }

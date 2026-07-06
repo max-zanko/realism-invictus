@@ -813,7 +813,7 @@
 		<Tag>TXT_KEY_MILITARY_SITREP_WORST</Tag>
 		<English>Worst</English>
 		<French>Worst</French>
-		<German></German><!-- This is supposed to stay empty. -->
+		<German>Schlechteste</German><!-- This is supposed to stay empty. -->
 		<Italian>Peggior</Italian>
 		<Spanish>Peor</Spanish>
 	</TEXT>
@@ -1555,17 +1555,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_NOT_WILLING</Tag>
 		<English>Not willing to negotiate for %s1 more turns</English>
-		<German>Nicht verhandlungsbereit für %s1 weitere Runden</German>
+		<German>Nicht verhandlungsbereit f&#252;r %s1 weitere Runden</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_NOT_WILLING_THEIR_WAR</Tag>
 		<English>Not willing to negotiate for %s1 more turns (their war)</English>
-		<German>Nicht verhandlungsbereit für %s1 weitere Runden (ihr Krieg)</German>
+		<German>Nicht verhandlungsbereit f&#252;r %s1 weitere Runden (ihr Krieg)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_WILLING_REFUSES_PEACE</Tag>
 		<English>Willing to talk, but refuses peace (conquest/domination)</English>
-		<German>Gesprächsbereit, verweigert jedoch Frieden (Erob./Dominanz)</German>
+		<German>Gespr&#228;chsbereit, verweigert jedoch Frieden (Erob./Dominanz)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_WILLING</Tag>
@@ -1590,7 +1590,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_SUCCESS_CITIES</Tag>
 		<English>[ICON_BULLET]From cities: Ours: %s1  Theirs: %s2</English>
-		<German>[ICON_BULLET]Aus Städten: Unser: %s1  Ihrer: %s2</German>
+		<German>[ICON_BULLET]Aus St&#228;dten: Unser: %s1  Ihrer: %s2</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_BELLIGERENCE</Tag>
@@ -1620,12 +1620,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_JOKING</Tag>
 		<English>Not beaten enough to capitulate (war success gap: +%s1)</English>
-		<German>Noch nicht genug geschlagen zum Kapitulieren (Kriegserfolg-Lücke: +%s1)</German>
+		<German>Noch nicht genug geschlagen zum Kapitulieren (Kriegserfolg-L&#252;cke: +%s1)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_POWER_US</Tag>
 		<English>Too powerful to capitulate (power ratio: %s1%% of threshold)</English>
-		<German>Zu mächtig zum Kapitulieren (Machtverhältnis: %s1%% des Schwellenwerts)</German>
+		<German>Zu m&#228;chtig zum Kapitulieren (Machtverh&#228;ltnis: %s1%% des Schwellenwerts)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_ENEMIES</Tag>

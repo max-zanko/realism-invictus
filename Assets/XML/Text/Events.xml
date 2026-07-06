@@ -4211,367 +4211,457 @@
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_CLAY</Tag>
 		<English>%s1_civ_adjective potters are now using quality clay.</English>
+		<German>%s1:3_civ_adjective T&#246;pfer verwenden jetzt hochwertigen Ton.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_CLAY_1</Tag>
 		<English>Farmers have figured out how to harvest the abundant supply of clay close to the riverbed.</English>
+		<German>Bauern haben herausgefunden, wie sich die reichen Tonvorkommen nahe dem Flussbett abbauen lassen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_CLAY_1</Tag>
 		<English>This is a high quality clay. We should use it in our potter's shop.</English>
+		<German>Das ist hochwertiger Ton. Wir sollten ihn in unserer T&#246;pferei verwenden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_TUSK</Tag>
 		<English>%s1_civ_adjective whalers are now hunting narwhals.</English>
+		<German>%s1:3_civ_adjective Walf&#228;nger jagen jetzt Narwale.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_TUSK_1</Tag>
 		<English>Whalers have figured out the migration cycles of the narwhal. They have begun to hunt the male narwhals, in a way that does not endanger the long term survival of the creatures.</English>
+		<German>Walf&#228;nger haben die Wanderzyklen der Narwale entschl&#252;sselt. Sie haben begonnen, m&#228;nnliche Narwale so zu jagen, dass das langfristige &#220;berleben der Tiere nicht gef&#228;hrdet wird.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TUSK_1</Tag>
 		<English>We can sell the precious tusk for additional profit.</English>
+		<German>Wir k&#246;nnen die kostbaren Sto&#223;z&#228;hne mit zus&#228;tzlichem Gewinn verkaufen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_PEAT</Tag>
 		<English>%s1_civ_adjective locals are now using peat as fuel.</English>
+		<German>%s1:3_civ_adjective Einheimische verwenden jetzt Torf als Brennstoff.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_PEAT_1</Tag>
 		<English>Locals have figured out how to harvest the abundant supply of peat in the surrounding bogs and swamps.</English>
+		<German>Die Einheimischen haben herausgefunden, wie sich die reichen Torfvorkommen der umliegenden Moore und S&#252;mpfe abbauen lassen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_PEAT_1</Tag>
 		<English>This is a high quality peat. It will boost our production.</English>
+		<German>Das ist hochwertiger Torf. Er wird unsere Produktion ankurbeln.</German>
 	</TEXT>
 	<!-- New EventText - END- Hian the Frog - 28/08/11 -->
 	<!-- New EventTrigger - START- Hian the Frog - 14/07/12 -->
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_WITCHES</Tag>
 		<English>Witches were seen near the %s1_civ_adjective city of %s2_city.</English>
+		<German>Nahe der %s1:2_civ_adjective Stadt %s2_city wurden Hexen gesichtet.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_WITCHES</Tag>
 		<English>The local priest says that a group of peasants has seen three women practicing Satanic rituals near %s2_city.</English>
+		<German>Der &#246;rtliche Priester berichtet, eine Gruppe Bauern habe nahe %s2_city drei Frauen bei satanischen Ritualen beobachtet.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_WITCHES_1</Tag>
 		<English>Organize a large-scale witch-hunt and burn them!</English>
+		<German>Organisiert eine gro&#223;e Hexenjagd und verbrennt sie!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_WITCHES_2</Tag>
 		<English>There are no witches but only superstitious people.</English>
+		<German>Es gibt keine Hexen, nur abergl&#228;ubische Leute.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MENDICANT_ORDERS</Tag>
 		<English>Christian mendicant friars are seen spending their time preaching the Gospel and serving the poor near the %s1_civ_adjective city of %s2_city.</English>
+		<German>Nahe der %s1:2_civ_adjective Stadt %s2_city predigen christliche Bettelm&#246;nche das Evangelium und dienen den Armen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MENDICANT_ORDERS</Tag>
 		<English>The people of %s2_city celebrate the friars and their pure way of life.</English>
+		<German>Die Menschen von %s2_city feiern die M&#246;nche und ihren reinen Lebenswandel.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MENDICANT_ORDERS_1</Tag>
 		<English>The monastery near the city enjoys well-deserved renown. Pilgrims are flocking from all over to visit the new holy site.</English>
+		<German>Das Kloster nahe der Stadt genie&#223;t wohlverdientes Ansehen. Pilger str&#246;men von &#252;berall herbei, um die neue heilige St&#228;tte zu besuchen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MENDICANT_ORDERS_2</Tag>
 		<English>They should focus on reinvigorating the Christian faith and life of the Catholic Church.</English>
+		<German>Sie sollten sich darauf konzentrieren, den christlichen Glauben und das Leben der katholischen Kirche zu erneuern.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MENDICANT_ORDERS_3</Tag>
 		<English>They should focus on healing the poor.</English>
+		<German>Sie sollten sich der Pflege der Armen widmen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_INDEX</Tag>
 		<English>The Holy See publishes a new version of the Index Librorum Prohibitus.</English>
+		<German>Der Heilige Stuhl ver&#246;ffentlicht eine neue Fassung des Index Librorum Prohibitorum.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_INDEX</Tag>
 		<English>A new wave of obscurantism!</English>
+		<German>Eine neue Welle des Obskurantismus!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_INDEX</Tag>
 		<English>A new list of publications prohibited by the Catholic Church is promulgated.</English>
+		<German>Eine neue Liste von Schriften, die von der katholischen Kirche verboten wurden, wird verk&#252;ndet.</German>
 	</TEXT>
 	<!-- New EventTrigger - END- Hian the Frog - 14/07/12 -->
 	<!-- New EventTrigger - START- Hian the Frog - 09/08/13 -->
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MEDIEVAL_MILITARY_REFORM</Tag>
 		<English>%s1_civ_adjective military counselors in %s2_city have suggested a new military reorganization. </English>
+		<German>%s1:3_civ_adjective Milit&#228;rberater in %s2_city haben eine Neuordnung des Heerwesens vorgeschlagen. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MEDIEVAL_MILITARY_REFORM_1</Tag>
 		<English>Military counselors in %s2_city are debating over the military reorganization.</English>
+		<German>Milit&#228;rberater in %s2_city debattieren &#252;ber die Neuordnung des Heerwesens.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MEDIEVAL_MILITARY_REFORM_1</Tag>
 		<English>What is wrong with our army ? Let's do ... nothing!</English>
+		<German>Was soll an unserem Heer falsch sein? Tun wir ... nichts!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MEDIEVAL_MILITARY_REFORM_2</Tag>
 		<English>Let's save money! We should train the peasants and rely on mass levies.</English>
+		<German>Sparen wir Geld! Wir sollten die Bauern ausbilden und auf Massenaushebungen setzen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MEDIEVAL_MILITARY_REFORM_3</Tag>
 		<English>We need a standing army whatever is the opinion of the nobility and the cost.</English>
+		<German>Wir brauchen ein stehendes Heer, was auch immer der Adel meint und was auch immer es kostet.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MEDIEVAL_MILITARY_REFORM_4</Tag>
 		<English>The doctrines and weapons are obsolete. We should focus on new war techniques.</English>
+		<German>Doktrinen und Waffen sind veraltet. Wir sollten auf neue Kriegstechniken setzen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MERCHANT_INHERITANCE</Tag>
 		<English>A wealthy merchant has died in the %s1_civ_adjective city of %s2_city. He leaves his fortune to the city council.</English>
+		<German>In der %s1:2_civ_adjective Stadt %s2_city ist ein wohlhabender Kaufmann gestorben. Er hinterl&#228;sst sein Verm&#246;gen dem Stadtrat.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MERCHANT_INHERITANCE_1</Tag>
 		<English>Upon his passing, a wealthy merchant from %s2_city has willed his fortune to the local authorities.</English>
+		<German>Ein wohlhabender Kaufmann aus %s2_city hat nach seinem Tod sein Verm&#246;gen den &#246;rtlichen Beh&#246;rden vermacht.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MERCHANT_INHERITANCE_1</Tag>
 		<English>Let's reinforce our War Fleet.</English>
+		<German>Verst&#228;rken wir unsere Kriegsflotte.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MERCHANT_INHERITANCE_2</Tag>
 		<English>Let's reinforce our Trade Fleet.</English>
+		<German>Verst&#228;rken wir unsere Handelsflotte.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MERCHANT_INHERITANCE_3</Tag>
 		<English>Keep his treasure in our vault.</English>
+		<German>Verwahren wir seinen Schatz in unserer Schatzkammer.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MERCHANT_INHERITANCE_4</Tag>
 		<English>The new expanded Harbor is fully functional. Trade will certainly expand.</English>
+		<German>Der neu ausgebaute Hafen ist voll funktionsf&#228;hig. Der Handel wird sicherlich zunehmen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_SERF_REVOLT</Tag>
 		<English>A serf revolt has taken place in the %s1_civ_adjective city of %s2_city!</English>
+		<German>In der %s1:2_civ_adjective Stadt %s2_city ist ein Aufstand der Leibeigenen ausgebrochen!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_SERF_REVOLT_1</Tag>
 		<English>A serf revolt has taken place in %s2_city!</English>
+		<German>In %s2_city ist ein Aufstand der Leibeigenen ausgebrochen!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SERF_REVOLT_1</Tag>
 		<English>Crack down on the rebels. Put down the revolt. Re-establish order.</English>
+		<German>Geht hart gegen die Rebellen vor. Schlagt den Aufstand nieder. Stellt die Ordnung wieder her.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SERF_REVOLT_2</Tag>
 		<English>Restore order first, then investigate and redress some of the serfs' grievances.</English>
+		<German>Stellt zuerst die Ordnung wieder her, dann untersucht die Beschwerden der Leibeigenen und schafft teilweise Abhilfe.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SERF_REVOLT_3</Tag>
 		<English>We are too busy to be bothered. Leave the matter to the local authorities. (Revolt may continue)</English>
+		<German>Wir haben Wichtigeres zu tun. &#220;berlasst die Angelegenheit den &#246;rtlichen Beh&#246;rden. (Der Aufstand kann andauern)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SERF_REVOLT_4</Tag>
 		<English>Dispatch some of our troops to hunt down these revolted serfs. Put down the revolt. Re-establish order.</English>
+		<German>Entsendet einen Teil unserer Truppen, um die aufst&#228;ndischen Leibeigenen zu jagen. Schlagt den Aufstand nieder. Stellt die Ordnung wieder her.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SERF_REVOLT_5</Tag>
 		<English>Restore order first, hang the troublemakers, then investigate and redress some of the serfs' grievances.</English>
+		<German>Stellt zuerst die Ordnung wieder her, h&#228;ngt die R&#228;delsf&#252;hrer, dann untersucht die Beschwerden der Leibeigenen und schafft teilweise Abhilfe.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_SERF_REVOLT_SPREAD</Tag>
 		<English>The serfs in %s2_city are still in revolt. This one spreads like wild fire in the %s1_civ_adjective Empire. </English>
+		<German>Die Leibeigenen in %s2_city befinden sich weiter im Aufstand. Er breitet sich wie ein Lauffeuer im %s1:2_civ_adjective Reich aus. </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_SERF_REVOLT_SPREAD_1</Tag>
 		<English>The revolt spreads, serfs from %s2_city are wreaking havoc in the countryside. </English>
+		<German>Der Aufstand breitet sich aus, Leibeigene aus %s2_city verw&#252;sten das Umland. </German>
 	</TEXT>
 	<!-- New EventTrigger - END- Hian the Frog - 09/08/13 -->
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_REVOLT</Tag>
 		<English>The city of %s2_city is revolting against %s1_civ_adjective rule!</English>
+		<German>Die Stadt %s2_city erhebt sich gegen die %s1:2_civ_adjective Herrschaft!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_REVOLT_1</Tag>
 		<English>The barbaric dwellers of %s2_city are not ready to accept %s1_civ_adjective culture. How shall we proceed? </English>
+		<German>Die barbarischen Bewohner von %s2_city sind nicht bereit, die %s1:2_civ_adjective Kultur anzunehmen. Wie sollen wir vorgehen? </German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_REVOLT_2</Tag>
 		<English>The inhabitants of %s2_city no longer want to be %s1_civ_adjective tributaries. What shall we do?</English>
+		<German>Die Einwohner von %s2_city wollen keine %s1:2_civ_adjective Tributpflichtigen mehr sein. Was sollen wir tun?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_REVOLT_3</Tag>
 		<English>The local nobles of %s2_city are considering renouncing their fealty to %s1_civ_adjective Empire. How should we deal with them?</English>
+		<German>Der &#246;rtliche Adel von %s2_city erw&#228;gt, dem %s1:2_civ_adjective Reich die Treue aufzuk&#252;ndigen. Wie sollen wir mit ihm umgehen?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_REVOLT_4</Tag>
 		<English>The citizens of %s2_city took to the streets in riots against enlightened %s1_civ_adjective rule. What shall we do?</English>
+		<German>Die B&#252;rger von %s2_city sind auf die Stra&#223;e gegangen, um gegen die aufgekl&#228;rte %s1:2_civ_adjective Herrschaft zu rebellieren. Was sollen wir tun?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_REVOLT_5</Tag>
 		<English>The nationalist sentiments of %s2_city inhabitants have caused them to reject %s1_civ_adjective authority. How should we deal with them?</English>
+		<German>Nationalistische Gef&#252;hle haben die Einwohner von %s2_city dazu gebracht, die %s1:2_civ_adjective Obrigkeit abzulehnen. Wie sollen wir mit ihnen umgehen?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_REVOLT_6</Tag>
 		<English>Populist politicians from %s2_city have incited the locals to riot against central %s1_civ_adjective government. What is our course of action?</English>
+		<German>Populistische Politiker aus %s2_city haben die Bev&#246;lkerung zu Unruhen gegen die %s1:2_civ_adjective Zentralregierung angestachelt. Wie gehen wir vor?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_REVOLT_7</Tag>
 		<English>The malcontents of %s2_city are not willing to join %s1_civ_adjective people in our bright future. How should we deal with them?</English>
+		<German>Die Unzufriedenen von %s2_city wollen dem %s1:2_civ_adjective Volk nicht in unsere strahlende Zukunft folgen. Wie sollen wir mit ihnen umgehen?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_1</Tag>
 		<English>No negotiations. Our troops are prepared to deal with this.</English>
+		<German>Keine Verhandlungen. Unsere Truppen sind darauf vorbereitet, damit fertigzuwerden.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_2</Tag>
 		<English>Bribe the leaders of the revolt.</English>
+		<German>Bestecht die Anf&#252;hrer des Aufstands.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_3</Tag>
 		<English>Replace the provincinal governor with a more lenient one.</English>
+		<German>Ersetzt den Provinzgouverneur durch einen nachsichtigeren.</German>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_4</Tag>
 		<English>They need to learn their place; perhaps a harsher treatment is in order.</English>
+		<German>Sie m&#252;ssen lernen, wo ihr Platz ist; vielleicht ist eine h&#228;rtere Gangart angebracht.</German>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_5</Tag>
 		<English>Remind the local faithful of their duties with a sermon.</English>
+		<German>Erinnert die Gl&#228;ubigen vor Ort mit einer Predigt an ihre Pflichten.</German>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_6</Tag>
 		<English>Perhaps a tax break could persuade them otherwise.</English>
+		<German>Vielleicht kann eine Steuererleichterung sie umstimmen.</German>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_7</Tag>
 		<English>Impose a strict curfew and reinforce local police.</English>
+		<German>Verh&#228;ngt eine strenge Ausgangssperre und verst&#228;rkt die &#246;rtliche Polizei.</German>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_8</Tag>
 		<English>Task your secret police with arresting the separatist leaders.</English>
+		<German>Beauftragt Eure Geheimpolizei, die separatistischen Anf&#252;hrer zu verhaften.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_9</Tag>
 		<English>Conduct a massive propaganda campaign.</English>
+		<German>F&#252;hrt eine massive Propagandakampagne durch.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_10</Tag>
 		<English>Grant the region a wide autonomy.</English>
+		<German>Gew&#228;hrt der Region eine weitreichende Autonomie.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_IGNORE</Tag>
 		<English>[ICON_BULLET]Riots will begin in the city, raising its separatism by 10%.</English>
+		<German>[ICON_BULLET]In der Stadt brechen Unruhen aus, die ihren Separatismus um 10% erh&#246;hen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_BRIBE</Tag>
 		<English>[ICON_BULLET]Subtract %d1[ICON_GOLD] from your treasury. Riots will still begin, but the bribe will lower separatism by -20% for 50 turns (requires Republic, Confederation or Democracy).</English>
+		<German>[ICON_BULLET]Kostet %d1[ICON_GOLD] aus Eurer Schatzkammer. Unruhen brechen dennoch aus, doch die Bestechung senkt den Separatismus 50 Runden lang um -20% (erfordert Republik, Konf&#246;deration oder Demokratie).</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_REPLACE</Tag>
 		<English>[ICON_BULLET]Replace the governor. Riots will still begin, but the new governor will lower separatism by -25% for 50 turns. Additionally, the city will suffer -25%[ICON_PRODUCTION] and -25%[ICON_GOLD] revenue for that period (requires Autocracy or Monarchy).</English>
+		<German>[ICON_BULLET]Ersetzt den Gouverneur. Unruhen brechen dennoch aus, doch der neue Gouverneur senkt den Separatismus 50 Runden lang um -25%. Zus&#228;tzlich erleidet die Stadt in diesem Zeitraum -25%[ICON_PRODUCTION] und -25%[ICON_GOLD] Einnahmen (erfordert Autokratie oder Monarchie).</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_HARSH</Tag>
 		<English>[ICON_BULLET]Oppress the locals. Riots will still begin, the city will lose some population and gain 2 [ICON_UNHAPPY], but get -40% separatism for 50 turns (requires Autocracy or Dictatorship).</English>
+		<German>[ICON_BULLET]Unterdr&#252;ckt die Einheimischen. Unruhen brechen dennoch aus, die Stadt verliert etwas Bev&#246;lkerung und erh&#228;lt 2 [ICON_UNHAPPY], aber auch -40% Separatismus f&#252;r 50 Runden (erfordert Autokratie oder Diktatur).</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_SERMON</Tag>
 		<English>[ICON_BULLET]Give the local faithful a sermon reminding them of their duties. Riots will still begin, but the city will gain 2 [ICON_HAPPY] if it has your state religion, and -20% separatism in any case for 50 turns (requires Theocracy).</English>
+		<German>[ICON_BULLET]Lasst den Gl&#228;ubigen vor Ort eine Predigt halten, die sie an ihre Pflichten erinnert. Unruhen brechen dennoch aus, doch die Stadt erh&#228;lt 2 [ICON_HAPPY], wenn sie Eurer Staatsreligion angeh&#246;rt, und in jedem Fall -20% Separatismus f&#252;r 50 Runden (erfordert Theokratie).</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_TAX</Tag>
 		<English>[ICON_BULLET]Give the city a generous tax break. Riots will still begin, and the city will get -50%[ICON_GOLD], but also -30% separatism for 50 turns (requires Monarchy, Theocracy or Democracy).</English>
+		<German>[ICON_BULLET]Gew&#228;hrt der Stadt eine gro&#223;z&#252;gige Steuererleichterung. Unruhen brechen dennoch aus, und die Stadt erh&#228;lt -50%[ICON_GOLD], aber auch -30% Separatismus f&#252;r 50 Runden (erfordert Monarchie, Theokratie oder Demokratie).</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_MARTIAL</Tag>
 		<English>[ICON_BULLET]Place the city under a strict curfew. Riots will still begin, and the city will get -25%[ICON_GOLD], -25%[ICON_RESEARCH] and -25%[ICON_PRODUCTION] but also -45% separatism for 50 turns (requires Dictatorship).</English>
+		<German>[ICON_BULLET]Verh&#228;ngt eine strenge Ausgangssperre &#252;ber die Stadt. Unruhen brechen dennoch aus, und die Stadt erh&#228;lt -25%[ICON_GOLD], -25%[ICON_RESEARCH] und -25%[ICON_PRODUCTION], aber auch -45% Separatismus f&#252;r 50 Runden (erfordert Diktatur).</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_ARRESTS</Tag>
 		<English>[ICON_BULLET]Order you secret police to round up the leaders of the rebellion. Riots will still begin, and the city will get 1[ICON_UNHAPPY], but also -25% separatism for 50 turns (requires Lubyanka wonder).</English>
+		<German>[ICON_BULLET]Befehlt Eurer Geheimpolizei, die Anf&#252;hrer der Rebellion festzunehmen. Unruhen brechen dennoch aus, und die Stadt erh&#228;lt 1[ICON_UNHAPPY], aber auch -25% Separatismus f&#252;r 50 Runden (erfordert das Wunder Lubjanka).</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_PROPAGANDA</Tag>
 		<English>[ICON_BULLET]Conduct a massive propaganda campaign in favor of the central government for a lump sum of [ICON_GOLD]. Riots will still begin but the city will have -25% separatism for 50 turns (requires Dictatorship or Democracy).</English>
+		<German>[ICON_BULLET]F&#252;hrt f&#252;r eine einmalige Summe [ICON_GOLD] eine massive Propagandakampagne zugunsten der Zentralregierung durch. Unruhen brechen dennoch aus, doch die Stadt hat -25% Separatismus f&#252;r 50 Runden (erfordert Diktatur oder Demokratie).</German>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLT_AUTONOMY</Tag>
 		<English>[ICON_BULLET]Grant the region a wide autonomy. Riots will still begin, and the city will get -10%[ICON_GOLD] and -10%[ICON_PRODUCTION] but also -30% separatism for 50 turns (requires Democracy)</English>
+		<German>[ICON_BULLET]Gew&#228;hrt der Region eine weitreichende Autonomie. Unruhen brechen dennoch aus, und die Stadt erh&#228;lt -10%[ICON_GOLD] und -10%[ICON_PRODUCTION], aber auch -30% Separatismus f&#252;r 50 Runden (erfordert Demokratie)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_CLASSICAL_DISASTER</Tag>
 		<English>Old tribal structures crumble as Bronze Age comes to an end. New empires form where tribal unions once reigned.</English>
+		<German>Mit dem Ende der Bronzezeit zerfallen die alten Stammesstrukturen. Wo einst Stammesverb&#228;nde herrschten, entstehen neue Reiche.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_CLASSICAL_DISASTER_1</Tag>
 		<English>[H1]Bronze Age Collapse[\H1][PARAGRAPH:1]The reasons for the Bronze Age collapse are still not totally understood. Yet, it is a fact that around 1200 BC, many states that dominated the Bronze Age underwent a major crisis, often with catastrophic consequences. It also coincided with large movements of peoples previously unseen in the historical records. This turmoil resulted in the political map of the Old World being almost totally redrawn within the next two centuries. [PARAGRAPH:2]This paved the way for the rise of the new powers that would define the Classical antiquity, powers no longer built around local tribal allegiances, but rather on new concepts of imperial rule. [PARAGRAPH:2]Definitions of statehood change over time. Earlier tribes form into larger peoples with their own cultural identities, and instead of dealing with disparate tribes, rulers now rely on appointed governors or form client relationships with local rulers; [ICON_CULTURE] now generates twice as much [ICON_SEPARATISM].</English>
+		<German>[H1]Zusammenbruch der Bronzezeit[\H1][PARAGRAPH:1]Die Gr&#252;nde f&#252;r den Zusammenbruch der Bronzezeit sind noch immer nicht vollst&#228;ndig verstanden. Fest steht jedoch, dass um 1200 v. Chr. viele Staaten, die die Bronzezeit beherrscht hatten, in eine schwere Krise gerieten, oft mit katastrophalen Folgen. Zugleich kam es zu gro&#223;en V&#246;lkerbewegungen, wie sie die geschichtliche &#220;berlieferung zuvor nicht kannte. Diese Umw&#228;lzungen f&#252;hrten dazu, dass die politische Landkarte der Alten Welt innerhalb der n&#228;chsten zwei Jahrhunderte fast v&#246;llig neu gezeichnet wurde. [PARAGRAPH:2]Damit war der Weg frei f&#252;r den Aufstieg der neuen M&#228;chte, die die klassische Antike pr&#228;gen sollten - M&#228;chte, die nicht l&#228;nger auf lokalen Stammesbindungen beruhten, sondern auf neuen Konzepten imperialer Herrschaft. [PARAGRAPH:2]Was einen Staat ausmacht, wandelt sich im Laufe der Zeit. Fr&#252;here St&#228;mme formen sich zu gr&#246;&#223;eren V&#246;lkern mit eigener kultureller Identit&#228;t, und statt mit verstreuten St&#228;mmen zu verhandeln, st&#252;tzen sich Herrscher nun auf ernannte Statthalter oder Klientelverh&#228;ltnisse mit lokalen Herrschern; [ICON_CULTURE] erzeugt jetzt doppelt so viel [ICON_SEPARATISM].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_CLASSICAL_DISASTER</Tag>
 		<English>Hard times are ahead of us!</English>
+		<German>Harte Zeiten stehen uns bevor!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MEDIEVAL_DISASTER</Tag>
 		<English>Something is causing great upheaval among the barbaric peoples beyond your borders. It seems the barbarian invasion is nigh!</English>
+		<German>Etwas versetzt die barbarischen V&#246;lker jenseits Eurer Grenzen in gro&#223;en Aufruhr. Die Barbareninvasion scheint nahe!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MEDIEVAL_DISASTER_1</Tag>
 		<English>[H1]Migration Period[\H1][PARAGRAPH:1]The period also known as "Barbarian Invasions" saw many peoples uprooted and the whole of Eurasia thrown into disarray. While not all Classical empires buckled under the pressure, the geopolitical landscape changed dramatically and even the surviving states were irrevocably changed. [PARAGRAPH:2]Definitions of statehood change over time. The pressures of Migration Period caused a new form of political organization to develop, now known as "Feudalism". Feudalism places more emphasis on mutual vassal-sovereign responsibilities, and [ICON_RELIGION] now generates twice as much [ICON_SEPARATISM].</English>
+		<German>[H1]V&#246;lkerwanderung[\H1][PARAGRAPH:1]In der auch als "Barbareninvasionen" bekannten Epoche wurden viele V&#246;lker entwurzelt, und ganz Eurasien geriet in Unordnung. Zwar brachen nicht alle antiken Reiche unter dem Druck zusammen, doch die geopolitische Landschaft ver&#228;nderte sich dramatisch, und selbst die &#252;berlebenden Staaten wurden unwiderruflich ver&#228;ndert. [PARAGRAPH:2]Was einen Staat ausmacht, wandelt sich im Laufe der Zeit. Unter dem Druck der V&#246;lkerwanderung entwickelte sich eine neue Form politischer Organisation, die heute als "Feudalismus" bekannt ist. Der Feudalismus legt mehr Gewicht auf die gegenseitigen Pflichten von Vasall und Lehnsherr, und [ICON_RELIGION] erzeugt jetzt doppelt so viel [ICON_SEPARATISM].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MEDIEVAL_DISASTER</Tag>
 		<English>Ad maiorem Dei gloriam!</English>
+		<German>Ad maiorem Dei gloriam!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_RENAISSANCE_DISASTER</Tag>
 		<English>Merchants looking for new trade routes are coming home with the tales of new uncharted lands! It seems that the Age of Discovery has arrived.</English>
+		<German>Kaufleute auf der Suche nach neuen Handelsrouten kehren mit Geschichten von unbekannten L&#228;ndern heim! Das Zeitalter der Entdeckungen scheint angebrochen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_RENAISSANCE_DISASTER_1</Tag>
 		<English>[H1]Age of Discovery[\H1][PARAGRAPH:1]The Age of Discovery saw the rapid globalization of the world that previously could be broken up into more or less isolated locales. Many cultures previously unknown to each other were brought into direct contact, goods and ideas flowed more freely - and many existing social and political systems came under immense pressure. [PARAGRAPH:2]Definitions of statehood change over time. The ravages of 30 Years War in Europe culminated in Westphalian peace, which for the first time formulated the concept of national sovereignty that is still in use today. Military units are now half as effective at reducing [ICON_SEPARATISM].</English>
+		<German>[H1]Zeitalter der Entdeckungen[\H1][PARAGRAPH:1]Das Zeitalter der Entdeckungen brachte die rasche Globalisierung einer Welt, die zuvor in mehr oder weniger isolierte Regionen zerfiel. Viele einander zuvor unbekannte Kulturen kamen in direkten Kontakt, Waren und Ideen zirkulierten freier - und viele bestehende soziale und politische Systeme gerieten unter gewaltigen Druck. [PARAGRAPH:2]Was einen Staat ausmacht, wandelt sich im Laufe der Zeit. Die Verheerungen des Drei&#223;igj&#228;hrigen Krieges in Europa m&#252;ndeten in den Westf&#228;lischen Frieden, der erstmals das bis heute g&#252;ltige Konzept nationaler Souver&#228;nit&#228;t formulierte. Milit&#228;reinheiten sind jetzt nur noch halb so wirksam darin, [ICON_SEPARATISM] zu senken.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_RENAISSANCE_DISASTER</Tag>
 		<English>Care for some blankets?</English>
+		<German>Wie w&#228;re es mit ein paar Decken?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_INDUSTRIAL_DISASTER</Tag>
 		<English>Emboldened by the Enlightenment philosophers, people are getting strange new ideas on how the state should function.</English>
+		<German>Ermutigt durch die Philosophen der Aufkl&#228;rung entwickeln die Menschen seltsame neue Vorstellungen davon, wie der Staat funktionieren sollte.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_INDUSTRIAL_DISASTER_1</Tag>
 		<English>[H1]Nation States[\H1][PARAGRAPH:1]XIX century saw the birth of the Nation State concept. Unlike previous political entities, nation states were seen as deriving their sovereignty from their citizens, rather than from divine right to rule or similar concepts. Even absolute monarchies gradually shifted their rhetorics to underscore their national character.  [PARAGRAPH:2]Definitions of statehood change over time. The concept of nation state radically shifted the meaning of what a country was and where it derives its sovereignty. In practice, the newly-established right of national self-determination means that [ICON_RELIGION] now generates half as much [ICON_SEPARATISM], while [ICON_CULTURE] generates additional 50%[ICON_SEPARATISM].</English>
+		<German>[H1]Nationalstaaten[\H1][PARAGRAPH:1]Das 19. Jahrhundert sah die Geburt des Nationalstaatsgedankens. Anders als fr&#252;here politische Gebilde leiteten Nationalstaaten ihre Souver&#228;nit&#228;t von ihren B&#252;rgern ab, nicht von einem Gottesgnadentum oder &#228;hnlichen Konzepten. Selbst absolute Monarchien verlagerten ihre Rhetorik allm&#228;hlich darauf, ihren nationalen Charakter zu betonen.  [PARAGRAPH:2]Was einen Staat ausmacht, wandelt sich im Laufe der Zeit. Das Konzept des Nationalstaats ver&#228;nderte radikal, was ein Land ist und woraus es seine Souver&#228;nit&#228;t bezieht. In der Praxis bedeutet das neu etablierte Recht auf nationale Selbstbestimmung, dass [ICON_RELIGION] jetzt nur noch halb so viel [ICON_SEPARATISM] erzeugt, w&#228;hrend [ICON_CULTURE] zus&#228;tzliche 50%[ICON_SEPARATISM] erzeugt.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_INDUSTRIAL_DISASTER</Tag>
 		<English>Give me liberty or give me death!</English>
+		<German>Gebt mir Freiheit oder gebt mir den Tod!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MODERN_DISASTER</Tag>
 		<English>Are multilateral international treaties and permanent international organizations a political fad or the answer to the world's problems?</English>
+		<German>Sind multilaterale internationale Vertr&#228;ge und st&#228;ndige internationale Organisationen eine politische Modeerscheinung oder die Antwort auf die Probleme der Welt?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MODERN_DISASTER_1</Tag>
 		<English>[H1]International Organizations[\H1][PARAGRAPH:1]XX century, with its World Wars, saw the birth of a novel system, where many aspects of international politics were regulated through multilateral international treaties and international organizations, such as United Nations. In practice this meant each participant sacrificing a part of their sovereignty to ensure lasting global effects. [PARAGRAPH:2]Definitions of statehood change over time. International recognition now serves as a vital criterion of sovereignty. This limits the right of national self-determination, and [ICON_CULTURE] again generates regular amounts of [ICON_SEPARATISM].</English>
+		<German>[H1]Internationale Organisationen[\H1][PARAGRAPH:1]Das 20. Jahrhundert mit seinen Weltkriegen sah die Entstehung eines neuartigen Systems, in dem viele Aspekte der internationalen Politik durch multilaterale Vertr&#228;ge und internationale Organisationen wie die Vereinten Nationen geregelt wurden. In der Praxis bedeutete dies, dass jeder Teilnehmer einen Teil seiner Souver&#228;nit&#228;t opferte, um dauerhafte globale Wirkung zu erzielen. [PARAGRAPH:2]Was einen Staat ausmacht, wandelt sich im Laufe der Zeit. Internationale Anerkennung dient nun als entscheidendes Kriterium der Souver&#228;nit&#228;t. Das schr&#228;nkt das Recht auf nationale Selbstbestimmung ein, und [ICON_CULTURE] erzeugt wieder normale Mengen an [ICON_SEPARATISM].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MODERN_DISASTER</Tag>
 		<English>Could this really bring world peace?</English>
+		<German>Kann das wirklich den Weltfrieden bringen?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_FUTURE_DISASTER</Tag>
 		<English>What will the future bring to humanity - harmony or ruthless subjugation? Time will tell...</English>
+		<German>Was wird die Zukunft der Menschheit bringen - Harmonie oder r&#252;cksichtslose Unterwerfung? Die Zeit wird es zeigen...</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_FUTURE_DISASTER_1</Tag>
 		<English>[H1]Global Village[\H1][PARAGRAPH:1]Radical improvement of global connectivity in the late XX century coincided with the breakdown of the competing superpower global structure that dominated the post-WW2 years. What it brings is still to be seen, but new supranational structures such as European Union bring promise of a world that closer to an ideal of a "global village", where everyone is each others' neighbor. [PARAGRAPH:2]Definitions of statehood change over time. Supranational political entities seem to be a glimpse into a new future where traditional national governments hold less power. Nationalist movements further weaken, and [ICON_CULTURE] now generates half as much [ICON_SEPARATISM].</English>
+		<German>[H1]Globales Dorf[\H1][PARAGRAPH:1]Die radikale Verbesserung der weltweiten Vernetzung im sp&#228;ten 20. Jahrhundert fiel mit dem Zusammenbruch der von konkurrierenden Superm&#228;chten gepr&#228;gten Weltordnung der Nachkriegszeit zusammen. Was sie bringen wird, bleibt abzuwarten, doch neue supranationale Strukturen wie die Europ&#228;ische Union verhei&#223;en eine Welt, die dem Ideal eines "globalen Dorfes" n&#228;herkommt, in dem jeder jedermanns Nachbar ist. [PARAGRAPH:2]Was einen Staat ausmacht, wandelt sich im Laufe der Zeit. Supranationale politische Gebilde scheinen ein Blick in eine neue Zukunft zu sein, in der traditionelle Nationalregierungen weniger Macht besitzen. Nationalistische Bewegungen werden weiter geschw&#228;cht, und [ICON_CULTURE] erzeugt jetzt nur noch halb so viel [ICON_SEPARATISM].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FUTURE_DISASTER</Tag>
 		<English>Does this stand for a planet united or a planet subjugated?</English>
+		<German>Steht dies f&#252;r einen geeinten oder einen unterworfenen Planeten?</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MONGOL</Tag>
 		<English>We can't hope to resist the Mongol hordes!</English>
+		<German>Wir k&#246;nnen nicht hoffen, den mongolischen Horden zu widerstehen!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MONGOL</Tag>
 		<English>Koreans have capitulated before the Mongol invaders!</English>
+		<German>Die Koreaner haben vor den mongolischen Invasoren kapituliert!</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_VOLCANO_FERTILITY</Tag>

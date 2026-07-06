@@ -234,7 +234,8 @@ class CvCustomizableDomesticAdvisor:
 				("CULTURE_RATE",			38,		"int",	None,					CyCity.getCommerceRate, CommerceTypes.COMMERCE_CULTURE,		None,									None,						"self.cultureIcon + u\"R\""),
 				("CULTURE_TURNS",			38,		"int",	None,					None,					None,								self.calculateCultureTurns,				None,						"self.cultureIcon + u\"T\""),
 				("DEFENSE",					60,		"int",	None,					None,					0,									self.calculateDefense,					None,						"self.defenseIcon"),
-				("EPIDEMIC",				30,		"int",	CyCity.getEpidemicProbabilityPercent,	None,	0,									None,									None,						"self.epidemicIcon"),
+				("EPIDEMIC",				30,		"int",	None,	CyCity.getEpidemicProbabilityPercent,	False,								None,									None,						"self.epidemicIcon"),
+				("EPIDEMIC_NEG",			40,		"int",	None,	CyCity.getEpidemicProbabilityPercent,	True,								None,									None,						"self.epidemicIconNeg"),				
 				("ESPIONAGE",			    38,		"int",	None,					CyCity.getCommerceRate, CommerceTypes.COMMERCE_ESPIONAGE,	None,									None,						"self.espionageIcon"),
 				("ESPIONAGE_DEF",			60,		"int",	CyCity.getEspionageDefenseModifier,	None,		0,									self.calculateEspionageDefense,			None,						"self.espionageIcon + u\"%\""),
 				("FEATURES",				106,	"text",	None,					None,					0,									self.calculateFeatures,					None,						"localText.getText(\"TXT_KEY_MISC_FEATURES\", ())"),
@@ -422,6 +423,7 @@ class CvCustomizableDomesticAdvisor:
 		self.defenseIcon = u"%c" % CyGame().getSymbolID(FontSymbols.DEFENSE_CHAR)
 		#DERTUEK : New => epidemicIcon
 		self.epidemicIcon = u"%c" % CyGame().getSymbolID(FontSymbols.EPIDEMIC_START_CHAR)
+		self.epidemicIconNeg = u"%c" % CyGame().getSymbolID(FontSymbols.EPIDEMIC_END_CHAR)		
 		self.espionageIcon = u"%c" %(gc.getCommerceInfo(CommerceTypes.COMMERCE_ESPIONAGE).getChar())
 		self.fistIcon = u"%c" % CyGame().getSymbolID(FontSymbols.OCCUPATION_CHAR)
 		self.foodIcon = u"%c" %(gc.getYieldInfo(YieldTypes.YIELD_FOOD).getChar())

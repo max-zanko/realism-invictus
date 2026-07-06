@@ -425,7 +425,7 @@ class CvForeignAdvisor:
 		bSingleLeaderSelected = (len(self.listSelectedLeaders) == 1)
 		if bSingleLeaderSelected:
 			self.iSelectedLeader = self.listSelectedLeaders[0]
-		self.drawLegend(True)
+		self.drawLegend(True, bInitial)
 		self.drawLeaders()
 		self.drawLines()
 		## Platy Foreign End ##
@@ -725,7 +725,7 @@ class CvForeignAdvisor:
 		return
 	
 ## Platy Foreign Start ##
-	def drawLegend(self, bRedraw):
+	def drawLegend(self, bRedraw, bInitial = False):
 		screen = self.getScreen()
 		# legend
 		iButtonSize = 16
@@ -750,6 +750,10 @@ class CvForeignAdvisor:
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_FOREIGN_ADVISOR_CONTACT", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y-10, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:
 			screen.addCheckBoxGFC("ToggleContact", ButtonArt, ButtonBorder, x - 15, y - 10, iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+			# MOD - START - RI - Contact lines hidden by default
+			if bInitial:
+				screen.setState("ToggleContact", True)
+			# MOD - END - RI - Contact lines hidden by default
 		y += 3 * self.MARGIN_LEGEND
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_CONCEPT_WAR", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y-10, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:

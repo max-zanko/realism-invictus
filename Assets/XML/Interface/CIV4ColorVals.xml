@@ -350,6 +350,66 @@
 			<fBlue>0.10</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
+<!-- MOD - START - RI - dedicated text colours for civic/trait names in yield-source lists (see TXT_KEY_MISC_CIVIC_EFFECT / _TRAIT_EFFECT) -->
+		<ColorVal>
+			<Type>COLOR_CIVIC_TEXT</Type>
+			<fRed>1.00</fRed>
+			<fGreen>0.70</fGreen>
+			<fBlue>0.25</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>
+		<ColorVal>
+			<Type>COLOR_TRAIT_TEXT</Type>
+			<fRed>0.75</fRed>
+			<fGreen>0.70</fGreen>
+			<fBlue>1.00</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>
+		<ColorVal>
+			<Type>COLOR_IMPROVEMENT_TEXT</Type>
+			<fRed>0.78</fRed>
+			<fGreen>0.68</fGreen>
+			<fBlue>0.58</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>
+		<ColorVal>
+			<Type>COLOR_SPECIALIST_TEXT</Type>
+			<fRed>0.45</fRed>
+			<fGreen>0.80</fGreen>
+			<fBlue>0.80</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>
+<!-- Faded (half-way to COLOR_LIGHT_GREY 0.75) variants, used for names inside the greyed "potential" block.
+     If you retune an identity hue above, retune its _FADED partner too (roughly (hue + 0.75) / 2 per channel). -->
+		<ColorVal>
+			<Type>COLOR_CIVIC_TEXT_FADED</Type>
+			<fRed>0.875</fRed>
+			<fGreen>0.725</fGreen>
+			<fBlue>0.50</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>
+		<ColorVal>
+			<Type>COLOR_TRAIT_TEXT_FADED</Type>
+			<fRed>0.75</fRed>
+			<fGreen>0.725</fGreen>
+			<fBlue>0.875</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>
+		<ColorVal>
+			<Type>COLOR_TECH_TEXT_FADED</Type>
+			<fRed>0.625</fRed>
+			<fGreen>0.875</fGreen>
+			<fBlue>0.425</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>
+		<ColorVal>
+			<Type>COLOR_BUILDING_TEXT_FADED</Type>
+			<fRed>0.825</fRed>
+			<fGreen>0.675</fGreen>
+			<fBlue>0.675</fBlue>
+			<fAlpha>1.00</fAlpha>
+		</ColorVal>
+<!-- MOD - END - RI -->
 		<ColorVal>
 			<Type>COLOR_WARNING_TEXT</Type>
 			<fRed>1.00</fRed>

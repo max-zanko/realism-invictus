@@ -3141,12 +3141,20 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		pNewCity->setCultureTimes100(((PlayerTypes)iI), aiCulture[iI], false, false);
 	}
 
+	// MOD - START - RI - Conquest building loss notification
+	CvWString szLostBuildings;
+	// MOD - END - RI - Conquest building loss notification
+
 	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
 	{
 		int iNum = 0;
 
 		if (paiNumRealBuilding[iI] > 0)
 		{
+			// MOD - START - RI - Conquest building loss notification
+			bool bLost = false;
+			// MOD - END - RI - Conquest building loss notification
+
 			BuildingClassTypes eBuildingClass = (BuildingClassTypes)GC.getBuildingInfo((BuildingTypes)iI).getBuildingClassType();
 			if (::isWorldWonderClass(eBuildingClass))
 			{
@@ -3169,14 +3177,55 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 							{
 								iNum += paiNumRealBuilding[iI];
 							}
+							// MOD - START - RI - Conquest building loss notification
+							else
+							{
+								// Failed the conquest roll
+								bLost = true;
+							}
+							// MOD - END - RI - Conquest building loss notification
 						}
+						// MOD - START - RI - Conquest building loss notification
+						else
+						{
+							// New owner's equivalent building is invalid at this location
+							bLost = true;
+						}
+						// MOD - END - RI - Conquest building loss notification
 					}
 				}
 
 				pNewCity->setNumRealBuildingTimed(eBuilding, std::min(pNewCity->getNumRealBuilding(eBuilding) + iNum, GC.getCITY_MAX_NUM_BUILDINGS()), false, ((PlayerTypes)(paiBuildingOriginalOwner[iI])), paiBuildingOriginalTime[iI]);
 			}
+			// MOD - START - RI - Conquest building loss notification
+			else
+			{
+				// New owner's civilization has no building of this class
+				if (bTrade || !(GC.getBuildingInfo((BuildingTypes)iI).isNeverCapture()))
+				{
+					bLost = true;
+				}
+			}
+
+			if (bLost)
+			{
+				if (!szLostBuildings.empty())
+				{
+					szLostBuildings += L", ";
+				}
+				szLostBuildings += GC.getBuildingInfo((BuildingTypes)iI).getDescription();
+			}
+			// MOD - END - RI - Conquest building loss notification
 		}
 	}
+
+	// MOD - START - RI - Conquest building loss notification
+	if (!szLostBuildings.empty())
+	{
+		szBuffer = gDLL->getText("TXT_KEY_MISC_BUILDINGS_LOST_CITY_TAKEOVER", pNewCity->getNameKey(), szLostBuildings.GetCString());
+		gDLL->getInterfaceIFace()->addHumanMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_INFO, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), true, true);
+	}
+	// MOD - END - RI - Conquest building loss notification
 
 	for (std::vector<BuildingYieldChange>::iterator it = aBuildingYieldChange.begin(); it != aBuildingYieldChange.end(); ++it)
 	{

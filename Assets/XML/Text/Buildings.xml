@@ -217,7 +217,7 @@
 		<Tag>TXT_KEY_BUILDING_TRANSIT</Tag>
 		<English>Mass Transit System</English>
 		<German>
-			<Text>&#214;fentliches Verkehrssystem</Text>
+			<Text>&#214;ffentliches Verkehrssystem</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -6875,8 +6875,9 @@
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OBSOLETE_WITH</Tag>
-		<English>[COLOR_WARNING_TEXT]Obsolete with [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</English>
-		<German>[COLOR_WARNING_TEXT]Veraltet durch die Technologie [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</German>
+		<!-- MOD - RI - name colour+link now supplied per-class at the call site; phrase stays warning-red -->
+		<English>[COLOR_WARNING_TEXT]Obsolete with [COLOR_REVERT]%s2_Name</English>
+		<German>[COLOR_WARNING_TEXT]Veraltet durch die Technologie [COLOR_REVERT]%s2_Name</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_OR_REQUIRED_TO_TRAIN</Tag>
@@ -6896,7 +6897,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PROVIDES_CLEAN_POWER_WITH</Tag>
 		<English>[ICON_BULLET]Provides Clean Power ([ICON_POWER], requires %s1)</English>
-		<German>[ICON_BULLET]Liefert saubere Energie ([ICON_POWER], benötigt %s1)</German>
+		<German>[ICON_BULLET]Liefert saubere Energie ([ICON_POWER], ben&#246;tigt %s1)</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_REQUIRES_GAMEOPTION</Tag>
@@ -6963,8 +6964,8 @@
   <TEXT>
     <Tag>TXT_KEY_BUILDING_DISCONTINUED_WITH</Tag>
     <!-- s1_Name = Tech Name -->
-    <English>[COLOR_WARNING_TEXT]Discontinued with [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</English>
-    <German>[COLOR_WARNING_TEXT]Unterbrochen mit [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</German>
+    <English>[COLOR_WARNING_TEXT]Discontinued with [COLOR_REVERT]%s1_TechName</English>
+    <German>[COLOR_WARNING_TEXT]Unterbrochen mit [COLOR_REVERT]%s1_TechName</German>
   </TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_EXCLUSIVE</Tag>
@@ -6983,13 +6984,14 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FROM_SOURCE</Tag>
-		<English>[SPACE]to [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in the city</English>
-    <German>[SPACE]zu [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in der Stadt</German>
+		<!-- MOD - RI - colour/link now supplied per-entity-class at the call site (getColoredImprovement/Specialist/BuildingClassName) -->
+		<English>[SPACE]to %s1_SourceName in the city</English>
+    <German>[SPACE]zu %s1_SourceName in der Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES</Tag>
-		<English>[SPACE]to [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in All Cities</English>
-    <German>[SPACE]zu [COLOR_UNIT_TEXT][LINK=literal]%s1_SourceName[\LINK][COLOR_REVERT] in allen St&#228;dten</German>
+		<English>[SPACE]to %s1_SourceName in All Cities</English>
+    <German>[SPACE]zu %s1_SourceName in allen St&#228;dten</German>
 	</TEXT>
   <TEXT>
 		<Tag>TXT_KEY_BUILDING_GOLD_PER_GLOBAL</Tag>
@@ -7019,6 +7021,11 @@
     <!-- s1_Name = Building Name -->
     <English>[COLOR_WARNING_TEXT]Obsoletes [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</English>
     <German>[COLOR_WARNING_TEXT]Veraltet: [LINK=%s1_Type]%s2_Name[\LINK][COLOR_REVERT]</German></TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PREREQ_SUPPORTS</Tag>
+		<English>[COLOR_WARNING_TEXT], %d1_Num built, can build %d2_Num more[COLOR_REVERT]</English>
+		<German>[COLOR_WARNING_TEXT], %d1_Num gebaut, %d2_Num weitere m&#246;glich[COLOR_REVERT]</German>
+	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PROVIDES_FRESH_WATER</Tag>
 		<English>[NEWLINE][ICON_BULLET]Provides a source of Fresh Water</English>

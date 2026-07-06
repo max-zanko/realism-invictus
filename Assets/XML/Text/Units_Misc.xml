@@ -933,8 +933,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_OBSOLETE_WITH</Tag>
-		<English>[COLOR_WARNING_TEXT]Obsolete with [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</English>
-		<German>[COLOR_WARNING_TEXT]Veraltet mit [LINK=literal]%s1_TechName[\LINK][COLOR_REVERT]</German>
+		<English>[COLOR_WARNING_TEXT]Obsolete with [COLOR_REVERT]%s1_TechName</English>
+		<German>[COLOR_WARNING_TEXT]Veraltet mit [COLOR_REVERT]%s1_TechName</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_STRATEGIC</Tag>

@@ -2027,7 +2027,7 @@ void CvDLLWidgetData::parseHurryHelp(CvWidgetDataStruct &widgetDataStruct, CvWSt
 				if (GC.getCivicInfo((CivicTypes)iI).isHurry(widgetDataStruct.m_iData1))
 				{
 					szTempBuffer = NEWLINE + gDLL->getText("TXT_KEY_REQUIRES");
-					setListHelp(szBuffer, szTempBuffer, GC.getCivicInfo((CivicTypes)iI).getDescription(), gDLL->getText("TXT_KEY_OR").c_str(), bFirst);
+					setListHelp(szBuffer, szTempBuffer, GAMETEXT.getColoredCivicName((CivicTypes)iI).GetCString(), gDLL->getText("TXT_KEY_OR").c_str(), bFirst);
 					bFirst = false;
 				}
 			}		
@@ -2103,7 +2103,7 @@ void CvDLLWidgetData::parseConscriptHelp(CvWidgetDataStruct &widgetDataStruct, C
 					if (getWorldSizeMaxConscript((CivicTypes)iI) > 0)
 					{
 						szTempBuffer = NEWLINE + gDLL->getText("TXT_KEY_REQUIRES");
-						setListHelp(szBuffer, szTempBuffer, GC.getCivicInfo((CivicTypes)iI).getDescription(), gDLL->getText("TXT_KEY_OR").c_str(), bFirst);
+						setListHelp(szBuffer, szTempBuffer, GAMETEXT.getColoredCivicName((CivicTypes)iI).GetCString(), gDLL->getText("TXT_KEY_OR").c_str(), bFirst);
 						bFirst = false;
 					}
 				}		
@@ -2200,7 +2200,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 				if (pMissionPlot->getImprovementType() != NO_IMPROVEMENT)
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_ACTION_DESTROY_IMP", GC.getImprovementInfo(pMissionPlot->getImprovementType()).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_ACTION_DESTROY_IMP", GAMETEXT.getColoredImprovementName(pMissionPlot->getImprovementType()).GetCString()));
 				}
 				else if (pMissionPlot->getRouteType() != NO_ROUTE)
 				{
@@ -2518,7 +2518,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						else
 						{
 							szBuffer.append(NEWLINE);
-							szBuffer.append(gDLL->getText("TXT_KEY_ACTION_EXTRA_RESEARCH", pSelectedUnit->getDiscoverResearch(eTech), GC.getTechInfo(eTech).getTextKeyWide()));
+							szBuffer.append(gDLL->getText("TXT_KEY_ACTION_EXTRA_RESEARCH", pSelectedUnit->getDiscoverResearch(eTech), GAMETEXT.getColoredTechName(eTech).GetCString()));
 						}
 						break;
 					}
@@ -2856,7 +2856,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 										if (GC.getTechInfo((TechTypes)iI).isIrrigation())
 										{
 											szBuffer.append(NEWLINE);
-											szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GC.getTechInfo((TechTypes)iI).getTextKeyWide()));
+											szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GAMETEXT.getColoredTechName((TechTypes)iI).GetCString()));
 											break;
 										}
 									}
@@ -2868,7 +2868,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 					if (!(GET_TEAM(pHeadSelectedUnit->getTeam()).isHasTech((TechTypes)GC.getBuildInfo(eBuild).getTechPrereq())))
 					{
 						szBuffer.append(NEWLINE);
-						szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GC.getTechInfo((TechTypes) GC.getBuildInfo(eBuild).getTechPrereq()).getTextKeyWide()));
+						szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GAMETEXT.getColoredTechName((TechTypes)GC.getBuildInfo(eBuild).getTechPrereq()).GetCString()));
 					}
 
 					if (eRoute != NO_ROUTE)
@@ -2917,7 +2917,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						if (!(GET_TEAM(pHeadSelectedUnit->getTeam()).isHasTech((TechTypes)GC.getBuildInfo(eBuild).getFeatureTech(pMissionPlot->getFeatureType()))))
 						{
 							szBuffer.append(NEWLINE);
-							szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GC.getTechInfo((TechTypes) GC.getBuildInfo(eBuild).getFeatureTech(pMissionPlot->getFeatureType())).getTextKeyWide()));
+							szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GAMETEXT.getColoredTechName((TechTypes)GC.getBuildInfo(eBuild).getFeatureTech(pMissionPlot->getFeatureType())).GetCString()));
 						}
 					}
 				}
@@ -2927,7 +2927,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 					if (pMissionPlot->getImprovementType() != NO_IMPROVEMENT)
 					{
 						szBuffer.append(NEWLINE);
-						szBuffer.append(gDLL->getText("TXT_KEY_ACTION_WILL_DESTROY_IMP", GC.getImprovementInfo(pMissionPlot->getImprovementType()).getTextKeyWide()));
+						szBuffer.append(gDLL->getText("TXT_KEY_ACTION_WILL_DESTROY_IMP", GAMETEXT.getColoredImprovementName(pMissionPlot->getImprovementType()).GetCString()));
 					}
 				}
 
@@ -2960,7 +2960,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						if (eImprovement == NO_IMPROVEMENT && pMissionPlot->getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(pMissionPlot->getImprovementType()).getFeatureMakesValid(pMissionPlot->getFeatureType()))
 						{
 							szBuffer.append(NEWLINE);
-							szBuffer.append(gDLL->getText("TXT_KEY_ACTION_WILL_DESTROY_IMP", GC.getImprovementInfo(pMissionPlot->getImprovementType()).getTextKeyWide()));
+							szBuffer.append(gDLL->getText("TXT_KEY_ACTION_WILL_DESTROY_IMP", GAMETEXT.getColoredImprovementName(pMissionPlot->getImprovementType()).GetCString()));
 						}
 /*************************************************************************************************/
 /* UNOFFICIAL_PATCH                         END                                                  */
@@ -3017,9 +3017,12 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						}
 					}
 
+					// MOD - START - RI - collect the improvement's potential (not-yet-active) yield sources, greyed together below
+					CvWStringBuffer szBuildPotential;
+					// MOD - END - RI
 					if (!(pMissionPlot->isIrrigationAvailable()))
 					{
-						GAMETEXT.setYieldChangeHelp(szBuffer, gDLL->getText("TXT_KEY_ACTION_IRRIGATED").c_str(), L": ", L"", kImprovement.getIrrigatedYieldChangeArray());
+						GAMETEXT.setYieldChangeHelp(szBuildPotential, gDLL->getText("TXT_KEY_ACTION_IRRIGATED").c_str(), L": ", L"", kImprovement.getIrrigatedYieldChangeArray());
 					}
 
 					// MOD - START - Improved Build Help
@@ -3029,7 +3032,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						TechTypes eLoopTech = (TechTypes)kImprovement.getRelatedTechs(iRel);
 						if (!kBuildTeam.isHasTech(eLoopTech))
 						{
-							GAMETEXT.setYieldChangeHelp(szBuffer, GC.getTechInfo(eLoopTech).getDescription(), L": ", L"", kImprovement.getTechYieldChangesArray(eLoopTech));
+							GAMETEXT.setYieldChangeHelp(szBuildPotential, GAMETEXT.getColoredTechName(eLoopTech).GetCString(), L": ", L"", kImprovement.getTechYieldChangesArray(eLoopTech));
 						}
 					}
 
@@ -3041,7 +3044,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 							const CvCivicInfo& kLoopCivic = GC.getCivicInfo(eLoopCivic);
 							int aiYieldChanges[NUM_YIELD_TYPES] = {};
 							kLoopCivic.getImprovementYieldChangeArray(eImprovement, aiYieldChanges);
-							GAMETEXT.setYieldChangeHelp(szBuffer, GC.getCivicInfo(eLoopCivic).getDescription(), L": ", L"", aiYieldChanges);
+							GAMETEXT.setYieldChangeHelp(szBuildPotential, GAMETEXT.getColoredCivicName(eLoopCivic).GetCString(), L": ", L"", aiYieldChanges);
 						}
 					}
 					// MOD - END - Relation Caching
@@ -3087,7 +3090,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 								// If the route provides a benefit over the existing route, show the yield changes
 								if (bProvidesBenefit)
 								{
-									GAMETEXT.setYieldChangeHelp(szBuffer, GC.getRouteInfo(eLoopRoute).getDescription(), L": ", L"", aiYieldChanges);
+									GAMETEXT.setYieldChangeHelp(szBuildPotential, GC.getRouteInfo(eLoopRoute).getDescription(), L": ", L"", aiYieldChanges);
 								}
 							}
 							// MOD - END - Complex Routes
@@ -3177,7 +3180,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 								}
 								// MOD - END - Building Replacement
 
-								GAMETEXT.setYieldChangeHelp(szBuffer, kLoopBuilding.getDescription(), L": ", L"", aiYieldChanges);
+								GAMETEXT.setYieldChangeHelp(szBuildPotential, GAMETEXT.getColoredBuildingName(eLoopBuilding).GetCString(), L": ", L"", aiYieldChanges);
 							}
 						}
 					}
@@ -3201,6 +3204,10 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						szBuffer.append(gDLL->getText("TXT_KEY_ACTION_BECOMES_IMP", CvWString(kImprovementUpgrade.getType()).GetCString(), kImprovementUpgrade.getTextKeyWide(), iTurns));
 						// MOD - END - Improved Civilopedia
 					}
+
+					// MOD - START - RI - emit potential sources last, after the improvement's own effects (defense, growth)
+					GAMETEXT.appendPotentialSection(szBuffer, szBuildPotential);
+					// MOD - END - RI
 				}
 
 				if (eRoute != NO_ROUTE)
@@ -3592,7 +3599,7 @@ void CvDLLWidgetData::parseChangeSpecialistHelp(CvWidgetDataStruct &widgetDataSt
 		}
 		else
 		{
-			szBuffer.assign(gDLL->getText("TXT_KEY_MISC_REMOVE_SPECIALIST", GC.getSpecialistInfo((SpecialistTypes) widgetDataStruct.m_iData1).getTextKeyWide()));
+			szBuffer.assign(gDLL->getText("TXT_KEY_MISC_REMOVE_SPECIALIST", GAMETEXT.getColoredSpecialistName((SpecialistTypes)widgetDataStruct.m_iData1).GetCString()));
 
 			if (pHeadSelectedCity->getForceSpecialistCount((SpecialistTypes)(widgetDataStruct.m_iData1)) > 0)
 			{
@@ -4980,7 +4987,7 @@ void CvDLLWidgetData::parseTradeItem(CvWidgetDataStruct &widgetDataStruct, CvWSt
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_STOP_TRADING", GET_TEAM(GET_PLAYER(eWhoFrom).getTeam()).getName().GetCString(), GET_TEAM((TeamTypes)widgetDataStruct.m_iData2).getName().GetCString()));
 			break;
 		case TRADE_CIVIC:
-			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ADOPT_CIVIC", GC.getCivicInfo((CivicTypes)widgetDataStruct.m_iData2).getDescription()));
+			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ADOPT_CIVIC", GAMETEXT.getColoredCivicName((CivicTypes)widgetDataStruct.m_iData2).GetCString()));
 			break;
 		case TRADE_RELIGION:
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_CONVERT_RELIGION", GC.getReligionInfo((ReligionTypes)widgetDataStruct.m_iData2).getDescription()));
@@ -5548,7 +5555,7 @@ void CvDLLWidgetData::parseTechEntryHelp(CvWidgetDataStruct &widgetDataStruct, C
 void CvDLLWidgetData::parseTechPrereqHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
 //	szBuffer.Format(L"%cThis technology requires the knowledge of %s", gDLL->getSymbolID(BULLET_CHAR), GC.getTechInfo((TechTypes) widgetDataStruct.m_iData1).getDescription());
-	szBuffer.assign(gDLL->getText("TXT_KEY_MISC_TECH_REQUIRES_KNOWLEDGE_OF", GC.getTechInfo((TechTypes) widgetDataStruct.m_iData1).getTextKeyWide()));
+	szBuffer.assign(gDLL->getText("TXT_KEY_MISC_TECH_REQUIRES_KNOWLEDGE_OF", GAMETEXT.getColoredTechName((TechTypes)widgetDataStruct.m_iData1).GetCString()));
 }
 
 void CvDLLWidgetData::parseTechTreePrereq(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer, bool bTreeInfo)

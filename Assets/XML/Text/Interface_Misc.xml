@@ -405,6 +405,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_MISC_THEOCRACY_LOCKS_RELIGION</Tag>
 		<English>Your Theocratic government forbids changing the state religion</English>
+		<German>Eure theokratische Regierung verbietet einen Wechsel der Staatsreligion</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_UNIT_CONSUMED</Tag>
@@ -764,6 +765,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_MISC_BUILDING_EFFECT</Tag>
 		<English>[COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in the city</English>
+		<German>[COLOR_BUILDING_TEXT][LINK=literal]%s1_BuildingName[\LINK][COLOR_REVERT] in der Stadt</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES</Tag>
@@ -772,7 +774,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_CIVIC_EFFECT</Tag>
-		<English>[LINK=literal]%s1_CivicName[\LINK]</English>
+		<English>[COLOR_CIVIC_TEXT][LINK=literal]%s1_CivicName[\LINK][COLOR_REVERT]</English>
+		<German>[COLOR_CIVIC_TEXT][LINK=literal]%s1_CivicName[\LINK][COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_CIV_DESTROYED</Tag>
@@ -862,14 +865,17 @@
 	<TEXT>
 		<Tag>TXT_KEY_MISC_ROUTE_EFFECT</Tag>
 		<English>[LINK=literal]%s1_RouteName[\LINK]</English>
+		<German>[LINK=literal]%s1_RouteName[\LINK]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_TECH_EFFECT</Tag>
-		<English>[LINK=literal]%s1_CivicName[\LINK]</English>
+		<English>[COLOR_TECH_TEXT][LINK=literal]%s1_CivicName[\LINK][COLOR_REVERT]</English>
+		<German>[COLOR_TECH_TEXT][LINK=literal]%s1_CivicName[\LINK][COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_TRAIT_EFFECT</Tag>
-		<English>[LINK=literal]%s1_TraitName[\LINK]</English>
+		<English>[COLOR_TRAIT_TEXT][LINK=literal]%s1_TraitName[\LINK][COLOR_REVERT]</English>
+		<German>[COLOR_TRAIT_TEXT][LINK=literal]%s1_TraitName[\LINK][COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_WITH_IRRIGATION_QUALIFIER</Tag>
@@ -1036,6 +1042,12 @@
 		<English>[ICON_BULLET]%D1_Change%F2_Icon from[SPACE]</English>
 		<German>[ICON_BULLET]%D1_Change%F2_Icon durch die Modernisierung[SPACE]</German>
 	</TEXT>
+	<!-- MOD - START - RI - Potential-effects hover segregation -->
+	<TEXT>
+		<Tag>TXT_KEY_MISC_POTENTIAL_EFFECTS</Tag>
+		<English>Potential (not currently active):</English>
+	</TEXT>
+	<!-- MOD - END - RI -->
 	<TEXT>
 		<Tag>TXT_KEY_DENIAL_NOT_ALLIED</Tag>
 		<English>"We haven't been allied or shared a war for long enough."</English>
@@ -1210,5 +1222,9 @@
 		<English>[NEWLINE][ICON_BULLET]%D1%% healing/turn</English>
 		<German>[NEWLINE][ICON_BULLET]%D1%% Heilung/Runde</German>
 	</TEXT>
-
+	<TEXT>
+		<Tag>TXT_KEY_MISC_BUILDINGS_LOST_CITY_TAKEOVER</Tag>
+		<English>The following buildings were lost in %s1: %s2</English>
+		<German>Die folgenden Geb&#228;ude gingen in %s1 verloren: %s2</German>
+	</TEXT>
 </Civ4GameText>

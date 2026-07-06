@@ -2686,6 +2686,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__MINIMAPWATERMODE_LIST</Tag>
 		<English>Semi-transparent|Full colour|Off</English>
+		<German>Halbtransparent|Vollfarbig|Aus</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_MAININTERFACE__OPTIONSKEY_TEXT</Tag>
@@ -5256,26 +5257,32 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_RIRENDER__ANISOTROPY_LIST</Tag>
 		<English>Off|2x|4x|8x|16x</English>
+		<German>Aus|2x|4x|8x|16x</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERSTYLE_LIST</Tag>
 		<English>Dots on line|Composite line|Diagonal stripes</English>
+		<German>Punkte auf Linie|Durchgezogene Linie|Diagonale Streifen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_RIRENDER_HDRSHARP</Tag>
 		<English>Texture sharpening:</English>
+		<German>Textursch&#228;rfung:</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTLABEL_RIRENDER_HDRBORDERS</Tag>
 		<English>Culture borders:</English>
+		<German>Kulturgrenzen:</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTBUTTON_RIRENDER_RESETBORDERS</Tag>
 		<English>Reset settings to defaults</English>
+		<German>Einstellungen auf Standardwerte zur&#252;cksetzen</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTBUTTON_RIRENDER_RESETBORDERS_HOVER</Tag>
 		<English>Restores the culture-border options (style, frequency, size, position, transition, secondary strength, and the on/off switch) to their default values. Closes the Options screen; reopen to see the reset values.</English>
+		<German>Setzt die Kulturgrenzen-Optionen (Stil, Frequenz, Gr&#246;&#223;e, Position, &#220;bergang, Sekund&#228;rst&#228;rke und den Ein/Aus-Schalter) auf ihre Standardwerte zur&#252;ck. Schlie&#223;t den Optionsbildschirm; &#246;ffnen Sie ihn erneut, um die zur&#252;ckgesetzten Werte zu sehen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GRAPHICOPTION_GRAPHICAL_PAGING</Tag>

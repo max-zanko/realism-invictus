@@ -6,42 +6,52 @@
 	<TEXT>
 		<Tag>TXT_KEY_CITY_BAR_FOOD_GROWTH_LIMITED</Tag>
 		<English>[NEWLINE]%d1 [ICON_FOOD]/Turn[NEWLINE]Growth: %d2/%d3 [ICON_FOOD] (Restrained)</English>
+		<German>[NEWLINE]%d1 [ICON_FOOD]/Runde[NEWLINE]Wachstum: %d2/%d3 [ICON_FOOD] (gebremst)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_BAR_FOOD_GROWTH_LIMITED_TURNS</Tag>
 		<English>[NEWLINE]%d1 [ICON_FOOD]/Turn[NEWLINE]Growth: %d2/%d3 [ICON_FOOD] (%d4 [NUM4:Turn:Turns], Restrained)</English>
+		<German>[NEWLINE]%d1 [ICON_FOOD]/Runde[NEWLINE]Wachstum: %d2/%d3 [ICON_FOOD] (%d4 [NUM4:Runde:Runden], gebremst)</German>
 	</TEXT>
 	<TEXT>
 		<Tag>INTERFACE_CITY_GROWTH_LIMITED</Tag>
 		<English>Growth Restrained</English>
+		<German>Wachstum gebremst</German>
 	</TEXT>
 	<TEXT>
 		<Tag>INTERFACE_CITY_GROWTH_LIMITED_TURNS</Tag>
 		<English>Growth Restrained (%d1 [NUM1:Turn:Turns])</English>
+		<German>Wachstum gebremst (%d1 [NUM1:Runde:Runden])</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EMPHASIZE_AVOID_UNHAPPY</Tag>
 		<English>Avoid Unhappiness</English>
+		<German>Unzufriedenheit vermeiden</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EMPHASIZE_AVOID_UNHAPPY_HELP</Tag>
 		<English>Typically the governor will try to meet your demands while allowing unhappiness to occur in the city. Select this option to indicate that unhappiness should be avoided.</English>
+		<German>Normalerweise versucht der Statthalter, Ihre Forderungen zu erf&#252;llen, auch wenn dabei Unzufriedenheit in der Stadt entsteht. W&#228;hlen Sie diese Option, wenn Unzufriedenheit vermieden werden soll.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EMPHASIZE_AVOID_UNHEALTH</Tag>
 		<English>Avoid Unhealthiness</English>
+		<German>Krankheit vermeiden</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EMPHASIZE_AVOID_UNHEALTH_HELP</Tag>
 		<English>Typically the governor will try to meet your demands while allowing unhealthiness to occur in the city. Select this option to indicate that unhealthiness should be avoided.</English>
+		<German>Normalerweise versucht der Statthalter, Ihre Forderungen zu erf&#252;llen, auch wenn dabei Krankheit in der Stadt entsteht. W&#228;hlen Sie diese Option, wenn Krankheit vermieden werden soll.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EMPHASIZE_AVOID_EPIDEMICS</Tag>
 		<English>Avoid Epidemics</English>
+		<German>Epidemien vermeiden</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EMPHASIZE_AVOID_EPIDEMICS_HELP</Tag>
 		<English>Typically the governor will try to meet your demands while allowing epidemics to occur in the city. Select this option to indicate that epidemic probabilities greater than 5 percent should be avoided.</English>
+		<German>Normalerweise versucht der Statthalter, Ihre Forderungen zu erf&#252;llen, auch wenn dabei Epidemien in der Stadt auftreten k&#246;nnen. W&#228;hlen Sie diese Option, wenn Epidemie-Wahrscheinlichkeiten &#252;ber 5 Prozent vermieden werden sollen.</German>
 	</TEXT>
 	<!-- MOD - END - City Growth Limits -->
 </Civ4GameText>

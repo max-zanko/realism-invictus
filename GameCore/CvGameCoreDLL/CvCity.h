@@ -196,6 +196,9 @@ public:
 	// MOD - START - Captured City Highest Culture Art (DPII 2008-07-28)
 	void setArtStyleType(ArtStyleTypes eArtStyle);
 	// MOD - END - Captured City Highest Culture Art (DPII 2008-07-28)
+	// MOD - START - RI - Dynamic City Art Style
+	void updateArtStyleType();
+	// MOD - END - RI - Dynamic City Art Style
 	CitySizeTypes getCitySizeType() const;												// Exposed to Python
 	DllExport const CvArtInfoBuilding* getBuildingArtInfo(BuildingTypes eBuilding) const;
 	DllExport float getBuildingVisibilityPriority(BuildingTypes eBuilding) const;
@@ -1081,8 +1084,8 @@ public:
 	void setEpidemicTurns(int iNewValue);
 	void changeEpidemicTurns(int iChange);
 
-	int getEpidemicProbabilityPercent(int iExtra = 0) const;
-	int getEpidemicProbability(int iExtra = 0) const;
+	int getEpidemicProbabilityPercent(int iExtra = 0, bool bNoFloor = false) const;
+	int getEpidemicProbability(int iExtra = 0, bool bNoFloor = false) const;
 	int getEpidemicStaticModifier() const;
 	void invalidateEpidemicStaticModifier();
 	// MOD - END - Epidemics

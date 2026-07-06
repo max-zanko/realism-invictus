@@ -397,7 +397,7 @@
 		<Tag>TXT_KEY_PROMOTION_GARRISON4</Tag>
 		<English>City Garrison IV</English>
 		<German>
-			<Text>Stadtverteidigung IV</Text>
+			<Text>Garnison IV</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

@@ -403,7 +403,11 @@ def getKnownTrainableUnits(playerOrID, askingPlayerOrID, knowableUnits, bonuses,
 		elif hasBonusesForUnit(eUnit, bonuses):
 			BugUtil.debug("  yes   %s", gc.getUnitInfo(eUnit).getDescription())
 			yesUnits.add(eUnit)
-		elif bonuses is None:
+		# MOD - START - Realism
+		# Units with no tech prereq (foreign-trained) are trainable by anyone
+		# with the imported resource, so they say nothing about this civ.
+		elif bonuses is None and unitTechs[eUnit]:
+		# MOD - END - Realism
 			BugUtil.debug("  maybe %s", gc.getUnitInfo(eUnit).getDescription())
 			maybeUnits.add(eUnit)
 	return yesUnits, maybeUnits

@@ -51,7 +51,7 @@ The boundaries of Oceania are defined in a number of ways. Most definitions reco
 		<Tag>TXT_KEY_CIV_SHORT_ALGONQUIN_DESC</Tag>
 		<English>Algonquin</English>
 		<French/>
-		<German/>
+		<German>Algonquin</German>
 		<Italian/>
 		<Spanish/>
 	</TEXT>
@@ -85,7 +85,7 @@ Most Algonquins, however, live in Quebec. The nine Algonquin bands in that provi
 		<Tag>TXT_KEY_CIV_SHORT_APACHE_DESC</Tag>
 		<English>Apache</English>
 		<French/>
-		<German/>
+		<German>Apache</German>
 		<Italian/>
 		<Spanish/>
 	</TEXT>
@@ -315,7 +315,7 @@ The best known of the ancient Berbers were the Roman author Apuleius, Saint Augu
 		<Tag>TXT_KEY_CIV_SHORT_CHEROKEE_DESC</Tag>
 		<English>Cherokee</English>
 		<French/>
-		<German/>
+		<German>Cherokee</German>
 		<Italian/>
 		<Spanish/>
 	</TEXT>

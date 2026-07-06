@@ -139,6 +139,18 @@ public:
 	//DllExport void setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTypes eImprovement, bool bCivilopediaText = false);
 	void setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTypes eImprovement, bool bCivilopediaEffects = false, bool bCivilopediaImprovements = false);
 	// MOD - END - Improved Civilopedia
+	// MOD - START - RI - emit an accumulated "potential (not currently active)" block under a greyed header (shared by the specialist/improvement hovers and the build-action tooltip)
+	void appendPotentialSection(CvWStringBuffer &szHelpString, CvWStringBuffer &szPotential);
+	// MOD - END - RI
+	// MOD - START - RI - consistent identity colours for inline civic/tech/trait/building references in help text & tooltips
+	CvWString getColoredCivicName(CivicTypes eCivic) const;
+	CvWString getColoredTechName(TechTypes eTech) const;
+	CvWString getColoredTraitName(TraitTypes eTrait) const;
+	CvWString getColoredBuildingName(BuildingTypes eBuilding) const;
+	CvWString getColoredBuildingClassName(BuildingClassTypes eBuildingClass) const;
+	CvWString getColoredImprovementName(ImprovementTypes eImprovement) const;
+	CvWString getColoredSpecialistName(SpecialistTypes eSpecialist) const;
+	// MOD - END - RI
 	void setTerrainHelp(CvWStringBuffer &szBuffer, TerrainTypes eTerrain, bool bCivilopediaText = false);
 	void setFeatureHelp(CvWStringBuffer &szBuffer, FeatureTypes eFeature, bool bCivilopediaText = false);
 	// MOD - START - Improved Civilopedia

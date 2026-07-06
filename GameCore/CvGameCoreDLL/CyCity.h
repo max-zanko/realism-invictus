@@ -473,7 +473,7 @@ public:
 	void setEpidemicTurns(int iNewValue);
 	void changeEpidemicTurns(int iChange);
 
-	int getEpidemicProbabilityPercent();
+	int getEpidemicProbabilityPercent(bool bNoFloor = false);
 	int getEpidemicProbability();
 	// MOD - END - Epidemics
 

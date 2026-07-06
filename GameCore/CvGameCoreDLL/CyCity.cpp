@@ -2143,9 +2143,9 @@ void CyCity::changeEpidemicTurns(int iChange)
 		 m_pCity->changeEpidemicTurns(iChange);
 }
 
-int CyCity::getEpidemicProbabilityPercent()
+int CyCity::getEpidemicProbabilityPercent(bool bNoFloor)
 {
-    return m_pCity ? m_pCity->getEpidemicProbabilityPercent() : 0;
+    return m_pCity ? m_pCity->getEpidemicProbabilityPercent(0, bNoFloor) : 0;
 }
 
 int CyCity::getEpidemicProbability()

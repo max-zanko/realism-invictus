@@ -124,6 +124,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_WORLD_SIZE_DIMENSIONS</Tag>
 		<English>%d1_Width x %d2_Height</English>
+		<German>%d1_Width x %d2_Height</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_DOUBLE</Tag>

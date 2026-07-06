@@ -519,7 +519,15 @@ class Revolutions:
 		while(pCity):
 			iRow = screen.appendTableRow("RevolutionTable")
 			self.iTotal = 0
-			screen.setTableText("RevolutionTable", 0, iRow, pCity.getName(), gc.getCivilizationInfo(iCivilization).getButton(), WidgetTypes.WIDGET_ZOOM_CITY, pCity.getOwner(), pCity.getID(), CvUtil.FONT_LEFT_JUSTIFY)
+			sName = pCity.getName()
+			sButton = gc.getCivilizationInfo(iCivilization).getButton()
+			if pCity.getNumBuilding(self.iRiots) > 0:
+				sName += " " + CyTranslator().getText("[COLOR_NEGATIVE_TEXT]", ()) + "(" + gc.getBuildingInfo(self.iRiots).getDescription() + ")</color>"
+				sButton = gc.getBuildingInfo(self.iRiots).getButton()
+			elif pCity.getNumBuilding(self.iUnrest) > 0:
+				sName += " " + CyTranslator().getText("[COLOR_WARNING_TEXT]", ()) + "(" + gc.getBuildingInfo(self.iUnrest).getDescription() + ")</color>"
+				sButton = gc.getBuildingInfo(self.iUnrest).getButton()
+			screen.setTableText("RevolutionTable", 0, iRow, sName, sButton, WidgetTypes.WIDGET_ZOOM_CITY, pCity.getOwner(), pCity.getID(), CvUtil.FONT_LEFT_JUSTIFY)
 			sText = self.addTotal(pCity.getCitySeparatismHappy())
 			screen.setTableInt("RevolutionTable", 1, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 			sText = self.addTotal(pCity.getCitySeparatismHealth())

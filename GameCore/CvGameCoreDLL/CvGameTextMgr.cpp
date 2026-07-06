@@ -302,7 +302,7 @@ void CvGameTextMgr::setResearchStr(CvWString& szString, PlayerTypes ePlayer)
 {
 	CvWString szTempBuffer;
 
-	szString = gDLL->getText("TXT_KEY_MISC_RESEARCH_STRING", GC.getTechInfo(GET_PLAYER(ePlayer).getCurrentResearch()).getTextKeyWide());
+	szString = gDLL->getText("TXT_KEY_MISC_RESEARCH_STRING", getColoredTechName(GET_PLAYER(ePlayer).getCurrentResearch()).GetCString());
 
 	if (GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getTechCount(GET_PLAYER(ePlayer).getCurrentResearch()) > 0)
 	{
@@ -430,7 +430,7 @@ void CvGameTextMgr::setMinimizePopupHelp(CvWString& szString, const CvPopupInfo 
 		eCivic = ((CivicTypes)(info.getData2()));
 		if (eCivic != NO_CIVIC)
 		{
-			szString += gDLL->getText("TXT_KEY_MINIMIZED_CHANGE_CIVIC", GC.getCivicInfo(eCivic).getTextKeyWide());
+			szString += gDLL->getText("TXT_KEY_MINIMIZED_CHANGE_CIVIC", getColoredCivicName(eCivic).GetCString());
 		}
 		break;
 	}
@@ -6507,7 +6507,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 
 				if (!(GET_TEAM(GC.getGameINLINE().getActiveTeam()).isHasTech((TechTypes)kBonus.getTechCityTrade())))
 				{
-					szString.append(gDLL->getText("TXT_KEY_PLOT_RESEARCH", GC.getTechInfo((TechTypes) kBonus.getTechCityTrade()).getTextKeyWide()));
+					szString.append(gDLL->getText("TXT_KEY_PLOT_RESEARCH", getColoredTechName((TechTypes)kBonus.getTechCityTrade()).GetCString()));
 				}
 
 				ImprovementTypes ePlotImprovement = pPlot->getImprovementType();
@@ -6540,7 +6540,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 										}
 										else if (kBonus.getTechCityTrade() != kBuild.getTechPrereq())
 										{
-											szString.append(gDLL->getText("TXT_KEY_PLOT_RESEARCH", GC.getTechInfo((TechTypes) kBuild.getTechPrereq()).getTextKeyWide()));
+											szString.append(gDLL->getText("TXT_KEY_PLOT_RESEARCH", getColoredTechName((TechTypes)kBuild.getTechPrereq()).GetCString()));
 										}
 
 										bool bFirst = true;
@@ -6631,11 +6631,11 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 				{
 					iTurns = pPlot->getUpgradeTimeLeft(eImprovement, eRevealOwner);
 
-					szString.append(gDLL->getText("TXT_KEY_PLOT_IMP_UPGRADE", iTurns, GC.getImprovementInfo((ImprovementTypes) kImprovement.getImprovementUpgrade()).getTextKeyWide()));
+					szString.append(gDLL->getText("TXT_KEY_PLOT_IMP_UPGRADE", iTurns, getColoredImprovementName((ImprovementTypes)kImprovement.getImprovementUpgrade()).GetCString()));
 				}
 				else
 				{
-					szString.append(gDLL->getText("TXT_KEY_PLOT_WORK_TO_UPGRADE", GC.getImprovementInfo((ImprovementTypes) kImprovement.getImprovementUpgrade()).getTextKeyWide()));
+					szString.append(gDLL->getText("TXT_KEY_PLOT_WORK_TO_UPGRADE", getColoredImprovementName((ImprovementTypes)kImprovement.getImprovementUpgrade()).GetCString()));
 				}
 			}
 		}
@@ -7167,7 +7167,7 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 						int iValue = kTrait.getImprovementYieldChangeValue(iJ);
 						szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iValue, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 						CvWString szImprovement;
-						szImprovement.Format(L"<link=literal>%s</link>", GC.getImprovementInfo(eLoopImprovement).getDescription());
+						szImprovement = getColoredImprovementName(eLoopImprovement);
 						setListHelp(szHelpString, szFirstBuffer, szImprovement, L", ", (iValue != iLast));
 						iLast = iValue;
 					}
@@ -7182,7 +7182,7 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 					int iValue = kTrait.getSpecialistYieldChangeValue(iJ);
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iValue, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 					CvWString szSpecialist;
-					szSpecialist.Format(L"<link=literal>%s</link>", GC.getSpecialistInfo(eLoopSpecialist).getDescription());
+					szSpecialist = getColoredSpecialistName(eLoopSpecialist);
 					setListHelp(szHelpString, szFirstBuffer, szSpecialist, L", ", (iValue != iLast));
 					iLast = iValue;
 				}
@@ -7203,7 +7203,7 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 					int iValue = kTrait.getSpecialistCommerceChangeValue(iJ);
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iValue, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 					CvWString szSpecialist;
-					szSpecialist.Format(L"<link=literal>%s</link>", GC.getSpecialistInfo(eLoopSpecialist).getDescription());
+					szSpecialist = getColoredSpecialistName(eLoopSpecialist);
 					setListHelp(szHelpString, szFirstBuffer, szSpecialist, L", ", (iValue != iLast));
 					iLast = iValue;
 				}
@@ -7657,7 +7657,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 			{
 				bFound = true;
 				// Add Tech
-				szText.Format((bLinks ? L"<link=literal>%s</link>" : L"%s"), GC.getTechInfo((TechTypes)iI).getDescription());
+				szText = (bLinks ? getColoredTechName((TechTypes)iI) : CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_TECH_TEXT"), GC.getTechInfo((TechTypes)iI).getDescription()));
 				szList.Format(L"%s  %c%s", NEWLINE, gDLL->getSymbolID(BULLET_CHAR), szText.GetCString());
 			}
 		}
@@ -7919,7 +7919,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 					szInfoText.append(szBuffer);
 				}
 
-				szBuffer.Format((bLinks ? L"<link=literal>%s</link>" : L"%s"), GC.getImprovementInfo(eLoopImprovement).getDescription());
+				szBuffer = (bLinks ? getColoredImprovementName(eLoopImprovement) : CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_IMPROVEMENT_TEXT"), GC.getImprovementInfo(eLoopImprovement).getDescription()));
 
 				szInfoText.append(szBuffer);
 				bFound = true;
@@ -7944,6 +7944,124 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 //	return szInfoText;
 }
 
+
+// MOD - START - RI - Potential-effects hover segregation
+// The improvement/specialist hovers list every conditional yield/commerce source
+// (trait/civic/building/tech) regardless of whether the active player actually has it,
+// interleaving hypothetical bonuses with the ones in effect. When a player context
+// exists, route the sources the player lacks into a separate buffer so they can be
+// listed under a greyed-out "potential" header instead of alongside the active ones.
+static void appendConditionalChange(CvWStringBuffer& szActive, CvWStringBuffer& szPotential,
+	bool bSegregate, bool bSourceActive, int iChange, int& iLastActive, int& iLastPotential,
+	const CvWString& szPrefix, const CvWString& szItem)
+{
+	if (!bSegregate || bSourceActive)
+	{
+		setListHelp(szActive, szPrefix, szItem, L", ", (iChange != iLastActive));
+		iLastActive = iChange;
+	}
+	else
+	{
+		setListHelp(szPotential, szPrefix, szItem, L", ", (iChange != iLastPotential));
+		iLastPotential = iChange;
+	}
+}
+
+void CvGameTextMgr::appendPotentialSection(CvWStringBuffer& szHelpString, CvWStringBuffer& szPotential)
+{
+	if (szPotential.isEmpty())
+	{
+		return;
+	}
+
+	CvWString szGreyOpen;
+	szGreyOpen.Format(SETCOLR, TEXT_COLOR("COLOR_LIGHT_GREY"));
+
+	std::wstring szBody = szPotential.getCString();
+
+	// Remap each identity colour to its faded (toward-grey) variant so names read as muted inside the
+	// potential block while still hinting their type.
+	static const char* const kaszFadePairs[4][2] =
+	{
+		{ "COLOR_CIVIC_TEXT",    "COLOR_CIVIC_TEXT_FADED" },
+		{ "COLOR_TECH_TEXT",     "COLOR_TECH_TEXT_FADED" },
+		{ "COLOR_TRAIT_TEXT",    "COLOR_TRAIT_TEXT_FADED" },
+		{ "COLOR_BUILDING_TEXT", "COLOR_BUILDING_TEXT_FADED" },
+	};
+	for (int iFade = 0; iFade < 4; iFade++)
+	{
+		CvWString szFullTag;  szFullTag.Format(SETCOLR, TEXT_COLOR(kaszFadePairs[iFade][0]));
+		CvWString szFadedTag; szFadedTag.Format(SETCOLR, TEXT_COLOR(kaszFadePairs[iFade][1]));
+		std::wstring wFull = szFullTag.GetCString();
+		std::wstring wFaded = szFadedTag.GetCString();
+		std::wstring::size_type iFadePos = 0;
+		while ((iFadePos = szBody.find(wFull, iFadePos)) != std::wstring::npos)
+		{
+			szBody.replace(iFadePos, wFull.length(), wFaded);
+			iFadePos += wFaded.length();
+		}
+	}
+
+	// The engine's </color> reverts to the DEFAULT colour, not the enclosing one. A single wrapping
+	// span would only tint text up to the first embedded </color>. Re-open grey right after every
+	// embedded close so the scaffolding between names stays greyed. (Advancing past the inserted text
+	// avoids re-matching.)
+	const std::wstring szClose = ENDCOLR;
+	const std::wstring szReopen = std::wstring(ENDCOLR) + szGreyOpen.GetCString();
+	std::wstring::size_type iPos = 0;
+	while ((iPos = szBody.find(szClose, iPos)) != std::wstring::npos)
+	{
+		szBody.replace(iPos, szClose.length(), szReopen);
+		iPos += szReopen.length();
+	}
+
+	CvWString szTempBuffer;
+	szHelpString.append(NEWLINE); // blank line to separate the active effects from the potential ones
+	szHelpString.append(NEWLINE);
+	szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_LIGHT_GREY"), gDLL->getText("TXT_KEY_MISC_POTENTIAL_EFFECTS").GetCString());
+	szHelpString.append(szTempBuffer);
+	szHelpString.append(szGreyOpen.GetCString());
+	szHelpString.append(szBody.c_str());
+	szHelpString.append(ENDCOLR);
+}
+
+// Identity-coloured, clickable name for an inline civic/tech/trait reference in help text or tooltips.
+// The colour reverts with ENDCOLR (like the building templates), so it composes inside a greyed block.
+CvWString CvGameTextMgr::getColoredCivicName(CivicTypes eCivic) const
+{
+	return CvWString::format(SETCOLR L"<link=literal>%s</link>" ENDCOLR, TEXT_COLOR("COLOR_CIVIC_TEXT"), GC.getCivicInfo(eCivic).getDescription());
+}
+
+CvWString CvGameTextMgr::getColoredTechName(TechTypes eTech) const
+{
+	return CvWString::format(SETCOLR L"<link=literal>%s</link>" ENDCOLR, TEXT_COLOR("COLOR_TECH_TEXT"), GC.getTechInfo(eTech).getDescription());
+}
+
+CvWString CvGameTextMgr::getColoredTraitName(TraitTypes eTrait) const
+{
+	return CvWString::format(SETCOLR L"<link=literal>%s</link>" ENDCOLR, TEXT_COLOR("COLOR_TRAIT_TEXT"), GC.getTraitInfo(eTrait).getDescription());
+}
+
+CvWString CvGameTextMgr::getColoredBuildingName(BuildingTypes eBuilding) const
+{
+	return CvWString::format(SETCOLR L"<link=literal>%s</link>" ENDCOLR, TEXT_COLOR("COLOR_BUILDING_TEXT"), GC.getBuildingInfo(eBuilding).getDescription());
+}
+
+CvWString CvGameTextMgr::getColoredBuildingClassName(BuildingClassTypes eBuildingClass) const
+{
+	return CvWString::format(SETCOLR L"<link=literal>%s</link>" ENDCOLR, TEXT_COLOR("COLOR_BUILDING_TEXT"), GC.getBuildingClassInfo(eBuildingClass).getDescription());
+}
+
+CvWString CvGameTextMgr::getColoredImprovementName(ImprovementTypes eImprovement) const
+{
+	return CvWString::format(SETCOLR L"<link=literal>%s</link>" ENDCOLR, TEXT_COLOR("COLOR_IMPROVEMENT_TEXT"), GC.getImprovementInfo(eImprovement).getDescription());
+}
+
+CvWString CvGameTextMgr::getColoredSpecialistName(SpecialistTypes eSpecialist) const
+{
+	return CvWString::format(SETCOLR L"<link=literal>%s</link>" ENDCOLR, TEXT_COLOR("COLOR_SPECIALIST_TEXT"), GC.getSpecialistInfo(eSpecialist).getDescription());
+}
+// MOD - END - RI
 
 void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, SpecialistTypes eSpecialist, CvCity* pCity, bool bCivilopediaText)
 {
@@ -8105,11 +8223,17 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 		}
 		*/
 
+		// MOD - START - RI - Potential-effects hover segregation
+		PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
+		bool bSeg = (eActivePlayer != NO_PLAYER && !bCivilopediaText);
+		CvWStringBuffer szPotential;
+		// MOD - END - RI
 		CvWString szFirstBuffer;
 		for (int iI = 0; iI < NUM_YIELD_TYPES; ++iI)
 		{
 			YieldTypes eLoopYield = (YieldTypes)iI;
-			int iLast = 0;
+			int iLastActive = 0; // MOD - RI - was iLast; segregation adds a second accumulator
+			int iLastPotential = 0;
 
 			// Trait Yield Changes
 			for (int iRel = 0; iRel < kSpecialist.getNumRelatedTraits(); iRel++)
@@ -8121,8 +8245,9 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 				{
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 					CvWString szTrait = gDLL->getText("TXT_KEY_MISC_TRAIT_EFFECT", kLoopTrait.getTextKeyWide());
-					setListHelp(szHelpString, szFirstBuffer, szTrait, L", ", (iChange != iLast));
-					iLast = iChange;
+					// MOD - RI - segregate inactive sources
+					bool bActive = bSeg && GET_PLAYER(eActivePlayer).hasTrait(eLoopTrait);
+					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szTrait);
 				}
 			}
 
@@ -8136,8 +8261,9 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 				{
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 					CvWString szCivic = gDLL->getText("TXT_KEY_MISC_CIVIC_EFFECT", kLoopCivic.getTextKeyWide());
-					setListHelp(szHelpString, szFirstBuffer, szCivic, L", ", (iChange != iLast));
-					iLast = iChange;
+					// MOD - RI - segregate inactive sources
+					bool bActive = bSeg && GET_PLAYER(eActivePlayer).isCivic(eLoopCivic);
+					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szCivic);
 				}
 			}
 
@@ -8155,6 +8281,8 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 					if (eLoopBuilding != NO_BUILDING)
 					{
 						const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+						// MOD - RI - segregate inactive sources (a building the player has built is active)
+						bool bActive = bSeg && (pCity != NULL ? pCity->getNumActiveBuilding(eLoopBuilding) > 0 : GET_PLAYER(eActivePlayer).getBuildingClassCount(eLoopBuildingClass) > 0);
 
 						int aiYieldChanges[NUM_YIELD_TYPES] = {};
 						kLoopBuilding.getSpecialistYieldChangeArray(eSpecialist, aiYieldChanges);
@@ -8163,8 +8291,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT", kLoopBuilding.getTextKeyWide());
-							setListHelp(szHelpString, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 
 						int aiGlobalYieldChanges[NUM_YIELD_TYPES] = {};
@@ -8174,8 +8301,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES", kLoopBuilding.getTextKeyWide());
-							setListHelp(szHelpString, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 					}
 				}
@@ -8199,8 +8325,8 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT", kLoopBuilding.getTextKeyWide());
-							setListHelp(szHelpString, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							// MOD - RI - no player context here (bSeg false) so this stays in the active buffer
+							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 
 						int aiGlobalYieldChanges[NUM_YIELD_TYPES] = {};
@@ -8210,8 +8336,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES", kLoopBuilding.getTextKeyWide());
-							setListHelp(szHelpString, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 					}
 				}
@@ -8222,7 +8347,8 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 		for (int iI = 0; iI < NUM_COMMERCE_TYPES; ++iI)
 		{
 			CommerceTypes eLoopCommerce = (CommerceTypes)iI;
-			int iLast = 0;
+			int iLastActive = 0; // MOD - RI - was iLast; segregation adds a second accumulator
+			int iLastPotential = 0;
 
 			// Trait Commerce Changes
 			for (int iRel = 0; iRel < kSpecialist.getNumRelatedTraits(); iRel++)
@@ -8234,8 +8360,9 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 				{
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iChange, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 					CvWString szTrait = gDLL->getText("TXT_KEY_MISC_TRAIT_EFFECT", kLoopTrait.getTextKeyWide());
-					setListHelp(szHelpString, szFirstBuffer, szTrait, L", ", (iChange != iLast));
-					iLast = iChange;
+					// MOD - RI - segregate inactive sources
+					bool bActive = bSeg && GET_PLAYER(eActivePlayer).hasTrait(eLoopTrait);
+					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szTrait);
 				}
 			}
 
@@ -8249,8 +8376,9 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 				{
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iChange, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 					CvWString szCivic = gDLL->getText("TXT_KEY_MISC_CIVIC_EFFECT", kLoopCivic.getTextKeyWide());
-					setListHelp(szHelpString, szFirstBuffer, szCivic, L", ", (iChange != iLast));
-					iLast = iChange;
+					// MOD - RI - segregate inactive sources
+					bool bActive = bSeg && GET_PLAYER(eActivePlayer).isCivic(eLoopCivic);
+					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szCivic);
 				}
 			}
 
@@ -8267,6 +8395,8 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 					if (eLoopBuilding != NO_BUILDING)
 					{
 						const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+						// MOD - RI - segregate inactive sources (a building the player has built is active)
+						bool bActive = bSeg && (pCity != NULL ? pCity->getNumActiveBuilding(eLoopBuilding) > 0 : GET_PLAYER(eActivePlayer).getBuildingClassCount(eLoopBuildingClass) > 0);
 
 						int aiCommerceChanges[NUM_COMMERCE_TYPES] = {};
 						kLoopBuilding.getSpecialistCommerceChangeArray(eSpecialist, aiCommerceChanges);
@@ -8275,8 +8405,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iChange, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT", kLoopBuilding.getTextKeyWide());
-							setListHelp(szHelpString, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 
 						int aiGlobalCommerceChanges[NUM_COMMERCE_TYPES] = {};
@@ -8286,8 +8415,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iChange, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES", kLoopBuilding.getTextKeyWide());
-							setListHelp(szHelpString, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 					}
 				}
@@ -8311,8 +8439,8 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iChange, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT", kLoopBuilding.getTextKeyWide());
-							setListHelp(szHelpString, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							// MOD - RI - no player context here (bSeg false) so this stays in the active buffer
+							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 
 						int aiGlobalCommerceChanges[NUM_COMMERCE_TYPES] = {};
@@ -8322,8 +8450,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iChange, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES", kLoopBuilding.getTextKeyWide());
-							setListHelp(szHelpString, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 					}
 				}
@@ -8389,6 +8516,10 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 			szHelpString.append(NEWLINE);
 			szHelpString.append(kSpecialist.getHelp());
 		}
+
+		// MOD - START - RI - Emit segregated potential sources under a greyed header (kept last so GP/experience stay with the active stats)
+		appendPotentialSection(szHelpString, szPotential);
+		// MOD - END - RI
 	}
 }
 
@@ -8934,7 +9065,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 				if (kCivic.getTechPrereq() != NO_TECH)
 				{
 					szHelpText.append(NEWLINE);
-					szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_REQUIRES", GC.getTechInfo((TechTypes)kCivic.getTechPrereq()).getTextKeyWide()));
+					szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_REQUIRES", getColoredTechName((TechTypes)kCivic.getTechPrereq()).GetCString()));
 				}
 			}
 		}
@@ -8969,7 +9100,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		{
 			szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_UNLIMTED").c_str());
 			CvWString szSpecialist;
-			szSpecialist.Format(L"<link=literal>%s</link>", GC.getSpecialistInfo((SpecialistTypes)iI).getDescription());
+			szSpecialist = getColoredSpecialistName((SpecialistTypes)iI);
 			setListHelp(szHelpText, szFirstBuffer, szSpecialist, L", ", bFirst);
 			bFirst = false;
 		}
@@ -9533,7 +9664,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 					int iValue = kCivic.getImprovementYieldChangeValue(iJ);
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iValue, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 					CvWString szImprovement;
-					szImprovement.Format(L"<link=literal>%s</link>", GC.getImprovementInfo(eLoopImprovement).getDescription());
+					szImprovement = getColoredImprovementName(eLoopImprovement);
 					setListHelp(szHelpText, szFirstBuffer, szImprovement, L", ", (iValue != iLast));
 					iLast = iValue;
 				}
@@ -9548,7 +9679,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 				int iValue = kCivic.getSpecialistYieldChangeValue(iJ);
 				szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iValue, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 				CvWString szSpecialist;
-				szSpecialist.Format(L"<link=literal>%s</link>", GC.getSpecialistInfo(eLoopSpecialist).getDescription());
+				szSpecialist = getColoredSpecialistName(eLoopSpecialist);
 				setListHelp(szHelpText, szFirstBuffer, szSpecialist, L", ", (iValue != iLast));
 				iLast = iValue;
 			}
@@ -9569,7 +9700,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 				int iValue = kCivic.getSpecialistCommerceChangeValue(iJ);
 				szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iValue, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 				CvWString szSpecialist;
-				szSpecialist.Format(L"<link=literal>%s</link>", GC.getSpecialistInfo(eLoopSpecialist).getDescription());
+				szSpecialist = getColoredSpecialistName(eLoopSpecialist);
 				setListHelp(szHelpText, szFirstBuffer, szSpecialist, L", ", (iValue != iLast));
 				iLast = iValue;
 			}
@@ -9616,10 +9747,10 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 /* Bugfix                                                                                       */
 /************************************************************************************************/
 /* original bts code
-				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", kCivic.getBuildingHappinessChanges(eLoopBuildingClass), ((kCivic.getBuildingHappinessChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)), GC.getBuildingClassInfo(eLoopBuildingClass).getTextKeyWide()));
+				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", kCivic.getBuildingHappinessChanges(eLoopBuildingClass), ((kCivic.getBuildingHappinessChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)), getColoredBuildingClassName(eLoopBuildingClass).GetCString()));
 */
 				// Use absolute value with unhappy face
-				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", abs(kCivic.getBuildingHappinessChanges(eLoopBuildingClass)), ((kCivic.getBuildingHappinessChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)), GC.getBuildingClassInfo(eLoopBuildingClass).getTextKeyWide()));
+				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", abs(kCivic.getBuildingHappinessChanges(eLoopBuildingClass)), ((kCivic.getBuildingHappinessChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)), getColoredBuildingClassName(eLoopBuildingClass).GetCString()));
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
@@ -9658,10 +9789,10 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 /* Bugfix                                                                                       */
 /************************************************************************************************/
 /* original bts code
-				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", kCivic.getBuildingHealthChanges(eLoopBuildingClass), ((kCivic.getBuildingHealthChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)), GC.getBuildingClassInfo(eLoopBuildingClass).getTextKeyWide()));
+				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", kCivic.getBuildingHealthChanges(eLoopBuildingClass), ((kCivic.getBuildingHealthChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)), getColoredBuildingClassName(eLoopBuildingClass).GetCString()));
 */
 				// Use absolute value with unhealthy symbol
-				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", abs(kCivic.getBuildingHealthChanges(eLoopBuildingClass)), ((kCivic.getBuildingHealthChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)), GC.getBuildingClassInfo(eLoopBuildingClass).getTextKeyWide()));
+				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", abs(kCivic.getBuildingHealthChanges(eLoopBuildingClass)), ((kCivic.getBuildingHealthChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)), getColoredBuildingClassName(eLoopBuildingClass).GetCString()));
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
@@ -9819,7 +9950,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		
 		szHelpText.append(NEWLINE);
 		szHelpText.append(NEWLINE);		
-		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_ASPECT",  GC.getCivicInfo((CivicTypes)iAspectCivic).getDescription()));	
+		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_ASPECT",  getColoredCivicName((CivicTypes)iAspectCivic).GetCString()));	
 		CvWStringBuffer szAspect;		
 		parseCivicInfo(szAspect, (CivicTypes)iAspectCivic, bCivilopediaText, bPlayerContext, true);
 		szHelpText.append(szAspect);
@@ -10637,7 +10768,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		if (kUnit.getGreatPeoples(iI))
 		{
 			szTempBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_UNIT_CAN_JOIN").c_str());
-			CvWString szSpecialistLink = CvWString::format(L"<link=literal>%s</link>", GC.getSpecialistInfo((SpecialistTypes) iI).getDescription());
+			CvWString szSpecialistLink = getColoredSpecialistName((SpecialistTypes)iI);
 			setListHelp(szBuffer, szTempBuffer, szSpecialistLink.GetCString(), L", ", bFirst);
 			bFirst = false;
 		}
@@ -10753,7 +10884,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 			}
 			else
 			{
-				szTerrain = gDLL->getText("TXT_KEY_TERRAIN_UNTIL_TECH", GC.getTerrainInfo((TerrainTypes)iI).getTextKeyWide(), GC.getTechInfo(eTech).getTextKeyWide());
+				szTerrain = gDLL->getText("TXT_KEY_TERRAIN_UNTIL_TECH", GC.getTerrainInfo((TerrainTypes)iI).getTextKeyWide(), getColoredTechName(eTech).GetCString());
 			}
 			setListHelp(szBuffer, szTempBuffer, szTerrain, L", ", bFirst);
 			bFirst = false;
@@ -10772,7 +10903,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 			}
 			else
 			{
-				szFeature = gDLL->getText("TXT_KEY_TERRAIN_UNTIL_TECH", GC.getFeatureInfo((FeatureTypes)iI).getTextKeyWide(), GC.getTechInfo(eTech).getTextKeyWide());
+				szFeature = gDLL->getText("TXT_KEY_TERRAIN_UNTIL_TECH", GC.getFeatureInfo((FeatureTypes)iI).getTextKeyWide(), getColoredTechName(eTech).GetCString());
 			}
 			setListHelp(szBuffer, szTempBuffer, szFeature, L", ", bFirst);
 			bFirst = false;
@@ -11429,12 +11560,12 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 				if (kUnit.getProductionTraits((TraitTypes)i) == 100)
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_DOUBLE_SPEED_TRAIT", GC.getTraitInfo((TraitTypes)i).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_DOUBLE_SPEED_TRAIT", getColoredTraitName((TraitTypes)i).GetCString()));
 				}
 				else
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_PRODUCTION_MODIFIER_TRAIT", kUnit.getProductionTraits((TraitTypes)i), GC.getTraitInfo((TraitTypes)i).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_PRODUCTION_MODIFIER_TRAIT", kUnit.getProductionTraits((TraitTypes)i), getColoredTraitName((TraitTypes)i).GetCString()));
 				}
 			}
 		}
@@ -11444,7 +11575,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	if (((TechTypes) kUnit.getObsoleteTech()) != NO_TECH)
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_OBSOLETE_WITH", GC.getTechInfo((TechTypes) kUnit.getObsoleteTech()).getTextKeyWide()));
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_OBSOLETE_WITH", getColoredTechName((TechTypes)kUnit.getObsoleteTech()).GetCString()));
 	}
 	// MOD - END - Unit Obsolete Tech (Dom Pedro II)
 
@@ -11780,7 +11911,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 					{
 					// MOD - END - Trait UnitClass enabled (no prereq Civic)
 						szBuffer.append(NEWLINE);
-						szBuffer.append(gDLL->getText("TXT_KEY_UNIT_REQUIRES_STRING", GC.getCivicInfo((CivicTypes)(kUnit.getPrereqCivic())).getDescription()));
+						szBuffer.append(gDLL->getText("TXT_KEY_UNIT_REQUIRES_STRING", getColoredCivicName((CivicTypes)kUnit.getPrereqCivic()).GetCString()));
 					// MOD - START - Trait UnitClass enabled (no prereq Civic)
 					}
 					// MOD - END - Trait UnitClass enabled (no prereq Civic)
@@ -11803,7 +11934,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 					{
 					// MOD - END - Trait UnitClass enabled (no prereq Civic)
 						szBuffer.append(NEWLINE);
-						szBuffer.append(gDLL->getText("TXT_KEY_UNIT_REQUIRES_STRING", GC.getCivicInfo((CivicTypes)(kUnit.getPrereqCivic())).getDescription()));
+						szBuffer.append(gDLL->getText("TXT_KEY_UNIT_REQUIRES_STRING", getColoredCivicName((CivicTypes)kUnit.getPrereqCivic()).GetCString()));
 					// MOD - START - Trait UnitClass enabled (no prereq Civic)
 					}
 					// MOD - END - Trait UnitClass enabled (no prereq Civic)
@@ -11954,7 +12085,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 					if (GC.getGameINLINE().getActivePlayer() == NO_PLAYER || !(GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isHasTech((TechTypes)(kUnit.getPrereqAndTech()))))
 					{
 						szBuffer.append(NEWLINE);
-						szBuffer.append(gDLL->getText("TXT_KEY_UNIT_REQUIRES_STRING", GC.getTechInfo((TechTypes)(kUnit.getPrereqAndTech())).getTextKeyWide()));
+						szBuffer.append(gDLL->getText("TXT_KEY_UNIT_REQUIRES_STRING", getColoredTechName((TechTypes)kUnit.getPrereqAndTech()).GetCString()));
 					}
 				}
 			}
@@ -11968,7 +12099,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 					if (bTechChooserText || GC.getGameINLINE().getActivePlayer() == NO_PLAYER || !(GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isHasTech((TechTypes)(kUnit.getPrereqAndTechs(iI)))))
 					{
 						szTempBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_REQUIRES").c_str());
-						setListHelp(szBuffer, szTempBuffer, GC.getTechInfo(((TechTypes)(kUnit.getPrereqAndTechs(iI)))).getDescription(), gDLL->getText("TXT_KEY_AND").c_str(), bFirst);
+						setListHelp(szBuffer, szTempBuffer, getColoredTechName((TechTypes)kUnit.getPrereqAndTechs(iI)).GetCString(), gDLL->getText("TXT_KEY_AND").c_str(), bFirst);
 						bFirst = false;
 					}
 				}
@@ -11992,7 +12123,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 				if (bTechChooserText || ePlayer == NO_PLAYER || !GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isHasTech(eTech))
 				{
 					szTempBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_REQUIRES").c_str());
-					setListHelp(szBuffer, szTempBuffer, GC.getTechInfo(eTech).getDescription(), gDLL->getText("TXT_KEY_AND").c_str(), bFirst);
+					setListHelp(szBuffer, szTempBuffer, getColoredTechName(eTech).GetCString(), gDLL->getText("TXT_KEY_AND").c_str(), bFirst);
 					bFirst = false;
 				}
 			}
@@ -12578,7 +12709,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		}
 
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_REPLACES_UNIT", GC.getBuildingInfo(eDefaultBuilding).getTextKeyWide()));
+		szBuffer.append(gDLL->getText("TXT_KEY_REPLACES_UNIT", getColoredBuildingName(eDefaultBuilding).GetCString()));
 	}
 	// MOD - END - Unique Buildings
 
@@ -12886,7 +13017,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			if (NO_CIVIC != GC.getVoteSourceInfo((VoteSourceTypes)iI).getCivic())
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_DIPLO_VOTE_CIVIC", GC.getCivicInfo((CivicTypes)GC.getVoteSourceInfo((VoteSourceTypes)iI).getCivic()).getTextKeyWide()));				
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_DIPLO_VOTE_CIVIC", getColoredCivicName((CivicTypes)GC.getVoteSourceInfo((VoteSourceTypes)iI).getCivic()).GetCString()));				
 			}
 		}
 	}
@@ -13545,7 +13676,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	{
 		SpecialistTypes eLoopSpecialist = (SpecialistTypes)kBuilding.getRelatedSpecialists(iRel);
 
-		szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES", GC.getSpecialistInfo(eLoopSpecialist).getTextKeyWide());
+		szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES", getColoredSpecialistName(eLoopSpecialist).GetCString());
 		int aiYieldChanges[NUM_YIELD_TYPES] = {};
 		kBuilding.getGlobalSpecialistYieldChangeArray(eLoopSpecialist, aiYieldChanges);
 		setYieldChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiYieldChanges);
@@ -13561,7 +13692,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		{
 			BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBuilding.getRelatedBuildingClasses(iRel);
 
-			szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES", GC.getBuildingClassInfo(eLoopBuildingClass).getTextKeyWide());
+			szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES", getColoredBuildingClassName(eLoopBuildingClass).GetCString());
 			int aiYieldChanges[NUM_YIELD_TYPES] = {};
 			kBuilding.getGlobalBuildingYieldChangeArray(eLoopBuildingClass, aiYieldChanges);
 			setYieldChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiYieldChanges);
@@ -13580,7 +13711,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		if (ePlayer == NO_PLAYER || GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).canProduceImprovement(eLoopImprovement))
 		{
 		// MOD - END - Unique Improvements
-			szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES", GC.getImprovementInfo(eLoopImprovement).getTextKeyWide());
+			szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE_ALL_CITIES", getColoredImprovementName(eLoopImprovement).GetCString());
 			int aiYieldChanges[NUM_YIELD_TYPES] = {};
 			kBuilding.getGlobalImprovementYieldChangeArray(eLoopImprovement, aiYieldChanges);
 			setYieldChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiYieldChanges);
@@ -13591,7 +13722,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	{
 		SpecialistTypes eLoopSpecialist = (SpecialistTypes)kBuilding.getRelatedSpecialists(iRel);
 
-		szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE", GC.getSpecialistInfo(eLoopSpecialist).getTextKeyWide());
+		szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE", getColoredSpecialistName(eLoopSpecialist).GetCString());
 		int aiYieldChanges[NUM_YIELD_TYPES] = {};
 		kBuilding.getSpecialistYieldChangeArray(eLoopSpecialist, aiYieldChanges);
 		setYieldChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiYieldChanges);
@@ -13605,7 +13736,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 	{
 		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kBuilding.getRelatedBuildingClasses(iRel);
 
-		szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE", GC.getBuildingClassInfo(eLoopBuildingClass).getTextKeyWide());
+		szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE", getColoredBuildingClassName(eLoopBuildingClass).GetCString());
 		int aiYieldChanges[NUM_YIELD_TYPES] = {};
 		kBuilding.getBuildingYieldChangeArray(eLoopBuildingClass, aiYieldChanges);
 		setYieldChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiYieldChanges);
@@ -13623,7 +13754,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		if (ePlayer == NO_PLAYER || GC.getCivilizationInfo(GET_PLAYER(ePlayer).getCivilizationType()).canProduceImprovement(eLoopImprovement))
 		{
 		// MOD - END - Unique Improvements
-			szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE", GC.getImprovementInfo(eLoopImprovement).getTextKeyWide());
+			szFirstBuffer = gDLL->getText("TXT_KEY_BUILDING_FROM_SOURCE", getColoredImprovementName(eLoopImprovement).GetCString());
 			int aiYieldChanges[NUM_YIELD_TYPES] = {};
 			kBuilding.getImprovementYieldChangeArray(eLoopImprovement, aiYieldChanges);
 			setYieldChangeHelp(szBuffer, L"", L"", szFirstBuffer, aiYieldChanges);
@@ -13661,19 +13792,19 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			if (kBuilding.getSpecialistCount(eLoopSpecialist) == 1)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TURN_CITIZEN_INTO", GC.getSpecialistInfo(eLoopSpecialist).getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TURN_CITIZEN_INTO", getColoredSpecialistName(eLoopSpecialist).GetCString()));
 			}
 			else
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TURN_CITIZENS_INTO", kBuilding.getSpecialistCount(eLoopSpecialist), GC.getSpecialistInfo(eLoopSpecialist).getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_TURN_CITIZENS_INTO", kBuilding.getSpecialistCount(eLoopSpecialist), getColoredSpecialistName(eLoopSpecialist).GetCString()));
 			}
 		}
 
 		if (kBuilding.getFreeSpecialistCount(eLoopSpecialist) > 0)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FREE_SPECIALIST", kBuilding.getFreeSpecialistCount(eLoopSpecialist), GC.getSpecialistInfo(eLoopSpecialist).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FREE_SPECIALIST", kBuilding.getFreeSpecialistCount(eLoopSpecialist), getColoredSpecialistName(eLoopSpecialist).GetCString()));
 		}
 	}
 
@@ -13690,7 +13821,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			{
 			// MOD - END - Unique Improvements
 				szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_BUILDING_IMPROVEMENT_FREE_SPECIALISTS", kBuilding.getImprovementFreeSpecialist(eLoopImprovement)).GetCString() );
-				szTempBuffer.Format(L"<link=literal>%s</link>", GC.getImprovementInfo(eLoopImprovement).getDescription());
+				szTempBuffer = getColoredImprovementName(eLoopImprovement);
 				setListHelp(szBuffer, szFirstBuffer, szTempBuffer, L", ", (kBuilding.getImprovementFreeSpecialist(eLoopImprovement) != iLast));
 				iLast = kBuilding.getImprovementFreeSpecialist(eLoopImprovement);
 			}
@@ -13722,7 +13853,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		if (0 != iChange)
 		{
 			szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_BUILDING_CIVIC_HEALTH_HAPPINESS_CHANGE", abs(iChange), ((iChange > 0) ? gDLL->getSymbolID(HEALTHY_CHAR): gDLL->getSymbolID(UNHEALTHY_CHAR))).c_str());
-			szTempBuffer.Format(L"<link=literal>%s</link>", GC.getCivicInfo(eLoopCivic).getDescription());
+			szTempBuffer = getColoredCivicName(eLoopCivic);
 			setListHelp(szBuffer, szFirstBuffer, szTempBuffer, L", ", (iChange != iLast));
 			iLast = iChange;
 		}
@@ -13753,7 +13884,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		if (0 != iChange)
 		{
 			szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_BUILDING_CIVIC_HEALTH_HAPPINESS_CHANGE", abs(iChange), ((iChange > 0) ? gDLL->getSymbolID(HAPPY_CHAR): gDLL->getSymbolID(UNHAPPY_CHAR))).c_str());
-			szTempBuffer.Format(L"<link=literal>%s</link>", GC.getCivicInfo(eLoopCivic).getDescription());
+			szTempBuffer = getColoredCivicName(eLoopCivic);
 			setListHelp(szBuffer, szFirstBuffer, szTempBuffer, L", ", (iChange != iLast));
 			iLast = iChange;
 		}
@@ -14043,12 +14174,12 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 				if (kBuilding.getProductionTraits((TraitTypes)i) == 100)
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_DOUBLE_SPEED_TRAIT", GC.getTraitInfo((TraitTypes)i).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_DOUBLE_SPEED_TRAIT", getColoredTraitName((TraitTypes)i).GetCString()));
 				}
 				else
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_PRODUCTION_MODIFIER_TRAIT", kBuilding.getProductionTraits((TraitTypes)i), GC.getTraitInfo((TraitTypes)i).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_PRODUCTION_MODIFIER_TRAIT", kBuilding.getProductionTraits((TraitTypes)i), getColoredTraitName((TraitTypes)i).GetCString()));
 				}
 			}
 		}
@@ -14058,7 +14189,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			if (kBuilding.getHappinessTraits((TraitTypes)i) != 0)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_HAPPINESS_TRAIT", kBuilding.getHappinessTraits((TraitTypes)i), GC.getTraitInfo((TraitTypes)i).getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_HAPPINESS_TRAIT", kBuilding.getHappinessTraits((TraitTypes)i), getColoredTraitName((TraitTypes)i).GetCString()));
 			}
 		}
 	}
@@ -14260,7 +14391,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		if (kBuilding.getDiscontinueTech() != NO_TECH)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_DISCONTINUED_WITH", GC.getTechInfo((TechTypes)kBuilding.getDiscontinueTech()).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_DISCONTINUED_WITH", getColoredTechName((TechTypes)kBuilding.getDiscontinueTech()).GetCString()));
 		}
 		
 		if (kBuilding.getSpecialBuildingType() != NO_SPECIALBUILDING)
@@ -14270,7 +14401,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			if (eDiscontinueTech != NO_TECH)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_DISCONTINUED_WITH", GC.getTechInfo(eDiscontinueTech).getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_DISCONTINUED_WITH", getColoredTechName(eDiscontinueTech).GetCString()));
 			}
 		}
 		// MOD - END - Building Discontinuation
@@ -14301,7 +14432,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 				// MOD - START - Improved Civilopedia
 				const CvBuildingInfo& kObsoleteWithBuilding = GC.getBuildingInfo(eObsoleteBuilding);
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_OBSOLETE_WITH", CvWString(kObsoleteWithBuilding.getType()).GetCString(), kObsoleteWithBuilding.getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_OBSOLETE_WITH", CvWString(kObsoleteWithBuilding.getType()).GetCString(), getColoredBuildingName(eObsoleteBuilding).GetCString()));
 				// MOD - END - Improved Civilopedia
 
 				// MOD - START - Obsolete Defense
@@ -14320,7 +14451,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			// MOD - START - Improved Civilopedia
 			const CvTechInfo& kObsoleteWithTech = GC.getTechInfo((TechTypes) kBuilding.getObsoleteTech());
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_OBSOLETE_WITH", CvWString(kObsoleteWithTech.getType()).GetCString(), kObsoleteWithTech.getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_OBSOLETE_WITH", CvWString(kObsoleteWithTech.getType()).GetCString(), getColoredTechName((TechTypes)kBuilding.getObsoleteTech()).GetCString()));
 			// MOD - END - Improved Civilopedia
 
 			// MOD - START - Obsolete Defense
@@ -14341,7 +14472,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 			{
 				const CvTechInfo& kObsoleteWithTech = GC.getTechInfo((TechTypes) kSpecialBuilding.getObsoleteTech());
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_OBSOLETE_WITH", CvWString(kObsoleteWithTech.getType()).GetCString(), kObsoleteWithTech.getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_OBSOLETE_WITH", CvWString(kObsoleteWithTech.getType()).GetCString(), getColoredTechName((TechTypes)kSpecialBuilding.getObsoleteTech()).GetCString()));
 			}
 			
 			if (kSpecialBuilding.isExclusive())
@@ -14494,7 +14625,7 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 						if (!GET_PLAYER(ePlayer).isCivic(ePrereqAndCivic))
 						{
 							szBuffer.append(NEWLINE);
-							szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GC.getCivicInfo(ePrereqAndCivic).getTextKeyWide()));
+							szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", getColoredCivicName(ePrereqAndCivic).GetCString()));
 						}
 					}
 				}
@@ -14558,7 +14689,7 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 				if (NO_TECH != eTech)
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_REQUIRES_TECH_ANYONE", GC.getTechInfo(eTech).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_REQUIRES_TECH_ANYONE", getColoredTechName(eTech).GetCString()));
 				}
 			}
 		}
@@ -14614,6 +14745,27 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 					{
 						//szTempBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_BUILDING_REQUIRES_NUM_SPECIAL_BUILDINGS", GC.getBuildingInfo(eLoopBuilding).getTextKeyWide(), GET_PLAYER(ePlayer).getBuildingClassCount(eLoopBuildingClass), GET_PLAYER(ePlayer).getBuildingClassPrereqBuilding(eBuilding, eLoopBuildingClass)).c_str());
 						szTempBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_BUILDING_REQUIRES_NUM_SPECIAL_BUILDINGS", GC.getBuildingInfo(eLoopBuilding).getTextKeyWide(), kPlayer.getBuildingClassCount(eLoopBuildingClass), iNeeded).c_str()); // K-Mod
+
+						// MOD - START - RI - Prereq building capacity tooltip
+						// Show how many copies of this building have been built and how many more the
+						// current stock of prerequisite buildings can still sustain. Not meaningful for
+						// limited wonders (no per-copy scaling) or human OCC (requirement clamped to 1).
+						BuildingClassTypes eThisBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
+						if (!isLimitedWonderClass(eThisBuildingClass) &&
+							!(GC.getGameINLINE().isOption(GAMEOPTION_ONE_CITY_CHALLENGE) && kPlayer.isHuman()))
+						{
+							// iExtra = -count neutralizes the (built + extra + 1) multiplier in
+							// getBuildingClassPrereqBuilding, yielding the per-copy requirement
+							int iBuilt = kPlayer.getBuildingClassCount(eThisBuildingClass);
+							int iPerInstance = kPlayer.getBuildingClassPrereqBuilding(eBuilding, eLoopBuildingClass, -iBuilt);
+							if (iPerInstance > 0)
+							{
+								// total copies the current prereq stock can sustain, minus those already built
+								int iCanBuildMore = std::max(0, kPlayer.getBuildingClassCount(eLoopBuildingClass) / iPerInstance - iBuilt);
+								szTempBuffer += gDLL->getText("TXT_KEY_BUILDING_PREREQ_SUPPORTS", iBuilt, iCanBuildMore);
+							}
+						}
+						// MOD - END - RI - Prereq building capacity tooltip
 					}
 					else
 					{
@@ -14638,7 +14790,7 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 				if ((pCity == NULL) || (pCity->getNumBuilding(eLoopBuilding) <= 0))
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GC.getBuildingInfo(eLoopBuilding).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", getColoredBuildingName(eLoopBuilding).GetCString()));
 				}
 			}
 /*************************************************************************************************/
@@ -14824,7 +14976,7 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 					if (ePlayer == NO_PLAYER || !(GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isHasTech((TechTypes)(kBuilding.getPrereqAndTech()))))
 					{
 						szBuffer.append(NEWLINE);
-						szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GC.getTechInfo((TechTypes)(kBuilding.getPrereqAndTech())).getTextKeyWide()));
+						szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", getColoredTechName((TechTypes)kBuilding.getPrereqAndTech()).GetCString()));
 					}
 				}
 			}
@@ -14839,7 +14991,7 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 					{
 						CvWString szTempBuffer;
 						szTempBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_REQUIRES").c_str());
-						setListHelp(szBuffer, szTempBuffer, GC.getTechInfo(((TechTypes)(kBuilding.getPrereqAndTechs(iI)))).getDescription(), gDLL->getText("TXT_KEY_AND").c_str(), bFirst);
+						setListHelp(szBuffer, szTempBuffer, getColoredTechName((TechTypes)kBuilding.getPrereqAndTechs(iI)).GetCString(), gDLL->getText("TXT_KEY_AND").c_str(), bFirst);
 						bFirst = false;
 					}
 				}
@@ -14863,7 +15015,7 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 				{
 					CvWString szTempBuffer;
 					szTempBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_REQUIRES").c_str());
-					setListHelp(szCivicList, szTempBuffer, GC.getCivicInfo(ePrereqCivic).getDescription(), L", ", bFirst);
+					setListHelp(szCivicList, szTempBuffer, getColoredCivicName(ePrereqCivic).GetCString(), L", ", bFirst);
 					bFirst = false;
 				}
 			}
@@ -15821,7 +15973,7 @@ iNewAnger += (((iNewAngerPercent * city.getPopulation()) / GC.getPERCENT_ANGER_D
 			iAnger = ((iNewAnger - iOldAnger) + std::min(0, iOldAnger));
 			if (iAnger > 0)
 			{
-				szBuffer.append(gDLL->getText("TXT_KEY_ANGER_DEMAND_CIVIC", iAnger, GC.getCivicInfo((CivicTypes) iI).getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_ANGER_DEMAND_CIVIC", iAnger, getColoredCivicName((CivicTypes)iI).GetCString()));
 				szBuffer.append(NEWLINE);
 			}
 			iOldAngerPercent = iNewAngerPercent;
@@ -16607,7 +16759,7 @@ void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, b
 		if (kBonus.getTechReveal() != NO_TECH)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_BONUS_REVEALED_BY", GC.getTechInfo((TechTypes)kBonus.getTechReveal()).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_BONUS_REVEALED_BY", getColoredTechName((TechTypes)kBonus.getTechReveal()).GetCString()));
 		}
 	}
 
@@ -16753,7 +16905,7 @@ void CvGameTextMgr::setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eRe
 		if (religion.getTechPrereq() != NO_TECH)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_FOUNDED_FIRST", GC.getTechInfo((TechTypes)religion.getTechPrereq()).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_FOUNDED_FIRST", getColoredTechName((TechTypes)religion.getTechPrereq()).GetCString()));
 		}
 	}
 
@@ -16865,7 +17017,7 @@ void CvGameTextMgr::setReligionHelpCity(CvWStringBuffer &szBuffer, ReligionTypes
 		{
 			if (GC.getReligionInfo(eReligion).getTechPrereq() != NO_TECH)
 			{
-				szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_FOUNDED_FIRST", GC.getTechInfo((TechTypes)(GC.getReligionInfo(eReligion).getTechPrereq())).getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_FOUNDED_FIRST", getColoredTechName((TechTypes)GC.getReligionInfo(eReligion).getTechPrereq()).GetCString()));
 			}
 		}
 	}
@@ -17122,7 +17274,7 @@ void CvGameTextMgr::setCorporationHelp(CvWStringBuffer &szBuffer, CorporationTyp
 		if (kCorporation.getTechPrereq() != NO_TECH)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_CORPORATION_FOUNDED_FIRST", GC.getTechInfo((TechTypes)kCorporation.getTechPrereq()).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_CORPORATION_FOUNDED_FIRST", getColoredTechName((TechTypes)kCorporation.getTechPrereq()).GetCString()));
 		}
 	}
 
@@ -17227,7 +17379,7 @@ void CvGameTextMgr::setCorporationHelpCity(CvWStringBuffer &szBuffer, Corporatio
 		{
 			if (GC.getCorporationInfo(eCorporation).getTechPrereq() != NO_TECH)
 			{
-				szBuffer.append(gDLL->getText("TXT_KEY_CORPORATION_FOUNDED_FIRST", GC.getTechInfo((TechTypes)(kCorporation.getTechPrereq())).getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_CORPORATION_FOUNDED_FIRST", getColoredTechName((TechTypes)kCorporation.getTechPrereq()).GetCString()));
 			}
 		}
 	}
@@ -18029,7 +18181,7 @@ bool CvGameTextMgr::buildCivicRevealString(CvWStringBuffer &szBuffer, TechTypes 
 		{
 			szBuffer.append(NEWLINE);
 		}
-		szTempBuffer.Format( SETCOLR L"<link=literal>%s</link>" ENDCOLR , TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), GC.getCivicInfo((CivicTypes) iCivicType).getDescription());
+		szTempBuffer = getColoredCivicName((CivicTypes)iCivicType);
 		setListHelp(szBuffer, gDLL->getText("TXT_KEY_MISC_ENABLES").c_str(), szTempBuffer, L", ", bFirst);
 		bFirst = false;
 	}
@@ -18318,7 +18470,7 @@ void CvGameTextMgr::buildTechTreeString(CvWStringBuffer &szBuffer, TechTypes eTe
 				else if (bOrTechFound)
 				{
 					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_MISC_ALTERNATIVELY_DERIVED", GC.getTechInfo(eTech).getTextKeyWide(), szOtherOrTechs.GetCString()));
+					szBuffer.append(gDLL->getText("TXT_KEY_MISC_ALTERNATIVELY_DERIVED", getColoredTechName(eTech).GetCString(), szOtherOrTechs.GetCString()));
 				}
 			}
 		}
@@ -18451,10 +18603,16 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		
 		// MOD - START - Advanced Yield and Commerce Effects
 		// MOD - START - Relation Caching
+		// MOD - START - RI - Potential-effects hover segregation
+		PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
+		bool bSeg = (eActivePlayer != NO_PLAYER && !bCivilopediaText);
+		CvWStringBuffer szPotential;
+		// MOD - END - RI
 		CvWString szFirstBuffer;
 		for (YieldTypes eLoopYield = (YieldTypes)0; eLoopYield < NUM_YIELD_TYPES; eLoopYield = (YieldTypes)(eLoopYield+1))
 		{
-			int iLast = 0;
+			int iLastActive = 0; // MOD - RI - was iLast; segregation adds a second accumulator
+			int iLastPotential = 0;
 
 			// Tech Yield Changes
 			for (int iRel = 0; iRel < kImprovement.getNumRelatedTechs(); iRel++)
@@ -18466,8 +18624,9 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 					const CvTechInfo& kLoopTech = GC.getTechInfo(eLoopTech);
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 					CvWString szTech = gDLL->getText("TXT_KEY_MISC_TECH_EFFECT", kLoopTech.getTextKeyWide());
-					setListHelp(szBuffer, szFirstBuffer, szTech, L", ", (iChange != iLast));
-					iLast = iChange;
+					// MOD - RI - segregate inactive sources
+					bool bActive = bSeg && GET_TEAM(GC.getGameINLINE().getActiveTeam()).isHasTech(eLoopTech);
+					appendConditionalChange(szBuffer, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szTech);
 				}
 			}
 
@@ -18481,8 +18640,9 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 				{
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 					CvWString szTrait = gDLL->getText("TXT_KEY_MISC_TRAIT_EFFECT", kLoopTrait.getTextKeyWide());
-					setListHelp(szBuffer, szFirstBuffer, szTrait, L", ", (iChange != iLast));
-					iLast = iChange;
+					// MOD - RI - segregate inactive sources
+					bool bActive = bSeg && GET_PLAYER(eActivePlayer).hasTrait(eLoopTrait);
+					appendConditionalChange(szBuffer, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szTrait);
 				}
 			}
 
@@ -18496,8 +18656,9 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 				{
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 					CvWString szCivic = gDLL->getText("TXT_KEY_MISC_CIVIC_EFFECT", kLoopCivic.getTextKeyWide());
-					setListHelp(szBuffer, szFirstBuffer, szCivic, L", ", (iChange != iLast));
-					iLast = iChange;
+					// MOD - RI - segregate inactive sources
+					bool bActive = bSeg && GET_PLAYER(eActivePlayer).isCivic(eLoopCivic);
+					appendConditionalChange(szBuffer, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szCivic);
 				}
 			}
 
@@ -18514,6 +18675,8 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 					if (eLoopBuilding != NO_BUILDING)
 					{
 						const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+						// MOD - RI - segregate inactive sources (a building the player has built is active)
+						bool bActive = bSeg && GET_PLAYER(eActivePlayer).getBuildingClassCount(eLoopBuildingClass) > 0;
 
 						int aiYieldChanges[NUM_YIELD_TYPES] = {};
 						kLoopBuilding.getImprovementYieldChangeArray(eImprovement, aiYieldChanges);
@@ -18522,8 +18685,7 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT", kLoopBuilding.getTextKeyWide());
-							setListHelp(szBuffer, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							appendConditionalChange(szBuffer, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 
 						int aiGlobalYieldChanges[NUM_YIELD_TYPES] = {};
@@ -18533,8 +18695,7 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES", kLoopBuilding.getTextKeyWide());
-							setListHelp(szBuffer, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							appendConditionalChange(szBuffer, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 					}
 				}
@@ -18558,8 +18719,8 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT", kLoopBuilding.getTextKeyWide());
-							setListHelp(szBuffer, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							// MOD - RI - no player context here (bSeg false) so this stays in the active buffer
+							appendConditionalChange(szBuffer, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 
 						int aiGlobalYieldChanges[NUM_YIELD_TYPES] = {};
@@ -18569,14 +18730,13 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES", kLoopBuilding.getTextKeyWide());
-							setListHelp(szBuffer, szFirstBuffer, szBuilding, L", ", (iChange != iLast));
-							iLast = iChange;
+							appendConditionalChange(szBuffer, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
 						}
 					}
 				}
 			}
 
-			// Routes
+			// Routes (plot-conditional, not player-state: always shown as active)
 			for (RouteTypes eLoopRoute = (RouteTypes)0; eLoopRoute < GC.getNumRouteInfos(); eLoopRoute = (RouteTypes)(eLoopRoute+1))
 			{
 				int iChange = kImprovement.getRouteYieldChanges(eLoopRoute, eLoopYield);
@@ -18585,11 +18745,14 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 					const CvRouteInfo& kLoopRoute = GC.getRouteInfo(eLoopRoute);
 					szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 					CvWString szRoute = gDLL->getText("TXT_KEY_MISC_ROUTE_EFFECT", kLoopRoute.getTextKeyWide());
-					setListHelp(szBuffer, szFirstBuffer, szRoute, L", ", (iChange != iLast));
-					iLast = iChange;
+					appendConditionalChange(szBuffer, szPotential, bSeg, true, iChange, iLastActive, iLastPotential, szFirstBuffer, szRoute);
 				}
 			}
 		}
+
+		// MOD - START - RI - Emit segregated potential sources under a greyed header
+		appendPotentialSection(szBuffer, szPotential);
+		// MOD - END - RI
 		// MOD - END - Relation Caching
 		// MOD - END - Advanced Yield and Commerce Effects
 	}
@@ -20108,7 +20271,7 @@ void CvGameTextMgr::buildFinanceCivicUpkeepString(CvWStringBuffer& szBuffer, Pla
 		{
 			CvWString szTemp;
 			//szTemp.Format(L"%d%c: %s", player.getSingleCivicUpkeep(eCivic), GC.getCommerceInfo(COMMERCE_GOLD).getChar(),  GC.getCivicInfo(eCivic).getDescription());
-			szTemp.Format(L"%d%c: %s", ROUND_DIVIDE(player.getSingleCivicUpkeep(eCivic)*(100+player.getInflationRate()),100), GC.getCommerceInfo(COMMERCE_GOLD).getChar(),  GC.getCivicInfo(eCivic).getDescription()); // K-Mod
+			szTemp.Format(L"%d%c: %s", ROUND_DIVIDE(player.getSingleCivicUpkeep(eCivic)*(100+player.getInflationRate()),100), GC.getCommerceInfo(COMMERCE_GOLD).getChar(),  getColoredCivicName(eCivic).GetCString()); // K-Mod
 			szCivicOptionCosts += NEWLINE + szTemp;
 		}
 	}
@@ -20330,7 +20493,7 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 				}
 				if (0 != iTraitMod)
 				{
-					szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_TRAIT", iTraitMod, unit.getTextKeyWide(), GC.getTraitInfo((TraitTypes)i).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_TRAIT", iTraitMod, unit.getTextKeyWide(), getColoredTraitName((TraitTypes)i).GetCString()));
 					szBuffer.append(NEWLINE);
 					iBaseModifier += iTraitMod;
 				}
@@ -20386,7 +20549,7 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 				}
 				if (0 != iTraitMod)
 				{
-					szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_TRAIT", iTraitMod, building.getTextKeyWide(), GC.getTraitInfo((TraitTypes)i).getTextKeyWide()));
+					szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_TRAIT", iTraitMod, building.getTextKeyWide(), getColoredTraitName((TraitTypes)i).GetCString()));
 					szBuffer.append(NEWLINE);
 					iBaseModifier += iTraitMod;
 				}
@@ -20522,7 +20685,7 @@ void CvGameTextMgr::parsePlayerTraits(CvWStringBuffer &szBuffer, PlayerTypes ePl
 			{
 				szBuffer.append(L", ");
 			}
-			szBuffer.append(GC.getTraitInfo((TraitTypes)iTrait).getDescription());
+			szBuffer.append(getColoredTraitName((TraitTypes)iTrait));
 		}
 	}
 
@@ -22209,7 +22372,7 @@ void CvGameTextMgr::setEventHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, i
 			if (kEvent.isCityEffect() || kEvent.isOtherPlayerCityEffect())
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_FREE_SPECIALIST", kEvent.getFreeSpecialistCount(i), GC.getSpecialistInfo((SpecialistTypes)i).getTextKeyWide(), szCity.GetCString()));
+				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_FREE_SPECIALIST", kEvent.getFreeSpecialistCount(i), getColoredSpecialistName((SpecialistTypes)i).GetCString(), szCity.GetCString()));
 			}
 		}
 	}
@@ -22410,7 +22573,7 @@ void CvGameTextMgr::setEventHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, i
 		if (kEvent.getImprovement() != NO_IMPROVEMENT)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_EVENT_IMPROVEMENT_GROWTH", GC.getImprovementInfo((ImprovementTypes)kEvent.getImprovement()).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_EVENT_IMPROVEMENT_GROWTH", getColoredImprovementName((ImprovementTypes)kEvent.getImprovement()).GetCString()));
 		}
 	}
 	else if (kEvent.getImprovementChange() < 0)
@@ -22418,7 +22581,7 @@ void CvGameTextMgr::setEventHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, i
 		if (NULL != pPlot && NO_IMPROVEMENT != pPlot->getImprovementType())
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_EVENT_IMPROVEMENT_REMOVE", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_EVENT_IMPROVEMENT_REMOVE", getColoredImprovementName(pPlot->getImprovementType()).GetCString()));
 		}
 	}
 
@@ -22670,7 +22833,7 @@ void CvGameTextMgr::setEventHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, i
 		if (!GET_TEAM(kActivePlayer.getTeam()).isHasTech((TechTypes)kEvent.getPrereqTech()))
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", GC.getTechInfo((TechTypes)(kEvent.getPrereqTech())).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REQUIRES_STRING", getColoredTechName((TechTypes)kEvent.getPrereqTech()).GetCString()));
 		}
 	}
 
@@ -22703,12 +22866,12 @@ void CvGameTextMgr::eventTechHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, 
 			if (NO_PLAYER != eOtherPlayer)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TECH_GAINED_FROM_PLAYER", GC.getTechInfo(eTech).getTextKeyWide(), GET_PLAYER(eOtherPlayer).getNameKey()));
+				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TECH_GAINED_FROM_PLAYER", getColoredTechName(eTech).GetCString(), GET_PLAYER(eOtherPlayer).getNameKey()));
 			}
 			else
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TECH_GAINED", GC.getTechInfo(eTech).getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TECH_GAINED", getColoredTechName(eTech).GetCString()));
 			}
 		}
 		else if (0 != kEvent.getTechPercent())
@@ -22727,12 +22890,12 @@ void CvGameTextMgr::eventTechHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, 
 			if (NO_PLAYER != eOtherPlayer)
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TECH_GAINED_FROM_PLAYER_PERCENT", iBeakers, GC.getTechInfo(eTech).getTextKeyWide(), GET_PLAYER(eOtherPlayer).getNameKey()));
+				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TECH_GAINED_FROM_PLAYER_PERCENT", iBeakers, getColoredTechName(eTech).GetCString(), GET_PLAYER(eOtherPlayer).getNameKey()));
 			}
 			else
 			{
 				szBuffer.append(NEWLINE);
-				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TECH_GAINED_PERCENT", iBeakers, GC.getTechInfo(eTech).getTextKeyWide()));
+				szBuffer.append(gDLL->getText("TXT_KEY_EVENT_TECH_GAINED_PERCENT", iBeakers, getColoredTechName(eTech).GetCString()));
 			}
 		}
 	}
@@ -22947,7 +23110,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 	{
 		if (NULL != pPlot && NO_IMPROVEMENT != pPlot->getImprovementType())
 		{
-			szBuffer.append(gDLL->getText("TXT_KEY_ESPIONAGE_HELP_DESTROY_IMPROVEMENT", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_ESPIONAGE_HELP_DESTROY_IMPROVEMENT", getColoredImprovementName(pPlot->getImprovementType()).GetCString()));
 			szBuffer.append(NEWLINE);
 		}
 	}
@@ -23132,7 +23295,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 
 	if (kMission.getBuyTechCostFactor() > 0)
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_ESPIONAGE_HELP_STEAL_TECH", GC.getTechInfo((TechTypes)iExtraData).getTextKeyWide()));
+		szBuffer.append(gDLL->getText("TXT_KEY_ESPIONAGE_HELP_STEAL_TECH", getColoredTechName((TechTypes)iExtraData).GetCString()));
 		szBuffer.append(NEWLINE);
 	}
 
@@ -23140,7 +23303,7 @@ void CvGameTextMgr::setEspionageCostHelp(CvWStringBuffer &szBuffer, EspionageMis
 	{
 		if (NO_PLAYER != eTargetPlayer)
 		{
-			szBuffer.append(gDLL->getText("TXT_KEY_ESPIONAGE_HELP_SWITCH_CIVIC", GET_PLAYER(eTargetPlayer).getNameKey(), GC.getCivicInfo((CivicTypes)iExtraData).getTextKeyWide()));
+			szBuffer.append(gDLL->getText("TXT_KEY_ESPIONAGE_HELP_SWITCH_CIVIC", GET_PLAYER(eTargetPlayer).getNameKey(), getColoredCivicName((CivicTypes)iExtraData).GetCString()));
 			szBuffer.append(NEWLINE);
 		}
 	}
