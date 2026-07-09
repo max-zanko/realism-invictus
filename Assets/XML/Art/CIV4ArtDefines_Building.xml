@@ -689,16 +689,6 @@
 			<Button>Art/Interface/Buttons/Buildings/North_totem.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_WAR_EAGLE_POLE</Type>
-			<LSystem>LSYSTEM_1x1</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.6</fScale>
-			<fInterfaceScale>1.2</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/War_eagle_pole/totem03.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/War_eagle_pole.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_SACRED_POLE</Type>
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
@@ -710,23 +700,13 @@
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_TOTEM_POLE</Type>
-			<LSystem>LSYSTEM_1x1</LSystem>
+			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>1.6</fScale>
-			<fInterfaceScale>1.2</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Totem_pole/totem03.nif</NIF>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Monument/native_statue1.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Totem_pole.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_SPIRIT_POLE</Type>
-			<LSystem>LSYSTEM_1x1</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.6</fScale>
-			<fInterfaceScale>1.2</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Spirit_pole/totem03.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Spirit_pole.dds</Button>
+			<Button>Art/Interface/Buttons/Buildings/Monument_NA.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_BORA_RING</Type>
@@ -2705,26 +2685,6 @@
 			<fScale>1.0</fScale>
 			<fInterfaceScale>0.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Monument/Monument.nif</NIF>
-			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Obelisk.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,6,4</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_MONUMENT_MESO_AMERICA</Type>
-			<LSystem>LSYSTEM_OBELISK</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>0.95</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/stele_mesoamerica/stele3.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/monument carthage.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_MONUMENT_GREEK</Type>
-			<LSystem>LSYSTEM_2x2</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.0</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Monument/Monument_greek.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Obelisk.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,6,4</Button>
 		</BuildingArtInfo>
@@ -6638,11 +6598,11 @@
 			<Type>ART_DEF_BUILDING_NATIVE_ALTAR</Type>
 			<LSystem>LSYSTEM_1x1</LSystem>
 			<bAnimated>0</bAnimated>
-			<fScale>0.8</fScale>
-			<fInterfaceScale>0.65</fInterfaceScale>
+			<fScale>1.0</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/tupi_altar/campcoalt_b.nif</NIF>
 			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/tupi altar.dds</Button>
+			<Button>Art/Interface/Buttons/Buildings/council_lodge.dds</Button>
 		</BuildingArtInfo>
 		<!-- PAGAN TEMPLE ART - END -->
 		<!-- SCIENCE ANCIENT CLASSICAL - START -->

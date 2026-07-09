@@ -54,4 +54,11 @@
 		<DefineName>AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
+	<Define>
+		<!-- When an AI stack assaults a city, it won't spend its LAST capture-capable unit on an attack
+		whose win odds (out of 100) are below this, so it doesn't win the fight yet be left unable to take
+		the city. Lower = more willing to risk the last capturer. (RI) -->
+		<DefineName>AI_CITY_ASSAULT_LAST_CAPTURER_MIN_ODDS</DefineName>
+		<iDefineIntVal>80</iDefineIntVal>
+	</Define>
 </Civ4Defines>

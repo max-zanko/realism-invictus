@@ -37,6 +37,8 @@
 // MOD - START - RI - City Attack Stack Composition
 // (defined near AI_goToTargetCity; used by AI_attackCityMove readiness and the AI_omniGroup join gate)
 static int countCapableCityAttackers(const CvSelectionGroup* pGroup);
+// Units that can actually TAKE a city: can attack, can capture, and aren't combat-limited.
+static int countCaptureCapable(const CvSelectionGroup* pGroup);
 // MOD - END - RI - City Attack Stack Composition
 
 // Public Functions...
@@ -3146,6 +3148,11 @@ void CvUnitAI::AI_attackCityMove()
 		int iCapable = countCapableCityAttackers(getGroup());
 		bCompositionOK = 100 * iCapable >= iMinPercent * getGroup()->getNumUnits();
 	}
+	// A stack must carry at least a couple of units that can actually capture the city (not bombard-only,
+	// not no-capture, not combat-limited), or it can grind the garrison forever and never plant a flag.
+	// Hard floor of 2 so it survives losing one on the walls. Applies even under CRUSH (an all-artillery
+	// wave still can't take the city). Barbarians exempt (reckless, limited pools).
+	bool bHasCaptureCore = isBarbarian() || countCaptureCapable(getGroup()) >= 2;
 	// MOD - END - RI - City Attack Stack Composition
 
 	bool bReadyToAttack = false;
@@ -3477,8 +3484,8 @@ void CvUnitAI::AI_attackCityMove()
 					if ((getGroup()->canBombard(plot()) && iBombardTurns > 2) ||
 						(plot()->isRiverCrossing(directionXY(plot(), pTargetCity->plot())) && 150 * iComparePostBombard >= (150 + GC.getRIVER_ATTACK_MODIFIER()) * iAttackRatio))
 					{
-						// MOD - RI - City Attack Stack Composition: near-target repositioning also respects the composition floor
-						if (bCompositionOK && AI_goToTargetCity(iMoveFlags, 2, pTargetCity))
+						// MOD - RI - City Attack Stack Composition: near-target repositioning respects the composition floor and capture core
+						if (bCompositionOK && bHasCaptureCore && AI_goToTargetCity(iMoveFlags, 2, pTargetCity))
 							return;
 					}
 					// Note: bombard may skip if stack is powerful enough
@@ -3517,7 +3524,7 @@ void CvUnitAI::AI_attackCityMove()
 			// MOD - City Attack Stack Composition: this near-target march only checks raw strength vs the
 			// city, which lets all-junk border stacks out of the gate (the round-2 leak) -- so it also
 			// respects the composition floor now. Blocked stacks fall through to pillage/choke/retreat.
-			if (iComparePostBombard >= iAttackRatio && bCompositionOK && AI_goToTargetCity(iMoveFlags, 4, pTargetCity))
+			if (iComparePostBombard >= iAttackRatio && bCompositionOK && bHasCaptureCore && AI_goToTargetCity(iMoveFlags, 4, pTargetCity))
 				return;
 			// K-Mod end
 		}
@@ -4830,7 +4837,7 @@ void CvUnitAI::AI_counterMove()
 void CvUnitAI::AI_cityDefenseMove()
 {
 	PROFILE_FUNC();
-	
+
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      08/20/09                                jdog5000      */
 /*                                                                                              */
@@ -4997,7 +5004,7 @@ void CvUnitAI::AI_cityDefenseMove()
 			return;
 		}
 	}
-	
+
 	if (area()->getAreaAIType(getTeam()) == AREAAI_ASSAULT)
 	{
 		if (AI_load(UNITAI_ASSAULT_SEA, MISSIONAI_LOAD_ASSAULT, UNITAI_ATTACK_CITY, 2, -1, -1, 1, MOVE_SAFE_TERRITORY))
@@ -7428,12 +7435,17 @@ void CvUnitAI::AI_workerSeaMove()
 						}
 					}
 				}
-				else
-				{
-					//Probably icelocked since it can't perform actions.
-					scrap();
-					return;
-				}	
+				// MOD - START - RI - Sea worker build/scrap loop
+				// else: the city still reports sea-work needed, but this boat found no
+				// reachable, buildable target (resource only approachable through rival
+				// waters, across a land spit, or past the no-reveal frontier). The boat is
+				// standing on its own city tile here, so it is NOT icelocked - the old
+				// unconditional scrap just made the city rebuild next turn: build -> can't
+				// reach -> scrap -> rebuild. Fall through to AI_retreatToCity / MISSION_SKIP
+				// below and park instead. A surviving boat also keeps the city's WORKER_SEA
+				// demand satisfied (CvCityAI offsets unit-AI value by existing sea workers),
+				// which is what actually breaks the loop.
+				// MOD - END - RI - Sea worker build/scrap loop
 			}
 		}
 	}
@@ -16913,6 +16925,25 @@ static int countCapableCityAttackers(const CvSelectionGroup* pGroup)
 	return iCount;
 }
 
+// Units that can actually take a city: can attack (not onlyDefensive), can capture (not noCapture),
+// and can deliver the killing blow (combatLimit >= 100). Bombard-only artillery, siege and tanks fail.
+static int countCaptureCapable(const CvSelectionGroup* pGroup)
+{
+	int iCount = 0;
+	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->canAttack() && !pLoopUnit->isNoCapture()
+			&& pLoopUnit->combatLimit() >= 100)
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
 // A join/merge into a city attack stack must not push its share of capable city attackers below
 // AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT. Exempt for barbarians (limited unit pool) and under
 // AI_STRATEGY_CRUSH (deliberately throwing everything we have, composition is moot). One non-capable
@@ -19094,6 +19125,7 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 
 		int iTotal = 0;
 		int iCapable = 0;
+		int iCaptureCore = 0;
 		std::vector<CvUnit*> aJunkCargo;
 		CLLNode<IDInfo>* pCargoNode = plot()->headUnitNode();
 		while (pCargoNode != NULL)
@@ -19106,6 +19138,10 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 				if (pTransport != NULL && pTransport->getGroup() == getGroup())
 				{
 					iTotal++;
+					if (pLoopUnit->canAttack() && !pLoopUnit->isNoCapture() && pLoopUnit->combatLimit() >= 100)
+					{
+						iCaptureCore++;
+					}
 					if (kOwner.AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pLoopUnit->area()))
 					{
 						iCapable++;
@@ -19116,6 +19152,12 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 					}
 				}
 			}
+		}
+
+		// The invasion must carry at least a couple of units that can actually take the city.
+		if (iTotal > 0 && iCaptureCore < 2)
+		{
+			return false;
 		}
 
 		if (iTotal > 0 && 100 * iCapable < iMinPercent * iTotal)

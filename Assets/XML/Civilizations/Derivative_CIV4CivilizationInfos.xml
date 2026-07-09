@@ -1398,10 +1398,6 @@
 					<BuildingType>BUILDING_BATH_SOUTH_AMERIKA</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
-					<BuildingType>BUILDING_MONUMENT_MESO_AMERICA</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_STATUE_OF_ZEUS</BuildingClassType>
 					<BuildingType>BUILDING_OLMEC_HEAD</BuildingType>
 				</Building>

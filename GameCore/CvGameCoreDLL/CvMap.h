@@ -267,6 +267,17 @@ public:
 	void invalidateActivePlayerSafeRangeCache(); // K-Mod version
 	void invalidateBorderDangerCache(TeamTypes eTeam);
 
+	// MOD - START - RI - Naval reachability cache generation
+	// Bumped whenever something that can change where ships can sail changes: ice
+	// growth/retraction, a city being founded/lost, or an acts-as-city fort (canal)
+	// being built/removed. CvCityAI compares its stored generation against this to
+	// know when to recompute AI_hasUsefulNavalDestination(). Transient (not serialized):
+	// a fresh 0 after load just forces a lazy recompute, and the recomputed value is
+	// deterministic, so this is MP/OOS-safe.
+	int getNavalReachGeneration() const;
+	void invalidateNavalReachCache();
+	// MOD - END - RI - Naval reachability cache generation
+
 	// MOD - Fort indexing
 	void CvMap::insertFort(XYCoords xy);
 	void CvMap::deleteFort(XYCoords xy);
@@ -292,6 +303,8 @@ protected:
 	int m_iTopLatitude;
 	int m_iBottomLatitude;
 	int m_iNextRiverID;
+	// MOD - RI - Naval reachability cache generation (see accessors above); transient, not serialized
+	int m_iNavalReachCacheGen;
 
 	bool m_bWrapX;
 	bool m_bWrapY;

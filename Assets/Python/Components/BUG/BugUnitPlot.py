@@ -13,6 +13,7 @@ import UnitUtil
 
 import BugCore
 PleOpt = BugCore.game.PLE
+CityScreenOpt = BugCore.game.CityScreen
 
 # globals
 gc = CyGlobalContext()
@@ -42,8 +43,13 @@ class BupPanel:
 
 		# however, the panel location values are still used to help locate the cells
 		# SO DON'T DELETE THEM!
+		# MOD - START - RI - plot list clears taller HUD with Larger production icons (mirror PLOT_LIST_Y in CvMainInterface)
+		iTop = 169
+		if CityScreenOpt.isLargerIcons():
+			iTop = 201
+		# MOD - END - RI - plot list clears taller HUD with Larger production icons
 		self.xPanel = 465 - cBupCellSpacing
-		self.yPanel = yRes - 169 + (1 - iVanRows) * cBupCellSize - cBupCellSpacing
+		self.yPanel = yRes - iTop + (1 - iVanRows) * cBupCellSize - cBupCellSpacing
 		self.wPanel = iVanCols * cBupCellSize + cBupCellSpacing
 		self.hPanel = iVanRows * cBupCellSize + cBupCellSpacing
 
@@ -91,9 +97,9 @@ class BupPanel:
 
 
 
-		# the little white arrows?
-		screen.setButtonGFC(sBupStringBase + "Minus", u"", "", 315 + (xRes - (iMulti) - 68), yRes - 171, 32, 32, WidgetTypes.WIDGET_PLOT_LIST_SHIFT, -1, -1, ButtonStyles.BUTTON_STYLE_ARROW_LEFT)
-		screen.setButtonGFC(sBupStringBase + "Plus", u"", "",  298 + (xRes - (iMulti) - 34), yRes - 171, 32, 32, WidgetTypes.WIDGET_PLOT_LIST_SHIFT, 1, -1, ButtonStyles.BUTTON_STYLE_ARROW_RIGHT)
+		# the little white arrows? (yRes - 191 to match vanilla and clear the taller RI HUD)
+		screen.setButtonGFC(sBupStringBase + "Minus", u"", "", 315 + (xRes - (iMulti) - 68), yRes - 191, 32, 32, WidgetTypes.WIDGET_PLOT_LIST_SHIFT, -1, -1, ButtonStyles.BUTTON_STYLE_ARROW_LEFT)
+		screen.setButtonGFC(sBupStringBase + "Plus", u"", "",  298 + (xRes - (iMulti) - 34), yRes - 191, 32, 32, WidgetTypes.WIDGET_PLOT_LIST_SHIFT, 1, -1, ButtonStyles.BUTTON_STYLE_ARROW_RIGHT)
 		screen.hide(sBupStringBase + "Minus")
 		screen.hide(sBupStringBase + "Plus")
 
@@ -290,6 +296,23 @@ class BupPanel:
 			self.screen.hide(szCell + "Health")
 
 			self.BupCell_Displayed[iIndex] = False
+
+# MOD - START - RI - tear down all BUG plot widgets so the panel can be rebuilt at a new Y (Larger icons toggle)
+	def Destroy(self):
+		iIndex = 0
+		while iIndex < self.MaxCells:
+			szCell = self._getCellWidget(iIndex)
+			# deleteWidget is tolerant of names never created (Dot/Upgrade/Mission are added lazily in Draw)
+			self.screen.deleteWidget(szCell)
+			self.screen.deleteWidget(szCell + "Dot")
+			self.screen.deleteWidget(szCell + "PromoFrame")
+			self.screen.deleteWidget(szCell + "Upgrade")
+			self.screen.deleteWidget(szCell + "Mission")
+			self.screen.deleteWidget(szCell + "Health")
+			iIndex += 1
+		self.screen.deleteWidget(sBupStringBase + "Minus")
+		self.screen.deleteWidget(sBupStringBase + "Plus")
+# MOD - END - RI - tear down all BUG plot widgets so the panel can be rebuilt at a new Y (Larger icons toggle)
 
 
 ############## add and clear units ##############

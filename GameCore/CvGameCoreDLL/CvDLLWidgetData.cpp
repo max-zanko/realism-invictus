@@ -1161,10 +1161,24 @@ bool CvDLLWidgetData::executeAltAction( CvWidgetDataStruct &widgetData )
 	// K-Mod end
 	case WIDGET_HELP_TECH_ENTRY:
 	case WIDGET_HELP_TECH_PREPREQ:
-	case WIDGET_RESEARCH:
 	case WIDGET_TECH_TREE:
 		doPediaPage(CIVILOPEDIA_PAGE_TECHNOLOGY, widgetData);
 		break;
+	// MOD - START - RI - Research bar pedia null-tech guard
+	case WIDGET_RESEARCH:
+		// The main-interface research bar sets this widget with iData1 = -1 (see
+		// parseResearchHelp); resolve it to the active player's current research so
+		// the tech pedia page gets a valid tech instead of crashing on getTechInfo(-1).
+		if (widgetData.m_iData1 == -1)
+		{
+			widgetData.m_iData1 = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCurrentResearch();
+		}
+		if (widgetData.m_iData1 != -1)
+		{
+			doPediaPage(CIVILOPEDIA_PAGE_TECHNOLOGY, widgetData);
+		}
+		break;
+	// MOD - END - RI - Research bar pedia null-tech guard
 	case WIDGET_TRAIN:
 		doPediaAction(CIVILOPEDIA_PAGE_UNIT, GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationUnits(widgetData.m_iData1));
 		break;

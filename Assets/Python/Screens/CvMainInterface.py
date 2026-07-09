@@ -1542,27 +1542,27 @@ class CvMainInterface:
 		screen.hide( "PlotListPlus" )
 
 		if self.SCREEN_W == 1024:
-			screen.setButtonGFC( self.PLE.PLOT_LIST_MINUS_NAME, u"", "", 315 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 68 ), yResolution - 171, 32, 32, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_ARROW_LEFT )
+			screen.setButtonGFC( self.PLE.PLOT_LIST_MINUS_NAME, u"", "", 315 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 68 ), yResolution - 191, 32, 32, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_ARROW_LEFT )
 		else:
-			screen.setButtonGFC( self.PLE.PLOT_LIST_MINUS_NAME, u"", "", 415 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 68 ), yResolution - 171, 32, 32, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_ARROW_LEFT )
+			screen.setButtonGFC( self.PLE.PLOT_LIST_MINUS_NAME, u"", "", 415 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 68 ), yResolution - 191, 32, 32, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_ARROW_LEFT )
 		screen.hide( self.PLE.PLOT_LIST_MINUS_NAME )
 		
 		if self.SCREEN_W == 1024:
-			screen.setButtonGFC( self.PLE.PLOT_LIST_PLUS_NAME, u"", "", 298 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 34 ), yResolution - 171, 32, 32, WidgetTypes.WIDGET_GENERAL, 1, -1, ButtonStyles.BUTTON_STYLE_ARROW_RIGHT )
+			screen.setButtonGFC( self.PLE.PLOT_LIST_PLUS_NAME, u"", "", 298 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 34 ), yResolution - 191, 32, 32, WidgetTypes.WIDGET_GENERAL, 1, -1, ButtonStyles.BUTTON_STYLE_ARROW_RIGHT )
 		else:
-			screen.setButtonGFC( self.PLE.PLOT_LIST_PLUS_NAME, u"", "", 398 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 34 ), yResolution - 171, 32, 32, WidgetTypes.WIDGET_GENERAL, 1, -1, ButtonStyles.BUTTON_STYLE_ARROW_RIGHT )
+			screen.setButtonGFC( self.PLE.PLOT_LIST_PLUS_NAME, u"", "", 398 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 34 ), yResolution - 191, 32, 32, WidgetTypes.WIDGET_GENERAL, 1, -1, ButtonStyles.BUTTON_STYLE_ARROW_RIGHT )
 		screen.hide( self.PLE.PLOT_LIST_PLUS_NAME )
 
 		if self.SCREEN_W == 1024:
-			screen.setImageButton( self.PLE.PLOT_LIST_UP_NAME, ArtFileMgr.getInterfaceArtInfo("PLE_ARROW_UP").getPath(), 315 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 68 ) + 5, yResolution - 171 + 5, 20, 20, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setImageButton( self.PLE.PLOT_LIST_UP_NAME, ArtFileMgr.getInterfaceArtInfo("PLE_ARROW_UP").getPath(), 315 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 68 ) + 5, yResolution - 191 + 5, 20, 20, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		else:
-			screen.setImageButton( self.PLE.PLOT_LIST_UP_NAME, ArtFileMgr.getInterfaceArtInfo("PLE_ARROW_UP").getPath(), 415 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 68 ) + 5, yResolution - 171 + 5, 20, 20, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setImageButton( self.PLE.PLOT_LIST_UP_NAME, ArtFileMgr.getInterfaceArtInfo("PLE_ARROW_UP").getPath(), 415 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 68 ) + 5, yResolution - 191 + 5, 20, 20, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.hide( self.PLE.PLOT_LIST_UP_NAME )
 
 		if self.SCREEN_W == 1024:
-			screen.setImageButton( self.PLE.PLOT_LIST_DOWN_NAME, ArtFileMgr.getInterfaceArtInfo("PLE_ARROW_DOWN").getPath(), 298 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 34 ) + 5, yResolution - 171 + 5, 20, 20, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setImageButton( self.PLE.PLOT_LIST_DOWN_NAME, ArtFileMgr.getInterfaceArtInfo("PLE_ARROW_DOWN").getPath(), 298 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 34 ) + 5, yResolution - 191 + 5, 20, 20, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		else:
-			screen.setImageButton( self.PLE.PLOT_LIST_DOWN_NAME, ArtFileMgr.getInterfaceArtInfo("PLE_ARROW_DOWN").getPath(), 398 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 34 ) + 5, yResolution - 171 + 5, 20, 20, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setImageButton( self.PLE.PLOT_LIST_DOWN_NAME, ArtFileMgr.getInterfaceArtInfo("PLE_ARROW_DOWN").getPath(), 398 + ( xResolution - (iMultiListXL+self.MULTILIST_XR) - 34 ) + 5, yResolution - 191 + 5, 20, 20, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 		screen.hide( self.PLE.PLOT_LIST_DOWN_NAME )
 # BUG - PLE - end
@@ -1943,6 +1943,19 @@ class CvMainInterface:
 						szFileName = ArtFileMgr.getInterfaceArtInfo("OVERLAY_MOVE").getPath()
 						screen.addDDSGFCAt( szStringIcon, szStringPanel, szFileName, xOffset, 0, 12, 12, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
 						screen.hide( szStringIcon )
+
+# MOD - START - RI - rebuild the BUG unit plot panel at the new Y too (BupPanel reads Larger icons in its ctor)
+				self.BupPanel.Destroy()
+				self.BupPanel = BugUnitPlot.BupPanel(screen, screen.getXResolution(), screen.getYResolution(), iMultiListXL+iMultiListXR, self.numPlotListButtonsPerRow(), self.numPlotListRows())
+# MOD - END - RI - rebuild the BUG unit plot panel at the new Y too
+
+# MOD - START - RI - re-lay the PLE unit buttons and switch row at the new Y too (getY / nYOff read Larger icons in preparePlotListObjects)
+				self.PLE.destroyPlotListButtonPLEObjects(screen)
+				self.PLE.preparePlotListObjects(screen)
+# MOD - END - RI - re-lay the PLE plot list at the new Y too
+
+				# whole plot list (BUG panel / PLE objects) was torn down and recreated hidden - force a redraw to repopulate it
+				CyInterface().setDirty(InterfaceDirtyBits.PlotListButtons_DIRTY_BIT, True)
 
 				# Mark the relevant bits dirty so content gets redrawn
 				# MiscButtons will swap the correct center BG panel via show/hide
@@ -6478,7 +6491,8 @@ class CvMainInterface:
 		if self.SCREEN_W == 1024:
 			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 335, 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 		else:
-			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 435, 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+			# width kept narrow so the 3D model widget (x=225-441) stays exposed for drag-rotation
+			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 230, 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 ## Platy City Display ##
 		screen.setStyle( "SelectedCityText", "Table_EmptyScroll_Style" )
 		screen.hide( "SelectedCityText" )
@@ -6499,10 +6513,10 @@ class CvMainInterface:
 		if (pHeadSelectedCity):
 			iOrders = CyInterface().getNumOrdersQueued()
 
-			#screen.setTableColumnHeader( "SelectedCityText", 0, u"", 151 )
-			#screen.setTableColumnHeader( "SelectedCityText", 1, u"", 74 )
-			#screen.setTableColumnHeader( "SelectedCityText", 2, u"", 10 )
-			#screen.setTableColumnRightJustify( "SelectedCityText", 1 )
+			screen.setTableColumnHeader( "SelectedCityText", 0, u"", 160 )
+			screen.setTableColumnHeader( "SelectedCityText", 1, u"", 45 )
+			screen.setTableColumnHeader( "SelectedCityText", 2, u"", 10 )
+			screen.setTableColumnRightJustify( "SelectedCityText", 1 )
 
 			for i in xrange( iOrders ):
 				szLeftBuffer = u""

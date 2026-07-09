@@ -6281,6 +6281,18 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 		m_eFeatureType = eNewValue;
 		m_iFeatureVariety = iVariety;
 
+		// MOD - START - RI - invalidate naval reachability when an impassable water feature (ice) grows/retracts
+		if (isWater())
+		{
+			bool bOldImpassable = (eOldFeature != NO_FEATURE && GC.getFeatureInfo(eOldFeature).isImpassable());
+			bool bNewImpassable = (eNewValue != NO_FEATURE && GC.getFeatureInfo(eNewValue).isImpassable());
+			if (bOldImpassable != bNewImpassable)
+			{
+				GC.getMapINLINE().invalidateNavalReachCache();
+			}
+		}
+		// MOD - END - RI
+
 		updateYield();
 
 		if (bUpdateSight)
@@ -6515,6 +6527,12 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 		m_eImprovementType = eNewValue;
 		updatePlotGroupBonus(true);
 
+		// MOD - RI - a fort (acts-as-city) gained/lost is a canal change -> invalidate naval reachability
+		if (bActsAsCityStatusChange)
+		{
+			GC.getMapINLINE().invalidateNavalReachCache();
+		}
+
 		if (getImprovementType() == NO_IMPROVEMENT)
 		{
 			setImprovementDuration(0);
@@ -6717,6 +6735,9 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 
 	if (getPlotCity() != pNewValue)
 	{
+		// MOD - RI - a city founded/lost can bridge or sever water bodies (canal) -> invalidate naval reachability
+		GC.getMapINLINE().invalidateNavalReachCache();
+
 		// MOD - START - Congestion
 		changeCongestionFromCityStatus(-1);
 		// MOD - END - Congestion

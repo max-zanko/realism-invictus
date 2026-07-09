@@ -1787,7 +1787,7 @@ Trench War provides unique upgrades to gunpowder units.</English>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TOTEM_POLE_STRATEGY</Tag>
-		<English>The Cherokee replace the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT] with the [COLOR_BUILDING_TEXT]Totem Pole[COLOR_REVERT], which provides a culture boost and increases your melee units war capacities. Never obsolete.</English>
+		<English>Some Native American cultures replace the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT] with the [COLOR_BUILDING_TEXT]Carved Sculpture[COLOR_REVERT], which provides a culture boost and provides bonus experience to melee units. Never obsolete.</English>
 		<German> Not translated. </German>
 	</TEXT>
 	<TEXT>

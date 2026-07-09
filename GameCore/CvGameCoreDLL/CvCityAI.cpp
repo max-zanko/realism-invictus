@@ -176,6 +176,11 @@ void CvCityAI::AI_reset()
 	m_iSeaWorkersHave = 0;
 	// MOD - END - Sea Improvements
 
+	// MOD - START - RI - Naval reachability cache (transient; -1 forces a recompute on first query)
+	m_iNavalReachCacheGen = -1;
+	m_bNavalDestinationUseful = true;
+	// MOD - END - RI - Naval reachability cache
+
 	FAssertMsg(m_pbEmphasize == NULL, "m_pbEmphasize not NULL!!!");
 	FAssertMsg(GC.getNumEmphasizeInfos() > 0,  "GC.getNumEmphasizeInfos() is not greater than zero but an array is being allocated in CvCityAI::AI_reset");
 	m_pbEmphasize = new bool[GC.getNumEmphasizeInfos()];
@@ -3109,6 +3114,13 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 		{
 			CvArea* pWaterArea = aWaterAreas[iWater];
 
+			// MOD - START - RI - No navy in useless locations (dead lakes / ice-walled pockets)
+			// Per-city (canal-aware) reachability: false when a warship built here is trapped in
+			// an enclosed pocket. Supersedes a per-area AI_isWaterAreaRelevant check - that would
+			// wrongly veto a lake city whose ships can reach the ocean through a canal city/fort.
+			bool bNavyUseful = AI_hasUsefulNavalDestination();
+			// MOD - END - RI - No navy the city can never fight with
+
 			// MOD - START - Sea Improvements
 			//aiUnitAIVal[UNITAI_WORKER_SEA] += AI_neededSeaWorkers();
 			// MOD - END - Sea Improvements
@@ -3135,9 +3147,13 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 					aiUnitAIVal[UNITAI_SPY_SEA]++;
 				}
 
-				aiUnitAIVal[UNITAI_PIRATE_SEA] += pWaterArea->getNumTiles() / 600;
+				// MOD - RI - raiders need reachable targets too
+				if (bNavyUseful)
+				{
+					aiUnitAIVal[UNITAI_PIRATE_SEA] += pWaterArea->getNumTiles() / 600;
+				}
 
-				if (bWarPossible)
+				if (bWarPossible && bNavyUseful) 
 				{
 					// K-Mod note: this is bogus. TODO: change it so that it scales properly with map size.
 					aiUnitAIVal[UNITAI_ATTACK_SEA] += std::min((pWaterArea->getNumTiles() / 150), ((((iCoastalCities * 2) + (iMilitaryWeight / 9)) / ((bAssault) ? 4 : 6)) + ((bPrimaryArea) ? 1 : 0)));
@@ -3173,7 +3189,8 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 				{
 					CvArea* pWaterArea = aWaterAreas[iWater];
 
-					if ((kOwner.getNumCities() > 3) || (area()->getNumUnownedTiles() < 10))
+					if (((kOwner.getNumCities() > 3) || (area()->getNumUnownedTiles() < 10))
+						&& AI_hasUsefulNavalDestination())
 					{
 						aiUnitAIVal[UNITAI_ATTACK_SEA] += std::min((pWaterArea->getNumTiles() / 100), ((((iCoastalCities * 2) + (iMilitaryWeight / 10)) / ((bAssault) ? 5 : 7)) + ((bPrimaryArea) ? 1 : 0)));
 						aiUnitAIVal[UNITAI_RESERVE_SEA] += std::min((pWaterArea->getNumTiles() / 150), ((((iCoastalCities * 2) + (iMilitaryWeight / 11)) / 8) + ((bPrimaryArea) ? 1 : 0)));
@@ -7348,6 +7365,118 @@ int CvCityAI::AI_neededSeaWorkers()
 	return iNeededSeaWorkers;
 }
 
+
+// MOD - START - RI - Naval reachability (suppress navy buildup in useless locations)
+// Returns false only when a warship built here is trapped: the water this city can
+// actually sail (passable tiles, crossing friendly cities / acts-as-city forts as
+// canals) is a small enclosed pocket with no other team's waters in reach - e.g. an
+// ice-walled polar bay, or a dead lake. Cached against the map's naval-reach generation
+// (bumped on ice change / city founding / fort building), so the flood-fill runs rarely.
+bool CvCityAI::AI_hasUsefulNavalDestination()
+{
+	int iGen = GC.getMapINLINE().getNavalReachGeneration();
+	if (m_iNavalReachCacheGen != iGen)
+	{
+		m_bNavalDestinationUseful = AI_computeUsefulNavalDestination();
+		m_iNavalReachCacheGen = iGen;
+	}
+	return m_bNavalDestinationUseful;
+}
+
+bool CvCityAI::AI_computeUsefulNavalDestination()
+{
+	PROFILE_FUNC();
+
+	// Reachable passable-water tiles at which we stop and call the water "open sea".
+	// Enclosed pockets/bays below this size are correctly seen as dead; the main ocean
+	// blows past it almost immediately. Generous because the result is cached.
+	const int iOpenSeaThreshold = 350;
+
+	CvMap& kMap = GC.getMapINLINE();
+	const TeamTypes eTeam = getTeam();
+
+	std::set<int> visited;
+	std::vector<int> stack;
+
+	// Seed from this city's own tile (a canal node itself); it expands to adjacent water.
+	int iStart = kMap.plotNumINLINE(getX_INLINE(), getY_INLINE());
+	visited.insert(iStart);
+	stack.push_back(iStart);
+
+	bool bRelevantAreaReached = false;
+	std::set<int> checkedAreas; // AI_isWaterAreaRelevant is not cheap - test each area once
+
+	while (!stack.empty())
+	{
+		CvPlot* pPlot = kMap.plotByIndexINLINE(stack.back());
+		stack.pop_back();
+
+		if (pPlot->isWater())
+		{
+			// Another team's territorial water in reach => a navy has a real target.
+			if (pPlot->getTeam() != NO_TEAM && pPlot->getTeam() != eTeam)
+			{
+				return true;
+			}
+			if (!bRelevantAreaReached && checkedAreas.insert(pPlot->getArea()).second
+				&& GET_TEAM(eTeam).AI_isWaterAreaRelevant(pPlot->area()))
+			{
+				bRelevantAreaReached = true;
+			}
+			// Opened up to a large water body: worthwhile iff it includes relevant water.
+			if ((int)visited.size() >= iOpenSeaThreshold)
+			{
+				return bRelevantAreaReached;
+			}
+		}
+
+		for (int i = 0; i < NUM_DIRECTION_TYPES; ++i)
+		{
+			CvPlot* pAdj = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)i);
+			if (pAdj == NULL)
+			{
+				continue;
+			}
+
+			bool bStep = false;
+			if (pAdj->isWater())
+			{
+				// Ships cannot cross impassable ice.
+				bStep = !pAdj->isImpassable();
+			}
+			else if (pAdj->isCoastalLand() && pAdj->isCity(true, eTeam))
+			{
+				// Canal: a real city or acts-as-city fort our ships may transit.
+				// Mirror the friendly-territory test in CvPlot::isFriendlyCity.
+				TeamTypes ePlotTeam = pAdj->getTeam();
+				if (ePlotTeam == NO_TEAM)
+				{
+					bStep = true; // neutral outside-borders fort
+				}
+				else if (!GET_TEAM(eTeam).isAtWar(ePlotTeam)
+					&& (ePlotTeam == eTeam
+						|| GET_TEAM(eTeam).isOpenBorders(ePlotTeam)
+						|| GET_TEAM(ePlotTeam).isVassal(eTeam)))
+				{
+					bStep = true;
+				}
+			}
+
+			if (bStep)
+			{
+				int iAdjNum = kMap.plotNumINLINE(pAdj->getX_INLINE(), pAdj->getY_INLINE());
+				if (visited.insert(iAdjNum).second)
+				{
+					stack.push_back(iAdjNum);
+				}
+			}
+		}
+	}
+
+	// Fully enclosed: no other team's waters and no relevant open sea in reach.
+	return false;
+}
+// MOD - END - RI - Naval reachability
 
 
 bool CvCityAI::AI_isDefended(int iExtra)

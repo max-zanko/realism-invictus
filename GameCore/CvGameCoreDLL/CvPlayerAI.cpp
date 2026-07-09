@@ -13127,7 +13127,15 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 		PROFILE("AI_unitValue, UNITAI_ATTACK_CITY evaluation");
 		// Effect army composition to have more collateral/bombard units
 		
-		iTempValue = ((iCombatValue * iCombatValue) / 75) + (iCombatValue / 2);
+		// MOD - START - RI - City Attack Stack Composition: value units on their real city-assault
+		// ability. (1) The city-attack modifier is a strength modifier in a city assault, so bake it
+		// into the effective combat value feeding the (quadratic) assault term instead of adding a weak
+		// linear term. (2) A unit that can't attack (onlyDefensive) contributes bombardment, not
+		// assault, so its assault-combat term is zero -- it is valued on bombard/collateral below.
+		int iCityCombatValue = kUnit.isOnlyDefensive() ? 0 :
+			iCombatValue * std::max(0, 100 + kUnit.getCityAttackModifier()) / 100;
+		iTempValue = ((iCityCombatValue * iCityCombatValue) / 75) + (iCityCombatValue / 2);
+		// MOD - END - RI - City Attack Stack Composition
 		iValue += iTempValue;
 		if (kUnit.isNoDefensiveBonus())
 		{
@@ -13143,7 +13151,7 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 		{
 			iValue += (iTempValue * 8) / 100;
 		}
-		iValue += ((iCombatValue * kUnit.getCityAttackModifier()) / 75); // bbai (was 100).
+		//iValue += ((iCombatValue * kUnit.getCityAttackModifier()) / 75); // MOD - RI: folded into iCityCombatValue above
 		// iValue += ((iCombatValue * kUnit.getCollateralDamage()) / 400); // (moved)
 		iValue += ((iCombatValue * kUnit.getWithdrawalProbability()) / 150); // K-Mod (was 100)
 		// iValue += ((iCombatValue * kUnit.getMoves() * iFastMoverMultiplier) / 4);
@@ -13187,9 +13195,9 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 					iBombardValue /= 4*std::max(1, iTotalBombardRate);
 				}
 
-				iValue += iBombardValue;
+				iValue += iBombardValue / 2; // MOD - RI - City Attack Stack Composition: bombard input halved
 			}
-		} 
+		}
 		// K-Mod. Bombard rate and collateral damage are both very powerful, but they have diminishing returns wrt the number of such units.
 		// Units with these traits tend to also have a 'combat limit' of less than 100%. It is bad to have an army with a high proportion of
 		// combat-limited units, but it is fine to have some. So as an ad hoc mechanism for evaluating the tradeoff between collateral damage
@@ -13198,7 +13206,8 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 		// Note: The original bts bombard evaluation has been deleted.
 		// The commented code above is K-Mod code from before the more recent changes; kept for comparison.
 		int iSiegeValue = 0;
-		iSiegeValue += iCombatValue * kUnit.getCollateralDamage() * (4+(kUnit.getCollateralDamageMaxUnits())) / 600;
+		// MOD - RI - City Attack Stack Composition: collateral input halved (/600 -> /1200)
+		iSiegeValue += iCombatValue * kUnit.getCollateralDamage() * (4+(kUnit.getCollateralDamageMaxUnits())) / 1200;
 		if (kUnit.getBombardRate() > 0 && !AI_isDoStrategy(AI_STRATEGY_AIR_BLITZ))
 		{
 			int iBombardValue = (kUnit.getBombardRate()+3) * 6;
@@ -13211,9 +13220,9 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 				iBombardValue /= 2;
 			}
 
-			iSiegeValue += iBombardValue;
+			iSiegeValue += iBombardValue / 2; // MOD - RI - City Attack Stack Composition: bombard input halved
 		}
-		
+
 		if (kUnit.getCombatLimit() < 100)
 		{
 			PROFILE("AI_unitValue, UNITAI_ATTACK_CITY combat limit adjustment");
@@ -26240,7 +26249,7 @@ int CvPlayerAI::AI_countPotentialForeignTradeCities(bool bCheckConnected, bool b
 }
 // K-Mod end
 
-int CvPlayerAI::AI_bestAreaUnitAIValue(UnitAITypes eUnitAI, CvArea* pArea, UnitTypes* peBestUnitType) const
+int CvPlayerAI::AI_bestAreaUnitAIValue(UnitAITypes eUnitAI, CvArea* pArea, UnitTypes* peBestUnitType, bool bAttackerOnly) const
 {
 	
 	CvCity* pCity = NULL;
@@ -26291,10 +26300,10 @@ int CvPlayerAI::AI_bestAreaUnitAIValue(UnitAITypes eUnitAI, CvArea* pArea, UnitT
 		}
 	}
 
-	return AI_bestCityUnitAIValue(eUnitAI, pCity, peBestUnitType);
+	return AI_bestCityUnitAIValue(eUnitAI, pCity, peBestUnitType, bAttackerOnly);
 }
 
-int CvPlayerAI::AI_bestCityUnitAIValue(UnitAITypes eUnitAI, CvCity* pCity, UnitTypes* peBestUnitType) const
+int CvPlayerAI::AI_bestCityUnitAIValue(UnitAITypes eUnitAI, CvCity* pCity, UnitTypes* peBestUnitType, bool bAttackerOnly) const
 {
 	UnitTypes eLoopUnit;
 	int iValue;
@@ -26313,6 +26322,10 @@ int CvPlayerAI::AI_bestCityUnitAIValue(UnitAITypes eUnitAI, CvCity* pCity, UnitT
 		{
 			//if (!isHuman() || (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == eUnitAI)) // disabled by K-Mod
 			{
+				// MOD - RI - City Attack Stack Composition: bAttackerOnly excludes bombard-only units from
+				// setting the bar (they can't take the city, so they shouldn't define the best attacker).
+				if (bAttackerOnly && GC.getUnitInfo(eLoopUnit).isOnlyDefensive())
+					continue;
 				if (NULL == pCity ? (!isLimitedUnitClass((UnitClassTypes)iI) && canTrain(eLoopUnit)) : pCity->canTrain(eLoopUnit))
 				{
 					iValue = AI_unitValue(eLoopUnit, eUnitAI, (pCity == NULL) ? NULL : pCity->area());
@@ -26368,7 +26381,9 @@ bool CvPlayerAI::AI_isCapableCityAttacker(UnitTypes eUnit, CvArea* pArea) const
 	}
 	else
 	{
-		iBestValue = AI_bestAreaUnitAIValue(UNITAI_ATTACK_CITY, pArea);
+		// MOD - RI: the bar is the best value among trainable units that can actually attack (bombard-only
+		// siege doesn't set it), so real assault units aren't squeezed out by siege bombard/collateral value.
+		iBestValue = AI_bestAreaUnitAIValue(UNITAI_ATTACK_CITY, pArea, NULL, true);
 		m_aiBestCityAttackValueCache[pArea->getID()] = iBestValue;
 	}
 

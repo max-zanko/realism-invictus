@@ -3569,6 +3569,29 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 						    }
 						}
 
+						// MOD - START - RI - City Attack Stack Composition: don't spend the LAST capture-capable
+						// unit on a poor-odds city attack. Softening (siege) and expendable sacrifices have already
+						// been preferred above; if the unit we're about to send is the only one left that can
+						// actually take the city and its odds are weak, hold it and stop the assault this turn --
+						// winning the fight is worthless if the sole unit that can capture dies winning it. AI only.
+						if (!isHuman() && pDestPlot->isCity()
+							&& pBestAttackUnit->canAttack() && !pBestAttackUnit->isNoCapture()
+							&& pBestAttackUnit->combatLimit() >= 100
+							&& iAttackOdds < GC.getDefineINT("AI_CITY_ASSAULT_LAST_CAPTURER_MIN_ODDS"))
+						{
+							int iCaptureCore = 0;
+							for (CLLNode<IDInfo>* pCapNode = headUnitNode(); pCapNode != NULL; pCapNode = nextUnitNode(pCapNode))
+							{
+								CvUnit* pCapUnit = ::getUnit(pCapNode->m_data);
+								if (pCapUnit != NULL && pCapUnit->canAttack() && !pCapUnit->isNoCapture()
+									&& pCapUnit->combatLimit() >= 100)
+									iCaptureCore++;
+							}
+							if (iCaptureCore <= 1)
+								break;
+						}
+						// MOD - END - RI - City Attack Stack Composition
+
 						if (GC.getUSE_DO_COMBAT_CALLBACK()) // K-Mod. block unused python callbacks
 						{
 							CySelectionGroup* pyGroup = new CySelectionGroup(this);

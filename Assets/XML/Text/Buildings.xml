@@ -377,9 +377,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATIVE_TEMPLE</Tag>
-		<English>Animist</English>
+		<English>Zemi Temple</English>
 		<German>
-			<Text>Animist</Text>
+			<Text>Zemi Tempel</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2377,8 +2377,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TOTEM_POLE</Tag>
-		<English>Totem Pole</English>
-		<German>Cherokee-Totempfahl</German>
+		<English>Carved Sculpture</English>
+		<German>Geschnitzte Skulptur</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SPIRIT_POLE</Tag>
@@ -2432,8 +2432,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATIVE_ALTAR</Tag>
-		<English>Native Altar</English>
-		<German>Einheimischer Altar</German>
+		<English>Council Lodge</English>
+		<German>Gemeindeloge</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ABORIGINES_TEMPLE</Tag>
@@ -4276,15 +4276,6 @@
 		<English>Baal Stele</English>
 		<German>
 			<Text>Baal-Stele</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_MONUMENT_MESO_AMERICA</Tag>
-		<English>Meso American Stele</English>
-		<German>
-			<Text>Mesoamerikanische Stele</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

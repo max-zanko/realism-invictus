@@ -174,6 +174,9 @@ public:
 	int AI_getSeaWorkersNeeded();
 	void AI_changeSeaWorkersHave(int iChange);
 	// MOD - END - Sea Improvements
+	// MOD - START - RI - Naval reachability (suppress navy in useless locations)
+	bool AI_hasUsefulNavalDestination(); // cached; true unless walled into a dead water pocket
+	// MOD - END - RI - Naval reachability
 	BuildingTypes AI_bestAdvancedStartBuilding(int iPass);
 
 	void read(FDataStreamBase* pStream);
@@ -221,6 +224,11 @@ protected:
 	int m_iSeaWorkersNeeded;
 	int m_iSeaWorkersHave;
 	// MOD - END - Sea Improvements
+	// MOD - START - RI - Naval reachability cache (transient, not serialized)
+	int m_iNavalReachCacheGen;   // map generation this was computed at (-1 = never)
+	bool m_bNavalDestinationUseful;
+	bool AI_computeUsefulNavalDestination(); // the actual flood-fill
+	// MOD - END - RI - Naval reachability cache
 
 	std::vector<int> m_aiConstructionValue; // K-Mod. (cache)
 	int m_iCultureWeight; // K-Mod

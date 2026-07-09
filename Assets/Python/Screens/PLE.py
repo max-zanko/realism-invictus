@@ -15,6 +15,7 @@ PyPlayer = PyHelpers.PyPlayer
 import BugUtil
 import BugCore
 PleOpt = BugCore.game.PLE
+CityScreenOpt = BugCore.game.CityScreen
 
 import BugUnitPlot
 
@@ -876,9 +877,14 @@ class PLE:
 			return 365 + (nCol * PleOpt.getHoriztonalSpacing())
 		else:	
 			return 465 + (nCol * PleOpt.getHoriztonalSpacing())		
-#Adjust the vertical position of units		
+#Adjust the vertical position of units
 	def getY(self, nRow):
-		return self.yResolution - 169 - (nRow * PleOpt.getVerticalSpacing())
+		# MOD - START - RI - plot list clears taller HUD with Larger production icons (mirror PLOT_LIST_Y in CvMainInterface)
+		iTop = 169
+		if CityScreenOpt.isLargerIcons():
+			iTop = 201
+		return self.yResolution - iTop - (nRow * PleOpt.getVerticalSpacing())
+		# MOD - END - RI - plot list clears taller HUD with Larger production icons
 		
 	def getI(self, nRow, nCol):
 		return ( nRow * self.getMaxCol() ) + ( nCol % self.getMaxCol() )
@@ -1028,7 +1034,40 @@ class PLE:
 		screen.hide(self.PLE_GRP_UPGRADE)
 		
 		self.bPLEShowing = False
-		
+
+# MOD - START - RI - delete all PLE plot widgets so preparePlotListObjects can re-lay them at a new Y (Larger icons toggle)
+	def destroyPlotListButtonPLEObjects(self, screen):
+		# unit button objects (deleteWidget is tolerant of names that were never created)
+		for i in range( self.iMaxPlotListIcons ):
+			szString = self.PLOT_LIST_BUTTON_NAME + str(i)
+			screen.deleteWidget( szString )
+			screen.deleteWidget( szString + "Icon" )
+			screen.deleteWidget( szString + "HealthBar" )
+			screen.deleteWidget( szString + "MoveBar" )
+			screen.deleteWidget( szString + "PromoFrame" )
+			screen.deleteWidget( szString + "ActionIcon" )
+			screen.deleteWidget( szString + "Upgrade" )
+		# mode / grouping / filter switch buttons (all recreated by preparePlotListObjects)
+		# NB: the scroll arrows (MINUS/PLUS/UP/DOWN) live in CvMainInterface and are left in place
+		screen.deleteWidget(self.PLE_VIEW_MODE)
+		screen.deleteWidget(self.PLE_GRP_UNITTYPE)
+		screen.deleteWidget(self.PLE_GRP_PROMO)
+		screen.deleteWidget(self.PLE_GRP_UPGRADE)
+		screen.deleteWidget(self.PLE_RESET_FILTERS)
+		screen.deleteWidget(self.PLE_FILTER_CANMOVE)
+		screen.deleteWidget(self.PLE_FILTER_CANTMOVE)
+		screen.deleteWidget(self.PLE_FILTER_NOTWOUND)
+		screen.deleteWidget(self.PLE_FILTER_WOUND)
+		screen.deleteWidget(self.PLE_FILTER_LAND)
+		screen.deleteWidget(self.PLE_FILTER_SEA)
+		screen.deleteWidget(self.PLE_FILTER_AIR)
+		screen.deleteWidget(self.PLE_FILTER_MIL)
+		screen.deleteWidget(self.PLE_FILTER_DOM)
+		screen.deleteWidget(self.PLE_FILTER_OWN)
+		screen.deleteWidget(self.PLE_FILTER_FOREIGN)
+		self.bPLEShowing = False
+# MOD - END - RI - delete all PLE plot widgets so preparePlotListObjects can re-lay them at a new Y
+
 	# prepares the display of the mode, view, grouping, filter  switches
 	def preparePlotListObjects(self, screen):
 		xResolution = self.xResolution
@@ -1077,7 +1116,11 @@ class PLE:
 
 #Adjust of inicial position of small buttons
 		nYOff = 130 + 4
-		if (self.xResolution == 1024):		
+		# MOD - START - RI - lift the PLE switch row by the same 32px as the unit icons (169->201) so it clears the taller HUD with Larger icons
+		if CityScreenOpt.isLargerIcons():
+			nYOff += 32
+		# MOD - END - RI - lift the PLE switch row when Larger icons is active
+		if (self.xResolution == 1024):
 			nXOff = 336 - 12
 		else:	
 			nXOff = 436 - 12

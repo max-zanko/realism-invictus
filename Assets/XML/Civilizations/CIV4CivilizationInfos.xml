@@ -2615,10 +2615,6 @@
 					<BuildingType>BUILDING_MOVIE_COMPANY_AZTEC</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
-					<BuildingType>BUILDING_MONUMENT_MESO_AMERICA</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -9604,10 +9600,6 @@
 					<BuildingType>BUILDING_CASTLE_GREECE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
-					<BuildingType>BUILDING_OBELISK_GREECE</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_CITYSQUARE</BuildingClassType>
 					<BuildingType>BUILDING_CITYSQUARE_GREECE</BuildingType>
 				</Building>
@@ -11572,10 +11564,6 @@
 					<BuildingType>BUILDING_OLMEC_HEAD</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
-					<BuildingType>BUILDING_MONUMENT_MESO_AMERICA</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -13406,10 +13394,6 @@
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BATH</BuildingClassType>
 					<BuildingType>BUILDING_BATH_SOUTH_AMERIKA</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
-					<BuildingType>BUILDING_MONUMENT_MESO_AMERICA</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_HEROIC_EPIC</BuildingClassType>
@@ -20811,8 +20795,12 @@
 					<BuildingType>BUILDING_SOUK</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
+					<BuildingType>BUILDING_OBELISK_TURK</BuildingType>
+				</Building>				
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClassType>
-					<BuildingType>BUILDING_TURKISH_TEMPLE</BuildingType>
+					<BuildingType>BUILDING_TENT_TEMPLE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_IMPERIAL_CULT</BuildingClassType>

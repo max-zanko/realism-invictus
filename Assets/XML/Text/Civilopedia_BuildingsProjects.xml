@@ -154,9 +154,9 @@ Der chinesische Volksglaube l&#228;sst sich von anderen in Asien verbreiteten Gl
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NATIVE_TEMPLE_PEDIA</Tag>
-		<English>[TAB]Animism is the worldview that non-human entities (animals, plants, and inanimate objects or phenomena) possess a spiritual essence.
+		<English>[TAB]A zemi or cemi was a deity or ancestral spirit, and a sculptural object housing the spirit, among the Taíno people of the Caribbean. Cemi'no or Zemi'no is the plural word for the spirits. 
 
-[TAB] Specifically, animism is used in the anthropology of religion as a term for the belief system or cosmology of some indigenous tribal peoples, especially prior to the development and/or infiltration of colonialism and organized religion. </English>
+[TAB] Taíno religion, as recorded by late 15th and 16th century Spaniards, centered on a supreme creator god and a fertility goddess. The creator god is Yúcahu Maórocoti and he governs the growth of the staple food, the cassava. The goddess is Attabeira, who governs water, rivers, and seas. Lesser deities govern natural forces and are also zemis. Boinayel, the Rain Giver, is one such zemi, whose magical tears become rainfall. Spirits of ancestors, also zemis, were highly honored, particularly those of caciques or chiefs. Bones or skulls might be incorporated into sculptural zemis or reliquary urns. Ancestral remains would be housed in shrines and given offerings, such as food. </English>
 		<German>Animist</German>
 	</TEXT>
 	<TEXT>
@@ -4722,4 +4722,10 @@ Riots often occur in reaction to a perceived grievance or out of dissent. Histor
 [TAB] Hubble is the only telescope designed to be maintained in space by astronauts. Five Space Shuttle missions repaired, upgraded, and replaced systems on the telescope, including all five of the main instruments. The fifth mission was initially canceled on safety grounds following the Columbia disaster (2003), but after NASA administrator Michael D. Griffin approved it, the servicing mission was completed in 2009. Hubble completed 30 years of operation in April 2020 and is predicted to last until 2030 to 2040. (from Wikipedia).</English>
 		<German>[TAB] xxx (from Wikipedia).</German>
 	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CARVED_PEDIA</Tag>
+		<English>[TAB] Native American sculpture encompasses a rich tradition that reflects deep cultural beliefs in rhythm, balance, and symmetry. This art form dates back thousands of years, with artifacts such as arrow points and tool designs illustrating exceptional craftsmanship that blends utility with artistic expression. Over time, Native American sculptors have drawn inspiration from their spiritual legends, naturalistic symbols, and emotional experiences, creating works that resonate with both tradition and contemporary themes. Throughout history, various Native American cultures, such as the Hohokam and Fremont, produced decorative items and figurines using materials like bone and clay, depicting both everyday life and significant cultural narratives. (from EBSCO)</English>
+		<German>[TAB] xxx (from Wikipedia).</German>
+	</TEXT>		
+	
 </Civ4GameText>

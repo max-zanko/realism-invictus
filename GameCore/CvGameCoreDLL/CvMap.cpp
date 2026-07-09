@@ -203,6 +203,7 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 	m_iBottomLatitude = std::max(m_iBottomLatitude, -90);
 
 	m_iNextRiverID = 0;
+	m_iNavalReachCacheGen = 0; // MOD - RI - Naval reachability cache generation
 
 	//
 	// set wrapping
@@ -1108,6 +1109,18 @@ void CvMap::incrementNextRiverID()
 {
 	m_iNextRiverID++;
 }
+
+// MOD - START - RI - Naval reachability cache generation (see CvCityAI::AI_hasUsefulNavalDestination)
+int CvMap::getNavalReachGeneration() const
+{
+	return m_iNavalReachCacheGen;
+}
+
+void CvMap::invalidateNavalReachCache()
+{
+	m_iNavalReachCacheGen++;
+}
+// MOD - END - RI - Naval reachability cache generation
 
 
 bool CvMap::isWrapX()

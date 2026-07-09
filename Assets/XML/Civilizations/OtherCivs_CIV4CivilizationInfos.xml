@@ -1222,7 +1222,7 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
-					<BuildingType>BUILDING_WAR_EAGLE_POLE</BuildingType>
+					<BuildingType>BUILDING_TOTEM_POLE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_CARAVANHOUSE</BuildingClassType>
@@ -9049,7 +9049,7 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
-					<BuildingType>BUILDING_SPIRIT_POLE</BuildingType>
+					<BuildingType>BUILDING_TOTEM_POLE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_CITYSQUARE</BuildingClassType>
