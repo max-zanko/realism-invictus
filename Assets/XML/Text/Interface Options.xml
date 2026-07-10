@@ -2536,7 +2536,57 @@
 		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__ICONSIZE_LIST</Tag>
 		<English>Smaller|Normal|Larger</English>
 		<German>Kleiner|Normal|Gr&#246;&#223;er</German>
-	</TEXT>	
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTLABEL_NEWCITYEMPHASIS</Tag>
+		<English>New Cities:</English>
+		<German>Neue St&#228;dte:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__NEWCITYAVOIDUNHAPPY_TEXT</Tag>
+		<English>Start with Avoid Unhappiness</English>
+		<German>Mit "Unzufriedenheit vermeiden" beginnen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__NEWCITYAVOIDUNHAPPY_HOVER</Tag>
+		<English>When checked, cities you found or otherwise acquire start with the "Avoid Unhappiness" governor option turned on.</English>
+		<German>St&#228;dte, die Sie gr&#252;nden oder anderweitig erwerben, beginnen mit aktivierter Statthalter-Option "Unzufriedenheit vermeiden".</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__NEWCITYAVOIDUNHEALTH_TEXT</Tag>
+		<English>Start with Avoid Unhealthiness</English>
+		<German>Mit "Krankheit vermeiden" beginnen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__NEWCITYAVOIDUNHEALTH_HOVER</Tag>
+		<English>When checked, cities you found or otherwise acquire start with the "Avoid Unhealthiness" governor option turned on.</English>
+		<German>St&#228;dte, die Sie gr&#252;nden oder anderweitig erwerben, beginnen mit aktivierter Statthalter-Option "Krankheit vermeiden".</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__NEWCITYAVOIDEPIDEMICS_TEXT</Tag>
+		<English>Start with Avoid Epidemics</English>
+		<German>Mit "Epidemien vermeiden" beginnen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__NEWCITYAVOIDEPIDEMICS_HOVER</Tag>
+		<English>When checked, cities you found or otherwise acquire start with the "Avoid Epidemics" governor option turned on.</English>
+		<German>St&#228;dte, die Sie gr&#252;nden oder anderweitig erwerben, beginnen mit aktivierter Statthalter-Option "Epidemien vermeiden".</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTLABEL_GOVERNOR</Tag>
+		<English>Governor:</English>
+		<German>Statthalter:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__AVOIDEPIDEMICSLIMIT_TEXT</Tag>
+		<English>Max epidemic rate</English>
+		<German>Max. Seuchenquote</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_CITYSCREEN__AVOIDEPIDEMICSLIMIT_HOVER</Tag>
+		<English>The highest epidemic rate your city governors accept, replacing the default derived from your leader. With "Avoid Epidemics" turned on, a city will not grow while growth would push its epidemic rate above this value; in other cities the governor merely becomes reluctant to grow beyond it.</English>
+		<German>Die h&#246;chste Seuchenquote, die Ihre Statthalter akzeptieren; ersetzt den vom Oberhaupt abgeleiteten Standardwert. Mit aktivierter Option "Epidemien vermeiden" w&#228;chst eine Stadt nicht, solange das Wachstum die Seuchenquote &#252;ber diesen Wert heben w&#252;rde; in anderen St&#228;dten wird der Statthalter oberhalb des Werts lediglich wachstumsscheu.</German>
+	</TEXT>
 	<!-- ============ BUG Core Options ============ -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_CORE__SCREENLOGLEVEL_TEXT</Tag>

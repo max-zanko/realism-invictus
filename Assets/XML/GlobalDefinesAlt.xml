@@ -709,4 +709,16 @@
 		<DefineName>FLEXIBLE_DIFFICULTY_MAX_CHANGE_DOWN</DefineName>
 		<iDefineIntVal>-3</iDefineIntVal>
 	</Define>
+	<Define>
+		<DefineName>AI_AID_WEIGHT_UNITCOMBAT_DILUTION</DefineName>
+		<iDefineIntVal>5</iDefineIntVal> <!-- an aid promotion's summed unit-combat mods are divided by this (roughly the number of mainstream combat classes an army meets) when the AI estimates the promotion's strength value -->
+	</Define>
+	<Define>
+		<DefineName>AI_AID_WEIGHT_FS_IMMUNE</DefineName>
+		<iDefineIntVal>5</iDefineIntVal> <!-- flat strength-percent the AI credits an aid promotion for first-strike immunity (cf. K-Mod's 4% per first strike) -->
+	</Define>
+	<Define>
+		<DefineName>AI_AID_WEIGHT_COLLATERAL_PROT_DIVISOR</DefineName>
+		<iDefineIntVal>3</iDefineIntVal> <!-- an aid promotion's collateral damage protection is divided by this when the AI estimates the promotion's strength value -->
+	</Define>
 </Civ4Defines>

@@ -1227,6 +1227,9 @@ enum TaskTypes				// Exposed to Python
 	TASK_RALLY_PLOT,
 	TASK_CLEAR_RALLY_PLOT,
 	TASK_LIBERATE,
+	// MOD - START - RI - Avoid Epidemics Limit
+	TASK_SET_ACCEPTABLE_EPIDEMIC_PERCENT,
+	// MOD - END - RI - Avoid Epidemics Limit
 
 #ifdef _USRDLL
 	NUM_TASK_TYPES

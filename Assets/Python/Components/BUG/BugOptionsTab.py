@@ -273,6 +273,27 @@ class BugOptionsTab:
 		else:
 			self.addMissingOption(screen, labelPanel, name)
 
+	def addNarrowTextEdit (self, screen, labelPanel, controlPanel, name):
+		"""Like addTextEdit, but the edit hugs its content (LAYOUT_SIZE_HMIN)
+		instead of LAYOUT_SIZE_HPREFERREDEXPANDING, so short numeric values
+		don't stretch a full-width box. Label and control go in separate panels
+		(e.g. a two-column layout)."""
+		option = self.getOption(name)
+		if (option is None):
+			self.addMissingOption(screen, labelPanel, name)
+			return
+		label = name + "Label"
+		screen.attachLabel(labelPanel, label, option.getTitle())
+		screen.setControlFlag(label, "CF_LABEL_DEFAULTSIZE")
+		control = name + "Edit"
+		screen.attachEdit(controlPanel, control, str(option.getValue()),
+				self.callbackIFace, "handleBugTextEditChange", name)
+		screen.setToolTip(control, option.getTooltip())
+		screen.setLayoutFlag(control, "LAYOUT_SIZE_HMIN")
+		if not option.isEnabled():
+			screen.setEnabled(control, False)
+		return control
+
 
 	def addDropdown (self, screen, labelPanel, controlPanel, name, spacer, layout, elements, index, callback):
 		option = self.getOption(name)

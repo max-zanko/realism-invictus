@@ -25,6 +25,10 @@
 #include "CyPlot.h"
 #include "CyUnit.h"
 #include "CvEventReporter.h"
+// MOD - START - RI - Avoid Epidemics Limit
+#include "CvMessageControl.h"
+#include "CvBugOptions.h"
+// MOD - END - RI - Avoid Epidemics Limit
 
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLEntityIFaceBase.h"
@@ -4541,6 +4545,10 @@ void CvPlayer::doTurn()
 	}
 
 	setConscriptCount(0);
+
+	// MOD - START - RI - Avoid Epidemics Limit
+	syncAcceptableEpidemicPercent();
+	// MOD - END - RI - Avoid Epidemics Limit
 
 	AI_assignWorkingPlots();
 
@@ -11745,6 +11753,42 @@ void CvPlayer::changeAcceptableEpidemicPercent(int iChange)
 {
 	setAcceptableEpidemicPercent(getAcceptableEpidemicPercent() + iChange);
 }
+
+// MOD - START - RI - Avoid Epidemics Limit
+// Reconcile the active human player's acceptable epidemic percent with the BUG option.
+// Only the owner's machine sends; the value itself is changed via a net task so it
+// stays synchronized in multiplayer.
+void CvPlayer::syncAcceptableEpidemicPercent()
+{
+	if (!isHuman() || getID() != GC.getGameINLINE().getActivePlayer())
+	{
+		return;
+	}
+
+	if (!GC.getGameINLINE().isFinalInitialized())
+	{
+		return;
+	}
+
+	int iLimit = range(getBugOptionINT("CityScreen__AvoidEpidemicsLimit", 0), 0, 100);
+	if (iLimit == getAcceptableEpidemicPercent())
+	{
+		return;
+	}
+
+	CvCity* pRouteCity = getCapitalCity();
+	if (pRouteCity == NULL)
+	{
+		int iLoop;
+		pRouteCity = firstCity(&iLoop);
+	}
+
+	if (pRouteCity != NULL)
+	{
+		CvMessageControl::getInstance().sendDoTask(pRouteCity->getID(), TASK_SET_ACCEPTABLE_EPIDEMIC_PERCENT, iLimit, -1, false, false, false, false);
+	}
+}
+// MOD - END - RI - Avoid Epidemics Limit
 
 
 int CvPlayer::getGlobalEpidemicModifier() const

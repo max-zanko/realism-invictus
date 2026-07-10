@@ -16,6 +16,7 @@ import BugUtil
 import BugCore
 PleOpt = BugCore.game.PLE
 CityScreenOpt = BugCore.game.CityScreen
+MainOpt = BugCore.game.MainInterface
 
 import BugUnitPlot
 
@@ -2093,6 +2094,10 @@ class PLE:
 			y = self.CFG_INFOPANE_Y
 		else:
 			y = self.CFG_INFOPANE_Y2
+		# MOD - START - RI - keep the promo buttons aligned with the info pane when Bigger Lower Right grows the lower-left panel
+		if MainOpt.isBiggerLowerRight():
+			y -= (330 - 188)
+		# MOD - END - RI - track the Bigger Lower Right panel
 		screen.moveItem( szName, PleOpt.getInfoPaneX() + 4 + (self.CFG_INFOPANE_BUTTON_SIZE * (iPromotionCount % self.CFG_INFOPANE_BUTTON_PER_LINE)), \
 								 y + 4 - yOffset + (self.CFG_INFOPANE_BUTTON_SIZE * (iPromotionCount / self.CFG_INFOPANE_BUTTON_PER_LINE)), -0.3 )
 		screen.moveToFront( szName )
@@ -2133,6 +2138,11 @@ class PLE:
 			y = self.CFG_INFOPANE_Y
 		else:
 			y = self.CFG_INFOPANE_Y2
+		# MOD - START - RI - the info/help pane sits over the lower-left HUD panel (MainBottomLeft). Bigger Lower Right grows that
+		# panel from 188 to 330 tall and shifts its content up by the difference, so lift the pane by the same amount to track it.
+		if MainOpt.isBiggerLowerRight():
+			y -= (330 - 188)
+		# MOD - END - RI - track the Bigger Lower Right panel
 		dx = 0
 		if ( CyInterface().isCityScreenUp()):
 			dx = 410

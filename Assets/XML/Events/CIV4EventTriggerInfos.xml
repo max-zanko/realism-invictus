@@ -11410,9 +11410,11 @@
 			<PrereqEvents/>
 			<bPrereqEventPlot>0</bPrereqEventPlot>
 			<OrPreReqs>
-				<PrereqTech>TECH_ANIMAL_HUSBANDRY</PrereqTech>
+				<PrereqTech>TECH_HORSEBACK_RIDING</PrereqTech>
 			</OrPreReqs>
-			<AndPreReqs/>
+			<AndPreReqs>
+				<PrereqTech>TECH_METAL_CASTING</PrereqTech>
+			</AndPreReqs>
 			<ObsoleteTechs>
 				<ObsoleteTech>TECH_CRITICAL_THOUGHT</ObsoleteTech>
 				<ObsoleteTech>TECH_SHIPYARDS</ObsoleteTech>

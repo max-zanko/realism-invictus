@@ -43,26 +43,7 @@ class BugRealismRenderOptionsTab(BugOptionsTab.BugOptionsTab):
 	def __init__(self, screen):
 		BugOptionsTab.BugOptionsTab.__init__(self, "RIRENDER", "Graphics")
 
-	def addNarrowTextEdit(self, screen, labelPanel, controlPanel, name):
-		"""Like addTextEdit, but the edit hugs its content (LAYOUT_SIZE_HMIN)
-		instead of LAYOUT_SIZE_HPREFERREDEXPANDING, so short numeric values
-		don't stretch a full-width box. Label and control go in separate panels
-		(the two-column layout)."""
-		option = self.getOption(name)
-		if (option is None):
-			self.addMissingOption(screen, labelPanel, name)
-			return
-		label = name + "Label"
-		screen.attachLabel(labelPanel, label, option.getTitle())
-		screen.setControlFlag(label, "CF_LABEL_DEFAULTSIZE")
-		control = name + "Edit"
-		screen.attachEdit(controlPanel, control, str(option.getValue()),
-				self.callbackIFace, "handleBugTextEditChange", name)
-		screen.setToolTip(control, option.getTooltip())
-		screen.setLayoutFlag(control, "LAYOUT_SIZE_HMIN")
-		if not option.isEnabled():
-			screen.setEnabled(control, False)
-		return control
+	# addNarrowTextEdit moved to the BugOptionsTab base class (shared with other tabs).
 
 	def _indent(self, screen, parent, name):
 		"""Returns a VBox indented from the parent's left edge by INDENT (a mix

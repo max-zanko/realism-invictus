@@ -531,6 +531,9 @@ public:
 	int getAcceptableEpidemicPercent() const; // Exposed to Python
 	void setAcceptableEpidemicPercent(int iNewValue); // Exposed to Python
 	void changeAcceptableEpidemicPercent(int iNewValue); // Exposed to Python
+	// MOD - START - RI - Avoid Epidemics Limit
+	void syncAcceptableEpidemicPercent();
+	// MOD - END - RI - Avoid Epidemics Limit
 
 	int getGlobalEpidemicModifier() const;
 	void setGlobalEpidemicModifier(int iNewValue);

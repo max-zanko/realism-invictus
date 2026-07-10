@@ -77,28 +77,7 @@ class BugGeneralOptionsTab(BugOptionsTab.BugOptionsTab):
 #		self.addCheckbox(screen, panel, "BUFFY__WarningsDawnOfMan")
 #		self.addCheckbox(screen, panel, "BUFFY__WarningsSettings")
 
-	def addNarrowTextEdit(self, screen, labelPanel, controlPanel, name):
-		# Like addTextEdit, but the edit box hugs its content (LAYOUT_SIZE_HMIN)
-		# instead of stretching full width, so short numeric values get a tight
-		# box. Mirrors BugRealismRenderOptionsTab.addNarrowTextEdit; the option is
-		# type="string" so partial input while typing never crashes the setter
-		# (the DLL validates the text and reverts nonsense to the engine default).
-		# Label and edit go in separate panels (two column layout) so they line up.
-		option = self.getOption(name)
-		if (option is None):
-			self.addMissingOption(screen, labelPanel, name)
-			return
-		label = name + "Label"
-		screen.attachLabel(labelPanel, label, option.getTitle())
-		screen.setControlFlag(label, "CF_LABEL_DEFAULTSIZE")
-		control = name + "Edit"
-		screen.attachEdit(controlPanel, control, str(option.getValue()),
-				self.callbackIFace, "handleBugTextEditChange", name)
-		screen.setToolTip(control, option.getTooltip())
-		screen.setLayoutFlag(control, "LAYOUT_SIZE_HMIN")
-		if not option.isEnabled():
-			screen.setEnabled(control, False)
-		return control
+	# addNarrowTextEdit moved to the BugOptionsTab base class (shared with other tabs).
 
 	def createPlotTooltipPanel(self, screen, panel):
 		# Tile (plot) hover help tunables, formerly the GlobalDefines

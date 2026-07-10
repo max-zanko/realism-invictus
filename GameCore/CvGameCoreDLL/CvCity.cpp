@@ -26,6 +26,10 @@
 #include "CvDLLEntityIFaceBase.h"
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvEventReporter.h"
+// MOD - START - RI - New City Emphasis
+#include "CvMessageControl.h"
+#include "CvBugOptions.h"
+// MOD - END - RI - New City Emphasis
 
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      10/02/09                                jdog5000      */
@@ -381,6 +385,31 @@ void CvCity::init(int iID, PlayerTypes eOwner, PlayerTypes eHighestCulturePlayer
 	}
 
 	AI_init();
+
+	// MOD - START - RI - New City Emphasis
+	// Turn on the "avoid" toggles chosen in the BUG options for cities acquired by the
+	// active human player. Sent as the same net task the governor buttons send, so the
+	// emphasize state stays synchronized in multiplayer.
+	if (GC.getGameINLINE().isFinalInitialized())
+	{
+		if (isHuman() && (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer()))
+		{
+			// MOD - START - RI - Avoid Epidemics Limit
+			kOwner.syncAcceptableEpidemicPercent();
+			// MOD - END - RI - Avoid Epidemics Limit
+			for (iI = 0; iI < GC.getNumEmphasizeInfos(); iI++)
+			{
+				CvEmphasizeInfo& kEmphasize = GC.getEmphasizeInfo((EmphasizeTypes)iI);
+				if ((kEmphasize.isAvoidUnhappy() && getBugOptionBOOL("CityScreen__NewCityAvoidUnhappy", false))
+					|| (kEmphasize.isAvoidUnhealth() && getBugOptionBOOL("CityScreen__NewCityAvoidUnhealth", false))
+					|| (kEmphasize.isAvoidEpidemics() && getBugOptionBOOL("CityScreen__NewCityAvoidEpidemics", false)))
+				{
+					CvMessageControl::getInstance().sendDoTask(getID(), TASK_SET_EMPHASIZE, iI, -1, true, false, false, false);
+				}
+			}
+		}
+	}
+	// MOD - END - RI - New City Emphasis
 }
 
 
@@ -1442,6 +1471,12 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 	case TASK_SET_EMPHASIZE:
 		AI_setEmphasize(((EmphasizeTypes)iData1), bOption);
 		break;
+
+	// MOD - START - RI - Avoid Epidemics Limit
+	case TASK_SET_ACCEPTABLE_EPIDEMIC_PERCENT:
+		GET_PLAYER(getOwnerINLINE()).setAcceptableEpidemicPercent(range(iData1, 0, 100));
+		break;
+	// MOD - END - RI - Avoid Epidemics Limit
 
 	case TASK_CHANGE_SPECIALIST:
 		alterSpecialistCount(((SpecialistTypes)iData1), iData2);

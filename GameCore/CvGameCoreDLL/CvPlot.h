@@ -595,6 +595,11 @@ public:
 	void changeAidSuppliedByImprovement(ImprovementTypes eImprovement, bool bApply);
 	// MOD - END - Aid
 
+	// MOD - START - RI - Fort Aid AI
+	int AI_improvementAidStrengthEstimate(const CvUnit* pUnit) const;
+	bool isAdjacentTeamCity(TeamTypes eTeam) const;
+	// MOD - END - RI - Fort Aid AI
+
 	// Script data needs to be a narrow string for pickling in Python
 	CvString getScriptData() const;																											// Exposed to Python
 	void setScriptData(const char* szNewValue);																					// Exposed to Python

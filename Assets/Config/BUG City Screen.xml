@@ -136,8 +136,24 @@
 			<!-- Production Popup by EmperorFool -->
 			<option id="ProductionPopupTrainCivilianUnitsForever" key="Production Popup Train Civilian Units Forever" dll="1" 
 					type="boolean" default="False" get="isProductionPopupTrainCivilianUnitsForever"/>
-			<option id="ProductionPopupTrainMilitaryUnitsForever" key="Production Popup Train Military Units Forever" dll="1" 
+			<option id="ProductionPopupTrainMilitaryUnitsForever" key="Production Popup Train Military Units Forever" dll="1"
 					type="boolean" default="True" get="isProductionPopupTrainMilitaryUnitsForever"/>
+
+			<!-- New City Emphasis by Realism Invictus -->
+			<!-- No dll= attribute: that triggers BULL-DLL version detection
+			     (gc.isBull), which RI's DLL fails, disabling the control. -->
+			<option id="NewCityAvoidUnhappy" key="New City Avoid Unhappy"
+					type="boolean" default="False"/>
+			<option id="NewCityAvoidUnhealth" key="New City Avoid Unhealth"
+					type="boolean" default="False"/>
+			<option id="NewCityAvoidEpidemics" key="New City Avoid Epidemics"
+					type="boolean" default="False"/>
+
+			<!-- Avoid Epidemics Limit by Realism Invictus -->
+			<!-- String, not int: the text edit stores raw input without parsing
+			     (no crash on partial input); the DLL converts and clamps it. -->
+			<option id="AvoidEpidemicsLimit" key="Avoid Epidemics Limit"
+					type="string" default="0"/>
 		</section>
 	</options>
 </mod>

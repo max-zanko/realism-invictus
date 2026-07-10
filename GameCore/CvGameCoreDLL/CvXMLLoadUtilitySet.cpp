@@ -946,6 +946,9 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	for (int i=0; i < GC.getNumPromotionInfos(); ++i)
 	{
 		GC.getPromotionInfo((PromotionTypes)i).cacheRelations();
+		// MOD - START - RI - Fort Aid AI
+		GC.getPromotionInfo((PromotionTypes)i).cacheAIAidWeight();
+		// MOD - END - RI - Fort Aid AI
 	}
 
 	// MOD - START - Congestion

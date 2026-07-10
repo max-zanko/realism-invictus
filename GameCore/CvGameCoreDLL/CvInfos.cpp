@@ -2438,6 +2438,9 @@ m_bSpecial(false),
 // MOD - START - Temporary Promotions
 m_bTemporary(false),
 // MOD - END - Temporary Promotions
+// MOD - START - RI - Fort Aid AI
+m_iAIAidWeight(0),
+// MOD - END - RI - Fort Aid AI
 // MOD - START - RI - Promotions Affect Power
 m_iPowerModifier(0),
 // MOD - END - RI - Promotions Affect Power
@@ -2874,6 +2877,40 @@ bool CvPromotionInfo::isTemporary() const
 {
 	return m_bTemporary;
 }
+
+// MOD - START - RI - Fort Aid AI
+int CvPromotionInfo::getAIAidWeight() const
+{
+	return m_iAIAidWeight;
+}
+
+// Strength-percent estimate of this promotion's combat effects that the AI's strength sums cannot see:
+// opponent-conditional unit-combat mods (diluted, since only some opponents trigger them), first-strike
+// immunity, and collateral damage protection. Granted first strikes are deliberately NOT counted here --
+// the strength sums already credit them via the 4%/2% first-strike fudge. Non-strength effects
+// (withdrawal, healing, visibility, intercept, barbarian-only mods) are ignored.
+// Called from the post-load pass in CvXMLLoadUtilitySet alongside cacheRelations().
+void CvPromotionInfo::cacheAIAidWeight()
+{
+	int iWeight = 0;
+
+	int iCombatModTotal = 0;
+	for (int iI = 0; iI < GC.getNumUnitCombatInfos(); iI++)
+	{
+		iCombatModTotal += getUnitCombatModifierPercent(iI);
+	}
+	iWeight += iCombatModTotal / std::max(1, GC.getDefineINT("AI_AID_WEIGHT_UNITCOMBAT_DILUTION"));
+
+	if (isImmuneToFirstStrikes())
+	{
+		iWeight += GC.getDefineINT("AI_AID_WEIGHT_FS_IMMUNE");
+	}
+
+	iWeight += getCollateralDamageProtection() / std::max(1, GC.getDefineINT("AI_AID_WEIGHT_COLLATERAL_PROT_DIVISOR"));
+
+	m_iAIAidWeight = std::max(0, iWeight);
+}
+// MOD - END - RI - Fort Aid AI
 
 // MOD - START - RI - Promotions Affect Power
 int CvPromotionInfo::getPowerModifier() const

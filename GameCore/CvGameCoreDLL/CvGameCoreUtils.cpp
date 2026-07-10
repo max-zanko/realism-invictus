@@ -2930,7 +2930,12 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 			{
 				iDefenceCount++;
 				if (pLoopUnit->canDefend(pToPlot))
+				{
 					iDefenceMod += pLoopUnit->noDefensiveBonus() ? 0 : pToPlot->defenseModifier(eTeam, false);
+					// MOD - START - RI - Fort Aid AI
+					iDefenceMod += pToPlot->AI_improvementAidStrengthEstimate(pLoopUnit); // fort aid works for any eligible unit, even noDefensiveBonus ones
+					// MOD - END - RI - Fort Aid AI
+				}
 				else
 					iDefenceMod -= 100; // we don't want to be here.
 
@@ -2952,6 +2957,9 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 					{
 						iAttackCount++;
 						iFromDefenceMod += pLoopUnit->noDefensiveBonus() ? 0 : pFromPlot->defenseModifier(eTeam, false);
+						// MOD - START - RI - Fort Aid AI
+						iFromDefenceMod += pFromPlot->AI_improvementAidStrengthEstimate(pLoopUnit); // attacking out of a fort keeps its aid promotions
+						// MOD - END - RI - Fort Aid AI
 
 						if (!pFromPlot->isCity())
 						{

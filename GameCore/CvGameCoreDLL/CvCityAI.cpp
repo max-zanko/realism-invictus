@@ -8717,6 +8717,23 @@ int CvCityAI::AI_getImprovementValue(CvPlot* pPlot, ImprovementTypes eImprovemen
 {
 	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE()); // K-Mod
 
+	// MOD - START - RI - Fort Aid AI
+	// Team-agnostic fort aid makes an acts-as-city defensive improvement next to one of our cities a
+	// ready-made staging tile for an assault on it; never propose one there. Note this also means
+	// existing ring-1 Celtic fortified monasteries get replaced by ordinary economic improvements.
+	{
+		const CvImprovementInfo& kImprovementInfo = GC.getImprovementInfo(eImprovement);
+		if (kImprovementInfo.isActsAsCity() && kImprovementInfo.getDefenseModifier() > 0 && pPlot->isAdjacentTeamCity(getTeam()))
+		{
+			if (peBestBuild != NULL)
+			{
+				*peBestBuild = NO_BUILD;
+			}
+			return 0;
+		}
+	}
+	// MOD - END - RI - Fort Aid AI
+
 	// first check if the improvement is valid on this plot
 	// this also allows us work out whether or not the improvement will remove the plot feature...
 	int iBestTempBuildValue = 0;

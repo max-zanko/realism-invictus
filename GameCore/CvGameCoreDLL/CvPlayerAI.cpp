@@ -14960,6 +14960,18 @@ int CvPlayerAI::AI_localDefenceStrength(const CvPlot* pDefencePlot, TeamTypes eD
 						// actually, the value of first strikes is non-trivial to calculate... but we should so /something/ to take them into account.
 						iUnitStr *= 100 + 4 * pLoopUnit->firstStrikes() + 2 * pLoopUnit->chanceFirstStrikes();
 						iUnitStr /= 100;
+						// MOD - START - RI - Fort Aid AI
+						// fort aid promotions (unit-combat mods, first-strike immunity, collateral protection)
+						// are invisible to currEffectiveStr; credit them the same way first strikes are credited above
+						{
+							int iAidWeight = (bAtTarget ? pDefencePlot : pLoopPlot)->AI_improvementAidStrengthEstimate(pLoopUnit);
+							if (iAidWeight > 0)
+							{
+								iUnitStr *= 100 + iAidWeight;
+								iUnitStr /= 100;
+							}
+						}
+						// MOD - END - RI - Fort Aid AI
 						if (pLoopUnit->isFort() && GET_PLAYER((PlayerTypes)getID()).getCurrentEra() < 3)
 						{
 							iUnitStr *= 10;
@@ -15040,6 +15052,19 @@ int CvPlayerAI::AI_localAttackStrength(const CvPlot* pTargetPlot, TeamTypes eAtt
 						// first strikes. (see comments in AI_localDefenceStrength... although, maybe 5% would be better here?)
 						iUnitStr *= 100 + 4 * pLoopUnit->firstStrikes() + 2 * pLoopUnit->chanceFirstStrikes();
 						iUnitStr /= 100;
+						// MOD - START - RI - Fort Aid AI
+						// units attack from the plot they stand on and keep fort aid during combat,
+						// but only if they don't have to move first (aid promotions drop on leaving the plot)
+						if (std::max(std::abs(iDX), std::abs(iDY)) <= 1)
+						{
+							int iAidWeight = pLoopPlot->AI_improvementAidStrengthEstimate(pLoopUnit);
+							if (iAidWeight > 0)
+							{
+								iUnitStr *= 100 + iAidWeight;
+								iUnitStr /= 100;
+							}
+						}
+						// MOD - END - RI - Fort Aid AI
 						//
 						if (pLoopUnit->collateralDamage() > 0)
 						{

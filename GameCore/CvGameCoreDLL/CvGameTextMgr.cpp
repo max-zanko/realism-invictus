@@ -302,7 +302,7 @@ void CvGameTextMgr::setResearchStr(CvWString& szString, PlayerTypes ePlayer)
 {
 	CvWString szTempBuffer;
 
-	szString = gDLL->getText("TXT_KEY_MISC_RESEARCH_STRING", getColoredTechName(GET_PLAYER(ePlayer).getCurrentResearch()).GetCString());
+	szString = gDLL->getText("TXT_KEY_MISC_RESEARCH_STRING", GC.getTechInfo(GET_PLAYER(ePlayer).getCurrentResearch()).getTextKeyWide());
 
 	if (GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getTechCount(GET_PLAYER(ePlayer).getCurrentResearch()) > 0)
 	{
@@ -430,7 +430,7 @@ void CvGameTextMgr::setMinimizePopupHelp(CvWString& szString, const CvPopupInfo 
 		eCivic = ((CivicTypes)(info.getData2()));
 		if (eCivic != NO_CIVIC)
 		{
-			szString += gDLL->getText("TXT_KEY_MINIMIZED_CHANGE_CIVIC", getColoredCivicName(eCivic).GetCString());
+			szString += gDLL->getText("TXT_KEY_MINIMIZED_CHANGE_CIVIC", getColoredText("COLOR_CIVIC_TEXT", GC.getCivicInfo(eCivic).getDescription()).GetCString());
 		}
 		break;
 	}
@@ -8060,6 +8060,11 @@ CvWString CvGameTextMgr::getColoredImprovementName(ImprovementTypes eImprovement
 CvWString CvGameTextMgr::getColoredSpecialistName(SpecialistTypes eSpecialist) const
 {
 	return CvWString::format(SETCOLR L"<link=literal>%s</link>" ENDCOLR, TEXT_COLOR("COLOR_SPECIALIST_TEXT"), GC.getSpecialistInfo(eSpecialist).getDescription());
+}
+
+CvWString CvGameTextMgr::getColoredText(const char* szColorType, const wchar* szText) const
+{
+	return CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR(szColorType), szText);
 }
 // MOD - END - RI
 

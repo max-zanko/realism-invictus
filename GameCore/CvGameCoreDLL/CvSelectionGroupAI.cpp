@@ -665,6 +665,20 @@ int CvSelectionGroupAI::AI_sumStrength(const CvPlot* pAttackedPlot, DomainTypes 
 				iUnitStr *= 100 + 4 * pLoopUnit->firstStrikes() + 2 * pLoopUnit->chanceFirstStrikes();
 				iUnitStr /= 100;
 
+				// MOD - START - RI - Fort Aid AI
+				// fort aid stays active when defending our plot or attacking out of it, but is lost
+				// if we must move before fighting (multi-turn targets)
+				if (pAttackedPlot == NULL || stepDistance(plot()->getX_INLINE(), plot()->getY_INLINE(), pAttackedPlot->getX_INLINE(), pAttackedPlot->getY_INLINE()) <= 1)
+				{
+					int iAidWeight = plot()->AI_improvementAidStrengthEstimate(pLoopUnit);
+					if (iAidWeight > 0)
+					{
+						iUnitStr *= 100 + iAidWeight;
+						iUnitStr /= 100;
+					}
+				}
+				// MOD - END - RI - Fort Aid AI
+
 				if (bCountCollateral && pLoopUnit->collateralDamage() > 0)
 				{
 					int iPossibleTargets = pLoopUnit->collateralDamageMaxUnits();

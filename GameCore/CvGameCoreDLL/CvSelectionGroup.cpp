@@ -3574,7 +3574,13 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 						// been preferred above; if the unit we're about to send is the only one left that can
 						// actually take the city and its odds are weak, hold it and stop the assault this turn --
 						// winning the fight is worthless if the sole unit that can capture dies winning it. AI only.
+						// Exempt lemmings (attack-at-any-odds is their contract, e.g. rebel slaves) and
+						// barbarians (they fight with whatever spawned for them, not with built stacks --
+						// like every other composition gate; hopeless barb stack targeting is already gated
+						// at the move level in AI_attackCityMove).
 						if (!isHuman() && pDestPlot->isCity()
+							&& getHeadUnit()->AI_getUnitAIType() != UNITAI_ATTACK_CITY_LEMMING
+							&& !GET_PLAYER(getOwnerINLINE()).isBarbarian()
 							&& pBestAttackUnit->canAttack() && !pBestAttackUnit->isNoCapture()
 							&& pBestAttackUnit->combatLimit() >= 100
 							&& iAttackOdds < GC.getDefineINT("AI_CITY_ASSAULT_LAST_CAPTURER_MIN_ODDS"))

@@ -26,16 +26,19 @@ class BugCityScreenOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addSpacer(screen, left, "CityScreen1")
 		self.createHurryDetailPanel(screen, left)
 		self.addSpacer(screen, left, "CityScreen2")
+		self.createNewCityEmphasisPanel(screen, left)
+		self.addSpacer(screen, left, "CityScreen3")
+		self.createProductionQueuePanel(screen, left) # was middle; swapped with the Governor group (2 lines out for 3 in leaves the middle column one line shorter, matching the extra line New Cities added on the left)
+
 		self.createBuildingActualEffectsPanel(screen, middle) # was left
-		#self.addSpacer(screen, left, "CityScreen3")
-		self.createGreatPersonBarPanel(screen, left)
 		self.addSpacer(screen, middle, "CityScreen4") # was left
-		self.createProductionQueuePanel(screen, middle) # was left
-		self.addSpacer(screen, middle, "CityScreen4") 
-		self.createProductionSelectorPanel(screen, middle) 
-		
+		self.createProductionSelectorPanel(screen, middle)
+		self.addSpacer(screen, middle, "CityScreen5")
+		self.createGovernorPanel(screen, middle)
+
 		#self.createCityBarPanel(screen, right)
-		#self.addSpacer(screen, right, "CityScreen6")
+		self.createGreatPersonBarPanel(screen, right) # was left
+		self.addSpacer(screen, right, "CityScreen6")
 		self.createMiscellaneousPanel(screen, right)
 		
 	def createRawYieldsPanel(self, screen, panel):
@@ -119,6 +122,45 @@ class BugCityScreenOptionsTab(BugOptionsTab.BugOptionsTab):
 		# EF: Airport Icons option is on Map tab
 		###self.addCheckbox(screen, right, "CityBar__AirportIcons")
 		
+	def createNewCityEmphasisPanel(self, screen, panel):
+		self.addLabel(screen, panel, "NewCityEmphasis", "New Cities:")
+		self.addCheckbox(screen, panel, "CityScreen__NewCityAvoidUnhappy")
+		self.addCheckbox(screen, panel, "CityScreen__NewCityAvoidUnhealth")
+		self.addCheckbox(screen, panel, "CityScreen__NewCityAvoidEpidemics")
+
+	def createGovernorPanel(self, screen, panel):
+		# Lives at the bottom of the MIDDLE page column, swapped there with the
+		# Production Queue group (2 lines): all three columns sit at the height
+		# budget, and the left one runs a line over it with a 3-line group, so
+		# the swap must shed a net line from the left. One extra row in a column
+		# forces the vertical scrollbar (which then forces the horizontal one).
+		self.addLabel(screen, panel, "Governor", "Governor:")
+		# The edit control has a hard ~180px engine-side minimum width (not in
+		# the theme - Civ4Theme_Edit.thm says 64px - and it survives HMIN and
+		# LAYOUT_LEFT cages, so it comes from the EXE's attachEdit). Stack the
+		# edit UNDER its label in a left-aligned row so the label|edit sum can
+		# not widen this page column past its other content. Attached inline
+		# (not via addNarrowTextEdit) so the label lands ABOVE the row: widgets
+		# stack in attach order, and the row must be attached after the label.
+		name = "CityScreen__AvoidEpidemicsLimit"
+		option = self.getOption(name)
+		if (option is None):
+			self.addMissingOption(screen, panel, name)
+		else:
+			label = name + "Label"
+			screen.attachLabel(panel, label, option.getTitle())
+			screen.setControlFlag(label, "CF_LABEL_DEFAULTSIZE")
+			row = "GovernorRow"
+			screen.attachHBox(panel, row)
+			screen.setLayoutFlag(row, "LAYOUT_LEFT")
+			control = name + "Edit"
+			screen.attachEdit(row, control, str(option.getValue()),
+					self.callbackIFace, "handleBugTextEditChange", name)
+			screen.setToolTip(control, option.getTooltip())
+			screen.setLayoutFlag(control, "LAYOUT_SIZE_HMIN")
+			if not option.isEnabled():
+				screen.setEnabled(control, False)
+
 	def createMiscellaneousPanel(self, screen, panel):
 		self.addLabel(screen, panel, "Misc", "Miscellaneous:")
 		self.addCheckbox(screen, panel, "MiscHover__BaseCommerce")

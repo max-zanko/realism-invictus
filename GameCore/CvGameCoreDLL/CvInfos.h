@@ -688,6 +688,10 @@ public:
 	// MOD - START - Temporary Promotions
 	bool isTemporary() const;
 	// MOD - END - Temporary Promotions
+	// MOD - START - RI - Fort Aid AI
+	int getAIAidWeight() const;		// crude strength-percent estimate of combat effects invisible to currEffectiveStr
+	void cacheAIAidWeight();
+	// MOD - END - RI - Fort Aid AI
 	// MOD - START - RI - Promotions Affect Power
 	int getPowerModifier() const;				// Exposed to Python
 	// MOD - END - RI - Promotions Affect Power
@@ -809,6 +813,9 @@ protected:
 	// MOD - START - Temporary Promotions
 	bool m_bTemporary;
 	// MOD - END - Temporary Promotions
+	// MOD - START - RI - Fort Aid AI
+	int m_iAIAidWeight;
+	// MOD - END - RI - Fort Aid AI
 	// MOD - START - RI - Promotions Affect Power
 	int m_iPowerModifier;
 	// MOD - END - RI - Promotions Affect Power

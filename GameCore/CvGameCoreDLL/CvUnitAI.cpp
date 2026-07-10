@@ -13215,6 +13215,15 @@ int CvUnitAI::AI_getPlotDefendersNeeded(CvPlot* pPlot, int iExtra)
 
 	iNeeded += (iDefense + 25) / 50;
 
+	// MOD - START - RI - Fort Aid AI
+	// aid-supplying strongpoints are force multipliers; garrison them when contested
+	// (the quiet-interior gate below still zeroes this in peaceful territory)
+	if (pPlot->AI_improvementAidStrengthEstimate(this) > 0)
+	{
+		iNeeded++;
+	}
+	// MOD - END - RI - Fort Aid AI
+
 	if (iNeeded == 0)
 	{
 		return 0;
@@ -16100,6 +16109,9 @@ bool CvUnitAI::AI_safety()
 						int iValue = (iCount * 100);
 
 						iValue += pLoopPlot->defenseModifier(getTeam(), false);
+						// MOD - START - RI - Fort Aid AI
+						iValue += pLoopPlot->AI_improvementAidStrengthEstimate(this);
+						// MOD - END - RI - Fort Aid AI
 
 						// K-Mod
 						iValue += (bEnemyTerritory ? !isEnemy(pLoopPlot->getTeam(), pLoopPlot) : pLoopPlot->getTeam() == getTeam()) ? 30 : 0;
@@ -17077,6 +17089,10 @@ bool CvUnitAI::AI_goToTargetCity(int iFlags, int iMaxPathTurns, CvCity* pTargetC
 								if( iPathTurns <= iMaxPathTurns )
 								{
 									iValue = std::max(0, (pAdjacentPlot->defenseModifier(getTeam(), false) + 100));
+									// MOD - START - RI - Fort Aid AI
+									// a fort adjacent to the target city is a prime assault base: aid keeps working when we attack out of it
+									iValue += pAdjacentPlot->AI_improvementAidStrengthEstimate(this);
+									// MOD - END - RI - Fort Aid AI
 
 									if (!(pAdjacentPlot->isRiverCrossing(directionXY(pAdjacentPlot, pTargetCity->plot()))))
 									{
@@ -22157,7 +22173,11 @@ bool CvUnitAI::AI_fortTerritory(bool bCanal, bool bAirbase)
 		{
 			if (pLoopPlot->getOwnerINLINE() == getOwnerINLINE()) // XXX team???
 			{
-				if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT)
+				// MOD - START - RI - Fort Aid AI
+				// team-agnostic fort aid makes a fort next to one of our cities a ready-made
+				// staging tile for an assault on that city - never build one there
+				if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT && !pLoopPlot->isAdjacentTeamCity(getTeam()))
+				// MOD - END - RI - Fort Aid AI
 				{
 					int iValue = 0;
 					iValue += bCanal ? kOwner.AI_getPlotCanalValue(pLoopPlot) : 0;
@@ -27118,6 +27138,25 @@ int CvUnitAI::AI_getWeightedOdds(CvPlot* pPlot, bool bPotentialEnemy)
 		iAdjustedOdds -= (100 - iOdds) * pPlot->defenseModifier(pDefender->getTeam(), false) / (getDomainType() == DOMAIN_SEA ? 100 : 300);
 	}
 
+	// MOD - START - RI - Fort Aid AI
+	// prefer luring an aided garrison out over storming it (the aid itself is already in iOdds)
+	{
+		int iDefenderAid = pPlot->AI_improvementAidStrengthEstimate(pDefender);
+		if (iDefenderAid > 0)
+		{
+			iAdjustedOdds -= (100 - iOdds) * iDefenderAid / 300;
+		}
+
+		// if our attacker enjoys fort aid where it stands but must move before striking,
+		// iOdds was computed with promotions it will have lost by combat time - deflate accordingly
+		int iAttackerAid = pAttacker->plot()->AI_improvementAidStrengthEstimate(pAttacker);
+		if (iAttackerAid > 0 && stepDistance(pAttacker->getX_INLINE(), pAttacker->getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) > 1)
+		{
+			iAdjustedOdds -= iOdds * (100 - iOdds) * iAttackerAid / 10000;
+		}
+	}
+	// MOD - END - RI - Fort Aid AI
+
 	// adjust the odds up if the enemy is wounded. We want to attack them now before they heal.
 	iAdjustedOdds += iOdds * (100 - iOdds) * pDefender->getDamage() / (100 * pDefender->maxHitPoints());
 	// adjust the odds down if our attacker is wounded - but only if healing is viable.
@@ -27700,7 +27739,10 @@ bool CvUnitAI::AI_choke(int iRange, bool bDefensive, int iFlags)
 				{
 					FAssert(pLoopPlot->getWorkingCity()->getTeam() == pLoopPlot->getTeam());
 					//int iValue = (bDefensive ? pLoopPlot->defenseModifier(getTeam(), false) : -15);
-					int iValue = bDefensive ? pLoopPlot->defenseModifier(getTeam(), false) - 15 : 0; // K-Mod
+					//int iValue = bDefensive ? pLoopPlot->defenseModifier(getTeam(), false) - 15 : 0; // K-Mod
+					// MOD - START - RI - Fort Aid AI
+					int iValue = bDefensive ? pLoopPlot->defenseModifier(getTeam(), false) + pLoopPlot->AI_improvementAidStrengthEstimate(this) - 15 : 0;
+					// MOD - END - RI - Fort Aid AI
 					if (pLoopPlot->getBonusType(getTeam()) != NO_BONUS)
 					{
 						iValue = GET_PLAYER(pLoopPlot->getOwnerINLINE()).AI_bonusVal(pLoopPlot->getBonusType(), 0);
@@ -27717,7 +27759,10 @@ bool CvUnitAI::AI_choke(int iRange, bool bDefensive, int iFlags)
 
 					if (iValue > 0)
 					{
-						iValue *= (bDefensive ? 25 : 50) + iPercentDefensive * pLoopPlot->defenseModifier(getTeam(), false) / 100;
+						//iValue *= (bDefensive ? 25 : 50) + iPercentDefensive * pLoopPlot->defenseModifier(getTeam(), false) / 100;
+						// MOD - START - RI - Fort Aid AI
+						iValue *= (bDefensive ? 25 : 50) + iPercentDefensive * (pLoopPlot->defenseModifier(getTeam(), false) + pLoopPlot->AI_improvementAidStrengthEstimate(this)) / 100;
+						// MOD - END - RI - Fort Aid AI
 
 						if (bDefensive)
 						{

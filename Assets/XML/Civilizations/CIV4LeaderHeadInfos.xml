@@ -13,7 +13,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ABBAS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ABBAS</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -631,7 +631,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ABD_AL_RAHMAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ABD_AL_RAHMAN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -1242,7 +1242,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ABDELKADER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ABDELKADER</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -1853,7 +1853,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ABRAHAM_LINCOLN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ABRAHAM_LINCOLN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>9</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -2469,7 +2469,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ACAMAPICHTLI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ACAMAPICHTLI</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -3079,7 +3079,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ADOLF_HITLER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ADOLF_HITLER</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>6</iPeaceWeightRand>
@@ -3699,7 +3699,7 @@
 			<Civilopedia>TXT_KEY_LEADER_AFONSO_HENRIQUES_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_AFONSO_HENRIQUES</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -4318,7 +4318,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_AGUEYBANA</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -4927,7 +4927,7 @@
 			<Civilopedia>TXT_KEY_LEADER_AHMAD_AL_MANSUR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_AHMAD_AL_MANSUR</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>10</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -5538,7 +5538,7 @@
 			<Civilopedia>TXT_KEY_LEADER_AHUITZOTL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_AHUITZOTL</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -6148,7 +6148,7 @@
 			<Civilopedia>TXT_KEY_LEADER_AKBAR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_AKBAR</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>7</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -6734,7 +6734,7 @@
 			<Civilopedia>TXT_KEY_LEADER_AKHENATON_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_AKHENATON</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -7351,7 +7351,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ALARIC_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ALARIC_II</ArtDefineTag>
 			<iWonderConstructRand>15</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -7946,7 +7946,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ALEXANDER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ALEXANDER</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>8</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -8553,7 +8553,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ALEXANDERII_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ALEXANDERII</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -9160,7 +9160,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ALEXIS_I_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ALEXIS_I</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -9778,7 +9778,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ALFONSO_X_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ALFONSO_X</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -10392,7 +10392,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ALFRED_THE_GREAT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ALFRED_THE_GREAT</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -11003,7 +11003,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ALMISH_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ALMISH</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -11611,7 +11611,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ANDREW_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ANDREW_II</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -12231,7 +12231,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ALP_ARSLAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ALP_ARSLAN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -12869,7 +12869,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ANDRES_SANTA_CRUZ_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ANDRES_SANTA_CRUZ</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -13483,7 +13483,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ANDRONICUS_CONTOSTEPHANUS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ANDRONICUS_CONTOSTEPHANUS</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -14086,7 +14086,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ARGISHTI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ARGISHTI</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -14702,7 +14702,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ARPAD_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ARPAD</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -15309,7 +15309,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ASHIKAGA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ASHIKAGA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -15936,7 +15936,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ASKIA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ASKIA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -16547,7 +16547,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ASOKA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ASOKA</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>0</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -17174,7 +17174,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ATTILA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ATTILA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>6</iPeaceWeightRand>
@@ -17786,7 +17786,7 @@
 			<Civilopedia>TXT_KEY_LEADER_AUGUSTUS_CAESAR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_AUGUSTUS</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -18393,7 +18393,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BAIBARS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BAIBARS</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>0</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>3</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -19011,7 +19011,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BALDWIN_I_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BALDWIN_I</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>3</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -19628,7 +19628,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_BANTU</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>0</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -20243,7 +20243,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BARBARIAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BARBARIAN_2</ArtDefineTag>
 			<iWonderConstructRand>0</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>0</iPeaceWeightRand>
@@ -20451,7 +20451,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BARBAROSSA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BARBAROSSA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -21065,7 +21065,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BASIL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BASIL</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -21672,7 +21672,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BELA_IV_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BELA_IV</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -22292,7 +22292,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BENITO_JUAREZ_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BENITO_JUAREZ</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -22911,7 +22911,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_BENIN</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>0</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -23526,7 +23526,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BENITO_MUSSOLINI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BENITO_MUSSOLINI</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>6</iPeaceWeightRand>
@@ -24146,7 +24146,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BILGE_KHAGAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BILGE_KHAGAN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -24755,7 +24755,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BILQUIS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BILQUIS</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -25374,7 +25374,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BIRGER_JARL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BIRGER_JARL</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -25986,7 +25986,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BISMARCK_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BISMARCK</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -26602,7 +26602,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BOHDAN_KHMELNYTSKY_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BOHDAN_KHMELNYTSKY</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -27214,7 +27214,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BOHEMOND_I_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BOHEMOND_I</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -27821,7 +27821,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BOLESLAW_I_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BOLESLAW_I</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -28428,7 +28428,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BOLESLAW_III_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BOLESLAW_III</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -29035,7 +29035,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BONIAK_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BONIAK</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -29645,7 +29645,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BOUDICA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BOUDICA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -30206,7 +30206,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BRENNUS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BRENNUS</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -30813,7 +30813,7 @@
 			<Civilopedia>TXT_KEY_LEADER_BRIAN_BORU_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_BRIAN_BORU</ArtDefineTag>
 			<iWonderConstructRand>15</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -31424,7 +31424,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CAO_CAO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CAO_CAO</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>6</iPeaceWeightRand>
@@ -32042,7 +32042,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CARLOS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CARLOS</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>6</iPeaceWeightRand>
@@ -32660,7 +32660,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CASIMIR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CASIMIR</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -33275,7 +33275,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CATHERINE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CATHERINE</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>0</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -33886,7 +33886,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CETSHWAYO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CETSHWAYO</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -34495,7 +34495,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CHANDRAGUPTA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CHANDRAGUPTA</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -35122,7 +35122,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CHANDRAGUPTA_MAURYA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CHANDRAGUPTA_MAURYA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -35745,7 +35745,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CHARLES_FLANDERS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CHARLES_FLANDERS</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -36365,7 +36365,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CHARLES_III_SPAIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CHARLES_III_SPAIN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -36992,7 +36992,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CHARLES_XIV_JOHN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CHARLES_XIV_JOHN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -37630,7 +37630,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CHARLEMAGNE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CHARLEMAGNE</ArtDefineTag>
 			<iWonderConstructRand>15</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -38218,7 +38218,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CHIANG_KAI_SHEK_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CHIANG_KAI_SHEK</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -38836,7 +38836,7 @@
 			<Civilopedia>TXT_KEY_LEADER_WINSTON_CHURCHILL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CHURCHILL</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -39451,7 +39451,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CHRISTIAN_IV_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CHRISTIAN_IV</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -40062,7 +40062,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CONTINENTAL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CONTINENTAL</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -40679,7 +40679,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_CUNHAMBEBE</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -41288,7 +41288,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CYRUS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CYRUS</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -41915,7 +41915,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DANIEL_OF_HALYCH_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DANIEL_OF_HALYCH</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -42533,7 +42533,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DAOZONG_LIAO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DAOZONG_LIAO</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -43145,7 +43145,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DARIUS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DARIUS</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -43764,7 +43764,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DAVID_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DAVID</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -44387,7 +44387,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DAVID_I_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DAVID_I</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -44996,7 +44996,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DAVID_IV_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DAVID_IV</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -45603,7 +45603,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DE_GAULLE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DE_GAULLE</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -46219,7 +46219,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DEMETRIUS_OF_BACTRIA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DEMETRIUS_OF_BACTRIA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -46839,7 +46839,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DINGANE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DINGANE</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -47452,7 +47452,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DIOCLETIAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DIOCLETIAN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -48068,7 +48068,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DURRANI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DURRANI</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -48679,7 +48679,7 @@
 			<Civilopedia>TXT_KEY_LEADER_EAMON_DE_VALERA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_EAMON_DE_VALERA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -49299,7 +49299,7 @@
 			<Civilopedia>TXT_KEY_LEADER_EDWARD_LONGSHANKS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_EDWARD_LONGSHANKS</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -49910,7 +49910,7 @@
 			<Civilopedia>TXT_KEY_LEADER_EL_HADJ_UMAR_TALL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_EL_HADJ_UMAR_TALL</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -50521,7 +50521,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ELISSA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ELISSA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -51130,7 +51130,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ELIZABETH_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ELIZABETH</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -51745,7 +51745,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KOXINGA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KOXINGA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -52361,7 +52361,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ENRICO_DANDOLO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ENRICO_DANDOLO</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -52991,7 +52991,7 @@
 			<Civilopedia>TXT_KEY_LEADER_EUMATHIOS_PHILOKALES_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_EUMATHIOS_PHILOKALES</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -53594,7 +53594,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FERDINAND_III_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FERDINAND_III</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -54204,7 +54204,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FERDINAND_MARIA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FERDINAND_MARIA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -54824,7 +54824,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FERRY_III_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FERRY_III</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -55440,7 +55440,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FLORIS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FLORIS</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -56016,7 +56016,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FRANCESCO_MOLIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FRANCESCO_MOLIN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -56635,7 +56635,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FRANCISCO_MORAZAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FRANCISCO_MORAZAN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>8</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -57258,7 +57258,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FRANCO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FRANCO</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -57885,7 +57885,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FREDERICK_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FREDERICK</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -58509,7 +58509,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FREDERICK_III_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FREDERICK_III</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -59131,7 +59131,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FREDERICK_WILLIAM_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FREDERICK_WILLIAM</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -59751,7 +59751,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FRIEDRICH_HOHENSTAUFEN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FRIEDRICH_HOHENSTAUFEN</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -60358,7 +60358,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GAMAL_ABDEL_NASSER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GAMAL_ABDEL_NASSER</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -60989,7 +60989,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GANDHI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GANDHI</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>2</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -61571,7 +61571,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GEBRE_MESQEL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GEBRE_MESQEL</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>2</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -62186,7 +62186,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GENGHIS_KHAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GENGHIS_KHAN</ArtDefineTag>
 			<iWonderConstructRand>0</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>8</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -62790,7 +62790,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GENSERIC_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GENSERIC</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -63391,7 +63391,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GEORGE_II_RAKOCZY_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GEORGE_II_RAKOCZY</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -64008,7 +64008,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_GERONIMO</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -64615,7 +64615,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GOJONG_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GOJONG</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -65228,7 +65228,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GONGMIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GONGMIN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -65842,7 +65842,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_GUARANI_CHIEF</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -66460,7 +66460,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GUIDO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GUIDO</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -67069,7 +67069,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GUSTAV_ADOLF_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GUSTAV_ADOLF_II</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -67684,7 +67684,7 @@
 			<Civilopedia>TXT_KEY_LEADER_GUSTAV_VASA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GUSTAV_VASA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -68299,7 +68299,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HABIB_BOURGUIBA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HABIB_BOURGUIBA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -68920,7 +68920,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_HAIDA_CHIEF</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -69525,7 +69525,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HAILE_SELASSIE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HAILE_SELASSIE</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -70115,7 +70115,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HAMMURABI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HAMMURABI</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -70711,7 +70711,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HANNIBAL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HANNIBAL</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -71324,7 +71324,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HANNO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HANNO</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -71945,7 +71945,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HARUN_AL_RASHID_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HARUN_AL_RASHID</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -72563,7 +72563,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HATSHEPSUT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HATSHEPSUT</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -73176,7 +73176,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HAYAM_WURUK_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HAYAM_WURUK</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -73787,7 +73787,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HENRI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HENRI</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>4</iPeaceWeightRand>
@@ -74407,7 +74407,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HENRY_V_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HENRY_V</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>8</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -75019,7 +75019,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_HIAWATHA</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>7</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -75628,7 +75628,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HIDEYOSHI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HIDEYOSHI</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -76239,7 +76239,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HIROHITO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HIROHITO</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -76854,7 +76854,7 @@
 			<Civilopedia>TXT_KEY_LEADER_HUAYNA_CAPAC_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_HUAYNA_CAPAC</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>8</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -77465,7 +77465,7 @@
 			<Civilopedia>TXT_KEY_LEADER_FRAN_DIVO_GUNDULIC_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_GUNDULIC</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -78072,7 +78072,7 @@
 			<Civilopedia>TXT_KEY_LEADER_IBN_SAUD_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_IBN_SAUD</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -78703,7 +78703,7 @@
 			<Civilopedia>TXT_KEY_LEADER_IOANNIS_METAXAS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_IOANNIS_METAXAS</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -79314,7 +79314,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ISABELLA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ISABELLA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -79928,7 +79928,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ISKANDAR_MUDA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ISKANDAR_MUDA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>3</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -80539,7 +80539,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ISLAM_III_GIRAY_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ISLAM_III_GIRAY</ArtDefineTag>
 			<iWonderConstructRand>0</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -81144,7 +81144,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ISMAIL_SAMANI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ISMAIL_SAMANI</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -81751,7 +81751,7 @@
 			<Civilopedia>TXT_KEY_LEADER_IVAN_III_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_IVAN_III</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -82367,7 +82367,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JADWIGA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JADWIGA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>0</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -82974,7 +82974,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JAHANGIR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JAHANGIR</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -83560,7 +83560,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JAMES_IV_SCOTLAND_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JAMES_IV_SCOTLAND</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>0</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -84171,7 +84171,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JAMES_K_POLK_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JAMES_K_POLK</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>7</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -84791,7 +84791,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JAYAVARMAN_VII_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JAYAVARMAN_VII</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -85414,7 +85414,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JOAO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JOAO</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -86026,7 +86026,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JOHAN_DE_WITT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JOHAN_DE_WITT</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -86654,7 +86654,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JOHN_GEORGE_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JOHN_GEORGE_II</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -87272,7 +87272,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JOHN_II_KOMNENOS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JOHN_II_KOMNENOS</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -87892,7 +87892,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JOHN_SOBIESKI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JOHN_SOBIESKI</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -88504,7 +88504,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JOSEPH_PILSUDSKI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JOSEPH_PILSUDSKI</ArtDefineTag>
 			<iWonderConstructRand>15</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -89124,7 +89124,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JUAN_JOSE_DE_AUSTRIA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JUAN_JOSE_DE_AUSTRIA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -89738,7 +89738,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JULIUS_CAESAR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JULIUS_CAESAR</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -90354,7 +90354,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JUSTINIAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_JUSTINIAN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>8</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -90957,7 +90957,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KAHINA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KAHINA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -91573,7 +91573,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KAK_TILIW_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KAK_TILIW</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -92181,7 +92181,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KANGXI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KANGXI</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -92797,7 +92797,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KARIKALA_CHOLA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KARIKALA_CHOLA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -93428,7 +93428,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KARL_X_GUSTAV_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KARL_X_GUSTAV</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -94044,7 +94044,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KHORLOOGIIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KHORLOOGIIN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -94660,7 +94660,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KILIJ_ARSLAN_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KILIJ_ARSLAN_II</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -95269,7 +95269,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KIM_IL_SUNG_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KIM_IL_SUNG</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -95876,7 +95876,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KONRAD_ADENAUER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KONRAD_ADENAUER</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -96500,7 +96500,7 @@
 			<Civilopedia>TXT_KEY_LEADER_IMPERIAL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_IMPERIAL</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -97120,7 +97120,7 @@
 			<Civilopedia>TXT_KEY_LEADER_INCAROCA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_INCAROCA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -97732,7 +97732,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KORNILY_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KORNILY</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -98344,7 +98344,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KRISHNADEVARAYA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KRISHNADEVARAYA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -98930,7 +98930,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KRISHNA_RAJA_WADIYAR_IV_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KRISHNA_RAJA_WADIYAR_IV</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>0</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -99516,7 +99516,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KUBLAI_KHAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KUBLAI_KHAN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>0</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -100133,7 +100133,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_KUCHUM</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -100742,7 +100742,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KULOTHUNGA_CHOLA_I_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KULOTHUNGA_CHOLA_I</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -101369,7 +101369,7 @@
 			<Civilopedia>TXT_KEY_LEADER_KULOTHUNGA_CHOLA_III_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_KULOTHUNGA_CHOLA_III</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -101992,7 +101992,7 @@
 			<Civilopedia>TXT_KEY_LEADER_LADY_XOC_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_LADY_XOC</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>7</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -102600,7 +102600,7 @@
 			<Civilopedia>TXT_KEY_LEADER_LENIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_LENIN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -103215,7 +103215,7 @@
 			<Civilopedia>TXT_KEY_LEADER_LEO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_LEO</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -103818,7 +103818,7 @@
 			<Civilopedia>TXT_KEY_LEADER_LEOPOLD_VI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_LEOPOLD_VI</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -104432,7 +104432,7 @@
 			<Civilopedia>TXT_KEY_LEADER_LLYWELYN_THE_GREAT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_LLYWELYN_THE_GREAT</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -105039,7 +105039,7 @@
 			<Civilopedia>TXT_KEY_LEADER_LOUIS_I_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_LOUIS_I</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -105655,7 +105655,7 @@
 			<Civilopedia>TXT_KEY_LEADER_LOUIS_IX_THE_SAINT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_LOUIS_IX_THE_SAINT</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>4</iPeaceWeightRand>
@@ -106279,7 +106279,7 @@
 			<Civilopedia>TXT_KEY_LEADER_LOUISXIV_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_LOUIS_XIV</ArtDefineTag>
 			<iWonderConstructRand>50</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -106890,7 +106890,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MAHMUD_GHAZNI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MAHMUD_GHAZNI</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -107508,7 +107508,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MAHMUD_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MAHMUD_II</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>7</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -108121,7 +108121,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MALIK_SHAH_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MALIK_SHAH</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -108734,7 +108734,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MANDUKHAI_KHATUN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MANDUKHAI_KHATUN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -109346,7 +109346,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MANNERHEIM_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MANNERHEIM</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -109949,7 +109949,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MANSA_MUSA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MANSA_MUSA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -110564,7 +110564,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MARCUS_AURELIUS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MARCUS_AURELIUS</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -111184,7 +111184,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MARIA_THERESA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MARIA_THERESA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -111802,7 +111802,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MASSINISSA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MASSINISSA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -112413,7 +112413,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MATEI_BASARAB_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MATEI_BASARAB</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -113025,7 +113025,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MATTHIAS_CORVINUS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MATTHIAS_CORVINUS</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -113645,7 +113645,7 @@
 			<Civilopedia>TXT_KEY_LEADER_CHINESE_LEADER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_CHINESE_LEADER</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -114263,7 +114263,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MEHMED_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MEHMED</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -114880,7 +114880,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MEHMED_IV_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MEHMED_IV</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -115493,7 +115493,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MEHMET_ALIPASHA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MEHMET_ALIPASHA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -116108,7 +116108,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_MEMBERTOU</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -116717,7 +116717,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MENELIK_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MENELIK_II</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -117324,7 +117324,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MENTEWAB_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MENTEWAB</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -117947,7 +117947,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MIKLOS_HORTHY_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MIKLOS_HORTHY</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -118567,7 +118567,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MINAMOTO_NO_YORITOMO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MINAMOTO_NO_YORITOMO</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -119194,7 +119194,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MING_YONGLE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MING_YONGLE</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -119814,7 +119814,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MITHRIDATES_I_PARTHIA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MITHRIDATES_I_PARTHIA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>4</iPeaceWeightRand>
@@ -120421,7 +120421,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MITHRIDATES_VI_EUPATOR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MITHRIDATES_VI_EUPATOR</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -121032,7 +121032,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MONTEZUMA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MONTEZUMA</ArtDefineTag>
 			<iWonderConstructRand>0</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -121642,7 +121642,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MOSHOESHOE_I_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MOSHOESHOE_I</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -122260,7 +122260,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MUAWIYAH_I_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MUAWIYAH_I</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -122874,7 +122874,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ABU_BAKR_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ABU_BAKR_II</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -123485,7 +123485,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MUHAMMAD_OF_GHOR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MUHAMMAD_OF_GHOR</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -124095,7 +124095,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MUSTAFA_KEMAL_ATATURK_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MUSTAFA_KEMAL_ATATURK</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -124712,7 +124712,7 @@
 			<Civilopedia>TXT_KEY_LEADER_MUTSUHITO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_MUTSUHITO</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -125327,7 +125327,7 @@
 			<Civilopedia>TXT_KEY_LEADER_NADER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_NADER</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -125945,7 +125945,7 @@
 			<Civilopedia>TXT_KEY_LEADER_NAPOLEON_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_NAPOLEON</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>6</iPeaceWeightRand>
@@ -126565,7 +126565,7 @@
 			<Civilopedia>TXT_KEY_LEADER_NAPOLEON_III_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_NAPOLEON_III</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -127191,7 +127191,7 @@
 			<Civilopedia>TXT_KEY_LEADER_NELSON_MANDELA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_NELSON_MANDELA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>2</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -127777,7 +127777,7 @@
 			<Civilopedia>TXT_KEY_LEADER_NEZAHUALCOYOTL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_NEZAHUALCOYOTL</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -128391,7 +128391,7 @@
 			<Civilopedia>TXT_KEY_LEADER_NICOLAS_COTONER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_NICOLAS_COTONER</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -128998,7 +128998,7 @@
 			<Civilopedia>TXT_KEY_LEADER_NYATSIMBA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_NYATSIMBA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -129612,7 +129612,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_OCEANIAN</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -130221,7 +130221,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ODA_NOBUNAGA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ODA_NOBUNAGA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -130836,7 +130836,7 @@
 			<Civilopedia>TXT_KEY_LEADER_OGEDEI_KHAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_OGEDEI_KHAN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -131452,7 +131452,7 @@
 			<Civilopedia>TXT_KEY_LEADER_OLIVER_CROMWELL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_OLIVER_CROMWELL</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -132063,7 +132063,7 @@
 			<Civilopedia>TXT_KEY_LEADER_OZ_BEG_KHAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_OZ_BEG_KHAN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -132675,7 +132675,7 @@
 			<Civilopedia>TXT_KEY_LEADER_OTTO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_OTTO</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -133270,7 +133270,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PACAL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PACAL</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -133878,7 +133878,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PACHACUTI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PACHACUTI</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -134489,7 +134489,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PARAMESWARA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PARAMESWARA</ArtDefineTag>
 			<iWonderConstructRand>5</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -135114,7 +135114,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_PATAGONIAN_LONKO</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -135723,7 +135723,7 @@
 			<Civilopedia>TXT_KEY_LEADER_DOM_PEDRO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_DOM_PEDRO</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -136339,7 +136339,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PELJIDIIN_GENDEN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PELJIDIIN_GENDEN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>7</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -136959,7 +136959,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PER_ALBIN_HANSSON_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PER_ALBIN_HANSSON</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>0</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -137575,7 +137575,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PERICLES_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PERICLES</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -138195,7 +138195,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PETER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PETER</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>6</iPeaceWeightRand>
@@ -138817,7 +138817,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PHILIP_II_AUGUSTUS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PHILIP_II_AUGUSTUS</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -139424,7 +139424,7 @@
 			<Civilopedia>TXT_KEY_LEADER_POPE_ALEXANDER_BORGIA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_POPE_ALEXANDER_BORGIA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -140039,7 +140039,7 @@
 			<Civilopedia>TXT_KEY_LEADER_INNOCENT_X_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_INNOCENT_X</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -140646,7 +140646,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PRESTER_JOHN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PRESTER_JOHN</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>2</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -141218,7 +141218,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PRITHVIRAJ_CHAUHAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PRITHVIRAJ_CHAUHAN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -141841,7 +141841,7 @@
 			<Civilopedia>TXT_KEY_LEADER_PTOLEMY_SOTER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_PTOLEMY_SOTER</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -142452,7 +142452,7 @@
 			<Civilopedia>TXT_KEY_LEADER_QIN_SHI_HUANG_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_QIN_SHI_HUANG</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -143063,7 +143063,7 @@
 			<Civilopedia>TXT_KEY_LEADER_RAGNAR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_RAGNAR</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -143664,7 +143664,7 @@
 			<Civilopedia>TXT_KEY_LEADER_RAMESSES_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_RAMESSES</ArtDefineTag>
 			<iWonderConstructRand>50</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -144283,7 +144283,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_RANGATIRA</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -144898,7 +144898,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_RAONI</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -145505,7 +145505,7 @@
 			<Civilopedia>TXT_KEY_LEADER_REZA_SHAH_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_REZA_SHAH</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -146132,7 +146132,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ROBERT_THE_BRUCE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ROBERT_THE_BRUCE</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -146743,7 +146743,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ROGER_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ROGER_II</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -147348,7 +147348,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ROOSEVELT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_FRANKLIN_ROOSEVELT</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -147968,7 +147968,7 @@
 			<Civilopedia>TXT_KEY_LEADER_THEODORE_ROOSEVELT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_THEODORE_ROOSEVELT</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>0</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -148588,7 +148588,7 @@
 			<Civilopedia>TXT_KEY_LEADER_THEODORIC_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_THEODORIC</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -149180,7 +149180,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SALADIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SALADIN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -149794,7 +149794,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SAM_HOUSTON_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SAM_HOUSTON</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -150414,7 +150414,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SANTA_ANNA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SANTA_ANNA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -151034,7 +151034,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SEJONG_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SEJONG</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -151668,7 +151668,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SELEUCUS_NICATOR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SELEUCUS_NICATOR</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>3</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -152279,7 +152279,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SEONGJONG_JOSEON_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SEONGJONG_JOSEON</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -152913,7 +152913,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SEONDEOK_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SEONDEOK</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -153548,7 +153548,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_SEQUOYAH</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -154162,7 +154162,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SHAKA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SHAKA</ArtDefineTag>
 			<iWonderConstructRand>5</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -154763,7 +154763,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SHAMAMUN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SHAMAMUN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -155366,7 +155366,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SHARIF_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SHARIF</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -155985,7 +155985,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SHIVAJI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SHIVAJI</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -156604,7 +156604,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SIGURD_THE_CRUSADER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SIGURD_THE_CRUSADER</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -157210,7 +157210,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_SITTING_BULL</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -157819,7 +157819,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SONG_HUIZONG_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SONG_HUIZONG</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>2</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -158431,7 +158431,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SPEARTHROWER_OWL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SPEARTHROWER_OWL</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -159039,7 +159039,7 @@
 			<Civilopedia>TXT_KEY_LEADER_JOSEF_STALIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_STALIN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>5</iPeaceWeightRand>
@@ -159654,7 +159654,7 @@
 			<Civilopedia>TXT_KEY_LEADER_STEFAN_NEMANJA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_STEFAN_NEMANJA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -160261,7 +160261,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ISTVAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ISTVAN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -160868,7 +160868,7 @@
 			<Civilopedia>TXT_KEY_LEADER_STEFEN_BATHORY_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_STEFEN_BATHORY</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -161475,7 +161475,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SULEIMAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SULEIMAN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -162113,7 +162113,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SUKARNO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SUKARNO</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -162753,7 +162753,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SULTAN_AGUNG_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SULTAN_AGUNG</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -163391,7 +163391,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SUN_QUAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SUN_QUAN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -163994,7 +163994,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SUN_YAT_SEN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SUN_YAT_SEN</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -164620,7 +164620,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SUNDIATA_KEITA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SUNDIATA_KEITA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -165227,7 +165227,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SURYAVARMAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SURYAVARMAN</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -165843,7 +165843,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_SWAHILI</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>0</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -166460,7 +166460,7 @@
 			<Civilopedia>TXT_KEY_LEADER_SYNGMAN_RHEE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_SYNGMAN_RHEE</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -167071,7 +167071,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TAEJO_WANGKON_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TAEJO_WANGKON</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -167684,7 +167684,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TAHARQA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TAHARQA</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -168294,7 +168294,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TAMIM_ZIRID_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TAMIM_ZIRID</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -168908,7 +168908,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TANG_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TANG</ArtDefineTag>
 			<iWonderConstructRand>25</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -169515,7 +169515,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TEWODROS_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TEWODROS_II</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>5</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -170134,7 +170134,7 @@
 			<Civilopedia>TXT_KEY_LEADER_THEMISTOCLES_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_THEMISTOCLES</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -170745,7 +170745,7 @@
 			<Civilopedia>TXT_KEY_LEADER_THEODORE_GABRAS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_THEODORE_GABRAS</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -171348,7 +171348,7 @@
 			<Civilopedia>TXT_KEY_LEADER_THOMAS_JEFFERSON_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_THOMAS_JEFFERSON</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>1</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -171971,7 +171971,7 @@
 			<Civilopedia>TXT_KEY_LEADER_THOROS_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_THOROS_II</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -172578,7 +172578,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TIGRANES_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TIGRANES</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -173194,7 +173194,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TIMUR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TIMUR</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -173810,7 +173810,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TIPU_SULTAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TIPU_SULTAN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -174433,7 +174433,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TIRIDATES_I_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TIRIDATES_I</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -175049,7 +175049,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TIRIDATES_III_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TIRIDATES_III</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -175669,7 +175669,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TLACAELEL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TLACAELEL</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>7</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -176279,7 +176279,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TOGHTEKIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TOGHTEKIN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -176882,7 +176882,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TOKUGAWA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TOKUGAWA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -177509,7 +177509,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TRAJAN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TRAJAN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>4</iPeaceWeightRand>
@@ -178125,7 +178125,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TUPAC_AMARU_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TUPAC_AMARU_II</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -178736,7 +178736,7 @@
 			<Civilopedia>TXT_KEY_LEADER_TUPACINCA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_TUPACINCA</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -179347,7 +179347,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ULUGHBEG_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ULUGHBEG</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -179958,7 +179958,7 @@
 			<Civilopedia>TXT_KEY_LEADER_UMAR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_UMAR</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>-1</iBaseAttitude>
 			<iBasePeaceWeight>0</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -180577,7 +180577,7 @@
 			<Civilopedia>TXT_KEY_LEADER_POPE_URBAN_II_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_POPE_URBAN_II</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -181184,7 +181184,7 @@
 			<Civilopedia>TXT_KEY_LEADER_VASILE_LUPU_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_VASILE_LUPU</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -181796,7 +181796,7 @@
 			<Civilopedia>TXT_KEY_LEADER_VERCINGETORIX_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_VERCINGETORIX</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -182360,7 +182360,7 @@
 			<Civilopedia>TXT_KEY_LEADER_VICTORIA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_VICTORIA</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>6</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -182996,7 +182996,7 @@
 			<Civilopedia>TXT_KEY_LEADER_VLADIMIR_II_MONOMAKH_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_VLADIMIR_II_MONOMAKH</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -183604,7 +183604,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_WAR_CHIEF</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>2</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -184214,7 +184214,7 @@
 			<ArtDefineTag>ART_DEF_LEADER_WAHUNSENACAWH</ArtDefineTag>
 			<bIsFortOwner>1</bIsFortOwner>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>4</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -184844,7 +184844,7 @@
 			<Civilopedia>TXT_KEY_LEADER_WASHINGTON_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_WASHINGTON</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>8</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -185483,7 +185483,7 @@
 			<Civilopedia>TXT_KEY_LEADER_WEN_OF_SUI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_WEN_OF_SUI</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>4</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>2</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -186099,7 +186099,7 @@
 			<Civilopedia>TXT_KEY_LEADER_WILLEM_VAN_ORANJE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_WILLEM_VAN_ORANJE</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -186715,7 +186715,7 @@
 			<Civilopedia>TXT_KEY_LEADER_WUDI_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_WUDI</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -187327,7 +187327,7 @@
 			<Civilopedia>TXT_KEY_LEADER_XIAO_OF_QIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_XIAO_OF_QIN</ArtDefineTag>
 			<iWonderConstructRand>30</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>4</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -187945,7 +187945,7 @@
 			<Civilopedia>TXT_KEY_LEADER_YUSUF_IBN_TASHFIN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_YUSUF_IBN_TASHFIN</ArtDefineTag>
 			<iWonderConstructRand>10</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>0</iBaseAttitude>
 			<iBasePeaceWeight>1</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>
@@ -188567,7 +188567,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ZARA_YAQOB_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_LEADER_ZARA_YAQOB</ArtDefineTag>
 			<iWonderConstructRand>20</iWonderConstructRand>
-			<iAcceptableEpidemicPercent>5</iAcceptableEpidemicPercent>
+			<iAcceptableEpidemicPercent>3</iAcceptableEpidemicPercent>
 			<iBaseAttitude>2</iBaseAttitude>
 			<iBasePeaceWeight>6</iBasePeaceWeight>
 			<iPeaceWeightRand>3</iPeaceWeightRand>

@@ -1714,6 +1714,12 @@ void CvDLLWidgetData::doEmphasize(CvWidgetDataStruct &widgetDataStruct)
 
 	if (pHeadSelectedCity != NULL)
 	{
+		// MOD - START - RI - Avoid Epidemics Limit
+		if (GC.getEmphasizeInfo((EmphasizeTypes)widgetDataStruct.m_iData1).isAvoidEpidemics())
+		{
+			GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).syncAcceptableEpidemicPercent();
+		}
+		// MOD - END - RI - Avoid Epidemics Limit
 		GC.getGameINLINE().selectedCitiesGameNetMessage(GAMEMESSAGE_DO_TASK, TASK_SET_EMPHASIZE, widgetDataStruct.m_iData1, -1, !(pHeadSelectedCity->AI_isEmphasize((EmphasizeTypes)(widgetDataStruct.m_iData1))));
 	}
 }
@@ -4927,7 +4933,7 @@ void CvDLLWidgetData::parseEmphasizeHelp(CvWidgetDataStruct &widgetDataStruct, C
 			CvWString szTempBuffer;
 
 			int iLimit = GET_PLAYER(pHeadSelectedCity->getOwnerINLINE()).getAcceptableEpidemicPercent();
-			szTempBuffer.Format(SETCOLR L"Limit: %d%% %c" ENDCOLR, TEXT_COLOR("COLOR_LIGHT_GREY"), iLimit, gDLL->getSymbolID(EPIDEMIC_START_CHAR));
+			szTempBuffer.Format(SETCOLR L"Limit: %d %c" ENDCOLR, TEXT_COLOR("COLOR_LIGHT_GREY"), iLimit, gDLL->getSymbolID(EPIDEMIC_START_CHAR));	// MOD - RI - Avoid Epidemics Limit - dropped the misleading % sign (the value is the unitless "epidemic rate")
 			szBuffer.append(NEWLINE);
 			szBuffer.append(szTempBuffer);
 		}

@@ -10119,8 +10119,6 @@ void CvPlot::removeAidSuppliedByImprovement(ImprovementTypes eImprovement)
 void CvPlot::changeAidSuppliedByImprovement(ImprovementTypes eImprovement, bool bApply)
 {
 	const CvImprovementInfo& kImprovementInfo = GC.getImprovementInfo(eImprovement);
-	TeamTypes eTeam = getTeam();
-	int iNumAidInfos = GC.getNumAidInfos();
 
 	for (int iI = 0; iI < kImprovementInfo.getNumAidTypes(); iI++)
 	{
@@ -10140,16 +10138,62 @@ void CvPlot::changeAidSuppliedByImprovement(ImprovementTypes eImprovement, bool 
 		}
 
 		// Apply aid to all teams
-		for (iI = 0; iI < MAX_TEAMS; iI++)
+		// MOD - START - RI - Fort Aid AI (fix: inner loop reused iI, so only the first aid type was ever applied)
+		for (int iJ = 0; iJ < MAX_TEAMS; iJ++)
 		{
-			if (GET_TEAM((TeamTypes)iI).isAlive())
+			if (GET_TEAM((TeamTypes)iJ).isAlive())
 			{
-				changeAidSuppliedFromPlot((TeamTypes)iI, eLoopAid, iChange);
+				changeAidSuppliedFromPlot((TeamTypes)iJ, eLoopAid, iChange);
 			}
 		}
+		// MOD - END - RI - Fort Aid AI
 	}
 }
 // MOD - END - Aid
+
+// MOD - START - RI - Fort Aid AI
+// Strength-percent worth of improvement-supplied aid promotions pUnit holds or would receive when
+// fighting ON this plot. Uses the same acquisition test as the aid system itself, so tech gates and
+// unit-combat eligibility are honored exactly. Team-agnostic by design, like the aid itself.
+int CvPlot::AI_improvementAidStrengthEstimate(const CvUnit* pUnit) const
+{
+	ImprovementTypes eImprovement = getImprovementType();
+	if (eImprovement == NO_IMPROVEMENT)
+	{
+		return 0;
+	}
+
+	int iTotal = 0;
+	const CvImprovementInfo& kImprovementInfo = GC.getImprovementInfo(eImprovement);
+	for (int iI = 0; iI < kImprovementInfo.getNumAidTypes(); iI++)
+	{
+		const CvAidInfo& kAidInfo = GC.getAidInfo((AidTypes)kImprovementInfo.getAidTypes(iI));
+		for (int iJ = 0; iJ < kAidInfo.getNumPromotions(); iJ++)
+		{
+			PromotionTypes eAidPromotion = (PromotionTypes)kAidInfo.getPromotions(iJ);
+			if (pUnit->isHasPromotion(eAidPromotion) || pUnit->canAcquirePromotion(eAidPromotion, false, true))
+			{
+				iTotal += GC.getPromotionInfo(eAidPromotion).getAIAidWeight();
+			}
+		}
+	}
+
+	return iTotal;
+}
+
+bool CvPlot::isAdjacentTeamCity(TeamTypes eTeam) const
+{
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iI);
+		if (pAdjacentPlot != NULL && pAdjacentPlot->isCity() && pAdjacentPlot->getTeam() == eTeam)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+// MOD - END - RI - Fort Aid AI
 
 
 // MOD - START - Fort indexing

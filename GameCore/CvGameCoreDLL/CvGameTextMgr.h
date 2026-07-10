@@ -150,6 +150,7 @@ public:
 	CvWString getColoredBuildingClassName(BuildingClassTypes eBuildingClass) const;
 	CvWString getColoredImprovementName(ImprovementTypes eImprovement) const;
 	CvWString getColoredSpecialistName(SpecialistTypes eSpecialist) const;
+	CvWString getColoredText(const char* szColorType, const wchar* szText) const; // colour only, no link (for status readouts where a link would be spurious)
 	// MOD - END - RI
 	void setTerrainHelp(CvWStringBuffer &szBuffer, TerrainTypes eTerrain, bool bCivilopediaText = false);
 	void setFeatureHelp(CvWStringBuffer &szBuffer, FeatureTypes eFeature, bool bCivilopediaText = false);
