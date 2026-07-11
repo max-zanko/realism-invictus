@@ -9716,94 +9716,113 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 	// MOD - START - Relation Caching
 	//	Building Happiness
 	// MOD - START - Advanced Building Prerequisites (Civic)
-	for (int iRel = 0; iRel < kCivic.getNumRelatedBuildingClasses(); iRel++)
+	// MOD - START - RI - Civic building effect chain grouping
+	// Buildings in a replacement chain (e.g. Printing Press -> Newspaper -> TV Station) can't be
+	// active simultaneously, so a civic effect shared by the whole chain is a single per-city
+	// effect. Group chain members with the same change value into one "A / B / C" line.
 	{
-		BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kCivic.getRelatedBuildingClasses(iRel);
+		bool bActiveCiv = (bPlayerContext && NO_PLAYER != GC.getGameINLINE().getActivePlayer());
+		int iNumRelated = kCivic.getNumRelatedBuildingClasses();
 
-		if (kCivic.getBuildingHappinessChanges(eLoopBuildingClass) != 0)
+		for (int iPass = 0; iPass < 2; iPass++) // 0 = happiness, 1 = health
 		{
-			if (bPlayerContext && NO_PLAYER != GC.getGameINLINE().getActivePlayer())
-			{
-				BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationBuildings(eLoopBuildingClass);
-				if (NO_BUILDING != eBuilding)
-				{
-					szHelpText.append(NEWLINE);
-/************************************************************************************************/
-/* UNOFFICIAL_PATCH                       08/28/09                            jdog5000          */
-/*                                                                                              */
-/* Bugfix                                                                                       */
-/************************************************************************************************/
-/* original bts code
-					szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", kCivic.getBuildingHappinessChanges(eLoopBuildingClass), ((kCivic.getBuildingHappinessChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)), GC.getBuildingInfo(eBuilding).getTextKeyWide()));
-*/
-					// Use absolute value with unhappy face
-					szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", abs(kCivic.getBuildingHappinessChanges(eLoopBuildingClass)), ((kCivic.getBuildingHappinessChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)), GC.getBuildingInfo(eBuilding).getTextKeyWide()));
-/************************************************************************************************/
-/* UNOFFICIAL_PATCH                        END                                                  */
-/************************************************************************************************/
-				}
-			}
-			else
-			{
-				szHelpText.append(NEWLINE);
-/************************************************************************************************/
-/* UNOFFICIAL_PATCH                       08/28/09                            jdog5000          */
-/*                                                                                              */
-/* Bugfix                                                                                       */
-/************************************************************************************************/
-/* original bts code
-				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", kCivic.getBuildingHappinessChanges(eLoopBuildingClass), ((kCivic.getBuildingHappinessChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)), getColoredBuildingClassName(eLoopBuildingClass).GetCString()));
-*/
-				// Use absolute value with unhappy face
-				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", abs(kCivic.getBuildingHappinessChanges(eLoopBuildingClass)), ((kCivic.getBuildingHappinessChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)), getColoredBuildingClassName(eLoopBuildingClass).GetCString()));
-/************************************************************************************************/
-/* UNOFFICIAL_PATCH                        END                                                  */
-/************************************************************************************************/
-			}
-		}
+			std::vector<bool> abGrouped(iNumRelated, false);
 
-		if (kCivic.getBuildingHealthChanges(eLoopBuildingClass) != 0)
-		{
-			if (bPlayerContext && NO_PLAYER != GC.getGameINLINE().getActivePlayer())
+			for (int iRel = 0; iRel < iNumRelated; iRel++)
 			{
-				BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationBuildings(eLoopBuildingClass);
-				if (NO_BUILDING != eBuilding)
+				if (abGrouped[iRel])
 				{
-					szHelpText.append(NEWLINE);
-/************************************************************************************************/
-/* UNOFFICIAL_PATCH                       08/28/09                             jdog5000         */
-/*                                                                                              */
-/* Bugfix                                                                                       */
-/************************************************************************************************/
-/* original bts code
-					szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", kCivic.getBuildingHealthChanges(eLoopBuildingClass), ((kCivic.getBuildingHealthChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)), GC.getBuildingInfo(eBuilding).getTextKeyWide()));
-*/
-					// Use absolute value with unhealthy symbol
-					szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", abs(kCivic.getBuildingHealthChanges(eLoopBuildingClass)), ((kCivic.getBuildingHealthChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)), GC.getBuildingInfo(eBuilding).getTextKeyWide()));
-/************************************************************************************************/
-/* UNOFFICIAL_PATCH                        END                                                  */
-/************************************************************************************************/
+					continue;
 				}
-			}
-			else
-			{
+
+				BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kCivic.getRelatedBuildingClasses(iRel);
+				int iEffectChange = (iPass == 0) ? kCivic.getBuildingHappinessChanges(eLoopBuildingClass) : kCivic.getBuildingHealthChanges(eLoopBuildingClass);
+
+				if (iEffectChange == 0)
+				{
+					continue;
+				}
+
+				CvWString szNames;
+
+				if (bActiveCiv)
+				{
+					BuildingTypes eBuilding = (BuildingTypes)GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationBuildings(eLoopBuildingClass);
+					if (NO_BUILDING != eBuilding)
+					{
+						szNames = getColoredBuildingName(eBuilding);
+					}
+				}
+				else
+				{
+					szNames = getColoredBuildingClassName(eLoopBuildingClass);
+				}
+
+				for (int iOther = iRel + 1; iOther < iNumRelated; iOther++)
+				{
+					if (abGrouped[iOther])
+					{
+						continue;
+					}
+
+					BuildingClassTypes eOtherBuildingClass = (BuildingClassTypes)kCivic.getRelatedBuildingClasses(iOther);
+					int iOtherChange = (iPass == 0) ? kCivic.getBuildingHappinessChanges(eOtherBuildingClass) : kCivic.getBuildingHealthChanges(eOtherBuildingClass);
+
+					if (iOtherChange != iEffectChange)
+					{
+						continue;
+					}
+
+					if (!isBuildingClassReplacementLinked(eLoopBuildingClass, eOtherBuildingClass))
+					{
+						continue;
+					}
+
+					abGrouped[iOther] = true;
+
+					CvWString szOtherName;
+					if (bActiveCiv)
+					{
+						BuildingTypes eOtherBuilding = (BuildingTypes)GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationBuildings(eOtherBuildingClass);
+						if (NO_BUILDING != eOtherBuilding)
+						{
+							szOtherName = getColoredBuildingName(eOtherBuilding);
+						}
+					}
+					else
+					{
+						szOtherName = getColoredBuildingClassName(eOtherBuildingClass);
+					}
+
+					if (!szOtherName.empty())
+					{
+						if (!szNames.empty())
+						{
+							szNames += L" / ";
+						}
+						szNames += szOtherName;
+					}
+				}
+
+				if (szNames.empty())
+				{
+					continue; // active civ has no building in this chain
+				}
+
 				szHelpText.append(NEWLINE);
-/************************************************************************************************/
-/* UNOFFICIAL_PATCH                       08/28/09                             jdog5000         */
-/*                                                                                              */
-/* Bugfix                                                                                       */
-/************************************************************************************************/
-/* original bts code
-				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", kCivic.getBuildingHealthChanges(eLoopBuildingClass), ((kCivic.getBuildingHealthChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)), getColoredBuildingClassName(eLoopBuildingClass).GetCString()));
-*/
-				// Use absolute value with unhealthy symbol
-				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", abs(kCivic.getBuildingHealthChanges(eLoopBuildingClass)), ((kCivic.getBuildingHealthChanges(eLoopBuildingClass) > 0) ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)), getColoredBuildingClassName(eLoopBuildingClass).GetCString()));
-/************************************************************************************************/
-/* UNOFFICIAL_PATCH                        END                                                  */
-/************************************************************************************************/
+				// Use absolute value with the negative symbol (jdog5000 unofficial patch behavior)
+				if (iPass == 0)
+				{
+					szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", abs(iEffectChange), ((iEffectChange > 0) ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)), szNames.GetCString()));
+				}
+				else
+				{
+					szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_BUILDING_HAPPINESS", abs(iEffectChange), ((iEffectChange > 0) ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)), szNames.GetCString()));
+				}
 			}
 		}
 	}
+	// MOD - END - RI - Civic building effect chain grouping
 	// MOD - END - Advanced Building Prerequisites (Civic)
 
 	//	Feature Happiness

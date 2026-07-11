@@ -292,6 +292,10 @@ bool isCivicRelatedToSpecialist(CivicTypes eCivic, SpecialistTypes eSpecialist);
 bool isCivicRelatedToUnit(CivicTypes eCivic, UnitTypes eUnit);
 bool isCivicRelatedToBuilding(CivicTypes eCivic, BuildingTypes eBuilding);
 
+// MOD - START - RI - Building replacement chain grouping
+bool isBuildingClassReplacementLinked(BuildingClassTypes eFirstClass, BuildingClassTypes eSecondClass);
+// MOD - END - RI - Building replacement chain grouping
+
 bool isBonusRelatedToBuild(BonusTypes eBonus, BuildTypes eBuild);
 bool isBonusRelatedToUnit(BonusTypes eBonus, UnitTypes eUnit);
 bool isBonusRelatedToBuilding(BonusTypes eBonus, BuildingTypes eBuilding);

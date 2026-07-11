@@ -971,6 +971,35 @@ bool isCivicRelatedToBuilding(CivicTypes eCivic, BuildingTypes eBuilding)
 	return false;
 }
 
+// MOD - START - RI - Building replacement chain grouping
+// True if the two building classes belong to the same replacement chain, i.e. one of them
+// (transitively) replaces a building of the other class. Replacement lists are cached
+// transitively (see CvBuildingClassInfo::cacheReplacements), so a direct lookup suffices.
+bool isBuildingClassReplacementLinked(BuildingClassTypes eFirstClass, BuildingClassTypes eSecondClass)
+{
+	const CvBuildingClassInfo& kFirstClass = GC.getBuildingClassInfo(eFirstClass);
+	const CvBuildingClassInfo& kSecondClass = GC.getBuildingClassInfo(eSecondClass);
+
+	for (int iRep = 0; iRep < kFirstClass.getNumReplacedBuildings(); iRep++)
+	{
+		if (GC.getBuildingInfo((BuildingTypes)kFirstClass.getReplacedBuildings(iRep)).getBuildingClassType() == eSecondClass)
+		{
+			return true;
+		}
+	}
+
+	for (int iRep = 0; iRep < kSecondClass.getNumReplacedBuildings(); iRep++)
+	{
+		if (GC.getBuildingInfo((BuildingTypes)kSecondClass.getReplacedBuildings(iRep)).getBuildingClassType() == eFirstClass)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+// MOD - END - RI - Building replacement chain grouping
+
 bool isBonusRelatedToBuild(BonusTypes eBonus, BuildTypes eBuild)
 {
 	const CvBuildInfo& kBuild = GC.getBuildInfo(eBuild);

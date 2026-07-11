@@ -347,6 +347,14 @@
 		<German>[ICON_BULLET]Wird in %d3_Num [NUM3:Runde:Runden] zur Modernisierung [LINK=%s1_ImpType]%s2_ImpName[\LINK]</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ACTION_CYCLE_UNITS_ALT</Tag>
+		<English>Wait</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_CYCLE_UNITS_ALT_HELP</Tag>
+		<English>Sets the unit aside and moves on to the next one; it will ask for orders again later this turn.</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_AD_TIME</Tag>
 		<English>AD %d1_Date</English>
 		<French>%d1_Date ap. J.C</French>

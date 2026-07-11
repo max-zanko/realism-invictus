@@ -15359,6 +15359,9 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 
 	int iTotalBuildingValue = 0;
 	int iTotalHappinessValue = 0;
+	// MOD - START - RI - Chain-aware civic building happiness/health valuation
+	int iTotalHealthValue = 0;
+	// MOD - END - RI - Chain-aware civic building happiness/health valuation
 	int iBestNationalWonder = 0;
 
 	int iCities = getNumCities();
@@ -15373,6 +15376,122 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 
 	const CvCivicInfo& kCivic = GC.getCivicInfo(eCivic);
 	const CvTeamAI& kTeam = GET_TEAM(getTeam()); // K-Mod
+
+	// MOD - START - RI - Chain-aware civic building happiness/health valuation
+	// Buildings in a replacement chain can't be active simultaneously, so a per-building civic
+	// effect shared by the whole chain applies at most once per city. Group chain members with
+	// the same change value and count each group once. Replaced buildings remain standing (they
+	// are merely deactivated), so the largest class count within a group approximates the number
+	// of cities covered by the chain.
+	{
+		int iNumRelated = kCivic.getNumRelatedBuildingClasses();
+
+		std::vector<bool> abEligible(iNumRelated, false);
+		std::vector<int> aiClassCount(iNumRelated, 0);
+
+		for (int iRel = 0; iRel < iNumRelated; iRel++)
+		{
+			BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kCivic.getRelatedBuildingClasses(iRel);
+			BuildingTypes eLoopBuilding = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eLoopBuildingClass);
+
+			if (eLoopBuilding == NO_BUILDING)
+				continue;
+
+			if (kTeam.isObsoleteBuilding(eLoopBuilding))
+				continue;
+
+			const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
+
+			if (kLoopBuilding.getProductionCost() < 0)
+				continue;
+
+			if (isWorldWonderClass(eLoopBuildingClass) && getBuildingClassCountPlusMaking(eLoopBuildingClass) == 0 && GC.getGameINLINE().isBuildingClassMaxedOut(eLoopBuildingClass))
+				continue;
+
+			bool bGatesOK = true;
+
+			for (int iPrereqCivicIndex = 0; bGatesOK && iPrereqCivicIndex < kLoopBuilding.getNumPrereqAndCivics(); iPrereqCivicIndex++)
+			{
+				CivicTypes ePrereqCivic = (CivicTypes)kLoopBuilding.getPrereqAndCivics(iPrereqCivicIndex);
+				if (ePrereqCivic != eCivic && !isCivic(ePrereqCivic))
+				{
+					bGatesOK = false;
+				}
+			}
+
+			for (int iPrereq = 0; bGatesOK && iPrereq < kLoopBuilding.getNumPrereqAndTechs(); iPrereq++)
+			{
+				if (!kTeam.isHasTech((TechTypes)kLoopBuilding.getPrereqAndTechs(iPrereq)))
+				{
+					bGatesOK = false;
+				}
+			}
+
+			if (bGatesOK)
+			{
+				abEligible[iRel] = true;
+				aiClassCount[iRel] = getBuildingClassCountPlusMaking(eLoopBuildingClass);
+			}
+		}
+
+		for (int iPass = 0; iPass < 2; iPass++) // 0 = happiness, 1 = health
+		{
+			std::vector<bool> abGrouped(iNumRelated, false);
+
+			for (int iRel = 0; iRel < iNumRelated; iRel++)
+			{
+				if (abGrouped[iRel])
+					continue;
+
+				BuildingClassTypes eLoopBuildingClass = (BuildingClassTypes)kCivic.getRelatedBuildingClasses(iRel);
+				int iCivicChange = (iPass == 0) ? kCivic.getBuildingHappinessChanges(eLoopBuildingClass) : kCivic.getBuildingHealthChanges(eLoopBuildingClass);
+
+				if (iCivicChange == 0)
+					continue;
+
+				bool bAnyEligible = abEligible[iRel];
+				int iGroupCount = abEligible[iRel] ? aiClassCount[iRel] : 0;
+
+				for (int iOther = iRel + 1; iOther < iNumRelated; iOther++)
+				{
+					if (abGrouped[iOther])
+						continue;
+
+					BuildingClassTypes eOtherBuildingClass = (BuildingClassTypes)kCivic.getRelatedBuildingClasses(iOther);
+					int iOtherChange = (iPass == 0) ? kCivic.getBuildingHappinessChanges(eOtherBuildingClass) : kCivic.getBuildingHealthChanges(eOtherBuildingClass);
+
+					if (iOtherChange != iCivicChange)
+						continue;
+
+					if (!isBuildingClassReplacementLinked(eLoopBuildingClass, eOtherBuildingClass))
+						continue;
+
+					abGrouped[iOther] = true;
+
+					if (abEligible[iOther])
+					{
+						bAnyEligible = true;
+						iGroupCount = std::max(iGroupCount, aiClassCount[iOther]);
+					}
+				}
+
+				if (!bAnyEligible)
+					continue;
+
+				int iExpectedBuildings = (iCities + 2*iGroupCount)/3;
+
+				if (iPass == 0)
+				{
+					iTotalHappinessValue += (10 * iExpectedBuildings * iChange * AI_getHappinessWeight(iChange * iCivicChange, 1))/100;
+				}
+				else
+				{
+					iTotalHealthValue += (10 * iExpectedBuildings * iChange * AI_getHealthWeight(iChange * iCivicChange, 1))/100;
+				}
+			}
+		}
+	}
+	// MOD - END - RI - Chain-aware civic building happiness/health valuation
 
 	// MOD - START - Relation Caching
 	for (int iRel = 0; iRel < kCivic.getNumRelatedBuildingClasses(); iRel++)
@@ -15418,24 +15537,9 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 			}
 		}
 
-		int iCivicHappinessChange = kCivic.getBuildingHappinessChanges(eLoopBuildingClass);
-		if ((iCivicHappinessChange != 0) && (iNumPrereqCivicsMissing == 0))
-		{
-			bool bTechAvailable = true;
-			for (int iPrereq = 0; iPrereq < kLoopBuilding.getNumPrereqAndTechs(); iPrereq++)
-			{
-				if (!kTeam.isHasTech((TechTypes)kLoopBuilding.getPrereqAndTechs(iPrereq)))
-				{
-					bTechAvailable = false;
-					break;
-				}
-			}
-			if (bTechAvailable)
-			{
-				int iExpectedBuildings = (iCities + 2*getBuildingClassCountPlusMaking(eLoopBuildingClass))/3;
-				iTotalHappinessValue += (10 * iExpectedBuildings * iChange * AI_getHappinessWeight(iChange * iCivicHappinessChange, 1))/100;
-			}
-		}
+		// MOD - START - RI - Chain-aware civic building happiness/health valuation
+		// (happiness valuation moved to the chain-aware pre-pass above)
+		// MOD - END - RI - Chain-aware civic building happiness/health valuation
 
 		if (bRequiresCivic)
 		{
@@ -15614,7 +15718,10 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 	// TODO: Find out whether we should trust iChange
 	//return iTotalHappinessValue + (iTotalBuildingValue * iChange); // Note: iTotalHappinessValue already has iChange factored in
 
-	return iTotalHappinessValue + (iTotalBuildingValue / 2) + (iBestNationalWonder / 2);
+	// MOD - START - RI - Chain-aware civic building happiness/health valuation
+	//return iTotalHappinessValue + (iTotalBuildingValue / 2) + (iBestNationalWonder / 2);
+	return iTotalHappinessValue + iTotalHealthValue + (iTotalBuildingValue / 2) + (iBestNationalWonder / 2);
+	// MOD - END - RI - Chain-aware civic building happiness/health valuation
 }
 // MOD - END - Advanced Building Prerequisites (Civic)
 
@@ -17480,7 +17587,10 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 
 				if (NULL != pCity)
 				{
-					if (pCity->getNumRealBuilding((BuildingTypes)iData) > 0)
+					// MOD - START - RI - Espionage AI disabled building targeting
+					// Obsolete or disabled buildings (e.g. Manor when the owner is not running Serfdom) currently give the owner nothing, so destroying them is worthless
+					if (pCity->getNumRealBuilding((BuildingTypes)iData) > 0 && !pCity->isObsoleteBuilding((BuildingTypes)iData) && !pCity->isDisabledBuilding((BuildingTypes)iData))
+					// MOD - END - RI - Espionage AI disabled building targeting
 					{
 						CvBuildingInfo& kBuilding = GC.getBuildingInfo((BuildingTypes)iData);
 						// K-Mod
@@ -17489,8 +17599,17 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 							// Note: I'm not allowing recursion in the building evaluation.
 							// This may cause the cached value to be inaccurate, but it doesn't really matter, because the building is already built!
 							// (AI_buildingValue gives units of 4x commerce/turn)
-							iValue += kBuilding.getProductionCost() / 2;
-							iValue += (2 + pCity->getProductionTurnsLeft((BuildingTypes)iData, 1)) * pCity->AI_buildingValue((BuildingTypes)iData, 0, 0, false, false) / 5;
+							// MOD - START - RI - Espionage AI disabled building targeting
+							// Civic- and state-religion-dependent buildings only provide their benefits while the owner keeps the civic/religion, so they are less valuable targets
+							int iBuildingValue = kBuilding.getProductionCost() / 2;
+							iBuildingValue += (2 + pCity->getProductionTurnsLeft((BuildingTypes)iData, 1)) * pCity->AI_buildingValue((BuildingTypes)iData, 0, 0, false, false) / 5;
+							if (kBuilding.isInactiveWithoutCivicPrereqs() || kBuilding.isInactiveWithoutPrereqStateReligion())
+							{
+								iBuildingValue *= 2;
+								iBuildingValue /= 3;
+							}
+							iValue += iBuildingValue;
+							// MOD - END - RI - Espionage AI disabled building targeting
 						}
 						// K-Mod end
 					}
