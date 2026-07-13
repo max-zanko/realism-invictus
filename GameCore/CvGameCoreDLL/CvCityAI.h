@@ -255,6 +255,9 @@ protected:
 	bool AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseChance, UnitTypes* eBestSpreadUnit, int* iBestSpreadUnitValue);
 	bool AI_addBestCitizen(bool bWorkers, bool bSpecialists, int* piBestPlot = NULL, SpecialistTypes* peBestSpecialist = NULL);
 	bool AI_removeWorstCitizen(SpecialistTypes eIgnoreSpecialist = NO_SPECIALIST);
+	// MOD - START - RI - Separatism informant protection
+	bool AI_isSeparatismProtectedSpecialist(SpecialistTypes eSpecialist) const;
+	// MOD - END - RI - Separatism informant protection
 	void AI_juggleCitizens();
 
 	int AI_citizenSacrificeCost(int iCitLoss, int iHappyLevel = 0, int iNewAnger = 0, int iAngerTimer = 0); // K-Mod

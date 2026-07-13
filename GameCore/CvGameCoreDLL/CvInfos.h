@@ -4374,6 +4374,9 @@ public:
 	int getNumRelatedCivics() const; // Exposed to Python
 	int getNumRelatedBuildingClasses() const; // Exposed to Python
 	// MOD - END - Relation Caching
+	// MOD - START - RI - Producing Builds Cache
+	int getNumProducingBuilds() const;
+	// MOD - END - RI - Producing Builds Cache
 
 	// MOD - START - Unique Improvements	
 	bool isCultivation() const;	
@@ -4467,6 +4470,9 @@ public:
 	int getRelatedCivics(int i) const; // Exposed to Python
 	int getRelatedBuildingClasses(int i) const; // Exposed to Python
 	// MOD - END - Relation Caching
+	// MOD - START - RI - Producing Builds Cache
+	int getProducingBuilds(int i) const;
+	// MOD - END - RI - Producing Builds Cache
 
 	// Other
 
@@ -4524,6 +4530,9 @@ protected:
 	int m_iNumRelatedCivics;
 	int m_iNumRelatedBuildingClasses;
 	// MOD - END - Relation Caching
+	// MOD - START - RI - Producing Builds Cache
+	int m_iNumProducingBuilds; // not serialized: recomputed in cacheRelations() on every load path
+	// MOD - END - RI - Producing Builds Cache
 
 	// MOD - START - Unique Improvements
 	bool m_bIsCultivation;		
@@ -4573,6 +4582,9 @@ protected:
 	int* m_piRelatedCivics;
 	int* m_piRelatedBuildingClasses;
 	// MOD - END - Relation Caching
+	// MOD - START - RI - Producing Builds Cache
+	int* m_piProducingBuilds;
+	// MOD - END - RI - Producing Builds Cache
 
 	bool* m_pbTerrainMakesValid;
 	bool* m_pbFeatureMakesValid;

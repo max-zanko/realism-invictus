@@ -16888,6 +16888,14 @@ void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, b
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_BONUS_EPIDEMIC_MODIFIER", szTempBuffer.GetCString(), kBonus.getEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
 
+			// MOD - START - Religion Affected Bonuses
+			if (!szBonusHealthiness.empty())
+			{
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_RELIGION_NO_EPIDEMIC_FROM_BONUS", szBonusHealthiness.GetCString(), kBonus.getEpidemicModifier() < 0 ? L"[ICON_EPIDEMIC_END]" : L"[ICON_EPIDEMIC]"));
+			}
+			// MOD - END - Religion Affected Bonuses
+
 			/*
 			if (eImprovement != NO_IMPROVEMENT)
 			{
@@ -16963,9 +16971,17 @@ void CvGameTextMgr::setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eRe
 	CvWString szTempBuffer;
 	CvWString szBonusHealthiness;
 	CvWString szBonusHappiness;
+	// MOD - START - Epidemics
+	CvWString szBonusEpidemicDecrease;
+	CvWString szBonusEpidemicIncrease;
+	// MOD - END - Epidemics
 
 	szBonusHealthiness.clear();
 	szBonusHappiness.clear();
+	// MOD - START - Epidemics
+	szBonusEpidemicDecrease.clear();
+	szBonusEpidemicIncrease.clear();
+	// MOD - END - Epidemics
 
 	for (int iI = 0; iI < GC.getNumBonusInfos(); iI++)
 	{
@@ -16983,6 +16999,24 @@ void CvGameTextMgr::setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eRe
 				szTempBuffer.Format(L", %c%s", GC.getBonusInfo(eBonus).getChar(), GC.getBonusInfo(eBonus).getDescription());
 				szBonusHealthiness.append(szTempBuffer);
 			}
+
+			// MOD - START - Epidemics
+			if (GC.getBonusInfo(eBonus).getEpidemicModifier() != 0)
+			{
+				CvWString& szBonusEpidemic = (GC.getBonusInfo(eBonus).getEpidemicModifier() < 0) ? szBonusEpidemicDecrease : szBonusEpidemicIncrease;
+
+				if (szBonusEpidemic.empty())
+				{
+					szTempBuffer.Format(L"%c%s", GC.getBonusInfo(eBonus).getChar(), GC.getBonusInfo(eBonus).getDescription());
+					szBonusEpidemic.append(szTempBuffer);
+				}
+				else
+				{
+					szTempBuffer.Format(L", %c%s", GC.getBonusInfo(eBonus).getChar(), GC.getBonusInfo(eBonus).getDescription());
+					szBonusEpidemic.append(szTempBuffer);
+				}
+			}
+			// MOD - END - Epidemics
 		}
 
 		if (GC.getBonusInfo(eBonus).isNoReligionHappiness(eReligion))
@@ -17005,6 +17039,20 @@ void CvGameTextMgr::setReligionHelp(CvWStringBuffer &szBuffer, ReligionTypes eRe
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_BONUS_NO_HEALTH_WITH_RELIGION", szBonusHealthiness.GetCString()));
 	}
+
+	// MOD - START - Epidemics
+	if (!szBonusEpidemicDecrease.empty())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_BONUS_NO_EPIDEMIC_WITH_RELIGION", szBonusEpidemicDecrease.GetCString(), L"[ICON_EPIDEMIC_END]"));
+	}
+
+	if (!szBonusEpidemicIncrease.empty())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_BONUS_NO_EPIDEMIC_WITH_RELIGION", szBonusEpidemicIncrease.GetCString(), L"[ICON_EPIDEMIC]"));
+	}
+	// MOD - END - Epidemics
 
 	if (!szBonusHappiness.empty())
 	{

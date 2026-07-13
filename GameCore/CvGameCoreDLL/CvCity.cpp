@@ -4225,6 +4225,13 @@ int CvCity::getBonusHappiness(BonusTypes eBonus) const
 // Epidemic system by Mexico
 int CvCity::getBonusEpidemicModifier(BonusTypes eBonus) const
 {
+	// MOD - START - Religion Affected Bonuses
+	if (GET_PLAYER(getOwnerINLINE()).isReligionNoBonusHealthiness(eBonus))
+	{
+		return 0;
+	}
+	// MOD - END - Religion Affected Bonuses
+
 	return GC.getBonusInfo(eBonus).getEpidemicModifier();
 }
 // MOD - END - Epidemics

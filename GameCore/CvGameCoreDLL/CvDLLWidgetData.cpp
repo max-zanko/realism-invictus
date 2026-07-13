@@ -6386,7 +6386,9 @@ void CvDLLWidgetData::parseWarStatusHelp(CvWidgetDataStruct &widgetDataStruct, C
 	if (kActiveTeam.isVassalStateTrading() &&
 		!GET_PLAYER(eEnemy).isHuman())
 	{
-		DenialTypes eEnemyCapitulates = kEnemyTeam.AI_surrenderTrade(eActiveTeam);
+		// Must match the multiplier in CvPlayer::getTradeDenial, TRADE_SURRENDER
+		const int iDemandPowerMultiplier = 140;
+		DenialTypes eEnemyCapitulates = kEnemyTeam.AI_surrenderTrade(eActiveTeam, iDemandPowerMultiplier);
 
 		const char* szCapKey = NULL;
 		CvWString szCapLine;
@@ -6413,7 +6415,7 @@ void CvDLLWidgetData::parseWarStatusHelp(CvWidgetDataStruct &widgetDataStruct, C
 			int iEnemySuccess = std::max(10, kEnemyTeam.AI_getWarSuccess(eActiveTeam));
 			int iAdjOurPower  = (2 * kActiveTeam.getPower(false) * iTheirSuccess)
 								/ (iTheirSuccess + iEnemySuccess);
-			int iRatioPct     = (3 * kEnemyTeam.getPower(true) * 100)
+			int iRatioPct     = (3 * kEnemyTeam.getPower(true) * iDemandPowerMultiplier)
 								/ (2 * std::max(1, iAdjOurPower));
 			CvWString szRatio;
 			szRatio.Format(L"%d", iRatioPct);
@@ -6447,6 +6449,40 @@ void CvDLLWidgetData::parseWarStatusHelp(CvWidgetDataStruct &widgetDataStruct, C
 
 		szBuffer.append(NEWLINE);
 		szBuffer.append(szCapLine);
+
+		// Refused us, but would capitulate to another belligerent
+		if (eEnemyCapitulates != NO_DENIAL)
+		{
+			TeamTypes eOtherMaster = NO_TEAM;
+			int iBestSuccess = -1;
+			for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+			{
+				CvTeamAI& kLoopTeam = GET_TEAM((TeamTypes)iI);
+				if ((TeamTypes)iI == eEnemyTeam || (TeamTypes)iI == eActiveTeam)
+					continue;
+				if (!kLoopTeam.isAlive() || kLoopTeam.isMinorCiv() || kLoopTeam.isBarbarian() || kLoopTeam.isAVassal())
+					continue;
+				if (!kLoopTeam.isAtWar(eEnemyTeam) || !kLoopTeam.isVassalStateTrading())
+					continue;
+				if (kEnemyTeam.AI_surrenderTrade((TeamTypes)iI, iDemandPowerMultiplier) == NO_DENIAL)
+				{
+					int iSuccess = kLoopTeam.AI_getWarSuccess(eEnemyTeam);
+					if (iSuccess > iBestSuccess)
+					{
+						iBestSuccess = iSuccess;
+						eOtherMaster = (TeamTypes)iI;
+					}
+				}
+			}
+			if (eOtherMaster != NO_TEAM)
+			{
+				szBuffer.append(NEWLINE);
+				CvWString szOther;
+				szOther.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_WARNING_TEXT"),
+					gDLL->getText("TXT_KEY_BUG_SCORE_WAR_CAPITULATE_OTHERS", GET_TEAM(eOtherMaster).getName().GetCString()).GetCString());
+				szBuffer.append(szOther);
+			}
+		}
 	}
 
 	if (!GET_PLAYER(eEnemy).isHuman())

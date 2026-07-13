@@ -1614,8 +1614,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_WILLING</Tag>
-		<English>Willing to capitulate</English>
-		<German>Bereit zu kapitulieren</German>
+		<English>Willing to capitulate to you</English>
+		<German>Bereit, vor Euch zu kapitulieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_OTHERS</Tag>
+		<English>Willing to capitulate to %s1, but not to you</English>
+		<German>Bereit, vor %s1 zu kapitulieren, aber nicht vor Euch</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_SCORE_WAR_CAPITULATE_JOKING</Tag>

@@ -37,6 +37,60 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_HEAVY_TANK_AMERICA</Tag>
+		<English>Superheavy Tank (T28)</English>
+		<German>
+			<Text>Superschwerer Panzer (T28)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HEAVY_TANK_ENGLAND</Tag>
+		<English>Superheavy Tank (A39 Tortoise)</English>
+		<German>
+			<Text>Superschwerer Panzer (A39 Tortoise)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HEAVY_TANK_FRANCE</Tag>
+		<English>Superheavy Tank (FCM F1)</English>
+		<German>
+			<Text>Superschwerer Panzer (FCM F1)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HEAVY_TANK_GERMANY</Tag>
+		<English>Superheavy Tank (Maus)</English>
+		<German>
+			<Text>Superschwerer Panzer (Maus)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HEAVY_TANK_JAPAN</Tag>
+		<English>Superheavy Tank (O-I)</English>
+		<German>
+			<Text>Superschwerer Panzer (O-I)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_HEAVY_TANK_RUSSIA</Tag>
+		<English>Superheavy Tank (SMK)</English>
+		<German>
+			<Text>Superschwerer Panzer (SMK)</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>		
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_SANTA_ANNA</Tag>
 		<English>Armoured Carrack</English>
 		<German>

@@ -10444,6 +10444,30 @@ bool CvCityAI::AI_addBestCitizen(bool bWorkers, bool bSpecialists, int* piBestPl
 }
 
 
+// MOD - START - RI - Separatism informant protection
+// Informants suppress separatism through their espionage output. Don't let the
+// governor remove one if doing so would push the city out of the safe zone.
+bool CvCityAI::AI_isSeparatismProtectedSpecialist(SpecialistTypes eSpecialist) const
+{
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
+	{
+		return false;
+	}
+
+	int iEspionage = getCommercePerSpecialist(eSpecialist, COMMERCE_ESPIONAGE);
+	if (iEspionage <= 0)
+	{
+		return false;
+	}
+
+	// This specialist's (negative) contribution to the city separatism score
+	int iContribution = iEspionage * getTotalCommerceRateModifier(COMMERCE_ESPIONAGE) / 100;
+	iContribution *= GC.getDefineINT("SEPARATISM_ESPIONAGE");
+
+	return (getCitySeparatism() - iContribution) >= GC.getDefineINT("SEPARATISM_SAFETHRESHOLD");
+}
+// MOD - END - RI - Separatism informant protection
+
 // Returns true if a worker was removed from a plot...
 // Modified by K-Mod
 bool CvCityAI::AI_removeWorstCitizen(SpecialistTypes eIgnoreSpecialist)
@@ -10485,6 +10509,13 @@ bool CvCityAI::AI_removeWorstCitizen(SpecialistTypes eIgnoreSpecialist)
 			{
 				if (getSpecialistCount((SpecialistTypes)iI) > getForceSpecialistCount((SpecialistTypes)iI))
 				{
+					// MOD - START - RI - Separatism informant protection
+					if (AI_isSeparatismProtectedSpecialist((SpecialistTypes)iI))
+					{
+						continue;
+					}
+					// MOD - END - RI - Separatism informant protection
+
 					int iValue = AI_specialistValue((SpecialistTypes)iI, true, false, iGrowthValue);
 
 					if (iValue < iWorstValue)
@@ -10646,7 +10677,10 @@ void CvCityAI::AI_juggleCitizens()
 		// evaluate specialists
 		for (SpecialistTypes i = (SpecialistTypes)0; i < GC.getNumSpecialistInfos(); i = (SpecialistTypes)(i+1))
 		{
-			if (getSpecialistCount(i) > getForceSpecialistCount(i))
+			// MOD - START - RI - Separatism informant protection
+			// (don't offer protected informants as swap-out candidates)
+			if (getSpecialistCount(i) > getForceSpecialistCount(i) && !AI_isSeparatismProtectedSpecialist(i))
+			// MOD - END - RI - Separatism informant protection
 			{
 				// don't allow unforced specialists unless none of the forced type are available
 				int iValue = bForcedSpecAvailable && getForceSpecialistCount(i) == 0

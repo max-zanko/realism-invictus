@@ -3449,7 +3449,7 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 							CvImprovementInfo& kImprovement = GC.getImprovementInfo((ImprovementTypes)iImprovement);
 							if (canProduceImprovement((ImprovementTypes)iImprovement))
 							{
-								if (pPlot->canHaveImprovement((ImprovementTypes)iImprovement)) 
+								if (pLoopPlot->canHaveImprovement((ImprovementTypes)iImprovement))
 								{
 									iPotentialBest = getImprovementYieldTotal((ImprovementTypes)iImprovement);
 									// note: this doesn't take into account potential feature removal, but it's processed elsewhere; if feature is removable, we'll assume it will be removed
@@ -3505,6 +3505,14 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 					// with more than a few coast tiles.
 					iPlotValue += bIsCoastal ? 0 : -120; // was -400 (reduced by K-Mod)
 				}
+				// MOD - START - RI - Coastal settling bias
+				// Ocean tiles a non-coastal city can never work well: push the site onto the coast proper
+				else if (!kSet.bStartingLoc && !bIsCoastal &&
+					pLoopPlot->area()->getNumTiles() >= GC.getMIN_WATER_SIZE_FOR_OCEAN())
+				{
+					iPlotValue -= kSet.bSeafaring ? 80 : 40;
+				}
+				// MOD - END - RI - Coastal settling bias
 			}
 			else // is land
 			{
@@ -3557,7 +3565,11 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 				{
 					//iBonusValue = AI_bonusVal(eBonus, 1, true) * ((!kSet.bStartingLoc && (getNumTradeableBonuses(eBonus) == 0) && (paiBonusCount[eBonus] == 1)) ? 80 : 20);
 					// K-Mod
-					int iCount = getNumTradeableBonuses(eBonus) == 0 + viBonusCount[eBonus];
+					// MOD - START - RI - Found value resource count fix
+					// Precedence made the old line parse as "getNumTradeableBonuses(eBonus) == viBonusCount[eBonus]"
+					//int iCount = getNumTradeableBonuses(eBonus) == 0 + viBonusCount[eBonus];
+					int iCount = (getNumTradeableBonuses(eBonus) > 0 ? 1 : 0) + viBonusCount[eBonus];
+					// MOD - END - RI - Found value resource count fix
 					int iBonusValue = AI_bonusVal(eBonus, 0, true) * 80 / (1 + 2*iCount);
 					// Note: 1. the value of starting bonuses is reduced later.
 					//       2. iTempValue use to be used throughout this section. I've replaced all references with iBonusValue, for clarity.
@@ -3668,7 +3680,10 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 				if (bNeutralTerritory)
 				{
 					//iValue += (iResourceValue > 0) ? 800 : 100;
-					iValue += iResourceValue > 0 ? (kSet.bSeafaring ? 1200 : 400) : 100; // K-Mod
+					// MOD - START - RI - Coastal settling bias
+					//iValue += iResourceValue > 0 ? (kSet.bSeafaring ? 1200 : 400) : 100; // K-Mod
+					iValue += iResourceValue > 0 ? (kSet.bSeafaring ? 1500 : 400) : (kSet.bSeafaring ? 400 : 200);
+					// MOD - END - RI - Coastal settling bias
 					iValue += kSet.bSeafaringImpr ? (iResourceValue > 0 ? 1200 : 400) : 0;
 				}
 			}
@@ -3686,20 +3701,30 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 				CvArea* pWaterArea = pPlot->waterArea(true);
 				if( pWaterArea != NULL )
 				{
-					iSeaValue += 120 + (kSet.bSeafaring ? 360 : 0);
+					// MOD - START - RI - Coastal settling bias
+					//iSeaValue += 120 + (kSet.bSeafaring ? 360 : 0);
+					iSeaValue += 180 + (kSet.bSeafaring ? 540 : 0);
+					// MOD - END - RI - Coastal settling bias
 					iSeaValue += kSet.bSeafaringImpr ? 360 : 0;
 
 					if( GET_TEAM(getTeam()).AI_isWaterAreaRelevant(pWaterArea) )
 					{
-						iSeaValue += 120 + (kSet.bSeafaring ? 360 : 0);
+						// MOD - START - RI - Coastal settling bias
+						//iSeaValue += 120 + (kSet.bSeafaring ? 360 : 0);
+						iSeaValue += 180 + (kSet.bSeafaring ? 540 : 0);
+						// MOD - END - RI - Coastal settling bias
 						iSeaValue += kSet.bSeafaringImpr ? 360 : 0;
 
 						//if( (countNumCoastalCities() < (getNumCities()/4)) || (countNumCoastalCitiesByArea(pPlot->area()) == 0) )
-						if (countNumCoastalCities() < getNumCities()/4 ||
+						// MOD - START - RI - Coastal settling bias
+						// Seafaring leaders aim for half their cities coastal, others a quarter
+						//if (countNumCoastalCities() < getNumCities()/4 ||
+						if (countNumCoastalCities() * (kSet.bSeafaring ? 2 : 4) < getNumCities() ||
 							(pPlot->area()->getCitiesPerPlayer(getID()) > 0 && countNumCoastalCitiesByArea(pPlot->area()) == 0))
 						{
-							iSeaValue += 200;
+							iSeaValue += 300;
 						}
+						// MOD - END - RI - Coastal settling bias
 					}
 				}
 				iSeaValue *= kSet.iGreed;

@@ -33,8 +33,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_NO_HEALTH_WITH_RELIGION</Tag>
-		<English>[ICON_BULLET]No [ICON_HEALTHY] from %s1if adopted as State [ICON_RELIGION]</English>
+		<English>[ICON_BULLET]No [ICON_HEALTHY] from %s1 if adopted as State [ICON_RELIGION]</English>
 		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Keine [ICON_HEALTHY] von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BONUS_NO_EPIDEMIC_WITH_RELIGION</Tag>
+		<English>[ICON_BULLET]No %s2 from %s1 if adopted as State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Kein %s2 von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BONUS_AMBER</Tag>

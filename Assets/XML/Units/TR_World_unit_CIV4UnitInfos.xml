@@ -889,10 +889,12 @@
 			<Class>UNITCLASS_HEAVY_TANK</Class>
 			<Type>UNIT_HEAVY_TANK</Type>
 			<UniqueNames>
-				<UniqueName>Maus</UniqueName>
+				<UniqueName>TOG II</UniqueName>
 				<UniqueName>Flying Elephant</UniqueName>
 				<UniqueName>Object 279</UniqueName>
-				<UniqueName>FCM-F1</UniqueName>
+				<UniqueName>ARL Tracteur C</UniqueName>
+				<UniqueName>E-100</UniqueName>
+				<UniqueName>K-Wagen</UniqueName>
 			</UniqueNames>
 			<Special>SPECIALUNIT_TANK</Special>
 			<Capture>NONE</Capture>
@@ -1054,8 +1056,8 @@
 			<iCollateralDamage>75</iCollateralDamage>
 			<iCollateralDamageLimit>35</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-20</iCityAttack>
-			<iCityDefense>-20</iCityDefense>
+			<iCityAttack>25</iCityAttack>
+			<iCityDefense>25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -1129,9 +1131,7 @@
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_TANK</Class>
 			<Type>UNIT_HEAVY_TANK_AMERICA</Type>
-			<UniqueNames>
-				<UniqueName>T28 Tank</UniqueName>
-			</UniqueNames>
+			<UniqueNames/>
 			<Special>SPECIALUNIT_TANK</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_ARMOR</Combat>
@@ -1139,7 +1139,7 @@
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_HEAVY_TANK</Description>
+			<Description>TXT_KEY_UNIT_HEAVY_TANK_AMERICA</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_TANK_AMERICA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_HEAVY_TANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -1292,8 +1292,8 @@
 			<iCollateralDamage>75</iCollateralDamage>
 			<iCollateralDamageLimit>35</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-20</iCityAttack>
-			<iCityDefense>-20</iCityDefense>
+			<iCityAttack>25</iCityAttack>
+			<iCityDefense>25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -1367,9 +1367,7 @@
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_TANK</Class>
 			<Type>UNIT_HEAVY_TANK_ENGLAND</Type>
-			<UniqueNames>
-				<UniqueName>Tortoise (A39)</UniqueName>
-			</UniqueNames>
+			<UniqueNames/>
 			<Special>SPECIALUNIT_TANK</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_ARMOR</Combat>
@@ -1377,7 +1375,7 @@
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_HEAVY_TANK</Description>
+			<Description>TXT_KEY_UNIT_HEAVY_TANK_ENGLAND</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_TANK_ENGLAND_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_HEAVY_TANK_ENGLAND_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -1530,8 +1528,8 @@
 			<iCollateralDamage>75</iCollateralDamage>
 			<iCollateralDamageLimit>35</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-20</iCityAttack>
-			<iCityDefense>-20</iCityDefense>
+			<iCityAttack>25</iCityAttack>
+			<iCityDefense>25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -1605,9 +1603,7 @@
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_TANK</Class>
 			<Type>UNIT_HEAVY_TANK_FRANCE</Type>
-			<UniqueNames>
-				<UniqueName>Char 2C</UniqueName>
-			</UniqueNames>
+			<UniqueNames/>
 			<Special>SPECIALUNIT_TANK</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_ARMOR</Combat>
@@ -1615,7 +1611,7 @@
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_HEAVY_TANK</Description>
+			<Description>TXT_KEY_UNIT_HEAVY_TANK_FRANCE</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_TANK_FRANCE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_HEAVY_TANK_FRANCE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -1768,8 +1764,8 @@
 			<iCollateralDamage>75</iCollateralDamage>
 			<iCollateralDamageLimit>35</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-20</iCityAttack>
-			<iCityDefense>-20</iCityDefense>
+			<iCityAttack>25</iCityAttack>
+			<iCityDefense>25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -1843,9 +1839,7 @@
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_TANK</Class>
 			<Type>UNIT_HEAVY_TANK_GERMANY</Type>
-			<UniqueNames>
-				<UniqueName>Panzer VIII Maus</UniqueName>
-			</UniqueNames>
+			<UniqueNames/>
 			<Special>SPECIALUNIT_TANK</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_ARMOR</Combat>
@@ -1853,7 +1847,7 @@
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_HEAVY_TANK</Description>
+			<Description>TXT_KEY_UNIT_HEAVY_TANK_GERMANY</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_TANK_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_HEAVY_TANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -2006,8 +2000,8 @@
 			<iCollateralDamage>75</iCollateralDamage>
 			<iCollateralDamageLimit>35</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-20</iCityAttack>
-			<iCityDefense>-20</iCityDefense>
+			<iCityAttack>25</iCityAttack>
+			<iCityDefense>25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -2081,9 +2075,7 @@
 		<UnitInfo>
 			<Class>UNITCLASS_HEAVY_TANK</Class>
 			<Type>UNIT_HEAVY_TANK_JAPAN</Type>
-			<UniqueNames>
-				<UniqueName>O-I</UniqueName>
-			</UniqueNames>
+			<UniqueNames/>
 			<Special>SPECIALUNIT_TANK</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_ARMOR</Combat>
@@ -2091,7 +2083,7 @@
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_HEAVY_TANK</Description>
+			<Description>TXT_KEY_UNIT_HEAVY_TANK_JAPAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_TANK_JAPAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_HEAVY_TANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -2244,8 +2236,8 @@
 			<iCollateralDamage>75</iCollateralDamage>
 			<iCollateralDamageLimit>35</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-20</iCityAttack>
-			<iCityDefense>-20</iCityDefense>
+			<iCityAttack>25</iCityAttack>
+			<iCityDefense>25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>
@@ -2329,7 +2321,7 @@
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_HEAVY_TANK</Description>
+			<Description>TXT_KEY_UNIT_HEAVY_TANK_RUSSIA</Description>
 			<Civilopedia>TXT_KEY_UNIT_HEAVY_TANK_RUSSIA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_HEAVY_TANK_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -2482,8 +2474,8 @@
 			<iCollateralDamage>75</iCollateralDamage>
 			<iCollateralDamageLimit>35</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>2</iCollateralDamageMaxUnits>
-			<iCityAttack>-20</iCityAttack>
-			<iCityDefense>-20</iCityDefense>
+			<iCityAttack>25</iCityAttack>
+			<iCityDefense>25</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
 			<iHillsDefense>0</iHillsDefense>

@@ -3064,7 +3064,7 @@
 				</FeatureStruct>
 				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
-					<PrereqTech>TECH_IRON_WORKING</PrereqTech>
+					<PrereqTech>TECH_TRADE</PrereqTech>
 					<iTime>1500</iTime>
 					<iProduction>10</iProduction>
 					<bRemove>1</bRemove>

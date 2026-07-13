@@ -482,6 +482,11 @@
 		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Keine [ICON_HEALTHY] von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_RELIGION_NO_EPIDEMIC_FROM_BONUS</Tag>
+		<English>[ICON_BULLET]No %s2 from %s1, if adopted as State [ICON_RELIGION]</English>
+		<German>[ICON_BULLET][COLOR_WARNING_TEXT]Kein %s2 von %s1, wenn [ICON_RELIGION] Staatsreligion ist</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_RELIGION_SHOCK</Tag>
 		<English>The inhabitants of %s1_City doubt their beliefs upon hearing the news of %s2_Religion.</English>
 		<German>e Einwohner von %s1_City bezweifeln ihren Glauben, als sie die Nachricht von %s2_Religion h&#246;ren.</German>

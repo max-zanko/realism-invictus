@@ -6755,6 +6755,10 @@ void CvPlayer::setReligionNoBonusHealthiness(BonusTypes eBonus, bool bNewValue)
 			if (pLoopCity->hasBonus(eBonus))
 			{
 				pLoopCity->processBonusHealthiness(eBonus, bNewValue ? -1 : 1);
+
+				// MOD - START - Epidemics
+				pLoopCity->invalidateEpidemicStaticModifier();
+				// MOD - END - Epidemics
 			}
 		}
 	}
@@ -9086,47 +9090,19 @@ bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, b
 // MOD - START - Unique Improvements
 bool CvPlayer::canProduceImprovement(ImprovementTypes eImprovement) const
 {
-	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
-	const CvTeam& kTeam = GET_TEAM(getTeam());
+	// MOD - START - RI - Producing Builds Cache
+	const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
 
-	// TODO: Cache all of this in an improvement cache?
-
-	for (int iBuild = 0; iBuild < GC.getNumBuildInfos(); iBuild++)
+	for (int iRel = 0; iRel < kImprovement.getNumProducingBuilds(); iRel++)
 	{
-		BuildTypes eBuild = (BuildTypes)iBuild;
-
-		if (!canBuild(eBuild))
+		if (canBuild((BuildTypes)kImprovement.getProducingBuilds(iRel)))
 		{
-			continue;
+			return true;
 		}
-
-		CvBuildInfo& kBuild = GC.getBuildInfo(eBuild);
-
-		ImprovementTypes eLoopImprovement = (ImprovementTypes)kBuild.getImprovement();
-		if (eLoopImprovement != eImprovement)
-		{
-			bool bBuildsImprovement = false;
-			int iDepth = 0;
-			while (eLoopImprovement != NO_IMPROVEMENT && iDepth < 10)
-			{
-				eLoopImprovement = (ImprovementTypes)GC.getImprovementInfo(eLoopImprovement).getImprovementUpgrade();
-				if (eLoopImprovement == eImprovement)
-				{
-					bBuildsImprovement = true;
-					break;
-				}
-				iDepth++;
-			}
-			if (!bBuildsImprovement)
-			{
-				continue;
-			}
-		}
-
-		return true;
 	}
 
 	return false;
+	// MOD - END - RI - Producing Builds Cache
 }
 // MOD - END - Unique Improvements
 

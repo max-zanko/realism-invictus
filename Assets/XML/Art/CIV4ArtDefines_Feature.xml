@@ -644,11 +644,23 @@
 						<Connections>NW</Connections>
 					</FeatureArtPiece>
 					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone_nw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone_nw2.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone_nw3.nif</ModelFile>
+						<Connections>SW NW NE</Connections>
+					</FeatureArtPiece>					
+					<FeatureArtPiece>
 						<ModelFile>Art/Terrain/Features/Reef/stone_ne.nif</ModelFile>
 						<ModelFile>Art/Terrain/Features/Reef/stone_ne2.nif</ModelFile>
 						<ModelFile>Art/Terrain/Features/Reef/stone_ne3.nif</ModelFile>
 						<Connections>NE</Connections>
 					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone_ne.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone_ne2.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone_ne3.nif</ModelFile>
+						<Connections>NW NE SE</Connections>
+					</FeatureArtPiece>					
 					<FeatureArtPiece>
 						<ModelFile>Art/Terrain/Features/Reef/stone_sw.nif</ModelFile>
 						<ModelFile>Art/Terrain/Features/Reef/stone_sw2.nif</ModelFile>
@@ -656,11 +668,61 @@
 						<Connections>SW</Connections>
 					</FeatureArtPiece>
 					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone_sw.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone_sw2.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone_sw3.nif</ModelFile>
+						<Connections>SE SW NW</Connections>
+					</FeatureArtPiece>					
+					<FeatureArtPiece>
 						<ModelFile>Art/Terrain/Features/Reef/stone_se.nif</ModelFile>
 						<ModelFile>Art/Terrain/Features/Reef/stone_se2.nif</ModelFile>
 						<ModelFile>Art/Terrain/Features/Reef/stone_se3.nif</ModelFile>
 						<Connections>SE</Connections>
 					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone_se.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone_se2.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone_se3.nif</ModelFile>
+						<Connections>NE SE SW</Connections>
+					</FeatureArtPiece>					
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone2.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone3.nif</ModelFile>
+						<Connections>NW SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone_v.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone2_v.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone3_v.nif</ModelFile>
+						<Connections>NE SE</Connections>
+					</FeatureArtPiece>					
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone_r.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone2_r.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone3_r.nif</ModelFile>
+						<Connections>SE SW</Connections>
+					</FeatureArtPiece>	
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone_rv.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone2_rv.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone3_rv.nif</ModelFile>
+						<Connections>NE NW</Connections>
+					</FeatureArtPiece>	
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone_diag.nif</ModelFile>
+						<Connections>NW SE</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone_diagr.nif</ModelFile>
+						<Connections>NE SW</Connections>
+					</FeatureArtPiece>
+					<FeatureArtPiece>
+						<ModelFile>Art/Terrain/Features/Reef/stone_cent.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone_cent2.nif</ModelFile>
+						<ModelFile>Art/Terrain/Features/Reef/stone_cent3.nif</ModelFile>
+						<Connections>NE NW SE SW</Connections>
+					</FeatureArtPiece>					
 				</FeatureArtPieces>
 				<FeatureDummyNodes/>
 				<bGenerateRotations>0</bGenerateRotations>

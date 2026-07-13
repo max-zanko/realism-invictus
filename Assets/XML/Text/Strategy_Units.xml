@@ -1112,6 +1112,20 @@ The [COLOR_UNIT_TEXT]Barbary Pirate[COLOR_REVERT] is a powerful city raider. It 
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_CARTHAGE_NUMIDIAN_CAVALRY_STRATEGY</Tag>
+		<English>[NEWLINE]Role: National Unit
+Category: Ranged Mounted Unit
+Strong Against: Melee units, recon units, ranged mounted units
+Weak Against: Archery units
+Recommended Use: Its ability to target recon and ranged mounted units in a stack means it is extremely useful for weakening enemy stacks in the open field. Its speed allows it to hit enemy stacks and retreat during the same turn. 
+
+The [COLOR_UNIT_TEXT]Numidian Cavalry[COLOR_REVERT] is a quick raider. It targets recon and ranged mounted units first in combat outside cities, and gets the free promos "Flanking I" and "Patrols I".</English>
+		<French> Not translated. </French>
+		<German> Not translated. </German>
+		<Italian> Not translated. </Italian>
+		<Spanish> Not translated. </Spanish>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_CELT_FIANNA_STRATEGY</Tag>
 		<English>[NEWLINE]Role: National Unit
 Category: Melee Unit

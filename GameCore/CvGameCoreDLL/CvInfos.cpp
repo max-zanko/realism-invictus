@@ -18860,6 +18860,9 @@ m_iNumRelatedTraits(0),
 m_iNumRelatedCivics(0),
 m_iNumRelatedBuildingClasses(0),
 // MOD - END - Relation Caching
+// MOD - START - RI - Producing Builds Cache
+m_iNumProducingBuilds(0),
+// MOD - END - RI - Producing Builds Cache
 m_bIsCultivation(false),
 m_iCultivateBonus(NO_BONUS),
 // MOD - START - Unique Improvements
@@ -18901,6 +18904,9 @@ m_piRelatedTraits(NULL),
 m_piRelatedCivics(NULL),
 m_piRelatedBuildingClasses(NULL),
 // MOD - END - Relation Caching
+// MOD - START - RI - Producing Builds Cache
+m_piProducingBuilds(NULL),
+// MOD - END - RI - Producing Builds Cache
 m_pbTerrainMakesValid(NULL),
 m_pbFeatureMakesValid(NULL),
 m_ppiTechYieldChanges(NULL),
@@ -18941,6 +18947,9 @@ CvImprovementInfo::~CvImprovementInfo()
 	SAFE_DELETE_ARRAY(m_piRelatedCivics);
 	SAFE_DELETE_ARRAY(m_piRelatedBuildingClasses);
 	// MOD - END - Relation Caching
+	// MOD - START - RI - Producing Builds Cache
+	SAFE_DELETE_ARRAY(m_piProducingBuilds);
+	// MOD - END - RI - Producing Builds Cache
 	SAFE_DELETE_ARRAY(m_pbTerrainMakesValid);
 	SAFE_DELETE_ARRAY(m_pbFeatureMakesValid);
 
@@ -19088,6 +19097,13 @@ int CvImprovementInfo::getNumBuilds() const
 {
 	return m_iNumBuilds;
 }
+
+// MOD - START - RI - Producing Builds Cache
+int CvImprovementInfo::getNumProducingBuilds() const
+{
+	return m_iNumProducingBuilds;
+}
+// MOD - END - RI - Producing Builds Cache
 
 int CvImprovementInfo::getNumRelatedTechs() const
 {
@@ -19401,6 +19417,14 @@ int CvImprovementInfo::getBuilds(int i) const
 	FASSERT_BOUNDS(0, getNumBuilds(), i, "CvImprovementInfo::getBuilds");
 	return m_piBuilds ? m_piBuilds[i] : -1;
 }
+
+// MOD - START - RI - Producing Builds Cache
+int CvImprovementInfo::getProducingBuilds(int i) const
+{
+	FASSERT_BOUNDS(0, getNumProducingBuilds(), i, "CvImprovementInfo::getProducingBuilds");
+	return m_piProducingBuilds ? m_piProducingBuilds[i] : -1;
+}
+// MOD - END - RI - Producing Builds Cache
 
 int CvImprovementInfo::getRelatedTechs(int i) const
 {
@@ -20133,6 +20157,41 @@ void CvImprovementInfo::cacheRelations()
 		}
 	}
 	aBuilds.clear();
+
+	// MOD - START - RI - Producing Builds Cache
+	// Direct builds plus builds whose improvement upgrades into this one
+	std::vector<BuildTypes> aProducingBuilds;
+	for (int iBuild = 0; iBuild < GC.getNumBuildInfos(); iBuild++)
+	{
+		BuildTypes eBuild = ((BuildTypes)iBuild);
+
+		ImprovementTypes eLoopImprovement = (ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement();
+		int iDepth = 0;
+		while (eLoopImprovement != NO_IMPROVEMENT && iDepth < 10)
+		{
+			if (eLoopImprovement == eImprovement)
+			{
+				aProducingBuilds.push_back(eBuild);
+				break;
+			}
+			eLoopImprovement = (ImprovementTypes)GC.getImprovementInfo(eLoopImprovement).getImprovementUpgrade();
+			iDepth++;
+		}
+	}
+
+	m_iNumProducingBuilds = (int)aProducingBuilds.size();
+	SAFE_DELETE_ARRAY(m_piProducingBuilds);
+	if (m_iNumProducingBuilds > 0)
+	{
+		m_piProducingBuilds = new int[m_iNumProducingBuilds];
+		int iRel = 0;
+		for (std::vector<BuildTypes>::const_iterator it=aProducingBuilds.begin(); it!=aProducingBuilds.end(); ++it)
+		{
+			m_piProducingBuilds[iRel++] = *it;
+		}
+	}
+	aProducingBuilds.clear();
+	// MOD - END - RI - Producing Builds Cache
 
 	// Techs
 	std::set<TechTypes> aRelatedTechs;
