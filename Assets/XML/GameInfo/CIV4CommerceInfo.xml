@@ -55,7 +55,7 @@
 			<!--<iAdditionalTechTransferFreeCityCommerce>0</iAdditionalTechTransferFreeCityCommerce>-->
 			<iAdditionalTechTransferCommerceRateModifier>10</iAdditionalTechTransferCommerceRateModifier>
 			<iVassalTechTransferCommerceRateModifier>30</iVassalTechTransferCommerceRateModifier>
-			<iAIWeightPercent>105</iAIWeightPercent>
+			<iAIWeightPercent>120</iAIWeightPercent>
 			<iAIWeightPercentSeparatism>100</iAIWeightPercentSeparatism>			
 			<bFlexiblePercent>1</bFlexiblePercent>
 			<Button>Art/Interface/Buttons/Process/ProcessResearch.dds</Button>

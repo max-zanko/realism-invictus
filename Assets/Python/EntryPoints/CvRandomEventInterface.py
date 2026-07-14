@@ -4655,7 +4655,7 @@ def canTriggerClassicalDisaster(argsList):
 	kTriggeredData = argsList[0]
 
 	player = gc.getPlayer(kTriggeredData.ePlayer)
-	if player.isHuman():
+	if player.isHuman() or gc.getGame().countHumanPlayersAlive() == 0:
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
 			if CyGame().getSeparatismEra() == 1:
 				return true
@@ -4665,7 +4665,7 @@ def canTriggerMedievalDisaster(argsList):
 	kTriggeredData = argsList[0]
 
 	player = gc.getPlayer(kTriggeredData.ePlayer)
-	if player.isHuman():
+	if player.isHuman() or gc.getGame().countHumanPlayersAlive() == 0:
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
 			if CyGame().getSeparatismEra() == 2:
 				return true
@@ -4675,7 +4675,7 @@ def canTriggerRenaissanceDisaster(argsList):
 	kTriggeredData = argsList[0]
 
 	player = gc.getPlayer(kTriggeredData.ePlayer)
-	if player.isHuman():
+	if player.isHuman() or gc.getGame().countHumanPlayersAlive() == 0:
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
 			if CyGame().getSeparatismEra() == 3:
 				return true
@@ -4685,7 +4685,7 @@ def canTriggerIndustrialDisaster(argsList):
 	kTriggeredData = argsList[0]
 
 	player = gc.getPlayer(kTriggeredData.ePlayer)
-	if player.isHuman():
+	if player.isHuman() or gc.getGame().countHumanPlayersAlive() == 0:
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
 			if CyGame().getSeparatismEra() == 4:
 				return true
@@ -4695,7 +4695,7 @@ def canTriggerModernDisaster(argsList):
 	kTriggeredData = argsList[0]
 
 	player = gc.getPlayer(kTriggeredData.ePlayer)
-	if player.isHuman():
+	if player.isHuman() or gc.getGame().countHumanPlayersAlive() == 0:
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
 			if CyGame().getSeparatismEra() == 5:
 				return true
@@ -4705,7 +4705,7 @@ def canTriggerFutureDisaster(argsList):
 	kTriggeredData = argsList[0]
 
 	player = gc.getPlayer(kTriggeredData.ePlayer)
-	if player.isHuman():
+	if player.isHuman() or gc.getGame().countHumanPlayersAlive() == 0:
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
 			if CyGame().getSeparatismEra() == 6:
 				return true

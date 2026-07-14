@@ -15944,6 +15944,19 @@ bool CvUnitAI::AI_patrol()
 							}
 						}
 
+						// MOD - START - RI - Reef-aware patrol
+						// Don't end the patrol turn on a damaging feature (reefs) when a safe plot is
+						// available. The penalty outweighs the territory bonus and the random roll but
+						// not a goody hut; if every candidate is damaging, patrol fails and the caller's
+						// retreat/safety fallbacks take over.
+						if (pAdjacentPlot->getFeatureType() != NO_FEATURE
+							&& GC.getFeatureInfo(pAdjacentPlot->getFeatureType()).getTurnDamage() > 0
+							&& !getGroup()->isImmuneToDamageFromFeature(pAdjacentPlot->getFeatureType()))
+						{
+							iValue -= 50000;
+						}
+						// MOD - END - RI - Reef-aware patrol
+
 						if (iValue > iBestValue)
 						{
 							iBestValue = iValue;

@@ -11242,7 +11242,11 @@ void CvGame::updateSeparatsimEra(int iNewValue)
 {
 	if (iNewValue > m_iSeparatismEra)
 	{
-		m_iSeparatismEra += iNewValue;
+		// MOD - START - RI - Separatism era fix
+		// Was '+=' under a '>' guard, inflating the counter 0->1->3->7 and skipping
+		// the sequential era stages every consumer branches on. Assignment intended.
+		m_iSeparatismEra = iNewValue;
+		// MOD - END - RI - Separatism era fix
 	}
 }
 

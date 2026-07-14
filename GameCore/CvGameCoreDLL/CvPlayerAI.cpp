@@ -2537,6 +2537,22 @@ int CvPlayerAI::AI_commerceWeight(CommerceTypes eCommerce, const CvCity* pCity) 
 				iWeight /= 8;
 			}
 		}
+		// MOD - START - RI - Isolated AI development focus
+		// A civ with no contacts can't trade or fight for tech parity - lean on research.
+		// Still nobody met by the Medieval era means boxed in on an island: laser focus.
+		else if (GET_TEAM(getTeam()).getHasMetCivCount(true) == 0)
+		{
+			if (getCurrentEra() >= 2) // ERA_MEDIEVAL
+			{
+				iWeight *= 2;
+			}
+			else
+			{
+				iWeight *= 3;
+				iWeight /= 2;
+			}
+		}
+		// MOD - END - RI - Isolated AI development focus
 		break;
 	case COMMERCE_GOLD:
 		if (getCommercePercent(COMMERCE_GOLD) > 80) // originally == 100
@@ -6340,10 +6356,29 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 
 	/* ------------------ Process Value  ------------------ */
 	bool bIsGoodProcess = false;
+	// MOD - START - RI - Weak processes don't count
+	// A process with trivial output (Local Crafts) must not earn its prereq tech
+	// process credit, nor satisfy the "we already have a process" check below --
+	// otherwise the AI never steers toward the real Wealth/Research processes.
+	const int iMinRealProcessMod = 25; // summed commerce modifiers below this (Local Crafts = 20) don't count
+	// MOD - END - RI - Weak processes don't count
 	for (int iJ = 0; iJ < GC.getNumProcessInfos(); iJ++)
 	{
 		if (GC.getProcessInfo((ProcessTypes)iJ).getTechPrereq() == eTech)
 		{
+			// MOD - START - RI - Weak processes don't count
+			{
+				int iTotalMod = 0;
+				for (int iK = 0; iK < NUM_COMMERCE_TYPES; iK++)
+				{
+					iTotalMod += GC.getProcessInfo((ProcessTypes)iJ).getProductionToCommerceModifier((CommerceTypes)iK);
+				}
+				if (iTotalMod < iMinRealProcessMod)
+				{
+					continue;
+				}
+			}
+			// MOD - END - RI - Weak processes don't count
 			iValue += 28;
 
 			for (int iK = 0; iK < NUM_COMMERCE_TYPES; iK++)
@@ -6372,14 +6407,19 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 		}
 	}
 
-	if (bIsGoodProcess && bFinancialTrouble)
+	// MOD - START - RI - Isolated AI development focus
+	//if (bIsGoodProcess && bFinancialTrouble)
+	if (bIsGoodProcess && (bFinancialTrouble || iHasMetCount == 0))
+	// MOD - END - RI - Isolated AI development focus
 	{
 		bool bHaveGoodProcess = false;
 		for (int iJ = 0; iJ < GC.getNumProcessInfos(); iJ++)
 		{
 			if (kTeam.isHasTech((TechTypes)GC.getProcessInfo((ProcessTypes)iJ).getTechPrereq()))
 			{
-				bHaveGoodProcess = (GC.getProcessInfo((ProcessTypes)iJ).getProductionToCommerceModifier(COMMERCE_GOLD) + GC.getProcessInfo((ProcessTypes)iJ).getProductionToCommerceModifier(COMMERCE_RESEARCH)) > 0;
+				// MOD - START - RI - Weak processes don't count
+				bHaveGoodProcess = (GC.getProcessInfo((ProcessTypes)iJ).getProductionToCommerceModifier(COMMERCE_GOLD) + GC.getProcessInfo((ProcessTypes)iJ).getProductionToCommerceModifier(COMMERCE_RESEARCH)) >= iMinRealProcessMod;
+				// MOD - END - RI - Weak processes don't count
 				if (bHaveGoodProcess)
 				{
 					break;
@@ -6389,8 +6429,35 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 		if (!bHaveGoodProcess)
 		{
 			iValue += 8*iCityCount;
+			// MOD - START - RI - Isolated AI development focus
+			// A civ that has met no one has little else worth its hammers - push hard toward a real process.
+			if (iHasMetCount == 0)
+			{
+				iValue += 40*iCityCount;
+			}
+			// MOD - END - RI - Isolated AI development focus
 		}
 	}
+
+	// MOD - START - RI - Isolated AI ocean escape
+	// Nobody met by the Medieval era means we're boxed in on an island. The way back into
+	// the game is across the ocean: laser-boost Shipyards (first oceangoing hulls) and the
+	// tech that opens ocean trade routes. AI_bestTech's path discounting steers research
+	// through their prerequisites automatically.
+	if (iHasMetCount == 0 && getCurrentEra() >= 2) // ERA_MEDIEVAL
+	{
+		if (eTech == (TechTypes)GC.getInfoTypeForString("TECH_SHIPYARDS"))
+		{
+			iValue += 150 * iCityCount;
+		}
+
+		int iOceanTerrain = GC.getInfoTypeForString("TERRAIN_OCEAN");
+		if (iOceanTerrain != NO_TERRAIN && kTechInfo.isTerrainTrade(iOceanTerrain) && !kTeam.isTerrainTrade((TerrainTypes)iOceanTerrain))
+		{
+			iValue += 100 * iCityCount;
+		}
+	}
+	// MOD - END - RI - Isolated AI ocean escape
 
 	/* ------------------ Civic Value  ------------------ */
 	for (int iJ = 0; iJ < GC.getNumCivicInfos(); iJ++)

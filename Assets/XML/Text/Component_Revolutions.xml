@@ -88,13 +88,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE</Tag>
-		<English> from culture</English>
-		<German> durch Kultur</German>
+		<English> culture impact</English>
+		<German> Kultur Auswirkung</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_RELIGION</Tag>
-		<English> from religion</English>
-		<German> durch Religion</German>
+		<English> religion impact</English>
+		<German> Religion Auswirkung</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_UNITS</Tag>
@@ -108,8 +108,8 @@
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_FROM_UNHAPPINESS</Tag>
-		<English> from unhappiness</English>
-		<German> durch Unzufriedenheit</German>
+		<English> unhappiness impact</English>
+		<German> Unzufriedenheit Auswirkung</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY1</Tag>

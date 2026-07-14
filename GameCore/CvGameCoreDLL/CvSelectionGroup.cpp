@@ -3594,7 +3594,14 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 									iCaptureCore++;
 							}
 							if (iCaptureCore <= 1)
+							{
+								// Holding position IS this unit's action for the turn. If it keeps its moves,
+								// the decision layer (AI_stackAttackCity) sees an attack-capable stack beside the
+								// city and re-orders the assault it doesn't know was vetoed here -- an infinite
+								// order/veto cycle that never ends the turn.
+								pBestAttackUnit->finishMoves();
 								break;
+							}
 						}
 						// MOD - END - RI - City Attack Stack Composition
 
