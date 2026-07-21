@@ -209,6 +209,12 @@ class BuildUnitName(AbstractBuildUnitName):
 	def onUnitBuilt(self, argsList):
 		'Unit Completed'
 
+#		Naming runs only on the active player's machine, but it writes synced state
+#		(unit name, BugData script data, and the Soren RNG via ^rd^/^rc^/^tt1^).
+#		That desyncs network games, so skip naming entirely there.
+		if CyGame().isNetworkMultiPlayer():
+			return
+
 		pCity = argsList[0]
 		pUnit = argsList[1]
 		iPlayer = pUnit.getOwner()
@@ -253,9 +259,12 @@ class BuildUnitName(AbstractBuildUnitName):
 		"""
 		If this is the first city founded, apply naming to each unit without a name.
 		"""
+		if CyGame().isNetworkMultiPlayer():
+			return
+
 		pCity = argsList[0]
 		pPlayer = gc.getPlayer(pCity.getOwner())
-		if not (pCity.isCapital() 
+		if not (pCity.isCapital()
 		and pPlayer.getNumCities() == 1
 		and pCity.getOwner() == PlayerUtil.getActivePlayerID() 
 		and UnitNamingOpt.isEnabled()):
@@ -275,6 +284,9 @@ class BuildUnitName(AbstractBuildUnitName):
 		"""
 		Name free units from goody huts.
 		"""
+		if CyGame().isNetworkMultiPlayer():
+			return
+
 		iPlayer, pPlot, pUnit, iGoodyType = argsList
 		goody = gc.getGoodyInfo(iGoodyType)
 		if goody.getUnitClassType() != -1:

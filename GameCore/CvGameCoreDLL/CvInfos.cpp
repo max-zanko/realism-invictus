@@ -6505,10 +6505,64 @@ const CvArtInfoUnit* CvUnitInfo::getArtInfo(int i, EraTypes eEra, UnitArtStyleTy
 
 const TCHAR* CvUnitInfo::getStyledButton(int i) const
 {
-	CvString szStyledButton; 
+	CvString szStyledButton;
 	szStyledButton = getArtInfo(0, NO_ERA, (UnitArtStyleTypes) GC.getCivilizationInfo((CivilizationTypes)i).getUnitArtStyleType())->getButton();
 	return szStyledButton;
 }
+
+// MOD - START - RI - Pedia model selection
+// True when eEra introduces a look this unit did not already have in the era before it,
+// under iStyle (NO_UNIT_ARTSTYLE for the unit's own tags). Lets the Civilopedia offer only
+// the eras that actually change the model. Resolution goes through getArtInfo() so it can
+// never disagree with what gets displayed.
+
+bool CvUnitInfo::isNewEraArt(int iEra, int iStyle) const
+{
+	if (iEra <= 0)
+	{
+		return true;
+	}
+
+	UnitArtStyleTypes eStyle = (iStyle < 0) ? NO_UNIT_ARTSTYLE : (UnitArtStyleTypes) iStyle;
+
+	for (int iGroup = 0; iGroup < getGroupDefinitions(); iGroup++)
+	{
+		if (getArtInfo(iGroup, (EraTypes) iEra, eStyle) != getArtInfo(iGroup, (EraTypes) (iEra - 1), eStyle))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+
+// True when the two art styles render this unit differently at any era or figure. 
+
+bool CvUnitInfo::isDistinctArtStyle(int iStyle, int iOtherStyle) const
+{
+	if (iStyle == iOtherStyle)
+	{
+		return false;
+	}
+
+	UnitArtStyleTypes eStyle = (iStyle < 0) ? NO_UNIT_ARTSTYLE : (UnitArtStyleTypes) iStyle;
+	UnitArtStyleTypes eOtherStyle = (iOtherStyle < 0) ? NO_UNIT_ARTSTYLE : (UnitArtStyleTypes) iOtherStyle;
+
+	for (int iGroup = 0; iGroup < getGroupDefinitions(); iGroup++)
+	{
+		for (int iEra = 0; iEra < GC.getNumEraInfos(); iEra++)
+		{
+			if (getArtInfo(iGroup, (EraTypes) iEra, eStyle) != getArtInfo(iGroup, (EraTypes) iEra, eOtherStyle))
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+// MOD - END - RI - Pedia model selection
 #if SERIALIZE_CVINFOS
 void CvUnitInfo::read(FDataStreamBase* stream)
 {

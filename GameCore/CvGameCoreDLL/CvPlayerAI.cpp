@@ -315,6 +315,11 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	
 	m_iStrategyHash = 0;
 	//m_iStrategyHashCacheTurn = -1;
+	// MOD - RI - Island Foothold AI (not serialized; AI_updateStrategyHash sets them every turn)
+	m_bColonialOceanHullAvailable = false;
+	m_bColonialOceanAssaultAvailable = false;
+	// MOD - RI - Island Foothold AI (not serialized; AI_doTurnUnitsPre rebuilds it every turn)
+	m_aiBarbSiegePlots.clear();
 
 // BBAI
 	m_iStrategyRand = UINT_MAX; // was 0 (K-Mod)
@@ -595,7 +600,14 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 	{
 		return;
 	}
-	
+
+	// MOD - START - RI - Island Foothold AI
+	// Before any unit moves: work out which of our stacks are at the gates of a barbarian city, so that
+	// assault shipping deciding where to sail this turn can see who is asking for reinforcements.
+	AI_cacheBarbSiegePlots();
+	// MOD - END - RI - Island Foothold AI
+
+
 	// Uncommented by K-Mod, and added warplan condition.
 	if (AI_isDoStrategy(AI_STRATEGY_CRUSH) && GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0)
 	{
@@ -2268,11 +2280,25 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
 				}
 			}
 
+			// MOD - START - RI - Island Foothold AI
+			// An expedition does not cross an ocean to burn its own objective. Every clause above counts the
+			// things that DEFINE a beachhead as reasons to raze: nothing of ours nearby (+40), no city of
+			// ours anywhere on the landmass (+30), plus the leader's standing inclination - so the first
+			// city taken on a virgin continent, the entire point of the campaign, is the likeliest of all to
+			// be destroyed. Let's not let our efforts go to waste.
+			
+			if (iRazeValue > 0 && AI_ISLAND_FOOTHOLD_ENABLE > 0
+				&& AI_isDoStrategy(AI_STRATEGY_COLONIAL) && AI_isColonialFrontierArea(pCity->area()))
+			{
+				iRazeValue -= AI_COLONIAL_RAZE_DISCOURAGEMENT;
+			}
+			// MOD - END - RI - Island Foothold AI
+
 			if( gPlayerLogLevel >= 1 )
 			{
 				logBBAI("    Player %d (%S) has odds %d to raze city %S", getID(), getCivilizationDescription(0), iRazeValue, pCity->getName().GetCString() );
 			}
-						
+
 			if (iRazeValue > 0)
 			{
 				if (GC.getGameINLINE().getSorenRandNum(100, "AI Raze City") < iRazeValue)
@@ -6458,6 +6484,63 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 		}
 	}
 	// MOD - END - RI - Isolated AI ocean escape
+
+	// MOD - START - RI - Colonial appetite steers research
+	// A tech that unlocks the first hull able to cross open ocean is worth wildly different amounts to
+	// different civs, and the stock valuation cannot see the difference: it prices the unit, not what the
+	// unit opens. For a compact, well-run civ that hull is the door to an entire New World; for the largest
+	// empire on the map it is one more boat. Left unweighted, research toward it is a coin flip and the
+	// window closes on whoever happened not to prioritise it - which is why colonial eras arrived so late
+	// and so unevenly, up to 150 turns apart on the same start.
+	//
+	// So scale the boost by AI_colonialAppetite, which is zero for the biggest empire (no boost at all,
+	// exactly as intended - it should be spending that research elsewhere) and largest for a civ with few
+	// cities and a good standing. Deliberately gated on there being somewhere to GO: no frontier, no boost,
+	// so this cannot distort research in a game where the map is already carved up.
+	//
+	// Applies only to the FIRST such hull. Once one can cross, the door is open and later hulls are ordinary
+	// military upgrades that the stock valuation prices perfectly well.
+	
+	if (!AI_canTrainOceanCapableAI(UNITAI_SETTLER_SEA))
+	{
+		int iAppetite = AI_colonialAppetite();
+		if (iAppetite > 0 && AI_countUnclaimedOverseasSites(false) >= AI_COLONIAL_MIN_FRONTIER_SITES)
+		{
+			for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+			{
+				UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI);
+				if (eLoopUnit == NO_UNIT)
+				{
+					continue;
+				}
+
+				const CvUnitInfo& kLoopUnit = GC.getUnitInfo(eLoopUnit);
+				// Same explicit-declaration convention as AI_canTrainOceanCapableAI: a unit not DECLARED
+				// for the role reads as absent, and the remedy is to declare it in XML.
+				if (!kLoopUnit.getUnitAIType(UNITAI_SETTLER_SEA) || AI_unitImpassableCount(eLoopUnit) > 0)
+				{
+					continue;
+				}
+
+				bool bUnlockedByThisTech = false;
+				for (int iT = 0; iT < kLoopUnit.getNumPrereqAndTechs(); iT++)
+				{
+					if ((TechTypes)kLoopUnit.getPrereqAndTechs(iT) == eTech)
+					{
+						bUnlockedByThisTech = true;
+						break;
+					}
+				}
+
+				if (bUnlockedByThisTech)
+				{
+					iValue += (AI_COLONIAL_HULL_TECH_VALUE * iCityCount * iAppetite) / 100;
+					break;
+				}
+			}
+		}
+	}
+	// MOD - END - RI - Colonial appetite steers research
 
 	/* ------------------ Civic Value  ------------------ */
 	for (int iJ = 0; iJ < GC.getNumCivicInfos(); iJ++)
@@ -13839,6 +13922,27 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
+		// MOD - START - RI - Island Foothold AI
+		// The halving above is meant to stop exactly this, and it is not nearly enough. A coastal hull is
+		// typically faster and roomier than the ocean-going one that supersedes it, so half of a bigger
+		// number still wins - and the AI cheerfully builds transports that physically cannot reach the
+		// place it means to colonise. Observed: a civ spent 242 turns under the colonial strategy dutifully
+		// producing coastal traders, its settlers waiting in port the whole time, and only crossed once a
+		// hull arrived that happened to out-rank them on the ordinary scale.
+		//
+		// For a civ committed to colonising, a transport that cannot cross open water is not a worse
+		// transport, it is the wrong tool: it cannot do the one job we are building transports for. Only
+		// applies while COLONIAL, and only to the roles that carry the expedition, so ordinary coastal
+		// ferrying is untouched.
+
+		if (AI_unitImpassableCount(eUnit) > 0
+			&& AI_isDoStrategy(AI_STRATEGY_COLONIAL)
+			&& ((eUnitAI == UNITAI_SETTLER_SEA && m_bColonialOceanHullAvailable)
+				|| (eUnitAI == UNITAI_ASSAULT_SEA && m_bColonialOceanAssaultAvailable)))
+		{
+			return 1;
+		}
+		// MOD - END - RI - Island Foothold AI
 		break;
 
 	case UNITAI_CARRIER_SEA:
@@ -23666,6 +23770,136 @@ void CvPlayerAI::AI_updateStrategyHash()
 	}
 	log_strat(AI_STRATEGY_ECONOMY_FOCUS)
 
+	// MOD - START - RI - Island Foothold AI
+	// Colonial: we can cross open ocean and there is still land out there nobody has claimed. Being
+	// first through that window is worth committing to, so this drives settler/transport production and
+	// holds off new wars while it lasts (see AI_doWar) - it never abandons a war already under way.
+	// Requires actually being at peace: wrap up what you started before pivoting.
+	// Adoption requires peace, but continuation does not. A colonial programme is a commitment of
+	// decades - hulls built, troops shipped, a foothold being fought for - and this strategy is
+	// recomputed from nothing every turn. Dropping it the moment some rival declares war on us would
+	// strand an invasion in mid-ocean and waste everything already spent; worse, it is not even
+	// something we can pre-empt, since a colonial AI does not start wars (see AI_doWar). So once
+	// committed we ride out a war, and only give up when it is genuinely going badly - TURTLE or ALERT2,
+	// both of which are decided above. (Same hysteresis idiom as AI_STRATEGY_BIG_ESPIONAGE.)
+	
+	bool bWasColonial = (iLastStrategyHash & AI_STRATEGY_COLONIAL) != 0;
+	
+	// Wars against colonial prey do NOT count here. "Never pivot to colonisation while at war"
+	// is about not opening a colonial venture while embroiled with a real rival, because the
+	// venture would starve. A war with the natives is the exact opposite: it IS the venture. 
+	
+	int iNonPreyWars = 0;
+	for (int iT = 0; iT < MAX_CIV_TEAMS; iT++)
+	{
+		const CvTeamAI& kLoopTeam = GET_TEAM((TeamTypes)iT);
+		if (kLoopTeam.isAlive() && !kLoopTeam.isMinorCiv() && kTeam.isAtWar((TeamTypes)iT)
+			&& !kTeam.AI_isColonialPreyTeam((TeamTypes)iT))
+		{
+			iNonPreyWars++;
+		}
+	}
+
+	bool bWarAllowsColonial = (iNonPreyWars == 0)
+		|| (bWasColonial && !(m_iStrategyHash & (AI_STRATEGY_TURTLE | AI_STRATEGY_ALERT2)));
+
+	// Frontier test, with ADOPTION and RETENTION deliberately held to different bars.
+	//
+	// Adoption needs a frontier worth the disruption. Going colonial redirects production into settlers,
+	// hulls and troops, withholds every other war plan, and commits the civ to a decades-long venture, and
+	// a single remaining site does not pay for that. Measured without this bar, adoption became a late
+	// pile-on: nineteen civs colonial by T1475 with a mean of 3.5 sites between them, four of them adopting
+	// when exactly ONE site remained. The whole point of the strategy is the open window, and by then it
+	// has shut.
+	//
+	// Retention is looser (the existing lenient count) and additionally survives on a live campaign alone.
+	// Frontier sites are a reason to START; they are not what a war already under way depends on. Dropping
+	// COLONIAL mid-campaign would strip the production support, release the war plan to the idle timer and
+	// - worst - switch off AI_refusePeace, letting the civ sign away a war it was in the middle of winning.
+	// So the strategy ends when there is nothing left to take AND nothing still being fought over, which is
+	// what "too little left to mop up" means in practice.
+	
+	int iFrontierSites = AI_countUnclaimedOverseasSites(bWasColonial);
+	bool bFrontierOpen = bWasColonial
+		? (iFrontierSites > 0 || AI_hasPreyCampaignRunning())
+		: (iFrontierSites >= AI_COLONIAL_MIN_FRONTIER_SITES && AI_colonialAppetite() > 0);
+
+	if (bWarAllowsColonial && bFrontierOpen)
+	{
+		// Can we put a settler across open ocean? Ask of EVERY settler-sea hull we could build, not just
+		// the one AI_bestCityUnitAIValue ranks highest. That ranks by AI value, not by capability, so a
+		// civ which has just unlocked an ocean-going hull can easily still rate a cheap coastal one above
+		// it - and testing only that hull then reports "cannot cross" while the ocean hull sits in the
+		// build list. An isolated civ that researched its ocean hull early would be declared land-locked
+		// for the rest of the game, and since a non-colonial civ raises no assault against barbarians
+		// while the settler rules keep it off barbarian land, it could do nothing at all.
+		//
+		// Pre-staging rides along in the same sweep: a hull we cannot train yet but whose tech is our
+		// current research means the packages should already be building, so they sail the turn it lands.
+		// (No RI unit ever GAINS ocean capability from a tech - ocean hulls are separate unit types that
+		// existing transports upgrade into - so this is what "nearly able to cross" means here.)
+		
+		bool bOceanNow = false;
+		bool bOceanImminent = false;
+
+		for (int iI = 0; iI < GC.getNumUnitClassInfos() && !bOceanNow; iI++)
+		{
+			UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI);
+			if (eLoopUnit == NO_UNIT)
+			{
+				continue;
+			}
+
+			const CvUnitInfo& kLoopUnit = GC.getUnitInfo(eLoopUnit);
+			
+			// Explicit XML declaration, read literally - same convention as AI_canTrainOceanCapableAI, see
+			// there for why (a unit not DECLARED for the role reads as absent, and the remedy is to declare
+			// it rather than to fall back on AI_unitValue's much looser derived rule).
+			
+			if (!kLoopUnit.getUnitAIType(UNITAI_SETTLER_SEA) || AI_unitImpassableCount(eLoopUnit) > 0)
+			{
+				continue;
+			}
+
+			if (canTrain(eLoopUnit))
+			{
+				bOceanNow = true;
+			}
+			else if (getCurrentResearch() != NO_TECH)
+			{
+				for (int iT = 0; iT < kLoopUnit.getNumPrereqAndTechs(); iT++)
+				{
+					if ((TechTypes)kLoopUnit.getPrereqAndTechs(iT) == getCurrentResearch())
+					{
+						bOceanImminent = true;
+						break;
+					}
+				}
+			}
+		}
+
+		if (bOceanNow || bOceanImminent)
+		{
+			m_iStrategyHash |= AI_STRATEGY_COLONIAL;
+		}
+
+		// Only once a hull that can actually cross is on the shelf may AI_unitValue forbid the coastal
+		// ones; before that they are all we have and forbidding them stops us building any transport.
+		// Asked separately per role - see m_bColonialOceanAssaultAvailable.
+		
+		m_bColonialOceanHullAvailable = bOceanNow;
+		m_bColonialOceanAssaultAvailable = AI_canTrainOceanCapableAI(UNITAI_ASSAULT_SEA);
+	}
+	else
+	{
+		m_bColonialOceanHullAvailable = false;
+		m_bColonialOceanAssaultAvailable = false;
+	}
+
+
+	log_strat(AI_STRATEGY_COLONIAL)
+	// MOD - END - RI - Island Foothold AI
+
 	// BBAI TODO: Integrate Dagger with new conquest victory strategy, have Dagger focus on early rushes
     //dagger
 	if( !(AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2)) 
@@ -25033,7 +25267,17 @@ int CvPlayerAI::AI_getTotalFloatingDefendersNeeded(CvArea* pArea) const
 		}
 		else if (pArea->getAreaAIType(getTeam()) == AREAAI_MASSING)
 		{
-			if( GET_TEAM(getTeam()).AI_getEnemyPowerPercent(true) < (10 + GC.getLeaderHeadInfo(getPersonalityType()).getMaxWarNearbyPowerRatio()) ) // bbai
+			// MOD - START - RI - Island Foothold AI
+			// Not on a landmass the barbarians still contest. Thinning the garrison while MASSING makes
+			// sense against a civ - troops are gathering for a push and the homeland behind them is
+			// quiet - but the barbarian area-AI puts barbarian landmasses into MASSING too, and there
+			// the enemy is already inside the area, not across a border. AI_getEnemyPowerPercent won't
+			// see them either (it weighs civ enemies), so the test below passes and the colonies get
+			// thinned exactly where they are under siege.
+			
+			if (!(AI_ISLAND_FOOTHOLD_ENABLE > 0 && AI_neededFootholdDefenders(pArea) > 0)
+				&& GET_TEAM(getTeam()).AI_getEnemyPowerPercent(true) < (10 + GC.getLeaderHeadInfo(getPersonalityType()).getMaxWarNearbyPowerRatio()) ) // bbai
+			// MOD - END - RI - Island Foothold AI
 			{
 				iDefenders *= 2;
 				iDefenders /= 3;
@@ -26296,12 +26540,30 @@ void CvPlayerAI::AI_updateCitySites(int iMinFoundValueThreshold, int iMaxSites)
 			CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
 			if (pLoopPlot->isRevealed(getTeam(), false))
 			{
+				// MOD - START - RI - Island Foothold AI
+				// A landmass we mean to enter by capturing a barbarian city is not a place we are going to
+				// found, so it must not occupy a slot on this shortlist.
+				//
+				// This list is only four entries long (iMaxSites), and it is filled by found value alone -
+				// and a landmass held only by barbarians scores HIGHEST of all, because AI_foundValue_bulk
+				// rewards a continent with no rival on it. So a big barbarian continent takes every slot,
+				// the conquest-only rule then refuses all four to settlers, iOtherBestFoundValue computes
+				// to zero, and the civ stops colonising ANYWHERE - its settlers never even consider the
+				// quiet island offshore, because that island is a worse site and so never made the four.
+				
+				if (AI_ISLAND_FOOTHOLD_ENABLE > 0
+					&& AI_isFootholdConquestOnly(pLoopPlot->area()))
+				{
+					continue;
+				}
+				// MOD - END - RI - Island Foothold AI
+
 				iValue = pLoopPlot->getFoundValue(getID());
 				if (iValue > iMinFoundValueThreshold)
 				{
 					if (!AI_isPlotCitySite(pLoopPlot))
 					{
-						iValue *= std::min(NUM_CITY_PLOTS * 2, pLoopPlot->area()->getNumUnownedTiles());					
+						iValue *= std::min(NUM_CITY_PLOTS * 2, pLoopPlot->area()->getNumUnownedTiles());
 
 						if (iValue > iBestFoundValue)
 						{
@@ -26380,6 +26642,601 @@ int CvPlayerAI::AI_getNumAreaCitySites(int iAreaID, int& iBestValue) const
 	}
 	return iCount;
 }
+
+// MOD - START - RI - Island Foothold AI
+// How many defenders a settling expedition must bring to survive founding the team's first
+// city on pArea. Zero when we already hold cities there or the area is barb-free. Deliberately
+// allowed to exceed transport capacity: a landmass we can't out-escort is one we should enter
+// by capturing a barbarian city instead (see the barbarian branch of AI_assaultSeaMove).
+// True when the way onto this landmass is to TAKE a barbarian city rather than found one of our own.
+// A barbarian continent nobody has broken into yet is a prize, not a hazard: uncontested land, free
+// experience, and a dozen cities already built on it. With an army that can do it, capturing one is
+// simply better than founding alongside it - it is instantly defensible, and it is what a strong
+// military should want. So settlers keep off entirely while that is the situation, rather than being
+// escorted in.
+//
+// Only applies where there is something to capture: a barbarian-infested landmass with no barbarian
+// cities offers no other way in, so there settling (with escorts staged first) is the only option.
+
+// MOD - START - RI - Colonial Prey
+bool CvPlayerAI::AI_isColonialFrontierArea(const CvArea* pArea) const
+{
+	if (pArea == NULL || pArea->isWater())
+	{
+		return false;
+	}
+
+	const CvCity* pCapital = getCapitalCity();
+	if (pCapital == NULL)
+	{
+		return false;
+	}
+
+	return (pCapital->area() != pArea);
+}
+
+bool CvPlayerAI::AI_isHunterGatherer() const
+{
+	TraitTypes eHunterGatherer = GC.getTRAIT_HUNTER_GATHERER();
+	return (eHunterGatherer != NO_TRAIT && getLeaderType() != NO_LEADER && hasTrait(eHunterGatherer));
+}
+
+// Someone the colonial rules may treat as barbarians are treated. Never ourselves, our team, or a vassal
+// of ours
+
+bool CvPlayerAI::AI_isColonialPrey(PlayerTypes ePlayer) const
+{
+	if (ePlayer == NO_PLAYER)
+	{
+		return false;
+	}
+
+	const CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
+	if (!kPlayer.isAlive() || kPlayer.getTeam() == getTeam())
+	{
+		return false;
+	}
+
+	if (kPlayer.isBarbarian())
+	{
+		return true;
+	}
+
+	// Cheapest test first: in any ruleset without the trait - and in any game without hunter-gatherer
+	// leaders - this is where every call ends, at the cost of one comparison. This predicate sits under
+	// AI_startWarVal, which loops over every team, so it is called very heavily.
+	
+	if (GC.getTRAIT_HUNTER_GATHERER() == NO_TRAIT)
+	{
+		return false;
+	}
+
+	if (GET_TEAM(kPlayer.getTeam()).isVassal(getTeam()))
+	{
+		return false;
+	}
+
+	return kPlayer.AI_isHunterGatherer();
+}
+
+// Prey that actually endangers a colony on its landmass. Barbarians always do - there is no peace with
+// them. A hunter-gatherer civ does so once there is a war or a war plan between us, and not before.
+
+bool CvPlayerAI::AI_isHostileColonialPrey(PlayerTypes ePlayer) const
+{
+	if (!AI_isColonialPrey(ePlayer))
+	{
+		return false;
+	}
+
+	const CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
+	if (kPlayer.isBarbarian())
+	{
+		return true;
+	}
+
+	return GET_TEAM(getTeam()).isAtWar(kPlayer.getTeam())
+		|| GET_TEAM(getTeam()).AI_getWarPlan(kPlayer.getTeam()) != NO_WARPLAN;
+}
+
+// The barbarian term in this and every count below is UNCONDITIONAL and never consults the
+// hunter-gatherer list. That is deliberate: in a game without hunter-gatherers - which is every game
+// outside the world-map scenarios - the list is empty, these functions reduce exactly to the barbarian
+// expressions they replaced, and the behaviour validated over the previous phase is untouched. It also
+// means nothing depends on the cache being fresh, so the turn after a load is safe.
+
+int CvPlayerAI::AI_countPreyCitiesInArea(const CvArea* pArea, bool bHostileOnly) const
+{
+	int iCount = pArea->getCitiesPerPlayer(BARBARIAN_PLAYER);
+
+	if (GC.getTRAIT_HUNTER_GATHERER() == NO_TRAIT)
+	{
+		return iCount; // no such civs in this ruleset - barbarians are the only prey
+	}
+
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		PlayerTypes ePrey = (PlayerTypes)iI;
+		if (bHostileOnly ? AI_isHostileColonialPrey(ePrey) : AI_isColonialPrey(ePrey))
+		{
+			iCount += pArea->getCitiesPerPlayer(ePrey);
+		}
+	}
+	return iCount;
+}
+
+int CvPlayerAI::AI_countPreyUnitsInArea(const CvArea* pArea, bool bHostileOnly) const
+{
+	int iCount = std::max(0, pArea->getUnitsPerPlayer(BARBARIAN_PLAYER) - pArea->getAnimalsPerPlayer(BARBARIAN_PLAYER));
+
+	if (GC.getTRAIT_HUNTER_GATHERER() == NO_TRAIT)
+	{
+		return iCount;
+	}
+
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		PlayerTypes ePrey = (PlayerTypes)iI;
+		if (bHostileOnly ? AI_isHostileColonialPrey(ePrey) : AI_isColonialPrey(ePrey))
+		{
+			iCount += pArea->getUnitsPerPlayer(ePrey);
+		}
+	}
+	return iCount;
+}
+
+bool CvPlayerAI::AI_hasCoastalPreyCity(const CvArea* pArea, bool bHostileOnly) const
+{
+	int iLoop;
+	for (CvCity* pLoopCity = GET_PLAYER(BARBARIAN_PLAYER).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(BARBARIAN_PLAYER).nextCity(&iLoop))
+	{
+		if (pLoopCity->area() == pArea && pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		{
+			return true;
+		}
+	}
+
+	if (GC.getTRAIT_HUNTER_GATHERER() == NO_TRAIT)
+	{
+		return false;
+	}
+
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		PlayerTypes ePrey = (PlayerTypes)iI;
+		if (!(bHostileOnly ? AI_isHostileColonialPrey(ePrey) : AI_isColonialPrey(ePrey)))
+		{
+			continue;
+		}
+
+		for (CvCity* pLoopCity = GET_PLAYER(ePrey).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePrey).nextCity(&iLoop))
+		{
+			if (pLoopCity->area() == pArea && pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+// MOD - END - RI - Colonial Prey
+
+bool CvPlayerAI::AI_isFootholdConquestOnly(CvArea* pArea) const
+{
+	if (GET_TEAM(getTeam()).countNumCitiesByArea(pArea) > 0)
+	{
+		return false; // already established here
+	}
+
+	// HOSTILE prey only. This rule exists to stop a settler being planted on a continent whose owners will
+	// muster an army and come for it, and hunter-gatherers we are at peace with will do no such thing - so
+	// while the peace holds their continent is open land, and founding on it is the cheap way to get the
+	// port we will later stage the invasion from. Once war is declared the rule engages normally.
+	
+	int iPreyCities = AI_countPreyCitiesInArea(pArea, true);
+	if (iPreyCities == 0)
+	{
+		return false; // nothing to take; founding is the only way in
+	}
+
+	if (pArea->getNumCities() > iPreyCities)
+	{
+		return false; // someone has already broken it open - follow them in
+	}
+
+	// Only where the barbarians hold enough of the landmass to raise a real army against a new colony.
+	// An island with one or two barbarian cities on it is not that: there is no host to muster, so a
+	// settler that brings a somewhat larger escort than usual can found and hold - and that colony then
+	// becomes the staging post from which those cities get taken later, which is a thing we know works.
+	
+	if (iPreyCities < AI_FOOTHOLD_CONQUEST_MIN_BARB_CITIES)
+	{
+		return false;
+	}
+
+	// Deliberately a judgement about the whole landmass, not about how near this particular site sits to
+	// the barbarians. Distance is no protection: the barbarians will muster an army and come for an
+	// isolated enclave wherever it is planted, so a lone coastal colony on a continent they still own is
+	// not open land, it is a slower death. The civ that arrives first with too small an army is not
+	// helped by being allowed to plant one anyway - it is better served by the other options open to it:
+	// barbarian-free land elsewhere, or a lone barbarian city on some small island, which is well within
+	// reach of a weak power.
+
+	return AI_hasCoastalPreyCity(pArea, true);
+}
+
+int CvPlayerAI::AI_neededFootholdDefenders(CvArea* pArea) const
+{
+	// HOSTILE prey only, for the same reason as AI_isFootholdConquestOnly: this sizes the escort a settler
+	// must bring against who will actually come for the colony. A hunter-gatherer continent we are at peace
+	// with needs no invasion escort, and demanding one would price peaceful settlement out of existence -
+	// which is the very thing that is supposed to give us a port on their coast before any war starts.
+	
+	int iPreyCities = AI_countPreyCitiesInArea(pArea, true);
+	int iPreyUnits = AI_countPreyUnitsInArea(pArea, true);
+
+	if (iPreyCities == 0 && iPreyUnits == 0)
+	{
+		return 0;
+	}
+
+	int iNeeded = AI_FOOTHOLD_BASE_DEFENDERS;
+	iNeeded += iPreyCities * AI_FOOTHOLD_DEFENDERS_PER_BARB_CITY;
+	iNeeded += iPreyUnits / std::max(1, AI_FOOTHOLD_BARB_UNITS_PER_DEFENDER);
+
+	// Cap the raw threat BEFORE letting our presence reduce it. The raw figure runs into the hundreds
+	// on a barbarian continent (it is dominated by the unit count), so subtracting from it first left
+	// the result pinned at the cap no matter how many cities we held or how many barbarians we killed -
+	// an escort requirement that could never be satisfied, and therefore a landmass that could never be
+	// settled at all. Order matters: cap first, then decay.
+	
+	iNeeded = std::min(iNeeded, AI_FOOTHOLD_MAX_DEFENDERS);
+
+	// Cities we already hold here are bases to muster and reinforce from, so each one lowers what a
+	// further settler must bring; enough of them, and the landmass is ours in practice and the rule
+	// lapses. They do NOT make it safe on their own, which is why this decays rather than (as it once
+	// did) returning 0 the instant the first colony landed.
+	
+	iNeeded -= GET_TEAM(getTeam()).countNumCitiesByArea(pArea) * AI_FOOTHOLD_DEFENDERS_PER_OWN_CITY;
+
+	// Rival colonies count too, at half weight. They are not ours to muster from, but they soak up
+	// barbarian aggression and hold territory that is no longer wilderness. Counting only our own cities
+	// meant a landmass with eleven civ colonies and one barbarian city still demanded a full escort from
+	// a newcomer - so nobody who had not personally captured a city could ever follow the first mover in,
+	// which is a large part of why one AI took the whole continent while the rest watched.
+	// ALL prey subtracted here, not just hostile prey: what this term is looking for is fellow colonists,
+	// and a native city is not one whatever our current relations with its owner. Counting their cities as
+	// rival colonies would read a continent that is entirely theirs as a crowded, well-settled place and
+	// waive the escort completely - the exact opposite of what it is.
+	
+	int iRivalCities = pArea->getNumCities() - AI_countPreyCitiesInArea(pArea)
+		- GET_TEAM(getTeam()).countNumCitiesByArea(pArea);
+	iNeeded -= (std::max(0, iRivalCities) * AI_FOOTHOLD_DEFENDERS_PER_OWN_CITY) / 2;
+
+	return std::max(0, iNeeded);
+}
+
+// True when a settler may safely be delivered to found at pSite: either the site's landmass needs
+// no foothold garrison, or the defenders already on hand (aboard the transport, or grouped with the
+// settler) plus those staged in place (fortified on or en route to the site under MISSIONAI_GUARD_CITY)
+// meet the requirement. This is the shared gate for both the settler's departure and the transport's
+// delivery, so a site pre-garrisoned by ferried escorts opens even for a settler travelling alone.
+// Number of our planned city sites sitting on a landmass no civilization has claimed yet - empty, or
+// held only by barbarians. This is the open frontier: the thing that makes committing to a colonial
+// push worth it, and the gate on doing so. Landmasses we (or anyone) already hold cities on drop out
+// automatically, since there getNumCities() exceeds the barbarian count.
+// bSettleableOnly: count only landmasses the SETTLE pipeline may actually use - excludes conquest-only
+// areas (where settler delivery is forbidden by doctrine) and the commitment clause (which is about
+// finishing conquests, not founding). The distinction matters because the two colonial pipelines must each
+// be sized by their own destinations: Spain was observed with THIRTEEN settler transports and ELEVEN
+// settlers - and zero assault hulls, zero troops - because every fleet-sizing rule keyed on the combined
+// count while its single "site" was a conquest-only continent no settler was allowed to sail to. Hulls fed
+// the settler cap, the settler queue fed the hull target, and the actual mission - invasion - starved.
+
+int CvPlayerAI::AI_countUnclaimedOverseasSites(bool bLenient, bool bSettleableOnly) const
+{
+	// Counts LANDMASSES, and deliberately not entries in m_aiAICitySites. That list holds only the four
+	// globally best sites an AI is currently eyeing (AI_updateCitySites is called with iMaxSites = 4), and
+	// it is rebuilt from scratch whenever found values are refreshed. Asking it "is there frontier out
+	// there?" really asks "does a frontier site happen to rank in my global top four this turn?" - so the
+	// answer flickered between several and none from one turn to the next, and with it the whole colonial
+	// strategy: the production boost and the assault trigger switching on and off every few turns. That
+	// is what a decades-long commitment must not be built on. An area's best found value is a stable
+	// per-area figure, refreshed by the same pass, and it asks the question we actually mean.
+	
+	int iCount = 0;
+	// The site-worthiness floor is a FIXED value, deliberately NOT AI_getMinFoundValue(). That function
+	// answers a different question - "is a new city worth its maintenance drag on my economy?" - and it
+	// scales with net commerce, DOUBLES whenever the team holds any war plan, and climbs with every city
+	// already owned. For a developed, war-planning civ it reaches several thousand, which silently locks it
+	// out of colonisation entirely: measured, Spain sat at sites 0 for its whole game (never once Colonial)
+	// while its own settlers were actively seeking a 3487-value overseas spot - the settler uses a RELATIVE
+	// test (overseas beats home by 10%), this counter used the inflated absolute floor, and the two
+	// disagreed. Colonisation is precisely the case where a marginal-but-real overseas site IS worth taking
+	// - for the resources, the position, the denial to rivals - so it gets a flat, modest bar. Hysteresis
+	// retained: a committed civ judges the frontier by a slacker standard (half) than one deciding to commit.
+	
+	int iMinValue = AI_COLONIAL_MIN_SITE_VALUE;
+	if (bLenient)
+	{
+		iMinValue /= 2;
+	}
+
+	int iLoop;
+	for (CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
+	{
+		if (!AI_isColonialFrontierArea(pLoopArea))
+		{
+			continue; // home is not frontier
+		}
+
+		// ALL prey: we mean to declare, so a native city counts as an objective now, not once war starts.
+		
+		int iPreyCities = AI_countPreyCitiesInArea(pLoopArea);
+
+		// A barbarian landmass is a colonial frontier by CONQUEST, and this is judged with NO found-value
+		// check - because found value is worthless on exactly these landmasses. AI_foundValue_bulk returns
+		// 0 for any inland plot of an area we hold no city in CvPlayerAI.cpp, and again for any plot
+		// with rival units in range - and barbarians are a rival team - so a continent teeming with the
+		// very barbarians we mean to conquer reads found value 0 for a newcomer at every plot. Measured:
+		// Spain saw foundVal 0 on EVERY overseas landmass for its whole game - a fourteen-city barbarian
+		// continent and three lone-barb islands alike - so it never went Colonial, though every one of them
+		// was a conquest target. No floor and no ratio could fix that: the input was zero. The invasion-
+		// target test asks the question that actually matters here - are there barbarian cities we could
+		// reach and take? - and the ATTACK_CITY clause keeps a landmass we already have a stack fighting on
+		// open even when its remaining barbarian cities are all inland. This is why our own commitment stays
+		// funded mid-conquest, AND why a latecomer with nothing yet still sees a barbarian continent as the
+		// open opportunity it is. Full (strategy) count only; the settleable count below still demands real
+		// settle land, so this does not conjure settler targets out of un-settleable barbarian ground.
+		
+		if (!bSettleableOnly && iPreyCities > 0
+			&& (AI_isBarbLandmassInvasionTarget(pLoopArea)
+				|| AI_totalAreaUnitAIs(pLoopArea, UNITAI_ATTACK_CITY) > 0))
+		{
+			iCount++;
+			continue;
+		}
+
+		// Somewhere we actually want land, and have seen: unrevealed areas score zero.
+		if (pLoopArea->getBestFoundValue(getID()) < iMinValue)
+		{
+			continue;
+		}
+
+		// Frontier while nobody holds it, or while the barbarians still hold a real share of it; the
+		// scramble is over only once the barbarians are a spent force AND the civs hold the bulk of it.
+		//
+		// Earlier versions of this test each ended the frontier the moment somebody succeeded, and by
+		// CITY COUNT alone. "No civ cities at all" let the first rival ashore end it for everyone. Skipping
+		// landmasses we held a city on switched off our OWN strategy the turn we won a beachhead (fixed by
+		// the commitment clause above). And the aggregate ratio "iBarbCities <= iCivCities" - civs
+		// collectively out-city the barbarians - reads "your rivals succeeded" as "your opportunity is
+		// gone", which is how EVERY high-urgency latecomer got locked out.
+		// Prey cities are NOT civ cities for this test. The question it asks is "have the colonial powers
+		// carved this place up already?", and a landmass still held by its natives is the open frontier
+		// itself, not evidence that the scramble is over.
+		
+		int iCivCities = pLoopArea->getNumCities() - iPreyCities;
+		int iPreyUnits = AI_countPreyUnitsInArea(pLoopArea);
+		if (iCivCities > 0 && iPreyCities <= iCivCities
+			&& iPreyUnits < AI_COLONIAL_FRONTIER_BARB_UNITS)
+		{
+			continue;
+		}
+
+		// A conquest-only landmass is not a settle destination, however open it is.
+		
+		if (bSettleableOnly && AI_isFootholdConquestOnly(pLoopArea))
+		{
+			continue;
+		}
+
+		iCount++;
+	}
+	return iCount;
+}
+
+// Overseas landmasses where barbarian cities remain and we are in a position to take them - either we can
+// still mount a landing, or we already have troops or a city there.
+//
+// This MUST be counted directly and not as "every frontier minus the settleable ones". Those two sets are
+// not disjoint: the moment we capture a city on a barbarian continent it stops being conquest-only, so it
+// starts counting as settleable while still counting as a frontier, and the subtraction collapses to zero.
+
+
+int CvPlayerAI::AI_countBarbConquestFrontiers() const
+{
+	int iCount = 0;
+	int iLoop;
+	for (CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
+	{
+		if (!AI_isColonialFrontierArea(pLoopArea))
+		{
+			continue;
+		}
+
+		if (AI_countPreyCitiesInArea(pLoopArea) == 0)
+		{
+			continue; // nothing left to take
+		}
+
+		// Either we can still get ashore, or we are already there in force.
+		if (AI_isBarbLandmassInvasionTarget(pLoopArea)
+			|| AI_totalAreaUnitAIs(pLoopArea, UNITAI_ATTACK_CITY) > 0
+			|| pLoopArea->getCitiesPerPlayer(getID()) > 0)
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+// Should we be mounting a naval invasion of this landmass? True while barbarians still hold a COASTAL
+// city on it (only coastal land can be assaulted from the sea) and we want land there.
+//
+// Deliberately NOT conditioned on whether anyone has already broken the landmass open, which is what
+// AI_isFootholdConquestOnly tests. Those two rules have opposite lifetimes and must not share a
+// predicate: the settler rule lapses the moment the first civ lands, whereas the reason to invade
+// persists until the barbarians are actually gone. Tying the invasion trigger to the settler rule let
+// the first civ ashore switch off every rival's invasion - the door slammed behind it, and it took the
+// continent uncontested while the others sat at home for centuries.
+
+bool CvPlayerAI::AI_isBarbLandmassInvasionTarget(CvArea* pArea) const
+{
+	if (AI_countPreyCitiesInArea(pArea) == 0)
+	{
+		return false; // nothing left to take
+	}
+
+	// Already hold a city on this landmass? Then we have a port to land at and can march inland from it,
+	// so ANY barbarian city here is reachable and worth mounting troops for - it need not be coastal. The
+	// coastal rule below is about storming a beach we own nothing on; applying it once we are established
+	// meant an inland barbarian city was never a reason to ship a single soldier, so inland barbarians
+	// were always the last to fall and often simply outlived the game - even where a colony of ours sat
+	// on their doorstep and only needed troops ferrying over to take them.
+	
+	if (GET_TEAM(getTeam()).countNumCitiesByArea(pArea) > 0)
+	{
+		return true;
+	}
+
+	// Note there is deliberately no "do we want land here" test. Requiring a free city site sounds like
+	// sensible restraint, but a small island wholly taken up by a single barbarian city has no free site
+	// on it - and that island is precisely the prize a weaker power can actually win, and the answer to
+	// "what does a civ that got here first but cannot storm a continent do with its head start". The
+	// barbarian city IS the land. Whether any particular target is worth it, and whether we can take it,
+	// are judged where they belong: AI_targetCityValue when picking the target, and the strength checks
+	// in AI_assaultSeaTransport and AI_attackCityMove before committing to it.
+	
+	return AI_hasCoastalPreyCity(pArea);
+}
+
+// How hard to lean into a colonial push, as a percentage weight (100 = no extra keenness). The open
+// window is the whole point, so a civ that is behind commits hardest: claiming unclaimed land first is
+// the clearest way back into the game. A leader still gets a real, smaller tilt - new land is new
+// resources whatever your standing.
+
+int CvPlayerAI::AI_colonialUrgency() const
+{
+	// Production scaling follows the same appetite that decides adoption, so a civ that colonises because
+	// it has spare capacity also builds for it hardest. Floored at 100 rather than allowed to reach zero:
+	// a civ can become the largest empire BY conquering, and its ongoing campaign must not have its
+	// production support pulled out from under it the turn it takes the lead.
+	
+	return std::max(100, AI_colonialAppetite());
+}
+
+// Who should be chasing the New World at all.
+//
+// What decides whether a colonial venture is affordable is not how far behind a civ is, it is
+// how much of its capacity is already spoken for - and the civ with the most cities is the one whose
+// hammers, garrisons and administration are most committed at home. 
+//
+// So the dominant term is INVERTED CITY LOAD: few cities relative to the largest empire means capacity to
+// spare and a real reason to look outward. Standing then acts as a capability multiplier rather than as a
+// need signal - a civ doing well on score with few cities is efficient and can actually project power,
+// while one that is small AND failing cannot, whatever its need. The largest empire sits it out entirely.
+
+int CvPlayerAI::AI_colonialAppetite() const
+{
+	int iOurCities = getNumCities();
+	if (iOurCities == 0)
+	{
+		return 0;
+	}
+
+	int iMostCities = 0;
+	int iCivsWithMore = 0;
+	int iAlive = 0;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoopPlayer.isAlive() || kLoopPlayer.isBarbarian() || kLoopPlayer.isMinorCiv())
+		{
+			continue;
+		}
+
+		iAlive++;
+		int iTheirCities = kLoopPlayer.getNumCities();
+		iMostCities = std::max(iMostCities, iTheirCities);
+		if (iTheirCities > iOurCities)
+		{
+			iCivsWithMore++;
+		}
+	}
+
+	// The biggest empire on the map stays home - UNLESS it is big because the venture worked.
+	//
+	// Reaching the top spot by planting and taking colonies is the strategy succeeding, and cutting its
+	// appetite to zero at that moment would punish exactly the outcome this whole feature exists to
+	// produce: production support would fall to its floor, research would stop favouring hulls, and it
+	// would happen mid-campaign with an army still overseas. The size rule is about a civ overstretched
+	// AT HOME, so it is waived for anyone already holding ground abroad.
+	//
+	// Keyed on owning an overseas city rather than on the strategy flag, deliberately. AI_isDoStrategy
+	// reads through AI_getStrategyHash, which can trigger the very AI_updateStrategyHash pass that calls
+	// this function - and an overseas city is the durable evidence anyway: it says the venture already
+	// happened, which a strategy bit that flickers off for one turn does not.
+	
+	if (iCivsWithMore == 0 && iAlive > 1)
+	{
+		bool bHoldsOverseasCity = false;
+		int iCityLoop;
+		for (CvCity* pLoopCity = firstCity(&iCityLoop); pLoopCity != NULL && !bHoldsOverseasCity; pLoopCity = nextCity(&iCityLoop))
+		{
+			if (AI_isColonialFrontierArea(pLoopCity->area()))
+			{
+				bHoldsOverseasCity = true;
+			}
+		}
+
+		if (!bHoldsOverseasCity)
+		{
+			return 0;
+		}
+	}
+
+	// 100 when we are as large as the largest empire, falling toward 0 as we are smaller than it.
+	int iCityLoad = (100 * iOurCities) / std::max(1, iMostCities);
+
+	// 100 when leading on score, falling toward 0 at the bottom of the table.
+	int iRank = range(GC.getGameINLINE().getPlayerRank(getID()), 0, std::max(1, iAlive - 1));
+	int iStanding = 100 - (100 * iRank) / std::max(1, iAlive);
+
+	// Base, plus up to +100 for having capacity to spare, plus up to +50 for being able to use it.
+	return 100 + (100 - iCityLoad) + (iStanding / 2);
+}
+
+bool CvPlayerAI::AI_hasPreyCampaignRunning() const
+{
+	const CvTeamAI& kTeam = GET_TEAM(getTeam());
+	for (int iT = 0; iT < MAX_CIV_TEAMS; iT++)
+	{
+		TeamTypes eLoopTeam = (TeamTypes)iT;
+		if (eLoopTeam == getTeam() || !GET_TEAM(eLoopTeam).isAlive()
+			|| !kTeam.AI_isColonialPreyTeam(eLoopTeam))
+		{
+			continue;
+		}
+
+		if (kTeam.isAtWar(eLoopTeam) || kTeam.AI_getWarPlan(eLoopTeam) != NO_WARPLAN)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CvPlayerAI::AI_isFootholdReady(CvPlot* pSite, int iDefendersOnHand) const
+{
+	int iNeeded = AI_neededFootholdDefenders(pSite->area());
+	if (iNeeded == 0)
+	{
+		return true;
+	}
+	return iDefendersOnHand + AI_plotTargetMissionAIs(pSite, MISSIONAI_GUARD_CITY) >= iNeeded;
+}
+// MOD - END - RI - Island Foothold AI
 
 int CvPlayerAI::AI_getNumAdjacentAreaCitySites(int iWaterAreaID, int iExcludeArea, int& iBestValue) const
 {
@@ -26627,12 +27484,237 @@ bool CvPlayerAI::AI_isCapableCityAttacker(UnitTypes eUnit, CvArea* pArea) const
 	// If we can't currently train anything for the role, any unit with a positive value counts.
 	bool bCapable = (iBestValue <= 0)
 		? (iValue > 0)
-		: (100 * iValue >= GC.getDefineINT("AI_CITY_ATTACK_CAPABLE_PERCENT") * iBestValue);
+		: (100 * iValue >= AI_CITY_ATTACK_CAPABLE_PERCENT * iBestValue);
 
 	m_cityAttackCapableCache[cacheKey] = bCapable;
 	return bCapable;
 }
 // MOD - END - City Attack Stack Composition
+
+// MOD - START - RI - Island Foothold AI
+// True when we already have a stack at the gates of a barbarian city somewhere - a siege in progress.
+// Such a siege wants feeding with whatever is to hand: the units that can actually capture the place are
+// already standing there, so a boatload of odds and ends is a useful reinforcement, not the doomed
+// half-stack the city-attack composition rules exist to prevent. Those rules are written for launching a
+// fresh invasion, which is a different question from topping one up.
+// Owned units of a role that can actually cross open water (no impassable terrain). Counting hulls that
+// cannot is how a civ ends up with an invasion fleet that can never sail: measured, Spain sat on NINE
+// coastal assault transports for 150+ turns, which filled the colonial fleet cap, so it never built a
+// single ocean-going one - and because its first ocean transport is off the default naval line, the
+// coastal ones could not upgrade into it either. It then built nineteen city-attackers and eleven bombards
+// to crew boats that were physically incapable of reaching the target, loaded thirty-odd troops aboard,
+// and sailed in circles for the rest of the game (140 scans, every candidate landing rejected on pathing,
+// zero launches). For an overseas expedition a coastal hull is not a weaker option, it is no option.
+
+int CvPlayerAI::AI_countOceanCapableAIUnits(UnitAITypes eUnitAI) const
+{
+	int iCount = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->AI_getUnitAIType() == eUnitAI
+			&& AI_unitImpassableCount(pLoopUnit->getUnitType()) == 0)
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+// Can we currently TRAIN an ocean-going hull for this role? This guards AI_countOceanCapableAIUnits: if we
+// count only ocean-capable hulls toward a fleet target while none can be built, the target can never be met
+// and the civ builds coastal hulls without limit. Only once the right tool is on the shelf does it make
+// sense to stop counting the wrong one.
+
+bool CvPlayerAI::AI_canTrainOceanCapableAI(UnitAITypes eUnitAI) const
+{
+	for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI);
+		if (eLoopUnit == NO_UNIT)
+		{
+			continue;
+		}
+
+		// DELIBERATELY the explicit XML <UnitAIs> grant, not AI_unitValue. Know what this means, because the
+		// two do NOT agree: <UnitAIs> is an explicit grant and <NotUnitAIs> an explicit ban, but a unit
+		// that is neither still passes AI_unitValue via a derived fallback - for ASSAULT_SEA/SETTLER_SEA
+		// merely "cargo space > 0 and no special cargo". Using the derived rule here would quietly promote
+		// every cargo-carrying hull in the game to troop transport, including one-slot caravels, and fire
+		// the coastal-hull prohibition for civs whose only "ocean assault hull" is a boat that carries a
+		// single unit. Which hulls may carry an army is a design decision, so it is declared in XML and
+		// read literally here. The cost of that choice is that a civ whose ocean hull is not DECLARED for
+		// the role reads as having none
+		
+		const CvUnitInfo& kLoopUnit = GC.getUnitInfo(eLoopUnit);
+		if (!kLoopUnit.getUnitAIType(eUnitAI) || AI_unitImpassableCount(eLoopUnit) > 0)
+		{
+			continue;
+		}
+
+		if (canTrain(eLoopUnit))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CvPlayerAI::AI_hasBarbSiegeInProgress() const
+{
+	return !m_aiBarbSiegePlots.empty();
+}
+
+// The broadcast half of the barbarian siege doctrine. A stack that reaches the gates of a barbarian city is
+// told to hold there rather than wander off (AI_attackCityMove), on the reasoning that barbarians cannot
+// mount a coordinated relief - but holding is only worth anything if reinforcements actually arrive,
+//
+// So the siege registers itself here and shipping reads the list. Cost is barbarian cities x 8 adjacent
+// plots once per player per turn, which is strictly less than the old AI_hasBarbSiegeInProgress: that ran
+// this same walk for every assault transport, every turn.
+
+void CvPlayerAI::AI_cacheBarbSiegePlots()
+{
+	PROFILE_FUNC();
+
+	m_aiBarbSiegePlots.clear();
+
+	if (GET_PLAYER(BARBARIAN_PLAYER).getTeam() == getTeam())
+	{
+		return;
+	}
+
+	// HOSTILE prey only, and this one is not a nicety. A siege plot is broadcast to shipping as "troops are
+	// at the gates here, send more", and the list is built by looking for our own units standing next to a
+	// prey city. With barbarians, standing next to their city means besieging it. With a hunter-gatherer civ
+	// we are at PEACE with it means nothing at all - a settler party, a scout, or a stack merely marching
+	// past their border would register a siege that does not exist, and the fleet would then ferry an army
+	// to a city nobody is attacking. That is the phantom-siege failure of the previous phase in a new guise,
+	// and it cost most of a run to find the first time.
+	
+	std::vector<PlayerTypes> aeSiegeTargets;
+	aeSiegeTargets.push_back(BARBARIAN_PLAYER);
+	if (GC.getTRAIT_HUNTER_GATHERER() != NO_TRAIT)
+	{
+		for (int iH = 0; iH < MAX_CIV_PLAYERS; iH++)
+		{
+			if (AI_isHostileColonialPrey((PlayerTypes)iH))
+			{
+				aeSiegeTargets.push_back((PlayerTypes)iH);
+			}
+		}
+	}
+
+	int iLoop;
+	for (uint iT = 0; iT < aeSiegeTargets.size(); iT++)
+	{
+	for (CvCity* pBarbCity = GET_PLAYER(aeSiegeTargets[iT]).firstCity(&iLoop); pBarbCity != NULL; pBarbCity = GET_PLAYER(aeSiegeTargets[iT]).nextCity(&iLoop))
+	{
+		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		{
+			CvPlot* pAdjacentPlot = plotDirection(pBarbCity->getX_INLINE(), pBarbCity->getY_INLINE(), (DirectionTypes)iI);
+			
+			if (pAdjacentPlot != NULL && !pAdjacentPlot->isWater()
+				&& pAdjacentPlot->getNumDefenders(getID()) > 0)
+			{
+				m_aiBarbSiegePlots.push_back(GC.getMapINLINE().plotNumINLINE(pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE()));
+			}
+		}
+	}
+	}
+}
+
+const std::vector<int>& CvPlayerAI::AI_getBarbSiegePlots() const
+{
+	return m_aiBarbSiegePlots;
+}
+
+// How many bombard-capable land units we own, and the best one we could build for a given role.
+//
+// Needed because AI_bestUnitAI answers "the highest-VALUED unit for this role", and for UNITAI_ATTACK_CITY
+// that is essentially always a big melee unit - a tercio out-scores a bombard on the ordinary scale. So an
+// AI told to build city attackers builds swordsmen, every time, and almost no siege ever exists: measured
+// across a run, two thirds of all naval invasions sailed with ZERO siege aboard, which is also why their
+// stacks then sat outside barbarian cities for decades unable to reduce the walls. A siege train has to be
+// asked for by name; it will never win a general contest of unit values.
+// When eUnitAI is given, only bombards serving in that ROLE count. This distinction is the whole game:
+// stock production builds its siege into home-defence roles (UNITAI_COLLATERAL and friends), whose move
+// functions never board an assault transport - so a civ can own two dozen bombards and still send every
+// naval invasion out siege-less, which is exactly what the census showed: 23 French bombards, all at home,
+// zero ever aboard, while a French stack camped at barbarian walls it could not touch. The requisition in
+// AI_chooseProduction used the count-everything form, saw "plenty of siege", and never built the
+// UNITAI_ATTACK_CITY bombards that are the only ones the invasion pipeline can actually lift.
+
+int CvPlayerAI::AI_countBombardUnits(UnitAITypes eUnitAI) const
+{
+	if (eUnitAI == NO_UNITAI)
+	{
+		int iCount = 0;
+		for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+		{
+			UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI);
+			if (eLoopUnit != NO_UNIT
+				&& GC.getUnitInfo(eLoopUnit).getDomainType() == DOMAIN_LAND
+				&& GC.getUnitInfo(eLoopUnit).getBombardRate() > 0)
+			{
+				iCount += getUnitClassCount((UnitClassTypes)iI);
+			}
+		}
+		return iCount;
+	}
+
+	int iCount = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->AI_getUnitAIType() == eUnitAI
+			&& pLoopUnit->getDomainType() == DOMAIN_LAND
+			&& pLoopUnit->bombardRate() > 0)
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+UnitTypes CvPlayerAI::AI_bestBombardUnit(UnitAITypes eUnitAI, CvCity* pCity) const
+{
+	UnitTypes eBest = NO_UNIT;
+	int iBestValue = 0;
+
+	for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI);
+		if (eLoopUnit == NO_UNIT)
+		{
+			continue;
+		}
+
+		const CvUnitInfo& kLoopUnit = GC.getUnitInfo(eLoopUnit);
+		if (kLoopUnit.getDomainType() != DOMAIN_LAND || kLoopUnit.getBombardRate() <= 0)
+		{
+			continue;
+		}
+		if (!kLoopUnit.getUnitAIType(eUnitAI))
+		{
+			continue;
+		}
+		if (pCity != NULL ? !pCity->canTrain(eLoopUnit) : !canTrain(eLoopUnit))
+		{
+			continue;
+		}
+
+		// Rank siege against siege - the whole point is that it loses to melee on the general scale.
+		int iValue = kLoopUnit.getBombardRate() * 100 + AI_unitValue(eLoopUnit, eUnitAI, pCity != NULL ? pCity->area() : NULL);
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			eBest = eLoopUnit;
+		}
+	}
+	return eBest;
+}
+// MOD - END - RI - Island Foothold AI
 
 int CvPlayerAI::AI_calculateTotalBombard(DomainTypes eDomain) const
 {

@@ -544,4 +544,54 @@
 		<English>Strategy Guides</English>
 		<German>Strategien</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_UNIT_FIGURE</Tag>
+		<English>Figure %d1</English>
+		<German>Figur %d1</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_UNIT_ERA_EARLY</Tag>
+		<English>Early</English>
+		<German>Fr&#252;hzeit</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PEDIA_UNIT_ARTSTYLE_DEFAULT</Tag>
+		<English>Default</English>
+		<German>Standard</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTSTYLE_ASIAN</Tag>
+		<English>Asian</English>
+		<German>Asiatisch</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTSTYLE_AFRICAN</Tag>
+		<English>African</English>
+		<German>Afrikanisch</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTSTYLE_EUROPEAN</Tag>
+		<English>European</English>
+		<German>Europ&#228;isch</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTSTYLE_RUSSIAN</Tag>
+		<English>Russian</English>
+		<German>Russisch</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTSTYLE_GRECO_ROMAN</Tag>
+		<English>Greco-Roman</English>
+		<German>Griechisch-r&#246;misch</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTSTYLE_MIDDLE_EAST</Tag>
+		<English>Middle Eastern</English>
+		<German>Nah&#246;stlich</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ARTSTYLE_SOUTH_AMERICA</Tag>
+		<English>South American</English>
+		<German>S&#252;damerikanisch</German>
+	</TEXT>
 </Civ4GameText>

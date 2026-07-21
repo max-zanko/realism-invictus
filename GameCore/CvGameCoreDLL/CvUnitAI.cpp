@@ -1620,6 +1620,21 @@ void CvUnitAI::AI_settleMove()
 		if ((pCitySitePlot->getArea() == getArea() || canMoveAllTerrain()) && generatePath(pCitySitePlot, iMoveFlags, true))
 		// U_P end
 		{
+			// MOD - START - RI - Island Foothold AI
+			// The same rules as for overseas sites (below) apply to sites we can walk to. Holding one
+			// colony on a barbarian-infested landmass does not make its other sites safe, and without
+			// this a settler produced in (or shipped to) that first colony would stroll out to found
+			// among the barbarians with whatever escort happened to be grouped with it.
+			
+			if (AI_ISLAND_FOOTHOLD_ENABLE > 0
+				&& (kOwner.AI_isFootholdConquestOnly(pCitySitePlot->area())
+					|| (kOwner.AI_neededFootholdDefenders(pCitySitePlot->area()) > AI_FOOTHOLD_STAGE_THRESHOLD
+						&& !kOwner.AI_isFootholdReady(pCitySitePlot, getGroup()->getNumUnits() - 1))))
+			{
+				continue;
+			}
+			// MOD - END - RI - Island Foothold AI
+
 			if (plot() == pCitySitePlot)
 			{
 				if (canFound(plot()))
@@ -1658,6 +1673,23 @@ void CvUnitAI::AI_settleMove()
 		}
 		else
 		{
+			// MOD - START - RI - Island Foothold AI
+			// Skip sites we cannot act on yet, rather than holding the settler for them: either the
+			// landmass is one we should be taking a barbarian city on instead of founding beside them,
+			// or it needs more escorts than one convoy can carry and they have not been staged yet.
+			// Such sites tend to score highest overseas (AI_foundValue_bulk favours a landmass held
+			// only by barbarians), so waiting on one would idle every settler and leave ordinary sites
+			// unclaimed. Once the landmass is broken open or the escorts are staged, it re-enters the
+			// running normally.
+			
+			if (AI_ISLAND_FOOTHOLD_ENABLE > 0
+				&& (kOwner.AI_isFootholdConquestOnly(pCitySitePlot->area())
+					|| (kOwner.AI_neededFootholdDefenders(pCitySitePlot->area()) > AI_FOOTHOLD_STAGE_THRESHOLD
+						&& !kOwner.AI_isFootholdReady(pCitySitePlot, getGroup()->getNumUnits() - 1))))
+			{
+				continue;
+			}
+			// MOD - END - RI - Island Foothold AI
 			iOtherBestFoundValue = std::max(iOtherBestFoundValue, pCitySitePlot->getFoundValue(getOwnerINLINE()));
 		}
 	}
@@ -1712,7 +1744,7 @@ void CvUnitAI::AI_settleMove()
 			}
 		}
 	}
-	
+
 	if ((iOtherBestFoundValue * 100) > (iAreaBestFoundValue * 110))
 	{
 		if (plot()->getOwnerINLINE() == getOwnerINLINE())
@@ -1721,9 +1753,10 @@ void CvUnitAI::AI_settleMove()
 			{
 				return;
 			}
+
 		}
 	}
-	
+
 	/* original bts code
 	if ((iAreaBestFoundValue > 0) && plot()->isBestAdjacentFound(getOwnerINLINE()))
 	{
@@ -3140,7 +3173,7 @@ void CvUnitAI::AI_attackCityMove()
 	bool bCompositionOK = true;
 	if (!isBarbarian())
 	{
-		int iMinPercent = GC.getDefineINT("AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT");
+		int iMinPercent = AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT;
 		if (kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH))
 		{
 			iMinPercent /= 2;
@@ -3380,13 +3413,56 @@ void CvUnitAI::AI_attackCityMove()
 				if (iEstDef > 0)
 					iBarbCompare = std::min(iBarbCompare, 100 * getGroup()->AI_sumStrength(pTargetCity->plot()) / iEstDef);
 			}
-			if (iBarbCompare < iAttackRatio)
+			// MOD - START - RI - Island Foothold AI
+			// ...unless a siege train is standing right there and the walls are still up. This test
+			// measures the stack with AI_compareStacks, which sums COMBAT strength - and bombards have
+			// almost none, so a stack of four bombards and four swordsmen reads as "four swordsmen", fails
+			// the ratio, and gets its target nulled. Nulling also sets iStepDistToTarget to MAX_INT, which
+			// skips every block below containing a bombard or ranged-strike order. So the stack concludes
+			// it cannot win and therefore never does the one thing that would let it win: it sits at the
+			// gate of a three-defender city, siege train idle, for the rest of the game. Bombarding is not
+			// the attack, it is what makes the attack possible - let it proceed, and this same test will
+			// judge it again next turn on better numbers once the walls are down.
+			
+			bool bSiegeCanStillHelp = (getGroup()->canBombard(plot())
+				&& pTargetCity->getDefenseModifier(false) > 0
+				&& pTargetCity->getDefenseDamage() < GC.getMAX_CITY_DEFENSE_DAMAGE());
+
+			// And once we are actually AT the gates, hold the target regardless. This gate exists to stop
+			// a strength-blind MARCH on a barbarian city we cannot take - that is about the journey, not
+			// the destination. Applying it to a stack already standing there throws away the one thing
+			// hardest to obtain: a landed force in position. Dropping the target also sends the stack off
+			// to board a boat (the load below fires when pTargetCity is NULL), which is the flip-flopping
+			// seen all along.
+			//
+			// Barbarians are the reason this is safe, and it is a real distinction from civ warfare: they
+			// mount no coordinated relief, so a besieging stack is not about to be crushed by an organised
+			// counterattack the way it would be outside a civ's city. Sitting on a barbarian city costs
+			// little, keeps it contained, and lets reinforcements accumulate - so persist and call for
+			// more, rather than sail away and start again.
+			
+			bool bAtTheGates = (iStepDistToTarget <= 2 && pTargetCity->area() == area());
+
+			if (iBarbCompare < iAttackRatio && !bSiegeCanStillHelp && !bAtTheGates)
+			// MOD - END - RI - Island Foothold AI
 			{
+
+				// MOD - RI - Island Foothold AI: before abandoning the target, try to CONSOLIDATE with
+				// another of our attack stacks. Two stacks that each fail the ratio on their own will very
+				// often pass it together, and nothing else here brings them together: the ratio is judged
+				// per GROUP, so co-located groups simply take turns concluding they are too weak
+				
+				if (AI_omniGroup(UNITAI_ATTACK_CITY, -1, -1, false, iMoveFlags, 2, true, false, bIgnoreFaster))
+				{
+					return;
+				}
+
 				pTargetCity = NULL;
 				bTargetTooStrong = false;
 				iStepDistToTarget = MAX_INT;
 			}
 		}
+
 
 		if (iStepDistToTarget <= 2)
 		{
@@ -3399,7 +3475,16 @@ void CvUnitAI::AI_attackCityMove()
 				}	
 
 				// RI: if we're nowhere near the fighting shape, don't sit around waiting to be slaughtered, but just pull back to our territory
-				if (!bReadyToAttack && !bReinforcementsInbound && 2 * iComparePostBombard < iAttackRatio)
+				// MOD - RI - Island Foothold AI: not from barbarians. "Waiting to be slaughtered" describes a
+				// civ war - an enemy that masses a relief army and destroys a stack loitering outside its
+				// city. Barbarians do not do that. Pulling back from them instead surrenders a position that
+				// took a fleet and an ocean crossing to reach, for a threat that is not coming, and the
+				// stack then has to do the whole journey again. Hold the ground and let reinforcements find
+				// us here (AI_assaultSeaReinforce looks for exactly this: our fighters standing on enemy
+				// land), rather than sailing home to rebuild the same siege from scratch.
+				
+				if (!bReadyToAttack && !bReinforcementsInbound && 2 * iComparePostBombard < iAttackRatio
+					&& !pTargetCity->isBarbarian())
 				{
 					if (AI_moveToStagingCity())
 						return;
@@ -4878,11 +4963,35 @@ void CvUnitAI::AI_cityDefenseMove()
 		}
 	}
 
+	// MOD - START - RI - Island Foothold AI
+	// A colonial settler convoy may TAKE a garrison unit from the city that built it. The city it leaves is
+	// on a developed, defended continent; the colony it escorts is landing on a barbarian shore with
+	// nothing at all - so the unit is worth more in the hold than on the walls. The stock load further down
+	// cannot supply one, for two separate reasons:
+	//   - it runs AFTER AI_guardCityBestDefender, so a city's best (or only) defender never goes. For a
+	//     small civ that is every defender it has, which is why colonies were founded literally unguarded.
+	//   - it passes iMaxCargoSpace = 1, which AI_findTransport reads as "the transport must be nearly
+	//     FULL". A four-berth hull carrying a single settler has three free berths and is never even
+	//     considered - measured, 234 convoys sailed at cargo 3/4 with no defender aboard.
+	// Hence this runs BEFORE the guard calls and places no cap on free space. It keeps a floor of one
+	// defender in the city so nowhere is stripped bare, and only fires while the strategy is running.
+	if (!bDanger && plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE()
+		&& AI_ISLAND_FOOTHOLD_ENABLE > 0
+		&& GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_COLONIAL)
+		&& plot()->plotCount(PUF_isUnitAIType, UNITAI_CITY_DEFENSE, -1, getOwnerINLINE()) > 1)
+	{
+		if (AI_load(UNITAI_SETTLER_SEA, MISSIONAI_LOAD_SETTLER, UNITAI_SETTLE, -1, -1, -1, -1, MOVE_SAFE_TERRITORY, 1))
+		{
+			return;
+		}
+	}
+	// MOD - END - RI - Island Foothold AI
+
 	if (AI_guardCityBestDefender())
 	{
 		return;
 	}
-	
+
 	if (!bDanger)
 	{
 		if (plot()->getOwnerINLINE() == getOwnerINLINE())
@@ -4924,7 +5033,7 @@ void CvUnitAI::AI_cityDefenseMove()
 			}
 		}
 	}
-	
+
 	AreaAITypes eAreaAI = area()->getAreaAIType(getTeam());
 	if ((eAreaAI == AREAAI_ASSAULT) || (eAreaAI == AREAAI_ASSAULT_MASSING) || (eAreaAI == AREAAI_ASSAULT_ASSIST))
 	{
@@ -8604,14 +8713,59 @@ void CvUnitAI::AI_assaultSeaMove()
 				}
 			}
 
-			if( !bFull && !bEmpty )
+			// MOD - START - RI - Island Foothold AI
+			// A colonial civ ASSEMBLING an invasion does not dump here. This dump throws a part-loaded stack
+			// back onto the dock whenever the city has "enemy strength" nearby - but iEnemyOffense is
+			// AI_localAttackStrength with NO_TEAM, so roaming BARBARIANS count, and a colonial staging port
+			// on a barbarian frontier ALWAYS has barbarians in the neighbourhood. So the very army being
+			// mustered to invade them was unloaded every turn, re-boarded the next (AI_load), and never
+			// assembled - the flip-flop. Genuine danger is still handled: the stronger branch above
+			// (iEnemyOffense > iOurDefense/2) unloads and retreats regardless of strategy, so a colony truly
+			// under assault still drops its garrison to defend; this only stops the mild "some barbs about,
+			// so scatter the half-built invasion" churn.
+			
+			bool bColonialMustering = (AI_ISLAND_FOOTHOLD_ENABLE > 0
+				&& kOwner.AI_isDoStrategy(AI_STRATEGY_COLONIAL)
+				&& plot()->getOwnerINLINE() == getOwnerINLINE());
+			if( !bFull && !bEmpty && !bColonialMustering )
 			{
 				getGroup()->unloadAll();
 				getGroup()->pushMission(MISSION_SKIP);
 				return;
 			}
+			// MOD - END - RI - Island Foothold AI
 		}
 	}
+
+	// MOD - START - RI - Island Foothold AI
+	// A hull that cannot cross open water is no part of a colonial expedition. COLONIAL is the
+	// ocean-crossing case, so a coastal transport in the assault pool does two kinds of harm: it hoards
+	// troops it can never deliver  Put the men ashore in one of our cities and stand the hull down for the
+	// duration: the troops are then free to garrison or to wait for a hull that can actually sail, instead
+	// of touring the coastline aboard one that cannot.
+	
+	if (!isBarbarian() && AI_ISLAND_FOOTHOLD_ENABLE > 0
+		&& kOwner.AI_isDoStrategy(AI_STRATEGY_COLONIAL)
+		&& kOwner.AI_unitImpassableCount(getUnitType()) > 0
+		&& kOwner.AI_canTrainOceanCapableAI(UNITAI_ASSAULT_SEA))
+	{
+		if (getGroup()->hasCargo())
+		{
+			if (plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE())
+			{
+				getGroup()->unloadAll();
+			}
+			else if (AI_retreatToCity())
+			{
+				// Carry them home first - land units cannot step off onto open water.
+				return;
+			}
+		}
+		// Stood down: take no assault cargo while the strategy runs.
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
+	}
+	// MOD - END - RI - Island Foothold AI
 
 	if (bEmpty)
 	{
@@ -9130,7 +9284,48 @@ void CvUnitAI::AI_assaultSeaMove()
 			}
 		}
 
-		if( bNoWarPlans && (iCargo >= iTargetReinforcementSize) )
+		// MOD - START - RI - Island Foothold AI
+		// Barbarian assaults used to require a completely empty war-plan slate (bNoWarPlans),
+		// which mid-game is almost never true - one distant war plan froze barb-island conquest
+		// for good. Allow them whenever no war is hot or imminent and this staging area has no
+		// war business of its own. Reinforcing runs from half a stack; taking a city still
+		// requires the full load.
+		
+		bool bFootholdEnabled = (AI_ISLAND_FOOTHOLD_ENABLE > 0);
+		bool bRelaxedBarbGate = !bLandWar
+			&& (eAreaAIType != AREAAI_ASSAULT)
+			&& (eAreaAIType != AREAAI_ASSAULT_MASSING)
+			&& (eAreaAIType != AREAAI_ASSAULT_ASSIST)
+			&& (GET_TEAM(getTeam()).getAtWarCount(true) == 0)
+			&& !GET_TEAM(getTeam()).AI_isSneakAttackReady();
+			
+		// A colonial civ is a legitimate barbarian invader by definition - at peace (or riding out a war
+		// that isn't going badly), frontier still open, hulls that can cross. It must be admitted
+		// explicitly, because bRelaxedBarbGate above insists the area is not in an ASSAULT posture -
+		// and putting the home area INTO an ASSAULT posture over a barbarian landmass is exactly what
+		// makes the troops board in the first place (AI_calculateAreaAIType). Without this, the gate
+		// meant to permit barbarian assaults is switched off by the very posture that enables them.
+		
+		bool bBarbAssaultOK = bNoWarPlans
+			|| (bFootholdEnabled && (bRelaxedBarbGate || kOwner.AI_isDoStrategy(AI_STRATEGY_COLONIAL)));
+			
+		// TWO bars, both absolute (no birthmark). The ENTRY bar is tiny - any load may reinforce a siege
+		// already in progress, and topping one up with two spare units is worth doing. The ASSAULT bar is
+		// the real gate: a FRESH landing (no siege to join) must carry a concentrated, viable stack, so a
+		// lone low-capacity transport does not dribble a handful of troops onto a barbarian coast and die.
+		// Below the assault bar the block falls through to AI_omniGroup / AI_pickup downstream, which is
+		// exactly the concentration we want - the fleet gathers more transports or more troops and tries
+		// again, instead of launching under-strength. This is why the bar can be set generously: production
+		// is not the bottleneck (even small civs build plenty of hulls and troops), assembling them into one
+		// stack is, and a higher bar forces that assembly. AI_stackOfDoomExtra() is deliberately NOT used
+		// here - it is seeded from the transport's birthmark, so it gave every fleet a different threshold
+		// and turned "is this stack big enough" into a per-boat lottery.
+		
+		int iBarbReinforceSize = bFootholdEnabled ? 2 : iTargetReinforcementSize;
+		int iBarbAssaultSize = bFootholdEnabled ? AI_COLONIAL_MIN_ASSAULT_STACK : iTargetReinforcementSize;
+
+
+		if( bBarbAssaultOK && (iCargo >= iBarbReinforceSize) )
 		{
 			bAttackBarbarian = true;
 
@@ -9143,18 +9338,50 @@ void CvUnitAI::AI_assaultSeaMove()
 				return;
 			}
 
+			// First, feed any siege already in progress - this is ungated by stack size, because the
+			// capturing units are already ashore and a boatload of anything is a useful reinforcement.
+			
 			FAssert(getGroup()->hasCargo());
 			if (AI_assaultSeaReinforce(bAttackBarbarian))
 			{
 				return;
 			}
 
-			FAssert(getGroup()->hasCargo());
-			if (AI_assaultSeaTransport(bAttackBarbarian))
+			// Then, only with a concentrated stack, launch a FRESH landing to take a city. Under the
+			// assault bar we deliberately do NOT land: falling through leads to AI_omniGroup / AI_pickup
+			// below, which gather more transports and troops so the next attempt sails a viable stack
+			// instead of dribbling a lone caravel-load onto a defended coast 
+			
+			if (iCargo >= iBarbAssaultSize)
 			{
-				return;
+				FAssert(getGroup()->hasCargo());
+				if (AI_assaultSeaTransport(bAttackBarbarian))
+				{
+					return;
+				}
 			}
+			else
+			{
+				// Under-sized: MERGE with another loaded assault group rather than simply waiting. Without
+				// this the "concentration" the assault bar relies on never happens at sea, and co-located
+				// groups each below the bar sit forever.
+				//
+				// Neither existing grouping call can do it. The one in the assembly block is inside
+				// "if (bIsCity)" and these fleets are at sea; the at-sea fall-through only groups a
+				// transport that is already FULL, so a part-loaded group goes to AI_pickup and hunts for
+				// more cargo instead of joining the fleet beside it. Short path only (co-located or
+				// adjacent), cargo-carrying groups only, so this concentrates an invasion already gathering
+				// rather than dragging distant transports off their own missions.
+				
+				if (AI_group(UNITAI_ASSAULT_SEA, -1, -1, -1, /*bIgnoreFaster*/ true, false, false,
+					/*iMaxPath*/ 2, false, /*bCargoOnly*/ true, false, MISSIONAI_ASSAULT))
+				{
+					return;
+				}
+			}
+
 		}
+		// MOD - END - RI - Island Foothold AI
 	}
 
 	if ((bFull || bReinforce) && !bAttack)
@@ -9397,9 +9624,21 @@ void CvUnitAI::AI_settlerSeaMove()
 		}
 	} 
 
-	if ((iSettlerCount > 0) && (isFull() ||
+	// MOD - START - RI - Island Foothold AI
+	// A convoy that will never be full and will never get an escort must still sail. The stock condition
+	// lets a settler-carrying transport depart only when FULL, or when it already holds a city defender and
+	// nobody else is inbound - so a transport with a settler, spare room, NO escort aboard and NOBODY on the
+	// way satisfies neither clause and waits forever. 
+	
+	bool bNoEscortIsComing = (AI_ISLAND_FOOTHOLD_ENABLE > 0
+		&& kOwner.AI_isDoStrategy(AI_STRATEGY_COLONIAL)
+		&& getUnitAICargo(UNITAI_CITY_DEFENSE) == 0
+		&& kOwner.AI_unitTargetMissionAIs(this, MISSIONAI_LOAD_SETTLER) == 0);
+
+	if ((iSettlerCount > 0) && (isFull() || bNoEscortIsComing ||
 			((getUnitAICargo(UNITAI_CITY_DEFENSE) > 0) &&
 			 (kOwner.AI_unitTargetMissionAIs(this, MISSIONAI_LOAD_SETTLER) == 0))))
+	// MOD - END - RI - Island Foothold AI
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
@@ -9428,6 +9667,19 @@ void CvUnitAI::AI_settlerSeaMove()
 /************************************************************************************************/
 	{
 		AreaAITypes eAreaAI = area()->getAreaAIType(getTeam());
+		// MOD - START - RI - Island Foothold AI
+		// Not while colonial. This stock rule - "area is on an assault footing, so settler transports
+		// beyond the first become troop carriers" - is sound for a war of conquest, but the Colonial
+		// strategy puts the home area into AREAAI_ASSAULT as a matter of course (that posture is what makes
+		// troops board for barbarian landmasses), and colonisation needs its settler fleet. Left unguarded,
+		// the two rules mesh into a hull factory: the colonial build paths keep the settler fleet topped up
+		// to its cap, this rule converts everything above ONE into an assault hull, the fleet count drops,
+		// the build paths refill it, and so on for as long as the strategy holds. A civ was observed with
+		// EIGHTY-TWO assault transports built this way, all idle in port, its settlers stranded on the dock
+		// because the boats bought for them kept being repurposed the moment they existed.
+		
+		if (!kOwner.AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+		// MOD - END - RI - Island Foothold AI
 		if ((eAreaAI == AREAAI_ASSAULT) || (eAreaAI == AREAAI_ASSAULT_MASSING))
 		{
 			CvArea* pWaterArea = plot()->waterArea();
@@ -9493,6 +9745,71 @@ void CvUnitAI::AI_settlerSeaMove()
 			{
 				return;
 			}
+
+			// MOD - START - RI - Island Foothold AI
+			// If a site this convoy could actually be sent to needs a bigger escort than we carry,
+			// spare city defenders alone rarely suffice - draw on the wider garrison pool.
+			//
+			// Only sites this settler can really be delivered to count: skip landmasses we mean to enter
+			// by capture (no settler is going there), and skip any whose requirement simply will not fit
+			// aboard - a convoy bound for a quiet island must not gather escorts forever because some
+			// distant barbarian continent demands a garrison it could never carry, since a successful
+			// pickup returns and the convoy would then never sail at all.
+			//
+			// The cut-off is what this convoy can CARRY, not the staging threshold. Using the threshold
+			// here was a bad mistake: it skipped exactly the sites that need more escorts than usual, on
+			// the theory that their garrison gets ferried ahead instead - but the ferry has never once
+			// worked in practice, so those sites got no escorts from either mechanism. A convoy would sit
+			// in port carrying two defenders for a site wanting four, for eighty turns, with nothing in
+			// the game able to fetch it the other two.
+			
+			if (AI_ISLAND_FOOTHOLD_ENABLE > 0)
+			{
+				bool bNeedBiggerEscort = false;
+				int iDefenderCargo = AI_cargoDefenderCount();
+				int iCarryable = cargoSpace() - 1; // one berth is the settler's
+				for (int iI = 0; iI < kOwner.AI_getNumCitySites(); iI++)
+				{
+					CvPlot* pSite = kOwner.AI_getCitySite(iI);
+					if (kOwner.AI_isFootholdConquestOnly(pSite->area()))
+					{
+						continue;
+					}
+
+					// Bring what the site wants, or a full hold, whichever is fewer. Skipping a site that
+					// wants more than we can carry was wrong: it meant a small transport gathered NOTHING
+					// for it - a site asking three, aboard a hull with one spare berth, produced a settler
+					// shipped with no escort at all rather than with the one it could have had. Now that a
+					// full boat is allowed to deliver, bringing as many as fit is exactly the right answer.
+					
+					int iWanted = std::min(kOwner.AI_neededFootholdDefenders(pSite->area()), iCarryable);
+					if (iWanted > iDefenderCargo)
+					{
+						bNeedBiggerEscort = true;
+						break;
+					}
+				}
+				if (bNeedBiggerEscort)
+				{
+					// Reserves, and ONLY reserves. AI_pickup does not load anybody - it parks the boat at a
+					// city and waits for the units to board themselves - so a role whose move function
+					// never calls AI_load onto a settler transport can never answer, and the boat waits
+					// there for the rest of the game. UNITAI_COUNTER and UNITAI_CITY_COUNTER are exactly
+					// that: AI_counterMove contains no AI_load(UNITAI_SETTLER_SEA, ...) at all, so asking
+					// for them stranded the convoy. Only AI_reserveMove and AI_cityDefenseMove board a
+					// settler transport, which is why the chain is city defenders then reserves.
+					//
+					// Reserves matter especially: AI_pickup refuses to take a city's last city-AI defender,
+					// so a small empire whose cities each hold one garrison can otherwise offer a settler
+					// no escort at all. Reserves are the floating pool meant to be spent, and the colonial
+					// strategy deliberately builds them.
+					if (AI_pickup(UNITAI_RESERVE))
+					{
+						return;
+					}
+				}
+			}
+			// MOD - END - RI - Island Foothold AI
 		}
 		else if( cargoSpace() - 2 >= getCargo() + iWorkerCount )
 		{
@@ -9637,7 +9954,7 @@ void CvUnitAI::AI_settlerSeaMove()
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
-		
+
 	if (AI_retreatToCity(true))
 	{
 		return;
@@ -12423,10 +12740,32 @@ CvUnit* CvUnitAI::AI_findTransport(UnitAITypes eUnitAI, int iFlags, int iMaxPath
 
 	int iCurrentGroupSize = getGroup()->getNumUnits();
 
+	// MOD - START - RI - Island Foothold AI
+	// While COLONIAL, an overseas expedition may not FORM on a hull that cannot cross open water. This is
+	// the right place to refuse it: every AI_load passes through here, so the fleet is never assembled in
+	// the first place rather than unpicked afterwards. Unpicking alone does not work - a transport that
+	// puts its troops ashore on its own turn simply has them march back aboard on theirs, and the pair
+	// flip-flop forever while the men burn their moves boarding. Observed before this check existed: nine
+	// coastal transports carrying thirty-five troops, assembled in port under COLONIAL and then unable to
+	// reach any target, the nearest lying fifteen tiles away across ocean. Hoisted out of the loop because
+	// AI_canTrainOceanCapableAI sweeps every unit class. Assault only - coastal ferrying of settlers along
+	// one's own coastline is legitimate and is left alone.
+	
+	const CvPlayerAI& kFindOwner = GET_PLAYER(getOwnerINLINE());
+	bool bRefuseCoastalHull = (eUnitAI == UNITAI_ASSAULT_SEA
+		&& AI_ISLAND_FOOTHOLD_ENABLE > 0
+		&& kFindOwner.AI_isDoStrategy(AI_STRATEGY_COLONIAL)
+		&& kFindOwner.AI_canTrainOceanCapableAI(UNITAI_ASSAULT_SEA));
+	// MOD - END - RI - Island Foothold AI
+
 	int iLoop;
 	for (CvUnit* pLoopUnit = GET_PLAYER(getOwnerINLINE()).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER(getOwnerINLINE()).nextUnit(&iLoop))
 	{
 		if (pLoopUnit->cargoSpace() <= 0 || (pLoopUnit->getArea() != getArea() && !pLoopUnit->plot()->isAdjacentToArea(getArea())) || !canLoadUnit(pLoopUnit, pLoopUnit->plot())) // K-Mod
+			continue;
+
+		// MOD - RI - Island Foothold AI: no colonial expedition boards a hull that cannot cross.
+		if (bRefuseCoastalHull && kFindOwner.AI_unitImpassableCount(pLoopUnit->getUnitType()) > 0)
 			continue;
 
 		UnitAITypes eLoopUnitAI = pLoopUnit->AI_getUnitAIType();
@@ -12570,6 +12909,7 @@ bool CvUnitAI::AI_load(UnitAITypes eUnitAI, MissionAITypes eMissionAI, UnitAITyp
 			pBestUnit = NULL;
 		}
 	}
+
 
 	if (pBestUnit != NULL)
 	{
@@ -13375,10 +13715,33 @@ bool CvUnitAI::AI_guardCitySite()
 	pBestPlot = NULL;
 	pBestGuardPlot = NULL;
 
+	// MOD - START - RI - Island Foothold AI
+	bool bFootholdEnabled = (AI_ISLAND_FOOTHOLD_ENABLE > 0);
+	int iStageThreshold = AI_FOOTHOLD_STAGE_THRESHOLD;
+	// MOD - END - RI - Island Foothold AI
+
 	for (iI = 0; iI < GET_PLAYER(getOwnerINLINE()).AI_getNumCitySites(); iI++)
 	{
 		pLoopPlot = GET_PLAYER(getOwnerINLINE()).AI_getCitySite(iI);
-		if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_GUARD_CITY, getGroup()) == 0)
+
+		// MOD - START - RI - Island Foothold AI
+		// Stock allows a single guard per planned site (the test below was "== 0"). A barb-contested
+		// foothold is garrisoned before its settler arrives, so it must be able to accumulate the
+		// whole escort requirement - with a cap of one, staging would stall at a lone defender and
+		// AI_isFootholdReady could never be satisfied. Ordinary sites keep the stock cap of one.
+		
+		int iMaxGuards = 1;
+		if (bFootholdEnabled)
+		{
+			int iNeeded = GET_PLAYER(getOwnerINLINE()).AI_neededFootholdDefenders(pLoopPlot->area());
+			if (iNeeded > iStageThreshold)
+			{
+				iMaxGuards = iNeeded;
+			}
+		}
+
+		if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_GUARD_CITY, getGroup()) < iMaxGuards)
+		// MOD - END - RI - Island Foothold AI
 		{
 			// K-Mod. I've switched the order of the following two if statements, for efficiency.
 			iValue = pLoopPlot->getFoundValue(getOwnerINLINE());
@@ -17015,7 +17378,7 @@ bool CvUnitAI::AI_allowCityAttackStackJoin(const CvSelectionGroup* pTargetGroup,
 		return true;
 	}
 
-	if (100 * iCapable >= GC.getDefineINT("AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT") * iTotal)
+	if (100 * iCapable >= AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT * iTotal)
 	{
 		return true;
 	}
@@ -17044,7 +17407,7 @@ void CvUnitAI::AI_trimNonCapableCityAttackers()
 		return;
 	}
 
-	int iMinPercent = GC.getDefineINT("AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT");
+	int iMinPercent = AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT;
 	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
 	while (pUnitNode != NULL && 100 * iCapable < iMinPercent * iTotal)
 	{
@@ -19144,9 +19507,21 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 	// and with no capable core at all unload everything, freeing the transports. If the hold is still
 	// below the floor (e.g. at sea after a mauling), decline to pick an assault target this turn and
 	// fall through to AI_assaultSeaMove's other options.
-	if (!isBarbarian())
+	//
+	// MOD - RI - Island Foothold AI: a siege already at a barbarian city's gates is fed with whatever is to
+	// hand. These rules are written for LAUNCHING an invasion - a wave that must arrive able to win on its
+	// own - which is a different question from topping up one that has already arrived. The units that can
+	// take the city are standing there; what they need is more bodies, and refusing to ship them because
+	// this boatload lacks its own capture core just leaves the siege to wither while a rival walks in.
+	// Barbarians only: against a civ, scratch loads sailing into a war zone is how stacks die piecemeal.
+	
+	bool bFeedingBarbSiege = (bAttackBarbs && !isBarbarian()
+		&& AI_ISLAND_FOOTHOLD_ENABLE > 0
+		&& kOwner.AI_hasBarbSiegeInProgress());
+
+	if (!isBarbarian() && !bFeedingBarbSiege)
 	{
-		int iMinPercent = GC.getDefineINT("AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT");
+		int iMinPercent = AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT;
 		if (kOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH))
 		{
 			iMinPercent /= 2;
@@ -19171,7 +19546,13 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 					{
 						iCaptureCore++;
 					}
-					if (kOwner.AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pLoopUnit->area()))
+					// Siege always counts and is never junk. The capable test measures a unit against the
+					// best assault unit we could train, which is the wrong question to ask of a support
+					// arm: a catapult is not a bad swordsman, it is the thing that opens the wall so the
+					// swordsmen can get in. 
+					
+					if (pLoopUnit->bombardRate() > 0
+						|| kOwner.AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pLoopUnit->area()))
 					{
 						iCapable++;
 					}
@@ -19188,6 +19569,12 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 		{
 			return false;
 		}
+
+		// NOTE: do not add a "wait here until a siege unit boards" rule. It was tried and reverted: it
+		// looks bounded because the siege is standing in the same plot and canLoadUnit() says it fits, but
+		// loading is initiated by the LAND unit - the siege boards only if its own move function decides
+		// to - so the transport can sit in port indefinitely waiting for a decision that is not ours to
+		// make. 
 
 		if (iTotal > 0 && 100 * iCapable < iMinPercent * iTotal)
 		{
@@ -19292,25 +19679,29 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 			continue;
 		if (!isPotentialEnemy(pLoopPlot->getTeam(), pLoopPlot))
 			continue;
-		
+
 		// Let's not start planning a naval invasion against someone stronger than us, the logistics is challenging as it is already and let's call it off if the balance of power shifted radically in the meantime
 		if (!isEnemy(pLoopPlot->getTeam()))
-		{	
+		{
 			if (GET_TEAM(getTeam()).getPower(false) <= GET_TEAM(pLoopPlot->getTeam()).getPower(false) * iPowerRatioThreshold / 100)
 			{
 				continue;
 			}
 		}
-		
+
 		// Note: currently these condtions mean we will never land to invade land-locked enemies
 
 		int iTargetCities = pLoopPlot->area()->getCitiesPerPlayer(pLoopPlot->getOwnerINLINE());
 		if (iTargetCities == 0)
+		{
 			continue;
+		}
 
 		int iPathTurns;
 		if (!generatePath(pLoopPlot, iFlags, true, &iPathTurns))
+		{
 			continue;
+		}
 
 		CvCity* pCity = pLoopPlot->getPlotCity();
 		// If the plot can't be seen, then just roughly estimate what the AI might think is there...
@@ -19325,7 +19716,9 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 		if (iEnemyDefenders > 0)
 		{
 			if ((iLimitedAttackers > 0 || iAmphibiousAttackers < iCargo/2) && iEnemyDefenders*3 > 2*(iCargo-iLimitedAttackers))
+			{
 				continue;
+			}
 
 			int iDefenceStrength = -1;
 			if (pCity)
@@ -19337,7 +19730,9 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 			iDefenceStrength -= iDefenceStrength * GC.getAMPHIB_ATTACK_MODIFIER() * (iCargo - iAmphibiousAttackers) / (100*iCargo);
 
 			if (iAmphibiousAttackStrength * 100 < iDefenceStrength * GC.getBBAI_ATTACK_CITY_STACK_RATIO())
+			{
 				continue;
+			}
 
 			if (pCity == NULL)
 				if (iAmphibiousAttackStrength != 0)
@@ -19523,6 +19918,7 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 		return AI_transportGoTo(pBestPlot, pBestAssaultPlot, iFlags, MISSIONAI_ASSAULT);
 	}
 
+
 	return false;
 }
 
@@ -19628,6 +20024,103 @@ bool CvUnitAI::AI_assaultSeaReinforce(bool bAttackBarbs)
 			}
 		}
 	}
+
+	// MOD - START - RI - Island Foothold AI
+	// Answer the barbarian sieges that are asking for men. The loop above cannot do this: it searches only
+	// 2*baseMoves around the transport, and every siege this feature exists for is across an ocean - so our
+	// stacks held at the gates indefinitely waiting for reinforcements that home ports never even considered
+	// sending. Widening that search to the map is not affordable: it runs per transport, per turn. The owner
+	// publishes its sieges once per turn instead - see CvPlayerAI::AI_cacheBarbSiegePlots - and we read that
+	// list here: a handful of plots, no scan.
+	// Values on the same scale as the loop above, so a siege competes with ordinary reinforcement rather
+	// than pre-empting it, and loses on distance like anything else.
+	bool bBestIsBarbSiege = false;
+	if (!isBarbarian() && iCargo > 0 && AI_ISLAND_FOOTHOLD_ENABLE > 0)
+	{
+		const std::vector<int>& aiSiegePlots = GET_PLAYER(getOwnerINLINE()).AI_getBarbSiegePlots();
+		int iMaxPath = AI_FOOTHOLD_SIEGE_REINFORCE_MAX_TURNS;
+
+		// Hold course. The siege list is rebuilt from unit positions every turn, and a besieging stack
+		// shuffles between the plots around its city - so its entry moves a tile most turns. Re-ranking
+		// against the moved plot (and against every OTHER siege, at new distances) had transports flipping
+		// targets and tacking mid-ocean instead of delivering. If we are already sailing a REINFORCE
+		// mission whose destination is adjacent to a currently-live siege plot, that siege is still on and
+		// still ours: keep sailing, consider nothing else this turn.
+		CvPlot* pStickyPlot = NULL;
+		if (getGroup()->AI_getMissionAIType() == MISSIONAI_REINFORCE)
+		{
+			CvPlot* pMissionPlot = getGroup()->AI_getMissionAIPlot();
+			if (pMissionPlot != NULL)
+			{
+				for (uint iI = 0; iI < aiSiegePlots.size(); iI++)
+				{
+					CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(aiSiegePlots[iI]);
+					if (pLoopPlot != NULL && stepDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(),
+						pMissionPlot->getX_INLINE(), pMissionPlot->getY_INLINE()) <= 1)
+					{
+						pStickyPlot = pMissionPlot;
+						break;
+					}
+				}
+			}
+		}
+
+		for (uint iI = 0; iI < aiSiegePlots.size(); iI++)
+		{
+			CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(aiSiegePlots[iI]);
+			if (pLoopPlot == NULL)
+			{
+				continue;
+			}
+
+			if (pStickyPlot != NULL && pLoopPlot != pStickyPlot
+				&& stepDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(),
+					pStickyPlot->getX_INLINE(), pStickyPlot->getY_INLINE()) > 1)
+			{
+				continue;
+			}
+
+			// Must be able to put the cargo ashore there.
+			bool bSameWaterArea = bCanMoveAllTerrain;
+			if (!bSameWaterArea)
+			{
+				for (int iJ = 0; iJ < iNumWaterAreas; iJ++)
+				{
+					if (pLoopPlot->isAdjacentToArea(aWaterAreas[iJ]))
+					{
+						bSameWaterArea = true;
+						break;
+					}
+				}
+			}
+
+			if (!bSameWaterArea)
+			{
+				continue;
+			}
+
+			int iOurFightersHere = pLoopPlot->getNumDefenders(getOwnerINLINE());
+			int iPathTurns;
+			if (iOurFightersHere > 0 && generatePath(pLoopPlot, iFlags, true, &iPathTurns, iMaxPath))
+			{
+				int iValue = 10 * pLoopPlot->area()->getCitiesPerPlayer(BARBARIAN_PLAYER);
+				iValue += 8 * iOurFightersHere;
+				iValue += 3 * GET_PLAYER(getOwnerINLINE()).AI_adjacentPotentialAttackers(pLoopPlot);
+				iValue *= 100;
+				iValue /= (iPathTurns + 1);
+
+				if (iValue > iBestValue)
+				{
+					iBestValue = iValue;
+					pBestPlot = getPathEndTurnPlot();
+					pBestAssaultPlot = pLoopPlot;
+					bBestIsBarbSiege = true;
+				}
+			}
+		}
+	}
+	// MOD - END - RI - Island Foothold AI
+
 
 	if (pBestPlot && pBestAssaultPlot)
 		return AI_transportGoTo(pBestPlot, pBestAssaultPlot, iFlags, MISSIONAI_REINFORCE);
@@ -19801,7 +20294,12 @@ bool CvUnitAI::AI_assaultSeaReinforce(bool bAttackBarbs)
 			{
 				iValue = 1;
 			}
-			else if( bAttackBarbs && (pLoopCity->area()->getCitiesPerPlayer(BARBARIAN_PLAYER) > 0) )
+			// MOD - START - RI - Island Foothold AI
+			// Shipping defenders to our own cities on a barb-shared landmass is not an offensive
+			// operation - allow it even when war plans elsewhere block barbarian assaults.
+			else if( (bAttackBarbs || AI_ISLAND_FOOTHOLD_ENABLE > 0)
+				&& (pLoopCity->area()->getCitiesPerPlayer(BARBARIAN_PLAYER) > 0) )
+			// MOD - END - RI - Island Foothold AI
 			{
 				iValue = 1;
 			}
@@ -19809,8 +20307,41 @@ bool CvUnitAI::AI_assaultSeaReinforce(bool bAttackBarbs)
 				continue;
 
 			bool bCityDanger = pLoopCity->AI_isDanger();
+
+			// MOD - START - RI - Island Foothold AI
+			// A colony of ours on a landmass where barbarian cities remain, and where we mean to take them
+			// (the area is MASSING), is a staging post and wants troops shipped to it - not because it is
+			// in trouble, but because that is how the attack gets mounted at all. Every condition below is
+			// about a city already in trouble (on the defensive, in danger, freshly captured), so a quiet
+			// colony sitting on the barbarians' doorstep asked for nothing and got nothing: its owner
+			// would ferry troops over only once the barbarians were already at its walls. That is how an
+			// easy pair of neighbouring barbarian cities can survive for the rest of the game a few tiles
+			// from a colony perfectly capable of taking them.
+			//
+			// Prey rather than barbarians specifically, which is what carries this to the world-map
+			// scenarios: there the colony sits beside hunter-gatherer civs instead, and a colony that must
+			// raise its own conquering army from a single newly founded city would take centuries to do it.
+			// The mainland is where the production is, so the mainland ships the troops. HOSTILE prey only -
+			// a quiet colony beside natives we are at peace with is not staging anything and should not be
+			// pulling an army across the ocean; once war preparations begin it becomes a staging post and
+			// this opens.
+			// OFFENSIVE as well as MASSING, which matters only now that prey can be a real civ. Against
+			// barbarians the colonised landmass sits at MASSING indefinitely, because OFFENSIVE is reached
+			// only via bDeclaredTargets and nobody declares war on barbarians. A prey war walks a posture
+			// CYCLE instead: MASSING while the war plan is preparing, then OFFENSIVE for the first ten turns
+			// of the war proper (AI_getAtWarCounter < 10), then back to MASSING. Keyed on MASSING alone the
+			// ferry would therefore cut out for precisely the ten turns after the declaration - the point at
+			// which the campaign most needs feeding - and resume once the opening was already lost. Both
+			// postures mean the same thing here: there is a war to prosecute on that landmass and the colony
+			// is where the troops must land.
+			AreaAITypes eColonyAreaAI = pLoopCity->area()->getAreaAIType(getTeam());
+			bool bBarbStagingPost = (AI_ISLAND_FOOTHOLD_ENABLE > 0
+				&& GET_PLAYER(getOwnerINLINE()).AI_countPreyCitiesInArea(pLoopCity->area(), true) > 0
+				&& (eColonyAreaAI == AREAAI_MASSING || eColonyAreaAI == AREAAI_OFFENSIVE));
+			// MOD - END - RI - Island Foothold AI
+
 			//if( (bCity && pLoopCity->area() != area()) || bCityDanger || ((GC.getGameINLINE().getGameTurn() - pLoopCity->getGameTurnAcquired()) < 10 && pLoopCity->getPreviousOwner() != NO_PLAYER) )
-			if (pLoopCity->area()->getAreaAIType(getTeam()) == AREAAI_DEFENSIVE || bCityDanger || (GC.getGameINLINE().getGameTurn() - pLoopCity->getGameTurnAcquired() < 10 && pLoopCity->getPreviousOwner() != NO_PLAYER)) // K-Mod
+			if (pLoopCity->area()->getAreaAIType(getTeam()) == AREAAI_DEFENSIVE || bCityDanger || bBarbStagingPost || (GC.getGameINLINE().getGameTurn() - pLoopCity->getGameTurnAcquired() < 10 && pLoopCity->getPreviousOwner() != NO_PLAYER)) // K-Mod
 			{
 				int iOurPower = std::max(1, pLoopCity->area()->getPower(getOwnerINLINE()));
 				// Enemy power includes barb power
@@ -19858,7 +20389,9 @@ bool CvUnitAI::AI_assaultSeaReinforce(bool bAttackBarbs)
 	}
 
 	if (pBestPlot && pBestAssaultPlot)
+	{
 		return AI_transportGoTo(pBestPlot, pBestAssaultPlot, iFlags, MISSIONAI_REINFORCE);
+	}
 
 	// assist master in attacking
 	if( GET_TEAM(getTeam()).isAVassal() )
@@ -20028,8 +20561,48 @@ bool CvUnitAI::AI_transportGoTo(CvPlot* pEndTurnPlot, CvPlot* pTargetPlot, int i
 			// if our cargo isn't going to be ready to land, just wait.
 			if (pTargetPlot == pEndTurnPlot && !getGroup()->canCargoAllMove())
 			{
-				getGroup()->pushMission(MISSION_SKIP, -1, -1, iFlags, false, false, eMissionAI, pTargetPlot);
-				return true;
+				// MOD - START - RI - Island Foothold AI
+				// ...but NOT indefinitely against a barbarian target. Loading a unit finishes its moves
+				// (CvUnit::setTransportUnit -> finishMoves), so a transport that tops its cargo up the same
+				// turn it reaches the target can never satisfy canCargoAllMove - the just-boarded unit is
+				// spent - and it sits at the gates forever, re-loading and re-waiting (the "reinforcements
+				// just sit on their ships next to the barbarian city" livelock.
+				
+				int iCargoStuck = 0, iCargoMovable = 0;
+				CLLNode<IDInfo>* pWaitNode = plot()->headUnitNode();
+				while (pWaitNode != NULL)
+				{
+					CvUnit* pWaitUnit = ::getUnit(pWaitNode->m_data);
+					pWaitNode = plot()->nextUnitNode(pWaitNode);
+					if (pWaitUnit != NULL && pWaitUnit->isCargo()
+						&& pWaitUnit->getTransportUnit()->getGroup() == getGroup()
+						&& pWaitUnit->getDomainType() == DOMAIN_LAND)
+					{
+						if (pWaitUnit->canMove()) iCargoMovable++;
+						else iCargoStuck++;
+					}
+				}
+
+				// Partial landing is ONLY for REINFORCING an existing siege - never for an initial assault.
+				// A reinforcement lands on ground our stack already holds (a plain disembark onto a
+				// friendly-occupied plot, which always succeeds), so landing the movers now and the rest
+				// next turn just accretes the siege. An initial ASSAULT lands amphibiously onto a still-
+				// defended barbarian tile - and a lone mover often cannot win that assault, so it stays
+				// aboard, still movable, and the group's move-loop re-tries the same landing over and over
+				// within the one turn
+				
+				bool bLandBarbPartial = (AI_ISLAND_FOOTHOLD_ENABLE > 0
+					&& pTargetPlot->isBarbarian() && iCargoMovable > 0
+					&& eMissionAI == MISSIONAI_REINFORCE);
+
+
+				if (!bLandBarbPartial)
+				{
+					getGroup()->pushMission(MISSION_SKIP, -1, -1, iFlags, false, false, eMissionAI, pTargetPlot);
+					return true;
+				}
+				// else fall through: land the cargo that can move; the spent (just-loaded) units follow next turn.
+				// MOD - END - RI - Island Foothold AI
 			}
 		}
 
@@ -20090,6 +20663,27 @@ bool CvUnitAI::AI_transportGoTo(CvPlot* pEndTurnPlot, CvPlot* pTargetPlot, int i
 // K-Mod end
 
 // Returns true if a mission was pushed...
+
+// Number of units aboard this group's transports that can hold ground after unloading.
+int CvUnitAI::AI_cargoDefenderCount() const
+{
+	int iCount = 0;
+	CvPlot* pPlot = plot();
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		CvUnit* pTransport = pLoopUnit->getTransportUnit();
+		if (pTransport != NULL && pTransport->getGroup() == getGroup() && pLoopUnit->canDefend())
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+// MOD - END - RI - Island Foothold AI
+
 bool CvUnitAI::AI_settlerSeaTransport()
 {
 	PROFILE_FUNC();
@@ -20194,11 +20788,41 @@ bool CvUnitAI::AI_settlerSeaTransport()
 	pBestPlot = NULL;
 	pBestFoundPlot = NULL;
 
+	// MOD - START - RI - Island Foothold AI
+	int iDefenderCargo = AI_cargoDefenderCount();
+	bool bFootholdEnabled = (AI_ISLAND_FOOTHOLD_ENABLE > 0);
+	// MOD - END - RI - Island Foothold AI
+
 	for (iI = 0; iI < GET_PLAYER(getOwnerINLINE()).AI_getNumCitySites(); iI++)
 	{
 		CvPlot* pCitySitePlot = GET_PLAYER(getOwnerINLINE()).AI_getCitySite(iI);
 		if (!(pCitySitePlot->isVisibleEnemyUnit(this)))
 		{
+			// MOD - START - RI - Island Foothold AI
+			// Don't deliver a settler to a barb-contested landmass unless it can hold: either enough
+			// escorts ride aboard, or enough have already been staged and fortified on the site. And
+			// don't deliver one at all where the way in is to capture a barbarian city instead.
+			//
+			// Unless the ship is full, in which case this is simply everything we can bring, and refusing
+			// gains nothing: a full convoy cannot pick up more escorts (the gathering code lives behind
+			// !isFull()) and cannot deliver, so it sails in circles for the rest of the game. The
+			// requirement is written in defenders, but a hull holds what it holds - a small early
+			// transport carrying a settler has ONE berth left, so a site asking for three could never be
+			// served no matter how many defenders were standing on the dock. Observed: a civ's convoys
+			// blocked 482 times carrying one escort against a requirement of three, never founding
+			// anything. Better to land with a full boat than to never land at all; the requirement still
+			// governs whether we sail at all and where we go, which is what it is for.
+			
+			if (GET_PLAYER(getOwnerINLINE()).AI_isFootholdConquestOnly(pCitySitePlot->area())
+				|| (!getGroup()->isFull()
+					&& !GET_PLAYER(getOwnerINLINE()).AI_isFootholdReady(pCitySitePlot, iDefenderCargo)))
+			{
+				if (bFootholdEnabled)
+				{
+					continue;
+				}
+			}
+			// MOD - END - RI - Island Foothold AI
 			if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pCitySitePlot, MISSIONAI_FOUND, getGroup(), 4) == 0)
 			{
 				int iPathTurns;
@@ -20209,7 +20833,24 @@ bool CvUnitAI::AI_settlerSeaTransport()
 					iValue = pCitySitePlot->getFoundValue(getOwnerINLINE());
 					iValue *= 1000;
 					iValue /= (2 + iPathTurns);
+
+					// MOD - START - RI - Island Foothold AI
+					// Stay with the site we are already sailing to. This choice is remade from scratch
+					// every turn and is divided by path turns, so as the boat moves the ranking between
+					// comparable sites flips and it turns around: a settler transport would tour the map
+					// for twenty turns chasing whichever site was momentarily nearest, and deliver
+					// nothing. (AI_assaultSeaTransport carries the same tie-break for exactly this
+					// reason - "if we're already en-route somewhere, try to keep going there" - but the
+					// settler path never got it.) A rival site must now be clearly better to make us
+					// change our mind, not merely a tile closer this turn.
 					
+					if (getGroup()->AI_getMissionAIType() == MISSIONAI_FOUND
+						&& getGroup()->AI_getMissionAIPlot() == pCitySitePlot)
+					{
+						iValue = iValue * 3 / 2;
+					}
+					// MOD - END - RI - Island Foothold AI
+
 					if (iValue > iBestValue)
 					{
 						iBestValue = iValue;
@@ -20289,6 +20930,19 @@ bool CvUnitAI::AI_settlerSeaTransport()
 						}
 					}
 				}
+
+				// MOD - START - RI - Island Foothold AI
+				if (bValid && bFootholdEnabled)
+				{
+					// Same "a full boat has brought all it can" allowance as the loop above.
+					if (GET_PLAYER(getOwnerINLINE()).AI_isFootholdConquestOnly(pLoopPlot->area())
+						|| (!getGroup()->isFull()
+							&& !GET_PLAYER(getOwnerINLINE()).AI_isFootholdReady(pLoopPlot, iDefenderCargo)))
+					{
+						bValid = false;
+					}
+				}
+				// MOD - END - RI - Island Foothold AI
 
 				if (bValid)
 				{

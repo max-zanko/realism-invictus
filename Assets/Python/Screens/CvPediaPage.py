@@ -66,12 +66,12 @@ class CvPediaPage(CvPediaScreen):
 		if (iHeight > -1):
 			iOuterPadding = (iHeight - self.ICON_SIZE) / 4
 			iInnerPadding = iOuterPadding
-		elif (self.main.SCREEN_H >= 1024):
-			iOuterPadding = 32
-			iInnerPadding = 32
 		elif (self.main.SCREEN_H >= 1400):
 			iOuterPadding = 48
 			iInnerPadding = 48
+		elif (self.main.SCREEN_H >= 1024):
+			iOuterPadding = 32
+			iInnerPadding = 32
 		else:
 			iOuterPadding = 16
 			iInnerPadding = 24

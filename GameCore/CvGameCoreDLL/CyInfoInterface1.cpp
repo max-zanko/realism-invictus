@@ -578,6 +578,10 @@ void CyInfoPythonInterface1()
 		.def("getIndustrialArtDefineTag", &CvUnitInfo::getIndustrialArtDefineTag, "string (int i, UnitArtStyleTypes eStyle)")
 		.def("getLateArtDefineTag", &CvUnitInfo::getLateArtDefineTag, "string (int i, UnitArtStyleTypes eStyle)")
 		.def("getFutureArtDefineTag", &CvUnitInfo::getFutureArtDefineTag, "string (int i, UnitArtStyleTypes eStyle)")
+		// MOD - START - RI - Pedia model selection
+		.def("isNewEraArt", &CvUnitInfo::isNewEraArt, "bool (int iEra, int iStyle)")
+		.def("isDistinctArtStyle", &CvUnitInfo::isDistinctArtStyle, "bool (int iStyle, int iOtherStyle)")
+		// MOD - END - RI - Pedia model selection
 		.def("getUnitNames", &CvUnitInfo::getUnitNames, "string (int i)")
 		.def("getArtInfo", &CvUnitInfo::getArtInfo,  python::return_value_policy<python::reference_existing_object>(), "CvArtInfoUnit* (int i, bool bLate)")
 		.def("getStyledButton", &CvUnitInfo::getStyledButton, "string (int i)")

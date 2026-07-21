@@ -19533,7 +19533,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_GRENADIER_ENGLAND</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_GRENADIER_ENGLAND_REN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GRENADIER_ENGLAND</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -19994,7 +19995,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_GRENADIER_FRANCE</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_GRENADIER_FRANCE_REN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GRENADIER_FRANCE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -22766,7 +22768,8 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_GRENADIER_ROME</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_GRENADIER_ROME_REN</EarlyArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_GRENADIER_ROME</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

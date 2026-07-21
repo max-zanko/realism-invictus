@@ -325,6 +325,14 @@ void CyGamePythonInterface()
 		.def("setAddedResearchModifier", &CyGame::setAddedResearchModifier, "void (int newAddedResearchModifier)" )			
 		.def("getForcedStyle", &CyGame::getForcedStyle, "int ()")
 		.def("setForcedStyle", &CyGame::setForcedStyle, "void (int iNewValue)" )
+		// MOD - START - RI - Pedia model selection
+		.def("getForcedEra", &CyGame::getForcedEra, "int ()")
+		.def("setForcedEra", &CyGame::setForcedEra, "void (int iNewValue)" )
+		.def("getForcedMeshGroup", &CyGame::getForcedMeshGroup, "int ()")
+		.def("setForcedMeshGroup", &CyGame::setForcedMeshGroup, "void (int iNewValue)" )
+		.def("getForcedUnitArtStyle", &CyGame::getForcedUnitArtStyle, "int ()")
+		.def("setForcedUnitArtStyle", &CyGame::setForcedUnitArtStyle, "void (int iNewValue)" )
+		// MOD - END - RI - Pedia model selection
 		// MOD - START - Better Nukes
 		.def("getNuclearWinterLevel", &CyGame::getNuclearWinterLevel, "int ()")
 		// MOD - END - Better Nukes

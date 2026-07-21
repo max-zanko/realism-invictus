@@ -1419,10 +1419,51 @@ int CyGame::getForcedStyle() const
 void CyGame::setForcedStyle(int iNewValue)
 {
 	if (NULL != m_pGame)
-	{	
+	{
 		m_pGame->setForcedStyle(iNewValue);
 	}
 }
+
+// MOD - START - RI - Pedia model selection
+int CyGame::getForcedEra() const
+{
+	return (NULL != m_pGame ? m_pGame->getForcedEra() : -1);
+}
+
+void CyGame::setForcedEra(int iNewValue)
+{
+	if (NULL != m_pGame)
+	{
+		m_pGame->setForcedEra(iNewValue);
+	}
+}
+
+int CyGame::getForcedMeshGroup() const
+{
+	return (NULL != m_pGame ? m_pGame->getForcedMeshGroup() : -1);
+}
+
+void CyGame::setForcedMeshGroup(int iNewValue)
+{
+	if (NULL != m_pGame)
+	{
+		m_pGame->setForcedMeshGroup(iNewValue);
+	}
+}
+
+int CyGame::getForcedUnitArtStyle() const
+{
+	return (NULL != m_pGame ? m_pGame->getForcedUnitArtStyle() : FORCED_UNIT_ARTSTYLE_NONE);
+}
+
+void CyGame::setForcedUnitArtStyle(int iNewValue)
+{
+	if (NULL != m_pGame)
+	{
+		m_pGame->setForcedUnitArtStyle(iNewValue);
+	}
+}
+// MOD - END - RI - Pedia model selection
 
 // MOD - START - Better Nukes
 int CyGame::getNuclearWinterLevel() const

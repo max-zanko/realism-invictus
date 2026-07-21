@@ -897,6 +897,10 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	buildingReplacementMap.clear();
 	// MOD - END - Building Replacement
 
+	// MOD - START - RI - Colonial Prey
+	GC.cacheColonialPreyTypes();
+	// MOD - END - RI - Colonial Prey
+
 	// MOD - START - Relation Caching
 	for (int i=0; i < GC.getNumTechInfos(); ++i)
 	{

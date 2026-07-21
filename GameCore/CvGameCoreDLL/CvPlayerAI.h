@@ -488,6 +488,31 @@ public:
 	int AI_getNumAdjacentAreaCitySites(int iWaterAreaID, int iExcludeArea, int& iBestValue) const;
 	int AI_getNumPrimaryAreaCitySites(int iMinimumValue = 0) const; // K-Mod
 	CvPlot* AI_getCitySite(int iIndex) const;
+	// MOD - START - RI
+	bool AI_isFootholdConquestOnly(CvArea* pArea) const;
+	bool AI_isBarbLandmassInvasionTarget(CvArea* pArea) const;
+	int AI_neededFootholdDefenders(CvArea* pArea) const;
+	bool AI_isFootholdReady(CvPlot* pSite, int iDefendersOnHand) const;
+	int AI_countUnclaimedOverseasSites(bool bLenient = false, bool bSettleableOnly = false) const;
+	int AI_countBarbConquestFrontiers() const;
+	void AI_cacheBarbSiegePlots();
+	const std::vector<int>& AI_getBarbSiegePlots() const;
+	int AI_countOceanCapableAIUnits(UnitAITypes eUnitAI) const;
+	bool AI_canTrainOceanCapableAI(UnitAITypes eUnitAI) const;
+	bool AI_hasBarbSiegeInProgress() const;
+	int AI_countBombardUnits(UnitAITypes eUnitAI = NO_UNITAI) const;
+	UnitTypes AI_bestBombardUnit(UnitAITypes eUnitAI, CvCity* pCity) const;
+	int AI_colonialUrgency() const;
+	int AI_colonialAppetite() const;
+	bool AI_hasPreyCampaignRunning() const;
+	bool AI_isColonialFrontierArea(const CvArea* pArea) const;
+	bool AI_isHunterGatherer() const;
+	bool AI_isColonialPrey(PlayerTypes ePlayer) const;
+	bool AI_isHostileColonialPrey(PlayerTypes ePlayer) const;
+	int AI_countPreyCitiesInArea(const CvArea* pArea, bool bHostileOnly = false) const;
+	int AI_countPreyUnitsInArea(const CvArea* pArea, bool bHostileOnly = false) const;
+	bool AI_hasCoastalPreyCity(const CvArea* pArea, bool bHostileOnly = false) const;
+	// MOD - END - RI
 
 	bool AI_deduceCitySite(const CvCity* pCity) const; // K-Mod
 	int AI_countPotentialForeignTradeCities(bool bCheckConnected = true, bool bCheckForeignTradePolicy = true, CvArea* pIgnoreArea = 0) const; // K-Mod
@@ -542,6 +567,9 @@ protected:
 	int m_iExtraGoldTarget;
 	int m_iCityTargetTimer; // K-Mod
 	bool m_bUnitMedicsAvailable; // MOD - Realism (not serialized; recomputed once/turn while false)
+	bool m_bColonialOceanHullAvailable;
+	bool m_bColonialOceanAssaultAvailable;
+	std::vector<int> m_aiBarbSiegePlots;
 	int m_iBestCityDefenderCombat; // MOD - Realism (serialized; refreshed on tech via setHasTech)
 	// MOD - RI: per-turn memo for AI_isCapableCityAttacker (not serialized; rebuilt lazily)
 	mutable int m_iCityAttackCapableCacheTurn;

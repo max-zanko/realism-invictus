@@ -3862,7 +3862,7 @@ class CvMainInterface:
 					iCount = 0
 					
 					screen.clearMultiList( self.MAIN_MULTILIST_ID )
-					
+
 					actions = CyInterface().getActionsToShow()
 					for i in actions:
 						screen.appendMultiListButton( self.MAIN_MULTILIST_ID, gc.getActionInfo(i).getButton(), 0, WidgetTypes.WIDGET_ACTION, i, -1, False )
@@ -3874,14 +3874,15 @@ class CvMainInterface:
 							screen.enableMultiListPulse( self.MAIN_MULTILIST_ID, True, 0, iCount )
 						else:
 							screen.enableMultiListPulse( self.MAIN_MULTILIST_ID, False, 0, iCount )
-						
-						iCount = iCount + 1
-					
-					# MOD - START - RI - Wait button
-					screen.appendMultiListButton( self.MAIN_MULTILIST_ID, "Art/Interface/Buttons/Actions/wait.dds", 0, WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_CYCLEUNIT_ALT).getActionInfoIndex(), -1, False )
-					iCount = iCount + 1
-					# MOD - END - RI - Wait button
 
+						iCount = iCount + 1
+
+						# MOD - START - RI - Wait button
+						if ( gc.getActionInfo(i).getMissionType() == MissionTypes.MISSION_SKIP ):
+							screen.appendMultiListButton( self.MAIN_MULTILIST_ID, "Art/Interface/Buttons/Actions/wait.dds", 0, WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_CYCLEUNIT_ALT).getActionInfoIndex(), -1, False )
+							iCount = iCount + 1
+						# MOD - END - RI - Wait button
+					
 					if (CyInterface().canCreateGroup()):
 						screen.appendMultiListButton( self.MAIN_MULTILIST_ID, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CREATEGROUP").getPath(), 0, WidgetTypes.WIDGET_CREATE_GROUP, -1, -1, False )
 						

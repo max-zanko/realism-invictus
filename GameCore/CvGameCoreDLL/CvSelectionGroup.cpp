@@ -3583,7 +3583,7 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 							&& !GET_PLAYER(getOwnerINLINE()).isBarbarian()
 							&& pBestAttackUnit->canAttack() && !pBestAttackUnit->isNoCapture()
 							&& pBestAttackUnit->combatLimit() >= 100
-							&& iAttackOdds < GC.getDefineINT("AI_CITY_ASSAULT_LAST_CAPTURER_MIN_ODDS"))
+							&& iAttackOdds < AI_CITY_ASSAULT_LAST_CAPTURER_MIN_ODDS)
 						{
 							int iCaptureCore = 0;
 							for (CLLNode<IDInfo>* pCapNode = headUnitNode(); pCapNode != NULL; pCapNode = nextUnitNode(pCapNode))

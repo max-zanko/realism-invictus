@@ -181,6 +181,12 @@ void CvCityAI::AI_reset()
 	m_bNavalDestinationUseful = true;
 	// MOD - END - RI - Naval reachability cache
 
+	// MOD - START - RI - Reef-locked ports
+	m_iReefLockCacheGen = -1;
+	m_bReefLocked = false;
+	m_bNavalYardMothballed = false;
+	// MOD - END - RI - Reef-locked ports
+
 	FAssertMsg(m_pbEmphasize == NULL, "m_pbEmphasize not NULL!!!");
 	FAssertMsg(GC.getNumEmphasizeInfos() > 0,  "GC.getNumEmphasizeInfos() is not greater than zero but an array is being allocated in CvCityAI::AI_reset");
 	m_pbEmphasize = new bool[GC.getNumEmphasizeInfos()];
@@ -229,6 +235,13 @@ void CvCityAI::AI_doTurn()
 /************************************************************************************************/
 
 	AI_updateRouteToCity();
+
+	// MOD - START - RI - Reef-locked ports
+	// Once per turn, on the owner's own turn. Deliberately NOT done in AI_bestUnit: that
+	// runs with bAsync for advisor recommendations, and mutating synced state there risks
+	// OOS. AI_bestUnit only reads the flag.
+	AI_updateNavalYardMothball();
+	// MOD - END - RI - Reef-locked ports
 
 	if (isHuman())
 	{
@@ -1260,6 +1273,154 @@ void CvCityAI::AI_chooseProduction()
 		}
     }
     
+	// MOD - START - RI - Island Foothold AI
+	// A colonial civ with settlers queuing for a berth builds the berth, HERE - ahead of warships,
+	// explorers and the rest of the naval block below, which are the first things a coastal city reaches
+	// and which return the moment they take the order.
+	//
+	// This decision cannot live further down. It used to sit just above the process choice, i.e. it only
+	// ever got cities that had nothing else whatsoever to do - so a coastal city took the "minimal naval"
+	// branch a few lines below, built a warship, returned, and never saw it. 
+	
+	if (iNumWaterAreas > 0 && !bDanger && !bFinancialTrouble && !isBarbarian()
+		&& kPlayer.AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+	{
+		int iColonialOdds = std::min(90, AI_COLONIAL_PUSH_PERCENT * kPlayer.AI_colonialUrgency() / 300);
+
+		// Each pipeline sized by its OWN destinations. A colonial civ whose only frontier is conquest-only
+		// has no settle destination at all - serving its settler queue is pouring hammers into units that
+		// can never be delivered, while the assault fleet that IS its mission goes unbuilt.
+		
+		int iSettleableSites = kPlayer.AI_countUnclaimedOverseasSites(false, true);
+		
+		// Counted directly, NOT as (all frontiers - settleable). Once we capture a city on a barbarian
+		// continent it ceases to be conquest-only, so it lands in BOTH sets and the subtraction collapses
+		// to zero: the civ decides its conquest is finished at the very moment its beachhead succeeds,
+		// switches production to settlers, and abandons a landed army on a continent still full of
+		// barbarian cities. 
+		
+		int iConquestFrontiers = kPlayer.AI_countBarbConquestFrontiers();
+
+		// Count only hulls that can actually CROSS to the target. A coastal transport contributes nothing to
+		// an overseas expedition, and counting it does active harm twice over: it fills the fleet target so
+		// the ocean-going hulls we need never get built, and it inflates the troop target so we raise an army
+		// to crew boats that cannot sail. Measured: Spain held NINE coastal assault transports, which pinned
+		// it at the fleet cap for 150+ turns; it then built 19 attackers and 11 bombards for them, loaded
+		// 26-35 troops, and every single landing scan failed on PATHING - 140 scans, zero launches, the
+		// whole army afloat and unable to reach anything.
+
+		bool bOceanAssaultAvailable = kPlayer.AI_canTrainOceanCapableAI(UNITAI_ASSAULT_SEA);
+		int iUsableAssaultHulls = bOceanAssaultAvailable
+			? kPlayer.AI_countOceanCapableAIUnits(UNITAI_ASSAULT_SEA)
+			: kPlayer.AI_getNumAIUnits(UNITAI_ASSAULT_SEA);
+			
+		// The SETTLER fleet is counted the same way, and must be: a coastal settler transport can no more
+		// deliver a colonist across an ocean than a coastal trader can deliver a soldier. Counting them
+		// reproduces the assault-side bug exactly - legacy coastal hulls fill the fleet, the civ concludes
+		// it has shipping, and the ocean-going hulls its settlers actually need never get built.
+		
+		int iUsableSettlerHulls = kPlayer.AI_canTrainOceanCapableAI(UNITAI_SETTLER_SEA)
+			? kPlayer.AI_countOceanCapableAIUnits(UNITAI_SETTLER_SEA)
+			: kPlayer.AI_getNumAIUnits(UNITAI_SETTLER_SEA);
+
+		// Size the fleet by LIFT, not by hull count. A cargo-2 caravel and a cargo-5 merchantman are not
+		// interchangeable, so a cap expressed in hulls hands the small-hull civ a fraction of the army for
+		// the same allowance: eight hulls is 32 troops of lift at cargo 4 and only 16 at cargo 2. That is
+		// why a caravel civ sits perpetually under the assault-stack bar - not because the bar is too high,
+		// but because its fleet was never allowed to grow enough to fill one. Convert the lift we want into
+		// a hull count using the hull we would actually build, and never go BELOW the old hull cap, so this
+		// only ever adds ships for small-hull civs and leaves large-hull ones exactly as they were.
+		
+		UnitTypes eBestAssaultHull = NO_UNIT;
+		kPlayer.AI_bestCityUnitAIValue(UNITAI_ASSAULT_SEA, this, &eBestAssaultHull);
+		int iHullCargo = (eBestAssaultHull != NO_UNIT) ? GC.getUnitInfo(eBestAssaultHull).getCargoSpace() : 0;
+		int iWantLift = AI_COLONIAL_ASSAULT_LIFT;
+		int iMaxAssaultHulls = AI_COLONIAL_MAX_SETTLER_TRANSPORTS * 2;
+		if (iHullCargo > 0)
+		{
+			iMaxAssaultHulls = std::max(iMaxAssaultHulls, (iWantLift + iHullCargo - 1) / iHullCargo);
+		}
+
+		if (iSettleableSites > 0
+			&& kPlayer.AI_getNumAIUnits(UNITAI_SETTLE) > iUsableSettlerHulls)
+		{
+			if (AI_chooseUnit(UNITAI_SETTLER_SEA, iColonialOdds))
+			{
+				if (gCityLogLevel >= 2) logBBAI("      City %S builds colonial transport for a waiting settler", getName().GetCString());
+				return;
+			}
+		}
+
+		// Bootstrap the assault fleet. The troops branch below is gated on hulls existing (troops are sized
+		// per crewable ship), and every other assault-hull source can fail a civ: AI_bestUnit self-limits
+		// against owned hulls of ANY kind, the stock naval block needs a troop surplus the troops branch
+		// was supposed to create, and the settler-transport conversion is now suppressed while colonial
+		
+		if (iConquestFrontiers > 0
+			&& iUsableAssaultHulls < iMaxAssaultHulls
+			&& AI_chooseUnit(UNITAI_ASSAULT_SEA, iColonialOdds))
+		{
+			if (gCityLogLevel >= 2) logBBAI("      City %S builds colonial assault hull (bootstrap)", getName().GetCString());
+			return;
+		}
+
+		// Troops for the ships - the same imbalance the other way up, and just as absurd on the ground. An
+		// island civ's assault-transport need is enormous (big water area, many coastal cities, and the
+		// colonial assault trigger sets bAssault, which sharpens it further), while its ATTACK_CITY need is
+		// iMilitaryWeight/10 - and a small civ has little military weight. So it builds a great fleet of
+		// empty boats: observed thirty-plus assault transports and no invasion ever mounted, with a
+		// four-defender barbarian city across a narrow strait. Transports do not take cities; the men they
+		// carry do. Only fires while the hulls actually outnumber the troops, so it stops of its own accord.
+		// Cap the ships this scales off. The fleet count is itself inflated - the same island civ was
+		// observed with thirty-odd assault transports, far more than it could ever crew - so letting the
+		// troop target ride on it unbounded would demand sixty attackers from an eight-city island. Enough
+		// to crew a serious landing and its follow-up is the goal, not one army per hull.
+		
+		int iCrewableShips = std::min(iUsableAssaultHulls, iMaxAssaultHulls);
+
+		int iWantTroops = (iHullCargo > 0)
+			? std::min(iWantLift, iCrewableShips * iHullCargo)
+			: AI_COLONIAL_TROOPS_PER_ASSAULT_SHIP * iCrewableShips;
+
+		// The siege train, asked for BY NAME, and OUTSIDE the troops gate below. It lived inside that gate
+		// for one run and never fired for exactly the civ that needed it most: the gate opens only while
+		// ATTACK_CITY troops are SHORT of target, and France - with forty-plus attack-city infantry from
+		// its ordinary military - was never short, so its requisition was unreachable and all 38 of its
+		// bombards stayed in defensive roles at home. Siege shortage and troop shortage are independent
+		// conditions; test them independently. (AI_bestUnitAI picks the highest-VALUED city attacker, and a
+		// tercio always beats a bombard on that scale - siege never wins a general contest of values.)
+		
+		int iWantSiege = iWantTroops / std::max(1, AI_COLONIAL_ATTACKERS_PER_SIEGE);
+		
+		// Conquest frontiers gate the ARMY exactly as they already gate the hulls above. Keying the army on
+		// iCrewableShips alone was self-perpetuating: hulls built while frontiers existed keep that count
+		// positive forever, so once the last prey city fell the civ went on raising invasion troops for a
+		// war that no longer had anywhere to happen. 
+		
+		if (iConquestFrontiers > 0 && iCrewableShips > 0 && kPlayer.AI_countBombardUnits(UNITAI_ATTACK_CITY) < iWantSiege)
+		{
+			UnitTypes eSiege = kPlayer.AI_bestBombardUnit(UNITAI_ATTACK_CITY, this);
+			if (eSiege != NO_UNIT
+				&& GC.getGameINLINE().getSorenRandNum(100, "AI colonial siege") < iColonialOdds
+				&& AI_chooseUnit(eSiege, UNITAI_ATTACK_CITY))
+			{
+				if (gCityLogLevel >= 2) logBBAI("      City %S builds colonial siege", getName().GetCString());
+				return;
+			}
+		}
+
+		if (iConquestFrontiers > 0 && iCrewableShips > 0 && kPlayer.AI_getNumAIUnits(UNITAI_ATTACK_CITY) < iWantTroops)
+		{
+			if (AI_chooseUnit(UNITAI_ATTACK_CITY, iColonialOdds))
+			{
+				if (gCityLogLevel >= 2) logBBAI("      City %S builds colonial assault troops", getName().GetCString());
+				return;
+			}
+		}
+
+	}
+	// MOD - END - RI - Island Foothold AI
+
 	// MOD - START - Multiple City Water Areas
 	//if (bMaybeWaterArea)
 	if (iNumWaterAreas > 0)
@@ -1358,6 +1519,66 @@ void CvCityAI::AI_chooseProduction()
 							break;
 						}
 					}
+
+					// MOD - START - RI - Island Foothold AI
+					// A colonising civ needs a fleet, not a boat. Stock builds a settler transport only
+					// when it owns exactly ZERO of them (and aiUnitAIVal does the same, +1 less the number
+					// already owned) - which is fine for the occasional island, and is a hard ceiling on
+					// colonisation: one hull means one settler in transit at a time, so one colony per
+					// round trip across an ocean. 
+					
+					if (!bNeedSeaSettlers && kPlayer.AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+					{
+						// Size the fleet by the QUEUE, not just by how many places we fancy. Settlers are
+						// built by every city; hulls only by coastal ones - and the colonial push raises
+						// settler production hardest of all, so a civ ends up with a crowd of settlers
+						// standing on the dock and nothing to put them on. Measured: ~9,800 settler-turns
+						// spent waiting with no transport available, across every civ, while nobody owned
+						// more than three hulls. A settler with no ship is not a colony, it is upkeep.
+						// SETTLEABLE destinations only.  
+						
+						int iSettleableFleet = kPlayer.AI_countUnclaimedOverseasSites(false, true);
+						int iWantFleet = (iSettleableFleet == 0) ? 0
+							: std::min(1 + std::max(kPlayer.AI_getNumAIUnits(UNITAI_SETTLE), iSettleableFleet),
+							AI_COLONIAL_MAX_SETTLER_TRANSPORTS);
+							
+						// Measured against the OCEAN-GOING settler fleet, not the per-water-area total. Two
+						// reasons: a coastal hull cannot make the crossing this fleet exists for (so counting
+						// it would leave us believing we have shipping we do not), and a colonial fleet is a
+						// single ocean-crossing force rather than a per-sea garrison, so the player-wide count
+						// is the meaningful one here. Same fallback as elsewhere, for the case where no ocean
+						// hull can be built yet.
+						
+						int iOceanSettlerFleet = kPlayer.AI_canTrainOceanCapableAI(UNITAI_SETTLER_SEA)
+							? kPlayer.AI_countOceanCapableAIUnits(UNITAI_SETTLER_SEA)
+							: kPlayer.AI_getNumAIUnits(UNITAI_SETTLER_SEA);
+						if (iOceanSettlerFleet < iWantFleet)
+						{
+							bNeedSeaSettlers = true;
+						}
+					}
+					
+					// AFTER the colonial phase: the frontier is formally closed, but good overseas spots
+					// remain - the gaps left when the scramble ended, often on the very continent this civ
+					// just cleared. Stock now applies its "own zero hulls" rule, so a civ whose single
+					// settler transport is busy (or lost) never ships another settler
+					
+					if (!bNeedSeaSettlers && !kPlayer.AI_isDoStrategy(AI_STRATEGY_COLONIAL)
+						&& kPlayer.AI_getNumAIUnits(UNITAI_SETTLE) > kPlayer.AI_getNumAIUnits(UNITAI_SETTLER_SEA)
+						&& kPlayer.AI_getNumAIUnits(UNITAI_SETTLER_SEA) < 2)
+					{
+						int iLoopArea;
+						for (CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoopArea); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoopArea))
+						{
+							if (!pLoopArea->isWater() && !kPlayer.AI_isPrimaryArea(pLoopArea)
+								&& pLoopArea->getBestFoundValue(getOwnerINLINE()) >= kPlayer.AI_getMinFoundValue())
+							{
+								bNeedSeaSettlers = true;
+								break;
+							}
+						}
+					}
+					// MOD - END - RI - Island Foothold AI
 
 					if (bNeedSeaSettlers)
 					// MOD - END - Multiple City Water Areas
@@ -2953,6 +3174,102 @@ void CvCityAI::AI_chooseProduction()
 		return;
 	}
 
+	// MOD - START - RI - Island Foothold AI
+	// A colonial civ short of shipping builds it rather than idling on a process. This has to be its own
+	// decision here: the colonial boost lives in AI_bestUnit, which only chooses WHICH unit to build once
+	// a city has already decided to build one - it never decides to build one at all. So a city that had
+	// run out of worthwhile buildings fell straight through to a process (gold/research) and the boost was
+	// never consulted, however badly the colonial programme wanted hulls. Cities sat converting hammers to
+	// gold while settlers waited in port for a transport nobody would build.
+	//
+	// Ordered by what actually blocks a colonial push: a hull to cross in, then a settler to carry, then
+	// the troops. Never fires in financial trouble, and is inert for a civ that is not colonial.
+	//
+	// CRITICAL: every role here MUST carry its own cap. AI_chooseUnit(eUnitAI, odds) calls AI_bestUnitAI -
+	// "the best unit FOR this role" - and never AI_bestUnit, which is the function that decides whether the
+	// role is wanted at all by subtracting units already owned (CvCityAI.cpp ~3458, "aiUnitAIVal[iI] -=
+	// AI_total...UnitAIs"). So this path has NO natural stopping point: an idle colonial city rolls the odds
+	// and builds, every single turn, however many it already has. Uncapped, it drained a civ's entire spare
+	// production into hulls 
+	
+	if (!isBarbarian() && !bFinancialTrouble && kPlayer.AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+	{
+		int iColonialOdds = std::min(90, AI_COLONIAL_PUSH_PERCENT * kPlayer.AI_colonialUrgency() / 300);
+		if (iColonialOdds > 0)
+		{
+			int iSettlerHulls = kPlayer.AI_canTrainOceanCapableAI(UNITAI_SETTLER_SEA)
+				? kPlayer.AI_countOceanCapableAIUnits(UNITAI_SETTLER_SEA)
+				: kPlayer.AI_getNumAIUnits(UNITAI_SETTLER_SEA);
+			int iAssaultHulls = kPlayer.AI_canTrainOceanCapableAI(UNITAI_ASSAULT_SEA)
+				? kPlayer.AI_countOceanCapableAIUnits(UNITAI_ASSAULT_SEA)
+				: kPlayer.AI_getNumAIUnits(UNITAI_ASSAULT_SEA);
+			// Cap by LIFT rather than hull count, same as the early hook - eight cargo-2 hulls carry half
+			// the army eight cargo-4 hulls do, and capping both at eight starves the small-hull civ.
+			UnitTypes eLateAssaultHull = NO_UNIT;
+			kPlayer.AI_bestCityUnitAIValue(UNITAI_ASSAULT_SEA, this, &eLateAssaultHull);
+			int iLateHullCargo = (eLateAssaultHull != NO_UNIT) ? GC.getUnitInfo(eLateAssaultHull).getCargoSpace() : 0;
+			int iLateMaxAssault = AI_COLONIAL_MAX_SETTLER_TRANSPORTS * 2;
+			if (iLateHullCargo > 0)
+			{
+				int iLateLift = AI_COLONIAL_ASSAULT_LIFT;
+				iLateMaxAssault = std::max(iLateMaxAssault, (iLateLift + iLateHullCargo - 1) / iLateHullCargo);
+			}
+			int iSettlers = kPlayer.AI_getNumAIUnits(UNITAI_SETTLE);
+			int iMaxSettlerHulls = AI_COLONIAL_MAX_SETTLER_TRANSPORTS;
+			
+			// Settle-pipeline builds require a settleable destination. Without this the hull count feeds
+			// the settler cap and the settler queue feeds the hull demand in a closed loop with nowhere to
+			// deliver
+			
+			int iSettleable = kPlayer.AI_countUnclaimedOverseasSites(false, true);
+
+			// A hull to cross in - up to the per-ocean fleet cap the define already names. Beyond this the
+			// stock naval logic and AI_bestUnit boost still build more if genuinely warranted; this only
+			// stops the uncapped idle-city dribble.
+			
+			if (iNumWaterAreas > 0 && iSettleable > 0 && iSettlerHulls < iMaxSettlerHulls
+				&& AI_chooseUnit(UNITAI_SETTLER_SEA, iColonialOdds))
+			{
+				if (gCityLogLevel >= 2) logBBAI("      City %S builds colonial transport", getName().GetCString());
+				return;
+			}
+			
+			// A settler to carry - but never more than we can ship. One in hand for a berth about to open
+			// plus one per hull. Building settlers we cannot move is how the SETTLE/SETTLER_SEA imbalance
+			// the early hook fights gets recreated from the other direction.
+			
+			if (iSettleable > 0 && iSettlers < 1 + iSettlerHulls
+				&& AI_chooseUnit(UNITAI_SETTLE, iColonialOdds))
+			{
+				if (gCityLogLevel >= 2) logBBAI("      City %S builds colonial settler", getName().GetCString());
+				return;
+			}
+			
+			// Assault hulls - same crewable-fleet ceiling the early hook uses (MAX_SETTLER_TRANSPORTS*2), so
+			// the two build paths agree on how big an invasion fleet is instead of one filling past the
+			// other's cap.
+			
+			if (iNumWaterAreas > 0 && iAssaultHulls < iLateMaxAssault
+				&& AI_chooseUnit(UNITAI_ASSAULT_SEA, iColonialOdds))
+			{
+				if (gCityLogLevel >= 2) logBBAI("      City %S builds colonial assault transport", getName().GetCString());
+				return;
+			}
+			
+			// Escorts - bounded by what the convoys could actually load: the per-site escort cap across the
+			// settlers we are prepared to ship. Past that they are just idle defenders.
+			
+			if (kPlayer.AI_getNumAIUnits(UNITAI_RESERVE) < AI_FOOTHOLD_MAX_DEFENDERS * (1 + iSettlers)
+				&& AI_chooseUnit(UNITAI_RESERVE, iColonialOdds))
+			{
+				if (gCityLogLevel >= 2) logBBAI("      City %S builds colonial escort", getName().GetCString());
+				return;
+			}
+
+		}
+	}
+	// MOD - END - RI - Island Foothold AI
+
 	ProcessTypes eBestProcess = AI_bestProcess();
 	if (eBestProcess != NO_PROCESS)
 	{
@@ -3109,17 +3426,29 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 			aiUnitAIVal[UNITAI_EXPLORE] += kOwner.AI_neededExplorers(area());
 		}
 
+		// MOD - START - RI - No navy in useless locations (dead lakes / ice-walled pockets)
+		// Per-city (canal-aware) reachability: false when a warship built here is trapped in
+		// an enclosed pocket. Supersedes a per-area AI_isWaterAreaRelevant check - that would
+		// wrongly veto a lake city whose ships can reach the ocean through a canal city/fort.
+		// Hoisted out of the water-area loops below so both of them share one computation.
+		
+		bool bNavyUseful = AI_hasUsefulNavalDestination();
+		// MOD - END - RI - No navy the city can never fight with
+		
+		// MOD - START - RI - Reef-locked ports
+		// Reef-walled port with a comparable clean port on the same sea: build the hulls
+		// there instead. Read-only here - the flag is decided once per turn in AI_doTurn.
+		
+		if (bNavyUseful && AI_isNavalYardMothballed())
+		{
+			bNavyUseful = false;
+		}
+		// MOD - END - RI - Reef-locked ports
+
 		// MOD - START - Multiple City Water Areas
 		for (int iWater = 0; iWater < iNumWaterAreas; iWater++)
 		{
 			CvArea* pWaterArea = aWaterAreas[iWater];
-
-			// MOD - START - RI - No navy in useless locations (dead lakes / ice-walled pockets)
-			// Per-city (canal-aware) reachability: false when a warship built here is trapped in
-			// an enclosed pocket. Supersedes a per-area AI_isWaterAreaRelevant check - that would
-			// wrongly veto a lake city whose ships can reach the ocean through a canal city/fort.
-			bool bNavyUseful = AI_hasUsefulNavalDestination();
-			// MOD - END - RI - No navy the city can never fight with
 
 			// MOD - START - Sea Improvements
 			//aiUnitAIVal[UNITAI_WORKER_SEA] += AI_neededSeaWorkers();
@@ -3190,7 +3519,7 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 					CvArea* pWaterArea = aWaterAreas[iWater];
 
 					if (((kOwner.getNumCities() > 3) || (area()->getNumUnownedTiles() < 10))
-						&& AI_hasUsefulNavalDestination())
+						&& bNavyUseful) // MOD - RI - hoisted above; now also covers reef-locked ports
 					{
 						aiUnitAIVal[UNITAI_ATTACK_SEA] += std::min((pWaterArea->getNumTiles() / 100), ((((iCoastalCities * 2) + (iMilitaryWeight / 10)) / ((bAssault) ? 5 : 7)) + ((bPrimaryArea) ? 1 : 0)));
 						aiUnitAIVal[UNITAI_RESERVE_SEA] += std::min((pWaterArea->getNumTiles() / 150), ((((iCoastalCities * 2) + (iMilitaryWeight / 11)) / 8) + ((bPrimaryArea) ? 1 : 0)));
@@ -3215,6 +3544,56 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 		}
 	}
 
+	// MOD - START - RI - Island Foothold AI
+	// Colonial push: raise the need for the WHOLE colonization pipeline, not just settlers. A settler
+	// is useless without a hull to carry it, an escort to hold the ground it lands on, and - where the
+	// land is barbarian-held - an assault stack to crack it open. Reserves matter especially: they are
+	// the pool AI_guardCitySite draws on to garrison a foothold ahead of its settler, so a colonial civ
+	// needs depth there or staging starves. Added before the existing-unit subtraction below, so this
+	// raises the target rather than ignoring what we already have.
+	
+	if (!isBarbarian() && !bFinancialTrouble && kOwner.AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+	{
+		
+		// Each pipeline keyed to its OWN destinations: settlers and settler hulls to landmasses a settler
+		// may actually sail to, assault shipping and reserves to the full frontier including conquest-only
+		// areas. 
+		
+		int iSites = std::min(kOwner.AI_countUnclaimedOverseasSites(), 6);
+		int iSettleSites = std::min(kOwner.AI_countUnclaimedOverseasSites(false, true), 6);
+		if (iSites > 0)
+		{
+			int iPush = AI_COLONIAL_PUSH_PERCENT * kOwner.AI_colonialUrgency() / 100;
+
+			// Don't out-build the shipping. Every city can make a settler; only coastal ones can make the
+			// hull that carries it, so an unqualified settler boost piles up settlers ashore that no
+			// convoy will ever collect 
+			
+			if (iSettleSites > 0
+				&& kOwner.AI_getNumAIUnits(UNITAI_SETTLE) <= 1 + kOwner.AI_getNumAIUnits(UNITAI_SETTLER_SEA))
+			{
+				aiUnitAIVal[UNITAI_SETTLE] += std::max(1, (iSettleSites * iPush) / 300);
+			}
+			aiUnitAIVal[UNITAI_RESERVE] += (iSites * iPush) / 400;
+
+			if (iNumWaterAreas > 0)
+			{
+				// Enough to want a fleet. The existing-unit subtraction below deducts every settler
+				// transport we own from this, and the stock contribution is a flat +1 - so a civ that owns
+				// one boat computes a need of zero and never builds a second, however much sea there is to
+				// cross. Ask for one per open frontier landmass plus one, the same figure the early
+				// settler-sea build path now uses, so the two agree instead of fighting.
+				
+				if (iSettleSites > 0)
+				{
+					aiUnitAIVal[UNITAI_SETTLER_SEA] += std::max(1 + iSettleSites, (iSettleSites * iPush) / 400);
+				}
+				aiUnitAIVal[UNITAI_ASSAULT_SEA] += (iSites * iPush) / 500;
+			}
+		}
+	}
+	// MOD - END - RI - Island Foothold AI
+
 	// XXX this should account for air and heli units too...
 	// K-Mod. Human players don't choose the AI type of the units they build. Therefore we shouldn't use the unit AI counts to decide what to build next.
 	if (isHuman())
@@ -3237,8 +3616,17 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 			{
 				// MOD - START - Multiple City Water Areas
 				//aiUnitAIVal[iI] -= kOwner.AI_totalWaterAreaUnitAIs(pWaterArea, ((UnitAITypes)iI));
-				aiUnitAIVal[iI] -= plot()->plotCount(PUF_isUnitAIType, UNITAI_WORKER_SEA, -1, getOwnerINLINE());
-				aiUnitAIVal[iI] -= getNumTrainUnitAI(UNITAI_WORKER_SEA);
+				
+				// These two must count the role being evaluated, NOT a hardcoded UNITAI_WORKER_SEA. With the
+				// constant here, every naval role - transports included - had its need reduced by the number
+				// of sea WORKERS sitting on this plot and in this city's queue, while the city's own units of
+				// the role in question were never counted at all (the area loop below passes "this" to
+				// exclude them, precisely because these two lines were supposed to cover them). So it
+				// subtracted an unrelated quantity and omitted the relevant one. The commented-out original
+				// just above uses iI, which is what the split was meant to preserve.
+				
+				aiUnitAIVal[iI] -= plot()->plotCount(PUF_isUnitAIType, ((UnitAITypes)iI), -1, getOwnerINLINE());
+				aiUnitAIVal[iI] -= getNumTrainUnitAI((UnitAITypes)iI);
 
 				for (int iWater = 0; iWater < iNumWaterAreas; iWater++)
 				{
@@ -7385,6 +7773,17 @@ bool CvCityAI::AI_hasUsefulNavalDestination()
 
 bool CvCityAI::AI_computeUsefulNavalDestination()
 {
+	return AI_floodFillToOpenSea(false);
+}
+
+// bAvoidDamagingFeatures additionally walls off any water tile carrying a feature that
+// deals turn damage (reefs), answering the narrower question "can a ship built here reach
+// useful water WITHOUT taking reef damage on the way out?". Note there is no unit to ask
+// about damage immunity at build-decision time, so promotions that negate reef damage
+// (see CvSelectionGroup::isImmuneToDamageFromFeature) cannot be accounted for here.
+
+bool CvCityAI::AI_floodFillToOpenSea(bool bAvoidDamagingFeatures)
+{
 	PROFILE_FUNC();
 
 	// Reachable passable-water tiles at which we stop and call the water "open sea".
@@ -7443,6 +7842,11 @@ bool CvCityAI::AI_computeUsefulNavalDestination()
 			{
 				// Ships cannot cross impassable ice.
 				bStep = !pAdj->isImpassable();
+				if (bStep && bAvoidDamagingFeatures && pAdj->getFeatureType() != NO_FEATURE
+					&& GC.getFeatureInfo(pAdj->getFeatureType()).getTurnDamage() > 0)
+				{
+					bStep = false;
+				}
 			}
 			else if (pAdj->isCoastalLand() && pAdj->isCity(true, eTeam))
 			{
@@ -7477,6 +7881,138 @@ bool CvCityAI::AI_computeUsefulNavalDestination()
 	return false;
 }
 // MOD - END - RI - Naval reachability
+
+
+// MOD - START - RI - Reef-locked ports
+// True when this city can reach useful water, but every route out crosses a reef. A reef
+// exit costs 25 turn damage and 4 movement, so an early hull cannot clear it in one turn
+// and takes the damage on the way out - a human would simply build the ship elsewhere.
+// Cached against the same map generation as the naval-reach fill, but with its own stamp.
+
+bool CvCityAI::AI_isReefLocked()
+{
+	int iGen = GC.getMapINLINE().getNavalReachGeneration();
+	if (m_iReefLockCacheGen != iGen)
+	{
+		m_bReefLocked = AI_computeReefLocked();
+		m_iReefLockCacheGen = iGen;
+	}
+	return m_bReefLocked;
+}
+
+bool CvCityAI::AI_computeReefLocked()
+{
+	// A city with nowhere to sail at all is already vetoed by AI_hasUsefulNavalDestination
+	// and needs no second opinion here.
+	
+	if (!AI_hasUsefulNavalDestination())
+	{
+		return false;
+	}
+
+	return !AI_floodFillToOpenSea(true);
+}
+
+// Production of the strongest OTHER city of ours that shares water with this one and is not
+// itself reef-locked, as a percentage of our own production. Returns -1 when we have no such
+// port at all - in which case this city is all we have and must keep building its own ships.
+
+int CvCityAI::AI_bestCleanPortProductionPercent() const
+{
+	CvArea* aOurWater[MAX_CITY_WATER_AREAS];
+	int iNumOurWater;
+	waterAreas(aOurWater, iNumOurWater, true);
+	if (iNumOurWater == 0)
+	{
+		return -1;
+	}
+
+	const int iOurProduction = std::max(1, getYieldRate(YIELD_PRODUCTION));
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	int iBestPercent = -1;
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		if (pLoopCity == this)
+		{
+			continue;
+		}
+
+		CvArea* aTheirWater[MAX_CITY_WATER_AREAS];
+		int iNumTheirWater;
+		pLoopCity->waterAreas(aTheirWater, iNumTheirWater, true);
+
+		bool bSharesWater = false;
+		for (int iOurs = 0; iOurs < iNumOurWater && !bSharesWater; iOurs++)
+		{
+			for (int iTheirs = 0; iTheirs < iNumTheirWater; iTheirs++)
+			{
+				if (aOurWater[iOurs] == aTheirWater[iTheirs])
+				{
+					bSharesWater = true;
+					break;
+				}
+			}
+		}
+
+		if (!bSharesWater)
+		{
+			continue;
+		}
+
+		// An alternative that is itself reef-walled is no alternative at all.
+		if (static_cast<CvCityAI*>(pLoopCity)->AI_isReefLocked())
+		{
+			continue;
+		}
+
+		int iPercent = (pLoopCity->getYieldRate(YIELD_PRODUCTION) * 100) / iOurProduction;
+		if (iPercent > iBestPercent)
+		{
+			iBestPercent = iPercent;
+		}
+	}
+
+	return iBestPercent;
+}
+
+bool CvCityAI::AI_isNavalYardMothballed() const
+{
+	return m_bNavalYardMothballed;
+}
+
+// Hysteretic: mothballing requires a clearly comparable clean port, but un-mothballing
+// requires the alternative to be gone or to have fallen far behind. Between the two
+// thresholds the flag simply holds, so ordinary production churn (whipping, specialist
+// shuffling, a temporary starvation) cannot flip the decision back and forth.
+
+void CvCityAI::AI_updateNavalYardMothball()
+{
+	// Geometry first - a city that is not reef-walled is never mothballed. This also
+	// releases one whose clean exit opened up (ice retreat, a newly founded canal city).
+	
+	if (!AI_isReefLocked())
+	{
+		m_bNavalYardMothballed = false;
+		return;
+	}
+
+	const int iBestPercent = AI_bestCleanPortProductionPercent();
+
+	if (!m_bNavalYardMothballed)
+	{
+		if (iBestPercent >= AI_REEF_MOTHBALL_ENTER_PERCENT)
+		{
+			m_bNavalYardMothballed = true;
+		}
+	}
+	else if (iBestPercent < 0 || iBestPercent <= AI_REEF_MOTHBALL_EXIT_PERCENT)
+	{
+		m_bNavalYardMothballed = false;
+	}
+}
+// MOD - END - RI - Reef-locked ports
 
 
 bool CvCityAI::AI_isDefended(int iExtra)
@@ -7659,7 +8195,25 @@ int CvCityAI::AI_neededDefenders()
 */
 		iDefenders = std::max(2, iDefenders);
 
-		if (bOffenseWar && getTotalDefense(true) > 0)
+		// MOD - START - RI - Island Foothold AI
+		// Never halve a fresh beachhead on a landmass the barbarians still contest. This reduction
+		// assumes an offensive whose front has rolled on past the city, leaving it safe behind the
+		// lines - but against barbarians there is no front: they muster and come straight back for the
+		// city just taken. Worse, the barbarian area-AI deliberately puts exactly these landmasses into
+		// MASSING, which is what makes bOffenseWar true here - so this fired precisely on the fresh
+		// conquests it would get killed, halving the garrison during the ten turns they are most
+		// vulnerable. Since reinforcement is demand-driven, the AI did not simply neglect its beachhead:
+		// it was told the beachhead was already defended, and stopped sending. That is how a captured
+		// barbarian city gets taken back within a handful of turns.
+		// AI_neededFootholdDefenders is the right measure because it already decays as we establish
+		// ourselves and as the barbarians are cleared, so the stock reduction resumes once the landmass
+		// is genuinely ours.
+		
+		bool bBarbBeachhead = (AI_ISLAND_FOOTHOLD_ENABLE > 0
+			&& GET_PLAYER(getOwnerINLINE()).AI_neededFootholdDefenders(area()) > 0);
+
+		if (bOffenseWar && !bBarbBeachhead && getTotalDefense(true) > 0)
+		// MOD - END - RI - Island Foothold AI
 		{
 			if (!hasActiveWorldWonder() && !isHolyCity())
 			{
@@ -14797,6 +15351,11 @@ void CvCityAI::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iCultureWeight);
 	}
 	// K-Mod end
+	// MOD - START - RI - Reef-locked ports
+	// Unconditional, no uiFlag guard: breaking old saves is intended, so that nobody
+	// updates their checkout mid-game and hits unreproducible stale-state bugs.
+	pStream->Read(&m_bNavalYardMothballed);
+	// MOD - END - RI - Reef-locked ports
 }
 
 //
@@ -14844,6 +15403,9 @@ void CvCityAI::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumBuildingClassInfos(), &m_aiConstructionValue[0]); // uiFlag >= 1
 	pStream->Write(m_iCultureWeight); // uiFlag >= 2
 	// K-Mod end
+	// MOD - START - RI - Reef-locked ports
+	pStream->Write(m_bNavalYardMothballed);
+	// MOD - END - RI - Reef-locked ports
 }
 
 // K-Mod

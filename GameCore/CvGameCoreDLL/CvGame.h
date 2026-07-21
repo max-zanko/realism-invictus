@@ -16,6 +16,12 @@ class CvReplayInfo;
 
 typedef std::vector<const CvReplayMessage*> ReplayMessageList;
 
+// MOD - START - RI - Pedia model selection
+// "No unit art style is being forced". Distinct from NO_UNIT_ARTSTYLE (-1), which the
+// Civilopedia can force deliberately to show a unit's own art rather than a styled variant.
+#define FORCED_UNIT_ARTSTYLE_NONE (-2)
+// MOD - END - RI - Pedia model selection
+
 class CvGame
 {
 
@@ -607,6 +613,14 @@ public:
 	void setCivicAspect( const int newAheadOfTimeEra );	
 	int getForcedStyle() const;
 	void setForcedStyle(int iNewValue);
+	// MOD - START - RI - Pedia model selection
+	int getForcedEra() const;
+	void setForcedEra(int iNewValue);
+	int getForcedMeshGroup() const;
+	void setForcedMeshGroup(int iNewValue);
+	int getForcedUnitArtStyle() const;
+	void setForcedUnitArtStyle(int iNewValue);
+	// MOD - END - RI - Pedia model selection
 
 	// MOD - START - Better Nukes
 	int getNuclearWinterLevel() const;
@@ -705,6 +719,14 @@ protected:
 	int m_iResolutionY;
 	// MOD - END - Graphical Paging (45deg)
 	int m_iForcedStyle;
+	// MOD - START - RI - Pedia model selection
+	// Transient display overrides for the Civilopedia unit model; never serialized.
+	int m_iForcedEra;
+	int m_iForcedMeshGroup;
+	// Needs its own "unset" value: -1 is NO_UNIT_ARTSTYLE, a style the player can pick.
+	// FORCED_UNIT_ARTSTYLE_NONE = not forced, -1 = the unit's own art, >= 0 = that style.
+	int m_iForcedUnitArtStyle;
+	// MOD - END - RI - Pedia model selection
 	unsigned int m_uiInitialTime;
 
 	bool m_bScoreDirty;

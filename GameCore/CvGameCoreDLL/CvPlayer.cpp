@@ -28336,6 +28336,29 @@ const CvArtInfoUnit* CvPlayer::getUnitArtInfo(UnitTypes eUnit, int iMeshGroup) c
 	{
 		eEra = (EraTypes) 0;
 	}
+	// MOD - START - RI - Pedia model selection
+	// The Civilopedia previews a unit's era look and figure variant by forcing them here,
+	// the same way it already forces the art style above.
+	int iForcedEra = GC.getGameINLINE().getForcedEra();
+	if (iForcedEra != -1)
+	{
+		eEra = (EraTypes) iForcedEra;
+	}
+
+	int iForcedMeshGroup = GC.getGameINLINE().getForcedMeshGroup();
+	if (iForcedMeshGroup != -1 && iForcedMeshGroup < GC.getUnitInfo(eUnit).getGroupDefinitions())
+	{
+		iMeshGroup = iForcedMeshGroup;
+	}
+
+	// Overrides the style the civilization above implies - the Civilopedia's own art style
+	// control wins over its civilization control, which only sets the default.
+	int iForcedUnitArtStyle = GC.getGameINLINE().getForcedUnitArtStyle();
+	if (iForcedUnitArtStyle != FORCED_UNIT_ARTSTYLE_NONE)
+	{
+		eStyle = (UnitArtStyleTypes) iForcedUnitArtStyle;
+	}
+	// MOD - END - RI - Pedia model selection
 	return GC.getUnitInfo(eUnit).getArtInfo(iMeshGroup, eEra, eStyle);
 }
 

@@ -830,6 +830,15 @@ public:
 	inline int getEPIDEMIC_RANDOM_ROUND() { return m_iEPIDEMIC_RANDOM_ROUND; }
 	// MOD - END - Epidemics
 	// MOD - END - Cached hot-path defines (performance)
+	// MOD - START - RI - Colonial Prey
+	// The hunter-gatherer trait, resolved ONCE in the post-load pass rather than by name at runtime.
+	// CvPlayerAI::AI_isColonialPrey sits under AI_startWarVal, which loops over every team, so resolving
+	// the trait by string there would be paid tens of thousands of times a turn in every game - including
+	// the great majority that contain no hunter-gatherers at all. With the index in hand the test is the
+	// plain array lookup hasTrait() already was. NO_TRAIT if the ruleset has no such trait.
+	inline TraitTypes getTRAIT_HUNTER_GATHERER() const { return m_eTRAIT_HUNTER_GATHERER; }
+	void cacheColonialPreyTypes();
+	// MOD - END - RI - Colonial Prey
 	int getMOVE_DENOMINATOR();
 	// MOD - START - Advanced Unit Prerequisites (Bonus)
 	//int getNUM_UNIT_PREREQ_OR_BONUSES();
@@ -1355,6 +1364,8 @@ protected:
 	int m_iEPIDEMIC_RANDOM_ROUND;
 	// MOD - END - Epidemics
 	// MOD - END - Cached hot-path defines (performance)
+	// MOD - RI - Colonial Prey: see cacheColonialPreyTypes
+	TraitTypes m_eTRAIT_HUNTER_GATHERER;
 	int m_iMOVE_DENOMINATOR;
 	// MOD - START - Advanced Unit Prerequisites (Bonus)
 	//int m_iNUM_UNIT_PREREQ_OR_BONUSES;

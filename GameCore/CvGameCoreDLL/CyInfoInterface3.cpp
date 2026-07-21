@@ -604,6 +604,14 @@ void CyInfoPythonInterface3()
 	python::class_<CvCommandInfo, python::bases<CvInfoBase> >("CvCommandInfo")
 		;
 
+	// MOD - START - RI - Pedia model selection
+	// CyGlobalContext has exposed getUnitArtStyleTypeInfo() all along, but the class was
+	// never registered, so any call to it raised "No Python class registered". Inherits
+	// getType() from CvInfoBase, which is what the Civilopedia needs for its style labels.
+	python::class_<CvUnitArtStyleTypeInfo, python::bases<CvInfoBase> >("CvUnitArtStyleTypeInfo")
+		;
+	// MOD - END - RI - Pedia model selection
+
 	python::class_<CvGameOptionInfo, python::bases<CvInfoBase> >("CvGameOptionInfo")
 		.def("getDefault", &CvGameOptionInfo::getDefault, "bool ()")
 		.def("getVisible", &CvGameOptionInfo::getVisible, "bool ()")

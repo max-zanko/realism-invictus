@@ -496,6 +496,11 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iResolutionY = 720;
 	// MOD - END - Graphical Paging (45deg)
 	m_iForcedStyle = -1;
+	// MOD - START - RI - Pedia model selection
+	m_iForcedEra = -1;
+	m_iForcedMeshGroup = -1;
+	m_iForcedUnitArtStyle = FORCED_UNIT_ARTSTYLE_NONE;
+	// MOD - END - RI - Pedia model selection
 	m_uiInitialTime = 0;
 
 	m_bScoreDirty = false;
@@ -10456,7 +10461,7 @@ int CvGame::getCultureThreshold(CultureLevelTypes eLevel) const
 void CvGame::doUpdateCacheOnTurn()
 {
 	int	iI;
-	
+
 	// reset shrine count
 	m_iShrineBuildingCount = 0;
 
@@ -11210,6 +11215,44 @@ void CvGame::setForcedStyle(int iNewValue)
 {
 	m_iForcedStyle = iNewValue;
 }
+
+
+// MOD - START - RI - Pedia model selection
+int CvGame::getForcedEra() const
+{
+	return m_iForcedEra;
+}
+
+
+void CvGame::setForcedEra(int iNewValue)
+{
+	m_iForcedEra = iNewValue;
+}
+
+
+int CvGame::getForcedMeshGroup() const
+{
+	return m_iForcedMeshGroup;
+}
+
+
+void CvGame::setForcedMeshGroup(int iNewValue)
+{
+	m_iForcedMeshGroup = iNewValue;
+}
+
+
+int CvGame::getForcedUnitArtStyle() const
+{
+	return m_iForcedUnitArtStyle;
+}
+
+
+void CvGame::setForcedUnitArtStyle(int iNewValue)
+{
+	m_iForcedUnitArtStyle = iNewValue;
+}
+// MOD - END - RI - Pedia model selection
 
 // MOD - START - Better Nukes
 int CvGame::getNuclearWinterLevel() const

@@ -2882,7 +2882,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Barbarian/Barbarian_composite/archer_eurasian.nif</NIF>
 			<KFM>Art/Units/Archer_Eurasian/Archer_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Barbarian/Barbarian_composite/archer_eurasian_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Barbarian/Barbarian_composite/archer_eurasian.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -6408,9 +6408,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Spain/balearic_slinger/andeslinger.nif</NIF>
+			<NIF>Art/Units/Unique/Spain/balearic_slinger/balearic_slinger.nif</NIF>
 			<KFM>Art/Units/Peltast/Peltast.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Spain/balearic_slinger/andeslinger_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Spain/balearic_slinger/balearic_slinger.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -28919,7 +28919,7 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Barbarian/Mounted_warrior_Spear/mongelkeshik.nif</NIF>
+			<NIF>Art/Units/Unique/Barbarian/Mounted_warrior_Spear/mongelkeshik_fx.nif</NIF>
 			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Barbarian/Mounted_warrior_Spear/mongelkeshik_fx.nif</SHADERNIF>
 			<ShadowDef>
@@ -31201,7 +31201,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LC_Knight_America/AmericanKnightWashington.nif</NIF>
 			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/America/LC_Knight_America/AmericanKnightWashington_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/America/LC_Knight_America/AmericanKnightWashington.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -31225,7 +31225,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LC_Knight_America/AmericanKnightWashington1.nif</NIF>
 			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/America/LC_Knight_America/AmericanKnightWashington1_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/America/LC_Knight_America/AmericanKnightWashington1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -31249,7 +31249,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LC_Knight_America/AmericanKnightWashington2.nif</NIF>
 			<KFM>Art/Units/Knight/Knight.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/America/LC_Knight_America/AmericanKnightWashington2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/America/LC_Knight_America/AmericanKnightWashington2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -40285,7 +40285,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LS_Cannon_Nap_America/American Foot.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/America/LS_Cannon_Nap_America/American Foot_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/America/LS_Cannon_Nap_America/American Foot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -90171,7 +90171,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Barbarian/Rebel/rebell.nif</NIF>
 			<KFM>Art/Units/Marine/marines.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Barbarian/Rebel/marines_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Barbarian/Rebel/rebell.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -92067,7 +92067,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/LI_Fus_Late_England/rifleman.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/LI_Fus_Late_England/rifleman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Fus_Late_England/rifleman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -92211,7 +92211,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LI_Fus_Late_France/frefus.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/French/LI_Fus_Late_France/frefus_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/French/LI_Fus_Late_France/frefus.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -92259,7 +92259,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/prussian_late_fusilier/gerfus.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/German/prussian_late_fusilier/gerfus_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/German/prussian_late_fusilier/gerfus.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -92907,7 +92907,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Russia/fusilier_russia_late/rusfus.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Russia/fusilier_russia_late/rusfus_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Russia/fusilier_russia_late/rusfus.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -93075,7 +93075,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/swedish_late_fusilier/swefus.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Viking/swedish_late_fusilier/swefus_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Viking/swedish_late_fusilier/swefus.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -93099,7 +93099,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Finland/finland_late_fusilier/swefus.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Finland/finland_late_fusilier/swefus_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Finland/finland_late_fusilier/swefus.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -93195,7 +93195,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dutch/fusilier_dutch/rifleman.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Dutch/fusilier_dutch/rifleman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Dutch/fusilier_dutch/rifleman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -104997,7 +104997,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/LI_Gren_England/grenadier.nif</NIF>
 			<KFM>Art/Units/grenadier/grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/LI_Gren_England/grenadier_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LI_Gren_England/grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -105012,6 +105012,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_GRENADIER_ENGLAND_REN</Type>
+			<Button>Art/Interface/Buttons/Units/grenadier_england.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/England/LI_Gren_England/grenadier_ren.nif</NIF>
+			<KFM>Art/Units/grenadier/grenadier.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/England/LI_Gren_England/grenadier_ren.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.95</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GRENADIER_ETHIOPIA</Type>
 			<Button>Art/Interface/Buttons/Units/Grenadier_african.dds</Button>
@@ -105045,7 +105069,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LI_Inf_Gren_France/grenadier.nif</NIF>
 			<KFM>Art/Units/grenadier/grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/French/LI_Inf_Gren_France/grenadier_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/French/LI_Inf_Gren_France/grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -105061,6 +105085,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_GRENADIER_FRANCE_REN</Type>
+			<Button>Art/Interface/Buttons/Units/grenadier.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/French/LI_Inf_Gren_France/grenadier_ren.nif</NIF>
+			<KFM>Art/Units/grenadier/grenadier.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/French/LI_Inf_Gren_France/grenadier_ren.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.95</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GRENADIER_GERMAN</Type>
 			<Button>Art/Interface/Buttons/Units/grenadier_german.dds</Button>
 			<fScale>0.44</fScale>
@@ -105069,7 +105117,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/Grenadiere/grenadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/German/Grenadiere/grenadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/German/Grenadiere/grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -105117,7 +105165,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Hungary/hungarian_grenadier/grenadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_grenadier/grenadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Hungary/hungarian_grenadier/grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -105331,9 +105379,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Roman/Rome_Grenadier/italygrenadier.nif</NIF>
+			<NIF>Art/Units/Unique/Roman/Rome_Grenadier/grenadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Roman/Rome_Grenadier/italygrenadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Roman/Rome_Grenadier/grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -105348,6 +105396,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_GRENADIER_ROME_REN</Type>
+			<Button>Art/Interface/Buttons/Units/Grenadier.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Roman/Rome_Grenadier/grenadier_ren.nif</NIF>
+			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Roman/Rome_Grenadier/grenadier_ren.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.95</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_GRENADIER_RUSSIA</Type>
 			<Button>Art/Interface/Buttons/Units/grenadier_russia.dds</Button>
@@ -105501,7 +105573,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Dutch/Grenadier_dutch/italygrenadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Dutch/Grenadier_dutch/italygrenadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Dutch/Grenadier_dutch/italygrenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -105525,7 +105597,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Portugal/Grenadier_portugal/brazil_grenadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Portugal/Grenadier_portugal/brazil_grenadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Portugal/Grenadier_portugal/brazil_grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -105549,7 +105621,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Ukraine/Zholdak Grenadier (Grenadier)/grenadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Ukraine/Zholdak Grenadier (Grenadier)/grenadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Ukraine/Zholdak Grenadier (Grenadier)/grenadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

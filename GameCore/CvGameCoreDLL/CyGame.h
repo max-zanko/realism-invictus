@@ -335,6 +335,14 @@ public:
 	void setAddedResearchModifier( const int newAddedResearchModifier );	
 	int getForcedStyle() const;
 	void setForcedStyle(int iNewValue);
+	// MOD - START - RI - Pedia model selection
+	int getForcedEra() const;
+	void setForcedEra(int iNewValue);
+	int getForcedMeshGroup() const;
+	void setForcedMeshGroup(int iNewValue);
+	int getForcedUnitArtStyle() const;
+	void setForcedUnitArtStyle(int iNewValue);
+	// MOD - END - RI - Pedia model selection
 
 	// MOD - START - Better Nukes
 	int getNuclearWinterLevel() const;

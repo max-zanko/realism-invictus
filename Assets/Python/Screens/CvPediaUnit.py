@@ -16,30 +16,51 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 
 	def __init__(self, section):
 		super(CvPediaUnit, self).__init__(section, CivilopediaPageTypes.CIVILOPEDIA_PAGE_UNIT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, "Unit")
-		
+
 		self.eUnit = -1
 		self.eCivilization = -1
-		
+
 		self.REQUIRES_PANEL_ID = self.szWidget + "RequiresPanel"
 		self.UPGRADES_TO_PANEL_ID = self.szWidget + "UpgradesToPanel"
 		self.PROMOTIONS_PANEL_ID = self.szWidget + "PromotionsPanel"
 		self.PROMOTIONS_LIST_ID = self.szWidget + "PromotionsList"
 		self.ANIMATION_BACKGROUND_ID = self.szWidget + "AnimationBackground"
-	
+		# MOD - START - RI - Pedia model selection
+		self.STYLE_DROPDOWN_ID = self.szWidget + "StyleDropdown"
+		self.ERA_DROPDOWN_ID = self.szWidget + "EraDropdown"
+		self.FIGURE_DROPDOWN_ID = self.szWidget + "FigureDropdown"
+
+		self.iModelStyle = -1
+		self.iModelEra = 0
+		self.iModelFigure = 0
+		# MOD - END - RI - Pedia model selection
+
 	def getData(self):
 		return (self.eUnit, -1)
-	
+
 	def setData(self, eUnit, iPageData2):
 		if (self.eUnit != eUnit):
 			self.clear()
 			self.eUnit = eUnit
+			self.resetModelSelection()
 
 	def setCivilization(self, eCivilization):
 		if (self.eCivilization == eCivilization):
 			return
-		
+
 		self.eCivilization = eCivilization
-	
+
+		# MOD - START - RI - Pedia model selection
+		# The art style decides which era tags resolve, so the selection and the
+		# displayed model both have to be rebuilt.
+		self.resetModelSelection()
+
+		if (not self.isEmpty() and self.getScreen().isActive()):
+			screen = self.getScreen()
+			self.syncModelSelect(screen)
+			self.syncAnimation(screen)
+		# MOD - END - RI - Pedia model selection
+
 	def getInfo(self):
 		return gc.getUnitInfo(self.eUnit)
 	
@@ -51,12 +72,100 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		else:
 			return self.getInfo().getButton()
 
+	# MOD - START - RI - Pedia model selection
+	def getModelCivilization(self):
+		"Civilization whose art style the displayed model resolves through - mirrors drawAnimation()"
+		if (self.eCivilization != -1):
+			return self.eCivilization
+
+		ePlayer = gc.getGame().getActivePlayer()
+		if (ePlayer != -1):
+			return gc.getPlayer(ePlayer).getCivilizationType()
+
+		return -1
+
+	def getStyleOptions(self):
+		"Art styles that render this unit differently; -1 is its own art"
+		if (self.eUnit == -1):
+			return []
+
+		info = self.getInfo()
+		options = [-1]
+
+		for iStyle in range(gc.getNumUnitArtStyleTypeInfos()):
+			bDistinct = True
+			for iListed in options:
+				if (not info.isDistinctArtStyle(iStyle, iListed)):
+					bDistinct = False
+					break
+			if (bDistinct):
+				options.append(iStyle)
+
+		return options
+
+	def getStyleRepresentative(self, iStyle):
+		"""Maps any style onto the entry that stands for it in the deduped list - a civ's
+		style is usually not listed itself, because it renders the same as the unit's own art."""
+		info = self.getInfo()
+
+		for iListed in self.getStyleOptions():
+			if (not info.isDistinctArtStyle(iStyle, iListed)):
+				return iListed
+
+		return -1
+
+	def getEraOptions(self):
+		"Eras that actually introduce a new model, taken across every figure"
+		if (self.eUnit == -1):
+			return []
+
+		info = self.getInfo()
+
+		options = []
+		for iEra in range(gc.getNumEraInfos()):
+			if (info.isNewEraArt(iEra, self.iModelStyle)):
+				options.append(iEra)
+
+		return options
+
+	def clampModelEra(self):
+		"Snaps the era down to the nearest one the current style actually changes art at"
+		iEra = 0
+
+		for iOption in self.getEraOptions():
+			if (iOption > self.iModelEra):
+				break
+			iEra = iOption
+
+		self.iModelEra = iEra
+
+	def resetModelSelection(self):
+		"Default to what the page would have shown before these controls existed"
+		self.iModelFigure = 0
+		self.iModelStyle = -1
+		self.iModelEra = 0
+
+		if (self.eUnit == -1):
+			return
+
+		# The civilization control sets the default; the style dropdown then overrides it.
+		iCivilization = self.getModelCivilization()
+		if (iCivilization != -1):
+			self.iModelStyle = self.getStyleRepresentative(gc.getCivilizationInfo(iCivilization).getUnitArtStyleType())
+
+		ePlayer = gc.getGame().getActivePlayer()
+		if (ePlayer != -1):
+			self.iModelEra = max(0, gc.getPlayer(ePlayer).getCurrentEra())
+
+		self.clampModelEra()
+	# MOD - END - RI - Pedia model selection
+
 	def calculateLayout(self):
 		self.calculateTitleLayout()
 		self.calculateTwoColumnLayout(433, 0)
 		self.calculateSynopsisLayout(self.COLUMN1_W)
 		self.calculateAnimationLayout(1.0)
-		
+
 		self.PROMOTION_ICON_SIZE = 32
 		
 		self.REQUIRES_PANEL_X = self.COLUMN1_X
@@ -83,7 +192,57 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		self.PROMOTIONS_PANEL_Y = self.SPECIAL_PANEL_Y + self.SPECIAL_PANEL_H + self.main.COMMON_MARGIN_H
 		self.PROMOTIONS_PANEL_W = self.COLUMN1_W
 		self.PROMOTIONS_PANEL_H = self.main.PAGE_AREA_Y + self.main.PAGE_AREA_H - self.PROMOTIONS_PANEL_Y
-	
+
+		self.calculateModelSelectLayout()
+
+	# MOD - START - RI - Pedia model selection
+	def calculateModelSelectLayout(self):
+		"""Places the dropdown row without any panel giving up space for it. Where the
+		synopsis panel carries spare height - roughly 1080p and up - the row uses that,
+		since it is wasted otherwise. Where it does not, the row goes in the Requires
+		panel's caption band, empty to the right of its label at every size. Runs last,
+		once REQUIRES_PANEL_Y is known."""
+		self.MODEL_SELECT_H = 28
+		self.MODEL_SELECT_GAP = 10
+
+		# drawStats() emits up to five lines; 552 units (anything with an air range) really do
+		# use all five. Measured row pitch is ~28.7, so reserve 29 - at 28 the five-line
+		# reservation comes up 4px short and the list scrolls on those units.
+		iStatsRowH = 29
+		iStatsMaxRows = 5
+
+		# Requires panel's title band, measured - the label sits in the top of its rect.
+		iRequiresCaptionH = 32
+
+		# Start the stat lines level with the icon panel rather than the base class's 15px
+		# drop. Below 1024px tall the base class's SYNOPSIS_PANEL_H - 30 leaves 114px for
+		# four lines that need ~115, so the list scrolled for want of a pixel.
+		self.STATS_Y = self.ICON_PANEL_Y + 2
+
+		iPadding = self.ICON_PANEL_X - self.SYNOPSIS_PANEL_X
+		iContentBottom = max(self.ICON_PANEL_Y + self.ICON_PANEL_H, self.STATS_Y + iStatsRowH * iStatsMaxRows)
+		iRowY = iContentBottom + self.main.COMMON_MARGIN_H
+
+		if (iRowY + self.MODEL_SELECT_H + iPadding <= self.SYNOPSIS_PANEL_Y + self.SYNOPSIS_PANEL_H):
+			# Under the icon and stats block, in the panel's own spare height.
+			self.MODEL_SELECT_Y = iRowY
+			self.STATS_H = iRowY - self.main.COMMON_MARGIN_H - self.STATS_Y
+			iBlockW = self.SYNOPSIS_PANEL_W - iPadding * 2
+			iX = self.SYNOPSIS_PANEL_X + iPadding
+		else:
+			# Centred in the gap between the synopsis panel and the Requires icons, and
+			# aligned with the stats text above, which starts clear of the Requires label.
+			self.STATS_H = self.SYNOPSIS_PANEL_Y + self.SYNOPSIS_PANEL_H - self.STATS_Y - 2
+			iGapTop = self.SYNOPSIS_PANEL_Y + self.SYNOPSIS_PANEL_H
+			iGapBottom = self.REQUIRES_PANEL_Y + iRequiresCaptionH
+			self.MODEL_SELECT_Y = iGapTop + (iGapBottom - iGapTop - self.MODEL_SELECT_H) / 2
+			iX = self.STATS_X
+			iBlockW = self.COLUMN1_X + self.COLUMN1_W - iX
+
+		self.MODEL_SELECT_X = iX
+		self.MODEL_SELECT_W = iBlockW
+	# MOD - END - RI - Pedia model selection
+
 	def draw(self):
 		if (not self.isEmpty()):
 			return
@@ -102,11 +261,133 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		self.drawPromotions(screen)
 	
 	def drawAnimation(self, screen):
+		screen.addPanel(self.record(self.ANIMATION_BACKGROUND_ID),"", "", True, False, self.BACKGROUND_X, self.BACKGROUND_Y, self.BACKGROUND_W, self.BACKGROUND_H, PanelStyles.PANEL_STYLE_BLUE50)
+		self.syncAnimation(screen)
+		self.syncModelSelect(screen)
+
+	# MOD - START - RI - Pedia model selection
+	def syncAnimation(self, screen):
+		"Redraws just the model, so changing a dropdown does not rebuild the page"
+		if (self.ANIMATION_ID in self.widgets):
+			screen.deleteWidget(self.ANIMATION_ID)
+			self.widgets.remove(self.ANIMATION_ID)
+
 		if self.eCivilization != -1:
 			gc.getGame().setForcedStyle(self.eCivilization)
-		screen.addPanel(self.record(self.ANIMATION_BACKGROUND_ID),"", "", True, False, self.BACKGROUND_X, self.BACKGROUND_Y, self.BACKGROUND_W, self.BACKGROUND_H, PanelStyles.PANEL_STYLE_BLUE50)
+		gc.getGame().setForcedEra(self.iModelEra)
+		gc.getGame().setForcedMeshGroup(self.iModelFigure)
+		gc.getGame().setForcedUnitArtStyle(self.iModelStyle)
+
 		screen.addUnitGraphicGFC(self.record(self.ANIMATION_ID), self.eUnit, self.ANIMATION_X, self.ANIMATION_Y, self.ANIMATION_W, self.ANIMATION_H, WidgetTypes.WIDGET_GENERAL, -1, -1, self.ANIMATION_ROTATION_X, self.ANIMATION_ROTATION_Z, self.ANIMATION_SCALE, True)
+
+		# FORCED_UNIT_ARTSTYLE_NONE, which -1 cannot mean here - that is a real style choice.
+		gc.getGame().setForcedUnitArtStyle(-2)
+		gc.getGame().setForcedMeshGroup(-1)
+		gc.getGame().setForcedEra(-1)
 		gc.getGame().setForcedStyle(-1)
+
+	def getEraOptionLabel(self, iEra, options):
+		"""The first slot covers every era up to the next change, so it is only really
+		'Ancient' when Classical brings its own art; otherwise it spans more than that."""
+		if (iEra == 0 and not 1 in options):
+			return localText.getText("TXT_KEY_PEDIA_UNIT_ERA_EARLY", ())
+
+		return gc.getEraInfo(iEra).getDescription()
+
+	def getStyleOptionLabel(self, iStyle):
+		if (iStyle < 0):
+			return localText.getText("TXT_KEY_PEDIA_UNIT_ARTSTYLE_DEFAULT", ())
+
+		# UnitArtStyleTypeInfo carries no Description and its schema forbids adding one,
+		# so the label comes from a text key named after the type.
+		szType = gc.getUnitArtStyleTypeInfo(iStyle).getType()
+		szLabel = localText.getText("TXT_KEY_" + szType, ())
+
+		# An art style added without a matching text key would otherwise show the raw key.
+		if (szLabel.startswith("TXT_KEY_")):
+			return szType.replace("UNIT_ARTSTYLE_", "").replace("_", " ").capitalize()
+
+		return szLabel
+
+	def syncModelSelect(self, screen):
+		styleOptions = []
+		for iStyle in self.getStyleOptions():
+			styleOptions.append((self.getStyleOptionLabel(iStyle), iStyle))
+
+		eraOptions = []
+		options = self.getEraOptions()
+		for iEra in options:
+			eraOptions.append((self.getEraOptionLabel(iEra, options), iEra))
+
+		figureOptions = []
+		if (self.eUnit != -1):
+			for iFigure in range(self.getInfo().getGroupDefinitions()):
+				figureOptions.append((localText.getText("TXT_KEY_PEDIA_UNIT_FIGURE", (iFigure + 1, )), iFigure))
+
+		# A dropdown with nothing to pick between is left out rather than shown dead, so the
+		# ones that remain are packed from the left - most units have only the figure one,
+		# and it should not sit in a later slot with a hole beside it.
+		shown = []
+		if (len(styleOptions) > 1):
+			shown.append((self.STYLE_DROPDOWN_ID, styleOptions, self.iModelStyle))
+		if (len(eraOptions) > 1):
+			shown.append((self.ERA_DROPDOWN_ID, eraOptions, self.iModelEra))
+		if (len(figureOptions) > 1):
+			shown.append((self.FIGURE_DROPDOWN_ID, figureOptions, self.iModelFigure))
+
+		self.syncModelDropdowns(screen, shown)
+
+	def syncModelDropdowns(self, screen, shown):
+		for szDropdownID in (self.STYLE_DROPDOWN_ID, self.ERA_DROPDOWN_ID, self.FIGURE_DROPDOWN_ID):
+			if (szDropdownID in self.widgets):
+				screen.deleteWidget(szDropdownID)
+				self.widgets.remove(szDropdownID)
+
+		if (len(shown) == 0):
+			return
+
+		# No unit in the mod needs all three at once, so two stay at half width; a third
+		# would only ever appear if the art data grew one, and shrinks the row rather than
+		# running off the end of it.
+		iSlots = max(2, len(shown))
+		iSlotW = (self.MODEL_SELECT_W - self.MODEL_SELECT_GAP * (iSlots - 1)) / iSlots
+
+		for iSlot in range(len(shown)):
+			(szDropdownID, options, iSelected) = shown[iSlot]
+			iX = self.MODEL_SELECT_X + iSlot * (iSlotW + self.MODEL_SELECT_GAP)
+
+			screen.addDropDownBoxGFC(self.record(szDropdownID), iX, self.MODEL_SELECT_Y, iSlotW, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+
+			for (szText, iValue) in options:
+				screen.addPullDownString(szDropdownID, szText, iValue, iValue, iValue == iSelected)
+
+	def handleInput(self, input):
+		if (input.getNotifyCode() == NotifyCode.NOTIFY_LISTBOX_ITEM_SELECTED):
+			screen = self.getScreen()
+
+			if (input.getFunctionName() == self.STYLE_DROPDOWN_ID):
+				iSelection = screen.getSelectedPullDownID(self.STYLE_DROPDOWN_ID)
+				self.iModelStyle = screen.getPullDownData(self.STYLE_DROPDOWN_ID, iSelection)
+				# Styles can change art at different eras, so the era list is rebuilt too.
+				self.clampModelEra()
+				self.syncModelSelect(screen)
+				self.syncAnimation(screen)
+				return 1
+
+			if (input.getFunctionName() == self.ERA_DROPDOWN_ID):
+				iSelection = screen.getSelectedPullDownID(self.ERA_DROPDOWN_ID)
+				self.iModelEra = screen.getPullDownData(self.ERA_DROPDOWN_ID, iSelection)
+				self.syncAnimation(screen)
+				return 1
+
+			if (input.getFunctionName() == self.FIGURE_DROPDOWN_ID):
+				iSelection = screen.getSelectedPullDownID(self.FIGURE_DROPDOWN_ID)
+				self.iModelFigure = screen.getPullDownData(self.FIGURE_DROPDOWN_ID, iSelection)
+				self.syncAnimation(screen)
+				return 1
+
+		return 0
+	# MOD - END - RI - Pedia model selection
 
 	# Place strength/movement
 	def drawStats(self, screen, info, ePlayer):

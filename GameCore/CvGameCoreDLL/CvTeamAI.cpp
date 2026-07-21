@@ -547,7 +547,60 @@ AreaAITypes CvTeamAI::AI_calculateAreaAIType(CvArea* pArea, bool bPreparingTotal
 			}
 		}
 	}
-    
+
+	// MOD - START - RI - Island Foothold AI
+	// A barbarian continent can never set bAssault above: that loop only walks civ teams we hold a war
+	// plan against, and nobody ever declares war on the barbarians. So no area could enter an ASSAULT
+	// posture on account of one - and because attack-city units only board assault transports while
+	// their own area is in that posture (see AI_attackCityMove), an invasion force could never assemble
+	// at all. That is why barbarian continents went uninvaded no matter how the barbarian gates in
+	// AI_assaultSeaMove were loosened: the troops never got on the boats.
+	//
+	// So: if a member is committed to colonization and there is a barbarian landmass it wants with a
+	// coastal city still to take, treat that as an assault target from our home area, exactly as an
+	// overseas civ enemy would be.
+	//
+	// The trigger is AI_isBarbLandmassInvasionTarget and NOT AI_isFootholdConquestOnly: the latter
+	// lapses as soon as any civ lands, which had the first AI ashore disarm every rival's invasion the
+	// moment it took a single city - they then sat at home for centuries while it swallowed the
+	// continent. The reason to invade lasts as long as the barbarians still hold coastal cities there.
+	// Never while THIS area has barbarian cities of its own to deal with. An ASSAULT posture tells the
+	// troops standing here to board ships for somewhere else (AI_attackCityMove / AI_cityDefenseMove load
+	// onto assault transports whenever their area is assaulting), and it returns below before the
+	// barbarian-neighbour rule at the end of this function can ever put the area into MASSING. So once a
+	// civ had colonised an island, wanting some *other* barbarian landmass would set its island to ASSAULT
+	// and its garrison would embark - repeatedly, right next to a barbarian city it should simply have
+	// taken, loading and unloading while a rival eventually walked in and captured it. Clear your own
+	// doorstep first; the other landmass will still be there.
+	
+	if (!bAssault && !bTargets && AI_isPrimaryArea(pArea) && !AI_isBarbNeighbourArea(pArea))
+	{
+		for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end() && !bAssault; ++it)
+		{
+			CvPlayerAI& kMember = GET_PLAYER(*it);
+			if (!kMember.AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+			{
+				continue;
+			}
+
+			int iAreaLoop;
+			for (CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iAreaLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iAreaLoop))
+			{
+				if (pLoopArea->isWater() || pLoopArea == pArea)
+				{
+					continue;
+				}
+
+				if (kMember.AI_isBarbLandmassInvasionTarget(pLoopArea))
+				{
+					bAssault = true;
+					break;
+				}
+			}
+		}
+	}
+	// MOD - END - RI - Island Foothold AI
+
 	// K-Mod - based on idea from BBAI
 	if( bTargets )
 	{
@@ -713,8 +766,334 @@ AreaAITypes CvTeamAI::AI_calculateAreaAIType(CvArea* pArea, bool bPreparingTotal
 			return AREAAI_ASSAULT;
 		}
 	}
+
+	// MOD - START - RI - Island Foothold AI
+	// Barbarian cities sharing a landmass with us. Like the assault case above, they register nowhere in
+	// any of the tests before this: every one of them walks civ teams we hold a war plan against, and
+	// nobody declares war on the barbarians. So an area with barbarian cities on it simply falls through
+	// to NEUTRAL - no attack-city production, no massing, no stacks - and the AI leaves them sitting on
+	// its border for the whole game, at home just as much as on a colonised continent. They are targets;
+	// treat them as such once we are locally strong enough to take them.
+	//
+	// Only barbarians who actually border us, though. An area is a whole landmass, so "any barbarian city
+	// on this continent" would have Finland raise an army over a barbarian city in Korea. It must be a
+	// barbarian city sitting near one of our own on this landmass. (Continent-wide power was rejected as
+	// the gate for the same reason - and worse: on a barbarian continent where we hold one colony, the
+	// barbarians' landmass-wide power would veto the very offensive this exists to start. Feasibility is
+	// already judged where it belongs, per stack and per target: AI_attackCityMove drops barbarian cities
+	// it cannot beat, so massing never becomes a suicide attack.)
+	
+	if (!bTargets && AI_isBarbNeighbourArea(pArea))
+	{
+		return AREAAI_MASSING;
+	}
+	// MOD - END - RI - Island Foothold AI
+
 	return AREAAI_NEUTRAL;
 }
+
+// MOD - START - RI - Island Foothold AI
+// True when a barbarian city on this landmass sits within AI_BARB_CITY_BORDER_RANGE of one of ours on
+// the same landmass - i.e. barbarians are on our doorstep here and we should be dealing with them
+// rather than with anything overseas. Shared by the barbarian-neighbour MASSING rule and by the
+// colonial assault trigger, which must stand down while this is true.
+
+// MOD - START - RI - Colonial Prey
+bool CvTeamAI::AI_isColonialPreyTeam(TeamTypes eTeam) const
+{
+	if (eTeam == NO_TEAM || eTeam == getID() || !GET_TEAM(eTeam).isAlive())
+	{
+		return false;
+	}
+
+	// Judged from our leader's point of view. Prey-ness cannot vary between members of our team (it turns
+	// on the TARGET's leader trait, not on ours), so one perspective is enough.
+	const CvPlayerAI& kOurLeader = GET_PLAYER(getLeaderID());
+
+	bool bAnyMember = false;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kLoopPlayer.isAlive() || kLoopPlayer.getTeam() != eTeam)
+		{
+			continue;
+		}
+
+		if (!kOurLeader.AI_isColonialPrey((PlayerTypes)iI))
+		{
+			return false; // one real civ on the team is enough to disqualify it
+		}
+		bAnyMember = true;
+	}
+	return bAnyMember;
+}
+
+// Do we have standing to make war on these natives? The precondition is that we have already SETTLED an
+// overseas landmass they hold cities on. Colonise first, then fight from what you hold.
+//
+// Overseas only, exactly as everywhere else in this feature: natives sharing our home landmass are a
+// matter for the ordinary war logic, which handles them perfectly well and which we must not perturb.
+
+bool CvTeamAI::AI_isColonialPreyTarget(TeamTypes eTeam) const
+{
+	return AI_colonialPreyRoute(eTeam) != COLONIAL_PREY_ROUTE_NONE;
+}
+
+// Is a colony of ours planted beside any native civ at all? This is the switch between the two routes,
+// and it is deliberately a GLOBAL question rather than a per-target one: while we have a foothold next to
+// somebody, the settle-first route is available and is the one we should be using - against that
+// neighbour, not against a native civ on the far side of the world. Only when we neighbour nobody does the
+// seaborne fallback open.
+
+bool CvTeamAI::AI_hasAnyColonialStaging() const
+{
+	for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
+	{
+		CvPlayerAI& kMember = GET_PLAYER(*it);
+		if (!kMember.AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+		{
+			continue;
+		}
+
+		int iLoop;
+		for (CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
+		{
+			if (!kMember.AI_isColonialFrontierArea(pLoopArea))
+			{
+				continue;
+			}
+
+			if (countNumCitiesByArea(pLoopArea) > 0
+				&& kMember.AI_countPreyCitiesInArea(pLoopArea) > pLoopArea->getCitiesPerPlayer(BARBARIAN_PLAYER))
+			{
+				return true; // a colony of ours shares a landmass with a native civ
+			}
+		}
+	}
+	return false;
+}
+
+CvTeamAI::ColonialPreyRoute CvTeamAI::AI_colonialPreyRoute(TeamTypes eTeam) const
+{
+	if (!AI_isColonialPreyTeam(eTeam))
+	{
+		return COLONIAL_PREY_ROUTE_NONE;
+	}
+
+	// STAGING - the preferred route. We already hold a city on a landmass they have cities on, so the war
+	// is a short overland march from a port we own: troops arrive quickly, missions go active almost at
+	// once, and the war plan is never at risk of being abandoned for inactivity while a fleet is still
+	// being built. Colonise first, then fight from what you hold.
+	
+	for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
+	{
+		CvPlayerAI& kMember = GET_PLAYER(*it);
+		if (!kMember.AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+		{
+			continue;
+		}
+
+		int iLoop;
+		for (CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
+		{
+			if (!kMember.AI_isColonialFrontierArea(pLoopArea))
+			{
+				continue;
+			}
+
+			// Our TEAM's colonies count, not just this member's: an ally's port on their coast is just as
+			// good a place to muster from, and we would be fighting the war together in any case.
+			if (countNumCitiesByArea(pLoopArea) > 0
+				&& GET_TEAM(eTeam).countNumCitiesByArea(pLoopArea) > 0)
+			{
+				return COLONIAL_PREY_ROUTE_STAGING;
+			}
+		}
+	}
+
+	// NAVAL - the fallback, and only when we neighbour no native anywhere. A native continent is not always
+	// obliging enough to leave a gap for a staging city: where the tribes hold all of it, waiting for a
+	// foothold that can never be founded means never going at all. So mount the invasion from home the old
+	// fashioned way, which is the same seaborne machinery BtS uses for any overseas war - a war plan against
+	// a team with no cities in our home area puts that area into ASSAULT_MASSING, troops board, and
+	// AI_considerDOW declares when the landing goes in.
+	//
+	// Gated on having no staging option ANYWHERE, so this never pre-empts the better route: as long as one
+	// colony of ours sits beside some native civ, that neighbour is the war we should be fighting.
+	//
+	// That gate governs CHOOSING a target and must not govern KEEPING one. Once a war or a war plan is
+	// running against these natives the route stays open regardless, because the condition is global: a
+	// settler founding an unrelated colony beside some other tribe, on the far side of the world, would
+	// otherwise flip it mid-campaign and quietly undo everything that depends on it - peace and surrender
+	// would become signable again, the war plan would lose its protection from the idle timer, and the
+	// spoils multiplier would switch off, all while a fleet was at sea. A war already begun is finished on
+	// its own terms.
+	
+	if (AI_hasAnyColonialStaging()
+		&& !isAtWar(eTeam) && AI_getWarPlan(eTeam) == NO_WARPLAN)
+	{
+		return COLONIAL_PREY_ROUTE_NONE;
+	}
+
+	for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
+	{
+		CvPlayerAI& kMember = GET_PLAYER(*it);
+		if (!kMember.AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+		{
+			continue;
+		}
+
+		int iLoop;
+		for (CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
+		{
+			if (!kMember.AI_isColonialFrontierArea(pLoopArea)
+				|| GET_TEAM(eTeam).countNumCitiesByArea(pLoopArea) == 0)
+			{
+				continue;
+			}
+
+			// COASTAL city required. A naval assault can only put troops ashore on coastal land, and with
+			// no colony on the landmass there is no other way in - so an inland-only native civ is not a
+			// target we could actually reach, and treating it as one would tie up a war plan and an army
+			// for a landing that can never happen.
+			
+			int iCityLoop;
+			for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+			{
+				const CvPlayer& kPrey = GET_PLAYER((PlayerTypes)iI);
+				if (!kPrey.isAlive() || kPrey.getTeam() != eTeam)
+				{
+					continue;
+				}
+
+				for (CvCity* pLoopCity = kPrey.firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = kPrey.nextCity(&iCityLoop))
+				{
+					if (pLoopCity->area() == pLoopArea && pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+					{
+						return COLONIAL_PREY_ROUTE_NAVAL;
+					}
+				}
+			}
+		}
+	}
+	return COLONIAL_PREY_ROUTE_NONE;
+}
+
+// Which of them to fight. Several native civs commonly share a continent, so "there is a valid target on
+// this landmass" is not enough to pick one - and picking wrong means declaring on a civ whose land we do
+// not need while the one actually squeezing our colony stays at peace with us.
+//
+// Border pressure decides it, measured with the border-statistics cache (AI_getStolenCityRadiusPlots =
+// how many plots inside our own city radii that civ's culture holds). That is exactly the grievance a
+// colonial war is meant to settle: the natives whose borders are strangling the port we just founded are
+// the ones whose cities we want, and taking them is what frees the land our colony cannot work.
+//
+// Pressure dominates the score but does not solely determine it: a valid target with no pressure at all
+// still scores above nothing, so a colony hemmed in by no one still eventually moves on the neighbour
+// holding the most of its landmass, rather than sitting forever because nobody has crowded it.
+
+int CvTeamAI::AI_colonialPreyPriority(TeamTypes eTeam) const
+{
+	ColonialPreyRoute eRoute = AI_colonialPreyRoute(eTeam);
+	if (eRoute == COLONIAL_PREY_ROUTE_NONE)
+	{
+		return -1;
+	}
+
+	// On the NAVAL route border pressure is zero by definition - we have no colony for anyone to press
+	// against - so the pressure ranking below cannot separate the candidates and they would all tie at the
+	// floor, handing the choice to whichever team happens to sit lowest in the player array. Rank them by
+	// the size of the prize instead: how many cities they hold on landmasses we could sail to. A seaborne
+	// invasion is expensive enough that it should be aimed at the most worthwhile target available.
+	
+	if (eRoute == COLONIAL_PREY_ROUTE_NAVAL)
+	{
+		int iReachableCities = 0;
+		int iLoop;
+		for (CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
+		{
+			if (!GET_PLAYER(getLeaderID()).AI_isColonialFrontierArea(pLoopArea))
+			{
+				continue;
+			}
+			iReachableCities += GET_TEAM(eTeam).countNumCitiesByArea(pLoopArea);
+		}
+		return 1 + iReachableCities;
+	}
+
+	int iPressure = 0;
+	int iTheirSharedCities = 0;
+
+	for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
+	{
+		CvPlayerAI& kMember = GET_PLAYER(*it);
+		if (!kMember.AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+		{
+			continue;
+		}
+
+		for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			const CvPlayer& kPrey = GET_PLAYER((PlayerTypes)iI);
+			if (!kPrey.isAlive() || kPrey.getTeam() != eTeam)
+			{
+				continue;
+			}
+
+			iPressure += kMember.AI_getStolenCityRadiusPlots((PlayerTypes)iI);
+		}
+	}
+
+	// Tiebreak: on the landmasses we have actually colonised, who holds more of it. A civ with six cities
+	// beside our colony is a bigger prize, and a bigger problem, than one with a single distant village.
+	
+	int iLoop;
+	for (CvArea* pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
+	{
+		if (pLoopArea->isWater() || countNumCitiesByArea(pLoopArea) == 0)
+		{
+			continue;
+		}
+		iTheirSharedCities += GET_TEAM(eTeam).countNumCitiesByArea(pLoopArea);
+	}
+
+	return 1 + (iPressure * 10) + iTheirSharedCities;
+}
+// MOD - END - RI - Colonial Prey
+
+bool CvTeamAI::AI_isBarbNeighbourArea(CvArea* pArea) const
+{
+	if (pArea->isWater() || pArea->getCitiesPerPlayer(BARBARIAN_PLAYER) == 0 || countNumCitiesByArea(pArea) == 0)
+	{
+		return false;
+	}
+
+	int iRange = AI_BARB_CITY_BORDER_RANGE;
+	int iBarbLoop;
+	for (CvCity* pBarbCity = GET_PLAYER(BARBARIAN_PLAYER).firstCity(&iBarbLoop); pBarbCity != NULL; pBarbCity = GET_PLAYER(BARBARIAN_PLAYER).nextCity(&iBarbLoop))
+	{
+		if (pBarbCity->area() != pArea)
+		{
+			continue;
+		}
+
+		for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
+		{
+			CvPlayerAI& kMember = GET_PLAYER(*it);
+			int iCityLoop;
+			for (CvCity* pOurCity = kMember.firstCity(&iCityLoop); pOurCity != NULL; pOurCity = kMember.nextCity(&iCityLoop))
+			{
+				if (pOurCity->area() == pArea
+					&& plotDistance(pBarbCity->getX_INLINE(), pBarbCity->getY_INLINE(), pOurCity->getX_INLINE(), pOurCity->getY_INLINE()) <= iRange)
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+// MOD - END - RI - Island Foothold AI
 
 // MOD - START - Border Statistics Cache
 void CvTeamAI::AI_updateBorderStatistics()
@@ -1934,7 +2313,29 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 {
 	TeamTypes eTargetMaster = GET_TEAM(eTarget).getMasterTeam(); // we need this for checking defensive pacts.
 	bool bPendingDoW = !isAtWar(eTarget) && eWarPlan != WARPLAN_ATTACKED && eWarPlan != WARPLAN_ATTACKED_RECENT;
-	int iTotalValue = AI_warSpoilsValue(eTarget, eWarPlan) - AI_warCommitmentCost(eTarget, eWarPlan) - (bPendingDoW ? AI_warDiplomacyCost(eTarget) : 0);
+
+	// MOD - START - RI - Colonial Prey
+	// A colonial power overvalues a native war, on purpose. Priced honestly, taking a few small tribal
+	// cities across an ocean is a poor deal: the spoils are modest by the measures this function uses
+	// (population, land, buildings, a rival cut down), while the commitment is a whole expeditionary army
+	// and the diplomatic cost is paid in full. That accounting is what leaves the New World untouched, and
+	// it is wrong here for a reason the function cannot see - the value is not in the cities themselves but
+	// in owning the continent they stand on, which is a payoff that arrives over the following few hundred
+	// turns and appears nowhere in the sum. So the spoils are inflated by a flat multiplier while the costs
+	// are left honest, which biases the decision without blinding the AI to a war it would actually lose.
+	//
+	// Applied to the spoils rather than the total deliberately: multiplying a negative total would make an
+	// unattractive war look worse, which is precisely backwards.
+	
+	int iSpoils = AI_warSpoilsValue(eTarget, eWarPlan);
+	if (iSpoils > 0 && AI_isColonialPreyTarget(eTarget))
+	{
+		iSpoils *= std::max(100, AI_COLONIAL_PREY_WAR_VALUE_PERCENT);
+		iSpoils /= 100;
+	}
+
+	int iTotalValue = iSpoils - AI_warCommitmentCost(eTarget, eWarPlan) - (bPendingDoW ? AI_warDiplomacyCost(eTarget) : 0);
+	// MOD - END - RI - Colonial Prey
 
 	// Call AI_warSpoilsValue for each additional enemy team involved in this war.
 	// NOTE: a single call to AI_warCommitmentCost should include the cost of fighting all of these enemies.
@@ -3305,6 +3706,24 @@ int CvTeamAI::AI_threatPactRelaxation() const
 // K-Mod
 bool CvTeamAI::AI_refusePeace(TeamTypes ePeaceTeam) const
 {
+	// MOD - START - RI - Colonial Prey
+	// A colonial power does not make peace with the natives it crossed an ocean to dispossess. The war is
+	// the whole point of the venture: a white peace leaves us holding the one colony we already had, with
+	// the army, the shipping and the preparation all spent for nothing. The stock valuation will sign that
+	// peace quite happily, because it prices a handful of tribal cities as a thin return and the war as
+	// expensive - the same blindness that stops it ever choosing the war (see the spoils multiplier in
+	// AI_startWarVal).
+	//
+	// This lapses on its own and needs no separate release condition. AI_isColonialPreyTarget requires the
+	// strategy to still be running AND them to still hold cities on a landmass we have colonised, so peace
+	// becomes available the moment the campaign is either won or abandoned.
+	
+	if (!isHuman() && AI_isColonialPreyTarget(ePeaceTeam))
+	{
+		return true;
+	}
+	// MOD - END - RI - Colonial Prey
+
 	// Refuse peace if we need the war for our conquest / domination victory.
 	if (!isHuman() &&
 		AI_isAnyMemberDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4) &&
@@ -3360,6 +3779,25 @@ bool CvTeamAI::AI_acceptSurrender( TeamTypes eSurrenderTeam ) const
 	{
 		return true;
 	}
+
+	// MOD - START - RI - Colonial Prey
+	// Nor will it take their surrender. A capitulation ends the fighting and makes them a vassal, which
+	// leaves their cities in their hands - and their cities, and the ground those cities sit on, are the
+	// entire object of the campaign. Taking a protectorate here would end the war with the colonial power
+	// holding no more land than it started with, having paid for an expedition to achieve it.
+	//
+	// Placed ABOVE the RI "pressured by a stronger enemy" clause deliberately: that clause exists to let a
+	// civ fighting for its life shed a side-war cheaply, and it would otherwise hand a native civ exactly
+	// the escape this rule exists to deny, at the moment a distracted colonial power is least able to
+	// notice. A colonial war is not the side-war that clause is about - it is fought overseas, against an
+	// enemy that threatens nothing at home, so it costs nothing to keep prosecuting while under pressure
+	// elsewhere. As with AI_refusePeace, this lapses by itself once the campaign is won or abandoned.
+	
+	if (AI_isColonialPreyTarget(eSurrenderTeam))
+	{
+		return false;
+	}
+	// MOD - END - RI - Colonial Prey
 
 	// RI: when pressured by a much stronger enemy, accept peace/capitulation from non-threat enemies.
 	if (AI_isFightingStrongerEnemy() && !AI_enemyIsMuchStronger(eSurrenderTeam))
@@ -5662,7 +6100,22 @@ void CvTeamAI::AI_doWar()
 
 			if (AI_getWarPlanStateCounter(eLoopTeam) > ((5 * iTimeModifier) / (bEnemyVictoryLevel4 ? 400 : 100)))
 			{
-				if (AI_startWarVal(eLoopTeam, WARPLAN_LIMITED) > 0) // K-Mod. Last chance to change our mind if circumstances have changed
+				// MOD - START - RI - Colonial Prey
+				// A colonial war of conquest against natives we have already settled beside is not re-judged
+				// by AI_startWarVal. That function prices a war against a rival - spoils against commitment
+				// and diplomatic fallout - and it is the same valuation that never picks these civs to begin
+				// with, so letting it re-decide here would routinely bin a plan the colonial strategy has
+				// deliberately adopted, silently, after the preparation was already paid for. The decision
+				// belongs to AI_isColonialPreyTarget, and its precondition (a colony of ours on their
+				// landmass) is a far better test of whether this war makes sense than a value comparison
+				// calibrated for continental rivals.
+				
+				bool bColonialPrey = AI_isColonialPreyTarget(eLoopTeam);
+				int iStartWarVal = AI_startWarVal(eLoopTeam, WARPLAN_LIMITED);
+
+
+				if (iStartWarVal > 0 || bColonialPrey) // K-Mod. Last chance to change our mind if circumstances have changed
+				// MOD - END - RI - Colonial Prey
 				{
 					if( gTeamLogLevel >= 1 )
 					{
@@ -5705,11 +6158,26 @@ void CvTeamAI::AI_doWar()
 				{
 					if (AI_getWarPlanStateCounter(eLoopTeam) > ((15 * iAbandonTimeModifier) / (100)))
 					{
+						// MOD - START - RI - Colonial Prey
+						// A colonial war against natives is not abandoned for inactivity. This timer exists
+						// to stop an AI holding a war plan it has plainly lost interest in, and it measures
+						// interest by whether units currently have missions against the target. A colonial
+						// campaign fails that test for entirely innocent reasons - troops still being raised,
+						// or aboard ship - and the plan being binned mid-build is silent, so the expedition
+						// would simply never sail and nothing would say why. Deliberately unbounded: a
+						// dormant plan against a tribe we cannot reach costs nothing (it never becomes a war,
+						// which needs AI_considerDOW and a stack that actually arrives), and holding plans
+						// against several tribes is what lets a fleet declare on whichever one it reaches.
+						if (!AI_isColonialPreyTarget(eLoopTeam))
+						{
+						// MOD - END - RI - Colonial Prey
 						if( gTeamLogLevel >= 1 )
 						{
 							logBBAI("      Team %d (%S) abandoning WARPLAN_LIMITED or WARPLAN_DOGPILE against team %d (%S) after %d turns with enemy power percent %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eLoopTeam, GET_PLAYER(GET_TEAM(eLoopTeam).getLeaderID()).getCivilizationDescription(0), AI_getWarPlanStateCounter(eLoopTeam), iEnemyPowerPercent );
 						}
 						AI_setWarPlan(eLoopTeam, NO_WARPLAN);
+						// MOD - RI - Colonial Prey
+						}
 					}
 				}
 
@@ -6009,6 +6477,111 @@ void CvTeamAI::AI_doWar()
 		 kGame.getElapsedGameTurns() >= GC.getGameSpeedInfo(kGame.getGameSpeedType()).getBarbPercent() * 30 / 100 ||
 		 kGame.getNumCivCities() > GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getTargetNumCities() * kGame.countCivPlayersAlive()/2);
 	// (Perhaps the no-war turn threshold should depend on the game difficulty level; but I don't think it would make much difference.)
+
+	// MOD - START - RI - Island Foothold AI
+	// A team pivoting to colonization does not open new fronts. The whole point of the strategy is to
+	// spend a closing window on claiming unclaimed land, and a fresh war would eat exactly the shipping,
+	// settlers and troops that the colonial push depends on. This withholds only NEW war plans and the
+	// preparation for them - wars already under way are handled further up and run their course
+	// untouched, and the strategy cannot be adopted while at war in the first place.
+	
+	if (bConsiderWar)
+	{
+		for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
+		{
+			if (GET_PLAYER(*it).AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+			{
+				if (gTeamLogLevel >= 1)
+				{
+					logBBAI("      Team %d (%S) not considering new wars: colonial push under way", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0));
+				}
+				bConsiderWar = false;
+				break;
+			}
+		}
+	}
+	// MOD - END - RI - Island Foothold AI
+
+	// MOD - START - RI - Colonial Prey
+	// The one war a colonial power SHOULD be starting, and the reason the suppression above can stay as
+	// blunt as it is. Deliberately NOT routed through the war lottery below: that machinery weighs
+	// proximity, attitude, relative power and diplomatic fallout to decide whether a war is worth having,
+	// and by those measures a scattering of tiny, distant, harmless native civs never wins - which is
+	// precisely why the New World sat untouched. Here the reasoning runs the other way about. The landmass
+	// is the prize and the natives merely hold it; the decision to go and take it has already been made by
+	// the colonial strategy. So this is deterministic rather than a roll.
+	//
+	// Preparations, not a declaration: we have a colony on their shore and now we start building the army
+	// that will march on them. The stock preparation timer then converts this into a real war (see the
+	// PREPARING_LIMITED handling earlier in this function), which is also where the actual declaration
+	// becomes possible - AI_considerDOW tests AI_isSneakAttackReady, and that is false while preparing.
+	//
+	// One new plan per turn. That PACES adoption without capping how many are held, so a colonial civ
+	// gradually ends up planning war on most tribes it has met.
+	
+	int iPreyCommitments = 0;
+	for (int iT = 0; iT < MAX_CIV_TEAMS; iT++)
+	{
+		TeamTypes ePreyLoop = (TeamTypes)iT;
+		if (ePreyLoop == getID() || !GET_TEAM(ePreyLoop).isAlive() || !AI_isColonialPreyTeam(ePreyLoop))
+		{
+			continue;
+		}
+
+		if (isAtWar(ePreyLoop) || AI_getWarPlan(ePreyLoop) != NO_WARPLAN)
+		{
+			iPreyCommitments++;
+		}
+	}
+
+	for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
+	{
+		if (!GET_PLAYER(*it).AI_isDoStrategy(AI_STRATEGY_COLONIAL))
+		{
+			continue;
+		}
+
+		TeamTypes eBestPrey = NO_TEAM;
+		int iBestPriority = 0;
+
+		for (int iT = 0; iT < MAX_CIV_TEAMS; iT++)
+		{
+			TeamTypes eLoopTeam = (TeamTypes)iT;
+			if (eLoopTeam == getID() || !GET_TEAM(eLoopTeam).isAlive())
+			{
+				continue;
+			}
+
+			bool bPreyTeam = AI_isColonialPreyTeam(eLoopTeam);
+			if (!bPreyTeam)
+			{
+				continue;
+			}
+
+			bool bAlreadyEngaged = (isAtWar(eLoopTeam) || AI_getWarPlan(eLoopTeam) != NO_WARPLAN);
+			bool bMet = isHasMet(eLoopTeam);
+			bool bCanDeclare = canDeclareWar(eLoopTeam);
+			ColonialPreyRoute eRoute = AI_colonialPreyRoute(eLoopTeam);
+			int iPriority = (!bAlreadyEngaged && bMet && bCanDeclare) ? AI_colonialPreyPriority(eLoopTeam) : -1;
+
+
+			if (iPriority > iBestPriority)
+			{
+				iBestPriority = iPriority;
+				eBestPrey = eLoopTeam;
+			}
+		}
+
+		if (eBestPrey != NO_TEAM)
+		{
+			AI_setWarPlan(eBestPrey, WARPLAN_PREPARING_LIMITED);
+
+
+			break;
+		}
+	}
+	// MOD - END - RI - Colonial Prey
+
 	if (bConsiderWar)
 	// K-mod end
 	{

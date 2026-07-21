@@ -143,6 +143,7 @@ class PLE:
 		self.lPLEUnitListTempOK		= []
 		self.lPLEUnitListTempNOK	= []
 		self.dPLEUnitInfo 			= {}
+		self.lPLEUnitIDs 			= []
 
 		self.iLoopCnt 				= 0
 
@@ -241,6 +242,22 @@ class PLE:
 		except:
 			# mt.debug("Sel Unit: <fail>")
 			pass
+
+# BUG - PLE - start
+		# lPLEUnitList caches CyUnit wrappers around raw CvUnit pointers. If any unit on the
+		# plot dies or moves off, its wrapper dangles and the next redraw crashes in the
+		# engine (IsSelected -> freed entity). The checks above only catch a plot change or
+		# a change to the head selected unit, which misses everything the AI does during
+		# autoplay. Rebuild whenever the plot's roster changes.
+		lActUnitIDs = []
+		if (self.pActPlot):
+			for i in range(self.pActPlot.getNumUnits()):
+				pPlotUnit = self.pActPlot.getUnit(i)
+				lActUnitIDs.append( (pPlotUnit.getOwner(), pPlotUnit.getID()) )
+		if (lActUnitIDs <> self.lPLEUnitIDs):
+			self.lPLEUnitIDs = lActUnitIDs
+			self.setPLEUnitList(True)
+# BUG - PLE - end
 
 		if (self.getPLEUnitList()):
 			self.getUnitList(self.pActPlot)

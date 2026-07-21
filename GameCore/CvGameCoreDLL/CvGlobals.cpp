@@ -112,6 +112,7 @@ m_bSynchLogging(false),
 m_bDLLProfiler(false),
 m_pkMainMenu(NULL),
 m_iNewPlayers(0),
+m_eTRAIT_HUNTER_GATHERER(NO_TRAIT), // MOD - RI - Colonial Prey
 m_bZoomOut(false),
 m_bZoomIn(false),
 m_bLoadGameFromFile(false),
@@ -3240,6 +3241,16 @@ int CvGlobals::getDefineINT( const char * szName ) const
 	GC.getDefinesVarSystem()->GetValue( szName, iReturn );
 	return iReturn;
 }
+
+// MOD - START - RI - Colonial Prey
+// Called once from CvXMLLoadUtility::LoadPreMenuGlobals, after the trait infos are read (they load
+// earlier in that same function) and alongside the other post-load caching. Everything downstream then
+// uses the index, so no runtime code ever looks this trait up by name.
+void CvGlobals::cacheColonialPreyTypes()
+{
+	m_eTRAIT_HUNTER_GATHERER = (TraitTypes)getInfoTypeForString("TRAIT_HUNTER_GATHERER", true);
+}
+// MOD - END - RI - Colonial Prey
 
 float CvGlobals::getDefineFLOAT( const char * szName ) const
 {

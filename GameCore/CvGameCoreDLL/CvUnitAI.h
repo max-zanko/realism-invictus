@@ -264,6 +264,9 @@ protected:
 /************************************************************************************************/
 	bool AI_pickup(UnitAITypes eUnitAI, bool bCountProduction = false, int iMaxPath = MAX_INT);
 	bool AI_pickupStranded(UnitAITypes eUnitAI = NO_UNITAI, int iMaxPath = MAX_INT);
+	// MOD - START - RI - Island Foothold AI
+	int AI_cargoDefenderCount() const;
+	// MOD - END - RI - Island Foothold AI
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/

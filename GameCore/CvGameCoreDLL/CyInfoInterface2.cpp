@@ -47,6 +47,9 @@ void CyInfoPythonInterface2()
 	python::class_<CvCivilizationInfo, python::bases<CvInfoBase> >("CvCivilizationInfo")
 		.def("getDefaultPlayerColor", &CvCivilizationInfo::getDefaultPlayerColor, "int ()")
 		.def("getArtStyleType", &CvCivilizationInfo::getArtStyleType, "int ()")
+		// MOD - START - RI - Pedia model selection
+		.def("getUnitArtStyleType", &CvCivilizationInfo::getUnitArtStyleType, "int ()")
+		// MOD - END - RI - Pedia model selection
 		.def("getNumCityNames", &CvCivilizationInfo::getNumCityNames, "int ()")
 		.def("getNumLeaders", &CvCivilizationInfo::getNumLeaders, "int ()")
 

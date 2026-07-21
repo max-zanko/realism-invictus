@@ -1521,8 +1521,12 @@ public:
 	void updateArtDefineButton();
 
 	const CvArtInfoUnit* getArtInfo(int i, EraTypes eEra, UnitArtStyleTypes eStyle) const;
-	
+
 	const TCHAR* getStyledButton(int i) const;
+	// MOD - START - RI - Pedia model selection
+	bool isNewEraArt(int iEra, int iStyle) const;						// Exposed to Python
+	bool isDistinctArtStyle(int iStyle, int iOtherStyle) const;			// Exposed to Python
+	// MOD - END - RI - Pedia model selection
 	#if SERIALIZE_CVINFOS
 	void read(FDataStreamBase* );
 	void write(FDataStreamBase* );

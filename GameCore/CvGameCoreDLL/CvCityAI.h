@@ -177,6 +177,11 @@ public:
 	// MOD - START - RI - Naval reachability (suppress navy in useless locations)
 	bool AI_hasUsefulNavalDestination(); // cached; true unless walled into a dead water pocket
 	// MOD - END - RI - Naval reachability
+	// MOD - START - RI - Reef-locked ports
+	bool AI_isReefLocked();                  // cached; open sea reachable, but only across a damaging feature
+	bool AI_isNavalYardMothballed() const;   // persistent decision flag; read by AI_bestUnit
+	void AI_updateNavalYardMothball();       // hysteretic update, once per turn from AI_doTurn
+	// MOD - END - RI - Reef-locked ports
 	BuildingTypes AI_bestAdvancedStartBuilding(int iPass);
 
 	void read(FDataStreamBase* pStream);
@@ -228,7 +233,16 @@ protected:
 	int m_iNavalReachCacheGen;   // map generation this was computed at (-1 = never)
 	bool m_bNavalDestinationUseful;
 	bool AI_computeUsefulNavalDestination(); // the actual flood-fill
+	// bAvoidDamagingFeatures: treat reefs (any feature with turn damage) as walls
+	bool AI_floodFillToOpenSea(bool bAvoidDamagingFeatures);
 	// MOD - END - RI - Naval reachability cache
+	// MOD - START - RI - Reef-locked ports
+	int m_iReefLockCacheGen;
+	bool m_bReefLocked;
+	bool AI_computeReefLocked();
+	int AI_bestCleanPortProductionPercent() const;
+	bool m_bNavalYardMothballed;
+	// MOD - END - RI - Reef-locked ports
 
 	std::vector<int> m_aiConstructionValue; // K-Mod. (cache)
 	int m_iCultureWeight; // K-Mod

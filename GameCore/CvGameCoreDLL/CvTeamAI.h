@@ -54,6 +54,20 @@ public:
 	bool AI_hasCitiesInPrimaryArea(TeamTypes eTeam) const;
 	bool AI_hasSharedPrimaryArea(TeamTypes eTeam) const; // K-Mod
 	AreaAITypes AI_calculateAreaAIType(CvArea* pArea, bool bPreparingTotal = false) const;
+	// MOD - START - RI - Island Foothold AI
+	bool AI_isBarbNeighbourArea(CvArea* pArea) const;
+	bool AI_isColonialPreyTeam(TeamTypes eTeam) const;
+	bool AI_isColonialPreyTarget(TeamTypes eTeam) const;
+	enum ColonialPreyRoute
+	{
+		COLONIAL_PREY_ROUTE_NONE = 0,
+		COLONIAL_PREY_ROUTE_STAGING,	// we hold a colony on their landmass - fight overland from it
+		COLONIAL_PREY_ROUTE_NAVAL,		// no colony beside any native anywhere - mount a seaborne invasion
+	};
+	ColonialPreyRoute AI_colonialPreyRoute(TeamTypes eTeam) const;
+	bool AI_hasAnyColonialStaging() const;
+	int AI_colonialPreyPriority(TeamTypes eTeam) const;
+	// MOD - END - RI - Island Foothold AI
 
 	// MOD - START - Border Statistics Cache
 	void AI_updateBorderStatistics();
