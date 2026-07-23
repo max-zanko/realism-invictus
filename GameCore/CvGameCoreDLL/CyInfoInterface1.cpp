@@ -430,6 +430,9 @@ void CyInfoPythonInterface1()
 		.def("getNumPrereqAndBonuses", &CvUnitInfo::getNumPrereqAndBonuses, "int ()")
 		.def("getNumPrereqOrBonuses", &CvUnitInfo::getNumPrereqOrBonuses, "int ()")
 		// MOD - END - Advanced Unit Prerequisites
+		// MOD - START - RI - Detriment immunity
+		.def("getNumDetrimentImmuneTypes", &CvUnitInfo::getNumDetrimentImmuneTypes, "int ()")
+		// MOD - END - RI - Detriment immunity
 		// MOD - START - Relation Caching
 		.def("getNumRelatedReligions", &CvUnitInfo::getNumRelatedReligions, "int ()")
 		.def("getNumRelatedCivics", &CvUnitInfo::getNumRelatedCivics, "int ()")
@@ -508,6 +511,9 @@ void CyInfoPythonInterface1()
 		.def("getPrereqAndBonuses", &CvUnitInfo::getPrereqAndBonuses, "int (int i)")
 		.def("getPrereqOrBonuses", &CvUnitInfo::getPrereqOrBonuses, "int (int i)")
 		// MOD - END - Advanced Unit Prerequisites
+		// MOD - START - RI - Detriment immunity
+		.def("getDetrimentImmuneTypes", &CvUnitInfo::getDetrimentImmuneTypes, "int (int i)")
+		// MOD - END - RI - Detriment immunity
 		// MOD - START - Relation Caching
 		.def("getRelatedReligions", &CvUnitInfo::getRelatedReligions, "int (int i)")
 		.def("getRelatedCivics", &CvUnitInfo::getRelatedCivics, "int (int i)")

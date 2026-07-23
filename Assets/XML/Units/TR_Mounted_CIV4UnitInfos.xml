@@ -71253,6 +71253,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -71496,6 +71499,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -71739,6 +71745,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -71982,6 +71991,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -72225,6 +72237,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -72468,6 +72483,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -72711,6 +72729,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -72952,6 +72973,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -73195,6 +73219,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -73438,6 +73465,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -73681,6 +73711,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -73924,6 +73957,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -74167,6 +74203,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -74410,6 +74449,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -74653,6 +74695,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -74896,6 +74941,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -75139,6 +75187,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -75382,6 +75433,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -75628,6 +75682,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -75871,6 +75928,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>

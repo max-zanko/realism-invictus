@@ -12276,6 +12276,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -13919,6 +13922,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED_LIGHT</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -14993,7 +14999,7 @@
 			<iAirCombatLimit>0</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>2</iXPValueDefense>
-			<iFirstStrikes>0</iFirstStrikes>
+			<iFirstStrikes>1</iFirstStrikes>
 			<iChanceFirstStrikes>0</iChanceFirstStrikes>
 			<iInterceptionProbability>0</iInterceptionProbability>
 			<iEvasionProbability>0</iEvasionProbability>
@@ -15052,8 +15058,8 @@
 				<iGroupSize>3</iGroupSize>
 				<fMaxSpeed>1.75</fMaxSpeed>
 				<fPadTime>1</fPadTime>
-				<iMeleeWaveSize>4</iMeleeWaveSize>
-				<iRangedWaveSize>0</iRangedWaveSize>
+				<iMeleeWaveSize>3</iMeleeWaveSize>
+				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_OTTOMAN_TIMARIOT</EarlyArtDefineTag>
@@ -15569,6 +15575,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -18601,6 +18610,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -21552,6 +21564,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>
@@ -26004,6 +26019,9 @@
 			<Special>NONE</Special>
 			<Capture>NONE</Capture>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
+			<DetrimentImmunities>
+				<DetrimentType>DETRIMENT_ELEPHANT</DetrimentType>
+			</DetrimentImmunities>
 			<Domain>DOMAIN_LAND</Domain>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Invisible>NONE</Invisible>

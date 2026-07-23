@@ -17,8 +17,7 @@ class Revolutions:
 		self.iSafeZone		= gc.getDefineINT("SEPARATISM_SAFETHRESHOLD")	## No Revolution Below This Level
 		self.iDangerZone	= gc.getDefineINT("SEPARATISM_DANGERTHRESHOLD")	## Can Start Uprising
 		self.iMaxZone		= gc.getDefineINT("SEPARATISM_MAXTHRESHOLD")	## 100% Revolution
-		self.iLeaderEra 	= gc.getPlayer(CyGame().getRankPlayer(0)).getCurrentEra()
-		self.iUnrest 		= gc.getInfoTypeForString("BUILDING_UNREST")
+		self.iUnrest		= gc.getInfoTypeForString("BUILDING_UNREST")
 		self.iRiots 		= gc.getInfoTypeForString("BUILDING_RIOTS")
 		self.iSubjugation 	= gc.getInfoTypeForString("BUILDING_SUBJUGATION")	
 		self.iEnthusiasm 	= gc.getInfoTypeForString("BUILDING_ENTHUSIASM")
@@ -37,9 +36,7 @@ class Revolutions:
 				tRevolt = CvUtil.findInfoTypeNum(gc.getEventTriggerInfo, gc.getNumEventTriggerInfos(),'EVENTTRIGGER_REVOLT')
 				pPlayer.trigger(tRevolt)
 				
-			if iRevolution >= self.iDangerZone:
-				if pPlayer.getNumCities() < 2: return
-				if pPlayer.isAnarchy(): return				
+			if iRevolution >= self.iDangerZone and pPlayer.getNumCities() >= 2 and not pPlayer.isAnarchy():
 				if CyGame().getSorenRandNum(self.iMaxZone, "Revolution") < iRevolution:
 					if loopCity.getNumBuilding(self.iRiots) == 0 and loopCity.getNumBuilding(self.iUnrest) == 0:
 						loopCity.setNumRealBuilding(self.iUnrest, 1)
@@ -88,7 +85,6 @@ class Revolutions:
 		bCanNew = False
 		bCanOld = False
 		bCanFree = False
-		lCiv = []
 		pCityPlot = pCity.plot()
 		bFreeCivSlots = False
 
@@ -150,10 +146,7 @@ class Revolutions:
 			pCity1 = pCityPlot.getPlotCity()
 			iNewCiv = pNewPlayer.getCivilizationType()
 			CivInfo = gc.getCivilizationInfo(iNewCiv)
-			if gc.getCivilizationInfo(pNewPlayer.getCivilizationType()) != -1:
-				sButton = gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getButton()
-			else:
-				sButton = gc.getBuildingInfo(self.iSubjugation).getButton()
+			sButton = gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getButton()
 			for iPlayerX in xrange(gc.getMAX_PLAYERS()):
 				pPlayerX = gc.getPlayer(iPlayerX)
 				if pPlayerX.isHuman() and pPlayerX.canContact(iPlayer):
@@ -200,10 +193,7 @@ class Revolutions:
 				pNewPlayer.setFlagDecal(sFlag, true)
 				pNewPlayer.setWhiteFlag(true)
 				
-				if gc.getCivilizationInfo(pNewPlayer.getCivilizationType()) != -1:
-					sButton = gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getButton()
-				else:
-					sButton = gc.getBuildingInfo(self.iSubjugation).getButton()
+				sButton = gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getButton()
 				for iPlayerX in xrange(gc.getMAX_PLAYERS()):
 					pPlayerX = gc.getPlayer(iPlayerX)
 					if pPlayerX.isHuman() and pPlayerX.canContact(iPlayer):
@@ -219,18 +209,14 @@ class Revolutions:
 						pNewTeam.setHasTech(iTech, True, iNewPlayer, False, False)
 			iCiv = pNewPlayer.getCivilizationType()
 			CivInfo = gc.getCivilizationInfo(iCiv)			
-			if gc.getCivilizationInfo(pNewPlayer.getCivilizationType()) != -1:
-				sButton = gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getButton()
-			else:
-				sButton = gc.getBuildingInfo(self.iSubjugation).getButton()
+			sButton = gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getButton()
 			pCityPlot = pCity.plot()
 			pCity1 = pCityPlot.getPlotCity()
 			for iPlayerX in xrange(gc.getMAX_PLAYERS()):
 				pPlayerX = gc.getPlayer(iPlayerX)
 				if pPlayerX.isHuman() and pPlayerX.canContact(iPlayer):
 					CyInterface().addMessage(iPlayerX,True,gc.getEVENT_MESSAGE_TIME(),CyTranslator().getText("TXT_KEY_START_REVOLUTION",(pCity1.getName(),CivInfo.getDescription(),)),"",2, sButton, gc.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity.getX(), pCity.getY(), True, True)
-			if bCanNew == False: 
-				self.doRevolutions(pCity, iPlayer, iNewPlayer)
+			self.doRevolutions(pCity, iPlayer, iNewPlayer)
 
 		lRevolvingCities = []
 
@@ -247,9 +233,12 @@ class Revolutions:
 				iTotalCulture = 0
 				for iPlayerX in xrange(gc.getMAX_PLAYERS()):
 					iTotalCulture += loopCity.getCulture(iPlayerX)
-				iCultureModifier = gc.getDefineINT("SEPARATISM_NATIONALITY_TIMES_100") * loopCity.getCulture(iNewPlayer) / (iTotalCulture + 1)
+				iCulturePlayer = iNewPlayer
+				if bCanFree:
+					iCulturePlayer = iOldPlayer		# a freed civ is a fresh slot with no culture yet; use the living vassal's culture instead
+				iCultureModifier = gc.getDefineINT("SEPARATISM_NATIONALITY_TIMES_100") * loopCity.getCulture(iCulturePlayer) / (iTotalCulture + 1)
 				iRevolution += iCultureModifier
-				iDistanceModifier = min(abs(loopCity.getX() - pCity.getX()), abs(loopCity.getY() - pCity.getY()))
+				iDistanceModifier = stepDistance(loopCity.getX(), loopCity.getY(), pCity.getX(), pCity.getY())
 				iRevolution -= self.iDistance * iDistanceModifier
 				iRevolution *= 5
 				if (bCanFree or bCanOld) and (iCultureModifier < 3):
@@ -257,6 +246,7 @@ class Revolutions:
 					# If we're returning to the previous owner or bringing back an old civ, cities with under 5% of relevant culture won't join
 				if CyGame().getSorenRandNum(self.iMaxZone, "Revolution") < iRevolution:
 					for iPlayerX in xrange(gc.getMAX_PLAYERS()):
+						pPlayerX = gc.getPlayer(iPlayerX)
 						if pPlayerX.isHuman():
 							CyInterface().addMessage(iPlayerX,True,10,CyTranslator().getText("TXT_KEY_JOIN_REVOLUTION",(loopCity.getName(),)),"",0, "", -1, -1, -1, True, True)
 					lRevolvingCities.append(loopCity.getID())
@@ -273,7 +263,6 @@ class Revolutions:
 	def doRevolutions(self, pCity, iOldPlayer, iNewPlayer):
 		pPlayer = gc.getPlayer(iNewPlayer)
 		pOldPlayer = gc.getPlayer(iOldPlayer)
-		pTeam = gc.getTeam(pPlayer.getTeam())
 		pNewTeam = gc.getTeam(pPlayer.getTeam())
 		bCameBack = false
 
@@ -291,7 +280,6 @@ class Revolutions:
 		pCityPlot = pCity.plot()
 		pCity1 = pCityPlot.getPlotCity()
 		iCityPop = pCity1.getPopulation()
-		szCityName = pCity.getName()
 		iDefenders = CyGame().getSorenRandNum(iCityPop, "Defenders") + self.iNewDefenders
 		lUnits = []
 		for i in xrange(pCityPlot.getNumUnits()):
@@ -347,6 +335,9 @@ class Revolutions:
 				
 		pPlayer.acquireCity(pCity, False, False)
 		pCity1 = pCityPlot.getPlotCity()
+		if pCity1.isNone():
+			print "SEPARATIST ERROR, NO CITY AFTER ACQUISITION"
+			return
 		if pPlayer.getNumCities() == 1 and not pPlayer.isBarbarian():
 			pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_PALACE"), 1)
 		pCity1.setNumRealBuilding(self.iSubjugation, 1)
@@ -366,7 +357,7 @@ class Revolutions:
 					if pTeam.isHasTech(iTech): continue
 					if pPlayer.canEverResearch(iTech):
 						iCost = pTeam.getResearchCost(iTech)
-						if gc.getTeam(iOldPlayer).isHasTech(iTech):
+						if gc.getTeam(pOldPlayer.getTeam()).isHasTech(iTech):
 							pTeam.changeResearchProgress(iTech, iCost - pTeam.getResearchProgress(iTech), iNewPlayer)
 							continue
 
@@ -417,51 +408,51 @@ class Revolutions:
 								surroundingPlots.append([iPlotX, iPlotY])
 
 		# If there are no unoccupied tiles around the city then we move the units to owner's capital
+		iSpawnPlotX = -1
+		iSpawnPlotY = -1
 		if (len(surroundingPlots) == 0):
-			pOldPlot = pOldCaptial.plot()
-			iSpawnPlotX = pOldPlot.getX()
-			iSpawnPlotY = pOldPlot.getY()
+			if not pOldCaptial.isNone():
+				pOldPlot = pOldCaptial.plot()
+				iSpawnPlotX = pOldPlot.getX()
+				iSpawnPlotY = pOldPlot.getY()
 		else:
 			iRandPos = gc.getGame().getSorenRandNum(len(surroundingPlots), "Evacuation plot")
 			(iSpawnPlotX, iSpawnPlotY) = surroundingPlots[iRandPos]
-		
-		for i in lUnits:
-			pUnit = gc.getPlayer(i[1]).getUnit(i[0])
-			if pUnit.isNone(): continue
-			pUnit.setXY(iSpawnPlotX, iSpawnPlotY,False,True,False)
+
+		if iSpawnPlotX != -1:
+			for i in lUnits:
+				pUnit = gc.getPlayer(i[1]).getUnit(i[0])
+				if pUnit.isNone(): continue
+				pUnit.setXY(iSpawnPlotX, iSpawnPlotY,False,True,False)
 		if pPlayer.isBarbarian():
 			newUnit = pOldPlayer.getCapitalCity().getConscriptUnit()
 			if newUnit == -1:
-				newUnit = pCityPlot.getPlotCity().getConscriptUnit()
-			dnewUnit = pPlayer.getUnit(newUnit)
-		else:		
-			newUnit = pCityPlot.getPlotCity().getConscriptUnit()
-			dnewUnit = pPlayer.getUnit(newUnit)
-		if (pCityPlot.getPlotCity().getConscriptUnit() == UnitTypes.NO_UNIT):
-			print "SEPARATIST UNIT ERROR, NO CONSCRIPT UNIT"
-		elif newUnit == -1:
-			print "SEPARATIST UNIT ERROR, WRONG UNIT CLASS"
+				newUnit = pCity1.getConscriptUnit()
 		else:
-			if pPlayer and newUnit and iCityPlotX and iCityPlotY:
-				pCity1 = pCityPlot.getPlotCity()
-				i = 0
-				if iDefenders > 0:
-					while i < iDefenders:
-						pDefender = pPlayer.initUnit(newUnit, pCity1.getX(), pCity1.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
-						i += 1
-					pCity1.changeConscriptAngerTimer(-pCity1.getConscriptAngerTimer())
-			else: 
-				print "Unexpected C++ thingie would be here"
-
-		# for iTeamX in xrange(gc.getMAX_CIV_TEAMS()):
-			# if pTeam.getWarWeariness(iTeamX) > 0:
-				# pTeam.setWarWeariness(iTeamX, 0) 
-		
-		## 			The war weariness of the civ that just had a major revolt set to 0 to prevent death spirals		
+			newUnit = pCity1.getConscriptUnit()
+		if newUnit == -1:
+			print "SEPARATIST UNIT ERROR, NO CONSCRIPT UNIT"
+		else:
+			i = 0
+			while i < iDefenders:
+				pPlayer.initUnit(newUnit, pCity1.getX(), pCity1.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
+				i += 1
+			pCity1.changeConscriptAngerTimer(-pCity1.getConscriptAngerTimer())
 
 		if not pOldPlayer.isHuman():
-			if pOldPlayer.getPower() > pPlayer.getPower() * 1.2:
-				gc.getTeam(pOldPlayer.getTeam()).declareWar(pPlayer.getTeam(), false, WarPlanTypes.WARPLAN_LIMITED) ## 			If AI is reasonably sure it can conquer the rebel cities back, it will declare war
+			pOldTeam = gc.getTeam(pOldPlayer.getTeam())
+			if not pOldTeam.isAVassal():
+				if pOldPlayer.getPower() > pPlayer.getPower() * 1.2:
+					pOldTeam.declareWar(pPlayer.getTeam(), false, WarPlanTypes.WARPLAN_LIMITED) ## 			If AI is reasonably sure it can conquer the rebel cities back, it will declare war
+			else:
+				## 			A vassal should declare war itself; a non-human master that is reasonably sure it can crush the rebels will do it instead
+				for iTeamX in xrange(gc.getMAX_CIV_TEAMS()):
+					if pOldTeam.isVassal(iTeamX):
+						pMasterTeam = gc.getTeam(iTeamX)
+						if not pMasterTeam.isHuman():
+							if pMasterTeam.getPower(False) > pPlayer.getPower() * 1.2:
+								pMasterTeam.declareWar(pPlayer.getTeam(), false, WarPlanTypes.WARPLAN_LIMITED)
+						break
 
 	def interfaceScreen(self):
 		screen = CyGInterfaceScreen("RevolutionTracker", CvScreenEnums.REVOLUTION_SCREEN)
@@ -512,13 +503,10 @@ class Revolutions:
 		iPlayer = CyGame().getActivePlayer()
 		pPlayer = gc.getPlayer(iPlayer)
 		iCivilization = pPlayer.getCivilizationType()
-		iHandicap = pPlayer.getHandicapType()
-		iModifier = 100 - gc.getHandicapInfo(iHandicap).getAIBarbarianCombatModifier() + gc.getHandicapInfo(iHandicap).getBarbarianCombatModifier()
 		iGlobalModifer = pPlayer.getRevModifier()
 		(pCity, iter) = pPlayer.firstCity(False)
 		while(pCity):
 			iRow = screen.appendTableRow("RevolutionTable")
-			self.iTotal = 0
 			sName = pCity.getName()
 			sButton = gc.getCivilizationInfo(iCivilization).getButton()
 			if pCity.getNumBuilding(self.iRiots) > 0:
@@ -528,38 +516,39 @@ class Revolutions:
 				sName += " " + CyTranslator().getText("[COLOR_WARNING_TEXT]", ()) + "(" + gc.getBuildingInfo(self.iUnrest).getDescription() + ")</color>"
 				sButton = gc.getBuildingInfo(self.iUnrest).getButton()
 			screen.setTableText("RevolutionTable", 0, iRow, sName, sButton, WidgetTypes.WIDGET_ZOOM_CITY, pCity.getOwner(), pCity.getID(), CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismHappy())
+			sText = self.formatValue(pCity.getCitySeparatismHappy())
 			screen.setTableInt("RevolutionTable", 1, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismHealth())
+			sText = self.formatValue(pCity.getCitySeparatismHealth())
 			screen.setTableInt("RevolutionTable", 2, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismReligion())
+			sText = self.formatValue(pCity.getCitySeparatismReligion())
 			screen.setTableInt("RevolutionTable", 3, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismNationality())
+			sText = self.formatValue(pCity.getCitySeparatismNationality())
 			screen.setTableInt("RevolutionTable", 4, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismOccupation())
+			sText = self.formatValue(pCity.getCitySeparatismOccupation())
 			screen.setTableInt("RevolutionTable", 5, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismDefenders())
+			sText = self.formatValue(pCity.getCitySeparatismDefenders())
 			screen.setTableInt("RevolutionTable", 6, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismPopulation())
+			sText = self.formatValue(pCity.getCitySeparatismPopulation())
 			screen.setTableInt("RevolutionTable", 7, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismEspionage())
+			sText = self.formatValue(pCity.getCitySeparatismEspionage())
 			screen.setTableInt("RevolutionTable", 8, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismCivics())
+			sText = self.formatValue(pCity.getCitySeparatismCivics())
 			screen.setTableInt("RevolutionTable", 9, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismBuildingsPositive())
+			sText = self.formatValue(pCity.getCitySeparatismBuildingsPositive())
 			screen.setTableInt("RevolutionTable", 10, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismBuildingsNegative())
+			sText = self.formatValue(pCity.getCitySeparatismBuildingsNegative())
 			screen.setTableInt("RevolutionTable", 11, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismPositives())
+			sText = self.formatValue(pCity.getCitySeparatismPositives())
 			screen.setTableInt("RevolutionTable", 12, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			sText = self.addTotal(pCity.getCitySeparatismNegatives())
+			sText = self.formatValue(pCity.getCitySeparatismNegatives())
 			screen.setTableInt("RevolutionTable", 13, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+			iRevTotal = self.countRevolution(pCity, iPlayer, iGlobalModifer)
 			sColor = CyTranslator().getText("[COLOR_YELLOW]", ())
-			if self.iTotal < self.iSafeZone:
+			if iRevTotal < self.iSafeZone:
 				sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
-			elif self.iTotal >= self.iDangerZone:
+			elif iRevTotal >= self.iDangerZone:
 				sColor = CyTranslator().getText("[COLOR_NEGATIVE_TEXT]", ())
-			sText = "<font=3>" + sColor + str(self.countRevolution(pCity, iPlayer, iGlobalModifer)) + "</color></font>"
+			sText = "<font=3>" + sColor + str(iRevTotal) + "</color></font>"
 			screen.setTableInt("RevolutionTable", 14, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 			(pCity, iter) = pPlayer.nextCity(iter, False)
 		
@@ -621,8 +610,7 @@ class Revolutions:
 			
 		screen.addMultilineText( "EraModifiersTitle", sText2, 20 + (self.nTableWidth/2) + (self.nMargin*2) + self.textMargin, self.nTableHeight + 60 - self.modHeight + self.textMargin, (self.nTableWidth/2) - (self.nMargin*2), self.modHeight, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 	
-	def addTotal(self, iCount):
-		self.iTotal += iCount
+	def formatValue(self, iCount):
 		sColor = ""
 		if iCount < 0:
 			sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
@@ -648,7 +636,6 @@ class Revolutions:
 	def getNewID(self):
 		for iPlayerX in xrange(gc.getMAX_CIV_PLAYERS()):
 			pPlayerX = gc.getPlayer(iPlayerX)
-			if pPlayerX.isAlive(): continue
 			if pPlayerX.isEverAlive(): continue
 			else:
 				return iPlayerX

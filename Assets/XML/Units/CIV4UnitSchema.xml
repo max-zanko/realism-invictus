@@ -107,6 +107,11 @@
 		<element type="DetrimentType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<!-- MOD - END - Detriments -->
+	<!-- MOD - START - RI - Detriment immunity -->
+	<ElementType name="DetrimentImmunities" content="eltOnly">
+		<element type="DetrimentType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<!-- MOD - END - RI - Detriment immunity -->
 	<!-- MOD - START - Unit Roles -->
 	<ElementType name="UnitRoleInfo" content="eltOnly">
 		<element type="Type"/>
@@ -665,7 +670,10 @@
 		<element type="Special"/>
 		<element type="Capture"/>
 		<element type="Combat"/>
-		<element type="PromoCombat" minOccurs="0"/>		
+		<element type="PromoCombat" minOccurs="0"/>
+		<!-- MOD - START - RI - Detriment immunity -->
+		<element type="DetrimentImmunities" minOccurs="0"/>
+		<!-- MOD - END - RI - Detriment immunity -->
 		<element type="Domain"/>
 		<element type="DefaultUnitAI"/>
 		<element type="Invisible"/>

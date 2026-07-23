@@ -4865,6 +4865,9 @@ m_iNumPrereqAndTechs(0),
 m_iNumPrereqAndBonuses(0),
 m_iNumPrereqOrBonuses(0),
 // MOD - END - Advanced Unit Prerequisites
+// MOD - START - RI - Detriment immunity
+m_iNumDetrimentImmuneTypes(0),
+// MOD - END - RI - Detriment immunity
 // MOD - START - Relation Caching
 m_iNumRelatedReligions(0),
 m_iNumRelatedCivics(0),
@@ -4979,6 +4982,9 @@ m_piPrereqAndTechs(NULL),
 m_piPrereqAndBonuses(NULL),
 m_piPrereqOrBonuses(NULL),
 // MOD - END - Advanced Unit Prerequisites
+// MOD - START - RI - Detriment immunity
+m_piDetrimentImmuneTypes(NULL),
+// MOD - END - RI - Detriment immunity
 m_piProductionTraits(NULL),
 m_piFlavorValue(NULL),
 m_piTerrainAttackModifier(NULL),
@@ -5064,6 +5070,9 @@ CvUnitInfo::~CvUnitInfo()
 	SAFE_DELETE_ARRAY(m_piPrereqAndBonuses);
 	SAFE_DELETE_ARRAY(m_piPrereqOrBonuses);
 	// MOD - END - Advanced Unit Prerequisites
+	// MOD - START - RI - Detriment immunity
+	SAFE_DELETE_ARRAY(m_piDetrimentImmuneTypes);
+	// MOD - END - RI - Detriment immunity
 	SAFE_DELETE_ARRAY(m_piProductionTraits);
 	SAFE_DELETE_ARRAY(m_piFlavorValue);
 	SAFE_DELETE_ARRAY(m_piTerrainAttackModifier);
@@ -5544,6 +5553,13 @@ int CvUnitInfo::getNumPrereqOrBonuses() const
 }
 // MOD - END - Advanced Unit Prerequisites
 
+// MOD - START - RI - Detriment immunity
+int CvUnitInfo::getNumDetrimentImmuneTypes() const
+{
+	return m_iNumDetrimentImmuneTypes;
+}
+// MOD - END - RI - Detriment immunity
+
 // MOD - START - Relation Caching
 int CvUnitInfo::getNumRelatedReligions() const
 {
@@ -5898,6 +5914,27 @@ int CvUnitInfo::getPrereqOrBonuses(int i) const
 	FASSERT_BOUNDS(0, getNumPrereqOrBonuses(), i, "CvUnitInfo::getPrereqOrBonuses");
 	return m_piPrereqOrBonuses ? m_piPrereqOrBonuses[i] : -1;
 }
+
+// MOD - START - RI - Detriment immunity
+int CvUnitInfo::getDetrimentImmuneTypes(int i) const
+{
+	FASSERT_BOUNDS(0, getNumDetrimentImmuneTypes(), i, "CvUnitInfo::getDetrimentImmuneTypes");
+	return m_piDetrimentImmuneTypes ? m_piDetrimentImmuneTypes[i] : -1;
+}
+
+bool CvUnitInfo::isDetrimentImmune(DetrimentTypes eDetriment) const
+{
+	for (int iI = 0; iI < m_iNumDetrimentImmuneTypes; iI++)
+	{
+		if (m_piDetrimentImmuneTypes[iI] == eDetriment)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+// MOD - END - RI - Detriment immunity
 // MOD - END - Advanced Unit Prerequisites
 
 int CvUnitInfo::getProductionTraits(int i) const
@@ -7601,6 +7638,10 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetInfoArray(&m_iNumPrereqAndBonuses, &m_piPrereqAndBonuses, "PrereqAndBonuses");
 	pXML->SetInfoArray(&m_iNumPrereqOrBonuses, &m_piPrereqOrBonuses, "PrereqOrBonuses");
 	// MOD - END - Advanced Unit Prerequisites
+
+	// MOD - START - RI - Detriment immunity
+	pXML->SetInfoArray(&m_iNumDetrimentImmuneTypes, &m_piDetrimentImmuneTypes, "DetrimentImmunities");
+	// MOD - END - RI - Detriment immunity
 
 	// MOD - START - Unit Global Tech
 	pXML->GetChildXmlValByName(szTextVal, "GlobalTech", "NONE");

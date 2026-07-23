@@ -14147,6 +14147,15 @@ void CvUnit::updateDetrimentEffects(DetrimentTypes eDetriment, bool bUpdateSuper
 
 	int iDetrimentAmount = getDetrimentAmount(eDetriment);
 
+	// MOD - START - RI - Detriment immunity
+	// Units flagged as immune in XML never suffer this detriment
+	// (zeroing the amount also strips any promotions already applied)
+	if (getUnitInfo().isDetrimentImmune(eDetriment))
+	{
+		iDetrimentAmount = 0;
+	}
+	// MOD - END - RI - Detriment immunity
+
 	// Check to see if this detriment has been superseded
 	if (iDetrimentAmount > 0)
 	{

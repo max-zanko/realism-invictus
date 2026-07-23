@@ -36,58 +36,49 @@ class BarbCiv:
 
 	def checkBarb(self):
 		lCiv = []
-		lCity = []
 		iBarbPlayer = gc.getBARBARIAN_PLAYER()
 		pBarbPlayer = gc.getPlayer(iBarbPlayer)
 		iTargetNumber = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers()
-		iCurrentNumber = CyGame().countCivPlayersAlive()
 		iHighNumber = CyGame().countCivPlayersEverAlive()
 		iLength = (CyGame().getEstimateEndTurn() / 7)								## Don't settle down until 1/7 of the game length has passed. 
 	
-#		iChance = 0
-#		iPopulation = 0
-#		iCities = 0
-#		areas = []
-#		sortList = []
-		popChance = 0
-		
 		if (CyGame().getGameTurn() > iLength) and (iHighNumber < iTargetNumber * 2):
 			barbPlayer = PyPlayer( gc.getBARBARIAN_PLAYER() )
 			if( barbPlayer.getNumCities() >= 1 ) :
 				
 				barbCityList = barbPlayer.getCityList()
-				if self.SETTLE_REMOTE == False:
-					barbCityRemove = []
-					for i in range(0,len(barbCityList)) :
-						ix = barbCityList[i].getX()
-						iy = barbCityList[i].getY()
+				barbCityRemove = []
+				for i in range(0,len(barbCityList)) :
+					ix = barbCityList[i].getX()
+					iy = barbCityList[i].getY()
+					if self.SETTLE_REMOTE == False:
 						if barbCityList[i].GetCy().area().getNumCities() == barbCityList[i].GetCy().area().getCitiesPerPlayer(iBarbPlayer):
 							barbCityRemove.append(barbCityList[i])
-							continue 
-							# Check if there are other civs' units right next to barbarian city
-						bUnderSiege = False 
-						for jX in range (ix-1, ix+2):
-							for jY in range (iy-1, iy+2):
-								if gc.getMap().isPlot(jX, jY):
-									pPlot = gc.getMap().plot(jX, jY)
-									if (not pPlot.isCity()):
-										if (pPlot.isFlatlands() or pPlot.isHills()):
-											iNumUnits = pPlot.getNumUnits()
-											if (iNumUnits > 0):
-												for iUnit in range(iNumUnits):
-													pUnit = pPlot.getUnit(iUnit)
-													if (pUnit.getOwner() != iBarbPlayer) and (pUnit.canAttack()):
-														bUnderSiege = True
-														break
-						if bUnderSiege == True:
-							barbCityRemove.append(barbCityList[i])
-							continue 
-						# a rare but important case of a big city falling to barbarians; shouldn't settle immediately	
-						if (barbCityList[i].getNumBuilding(gc.getInfoTypeForString("BUILDING_SUBJUGATION")) > 0):
-							barbCityRemove.append(barbCityList[i])
-							continue 
-					for j in range(0,len(barbCityRemove)):		
-						barbCityList.remove(barbCityRemove[j])
+							continue
+					# Check if there are other civs' units right next to barbarian city
+					bUnderSiege = False
+					for jX in range (ix-1, ix+2):
+						for jY in range (iy-1, iy+2):
+							if gc.getMap().isPlot(jX, jY):
+								pPlot = gc.getMap().plot(jX, jY)
+								if (not pPlot.isCity()):
+									if (pPlot.isFlatlands() or pPlot.isHills()):
+										iNumUnits = pPlot.getNumUnits()
+										if (iNumUnits > 0):
+											for iUnit in range(iNumUnits):
+												pUnit = pPlot.getUnit(iUnit)
+												if (pUnit.getOwner() != iBarbPlayer) and (pUnit.canAttack()):
+													bUnderSiege = True
+													break
+					if bUnderSiege == True:
+						barbCityRemove.append(barbCityList[i])
+						continue
+					# a rare but important case of a big city falling to barbarians; shouldn't settle immediately
+					if (barbCityList[i].getNumBuilding(gc.getInfoTypeForString("BUILDING_SUBJUGATION")) > 0):
+						barbCityRemove.append(barbCityList[i])
+						continue
+				for j in range(0,len(barbCityRemove)):
+					barbCityList.remove(barbCityRemove[j])
 						
 				# ith entry of Tree contains list of cities close to ith entry of city list
 				barbCityTree = list()
@@ -130,9 +121,9 @@ class BarbCiv:
 				# If lots of barb cities, increase odds
 				numCitiesMod = int(sqrt(len(barbCityList)))
 				# Change by gamespeed
-				gsm = (661.0)/(CyGame().getMaxTurns() + 1.0)
+				gsm = (661.0)/(CyGame().getEstimateEndTurn() + 1.0)
 				# Odds of barb city settling down go up by era
-				eraMod = CyGame().getCurrentEra() - CyGame().getStartEra()/2.0
+				eraMod = CyGame().getCurrentEra() - CyGame().getStartEra()
 				if( eraMod < .5 ) :
 					eraMod = .5
 				if maxListPop > 0:
@@ -163,46 +154,16 @@ class BarbCiv:
 					popChance /= self.newWorldChange
 					popChance = min(popChance, self.newWorldMax) 
 
-	#			for i in range(CyMap().getIndexAfterLastArea()) :
-	#				area = CyMap().getArea(i)
-	#				if area.isNone() : continue
-	#				if area.isWater() : continue
-	#				if area.getCitiesPerPlayer(iBarbPlayer) == 0 : continue
-	#				areas.append(area)
-	#
-	#			if areas == []: 
-	#				iChance = 0
-	#			else :
-	#				sortList = [ [area.getID(), area.getCitiesPerPlayer(iBarbPlayer), area.getPopulationPerPlayer(iBarbPlayer)] for area in areas ]
-	#				sortList.sort(cmp=lambda x,y: cmp(x[2], y[2]))
-	#				sortList.sort(cmp=lambda x,y: cmp(x[1], y[1]))
-	#				sortList.reverse()
-	#				
-	#				(pCity, iter) = pBarbPlayer.firstCity(false)
-	#				while(pCity):
-	#					if pCity.area().getID() == sortList[0][0]:
-	#						iCities += 1
-	#						iPopulation += pCity.getPopulation()
-	#					(pCity, iter) = pBarbPlayer.nextCity(iter, False)
-	#
-	#				iChance = ((iCities + (2 * (iTargetNumber - iCurrentNumber))) * iPopulation)*((iTargetNumber * 2) - iHighNumber) - 10
-				
 				if CyGame().isOption(GameOptionTypes.GAMEOPTION_RAGING_BARBARIANS):
 					popChance *= self.iRagingMultiplier
 				if CyGame().isOption(GameOptionTypes.GAMEOPTION_NO_BARBARIANS):
 					popChance = 0
 					
-		#		if iChance != 0:
-		#			print ("Game turn " + str(CyGame().getGameTurn()) + ", BarbChance " + str(iChance) + "#")
-		#		if iChance < 0:
-		#			iChance = 0
 				if( popChance > (CyGame().getSorenRandNum(999,'BarbarianCiv: Check barbs'))) :
 					#if( self.LOG_DEBUG ) : CyInterface().addImmediateMessage("Attempting to reincarnate civ, giving them %d cities"%(len(barbCityTree[maxListIdx])),"")
 					if( self.LOG_DEBUG ) : print("  BC - Population barb roll succeeded, with %d cities, %d pop"%(len(barbCityTree[maxListIdx]),maxListPop))
 					if( self.LOG_DEBUG ) : print("  BC - Current modifiers are: mod %f, ncm %d, gsm %f"%(mod,numCitiesMod,gsm))
-		#			self.createBarbCiv( barbCityTree[maxListIdx] )
-					if len(barbCityTree[maxListIdx]) > 0:				
-		#		if (CyGame().getSorenRandNum(100, "Chosen Plot")+1) < iChance:
+					if len(barbCityTree[maxListIdx]) > 0:
 
 						iNewPlayer = self.getNewID()
 						if iNewPlayer == -1: return
@@ -213,31 +174,25 @@ class BarbCiv:
 								if CyGame().isCivEverActive(iCiv): continue
 								lCiv.append(iCiv)
 						if len(lCiv) == 0:
-							for iCiv in xrange(gc.getNumCivilizationInfos()):
-								if gc.getCivilizationInfo(iCiv).isPlayable(): 
-									pCiv = gc.getPlayer(iCiv)
-									if pCiv.isEverAlive():
-										(civCity, iter) = pCiv.firstCity(False)
-										while (civCity): 
-											if civCity.getLiberationPlayer(False, False)!=-1:
-												lCity.append(civCity)
-											(civCity, iter) = pCiv.nextCity(iter, False)
-										if len(lCity) > 0:
-											pCity = lCity[0]
-											iPotentialCiv = pCity.getLiberationPlayer(False, False)
-											lCiv.append(iPotentialCiv)
-										del lCity[:]
+							for iPlayerX in xrange(gc.getMAX_CIV_PLAYERS()):
+								pCiv = gc.getPlayer(iPlayerX)
+								if pCiv.isEverAlive():
+									(civCity, iter) = pCiv.firstCity(False)
+									while (civCity):
+										iPotentialPlayer = civCity.getLiberationPlayer(False, False)
+										if iPotentialPlayer != -1:
+											lCiv.append(gc.getPlayer(iPotentialPlayer).getCivilizationType())
+											break
+										(civCity, iter) = pCiv.nextCity(iter, False)
 						if len(lCiv) > 0:
 							iNewCiv = lCiv[CyGame().getSorenRandNum(len(lCiv), "Chose Barbarian Civ")]
 						if iNewCiv == -1:
 							for iCiv in xrange(gc.getNumCivilizationInfos()):
-								if CyGame().isCivEverActive(iCiv): continue
 								if gc.getCivilizationInfo(iCiv).isPlayable():
 									lCiv.append(iCiv)
 							if len(lCiv) > 0:
 								iNewCiv = lCiv[CyGame().getSorenRandNum(len(lCiv), "Chose Barbarian Civ")]
 						if iNewCiv == -1: return
-						del lCiv[:]
 
 						iNewLeader = -1
 						lLeader = []
@@ -260,27 +215,8 @@ class BarbCiv:
 		pPlayer = gc.getPlayer(iPlayer)
 		iTeam = pPlayer.getTeam()
 		pTeam = gc.getTeam(iTeam)
-#		areas = []
-#		sortList = []
 
-#		for i in range(CyMap().getIndexAfterLastArea()) :
-#			area = CyMap().getArea(i)
-#			if area.isNone() : continue
-#			if area.isWater() : continue
-#			if area.getCitiesPerPlayer(iBarbPlayer) == 0 : continue
-#			areas.append(area)
-#
-#		if areas == []: return 
-#		else :
-#			sortList = [ [area.getID(), area.getCitiesPerPlayer(iBarbPlayer), area.getPopulationPerPlayer(iBarbPlayer)] for area in areas ]
-#			sortList.sort(cmp=lambda x,y: cmp(x[2], y[2]))
-#			sortList.sort(cmp=lambda x,y: cmp(x[1], y[1]))
-#			sortList.reverse()
-#
-#		(pCity, iter) = pBarbPlayer.firstCity(false)
-		for i,giftCity in enumerate(cityList[0:]) :
-#		while(pCity):
-#			if pCity.area().getID() == sortList[0][0]:
+		for giftCity in cityList:
 			name = pPlayer.getNewCityName()
 			giftCity.GetCy().setName(name,true)
 			pCityPlot = giftCity.GetCy().plot()
@@ -289,14 +225,11 @@ class BarbCiv:
 			if pPlayer.getNumCities() == 1:
 				pCity1.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_PALACE"), 1)
 				pHomeArea = pCity1.area()
-#		(pCity, iter) = pBarbPlayer.nextCity(iter, False)
 
 		iStartGold = pPlayer.getNumCities()*100
 		pPlayer.changeGold(iStartGold)
 
 		iNumCities = pPlayer.getNumCities()
-		print ("NumCities")
-		print (iNumCities)
 		
 		(pUnit, iter) = pBarbPlayer.firstUnit(false)
 		while(pUnit):
@@ -306,37 +239,36 @@ class BarbCiv:
 					iUnitType = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationUnits(pUnit.getUnitClassType())
 					if iUnitType == -1:
 						iUnitType = pUnit.getUnitType()
-					print ("Unit type chosen as ", iUnitType, "translating to ", pUnit.getName())
+					if( self.LOG_DEBUG ) : print ("Unit type chosen as ", iUnitType, "translating to ", pUnit.getName())
 					
-					iCityIter = 0
 					minDistanceIter = 0
-					minDistance = 100
+					minDistance = -1
 					for iCityIter in xrange(iNumCities):
 						pCity = pPlayer.getCity(iCityIter)
 						pCityIterPlot = pCity.plot()
 						iDistanceIter = CyMap().calculatePathDistance(pCityIterPlot,pUnitPlot)
-						if (iDistanceIter < minDistance):
+						if iDistanceIter == -1: continue
+						if (minDistance == -1) or (iDistanceIter < minDistance):
 							minDistanceIter = iCityIter
 							minDistance = iDistanceIter
-					iCityIter = minDistanceIter
 					pCity = pPlayer.getCity(minDistanceIter)
 					pNewUnitPlot = pCity.plot()
 					
 					pNewUnit = pPlayer.initUnit(iUnitType, pNewUnitPlot.getX(), pNewUnitPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
-					print ("Spawned new unit",  pNewUnit.getName(), "in city ", pCity.getName())
+					if( self.LOG_DEBUG ) : print ("Spawned new unit",  pNewUnit.getName(), "in city ", pCity.getName())
 					pNewUnit.convert(pUnit)
 					pUnit.kill(false,iPlayer)
 
 			(pUnit, iter) = pBarbPlayer.nextUnit(iter, false)
-		CyInterface().addImmediateMessage(CyTranslator().getText("TXT_NEW_BARBIE", (pPlayer.getName(),)), "")
+		if self.LOG_BARB_SETTLE:
+			CyInterface().addImmediateMessage(CyTranslator().getText("TXT_NEW_BARBIE", (pPlayer.getName(),)), "")
 
-		## Grant Techs ##
+		## Grant Techs: iTechPercent of the cost per team on the home landmass that knows the tech ##
 		for iTech in xrange(gc.getNumTechInfos()):
 			if pTeam.isHasTech(iTech): continue
 			if pPlayer.canEverResearch(iTech):
 				iCost = pTeam.getResearchCost(iTech)
 				iHas = 0
-				iHasnot = 0
 				if gc.getTeam(gc.getBARBARIAN_TEAM()).isHasTech(iTech):
 					pTeam.changeResearchProgress(iTech, iCost - pTeam.getResearchProgress(iTech), iPlayer)
 					continue
@@ -346,10 +278,8 @@ class BarbCiv:
 						if pTeamX.countNumCitiesByArea(pHomeArea) > 0:
 							if pTeamX.isHasTech(iTech):
 								iHas += 1
-							else:
-								iHasnot += 1
-				if (iHas >= iHasnot) and (iHas > 0):
-					iChange = iCost - pTeam.getResearchProgress(iTech)
+				if iHas > 0:
+					iChange = min(iCost * self.iTechPercent * iHas / 100, iCost - pTeam.getResearchProgress(iTech))
 					pTeam.changeResearchProgress(iTech, iChange, iPlayer)
 	
 		## Grant Culture, Buildings and Units ##
@@ -445,7 +375,6 @@ class BarbCiv:
 	def getNewID(self):
 		for iPlayerX in xrange(gc.getMAX_CIV_PLAYERS()):
 			pPlayerX = gc.getPlayer(iPlayerX)
-			if pPlayerX.isAlive(): continue
 			if pPlayerX.isEverAlive(): continue
 			else:
 				return iPlayerX

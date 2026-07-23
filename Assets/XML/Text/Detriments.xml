@@ -8,6 +8,11 @@
     <German>[ICON_BULLET]Verursacht %s1_detriment_list</German>
   </TEXT>
   <TEXT>
+    <Tag>TXT_KEY_IMMUNE_TO_DETRIMENTS</Tag>
+    <English>[ICON_BULLET]Unaffected by %s1_detriment_list</English>
+    <German>[ICON_BULLET]Nicht betroffen von %s1_detriment_list</German>
+  </TEXT>
+  <TEXT>
     <Tag>TXT_KEY_DETRIMENT_INFLICTED_BY</Tag>
     <English>Inflicted By</English>
     <German>Verursacht durch</German>

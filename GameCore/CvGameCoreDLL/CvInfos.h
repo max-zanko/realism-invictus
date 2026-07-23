@@ -1350,6 +1350,9 @@ public:
 	int getNumPrereqAndBonuses() const; // Exposed to Python
 	int getNumPrereqOrBonuses() const; // Exposed to Python
 	// MOD - END - Advanced Unit Prerequisites
+	// MOD - START - RI - Detriment immunity
+	int getNumDetrimentImmuneTypes() const; // Exposed to Python
+	// MOD - END - RI - Detriment immunity
 	// MOD - START - Relation Caching
 	int getNumRelatedReligions() const; // Exposed to Python
 	int getNumRelatedCivics() const; // Exposed to Python
@@ -1438,6 +1441,10 @@ public:
 	int getPrereqAndBonuses(int i) const; // Exposed to Python
 	int getPrereqOrBonuses(int i) const; // Exposed to Python
 	// MOD - END - Advanced Unit Prerequisites
+	// MOD - START - RI - Detriment immunity
+	int getDetrimentImmuneTypes(int i) const; // Exposed to Python
+	bool isDetrimentImmune(DetrimentTypes eDetriment) const;
+	// MOD - END - RI - Detriment immunity
 	int getProductionTraits(int i) const;				// Exposed to Python
 	int getFlavorValue(int i) const;				// Exposed to Python
 	int getTerrainAttackModifier(int i) const;				// Exposed to Python
@@ -1635,6 +1642,9 @@ protected:
 	int m_iNumPrereqAndBonuses;
 	int m_iNumPrereqOrBonuses;
 	// MOD - END - Advanced Unit Prerequisites
+	// MOD - START - RI - Detriment immunity
+	int m_iNumDetrimentImmuneTypes;
+	// MOD - END - RI - Detriment immunity
 	// MOD - START - Relation Caching
 	int m_iNumRelatedReligions;
 	int m_iNumRelatedCivics;
@@ -1722,6 +1732,9 @@ protected:
 	int* m_piPrereqAndBonuses;
 	int* m_piPrereqOrBonuses;
 	// MOD - END - Advanced Unit Prerequisites
+	// MOD - START - RI - Detriment immunity
+	int* m_piDetrimentImmuneTypes;
+	// MOD - END - RI - Detriment immunity
 	int* m_piProductionTraits;
 	int* m_piFlavorValue;
 	int* m_piTerrainAttackModifier;

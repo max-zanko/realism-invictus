@@ -10881,6 +10881,32 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	}
 	// MOD - END - Detriments
 
+	// MOD - START - RI - Detriment immunity
+	szTempBuffer.clear();
+	bFirst = true;
+	for (int iI = 0; iI < kUnit.getNumDetrimentImmuneTypes(); iI++)
+	{
+		DetrimentTypes eDetrimentType = (DetrimentTypes)kUnit.getDetrimentImmuneTypes(iI);
+
+		if (bFirst)
+		{
+			bFirst = false;
+		}
+		else
+		{
+			szTempBuffer += L", ";
+		}
+
+		szTempBuffer += CvWString::format(L"<link=literal>%s</link>", GC.getDetrimentInfo(eDetrimentType).getDescription());
+	}
+
+	if (!bFirst)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_IMMUNE_TO_DETRIMENTS", szTempBuffer.GetCString()));
+	}
+	// MOD - END - RI - Detriment immunity
+
 	if (kUnit.getCargoSpace() > 0)
 	{
 		szBuffer.append(NEWLINE);
