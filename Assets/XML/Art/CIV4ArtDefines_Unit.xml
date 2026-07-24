@@ -28278,7 +28278,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LC_Chariot_Africa/Chariot_African.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LC_Chariot_Africa/Chariot_African_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LC_Chariot_Africa/Chariot_African.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -36865,7 +36865,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LC_Elephant_Africa/warelephant.nif</NIF>
 			<KFM>Art/Units/WarElephant/WarElephant.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LC_Elephant_Africa/warelephant_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LC_Elephant_Africa/warelephant.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/WarElephantShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -40701,7 +40701,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LS_Cannon_Nap_Africa/American Foot.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LS_Cannon_Nap_Africa/American Foot_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LS_Cannon_Nap_Africa/American Foot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -81996,7 +81996,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LN_Settler_Africa/Settler_Female.nif</NIF>
 			<KFM>Art/Units/Settler/Settler_Female.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Settler_Africa/Settler_Female_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Settler_Africa/Settler_Female.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -82289,7 +82289,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LN_Settler_Africa/Settler_Female.nif</NIF>
 			<KFM>Art/Units/Settler/Settler_Female.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Settler_Africa/Settler_Female_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Settler_Africa/Settler_Female.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -82463,7 +82463,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LN_Settler_Africa/Settler_Child.nif</NIF>
 			<KFM>Art/Units/Settler/Settler_Child.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Settler_Africa/Settler_Child_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LN_Settler_Africa/Settler_Child.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -95643,7 +95643,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LI_Inf_WW2_Africa/african_infantry.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Inf_WW2_Africa/african_infantry_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Inf_WW2_Africa/african_infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -107661,7 +107661,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LN_Scientist_Arabia/GreatScientistAncient.nif</NIF>
 			<KFM>Art/Units/Unique/Arabia/LN_Scientist_Arabia/GreatScientistAncient.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LN_Scientist_Arabia/GreatScientistAncient_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LN_Scientist_Arabia/GreatScientistAncient.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -107901,7 +107901,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LN_Merchant_Arabia/greatmerchantancient.nif</NIF>
 			<KFM>Art/Units/GreatPeople/Merchant/GreatMerchantAncient.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LN_Merchant_Arabia/greatmerchantancient_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LN_Merchant_Arabia/greatmerchantancient.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/GreatMerchantShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -108045,7 +108045,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Arabia/LN_Merchant_Mod_Arabia/ModernMerchant.nif</NIF>
 			<KFM>Art/Units/GreatPeople/ModernMerchant/ModernMerchant.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Arabia/LN_Merchant_Mod_Arabia/ModernMerchant_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Arabia/LN_Merchant_Mod_Arabia/ModernMerchant.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

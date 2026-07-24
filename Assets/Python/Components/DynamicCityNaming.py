@@ -2397,9 +2397,6 @@ def selectCityName(argsList):
 	# There is an issue that this is get called not only on city founding, but on acquiring a city too (conquest, flip, diplomatic)
 	# Thus whenever a leader with a city list in the dictionary acquires a city, it takes out the next possible city from the list unnecessarily
 	# As a solution we pass this function here whenever there was already a city on the plot
-	## what about city renaming manually?
-#	if
-#		return ""
 
 	# I think leader identification shouldn't be based on the leader's name, as it might cause issues if it has accents or when using different language for the mod
 	# Could go for leader IDs, but that's hard to get from the huge XML file, and also hard to adapt after a change as it's directly based on the order there
@@ -2407,20 +2404,16 @@ def selectCityName(argsList):
 	pPlayer = gc.getPlayer(iPlayer)
 	pLeader = gc.getLeaderHeadInfo( pPlayer.getLeaderType() )
 	LeaderPath = pLeader.getLeaderHead()
-#	print ("LeaderPath", LeaderPath)
 
 	# Much easier this way after all
 	LeaderType = gc.getLeaderHeadInfo(pPlayer.getLeaderType()).getType()
-#	print ("DCN LeaderType", LeaderType)
 	
 	# checks if the leader has any entries in the pool
 	if (LeaderType in dLeaderCities.keys()):
 		# choose which is the highest available priority among the available cities
 		for tCity in dLeaderCities[LeaderType]:
 			sCityName, iPriority, sVariety = tCity
-			#print ("sCityName", sCityName)
 			sCityName = unicode(sCityName, 'utf-8')
-			#print ("sCityName", sCityName)
 			if isCityNameValid(sCityName):
 				if (iPriority > iHighestPriority):
 					iHighestPriority = iPriority
@@ -2431,11 +2424,9 @@ def selectCityName(argsList):
 			if (iPriority == iHighestPriority):
 				if isCityNameValid(sCityName):
 					SelectionList.append(sCityName)
-#					print ("sCityName", sCityName)
 
 	# aborts if no cities are available for the leader, so the vanilla naming method will be used
 	if len(SelectionList) == 0:
-		print "DCN: No eligible cities found for " + LeaderType + ". Standard city naming system used."
 		return ""
 
 	# otherwise choose a random city from the selection list
@@ -2449,7 +2440,7 @@ def selectCityName(argsList):
 			sCityName = unicode(sCityName, 'utf-8')
 			if (sCityName == sChosenCityName):
 				# if there are variety names, add all of them to the used list in StoredData
-				if (sVariety != -1):
+				if (sVariety != "-1"):
 					if (sVariety in dVarietyNames.keys()):
 						for tVarietyName in dVarietyNames[sVariety]:
 							sName, sCiv = tVarietyName
@@ -2461,17 +2452,10 @@ def selectCityName(argsList):
 
 		# update the used city name list in the StoredData with the main name
 		addCityToUsedList(sChosenCityName)
-		#print ("lUsedCityNames",lUsedCityNames)
 
 		# final output name
 		sChosenCityName = getOutputEncoding(sChosenCityName)
 
-#		print ""
-#		print "DYNAMIC CITY NAMES"
-#		print "Priority: " + str(iHighestPriority)
-#		print "Candidates: " + str(SelectionList)
-#		print sChosenCityName + " founded by " + LeaderType
-#		print unicode(sChosenCityName, 'utf-8')
 
 		return unicode(sChosenCityName, 'utf-8')
 
@@ -2479,13 +2463,9 @@ def selectCityName(argsList):
 def renameVarietyCity(pCity, iNewOwner):
 	'Renames city to a variety name when owner changes'
 	oldname = pCity.getName()
-	#print ("oldname", oldname)
 	newname = ""
 	NewOwnerCivName = gc.getCivilizationInfo(gc.getPlayer(iNewOwner).getCivilizationType()).getType()
 	NewOwnerLeaderName = gc.getLeaderHeadInfo(gc.getPlayer(iNewOwner).getLeaderType()).getType()
-	#print ("NewOwnerCivName", NewOwnerCivName)
-	#print ("NewOwnerLeaderName", NewOwnerLeaderName)
-#	bCheckedVariety = False
 
 	# first we check if the chosen name is in any of the cities' variety lists for the given leader
 	# this is much quicker than the other loop below, so we will probably save some time when most leader lists are ready
@@ -2495,7 +2475,7 @@ def renameVarietyCity(pCity, iNewOwner):
 				sCityName, iPriority, sVariety = tCity
 				sCityName = unicode(sCityName, 'utf-8')
 				# if there are variety names, check if it has the original name on it
-				if (sVariety != -1):
+				if (sVariety != "-1"):
 					if (sVariety in dVarietyNames.keys()):
 						for tVarietyName in dVarietyNames[sVariety]:
 							sName, sKey = tVarietyName
@@ -2516,44 +2496,6 @@ def renameVarietyCity(pCity, iNewOwner):
 			# if we already checked the correct leader, no need to continue
 			break
 
-#	for tLeader in dLeaderCities.keys():
-#		for tCity in dLeaderCities[tLeader]:
-#			sCityName, iPriority, sVariety = tCity
-#			sCityName = unicode(sCityName, 'utf-8')
-#			if (sCityName == oldname):
-#				# if there are variety names, check if it has one for the given leader or civ
-#				if (sVariety != -1):
-#					if (sVariety in dVarietyNames.keys()):
-#						# first check for a fitting leader
-#						for tVarietyName in dVarietyNames[sVariety]:
-#							sName, sKey = tVarietyName
-#							sName = unicode(sName, 'utf-8')
-#							if (NewOwnerLeaderName == sKey):
-#								newname = sName
-#							# add all the variety names to the used name list here - needed somewhere, as the city might have been founded with the vanilla method
-#							addCityToUsedList(sName)
-#						# if no leader available, then check for a fitting civ
-#						if (newname == ""):
-#							for tVarietyName in dVarietyNames[sVariety]:
-#								sName, sKey = tVarietyName
-#								sName = unicode(sName, 'utf-8')
-#								if (NewOwnerCivName == sKey):
-#									newname = sName
-#									break
-#						# if it does not have a special name associated to the given leader or civ, use the default name
-#						if (newname == ""):
-#							for tVarietyName in dVarietyNames[sVariety]:
-#								sName, sKey = tVarietyName
-#								sName = unicode(sName, 'utf-8')
-#								if (sKey == 'DEFAULT'):
-#									newname = sName
-#									break
-#				# if we already found and checked a city name, no need to continue the loop
-#				bCheckedVariety = True
-#				break
-#		# if we already found and checked a city name, no need to continue the loop
-#		if bCheckedVariety:
-#			break
 
 	# if we didn't find a good name, run through all the variety lists separately
 	# needed, because we can have city names only on the variety lists (so they are only renames for a given leader, he/she cannot found the city)
@@ -2596,12 +2538,10 @@ def renameVarietyCity(pCity, iNewOwner):
 
 	# add the old name to the used name list as well - just in case, maybe it was founded with the vanilla method
 	addCityToUsedList(oldname)
-	#print ("lUsedCityNames",lUsedCityNames)
 
 	# if there is an actual variety name for the leader/civ, add that one
 	if newname != "" and oldname != newname:
 		pCity.setName(newname, False)
-		print "DCN: " + oldname + " was renamed to " + newname
 		# interface message for the human player
 		for iPlayer in range (gc.getMAX_PLAYERS()):
 			pPlayer = gc.getPlayer(iPlayer)
@@ -2612,27 +2552,16 @@ def renameVarietyCity(pCity, iNewOwner):
 
 def addCityToUsedList(sBannedName):
 	'Adds the given city name to the list of used city names if not already on it'
-	bIsOnList = False
 	lCurrentList = sd.getUsedCityNames()
-#	print ("DCN: lCurrentList", lCurrentList)
 
 	# checks if it's already on the list
 	for sName in lCurrentList:
 		if (sBannedName == sName):
-			bIsOnList = True
-			break
+			return
 
-	# adds if it's not
-	if not bIsOnList:
-		lUsedCityNames = sd.getUsedCityNames()
-		lUsedCityNames.append(sBannedName)
-		sd.setUsedCityNames(lUsedCityNames)
-		print ("DCN: new name on lUsedCityNames", sBannedName)
-	else:
-		print ("DCN: name was already on lUsedCityNames", sBannedName)
-
-	lUsedCityNames = sd.getUsedCityNames()
-#	print ("DCN: lUsedCityNames", lUsedCityNames)
+	# adds it if it wasn't
+	lCurrentList.append(sBannedName)
+	sd.setUsedCityNames(lCurrentList)
 
 
 def isCityNameValid(sCityName):
@@ -2646,7 +2575,6 @@ def isCityNameValid(sCityName):
 			for pLoopCity in apCityList:
 				pCity = pLoopCity.GetCy()
 				sLoopCityName = pCity.getName()
-				#print ("sLoopCityName", sLoopCityName)
 				if (sLoopCityName == sCityName):
 					bCityNameValid = False
 					break
@@ -2655,30 +2583,25 @@ def isCityNameValid(sCityName):
 	'Checks if the potential name was already used before, from any of the leader-specific lists'
 	if bCityNameValid:
 		for sUsedCityName in sd.getUsedCityNames():
-			#print ("sUsedCityName", sUsedCityName)
 			if (sUsedCityName == sCityName):
 				bCityNameValid = False
-				#print ("sUsedCityName", sUsedCityName)
 				break
-	#print ("bCityNameValid", bCityNameValid)
 	return bCityNameValid
 
 
 def removeNewCityName(cityName):
 	'The new name is effectively removed from all leader-specific lists when a city is renamed'
 	sNewName = cityName
-	#print ("sNewName: ", sNewName)
 	bCheckedVariety = False
 
 	# check if the chosen name is in a variety list
 	for tLeader in dLeaderCities.keys():
 		for tCity in dLeaderCities[tLeader]:
 			sCityName, iPriority, sVariety = tCity
-			#print sCityName
 			sCityName = unicode(sCityName, 'utf-8')
 			if (sCityName == sNewName):
 				# if there are variety names, add all of them to the used list in StoredData
-				if (sVariety != -1):
+				if (sVariety != "-1"):
 					if (sVariety in dVarietyNames.keys()):
 						for tVarietyName in dVarietyNames[sVariety]:
 							sName, sCiv = tVarietyName
@@ -2694,17 +2617,6 @@ def removeNewCityName(cityName):
 
 	# add the main new name to the used name list in the StoredData, in case there are no variety names
 	addCityToUsedList(sNewName)
-	#print ("lUsedCityNames: ", lUsedCityNames)
-
-
-def removeCityName(szCityName):
-	'Checks all leader lists, removes the chosen city name from all of them'
-	'We look through all leader lists, to avoid all potential issues with renames'
-	for key, info in dLeaderCities.iteritems():
-		info = [item for item in info if item[0].decode('utf-8') != szCityName]
-		print info
-		dLeaderCities[key] = info
-	print dLeaderCities
 
 
 def getOutputEncoding(string):

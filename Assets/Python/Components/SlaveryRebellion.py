@@ -70,11 +70,12 @@ def onCityDoTurn(argsList):
 		if (not pCity.isHasBuilding(iManor)):
 			return
 
-	# Find the barbarian player
-	iBarbPlayer = gc.getBARBARIAN_PLAYER()
-	if (iBarbPlayer <= 0):
+	# Rebels are barbarian units, so don't spawn them when barbarians are switched off
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_BARBARIANS):
 		return
 
+	# Find the barbarian player
+	iBarbPlayer = gc.getBARBARIAN_PLAYER()
 	pBarbPlayer = gc.getPlayer(iBarbPlayer)
 
 	# Determine the maximum number of units that would rebel in this city
@@ -94,13 +95,13 @@ def onCityDoTurn(argsList):
 		iGladiatorClass = gc.getInfoTypeForString("BUILDINGCLASS_GLADIATOR_SCHOOL")
 		iGladiator = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationBuildings(iGladiatorClass)
 		if (pCity.isHasBuilding(iMarket)):
-			iRebellionChance = 30 # Out of 1000 (1.0% chance with slavery and slave market)
+			iRebellionChance = 30 # Out of 3000 (1.0% chance with slavery and slave market)
 		else:
-			iRebellionChance = 15 # Out of 1000 (0.5% chance without slave market)
+			iRebellionChance = 15 # Out of 3000 (0.5% chance without slave market)
 		if (pCity.isHasBuilding(iGladiator)):
 			iRebellionChance *= 2
 	else:
-		iRebellionChance = 15 # Out of 1000 (0.5% chance with serfdom and manor)
+		iRebellionChance = 15 # Out of 3000 (0.5% chance with serfdom and manor)
 
 	iRand = gc.getGame().getSorenRandNum(3000, "Rebellion possibility")
 	if (iRand > iRebellionChance):
@@ -212,13 +213,6 @@ def onCityDoTurn(argsList):
 		
 		# Report the rebellion
 	CyInterface().addMessage(iPlayer, true, gc.getEVENT_MESSAGE_TIME(), szRebellionMessage, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iUnitType).getButton(), gc.getInfoTypeForString("COLOR_RED"), iSpawnPlotX, iSpawnPlotY, true, true)
-		
-		# Determine unit AI
-		#iRandAttackCityAI = gc.getGame().getSorenRandNum(100, "Chance of UNITAI_ATTACK_CITY rebellion unit")
-		#if (iRandAttackCityAI > 10):
-		#	iUnitAI = UnitAITypes.UNITAI_ATTACK_CITY # 90% chance of attack city AI
-		#else:
-		#	iUnitAI = UnitAITypes.UNITAI_PILLAGE		
 
 
 def onCombatResult(argsList):
@@ -238,8 +232,6 @@ def onCombatResult(argsList):
 	if pWinner.isCivic(gc.getInfoTypeForString("CIVIC_SLAVERY")):
 		# Losing unit must be a land unit
 		if (pLosingUnit.getDomainType() == DomainTypes.DOMAIN_LAND):
-			# Losing unit must not be barbarian
-			#if (not pLosingUnit.isBarbarian()):
 			# Losing unit must be capturable
 			if (not pLosingUnit.isNoCapture()):
 				# Losing unit must not be captured normally
@@ -317,15 +309,14 @@ def onCombatResult(argsList):
 						pWinner.initUnit(iSlaveUnitType, pWinningUnit.getX(), pWinningUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
 
 def onEndPlayerTurn(argsList):
-	'Called at the beginning of a players turn'
+	'Called at the end of a players turn'
 	iGameTurn, iPlayer = argsList
 	pPlayer = gc.getPlayer(iPlayer)
 
 	if not pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_SLAVERY")):
 		if pPlayer.isAnarchy() == False:
-			# Change slaves to workers for human players
-			# Change slaves to revolting slaves for barbarians
-			# 50% possibility
+			# When Slavery is dropped, slaves are freed on the owner's turn:
+			# barbarians turn all of them into rebels; other players free ~20% each turn as Workers, the rest are simply released
 			# Added by Mexico 11.12.2006
 
 			unitList = PyPlayer(iPlayer).getUnitList()
@@ -357,7 +348,7 @@ def onEndPlayerTurn(argsList):
 								pPlayer.initUnit(iReplacementUnitType, pUnit.getX(), pUnit.getY(), UnitAITypes.UNITAI_WORKER,DirectionTypes.NO_DIRECTION)
 
 						# Kill the old unit
-						pUnit.kill(False, 0)
+						pUnit.kill(False, PlayerTypes.NO_PLAYER)
 
 def selectSlaveRebel(pPlayer):
 	AncientTech = gc.getInfoTypeForString("TECH_WEAPON_SMITHING")
@@ -609,7 +600,11 @@ def selectPeasantRebel(pPlayer):
 		iPeasantRebel = gc.getInfoTypeForString("UNITCLASS_IRREGULARS")
 	else:
 		iPeasantRebel = gc.getInfoTypeForString("UNITCLASS_LEVY")
-	return gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationUnits(iPeasantRebel)
+	iUnit = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationUnits(iPeasantRebel)
+	if iUnit == -1:
+		# This civ has no unit for the tech-appropriate class; fall back to the Levy class's default unit
+		iUnit = gc.getUnitClassInfo(gc.getInfoTypeForString("UNITCLASS_LEVY")).getDefaultUnitIndex()
+	return iUnit
 
 
 def selectWorker(pPlayer):

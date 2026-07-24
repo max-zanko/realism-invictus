@@ -2638,6 +2638,8 @@ class DynamicCivNaming:
 		
 		if sFlag[24:28] == str("euro"):	
 			if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_DYNAMIC_CIV_NAMES):
+				iCiv = pPlayer.getCivilizationType()
+				CivInfo = gc.getCivilizationInfo(iCiv)
 				sFlag = CivInfo.getFlagTexture()
 				pPlayer.setFlagDecal(sFlag, true)
 				pPlayer.setWhiteFlag(true)
@@ -2790,7 +2792,6 @@ class DynamicCivNaming:
 						iCivCounter += 1
 
 				if iCivCounter == 1:							## If it's the second civ of its type 
-					print ("Second Civ Initiated")
 					iPlayerY = -1
 					bVassal = False
 					for iPlayerX in xrange(0,iPlayer):
@@ -2807,14 +2808,11 @@ class DynamicCivNaming:
 								bVassal = True
 							
 					if iPlayerY > -1:	
-						print ("Second Civ Player Found")
 						pPlayerY = gc.getPlayer(iPlayerY)
 						iCivY = pPlayerY.getCivilizationType()
 						CivInfoY = gc.getCivilizationInfo(iCivY)
 						sDescY = str(pPlayerY.getCivilizationDescription(1))
 						sFlagY = pPlayerY.getFlagDecal()
-						print (sDesc)
-						print (sDescY)
 						if bVassal == True:
 							sDesc = "Free " + sDesc
 							sShort = "Free " + sShort
@@ -2851,13 +2849,11 @@ class DynamicCivNaming:
 									sAdj = "North " + sAdj
 
 				elif iCivCounter == 2:						## If there is already more than one
-					print ("Third Civ Initiated")
 					sDesc = "New " + sDesc
 					sShort = "New " + sShort
 					sAdj = "New " + sAdj
 					
 				elif iCivCounter > 2:
-					print ("Nth Civ Initiated")
 					sDesc = str(iCivCounter+1) + "th " + sDesc
 					sShort = str(iCivCounter+1) + "th " + sShort
 					sAdj = str(iCivCounter+1) + "th " + sAdj
@@ -2888,7 +2884,6 @@ class DynamicCivNaming:
 						iCivCounter += 1
 				
 				if iCivCounter == 1:							## If it's the second civ of its type 
-					print ("Second Civ Flag Initiated")
 					iPlayerY = -1
 					for iPlayerX in xrange(0,iPlayer):
 						pPlayerX = gc.getPlayer(iPlayerX)
@@ -2900,7 +2895,6 @@ class DynamicCivNaming:
 						sCivX = CivInfoX.getType()
 						if sCiv == sCivX:
 							iPlayerY = iPlayerX
-							return 
 					if iPlayerY > -1:	
 						pPlayerY = gc.getPlayer(iPlayerY)
 						sFlagY = pPlayerY.getFlagDecal()
@@ -2917,14 +2911,11 @@ class DynamicCivNaming:
 			lNewName[6] = 1
 		
 		if (iCivCounter == 1) and (str(sFlagY) == str(sFlag)):
-			print ("Second Civ Flag Created")
 			sFlag = sFlag[:-7] + "gen.dds"
 			gc.getPlayer(iPlayer).setWhiteFlag(false)
 			lNewName[6] = 2
 		elif iCivCounter > 1:
-			print ("Third or More Civ Flag Created")
 			sFlag = sFlag[:-7] + "gen.dds"
-			print (str(sFlag))
 			gc.getPlayer(iPlayer).setWhiteFlag(false)
 			lNewName[6] = 2
 			

@@ -34,18 +34,15 @@ def getCivNameAndVersion():
 
 
 # --- SVN revision tracking ---
-# Requires svn:keywords = Revision to be set on THIS file (TortoiseSVN -> Properties).
-# Unexpanded in a fresh edit ("$Rev$"); SVN expands it to "$Rev$" on commit/update.
-# The DLL reads getRevisionInt() once per session (CvGame::cacheCurrentRevision).
-svnRevisionRaw = "$Rev$"
-
-def _parseSvnKeyword(s):
-	s = s.replace("$", "").strip()        # "Rev: 12345"  or  "Rev"
-	if ":" in s:
-		return s.split(":", 1)[1].strip() # "12345"
-	return "unknown"
-
-svnRevision = _parseSvnKeyword(svnRevisionRaw)
+# svnrev_stamp.py is rewritten by the Start-Commit hook (Tools/stamp_next_rev.py) to the
+# revision THIS commit will become, then committed with it, so testers receive the right
+# number on 'svn update'. It is versioned (travels over the wire); absent on non-SVN
+# installs, where getRevision() -> "unknown".
+try:
+	import svnrev_stamp
+	svnRevision = str(svnrev_stamp.REV)
+except:
+	svnRevision = "unknown"
 
 def getRevision():
 	return svnRevision

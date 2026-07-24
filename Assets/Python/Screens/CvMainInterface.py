@@ -1143,7 +1143,8 @@ class CvMainInterface:
 		screen.hide( "TurnLogButton" )
 ## Revolutions ##
 		if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
-			screen.setImageButton("RevolutionsButton", "Art/Interface/MainScreen/GeneralTracker.dds", iBtnX + 35 + iBtnAdvance, iBtnY - 3, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_PYTHON, 7474, -1)
+			screen.setImageButton("RevolutionsButton", "", iBtnX + 35 + iBtnAdvance, iBtnY - 3, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_PYTHON, 7474, -1)
+			screen.setStyle("RevolutionsButton", "Button_HUDTrackerRevolutions_Style")   # MOD - RI - separatism button: icon + mouseover rollover via HUD_BTS_icons.tga col 3 (matches advisor buttons)
 			screen.hide("RevolutionsButton" )
 ## Revolutions ##
 # MOD - START - No Corporations
