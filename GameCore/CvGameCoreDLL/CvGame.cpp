@@ -7969,6 +7969,24 @@ void CvGame::createBarbarianCombatUnits(CvArea* pArea, const std::vector<UnitTyp
 	
 	CvPlayer& kPlayer = GET_PLAYER(BARBARIAN_PLAYER);
 
+	// MOD - START - RI - No mounted barbs without horses
+	// Don't let mounted (horse) barbarians spawn on a landmass that has no horse resource.
+	// getNumBonuses is a live per-area count of physically-placed bonuses, so no extra state is needed.
+	bool bBlockMounted = false;
+	UnitCombatTypes eMounted = NO_UNITCOMBAT;
+	UnitCombatTypes eMountedLight = NO_UNITCOMBAT;
+	if (!pArea->isWater())
+	{
+		BonusTypes eHorse = (BonusTypes)GC.getInfoTypeForString("BONUS_HORSE");
+		if (eHorse != NO_BONUS && pArea->getNumBonuses(eHorse) == 0)
+		{
+			bBlockMounted = true;
+			eMounted = (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_MOUNTED");
+			eMountedLight = (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_MOUNTED_LIGHT");
+		}
+	}
+	// MOD - END - RI - No mounted barbs without horses
+
 	for (int iI = 0; iI < iNeededBarbs; iI++)
 	{
 		CvPlot* pPlot = GC.getMapINLINE().syncRandPlot((RANDPLOT_NOT_VISIBLE_TO_CIV | RANDPLOT_ADJACENT_LAND | RANDPLOT_PASSIBLE), pArea->getID(), GC.getDefineINT("MIN_BARBARIAN_STARTING_DISTANCE"));
@@ -7994,6 +8012,17 @@ void CvGame::createBarbarianCombatUnits(CvArea* pArea, const std::vector<UnitTyp
 			{
 				continue;
 			}
+
+			// MOD - START - RI - No mounted barbs without horses
+			if (bBlockMounted)
+			{
+				UnitCombatTypes eUnitCombat = (UnitCombatTypes)kLoopUnit.getUnitCombatType();
+				if (eUnitCombat == eMounted || eUnitCombat == eMountedLight)
+				{
+					continue;
+				}
+			}
+			// MOD - END - RI - No mounted barbs without horses
 
 			if (!kPlayer.canTrain(eLoopUnit))
 			{

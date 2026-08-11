@@ -1,4 +1,5 @@
 from CvPythonExtensions import *
+import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -140,6 +141,7 @@ class WBProjectScreen:
 			if iCount == 0:
 				sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
 			screen.setTableText("WBProject", iColumn, iRow, "<font=3>" + sColor + sText + "</font></color>", Info.getButton(), WidgetTypes.WIDGET_PYTHON, 6785, item[1], CvUtil.FONT_LEFT_JUSTIFY )
+		RIUIScale.applyTableRowHeight(screen, "WBProject")
 
 	def handleInput (self, inputClass):
 		screen = CyGInterfaceScreen( "WBProjectScreen", CvScreenEnums.WB_PROJECT)

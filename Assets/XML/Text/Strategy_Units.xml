@@ -3772,7 +3772,7 @@ Higher mobility allows this unit to keep up with faster units in the field or qu
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GLADIATOR_STRATEGY</Tag>
-		<English>[NEWLINE][TAB][COLOR_UNIT_TEXT]Famous Gladiators[COLOR_REVERT] can establish [COLOR_BUILDING_TEXT]Gladiator Schools[COLOR_REVERT] in your cities.</English>
+		<English>[NEWLINE][TAB][COLOR_UNIT_TEXT]Famous Gladiators[COLOR_REVERT] can establish [COLOR_BUILDING_TEXT]Gladiator Schools[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Bread and Circuses[COLOR_REVERT] in your cities.</English>
 		<German> Not translated. </German>
 	</TEXT>		
 	<TEXT>

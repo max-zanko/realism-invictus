@@ -3,6 +3,7 @@
 
 import CvUtil
 from CvPythonExtensions import *
+import RIUIScale
 
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
@@ -168,7 +169,7 @@ class CvDawnOfMan:
 		self.Text_BoxText = CyGameTextMgr().parseCivInfos(self.player.getCivilizationType(), True)
 		
 		#screen.addMultilineText( "HeaderText4", self.Text_BoxText, self.X_STATS_TEXT, self.Y_STATS_TEXT+30+self.H_RELIGION, self.W_STATS_TEXT - (self.iMarginSpace * 3), self.H_STATS_TEXT - (self.iMarginSpace * 4), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-		screen.addMultilineText( "HeaderText4", self.Text_BoxText, self.X_STATS_TEXT, self.Y_STATS_TEXT+30+rel_ofset, self.W_STATS_TEXT - (self.iMarginSpace * 4), self.H_LEADER_ICON - (self.iMarginSpace * 4) - 30 - rel_ofset, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
+		screen.addMultilineText( "HeaderText4", self.Text_BoxText, self.X_STATS_TEXT, self.Y_STATS_TEXT+30+rel_ofset, self.W_STATS_TEXT - (self.iMarginSpace * 4), (self.H_HEADER_PANEL - 30) - (self.iMarginSpace * 4) - 30 - rel_ofset, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
 							
 		# Fancy icon things
 		screen.addDDSGFC( "IconLeft", ArtFileMgr.getCivilizationArtInfo(gc.getCivilizationInfo(self.player.getCivilizationType()).getArtDefineTag()).getButton(), self.X_FANCY_ICON1 , self.Y_FANCY_ICON , self.WH_FANCY_ICON, self.WH_FANCY_ICON, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, self.player.getCivilizationType(), -1 )
@@ -176,8 +177,11 @@ class CvDawnOfMan:
 		
 		# Main Body text
 		szDawnTitle = u"<font=3>" + localText.getText("TXT_KEY_DAWN_OF_MAN_SCREEN_TITLE", ()).upper() + u"</font>"
+		iDawnTitleY = self.Y_TEXT_PANEL + 15
+		if RIUIScale.isLarge():
+			iDawnTitleY -= 3   # MOD - RI - UI scaling (#1): the larger title sits a touch low; lift it a couple px (Normal unchanged)
 		screen.setLabel("DawnTitle", "Background", szDawnTitle, CvUtil.FONT_CENTER_JUSTIFY,
-				self.X_TEXT_PANEL + (self.W_TEXT_PANEL / 2), self.Y_TEXT_PANEL + 15, -2.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				self.X_TEXT_PANEL + (self.W_TEXT_PANEL / 2), iDawnTitleY, -2.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		bodyString = localText.getText("TXT_KEY_DAWN_OF_MAN_TEXT", (CyGameTextMgr().getTimeStr(gc.getGame().getGameTurn(), false), self.player.getCivilizationAdjectiveKey(), self.player.getNameKey()))
 ## Leader Unique DOM Map Specific ##
 		sLeader = gc.getLeaderHeadInfo(self.player.getLeaderType()).getType()[7:]
@@ -223,12 +227,13 @@ class CvDawnOfMan:
 		self.W_RELIGION = 425
 		self.H_RELIGION = 80
 
-		self.W_MAIN_PANEL = 750 # Was 550
-		
+		self.W_MAIN_PANEL = 750 # Was 550  (width left unscaled: scaling it shifted the header/flag centering off at Large; height scaling below is what fixes the text clipping)
+
 		if self.H_SCREEN > 900:
-			self.H_MAIN_PANEL = 600
+			iBaseMainH = 600
 		else:
-			self.H_MAIN_PANEL = 525
+			iBaseMainH = 525
+		self.H_MAIN_PANEL = RIUIScale.scale(iBaseMainH)   # MOD - RI - UI scaling (#1): grow the panel height for the story text
 		self.X_MAIN_PANEL = (self.W_SCREEN/2) - (self.W_MAIN_PANEL/2)# Was 250
 		
 		self.Y_MAIN_PANEL = 70
@@ -242,10 +247,13 @@ class CvDawnOfMan:
 		
 		self.X_LEADER_ICON = self.X_HEADER_PANEL + self.iMarginSpace
 		self.Y_LEADER_ICON = self.Y_HEADER_PANEL + self.iMarginSpace
-		self.H_LEADER_ICON = self.H_HEADER_PANEL - (15 * 2)#140
+		# MOD - RI - UI scaling (#1): keep the portrait Normal-sized (from the UNSCALED header height) so the flags/name/stats
+		# X-positions stay put -> header stays centered and the stats text doesn't overflow the right border at Large.
+		iBaseHeaderH = int(iBaseMainH * (2.0 / 5.0)) + 60
+		self.H_LEADER_ICON = iBaseHeaderH - (15 * 2)#140
 		self.W_LEADER_ICON = int(self.H_LEADER_ICON / 1.272727)#110
-		
-		
+
+
 		self.WH_FANCY_ICON = 64
 		self.X_FANCY_ICON1 = self.X_LEADER_ICON + self.W_LEADER_ICON + self.iMarginSpace
 		self.X_FANCY_ICON2 = self.X_LEADER_ICON + (self.W_HEADER_PANEL - (self.iMarginSpace * 2) - self.WH_FANCY_ICON) # Was 430

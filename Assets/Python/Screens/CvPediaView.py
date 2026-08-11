@@ -2,6 +2,7 @@
 ## Copyright Firaxis Games 2005
 
 from CvPythonExtensions import *
+import RIUIScale
 import CvUtil
 import FontUtil
 
@@ -295,6 +296,7 @@ class CvPediaView(CvPediaScreen):
 		timer.log("filtering and sorting").start()
 		
 		screen.setTableNumRows(self.ITEM_PANEL_ID, len(self.visibleItems))
+		RIUIScale.applyTableRowHeight(screen, self.ITEM_PANEL_ID)
 		timer.log("setTableNumRows to " + str(len(self.visibleItems))).start()
 		
 		self.iItemFillIndex = 0

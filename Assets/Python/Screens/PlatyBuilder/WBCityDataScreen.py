@@ -1,4 +1,5 @@
 from CvPythonExtensions import *
+import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -159,6 +160,7 @@ class WBCityDataScreen:
 			iLeader = gc.getPlayer(iPlayerX).getLeaderType()
 			screen.setTableText("CurrentCity", 1, iRow, "", gc.getLeaderHeadInfo(iLeader).getButton(), WidgetTypes.WIDGET_PYTHON, 7876, iLeader, CvUtil.FONT_LEFT_JUSTIFY)
 			screen.setTableText("CurrentCity", 2, iRow, "<font=3>" + sColor + loopCity.getName() + "</font></color>", '', WidgetTypes.WIDGET_PYTHON, 7200 + iPlayerX, loopCity.getID(), CvUtil.FONT_LEFT_JUSTIFY)
+		RIUIScale.applyTableRowHeight(screen, "CurrentCity")
 
 	def sortBuildings(self):
 		global lBuilding
@@ -231,6 +233,7 @@ class WBCityDataScreen:
 				if iChange != 0:
 					sText += u"%d%c" %(iChange, gc.getCommerceInfo(j).getChar())
 			screen.setTableInt("WBModifyBuilding", 1, iRow, "<font=3>" + sText + "</font>", "", WidgetTypes.WIDGET_HELP_BUILDING, item[1], -1, CvUtil.FONT_LEFT_JUSTIFY)
+		RIUIScale.applyTableRowHeight(screen, "WBModifyBuilding")
 
 	def placeSpecialist(self):
 		screen = CyGInterfaceScreen( "WBCityDataScreen", CvScreenEnums.WB_CITYDATA)
@@ -261,6 +264,7 @@ class WBCityDataScreen:
 				sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 				sItem += " (" + str(iNum) + ")"
 			screen.setTableText("WBSpecialist", 0, iRow, "<font=3>" + sColor + sItem + "</font></color>", ItemInfo.getButton(), WidgetTypes.WIDGET_PYTHON, 7879, item[1], CvUtil.FONT_LEFT_JUSTIFY )
+		RIUIScale.applyTableRowHeight(screen, "WBSpecialist")
 
 	def placeGreatPeople(self):
 		screen = CyGInterfaceScreen( "WBCityDataScreen", CvScreenEnums.WB_CITYDATA)
@@ -291,6 +295,7 @@ class WBCityDataScreen:
 				sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 				sItem += " (" + str(iNum) + ")"
 			screen.setTableText("WBGreatPeople", 0, iRow, "<font=3>" + sColor + sItem + "</font></color>", ItemInfo.getButton(), WidgetTypes.WIDGET_PYTHON, 8202, item[1], CvUtil.FONT_LEFT_JUSTIFY)
+		RIUIScale.applyTableRowHeight(screen, "WBGreatPeople")
 
 	def createBonusList(self):
 		global lBonus
@@ -329,6 +334,7 @@ class WBCityDataScreen:
 				sText = "<font=4>" + CyTranslator().getText("[ICON_TRADE]", ()) + "</font>"
 				screen.setTableText("WBBonus", 0, iRow, sText, "", WidgetTypes.WIDGET_PYTHON, 1031, item[1], CvUtil.FONT_LEFT_JUSTIFY)
 			screen.setTableText("WBBonus", 1, iRow, "<font=3>" + sColor + sItem + "</font></color>", gc.getBonusInfo(item[1]).getButton(), WidgetTypes.WIDGET_PYTHON, 7878, item[1], CvUtil.FONT_LEFT_JUSTIFY )
+		RIUIScale.applyTableRowHeight(screen, "WBBonus")
 
 	def handleInput(self, inputClass):
 		screen = CyGInterfaceScreen( "WBCityDataScreen", CvScreenEnums.WB_CITYDATA)

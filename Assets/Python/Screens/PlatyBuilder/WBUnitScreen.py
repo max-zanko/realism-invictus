@@ -1,4 +1,5 @@
 from CvPythonExtensions import *
+import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -289,6 +290,7 @@ class WBUnitScreen:
 				iRow = screen.appendTableRow("MissionInput")
 				sText = u"%c %s%+d</color>" %(gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar(), CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ()), pUnit.getHurryProduction(pPlot))
 				screen.setTableText("MissionInput", 0, iRow, "<font=3>" + sText + "</font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+		RIUIScale.applyTableRowHeight(screen, "MissionInput")
 
 	def placeDirection(self):
 		screen = CyGInterfaceScreen("WBUnitScreen", CvScreenEnums.WB_UNIT)
@@ -364,6 +366,7 @@ class WBUnitScreen:
 		if iActivity > -1 and iActivity < len(CvPlatyBuilderScreen.Activities):
 			sText = "<font=3>" + CvPlatyBuilderScreen.Activities[iActivity] + "</font>"
 		screen.setLabel("UnitActivity", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution()/2, iY + 1, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		RIUIScale.applyTableRowHeight(screen, "WBUnitDirection")
 
 	def placeScript(self):
 		screen = CyGInterfaceScreen("WBUnitScreen", CvScreenEnums.WB_UNIT)
@@ -512,6 +515,7 @@ class WBUnitScreen:
 				if pUnit.getLeaderUnitType() == item[1]:
 					sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 			screen.setTableText("WBUnitType", 0, iRow, "<font=3>" + sColor + item[0] + "</font></color>", gc.getUnitInfo(item[1]).getButton(), WidgetTypes.WIDGET_PYTHON, 8202, item[1], CvUtil.FONT_LEFT_JUSTIFY)
+		RIUIScale.applyTableRowHeight(screen, "WBUnitType")
 
 	def sortUnits(self):
 		screen = CyGInterfaceScreen("WBUnitScreen", CvScreenEnums.WB_UNIT)
@@ -579,6 +583,7 @@ class WBUnitScreen:
 			iCiv = pUnitX.getCivilizationType()
 			screen.setTableText("WBCurrentUnit", 0, iRow, "", gc.getCivilizationInfo(iCiv).getButton(), WidgetTypes.WIDGET_PYTHON, 7872, iCiv, CvUtil.FONT_LEFT_JUSTIFY )
 			screen.setTableText("WBCurrentUnit", 1, iRow, "", gc.getLeaderHeadInfo(iLeader).getButton(), WidgetTypes.WIDGET_PYTHON, 7876, iLeader, CvUtil.FONT_LEFT_JUSTIFY )
+		RIUIScale.applyTableRowHeight(screen, "WBCurrentUnit")
 
 	def placeCargo(self):
 		screen = CyGInterfaceScreen("WBUnitScreen", CvScreenEnums.WB_UNIT)
@@ -647,6 +652,7 @@ class WBUnitScreen:
 				if pUnit.getTransportUnit().getID() == pUnitX.getID():
 					sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 				screen.setTableText("WBCargoUnits", 0, iRow, "<font=3>" + sColor + sText + "</font></color>", pUnitX.getButton(), WidgetTypes.WIDGET_PYTHON, 8300 + iPlayerX, pUnitX.getID(), CvUtil.FONT_LEFT_JUSTIFY)
+		RIUIScale.applyTableRowHeight(screen, "WBCargoUnits")
 
 	def handleInput(self, inputClass):
 		screen = CyGInterfaceScreen( "WBUnitScreen", CvScreenEnums.WB_UNIT)

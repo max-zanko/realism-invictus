@@ -5334,6 +5334,53 @@
 		<English>Restores the culture-border options (style, frequency, size, position, transition, secondary strength, and the on/off switch) to their default values. Closes the Options screen; reopen to see the reset values.</English>
 		<German>Setzt die Kulturgrenzen-Optionen (Stil, Frequenz, Gr&#246;&#223;e, Position, &#220;bergang, Sekund&#228;rst&#228;rke und den Ein/Aus-Schalter) auf ihre Standardwerte zur&#252;ck. Schlie&#223;t den Optionsbildschirm; &#246;ffnen Sie ihn erneut, um die zur&#252;ckgesetzten Werte zu sehen.</German>
 	</TEXT>
+	<!-- ============ UI Scaling Options ============ -->
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTTAB_RIUISCALE</Tag>
+		<English>UI Scaling</English>
+		<German>UI-Skalierung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTLABEL_RIUISCALE_HDRFONT</Tag>
+		<English>Interface font:</English>
+		<German>Schriftart der Oberfl&#228;che:</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTLABEL_RIUISCALE__FONTSIZE</Tag>
+		<English>Interface font size</English>
+		<German>Schriftgr&#246;&#223;e der Oberfl&#228;che</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIUISCALE__FONTSIZE_LIST</Tag>
+		<English>Small|Normal|Large</English>
+		<German>Klein|Normal|Gro&#223;</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTBUTTON_RIUISCALE_APPLYFONT</Tag>
+		<English>Apply font size</English>
+		<German>Schriftgr&#246;&#223;e anwenden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTBUTTON_RIUISCALE_APPLYFONT_HOVER</Tag>
+		<English>Saves the selected font size and closes the Options screen. Restart Beyond the Sword to see the change take effect. Larger sizes may need window adjustments on some screens.</English>
+		<German>Speichert die gew&#228;hlte Schriftgr&#246;&#223;e und schlie&#223;t den Optionsbildschirm. Starten Sie Beyond the Sword neu, damit die &#196;nderung wirksam wird. Gr&#246;&#223;ere Schriftgr&#246;&#223;en erfordern auf manchen Bildschirmen eventuell Fensteranpassungen.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_RIUISCALE_FONT_APPLIED</Tag>
+		<English>The interface font size will change the next time you restart Beyond the Sword.</English>
+		<German>Die Schriftgr&#246;&#223;e der Oberfl&#228;che &#228;ndert sich, wenn Sie Beyond the Sword das n&#228;chste Mal neu starten.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_RIUISCALE_FONT_FAILED</Tag>
+		<English>Could not update the font files. Your mod folder may be read-only (for example if the game is installed under Program Files).</English>
+		<German>Die Schriftdateien konnten nicht aktualisiert werden. Ihr Mod-Ordner ist m&#246;glicherweise schreibgesch&#252;tzt (zum Beispiel, wenn das Spiel unter Programme installiert ist).</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_RIUISCALE_FONT_LOWRES</Tag>
+		<English>Note: at your current screen resolution the Large font may not fit every screen well - a higher resolution is recommended for the Large size.</English>
+		<German>Hinweis: Bei Ihrer aktuellen Bildschirmaufl&#246;sung passt die gro&#223;e Schrift m&#246;glicherweise nicht auf jeden Bildschirm - f&#252;r die Gr&#246;&#223;e Gro&#223; wird eine h&#246;here Aufl&#246;sung empfohlen.</German>
+	</TEXT>
+	<!-- ============ end UI Scaling Options ============ -->
 	<TEXT>
 		<Tag>TXT_KEY_GRAPHICOPTION_GRAPHICAL_PAGING</Tag>
 		<English>Graphical Paging</English>

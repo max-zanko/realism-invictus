@@ -51636,7 +51636,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ROME</EarlyArtDefineTag>
-					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_EUROPE_LATE</IndustrialArtDefineTag>
+					<IndustrialArtDefineTag>ART_DEF_UNIT_CUIRASSIER_ROME_LATE</IndustrialArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

@@ -1,4 +1,5 @@
 from CvPythonExtensions import *
+import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -156,6 +157,7 @@ class WBPromotionScreen:
 			iCiv = pUnitX.getCivilizationType()
 			screen.setTableText("WBCurrentUnit", 0, iRow, "", gc.getCivilizationInfo(iCiv).getButton(), WidgetTypes.WIDGET_PYTHON, 7872, iCiv, CvUtil.FONT_LEFT_JUSTIFY )
 			screen.setTableText("WBCurrentUnit", 1, iRow, "", gc.getLeaderHeadInfo(iLeader).getButton(), WidgetTypes.WIDGET_PYTHON, 7876, iLeader, CvUtil.FONT_LEFT_JUSTIFY )
+		RIUIScale.applyTableRowHeight(screen, "WBCurrentUnit")
 
 	def sortPromotions(self):
 		screen = CyGInterfaceScreen( "WBPromotionScreen", CvScreenEnums.WB_PROMOTION)
@@ -192,6 +194,7 @@ class WBPromotionScreen:
 			if pUnit.isHasPromotion(item[1]):
 				sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 			screen.setTableText("WBPromotion", iColumn, iRow, "<font=3>" + sColor + item[0] + "</font></color>", ItemInfo.getButton(), WidgetTypes.WIDGET_PYTHON, 7873, item[1], CvUtil.FONT_LEFT_JUSTIFY )
+		RIUIScale.applyTableRowHeight(screen, "WBPromotion")
 
 	def handleInput (self, inputClass):
 		screen = CyGInterfaceScreen( "WBPromotionScreen", CvScreenEnums.WB_PROMOTION)

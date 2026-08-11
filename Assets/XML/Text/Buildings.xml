@@ -6794,8 +6794,13 @@
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GLADIATOR_SCHOOL_HELP</Tag>
-		<English>[ICON_BULLET]Double chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn</English>
-		<German>[ICON_BULLET]Doppelte  Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
+		<English>[ICON_BULLET]Constructed by a [COLOR_UNIT_TEXT]Famous Gladiator[COLOR_REVERT][NEWLINE][ICON_BULLET]Double chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn</English>
+		<German>[ICON_BULLET]Von einem [COLOR_UNIT_TEXT]Berühmten Gladiator erbaut[COLOR_REVERT][NEWLINE][ICON_BULLET]Doppelte  Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
+	</TEXT>	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BREAD_AND_CIRCUSES_HELP</Tag>
+		<English>[ICON_BULLET]Constructed by a [COLOR_UNIT_TEXT]Famous Gladiator[COLOR_REVERT]</English>
+		<German>[ICON_BULLET]Von einem [COLOR_UNIT_TEXT]Berühmten Gladiator erbaut[COLOR_REVERT]</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GREENWICH_HELP</Tag>

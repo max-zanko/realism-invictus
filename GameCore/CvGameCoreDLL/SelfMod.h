@@ -49,6 +49,11 @@ public:
 	// during text entry (see uiWantsKeys in SelfMod.cpp). Call from
 	// setScreenDimensions; re-subclasses after window recreation.
 	void patchWASDScroll();
+	// Revives the engine's dead setTableRowHeight (it drops its height arg, leaving
+	// table rows stuck at a fixed, font-independent 24) by detouring it to rewrite
+	// each row's inline height. Backs RIUIScale.applyTableRowHeight so table rows
+	// track the UI font size (taller for Large, shorter for Small).
+	void patchTableRowHeight();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
@@ -62,6 +67,7 @@ private:
 	bool m_bFlagArtKeyPatched;
 	bool m_bBridgeRouteTypePatched;
 	bool m_bWASDScrollPatched;
+	bool m_bTableRowHeightPatched;
 };
 
 namespace smc

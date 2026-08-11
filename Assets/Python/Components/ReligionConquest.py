@@ -10,9 +10,6 @@
 
 
 from CvPythonExtensions import *
-import CvUtil
-import PyHelpers
-import Popup as PyPopup
 
 
 ## Globals
@@ -24,12 +21,14 @@ gc = CyGlobalContext()
 
 def onCityAcquired(argsList):
 	iPreviousOwner,iNewOwner,pCity,bConquest,bTrade = argsList
-	
+	if not bConquest: return		## Conquered cities only
+
 	pPlayer = gc.getPlayer(iNewOwner)
 	iIslam = gc.getInfoTypeForString("RELIGION_ISLAM")
 	
 	if (pPlayer.getStateReligion() == iIslam):
 		iEra = pPlayer.getCurrentEra()
 		if(iEra < gc.getInfoTypeForString("ERA_INDUSTRIAL")):
-			pCity.setHasReligion(iIslam,true,true,false)
+			if not pCity.isHasReligion(iIslam):
+				pCity.setHasReligion(iIslam,true,true,false)
 

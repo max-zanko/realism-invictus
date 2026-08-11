@@ -823,7 +823,7 @@ class CvEventManager:
 		unitY = PyInfo.UnitInfo(pLoser.getUnitType())
 		## Influence Driven War ##
 		if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_IDW):
-			if pLoser.getDomainType() == (2 or 3):
+			if pLoser.getDomainType() in (DomainTypes.DOMAIN_LAND, DomainTypes.DOMAIN_IMMOBILE):
 				IDW.IDW().checkCulture(pWinner, pLoser)
 		## Influence Driven War ##
 		

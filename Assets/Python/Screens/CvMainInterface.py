@@ -1,6 +1,7 @@
 ## Sid Meier's Civilization 4
 ## Copyright Firaxis Games 2005
 from CvPythonExtensions import *
+import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -556,14 +557,21 @@ class CvMainInterface:
 			self.MAIN_BOTTOM_RIGHT_BG_W = 304
 			self.MAIN_BOTTOM_RIGHT_BG_H = 188 # Was 168	
 		
+		# MOD - RI - UI scaling (main HUD upper part): the top backgrounds grow proportionally with the
+		# font; iTopGrow is how much TALLER they get, and the corner buttons / FoV slider / commerce +/-
+		# buttons shift DOWN by iTopGrow to stay on the (new lower) edge. iTopBarH = taller progress bars.
+		# All identity / 0-delta at Normal.
+		self.iTopGrow = RIUIScale.scale(60) - 60
+		self.iTopBarH = RIUIScale.scale(27)
+
 		self.MAIN_TOP_LEFT_BG_ID = "MainTopLeftBackground"
 		self.MAIN_TOP_LEFT_BG_X = 0
 		self.MAIN_TOP_LEFT_BG_Y = -2
 		if self.SCREEN_W == 1024:
-			self.MAIN_TOP_LEFT_BG_W = 267
+			self.MAIN_TOP_LEFT_BG_W = RIUIScale.scale(267)
 		else:
-			self.MAIN_TOP_LEFT_BG_W = 367
-		self.MAIN_TOP_LEFT_BG_H = 60
+			self.MAIN_TOP_LEFT_BG_W = RIUIScale.scale(367)
+		self.MAIN_TOP_LEFT_BG_H = RIUIScale.scale(60)
 		
 		self.MAIN_TOP_CENTER_BG_ID = "MainTopCenterBackground"
 		if self.SCREEN_W == 1024:
@@ -579,15 +587,15 @@ class CvMainInterface:
 		
 		self.MAIN_TOP_RIGHT_BG_ID = "MainTopRightBackground"
 		if self.SCREEN_W == 1024:
-			self.MAIN_TOP_RIGHT_BG_X = self.SCREEN_W - 267
+			self.MAIN_TOP_RIGHT_BG_X = self.SCREEN_W - RIUIScale.scale(267)
 		else:
-			self.MAIN_TOP_RIGHT_BG_X = self.SCREEN_W - 367
+			self.MAIN_TOP_RIGHT_BG_X = self.SCREEN_W - RIUIScale.scale(367)
 		self.MAIN_TOP_RIGHT_BG_Y = -2
 		if self.SCREEN_W == 1024:
-			self.MAIN_TOP_RIGHT_BG_W = 267
+			self.MAIN_TOP_RIGHT_BG_W = RIUIScale.scale(267)
 		else:
-			self.MAIN_TOP_RIGHT_BG_W = 367
-		self.MAIN_TOP_RIGHT_BG_H = 60
+			self.MAIN_TOP_RIGHT_BG_W = RIUIScale.scale(367)
+		self.MAIN_TOP_RIGHT_BG_H = RIUIScale.scale(60)
 		
 		self.MAIN_MULTILIST_ID = "MainMultilist"
 		if self.SCREEN_W == 1024:
@@ -714,7 +722,7 @@ class CvMainInterface:
 			self.MAIN_RESEARCH_BAR_X = 268 + (self.SCREEN_W  - 1024) / 2
 		self.MAIN_RESEARCH_BAR_Y = 2
 		self.MAIN_RESEARCH_BAR_W = 487
-		self.MAIN_RESEARCH_BAR_H = self.COMMON_STACKED_BAR_H
+		self.MAIN_RESEARCH_BAR_H = self.iTopBarH   # MOD - RI - UI scaling: taller bar, same width
 		self.MAIN_RESEARCH_BAR_TICK_CANVAS_ID = "ResearchBarTickCanvas"
 		
 		self.MAIN_RESEARCH_BAR_TEXT_ID = "ResearchBarText"
@@ -742,7 +750,7 @@ class CvMainInterface:
 			self.MAIN_GREAT_GENERAL_BAR_X = 268 + (self.SCREEN_W - 1440) / 2
 			self.MAIN_GREAT_GENERAL_BAR_Y = 2
 			self.MAIN_GREAT_GENERAL_BAR_W = 84
-		self.MAIN_GREAT_GENERAL_BAR_H = self.COMMON_STACKED_BAR_H
+		self.MAIN_GREAT_GENERAL_BAR_H = self.iTopBarH   # MOD - RI - UI scaling: taller bar, same width
 		
 		self.MAIN_GREAT_GENERAL_BAR_TEXT_ID = "MainGreatGeneralBarText"
 		self.MAIN_GREAT_GENERAL_BAR_TEXT_X = self.MAIN_GREAT_GENERAL_BAR_X + (self.MAIN_GREAT_GENERAL_BAR_W / 2) - 11
@@ -759,7 +767,7 @@ class CvMainInterface:
 			self.MAIN_GREAT_PEOPLE_BAR_X = 268 + (self.SCREEN_W - 1440) / 2 + 6 + 84 + 6 + 487
 			self.MAIN_GREAT_PEOPLE_BAR_Y = 2
 			self.MAIN_GREAT_PEOPLE_BAR_W = 320
-		self.MAIN_GREAT_PEOPLE_BAR_H = self.COMMON_STACKED_BAR_H
+		self.MAIN_GREAT_PEOPLE_BAR_H = self.iTopBarH   # MOD - RI - UI scaling: taller bar, same width
 		
 		self.MAIN_GREAT_PEOPLE_BAR_TEXT_ID = "MainGreatPeopleBarText"
 		self.MAIN_GREAT_PEOPLE_BAR_TEXT_X = self.MAIN_GREAT_PEOPLE_BAR_X + (self.MAIN_GREAT_PEOPLE_BAR_W / 2) - 2
@@ -1133,7 +1141,7 @@ class CvMainInterface:
 
 		iBtnWidth	= 28
 		iBtnAdvance = 25
-		iBtnY = 27
+		iBtnY = 27 + getattr(self, "iTopGrow", 0)   # MOD - RI - UI scaling: drop the corner buttons to the taller background's lower edge
 		iBtnX = 27
 		iBtnX = 10  # moving the log button left = BUG Option Button
 		
@@ -1216,7 +1224,7 @@ class CvMainInterface:
 		self.setFieldofView_Text(screen)
 		iW = 100
 		iH = 15
-		screen.addSlider(self.szSliderId, self.iX_FoVSlider + 5, self.iY_FoVSlider, iW, iH, self.iField_View - 1, 0, 100 - 1, WidgetTypes.WIDGET_GENERAL, -1, -1, False);
+		screen.addSlider(self.szSliderId, self.iX_FoVSlider + 5, self.iY_FoVSlider + getattr(self, "iTopGrow", 0), iW, iH, self.iField_View - 1, 0, 100 - 1, WidgetTypes.WIDGET_GENERAL, -1, -1, False);   # MOD - RI - UI scaling: drop the slider (not its label) by iTopGrow
 		screen.hide(self.szSliderTextId)
 		screen.hide(self.szSliderId)
 # BUG - field of view slider - end
@@ -1254,10 +1262,10 @@ class CvMainInterface:
 		self.createMinimapButtons()
 		
 		# Help button (always visible)
-		screen.setImageButton( "InterfaceHelpButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_CIVILOPEDIA_ICON").getPath(), xResolution - 28, 2, 24, 24, WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_CIVILOPEDIA).getActionInfoIndex(), -1 )
+		screen.setImageButton( "InterfaceHelpButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_CIVILOPEDIA_ICON").getPath(), xResolution - 28, 2 + getattr(self, "iTopGrow", 0)/3, 24, 24, WidgetTypes.WIDGET_ACTION, gc.getControlInfo(ControlTypes.CONTROL_CIVILOPEDIA).getActionInfoIndex(), -1 )   # MOD - RI - UI scaling: drop ~1/3 like the FoV label
 		screen.hide( "InterfaceHelpButton" )
 
-		screen.setImageButton( "MainMenuButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_MENU_ICON").getPath(), xResolution - 54, 2, 24, 24, WidgetTypes.WIDGET_MENU_ICON, -1, -1 )
+		screen.setImageButton( "MainMenuButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_GENERAL_MENU_ICON").getPath(), xResolution - 54, 2 + getattr(self, "iTopGrow", 0)/3, 24, 24, WidgetTypes.WIDGET_MENU_ICON, -1, -1 )   # MOD - RI - UI scaling: drop ~1/3 like the FoV label
 		screen.hide( "MainMenuButton" )
 
 		# Globeview buttons
@@ -1436,7 +1444,7 @@ class CvMainInterface:
 			screen.hide( self.MAIN_AHEAD_ID )
 		
 # BUG - Great General Bar - start
-		screen.addStackedBarGFC( self.MAIN_GREAT_GENERAL_BAR_ID, self.MAIN_GREAT_GENERAL_BAR_X, self.MAIN_GREAT_GENERAL_BAR_Y, self.MAIN_GREAT_GENERAL_BAR_W, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_GREAT_GENERAL, -1, -1 )
+		screen.addStackedBarGFC( self.MAIN_GREAT_GENERAL_BAR_ID, self.MAIN_GREAT_GENERAL_BAR_X, self.MAIN_GREAT_GENERAL_BAR_Y, self.MAIN_GREAT_GENERAL_BAR_W, self.MAIN_GREAT_GENERAL_BAR_H, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_GREAT_GENERAL, -1, -1 )
 		screen.setStackedBarColors( self.MAIN_GREAT_GENERAL_BAR_ID, InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_NEGATIVE_RATE") ) #gc.getInfoTypeForString("COLOR_GREAT_PEOPLE_STORED") )
 		screen.setStackedBarColors( self.MAIN_GREAT_GENERAL_BAR_ID, InfoBarTypes.INFOBAR_RATE, gc.getInfoTypeForString("COLOR_EMPTY") )
 		screen.setStackedBarColors( self.MAIN_GREAT_GENERAL_BAR_ID, InfoBarTypes.INFOBAR_RATE_EXTRA, gc.getInfoTypeForString("COLOR_EMPTY") )
@@ -1614,7 +1622,7 @@ class CvMainInterface:
 
 # BUG - BUG Option Button - Start
 		iBtnWidth	= 28
-		iBtnY = 27
+		iBtnY = 27 + getattr(self, "iTopGrow", 0)   # MOD - RI - UI scaling: match the other corner buttons' drop
 		iBtnX = 27
 		iBtnX = 10
 
@@ -2136,14 +2144,14 @@ class CvMainInterface:
 						if MainOpt.isShowMinMaxCommerceButtons() and not CyInterface().isCityScreenUp():
 							iMinMaxAdjustX = 20
 							szString = "MaxPercent" + str(eCommerce)
-							screen.setButtonGFC( szString, u"", "", 70, 50 + (19 * iCount), 20, 20, 
+							screen.setButtonGFC( szString, u"", "", 70, 50 + getattr(self, "iTopGrow", 0) + (19 * iCount), 20, 20, 
 												 *BugDll.widget("WIDGET_SET_PERCENT", eCommerce, 100, 
 												 				WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, 100, 
 												 				ButtonStyles.BUTTON_STYLE_CITY_PLUS) )
 							screen.show( szString )
 							screen.enable( szString, bEnable )
 							szString = "MinPercent" + str(eCommerce)
-							screen.setButtonGFC( szString, u"", "", 130, 50 + (19 * iCount), 20, 20, 
+							screen.setButtonGFC( szString, u"", "", 130, 50 + getattr(self, "iTopGrow", 0) + (19 * iCount), 20, 20, 
 												 *BugDll.widget("WIDGET_SET_PERCENT", eCommerce, 0, 
 												 				WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, -100, 
 												 				ButtonStyles.BUTTON_STYLE_CITY_MINUS) )
@@ -2153,11 +2161,11 @@ class CvMainInterface:
 							iMinMaxAdjustX = 0
 						
 						szString = "IncreasePercent" + str(eCommerce)
-						screen.setButtonGFC( szString, u"", "", 70 + iMinMaxAdjustX, 50 + (19 * iCount), 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_PLUS )
+						screen.setButtonGFC( szString, u"", "", 70 + iMinMaxAdjustX, 50 + getattr(self, "iTopGrow", 0) + (19 * iCount), 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_PLUS )
 						screen.show( szString )
 						screen.enable( szString, bEnable )
 						szString = "DecreasePercent" + str(eCommerce)
-						screen.setButtonGFC( szString, u"", "", 90 + iMinMaxAdjustX, 50 + (19 * iCount), 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, -gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_MINUS )
+						screen.setButtonGFC( szString, u"", "", 90 + iMinMaxAdjustX, 50 + getattr(self, "iTopGrow", 0) + (19 * iCount), 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, -gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_MINUS )
 						screen.show( szString )
 						screen.enable( szString, bEnable )
 
@@ -4655,7 +4663,7 @@ class CvMainInterface:
 					if self.showCommercePercent(eCommerce, ePlayer): # K-Mod
 						szOutText = u"<font=2>%c:%d%%</font>" %(gc.getCommerceInfo(eCommerce).getChar(), gc.getPlayer(ePlayer).getCommercePercent(eCommerce))
 						szString = "PercentText" + str(iI)
-						screen.setLabel( szString, "Background", szOutText, CvUtil.FONT_LEFT_JUSTIFY, 14, 50 + (iCount * 19), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+						screen.setLabel( szString, "Background", szOutText, CvUtil.FONT_LEFT_JUSTIFY, 14, 50 + getattr(self, "iTopGrow", 0)/2 + (iCount * 19), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 						screen.show( szString )
 
 						if not CyInterface().isCityScreenUp():
@@ -4666,7 +4674,7 @@ class CvMainInterface:
 								iMinMaxAdjustX = 40
 							else:
 								iMinMaxAdjustX = 0
-							screen.setLabel( szString, "Background", szOutText, CvUtil.FONT_LEFT_JUSTIFY, 112 + iMinMaxAdjustX, 50 + (iCount * 19), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+							screen.setLabel( szString, "Background", szOutText, CvUtil.FONT_LEFT_JUSTIFY, 112 + iMinMaxAdjustX, 50 + getattr(self, "iTopGrow", 0)/2 + (iCount * 19), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 # BUG - Min/Max Sliders - end
 							screen.show( szString )
 
@@ -5690,6 +5698,7 @@ class CvMainInterface:
 							screen.setTableText( self.CITY_BUILDING_LIST_TABLE_ID, 0, len(buildingList) + len(limitedList) + i + 1, "<font=2>" + wonderList[i][0] + "</font>", gc.getBuildingInfo(wonderList[i][2]).getButton(), WidgetTypes.WIDGET_HELP_BUILDING, wonderList[i][2], -1, CvUtil.FONT_LEFT_JUSTIFY )
 							screen.setTableText( self.CITY_BUILDING_LIST_TABLE_ID, 1, len(buildingList) + len(limitedList) + i + 1, "<font=2>" + wonderList[i][1] + "</font>", "", WidgetTypes.WIDGET_HELP_BUILDING, wonderList[i][2], -1, CvUtil.FONT_RIGHT_JUSTIFY )	
 					
+				RIUIScale.applyTableRowHeight(screen, self.CITY_BUILDING_LIST_TABLE_ID)
 				if ( iNumBuildings > g_iNumBuildings ):
 					g_iNumBuildings = iNumBuildings
 					
@@ -5746,6 +5755,7 @@ class CvMainInterface:
 						
 						iNumTradeRoutes = iNumTradeRoutes + 1
 						
+				RIUIScale.applyTableRowHeight(screen, "TradeRouteTable")
 				if ( iNumTradeRoutes > g_iNumTradeRoutes ):
 					g_iNumTradeRoutes = iNumTradeRoutes
 ## Bonus Table ##
@@ -5816,6 +5826,7 @@ class CvMainInterface:
 							screen.setTableText("BonusTable", 4, iRow, sHealth,"", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 							screen.setTableText("BonusTable", 5, iRow, sHappy,"", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 							iRow2 +=1
+						RIUIScale.applyTableRowHeight(screen, "BonusTable")
 ## Bonus Table ##
 #old code for resources in city screen
 #				i = 0  
@@ -6613,6 +6624,7 @@ class CvMainInterface:
 				screen.show( "SelectedUnitPanel" )
 				iRow += 1
 
+			RIUIScale.applyTableRowHeight(screen, "SelectedCityText")
 		elif (pHeadSelectedUnit and CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW):
 ## Platy Icons Unit Display ##		
 			#screen.setTableColumnHeader( "SelectedUnitText", 0, u"", 155 )
@@ -6878,6 +6890,7 @@ class CvMainInterface:
 						screen.show( "SelectedUnitText" )
 						screen.show( "SelectedUnitPanel" )
 						iRow += 1
+		RIUIScale.applyTableRowHeight(screen, "SelectedUnitText")
 		return 0
 		
 	# Will update the scores
@@ -7048,6 +7061,7 @@ class CvMainInterface:
                                         if iTech > -1:
                                                 sTech = u"<color=%d,%d,%d,%d>%d</color>" %( pPlayer.getPlayerTextColorR(), pPlayer.getPlayerTextColorG(), pPlayer.getPlayerTextColorB(), pPlayer.getPlayerTextColorA(), pPlayer.getResearchTurnsLeft(pPlayer.getCurrentResearch(), True))
                                                 screen.setTableText("ScoreBackground", 4, iRow, sTech, gc.getTechInfo(iTech).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iTech, 1, CvUtil.FONT_LEFT_JUSTIFY)
+                        RIUIScale.applyTableRowHeight(screen, "ScoreBackground")
 	        else:
                 # Platy Scoreboard - End
                         screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
@@ -7850,5 +7864,5 @@ class CvMainInterface:
 
 	def setFieldofView_Text(self, screen):
 		zsFieldOfView_Text = "%s [%i]" % (self.sFieldOfView_Text, self.iField_View)
-		screen.setLabel(self.szSliderTextId, "", zsFieldOfView_Text, CvUtil.FONT_RIGHT_JUSTIFY, self.iX_FoVSlider, self.iY_FoVSlider + 6, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel(self.szSliderTextId, "", zsFieldOfView_Text, CvUtil.FONT_RIGHT_JUSTIFY, self.iX_FoVSlider, self.iY_FoVSlider + 6 + getattr(self, "iTopGrow", 0)/3, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 # BUG - field of view slider - end

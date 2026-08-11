@@ -1,6 +1,7 @@
 ## Sid Meier's Civilization 4
 ## Copyright Firaxis Games 2005
 from CvPythonExtensions import *
+import RIUIScale
 import CvUtil
 import CvPediaPage
 import ScreenInput
@@ -168,6 +169,7 @@ class CvPediaPromotion(CvPediaPage.CvPediaPage):
 				unitCombat = gc.getUnitCombatInfo(iI)
 				screen.setTableText(self.UNIT_GROUP_ID, 0, i, u"<font=2>" + unitCombat.getDescription() + u"</font>", unitCombat.getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT_COMBAT, iI, -1, CvUtil.FONT_LEFT_JUSTIFY)
 				i += 1
+		RIUIScale.applyTableRowHeight(screen, self.UNIT_GROUP_ID)
 
 	"""
 	def placeLinks(self, bRedraw):

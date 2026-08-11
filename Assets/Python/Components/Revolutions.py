@@ -1,4 +1,5 @@
 from CvPythonExtensions import *
+import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -551,7 +552,8 @@ class Revolutions:
 			sText = "<font=3>" + sColor + str(iRevTotal) + "</color></font>"
 			screen.setTableInt("RevolutionTable", 14, iRow, sText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 			(pCity, iter) = pPlayer.nextCity(iter, False)
-		
+
+		RIUIScale.applyTableRowHeight(screen, "RevolutionTable")
 		screen.addPanel( "GlobalModifiers", u"", u"", True, False, 20, self.nTableHeight + 60 - self.modHeight, (self.nTableWidth/2) - (self.nMargin*2), self.modHeight, PanelStyles.PANEL_STYLE_MAIN )
 		if iGlobalModifer < 0:
 			sText1 = u"<font=3>" + CyTranslator().getText("TXT_KEY_SEPARATISM_GLOBAL_NEG", (iGlobalModifer,)) + "</font>"

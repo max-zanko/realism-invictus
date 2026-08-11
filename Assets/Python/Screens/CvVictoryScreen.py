@@ -5,6 +5,7 @@ import CvUtil
 import ScreenInput
 import PyHelpers
 import time
+import RIUIScale
 
 # BUG - start
 import AttitudeUtil
@@ -64,61 +65,22 @@ class CvVictoryScreen:
 		self.Z_CONTROLS = self.Z_BACKGROUND - 0.2
 		self.DZ = -0.2
 
-		self.X_SCREEN = 500
-		self.Y_SCREEN = 396
-		self.W_SCREEN = 1024
-		self.H_SCREEN = 768
-		self.Y_TITLE = 12
+		# Layout constants are (re)computed at SHOW time by _calcLayout(), NOT here.
+		# This screen is constructed at import time (CvScreensInterface builds it at
+		# module top level), before BUG loads the font-size option, so reading the
+		# scale in __init__ would freeze the layout at the Normal fallback. The call
+		# here just sets safe defaults; interfaceScreen() refreshes them on open.
+		self._calcLayout()
 
-		self.X_EXIT = 994
-		self.Y_EXIT = 726
-
-		self.X_AREA = 10
-		self.Y_AREA = 60
-		self.W_AREA = 1010
-		self.H_AREA = 650
-
-		self.TABLE_WIDTH_0 = 360
-		self.TABLE_WIDTH_1 = 30
-		self.TABLE_WIDTH_2 = 180
-		self.TABLE_WIDTH_3 = 150
-		self.TABLE_WIDTH_4 = 150
-		self.TABLE_WIDTH_5 = 140
-
-		self.TABLE2_WIDTH_0 = 740
-		self.TABLE2_WIDTH_1 = 265
-
-# BUG Additions Start
-		self.TABLE3_WIDTH_0 = 450
-		self.TABLE3_WIDTH_1 = 90
-		self.TABLE3_WIDTH_2 = 90
-		self.TABLE3_WIDTH_3 = 90
-		self.TABLE3_WIDTH_4 = 90
-		self.TABLE3_WIDTH_5 = 200
-
+		# Vote widget IDs and initial toggle state (non-layout; set once here, NOT
+		# in _calcLayout which re-runs on each open and would reset the toggles).
 		self.Vote_Pope_ID = "BUGVotePope_Widget"
 		self.Vote_DipVic_ID = "BUGVoteDiplomaticVictory_Widget"
-		self.Vote_X = 20
-		self.Vote_Y = 688
 		self.VoteType = 1  # 1 = Pope or GenSec, 2 = Diplomatic Victory
 		self.VoteBody = 1  # 1 = AP, 2 = UN
-
 		self.Vote_AP_ID = "BUGVoteAP_Widget"
 		self.Vote_UN_ID = "BUGVoteUN_Widget"
-		self.Vote_COM_ID = "BUGVoteCom_Widget"		
-# BUG Additions End
-
-		self.X_LINK = 100
-		self.DX_LINK = 220
-		self.Y_LINK = 726
-		self.MARGIN = 20
-		
-		self.SETTINGS_PANEL_X1 = 50
-		self.SETTINGS_PANEL_X2 = 355
-		self.SETTINGS_PANEL_X3 = 660
-		self.SETTINGS_PANEL_Y = 150
-		self.SETTINGS_PANEL_WIDTH = 300
-		self.SETTINGS_PANEL_HEIGHT = 500
+		self.Vote_COM_ID = "BUGVoteCom_Widget"
 
 		self.nWidgetCount = 0
 		self.iActivePlayer = -1
@@ -128,6 +90,74 @@ class CvVictoryScreen:
 
 		self.ApolloTeamsChecked = set()
 		self.ApolloTeamCheckResult = {}
+
+	def _calcLayout(self):
+		# Proportional UI scaling for the font-size option; identity at Normal
+		# (RIUISCALE__FontSize). Called from interfaceScreen() at SHOW time so it
+		# reads the applied font AFTER BUG has loaded its options; reading it in
+		# __init__ (import time, before BUG init) would freeze the layout at the
+		# Normal fallback. This screen is a fixed 1024x768 virtual canvas the engine
+		# re-centers, so scaling every pixel constant uniformly grows the whole
+		# screen for Large while staying centered. Larger screen + scaled table
+		# column widths give the taller rows and long leader names room.
+		sc = RIUIScale.scale
+
+		self.X_SCREEN = sc(500)
+		self.Y_SCREEN = sc(396)
+		self.W_SCREEN = sc(1024)
+		self.H_SCREEN = sc(768)
+		self.Y_TITLE = sc(12)
+
+		self.X_EXIT = sc(994)
+		self.Y_EXIT = sc(726)
+
+		self.X_AREA = sc(10)
+		self.Y_AREA = sc(60)
+		self.W_AREA = sc(1010)
+		self.H_AREA = sc(650)
+
+		self.TABLE_WIDTH_0 = sc(360)
+		self.TABLE_WIDTH_1 = sc(30)
+		self.TABLE_WIDTH_2 = sc(180)
+		self.TABLE_WIDTH_3 = sc(150)
+		self.TABLE_WIDTH_4 = sc(150)
+		self.TABLE_WIDTH_5 = sc(140)
+
+		self.TABLE2_WIDTH_0 = sc(740)
+		self.TABLE2_WIDTH_1 = sc(265)
+
+		self.TABLE3_WIDTH_0 = sc(450)
+		self.TABLE3_WIDTH_1 = sc(90)
+		self.TABLE3_WIDTH_2 = sc(90)
+		self.TABLE3_WIDTH_3 = sc(90)
+		self.TABLE3_WIDTH_4 = sc(90)
+		self.TABLE3_WIDTH_5 = sc(200)
+
+		self.Vote_X = sc(20)
+		self.Vote_Y = sc(688)
+
+		self.X_LINK = sc(100)
+		self.DX_LINK = sc(220)
+		self.Y_LINK = sc(726)
+		self.MARGIN = sc(20)
+
+		self.SETTINGS_PANEL_X1 = sc(50)
+		self.SETTINGS_PANEL_X2 = sc(355)
+		self.SETTINGS_PANEL_X3 = sc(660)
+		self.SETTINGS_PANEL_Y = sc(150)
+		self.SETTINGS_PANEL_WIDTH = sc(300)
+		self.SETTINGS_PANEL_HEIGHT = sc(500)
+
+		# Bar heights and table row/heading heights - scaled so the top/bottom bars
+		# stay flush and table rows grow with the font (taller line height at Large).
+		self.BAR_H = sc(55)
+		# Table row height / icon cell size. NOTE: in addTableControlGFC these two
+		# ints size the row's ICON cells, not the text line spacing - the engine
+		# auto-sizes text rows to the font and exposes no line-spacing knob. So we
+		# keep this proportional (icons track the font); extra line spacing to fill
+		# the taller screen is not achievable here without hacks (blank spacer rows).
+		self.ROW_H = sc(24)
+		self.HEADING_H = sc(30)
 
 	def getScreen(self):
 		return CyGInterfaceScreen(self.SCREEN_NAME, self.screenId)
@@ -149,12 +179,19 @@ class CvVictoryScreen:
 		if self.iScreen == -1:
 			self.iScreen = VICTORY_CONDITION_SCREEN
 
+		# Refresh scaled layout now that BUG options are loaded (see _calcLayout):
+		# reading the font size here reflects the applied value, unlike __init__.
+		self._calcLayout()
+
 		# Set the background widget and exit button
 		screen.addDDSGFC(self.BACKGROUND_ID, ArtFileMgr.getInterfaceArtInfo("MAINMENU_SLIDESHOW_LOAD").getPath(), 0, 0, self.W_SCREEN, self.H_SCREEN, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.addPanel( "TechTopPanel", u"", u"", True, False, 0, 0, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_TOPBAR )
-		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, 713, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
+		screen.addPanel( "TechTopPanel", u"", u"", True, False, 0, 0, self.W_SCREEN, self.BAR_H, PanelStyles.PANEL_STYLE_TOPBAR )
+		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, self.H_SCREEN - self.BAR_H, self.W_SCREEN, self.BAR_H, PanelStyles.PANEL_STYLE_BOTTOMBAR )
 		screen.showWindowBackground( False )
-		screen.setDimensions(screen.centerX(0), screen.centerY(0), self.W_SCREEN, self.H_SCREEN)
+		# Center explicitly for the ACTUAL (possibly scaled) size. Stock
+		# centerX(0)/centerY(0) center as if the panel were 1024x768, so a Large
+		# panel lands off-center; this line is identical to stock at Normal.
+		screen.setDimensions((screen.getXResolution() - self.W_SCREEN) / 2, (screen.getYResolution() - self.H_SCREEN) / 2, self.W_SCREEN, self.H_SCREEN)
 		screen.setText(self.EXIT_ID, "Background", u"<font=4>" + localText.getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, self.X_EXIT, self.Y_EXIT, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 
 		# Header...
@@ -228,7 +265,7 @@ class CvVictoryScreen:
 
 		screen.addPanel(self.getNextWidgetName(), "", "", False, False, self.X_AREA-10, self.Y_AREA-15, self.W_AREA+20, self.H_AREA+30, PanelStyles.PANEL_STYLE_BLUE50)
 		szTable = self.getNextWidgetName()
-		screen.addTableControlGFC(szTable, 2, self.X_AREA, self.Y_AREA, self.W_AREA, self.H_AREA, False, False, 24,24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC(szTable, 2, self.X_AREA, self.Y_AREA, self.W_AREA, self.H_AREA, False, False, self.ROW_H, self.ROW_H, TableStyles.TABLE_STYLE_STANDARD)
 		screen.enableSelect(szTable, False)		
 		screen.setTableColumnHeader(szTable, 0, "", self.TABLE2_WIDTH_0)
 		screen.setTableColumnHeader(szTable, 1, "", self.TABLE2_WIDTH_1)
@@ -294,6 +331,7 @@ class CvVictoryScreen:
 		if screen.getTableNumRows(szTable) > 0:
 			screen.setTableNumRows(szTable, screen.getTableNumRows(szTable)-1)
 
+		RIUIScale.applyTableRowHeight(screen, szTable)
 		self.drawTabs()
 
 		# Absinthe: I think this is unused, just a leftover code from previous versions
@@ -388,7 +426,7 @@ class CvVictoryScreen:
 
 		# set up the header row
 		szHeading = self.getNextWidgetName()
-		screen.addTableControlGFC(szHeading, 3, self.X_AREA, self.Y_AREA, self.W_AREA, 30, False, False, 24,24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC(szHeading, 3, self.X_AREA, self.Y_AREA, self.W_AREA, self.HEADING_H, False, False, self.ROW_H, self.ROW_H, TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader(szHeading, 0, "", self.TABLE3_WIDTH_0)
 		screen.setTableColumnHeader(szHeading, 1, "", self.TABLE3_WIDTH_1 + self.TABLE3_WIDTH_2)
 		screen.setTableColumnHeader(szHeading, 2, "", self.TABLE3_WIDTH_3 + self.TABLE3_WIDTH_4)
@@ -430,7 +468,7 @@ class CvVictoryScreen:
 
 		# set up the member table
 		szTable = self.getNextWidgetName()
-		screen.addTableControlGFC(szTable, 6, self.X_AREA, self.Y_AREA + 30, self.W_AREA, self.H_AREA-20-30, False, False, 24,24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC(szTable, 6, self.X_AREA, self.Y_AREA + self.HEADING_H, self.W_AREA, self.H_AREA - self.MARGIN - self.HEADING_H, False, False, self.ROW_H, self.ROW_H, TableStyles.TABLE_STYLE_STANDARD)
 		screen.enableSelect(szTable, False)
 		screen.setTableColumnHeader(szTable, 0, "", self.TABLE3_WIDTH_0)
 		screen.setTableColumnHeader(szTable, 1, "", self.TABLE3_WIDTH_1)
@@ -671,6 +709,8 @@ class CvVictoryScreen:
 		sString = localText.getText("TXT_KEY_BUG_VICTORY_VOTES_NEXT_ELECTION", (iSecGenTimer,) )
 		sString = u"<font=2>" + sString + "</font>"
 		screen.setTableText(szTable, 0, iRow, sString, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+		RIUIScale.applyTableRowHeight(screen, szHeading)
+		RIUIScale.applyTableRowHeight(screen, szTable)
 
 
 	def showMembersScreen_NonBUG(self):
@@ -683,7 +723,7 @@ class CvVictoryScreen:
 
 		screen.addPanel(self.getNextWidgetName(), "", "", False, False, self.X_AREA-10, self.Y_AREA-15, self.W_AREA+20, self.H_AREA+30, PanelStyles.PANEL_STYLE_BLUE50)
 		szTable = self.getNextWidgetName()
-		screen.addTableControlGFC(szTable, 2, self.X_AREA, self.Y_AREA, self.W_AREA, self.H_AREA, False, False, 24,24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC(szTable, 2, self.X_AREA, self.Y_AREA, self.W_AREA, self.H_AREA, False, False, self.ROW_H, self.ROW_H, TableStyles.TABLE_STYLE_STANDARD)
 		screen.enableSelect(szTable, False)
 		screen.setTableColumnHeader(szTable, 0, "", self.TABLE2_WIDTH_0)
 		screen.setTableColumnHeader(szTable, 1, "", self.TABLE2_WIDTH_1)
@@ -730,6 +770,7 @@ class CvVictoryScreen:
 		# Remove the final empty row (K-Mod)
 		if screen.getTableNumRows(szTable) > 0:
 			screen.setTableNumRows(szTable, screen.getTableNumRows(szTable)-1)
+		RIUIScale.applyTableRowHeight(screen, szTable)
 		#
 
 	def formatPercent(self, f):
@@ -1027,7 +1068,7 @@ class CvVictoryScreen:
 		# Start filling in the table below
 		screen.addPanel(self.getNextWidgetName(), "", "", False, False, self.X_AREA-10, self.Y_AREA-15, self.W_AREA+20, self.H_AREA+30, PanelStyles.PANEL_STYLE_BLUE50)
 		szTable = self.getNextWidgetName()
-		screen.addTableControlGFC(szTable, 6, self.X_AREA, self.Y_AREA, self.W_AREA, self.H_AREA, False, False, 24,24, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addTableControlGFC(szTable, 6, self.X_AREA, self.Y_AREA, self.W_AREA, self.H_AREA, False, False, self.ROW_H, self.ROW_H, TableStyles.TABLE_STYLE_STANDARD)
 		screen.setTableColumnHeader(szTable, 0, "", self.TABLE_WIDTH_0)
 		screen.setTableColumnHeader(szTable, 1, "", self.TABLE_WIDTH_1)
 		screen.setTableColumnHeader(szTable, 2, "", self.TABLE_WIDTH_2)
@@ -1431,6 +1472,10 @@ class CvVictoryScreen:
 		if screen.getTableNumRows(szTable) > 2:
 			screen.setTableNumRows(szTable, screen.getTableNumRows(szTable)-2)
 		#
+
+		# Rescale the table rows for the current UI font (via the SelfMod-patched
+		# setTableRowHeight): taller for Large, shorter for Small; Normal untouched.
+		RIUIScale.applyTableRowHeight(screen, szTable)
 
 		# civ picker dropdown
 		if (CyGame().isDebugMode()):

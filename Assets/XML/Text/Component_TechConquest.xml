@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text Objects -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_TECH_CONQUEST_MESSAGE</Tag>
+		<English>From the inhabitants of %s1, you learn SOME of the secrets of %s2.</English>
+	</TEXT>
+</Civ4GameText>

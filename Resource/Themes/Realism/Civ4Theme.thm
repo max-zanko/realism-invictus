@@ -23,8 +23,14 @@ For information regarding GFC Commercial License Agreements go to:
 // *** Control Bitmap Theme file 
 
 
-// Setup common properties
-include "Civ4Theme_Common.thm";
+// Setup common properties.
+// RI: the engine reads Civ4Theme_Common_Active.thm here; the "UI scaling" BUG
+// options tab (BugUIScalingOptionsTab / handleBugApplyFontSize) overwrites that
+// file with one of the preset siblings (Civ4Theme_Common.thm = Normal,
+// Civ4Theme_Common_Small_Fonts.thm, Civ4Theme_Common_Large_Fonts.thm) when the
+// player applies a font size. The preset files themselves are never modified.
+// Ships seeded as a copy of Civ4Theme_Common.thm (Normal), so default is unchanged.
+include "Civ4Theme_Common_Active.thm";
 
 // And control properties
 include "Civ4Theme_Border.thm";

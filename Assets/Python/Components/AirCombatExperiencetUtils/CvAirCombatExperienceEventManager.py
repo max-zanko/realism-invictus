@@ -1,23 +1,13 @@
 #
 # Air Combat Experience
 # CvAirCombatExperienceEventManager
-# 
+#
 
 from CvPythonExtensions import *
 
-import CvUtil
-import CvEventManager
-import sys
-import PyHelpers
-import math
-import time
-			
-gc = CyGlobalContext()	
 
-PyPlayer = PyHelpers.PyPlayer
-PyGame = PyHelpers.PyGame()
+gc = CyGlobalContext()
 
-localText = CyTranslator()
 
 # Enables or disables route destruction through air bombs.
 # Default value is true
@@ -27,7 +17,7 @@ g_bRouteDestructionThroughAirBombs = true
 # Default value is true
 g_bExperienceGainByDestroyingImprovements = true
 
-# Enables or disables experience gain from destroying Routes. 
+# Enables or disables experience gain from destroying Routes.
 # Default value is true
 g_bExperienceGainByDestroyingRoutes = true
 
@@ -57,30 +47,23 @@ def loadConfigurationData():
  	gc.getGame().setExperienceGainByAttackingCities(g_bExperienceGainByAttackingCities);
  	gc.getGame().setExperienceGainByAttackingUnits(g_bExperienceGainByAttackingUnits);
 	gc.getGame().setBombNoMansLand(g_bBombNoMansLand)
-		
+
 class CvAirCombatExperienceEventManager:
-	
+
 	def __init__(self, eventManager):
 
 		eventManager.addEventHandler("GameStart", self.onGameStart)
 		eventManager.addEventHandler("windowActivation", self.onWindowActivation)
-		#eventManager.addEventHandler("mouseEvent", self.onMouseEvent)
 
 		loadConfigurationData()
-
-	def onMouseEvent(self, argsList):
-		eventType,mx,my,px,py,interfaceConsumed,screens = argsList
-
-		if ( eventType == 1 ):
-			CyInterface().addImmediateMessage("g_bRouteDestructionThroughAirBombs %s %s" %(g_bRouteDestructionThroughAirBombs, gc.getGame().isRouteDestructionThroughAirBombs()),"")
 
 	def onWindowActivation(self, argsList):
 		'Called when the game window activates or deactivates'
 		bActive = argsList[0]
-		
+
 		if(bActive):
-			loadConfigurationData()	
-	
-		
+			loadConfigurationData()
+
+
 	def onGameStart(self, argsList):
 		loadConfigurationData()

@@ -6,6 +6,7 @@
 # This file has been edited for K-Mod in various places. Some changes marked, others not.
 
 from CvPythonExtensions import *
+import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -836,7 +837,13 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 				# Player panel
 				self.nCount += 1
 
-		self.X_Spread = (self.W_SCREEN - 20) / self.nCount
+		# MOD - RI - UI scaling (#7): pull the edge leaders in at Large so the leftmost/rightmost
+		# leader names clear the window edge. Identical at Normal/Small (edge = 10); tune 24 if needed.
+		iGlanceEdge = 10
+		if RIUIScale.isLarge():
+			iGlanceEdge = 24
+		self.X_GLANCE_OFFSET = iGlanceEdge
+		self.X_Spread = (self.W_SCREEN - 2 * iGlanceEdge) / self.nCount
 		if self.X_Spread < 26: self.X_Spread = 26
 
 		self.Y_Spread = (self.H_SCREEN - 50) / (self.nCount + 2)

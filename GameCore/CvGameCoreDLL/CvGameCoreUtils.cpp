@@ -470,7 +470,22 @@ int getWonderScore(BuildingClassTypes eWonderClass)
 {
 	if (isLimitedWonderClass(eWonderClass))
 	{
-		return 5;
+		if (GC.getBuildingClassInfo(eWonderClass).getMaxGlobalInstances() != -1)
+		{
+			return 5;			
+		}
+		// An actual world wonder
+		
+		if (GC.getBuildingClassInfo(eWonderClass).getMaxPlayerInstances() == 1)
+		{
+			return 3;			
+		}
+		// A ministry or tradition or somesuch, but not a weaver or a potter; a Heroic Epic might be as powerful as a world wonder, but given it's guaranteed I'd still value it less
+		
+		else
+		{
+			return 0;
+		}
 	}
 	else
 	{

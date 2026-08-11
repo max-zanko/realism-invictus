@@ -12619,6 +12619,7 @@
 			<Description>TXT_KEY_BUILDING_BREAD_AND_CIRCUSES</Description>
 			<Civilopedia>TXT_KEY_BUILDING_BREAD_AND_CIRCUSES_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BREAD_AND_CIRCUSES_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_BREAD_AND_CIRCUSES_HELP</Help>	
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_BREAD_AND_CIRCUSES</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>

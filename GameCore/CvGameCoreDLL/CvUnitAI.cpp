@@ -12590,6 +12590,12 @@ bool CvUnitAI::AI_omniGroup(UnitAITypes eUnitAI, int iMaxGroup, int iMaxOwnUnitA
 							// MOD - START - RI - City Attack Stack Composition: don't dilute city attack stacks below the capable-attacker floor
 							&& (eUnitAI != UNITAI_ATTACK_CITY || AI_allowCityAttackStackJoin(pLoopGroup, bMergeGroups))
 							// MOD - END - RI - City Attack Stack Composition
+							// MOD - START - RI - Turn hang fix: an always-hostile unit (e.g. Privateer) treats every
+							// foreign unit as an enemy and cannot coexist, so it can never peacefully move onto an
+							// enemy-occupied plot to group there. Targeting one livelocks in MISSION_MOVE_TO_UNIT /
+							// groupMove "left behind". Skip such targets (this is what the FAssert below was watching for).
+							&& !pPlot->isVisibleEnemyUnit(this)
+							// MOD - END - RI - Turn hang fix
 							)
 						{
 							FAssert(!pPlot->isVisibleEnemyUnit(this))

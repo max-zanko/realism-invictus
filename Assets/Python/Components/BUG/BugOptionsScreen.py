@@ -61,6 +61,11 @@ def handleBugExitButtonInput(argsList):
 	if argsList and str(argsList[0]).startswith("RIRENDER_ResetBorders"):
 		handleBugResetBorderDefaults(argsList)
 		return 1
+	# RI: the "UI scaling" tab's Apply button is routed here too (same reason as
+	# the border reset above), branching on its name to write the font theme file.
+	if argsList and str(argsList[0]).startswith("RIUISCALE_ApplyFont"):
+		handleBugApplyFontSize(argsList)
+		return 1
 	getOptionsScreen().close()
 	return 1
 		
@@ -134,6 +139,79 @@ def handleBugResetBorderDefaults(argsList):
 			pass
 	try:
 		getOptionsScreen().close()
+	except Exception, e:
+		pass
+	return 1
+
+## RI: apply the interface font size chosen on the "UI scaling" tab. Font point
+## sizes are baked into the Scaleform theme when it loads at startup, so this
+## cannot change live: instead we copy the chosen preset .thm over the file the
+## engine actually reads (Civ4Theme_Common_Active.thm) and ask the player to
+## restart. The preset source files themselves are never modified. Index order
+## must match the RIUISCALE__FontSize list in Assets/Config/UI Scaling.xml.
+RIUISCALE_THEME_SUBDIR = ("Resource", "Themes", "Realism")
+RIUISCALE_ACTIVE_THEME = "Civ4Theme_Common_Active.thm"
+RIUISCALE_FONT_PRESETS = (
+	"Civ4Theme_Common_Small_Fonts.thm",   # 0 Small
+	"Civ4Theme_Common.thm",               # 1 Normal (default)
+	"Civ4Theme_Common_Large_Fonts.thm",   # 2 Large
+)
+
+def handleBugApplyFontSize(argsList):
+	# Reached from handleBugExitButtonInput when the "Apply font size" button is
+	# clicked. Reads the chosen index, copies that preset theme over the active
+	# theme file, closes the Options screen, then shows a restart-required (or
+	# write-failed) message. Everything is guarded so it can never break the close.
+	import os
+	import shutil
+	import BugPath
+	bOK = False
+	try:
+		iIndex = BugOptions.getOptions().getOption("RIUISCALE__FontSize").getIndex()
+	except Exception, e:
+		BugUtil.trace("UI scaling: cannot read RIUISCALE__FontSize (%s)", e)
+		iIndex = 1
+	if iIndex < 0 or iIndex >= len(RIUISCALE_FONT_PRESETS):
+		iIndex = 1
+	modDir = BugPath.getModDir()
+	if modDir:
+		themeDir = os.path.join(modDir, RIUISCALE_THEME_SUBDIR[0],
+				RIUISCALE_THEME_SUBDIR[1], RIUISCALE_THEME_SUBDIR[2])
+		src = os.path.join(themeDir, RIUISCALE_FONT_PRESETS[iIndex])
+		dst = os.path.join(themeDir, RIUISCALE_ACTIVE_THEME)
+		try:
+			shutil.copyfile(src, dst)
+			bOK = True
+		except Exception, e:
+			BugUtil.trace("UI scaling: failed to write '%s' (%s)", dst, e)
+	else:
+		BugUtil.trace("UI scaling: BugPath.getModDir() returned None")
+	# Close the screen first so the message is not hidden behind the modal.
+	try:
+		getOptionsScreen().close()
+	except Exception, e:
+		pass
+	if bOK:
+		szMsg = BugUtil.getPlainText("TXT_KEY_BUG_RIUISCALE_FONT_APPLIED",
+				"The interface font size will change the next time you restart Beyond the Sword.")
+		# Large at a small resolution may not fit some screens; caution the player.
+		# getScreenWidth() is not exposed to Python, so read the render resolution
+		# from the main interface screen handle (as CvMainInterface does).
+		if iIndex == 2:
+			iScreenW = 0
+			try:
+				import CvScreenEnums
+				iScreenW = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE).getXResolution()
+			except Exception, e:
+				iScreenW = 0
+			if iScreenW > 0 and iScreenW < 1280:
+				szMsg = szMsg + "  " + BugUtil.getPlainText("TXT_KEY_BUG_RIUISCALE_FONT_LOWRES",
+						"Note: at your current screen resolution the Large font may not fit every screen well - a higher resolution is recommended for the Large size.")
+	else:
+		szMsg = BugUtil.getPlainText("TXT_KEY_BUG_RIUISCALE_FONT_FAILED",
+				"Could not update the font files. Your mod folder may be read-only (for example if the game is installed under Program Files).")
+	try:
+		CyInterface().addImmediateMessage(szMsg, "")
 	except Exception, e:
 		pass
 	return 1

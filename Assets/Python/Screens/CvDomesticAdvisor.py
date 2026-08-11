@@ -1,6 +1,7 @@
 ## Sid Meier's Civilization 4
 ## Copyright Firaxis Games 2005
 from CvPythonExtensions import *
+import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -172,7 +173,8 @@ class CvDomesticAdvisor:
 			self.updateTable(pLoopCity, i)
 			i += 1
 			(pLoopCity, iter) = player.nextCity(iter, false)
-		
+
+		RIUIScale.applyTableRowHeight(screen, "CityListBackground")
 		self.drawHeaders()
 		
 		self.drawSpecialists()

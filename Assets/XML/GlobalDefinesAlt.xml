@@ -721,4 +721,24 @@
 		<DefineName>AI_AID_WEIGHT_COLLATERAL_PROT_DIVISOR</DefineName>
 		<iDefineIntVal>3</iDefineIntVal> <!-- an aid promotion's collateral damage protection is divided by this when the AI estimates the promotion's strength value -->
 	</Define>
+	<Define>
+		<DefineName>SCORE_POPULATION_FACTOR</DefineName>
+		<!--Score you get if you have the 'maximum' population possible on the current map-->
+		<iDefineIntVal>5000</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SCORE_LAND_FACTOR</DefineName>
+		<!--Score you get if you have all the land on the current map-->
+		<iDefineIntVal>1500</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SCORE_WONDER_FACTOR</DefineName>
+		<!--Score you get if you have all the wonders-->
+		<iDefineIntVal>1500</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SCORE_TECH_FACTOR</DefineName>
+		<!--Score you get if you have all the techs-->
+		<iDefineIntVal>3000</iDefineIntVal>
+	</Define>	
 </Civ4Defines>

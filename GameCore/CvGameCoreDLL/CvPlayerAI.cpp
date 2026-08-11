@@ -13112,7 +13112,7 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 		case UNITAI_RESERVE_SEA:
 			if (kUnit.getCombat() > 0)
 			{
-				if (kUnit.getCargoSpace() == 0)
+				if (kUnit.getCargoSpace() == 0 && !kUnit.isHiddenNationality() && !kUnit.isAlwaysHostile())
 				{
 					bValid = true;
 				}
@@ -13122,7 +13122,9 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 		case UNITAI_ESCORT_SEA:
 			if (kUnit.getCombat() > 0)
 			{
-				if (kUnit.getCargoSpace() == 0)
+				// MOD - START - RI - Turn hang fix: privateers gotta privateer. Don't conscript them into navy.
+				if (kUnit.getCargoSpace() == 0 && !kUnit.isHiddenNationality() && !kUnit.isAlwaysHostile())
+				// MOD - END - RI - Turn hang fix
 				{
 					if (0 == AI_unitImpassableCount(eUnit))
 					{

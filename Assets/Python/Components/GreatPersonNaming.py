@@ -5,9 +5,6 @@
 ##
 
 from CvPythonExtensions import *
-import CvUtil
-import PyHelpers
-import Popup as PyPopup
 import RandomNameUtils
 
 

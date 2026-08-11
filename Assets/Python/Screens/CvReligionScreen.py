@@ -5,6 +5,7 @@
 ## Inspiration from zappara to handle new religions, extended to handle new types of buildings and units
 
 from CvPythonExtensions import *
+import RIUIScale
 import PyHelpers
 import CvUtil
 import ScreenInput
@@ -577,6 +578,7 @@ class CvReligionScreen:
 
 				screen.setTableText(self.TABLE_ID, self.COL_EFFECTS, iCity, sHelp, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
+			RIUIScale.applyTableRowHeight(screen, self.TABLE_ID)
 # start of BUG indent of original code
 		else:
 			# Loop through the cities

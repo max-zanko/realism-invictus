@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!--
+	Realism Invictus - UI scaling options.
+
+	Player-facing interface-scaling controls, surfaced by the "UI scaling" tab
+	(BugUIScalingOptionsTab). This tab is intended to collect interface-scaling
+	settings over time; for now it holds the font-size control.
+
+	FontSize : int list, stored as the selected INDEX (0..2). PYTHON-ONLY - this
+	value is NOT read by the DLL (unlike the RIRENDER render-tuning options). When
+	the player clicks "Apply font size", handleBugApplyFontSize() in
+	BugOptionsScreen.py copies the matching Scaleform theme preset over
+	Resource/Themes/Realism/Civ4Theme_Common_Active.thm, which the engine parses
+	at startup. So a change takes effect on the NEXT game launch, not live (font
+	glyphs are rasterized once at theme load and cannot be resized mid-session).
+	  index 0 -> Civ4Theme_Common_Small_Fonts.thm
+	  index 1 -> Civ4Theme_Common.thm             (Normal, the default)
+	  index 2 -> Civ4Theme_Common_Large_Fonts.thm
+	Display labels come from TXT_KEY_BUG_OPT_RIUISCALE__FONTSIZE_LIST in
+	Assets/XML/Text/Interface Options.xml (string lists require that text key; the
+	values= attribute is only a fallback). No dirtyBit: nothing updates live.
+
+	Keep this file ASCII only: BUG's XML parser rejects non-ASCII bytes (e.g. em
+	dashes) inside comments.
+-->
+<mod id="RIUISCALE" name="Realism Invictus UI Scaling" author="RI" version="1.0">
+
+	<options id="RIUISCALE" file="UI Scaling Config.ini">
+		<section id="Scaling">
+
+			<list id="FontSize" key="Font Size"
+					type="int" listType="string"
+					values="Small|Normal|Large" default="1"
+					label="Interface font size"
+					help="Size of the text in the game interface. Takes effect after you restart Beyond the Sword (click Apply, then relaunch). Larger sizes may need window tweaks on some screens. Normal is the default.">
+				<choice id="Small"/>
+				<choice id="Normal"/>
+				<choice id="Large"/>
+			</list>
+
+		</section>
+	</options>
+
+</mod>

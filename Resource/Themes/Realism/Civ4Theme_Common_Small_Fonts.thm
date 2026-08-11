@@ -390,8 +390,8 @@ with GFC_Control
 //				GFont	.Size3_Italic			=	GFont("Segoe UI",		"Italic",		14, GFlags(GFontFeature, GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 //				GFont	.Size3_BoldItalic		=	GFont("Segoe UI",		"Bold Italic",	14, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 
-				GFont	.Size4_Normal			=	GFont("Segoe UI Semilight",		"Regular",		20, GFlags(GFontFeature, GFC_FONT_ALPHA));
-				GFont	.Size4_Bold				=	GFont("Segoe UI Semilight",		"Bold",			20, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ALPHA));
+				GFont	.Size4_Normal			=	GFont("Segoe UI Semilight",		"Regular",		18, GFlags(GFontFeature, GFC_FONT_ALPHA));
+				GFont	.Size4_Bold				=	GFont("Segoe UI Semilight",		"Bold",			18, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ALPHA));
 //				GFont	.Size4_Italic			=	GFont("Segoe UI",		"Italic",		22, GFlags(GFontFeature, GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 //				GFont	.Size4_BoldItalic		=	GFont("Segoe UI",		"Bold Italic",	22, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 			}

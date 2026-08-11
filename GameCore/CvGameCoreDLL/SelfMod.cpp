@@ -20,6 +20,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bFlagArtKeyPatched(false)
 	, m_bBridgeRouteTypePatched(false)
 	, m_bWASDScrollPatched(false)
+	, m_bTableRowHeightPatched(false)
 {
 }
 
@@ -130,6 +131,69 @@ static int detectExeVersion()
 	gDLL->logMsg("SelfMod.log", szMsg);
 	return g_iExeVersion;
 }
+
+// MOD - START - RI - table row-height rescale (revives the engine's dead setTableRowHeight)
+/*	The engine's setTableRowHeight (0x004EA190) is a half-implemented stub that
+	drops its height arg, so table rows are stuck at a fixed, font-independent 24 -
+	they overflow at large UI fonts and waste space at small ones. We detour it to
+	rewrite each row's inline height (stored in the control's row array at +0x1a8).
+	Python drives it: screen.setTableRowHeight(szTableName, iMatchHeight, iNewHeight)
+	rewrites every row whose height == iMatchHeight to iNewHeight (see RIUIScale.
+	applyTableRowHeight). g_pfnTableLookup below is set by TableRowHeightPatch::apply()
+	for the matching EXE variant; the vtable guard self-calibrates at runtime. */
+// VC7.1 rejects __thiscall in a typedef ("reserved for future use"), so emulate
+// it with __fastcall + a dummy EDX arg: container -> ECX, EDX ignored, szName on
+// the stack, callee cleanup - identical to the __thiscall FUN_005745b0 expects.
+typedef int* (__fastcall *SmcTableLookupFn)(void* container, void* edxDummy, void* szNameStdString);
+static SmcTableLookupFn g_pfnTableLookup = NULL;   // FUN_005745b0 (look up table by name)
+static const void*      g_pTableCtrlVtbl = NULL;   // table-control vtable (self-calibrated at runtime)
+
+/*	Reached via a JMP over the dead setTableRowHeight (__thiscall this/szName/iRow/
+	iHeight, RET 0xc). __fastcall matches that ABI: ECX=this, a dummy EDX, then the
+	three stack args with callee cleanup - so the RET 0xc still balances the stack.
+	Repurposed args: iMatchHeight = the current per-row height to match, iNewHeight =
+	its replacement. Rewrites every row still at iMatchHeight. The vtable check
+	guarantees pTable is our table-control class, so its +0x1a8 row array is valid. */
+void __fastcall smcSetTableRowHeights(void* pThis, void* /*edxDummy*/,
+	void* szName, int iMatchHeight, int iNewHeight)
+{
+	__try
+	{
+		if (g_pfnTableLookup == NULL)
+			return;
+		void** ppIface = *reinterpret_cast<void***>(pThis);      // EAX = *this
+		if (ppIface == NULL)
+			return;
+		void* pContainer = *reinterpret_cast<void**>(ppIface);   // ECX = *EAX
+		int* pTable = g_pfnTableLookup(pContainer, NULL, szName);
+		if (pTable == NULL)
+			return;
+		void const* pVtbl = *reinterpret_cast<void const**>(pTable);
+		// Self-calibrate the table-control vtable from the first table we resolve
+		// (callers only ever pass real table names), then require it thereafter. Keeps
+		// the guard without hardcoding the vtable per EXE variant - it's whatever this
+		// build uses, so both variants work with only the lookup address filled in.
+		if (g_pTableCtrlVtbl == NULL)
+			g_pTableCtrlVtbl = pVtbl;
+		else if (pVtbl != g_pTableCtrlVtbl)
+			return;                                              // different widget class
+		// Rows live inline in the array pointed to at object +0x1a8 (a [begin..end)
+		// vector); each keeps its own height. Rewrite the ones still at iMatchHeight.
+		int* pBegin = reinterpret_cast<int*>(pTable[0x1a8 / 4]);
+		int* pEnd   = reinterpret_cast<int*>(pTable[0x1ac / 4]);
+		SIZE_T uiSpan = (pEnd > pBegin) ? (SIZE_T)((char*)pEnd - (char*)pBegin) : 0;
+		if (uiSpan == 0 || uiSpan >= 0x100000 || !isWritableMem(pBegin, uiSpan))
+			return;
+		for (int* p = pBegin; p < pEnd; p++)
+			if (*p == iMatchHeight)
+				*p = iNewHeight;
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		// A bad lookup or unmapped row array just no-ops; never crash the game.
+	}
+}
+// MOD - END - RI
 
 namespace
 {
@@ -932,6 +996,58 @@ public:
 	}
 };
 
+// MOD - START - RI - table row-height rescale install
+/*	Overwrites the dead setTableRowHeight's entry with a 5-byte JMP to
+	smcSetTableRowHeights. One row per known EXE variant; the site's first bytes
+	are verified before patching, so a variant's addresses are skipped (not
+	misapplied) on the other EXE. */
+class TableRowHeightPatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		// Per EXE variant: { setTableRowHeight entry (patch site), table-name lookup
+		// FUN_005745b0 }. The table-control vtable is self-calibrated at runtime, and
+		// the +0x1a8 row-array layout is identical across variants, so only these two
+		// addresses differ per build.
+		static const struct { DWORD site, lookup; } aVariants[] = {
+			{ 0x004EA190, 0x005745B0 },   // V1 (GoG / non-Steam BtS 3.19)
+			{ 0x004EA650, 0x00575660 },   // V2 (Steam / beta Steam)
+		};
+		static const byte aExpected[] = {
+			0x8B, 0x01,       // MOV EAX, [ECX]
+			0x85, 0xC0,       // TEST EAX, EAX
+			0x74              // JZ ...
+		};
+		for (int i = 0; i < (int)(sizeof(aVariants) / sizeof(aVariants[0])); i++)
+		{
+			byte* const pSite = reinterpret_cast<byte*>(aVariants[i].site);
+			if (!isReadableMem(pSite, 5) ||
+				!matchBytes(pSite, aExpected, NULL, ARRAYSIZE(aExpected)))
+			{
+				continue;
+			}
+			g_pfnTableLookup = reinterpret_cast<SmcTableLookupFn>(aVariants[i].lookup);
+			// g_pTableCtrlVtbl is self-calibrated in the detour from the first table.
+			if (!unprotectPage(pSite, 5))
+			{
+				gDLL->logMsg("SelfMod.log", "TableRowHeightPatch: unprotectPage FAILED");
+				return;
+			}
+			INT32 iRel = static_cast<INT32>(
+				reinterpret_cast<byte*>(&smcSetTableRowHeights) - (pSite + 5));
+			pSite[0] = 0xE9;                                  // JMP rel32
+			*reinterpret_cast<INT32*>(pSite + 1) = iRel;
+			char szMsg[128];
+			sprintf(szMsg, "TableRowHeightPatch: applied at 0x%p", pSite);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		gDLL->logMsg("SelfMod.log", "TableRowHeightPatch: no matching variant; skipped");
+	}
+};
+// MOD - END - RI
+
 /*	In FUN_00437920 (building sort loop), after FUN_0043d810 succeeds, EDI holds
 	the L-System scene node for the building. The unit path (FUN_00611110) calls
 	vtable slot +8 with arg 5 on its entity to set the render layer below the water
@@ -1562,6 +1678,18 @@ void Civ4BeyondSwordMods::patchCityBucket()
 	CityBucketPatch patch;
 	patch.apply();
 }
+
+
+// MOD - START - RI - table row-height rescale
+void Civ4BeyondSwordMods::patchTableRowHeight()
+{
+	if (m_bTableRowHeightPatched)
+		return;
+	m_bTableRowHeightPatched = true;
+	TableRowHeightPatch patch;
+	patch.apply();
+}
+// MOD - END - RI
 
 
 void Civ4BeyondSwordMods::patchAirMissionFigureOpacity()

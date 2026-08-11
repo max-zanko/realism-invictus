@@ -370,11 +370,9 @@ def getRandomCivilizationName(iCivilizationType):
 
 	if(len(unitName) < 18):
 		middleName = generateCivilizationNameMiddle(iCivilizationType)
-		print ("new Great Person middleName: ", middleName)
 		if (middleName != ""):
 			unitName = firstName + middleName + lastName
 
-	print ("new Great Person with random generated name: ", unitName)
 	return unitName
 
 

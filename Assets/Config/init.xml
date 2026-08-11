@@ -184,6 +184,9 @@
 	<!-- Realism Invictus render tuning (LOD bias / anisotropy) -->
 	<load mod="Realism Render"/>
 
+	<!-- Realism Invictus UI scaling (interface font size) -->
+	<load mod="UI Scaling"/>
+
 
 	<!-- Options Screen -->
 	
@@ -191,6 +194,7 @@
 		<tab module="BugGeneralOptionsTab"/>
 		<tab module="BugMapOptionsTab"/>
 		<tab module="BugRealismRenderOptionsTab"/>
+		<tab module="BugUIScalingOptionsTab"/>
 		<tab module="BugCityScreenOptionsTab"/>
 		
 		<tab module="BugAdvisorOptionsTab"/>

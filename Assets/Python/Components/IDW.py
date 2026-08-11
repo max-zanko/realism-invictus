@@ -1,9 +1,6 @@
 ## Sid Meier's Civilization 4
 ## Copyright Firaxis Games 2005
 from CvPythonExtensions import *
-import CvUtil
-import ScreenInput
-import CvScreenEnums
 
 # globals
 gc = CyGlobalContext()
@@ -20,7 +17,7 @@ class IDW:
 
 	def checkCulture(self, pWinner, pLoser):
 		if pLoser.getUnitCombatType() == -1: return			## Non Combat Units
-		if pLoser.getDomainType() != (2 or 3): return	## Land combat only
+		if pLoser.getDomainType() not in (DomainTypes.DOMAIN_LAND, DomainTypes.DOMAIN_IMMOBILE): return	## Land or immobile combat only
 		pWinner.setHasPromotion(self.iPenalty, False)
 		iGameSpeedMod = gc.getGameSpeedInfo(CyGame().getGameSpeedType()).getUnitGreatWorkPercent()
 
@@ -69,6 +66,7 @@ class IDW:
 	def changeCulture(self, pPlot, iCulture, iWinPlayer, iLosePlayer):
 		for x in xrange(pPlot.getX() - 2, pPlot.getX() + 3):
 			for y in xrange(pPlot.getY() - 2, pPlot.getY() + 3):
+				if not CyMap().isPlot(x, y): continue
 				pLoopPlot = CyMap().plot(x,y)
 				iDistanceX = abs(pPlot.getX() - x)
 				iDistanceY = abs(pPlot.getY() - y)

@@ -5,8 +5,6 @@
 ##
 
 from CvPythonExtensions import *
-import CvUtil
-import PyHelpers
 import Popup as PyPopup
 
 
@@ -34,8 +32,8 @@ def onCityAcquired(argsList):
 
 			iPercent = pOldCity.getPopulation() * 10
 			iPercent = gc.getGame().getSorenRandNum(iPercent, "TechConquest")
-			iBaseTechPoints  = int(iTechCost / 100 * 30)
-			iExtraTechPoints = int(iTechCost / 100 * iPercent)
+			iBaseTechPoints  = iTechCost * 30 / 100
+			iExtraTechPoints = iTechCost * iPercent / 100
 			iTechPoints = iBaseTechPoints + iExtraTechPoints
 
 			iCurrentTechPoints = pNewTeam.getResearchProgress(eTech)
@@ -48,8 +46,7 @@ def onCityAcquired(argsList):
 			if (pActivePlayer.getTeam() == pNewOwner.getTeam()):
 				if (pActivePlayer.isHuman()):
 					popup = PyPopup.PyPopup()
-					popup.setBodyString("From the inhabitants of %s, you learn SOME of the secrets of %s" 
-						%(pOldCity.getName(), gc.getTechInfo(eTech).getDescription()))
+					popup.setBodyString(CyTranslator().getText("TXT_KEY_TECH_CONQUEST_MESSAGE", (pOldCity.getName(), gc.getTechInfo(eTech).getDescription())))
 					popup.launch()
 
 

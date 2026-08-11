@@ -2,6 +2,7 @@
 ## Copyright Firaxis Games 2005
 ## Improvements to this screen by Almightix - thanks
 from CvPythonExtensions import *
+import RIUIScale
 from PyHelpers import PyPlayer
 import CvUtil
 import ScreenInput
@@ -123,7 +124,7 @@ class CvEspionageAdvisor:
 
 		self.X_LEFT_PANE = 25
 		self.Y_LEFT_PANE = 70
-		self.W_LEFT_PANE = 420
+		self.W_LEFT_PANE = RIUIScale.scale(420)   # MOD - RI - UI scaling (#8 espionage left panel)
 		self.H_LEFT_PANE = self.H_SCREEN - 148
 
 		self.szLeftPaneWidget = "LeftPane"
@@ -132,7 +133,7 @@ class CvEspionageAdvisor:
 
 		self.X_SCROLL = self.X_LEFT_PANE + 20
 		self.Y_SCROLL = 90
-		self.W_SCROLL = 380
+		self.W_SCROLL = self.W_LEFT_PANE - 40   # MOD - RI - UI scaling: keep 20px margins inside the scaled left pane
 		self.H_SCROLL = self.H_SCREEN - 188
 
 		self.szScrollPanel = "ScrollPanel"
@@ -165,7 +166,7 @@ class CvEspionageAdvisor:
 
 		self.X_TOTAL_PANE = self.X_LEFT_PANE + self.W_LEFT_PANE + 20
 		self.Y_TOTAL_PANE = self.Y_LEFT_PANE
-		self.W_TOTAL_PANE = self.W_SCREEN - 474
+		self.W_TOTAL_PANE = self.W_SCREEN - (self.X_LEFT_PANE + self.W_LEFT_PANE + 20 + 9)   # MOD - RI - UI scaling: track the scaled left pane (Normal = W_SCREEN-474)
 		self.H_TOTAL_PANE = 60
 
 		self.szTotalPaneWidget = "TotalPane"
@@ -173,7 +174,7 @@ class CvEspionageAdvisor:
 			self.X_TOTAL_PANE, self.Y_TOTAL_PANE, self.W_TOTAL_PANE, self.H_TOTAL_PANE, PanelStyles.PANEL_STYLE_MAIN )
 
 		self.szMakingText = "MakingText"
-		self.X_MAKING_TEXT = 490
+		self.X_MAKING_TEXT = self.X_TOTAL_PANE + 25   # MOD - RI - UI scaling: track the scaled left pane (Normal = 490)
 		self.Y_MAKING_TEXT = 85
 		szText = u"<font=4>" + localText.getText("TXT_KEY_ESPIONAGE_SCREEN_TOTAL_NUM_EPS", (pActivePlayer.getCommerceRate(CommerceTypes.COMMERCE_ESPIONAGE), )) + "</font>"
 		screen.setLabel(self.szMakingText, "Background", szText, CvUtil.FONT_LEFT_JUSTIFY, self.X_MAKING_TEXT, self.Y_MAKING_TEXT, self.Z_CONTROLS, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
@@ -571,6 +572,8 @@ class CvEspionageAdvisor:
 							if iCost > 0:
 								screen.setTableText(szMissionsTable, 2, iRow, szCost, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
 
+				RIUIScale.applyTableRowHeight(screen, szEffectsTable)
+				RIUIScale.applyTableRowHeight(screen, szMissionsTable)
 		return 0
 
 	# returns a unique ID for a widget in this screen

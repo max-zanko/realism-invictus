@@ -2,6 +2,7 @@
 ## Copyright Firaxis Games 2005
 
 from CvPythonExtensions import *
+import RIUIScale
 import string
 import CvUtil
 import ScreenInput
@@ -115,7 +116,8 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		gc.getGame().setUIFlagMode(False)
 		screen = self.getScreen()
 		
-		if (screen.getXResolution() != self.SCREEN_W or screen.getYResolution() != self.SCREEN_H):
+		if (screen.getXResolution() != self.SCREEN_W or screen.getYResolution() != self.SCREEN_H
+				or RIUIScale.getFontIndex() != getattr(self, "PEDIA_LAYOUT_FONT_INDEX", -1)):   # MOD - RI - UI scaling: also re-lay-out if the font scale changed since the last layout (which may have been built at Normal from the main menu before BUG options loaded)
 			self.clearHierarchy()
 			self.calculateLayoutHierarchy()
 			screen.setDimensions(self.SCREEN_X, self.SCREEN_Y, self.SCREEN_W, self.SCREEN_H)
@@ -273,32 +275,38 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		
 		self.SCREEN_W = screen.getXResolution()
 		self.SCREEN_H = screen.getYResolution()
-		
+		self.PEDIA_LAYOUT_FONT_INDEX = RIUIScale.getFontIndex()   # MOD - RI - UI scaling: remember the font scale this layout was built for (pediaShow re-lays-out if it changes)
+
+		# MOD - RI - UI scaling (Pedia #1/#5): taller top/bottom bars at Large so the nav headers
+		# and Back/Next/Exit sit centered and clear of the screen edges. iBarGrow is 0 at Normal.
+		iBarH = RIUIScale.scale(55)
+		iBarGrow = iBarH - 55
+
 		self.SECTION_NAV_PANEL_X = 200
-		self.SECTION_NAV_PANEL_Y = 6
+		self.SECTION_NAV_PANEL_Y = 6 + iBarGrow
 		self.SECTION_NAV_PANEL_W = self.SCREEN_W - self.SECTION_NAV_PANEL_X
 		self.SECTION_NAV_PANEL_H = 50
 		self.SECTION_NAV_PANEL_SPACING_X = 20
-		
+
 		self.TOP_PANEL_X = 0
 		self.TOP_PANEL_Y = 0
 		self.TOP_PANEL_W = self.SCREEN_W
-		self.TOP_PANEL_H = 55
-		
+		self.TOP_PANEL_H = iBarH
+
 		self.BOTTOM_PANEL_X = 0
-		self.BOTTOM_PANEL_Y = self.SCREEN_H - 55
+		self.BOTTOM_PANEL_Y = self.SCREEN_H - iBarH
 		self.BOTTOM_PANEL_W = self.SCREEN_W
-		self.BOTTOM_PANEL_H = 55
-		
+		self.BOTTOM_PANEL_H = iBarH
+
 		self.TITLE_X = 100
-		self.TITLE_Y = 10
-		
+		self.TITLE_Y = 10 + iBarGrow
+
 		self.EXIT_X = self.SCREEN_W - 30
-		self.EXIT_Y = self.SCREEN_H - 38
-		
+		self.EXIT_Y = self.SCREEN_H - 38 - iBarGrow
+
 		self.BACK_X = 50
 		self.BACK_Y = self.EXIT_Y
-		
+
 		self.FORWARD_X = 200
 		self.FORWARD_Y = self.EXIT_Y
 		
@@ -322,9 +330,9 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		#self.COMMON_ICON_SIZE = 64
 		
 		self.SECTION_AREA_X = 0
-		self.SECTION_AREA_Y = 51
+		self.SECTION_AREA_Y = 51 + iBarGrow   # MOD - RI - UI scaling: start content below the taller top bar (0 at Normal)
 		self.SECTION_AREA_W = self.SCREEN_W
-		self.SECTION_AREA_H = self.SCREEN_H - self.SECTION_AREA_Y - 56
+		self.SECTION_AREA_H = self.SCREEN_H - self.SECTION_AREA_Y - (56 + iBarGrow)   # MOD - RI - UI scaling: leave room for the taller bottom bar
 		
 		self.VIEW_AREA_X = self.SECTION_AREA_X
 		self.VIEW_AREA_Y = self.SECTION_AREA_Y

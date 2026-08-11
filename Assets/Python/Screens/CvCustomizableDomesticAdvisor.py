@@ -61,6 +61,7 @@
 ###############################################################################################################
 
 from CvPythonExtensions import *
+import RIUIScale
 
 import PyHelpers
 import CvUtil
@@ -2179,6 +2180,7 @@ class CvCustomizableDomesticAdvisor:
 
 				screen.setTableInt(self.CUSTOMIZE_PAGE, 3, i, unicode(column[1]), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
 
+			RIUIScale.applyTableRowHeight(screen, self.CUSTOMIZE_PAGE)
 			# Build the available columns table
 			if(screen.getTableNumRows(self.COLUMNS_LIST_PAGE) != len(self.COLUMNS_LIST)):
 
@@ -2206,6 +2208,7 @@ class CvCustomizableDomesticAdvisor:
 
 					screen.setTableInt(self.COLUMNS_LIST_PAGE, 3, i, unicode(column[1]), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
 
+			RIUIScale.applyTableRowHeight(screen, self.COLUMNS_LIST_PAGE)
 			# This is legacy code. I don't know if it's necessary.
 			screen.moveToBack (self.BACKGROUND_ID)
 
@@ -2366,6 +2369,7 @@ class CvCustomizableDomesticAdvisor:
 			# Raise the curtain and reveal our masterpiece
 			screen.moveToBack (self.BACKGROUND_ID)
 
+			RIUIScale.applyTableRowHeight(screen, page)
 			# Now hand off to the C++ API
 			self.updateAppropriateCitySelection (page, len( iPlayer.getCityList() ) )
 

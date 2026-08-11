@@ -2,6 +2,7 @@
 ## Copyright Firaxis Games 2005
 
 from CvPythonExtensions import *
+import RIUIScale
 import CvPediaScreen
 import CvUtil
 
@@ -256,7 +257,7 @@ class CvPediaSection(CvPediaScreen.CvPediaScreen):
 			self.VIEW_PANE_W = 245
 		else:
 			self.VIEW_PANE_W = 225
-		self.VIEW_PANE_H = len(self.views) * 28 + 2
+		self.VIEW_PANE_H = len(self.views) * RIUIScale.scaleUp(28) + 2   # MOD - RI - UI scaling (Pedia #2): size the view selector for the taller Large rows so it needs no scrollbar (28 at Normal/Small)
 		
 		self.main.VIEW_AREA_X = self.main.SECTION_AREA_X
 		self.main.VIEW_AREA_Y = self.VIEW_PANE_Y + self.VIEW_PANE_H

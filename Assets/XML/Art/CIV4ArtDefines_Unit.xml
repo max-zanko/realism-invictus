@@ -24234,6 +24234,54 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MACEMAN_GREECE1</Type>
+			<Button>Art/Interface/Buttons/Units/maceman_greece.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Greece/Allagion/ByzantineMaceman1.nif</NIF>
+			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Greece/Allagion/ByzantineMaceman1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MACEMAN_GREECE2</Type>
+			<Button>Art/Interface/Buttons/Units/maceman_greece.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Greece/Allagion/ByzantineMaceman2.nif</NIF>
+			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Greece/Allagion/ByzantineMaceman2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MACEMAN_HUNGARY</Type>
 			<Button>Art/Interface/Buttons/Units/Maceman.dds</Button>
 			<fScale>0.44</fScale>
@@ -33976,6 +34024,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_CUIRASSIER_ROME_LATE</Type>
+			<Button>Art/Interface/Buttons/Units/Cuirassier_France.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Roman/LC_Cuiras_Late_Rome/cuirassierfr.nif</NIF>
+			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Roman/LC_Cuiras_Late_Rome/cuirassierfr.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_CUIRASSIER_GERMAN_EARLY</Type>
 			<Button>Art/Interface/Buttons/Units/Cuirassier_Germany.dds</Button>
@@ -56165,7 +56237,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_FRANCE_V1</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_europe_west.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.05</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LC_Horseman_France1/companion_cavalry.nif</NIF>
@@ -56189,7 +56261,7 @@
 			<Type>ART_DEF_UNIT_HORSEMAN_FRANCE_V2</Type>
 			<Button>Art/Interface/Buttons/Units/horseman_europe_west.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>0.85</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LC_Horseman_France2/companion_cavalry.nif</NIF>
@@ -72797,7 +72869,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/NT_Steamer/paddlewheeler.nif</NIF>
-			<KFM>Art/Units/Unique/Default/NM_Ironclad_Frigate/Ironclad.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Ironclad_Frigate/Ironclad.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Default/NT_Steamer/paddlewheeler.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/DestroyerShadow.nif</ShadowNIF>
@@ -72835,7 +72907,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/NT_Steamer_America/schooner.nif</NIF>
-			<KFM>Art/Units/Unique/Default/NM_Ironclad_Frigate/Ironclad.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Ironclad_Frigate/Ironclad.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/America/NT_Steamer_America/schooner.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/TransportShadow.nif</ShadowNIF>
@@ -77218,12 +77290,12 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_IRONCLAD_FRIGATE</Type>
 			<Button>Art/Interface/Buttons/Units/ironclad_frigate.dds</Button>
-			<fScale>0.6</fScale>
+			<fScale>0.17</fScale>
 			<fInterfaceScale>0.25</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/NM_Ironclad_Frigate/ironclad_fx.nif</NIF>
-			<KFM>Art/Units/Unique/Default/NM_Ironclad_Frigate/Ironclad.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Ironclad_Frigate/Ironclad.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Default/NM_Ironclad_Frigate/ironclad_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/IroncladShadow.nif</ShadowNIF>
@@ -77261,7 +77333,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/German/Prinz_Adalbert/ironclad_fx.nif</NIF>
-			<KFM>Art/Units/Unique/Default/NM_Ironclad_Frigate/Ironclad.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Ironclad_Frigate/Ironclad.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/German/Prinz_Adalbert/ironclad_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/IroncladShadow.nif</ShadowNIF>
@@ -77299,7 +77371,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Japan/Kotetsu/ironclad_fx.nif</NIF>
-			<KFM>Art/Units/Unique/Default/NM_Ironclad_Frigate/Ironclad.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Ironclad_Frigate/Ironclad.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Japan/Kotetsu/ironclad_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/IroncladShadow.nif</ShadowNIF>
@@ -77337,7 +77409,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Texas/Stonewall/ironclad_fx.nif</NIF>
-			<KFM>Art/Units/Unique/Default/NM_Ironclad_Frigate/Ironclad.kfm</KFM>
+			<KFM>Art/Units/Unique/Animations/Ironclad_Frigate/Ironclad.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Texas/Stonewall/ironclad_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/IroncladShadow.nif</ShadowNIF>
