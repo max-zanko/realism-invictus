@@ -141,7 +141,10 @@ with GFC_Control_Panel
 					LayerFlags		= 	GFlags(GCtrlBitmapSkin, GFC_BITMAPSKIN_CENTER_BILINEAR, GFC_BITMAPSKIN_SIDES_BILINEAR);
 					DestCombine		= 	GColorCombine(BlendSource,Disable);
 					Image			= 	GBitmap("Civ4/HUD/HUD_Stat.tga", HVGrid, 1, 1, 0, 0);
-					Margin			= 	GRectMargin(8,24,0,8);
+					// MOD - RI - UI scaling: header height is font-specific (defined in the swapped
+					// Civ4Theme_Common_Active.thm: 24 Normal/Small, 32 Large) so this panel's lighter
+					// header covers the first table row, which is 24px at Normal and 32px at Large.
+					Margin			= 	SF_CtrlTheme_Civ4_Control_HudStat_Margin;
 				}
 			}
 			.Disable				=	.Default;

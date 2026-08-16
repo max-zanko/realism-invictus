@@ -1,5 +1,4 @@
 from CvPythonExtensions import *
-import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -210,8 +209,6 @@ class WBDiplomacyScreen:
 				sText = CyTranslator().getText("[ICON_OCCUPATION]",())
 			screen.setTableText("WBDiplomacy", 8, iRow, "<font=4>" + sText + "</font>", "", WidgetTypes.WIDGET_PYTHON, 1035, iTeam , CvUtil.FONT_CENTER_JUSTIFY)
 			screen.setTableText("WBDiplomacy", 9, iRow, "<font=3>" + sWeariness + "</font>", "", WidgetTypes.WIDGET_PYTHON, 1036, iTeam, CvUtil.FONT_RIGHT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, "WBDiplomacy")
-		RIUIScale.applyTableRowHeight(screen, "DiplomacyAll")
 			
 	def setEspionagePage(self):
 		screen = CyGInterfaceScreen( "WBDiplomacyScreen", CvScreenEnums.WB_DIPLOMACY)
@@ -277,7 +274,6 @@ class WBDiplomacyScreen:
 			screen.setTableInt("WBEspionage", 4, iRow, "<font=3>" + sTurns + "</font>", "", WidgetTypes.WIDGET_PYTHON, 1032, iTeam, CvUtil.FONT_RIGHT_JUSTIFY)
 			screen.setTableInt("WBEspionage", 5, iRow, "<font=3>" + sModifier + "</font>", "", WidgetTypes.WIDGET_PYTHON, 1033, iTeam, CvUtil.FONT_RIGHT_JUSTIFY)
 			screen.setTableInt("WBEspionage", 6, iRow, "<font=3>" + sMemory + "</font>", "", WidgetTypes.WIDGET_PYTHON, 1034, iPlayer, CvUtil.FONT_RIGHT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, "WBEspionage")
 			
 	def handleInput (self, inputClass):
 		screen = CyGInterfaceScreen("WBDiplomacyScreen", CvScreenEnums.WB_DIPLOMACY)

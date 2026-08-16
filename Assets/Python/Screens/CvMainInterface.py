@@ -444,41 +444,54 @@ class CvMainInterface:
 		self.HELP_TEXT_AREA_W = 350 # This value is ignored by the game engine
 		self.HELP_TEXT_AREA_MIN_W = 300 # This value is ignored by the game engine
 		
+		# MOD - RI - UI scaling (#6): the terrain frame AND the two side columns drop their TOP
+		# together by this much so the terrain view's top edge meets the (taller) central bar
+		# background, while all three stay flush (dropping only the frame exposed the columns'
+		# inner borders as stubs). Their top gap is hidden behind the full-width top strip. 0 at Normal.
+		iCityFrameDrop = 3 * (RIUIScale.scale(27) - 27)
+
+		# MOD - RI - UI scaling: the +40 left-panel widening (left column, terrain-frame offset,
+		# tables + their columns, culture/nationality bars) only exists to fit the epidemic-rate
+		# text, which overflows solely at Large font. Gated to Large so Normal/Small stay stock.
+		self.iWiden = 0
+		if RIUIScale.isLarge():
+			self.iWiden = 40
+
 		self.CITY_LEFT_BG_ID = "CityLeftBackground"
 		self.CITY_LEFT_BG_X = 0
-		self.CITY_LEFT_BG_Y = 0
+		self.CITY_LEFT_BG_Y = iCityFrameDrop
 		if self.SCREEN_W == 1024:
-			self.CITY_LEFT_BG_W = 308  
-		else: 
-			self.CITY_LEFT_BG_W = 408
-		self.CITY_LEFT_BG_H = self.SCREEN_H - 169 # Was 149
-		
+			self.CITY_LEFT_BG_W = 308 + self.iWiden   # MOD - RI - UI scaling (#3): +40 wider (epidemic-rate overflow)
+		else:
+			self.CITY_LEFT_BG_W = 408 + self.iWiden
+		self.CITY_LEFT_BG_H = self.SCREEN_H - 169 - iCityFrameDrop # Was 149
+
 		self.CITY_LEFT_BG_LARGE_ID = "CityLeftBackgroundLarge"
-		self.CITY_LEFT_BG_LARGE_H = self.SCREEN_H - 311
-		
+		self.CITY_LEFT_BG_LARGE_H = self.SCREEN_H - 311 - iCityFrameDrop
+
 		self.CITY_TOP_BG_ID = "CityTopBackground"
 		if self.SCREEN_W == 1024:
-			self.CITY_TOP_BG_X = 308  
-		else: 
-			self.CITY_TOP_BG_X = 408
-		self.CITY_TOP_BG_Y = 0
+			self.CITY_TOP_BG_X = 308 + self.iWiden   # MOD - RI - UI scaling (#1): meet the +40 wider left panel (its left edge was the "shadow")
+		else:
+			self.CITY_TOP_BG_X = 408 + self.iWiden
+		self.CITY_TOP_BG_Y = iCityFrameDrop
 		if self.SCREEN_W == 1024:
-			self.CITY_TOP_BG_W = self.SCREEN_W - 566  
-		else: 
-			self.CITY_TOP_BG_W = self.SCREEN_W - 666
-		self.CITY_TOP_BG_H = self.SCREEN_H - 149
-		
+			self.CITY_TOP_BG_W = self.SCREEN_W - 566 - self.iWiden   # keep the right edge put
+		else:
+			self.CITY_TOP_BG_W = self.SCREEN_W - 666 - self.iWiden
+		self.CITY_TOP_BG_H = self.SCREEN_H - 149 - iCityFrameDrop
+
 		self.CITY_RIGHT_BG_ID = "CityRightBackground"
 		self.CITY_RIGHT_BG_X = self.SCREEN_W - 258
-		self.CITY_RIGHT_BG_Y = 0
+		self.CITY_RIGHT_BG_Y = iCityFrameDrop
 		self.CITY_RIGHT_BG_W = 258
-		self.CITY_RIGHT_BG_H = self.SCREEN_H - 169 # Was 149
+		self.CITY_RIGHT_BG_H = self.SCREEN_H - 169 - iCityFrameDrop # Was 149
 		
 		self.CITY_ADJUSTMENT_PANEL_ID = "CityAdjustmentPanel"
 		self.CITY_ADJUSTMENT_PANEL_X = 10
 		self.CITY_ADJUSTMENT_PANEL_Y = 44
-		self.CITY_ADJUSTMENT_PANEL_W = 238
-		self.CITY_ADJUSTMENT_PANEL_H = 105
+		self.CITY_ADJUSTMENT_PANEL_W = 238   # MOD - RI - UI scaling: NOT widened - its right border overran the epidemic-rate line; only made taller
+		self.CITY_ADJUSTMENT_PANEL_H = 105 + (RIUIScale.scale(60) - 60) + 3 * (RIUIScale.scaleUp(19) - 19)   # MOD - RI - UI scaling (#2/#3): taller for the dropped + wider-spaced commerce rows
 		
 		if self.SCREEN_W > 1440:
 			self.MULTILIST_XR = iMultiListXR
@@ -492,26 +505,26 @@ class CvMainInterface:
 		self.CITY_STATUS_LEFT_BG_ID = "CityStatusLeftBackground"
 		self.CITY_STATUS_LEFT_BG_X = 260
 		self.CITY_STATUS_LEFT_BG_Y = 70
-		self.CITY_STATUS_LEFT_BG_W = self.SCREEN_W / 2 - 260
-		self.CITY_STATUS_LEFT_BG_H = 60
+		self.CITY_STATUS_LEFT_BG_W = self.SCREEN_W / 2 - 260   # MOD - RI - UI scaling: NOT widened - it's the centre bar behind the food/prod bars, not a left tab
+		self.CITY_STATUS_LEFT_BG_H = 60 + 3 * (RIUIScale.scale(27) - 27)   # MOD - RI - UI scaling (#2): extend down so the taller/dropped production bar doesn't hang below
 		
 		self.CITY_STATUS_RIGHT_BG_ID = "CityStatusRightBackground"
 		self.CITY_STATUS_RIGHT_BG_X = self.SCREEN_W / 2
 		self.CITY_STATUS_RIGHT_BG_Y = 70
 		self.CITY_STATUS_RIGHT_BG_W = self.SCREEN_W / 2 - 260
-		self.CITY_STATUS_RIGHT_BG_H = 60
+		self.CITY_STATUS_RIGHT_BG_H = 60 + 3 * (RIUIScale.scale(27) - 27)   # MOD - RI - UI scaling (#2): match the left status bg (production bar spans both)
 		
 		self.CITY_TOP_LINE_BG_ID = "CityTopLineBackground"
 		self.CITY_TOP_LINE_BG_X = 0
 		self.CITY_TOP_LINE_BG_Y = -2
 		self.CITY_TOP_LINE_BG_W = self.SCREEN_W
-		self.CITY_TOP_LINE_BG_H = 41
+		self.CITY_TOP_LINE_BG_H = 41   # MOD - RI - UI scaling: reverted to stock - growing the strip pushed its bottom edge down and buried the city-name panel's top (it only holds one line of game-info text)
 		
 		self.CITY_NAME_BG_ID = "CityNameBackground"
 		self.CITY_NAME_BG_X = 260
 		self.CITY_NAME_BG_Y = 31
 		self.CITY_NAME_BG_W = self.SCREEN_W - (260*2)
-		self.CITY_NAME_BG_H = 38
+		self.CITY_NAME_BG_H = RIUIScale.scale(38)   # MOD - RI - UI scaling (#1): taller city-name bar
 		
 		self.MAIN_BOTTOM_LEFT_BG_ID = "MainBottomLeftBackground"
 		self.MAIN_BOTTOM_LEFT_BG_LARGE_ID = "MainBottomLeftBackgroundLarge"
@@ -563,15 +576,41 @@ class CvMainInterface:
 		# All identity / 0-delta at Normal.
 		self.iTopGrow = RIUIScale.scale(60) - 60
 		self.iTopBarH = RIUIScale.scale(27)
+		# City food/production bars are stacked only 26px apart; once they grow to iTopBarH
+		# the taller food bar reaches into the production row. Push the production row (bar +
+		# its number / label / happiness text) down by twice the per-bar growth so a clear gap
+		# reopens at Large. 0 at Normal (2*(27-27)) - Normal stays byte-identical.
+		self.iCityRow2Shift = 2 * (self.iTopBarH - 27)
+		# Commerce-rate rows (science/gold/culture/espionage %) are stacked at a fixed 19px
+		# pitch, which crams the taller text at Large. Grow the pitch with the font, but never
+		# below 19 (scaleUp) - the +/- buttons are fixed-size art and must not tighten at Small.
+		# iRateExtra is how much taller the (up-to-4-row) stack gets; the panel behind it grows
+		# by that, and everything below the stack shifts down by it. Both 0 at Small/Normal.
+		self.iRatePitch = RIUIScale.scaleUp(19)
+		# MOD - RI - UI scaling: at EXTRA LARGE ONLY, the top-left commerce column (rate
+		# labels, maintenance, its background, and the left city-panel contents) and the
+		# city food bar sit uncomfortably high; drop them 6px. The +/- buttons keep their
+		# iTopGrow anchor (unmoved). 0 below XL - Small/Normal/Large stay byte-identical.
+		self.iXLDrop = 0
+		if RIUIScale.getFontIndex() >= 3:   # ternary avoided - game Python is 2.4 (no A-if-C-else-B)
+			self.iXLDrop = 6
+		# Folding iXLDrop here shifts every "iTopGrow + iRateExtra" left-panel content anchor
+		# (building list, trade-route tables + the compensating table height) down 6 at XL.
+		self.iRateExtra = 3 * (self.iRatePitch - 19) + self.iXLDrop
+		# City-screen epidemic label: nudge 5px up at Large + Extra Large only (0 at Small/
+		# Normal). isLarge() is ">Normal", so it covers both L and XL.
+		self.iEpiLabelUp = 0
+		if RIUIScale.isLarge():
+			self.iEpiLabelUp = 5
 
 		self.MAIN_TOP_LEFT_BG_ID = "MainTopLeftBackground"
 		self.MAIN_TOP_LEFT_BG_X = 0
-		self.MAIN_TOP_LEFT_BG_Y = -2
+		self.MAIN_TOP_LEFT_BG_Y = -2 + self.iXLDrop   # MOD - RI - UI scaling: drop the top-left HUD bg 6px at XL (commerce column sat too high)
 		if self.SCREEN_W == 1024:
 			self.MAIN_TOP_LEFT_BG_W = RIUIScale.scale(267)
 		else:
 			self.MAIN_TOP_LEFT_BG_W = RIUIScale.scale(367)
-		self.MAIN_TOP_LEFT_BG_H = RIUIScale.scale(60)
+		self.MAIN_TOP_LEFT_BG_H = RIUIScale.scale(60)   # must match MAIN_TOP_RIGHT_BG; rate rows fit without extra height here
 		
 		self.MAIN_TOP_CENTER_BG_ID = "MainTopCenterBackground"
 		if self.SCREEN_W == 1024:
@@ -652,13 +691,19 @@ class CvMainInterface:
 		self.lastBiggerLowerRight = MainOpt.isBiggerLowerRight()
 
 		self.CONGESTION_PANEL_Y = self.MAIN_BOTTOM_LEFT_BG_Y + 20
+
+		# MOD - RI - UI scaling: the logistics (congestion) bar tracks the font like the other bars.
+		# Its baseline is 20 (not 27), so scale(20) is the matching treatment - identity at Normal,
+		# +4 at Large. The panel grows to fit, the icon + level texts re-centre on the taller bar, and
+		# the unit-info panel below shifts down by the same amount so it clears the taller bar.
+		self.iCongestionGrow = RIUIScale.scale(20) - 20
 		
 		# MOD - START - Congestion
 		self.CONGESTION_PANEL_ID = "CongestionPanel"
 		self.CONGESTION_PANEL_X = 7
 
 		self.CONGESTION_PANEL_W = self.MAIN_BOTTOM_LEFT_BG_W - 14
-		self.CONGESTION_PANEL_H = 24
+		self.CONGESTION_PANEL_H = 24 + self.iCongestionGrow
 		
 		self.CONGESTION_CONTEXT_ICON_ID = "CongestionContextIcon"
 		self.CONGESTION_CONTEXT_ICON_X = 5
@@ -685,7 +730,7 @@ class CvMainInterface:
 		self.CONGESTION_BAR_X = self.CONGESTION_NEXT_LEVEL_TEXT_X + self.CONGESTION_NEXT_LEVEL_TEXT_W + 5
 		self.CONGESTION_BAR_Y = 2
 		self.CONGESTION_BAR_W = self.CONGESTION_PANEL_W - self.CONGESTION_BAR_X - 5
-		self.CONGESTION_BAR_H = 20
+		self.CONGESTION_BAR_H = RIUIScale.scale(20)   # MOD - RI - UI scaling: taller, tracking the font like the other bars
 		self.CONGESTION_BAR_REMAINING_ALPHA = 0.5
 		
 		self.CONGESTION_BAR_HELP_PANEL_ID = "CongestionBarHelpPanel"
@@ -737,7 +782,7 @@ class CvMainInterface:
 			self.MAIN_AHEAD_ID = "AheadEra"
 			iTechEra = CyGame().getAheadOfTimeEra() + 1
 			sTechEraIcon = "AHEAD_ERA" + str(iTechEra)
-			screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo(sTechEraIcon).getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, 24, 24, WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )
+			screen.addDDSGFC( self.MAIN_AHEAD_ID, ArtFileMgr.getInterfaceArtInfo(sTechEraIcon).getPath(), self.MAIN_RESEARCH_BAR_X, self.MAIN_RESEARCH_BAR_Y, RIUIScale.scale(24), RIUIScale.scale(24), WidgetTypes.WIDGET_HELP_AHEAD, -1, -1 )   # MOD - RI - UI scaling: scale the era icon with the (scaled) research bar; identity at Normal
 			
 		self.MAIN_GREAT_GENERAL_BAR_ID = "MainGreatGeneralBar"
 		if (self.SCREEN_W < 1650):
@@ -782,15 +827,15 @@ class CvMainInterface:
 		
 		self.CITY_POPULATION_BAR_ID = "CityPopulationBar"
 		self.CITY_POPULATION_BAR_X = self.CITY_CENTERROW1
-		self.CITY_POPULATION_BAR_Y = iCityCenterRow1Y - 4
+		self.CITY_POPULATION_BAR_Y = iCityCenterRow1Y - 4 + self.iXLDrop   # MOD - RI - UI scaling: drop the food bar 6px at XL (with its labels)
 		self.CITY_POPULATION_BAR_W = self.SCREEN_W - (self.CITY_CENTERROW1*2)
-		self.CITY_POPULATION_BAR_H = self.COMMON_STACKED_BAR_H
+		self.CITY_POPULATION_BAR_H = self.iTopBarH   # MOD - RI - UI scaling (#1): taller food bar
 		
 		self.CITY_PRODUCTION_BAR_ID = "CityProductionBar"
 		self.CITY_PRODUCTION_BAR_X = self.CITY_CENTERROW2
-		self.CITY_PRODUCTION_BAR_Y = iCityCenterRow2Y-4
+		self.CITY_PRODUCTION_BAR_Y = iCityCenterRow2Y-4 + self.iCityRow2Shift   # MOD - RI - UI scaling (#1): gap below the taller food bar
 		self.CITY_PRODUCTION_BAR_W = self.SCREEN_W - (self.CITY_CENTERROW2*2)
-		self.CITY_PRODUCTION_BAR_H = self.COMMON_STACKED_BAR_H
+		self.CITY_PRODUCTION_BAR_H = self.iTopBarH   # MOD - RI - UI scaling (#1): taller production bar
 		
 		self.CITY_GREAT_PEOPLE_BAR_ID = "CityGreatPeopleBar"
 		self.CITY_GREAT_PEOPLE_BAR_X = self.SCREEN_W - 246
@@ -799,59 +844,59 @@ class CvMainInterface:
 		else:
 			self.CITY_GREAT_PEOPLE_BAR_Y = self.SCREEN_H - 208 # Was 188	
 		self.CITY_GREAT_PEOPLE_BAR_W = 240
-		self.CITY_GREAT_PEOPLE_BAR_H = self.COMMON_STACKED_BAR_H
-		
+		self.CITY_GREAT_PEOPLE_BAR_H = self.iTopBarH   # MOD - RI - UI scaling: taller, like the other bars
+
 		self.CITY_GREAT_PEOPLE_BAR_TEXT_ID = "CityGreatPeopleBarText"
 		self.CITY_GREAT_PEOPLE_BAR_TEXT_X = self.CITY_GREAT_PEOPLE_BAR_X + (self.CITY_GREAT_PEOPLE_BAR_W / 2)
-		self.CITY_GREAT_PEOPLE_BAR_TEXT_Y = self.CITY_GREAT_PEOPLE_BAR_Y + 3
+		self.CITY_GREAT_PEOPLE_BAR_TEXT_Y = self.CITY_GREAT_PEOPLE_BAR_Y + 3 - (self.iTopBarH - 27) / 3   # MOD - RI - UI scaling: raise the label on the taller bar (centred reads too low)
 		
 		self.CITY_CULTURE_BAR_ID = "CityCultureBar"
 		self.CITY_CULTURE_BAR_X = 6
 		self.CITY_CULTURE_BAR_Y = self.SCREEN_H - 208 # Was 188
 		if self.SCREEN_W == 1024:
-			self.CITY_CULTURE_BAR_W = 290  
-		else: 
-			self.CITY_CULTURE_BAR_W = 390
-		self.CITY_CULTURE_BAR_H = self.COMMON_STACKED_BAR_H
-		
+			self.CITY_CULTURE_BAR_W = 290 + self.iWiden   # MOD - RI - UI scaling: full width of the +40 panel
+		else:
+			self.CITY_CULTURE_BAR_W = 390 + self.iWiden
+		self.CITY_CULTURE_BAR_H = self.iTopBarH   # MOD - RI - UI scaling: taller, like the food/production bars
+
 		self.CITY_CULTURE_BAR_TEXT_ID = "CityCultureBarText"
 		self.CITY_CULTURE_BAR_TEXT_X = self.CITY_CULTURE_BAR_X + (self.CITY_CULTURE_BAR_W / 2)
-		self.CITY_CULTURE_BAR_TEXT_Y = self.CITY_CULTURE_BAR_Y + 2
+		self.CITY_CULTURE_BAR_TEXT_Y = self.CITY_CULTURE_BAR_Y + 2   # MOD - RI - UI scaling: same as nationality - the label reads too low if pushed down with the bar
 		
 		self.CITY_NATIONALITY_BAR_ID = "CityNationalityBar"
 		self.CITY_NATIONALITY_BAR_X = 6
-		self.CITY_NATIONALITY_BAR_Y = self.SCREEN_H - 234 # Was 214
+		self.CITY_NATIONALITY_BAR_Y = self.SCREEN_H - 234 - 2 * (self.iTopBarH - 27)   # MOD - RI - UI scaling: raised for a gap above the taller culture bar
 		if self.SCREEN_W == 1024:
-			self.CITY_NATIONALITY_BAR_W = 290  
-		else: 
-			self.CITY_NATIONALITY_BAR_W = 390
-		self.CITY_NATIONALITY_BAR_H = self.COMMON_STACKED_BAR_H
-		
+			self.CITY_NATIONALITY_BAR_W = 290 + self.iWiden
+		else:
+			self.CITY_NATIONALITY_BAR_W = 390 + self.iWiden
+		self.CITY_NATIONALITY_BAR_H = self.iTopBarH
+
 		self.CITY_NATIONALITY_BAR_TEXT_ID = "CityNationalityBarText"
 		self.CITY_NATIONALITY_BAR_TEXT_X = self.CITY_NATIONALITY_BAR_X + (self.CITY_NATIONALITY_BAR_W / 2)
-		self.CITY_NATIONALITY_BAR_TEXT_Y = self.CITY_NATIONALITY_BAR_Y + 2
+		self.CITY_NATIONALITY_BAR_TEXT_Y = self.CITY_NATIONALITY_BAR_Y + 2   # MOD - RI - UI scaling: the label reads too low if pushed down with the bar; keep it near the top
 		
 		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_ID = "CityBuildingListHeaderBackground"
 		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_X = 10
-		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_Y = 287
+		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_Y = 287 + self.iTopGrow + self.iRateExtra   # MOD - RI - UI scaling (#2/#3): shift down with its table
 		if self.SCREEN_W == 1024:
-			self.CITY_BUILDING_LIST_HEADER_BACKGROUND_W = 288  
-		else: 
-			self.CITY_BUILDING_LIST_HEADER_BACKGROUND_W = 388
+			self.CITY_BUILDING_LIST_HEADER_BACKGROUND_W = 288 + self.iWiden   # MOD - RI - UI scaling (#3): match the widened table (was a leftover "shadow")
+		else:
+			self.CITY_BUILDING_LIST_HEADER_BACKGROUND_W = 388 + self.iWiden
 		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_H = 30
-		
+
 		self.CITY_BUILDING_LIST_HEADER_LABEL_ID = "CityBuildingListHeader"
-		self.CITY_BUILDING_LIST_HEADER_LABEL_X = 205
-		self.CITY_BUILDING_LIST_HEADER_LABEL_Y = 295
+		self.CITY_BUILDING_LIST_HEADER_LABEL_X = 205 + 20   # re-center on the +40 wider header
+		self.CITY_BUILDING_LIST_HEADER_LABEL_Y = 291 + self.iTopGrow + self.iRateExtra   # MOD - RI - UI scaling: raise the text to sit centred on its header background
 		
 		self.CITY_BUILDING_LIST_TABLE_ID = "CityBuildingListTable"
 		self.CITY_BUILDING_LIST_TABLE_X = 10
-		self.CITY_BUILDING_LIST_TABLE_Y = 317
+		self.CITY_BUILDING_LIST_TABLE_Y = 317 + self.iTopGrow + self.iRateExtra   # MOD - RI - UI scaling (#2/#3): shift down under the taller adjustment panel
 		if self.SCREEN_W == 1024:
-			self.CITY_BUILDING_LIST_TABLE_W = 288  
+			self.CITY_BUILDING_LIST_TABLE_W = 288 + self.iWiden   # MOD - RI - UI scaling (#3): +40 wider  
 		else: 
-			self.CITY_BUILDING_LIST_TABLE_W = 388
-		self.CITY_BUILDING_LIST_TABLE_H = self.SCREEN_H - 577 # Was 541
+			self.CITY_BUILDING_LIST_TABLE_W = 388 + self.iWiden
+		self.CITY_BUILDING_LIST_TABLE_H = self.SCREEN_H - 577 - (self.iTopGrow + self.iRateExtra)   # MOD - RI - UI scaling: bring the bottom up (undo the downward shift) to give the taller/raised bars room
 		# JDS 2015-12-24: Disabled for now
 		"""
 		self.CITY_BUILDING_LIST_TABLE_H = self.SCREEN_H - 577 # Was 541
@@ -983,7 +1028,7 @@ class CvMainInterface:
 		# War enemy flags – each slot is 64x64, flag is half-width centered within it
 		self.WAR_FLAG_W = self.CIVILIZATION_FLAG_W / 2
 		self.WAR_FLAG_H = 128
-		self.WAR_FLAG_Y = 80
+		self.WAR_FLAG_Y = 80 + self.iTopGrow   # MOD - RI - UI scaling: drop the war indicators with the FoV slider (which drops by iTopGrow) so they don't clash at Large/XL
 		self.WAR_SLOT_SIZE = 64
 
 		self.CITY_SCROLL_MINUS_ID = "CityScrollMinus"
@@ -1576,18 +1621,18 @@ class CvMainInterface:
 		screen.hide( self.PLE.PLOT_LIST_DOWN_NAME )
 # BUG - PLE - end
 		if self.SCREEN_W == 1024:
-			screen.addPanel( "TradeRouteListBackground", u"", u"", True, False, 10, 157, 288, 30, PanelStyles.PANEL_STYLE_STANDARD )
+			screen.addPanel( "TradeRouteListBackground", u"", u"", True, False, 10, 157 + self.iTopGrow + self.iRateExtra, 288 + self.iWiden, 30, PanelStyles.PANEL_STYLE_STANDARD )   # MOD - RI - UI scaling (#2/#3): shift down + match the widened table
 		else:
-			screen.addPanel( "TradeRouteListBackground", u"", u"", True, False, 10, 157, 388, 30, PanelStyles.PANEL_STYLE_STANDARD )
+			screen.addPanel( "TradeRouteListBackground", u"", u"", True, False, 10, 157 + self.iTopGrow + self.iRateExtra, 388 + self.iWiden, 30, PanelStyles.PANEL_STYLE_STANDARD )
 		screen.setStyle( "TradeRouteListBackground", "Panel_City_Header_Style" )
 		screen.hide( "TradeRouteListBackground" )
 
-		screen.setLabel( "TradeRouteListLabel", "Background", localText.getText("TXT_KEY_HEADING_TRADEROUTE_LIST", ()), CvUtil.FONT_CENTER_JUSTIFY, 154, 165, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.setLabel( "TradeRouteListLabel", "Background", localText.getText("TXT_KEY_HEADING_TRADEROUTE_LIST", ()), CvUtil.FONT_CENTER_JUSTIFY, 154 + 20, 165 + self.iTopGrow + self.iRateExtra, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.hide( "TradeRouteListLabel" )
 		
 # BUG - Raw Yields - start
 		nX = 10 + 5
-		nY = 157 + 5
+		nY = 157 + 5 + self.iTopGrow + self.iRateExtra   # MOD - RI - UI scaling (#4): ride down with the trade-route/commerce header bar
 		nSize = 24
 		nDist = 24
 		nGap = 10
@@ -2144,14 +2189,14 @@ class CvMainInterface:
 						if MainOpt.isShowMinMaxCommerceButtons() and not CyInterface().isCityScreenUp():
 							iMinMaxAdjustX = 20
 							szString = "MaxPercent" + str(eCommerce)
-							screen.setButtonGFC( szString, u"", "", 70, 50 + getattr(self, "iTopGrow", 0) + (19 * iCount), 20, 20, 
+							screen.setButtonGFC( szString, u"", "", 70, 50 + getattr(self, "iTopGrow", 0) + (getattr(self, "iRatePitch", 19) * iCount), 20, 20, 
 												 *BugDll.widget("WIDGET_SET_PERCENT", eCommerce, 100, 
 												 				WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, 100, 
 												 				ButtonStyles.BUTTON_STYLE_CITY_PLUS) )
 							screen.show( szString )
 							screen.enable( szString, bEnable )
 							szString = "MinPercent" + str(eCommerce)
-							screen.setButtonGFC( szString, u"", "", 130, 50 + getattr(self, "iTopGrow", 0) + (19 * iCount), 20, 20, 
+							screen.setButtonGFC( szString, u"", "", 130, 50 + getattr(self, "iTopGrow", 0) + (getattr(self, "iRatePitch", 19) * iCount), 20, 20, 
 												 *BugDll.widget("WIDGET_SET_PERCENT", eCommerce, 0, 
 												 				WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, -100, 
 												 				ButtonStyles.BUTTON_STYLE_CITY_MINUS) )
@@ -2161,11 +2206,11 @@ class CvMainInterface:
 							iMinMaxAdjustX = 0
 						
 						szString = "IncreasePercent" + str(eCommerce)
-						screen.setButtonGFC( szString, u"", "", 70 + iMinMaxAdjustX, 50 + getattr(self, "iTopGrow", 0) + (19 * iCount), 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_PLUS )
+						screen.setButtonGFC( szString, u"", "", 70 + iMinMaxAdjustX, 50 + getattr(self, "iTopGrow", 0) + (getattr(self, "iRatePitch", 19) * iCount), 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_PLUS )
 						screen.show( szString )
 						screen.enable( szString, bEnable )
 						szString = "DecreasePercent" + str(eCommerce)
-						screen.setButtonGFC( szString, u"", "", 90 + iMinMaxAdjustX, 50 + getattr(self, "iTopGrow", 0) + (19 * iCount), 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, -gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_MINUS )
+						screen.setButtonGFC( szString, u"", "", 90 + iMinMaxAdjustX, 50 + getattr(self, "iTopGrow", 0) + (getattr(self, "iRatePitch", 19) * iCount), 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, -gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_MINUS )
 						screen.show( szString )
 						screen.enable( szString, bEnable )
 
@@ -4663,7 +4708,7 @@ class CvMainInterface:
 					if self.showCommercePercent(eCommerce, ePlayer): # K-Mod
 						szOutText = u"<font=2>%c:%d%%</font>" %(gc.getCommerceInfo(eCommerce).getChar(), gc.getPlayer(ePlayer).getCommercePercent(eCommerce))
 						szString = "PercentText" + str(iI)
-						screen.setLabel( szString, "Background", szOutText, CvUtil.FONT_LEFT_JUSTIFY, 14, 50 + getattr(self, "iTopGrow", 0)/2 + (iCount * 19), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+						screen.setLabel( szString, "Background", szOutText, CvUtil.FONT_LEFT_JUSTIFY, 14, 50 + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + (iCount * getattr(self, "iRatePitch", 19)), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 						screen.show( szString )
 
 						if not CyInterface().isCityScreenUp():
@@ -4674,7 +4719,7 @@ class CvMainInterface:
 								iMinMaxAdjustX = 40
 							else:
 								iMinMaxAdjustX = 0
-							screen.setLabel( szString, "Background", szOutText, CvUtil.FONT_LEFT_JUSTIFY, 112 + iMinMaxAdjustX, 50 + getattr(self, "iTopGrow", 0)/2 + (iCount * 19), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+							screen.setLabel( szString, "Background", szOutText, CvUtil.FONT_LEFT_JUSTIFY, 112 + iMinMaxAdjustX, 50 + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + (iCount * getattr(self, "iRatePitch", 19)), -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 # BUG - Min/Max Sliders - end
 							screen.show( szString )
 
@@ -5046,6 +5091,8 @@ class CvMainInterface:
 #hides the bonus table
 		screen.hide("BonusTable")
 		screen.hide("BonusTableHeader")
+		screen.hide("BonusTableHeader2")   # MOD - RI - UI scaling: extra header symbols (split out for font-independent column alignment)
+		screen.hide("BonusTableHeader3")
 ## Bonus Table ##
 
 ##old code for resources in city screen
@@ -5161,7 +5208,7 @@ class CvMainInterface:
 					else:
 						szBuffer = localText.getText("INTERFACE_CITY_STAGNANT", ())	
 
-					screen.setLabel( "PopulationText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, screen.centerX(512), iCityCenterRow1Y, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+					screen.setLabel( "PopulationText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, screen.centerX(512), iCityCenterRow1Y + getattr(self, "iXLDrop", 0), -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( "PopulationText", HitTestTypes.HITTEST_NOHIT )
 					screen.show( "PopulationText" )
 
@@ -5188,7 +5235,7 @@ class CvMainInterface:
 					szBuffer = u"%d%c" %(iFoodDifference, gc.getYieldInfo(YieldTypes.YIELD_FOOD).getChar())
 					# draw label below
 
-				screen.setLabel( "PopulationInputText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, self.CITY_CENTERROW1 - 6, iCityCenterRow1Y, -0.3, FontTypes.GAME_FONT, 
+				screen.setLabel( "PopulationInputText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, self.CITY_CENTERROW1 - 6, iCityCenterRow1Y + getattr(self, "iXLDrop", 0), -0.3, FontTypes.GAME_FONT,
 						*BugDll.widget("WIDGET_FOOD_MOD_HELP", -1, -1) )
 				screen.show( "PopulationInputText" )
 # BUG - Food Rate Hover - end
@@ -5280,7 +5327,7 @@ class CvMainInterface:
 							szBuffer = localText.getText("INTERFACE_CITY_PRODUCTION", (pHeadSelectedCity.getProductionNameKey(), pHeadSelectedCity.getProductionTurnsLeft()))
 # BUG - Whip Assist - end
 
-					screen.setLabel( "ProductionText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, screen.centerX(512), iCityCenterRow2Y, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+					screen.setLabel( "ProductionText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, screen.centerX(512), iCityCenterRow2Y + self.iCityRow2Shift, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( "ProductionText", HitTestTypes.HITTEST_NOHIT )
 					screen.show( "ProductionText" )
 				
@@ -5291,7 +5338,7 @@ class CvMainInterface:
 				else:
 					szBuffer = u"%d%c" %(iProductionDiffNoFood, gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar())
 				#hammer left of production bar		
-				screen.setLabel( "ProductionInputText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, self.CITY_CENTERROW1 - 6, iCityCenterRow2Y, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PRODUCTION_MOD_HELP, -1, -1 )
+				screen.setLabel( "ProductionInputText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, self.CITY_CENTERROW1 - 6, iCityCenterRow2Y + self.iCityRow2Shift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PRODUCTION_MOD_HELP, -1, -1 )
 				screen.show( "ProductionInputText" )
 
 				if ((pHeadSelectedCity.happyLevel() >= 0) or (pHeadSelectedCity.unhappyLevel(0) > 0)):
@@ -5315,7 +5362,7 @@ class CvMainInterface:
 							szBuffer += u" (%i)" % iAngerTimer
 # BUG - Anger Display - end
 
-					screen.setLabel( "HappinessText", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, xResolution - self.CITY_CENTERROW1 + 6, iCityCenterRow2Y, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_HAPPINESS, -1, -1 )
+					screen.setLabel( "HappinessText", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, xResolution - self.CITY_CENTERROW1 + 6, iCityCenterRow2Y + self.iCityRow2Shift, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_HAPPINESS, -1, -1 )
 					screen.show( "HappinessText" )
 
 				if (not(pHeadSelectedCity.isProductionProcess())):
@@ -5372,7 +5419,7 @@ class CvMainInterface:
 							szBuffer = szBuffer + szTempBuffer
 
 						szName = "CityPercentText" + str(iCount)
-						screen.setLabel( szName, "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 245, 45 + (19 * iCount) + 4, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_COMMERCE_MOD_HELP, eCommerce, -1 )
+						screen.setLabel( szName, "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 245, 45 + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + (getattr(self, "iRatePitch", 19) * iCount) + 4, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_COMMERCE_MOD_HELP, eCommerce, -1 )   # MOD - RI - UI scaling (#2): share the percent labels' iTopGrow/2 base + iRatePitch
 						screen.show( szName )
 						iCount = iCount + 1
 
@@ -5386,9 +5433,9 @@ class CvMainInterface:
 ## Platy Icons City Display ##
 					#screen.addTableControlGFC( "TradeRouteTable", 4, 10, 187, 238, 98, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 					if self.SCREEN_W == 1024:
-						screen.addTableControlGFC( "TradeRouteTable", 4, 10, 187, 238, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+						screen.addTableControlGFC( "TradeRouteTable", 4, 10, 187 + self.iTopGrow + self.iRateExtra, 238 + self.iWiden, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 					else:
-						screen.addTableControlGFC( "TradeRouteTable", 4, 10, 187, 386, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+						screen.addTableControlGFC( "TradeRouteTable", 4, 10, 187 + self.iTopGrow + self.iRateExtra, 386 + self.iWiden, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 ## Platy Icons City Display ##
 					screen.setStyle( "TradeRouteTable", "Table_City_Style" )
 ## Revolutions ##
@@ -5396,11 +5443,11 @@ class CvMainInterface:
 #					screen.setStyle( "BuildingListTable", "Table_City_Style" )
 ## Revolutions ##
 					if self.SCREEN_W == 1024:
-						screen.setTableColumnHeader( "TradeRouteTable", 0, u"", 110 )
+						screen.setTableColumnHeader( "TradeRouteTable", 0, u"", 110 + self.iWiden )   # MOD - RI - UI scaling: name column takes the +40 table width
 						screen.setTableColumnHeader( "TradeRouteTable", 1, u"", 60 )
 						screen.setTableColumnHeader( "TradeRouteTable", 2, u"", 55 )
 					else:
-						screen.setTableColumnHeader( "TradeRouteTable", 0, u"", 180 )
+						screen.setTableColumnHeader( "TradeRouteTable", 0, u"", 180 + self.iWiden )   # MOD - RI - UI scaling: name column takes the +40 table width
 						screen.setTableColumnHeader( "TradeRouteTable", 1, u"", 118 )
 						screen.setTableColumnHeader( "TradeRouteTable", 2, u"", 75 )
 					screen.setTableColumnHeader( "TradeRouteTable", 3, u"", 10 )
@@ -5410,9 +5457,9 @@ class CvMainInterface:
 ## Platy Icons City Display ##
 					#screen.addTableControlGFC( "TradeRouteTable", 3, 10, 187, 238, 98, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 					if self.SCREEN_W == 1024:
-						screen.addTableControlGFC( "TradeRouteTable", 3, 10, 187, 238, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+						screen.addTableControlGFC( "TradeRouteTable", 3, 10, 187 + self.iTopGrow + self.iRateExtra, 238 + self.iWiden, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 					else:
-						screen.addTableControlGFC( "TradeRouteTable", 3, 10, 187, 386, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+						screen.addTableControlGFC( "TradeRouteTable", 3, 10, 187 + self.iTopGrow + self.iRateExtra, 386 + self.iWiden, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 ## Platy Icons City Display ##
 					screen.setStyle( "TradeRouteTable", "Table_City_Style" )
 ## Revolutions ##
@@ -5421,13 +5468,13 @@ class CvMainInterface:
 ## Revolutions ##
 # K-Mod: Trade culture
 					if self.SCREEN_W == 1024:
-						screen.setTableColumnHeader( "TradeRouteTable", 0, u"", 108 )
+						screen.setTableColumnHeader( "TradeRouteTable", 0, u"", 108 + self.iWiden )   # MOD - RI - UI scaling: name column takes the +40 table width
 						#screen.setTableColumnHeader( "TradeRouteTable", 1, u"", 98 )
 						#hide culture over trade routes
 						screen.setTableColumnHeader( "TradeRouteTable", 1, u"", 75 )
 						screen.setTableColumnHeader( "TradeRouteTable", 2, u"", 50 )
 					else:
-						screen.setTableColumnHeader( "TradeRouteTable", 0, u"", 198 )
+						screen.setTableColumnHeader( "TradeRouteTable", 0, u"", 198 + self.iWiden )   # MOD - RI - UI scaling: name column takes the +40 table width
 						#screen.setTableColumnHeader( "TradeRouteTable", 1, u"", 98 )
 						#hide culture over trade routes
 						screen.setTableColumnHeader( "TradeRouteTable", 1, u"", 58 )
@@ -5437,10 +5484,10 @@ class CvMainInterface:
 # BUG - Raw Yields - end
 #Adjust of text space of buildings inside city screen
 				if self.SCREEN_W == 1024:
-					screen.setTableColumnHeader( self.CITY_BUILDING_LIST_TABLE_ID, 0, u"", 150 )
+					screen.setTableColumnHeader( self.CITY_BUILDING_LIST_TABLE_ID, 0, u"", 150 + self.iWiden )   # MOD - RI - UI scaling: name column takes the +40 table width
 					screen.setTableColumnHeader( self.CITY_BUILDING_LIST_TABLE_ID, 1, u"", 126 )
 				else:
-					screen.setTableColumnHeader( self.CITY_BUILDING_LIST_TABLE_ID, 0, u"", 240 )
+					screen.setTableColumnHeader( self.CITY_BUILDING_LIST_TABLE_ID, 0, u"", 240 + self.iWiden )   # MOD - RI - UI scaling: name column takes the +40 table width
 					screen.setTableColumnHeader( self.CITY_BUILDING_LIST_TABLE_ID, 1, u"", 136 )
 				screen.setTableColumnHeader( self.CITY_BUILDING_LIST_TABLE_ID, 2, u"", 10 )
 				screen.setTableColumnRightJustify( self.CITY_BUILDING_LIST_TABLE_ID, 1 )
@@ -5698,7 +5745,6 @@ class CvMainInterface:
 							screen.setTableText( self.CITY_BUILDING_LIST_TABLE_ID, 0, len(buildingList) + len(limitedList) + i + 1, "<font=2>" + wonderList[i][0] + "</font>", gc.getBuildingInfo(wonderList[i][2]).getButton(), WidgetTypes.WIDGET_HELP_BUILDING, wonderList[i][2], -1, CvUtil.FONT_LEFT_JUSTIFY )
 							screen.setTableText( self.CITY_BUILDING_LIST_TABLE_ID, 1, len(buildingList) + len(limitedList) + i + 1, "<font=2>" + wonderList[i][1] + "</font>", "", WidgetTypes.WIDGET_HELP_BUILDING, wonderList[i][2], -1, CvUtil.FONT_RIGHT_JUSTIFY )	
 					
-				RIUIScale.applyTableRowHeight(screen, self.CITY_BUILDING_LIST_TABLE_ID)
 				if ( iNumBuildings > g_iNumBuildings ):
 					g_iNumBuildings = iNumBuildings
 					
@@ -5755,7 +5801,6 @@ class CvMainInterface:
 						
 						iNumTradeRoutes = iNumTradeRoutes + 1
 						
-				RIUIScale.applyTableRowHeight(screen, "TradeRouteTable")
 				if ( iNumTradeRoutes > g_iNumTradeRoutes ):
 					g_iNumTradeRoutes = iNumTradeRoutes
 ## Bonus Table ##
@@ -5765,8 +5810,16 @@ class CvMainInterface:
 					if pHeadSelectedCity.hasBonus(i):
 						lBonus.append(i)
 				if len(lBonus) > 0:
-					sText = CyTranslator().getText("<font=2>[ICON_HEALTHY]                [ICON_HEALTHY]   [ICON_HAPPY]</font>", ())
-					screen.setLabel("BonusTableHeader", "Background", sText, CvUtil.FONT_LEFT_JUSTIFY, xResolution - 140, 68, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+					# MOD - RI - UI scaling: the three column-header symbols were positioned with spaces inside one
+					# left-justified label, so they drift right at larger fonts (space width scales with the font).
+					# Draw each as its own centre-justified label at its column's centre - resolution-relative, so
+					# font-independent. Table X = xResolution-252; cols 0/1=52, 2=30, 3=52, 4=30, 5=30 -> the health
+					# columns (2,4) centre at xResolution-133 / -51 and the happiness column (5) at xResolution-21.
+					sHealthy = CyTranslator().getText("<font=2>[ICON_HEALTHY]</font>", ())
+					sHappy   = CyTranslator().getText("<font=2>[ICON_HAPPY]</font>", ())
+					screen.setLabel("BonusTableHeader",  "Background", sHealthy, CvUtil.FONT_CENTER_JUSTIFY, xResolution - 133, 68, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+					screen.setLabel("BonusTableHeader2", "Background", sHealthy, CvUtil.FONT_CENTER_JUSTIFY, xResolution - 51,  68, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+					screen.setLabel("BonusTableHeader3", "Background", sHappy,   CvUtil.FONT_CENTER_JUSTIFY, xResolution - 21,  68, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 					sTableHeight = yResolution - 225 - 206
 					#sTableHeight -= (self.iFreeSpecialistRow + self.iMaxPerColumn) * 26 + 6
@@ -5826,7 +5879,6 @@ class CvMainInterface:
 							screen.setTableText("BonusTable", 4, iRow, sHealth,"", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 							screen.setTableText("BonusTable", 5, iRow, sHappy,"", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 							iRow2 +=1
-						RIUIScale.applyTableRowHeight(screen, "BonusTable")
 ## Bonus Table ##
 #old code for resources in city screen
 #				i = 0  
@@ -5905,11 +5957,11 @@ class CvMainInterface:
 
 				szBuffer = localText.getText("INTERFACE_CITY_MAINTENANCE", ())
 				
-				screen.setLabel( "MaintenanceText", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 15, 126, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_MAINTENANCE, -1, -1 )
+				screen.setLabel( "MaintenanceText", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 15, 126 + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_MAINTENANCE, -1, -1 )   # MOD - RI - UI scaling: grid row 4 (one pitch below the last rate row)
 				screen.show( "MaintenanceText" )
 				
 				szBuffer = u"-%d.%02d %c" %(iMaintenance/100, iMaintenance%100, gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar())
-				screen.setLabel( "MaintenanceAmountText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 245, 125, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_MAINTENANCE, -1, -1 )
+				screen.setLabel( "MaintenanceAmountText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 245, 125 + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_MAINTENANCE, -1, -1 )
 				screen.show( "MaintenanceAmountText" )
 				
 # BUG - Raw Yields - start
@@ -6341,10 +6393,10 @@ class CvMainInterface:
 
 				if (iEpidemicProbability > 0):
 					szName = "EpidemicIcon"
-					screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("EPIDEMIC_INTPOS").getPath(), 258, 133, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )
+					screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("EPIDEMIC_INTPOS").getPath(), 258, 128 + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19) + 4, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )   # MOD - RI - UI scaling: epidemic icon 5px up (all sizes)
 				else:
 					szName = "EpidemicIcon"
-					screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("EPIDEMIC_INTNEG").getPath(), 258, 133, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )
+					screen.addDDSGFC( szName, ArtFileMgr.getInterfaceArtInfo("EPIDEMIC_INTNEG").getPath(), 258, 128 + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19) + 4, 24, 24, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )   # MOD - RI - UI scaling: epidemic icon 5px up (all sizes)
 				screen.show( szName )
 
 				if (iEpidemicProbability > 0):
@@ -6359,9 +6411,9 @@ class CvMainInterface:
 				szNewBuffer = szNewBuffer + "</font>"
 				#screen.setLabel( "EpidemicText", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 270, 40, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )
 				if self.SCREEN_W == 1024:
-					screen.setLabel( "EpidemicText", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 282, 135, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )
+					screen.setLabel( "EpidemicText", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 282, 135 - getattr(self, "iEpiLabelUp", 0) + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )   # MOD - RI - UI scaling: epidemic label 5px up at L/XL
 				else:
-					screen.setLabel( "EpidemicText", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 287, 135, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )
+					screen.setLabel( "EpidemicText", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 287, 135 + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_EPIDEMIC_PROBABILITY, -1, -1 )
 				screen.show( "EpidemicText" )
 				# MOD - END - Epidemics
 
@@ -6486,7 +6538,7 @@ class CvMainInterface:
 
 		# MOD - START - Congestion
 		if (self.bCongestionVisible):
-			screen.addPanel( "SelectedUnitPanel", u"", u"", True, False, 8, yResolution - 140 - iAddedHeight, 280, 130 + iAddedHeight, PanelStyles.PANEL_STYLE_STANDARD )
+			screen.addPanel( "SelectedUnitPanel", u"", u"", True, False, 8, yResolution - 140 + getattr(self, "iCongestionGrow", 0) - iAddedHeight, 280, 130 + iAddedHeight, PanelStyles.PANEL_STYLE_STANDARD )
 		else:
 			screen.addPanel( "SelectedUnitPanel", u"", u"", True, False, 8, yResolution - 160 - iAddedHeight, 280, 150 + iAddedHeight, PanelStyles.PANEL_STYLE_STANDARD )
 		# MOD - END - Congestion
@@ -6496,7 +6548,7 @@ class CvMainInterface:
 #		screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109, 183, 102, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 		# MOD - START - Congestion
 		if (self.bCongestionVisible):
-			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109 - iAddedHeight, 215, 96 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109 + getattr(self, "iCongestionGrow", 0) - iAddedHeight, 215, 96 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 		else:
 			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 129 - iAddedHeight, 215, 116 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 ## Platy City Display ##
@@ -6624,7 +6676,6 @@ class CvMainInterface:
 				screen.show( "SelectedUnitPanel" )
 				iRow += 1
 
-			RIUIScale.applyTableRowHeight(screen, "SelectedCityText")
 		elif (pHeadSelectedUnit and CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW):
 ## Platy Icons Unit Display ##		
 			#screen.setTableColumnHeader( "SelectedUnitText", 0, u"", 155 )
@@ -6666,7 +6717,7 @@ class CvMainInterface:
 				
 				# MOD - START - Congestion
 				if (self.bCongestionVisible):
-					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 140 - iAddedHeight, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
+					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 140 + getattr(self, "iCongestionGrow", 0) - iAddedHeight, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
 				else:
 					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 160 - iAddedHeight, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
 				# MOD - END - Congestion
@@ -6752,7 +6803,7 @@ class CvMainInterface:
 				
 				# MOD - START - Congestion
 				if (self.bCongestionVisible):
-					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 140 - iAddedHeight, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
+					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 140 + getattr(self, "iCongestionGrow", 0) - iAddedHeight, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
 				else:
 					screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, 18, yResolution - 160 - iAddedHeight, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
 				# MOD - END - Congestion
@@ -6890,7 +6941,6 @@ class CvMainInterface:
 						screen.show( "SelectedUnitText" )
 						screen.show( "SelectedUnitPanel" )
 						iRow += 1
-		RIUIScale.applyTableRowHeight(screen, "SelectedUnitText")
 		return 0
 		
 	# Will update the scores
@@ -7061,7 +7111,6 @@ class CvMainInterface:
                                         if iTech > -1:
                                                 sTech = u"<color=%d,%d,%d,%d>%d</color>" %( pPlayer.getPlayerTextColorR(), pPlayer.getPlayerTextColorG(), pPlayer.getPlayerTextColorB(), pPlayer.getPlayerTextColorA(), pPlayer.getResearchTurnsLeft(pPlayer.getCurrentResearch(), True))
                                                 screen.setTableText("ScoreBackground", 4, iRow, sTech, gc.getTechInfo(iTech).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, iTech, 1, CvUtil.FONT_LEFT_JUSTIFY)
-                        RIUIScale.applyTableRowHeight(screen, "ScoreBackground")
 	        else:
                 # Platy Scoreboard - End
                         screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )

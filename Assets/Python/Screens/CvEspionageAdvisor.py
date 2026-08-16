@@ -572,8 +572,6 @@ class CvEspionageAdvisor:
 							if iCost > 0:
 								screen.setTableText(szMissionsTable, 2, iRow, szCost, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
 
-				RIUIScale.applyTableRowHeight(screen, szEffectsTable)
-				RIUIScale.applyTableRowHeight(screen, szMissionsTable)
 		return 0
 
 	# returns a unique ID for a widget in this screen

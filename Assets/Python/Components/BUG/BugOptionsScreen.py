@@ -152,9 +152,10 @@ def handleBugResetBorderDefaults(argsList):
 RIUISCALE_THEME_SUBDIR = ("Resource", "Themes", "Realism")
 RIUISCALE_ACTIVE_THEME = "Civ4Theme_Common_Active.thm"
 RIUISCALE_FONT_PRESETS = (
-	"Civ4Theme_Common_Small_Fonts.thm",   # 0 Small
-	"Civ4Theme_Common.thm",               # 1 Normal (default)
-	"Civ4Theme_Common_Large_Fonts.thm",   # 2 Large
+	"Civ4Theme_Common_Small_Fonts.thm",       # 0 Small
+	"Civ4Theme_Common.thm",                   # 1 Normal (default)
+	"Civ4Theme_Common_Large_Fonts.thm",       # 2 Large
+	"Civ4Theme_Common_ExtraLarge_Fonts.thm",  # 3 Extra Large
 )
 
 def handleBugApplyFontSize(argsList):
@@ -194,10 +195,10 @@ def handleBugApplyFontSize(argsList):
 	if bOK:
 		szMsg = BugUtil.getPlainText("TXT_KEY_BUG_RIUISCALE_FONT_APPLIED",
 				"The interface font size will change the next time you restart Beyond the Sword.")
-		# Large at a small resolution may not fit some screens; caution the player.
+		# Large / Extra Large at a small resolution may not fit some screens; caution the player.
 		# getScreenWidth() is not exposed to Python, so read the render resolution
 		# from the main interface screen handle (as CvMainInterface does).
-		if iIndex == 2:
+		if iIndex >= 2:
 			iScreenW = 0
 			try:
 				import CvScreenEnums

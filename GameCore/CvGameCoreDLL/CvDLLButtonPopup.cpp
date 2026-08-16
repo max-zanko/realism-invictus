@@ -2166,7 +2166,7 @@ bool CvDLLButtonPopup::launchDoEspionageTargetPopup(CvPopup* pPopup, CvPopupInfo
 //
 bool CvDLLButtonPopup::launchMainMenuPopup(CvPopup* pPopup, CvPopupInfo &info)
 {
-	gDLL->getInterfaceIFace()->popupSetStyle( pPopup, "Window_NoTitleBar_Style" );
+	gDLL->getInterfaceIFace()->popupSetStyle( pPopup, "Window_MainMenu_Style" ); // MOD - RI - UI scaling: dedicated taller style (see Civ4Theme_Window.thm) so only this popup grows, not shared NoTitleBar dialogs
 
 	// 288,72
 	gDLL->getInterfaceIFace()->popupAddDDS(pPopup, "resource/temp/civ4_title_small.dds", 192, 48);

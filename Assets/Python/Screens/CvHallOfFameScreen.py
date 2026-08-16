@@ -6,7 +6,6 @@
 ## Modified by Alerum of the BUG Team to bring up to latest revision of Civilization 4: Patch 1.74.
 
 from CvPythonExtensions import *
-import RIUIScale
 import BugUtil
 import CvUtil
 import ScreenInput
@@ -338,7 +337,6 @@ class CvHallOfFameScreen:
 			screen.setTableText(self.TABLE_ID, 9, i, self.infoList[i][9], "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 			screen.attachControlToTableCell(szButtonName, self.TABLE_ID, i, 0)		
 								
-		RIUIScale.applyTableRowHeight(screen, self.TABLE_ID)
 		return
 
 # BUG - Win/Loss Info - start

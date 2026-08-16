@@ -1,5 +1,4 @@
 from CvPythonExtensions import *
-import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -272,7 +271,6 @@ class WBInfoScreen:
 				sButton = gc.getLeaderHeadInfo(iLeader).getButton()
 				sText = u"%s%s" % (sColor, pPlayer.getName())
 				screen.setTableText("PlotTable", iColumn, iRow, "<font=3>" + sText + "</color></font>", sButton, WidgetTypes.WIDGET_PYTHON, 7876, iPlayer * 10000 + iLeader, CvUtil.FONT_LEFT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, "PlotTable")
 
 	def placeItems(self):
 		screen = CyGInterfaceScreen("WBInfoScreen", CvScreenEnums.WB_INFO)
@@ -533,7 +531,6 @@ class WBInfoScreen:
 			screen.setTableText("InfoTable", 0, iRow, "<font=3>" + item[0] + "</font>", item[4], WidgetTypes.WIDGET_PYTHON, iData1, item[3], CvUtil.FONT_LEFT_JUSTIFY)
 			screen.setTableInt("InfoTable", 1, iRow, "<font=3>" + str(item[1]) + "</font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 			screen.setTableInt("InfoTable", 2, iRow, "<font=3>" + str(item[2]) + "</font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, "InfoTable")
 			
 	def handleInput(self, inputClass):
 		screen = CyGInterfaceScreen("WBInfoScreen", CvScreenEnums.WB_INFO)

@@ -7658,7 +7658,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LI_Light_Mideast/jezail.nif</NIF>
 			<KFM>Art/Units/Unique_Ethiopia_OromoWarrior/Ethiopian_OromoWarrior.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LI_Light_Mideast/jezail_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LI_Light_Mideast/jezail.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -40293,7 +40293,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LS_Cannon_Nap_Mideast/American Foot.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LS_Cannon_Nap_Mideast/American Foot_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LS_Cannon_Nap_Mideast/American Foot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -81396,7 +81396,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/fareast_settler_male.nif</NIF>
 			<KFM>Art/Units/Settler/Settler_Male.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/fareast_settler_male_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/fareast_settler_male.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -81948,7 +81948,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/fareast_settler_female.nif</NIF>
 			<KFM>Art/Units/Settler/Settler_Female.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/fareast_settler_female_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/fareast_settler_female.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -82410,7 +82410,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/Settler_Child.nif</NIF>
 			<KFM>Art/Units/Settler/Settler_Child.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/Settler_Child_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/Settler_Child.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -82435,7 +82435,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/Settler_Child_nostick.nif</NIF>
 			<KFM>Art/Units/Settler/Settler_Child.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/Settler_Child_nostick_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/Settler_Child_nostick.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -82560,7 +82560,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/fareast_elder.nif</NIF>
 			<KFM>Art/Units/Missionary/Taoist/TaoistMissionary.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/fareast_elder_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Orient/LN_Settler_Orient/fareast_elder.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -89239,7 +89239,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/KarolinUU/redcoat.nif</NIF>
-			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
+			<KFM>Art/Units/Unique/Viking/KarolinUU/RedCoat.kfm</KFM>
 			<SHADERNIF>Art/Units/Unique/Viking/KarolinUU/redcoat.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -89248,7 +89248,7 @@
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.05</fRangedDeathTime>
-			<bActAsRanged>1</bActAsRanged>
+			<bActAsRanged>0</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
@@ -96315,7 +96315,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LI_Inf_CW_Mideast/marines.nif</NIF>
 			<KFM>Art/Units/Marine/Marines.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LI_Inf_CW_Mideast/marines_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LI_Inf_CW_Mideast/marines.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

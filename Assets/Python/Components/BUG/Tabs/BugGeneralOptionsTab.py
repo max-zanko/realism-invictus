@@ -32,8 +32,8 @@ class BugGeneralOptionsTab(BugOptionsTab.BugOptionsTab):
 		#self.createActionsPanel(screen, center)
 
 		self.createInfoPanePanel(screen, center)
-		self.addSpacer(screen, center, "General4")
-		self.createPlotTooltipPanel(screen, center)
+		# Plot-tooltip width / max-units controls moved to the "UI scaling" tab
+		# (BugUIScalingOptionsTab), alongside the new tooltip-width control.
 		self.createMiscellaneousPanel(screen, right)
 #		if Buffy.isEnabled():
 #			self.addSpacer(screen, right, "General5")
@@ -78,24 +78,9 @@ class BugGeneralOptionsTab(BugOptionsTab.BugOptionsTab):
 #		self.addCheckbox(screen, panel, "BUFFY__WarningsSettings")
 
 	# addNarrowTextEdit moved to the BugOptionsTab base class (shared with other tabs).
-
-	def createPlotTooltipPanel(self, screen, panel):
-		# Tile (plot) hover help tunables, formerly the GlobalDefines
-		# PLOT_HELP_WIDTH / PLOT_HELP_MAX_INDIVIDUAL_UNITS. Read by the DLL via
-		# getBugOptionSTRING("MainInterface__...") in SelfMod.cpp::refreshPlotHelp().
-		# Max-units applies on options-close (read per-tooltip); width takes
-		# effect only on reload (the EXE caches the help-box width at interface
-		# load), so its help text tells the user a reload is needed.
-		self.addLabel(screen, panel, "PlotTooltip", "Plot Tooltip:")
-		# Three columns: labels | edits | spacer. The column hbox is
-		# HPREFERREDEXPANDING, so without a spacer the leftover width is dumped
-		# into the last (edit) column and stretches the boxes wide enough to
-		# overflow the tab. Making the empty third column the expanding one soaks
-		# up that slack, leaving the labels and edits at their content width.
-		left, mid, right = self.addThreeColumnLayout(screen, panel, "PlotTooltipCols")
-		self.addNarrowTextEdit(screen, left, mid, "MainInterface__PlotHelpWidth")
-		self.addNarrowTextEdit(screen, left, mid, "MainInterface__PlotHelpMaxIndividualUnits")
-		screen.setLayoutFlag(right, "LAYOUT_SIZE_HPREFERREDEXPANDING")
+	# The plot-tooltip width / max-units controls now live on the "UI scaling" tab
+	# (BugUIScalingOptionsTab.createTooltipPanel), grouped with the mouseover
+	# tooltip-width control.
 
 	def createInfoPanePanel(self, screen, panel):
 		self.addLabel(screen, panel, "InfoPane", "Unit/Stack Info:")

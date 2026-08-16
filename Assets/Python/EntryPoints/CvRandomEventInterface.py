@@ -3638,9 +3638,8 @@ def canTriggerWarChariotsDone(argsList):
 	if player.getUnitClassCount(iUnitClassType) < iNumUnits:
 		return false
 	
-	kOrigTriggeredData = player.getEventOccured(trigger.getPrereqEvent(0))
 	kActualTriggeredDataObject = player.getEventTriggered(kTriggeredData.iId)
-	kActualTriggeredDataObject.eReligion = kOrigTriggeredData.eReligion
+	kActualTriggeredDataObject.eReligion = ReligionTypes(player.getStateReligion())
 		
 	return true
 

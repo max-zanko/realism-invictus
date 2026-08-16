@@ -67,7 +67,7 @@ with GFC_Control
 		with .Size
 		{
 			.ItemSpace							= 	2;
-			.ListItem							=	24;
+			.ListItem							=	20;   // MOD - RI - UI scaling: table row height (Small font); drives .CellHeight in Civ4Theme_Table.thm. Normal 24 / Large 32.
 												
 			// Icons							
 			.IconLarge							=	48;
@@ -88,6 +88,11 @@ with GFC_Control
 			{			
 			GRectMargin .Layout_Thick_OuterMargin		=	GRectMargin(12,12,12,12);
 			GRectMargin .Layout_MainMenu_OuterMargin	=	GRectMargin(20,8,20,20);
+			// MOD - RI - UI scaling: lower-left HudStat panel header height (ref'd by Civ4Theme_HUD.thm).
+			// Small preset: 24 (>= the 20px Small row height, so the highlight still covers the first row).
+			GRectMargin .HudStat_Margin					=	GRectMargin(8,24,0,8);
+			// MOD - RI - UI scaling: main-menu popup window min size (ref'd by Window_MainMenu_Style in Civ4Theme_Window.thm). Per-font height so ONLY the menu grows; 64 = stock at Small/Normal (identity). Width stays 168.
+			GSize .Window_MainMenu_DefaultMin			=	GSize(168,64);
 			}
 		}										
 													

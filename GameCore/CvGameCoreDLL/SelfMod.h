@@ -58,6 +58,11 @@ private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
 	void setPlotHelpWidth(int iCharUnits);
+	// Writes iPixels (clamped 120..2000) into the EXE mouseover widget-tooltip
+	// max-width push (FUN_00616280's PUSH 0x104). Locates the operand once, caches
+	// it, re-applies idempotently. Driven by the MainInterface__ToolTipWidth BUG
+	// option via refreshPlotHelp(); applies to tooltips built after the change.
+	void setToolTipWidth(int iPixels);
 	bool m_bPlotIndicatorSizePatched;
 	bool m_bAirMissionOpacityPatched;
 	bool m_bBuildingRenderLayerPatched;
@@ -68,6 +73,7 @@ private:
 	bool m_bBridgeRouteTypePatched;
 	bool m_bWASDScrollPatched;
 	bool m_bTableRowHeightPatched;
+	unsigned char* m_pToolTipWidthOperand; // cached tooltip-width push-imm32 operand (NULL until located)
 };
 
 namespace smc

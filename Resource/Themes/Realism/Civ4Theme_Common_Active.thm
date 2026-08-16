@@ -88,6 +88,12 @@ with GFC_Control
 			{			
 			GRectMargin .Layout_Thick_OuterMargin		=	GRectMargin(12,12,12,12);
 			GRectMargin .Layout_MainMenu_OuterMargin	=	GRectMargin(20,8,20,20);
+			// MOD - RI - UI scaling: lower-left HudStat panel header height (referenced by
+			// Panel_Game_HudStat_Style in Civ4Theme_HUD.thm). This preset is Normal: 24 = the
+			// standard table row height, so the highlight matches the first row.
+			GRectMargin .HudStat_Margin					=	GRectMargin(8,24,0,8);
+			// MOD - RI - UI scaling: main-menu popup window min size (ref'd by Window_MainMenu_Style in Civ4Theme_Window.thm). Per-font height so ONLY the menu grows; 64 = stock at Small/Normal (identity). Width stays 168.
+			GSize .Window_MainMenu_DefaultMin			=	GSize(168,64);
 			}
 		}										
 													

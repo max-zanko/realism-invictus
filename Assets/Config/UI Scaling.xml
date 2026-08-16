@@ -14,8 +14,9 @@
 	at startup. So a change takes effect on the NEXT game launch, not live (font
 	glyphs are rasterized once at theme load and cannot be resized mid-session).
 	  index 0 -> Civ4Theme_Common_Small_Fonts.thm
-	  index 1 -> Civ4Theme_Common.thm             (Normal, the default)
+	  index 1 -> Civ4Theme_Common.thm                  (Normal, the default)
 	  index 2 -> Civ4Theme_Common_Large_Fonts.thm
+	  index 3 -> Civ4Theme_Common_ExtraLarge_Fonts.thm
 	Display labels come from TXT_KEY_BUG_OPT_RIUISCALE__FONTSIZE_LIST in
 	Assets/XML/Text/Interface Options.xml (string lists require that text key; the
 	values= attribute is only a fallback). No dirtyBit: nothing updates live.
@@ -30,12 +31,13 @@
 
 			<list id="FontSize" key="Font Size"
 					type="int" listType="string"
-					values="Small|Normal|Large" default="1"
+					values="Small|Normal|Large|Extra Large" default="1"
 					label="Interface font size"
-					help="Size of the text in the game interface. Takes effect after you restart Beyond the Sword (click Apply, then relaunch). Larger sizes may need window tweaks on some screens. Normal is the default.">
+					help="Size of the text in the game interface. Takes effect after you restart Beyond the Sword (click Apply, then relaunch). Larger sizes may need window tweaks on some screens, especially at low resolutions. Normal is the default.">
 				<choice id="Small"/>
 				<choice id="Normal"/>
 				<choice id="Large"/>
+				<choice id="ExtraLarge"/>
 			</list>
 
 		</section>

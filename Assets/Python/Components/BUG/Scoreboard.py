@@ -17,6 +17,7 @@ import BugUtil
 import DealUtil
 import FontUtil
 import CvUtil
+import RIUIScale
 import re
 import string
 
@@ -57,6 +58,13 @@ NUM_PARTS = 26
 	NET_STATS,
 	OOS
 ) = range(NUM_PARTS)
+
+# MOD - RI - UI scaling: columns whose value is a GameFont symbol glyph (war/attitude/trade icons,
+# etc.) rather than plain text. GameFont glyphs render higher inside the line than letters/digits,
+# and the larger UI-scaling fonts widen that gap, so these get a small font-scaled downward nudge in
+# draw() to sit level with the name/score text. Plain-text columns (name, score, "?", "!", "*") are
+# excluded so they are untouched.
+SYMBOL_COLS = frozenset([MASTER, WAR, ESPIONAGE, TRADE, BORDERS, TECHTRANSFER, PACT, WORST_ENEMY, WHEOOH, ATTITUDE, RELIGION])
 
 # Types
 SKIP = 0
@@ -388,6 +396,9 @@ class Scoreboard:
                         totalWidth = 0
                         height = ScoreOpt.getLineHeight()
                         techIconSize = ScoreOpt.getResearchIconSize()
+                        # MOD - RI - UI scaling: font-scaled downward nudge for GameFont-symbol columns +
+                        # the tech icon, so they sit level with the plain text at larger fonts (0 at Normal).
+                        iSymbolDrop = RIUIScale.scale(27) - 27
                         
                         defaultSpacing = ScoreOpt.getDefaultSpacing()
                         spacing = defaultSpacing
@@ -412,6 +423,10 @@ class Scoreboard:
                                 if (c == RESEARCH and not ScoreOpt.isShowResearchIcons()):
                                         # switch SPECIAL research icon to DYNAMIC name
                                         type = DYNAMIC
+
+                                iDrop = 0   # MOD - RI - UI scaling: symbol columns drop to text level; text columns don't
+                                if c in SYMBOL_COLS:
+                                        iDrop = iSymbolDrop
                                 
                                 if (type == SKIP):
                                         spacing = defaultSpacing
@@ -430,8 +445,8 @@ class Scoreboard:
                                                                         widget = (WidgetTypes.WIDGET_CONTACT_CIV, playerScore.getID(), -1)
                                                                 else:
                                                                         widget = (WidgetTypes.WIDGET_GENERAL, -1, -1)
-                                                        screen.setText( name, "Background", value, CvUtil.FONT_RIGHT_JUSTIFY, 
-                                                                                        x, y - p * height, Z_DEPTH, 
+                                                        screen.setText( name, "Background", value, CvUtil.FONT_RIGHT_JUSTIFY,
+                                                                                        x, y - p * height + iDrop, Z_DEPTH,
                                                                                         FontTypes.SMALL_FONT, *widget )
                                                         screen.show( name )
                                         x -= width
@@ -479,8 +494,8 @@ class Scoreboard:
                                                                         widget = (WidgetTypes.WIDGET_CONTACT_CIV, playerScore.getID(), -1)
                                                                 else:
                                                                         widget = (WidgetTypes.WIDGET_GENERAL, -1, -1)
-                                                        screen.setText( name, "Background", value, align, 
-                                                                                        x - adjustX, y - p * height, Z_DEPTH, 
+                                                        screen.setText( name, "Background", value, align,
+                                                                                        x - adjustX, y - p * height + iDrop, Z_DEPTH,
                                                                                         FontTypes.SMALL_FONT, *widget )
                                                         screen.show( name )
                                         x -= width
@@ -495,7 +510,7 @@ class Scoreboard:
                                                                 tech = playerScore.value(c)
                                                                 name = "ScoreTech%d" % p
                                                                 info = gc.getTechInfo(tech)
-                                                                screen.addDDSGFC( name, info.getButton(), x - techIconSize, y - p * height - 1, techIconSize, techIconSize, 
+                                                                screen.addDDSGFC( name, info.getButton(), x - techIconSize, y - p * height - 1 + iSymbolDrop, techIconSize, techIconSize,
                                                                                                   WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, tech, -1 )
                                                 x -= techIconSize
                                                 totalWidth += techIconSize + spacing

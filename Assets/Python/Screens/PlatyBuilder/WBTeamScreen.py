@@ -1,5 +1,4 @@
 from CvPythonExtensions import *
-import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -210,7 +209,6 @@ class WBTeamScreen:
 			if pTeam.isForceTeamVoteEligible(iVoteSource):
 				sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 			screen.setTableText("WBTeamVotes", 0, iRow, "<font=3>" + sColor + item[0] + "</font></color>", gc.getBuildingInfo(item[1]).getButton(), WidgetTypes.WIDGET_HELP_BUILDING, item[1], -1, CvUtil.FONT_LEFT_JUSTIFY )
-		RIUIScale.applyTableRowHeight(screen, "WBTeamVotes")
 		
 	def placeRoutes(self):
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
@@ -233,7 +231,6 @@ class WBTeamScreen:
 			if iChange != 0:
 				sText = u"%+d%s %s" %(iChange, CyTranslator().getText("[ICON_MOVES]", ()), CyTranslator().getText("TXT_KEY_ESPIONAGE_SCREEN_COST", ()))
 				screen.setTableInt("WBTeamRoutes", 1, iRow, "<font=3>" + sText + "</font>", "", WidgetTypes.WIDGET_PYTHON, 6788, item[1], CvUtil.FONT_RIGHT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, "WBTeamRoutes")
 		
 	def placeDomains(self):
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
@@ -254,7 +251,6 @@ class WBTeamScreen:
 			if iChange != 0:
 				sText = u"%+d%s" %(iChange, CyTranslator().getText("[ICON_MOVES]", ()))
 				screen.setTableInt("WBTeamDomainMoves", 1, i, "<font=3>" + sText + "</font>", "", WidgetTypes.WIDGET_PYTHON, 1030, i, CvUtil.FONT_RIGHT_JUSTIFY )
-		RIUIScale.applyTableRowHeight(screen, "WBTeamDomainMoves")
 		
 	def placeImprovements(self):
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
@@ -284,7 +280,6 @@ class WBTeamScreen:
 				if iYieldChange != 0:
 					sText += u"%d%c" %(iYieldChange, gc.getYieldInfo(j).getChar())
 			screen.setTableInt("WBTeamYield", 1, iRow, "<font=3>" + sText + "</font>", "", WidgetTypes.WIDGET_PYTHON, 7877, item[1], CvUtil.FONT_LEFT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, "WBTeamYield")
 
 	def placeMembers(self):
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
@@ -326,7 +321,6 @@ class WBTeamScreen:
 			iRow = screen.appendTableRow("WBTeamMembers")
 			screen.setTableText("WBTeamMembers", 0, iRow, item[5], gc.getCivilizationInfo(item[3]).getButton(), WidgetTypes.WIDGET_PYTHON, 7872, item[2] * 10000 + item[3], CvUtil.FONT_LEFT_JUSTIFY)
 			screen.setTableText("WBTeamMembers", 1, iRow, item[1], gc.getLeaderHeadInfo(item[4]).getButton(), WidgetTypes.WIDGET_PYTHON, 7876, item[2] * 10000 + item[4], CvUtil.FONT_LEFT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, "WBTeamMembers")
 		
 	def placeAbilities(self):
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)
@@ -417,7 +411,6 @@ class WBTeamScreen:
 		if pTeam.isExtraWaterSeeFrom():
 			sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
 		screen.setTableText("WBAbilities", 0, iRow, "<font=3>" + sColor + CyTranslator().getText("TXT_KEY_WB_EXTRA_WATER_SIGHT",()) + "</font></color>", CyArtFileMgr().getInterfaceArtInfo("INTERFACE_TECH_LOS").getPath(), lAbilities[12][0], lAbilities[12][1], -1, CvUtil.FONT_LEFT_JUSTIFY )
-		RIUIScale.applyTableRowHeight(screen, "WBAbilities")
 	
 	def handleInput (self, inputClass):
 		screen = CyGInterfaceScreen("WBTeamScreen", CvScreenEnums.WB_TEAM)

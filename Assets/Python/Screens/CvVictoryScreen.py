@@ -331,7 +331,6 @@ class CvVictoryScreen:
 		if screen.getTableNumRows(szTable) > 0:
 			screen.setTableNumRows(szTable, screen.getTableNumRows(szTable)-1)
 
-		RIUIScale.applyTableRowHeight(screen, szTable)
 		self.drawTabs()
 
 		# Absinthe: I think this is unused, just a leftover code from previous versions
@@ -709,8 +708,6 @@ class CvVictoryScreen:
 		sString = localText.getText("TXT_KEY_BUG_VICTORY_VOTES_NEXT_ELECTION", (iSecGenTimer,) )
 		sString = u"<font=2>" + sString + "</font>"
 		screen.setTableText(szTable, 0, iRow, sString, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, szHeading)
-		RIUIScale.applyTableRowHeight(screen, szTable)
 
 
 	def showMembersScreen_NonBUG(self):
@@ -770,7 +767,6 @@ class CvVictoryScreen:
 		# Remove the final empty row (K-Mod)
 		if screen.getTableNumRows(szTable) > 0:
 			screen.setTableNumRows(szTable, screen.getTableNumRows(szTable)-1)
-		RIUIScale.applyTableRowHeight(screen, szTable)
 		#
 
 	def formatPercent(self, f):
@@ -1475,7 +1471,6 @@ class CvVictoryScreen:
 
 		# Rescale the table rows for the current UI font (via the SelfMod-patched
 		# setTableRowHeight): taller for Large, shorter for Small; Normal untouched.
-		RIUIScale.applyTableRowHeight(screen, szTable)
 
 		# civ picker dropdown
 		if (CyGame().isDebugMode()):

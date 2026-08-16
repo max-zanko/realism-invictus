@@ -21,6 +21,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bBridgeRouteTypePatched(false)
 	, m_bWASDScrollPatched(false)
 	, m_bTableRowHeightPatched(false)
+	, m_pToolTipWidthOperand(NULL)
 {
 }
 
@@ -1167,6 +1168,27 @@ private:
 	byte m_iVal;
 };
 
+// MOD - START - RI - tooltip max width (4-byte sibling of PlotHelpWidthWrite)
+/*	Writes a 4-byte imm32 operand into the EXE (the tooltip max-width PUSH), unprotecting
+	the page for the write and restoring its protection on the RuntimePatch dtor. The
+	operand is located once and cached by setToolTipWidth(); this just (re)writes it so
+	the width can be re-applied live when the BUG option changes. */
+class ToolTipWidthWrite : RuntimePatch
+{
+public:
+	ToolTipWidthWrite(byte* pOperand, INT32 iVal) : m_pOperand(pOperand), m_iVal(iVal) {}
+	void apply() // override
+	{
+		if (!unprotectPage(reinterpret_cast<LPVOID>(m_pOperand), sizeof(INT32)))
+			return;
+		*reinterpret_cast<INT32*>(m_pOperand) = m_iVal;
+	}
+private:
+	byte* m_pOperand;
+	INT32 m_iVal;
+};
+// MOD - END - RI
+
 /*	DAT_00c8a5d0 holds the render bucket index used for city geometry.
 	Default value 0x10 (standard opaque pass). Writing 0x04 places city
 	geometry in the underwater render pass, making below-water building
@@ -1663,6 +1685,14 @@ void Civ4BeyondSwordMods::refreshPlotHelp()
 	CvString sMaxUnits = getBugOptionSTRING("MainInterface__PlotHelpMaxIndividualUnits", "15");
 	m_iPlotHelpMaxIndividualUnits = parsePlotHelpInt(sMaxUnits.c_str(), kMaxUnitsEngineDefault);
 
+	// MOD - RI - mouseover widget-tooltip max width (px), live like plot-help width.
+	// Stock EXE cap is 260 (PUSH 0x104); the RI shipping default is 400 (config
+	// default= 400, also the getBugOptionSTRING fallback when the option is absent).
+	// Nonsense input reverts to the stock 260, not the mod default. Clamp 120..2000.
+	int const kToolTipWidthEngineDefault = 260;
+	CvString sTipWidth = getBugOptionSTRING("MainInterface__ToolTipWidth", "400");
+	setToolTipWidth(parsePlotHelpInt(sTipWidth.c_str(), kToolTipWidthEngineDefault));
+
 	/*	WASD camera scroll master toggle (cached; the WndProc reads the bool, never
 		the option directly). refreshPlotHelp() runs on the screen-dims hook and on
 		setUIFlagKey(), so flipping the checkbox applies without a restart. */
@@ -1688,6 +1718,55 @@ void Civ4BeyondSwordMods::patchTableRowHeight()
 	m_bTableRowHeightPatched = true;
 	TableRowHeightPatch patch;
 	patch.apply();
+}
+
+
+// MOD - START - RI - tooltip max width (BUG option, live like setPlotHelpWidth)
+/*	The widget hover tooltip's max width is a hardcoded PUSH 0x104 (=260px) imm32 at
+	0x006163f7, consumed by the shared tooltip constructor FUN_00616280 (which auto-sizes
+	content up to this cap). Locate & cache the operand once (verifying stock 260), then
+	rewrite it live from the MainInterface__ToolTipWidth BUG option in refreshPlotHelp().
+	Takes effect for tooltips built after the change (fully on reload), same semantics as
+	plot-help width. V1 (GoG 3.19) address only; guarded, skips on V2/unknown EXE. */
+void Civ4BeyondSwordMods::setToolTipWidth(int iPixels)
+{
+	INT32 const iNewVal = static_cast<INT32>(std::max(120, std::min(iPixels, 2000)));
+	if (m_pToolTipWidthOperand == NULL)
+	{
+		INT32 const iStockVal = 0x104; // 260
+		// The site is `PUSH 0x104; MOV ECX,EBP; CALL <+0x50 setter>` in the shared
+		// tooltip ctor; identical bytes (68 04 01 00 00 8B CD) in both variants, only
+		// the address + CALL target differ. V1 = GoG/non-Steam (setter FUN_00792c61),
+		// V2 = Steam (setter FUN_007923cd). Match opcode + stock value + MOV ECX,EBP so
+		// we never bind the wrong site; the value check also naturally skips the other
+		// variant's address (which won't hold PUSH 0x104).
+		uint const aInstrAddresses[] = { 0x006163F7, 0x00616167 };
+		for (int i = 0; i < ARRAYSIZE(aInstrAddresses); i++)
+		{
+			byte* p = reinterpret_cast<byte*>(aInstrAddresses[i]);
+			if (isReadableMem(p, 7) &&
+				p[0] == 0x68 && *reinterpret_cast<INT32*>(p + 1) == iStockVal &&
+				p[5] == 0x8B && p[6] == 0xCD) // PUSH 0x104; MOV ECX,EBP
+			{
+				m_pToolTipWidthOperand = p + 1;
+				break;
+			}
+		}
+		if (m_pToolTipWidthOperand == NULL)
+		{
+			gDLL->logMsg("SelfMod.log",
+				"setToolTipWidth: could not locate PUSH 0x104 (V2/unknown EXE?); skipped");
+			return;
+		}
+	}
+	if (*reinterpret_cast<INT32*>(m_pToolTipWidthOperand) == iNewVal)
+		return;
+	ToolTipWidthWrite patch(m_pToolTipWidthOperand, iNewVal);
+	patch.apply();
+	char szMsg[128];
+	sprintf(szMsg, "setToolTipWidth: operand -> %d at 0x%p",
+			iNewVal, m_pToolTipWidthOperand);
+	gDLL->logMsg("SelfMod.log", szMsg);
 }
 // MOD - END - RI
 

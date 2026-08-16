@@ -3021,10 +3021,39 @@ with GFC_Control_TitleBar
 		{
 			.InFrameBorder_Normal	=	GPropertyId(SF_CtrlTheme_Civ4_Control_Window_NoTitleBarResize_InFrameBorder_Normal_Style);
 		}
-		
+
 		map SF_CtrlTheme_Civ4_Control				=	SF_CtrlTheme_Civ4_Control_Window_NoTitleBar_Style;
 		map GFC_CtrlTheme_Bitmap_Control_Window		=	SF_CtrlTheme_Civ4_Control_Window_NoTitleBar_Style;
 		map GFC_Control								=	SF_CtrlTheme_Civ4_Control_Window_NoTitleBar_Style;
+	}
+
+//****** WINDOW MAIN MENU (RI) ******
+// MOD - RI - UI scaling: a DEDICATED clone of NoTitleBar_Style used ONLY by the in-game
+// main-menu popup (CvDLLButtonPopup::launchMainMenuPopup -> popupSetStyle "Window_MainMenu_Style").
+// It carries a taller min height so the font-enlarged button stack fits without a vertical
+// scrollbar, WITHOUT touching the shared NoTitleBar_Style (confirm dialogs etc. stay put).
+// Height hardcoded 700 for an obvious first test; to be font-scaled (Normal-identity) next.
+
+	style SF_CtrlTheme_Civ4_Control_Window_MainMenu_Style
+	{
+		.Flag_NoTitleBar	= GFlags(GWindowCtrl, GFC_CF_WINDOW_NOTITLEBAR);
+
+		with .Size
+		{
+			// Per-font min (Small/Normal 64 = identity, Large 500, XL 590), defined in the
+			// swapped Civ4Theme_Common_Active.thm so it scales with the interface font.
+			.DefaultMin_Normal	=	SF_CtrlTheme_Civ4_Control_Window_MainMenu_DefaultMin;
+		}
+
+		with GFC_CtrlTheme_Bitmap_Control_Window_StyleId
+		{
+			.InFrameBorder_Normal	=	GPropertyId(SF_CtrlTheme_Civ4_Control_Window_NoTitleBar_InFrameBorder_Normal_Style);
+			.OuterBorder_Normal		=	GPropertyId(SF_CtrlTheme_Civ4_Control_Window_NoTitleBar_OuterBorder_Normal_Style);
+		}
+
+		map SF_CtrlTheme_Civ4_Control				=	GFC_Control_StandardWindow_Style;
+		map GFC_CtrlTheme_Bitmap_Control_Window		=	GFC_Control_StandardWindow_Style;
+		map GFC_Control								=	GFC_Control_StandardWindow_Style;
 	}
 	
 	//Standard is mapped to a window with a titlebar but NO RESIZE GRIP

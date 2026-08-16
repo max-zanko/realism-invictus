@@ -1,5 +1,4 @@
 from CvPythonExtensions import *
-import RIUIScale
 import CvUtil
 import CvScreensInterface
 import ScreenInput
@@ -1441,7 +1440,6 @@ class CvWorldBuilderScreen:
 			item = gc.getInfoTypeForString("TERRAIN_OCEAN")
 			screen.setTableText("WBSelectItem", 0, 3, "<font=3>" + gc.getTerrainInfo(item).getDescription() + "</font>", gc.getTerrainInfo(item).getButton(), WidgetTypes.WIDGET_PYTHON, 7875, item, CvUtil.FONT_LEFT_JUSTIFY)
 		self.refreshSelection()
-		RIUIScale.applyTableRowHeight(screen, "WBSelectItem")
 
 	def refreshSelection(self):
 		if self.iSelection == -1: return
@@ -1487,7 +1485,6 @@ class CvWorldBuilderScreen:
 			screen.setTableText("WBCurrentItem", 0, 0 , sText, ItemInfo.getButton(), WidgetTypes.WIDGET_PYTHON, 7875, self.iSelection, CvUtil.FONT_LEFT_JUSTIFY)
 		else:
 			screen.hide("WBCurrentItem")
-		RIUIScale.applyTableRowHeight(screen, "WBCurrentItem")
 
 ## Platy Reveal Mode Start ##
 	def revealAll(self, bReveal):

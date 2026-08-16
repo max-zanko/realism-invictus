@@ -1,5 +1,4 @@
 from CvPythonExtensions import *
-import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -130,8 +129,6 @@ class WBReligionScreen:
 				if loopCity.isHolyCityByType(i):
 					sText = u"%c" %(gc.getReligionInfo(i).getHolyCityChar())
 				screen.setTableText("WBCityReligions", i + 3, iRow, "<font=4>" + sText + "</font>", "", WidgetTypes.WIDGET_HELP_RELIGION, i, loopCity.getID() * 100 + iPlayerX, CvUtil.FONT_CENTER_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, "WBAllReligions")
-		RIUIScale.applyTableRowHeight(screen, "WBCityReligions")
 
 	def placeHolyCities(self):
 		screen = CyGInterfaceScreen("WBReligionScreen", CvScreenEnums.WB_RELIGION)
@@ -156,7 +153,6 @@ class WBReligionScreen:
 				iLeader = pPlayerX.getLeaderType()
 				screen.setTableText("WBHolyCity", 1, iRow, "", gc.getLeaderHeadInfo(iLeader).getButton(), WidgetTypes.WIDGET_PYTHON, 7876, iPlayerX * 10000 + iLeader, CvUtil.FONT_LEFT_JUSTIFY)
 				screen.setTableText("WBHolyCity", 2, iRow, "<font=3>" + sColor + pHolyCity.getName() + "</color></font>", gc.getCivilizationInfo(pHolyCity.getCivilizationType()).getButton(), WidgetTypes.WIDGET_PYTHON, 7200 + iPlayerX, pHolyCity.getID(), CvUtil.FONT_LEFT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, "WBHolyCity")
 	
 	def placeStateReligion(self):				
 		screen = CyGInterfaceScreen("WBReligionScreen", CvScreenEnums.WB_RELIGION)
@@ -184,7 +180,6 @@ class WBReligionScreen:
 			screen.setTableText("WBStateReligion", 0, iRow, "", sButton, WidgetTypes.WIDGET_HELP_RELIGION, iStateReligion, 1, CvUtil.FONT_LEFT_JUSTIFY)
 			screen.setTableText("WBStateReligion", 1, iRow, "", gc.getCivilizationInfo(iCivilization).getButton(), WidgetTypes.WIDGET_PYTHON, 7872, iPlayerX * 10000 + iCivilization, CvUtil.FONT_LEFT_JUSTIFY)
 			screen.setTableText("WBStateReligion", 2, iRow, "<font=3>" + sColor + pPlayerX.getName() + "</font></color>", gc.getLeaderHeadInfo(iLeader).getButton(), WidgetTypes.WIDGET_PYTHON, 7876, iPlayerX * 10000 + iLeader, CvUtil.FONT_LEFT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, "WBStateReligion")
 				
 	def handleInput (self, inputClass):
 		screen = CyGInterfaceScreen("WBReligionScreen", CvScreenEnums.WB_RELIGION)

@@ -1,5 +1,4 @@
 from CvPythonExtensions import *
-import RIUIScale
 import CvUtil
 import ScreenInput
 import CvScreenEnums
@@ -255,7 +254,6 @@ class WBPlayerUnits:
 			screen.setTableInt("WBUnitList", 5, iRow, "<font=3>" + str(loopUnit.baseCombatStr()) + "</font>", "", WidgetTypes.WIDGET_PYTHON, 8300 + i[0], i[1], CvUtil.FONT_CENTER_JUSTIFY)
 			screen.setTableInt("WBUnitList", 6, iRow, "<font=3>" + str(loopUnit.baseMoves()) + "</font>", "", WidgetTypes.WIDGET_PYTHON, 8300 + i[0], i[1], CvUtil.FONT_CENTER_JUSTIFY)
 		self.placeUnitMap()
-		RIUIScale.applyTableRowHeight(screen, "WBUnitList")
 
 	def placeCurrentCity(self):
 		screen = CyGInterfaceScreen( "WBPlayerUnits", CvScreenEnums.WB_UNITLIST)
@@ -291,7 +289,6 @@ class WBPlayerUnits:
 			screen.setTableInt("WBCityList", 5, iRow, "<font=3>" + str(loopCity.happyLevel() - loopCity.unhappyLevel(0)) + "</font>", "", WidgetTypes.WIDGET_PYTHON, 7200 + i[0], i[1], CvUtil.FONT_CENTER_JUSTIFY)
 			screen.setTableInt("WBCityList", 6, iRow, "<font=3>" + str(loopCity.goodHealth() - loopCity.badHealth(0)) + "</font>", "", WidgetTypes.WIDGET_PYTHON, 7200 + i[0], i[1], CvUtil.FONT_CENTER_JUSTIFY)
 		self.placeCityMap()
-		RIUIScale.applyTableRowHeight(screen, "WBCityList")
 
 	def placeCityMap(self):
 		screen = CyGInterfaceScreen("WBPlayerUnits", CvScreenEnums.WB_UNITLIST)

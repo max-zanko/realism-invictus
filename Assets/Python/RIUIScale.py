@@ -7,8 +7,9 @@
 ## returns its argument UNCHANGED at Normal (no float, no rounding). So every
 ## screen that wraps a Normal-baseline pixel constant in RIUIScale.scale(...)
 ## renders byte-for-byte identically at Normal - the Normal layout needs no
-## revalidation. Small and Large scale by the ratio of the reference body font
-## (Scaleform "Size3": Small 14 / Normal 18 / Large 22), i.e. ~0.78x and ~1.22x.
+## revalidation. The other sizes scale by the ratio of the reference body font
+## (Scaleform "Size3": Small 14 / Normal 18 / Large 22 / Extra Large 26), i.e.
+## ~0.78x (Small), ~1.22x (Large), ~1.44x (Extra Large).
 ##
 ## The applied index is read ONCE and cached, so all layout math reflects the
 ## font that was actually rasterized when the theme loaded at game start (the
@@ -29,10 +30,11 @@ import re
 import BugOptions
 import BugUtil
 
-# Reference body-font (Scaleform Size3) point sizes, indexed by the
-# RIUISCALE__FontSize list order: 0 Small / 1 Normal / 2 Large. Must stay in sync
-# with the theme presets (Civ4Theme_Common*_.thm) and the option's choice order.
-_BODY_PT = (14, 18, 22)
+# Reference body-font (Scaleform Size3) point sizes, indexed by the RIUISCALE__FontSize
+# list order: 0 Small / 1 Normal / 2 Large / 3 Extra Large. Must stay in sync with the
+# theme presets (Civ4Theme_Common*_.thm) and the option's choice order. isLarge() is
+# ">Normal", so index 3 automatically inherits every Large layout path; factor() = pt/18.
+_BODY_PT = (14, 18, 22, 26)
 _NORMAL_INDEX = 1
 
 _iIndex = None   # cached font-size index (None until first successful read)
@@ -219,7 +221,7 @@ def _index():
 
 
 def getFontIndex():
-	"Applied font-size index: 0 Small, 1 Normal, 2 Large (cached)."
+	"Applied font-size index: 0 Small, 1 Normal, 2 Large, 3 Extra Large (cached)."
 	return _index()
 
 def isNormal():
@@ -270,14 +272,20 @@ def unscale(px):
 
 
 ## ------ Table row height ---------------------------------------------------
-## Civ4 table controls (addTableControlGFC) store each row's height inline in the
-## control's row array at a fixed 24 that does NOT track the theme font, so rows
-## overflow at Large and waste space at Small. The DLL (SelfMod) detours the
-## engine's dead setTableRowHeight into a "rewrite every row of height X to Y" op;
-## applyTableRowHeight() drives it. Tuned values (Large 32 empirically good).
+## The default table row height comes FROM THE THEME: Civ4Theme_Table.thm sets the
+## table .CellHeight to GFC_Control_Size_ListItem, i.e. the .Size.ListItem value in
+## the swapped Civ4Theme_Common_Active.thm. So the row height is now made font-specific
+## right there - .ListItem = 20 / 24 / 32 in the Small / Normal / Large presets - and
+## every table tracks the font automatically at load, with NO Python patching needed.
+## (This corrects the earlier belief that the 24 was a fixed, theme-independent value;
+## it wasn't - it was simply 24 in all presets.)
+##
+## applyTableRowHeight() below + the SelfMod setTableRowHeight detour are KEPT only as a
+## targeted tool for overriding a SPECIFIC table's rows at runtime (the theme value is a
+## global default); they are no longer called to drive the general font scaling.
 
-ENGINE_TABLE_ROW_H = 24                        # the engine's built-in per-row height
-_TABLE_ROW_H = (20, ENGINE_TABLE_ROW_H, 32)    # per index: Small / Normal / Large
+ENGINE_TABLE_ROW_H = 24                            # the theme's default (.Size.ListItem) at Normal
+_TABLE_ROW_H = (20, ENGINE_TABLE_ROW_H, 32, 40)    # per index: Small / Normal / Large / Extra Large (mirror of the theme presets)
 
 def tableRowHeight():
 	"Tuned table row height for the current font size (px)."

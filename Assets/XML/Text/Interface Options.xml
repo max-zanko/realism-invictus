@@ -5352,8 +5352,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_RIUISCALE__FONTSIZE_LIST</Tag>
-		<English>Small|Normal|Large</English>
-		<German>Klein|Normal|Gro&#223;</German>
+		<English>Small|Normal|Large|Extra Large</English>
+		<German>Klein|Normal|Gro&#223;|Sehr Gro&#223;</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTBUTTON_RIUISCALE_APPLYFONT</Tag>
@@ -5377,8 +5377,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_RIUISCALE_FONT_LOWRES</Tag>
-		<English>Note: at your current screen resolution the Large font may not fit every screen well - a higher resolution is recommended for the Large size.</English>
-		<German>Hinweis: Bei Ihrer aktuellen Bildschirmaufl&#246;sung passt die gro&#223;e Schrift m&#246;glicherweise nicht auf jeden Bildschirm - f&#252;r die Gr&#246;&#223;e Gro&#223; wird eine h&#246;here Aufl&#246;sung empfohlen.</German>
+		<English>Note: at your current screen resolution the Large and Extra Large fonts may not fit every screen well - a higher resolution is recommended for these sizes.</English>
+		<German>Hinweis: Bei Ihrer aktuellen Bildschirmaufl&#246;sung passen die Gr&#246;&#223;en Gro&#223; und Sehr Gro&#223; m&#246;glicherweise nicht auf jeden Bildschirm - f&#252;r diese Gr&#246;&#223;en wird eine h&#246;here Aufl&#246;sung empfohlen.</German>
 	</TEXT>
 	<!-- ============ end UI Scaling Options ============ -->
 	<TEXT>

@@ -48,3 +48,21 @@ class BugUIScalingOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addButton(screen, applyRow, "RIUISCALE_ApplyFont",
 				"handleBugExitButtonInput", "Apply font size",
 				"Saves the selected font size and closes the Options screen. Restart Beyond the Sword to see the change take effect.")
+
+		# ===== Hover help / tooltips =====
+		# DLL-read width options (MainInterface__*), applied by
+		# SelfMod.cpp::refreshPlotHelp(): the mouseover tooltip max width
+		# (setToolTipWidth, px cap on the widget help box), the tile hover-help
+		# width (setPlotHelpWidth, char-unit wrap), and the plot-help max-units cap.
+		# Both width knobs are baked operands read when each box is built, so they
+		# take full effect on reload; max-units applies on options-close. Labels/help
+		# come from each option's definition in Assets/Config/BUG Main Interface.xml.
+		self.addSpacer(screen, column, "RIUISCALE_TipSp")
+		self.addLabel(screen, column, "RIUISCALE_HdrTip", "Hover help:")
+		# labels | edits | expanding spacer, so the narrow edits keep their content
+		# width instead of stretching across the tab (same trick as the old panel).
+		left, mid, right = self.addThreeColumnLayout(screen, column, "RIUISCALE_TipCols")
+		self.addNarrowTextEdit(screen, left, mid, "MainInterface__ToolTipWidth")
+		self.addNarrowTextEdit(screen, left, mid, "MainInterface__PlotHelpWidth")
+		self.addNarrowTextEdit(screen, left, mid, "MainInterface__PlotHelpMaxIndividualUnits")
+		screen.setLayoutFlag(right, "LAYOUT_SIZE_HPREFERREDEXPANDING")

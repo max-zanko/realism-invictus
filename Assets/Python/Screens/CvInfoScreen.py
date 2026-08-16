@@ -6,7 +6,6 @@
 # This file has been edited for K-Mod in various places. Some changes marked, some not. (deletions generally not marked)
 
 from CvPythonExtensions import *
-import RIUIScale
 import CvScreenEnums
 import CvUtil
 import ScreenInput
@@ -1554,7 +1553,6 @@ class CvInfoScreen:
 		for i in range(18 + 5): # 18 normal items + 5 lines for spacing
 			screen.appendTableRow(szTable)
 		iNumRows = screen.getTableNumRows(szTable)
-		RIUIScale.applyTableRowHeight(screen, szTable)
 		iRow = iNumRows - 1
 		iCol = 0
 		screen.setTableText(szTable, iCol, 0, self.TEXT_ECONOMY, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
@@ -2573,7 +2571,6 @@ class CvInfoScreen:
 			screen.setTableInt (self.szWondersTable, 2, iWonderLoop+iWBB, szTurnYearBuilt, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
 			screen.setTableText(self.szWondersTable, 3, iWonderLoop+iWBB, szWonderBuiltBy, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 			screen.setTableText(self.szWondersTable, 4, iWonderLoop+iWBB, szCityName     , "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, self.szWondersTable)
 
 
 #############################################################################################################
@@ -2765,7 +2762,6 @@ class CvInfoScreen:
 			screen.setTableText(szTopChart, iCol, iRow, self.TEXT_NUM_GOLDEN_AGES, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 			iCol = 1
 			screen.setTableText(szTopChart, iCol, iRow, str(iNumGoldenAges), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-		RIUIScale.applyTableRowHeight(screen, szTopChart)
 		# K-Mod end
 
 ################################################### BOTTOM PANEL ###################################################
@@ -2902,8 +2898,6 @@ class CvInfoScreen:
 			screen.setTableInt(szBuildingsTable, iCol, iRow, str(iNumBuildingsBuilt), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 			iRow += 1 # K-Mod
 
-		RIUIScale.applyTableRowHeight(screen, szUnitsTable)
-		RIUIScale.applyTableRowHeight(screen, szBuildingsTable)
 #BUG: improvements - start
 		if AdvisorOpt.isShowImprovements():
 			# Add Improvements to table
@@ -2919,7 +2913,6 @@ class CvInfoScreen:
 					iCol = 1
 					screen.setTableInt(szImprovementsTable, iCol, iRow, str(iNumImprovementsCurrent), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 					iRow += 1
-			RIUIScale.applyTableRowHeight(screen, szImprovementsTable)
 #BUG: improvements - end
 
 #############################################################################################################

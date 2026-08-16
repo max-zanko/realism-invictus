@@ -54,6 +54,22 @@
 					label="Max listed units"
 					help="How many units on a tile are listed individually in the hover help before the rest are grouped by unit class. Higher = longer, more detailed list. Non-numeric input reverts to the default (15). Applies when you close the options screen."/>
 
+			<!-- Mouseover widget-tooltip max width (pixels). Read by the DLL via
+			     getBugOptionSTRING("MainInterface__ToolTipWidth") in
+			     SelfMod.cpp::refreshPlotHelp() -> setToolTipWidth(), which rewrites
+			     the baked "push 0x104" (=260) operand in the shared tooltip builder
+			     FUN_00616280. The tooltip auto-sizes to its content up to this cap, so
+			     raising it only widens tooltips whose text was wrapping. Like plot
+			     width it is a baked operand read when each tooltip is built, so it
+			     takes full effect on reload. type="string" so a partial value while
+			     typing does not crash the setter; the DLL clamps to 120..2000 and
+			     reverts non-numeric input to the engine default (260). Surfaced on the
+			     UI Scaling tab. -->
+			<option id="ToolTipWidth" key="Tooltip Width"
+					type="string" default="400" dirtyBit="GameData"
+					label="Tooltip width"
+					help="Maximum width of the mouseover help tooltip (the box that appears over items, buttons, tech tree, etc.), in pixels. Higher = wider box, fewer line wraps for long help text; short tooltips stay small. Clamped to 120-2000; non-numeric input reverts to the stock game value (260). The mod default is 400. NOTE: takes effect after you reload or restart the game (the width is baked in when each tooltip is built)."/>
+
 			<!-- Great Person Progress Bar by Impaler[WrG], EmperorFool -->
 			<option id="GPBar" key="GP Progress Bar" 
 					type="boolean" default="True" 
