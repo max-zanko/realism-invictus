@@ -100,7 +100,7 @@ with GFC_Control_Table
 											
 		with .Size							
 		{								
-			.Header								=	GSize(22,22);
+			.Header								=	SF_CtrlTheme_Civ4_Control_Table_Header_Cell;   // MOD - RI - UI scaling: header height tracks font (see presets); was GSize(22,22)
 			.Scroll								=	GSize(16,16);
 			.CellContentMargin					=	GRectMargin(4,2,4,2);
 			.CellTextMargin						=	GRectMargin(4,0,4,0);

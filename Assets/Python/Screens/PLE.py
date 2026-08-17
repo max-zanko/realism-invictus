@@ -14,6 +14,7 @@ PyPlayer = PyHelpers.PyPlayer
 
 import BugUtil
 import BugCore
+import RIUIScale
 PleOpt = BugCore.game.PLE
 CityScreenOpt = BugCore.game.CityScreen
 MainOpt = BugCore.game.MainInterface
@@ -891,10 +892,13 @@ class PLE:
 		return i % self.getMaxCol()
 #Adjust the horizontal position
 	def getX(self, nCol):
+		iXL = 0
+		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the PLE plot list right 50px to clear the widened lower-left panel
+			iXL = 50
 		if (self.xResolution == 1024):
-			return 365 + (nCol * PleOpt.getHoriztonalSpacing())
-		else:	
-			return 465 + (nCol * PleOpt.getHoriztonalSpacing())		
+			return 365 + iXL + (nCol * PleOpt.getHoriztonalSpacing())
+		else:
+			return 465 + iXL + (nCol * PleOpt.getHoriztonalSpacing())
 #Adjust the vertical position of units
 	def getY(self, nRow):
 		# MOD - START - RI - plot list clears taller HUD with Larger production icons (mirror PLOT_LIST_Y in CvMainInterface)

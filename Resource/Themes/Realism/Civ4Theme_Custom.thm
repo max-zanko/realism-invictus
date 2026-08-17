@@ -4047,7 +4047,7 @@ with GFC_Control_Table
 	//Empty scroll table
 	style SF_CtrlTheme_Civ4_Control_Table_EmptyScroll_Style
 	{			
-		.Size_CellHeight				= 24;
+		.Size_CellHeight				= GFC_Control_Size_ListItem;   // MOD - RI - UI scaling: row height tracks font (ListItem); was 24
 		
 		.Flag_NoInnerFill				= GFlags(GTableCtrl, GFC_CF_TABLE_NOINNERFILL);
 		.Flag_NoBorder					= GFlags(GTableCtrl, GFC_CF_TABLE_NOBORDER);
@@ -4167,7 +4167,7 @@ with GFC_Control_Table
 	//City table
 	style SF_CtrlTheme_Civ4_Control_Table_City_Style
 	{			
-		.Size_CellHeight				= 24;
+		.Size_CellHeight				= GFC_Control_Size_ListItem;   // MOD - RI - UI scaling: row height tracks font (ListItem); was 24
 		
 		with .StyleId
 		{

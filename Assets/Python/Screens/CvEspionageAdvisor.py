@@ -252,7 +252,16 @@ class CvEspionageAdvisor:
 			self.H_LEADER = 128
 
 			self.W_NAME_PANEL = 220
-			self.H_NAME_PANEL = 40		
+			# MOD - RI - UI scaling: at Large/Extra Large the leader entries are cramped - grow the
+			# row height + leader icon and widen the gap between the two text lines, proportional to
+			# the font. scaleUp() never shrinks below Normal (identity at Normal/Small). Needs in-game tuning.
+			iEspRow  = RIUIScale.scaleUp(40)         # entry / separator / name-panel height (was 40)
+			iEspIcon = RIUIScale.scaleUp(48)         # large leader icon (was 48)
+			iEspIcoS = RIUIScale.scaleUp(32)         # small leader icon (was 32)
+			iEspL2   = RIUIScale.scaleUp(16) - 13    # row-2 Y offset from iY (was +3): widens the line gap
+			iEspShift   = iEspIcon - 48              # push all row content right by the leader icon's extra width
+			iEspEPextra = RIUIScale.scaleUp(90) - 90 # EP counts pushed further right to clear the widening text (>=20 at Large, ~40 at XL)
+			self.H_NAME_PANEL = iEspRow
 
 			iPlayerLoop = 0
 
@@ -281,7 +290,7 @@ class CvEspionageAdvisor:
 				screen.attachPanel(self.szScrollPanel, attach, "", "", True, False, PanelStyles.PANEL_STYLE_STANDARD)
 
 				szName = "LeaderImageA%d" %(iPlayerID)
-				screen.attachSeparator(attach, szName, true, 40)
+				screen.attachSeparator(attach, szName, true, iEspRow)
 
 				self.iLeaderImagesID = 456
 				szName = "LeaderImage%d" %(iPlayerID)
@@ -289,10 +298,10 @@ class CvEspionageAdvisor:
 
 				if (self.H_SCREEN > 800):
 					screen.addCheckBoxGFCAt(attach, szName, gc.getLeaderHeadInfo(gc.getPlayer(iPlayerID).getLeaderType()).getButton(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
-					iX + 5 , iY - 11, 48, 48, WidgetTypes.WIDGET_GENERAL, self.iLeaderImagesID, iPlayerID, ButtonStyles.BUTTON_STYLE_LABEL, False)
+					iX + 5 , iY - 11, iEspIcon, iEspIcon, WidgetTypes.WIDGET_GENERAL, self.iLeaderImagesID, iPlayerID, ButtonStyles.BUTTON_STYLE_LABEL, False)
 				else: 
 					screen.addCheckBoxGFCAt(attach, szName, gc.getLeaderHeadInfo(gc.getPlayer(iPlayerID).getLeaderType()).getButton(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(),
-					iX + 21 , iY - 11, 32, 32, WidgetTypes.WIDGET_GENERAL, self.iLeaderImagesID, iPlayerID, ButtonStyles.BUTTON_STYLE_LABEL, False)					
+					iX + 21 , iY - 11, iEspIcoS, iEspIcoS, WidgetTypes.WIDGET_GENERAL, self.iLeaderImagesID, iPlayerID, ButtonStyles.BUTTON_STYLE_LABEL, False)
 				if (self.iTargetPlayer == iPlayerID):
 					screen.setState(szName, true)
 
@@ -305,18 +314,18 @@ class CvEspionageAdvisor:
 				self.aszNameTexts.append(szName)
 				szTempBuffer = u"<color=%d,%d,%d,%d>%s (%s)</color>" %(pTargetPlayer.getPlayerTextColorR(), pTargetPlayer.getPlayerTextColorG(), pTargetPlayer.getPlayerTextColorB(), pTargetPlayer.getPlayerTextColorA(), pTargetPlayer.getName(), self.getMultiplierAgainstTarget(iPlayerID))
 				szText = u"<font=1>" + szTempBuffer + "</font>"
-				screen.setLabelAt( szName, attach, szText, 0, iX + 55, iY -13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
+				screen.setLabelAt( szName, attach, szText, 0, iX + 55 + iEspShift, iY -13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
 
 				szName = "PointsText%d" %(iPlayerID)
 				self.aszPointsTexts.append(szName)
 				szText = u"<font=1>" + localText.getText("TXT_KEY_ESPIONAGE_NUM_EPS", (pActiveTeam.getEspionagePointsAgainstTeam(iTargetTeam), )) + "</font>"
-				screen.setLabelAt( szName, attach, szText, 0, 280, iY - 13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
+				screen.setLabelAt( szName, attach, szText, 0, 280 + iEspShift + iEspEPextra, iY - 13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - UI scaling: total EP pushed further right
 
 				szName = "SpendingText%d" %(iPlayerID)
 				self.aszSpendingTexts.append(szName)
 				szTempBuffer = localText.getText("TXT_KEY_ESPIONAGE_SCREEN_SPENDING_WEIGHT", ()) + ":" + str(pActivePlayer.getEspionageSpendingWeightAgainstTeam(iTargetTeam))
 				szText = u"<font=1>" + szTempBuffer + "</font>"
-				screen.setLabelAt( szName, attach, szText, 0, 85, iY + 3, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
+				screen.setLabelAt( szName, attach, szText, 0, 85 + iEspShift, iY + iEspL2, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
 
 				szName = "AmountText%d" %(iPlayerID)
 				self.aszAmountTexts.append(szName)
@@ -328,7 +337,7 @@ class CvEspionageAdvisor:
 					szText = u"<font=1>" + szTempBuffer + "</font>"
 
 
-				screen.setLabelAt( szName, attach, szText, 0, 247, iY + 3, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
+				screen.setLabelAt( szName, attach, szText, 0, 247 + iEspShift, iY + iEspL2, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
 
 				szName = "SpendingIcon%d" %(iPlayerID)
 				self.aszEspionageIcons.append(szName)
@@ -341,19 +350,19 @@ class CvEspionageAdvisor:
 
 				iSize = 32
 				self.iIncreaseButtonID2 = 557
-				screen.setImageButtonAt("IncreaseButton%d" %(iPlayerID), attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUSMORE").getPath(), 53, iY + 5, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iIncreaseButtonID2, iPlayerID );
+				screen.setImageButtonAt("IncreaseButton%d" %(iPlayerID), attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUSMORE").getPath(), 53 + iEspShift, iY + iEspL2 + 2, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iIncreaseButtonID2, iPlayerID );
 				self.iIncreaseButtonID = 555
 				szName += "IncreaseButton%d" %(iPlayerID)
 				self.aszIncreaseButtons.append(szName)
-				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUS_SMALL").getPath(), 53 + iSize, iY + 5, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iIncreaseButtonID, iPlayerID );
+				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_PLUS_SMALL").getPath(), 53 + iSize + iEspShift, iY + iEspL2 + 2, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iIncreaseButtonID, iPlayerID );
 				self.iDecreaseButtonID = 556
 				szName = "DecreaseButton%d" %(iPlayerID)
 				self.aszDecreaseButtons.append(szName)
-				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUS_SMALL").getPath(), 53 + (iSize*2), iY + 5, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iDecreaseButtonID, iPlayerID );
+				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUS_SMALL").getPath(), 53 + (iSize*2) + iEspShift, iY + iEspL2 + 2, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iDecreaseButtonID, iPlayerID );
 				self.iDecreaseButtonID3 = 558
 				szName += "DecreaseButton%d" %(iPlayerID)
 				self.aszDecreaseButtons.append(szName)
-				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUSMORE").getPath(), 53 + (iSize*3), iY + 5, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iDecreaseButtonID3, iPlayerID );
+				screen.setImageButtonAt( szName, attach, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_MINUSMORE").getPath(), 53 + (iSize*3) + iEspShift, iY + iEspL2 + 2, iSize, iSize, WidgetTypes.WIDGET_GENERAL, self.iDecreaseButtonID3, iPlayerID );
 
 
 				iPlayerLoop += 1
@@ -413,7 +422,7 @@ class CvEspionageAdvisor:
 				self.aszSpendingTexts.append(szName)
 				szText = u"<font=1>" + localText.getText("TXT_KEY_ESPIONAGE_SCREEN_SPENDING_WEIGHT", ()) + ": %d</font>" %(pActivePlayer.getEspionageSpendingWeightAgainstTeam(iTargetTeam))
 				screen.deleteWidget(szName)
-				screen.setLabelAt( szName, attach, szText, 0, 185, iY + 13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
+				screen.setLabelAt( szName, attach, szText, 0, 185 + (RIUIScale.scaleUp(48) - 48), iY + 13 + (RIUIScale.scaleUp(16) - 16), self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - UI scaling: shift right with the icon growth; keep the line spacing scaled on refresh
 
 				szName = "AmountText%d" %(iPlayerID)
 
@@ -423,7 +432,7 @@ class CvEspionageAdvisor:
 					szText = u"<font=1><color=192,0,0,0>%s</color></font>" %(localText.getText("TXT_KEY_ESPIONAGE_NUM_EPS_PER_TURN", (pActivePlayer.getEspionageSpending(iTargetTeam), )))
 
 				screen.deleteWidget(szName)
-				screen.setLabelAt( szName, attach, szText, 0, 265, iY + 3, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
+				screen.setLabelAt( szName, attach, szText, 0, 265 + (RIUIScale.scaleUp(48) - 48) + (RIUIScale.scaleUp(90) - 90), iY + 3 + (RIUIScale.scaleUp(16) - 16), self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - UI scaling: per-turn EP pushed further right (icon growth + EP extra); line spacing scaled on refresh
 
 				szName = "SpendingIcon%d" %(iPlayerID)
 				if (pActivePlayer.getEspionageSpendingWeightAgainstTeam(iTargetTeam) > 0):

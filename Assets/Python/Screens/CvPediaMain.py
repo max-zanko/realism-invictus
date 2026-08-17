@@ -283,7 +283,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		iBarGrow = iBarH - 55
 
 		self.SECTION_NAV_PANEL_X = 200
-		self.SECTION_NAV_PANEL_Y = 6 + iBarGrow
+		self.SECTION_NAV_PANEL_Y = 1 + iBarGrow   # MOD - RI - UI scaling: major-category nav titles 5px up (was 6)
 		self.SECTION_NAV_PANEL_W = self.SCREEN_W - self.SECTION_NAV_PANEL_X
 		self.SECTION_NAV_PANEL_H = 50
 		self.SECTION_NAV_PANEL_SPACING_X = 20
@@ -298,8 +298,8 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		self.BOTTOM_PANEL_W = self.SCREEN_W
 		self.BOTTOM_PANEL_H = iBarH
 
-		self.TITLE_X = 100
-		self.TITLE_Y = 10 + iBarGrow
+		self.TITLE_X = 110   # MOD - RI - UI scaling: "Civilopedia" title 10px right (was 100)
+		self.TITLE_Y = 5 + iBarGrow   # MOD - RI - UI scaling: title 5px up (was 10)
 
 		self.EXIT_X = self.SCREEN_W - 30
 		self.EXIT_Y = self.SCREEN_H - 38 - iBarGrow
@@ -445,7 +445,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -479,7 +479,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -516,7 +516,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -544,7 +544,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -572,7 +572,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -600,7 +600,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -628,7 +628,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -656,7 +656,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -690,7 +690,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -726,7 +726,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -766,7 +766,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -794,7 +794,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -822,7 +822,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -850,7 +850,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -878,7 +878,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -907,7 +907,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -935,7 +935,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -964,7 +964,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)
@@ -993,7 +993,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		if (nEntries % nColumns):
 			nRows += 1
 		tableName = self.getNextWidgetName()
-		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD);
+		screen.addTableControlGFC(tableName, nColumns, self.X_ITEMS_PANE, self.Y_ITEMS_PANE+5, self.W_ITEMS_PANE, self.H_ITEMS_PANE-5, False, False, RIUIScale.tableRowHeight(), RIUIScale.tableRowHeight(), TableStyles.TABLE_STYLE_STANDARD);   # MOD - RI - UI scaling: list icons track the table row height (like the city building list); 24 at Normal
 		screen.enableSelect(tableName, False)
 		for i in range(nColumns):
 			screen.setTableColumnHeader(tableName, i, "", self.W_ITEMS_PANE/nColumns)

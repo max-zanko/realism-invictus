@@ -19,6 +19,7 @@ import BugErrorOptionsTab
 import BugHelp
 import BugOptions
 import BugUtil
+import RIUIScale
 
 
 ## Globals
@@ -254,7 +255,7 @@ class BugOptionsScreen:
 		title = BugUtil.getPlainText("TXT_KEY_BUG_OPT_TITLE", "BUG Mod Options")
 		self.pTabControl = CyGTabCtrl(title, False, False)
 		self.pTabControl.setModal(1)
-		self.pTabControl.setSize(950, 715)
+		self.pTabControl.setSize(RIUIScale.scaleUp(950), RIUIScale.scaleUp(715))   # MOD - RI - UI scaling: grow the options window with the font (increase-only) so larger fonts don't force scrollbars; stock 950x715 at Normal/Small
 		self.pTabControl.setControlsExpanding(False)
 		self.pTabControl.setColumnLength(self.iScreenHeight)
 		

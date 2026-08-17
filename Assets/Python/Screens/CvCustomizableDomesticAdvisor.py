@@ -74,6 +74,7 @@ import BugPath
 import BugUtil
 import FontUtil
 import GameUtil
+import RIUIScale
 
 # DERTUEK
 import os
@@ -814,9 +815,25 @@ class CvCustomizableDomesticAdvisor:
 		self.PAGES_DD_W = 300
 
 		# Location of Culture Threshold Info
+		# MOD - RI - UI scaling: at Large/Extra Large the cultural-level lines are cramped - space
+		# them out by iCultExtra px/line (3 Large / 5 XL) and anchor the bottom so they grow UPWARD
+		# (subtract iCultExtra * line-count from the base Y). Identity at Normal/Small.
+		iCultExtra = 0
+		self.nCultureLevelLabelShift = 0   # move the level-name labels ("Legendary" etc) left, away from the numbers
+		self.nCultureIconXLeft = 0         # move the culture symbol left/down at Large+XL
+		self.nCultureIconYDrop = 0
+		if RIUIScale.getFontIndex() == 2:      # Large
+			iCultExtra = 4
+			self.nCultureLevelLabelShift = 30
+		elif RIUIScale.getFontIndex() >= 3:    # Extra Large
+			iCultExtra = 7
+			self.nCultureLevelLabelShift = 50
+		if RIUIScale.getFontIndex() >= 2:      # Large + Extra Large: move the culture symbol 70px left, 40px down
+			self.nCultureIconXLeft = 70
+			self.nCultureIconYDrop = 40
 		self.nCultureLevelX = self.nPanelX + self.nPanelWidth - 354 # was 670 when nPanelWidth was 1024
-		self.nCultureLevelY = self.nPanelY + self.nPanelLength - 120 # was 450 when nPanelLength was 562
-		self.nCultureLevelDistance = 15
+		self.nCultureLevelY = self.nPanelY + self.nPanelLength - 120 - iCultExtra * gc.getNumCultureLevelInfos() # was 450 when nPanelLength was 562
+		self.nCultureLevelDistance = 15 + iCultExtra
 		self.nCultureLevelTextOffset = 150
 
 		# Location of next GP Threshold Info
@@ -973,7 +990,7 @@ class CvCustomizableDomesticAdvisor:
 			# Only show non-zero levels
 			if (nValue != 0):
 				# Set text
-				screen.setText (self.CULTURE_TEXT_NAME + str(i), "Background", "<font=2>" + pCultureLevel.getText() + "</font>", CvUtil.FONT_LEFT_JUSTIFY, self.nCultureLevelX, self.nCultureLevelY + (self.nCultureLevelDistance * iCount), self.Z_TEXT, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setText (self.CULTURE_TEXT_NAME + str(i), "Background", "<font=2>" + pCultureLevel.getText() + "</font>", CvUtil.FONT_LEFT_JUSTIFY, self.nCultureLevelX - self.nCultureLevelLabelShift, self.nCultureLevelY + (self.nCultureLevelDistance * iCount), self.Z_TEXT, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				# Set value
 				screen.setText (self.CULTURE_TEXT_NAME + self.NUMBER_TEXT + str(i), "Background", "<font=2>" + str(nValue) + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, self.nCultureLevelX + self.nCultureLevelTextOffset, self.nCultureLevelY + (self.nCultureLevelDistance * iCount), self.Z_TEXT, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				# Increment counter

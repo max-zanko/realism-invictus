@@ -399,6 +399,8 @@ class Scoreboard:
                         # MOD - RI - UI scaling: font-scaled downward nudge for GameFont-symbol columns +
                         # the tech icon, so they sit level with the plain text at larger fonts (0 at Normal).
                         iSymbolDrop = RIUIScale.scale(27) - 27
+                        if RIUIScale.isSmall():   # MOD - RI - UI scaling: nudge ALL scoreboard icons 2px down at Small (symbol cols via iDrop + tech icon both use iSymbolDrop; text cols keep iDrop=0)
+                                iSymbolDrop = iSymbolDrop + 2
                         
                         defaultSpacing = ScoreOpt.getDefaultSpacing()
                         spacing = defaultSpacing

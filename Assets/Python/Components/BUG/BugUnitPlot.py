@@ -12,6 +12,7 @@ import BugUtil
 import UnitUtil
 
 import BugCore
+import RIUIScale
 PleOpt = BugCore.game.PLE
 CityScreenOpt = BugCore.game.CityScreen
 
@@ -34,6 +35,9 @@ class BupPanel:
 #		BugUtil.debug("BupPanel %i %i %i", yRes, iVanCols, iVanRows)
 
 		self.screen = screen
+		iBupXL = 0
+		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the BUG plot list + its filter arrows right 50px to clear the widened lower-left panel (mirrors CvMainInterface)
+			iBupXL = 50
 
 		# we scrapped the panel concept
 		# initially, the thought was to put everything on a single panel and then just show / hide
@@ -48,7 +52,7 @@ class BupPanel:
 		if CityScreenOpt.isLargerIcons():
 			iTop = 201
 		# MOD - END - RI - plot list clears taller HUD with Larger production icons
-		self.xPanel = 465 - cBupCellSpacing
+		self.xPanel = 465 + iBupXL - cBupCellSpacing
 		self.yPanel = yRes - iTop + (1 - iVanRows) * cBupCellSize - cBupCellSpacing
 		self.wPanel = iVanCols * cBupCellSize + cBupCellSpacing
 		self.hPanel = iVanRows * cBupCellSize + cBupCellSpacing
@@ -98,8 +102,8 @@ class BupPanel:
 
 
 		# the little white arrows? (yRes - 191 to match vanilla and clear the taller RI HUD)
-		screen.setButtonGFC(sBupStringBase + "Minus", u"", "", 315 + (xRes - (iMulti) - 68), yRes - 191, 32, 32, WidgetTypes.WIDGET_PLOT_LIST_SHIFT, -1, -1, ButtonStyles.BUTTON_STYLE_ARROW_LEFT)
-		screen.setButtonGFC(sBupStringBase + "Plus", u"", "",  298 + (xRes - (iMulti) - 34), yRes - 191, 32, 32, WidgetTypes.WIDGET_PLOT_LIST_SHIFT, 1, -1, ButtonStyles.BUTTON_STYLE_ARROW_RIGHT)
+		screen.setButtonGFC(sBupStringBase + "Minus", u"", "", 315 + iBupXL + (xRes - (iMulti) - 68), yRes - 191, 32, 32, WidgetTypes.WIDGET_PLOT_LIST_SHIFT, -1, -1, ButtonStyles.BUTTON_STYLE_ARROW_LEFT)
+		screen.setButtonGFC(sBupStringBase + "Plus", u"", "",  298 + iBupXL + (xRes - (iMulti) - 34), yRes - 191, 32, 32, WidgetTypes.WIDGET_PLOT_LIST_SHIFT, 1, -1, ButtonStyles.BUTTON_STYLE_ARROW_RIGHT)
 		screen.hide(sBupStringBase + "Minus")
 		screen.hide(sBupStringBase + "Plus")
 
