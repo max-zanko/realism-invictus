@@ -23,6 +23,8 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bTableRowHeightPatched(false)
 	, m_pToolTipWidthOperand(NULL)
 	, m_pPopupXMarginOperand(NULL)
+	, m_pSetupSizeWidthOperand(NULL)
+	, m_bWorldPickerPatched(false)
 {
 }
 
@@ -1677,6 +1679,259 @@ void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
 	sprintf(szMsg, "setPopupXMargin: operand -> 0x%02X (%dpx) at 0x%p",
 			iNewVal, iNewVal, m_pPopupXMarginOperand);
 	gDLL->logMsg("SelfMod.log", szMsg);
+}
+// MOD - END - RI
+
+
+// MOD - START - RI - UI scaling: per-font pre-game setup-screen window size
+/*	The pre-game setup screens (Custom Game, Play Now "Final Setup", MP staging,
+	scenario) size their centred window from a single shared getSize, FUN_0059acf0,
+	which writes two hardcoded imm32s into the caller's SIZE struct: width 0x352 (850),
+	height 0x239 (569). The builder then centres the window on the screen resolution
+	(X = screenW/2 - w/2), so changing the returned size auto-recentres. We rewrite the
+	two immediates per UI font so the window grows for Large/XL (whose font-scaled
+	content needs the room); Normal/Small keep 850x569, byte-identical to stock. Shared,
+	so all four setup screens grow together (intended).
+
+	Body (identical in both EXE variants; only the entry address differs):
+	  8B 44 24 04           MOV EAX,[ESP+4]
+	  C7 00 52 03 00 00     MOV [EAX],0x352      ; width  imm32 at entry+6
+	  C7 40 04 39 02 00 00  MOV [EAX+4],0x239     ; height imm32 at entry+13
+	  C2 04 00              RET 4
+	V1 = GoG/non-Steam 0x0059ACF0, V2 = Steam 0x0059B7B0. The full 17-byte signature
+	plus the stock 850/569 value check can't bind the wrong site or the wrong variant. */
+void Civ4BeyondSwordMods::setSetupScreenSize(int iWidth, int iHeight)
+{
+	INT32 const iW = static_cast<INT32>(std::max(400, std::min(iWidth, 4000)));
+	INT32 const iH = static_cast<INT32>(std::max(300, std::min(iHeight, 3000)));
+	if (m_pSetupSizeWidthOperand == NULL)
+	{
+		INT32 const iStockW = 0x352; // 850
+		INT32 const iStockH = 0x239; // 569
+		uint const aInstrAddresses[] = { 0x0059ACF0, 0x0059B7B0 }; // V1 (GoG), V2 (Steam)
+		for (int i = 0; i < ARRAYSIZE(aInstrAddresses); i++)
+		{
+			byte* p = reinterpret_cast<byte*>(aInstrAddresses[i]);
+			if (isReadableMem(p, 17) &&
+				p[0] == 0x8B && p[1] == 0x44 && p[2] == 0x24 && p[3] == 0x04 && // MOV EAX,[ESP+4]
+				p[4] == 0xC7 && p[5] == 0x00 &&
+				*reinterpret_cast<INT32*>(p + 6) == iStockW &&                  // MOV [EAX],850
+				p[10] == 0xC7 && p[11] == 0x40 && p[12] == 0x04 &&
+				*reinterpret_cast<INT32*>(p + 13) == iStockH)                   // MOV [EAX+4],569
+			{
+				m_pSetupSizeWidthOperand = p + 6; // height operand = +7
+				break;
+			}
+		}
+		if (m_pSetupSizeWidthOperand == NULL)
+		{
+			gDLL->logMsg("SelfMod.log",
+				"setSetupScreenSize: could not locate getSize (unknown EXE?); skipped");
+			return;
+		}
+	}
+	byte* const pW = m_pSetupSizeWidthOperand;
+	byte* const pH = m_pSetupSizeWidthOperand + 7;
+	if (*reinterpret_cast<INT32*>(pW) != iW)
+	{
+		ToolTipWidthWrite patchW(pW, iW);
+		patchW.apply();
+	}
+	if (*reinterpret_cast<INT32*>(pH) != iH)
+	{
+		ToolTipWidthWrite patchH(pH, iH);
+		patchH.apply();
+	}
+	char szMsg[160];
+	sprintf(szMsg, "setSetupScreenSize: %dx%d at 0x%p", (int)iW, (int)iH, pW);
+	gDLL->logMsg("SelfMod.log", szMsg);
+}
+
+/*	Reads the baked body-font point size from Civ4Theme_Common_Active.thm and maps it
+	to the RIUISCALE font index (0 Small / 1 Normal / 2 Large / 3 Extra Large),
+	mirroring RIUIScale.py (_BODY_PT = 14/18/22/26; the .Size3_Normal GFont 3rd arg IS
+	the on-screen body size). Any failure -> Normal (1), so the setup window stays stock
+	(no resize). Startup-safe: the theme file is on disk and the mod path is resolved by
+	the time the XML post-load pass runs. */
+static int readActiveThemeFontIndex()
+{
+	static int const aBodyPt[4] = { 14, 18, 22, 26 };
+	int const iNormal = 1;
+	char const* pszMod = gDLL->getModName(true);
+	if (pszMod == NULL || pszMod[0] == '\0')
+		return iNormal;
+	std::string sPath = pszMod;
+	char const cLast = sPath[sPath.size() - 1];
+	if (cLast != '\\' && cLast != '/')
+		sPath += '\\';
+	sPath += "Resource\\Themes\\Realism\\Civ4Theme_Common_Active.thm";
+	FILE* f = fopen(sPath.c_str(), "rb");
+	if (f == NULL)
+		return iNormal;
+	std::string data;
+	{
+		char buf[4096];
+		size_t n;
+		while ((n = fread(buf, 1, sizeof(buf), f)) > 0)
+			data.append(buf, n);
+	}
+	fclose(f);
+	// .Size3_Normal ... GFont( "face", "file", <pt> ) -> read <pt>, the 3rd arg.
+	std::string::size_type k = data.find(".Size3_Normal");
+	if (k == std::string::npos)
+		return iNormal;
+	k = data.find("GFont(", k);
+	if (k == std::string::npos)
+		return iNormal;
+	k += 6;
+	for (int q = 0; q < 2; q++) // skip the two quoted string args and their commas
+	{
+		k = data.find('"', k); if (k == std::string::npos) return iNormal; k++;
+		k = data.find('"', k); if (k == std::string::npos) return iNormal; k++;
+		k = data.find(',', k); if (k == std::string::npos) return iNormal; k++;
+	}
+	while (k < data.size() && (data[k] == ' ' || data[k] == '\t'))
+		k++;
+	int iPt = 0;
+	bool bDigit = false;
+	while (k < data.size() && data[k] >= '0' && data[k] <= '9')
+	{
+		iPt = iPt * 10 + (data[k] - '0');
+		k++;
+		bDigit = true;
+	}
+	if (!bDigit)
+		return iNormal;
+	int iBest = iNormal;
+	int iBestDelta = -1;
+	for (int i = 0; i < 4; i++)
+	{
+		int d = iPt - aBodyPt[i];
+		if (d < 0)
+			d = -d;
+		if (iBestDelta < 0 || d < iBestDelta)
+		{
+			iBestDelta = d;
+			iBest = i;
+		}
+	}
+	return iBest;
+}
+
+/*	One-time front-end apply of the setup-screen size (called from the XML post-load
+	pass, before the main menu). Per-font width/height; identity at Small/Normal (stock
+	850x569), grown for Large/XL. Simple named arrays -- tune the two rows here. */
+void Civ4BeyondSwordMods::patchSetupScreenSize()
+{
+	static int const aSetupW[4] = { 850, 850, 1005, 1150 }; // Small, Normal, Large, XL
+	static int const aSetupH[4] = { 569, 569, 685, 800 };
+	int iFont = readActiveThemeFontIndex();
+	if (iFont < 0 || iFont > 3)
+		iFont = 1;
+	setSetupScreenSize(aSetupW[iFont], aSetupH[iFont]);
+}
+// MOD - END - RI
+
+
+// MOD - START - RI - UI scaling: scale the pre-game world-picker (globe) preview at Large/XL
+/*	The setup screens (Custom Game / Final Setup / map & world-size pickers) show a rotating 3D
+	world-picker (globe). All four builders create it through one shared function -- FUN_004d2b90
+	(V1) / FUN_004d2fe0 (V2), `__cdecl(obj, width, height)` -- which renders the CvWorldPickerInfo
+	model at width x height (stored at picker+0x14/0x18/0x20/0x24). The size is a hardcoded 320x450
+	passed by each caller, so enlarging the setup window leaves the globe put and its dark backdrop
+	panel shows past it as a letterbox. The size is a call ARGUMENT (no immediate to poke), so we
+	inline-detour the shared function and scale the width/height args on entry by a per-font factor
+	(fixed-point /256). Installed only at Large/XL -> Normal/Small keep the stock EXE. One hook
+	covers all four globe screens.
+
+	Prologue displaced (identical shape both variants; both PUSHes are absolute -> relocatable):
+	  6A FF          PUSH -1
+	  68 <imm32>     PUSH offset <SEH handler>   (V1 0x00A38EB8 / V2 0x009F6B58)
+	  ... resume at entry+7 (the MOV EAX,FS:[0])
+	Cave: MOV ECX,[g_num]; scale [ESP+8] & [ESP+0xC] via IMUL/SAR 8; replay the two PUSHes; JMP
+	entry+7. V1 entry 0x004D2B90, V2 entry 0x004D2FE0. Matches the BridgeRouteTypePatch cave idiom. */
+static INT32 g_iWorldPickerSizeNum = 256; // width/height numerator, /256; 256 = identity
+
+class WorldPickerSizePatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		int const iVersion = detectExeVersion();
+		if (iVersion == 0)
+		{
+			gDLL->logMsg("SelfMod.log", "WorldPickerSizePatch: EXE version not recognised; skipped");
+			return;
+		}
+		DWORD const uiEntry = (iVersion == 2) ? 0x004D2FE0u : 0x004D2B90u;
+		DWORD const uiImm   = (iVersion == 2) ? 0x009F6B58u : 0x00A38EB8u; // displaced PUSH-offset operand
+		byte* const pEntry = reinterpret_cast<byte*>(uiEntry);
+		// Validate the 7 displaced bytes: PUSH -1 ; PUSH imm32
+		if (!isReadableMem(pEntry, 7) ||
+			pEntry[0] != 0x6A || pEntry[1] != 0xFF ||
+			pEntry[2] != 0x68 || *reinterpret_cast<DWORD*>(pEntry + 3) != uiImm)
+		{
+			gDLL->logMsg("SelfMod.log", "WorldPickerSizePatch: entry bytes unexpected; skipped");
+			return;
+		}
+		byte* const pCave = reinterpret_cast<byte*>(VirtualAlloc(
+			NULL, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+		if (pCave == NULL)
+		{
+			gDLL->logMsg("SelfMod.log", "WorldPickerSizePatch: VirtualAlloc FAILED; skipped");
+			return;
+		}
+		int ic = 0;
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x0D;                                          // MOV ECX, [g_num]
+		*reinterpret_cast<DWORD*>(pCave + ic) = reinterpret_cast<DWORD>(&g_iWorldPickerSizeNum); ic += 4;
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x44; pCave[ic++] = 0x24; pCave[ic++] = 0x08;  // MOV EAX, [ESP+8]  (width)
+		pCave[ic++] = 0x0F; pCave[ic++] = 0xAF; pCave[ic++] = 0xC1;                       // IMUL EAX, ECX
+		pCave[ic++] = 0xC1; pCave[ic++] = 0xF8; pCave[ic++] = 0x08;                       // SAR EAX, 8
+		pCave[ic++] = 0x89; pCave[ic++] = 0x44; pCave[ic++] = 0x24; pCave[ic++] = 0x08;  // MOV [ESP+8], EAX
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x44; pCave[ic++] = 0x24; pCave[ic++] = 0x0C;  // MOV EAX, [ESP+0xC] (height)
+		pCave[ic++] = 0x0F; pCave[ic++] = 0xAF; pCave[ic++] = 0xC1;                       // IMUL EAX, ECX
+		pCave[ic++] = 0xC1; pCave[ic++] = 0xF8; pCave[ic++] = 0x08;                       // SAR EAX, 8
+		pCave[ic++] = 0x89; pCave[ic++] = 0x44; pCave[ic++] = 0x24; pCave[ic++] = 0x0C;  // MOV [ESP+0xC], EAX
+		pCave[ic++] = 0x6A; pCave[ic++] = 0xFF;                                           // PUSH -1     (displaced)
+		pCave[ic++] = 0x68; *reinterpret_cast<DWORD*>(pCave + ic) = uiImm; ic += 4;       // PUSH offset (displaced)
+		pCave[ic++] = 0xE9;                                                               // JMP entry+7
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+			(uiEntry + 7) - (reinterpret_cast<DWORD>(pCave + ic) + 4)); ic += 4;
+		FAssert(ic <= 64);
+		if (!unprotectPage(reinterpret_cast<LPVOID>(pEntry), 7))
+		{
+			gDLL->logMsg("SelfMod.log", "WorldPickerSizePatch: unprotectPage FAILED; skipped");
+			return;
+		}
+		pEntry[0] = 0xE9;                                                                 // JMP rel32 -> cave
+		*reinterpret_cast<INT32*>(pEntry + 1) = static_cast<INT32>(
+			reinterpret_cast<DWORD>(pCave) - (uiEntry + 5));
+		pEntry[5] = 0x90; pEntry[6] = 0x90;                                              // NOP pad (7 - 5)
+		FlushInstructionCache(GetCurrentProcess(), pEntry, 7);
+		char szMsg[160];
+		sprintf(szMsg, "WorldPickerSizePatch: hooked 0x%08X -> cave 0x%p (num=%d/256)",
+				uiEntry, pCave, (int)g_iWorldPickerSizeNum);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+};
+
+/*	One-time front-end install: at Large/XL, scale the shared world-picker (globe) so it fills the
+	enlarged setup window instead of letterboxing. Normal/Small leave the EXE untouched (no hook).
+	Tune the per-font numerators (/256) here; keep Small/Normal at 256 (identity). */
+void Civ4BeyondSwordMods::patchWorldPickerSize()
+{
+	if (m_bWorldPickerPatched)
+		return;
+	m_bWorldPickerPatched = true;
+	static int const aWorldPickerNum[4] = { 256, 256, 302, 345 }; // Small, Normal, Large(x1.18), XL(x1.35)
+	int iFont = readActiveThemeFontIndex();
+	if (iFont < 0 || iFont > 3)
+		iFont = 1;
+	if (aWorldPickerNum[iFont] == 256)
+		return; // Normal/Small: identity, leave the EXE stock (no hook)
+	g_iWorldPickerSizeNum = aWorldPickerNum[iFont];
+	WorldPickerSizePatch patch;
+	patch.apply();
 }
 // MOD - END - RI
 

@@ -13,6 +13,7 @@
 #include "FProfiler.h"
 #include "FVariableSystem.h"
 #include "CvGameCoreUtils.h"
+#include "SelfMod.h" // MOD - RI - UI scaling: setup-screen size patch (smc::BtS_EXE)
 
 // Macro for Setting Global Art Defines
 #define INIT_XML_GLOBAL_LOAD(xmlInfoPath, infoArray, numInfos)  SetGlobalClassInfo(infoArray, xmlInfoPath, numInfos);
@@ -900,6 +901,13 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	// MOD - START - RI - Colonial Prey
 	GC.cacheColonialPreyTypes();
 	// MOD - END - RI - Colonial Prey
+
+	// MOD - START - RI - UI scaling: per-font pre-game setup-screen window size.
+	// Applied here (XML post-load, startup) so it is live before the front-end setup
+	// screens open on a fresh launch; the in-game screen-dims hook runs too late for that.
+	smc::BtS_EXE.patchSetupScreenSize();
+	smc::BtS_EXE.patchWorldPickerSize();
+	// MOD - END - RI
 
 	// MOD - START - Relation Caching
 	for (int i=0; i < GC.getNumTechInfos(); ++i)

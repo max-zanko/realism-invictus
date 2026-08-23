@@ -54,6 +54,17 @@ public:
 	// each row's inline height. Backs RIUIScale.applyTableRowHeight so table rows
 	// track the UI font size (taller for Large, shorter for Small).
 	void patchTableRowHeight();
+	// MOD - RI - UI scaling: rewrites the shared pre-game setup-screen getSize
+	// (FUN_0059acf0) so the Custom Game / Play Now "Final Setup" / MP-staging /
+	// scenario window grows for Large/XL UI fonts. Reads the baked theme font size
+	// and applies the matching width/height; Normal/Small keep the stock 850x569.
+	// Call once at startup (XML post-load), before the front-end setup screens open.
+	void patchSetupScreenSize();
+	// MOD - RI - UI scaling: inline-detours the shared world-picker (globe) creator
+	// (FUN_004d2b90/FUN_004d2fe0) to scale its width/height args at Large/XL, so the 3D
+	// globe grows with the enlarged setup window instead of letterboxing. Installs the hook
+	// only at Large/XL (Normal/Small leave the EXE untouched). Call once at XML post-load.
+	void patchWorldPickerSize();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
@@ -67,6 +78,10 @@ private:
 	// MOD - RI - UI scaling: per-font popup right-margin so widened button-popups
 	// stay on-screen (see setPopupXMargin in SelfMod.cpp).
 	void setPopupXMargin(int iMarginPx);
+	// MOD - RI - UI scaling: writes width/height imm32s into the shared setup-screen
+	// getSize (FUN_0059acf0). Locates the operand pair once, caches it, re-applies
+	// idempotently. Driven by patchSetupScreenSize() from the font read.
+	void setSetupScreenSize(int iWidth, int iHeight);
 	bool m_bPlotIndicatorSizePatched;
 	bool m_bAirMissionOpacityPatched;
 	bool m_bBuildingRenderLayerPatched;
@@ -79,6 +94,8 @@ private:
 	bool m_bTableRowHeightPatched;
 	unsigned char* m_pToolTipWidthOperand; // cached tooltip-width push-imm32 operand (NULL until located)
 	unsigned char* m_pPopupXMarginOperand; // cached SUB EAX,0x14 popup right-margin operand (NULL until located)
+	unsigned char* m_pSetupSizeWidthOperand; // cached setup-screen getSize width imm32 (NULL until located; height = +7)
+	bool m_bWorldPickerPatched; // world-picker (globe) size detour installed (one-shot)
 };
 
 namespace smc
