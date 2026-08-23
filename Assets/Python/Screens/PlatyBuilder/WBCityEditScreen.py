@@ -410,6 +410,7 @@ class WBCityEditScreen:
 			popup.setBodyString(CyTranslator().getText("TXT_KEY_SETTLE_NEW_CITY_NAME", ()))
 			popup.createEditBox(pCity.getName())
 			popup.setEditBoxMaxCharCount( 15 )
+			popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 			popup.launch()
 
 		elif inputClass.getFunctionName() == "CityOwner":
@@ -548,6 +549,7 @@ class WBCityEditScreen:
 			popup.setHeaderString(CyTranslator().getText("TXT_KEY_WB_SCRIPT", ()))
 			popup.setUserData((pCity.getOwner(), pCity.getID()))
 			popup.createEditBox(pCity.getScriptData())
+			popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 			popup.launch()
 			return
 

@@ -100,7 +100,7 @@ with GFC_Control_Button
 			.ItemSpace							=	GFC_Control_Size_ItemSpace;
 			.Image								=	GSize(0,0);
 			
-			.Default							=	GSize(64,31);
+			.Default							=	SF_CtrlTheme_Civ4_Control_Button_Default;
 		}										
 													
 		with .Color									
@@ -913,7 +913,7 @@ with GFC_Control_Button
 			.DownOffset_Text				=	GPoint(0,0);
 			.DownOffset_Image				=	GPoint(0,0);
 			.ItemSpace						=	GFC_Control_Size_ItemSpace;			
-			.Default						=	GSize(64,31);
+			.Default						=	SF_CtrlTheme_Civ4_Control_Button_Default;
 			.Image							=	GSize(24,24);
 		}									
 
@@ -1131,7 +1131,7 @@ with GFC_Control_Button
 			.DownOffset_Text				=	GPoint(0,0);
 			.DownOffset_Image				=	GPoint(0,0);
 			.ItemSpace						=	GFC_Control_Size_ItemSpace;			
-			.Default						=	GSize(64,31);
+			.Default						=	SF_CtrlTheme_Civ4_Control_Button_Default;
 			.Image							=	GSize(24,24);
 		}									
 

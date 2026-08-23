@@ -65,7 +65,7 @@ class CvPediaSpecialist(CvPediaPage.CvPediaPage):
 	def drawYields(self, screen):
 		szSpecialText = CyGameTextMgr().getSpecialistHelp(self.eSpecialist, True)[1:]
 		screen.addPanel(self.record(self.YIELDS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_YIELDS", ()), "", True, False, self.YIELDS_PANEL_X, self.YIELDS_PANEL_Y, self.YIELDS_PANEL_W, self.YIELDS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
-		screen.addMultilineText(self.record(self.YIELDS_TEXT_ID), szSpecialText, self.YIELDS_PANEL_X+5, self.YIELDS_PANEL_Y+30, self.YIELDS_PANEL_W-10, self.YIELDS_PANEL_H-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+		screen.addMultilineText(self.record(self.YIELDS_TEXT_ID), szSpecialText, self.YIELDS_PANEL_X+5, self.YIELDS_PANEL_Y+38, self.YIELDS_PANEL_W-10, self.YIELDS_PANEL_H-43, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 	"""
 	def placeLinks(self, bRedraw):

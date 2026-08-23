@@ -63,6 +63,10 @@ private:
 	// it, re-applies idempotently. Driven by the MainInterface__ToolTipWidth BUG
 	// option via refreshPlotHelp(); applies to tooltips built after the change.
 	void setToolTipWidth(int iPixels);
+
+	// MOD - RI - UI scaling: per-font popup right-margin so widened button-popups
+	// stay on-screen (see setPopupXMargin in SelfMod.cpp).
+	void setPopupXMargin(int iMarginPx);
 	bool m_bPlotIndicatorSizePatched;
 	bool m_bAirMissionOpacityPatched;
 	bool m_bBuildingRenderLayerPatched;
@@ -74,6 +78,7 @@ private:
 	bool m_bWASDScrollPatched;
 	bool m_bTableRowHeightPatched;
 	unsigned char* m_pToolTipWidthOperand; // cached tooltip-width push-imm32 operand (NULL until located)
+	unsigned char* m_pPopupXMarginOperand; // cached SUB EAX,0x14 popup right-margin operand (NULL until located)
 };
 
 namespace smc

@@ -758,6 +758,7 @@ class WBPlotScreen:
 			popup.setHeaderString(CyTranslator().getText("TXT_KEY_WB_SCRIPT", ()))
 			popup.setUserData((pPlot.getX(), pPlot.getY()))
 			popup.createEditBox(pPlot.getScriptData())
+			popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 			popup.launch()
 
 		elif inputClass.getFunctionName() == "EditLandMark":
@@ -776,6 +777,7 @@ class WBPlotScreen:
 			popup.setHeaderString(CyTranslator().getText("TXT_KEY_WB_LANDMARKS", ()))
 			popup.setUserData((pPlot.getX(), pPlot.getY(), iCulturePlayer, iIndex))
 			popup.createEditBox(sText)
+			popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 			popup.launch()
 
 		elif inputClass.getFunctionName() == "SensibilityCheck":

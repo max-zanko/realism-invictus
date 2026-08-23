@@ -37,6 +37,7 @@ def restartPopup(bForceShowing = false):
 		popup = PyPopup.PyPopup()
 		popup.setHeaderString("")
 		popup.setBodyString(localText.getText("TXT_KEY_OPTIONS_NEED_TO_RESTART", ()))
+		popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 		popup.launch()
 
 def isNumber(s):
@@ -70,6 +71,7 @@ def handleLanguagesDropdownBoxInput ( argsList ):
 	popup = PyPopup.PyPopup()
 	popup.setHeaderString("")
 	popup.setBodyString(localText.getText("TXT_KEY_FEAT_ACCOMPLISHED_OK", ()))
+	popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 	popup.launch()
 	
 	return 1
@@ -394,6 +396,7 @@ def handleNewProfileButtonInput ( argsList ):
 	popup = PyPopup.PyPopup()
 	popup.setHeaderString("")
 	popup.setBodyString(localText.getText("TXT_KEY_OPTIONS_SAVED_PROFILE", (szNewProfileName, )))
+	popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 	popup.launch()
 	
 	return 1
@@ -413,6 +416,7 @@ def handleDeleteProfileButtonInput ( argsList ):
 		popup = PyPopup.PyPopup()
 		popup.setHeaderString("")
 		popup.setBodyString(localText.getText("TXT_KEY_OPTIONS_DELETED_PROFILE", (szProfileName, )))
+		popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 		popup.launch()
 		
 		bSuccess = true
@@ -487,6 +491,7 @@ def loadProfile(szProfile):
 		popup = PyPopup.PyPopup()
 		popup.setHeaderString("")
 		popup.setBodyString(localText.getText("TXT_KEY_OPTIONS_LOADED_PROFILE", (szProfile, )))
+		popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 		popup.launch()
 		
 		# Refresh options screen with updated values
@@ -501,6 +506,7 @@ def loadProfile(szProfile):
 		popup = PyPopup.PyPopup()
 		popup.setHeaderString("")
 		popup.setBodyString(localText.getText("TXT_KEY_OPTIONS_LOAD_PROFILE_FAIL", ()))
+		popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 		popup.launch()
 		
 		return 0

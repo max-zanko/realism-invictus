@@ -624,11 +624,11 @@ class CvMainInterface:
 		self.iCommDown = 0
 		self.iXL = 0
 		if RIUIScale.getFontIndex() >= 2:
-			self.iCommBtnX = 3 * (RIUIScale.getFontIndex() - 1)
+			self.iCommBtnX = 3 * (RIUIScale.getFontIndex() - 1) + 7   # MOD - RI - UI scaling: +7px right on Large + XL (commerce % / per-turn rate buttons)
 			self.iCommVSpace = 5 * (RIUIScale.getFontIndex() - 1)
 			self.iMaintUp = 7   # MOD - RI - UI scaling: Large - maintenance line 7px up
 			if RIUIScale.getFontIndex() >= 3:   # Extra Large: buttons further right, maintenance up, whole block down
-				self.iCommBtnX = self.iCommBtnX + 5
+				self.iCommBtnX = self.iCommBtnX + 5 + 2   # +2 more on XL (per-turn +/- line in the main screen)
 				self.iMaintUp = 6
 				self.iCommDown = 5
 				self.iXL = 1
@@ -6419,9 +6419,9 @@ class CvMainInterface:
 
 				if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_REVOLUTIONS):
 					if self.SCREEN_W == 1024:
-						screen.addStackedBarGFC( "RevolutionBar", 6, yResolution - 261 - iAddedHeight, 290, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_PYTHON, 6000 + pHeadSelectedCity.getOwner(), pHeadSelectedCity.getID())
+						screen.addStackedBarGFC( "RevolutionBar", 6, yResolution - 261 - iAddedHeight - 3 * max(0, self.iTopBarH - 27) - 5 * max(0, RIUIScale.getFontIndex() - 1), 290, self.iTopBarH, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_PYTHON, 6000 + pHeadSelectedCity.getOwner(), pHeadSelectedCity.getID())
 					else:
-						screen.addStackedBarGFC( "RevolutionBar", 6, yResolution - 261 - iAddedHeight, self.CITY_NATIONALITY_BAR_W, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_PYTHON, 6000 + pHeadSelectedCity.getOwner(), pHeadSelectedCity.getID())
+						screen.addStackedBarGFC( "RevolutionBar", 6, yResolution - 261 - iAddedHeight - 3 * max(0, self.iTopBarH - 27) - 5 * max(0, RIUIScale.getFontIndex() - 1), self.CITY_NATIONALITY_BAR_W, self.iTopBarH, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_PYTHON, 6000 + pHeadSelectedCity.getOwner(), pHeadSelectedCity.getID())
 					pRevPlayer = gc.getPlayer(pHeadSelectedCity.getOwner())
 					iGlobalModifer = pRevPlayer.getRevModifier()
 					iRevolution = Revolutions.Revolutions().countRevolution(pHeadSelectedCity, pHeadSelectedCity.getOwner(), iGlobalModifer)
@@ -6433,9 +6433,9 @@ class CvMainInterface:
 						sChar = CyGame().getSymbolID(FontSymbols.SEPARATISM_ORANGE_CHAR)
 					sText = u" %c" %(sChar) + CyTranslator().getText("TXT_KEY_REVOLUTION_COUNTER", (iRevolution,))
 					if self.SCREEN_W == 1024:
-						screen.setLabel( "RevolutionText", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 165, yResolution - 257 - iAddedHeight, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+						screen.setLabel( "RevolutionText", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 165, yResolution - 257 - iAddedHeight - 3 * max(0, self.iTopBarH - 27) - 5 * max(0, RIUIScale.getFontIndex() - 1), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					else:
-						screen.setLabel( "RevolutionText", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 185, yResolution - 257 - iAddedHeight, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+						screen.setLabel( "RevolutionText", "Background", sText, CvUtil.FONT_CENTER_JUSTIFY, 185, yResolution - 257 - iAddedHeight - 3 * max(0, self.iTopBarH - 27) - 5 * max(0, RIUIScale.getFontIndex() - 1), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( "RevolutionText", HitTestTypes.HITTEST_NOHIT )
 					screen.setStackedBarColors("RevolutionBar", InfoBarTypes.INFOBAR_STORED, gc.getInfoTypeForString("COLOR_YELLOW"))
 					if iRevolution < gc.getDefineINT("SEPARATISM_SAFETHRESHOLD"):
@@ -6616,10 +6616,10 @@ class CvMainInterface:
 #		screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 139, 183, 128, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 		#screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 138, 335, 120, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 		if self.SCREEN_W == 1024:
-			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 335 + 50 * getattr(self, "iXL", 0), 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 335 + 60 * getattr(self, "iXL", 0), 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 		else:
 			# width kept narrow so the 3D model widget (x=225-441) stays exposed for drag-rotation
-			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 230 + 50 * getattr(self, "iXL", 0), 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 230 + 60 * getattr(self, "iXL", 0), 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 ## Platy City Display ##
 		screen.setStyle( "SelectedCityText", "Table_EmptyScroll_Style" )
 		screen.hide( "SelectedCityText" )
@@ -6641,7 +6641,7 @@ class CvMainInterface:
 			iOrders = CyInterface().getNumOrdersQueued()
 
 			screen.setTableColumnHeader( "SelectedCityText", 0, u"", 160 + 50 * getattr(self, "iXL", 0) )   # MOD - RI - UI scaling: XL - name column takes the +50 panel width (icon cell stays 24x24)
-			screen.setTableColumnHeader( "SelectedCityText", 1, u"", 45 )
+			screen.setTableColumnHeader( "SelectedCityText", 1, u"", 45 + 10 * getattr(self, "iXL", 0) )   # MOD - RI - UI scaling: XL - wider turns column so 2-digit turns are not cut off
 			screen.setTableColumnHeader( "SelectedCityText", 2, u"", 10 )
 			screen.setTableColumnRightJustify( "SelectedCityText", 1 )
 

@@ -9,6 +9,7 @@ import CvTopCivs
 import CvUtil
 import PyHelpers
 import Popup as PyPopup
+import RIUIScale
 
 import ChangePlayer
 
@@ -188,6 +189,7 @@ class AIAutoPlay :
 
             popup.addButton( localText.getText("TXT_KEY_AIAUTOPLAY_NONE", ()) )
             CvUtil.pyPrint('Launching pick human popup')
+            popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
             popup.launch()
 
             #gc.getActivePlayer().setNewPlayerAlive( True )
@@ -263,8 +265,8 @@ class AIAutoPlay :
         screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
         xResolution = screen.getXResolution()
         yResolution = screen.getYResolution()
-        popupSizeX = 400
-        popupSizeY = 250
+        popupSizeX = RIUIScale.scaleUp(400)   # MOD - RI - UI scaling
+        popupSizeY = RIUIScale.scaleUp(250)   # MOD - RI - UI scaling
 
         popup = PyPopup.PyPopup(7050,contextType = EventContextTypes.EVENTCONTEXT_ALL)
         popup.setPosition((xResolution - popupSizeX )/2, (yResolution-popupSizeY)/2-50)

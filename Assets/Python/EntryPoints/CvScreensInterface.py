@@ -44,6 +44,10 @@ from CvPythonExtensions import *
 import CvGreatPersonScreen
 # MOD - END - Great Person Mod
 
+### GameFont Display
+import GameFontDisplay
+### GameFont Display
+
 # BUG - Options - end
 import BugCore
 AdvisorOpt = BugCore.game.Advisors
@@ -773,6 +777,11 @@ HandleInputMap = {  MAIN_INTERFACE : mainInterface,
 ## Revolutions ##
 					REVOLUTION_SCREEN : Revolutions.Revolutions(),
 ## Revolutions ##
+
+### GameFont Display
+					GAMEFONT_DISPLAY_SCREEN : GameFontDisplay.GameFontDisplay(),
+### GameFont Display
+
 ## World Builder ##
 					WB_PLOT : WBPlotScreen.WBPlotScreen(),
 					WB_EVENT: WBEventScreen.WBEventScreen(),

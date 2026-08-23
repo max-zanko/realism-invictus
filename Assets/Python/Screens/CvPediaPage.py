@@ -241,11 +241,11 @@ class CvPediaPage(CvPediaScreen):
 	
 	def drawEffects(self, screen, szText):
 		screen.addPanel(self.record(self.EFFECTS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_EFFECTS", ()), "", True, False, self.EFFECTS_PANEL_X, self.EFFECTS_PANEL_Y, self.EFFECTS_PANEL_W, self.EFFECTS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
-		screen.addMultilineText(self.record(self.EFFECTS_TEXT_ID), szText, self.EFFECTS_PANEL_X+5, self.EFFECTS_PANEL_Y+30, self.EFFECTS_PANEL_W-10, self.EFFECTS_PANEL_H-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+		screen.addMultilineText(self.record(self.EFFECTS_TEXT_ID), szText, self.EFFECTS_PANEL_X+5, self.EFFECTS_PANEL_Y+38, self.EFFECTS_PANEL_W-10, self.EFFECTS_PANEL_H-43, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 	
 	def drawSpecial(self, screen, szText):
 		screen.addPanel(self.record(self.SPECIAL_PANEL_ID), localText.getText("TXT_KEY_PEDIA_SPECIAL_ABILITIES", ()), "", True, False, self.SPECIAL_PANEL_X, self.SPECIAL_PANEL_Y, self.SPECIAL_PANEL_W, self.SPECIAL_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
-		screen.addMultilineText(self.record(self.SPECIAL_TEXT_ID), szText, self.SPECIAL_PANEL_X+5, self.SPECIAL_PANEL_Y+30, self.SPECIAL_PANEL_W-10, self.SPECIAL_PANEL_H-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+		screen.addMultilineText(self.record(self.SPECIAL_TEXT_ID), szText, self.SPECIAL_PANEL_X+5, self.SPECIAL_PANEL_Y+38, self.SPECIAL_PANEL_W-10, self.SPECIAL_PANEL_H-43, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 	def drawCivilopedia(self, screen, info, szHeadingKey):
 		screen.addPanel(self.record(self.CIVILOPEDIA_PANEL_ID), localText.getText(szHeadingKey, ()), "", True, True, self.CIVILOPEDIA_PANEL_X, self.CIVILOPEDIA_PANEL_Y, self.CIVILOPEDIA_PANEL_W, self.CIVILOPEDIA_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)

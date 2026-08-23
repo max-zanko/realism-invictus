@@ -7880,8 +7880,8 @@ void CvCity::GPProjection(std::vector<std::pair<UnitTypes,int> >& aeiProjection)
 	for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
 		iTotalUnitProgress += getGreatPeopleUnitProgress((UnitTypes)iI);
 	int iModifier = getTotalGreatPeopleRateModifier();
-	// Projected GPP total at the birth turn
-	int iProjectedTotal = iTotalUnitProgress + iTurnsLeft * getBaseGreatPeopleRate() * iModifier / 100;
+	// Projected GPP total at the birth turn (per-unit progress is 100x scaled, matching getGreatPeopleRate)
+	int iProjectedTotal = iTotalUnitProgress + iTurnsLeft * getBaseGreatPeopleRate() * iModifier;
 	if (iProjectedTotal <= 0)
 		return;
 	int iRoundedPercentages = 0;
@@ -7889,7 +7889,7 @@ void CvCity::GPProjection(std::vector<std::pair<UnitTypes,int> >& aeiProjection)
 	{
 		UnitTypes eUnit = (UnitTypes)iI;
 		int iUnitProjected = getGreatPeopleUnitProgress(eUnit)
-				+ iTurnsLeft * getGreatPeopleUnitRate(eUnit) * iModifier / 100;
+				+ iTurnsLeft * getGreatPeopleUnitRate(eUnit) * iModifier;
 		if (iUnitProjected > 0)
 		{
 			int iPercent = std::min(100, iUnitProjected * 100 / iProjectedTotal);
@@ -17337,12 +17337,17 @@ void CvCity::doGreatPeople()
 
 	changeGreatPeopleProgress(getGreatPeopleRate());
 
+	// MOD - START - RI - GP per-type truncation fix
 	// advc.001c: Apply rate modifier to per-unit progress, matching how total progress is accumulated.
+	// Store per-unit progress at the same 100x scale as the total (getGreatPeopleRate = base * modifier,
+	// no /100) so a small per-type rate isn't truncated to 0 (e.g. rate 1 * 75% modifier / 100 == 0),
+	// which left a total accumulating past the threshold with no type ever selected.
 	int iTotalGreatPeopleRateModifier = getTotalGreatPeopleRateModifier();
 	for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
 	{
-		changeGreatPeopleUnitProgress(((UnitTypes)iI), getGreatPeopleUnitRate((UnitTypes)iI) * iTotalGreatPeopleRateModifier / 100);
+		changeGreatPeopleUnitProgress(((UnitTypes)iI), getGreatPeopleUnitRate((UnitTypes)iI) * iTotalGreatPeopleRateModifier);
 	}
+	// MOD - END - RI - GP per-type truncation fix
 
 	if (getGreatPeopleProgress() >= GET_PLAYER(getOwnerINLINE()).greatPeopleThreshold(false))
 	{

@@ -139,7 +139,7 @@ class CvPediaLeader(CvPediaPage.CvPediaPage):
 	def drawTraits(self, screen):
 		screen.addPanel(self.record(self.TRAITS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_TRAITS", ()), "", True, False, self.TRAITS_PANEL_X, self.TRAITS_PANEL_Y, self.TRAITS_PANEL_W, self.TRAITS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		szSpecialText = CyGameTextMgr().parseLeaderTraits(self.eLeader, -1, False, True)[1:]
-		screen.addMultilineText(self.record(self.TRAITS_TEXT_ID), szSpecialText, self.TRAITS_PANEL_X+5, self.TRAITS_PANEL_Y+30, self.TRAITS_PANEL_W-10, self.TRAITS_PANEL_H-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+		screen.addMultilineText(self.record(self.TRAITS_TEXT_ID), szSpecialText, self.TRAITS_PANEL_X+5, self.TRAITS_PANEL_Y+38, self.TRAITS_PANEL_W-10, self.TRAITS_PANEL_H-43, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 	def drawAI(self, screen, info):
 		screen.addPanel(self.record(self.AI_PANEL_ID), localText.getText("TXT_KEY_PEDIA_AI", ()), "", True, False, self.AI_PANEL_X, self.AI_PANEL_Y, self.AI_PANEL_W, self.AI_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
@@ -501,7 +501,7 @@ class CvPediaLeader(CvPediaPage.CvPediaPage):
 		elif info.getFlavorValue(10) == -5:
 			szSpecialText += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + localText.getText("TXT_KEY_LEADER_AI_COMMIE3", ()) + "</font>"						
  
-		screen.addMultilineText(self.record(self.AI_TEXT_ID), szSpecialText, self.AI_PANEL_X+5, self.AI_PANEL_Y+30, self.AI_PANEL_W-10, self.AI_PANEL_H-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+		screen.addMultilineText(self.record(self.AI_TEXT_ID), szSpecialText, self.AI_PANEL_X+5, self.AI_PANEL_Y+38, self.AI_PANEL_W-10, self.AI_PANEL_H-43, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 		
 	"""
 	def drawHistory(self):

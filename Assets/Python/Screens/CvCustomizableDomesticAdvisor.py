@@ -789,6 +789,8 @@ class CvCustomizableDomesticAdvisor:
 		# Location of Text Buttons
 		self.X_EXIT = self.nTableX + self.nTableWidth
 		self.Y_EXIT = self.nPanelLength + self.nPanelY - 32
+		if RIUIScale.getFontIndex() >= 2:   # MOD - RI - UI scaling: Large + Extra Large - exit button 20px higher
+			self.Y_EXIT -= 20
 		self.Y_TEXT = self.nPanelLength + self.nPanelY - 27
 		self.Z_TEXT = -0.1
 		self.DX_TEXT = -200
@@ -819,20 +821,23 @@ class CvCustomizableDomesticAdvisor:
 		# them out by iCultExtra px/line (3 Large / 5 XL) and anchor the bottom so they grow UPWARD
 		# (subtract iCultExtra * line-count from the base Y). Identity at Normal/Small.
 		iCultExtra = 0
+		iCultBlockUp = 0                   # shift the whole culture-level block up
 		self.nCultureLevelLabelShift = 0   # move the level-name labels ("Legendary" etc) left, away from the numbers
-		self.nCultureIconXLeft = 0         # move the culture symbol left/down at Large+XL
+		self.nCultureIconXLeft = 0         # move the culture symbol left/down
 		self.nCultureIconYDrop = 0
 		if RIUIScale.getFontIndex() == 2:      # Large
 			iCultExtra = 4
 			self.nCultureLevelLabelShift = 30
+			self.nCultureIconXLeft = 70
+			self.nCultureIconYDrop = 28        # 40 down, then 12 up
+			iCultBlockUp = 19
 		elif RIUIScale.getFontIndex() >= 3:    # Extra Large
 			iCultExtra = 7
 			self.nCultureLevelLabelShift = 50
-		if RIUIScale.getFontIndex() >= 2:      # Large + Extra Large: move the culture symbol 70px left, 40px down
-			self.nCultureIconXLeft = 70
-			self.nCultureIconYDrop = 40
+			self.nCultureIconXLeft = 77        # 70 + 7 left
+			self.nCultureIconYDrop = 47        # 40 + 7 down
 		self.nCultureLevelX = self.nPanelX + self.nPanelWidth - 354 # was 670 when nPanelWidth was 1024
-		self.nCultureLevelY = self.nPanelY + self.nPanelLength - 120 - iCultExtra * gc.getNumCultureLevelInfos() # was 450 when nPanelLength was 562
+		self.nCultureLevelY = self.nPanelY + self.nPanelLength - 120 - iCultExtra * gc.getNumCultureLevelInfos() - iCultBlockUp # was 450 when nPanelLength was 562
 		self.nCultureLevelDistance = 15 + iCultExtra
 		self.nCultureLevelTextOffset = 150
 
@@ -978,7 +983,7 @@ class CvCustomizableDomesticAdvisor:
 		x += self.nControlSize + 2
 
 		# Cultural Levels Text
-		screen.setText (self.CULTURE_TEXT_NAME, "Background", self.cultureIcon, CvUtil.FONT_LEFT_JUSTIFY, self.nCultureLevelX, self.nCultureLevelY, self.Z_TEXT, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setText (self.CULTURE_TEXT_NAME, "Background", self.cultureIcon, CvUtil.FONT_LEFT_JUSTIFY, self.nCultureLevelX - self.nCultureIconXLeft, self.nCultureLevelY + self.nCultureIconYDrop, self.Z_TEXT, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		# Start with 2 because we need it farther from the icon.
 		iCount = 2
@@ -3206,6 +3211,7 @@ class CvCustomizableDomesticAdvisor:
 		#popup.createRadioButtons(2, 3)
 		#popup.setCheckBoxText(0, "Show great person legend", 3)
 		#popup.setCheckBoxText(1, "Hide great person legend", 3)
+		popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 		popup.launch()
 
 		return 0

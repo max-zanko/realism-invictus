@@ -126,6 +126,7 @@ def changeCivPopup( ) :
 
     popup.addButton('Cancel')
 
+    popup.scaleForFont(400, 300)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
     popup.launch()
 
 def changeCivHandler( playerID, netUserData, popupReturn ) :
@@ -207,6 +208,7 @@ def changeHumanPopup( bDied = False ) :
 
     popup.addButton('Cancel')
 
+    popup.scaleForFont(400, 300)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
     popup.launch()
 
 def changeHumanHandler( playerID, netUserData, popupReturn ) :

@@ -72,5 +72,6 @@ class Tester :
         
         popup = PyPopup.PyPopup()
         popup.setBodyString(bodStr)
+        popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
         popup.launch()
         

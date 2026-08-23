@@ -410,6 +410,7 @@ class CvWorldBuilderScreen:
 			popup.setHeaderString(CyTranslator().getText("TXT_KEY_WB_LANDMARK_START", ()))
 			popup.setUserData((self.m_pCurrentPlot.getX(), self.m_pCurrentPlot.getY(), self.m_iCurrentPlayer, iIndex))
 			popup.createEditBox(sText)
+			popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 			popup.launch()
 		elif self.iSelection == -1: return
 		elif self.iPlayerAddMode == "Ownership":

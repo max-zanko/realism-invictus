@@ -108,4 +108,7 @@
 	
 	<shortcut module="BugHelp" function="launch" keys="Alt Ctrl F1"/>
 		<!--arg type="string" value="TXT_KEY_BUG_HELP_FILE"/-->
+
+	<!-- MOD - RI - GameFont symbol/code viewer (in-game checker). Ctrl+Shift+G avoids F1, which the EXE claims. -->
+	<shortcut module="GameFontDisplay" function="launch" keys="Ctrl Shift G"/>
 </mod>

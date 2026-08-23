@@ -4,6 +4,7 @@
 from CvPythonExtensions import *
 import CvUtil
 import FontUtil
+import RIUIScale
 
 from CvPediaScreen import CvPediaScreen
 
@@ -156,14 +157,14 @@ class CvPediaView(CvPediaScreen):
 			self.MODE_DROPDOWN_X = self.main.VIEW_AREA_X
 			self.MODE_DROPDOWN_Y = iViewY + 2
 			self.MODE_DROPDOWN_W = self.main.VIEW_AREA_W
-			self.MODE_DROPDOWN_H = 30
+			self.MODE_DROPDOWN_H = RIUIScale.scaleUp(30)
 			iViewY = self.MODE_DROPDOWN_Y + self.MODE_DROPDOWN_H
 		
 		if (self.eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_CIVILIZATION):
 			self.CIVILIZATION_DROPDOWN_X = self.main.VIEW_AREA_X
 			self.CIVILIZATION_DROPDOWN_Y = iViewY + 2
 			self.CIVILIZATION_DROPDOWN_W = self.main.VIEW_AREA_W
-			self.CIVILIZATION_DROPDOWN_H = 30
+			self.CIVILIZATION_DROPDOWN_H = RIUIScale.scaleUp(30)
 			iViewY = self.CIVILIZATION_DROPDOWN_Y + self.CIVILIZATION_DROPDOWN_H
 		
 		if (len(self.items()) > 0):
@@ -174,7 +175,12 @@ class CvPediaView(CvPediaScreen):
 			iViewY = self.SEARCH_PANEL_Y + self.SEARCH_PANEL_H
 			
 			self.SEARCH_LABEL_X = self.SEARCH_PANEL_X + 10
-			self.SEARCH_LABEL_Y = self.SEARCH_PANEL_Y + 8
+			iFilterUp = 0   # MOD - RI - UI scaling: raise the "Type to filter" text (2px L, 5px XL)
+			if RIUIScale.getFontIndex() == 2:
+				iFilterUp = 2
+			elif RIUIScale.getFontIndex() >= 3:
+				iFilterUp = 5
+			self.SEARCH_LABEL_Y = self.SEARCH_PANEL_Y + 8 - iFilterUp
 			self.SEARCH_LABEL_DEFAULT = u"Type to filter..."
 			
 			self.CLEAR_SEARCH_FILTER_LABEL_X = self.SEARCH_PANEL_X + self.SEARCH_PANEL_W - 5

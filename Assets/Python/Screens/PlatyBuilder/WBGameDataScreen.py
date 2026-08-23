@@ -368,6 +368,7 @@ class WBGameDataScreen:
 			popup = Popup.PyPopup(4444, EventContextTypes.EVENTCONTEXT_ALL)
 			popup.setHeaderString(CyTranslator().getText("TXT_KEY_WB_SCRIPT", ()))
 			popup.createEditBox(CyGame().getScriptData())
+			popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 			popup.launch()
 		return 1
 

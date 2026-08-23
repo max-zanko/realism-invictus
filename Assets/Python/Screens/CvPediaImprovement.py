@@ -196,7 +196,7 @@ class CvPediaImprovement(CvPediaPage.CvPediaPage):
 					szYield += localText.getText("TXT_KEY_PEDIA_ROUTE_YIELD", (gc.getYieldInfo(k).getTextKey(), iYieldChange, gc.getYieldInfo(k).getChar(), gc.getRouteInfo(iRoute).getTextKey())) + u"\n"
 		"""
 		
-		screen.addMultilineText(self.record(self.IMPROVEMENTS_TEXT_ID), szText, self.IMPROVEMENTS_PANEL_X+5, self.IMPROVEMENTS_PANEL_Y+30, self.IMPROVEMENTS_PANEL_W-10, self.IMPROVEMENTS_PANEL_H-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
+		screen.addMultilineText(self.record(self.IMPROVEMENTS_TEXT_ID), szText, self.IMPROVEMENTS_PANEL_X+5, self.IMPROVEMENTS_PANEL_Y+38, self.IMPROVEMENTS_PANEL_W-10, self.IMPROVEMENTS_PANEL_H-43, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
 	
 	def drawBonusYields(self, screen, info):
 		screen.addPanel(self.record(self.BONUS_YIELDS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_BONUS_YIELDS", ()), "", True, True, self.BONUS_YIELDS_PANEL_X, self.BONUS_YIELDS_PANEL_Y, self.BONUS_YIELDS_PANEL_W, self.BONUS_YIELDS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)

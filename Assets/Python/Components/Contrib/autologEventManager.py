@@ -103,6 +103,7 @@ class autologEventManager:
 
 		popup.addButton(BugUtil.getPlainText("TXT_KEY_MAIN_MENU_OK"))
 		popup.addButton(BugUtil.getPlainText("TXT_KEY_SCREEN_CANCEL"))
+		popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 		popup.launch(False, PopupStates.POPUPSTATE_IMMEDIATE)
 
 	def __OPEN_LOG_EVENT_IDApply(self, playerID, userData, popupReturn):
@@ -121,6 +122,7 @@ class autologEventManager:
 			popup.createEditBox("")
 			popup.addButton(BugUtil.getPlainText("TXT_KEY_MAIN_MENU_OK"))
 			popup.addButton(BugUtil.getPlainText("TXT_KEY_SCREEN_CANCEL"))
+			popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 			popup.launch(False, PopupStates.POPUPSTATE_IMMEDIATE)
 
 	def __CUSTOM_ENTRY_EVENT_IDApply(self, playerID, userData, popupReturn):

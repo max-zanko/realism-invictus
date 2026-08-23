@@ -139,7 +139,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -330,7 +330,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -521,7 +521,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -712,7 +712,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -903,7 +903,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -1094,7 +1094,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -1285,7 +1285,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -1476,7 +1476,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -1667,7 +1667,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -1858,7 +1858,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -2049,7 +2049,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -2240,7 +2240,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -2431,7 +2431,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -2622,7 +2622,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -2813,7 +2813,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -3004,7 +3004,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -3195,7 +3195,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -3386,7 +3386,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -3577,7 +3577,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -3768,7 +3768,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -3959,7 +3959,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -4150,7 +4150,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -4341,7 +4341,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -4532,7 +4532,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -4723,7 +4723,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -4914,7 +4914,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -5105,7 +5105,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -5296,7 +5296,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -5487,7 +5487,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -5678,7 +5678,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -5869,7 +5869,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -6060,7 +6060,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -6251,7 +6251,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -6442,7 +6442,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -6633,7 +6633,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -6824,7 +6824,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -7015,7 +7015,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -7206,7 +7206,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -7397,7 +7397,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -7589,7 +7589,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>9</iAirCombat>
+			<iAirCombat>12</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -7783,7 +7783,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -7992,7 +7992,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -8201,7 +8201,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -8410,7 +8410,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -8619,7 +8619,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -8828,7 +8828,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>13</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -9037,7 +9037,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>13</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -9246,7 +9246,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -9455,7 +9455,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -9664,7 +9664,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -9873,7 +9873,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -10082,7 +10082,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -10291,7 +10291,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -10500,7 +10500,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -10709,7 +10709,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -10918,7 +10918,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -11127,7 +11127,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -11336,7 +11336,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>30</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -11545,7 +11545,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -11762,7 +11762,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -11979,7 +11979,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -12188,7 +12188,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -12397,7 +12397,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>30</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -12606,7 +12606,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -12815,7 +12815,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>30</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -13024,7 +13024,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>13</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -13233,7 +13233,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -13442,7 +13442,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -13651,7 +13651,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -13860,7 +13860,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>30</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -14069,7 +14069,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>30</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -14278,7 +14278,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -14487,7 +14487,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -14696,7 +14696,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -14905,7 +14905,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -15114,7 +15114,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -15323,7 +15323,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -15532,7 +15532,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -15741,7 +15741,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -15950,7 +15950,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>30</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -16160,7 +16160,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -16369,7 +16369,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>30</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -16580,7 +16580,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>12</iAirCombat>
+			<iAirCombat>18</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -16799,7 +16799,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -17025,7 +17025,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -17251,7 +17251,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -17477,7 +17477,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -17703,7 +17703,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -17929,7 +17929,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -18155,7 +18155,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -18381,7 +18381,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -18607,7 +18607,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -18833,7 +18833,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -19059,7 +19059,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -19285,7 +19285,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -19511,7 +19511,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -19737,7 +19737,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -19963,7 +19963,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -20189,7 +20189,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -20415,7 +20415,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -20641,7 +20641,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -20867,7 +20867,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -21093,7 +21093,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -21319,7 +21319,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -21545,7 +21545,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -21771,7 +21771,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -21997,7 +21997,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -22223,7 +22223,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -22449,7 +22449,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -22675,7 +22675,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -22901,7 +22901,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -23127,7 +23127,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -23345,7 +23345,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -23571,7 +23571,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -23797,7 +23797,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -24023,7 +24023,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -24249,7 +24249,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -24475,7 +24475,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -24701,7 +24701,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -24927,7 +24927,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -25153,7 +25153,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -25379,7 +25379,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -25605,7 +25605,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -25831,7 +25831,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -26057,7 +26057,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -26283,7 +26283,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -26509,7 +26509,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -26735,7 +26735,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>15</iAirCombat>
+			<iAirCombat>22</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -26969,7 +26969,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -27224,7 +27224,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -27479,7 +27479,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -27734,7 +27734,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -27989,7 +27989,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -28244,7 +28244,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -28499,7 +28499,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -28754,7 +28754,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -29009,7 +29009,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -29264,7 +29264,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -29519,7 +29519,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -29774,7 +29774,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -30029,7 +30029,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -30284,7 +30284,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -30539,7 +30539,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -30794,7 +30794,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -31049,7 +31049,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -31304,7 +31304,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -31559,7 +31559,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -31814,7 +31814,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -32069,7 +32069,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -32324,7 +32324,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -32579,7 +32579,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -32834,7 +32834,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -33089,7 +33089,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -33344,7 +33344,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -33599,7 +33599,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -33854,7 +33854,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -34109,7 +34109,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -34364,7 +34364,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -34619,7 +34619,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -34874,7 +34874,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -35129,7 +35129,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -35384,7 +35384,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -35639,7 +35639,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -35894,7 +35894,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -36149,7 +36149,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -36404,7 +36404,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -36659,7 +36659,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -36915,7 +36915,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -37170,7 +37170,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -37425,7 +37425,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -37680,7 +37680,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -37937,7 +37937,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>18</iAirCombat>
+			<iAirCombat>26</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -38190,7 +38190,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -38454,7 +38454,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -38718,7 +38718,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -38982,7 +38982,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -39246,7 +39246,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -39510,7 +39510,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -39774,7 +39774,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -40038,7 +40038,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -40302,7 +40302,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -40566,7 +40566,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -40830,7 +40830,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -41094,7 +41094,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -41358,7 +41358,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -41622,7 +41622,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -41886,7 +41886,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -42150,7 +42150,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -42414,7 +42414,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -42678,7 +42678,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -42942,7 +42942,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -43206,7 +43206,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -43470,7 +43470,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -43734,7 +43734,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -43998,7 +43998,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -44262,7 +44262,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -44526,7 +44526,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -44790,7 +44790,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -45054,7 +45054,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -45318,7 +45318,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -45585,7 +45585,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>22</iAirCombat>
+			<iAirCombat>30</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -45846,7 +45846,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -46106,7 +46106,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -46366,7 +46366,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -46626,7 +46626,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -46886,7 +46886,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -47146,7 +47146,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -47406,7 +47406,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -47666,7 +47666,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -47926,7 +47926,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -48186,7 +48186,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -48446,7 +48446,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -48706,7 +48706,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -48966,7 +48966,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -49226,7 +49226,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -49486,7 +49486,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -49746,7 +49746,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -50006,7 +50006,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -50266,7 +50266,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -50526,7 +50526,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -50786,7 +50786,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -51046,7 +51046,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -51306,7 +51306,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -51566,7 +51566,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -51826,7 +51826,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -52086,7 +52086,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -52346,7 +52346,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -52606,7 +52606,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -52867,7 +52867,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -53129,7 +53129,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>24</iAirCombat>
+			<iAirCombat>36</iAirCombat>
 			<iAirCombatLimit>25</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -53390,7 +53390,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -53658,7 +53658,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -53926,7 +53926,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -54194,7 +54194,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -54462,7 +54462,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -54730,7 +54730,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -54998,7 +54998,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -55266,7 +55266,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -55534,7 +55534,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -55802,7 +55802,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -56070,7 +56070,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -56338,7 +56338,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>
@@ -56607,7 +56607,7 @@
 			<FeaturePassableTechs/>
 			<iCombat>0</iCombat>
 			<iCombatLimit>100</iCombatLimit>
-			<iAirCombat>30</iAirCombat>
+			<iAirCombat>45</iAirCombat>
 			<iAirCombatLimit>75</iAirCombatLimit>
 			<iXPValueAttack>4</iXPValueAttack>
 			<iXPValueDefense>4</iXPValueDefense>

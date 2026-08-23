@@ -583,7 +583,7 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		# MOD - RI - UI scaling (Pedia #4): push the ability text below the taller panel title at Large (0 at Normal).
 		# scale(45)-45 lands on +10 at Large -> +40 total, matching the History/Promotions panels which read fine.
 		iTitlePad = RIUIScale.scale(45) - 45
-		screen.addMultilineText(listName, szSpecialText, self.SPECIAL_PANEL_X+5, self.SPECIAL_PANEL_Y+30+iTitlePad, self.SPECIAL_PANEL_W-10, self.SPECIAL_PANEL_H-35-iTitlePad, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
+		screen.addMultilineText(listName, szSpecialText, self.SPECIAL_PANEL_X+5, self.SPECIAL_PANEL_Y+38+iTitlePad, self.SPECIAL_PANEL_W-10, self.SPECIAL_PANEL_H-43-iTitlePad, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
 
 	def drawCivilopedia(self, screen, info, szHeadingKey):
 		screen.addPanel(self.record(self.CIVILOPEDIA_PANEL_ID), localText.getText(szHeadingKey, ()), "", True, True, self.CIVILOPEDIA_PANEL_X, self.CIVILOPEDIA_PANEL_Y, self.CIVILOPEDIA_PANEL_W, self.CIVILOPEDIA_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)

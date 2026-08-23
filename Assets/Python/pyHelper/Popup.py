@@ -2,6 +2,7 @@
 ## Copyright Firaxis Games 2005
 import CvUtil
 from CvPythonExtensions import *
+import CvScreenEnums
 
 class PyPopup:
 	############## S E T U P    F U N C T I O N S ###################
@@ -30,7 +31,37 @@ class PyPopup:
 	def setSize(self, iXS, iYS):
 		"sets the popups size"
 		self.popup.setSize(iXS, iYS)
-	
+
+	def scaleForFont(self, iBaseW = 400, iBaseH = 200, bCenter = False, bResize = True, iFixedH = None):
+		"""MOD - RI - UI scaling: font-adaptive resize + reposition for Python popups (which bypass the
+		DLL Window_Popup_Style path). No-op at Small/Normal (identity). At Large/XL, with bResize (default)
+		sets an explicit scaled size + position; with bResize=False it ONLY repositions (no setSize) - for
+		popups that scroll/gap whenever force-sized (e.g. the city-name popup). Explicit setPosition
+		bypasses the EXE right-justify margin patch. iBaseW/iBaseH = Normal-font size; right-justified
+		(screenW - w - 20, y = 75) unless bCenter."""
+		import RIUIScale
+		if not RIUIScale.isLarge():
+			return
+		try:
+			screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+			iXRes = screen.getXResolution()
+			iYRes = screen.getYResolution()
+		except:
+			return
+		if bResize:
+			w = RIUIScale.scaleUp(iBaseW)
+			if iFixedH is not None:
+				h = iFixedH
+			else:
+				h = RIUIScale.scaleUp(iBaseH)
+			self.setSize(w, h)
+			if bCenter:
+				self.setPosition((iXRes - w) / 2, (iYRes - h) / 2 - 50)
+			else:
+				self.setPosition(iXRes - w - 20, 75)
+		else:
+			self.setPosition(iXRes - iBaseW - 20, 75)
+
 	def addSeparator(self):
 		"adds a separator"
 		self.popup.addSeparator()

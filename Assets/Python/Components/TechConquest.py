@@ -47,6 +47,7 @@ def onCityAcquired(argsList):
 				if (pActivePlayer.isHuman()):
 					popup = PyPopup.PyPopup()
 					popup.setBodyString(CyTranslator().getText("TXT_KEY_TECH_CONQUEST_MESSAGE", (pOldCity.getName(), gc.getTechInfo(eTech).getDescription())))
+					popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 					popup.launch()
 
 

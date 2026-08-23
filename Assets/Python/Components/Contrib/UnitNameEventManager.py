@@ -131,6 +131,7 @@ class UnitNameEventManager:
 		popup.addButton("Ok, don't increment counter")
 		popup.addButton("Ok, increment counter")
 		popup.addButton(cancel)
+		popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 		popup.launch(False, PopupStates.POPUPSTATE_IMMEDIATE)
 
 #				popup.createPythonCheckBoxes(3, 0)

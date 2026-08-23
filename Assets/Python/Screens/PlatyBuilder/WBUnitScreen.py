@@ -708,6 +708,7 @@ class WBUnitScreen:
 			popup.setBodyString(CyTranslator().getText("TXT_KEY_RENAME_UNIT", ()))
 			popup.createEditBox(pUnit.getNameNoDesc())
 			popup.setEditBoxMaxCharCount(25)
+			popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 			popup.launch()
 
 		elif sName == "WBCurrentUnit":
@@ -820,6 +821,7 @@ class WBUnitScreen:
 			popup.setHeaderString(CyTranslator().getText("TXT_KEY_WB_SCRIPT", ()))
 			popup.setUserData((pUnit.getOwner(), pUnit.getID()))
 			popup.createEditBox(pUnit.getScriptData())
+			popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 			popup.launch()
 			return
 

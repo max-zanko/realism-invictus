@@ -151,7 +151,7 @@ class CvPediaPromotion(CvPediaPage.CvPediaPage):
 				 self.SPECIAL_PANEL_X, self.SPECIAL_PANEL_Y, self.SPECIAL_PANEL_W, self.SPECIAL_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50 )
 		
 		szSpecialText = CyGameTextMgr().getPromotionHelp(self.ePromotion, True)[1:]
-		screen.addMultilineText(self.SPECIAL_ID, szSpecialText, self.SPECIAL_PANEL_X+5, self.SPECIAL_PANEL_Y+30, self.SPECIAL_PANEL_W-10, self.SPECIAL_PANEL_H-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
+		screen.addMultilineText(self.SPECIAL_ID, szSpecialText, self.SPECIAL_PANEL_X+5, self.SPECIAL_PANEL_Y+38, self.SPECIAL_PANEL_W-10, self.SPECIAL_PANEL_H-43, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
 	"""
 
 	def drawUnitGroups(self, screen, info):

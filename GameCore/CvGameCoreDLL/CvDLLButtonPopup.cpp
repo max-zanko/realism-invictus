@@ -931,6 +931,16 @@ bool CvDLLButtonPopup::launchButtonPopup(CvPopup* pPopup, CvPopupInfo &info)
 
 	bool bLaunched = false;
 
+	// MOD - START - RI - UI scaling: routes every button-popup through a dedicated window style
+	// (Window_Popup_Style in Civ4Theme_Window.thm) whose per-font min WIDTH lives in the Common presets.
+	// Currently DORMANT (min 168 = identity at every font): widening the popups overflowed the right
+	// screen edge because popup screen position is engine-owned with no reposition lever (no
+	// popupSetPosition, no CvPopupInfo position, no theme anchor). Re-enable the per-font widths in the
+	// presets once popup positioning is patched in the EXE. launchMainMenuPopup re-styles itself
+	// (Window_MainMenu_Style, which grows in HEIGHT only) so it is unaffected either way.
+	gDLL->getInterfaceIFace()->popupSetStyle( pPopup, "Window_Popup_Style" );
+	// MOD - END - RI
+
 	switch (info.getButtonPopupType())
 	{
 	case BUTTONPOPUP_TEXT:

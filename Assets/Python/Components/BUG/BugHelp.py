@@ -64,4 +64,5 @@ def showErrorAlert(title, body):
 	popup = PyPopup.PyPopup()
 	popup.setHeaderString(title)
 	popup.setBodyString(body)
+	popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 	popup.launch()

@@ -85,6 +85,7 @@ class ReminderEventManager:
 		popup.createEditBox("", 1)
 		popup.addButton(ok)
 		popup.addButton(cancel)
+		popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 		popup.launch(False, PopupStates.POPUPSTATE_IMMEDIATE)
 
 	def __eventReminderStoreApply(self, playerID, userData, popupReturn):
@@ -158,6 +159,7 @@ class ReminderEventManager:
 					popup.setBodyString(prompt)
 					popup.addButton(yes)
 					popup.addButton(no)
+					popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 					popup.launch(False)
 
 	def initReminders(self):

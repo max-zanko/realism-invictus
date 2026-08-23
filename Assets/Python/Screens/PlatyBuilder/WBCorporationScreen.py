@@ -104,12 +104,14 @@ class WBCorporationScreen:
 				popup = Popup.PyPopup(1112, EventContextTypes.EVENTCONTEXT_ALL)
 				popup.setHeaderString(CyTranslator().getText("TXT_KEY_WB_SCRIPT_DATA", ()))
 				popup.setBodyString(CyTranslator().getText("TXT_KEY_WB_SCRIPT_DATA_TOO_LARGE", (str(len(raw)),)))
+				popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 				popup.launch()
 				return
 			popup = Popup.PyPopup(1111, EventContextTypes.EVENTCONTEXT_ALL)
 			popup.setHeaderString(CyTranslator().getText("TXT_KEY_WB_SCRIPT_DATA", ()))
 			popup.setUserData((iScriptPlayer,))
 			popup.createEditBox(safe)
+			popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 			popup.launch()
 			return
 

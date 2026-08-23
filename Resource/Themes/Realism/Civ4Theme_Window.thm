@@ -3056,7 +3056,35 @@ with GFC_Control_TitleBar
 		map GFC_Control								=	GFC_Control_StandardWindow_Style;
 	}
 	
-	//Standard is mapped to a window with a titlebar but NO RESIZE GRIP
+	//****** WINDOW POPUP (RI) ******
+// MOD - RI - UI scaling: clone of NoTitleBar_Style assigned to EVERY button-popup except the main
+// menu (CvDLLButtonPopup::launchButtonPopup -> popupSetStyle "Window_Popup_Style"). Carries a per-font
+// min WIDTH so content-heavy choosers get room at larger fonts, without touching shared NoTitleBar_Style.
+
+	style SF_CtrlTheme_Civ4_Control_Window_Popup_Style
+	{
+		.Flag_NoTitleBar	= GFlags(GWindowCtrl, GFC_CF_WINDOW_NOTITLEBAR);
+
+		with .Size
+		{
+			// Per-font min WIDTH (Small/Normal 168 = stock identity, Large 450, XL 500) from the swapped
+			// Civ4Theme_Common_Active.thm; height 64 stays content-driven so only the width grows.
+			.DefaultMin_Normal	=	SF_CtrlTheme_Civ4_Control_Window_Popup_DefaultMin;
+		}
+
+		with GFC_CtrlTheme_Bitmap_Control_Window_StyleId
+		{
+			.InFrameBorder_Normal	=	GPropertyId(SF_CtrlTheme_Civ4_Control_Window_NoTitleBar_InFrameBorder_Normal_Style);
+			.OuterBorder_Normal		=	GPropertyId(SF_CtrlTheme_Civ4_Control_Window_NoTitleBar_OuterBorder_Normal_Style);
+		}
+
+		map SF_CtrlTheme_Civ4_Control				=	GFC_Control_StandardWindow_Style;
+		map GFC_CtrlTheme_Bitmap_Control_Window		=	GFC_Control_StandardWindow_Style;
+		map GFC_Control								=	GFC_Control_StandardWindow_Style;
+	}
+
+
+//Standard is mapped to a window with a titlebar but NO RESIZE GRIP
 //	GFC_Control_ToolWindow_Style	=	SF_CtrlTheme_Civ4_Control_Window_NoTitleBar_Style;
 
 

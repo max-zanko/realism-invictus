@@ -25,7 +25,7 @@ class CvDawnOfMan:
 		self.Y_SCREEN = 0
 		self.W_SCREEN = 1024
 		self.H_SCREEN = 768
-		
+
 		# < Dawn Of Man Start >
 		self.W_RELIGION = 425
 		self.H_RELIGION = 80
@@ -75,7 +75,7 @@ class CvDawnOfMan:
 		self.iTEXT_PANEL_MARGIN = 35
 		
 		self.W_EXIT = 120
-		self.H_EXIT = 30
+		self.H_EXIT = RIUIScale.scaleUp(30)   # MOD - RI - UI scaling: Continue button grows with the font
 		
 		self.X_EXIT = (self.W_SCREEN/2) - (self.W_EXIT/2) # Was 460
 		self.Y_EXIT = self.Y_MAIN_PANEL + 440
@@ -224,16 +224,23 @@ class CvDawnOfMan:
 		self.W_SCREEN = screen.getXResolution()
 		self.H_SCREEN = screen.getYResolution()		
 		
+		# MOD - RI - UI scaling: move the stats block (fav religion, unique units) down at Large/XL.
+		iDomBlockDown = 0
+		if RIUIScale.getFontIndex() == 2:      # Large
+			iDomBlockDown = 7
+		elif RIUIScale.getFontIndex() >= 3:    # Extra Large
+			iDomBlockDown = 24
+
 		self.W_RELIGION = 425
 		self.H_RELIGION = 80
 
-		self.W_MAIN_PANEL = 750 # Was 550  (width left unscaled: scaling it shifted the header/flag centering off at Large; height scaling below is what fixes the text clipping)
+		self.W_MAIN_PANEL = RIUIScale.scaleUp(750) # Was 550; MOD - RI - UI scaling: width scales with the font (per request).
 
 		if self.H_SCREEN > 900:
 			iBaseMainH = 600
 		else:
 			iBaseMainH = 525
-		self.H_MAIN_PANEL = RIUIScale.scale(iBaseMainH)   # MOD - RI - UI scaling (#1): grow the panel height for the story text
+		self.H_MAIN_PANEL = iBaseMainH + (RIUIScale.scale(iBaseMainH) - iBaseMainH) / 2   # MOD - RI - UI scaling (#1): grow the panel height for the story text, at HALF the font factor (full scale was overtuned). Identity at Normal.
 		self.X_MAIN_PANEL = (self.W_SCREEN/2) - (self.W_MAIN_PANEL/2)# Was 250
 		
 		self.Y_MAIN_PANEL = 70
@@ -276,7 +283,7 @@ class CvDawnOfMan:
 		
 		self.X_STATS_TEXT = self.X_FANCY_ICON1# + self.W_LEADER_ICON + (self.iMarginSpace * 2) + 5
 		
-		self.Y_STATS_TEXT = self.Y_LEADER_TITLE_TEXT + 60
+		self.Y_STATS_TEXT = self.Y_LEADER_TITLE_TEXT + 60 + iDomBlockDown
 		self.W_STATS_TEXT = int(self.W_HEADER_PANEL * (5 / 7.0)) + (self.iMarginSpace * 2)
 		self.H_STATS_TEXT = int(self.H_HEADER_PANEL * (3 / 5.0)) - (self.iMarginSpace * 2)
 		
@@ -287,7 +294,7 @@ class CvDawnOfMan:
 		self.iTEXT_PANEL_MARGIN = 35
 		
 		self.W_EXIT = 120
-		self.H_EXIT = 30
+		self.H_EXIT = RIUIScale.scaleUp(30)   # MOD - RI - UI scaling: Continue button grows with the font
 		
 		self.X_EXIT = (self.W_SCREEN/2) - (self.W_EXIT/2) # Was 460
 		self.Y_EXIT = self.Y_TEXT_PANEL + self.H_TEXT_PANEL - (self.iMarginSpace * 3)

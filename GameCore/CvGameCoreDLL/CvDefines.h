@@ -111,6 +111,13 @@
 #define SETCOLR																L"<color=%d,%d,%d,%d>"
 #define ENDCOLR																L"</color>"
 #define NEWLINE																L"\n"
+// MOD - RI - UI scaling: body-font bullet used in help text instead of the gamefont BULLET_CHAR symbol.
+// A gamefont symbol leading a line forces that line onto the (taller) gamefont line metrics, giving
+// inconsistent tooltip line spacing; a body-font glyph keeps the normal line height and scales cleanly.
+// 0x95 is the CP1252 bullet: the text font (Sylfaen) is indexed by the Windows-1252 codepage, not by
+// Unicode, so U+2022 (and any high codepoint) is intercepted by the gamefont-symbol range and mis-renders.
+// The low value 0x95 stays in the normal text path and resolves to the CP1252 bullet glyph. Verified in-game.
+#define BULLET_POINT														L'\x0095'
 #define SEPARATOR															L"\n---------------------"
 // BUG - start
 #define DOUBLE_SEPARATOR													L"\n====================="

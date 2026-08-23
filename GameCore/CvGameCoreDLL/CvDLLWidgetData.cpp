@@ -5574,7 +5574,7 @@ void CvDLLWidgetData::parseTechEntryHelp(CvWidgetDataStruct &widgetDataStruct, C
 
 void CvDLLWidgetData::parseTechPrereqHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)
 {
-//	szBuffer.Format(L"%cThis technology requires the knowledge of %s", gDLL->getSymbolID(BULLET_CHAR), GC.getTechInfo((TechTypes) widgetDataStruct.m_iData1).getDescription());
+//	szBuffer.Format(L"%cThis technology requires the knowledge of %s", BULLET_POINT, GC.getTechInfo((TechTypes) widgetDataStruct.m_iData1).getDescription());
 	szBuffer.assign(gDLL->getText("TXT_KEY_MISC_TECH_REQUIRES_KNOWLEDGE_OF", GAMETEXT.getColoredTechName((TechTypes)widgetDataStruct.m_iData1).GetCString()));
 }
 

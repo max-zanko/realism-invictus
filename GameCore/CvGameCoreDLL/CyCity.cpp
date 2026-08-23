@@ -1956,22 +1956,27 @@ int CyCity::getGreatPeopleUnitRate(int /*UnitTypes*/ iIndex)
 	return m_pCity ? m_pCity->getGreatPeopleUnitRate((UnitTypes) iIndex) : -1;
 }
 
+// MOD - START - RI - GP per-type truncation fix
+// Per-type progress is stored internally at 100x scale (like m_iGreatPeopleProgress). Present the
+// player-facing 1x value to Python here, mirroring how the total is exposed via getGreatPeopleProgress()
+// (which divides by 100), so WorldBuilder/PlatyBuilder screens keep working in GPP units.
 int CyCity::getGreatPeopleUnitProgress(int /*UnitTypes*/ iIndex)
 {
-	return m_pCity ? m_pCity->getGreatPeopleUnitProgress((UnitTypes) iIndex) : -1;
+	return m_pCity ? m_pCity->getGreatPeopleUnitProgress((UnitTypes) iIndex) / 100 : -1;
 }
 
 void CyCity::setGreatPeopleUnitProgress(int /*UnitTypes*/ iIndex, int iNewValue)
 {
 	if (m_pCity)
-		m_pCity->setGreatPeopleUnitProgress((UnitTypes) iIndex, iNewValue);
+		m_pCity->setGreatPeopleUnitProgress((UnitTypes) iIndex, iNewValue * 100);
 }
 
 void CyCity::changeGreatPeopleUnitProgress(int /*UnitTypes*/ iIndex, int iChange)
 {
 	if (m_pCity)
-		m_pCity->changeGreatPeopleUnitProgress((UnitTypes) iIndex, iChange);
+		m_pCity->changeGreatPeopleUnitProgress((UnitTypes) iIndex, iChange * 100);
 }
+// MOD - END - RI - GP per-type truncation fix
 
 // advc.001c:
 int CyCity::GPProjection(int /*UnitTypes*/ iIndex)

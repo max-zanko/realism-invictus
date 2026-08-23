@@ -108,7 +108,7 @@ with GFC_Control_ComboBox
 			.ImageMargin						=	GRectMargin(8,5,-2,4);
 			.ImageNoTextMargin					=	GRectMargin(8,5,8,4);
 			
-			.Default							=	GSize(96,31);			
+			.Default							=	SF_CtrlTheme_Civ4_Control_ComboBox_Default;			
 		}
 
 		.Delay_IgnoreSelect						=	500;

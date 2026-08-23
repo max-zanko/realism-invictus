@@ -7293,7 +7293,7 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 			{
 				if (kTrait.isFreePromotionUnitCombat(iJ))
 				{
-					szTempBuffer.Format(L"\n        %c<link=literal>%s</link>", gDLL->getSymbolID(BULLET_CHAR), GC.getUnitCombatInfo((UnitCombatTypes)iJ).getDescription());
+					szTempBuffer.Format(L"\n        %c\240\240<link=literal>%s</link>", BULLET_POINT, GC.getUnitCombatInfo((UnitCombatTypes)iJ).getDescription());
 					szHelpString.append(szTempBuffer);
 				}
 			}
@@ -7303,7 +7303,7 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 			{
 				if (kTrait.isFreePromotionUnitClass(iJ))
 				{
-					szTempBuffer.Format(L"\n        %c<link=literal>%s</link>", gDLL->getSymbolID(BULLET_CHAR), GC.getUnitClassInfo((UnitClassTypes)iJ).getDescription());
+					szTempBuffer.Format(L"\n        %c\240\240<link=literal>%s</link>", BULLET_POINT, GC.getUnitClassInfo((UnitClassTypes)iJ).getDescription());
 					szHelpString.append(szTempBuffer);
 				}
 			}
@@ -7662,7 +7662,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				bFound = true;
 				// Add Tech
 				szText = (bLinks ? getColoredTechName((TechTypes)iI) : CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_TECH_TEXT"), GC.getTechInfo((TechTypes)iI).getDescription()));
-				szList.Format(L"%s  %c%s", NEWLINE, gDLL->getSymbolID(BULLET_CHAR), szText.GetCString());
+				szList.Format(L"%s  %c\240\240%s", NEWLINE, BULLET_POINT, szText.GetCString());
 			}
 		}
 
@@ -7719,7 +7719,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				}
 				else
 				{
-					szBuffer.Format(L"\n  %c%s - (%s)", gDLL->getSymbolID(BULLET_CHAR),
+					szBuffer.Format(L"\n  %c\240\240%s - (%s)", BULLET_POINT,
 						GC.getUnitInfo(eDefaultUnit).getDescription(),
 						GC.getUnitInfo(eUniqueUnit).getDescription());
 				}
@@ -7746,7 +7746,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				}
 				else
 				{
-					szBuffer.Format(L"\n  %c", gDLL->getSymbolID(BULLET_CHAR));
+					szBuffer.Format(L"\n  %c\240\240", BULLET_POINT);
 					szInfoText.append(szBuffer);
 				}
 
@@ -7824,7 +7824,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				}
 				else
 				{
-					szBuffer.Format(L"\n  %c%s - (%s)", gDLL->getSymbolID(BULLET_CHAR),
+					szBuffer.Format(L"\n  %c\240\240%s - (%s)", BULLET_POINT,
 						GC.getBuildingInfo(eDefaultBuilding).getDescription(),
 						GC.getBuildingInfo(eUniqueBuilding).getDescription());
 				}
@@ -7851,7 +7851,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				}
 				else
 				{
-					szBuffer.Format(L"\n  %c", gDLL->getSymbolID(BULLET_CHAR));
+					szBuffer.Format(L"\n  %c\240\240", BULLET_POINT);
 					szInfoText.append(szBuffer);
 				}
 
@@ -7919,7 +7919,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				}
 				else
 				{
-					szBuffer.Format(L"\n  %c", gDLL->getSymbolID(BULLET_CHAR));
+					szBuffer.Format(L"\n  %c\240\240", BULLET_POINT);
 					szInfoText.append(szBuffer);
 				}
 
@@ -9861,7 +9861,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 	{
 		if (kCivic.isHurry(iI))
 		{
-			szHelpText.append(CvWString::format(L"%s%c%s", NEWLINE, gDLL->getSymbolID(BULLET_CHAR), GC.getHurryInfo((HurryTypes)iI).getDescription()));
+			szHelpText.append(CvWString::format(L"%s%c\240\240%s", NEWLINE, BULLET_POINT, GC.getHurryInfo((HurryTypes)iI).getDescription()));
 		}
 	}
 
@@ -9872,7 +9872,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		/* szHelpText.append(NEWLINE);
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_SUPPORT_COSTS", (kCivic.getGoldPerUnit() > 0), GC.getCommerceInfo(COMMERCE_GOLD).getChar())); */
 		// K-Mod.
-		szHelpText.append(CvWString::format(L"\n%c%+.2f%c %s", gDLL->getSymbolID(BULLET_CHAR), (float)kCivic.getGoldPerUnit()*fInflationFactor/100, GC.getCommerceInfo(COMMERCE_GOLD).getChar(),
+		szHelpText.append(CvWString::format(L"\n%c\240\240%+.2f%c %s", BULLET_POINT, (float)kCivic.getGoldPerUnit()*fInflationFactor/100, GC.getCommerceInfo(COMMERCE_GOLD).getChar(),
 			gDLL->getText("TXT_KEY_CIVIC_SUPPORT_COSTS").GetCString()));
 		// K-Mod end
 	}
@@ -9883,7 +9883,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		/* szHelpText.append(NEWLINE);
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_MILITARY_SUPPORT_COSTS", (kCivic.getGoldPerMilitaryUnit() > 0), GC.getCommerceInfo(COMMERCE_GOLD).getChar())); */
 		// K-Mod
-		szHelpText.append(CvWString::format(L"\n%c%+.2f%c %s", gDLL->getSymbolID(BULLET_CHAR), (float)kCivic.getGoldPerMilitaryUnit()*fInflationFactor/100, GC.getCommerceInfo(COMMERCE_GOLD).getChar(),
+		szHelpText.append(CvWString::format(L"\n%c\240\240%+.2f%c %s", BULLET_POINT, (float)kCivic.getGoldPerMilitaryUnit()*fInflationFactor/100, GC.getCommerceInfo(COMMERCE_GOLD).getChar(),
 			gDLL->getText("TXT_KEY_CIVIC_MILITARY_SUPPORT_COSTS").GetCString()));
 		// K-Mod end
 	}
@@ -10701,7 +10701,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 
 	if (NO_PROMOTION != kUnit.getLeaderPromotion())
 	{
-		szBuffer.append(CvWString::format(L"%s%c%s", NEWLINE, gDLL->getSymbolID(BULLET_CHAR), gDLL->getText("TXT_KEY_PROMOTION_WHEN_LEADING").GetCString()));
+		szBuffer.append(CvWString::format(L"%s%c\240\240%s", NEWLINE, BULLET_POINT, gDLL->getText("TXT_KEY_PROMOTION_WHEN_LEADING").GetCString()));
 		parsePromotionHelp(szBuffer, (PromotionTypes)kUnit.getLeaderPromotion(), L"\n   ");
 	}
 
@@ -12309,7 +12309,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 			}
 			else
 			{
-				szTempBuffer.Format(L"%s%c", NEWLINE, gDLL->getSymbolID(BULLET_CHAR), szTempBuffer.GetCString());
+				szTempBuffer.Format(L"%s%c\240\240", NEWLINE, BULLET_POINT, szTempBuffer.GetCString());
 				szBuffer.append(szTempBuffer);
 			}
 			if (kUnit.getBonusProductionModifier(eLoopBonus) == 100)
@@ -14418,7 +14418,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 				}
 				else
 				{
-					szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR), szTempBuffer.GetCString());
+					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT, szTempBuffer.GetCString());
 					szBuffer.append(szTempBuffer);
 				}
 				if (kBuilding.getBonusProductionModifier(eLoopBonus) == 100)
@@ -15517,7 +15517,7 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 			}
 			else
 			{
-				szTempBuffer.Format(L"%s%c", NEWLINE, gDLL->getSymbolID(BULLET_CHAR), szTempBuffer.GetCString());
+				szTempBuffer.Format(L"%s%c\240\240", NEWLINE, BULLET_POINT, szTempBuffer.GetCString());
 				szBuffer.append(szTempBuffer);
 			}
 			if (kProject.getBonusProductionModifier(iI) == 100)
@@ -16359,7 +16359,7 @@ void CvGameTextMgr::setYieldChangeHelp(CvWStringBuffer &szBuffer, const CvWStrin
 			{
 				if (bNewLine)
 				{
-					szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
 				}
 				szTempBuffer += CvWString::format(L"%s%s%s%d%s%c",
 					szStart.GetCString(),
@@ -16405,7 +16405,7 @@ void CvGameTextMgr::setCommerceChangeHelp(CvWStringBuffer &szBuffer, const CvWSt
 			{
 				if (bNewLine)
 				{
-					szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
 				}
 				szTempBuffer += CvWString::format(L"%s%s%s%d%s%c", szStart.GetCString(), szSpace.GetCString(), ((piCommerceChange[iI] > 0) ? L"+" : L""), piCommerceChange[iI], ((bPercent) ? L"%" : L""), GC.getCommerceInfo((CommerceTypes) iI).getChar());
 			}
@@ -16451,7 +16451,7 @@ bool CvGameTextMgr::setResumableYieldChangeHelp(CvWStringBuffer &szBuffer, const
 			{
 				if (bNewLine)
 				{
-					szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
 				}
 				szTempBuffer += CvWString::format(L"%s%s%s%d%s%c",
 					szStart.GetCString(),
@@ -16509,7 +16509,7 @@ bool CvGameTextMgr::setResumableCommerceChangeHelp(CvWStringBuffer &szBuffer, co
 			{
 				if (bNewLine)
 				{
-					szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
 				}
 				szTempBuffer += CvWString::format(L"%s%s%s%d%s%c", szStart.GetCString(), szSpace.GetCString(), ((piCommerceChange[iI] > 0) ? L"+" : L""), piCommerceChange[iI], ((bPercent) ? L"%" : L""), GC.getCommerceInfo((CommerceTypes) iI).getChar());
 			}
@@ -16557,7 +16557,7 @@ bool CvGameTextMgr::setResumableCommerceTimes100ChangeHelp(CvWStringBuffer &szBu
 			{
 				if (bNewLine)
 				{
-					szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
 				}
 				szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
 				bStarted = true;
@@ -16623,7 +16623,7 @@ bool CvGameTextMgr::setResumableValueChangeHelp(CvWStringBuffer &szBuffer, const
 		{
 			if (bNewLine)
 			{
-				szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+				szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
 			}
 			szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
 		}
@@ -16656,7 +16656,7 @@ bool CvGameTextMgr::setResumableValueTimes100ChangeHelp(CvWStringBuffer &szBuffe
 		{
 			if (bNewLine)
 			{
-				szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+				szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
 			}
 			szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
 		}
@@ -16701,7 +16701,7 @@ bool CvGameTextMgr::setResumableValueTimes10ChangeHelp(CvWStringBuffer &szBuffer
 		{
 			if (bNewLine)
 			{
-				szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+				szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
 			}
 			szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
 		}
@@ -16757,11 +16757,11 @@ void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, b
 		// (they are displayed beside the name of the bonus when outside of the civilopedia.)
 		if (iHappiness != 0)
 		{
-			szBuffer.append(CvWString::format(L"\n%c+%d%c", gDLL->getSymbolID(BULLET_CHAR), abs(iHappiness), iHappiness > 0 ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)));
+			szBuffer.append(CvWString::format(L"\n%c\240\240+%d%c", BULLET_POINT, abs(iHappiness), iHappiness > 0 ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)));
 		}
 		if (iHealth != 0)
 		{
-			szBuffer.append(CvWString::format(L"\n%c+%d%c", gDLL->getSymbolID(BULLET_CHAR), abs(iHealth), iHealth > 0 ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)));
+			szBuffer.append(CvWString::format(L"\n%c\240\240+%d%c", BULLET_POINT, abs(iHealth), iHealth > 0 ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)));
 		}
 	}
 	else
@@ -18214,7 +18214,7 @@ void CvGameTextMgr::buildYieldChangeString(CvWStringBuffer &szBuffer, TechTypes 
 		}
 		else
 		{
-			szTempBuffer.Format(L"%c<link=%s>%s</link>", gDLL->getSymbolID(BULLET_CHAR), CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
+			szTempBuffer.Format(L"%c\240\240<link=%s>%s</link>", BULLET_POINT, CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
 		}
 
 		setYieldChangeHelp(szBuffer, szTempBuffer, L": ", L"", kImprovement.getTechYieldChangesArray(eTech), false, bList);
@@ -18248,7 +18248,7 @@ void CvGameTextMgr::buildIrrigatedYieldChangeString( CvWStringBuffer& szBuffer, 
 		}
 		else
 		{
-			szTempBuffer.Format(L"%c<link=%s>%s</link>", gDLL->getSymbolID(BULLET_CHAR), CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
+			szTempBuffer.Format(L"%c\240\240<link=%s>%s</link>", BULLET_POINT, CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
 		}
 
 		setYieldChangeHelp(szBuffer, szTempBuffer, L": ", gDLL->getText("TXT_KEY_MISC_WITH_IRRIGATION_QUALIFIER").c_str(), kImprovement.getTechIrrigatedYieldChangeArray(eTech), false, bList);
@@ -20932,7 +20932,7 @@ void CvGameTextMgr::getActiveDealsString(CvWStringBuffer &szBuffer, PlayerTypes 
 			|| (pDeal->getFirstPlayer() == eOtherPlayer && pDeal->getSecondPlayer() == eThisPlayer))
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(BULLET_CHAR)));
+			szBuffer.append(CvWString::format(L"%c\240\240", BULLET_POINT));
 			getDealString(szBuffer, *pDeal, eThisPlayer);
 		}
 		pDeal = GC.getGameINLINE().nextDeal(&iIndex);
@@ -21043,7 +21043,7 @@ void CvGameTextMgr::buildHintsList(CvWStringBuffer& szBuffer)
 {
 	for (int i = 0; i < GC.getNumHints(); i++)
 	{
-		szBuffer.append(CvWString::format(L"%c%s", gDLL->getSymbolID(BULLET_CHAR), GC.getHints(i).getText()));
+		szBuffer.append(CvWString::format(L"%c\240\240%s", BULLET_POINT, GC.getHints(i).getText()));
 		szBuffer.append(NEWLINE);
 		szBuffer.append(NEWLINE);
 	}

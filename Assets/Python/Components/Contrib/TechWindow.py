@@ -1,12 +1,13 @@
 ## TechWindow
 ##
-## Originally by SirRethcir: Techanzeige hinzugefügt
+## Originally by SirRethcir: Techanzeige hinzugefï¿½gt
 ## Enhanced by Roamty, Caesium, Guarav
 ##
 ## Copyright (c) 2008 The BUG Mod.
 
 from CvPythonExtensions import *
 import CvUtil
+import RIUIScale
 
 # BUG - Options - end
 import BugCore
@@ -31,7 +32,7 @@ class CvTechSplashScreen:
 		
 		self.X_SCREEN = 205
 		self.Y_SCREEN = 27
-		self.W_SCREEN = 1024
+		self.W_SCREEN = RIUIScale.scaleUp(1024)   # MOD - RI - UI scaling: tech splash width scales with the font
 		self.H_SCREEN = 768
 		self.Z_BACKGROUND = -1.1
 		self.Z_CONTROLS = self.Z_BACKGROUND - 0.2
@@ -44,9 +45,9 @@ class CvTechSplashScreen:
 		
 		self.iMarginSpace = 15
 		
-		self.X_MAIN_PANEL = 205
+		self.X_MAIN_PANEL = RIUIScale.scaleUp(205)
 		self.Y_MAIN_PANEL = 55
-		self.W_MAIN_PANEL = 620
+		self.W_MAIN_PANEL = RIUIScale.scaleUp(620)
 		self.H_MAIN_PANEL = 585#545
 		
 		# Upper Panel
@@ -71,10 +72,25 @@ class CvTechSplashScreen:
 		
 		self.X_QUOTE = self.X_UPPER_PANEL + self.W_ICON_PANEL + (self.iMarginSpace * 2)
 		self.Y_QUOTE = self.Y_UPPER_PANEL + self.iMarginSpace + 36
-		self.W_QUOTE = 400
+		self.W_QUOTE = self.W_MAIN_PANEL - 220   # MOD - RI - UI scaling: quote fills the widened panel (400 at Normal)
 		self.H_QUOTE = self.H_UPPER_PANEL - (self.iMarginSpace * 2) - 38
+		# MOD - RI - UI scaling: raise headings at Large/XL (5px L, 10px XL)
+		self.iHeadUp = 0
+		self.iSpecTextX = 0
+		self.iSpecTextY = 0
+		self.iExitUp = 0
+		if RIUIScale.getFontIndex() == 2:
+			self.iHeadUp = 5
+			self.iSpecTextX = 2
+			self.iSpecTextY = 2
+			self.iExitUp = 20
+		elif RIUIScale.getFontIndex() >= 3:
+			self.iHeadUp = 10
+			self.iSpecTextX = 4
+			self.iSpecTextY = 5
+			self.iExitUp = 20
 		
-#---Geändert START - siehe original Datei -----------------		
+#---Geï¿½ndert START - siehe original Datei -----------------		
 		# Lower Panel
 		
 		self.X_LOWER_PANEL = self.X_MAIN_PANEL + self.iMarginSpace
@@ -100,14 +116,14 @@ class CvTechSplashScreen:
 		self.W_ALLOWS_PANEL = self.W_LOWER_PANEL/2 - (self.iMarginSpace)
 		self.Y_ALLOWS_PANEL2 = self.Y_SPECIAL_PANEL + self.H_ALLOWS_PANEL + self.H_ALLOWS_SPACE
 		self.Y_ALLOWS_PANEL3 = self.Y_SPECIAL_PANEL + 2 * (self.H_ALLOWS_PANEL + self.H_ALLOWS_SPACE)
-#---Geändert ENDE ------------------------------------------
+#---Geï¿½ndert ENDE ------------------------------------------
 		
 		# Contents
 		
 		self.X_EXIT = self.X_MAIN_PANEL + (self.W_MAIN_PANEL / 2) - 55
-		self.Y_EXIT = self.Y_MAIN_PANEL + self.H_MAIN_PANEL - 45
+		self.Y_EXIT = self.Y_MAIN_PANEL + self.H_MAIN_PANEL - 45 - self.iExitUp
 		self.W_EXIT = 120
-		self.H_EXIT = 30	
+		self.H_EXIT = RIUIScale.scaleUp(30)	
 		
 	def interfaceScreen(self, iTech):
 		
@@ -171,13 +187,13 @@ class CvTechSplashScreen:
 				self.X_SPECIAL_PANEL+self.iMarginSpace, self.Y_SPECIAL_PANEL, self.W_SPECIAL_PANEL-(self.iMarginSpace * 2), self.H_SPECIAL_PANEL, PanelStyles.PANEL_STYLE_IN )
 		screen.setStyle(szSpecialPanel, "Panel_Black25_Style")
 		
-#---Eingefügt START - kann komplett gelöscht werden-----------------
+#---Eingefï¿½gt START - kann komplett gelï¿½scht werden-----------------
 		# Allows PanelSIR
 		panelNameSIR = "SIR"
 		screen.addPanel( panelNameSIR, "", "", false, true,
                                  self.X_ALLOWS_PANELSIR+self.iMarginSpace, self.Y_ALLOWS_PANELSIR, self.W_ALLOWS_PANELSIR-(self.iMarginSpace * 2), self.H_ALLOWS_PANELSIR, PanelStyles.PANEL_STYLE_IN )
 		screen.setStyle(panelNameSIR, "Panel_Black25_Style")
-#---Eingefügt ENDE -------------------------------------------------
+#---Eingefï¿½gt ENDE -------------------------------------------------
 
 		# Allows Panel
 		panelName = self.getNextWidgetName()
@@ -185,7 +201,7 @@ class CvTechSplashScreen:
                                  self.X_ALLOWS_PANEL+self.iMarginSpace, self.Y_ALLOWS_PANEL, self.W_ALLOWS_PANEL-(self.iMarginSpace * 2), self.H_ALLOWS_PANEL, PanelStyles.PANEL_STYLE_IN )
 		screen.setStyle(panelName, "Panel_Black25_Style")
 		
-#---Eingefügt START - kann komplett gelöscht werden-----------------
+#---Eingefï¿½gt START - kann komplett gelï¿½scht werden-----------------
 		# Allows Panel2
 		panelName2 = "SIR2"
 		screen.addPanel( panelName2, "", "", false, true,
@@ -197,14 +213,14 @@ class CvTechSplashScreen:
 		screen.addPanel( panelName3, "", "", false, true,
                                  self.X_ALLOWS_PANEL+self.iMarginSpace, self.Y_ALLOWS_PANEL3, self.W_ALLOWS_PANEL-(self.iMarginSpace * 2), self.H_ALLOWS_PANEL, PanelStyles.PANEL_STYLE_IN )
 		screen.setStyle(panelName3, "Panel_Black25_Style")
-#---Eingefügt ENDE -------------------------------------------------
+#---Eingefï¿½gt ENDE -------------------------------------------------
 
 		# Add Contents
 		
 		# Title
 		szTech = techInfo.getDescription()
 		screen.setLabel(self.getNextWidgetName(), "Background", u"<font=4>" + szTech.upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY,
-			self.X_TITLE, self.Y_TITLE, self.Z_CONTROLS, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			self.X_TITLE, self.Y_TITLE - self.iHeadUp, self.Z_CONTROLS, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		
 		# Tech Icon
 		screen.addDDSGFC(self.getNextWidgetName(), techInfo.getButton(), self.X_ICON, self.Y_ICON, self.W_ICON, self.H_ICON, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, self.iTech, -1 )
@@ -223,19 +239,19 @@ class CvTechSplashScreen:
 		szSpecialTitle = u"<font=3b>" + localText.getText("TXT_KEY_PEDIA_SPECIAL_ABILITIES", ()) + u"</font>"
 		szSpecialTitleWidget = "SpecialTitle"
 		screen.setText(szSpecialTitleWidget, "", szSpecialTitle, CvUtil.FONT_LEFT_JUSTIFY,
-			       self.X_SPECIAL_PANEL+self.iMarginSpace, self.Y_SPECIAL_PANEL - 20, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			       self.X_SPECIAL_PANEL+self.iMarginSpace, self.Y_SPECIAL_PANEL - 20 - self.iHeadUp, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		
 		listName = self.getNextWidgetName()
 		
 		szSpecialText = CyGameTextMgr().getTechHelp(self.iTech, True, False, False, True, -1)[1:]
-		screen.addMultilineText(listName, szSpecialText, self.X_SPECIAL_PANEL+10, self.Y_SPECIAL_PANEL+5, self.W_SPECIAL_PANEL-20, self.H_SPECIAL_PANEL-20, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
+		screen.addMultilineText(listName, szSpecialText, self.X_SPECIAL_PANEL+10+self.iSpecTextX, self.Y_SPECIAL_PANEL+5, self.W_SPECIAL_PANEL-20, self.H_SPECIAL_PANEL-20, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
 		
-#---Eingefügt START - kann komplett gelöscht werden --------------
+#---Eingefï¿½gt START - kann komplett gelï¿½scht werden --------------
 		# Allows -> LeadsTo
 		szAllowsTitleDescSIR = u"<font=3b>" + localText.getText("TXT_KEY_PEDIA_LEADS_TO", ()) + ":" + u"</font>"
 		szAllowsTitleWidgetSIR = "AllowsTitleSIR"
 		screen.setText(szAllowsTitleWidgetSIR, "", szAllowsTitleDescSIR, CvUtil.FONT_LEFT_JUSTIFY,
-			       self.X_ALLOWS_PANELSIR+self.iMarginSpace, self.Y_ALLOWS_PANELSIR - 20, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			       self.X_ALLOWS_PANELSIR+self.iMarginSpace, self.Y_ALLOWS_PANELSIR - 20 - self.iHeadUp, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		for j in range(gc.getNumTechInfos()):
 			for k in range(gc.getDefineINT("NUM_OR_TECH_PREREQS")):
@@ -246,19 +262,19 @@ class CvTechSplashScreen:
 				iPrereq = gc.getTechInfo(j).getPrereqAndTechs(k)
 				if (iPrereq == self.iTech):
         				screen.attachImageButton( panelNameSIR, "", gc.getTechInfo(j).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM, WidgetTypes.WIDGET_PEDIA_JUMP_TO_DERIVED_TECH, j, self.iTech, False )
-#---Eingefügt ENDE ------------------------------------------------
+#---Eingefï¿½gt ENDE ------------------------------------------------
 		
                 # Allows
 		# szAllowsTitleDesc = u"<font=3b>" + localText.getText("TXT_KEY_PEDIA_ALLOWS", ()) + ":" + u"</font>"
 		# szAllowsTitleWidget = "AllowsTitle"
 		# screen.setText(szAllowsTitleWidget, "", szAllowsTitleDesc, CvUtil.FONT_LEFT_JUSTIFY,
-		# 	       self.X_ALLOWS_PANEL+self.iMarginSpace, self.Y_ALLOWS_PANEL - 20, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		# 	       self.X_ALLOWS_PANEL+self.iMarginSpace, self.Y_ALLOWS_PANEL - 20 - self.iHeadUp, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		
 		# Units Enabled
 		szUnitsTitleDesc = u"<font=3b>" + localText.getText("TXT_KEY_PEDIA_UNITS_ENABLED", ()) + ":" + u"</font>"
 		szUnitsTitleWidget = "UnitsTitle"
 		screen.setText(szUnitsTitleWidget, "", szUnitsTitleDesc, CvUtil.FONT_LEFT_JUSTIFY,
-			       self.X_ALLOWS_PANEL + self.iMarginSpace, self.Y_ALLOWS_PANEL - 20, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			       self.X_ALLOWS_PANEL + self.iMarginSpace, self.Y_ALLOWS_PANEL - 20 - self.iHeadUp, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		for j in range( gc.getNumUnitClassInfos() ):
 			eLoopUnit = gc.getCivilizationInfo(gc.getGame().getActiveCivilizationType()).getCivilizationUnits(j)
@@ -271,7 +287,7 @@ class CvTechSplashScreen:
 		szBuildingsTitleDesc = u"<font=3b>" + localText.getText("TXT_KEY_PEDIA_BUILDINGS_ENABLED", ()) + ":" + u"</font>"
 		szBuildingsTitleWidget = "BuildingsTitle"
 		screen.setText(szBuildingsTitleWidget, "", szBuildingsTitleDesc, CvUtil.FONT_LEFT_JUSTIFY,
-			       self.X_ALLOWS_PANEL + self.iMarginSpace, self.Y_ALLOWS_PANEL2 - 20, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			       self.X_ALLOWS_PANEL + self.iMarginSpace, self.Y_ALLOWS_PANEL2 - 20 - self.iHeadUp, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		for j in range(gc.getNumBuildingClassInfos()):
 			bTechFound = 0
@@ -285,7 +301,7 @@ class CvTechSplashScreen:
 		szImprovesTitleDesc = u"<font=3b>" + localText.getText("TXT_KEY_PEDIA_CATEGORY_IMPROVEMENT", ()) + ":" + u"</font>"
 		szImprovesTitleWidget = "ImprovesTitle"
 		screen.setText(szImprovesTitleWidget, "", szImprovesTitleDesc, CvUtil.FONT_LEFT_JUSTIFY,
-			       self.X_ALLOWS_PANEL + self.iMarginSpace, self.Y_ALLOWS_PANEL3 - 20, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			       self.X_ALLOWS_PANEL + self.iMarginSpace, self.Y_ALLOWS_PANEL3 - 20 - self.iHeadUp, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		for j in range(gc.getNumProjectInfos()):
 			bTechFound = 0
@@ -298,7 +314,7 @@ class CvTechSplashScreen:
 				screen.attachImageButton( panelName3, "", gc.getPromotionInfo(j).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM,
 							  WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROMOTION, j, 1, False )
 		
-#---Eingefügt START - kann komplett gelöscht werden --------------
+#---Eingefï¿½gt START - kann komplett gelï¿½scht werden --------------
         # Improvements
 		# MOD - START - Unique Improvements
 		kCivilization = gc.getCivilizationInfo(CyGame().getActiveCivilizationType())
@@ -335,7 +351,7 @@ class CvTechSplashScreen:
 			if (gc.getCivicInfo(j).getTechPrereq() == self.iTech):
 				screen.attachImageButton( panelName3, "", gc.getCivicInfo(j).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM,
 							  WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, j, 1, False )
-#---Eingefügt ENDE ------------------------------------------------		
+#---Eingefï¿½gt ENDE ------------------------------------------------		
 
 	# returns a unique ID for a widget in this screen
 	def getNextWidgetName(self):

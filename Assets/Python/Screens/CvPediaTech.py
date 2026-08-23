@@ -319,7 +319,7 @@ class CvPediaTech(CvPediaPage.CvPediaPage):
 		screen.addPanel( self.record(self.SPECIAL_PANEL_ID), localText.getText("TXT_KEY_PEDIA_SPECIAL_ABILITIES", ()), "", true, false, self.SPECIAL_PANEL_X, self.SPECIAL_PANEL_Y, self.SPECIAL_PANEL_W, self.SPECIAL_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50 )
 
 		szSpecialText = CyGameTextMgr().getTechHelp(self.eTech, True, False, False, False, -1)[1:]
-		screen.addMultilineText(self.record(self.SPECIAL_TEXT_ID), szSpecialText, self.SPECIAL_PANEL_X+5, self.SPECIAL_PANEL_Y+30, self.SPECIAL_PANEL_W-35, self.SPECIAL_PANEL_H-10, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+		screen.addMultilineText(self.record(self.SPECIAL_TEXT_ID), szSpecialText, self.SPECIAL_PANEL_X+5, self.SPECIAL_PANEL_Y+38, self.SPECIAL_PANEL_W-35, self.SPECIAL_PANEL_H-18, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 	"""
 
 	def drawQuote(self, screen, info):

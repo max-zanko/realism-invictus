@@ -93,7 +93,10 @@ with GFC_Control
 			GRectMargin .HudStat_Margin					=	GRectMargin(8,24,0,8);
 			// MOD - RI - UI scaling: main-menu popup window min size (ref'd by Window_MainMenu_Style in Civ4Theme_Window.thm). Per-font height so ONLY the menu grows; 64 = stock at Small/Normal (identity). Width stays 168.
 			GSize .Window_MainMenu_DefaultMin			=	GSize(168,64);
+			GSize .Window_Popup_DefaultMin			=	GSize(168,64);   // MOD - RI - UI scaling: per-font min WIDTH for all button-popups (168 = Small/Normal identity); ref by Window_Popup_Style in Civ4Theme_Window.thm.
 			GSize .Table_Header_Cell				= GSize(22,18);   // MOD - RI - UI scaling: table column-header height, scales with the font like rows (ref by Civ4Theme_Table.thm); 22 at Normal.
+			GSize .Button_Default				= GSize(64,31);
+			GSize .ComboBox_Default			= GSize(96,31);   // MOD - RI - UI scaling: dropdown/combobox height = button height (ref by Civ4Theme_ComboBox.thm)   // MOD - RI - UI scaling: default button min height, scales with the font (ref by Civ4Theme_Button.thm); 31 at Normal/Small.
 			}
 		}										
 													

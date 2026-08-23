@@ -48,6 +48,7 @@ import IDW
 import AheadOfTime
 ## Ahead of time tech penalty ##
 import Consts as con
+import RIUIScale
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -268,6 +269,7 @@ class CvEventManager:
 			theKey=int(key)
 			
 			CvCameraControls.g_CameraControls.handleInput( theKey )
+			
 			
 ## Platy Helpers ##
 			if self.bCtrl and theKey == int(InputTypes.KB_F1):
@@ -1826,9 +1828,14 @@ class CvEventManager:
 				
 	def __eventEditCityNameBegin(self, city, bRename):
 		popup = PyPopup.PyPopup(CvUtil.EventEditCityName, EventContextTypes.EVENTCONTEXT_ALL)
+		iCityH = 276   # MOD - RI - UI scaling: per-font city-name height (XL keeps the stretched body; L has no gap so it packs shorter)
+		if RIUIScale.getFontIndex() == 2:
+			iCityH = 200
+		popup.scaleForFont(400, 191, iFixedH=iCityH)
 		popup.setUserData((city.getID(), bRename, CyGame().getActivePlayer()))
 		popup.setHeaderString(localText.getText("TXT_KEY_NAME_CITY", ()))
-		popup.setBodyString(localText.getText("TXT_KEY_SETTLE_NEW_CITY_NAME", ()))
+		if not RIUIScale.isLarge():
+			popup.setBodyString(localText.getText("TXT_KEY_SETTLE_NEW_CITY_NAME", ()))   # MOD - RI - UI scaling: label at Small/Normal (stock); off at Large/XL (setBodyString stretches the frame)
 		## Dynamic City Naming ##
 		name = city.getName()
 		#name = name.decode('utf-8')
@@ -1890,6 +1897,7 @@ class CvEventManager:
 		popup.setUserData((pUnit.getID(),))
 		popup.setBodyString(localText.getText("TXT_KEY_RENAME_UNIT", ()))
 		popup.createEditBox(pUnit.getNameNoDesc())
+		popup.scaleForFont(400, 175)   # MOD - RI - UI scaling: font-adaptive resize+reposition (no-op at Small/Normal)
 		popup.launch()
 
 	def __eventEditUnitNameApply(self, playerID, userData, popupReturn):	

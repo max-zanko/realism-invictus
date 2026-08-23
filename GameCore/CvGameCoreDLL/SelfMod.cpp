@@ -22,6 +22,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bWASDScrollPatched(false)
 	, m_bTableRowHeightPatched(false)
 	, m_pToolTipWidthOperand(NULL)
+	, m_pPopupXMarginOperand(NULL)
 {
 }
 
@@ -1631,6 +1632,55 @@ void Civ4BeyondSwordMods::setPlotHelpWidth(int iCharUnits)
 }
 
 
+// MOD - START - RI - UI scaling: per-font popup right-margin (widened button-popups)
+/*	The in-game button-popups are right-justified by the EXE as X = screenWidth - popupWidth
+	- 0x14 (the SUB EAX,0x14 feeding the popup setPosition). When a popup is widened for a
+	larger UI font (theme Window_Popup_Style min), the EXE still positions using the pre-min
+	width, so the extra pixels overflow the right edge. Compensate by enlarging the 20px margin
+	by the same per-font delta (+0/+0/+50/+100), shifting X left so the wider popup stays on
+	screen. Normal/Small write 0x14 (identity). Cached-once + live via refreshPlotHelp(), like
+	the plot-help/tooltip width patches; reuses the PlotHelpWidthWrite byte-operand writer. */
+void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
+{
+	byte const iNewVal = static_cast<byte>(std::max(20, std::min(iMarginPx, 127)));
+	if (m_pPopupXMarginOperand == NULL)
+	{
+		// Site: PUSH 0x4B; SUB EAX,0x14; PUSH EAX; MOV ESI,EBP; CALL <setPos>. The 9-byte run
+		// 6A 4B 83 E8 14 50 8B F5 E8 is identical in both EXE variants (only the address + the
+		// screen-width global differ): V1 = GoG/non-Steam, V2 = Steam. Match the whole run so the
+		// common 0x14 immediate can never bind the wrong site.
+		uint const aInstrAddresses[] = { 0x0057B92B, 0x0057C9EB }; // SUB EAX,0x14 (V1, V2)
+		for (int i = 0; i < ARRAYSIZE(aInstrAddresses); i++)
+		{
+			byte* p = reinterpret_cast<byte*>(aInstrAddresses[i]);
+			if (isReadableMem(p - 2, 9) &&
+				p[-2] == 0x6A && p[-1] == 0x4B &&               // PUSH 0x4B
+				p[0] == 0x83 && p[1] == 0xE8 && p[2] == 0x14 && // SUB EAX,0x14
+				p[3] == 0x50 && p[4] == 0x8B && p[5] == 0xF5 && p[6] == 0xE8) // PUSH EAX; MOV ESI,EBP; CALL
+			{
+				m_pPopupXMarginOperand = p + 2; // the 0x14 immediate
+				break;
+			}
+		}
+		if (m_pPopupXMarginOperand == NULL)
+		{
+			gDLL->logMsg("SelfMod.log",
+				"setPopupXMargin: could not locate SUB EAX,0x14 site (unknown EXE?); skipped");
+			return;
+		}
+	}
+	if (*m_pPopupXMarginOperand == iNewVal)
+		return;
+	PlotHelpWidthWrite patch(m_pPopupXMarginOperand, iNewVal);
+	patch.apply();
+	char szMsg[128];
+	sprintf(szMsg, "setPopupXMargin: operand -> 0x%02X (%dpx) at 0x%p",
+			iNewVal, iNewVal, m_pPopupXMarginOperand);
+	gDLL->logMsg("SelfMod.log", szMsg);
+}
+// MOD - END - RI
+
+
 /*	Parses a strictly-numeric positive integer from a plot-help BUG option
 	string, returning iEngineDefault for any "nonsense" input — empty,
 	non-digit characters, leading/trailing junk, a non-positive value, or an
@@ -1697,6 +1747,16 @@ void Civ4BeyondSwordMods::refreshPlotHelp()
 		the option directly). refreshPlotHelp() runs on the screen-dims hook and on
 		setUIFlagKey(), so flipping the checkbox applies without a restart. */
 	g_bWASDScrollEnabled = getBugOptionBOOL("MainInterface__WASDScroll", true);
+
+	// MOD - RI - UI scaling: per-font popup right-margin. Widened button-popups (theme
+	// Window_Popup_Style min: +0/+0/+50/+100 px at Small/Normal/Large/XL) would overflow the
+	// right screen edge because the EXE right-justifies with the pre-min width; enlarge the 20px
+	// margin by the same delta to shift them left. Normal/Small = 20 (identity).
+	static int const aPopupXShift[4] = { 0, 0, 50, 100 }; // Small, Normal, Large, XL
+	int iPopupFont = getBugOptionINT("RIUISCALE__FontSize", 1);
+	if (iPopupFont < 0 || iPopupFont > 3)
+		iPopupFont = 1;
+	setPopupXMargin(20 + aPopupXShift[iPopupFont]);
 }
 
 
