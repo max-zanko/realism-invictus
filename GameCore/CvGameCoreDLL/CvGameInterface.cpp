@@ -3168,6 +3168,7 @@ void CvGame::setScreenDimensions(int iWidth, int iHeight)
 			smc::BtS_EXE.patchBridgeRouteType();
 			smc::BtS_EXE.patchWASDScroll();
 			smc::BtS_EXE.patchTableRowHeight(); // MOD - RI - revive setTableRowHeight (row rescale)
+			smc::BtS_EXE.patchMessageBullet(); // MOD - RI - engine getSymbolID hook (message-bullet -> CP1252 0x95)
 			//smc::BtS_EXE.patchBuildingRenderLayer(); // disabled: L-System nodes don't share CvDLLEntity vtable
 			// A bit of witchcraft that fixes the interception animations broken by 3.18 BtS patch 
 		}

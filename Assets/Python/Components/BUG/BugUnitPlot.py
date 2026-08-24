@@ -36,8 +36,8 @@ class BupPanel:
 
 		self.screen = screen
 		iBupXL = 0
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the BUG plot list + its filter arrows right 50px to clear the widened lower-left panel (mirrors CvMainInterface)
-			iBupXL = 50
+		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the BUG plot list + its filter arrows right 90px to clear the widened lower-left panel (50 + the later +40 iWiden2 pass; mirrors CvMainInterface)
+			iBupXL = 90
 
 		# we scrapped the panel concept
 		# initially, the thought was to put everything on a single panel and then just show / hide

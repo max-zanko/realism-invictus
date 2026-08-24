@@ -65,6 +65,12 @@ public:
 	// globe grows with the enlarged setup window instead of letterboxing. Installs the hook
 	// only at Large/XL (Normal/Small leave the EXE untouched). Call once at XML post-load.
 	void patchWorldPickerSize();
+	// MOD - RI - message bullet: hooks the engine's CvDLLInterfaceIFaceBase::getSymbolID
+	// in the live interface vtable so the on-screen-message bullet (drawn by the EXE via
+	// getSymbolID(BULLET_CHAR), a path the DLL-side CvGame::getSymbolID kill switch can't
+	// reach) returns the CP1252 bullet 0x95 at normal text height instead of the tall
+	// gamefont glyph. One-shot; call from setScreenDimensions (interface must be live).
+	void patchMessageBullet();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
@@ -96,6 +102,7 @@ private:
 	unsigned char* m_pPopupXMarginOperand; // cached SUB EAX,0x14 popup right-margin operand (NULL until located)
 	unsigned char* m_pSetupSizeWidthOperand; // cached setup-screen getSize width imm32 (NULL until located; height = +7)
 	bool m_bWorldPickerPatched; // world-picker (globe) size detour installed (one-shot)
+	bool m_bMessageBulletPatched; // engine getSymbolID vtable hook installed (one-shot)
 };
 
 namespace smc

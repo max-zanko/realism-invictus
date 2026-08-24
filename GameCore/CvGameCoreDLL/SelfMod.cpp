@@ -25,6 +25,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_pPopupXMarginOperand(NULL)
 	, m_pSetupSizeWidthOperand(NULL)
 	, m_bWorldPickerPatched(false)
+	, m_bMessageBulletPatched(false)
 {
 }
 
@@ -1932,6 +1933,128 @@ void Civ4BeyondSwordMods::patchWorldPickerSize()
 	g_iWorldPickerSizeNum = aWorldPickerNum[iFont];
 	WorldPickerSizePatch patch;
 	patch.apply();
+}
+// MOD - END - RI
+
+
+// MOD - START - RI - message bullet (engine symbol-char table patch)
+/*	The engine's on-screen-message renderer draws each message's leading bullet as the
+	gamefont char for the BULLET_CHAR symbol. Neither the DLL CvGame::getSymbolID kill switch,
+	a vtable-slot-33 swap, NOR a body detour of the engine getSymbolID (0x004D8970) changed it
+	(all confirmed in-game) - so the renderer never calls getSymbolID at all; it reads the
+	engine's symbol->char table directly. So we patch the TABLE ENTRY itself: set
+	symbolChar[BULLET_CHAR] = 0x95 (CP1252 bullet). That entry is the single choke point every
+	reader shares - getSymbolID, the message renderer, everything - so all bullets become the
+	normal-height CP1252 glyph regardless of which code path draws them.
+
+	getSymbolID (leaf at 0x004D8970 on V1) reveals the table chain:
+		P = FUN_00411d50();  S = *(P+0x138);  table = *(S+4);  return table[iSymbol];
+	FUN_00411d50's address is read at runtime from getSymbolID's own relative CALL (so it is
+	variant-agnostic), then called to walk the chain to &table[BULLET_CHAR]. Sanity check:
+	table[BULLET_CHAR] must equal getSymbolID(BULLET_CHAR) before the one-DWORD write, which
+	guards against a wrong chain. getSymbolID is virtual slot 33 (0-based) on
+	CvDLLInterfaceIFaceBase - count the pure virtuals in CvDLLInterfaceIFaceBase.h. */
+static int const kIFaceGetSymbolIDSlot = 33;
+typedef DWORD (__cdecl* GetSymbolTableOwnerFn)(); // FUN_00411d50: no args, returns P in EAX
+
+class MessageBulletPatch : RuntimePatch
+{
+public:
+	MessageBulletPatch() : m_bInstalled(false) {}
+	bool m_bInstalled;
+	void apply() // override
+	{
+		CvDLLInterfaceIFaceBase* pIFace = gDLL->getInterfaceIFace();
+		if (pIFace == NULL)
+			return; // interface not up yet; caller retries on a later setScreenDimensions
+		// Sanity: a known symbol must resolve to a gamefont-range char (>0xFF) first.
+		int const iProbe = pIFace->getSymbolID(HAPPY_CHAR);
+		if (iProbe <= 0xFF)
+		{
+			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: getSymbolID probe out of range; skipped");
+			return;
+		}
+		int const iBullet = pIFace->getSymbolID(BULLET_CHAR);
+		if (iBullet <= 0xFF)
+		{
+			m_bInstalled = true; // already patched (table[BULLET] already 0x95)
+			return;
+		}
+		void** const vt = *reinterpret_cast<void***>(pIFace);
+		if (!isReadableMem(vt + kIFaceGetSymbolIDSlot, sizeof(void*)))
+		{
+			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: vtable slot unreadable; skipped");
+			return;
+		}
+		byte* const pFn = reinterpret_cast<byte*>(vt[kIFaceGetSymbolIDSlot]);
+		// getSymbolID entry: PUSH ESI (0x56) ; CALL rel32 (0xE8 ..) to the table-owner getter.
+		if (!isReadableMem(pFn, 6) || pFn[0] != 0x56 || pFn[1] != 0xE8)
+		{
+			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: getSymbolID prologue unexpected; skipped");
+			return;
+		}
+		// Absolute target of that CALL (E8 at pFn+1; its next instr is at pFn+6) = FUN_00411d50.
+		DWORD const uiOwnerGetter = reinterpret_cast<DWORD>(pFn + 6)
+			+ *reinterpret_cast<INT32*>(pFn + 2);
+		if (!isReadableMem(reinterpret_cast<void*>(uiOwnerGetter), 1))
+		{
+			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: table-owner getter unreadable; skipped");
+			return;
+		}
+		// Walk P -> S=*(P+0x138) -> table=*(S+4) -> &table[BULLET_CHAR].
+		DWORD const uiP = reinterpret_cast<GetSymbolTableOwnerFn>(uiOwnerGetter)();
+		if (!isReadableMem(reinterpret_cast<void*>(uiP + 0x138), 4))
+		{
+			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: P+0x138 unreadable; skipped");
+			return;
+		}
+		DWORD const uiS = *reinterpret_cast<DWORD*>(uiP + 0x138);
+		if (!isReadableMem(reinterpret_cast<void*>(uiS + 4), 4))
+		{
+			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: S+4 unreadable; skipped");
+			return;
+		}
+		DWORD const uiTable = *reinterpret_cast<DWORD*>(uiS + 4);
+		DWORD* const pEntry = reinterpret_cast<DWORD*>(uiTable + BULLET_CHAR * 4);
+		if (!isReadableMem(pEntry, 4))
+		{
+			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: table[BULLET] unreadable; skipped");
+			return;
+		}
+		if (static_cast<int>(*pEntry) != iBullet)
+		{
+			char szBad[160];
+			sprintf(szBad, "MessageBulletPatch: table[BULLET]=%d != getSymbolID=%d (bad chain); skipped",
+					(int)*pEntry, iBullet);
+			gDLL->logMsg("SelfMod.log", szBad);
+			return;
+		}
+		if (!unprotectPage(pEntry, 4))
+		{
+			gDLL->logMsg("SelfMod.log", "MessageBulletPatch: unprotectPage FAILED; skipped");
+			return;
+		}
+		*pEntry = 0x95; // CP1252 bullet, normal text path / normal line height
+		FlushInstructionCache(GetCurrentProcess(), pEntry, 4);
+		m_bInstalled = true;
+		char szMsg[192];
+		sprintf(szMsg, "MessageBulletPatch: symbol-table[BULLET_CHAR] 0x%p: %d -> 0x95 (probe=%d)",
+				(void*)pEntry, iBullet, iProbe);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+};
+
+/*	One-time patch of the engine symbol-char table. Requires a live interface
+	object, so it is driven from CvGame::setScreenDimensions; retries (stays un-latched)
+	until the interface is ready and the probe passes. */
+void Civ4BeyondSwordMods::patchMessageBullet()
+{
+	if (m_bMessageBulletPatched)
+		return;
+	MessageBulletPatch patch;
+	patch.apply();
+	if (patch.m_bInstalled)
+		m_bMessageBulletPatched = true;
 }
 // MOD - END - RI
 
