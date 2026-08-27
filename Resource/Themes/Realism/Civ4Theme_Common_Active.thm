@@ -67,7 +67,7 @@ with GFC_Control
 		with .Size
 		{
 			.ItemSpace							= 	2;
-			.ListItem							=	40;   // MOD - RI - UI scaling: table row height (Extra Large font); drives .CellHeight in Civ4Theme_Table.thm. Normal 24 / Small 20 / Large 32.
+			.ListItem							=	24;
 												
 			// Icons							
 			.IconLarge							=	48;
@@ -88,15 +88,16 @@ with GFC_Control
 			{			
 			GRectMargin .Layout_Thick_OuterMargin		=	GRectMargin(12,12,12,12);
 			GRectMargin .Layout_MainMenu_OuterMargin	=	GRectMargin(20,8,20,20);
-			// MOD - RI - UI scaling: lower-left HudStat panel header height (ref'd by Civ4Theme_HUD.thm).
-			// Extra Large preset: 40 to match the taller 40px table row so the highlight covers the first row.
-			GRectMargin .HudStat_Margin					=	GRectMargin(8,40,0,8);
+			// MOD - RI - UI scaling: lower-left HudStat panel header height (referenced by
+			// Panel_Game_HudStat_Style in Civ4Theme_HUD.thm). This preset is Normal: 24 = the
+			// standard table row height, so the highlight matches the first row.
+			GRectMargin .HudStat_Margin					=	GRectMargin(8,24,0,8);
 			// MOD - RI - UI scaling: main-menu popup window min size (ref'd by Window_MainMenu_Style in Civ4Theme_Window.thm). Per-font height so ONLY the menu grows; 64 = stock at Small/Normal (identity). Width stays 168.
-			GSize .Window_MainMenu_DefaultMin			=	GSize(400,600);   // MOD - RI - UI scaling: main-menu popup min. WIDTH 400 = matches where the SelfMod X-shift lands it (per-font HEIGHT for the button stack). 168 baseline at Small/Normal.
-			GSize .Window_Popup_DefaultMin			=	GSize(500,64);   // MOD - RI - UI scaling: per-font popup min WIDTH; paired with SelfMod setPopupXMargin (EXE right-margin) so the wider popup does not overflow. 168 = Small/Normal identity.
-			GSize .Table_Header_Cell				= GSize(22,37);   // MOD - RI - UI scaling: table column-header height, scales with the font like rows (ref by Civ4Theme_Table.thm); 22 at Normal.
-			GSize .Button_Default				= GSize(64,45);
-			GSize .ComboBox_Default			= GSize(96,45);   // MOD - RI - UI scaling: dropdown/combobox height = button height (ref by Civ4Theme_ComboBox.thm)   // MOD - RI - UI scaling: default button min height, scales with the font (ref by Civ4Theme_Button.thm); 31 at Normal/Small.
+			GSize .Window_MainMenu_DefaultMin			=	GSize(168,64);
+			GSize .Window_Popup_DefaultMin			=	GSize(168,64);   // MOD - RI - UI scaling: per-font min WIDTH for all button-popups (168 = Small/Normal identity); ref by Window_Popup_Style in Civ4Theme_Window.thm.
+			GSize .Table_Header_Cell				= GSize(22,22);   // MOD - RI - UI scaling: table column-header height, scales with the font like rows (ref by Civ4Theme_Table.thm); 22 at Normal.
+			GSize .Button_Default				= GSize(64,31);
+			GSize .ComboBox_Default			= GSize(96,31);   // MOD - RI - UI scaling: dropdown/combobox height = button height (ref by Civ4Theme_ComboBox.thm)   // MOD - RI - UI scaling: default button min height, scales with the font (ref by Civ4Theme_Button.thm); 31 at Normal/Small.
 			}
 		}										
 													
@@ -384,23 +385,23 @@ with GFC_Control
 //				GFont	.Size0_Italic			=	GFont("Segoe UI",		"Italic",		12, GFlags(GFontFeature, GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 //				GFont	.Size0_BoldItalic		=	GFont("Segoe UI",		"Bold Italic",	12, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 
-				GFont	.Size1_Normal			=	GFont("Segoe UI Semilight",		"Regular",		22, GFlags(GFontFeature, GFC_FONT_ALPHA), 0, GRectMargin(1));
-				GFont	.Size1_Bold				=	GFont("Segoe UI",		"Bold",			22, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ALPHA));
+				GFont	.Size1_Normal			=	GFont("Segoe UI Semilight",		"Regular",		14, GFlags(GFontFeature, GFC_FONT_ALPHA), 0, GRectMargin(1));
+				GFont	.Size1_Bold				=	GFont("Segoe UI",		"Bold",			12, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ALPHA));
 //				GFont	.Size1_Italic			=	GFont("Segoe UI",		"Italic",		12, GFlags(GFontFeature, GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 //				GFont	.Size1_BoldItalic		=	GFont("Segoe UI",		"Bold Italic",	11, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 
-				GFont	.Size2_Normal			=	GFont("Segoe UI Semilight",		"Regular",		24, GFlags(GFontFeature, GFC_FONT_ALPHA), 0, GRectMargin(1));
-				GFont	.Size2_Bold				=	GFont("Segoe UI Semilight",		"Bold",			24, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ALPHA), 0, GRectMargin(1));
-				GFont	.Size2_Italic			=	GFont("Segoe UI Semilight",		"Italic",		24, GFlags(GFontFeature, GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
+				GFont	.Size2_Normal			=	GFont("Segoe UI Semilight",		"Regular",		16, GFlags(GFontFeature, GFC_FONT_ALPHA), 0, GRectMargin(1));
+				GFont	.Size2_Bold				=	GFont("Segoe UI Semilight",		"Bold",			16, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ALPHA), 0, GRectMargin(1));
+				GFont	.Size2_Italic			=	GFont("Segoe UI Semilight",		"Italic",		16, GFlags(GFontFeature, GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 //				GFont	.Size2_BoldItalic		=	GFont("Segoe UI",		"Bold Italic",	12, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 
-				GFont	.Size3_Normal			=	GFont("Segoe UI Semilight",		"Regular",		26, GFlags(GFontFeature, GFC_FONT_ALPHA), 0, GRectMargin(1));
-				GFont	.Size3_Bold				=	GFont("Segoe UI Semilight",		"Bold",			26, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ALPHA), 0, GRectMargin(1));
-				GFont	.Size3_Italic			=	GFont("Segoe UI",		"Italic",		26, GFlags(GFontFeature, GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
-				GFont	.Size3_BoldItalic		=	GFont("Segoe UI",		"Bold Italic",	26, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
+				GFont	.Size3_Normal			=	GFont("Segoe UI Semilight",		"Regular",		18, GFlags(GFontFeature, GFC_FONT_ALPHA), 0, GRectMargin(1));
+				GFont	.Size3_Bold				=	GFont("Segoe UI Semilight",		"Bold",			18, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ALPHA), 0, GRectMargin(1));
+				GFont	.Size3_Italic			=	GFont("Segoe UI",		"Italic",		14, GFlags(GFontFeature, GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
+				GFont	.Size3_BoldItalic		=	GFont("Segoe UI",		"Bold Italic",	14, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 
-				GFont	.Size4_Normal			=	GFont("Segoe UI Semilight",		"Regular",		36, GFlags(GFontFeature, GFC_FONT_ALPHA));
-				GFont	.Size4_Bold				=	GFont("Segoe UI Semilight",		"Bold",			36, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ALPHA));
+				GFont	.Size4_Normal			=	GFont("Segoe UI Semilight",		"Regular",		24, GFlags(GFontFeature, GFC_FONT_ALPHA));
+				GFont	.Size4_Bold				=	GFont("Segoe UI Semilight",		"Bold",			24, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ALPHA));
 //				GFont	.Size4_Italic			=	GFont("Segoe UI",		"Italic",		22, GFlags(GFontFeature, GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 //				GFont	.Size4_BoldItalic		=	GFont("Segoe UI",		"Bold Italic",	22, GFlags(GFontFeature, GFC_FONT_BOLD,	GFC_FONT_ITALIC, GFC_FONT_ALPHA), 0, GRectMargin(1));
 			}

@@ -162,9 +162,35 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 	# MOD - END - RI - Pedia model selection
 
 	def calculateLayout(self):
+		# MOD - RI - UI scaling (Large/XL only; Normal/Small stay identity):
+		#  - iColGrow widens the left column (Requires / Special abilities / Promotions); the right
+		#    column (3D render / Upgrades to / History) derives off COLUMN1_W and the synopsis' right
+		#    edge, so it shifts + shrinks to match.
+		#  - iSpecialDrop grows the Special abilities panel downward; Promotions below it is computed
+		#    from SPECIAL_PANEL_H, so it moves down and shrinks to match, bottom staying pinned.
+		#  - iSynGrow grows the synopsis (and the 3D render beside it) taller; see below.
+		iColGrow = 0
+		iSpecialDrop = 0
+		iSynGrow = 0
+		iFont = RIUIScale.getFontIndex()
+		if iFont == 2:
+			iColGrow = 85
+			iSpecialDrop = 10
+			iSynGrow = 25
+		elif iFont >= 3:
+			iColGrow = 170
+			iSpecialDrop = 20
+			iSynGrow = 50
+
 		self.calculateTitleLayout()
-		self.calculateTwoColumnLayout(433, 0)
+		self.calculateTwoColumnLayout(433 + iColGrow, 0)
 		self.calculateSynopsisLayout(self.COLUMN1_W)
+		# Grow the synopsis taller at Large/XL AND grow the stats text field inside it by the same
+		# amount (the field's final height is set in calculateModelSelectLayout, which reads iSynGrow).
+		# The 3D render height = synopsis height so it grows to match; the left-column panels below
+		# shift down. Runs before the animation + panel layout so all of them pick up the taller synopsis.
+		self.iSynGrow = iSynGrow
+		self.SYNOPSIS_PANEL_H = self.SYNOPSIS_PANEL_H + iSynGrow
 		self.calculateAnimationLayout(1.0)
 
 		self.PROMOTION_ICON_SIZE = 32
@@ -182,7 +208,7 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		self.SPECIAL_PANEL_X = self.COLUMN1_X
 		self.SPECIAL_PANEL_Y = self.REQUIRES_PANEL_Y + self.REQUIRES_PANEL_H + self.main.COMMON_MARGIN_H
 		self.SPECIAL_PANEL_W = self.COLUMN1_W
-		self.SPECIAL_PANEL_H = (self.main.PAGE_AREA_Y + self.main.PAGE_AREA_H - self.SPECIAL_PANEL_Y - self.main.COMMON_MARGIN_H) / 2
+		self.SPECIAL_PANEL_H = (self.main.PAGE_AREA_Y + self.main.PAGE_AREA_H - self.SPECIAL_PANEL_Y - self.main.COMMON_MARGIN_H) / 2 + iSpecialDrop
 		
 		self.CIVILOPEDIA_PANEL_X = self.COLUMN2_X
 		self.CIVILOPEDIA_PANEL_Y = self.UPGRADES_TO_PANEL_Y + self.UPGRADES_TO_PANEL_H + self.main.COMMON_MARGIN_H
@@ -225,9 +251,10 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		iRowY = iContentBottom + self.main.COMMON_MARGIN_H
 
 		if (iRowY + self.MODEL_SELECT_H + iPadding <= self.SYNOPSIS_PANEL_Y + self.SYNOPSIS_PANEL_H):
-			# Under the icon and stats block, in the panel's own spare height.
-			self.MODEL_SELECT_Y = iRowY
-			self.STATS_H = iRowY - self.main.COMMON_MARGIN_H - self.STATS_Y
+			# Under the icon and stats block, in the panel's own spare height. Grow the stats text field
+			# by iSynGrow into the taller synopsis and push the dropdown row down the same, keeping their gap.
+			self.MODEL_SELECT_Y = iRowY + getattr(self, "iSynGrow", 0)
+			self.STATS_H = iRowY - self.main.COMMON_MARGIN_H - self.STATS_Y + getattr(self, "iSynGrow", 0)
 			iBlockW = self.SYNOPSIS_PANEL_W - iPadding * 2
 			iX = self.SYNOPSIS_PANEL_X + iPadding
 		else:
@@ -601,7 +628,11 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 	def drawPromotions(self, screen):
 		screen.addPanel(self.record(self.PROMOTIONS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_CATEGORY_PROMOTION", ()), "", True, True, self.PROMOTIONS_PANEL_X, self.PROMOTIONS_PANEL_Y, self.PROMOTIONS_PANEL_W, self.PROMOTIONS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		
-		screen.addMultiListControlGFC(self.record(self.PROMOTIONS_LIST_ID), "", self.PROMOTIONS_PANEL_X+15, self.PROMOTIONS_PANEL_Y+40, self.PROMOTIONS_PANEL_W-20, self.PROMOTIONS_PANEL_H-40, 1, self.PROMOTION_ICON_SIZE, self.PROMOTION_ICON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+		# MOD - RI - UI scaling: drop the icon list further below the panel title at larger fonts so the
+		# icons clear the taller "Promotions" heading (same title-pad formula as the Special panel: 0 at
+		# Normal, +10/+20 at Large/XL). List height trims by the same amount to keep it inside the panel.
+		iTitlePad = RIUIScale.scale(45) - 45
+		screen.addMultiListControlGFC(self.record(self.PROMOTIONS_LIST_ID), "", self.PROMOTIONS_PANEL_X+15, self.PROMOTIONS_PANEL_Y+40+iTitlePad, self.PROMOTIONS_PANEL_W-20, self.PROMOTIONS_PANEL_H-40-iTitlePad, 1, self.PROMOTION_ICON_SIZE, self.PROMOTION_ICON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 		
 		for eLoopPromotion in range(gc.getNumPromotionInfos()):
 			if (isPromotionValid(eLoopPromotion, self.eUnit, False)):

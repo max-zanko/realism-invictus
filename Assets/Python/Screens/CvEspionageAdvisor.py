@@ -26,7 +26,7 @@ class CvEspionageAdvisor:
 		self.Y_SCREEN = 396
 		self.W_SCREEN = 1024
 		self.H_SCREEN = 768
-		self.Y_TITLE = 12
+		self.Y_TITLE = 34 - RIUIScale.scaleUp(22)
 		self.BORDER_WIDTH = 4
 		self.PANE_HEIGHT = 450
 		self.PANE_WIDTH = 283
@@ -80,11 +80,11 @@ class CvEspionageAdvisor:
 
 		if self.W_SCREEN < 1201:
 			self.W_SCREEN = screen.getXResolution()	
-		if self.W_SCREEN > 1600:
-			self.W_SCREEN = 1600
+		if self.W_SCREEN > RIUIScale.scaleUp(1600):
+			self.W_SCREEN = RIUIScale.scaleUp(1600)
 		
 		self.X_EXIT = self.W_SCREEN - 30
-		self.Y_EXIT = self.H_SCREEN - 42
+		self.Y_EXIT = self.H_SCREEN - 20 - RIUIScale.scaleUp(22)
 
 		# Set the background and exit button, and show the screen
 		screen.setDimensions((screen.getXResolution() - self.W_SCREEN)/2, (screen.getYResolution()-self.H_SCREEN)/2, self.W_SCREEN, self.H_SCREEN)
@@ -97,7 +97,7 @@ class CvEspionageAdvisor:
 		screen.setText(self.EXIT_ID, "Background", u"<font=4>" + localText.getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + "</font>", CvUtil.FONT_RIGHT_JUSTIFY, self.X_EXIT, self.Y_EXIT, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1 )
 
 		# Header...
-		screen.setLabel(self.WIDGET_HEADER, "Background", u"<font=4b>" + localText.getText("TXT_KEY_ESPIONAGE_SCREEN", ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, screen.getXResolution() - self.W_SCREEN - 140, self.Y_TITLE, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel(self.WIDGET_HEADER, "Background", u"<font=4b>" + localText.getText("TXT_KEY_ESPIONAGE_SCREEN", ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.W_SCREEN/2, self.Y_TITLE, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		if (CyGame().isDebugMode()):
 			self.iDebugDropdownID = 554
@@ -124,7 +124,7 @@ class CvEspionageAdvisor:
 
 		self.X_LEFT_PANE = 25
 		self.Y_LEFT_PANE = 70
-		self.W_LEFT_PANE = RIUIScale.scale(420)   # MOD - RI - UI scaling (#8 espionage left panel)
+		self.W_LEFT_PANE = RIUIScale.scale(620) - 200  # MOD - RI - UI scaling (#8 espionage left panel)
 		self.H_LEFT_PANE = self.H_SCREEN - 148
 
 		self.szLeftPaneWidget = "LeftPane"
@@ -175,7 +175,7 @@ class CvEspionageAdvisor:
 
 		self.szMakingText = "MakingText"
 		self.X_MAKING_TEXT = self.X_TOTAL_PANE + 25   # MOD - RI - UI scaling: track the scaled left pane (Normal = 490)
-		self.Y_MAKING_TEXT = 85
+		self.Y_MAKING_TEXT = 85 - RIUIScale.scaleUp(30) + 30
 		szText = u"<font=4>" + localText.getText("TXT_KEY_ESPIONAGE_SCREEN_TOTAL_NUM_EPS", (pActivePlayer.getCommerceRate(CommerceTypes.COMMERCE_ESPIONAGE), )) + "</font>"
 		screen.setLabel(self.szMakingText, "Background", szText, CvUtil.FONT_LEFT_JUSTIFY, self.X_MAKING_TEXT, self.Y_MAKING_TEXT, self.Z_CONTROLS, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
@@ -199,12 +199,12 @@ class CvEspionageAdvisor:
 
 		self.X_EFFECTS_LIST = self.X_CITY_LIST + self.W_CITY_LIST + 20
 		self.Y_EFFECTS_LIST = self.Y_CITY_LIST
-		self.W_EFFECTS_LIST = self.W_SCREEN - 814 - (self.W_TOTAL_PANE - 550) / 2 + (self.W_TOTAL_PANE - 550) / 12
+		self.W_EFFECTS_LIST = (self.W_TOTAL_PANE * 7 / 12 ) - 220
 		self.H_EFFECTS_LIST = (self.H_CITY_LIST / 3) - 50
 
 		self.X_EFFECTS_COSTS_LIST = self.X_EFFECTS_LIST + self.W_EFFECTS_LIST + 80
 		self.Y_EFFECTS_COSTS_LIST = self.Y_EFFECTS_LIST
-		self.W_EFFECTS_COSTS_LIST = 60 + (self.W_TOTAL_PANE - 550) / 12
+		self.W_EFFECTS_COSTS_LIST = 60 + (self.W_TOTAL_PANE) / 12
 		self.H_EFFECTS_COSTS_LIST = self.H_EFFECTS_LIST
 
 		self.X_MISSIONS_LIST = self.X_CITY_LIST + self.W_CITY_LIST + 20
@@ -258,9 +258,9 @@ class CvEspionageAdvisor:
 			iEspRow  = RIUIScale.scaleUp(40)         # entry / separator / name-panel height (was 40)
 			iEspIcon = RIUIScale.scaleUp(48)         # large leader icon (was 48)
 			iEspIcoS = RIUIScale.scaleUp(32)         # small leader icon (was 32)
-			iEspL2   = RIUIScale.scaleUp(16) - 13    # row-2 Y offset from iY (was +3): widens the line gap
+			iEspL2   = RIUIScale.scaleUp(28) - 25    # row-2 Y offset from iY (was +3): widens the line gap
 			iEspShift   = iEspIcon - 48              # push all row content right by the leader icon's extra width
-			iEspEPextra = RIUIScale.scaleUp(90) - 90 # EP counts pushed further right to clear the widening text (>=20 at Large, ~40 at XL)
+			iEspEPextra = RIUIScale.scaleUp(80) - 80 # EP counts pushed further right to clear the widening text (>=20 at Large, ~40 at XL)
 			self.H_NAME_PANEL = iEspRow
 
 			iPlayerLoop = 0
@@ -314,12 +314,12 @@ class CvEspionageAdvisor:
 				self.aszNameTexts.append(szName)
 				szTempBuffer = u"<color=%d,%d,%d,%d>%s (%s)</color>" %(pTargetPlayer.getPlayerTextColorR(), pTargetPlayer.getPlayerTextColorG(), pTargetPlayer.getPlayerTextColorB(), pTargetPlayer.getPlayerTextColorA(), pTargetPlayer.getName(), self.getMultiplierAgainstTarget(iPlayerID))
 				szText = u"<font=1>" + szTempBuffer + "</font>"
-				screen.setLabelAt( szName, attach, szText, 0, iX + 55 + iEspShift, iY -13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
+				screen.setLabelAt( szName, attach, szText, 0, iX + 55 + iEspShift, iY - 13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
 
 				szName = "PointsText%d" %(iPlayerID)
 				self.aszPointsTexts.append(szName)
 				szText = u"<font=1>" + localText.getText("TXT_KEY_ESPIONAGE_NUM_EPS", (pActiveTeam.getEspionagePointsAgainstTeam(iTargetTeam), )) + "</font>"
-				screen.setLabelAt( szName, attach, szText, 0, 280 + iEspShift + iEspEPextra, iY - 13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - UI scaling: total EP pushed further right
+				screen.setLabelAt( szName, attach, szText, 0, self.W_LEFT_PANE - 110 - RIUIScale.scaleUp(180) + 180, iY - 13, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # 
 
 				szName = "SpendingText%d" %(iPlayerID)
 				self.aszSpendingTexts.append(szName)
@@ -336,8 +336,7 @@ class CvEspionageAdvisor:
 					szTempBuffer = u"<color=192,0,0,0>%s</color>" %(localText.getText("TXT_KEY_ESPIONAGE_NUM_EPS_PER_TURN", (pActivePlayer.getEspionageSpending(iTargetTeam), )))
 					szText = u"<font=1>" + szTempBuffer + "</font>"
 
-
-				screen.setLabelAt( szName, attach, szText, 0, 247 + iEspShift, iY + iEspL2, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
+				screen.setLabelAt( szName, attach, szText, 0, self.W_LEFT_PANE - 120 - RIUIScale.scaleUp(40) - 40, iY + iEspL2, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );
 
 				szName = "SpendingIcon%d" %(iPlayerID)
 				self.aszEspionageIcons.append(szName)
@@ -432,7 +431,7 @@ class CvEspionageAdvisor:
 					szText = u"<font=1><color=192,0,0,0>%s</color></font>" %(localText.getText("TXT_KEY_ESPIONAGE_NUM_EPS_PER_TURN", (pActivePlayer.getEspionageSpending(iTargetTeam), )))
 
 				screen.deleteWidget(szName)
-				screen.setLabelAt( szName, attach, szText, 0, 265 + (RIUIScale.scaleUp(48) - 48) + (RIUIScale.scaleUp(90) - 90), iY + 3 + (RIUIScale.scaleUp(16) - 16), self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - UI scaling: per-turn EP pushed further right (icon growth + EP extra); line spacing scaled on refresh
+				screen.setLabelAt( szName, attach, szText, 0, self.W_LEFT_PANE - 120 - RIUIScale.scaleUp(180) + 180, iY + 10 + RIUIScale.scaleUp(18) - 15, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 );   # MOD - RI - UI scaling: per-turn EP pushed further right (icon growth + EP extra); line spacing scaled on refresh
 
 				szName = "SpendingIcon%d" %(iPlayerID)
 				if (pActivePlayer.getEspionageSpendingWeightAgainstTeam(iTargetTeam) > 0):
