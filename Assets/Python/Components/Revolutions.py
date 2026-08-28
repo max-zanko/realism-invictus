@@ -575,35 +575,34 @@ class Revolutions:
 		sText2 = str()
 		if CyGame().getSeparatismEra() == 0:
 			sText2 = u"<font=3>" + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY1", ()) + "</font>"
-			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "-50%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE", ()) + "</font>"
-			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "-50%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_RELIGION", ()) + "</font>"
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + str(self.iUnit*2) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_UNITS", ()) + "</font>"
 		elif CyGame().getSeparatismEra() == 1:
 			sText2 = u"<font=3>" + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY2", ()) + "</font>"
-			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "-50%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_RELIGION", ()) + "</font>"
+			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+100%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE", ()) + "</font>"			
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + str(self.iUnit*2) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_UNITS", ()) + "</font>"
 		elif CyGame().getSeparatismEra() == 2:
 			sText2 = u"<font=3>" + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY3", ()) + "</font>"
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + str(self.iUnit*2) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_UNITS", ()) + "</font>"
+			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+100%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_RELIGION", ()) + "</font>"		
+			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+100%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE", ()) + "</font>"				
 		elif CyGame().getSeparatismEra() == 3:
 			sText2 = u"<font=3>" + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY4", ()) + "</font>"
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + str(self.iUnit) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_UNITS", ()) + "</font>"
+			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+100%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_RELIGION", ()) + "</font>"		
+			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+100%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE", ()) + "</font>"				
 		elif CyGame().getSeparatismEra() == 4:
 			sText2 = u"<font=3>" + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY5", ()) + "</font>"
-			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+50%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE", ()) + "</font>"
-			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "-50%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_RELIGION", ()) + "</font>"
+			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+150%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE", ()) + "</font>"
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + str(self.iUnit) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_UNITS", ()) + "</font>"
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+100%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_LANDMASS", ()) + "</font>"
 		elif CyGame().getSeparatismEra() == 5:
 			sText2 = u"<font=3>" + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY6", ()) + "</font>"
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + str(self.iUnit) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_UNITS", ()) + "</font>"
-			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "-50%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_RELIGION", ()) + "</font>"
+			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+100%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE", ()) + "</font>"				
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "-50%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_UNHAPPINESS", ()) + "</font>"
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+100%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_LANDMASS", ()) + "</font>"
 		else:
 			sText2 = u"<font=3>" + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_SOVEREIGNTY7", ()) + "</font>"
-			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "-50%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_CULTURE", ()) + "</font>"
-			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "-50%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_RELIGION", ()) + "</font>"
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + str(self.iUnit) + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_UNITS", ()) + "</font>"
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "-50%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_UNHAPPINESS", ()) + "</font>"
 			sText2 += u"<font=2>" + "\n" + CyTranslator().getText("[ICON_BULLET]", ()) + "+100%" + u" %c" %(CyGame().getSymbolID(FontSymbols.SEPARATISM_CHAR)) + CyTranslator().getText("TXT_KEY_SEPARATISM_ADVISOR_FROM_LANDMASS", ()) + "</font>"

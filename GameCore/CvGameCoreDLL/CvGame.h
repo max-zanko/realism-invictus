@@ -208,6 +208,11 @@ public:
 	int getEstimateEndTurn() const;																// Exposed to Python
 	void setEstimateEndTurn(int iNewValue);												// Exposed to Python
 
+	// MOD - START - RI - War Tension
+	int getWarTension() const;
+	void setWarTension(int iNewValue);
+	// MOD - END - RI - War Tension
+
 	DllExport int getTurnSlice() const;																			// Exposed to Python
 	int getMinutesPlayed() const;																	// Exposed to Python
 	void setTurnSlice(int iNewValue);
@@ -821,6 +826,10 @@ protected:
 
 	int		m_iNumCultureVictoryCities;
 	int		m_eCultureVictoryCultureLevel;
+
+	// MOD - START - RI - War Tension
+	int		m_iWarTension;
+	// MOD - END - RI - War Tension
 
 	void doTurn();
 	void doDeals();

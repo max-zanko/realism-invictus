@@ -10669,7 +10669,12 @@ int CvUnit::collateralDamageLimit() const
 
 int CvUnit::collateralDamageMaxUnits() const
 {
-	return std::max(0, m_pUnitInfo->getCollateralDamageMaxUnits());
+	// MOD - START - RI - Collateral targets promotions
+	// getExtraCollateralTargets() (from iCollateralTargetsChange promotions:
+	// Barrage, Area Bombardment I-III, World II) was stored on the unit but never
+	// read here, so those promotions had no effect. Add it to the target cap.
+	return std::max(0, m_pUnitInfo->getCollateralDamageMaxUnits() + getExtraCollateralTargets());
+	// MOD - END - RI - Collateral targets promotions
 }
 
 

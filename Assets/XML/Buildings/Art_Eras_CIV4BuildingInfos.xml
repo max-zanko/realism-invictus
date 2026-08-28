@@ -903,7 +903,7 @@
 			<PrereqGlobalBuildings>
 				<PrereqGlobalBuilding>
 					<BuildingClassType>BUILDINGCLASS_OPERA</BuildingClassType>
-					<iNumBuildingNeeded>2</iNumBuildingNeeded>
+					<iNumBuildingNeeded>1</iNumBuildingNeeded>
 				</PrereqGlobalBuilding>
 				<PrereqGlobalBuilding>
 					<BuildingClassType>BUILDINGCLASS_ART_BAROQUE</BuildingClassType>

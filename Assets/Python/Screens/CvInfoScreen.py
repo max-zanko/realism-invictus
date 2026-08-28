@@ -9,6 +9,7 @@ from CvPythonExtensions import *
 import CvScreenEnums
 import CvUtil
 import ScreenInput
+import RIUIScale
 
 import string
 #import time
@@ -53,10 +54,10 @@ class CvInfoScreen:
 
 		self.X_SCREEN = 0
 		self.Y_SCREEN = 0
-		self.W_SCREEN = 1024
-		self.H_SCREEN = 768
-		self.X_TITLE = 512
-		self.Y_TITLE = 8
+		self.W_SCREEN = RIUIScale.scaleUp(1024)
+		self.H_SCREEN = RIUIScale.scaleUp(768)
+		self.X_TITLE = self.W_SCREEN / 2
+		self.Y_TITLE = 22 -RIUIScale.scaleUp(14)
 		self.BORDER_WIDTH = 4
 		self.W_HELP_AREA = 200
 
@@ -66,7 +67,7 @@ class CvInfoScreen:
 		#self.X_EXIT = 994
 		self.X_EXIT = self.W_SCREEN - 30
 		#self.Y_EXIT = 730
-		self.Y_EXIT = self.H_SCREEN - 42
+		self.Y_EXIT = self.H_SCREEN - 28 - RIUIScale.scaleUp(14)
 
 		self.PAGE_NAME_LIST = [
 			"TXT_KEY_INFO_GRAPH",
@@ -83,7 +84,7 @@ class CvInfoScreen:
 
 		self.PAGE_LINK_WIDTH = [] # game text is not available at the time this function is called, so we can't calculate the widths yet.
 
-		self.Y_LINK = self.H_SCREEN - 42
+		self.Y_LINK = self.H_SCREEN - 28 - RIUIScale.scaleUp(14)
 		# K-Mod end
 
 		self.graphEnd		= CyGame().getGameTurn() - 1
@@ -133,12 +134,12 @@ class CvInfoScreen:
 ################################################## GRAPH ###################################################
 
 		self.X_MARGIN	= 45
-		self.Y_MARGIN	= 80
+		self.Y_MARGIN	= RIUIScale.scaleUp(80)
 		self.H_DROPDOWN	= 35
 
 		self.X_DEMO_DROPDOWN	= self.X_MARGIN
-		self.Y_DEMO_DROPDOWN	= self.Y_MARGIN
-		self.W_DEMO_DROPDOWN	= 150 #247
+		self.Y_DEMO_DROPDOWN	= self.Y_MARGIN - RIUIScale.scaleUp(24) + 24
+		self.W_DEMO_DROPDOWN	= RIUIScale.scaleUp(150) #247
 
 		self.X_ZOOM_DROPDOWN	= self.X_DEMO_DROPDOWN
 		self.Y_ZOOM_DROPDOWN	= self.Y_DEMO_DROPDOWN + self.H_DROPDOWN
@@ -153,7 +154,7 @@ class CvInfoScreen:
 		self.X_GRAPH = self.X_DEMO_DROPDOWN + self.W_DEMO_DROPDOWN + 10
 		self.Y_GRAPH = self.Y_MARGIN
 		self.W_GRAPH = self.W_SCREEN - self.X_GRAPH - self.X_MARGIN
-		self.H_GRAPH = 590
+		self.H_GRAPH = self.H_SCREEN - 18 - self.Y_MARGIN * 2
 
 		self.W_LEFT_BUTTON  = 20
 		self.H_LEFT_BUTTON  = 20
@@ -167,16 +168,16 @@ class CvInfoScreen:
 
 		self.X_LEFT_LABEL   = self.X_LEFT_BUTTON + self.W_LEFT_BUTTON + 10
 		self.X_RIGHT_LABEL  = self.X_RIGHT_BUTTON - 10
-		self.Y_LABEL		= self.Y_GRAPH + self.H_GRAPH + 3
+		self.Y_LABEL		= self.Y_GRAPH + self.H_GRAPH + 13 - RIUIScale.scaleUp(10)
 
 		self.X_LEGEND_MARGIN	= 10
-		self.Y_LEGEND_MARGIN	= 5
+		self.Y_LEGEND_MARGIN	= RIUIScale.scaleUp(5)
 		self.X_LEGEND_LINE	= self.X_LEGEND_MARGIN
-		self.Y_LEGEND_LINE	= self.Y_LEGEND_MARGIN + 9  # to center it relative to the text
+		self.Y_LEGEND_LINE	= self.Y_LEGEND_MARGIN + RIUIScale.scaleUp(16) - 7  # to center it relative to the text
 		self.W_LEGEND_LINE	= 30
 		self.X_LEGEND_TEXT	= self.X_LEGEND_LINE + self.W_LEGEND_LINE + 10
 		self.Y_LEGEND_TEXT	= self.Y_LEGEND_MARGIN
-		self.H_LEGEND_TEXT	= 16
+		self.H_LEGEND_TEXT	= RIUIScale.scaleUp(16)
 
 #BUG: Change Graphs - start
 		self.Graph_Status_1in1 = 0
@@ -206,15 +207,15 @@ class CvInfoScreen:
 
 ############################################### DEMOGRAPHICS ###############################################
 
-		self.X_CHART = 45
-		self.Y_CHART = 80
-		self.W_CHART = 934
-		self.H_CHART = 600
+		self.W_CHART = 224 + RIUIScale.scaleUp(155)*4 + RIUIScale.scaleUp(90)
+		self.H_CHART = self.H_SCREEN - 218 + RIUIScale.scaleUp(50)
+		self.X_CHART = (self.W_SCREEN - self.W_CHART) / 2
+		self.Y_CHART = 100 - RIUIScale.scaleUp(20)		
 
 		self.BUTTON_SIZE = 20
 
-		self.W_TEXT = 140
-		self.H_TEXT = 15
+		self.W_TEXT = RIUIScale.scaleUp(140)
+		self.H_TEXT = RIUIScale.scaleUp(15)
 		self.X_TEXT_BUFFER = 0
 		self.Y_TEXT_BUFFER = 43
 
@@ -242,23 +243,15 @@ class CvInfoScreen:
 
 		self.X_LEFT_PANE = 45
 		self.Y_LEFT_PANE = 70
-		self.W_LEFT_PANE = 470
-		self.H_LEFT_PANE = 620
+		self.W_LEFT_PANE = self.W_SCREEN / 2 - 67
+		self.H_LEFT_PANE = self.H_SCREEN - 128
 
 		# Text
 
-		self.W_TC_TEXT = 280
-		self.H_TC_TEXT = 15
+		self.W_TC_TEXT = self.W_LEFT_PANE - 190
+		self.H_TC_TEXT = RIUIScale.scaleUp(15)
 		self.X_TC_TEXT_BUFFER = 0
 		self.Y_TC_TEXT_BUFFER = 43
-
-		# Animated City thingies
-
-		self.X_CITY_ANIMATION = self.X_LEFT_PANE + 20
-		self.Z_CITY_ANIMATION = self.Z_BACKGROUND - 0.5
-		self.W_CITY_ANIMATION = 150
-		self.H_CITY_ANIMATION = 110
-		self.Y_CITY_ANIMATION_BUFFER = self.H_CITY_ANIMATION / 2
 
 		self.X_ROTATION_CITY_ANIMATION = -20
 		self.Z_ROTATION_CITY_ANIMATION = 30
@@ -267,55 +260,65 @@ class CvInfoScreen:
 		# Placement of Cities
 
 		self.X_COL_1_CITIES = self.X_LEFT_PANE + 20
-		self.Y_CITIES_BUFFER = 118
+		self.Y_CITIES_BUFFER = 83 + RIUIScale.scaleUp(60) 
 
 		self.Y_ROWS_CITIES = []
 		self.Y_ROWS_CITIES.append(self.Y_LEFT_PANE + 20)
 		for i in range(1,5):
 			self.Y_ROWS_CITIES.append(self.Y_ROWS_CITIES[i-1] + self.Y_CITIES_BUFFER)
 
-		self.X_COL_1_CITIES_DESC = self.X_LEFT_PANE + self.W_CITY_ANIMATION + 30
-		self.Y_CITIES_DESC_BUFFER = -4
-		self.W_CITIES_DESC = 275
-		self.H_CITIES_DESC = 60
 
-		self.Y_CITIES_WONDER_BUFFER = 57
-		self.W_CITIES_WONDER = 275
-		self.H_CITIES_WONDER = 51
+		self.Y_CITIES_DESC_BUFFER = 10 - RIUIScale.scaleUp(14)
+		self.W_CITIES_DESC = self.W_LEFT_PANE - 190
+		self.H_CITIES_DESC = RIUIScale.scaleUp(60)
+
+		self.Y_CITIES_WONDER_BUFFER = RIUIScale.scaleUp(60) - 3
+		self.W_CITIES_WONDER = self.W_LEFT_PANE - 190
+		self.H_CITIES_WONDER = 64
+		
+		# Animated City thingies
+
+		self.X_CITY_ANIMATION = self.X_LEFT_PANE + 20
+		self.Z_CITY_ANIMATION = self.Z_BACKGROUND - 0.5
+		self.W_CITY_ANIMATION = 150
+		self.H_CITY_ANIMATION = self.Y_CITIES_WONDER_BUFFER + self.H_CITIES_WONDER - 10
+		self.Y_CITY_ANIMATION_BUFFER = self.H_CITY_ANIMATION / 2	
+
+		self.X_COL_1_CITIES_DESC = self.X_LEFT_PANE + self.W_CITY_ANIMATION + 30		
 
 ############################################### WONDERS ###############################################
 
-		self.X_RIGHT_PANE = 520
+		self.X_RIGHT_PANE = self.W_LEFT_PANE + 90
 		self.Y_RIGHT_PANE = 70
-		self.W_RIGHT_PANE = 460
-		self.H_RIGHT_PANE = 620
+		self.W_RIGHT_PANE = self.W_SCREEN / 2 - 67
+		self.H_RIGHT_PANE = self.H_SCREEN - 128
 
 		# Info about this wonder, e.g. name, cost so on
 
 		self.X_STATS_PANE = self.X_RIGHT_PANE + 20
 		self.Y_STATS_PANE = self.Y_RIGHT_PANE + 20
-		self.W_STATS_PANE = 210
-		self.H_STATS_PANE = 220
+		self.W_STATS_PANE = (self.W_RIGHT_PANE - 40) / 2
+		self.H_STATS_PANE = self.H_RIGHT_PANE/3 - 20
 
 		# Wonder mode dropdown Box
 
-		self.X_DROPDOWN = self.X_RIGHT_PANE + 240 + 3 # the 3 is the 'fudge factor' due to the widgets not lining up perfectly
+		self.X_DROPDOWN = self.X_RIGHT_PANE + self.W_STATS_PANE + 20 + 3 # the 3 is the 'fudge factor' due to the widgets not lining up perfectly
 		self.Y_DROPDOWN = self.Y_RIGHT_PANE + 20
-		self.W_DROPDOWN = 200
+		self.W_DROPDOWN = (self.W_RIGHT_PANE - 40) / 2
 
 		# List Box that displays all wonders built
 
-		self.X_WONDER_LIST = self.X_RIGHT_PANE + 240 + 6 # the 6 is the 'fudge factor' due to the widgets not lining up perfectly
+		self.X_WONDER_LIST = self.X_RIGHT_PANE + self.W_STATS_PANE + 20 + 6 # the 6 is the 'fudge factor' due to the widgets not lining up perfectly
 		self.Y_WONDER_LIST = self.Y_RIGHT_PANE + 60
-		self.W_WONDER_LIST = 200 - 6 # the 6 is the 'fudge factor' due to the widgets not lining up perfectly
-		self.H_WONDER_LIST = 180
+		self.W_WONDER_LIST = (self.W_RIGHT_PANE - 40) / 2 - 6 # the 6 is the 'fudge factor' due to the widgets not lining up perfectly
+		self.H_WONDER_LIST = self.H_RIGHT_PANE/3 - 60
 
 		# Animated Wonder thingies
 
-		self.X_WONDER_GRAPHIC = 540
-		self.Y_WONDER_GRAPHIC = self.Y_RIGHT_PANE + 20 + 200 + 35
-		self.W_WONDER_GRAPHIC = 420
-		self.H_WONDER_GRAPHIC = 190
+		self.X_WONDER_GRAPHIC = self.X_RIGHT_PANE + 20
+		self.Y_WONDER_GRAPHIC = self.Y_RIGHT_PANE + 60 + self.H_WONDER_LIST + 35
+		self.W_WONDER_GRAPHIC = self.W_RIGHT_PANE - 40
+		self.H_WONDER_GRAPHIC = self.W_WONDER_GRAPHIC * 19 / 42
 
 		self.X_ROTATION_WONDER_ANIMATION = -20
 		self.Z_ROTATION_WONDER_ANIMATION = 30
@@ -327,13 +330,13 @@ class CvInfoScreen:
 
 		# Special Stats about this wonder
 
-		self.X_SPECIAL_TITLE = 540
-		self.Y_SPECIAL_TITLE = 310 + 200 + 7
+		self.X_SPECIAL_TITLE = self.X_RIGHT_PANE + 20
+		self.Y_SPECIAL_TITLE = self.Y_RIGHT_PANE + self.H_WONDER_LIST + self.H_WONDER_GRAPHIC + 60 + 50
 
-		self.X_SPECIAL_PANE = 540
-		self.Y_SPECIAL_PANE = 310 + 200 + 20 + 15
-		self.W_SPECIAL_PANE = 420
-		self.H_SPECIAL_PANE = 140 - 15
+		self.X_SPECIAL_PANE = self.X_RIGHT_PANE + 20
+		self.Y_SPECIAL_PANE = self.Y_RIGHT_PANE + self.H_WONDER_LIST + self.H_WONDER_GRAPHIC + 60 + 100
+		self.W_SPECIAL_PANE = self.W_RIGHT_PANE - 40
+		self.H_SPECIAL_PANE = self.H_RIGHT_PANE - self.H_WONDER_LIST - self.H_WONDER_GRAPHIC - 180
 
 		self.szWDM_WorldWonder = "World Wonders"
 		self.szWDM_NatnlWonder = "National Wonders"
@@ -350,8 +353,8 @@ class CvInfoScreen:
 
 		self.X_WONDERS_CHART = self.X_RIGHT_PANE + 20 #DanF
 		self.Y_WONDERS_CHART = self.Y_RIGHT_PANE + 60
-		self.W_WONDERS_CHART = 420
-		self.H_WONDERS_CHART = 540
+		self.W_WONDERS_CHART = self.W_RIGHT_PANE - 40
+		self.H_WONDERS_CHART = self.H_RIGHT_PANE - 80
 
 ############################################### STATISTICS ###############################################
 
@@ -361,30 +364,30 @@ class CvInfoScreen:
 
 		self.X_STATS_TOP_PANEL = 45
 		self.Y_STATS_TOP_PANEL = 75
-		self.W_STATS_TOP_PANEL = 935
-		self.H_STATS_TOP_PANEL = 180
+		self.W_STATS_TOP_PANEL = self.W_SCREEN - 89
+		self.H_STATS_TOP_PANEL = RIUIScale.scaleUp(180)
 
 		# Leader
 
-		self.X_LEADER_ICON = 250
+		self.X_LEADER_ICON = 250 + 140 - RIUIScale.scaleUp(110)
 		self.Y_LEADER_ICON = 95
-		self.H_LEADER_ICON = 140
-		self.W_LEADER_ICON = 110
+		self.H_LEADER_ICON = RIUIScale.scaleUp(140)
+		self.W_LEADER_ICON = RIUIScale.scaleUp(110)
 
 		# Top Chart
 
 		self.X_STATS_TOP_CHART = 400
 		self.Y_STATS_TOP_CHART = 130
-		self.W_STATS_TOP_CHART = 380
-		self.H_STATS_TOP_CHART = 102
+		self.W_STATS_TOP_CHART = self.W_SCREEN/2 - 132
+		self.H_STATS_TOP_CHART = RIUIScale.scaleUp(102)
 
-		self.STATS_TOP_CHART_W_COL_0 = 304
-		self.STATS_TOP_CHART_W_COL_1 = 76
+		self.STATS_TOP_CHART_W_COL_0 = RIUIScale.scaleUp(304)
+		self.STATS_TOP_CHART_W_COL_1 = RIUIScale.scaleUp(76)
 
 		self.iNumTopChartCols = 2
 
 		self.X_LEADER_NAME = self.X_STATS_TOP_CHART
-		self.Y_LEADER_NAME = self.Y_STATS_TOP_CHART - 40
+		self.Y_LEADER_NAME = self.Y_STATS_TOP_CHART - 26 - RIUIScale.scaleUp(14)
 
 		self.reset()
 
@@ -588,9 +591,9 @@ class CvInfoScreen:
 		# Set the background widget and exit button
 		screen.addDDSGFC("DemographicsScreenBackground", ArtFileMgr.getInterfaceArtInfo("MAINMENU_SLIDESHOW_LOAD").getPath(), 0, 0, self.W_SCREEN, self.H_SCREEN, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.addPanel( "TechTopPanel", u"", u"", True, False, 0, 0, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_TOPBAR )
-		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, 713, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
+		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, self.H_SCREEN - 55, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
 		screen.showWindowBackground( False )
-		screen.setDimensions(screen.centerX(self.X_SCREEN), screen.centerY(self.Y_SCREEN), self.W_SCREEN, self.H_SCREEN)
+		screen.setDimensions((screen.getXResolution() - self.W_SCREEN)/2, (screen.getYResolution()-self.H_SCREEN)/2, self.W_SCREEN, self.H_SCREEN)
 		self.szExitButtonName = self.getNextWidgetName()
 		screen.setText(self.szExitButtonName, "Background", self.EXIT_TEXT, CvUtil.FONT_RIGHT_JUSTIFY, self.X_EXIT, self.Y_EXIT, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
@@ -743,12 +746,12 @@ class CvInfoScreen:
 		if AdvisorOpt.isGraphs():
 			screen.hide(self.szGraphDropdownWidget)
 
-			iX_ZOOM_DROPDOWN = 870
-			iY_ZOOM_DROPDOWN = 10
+			iX_ZOOM_DROPDOWN = self.W_SCREEN - RIUIScale.scaleUp(154)
+			iY_ZOOM_DROPDOWN = 10 - RIUIScale.scaleUp(14) + 14
 			if CyGame().isDebugMode():
-				iY_SMOOTH_DROPDOWN = iY_ZOOM_DROPDOWN + 50
+				iY_SMOOTH_DROPDOWN = iY_ZOOM_DROPDOWN + 50 - RIUIScale.scaleUp(14) + 14
 			else:
-				iY_SMOOTH_DROPDOWN = iY_ZOOM_DROPDOWN
+				iY_SMOOTH_DROPDOWN = iY_ZOOM_DROPDOWN - RIUIScale.scaleUp(14) + 14
 		else:
 			iX_ZOOM_DROPDOWN = self.X_ZOOM_DROPDOWN
 			iY_ZOOM_DROPDOWN = self.Y_ZOOM_DROPDOWN
@@ -771,8 +774,8 @@ class CvInfoScreen:
 			# 3 in 1 graph selectionS
 			self.szGraphDropdownWidget_3in1 = [""] * 3
 			self.iGraph_3in1 = [0, 1, 2]
-			iW_GRAPH = 463
-			iH_GRAPH = 290
+			iW_GRAPH = RIUIScale.scaleUp(463)
+			iH_GRAPH = RIUIScale.scaleUp(290)
 			for i in range(3):
 				self.szGraphDropdownWidget_3in1[i] = self.getNextWidgetName()
 				x = self.X_MARGIN + self.X_3_IN_1_CHART_ADJ[i] * (iW_GRAPH + 11) + 10
@@ -804,9 +807,9 @@ class CvInfoScreen:
 			last += 50
 
 		if AdvisorOpt.isGraphs():
-			screen.setText(self.sGraph1in1, "", "1/1", CvUtil.FONT_CENTER_JUSTIFY, 22,  90, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-			screen.setText(self.sGraph3in1, "", "3/1", CvUtil.FONT_CENTER_JUSTIFY, 22, 110, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-			screen.setText(self.sGraph7in1, "", "7/1", CvUtil.FONT_CENTER_JUSTIFY, 22, 130, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setText(self.sGraph1in1, "", "1/1", CvUtil.FONT_CENTER_JUSTIFY, 22,  RIUIScale.scaleUp(90), 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setText(self.sGraph3in1, "", "3/1", CvUtil.FONT_CENTER_JUSTIFY, 22, RIUIScale.scaleUp(110), 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+			screen.setText(self.sGraph7in1, "", "7/1", CvUtil.FONT_CENTER_JUSTIFY, 22, RIUIScale.scaleUp(130), 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 			screen.setLabel(self.getNextWidgetName(), "", self.BUG_GRAPH_HELP, CvUtil.FONT_CENTER_JUSTIFY, self.X_TITLE, self.Y_EXIT - 40, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 		self.iNumPreDemoChartWidgets = self.nWidgetCount
@@ -952,7 +955,7 @@ class CvInfoScreen:
 				self.drawGraph(self.iGraphTabID)
 				self.drawLegend()
 
-				iY = self.Y_MARGIN - 30
+				iY = self.Y_MARGIN - RIUIScale.scaleUp(30)
 				for i in range(7):
 					if i == 7 and not GameUtil.isEspionage():
 						continue
@@ -1023,10 +1026,10 @@ class CvInfoScreen:
 # where L is the legend and a number represents a graph
 #		self.X_7_IN_1_CHART_ADJ = [0, 1, 2, 1, 2, 1, 2]
 #		self.Y_7_IN_1_CHART_ADJ = [0, 0, 0, 1, 1, 2, 2]
-				iW_GRAPH = 305
-				iH_GRAPH = 190
-				iX_GRAPH = self.X_MARGIN + self.X_7_IN_1_CHART_ADJ[vGraphID_Locn] * (iW_GRAPH + 11)
-				iY_GRAPH = self.Y_MARGIN + self.Y_7_IN_1_CHART_ADJ[vGraphID_Locn] * (iH_GRAPH + 10) #+ 25
+				iW_GRAPH = RIUIScale.scaleUp(305)
+				iH_GRAPH = RIUIScale.scaleUp(190)
+				iX_GRAPH = self.X_MARGIN + self.X_7_IN_1_CHART_ADJ[vGraphID_Locn] * (iW_GRAPH + RIUIScale.scaleUp(11))
+				iY_GRAPH = self.Y_MARGIN + self.Y_7_IN_1_CHART_ADJ[vGraphID_Locn] * (iH_GRAPH + RIUIScale.scaleUp(10)) #+ 25
 
 			else: #self.Graph_Status_Current == self.Graph_Status_3in1:
 				# graphs are in following layout
@@ -1037,10 +1040,10 @@ class CvInfoScreen:
 # where L is the legend and a number represents a graph
 #		self.X_3_IN_1_CHART_ADJ = [0, 1, 1]
 #		self.Y_3_IN_1_CHART_ADJ = [0, 0, 1]
-				iW_GRAPH = 463
-				iH_GRAPH = 290
-				iX_GRAPH = self.X_MARGIN + self.X_3_IN_1_CHART_ADJ[vGraphID_Locn] * (iW_GRAPH + 11)
-				iY_GRAPH = self.Y_MARGIN + self.Y_3_IN_1_CHART_ADJ[vGraphID_Locn] * (iH_GRAPH + 10) #+ 25
+				iW_GRAPH = RIUIScale.scaleUp(463)
+				iH_GRAPH = RIUIScale.scaleUp(290)
+				iX_GRAPH = self.X_MARGIN + self.X_3_IN_1_CHART_ADJ[vGraphID_Locn] * (iW_GRAPH + RIUIScale.scaleUp(11))
+				iY_GRAPH = self.Y_MARGIN + self.Y_3_IN_1_CHART_ADJ[vGraphID_Locn] * (iH_GRAPH + RIUIScale.scaleUp(10)) #+ 25
 #BUG: Change Graphs - end
 
 		# Draw the graph widget
@@ -1081,9 +1084,9 @@ class CvInfoScreen:
 
 #BUG: Change Graphs - start
 		if AdvisorOpt.isGraphs():
-			iX_LEFT_LABEL = self.X_MARGIN + self.W_LEFT_BUTTON + 10
+			iX_LEFT_LABEL = self.X_MARGIN + self.W_LEFT_BUTTON + RIUIScale.scaleUp(10)
 		else:
-			iX_LEFT_LABEL = self.X_LEFT_BUTTON + self.W_LEFT_BUTTON + 10
+			iX_LEFT_LABEL = self.X_LEFT_BUTTON + self.W_LEFT_BUTTON + RIUIScale.scaleUp(10)
 #BUG: Change Graphs - end
 
 		# Draw x-labels
@@ -1191,7 +1194,7 @@ class CvInfoScreen:
 			else:
 				screen.addPanel(self.sGraphPanelWidget[vGraphID_Locn], "", "", true, true, iX_GRAPH + 5, iY_GRAPH_TITLE, self.W_LEGEND, 25, PanelStyles.PANEL_STYLE_IN)
 				zsText = self.sGraphText[0][iGraphID]   #u"<font=3>" + localText.getColorText("TXT_KEY_INFO_GRAPH", (), gc.getInfoTypeForString("COLOR_YELLOW")).upper() + u"</font>"
-				screen.setText(self.sGraphTextHeadingWidget[iGraphID], "", zsText, CvUtil.FONT_LEFT_JUSTIFY, iX_GRAPH + 10, iY_GRAPH_TITLE, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setText(self.sGraphTextHeadingWidget[iGraphID], "", zsText, CvUtil.FONT_LEFT_JUSTIFY, iX_GRAPH + 10, iY_GRAPH_TITLE - RIUIScale.scaleUp(16) + 16, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 #BUG: Change Graphs - start
 
 		self.timer.log("single graph done")
@@ -1544,11 +1547,11 @@ class CvInfoScreen:
 		screen.addTableControlGFC(szTable, 6, self.X_CHART, self.Y_CHART, self.W_CHART, self.H_CHART, true, true, 32,32, TableStyles.TABLE_STYLE_STANDARD)
 		#screen.setTableColumnHeader(szTable, 0, self.TEXT_DEMOGRAPHICS_SMALL, 224) # Total graph width is 430
 		screen.setTableColumnHeader(szTable, 0, localText.getText("TXT_KEY_DEMO_SCREEN_TITLE", ()), 224) # K-Mod
-		screen.setTableColumnHeader(szTable, 1, self.TEXT_VALUE, 155)
-		screen.setTableColumnHeader(szTable, 2, self.TEXT_BEST, 155)
-		screen.setTableColumnHeader(szTable, 3, self.TEXT_AVERAGE, 155)
-		screen.setTableColumnHeader(szTable, 4, self.TEXT_WORST, 155)
-		screen.setTableColumnHeader(szTable, 5, self.TEXT_RANK, 90)
+		screen.setTableColumnHeader(szTable, 1, self.TEXT_VALUE, RIUIScale.scaleUp(155))
+		screen.setTableColumnHeader(szTable, 2, self.TEXT_BEST, RIUIScale.scaleUp(155))
+		screen.setTableColumnHeader(szTable, 3, self.TEXT_AVERAGE, RIUIScale.scaleUp(155))
+		screen.setTableColumnHeader(szTable, 4, self.TEXT_WORST, RIUIScale.scaleUp(155))
+		screen.setTableColumnHeader(szTable, 5, self.TEXT_RANK, RIUIScale.scaleUp(90))
 
 		for i in range(18 + 5): # 18 normal items + 5 lines for spacing
 			screen.appendTableRow(szTable)
@@ -1732,7 +1735,7 @@ class CvInfoScreen:
 
 			szIconPanel = self.szCityWonderScrollArea[iCityLoop]
 			screen.addPanel( szIconPanel, "", "", false, true,
-				self.X_COL_1_CITIES_DESC, self.Y_ROWS_CITIES[iCityLoop] + self.Y_CITIES_WONDER_BUFFER + self.Y_CITIES_DESC_BUFFER, self.W_CITIES_DESC, self.H_CITIES_DESC, PanelStyles.PANEL_STYLE_DAWNTOP )
+				self.X_COL_1_CITIES_DESC, self.Y_ROWS_CITIES[iCityLoop] + self.Y_CITIES_WONDER_BUFFER + self.Y_CITIES_DESC_BUFFER, self.W_CITIES_WONDER, self.H_CITIES_WONDER, PanelStyles.PANEL_STYLE_DAWNTOP )
 
 			# Now place the wonder buttons
 			for iWonderLoop in range(aiTopCitiesNumWonders[iCityLoop]):
@@ -1833,14 +1836,14 @@ class CvInfoScreen:
 
 	def drawWondersTab(self):
 
-		if AdvisorOpt.isShowInfoWonders():
-			self.X_DROPDOWN = self.X_RIGHT_PANE + 20 # the 3 is the 'fudge factor' due to the widgets not lining up perfectly    #DanF 240 + 3
-			self.Y_DROPDOWN = self.Y_RIGHT_PANE + 20
-			self.W_DROPDOWN = 420 #DanF 200
-		else:
-			self.X_DROPDOWN = self.X_RIGHT_PANE + 240 + 3 # the 3 is the 'fudge factor' due to the widgets not lining up perfectly
-			self.Y_DROPDOWN = self.Y_RIGHT_PANE + 20
-			self.W_DROPDOWN = 200
+		# if AdvisorOpt.isShowInfoWonders():
+			# self.X_DROPDOWN = self.X_RIGHT_PANE + 20 # the 3 is the 'fudge factor' due to the widgets not lining up perfectly    #DanF 240 + 3
+			# self.Y_DROPDOWN = self.Y_RIGHT_PANE + 20
+			# self.W_DROPDOWN = 420 #DanF 200
+		# else:
+			# self.X_DROPDOWN = self.X_RIGHT_PANE + 240 + 3 # the 3 is the 'fudge factor' due to the widgets not lining up perfectly
+			# self.Y_DROPDOWN = self.Y_RIGHT_PANE + 20
+			# self.W_DROPDOWN = 200
 
 		screen = self.getScreen()
 
@@ -1883,11 +1886,11 @@ class CvInfoScreen:
 
 			sDesc = u"<font=4>" + sDesc + u"</font>"
 
-			screen.setImageButton(self.BUGWorldWonderWidget, sWW,  self.X_DROPDOWN +  0, self.Y_DROPDOWN, 24, 24, WidgetTypes.WIDGET_INFO_WORLD_WONDERS, -1, -1)
-			screen.setImageButton(self.BUGNatWonderWidget, sNW,  self.X_DROPDOWN + 30, self.Y_DROPDOWN, 24, 24, WidgetTypes.WIDGET_INFO_NATIONAL_WONDERS, -1, -1)
-			screen.setImageButton(self.BUGProjectWidget, sPj,  self.X_DROPDOWN + 60, self.Y_DROPDOWN, 24, 24, WidgetTypes.WIDGET_INFO_PROJECTS, -1, -1)
+			screen.setImageButton(self.BUGWorldWonderWidget, sWW,  self.X_WONDERS_CHART + 0, self.Y_DROPDOWN, 24, 24, WidgetTypes.WIDGET_INFO_WORLD_WONDERS, -1, -1)
+			screen.setImageButton(self.BUGNatWonderWidget, sNW,  self.X_WONDERS_CHART + 30, self.Y_DROPDOWN, 24, 24, WidgetTypes.WIDGET_INFO_NATIONAL_WONDERS, -1, -1)
+			screen.setImageButton(self.BUGProjectWidget, sPj,  self.X_WONDERS_CHART + 60, self.Y_DROPDOWN, 24, 24, WidgetTypes.WIDGET_INFO_PROJECTS, -1, -1)
 
-			screen.setLabel(self.getNextWidgetName(), "Background", sDesc, CvUtil.FONT_LEFT_JUSTIFY, self.X_DROPDOWN + 100, self.Y_DROPDOWN - 5, self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setLabel(self.getNextWidgetName(), "Background", sDesc, CvUtil.FONT_LEFT_JUSTIFY, self.X_WONDERS_CHART + 100, self.Y_DROPDOWN + 9 - RIUIScale.scaleUp(14), self.Z_CONTROLS, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		else:
 			screen.addDropDownBoxGFC(self.szWondersDropdownWidget,
 				self.X_DROPDOWN, self.Y_DROPDOWN, self.W_DROPDOWN, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
@@ -2475,10 +2478,10 @@ class CvInfoScreen:
 		sCity = BugUtil.getPlainText("TXT_KEY_WONDER_CITY")
 
 		screen.setTableColumnHeader(self.szWondersTable, 0, "", 30)
-		screen.setTableColumnHeader(self.szWondersTable, 1, sName, 115)
-		screen.setTableColumnHeader(self.szWondersTable, 2, sDate, 70)
-		screen.setTableColumnHeader(self.szWondersTable, 3, sOwner, 100)
-		screen.setTableColumnHeader(self.szWondersTable, 4, sCity, 100)
+		screen.setTableColumnHeader(self.szWondersTable, 1, sName, self.W_WONDERS_CHART - 30 - RIUIScale.scaleUp(270))
+		screen.setTableColumnHeader(self.szWondersTable, 2, sDate, RIUIScale.scaleUp(70))
+		screen.setTableColumnHeader(self.szWondersTable, 3, sOwner, RIUIScale.scaleUp(100))
+		screen.setTableColumnHeader(self.szWondersTable, 4, sCity, RIUIScale.scaleUp(100))
 
 		iWBB = len(self.aaWondersBeingBuilt_BUG)
 
@@ -2583,17 +2586,17 @@ class CvInfoScreen:
 #BUG: improvements - start
 		if AdvisorOpt.isShowImprovements():
 			self.X_STATS_BOTTOM_CHART = 45
-			self.Y_STATS_BOTTOM_CHART = 280
-			self.W_STATS_BOTTOM_CHART_UNITS = 455
-			self.W_STATS_BOTTOM_CHART_BUILDINGS = 260
-			self.W_STATS_BOTTOM_CHART_IMPROVEMENTS = 220
-			self.H_STATS_BOTTOM_CHART = 410
+			self.Y_STATS_BOTTOM_CHART = 100 + RIUIScale.scaleUp(180)
+			self.W_STATS_BOTTOM_CHART_UNITS = RIUIScale.scaleUp(455)
+			self.W_STATS_BOTTOM_CHART_BUILDINGS = RIUIScale.scaleUp(260)
+			self.W_STATS_BOTTOM_CHART_IMPROVEMENTS = RIUIScale.scaleUp(220)
+			self.H_STATS_BOTTOM_CHART = self.H_SCREEN - RIUIScale.scaleUp(180) - 160
 		else:
 			self.X_STATS_BOTTOM_CHART = 45
-			self.Y_STATS_BOTTOM_CHART = 280
-			self.W_STATS_BOTTOM_CHART_UNITS = 545
-			self.W_STATS_BOTTOM_CHART_BUILDINGS = 390
-			self.H_STATS_BOTTOM_CHART = 410
+			self.Y_STATS_BOTTOM_CHART = 100 + RIUIScale.scaleUp(180)
+			self.W_STATS_BOTTOM_CHART_UNITS = RIUIScale.scaleUp(545)
+			self.W_STATS_BOTTOM_CHART_BUILDINGS = RIUIScale.scaleUp(390)
+			self.H_STATS_BOTTOM_CHART = self.H_SCREEN - RIUIScale.scaleUp(180) - 160
 #BUG: improvements - end
 
 		screen = self.getScreen()

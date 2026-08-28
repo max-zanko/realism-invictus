@@ -740,5 +740,32 @@
 		<DefineName>SCORE_TECH_FACTOR</DefineName>
 		<!--Score you get if you have all the techs-->
 		<iDefineIntVal>3000</iDefineIntVal>
-	</Define>	
+	</Define>
+	<!-- MOD - START - RI - War Tension -->
+	<Define>
+		<DefineName>WAR_TENSION_PER_TURN</DefineName>
+		<!-- Raw tension points added per turn during global peace (Normal speed, non-aggressive AI). 0 disables the system. -->
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_TENSION_AGGRESSIVE_PERCENT</DefineName>
+		<!-- Buildup multiplier (percent) when the Aggressive AI option is on. -->
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_TENSION_DIVISOR</DefineName>
+		<!-- Accumulated tension / this = bonus added to total & limited war thresholds. -->
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_TENSION_MAX</DefineName>
+		<!-- Cap on accumulated tension (max threshold bonus = MAX / DIVISOR = 12). -->
+		<iDefineIntVal>1200</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_TENSION_SPOILS_PERCENT</DefineName>
+		<!-- Extra war-spoils valuation (percent) at full tension, tapering to 0 at zero tension. 0 disables this half. -->
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - War Tension -->
 </Civ4Defines>

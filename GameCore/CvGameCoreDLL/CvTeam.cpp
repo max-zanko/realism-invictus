@@ -1537,6 +1537,16 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, 
 	if (isAtWar(eTeam))
 		return;
 
+	// MOD - START - RI - War Tension
+	// A real war anywhere releases global tension. Only the primary declarer resets it (not defensive-pact or
+	// vassal drag-ins), and barbarian/minor wars are ignored so their constant skirmishes can't pin it at zero.
+	if (bPrimaryDoW && !isBarbarian() && !isMinorCiv()
+		&& !GET_TEAM(eTeam).isBarbarian() && !GET_TEAM(eTeam).isMinorCiv())
+	{
+		GC.getGameINLINE().setWarTension(0);
+	}
+	// MOD - END - RI - War Tension
+
 	if( gTeamLogLevel >= 1 )
 	{
 		logBBAI("  Team %d (%S) declares war on team %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eTeam);

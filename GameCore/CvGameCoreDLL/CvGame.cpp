@@ -680,6 +680,10 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iNumCultureVictoryCities = 0;
 	m_eCultureVictoryCultureLevel = NO_CULTURELEVEL;
 
+	// MOD - START - RI - War Tension
+	m_iWarTension = 0;
+	// MOD - END - RI - War Tension
+
 	if (!bConstructorCall)
 	{
 		AI_reset();
@@ -6536,6 +6540,22 @@ void CvGame::doTurn()
 	doFlexibleDifficulty();
 	// MOD - END - Flexible Difficulty
 
+	// MOD - START - RI - War Tension
+	{
+		int iInc = GC.getDefineINT("WAR_TENSION_PER_TURN");
+		if (iInc > 0)
+		{
+			if (isOption(GAMEOPTION_AGGRESSIVE_AI))
+			{
+				iInc = iInc * GC.getDefineINT("WAR_TENSION_AGGRESSIVE_PERCENT") / 100;
+			}
+			// Normalise to game-time so buildup feels the same across game speeds.
+			iInc = iInc * 100 / std::max(1, GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent());
+			setWarTension(std::min(GC.getDefineINT("WAR_TENSION_MAX"), getWarTension() + std::max(1, iInc)));
+		}
+	}
+	// MOD - END - RI - War Tension
+
 	doDeals();
 
 	/* original bts code
@@ -9719,6 +9739,10 @@ void CvGame::read(FDataStreamBase* pStream)
 	// MOD - START - Better Nukes
 	pStream->Read(&m_iNuclearWinterLevel);
 	// MOD - END - Better Nukes
+
+	// MOD - START - RI - War Tension
+	pStream->Read(&m_iWarTension);
+	// MOD - END - RI - War Tension
 	
 	pStream->Read(&m_iSeparatismEra);
 
@@ -9924,6 +9948,10 @@ void CvGame::write(FDataStreamBase* pStream)
 	// MOD - START - Better Nukes
 	pStream->Write(m_iNuclearWinterLevel);
 	// MOD - END - Better Nukes
+
+	// MOD - START - RI - War Tension
+	pStream->Write(m_iWarTension);
+	// MOD - END - RI - War Tension
 	
 	pStream->Write(m_iSeparatismEra);
 
@@ -11304,6 +11332,18 @@ int CvGame::getNuclearWinterFoodYieldEffect(int iNuclearWinterLevel) const
 	return iNuclearWinterLevel / GC.getDefineINT("NUCLEAR_WINTER_YIELD_EFFECT_DIVIDER");
 }
 // MOD - END - Better Nukes
+
+// MOD - START - RI - War Tension
+int CvGame::getWarTension() const
+{
+	return m_iWarTension;
+}
+
+void CvGame::setWarTension(int iNewValue)
+{
+	m_iWarTension = iNewValue;
+}
+// MOD - END - RI - War Tension
 
 int CvGame::getSeparatismEra() const
 {

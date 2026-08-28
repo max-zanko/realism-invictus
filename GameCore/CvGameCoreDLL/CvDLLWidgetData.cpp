@@ -4270,6 +4270,15 @@ void CvDLLWidgetData::parseScoreboardCheatText(CvWidgetDataStruct &widgetDataStr
 		szBuffer.append(NEWLINE);
 	}
 	
+	// MOD - START - RI - War Tension
+	{
+		int iWarTension = GC.getGameINLINE().getWarTension();
+		int iTensionBonus = iWarTension / std::max(1, GC.getDefineINT("WAR_TENSION_DIVISOR"));
+		szBuffer.append(CvWString::format(SETCOLR L"War Tension: %d (+%d war threshold)\n" ENDCOLR,
+			TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), iWarTension, iTensionBonus));
+	}
+	// MOD - END - RI - War Tension
+
 	// calculate war percentages
 	float fOverallWarPercentage = 0;
 	bool bAggressive = GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI);

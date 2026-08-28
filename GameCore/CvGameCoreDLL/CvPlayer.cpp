@@ -25211,13 +25211,22 @@ void CvPlayer::doEvents()
 	if (iTotalWeight > 0)
 	{
 		bool bFired = false;
-		int iValue = GC.getGameINLINE().getSorenRandNum(iTotalWeight, "Event trigger");
+		// MOD - START - RI - event roll must fit getSorenRandNum's 16-bit range
+		// iTotalWeight can exceed MAX_UNSIGNED_SHORT (65535) - a unit/building-multiply trigger's weight
+		// scales with the player's unit/building count - and getSorenRandNum() would silently truncate it,
+		// biasing selection toward early-enumerated triggers and making later ones unreachable. Scale the
+		// roll basis and the cumulative thresholds down by the smallest divisor that fits; the last entry's
+		// scaled cumulative still equals the scaled basis, so a trigger always fires. Divisor is 1 (exact,
+		// stock behaviour) until iTotalWeight tops 65535.
+		int iRandDivisor = (iTotalWeight / MAX_UNSIGNED_SHORT) + 1;
+		int iValue = GC.getGameINLINE().getSorenRandNum(iTotalWeight / iRandDivisor, "Event trigger");
+		// MOD - END - RI - event roll must fit getSorenRandNum's 16-bit range
 		for (std::vector< std::pair<EventTriggeredData*, int> >::iterator it = aePossibleEventTriggerWeights.begin(); it != aePossibleEventTriggerWeights.end(); ++it)
 		{
 			EventTriggeredData* pTriggerData = (*it).first;
 			if (NULL != pTriggerData)
 			{
-				if (iValue < (*it).second && !bFired)
+				if (iValue < (*it).second / iRandDivisor && !bFired) // MOD - RI - scaled to match the roll basis
 				{
 					trigger(*pTriggerData);
 					bFired = true;

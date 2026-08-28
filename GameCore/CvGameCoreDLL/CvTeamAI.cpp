@@ -2334,6 +2334,21 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 		iSpoils /= 100;
 	}
 
+	// MOD - START - RI - War Tension
+	// Global tension also makes an offensive war look more worth having. Scale the SPOILS (like Colonial Prey
+	// above), never the total: multiplying spoils can't rescue a genuinely losing war - a large commitment cost
+	// stays dominant - so the AI grows bolder about marginal wars without hurling itself at hopeless ones, and a
+	// flat scale leaves target selection intact. Restricted to pending offensive declarations via bPendingDoW;
+	// the tension>0 early-out keeps this hot function free of define lookups once a war has reset tension.
+	int iTension = GC.getGameINLINE().getWarTension();
+	if (iSpoils > 0 && bPendingDoW && iTension > 0)
+	{
+		int iPct = 100 + (iTension * GC.getDefineINT("WAR_TENSION_SPOILS_PERCENT")) / std::max(1, GC.getDefineINT("WAR_TENSION_MAX"));
+		iSpoils *= iPct;
+		iSpoils /= 100;
+	}
+	// MOD - END - RI - War Tension
+
 	int iTotalValue = iSpoils - AI_warCommitmentCost(eTarget, eWarPlan) - (bPendingDoW ? AI_warDiplomacyCost(eTarget) : 0);
 	// MOD - END - RI - Colonial Prey
 
@@ -4197,6 +4212,15 @@ void CvTeamAI::AI_getWarThresholds( int &iTotalWarThreshold, int &iLimitedWarThr
 	{
 		iLimitedWarThreshold += 2;
 	}
+
+	// MOD - START - RI - War Tension
+	// Global tension raises willingness to open a war. Added to the thresholds (not the rand) so the effect is
+	// automatically personality-proportional: the war roll is getSorenRandNum(iMaxWarRand) <= threshold, so a
+	// flat bonus divided by each leader's own iMaxWarRand yields a bigger jump for trigger-happy leaders.
+	int iTensionBonus = GC.getGameINLINE().getWarTension() / std::max(1, GC.getDefineINT("WAR_TENSION_DIVISOR"));
+	iTotalWarThreshold += iTensionBonus;
+	iLimitedWarThreshold += iTensionBonus;
+	// MOD - END - RI - War Tension
 }
 
 // Returns odds of player declaring total war times 100

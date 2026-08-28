@@ -45377,7 +45377,7 @@
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
-			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
+			<ObsoleteBuildingClass>BUILDINGCLASS_FASHION</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<DiscontinueTech>TECH_CONSUMERISM</DiscontinueTech>
 			<ProductionTraits/>
@@ -45518,6 +45518,10 @@
 					<BonusType>BONUS_SILK</BonusType>
 					<iHappinessChange>1</iHappinessChange>
 				</BonusHappinessChange>
+				<BonusHappinessChange>
+					<BonusType>BONUS_COTTON</BonusType>
+					<iHappinessChange>1</iHappinessChange>
+				</BonusHappinessChange>				
 			</BonusHappinessChanges>
 			<BonusProductionModifiers/>
 			<UnitCombatFreeExperiences/>

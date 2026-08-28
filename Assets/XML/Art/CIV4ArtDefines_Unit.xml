@@ -58210,7 +58210,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Default/LC_Hussar/Veteran_Dragoon.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Default/LC_Hussar/Veteran_Dragoon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Default/LC_Hussar/Veteran_Dragoon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -58258,7 +58258,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/America/LC_Hussar_America/Veteran_Dragoon.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/America/LC_Hussar_America/Veteran_Dragoon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/America/LC_Hussar_America/Veteran_Dragoon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -58522,7 +58522,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/England/LC_Hussar_England/Veteran_Dragoon.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/England/LC_Hussar_England/Veteran_Dragoon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/England/LC_Hussar_England/Veteran_Dragoon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -58546,7 +58546,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/French/LC_Hussar_France/Veteran_Dragoon.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/French/LC_Hussar_France/Veteran_Dragoon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/French/LC_Hussar_France/Veteran_Dragoon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -58882,7 +58882,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LC_Hussar_Africa/Veteran_Dragoon.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Hussar/Veteran_Dragoon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LC_Hussar_Africa/Veteran_Dragoon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LC_Hussar_Africa/Veteran_Dragoon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

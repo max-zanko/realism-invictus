@@ -23225,7 +23225,13 @@ void CvPlayerAI::AI_updateVictoryStrategyHash()
 void CvPlayerAI::AI_initStrategyRand()
 {
 	const unsigned iBits = 24;
-	m_iStrategyRand = GC.getGameINLINE().getSorenRandNum((1<<(iBits+1))-1, "AI Strategy Rand");
+	// MOD - START - RI - compose the seed from sub-16-bit draws
+	// getSorenRandNum() caps its argument at MAX_UNSIGNED_SHORT (65535), so the original single draw of
+	// (1<<(iBits+1))-1 == 2^25-1 truncated to 65535, giving the seed only 16 bits of entropy instead of 25.
+	// Build the full range from two draws that each stay under the cap (15 low bits | 10 high bits).
+	m_iStrategyRand = GC.getGameINLINE().getSorenRandNum(1 << 15, "AI Strategy Rand 1")
+		| (GC.getGameINLINE().getSorenRandNum(1 << (iBits + 1 - 15), "AI Strategy Rand 2") << 15);
+	// MOD - END - RI - compose the seed from sub-16-bit draws
 }
 
 int CvPlayerAI::AI_getStrategyRand(int iShift) const

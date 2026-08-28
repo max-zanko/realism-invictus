@@ -13727,21 +13727,21 @@ void CvCityAI::AI_barbChooseProduction()
 	// MOD - START - Multiple City Water Areas
 	//int iNeededSeaWorkers = (bMaybeWaterArea) ? AI_neededSeaWorkers() : 0;
 	//int iExistingSeaWorkers = (waterArea(true) != NULL) ? kPlayer.AI_totalWaterAreaUnitAIs(waterArea(true), UNITAI_WORKER_SEA) : 0;
+	// MOD - START - RI - Barb work boat overproduction
+	// Barb cities self-serve only. Need = unimproved water plots in THIS city's own
+	// radius that have a best build (AI_getSeaWorkersNeeded); have = boats already on
+	// those plots (incl. parked on the city tile) or en route to them
+	// (AI_getSeaWorkersHave). The old code pooled demand across every barb city sharing
+	// the water area (CvPlayerAI::AI_neededSeaWorkers), gated only by a team-owned border
+	// path that borderValid lets cross land tiles - so on a connected-ocean map it summed
+	// in cities a barb boat can never sail to. Worse, the gate below only checked
+	// iNeededSeaWorkers > 0 and never compared it against existing boats, so the city
+	// queued a work boat every production cycle; barbs pay no unit upkeep so the surplus
+	// never scraps, and hundreds piled up unused. (Both were also double-counting the
+	// own-city need.) Mirrors the land-worker gate just below (needed vs have).
 	int iNeededSeaWorkers = AI_getSeaWorkersNeeded();
-	int iExistingSeaWorkers = 0;
-	if (iNumWaterAreas > 0)
-	{
-		iNeededSeaWorkers += AI_getSeaWorkersNeeded();
-
-		iExistingSeaWorkers += plot()->plotCount(PUF_isUnitAIType, UNITAI_WORKER_SEA, -1, getOwnerINLINE());
-		iExistingSeaWorkers += getNumTrainUnitAI(UNITAI_WORKER_SEA);
-
-		for (int iWater = 0; iWater < iNumWaterAreas; iWater++)
-		{
-			iNeededSeaWorkers += kPlayer.AI_neededSeaWorkers(aWaterAreas[iWater], plot(), this);
-			iExistingSeaWorkers += kPlayer.AI_totalWaterAreaUnitAIs(aWaterAreas[iWater], UNITAI_WORKER_SEA, this);
-		}
-	}
+	int iExistingSeaWorkers = AI_getSeaWorkersHave();
+	// MOD - END - RI - Barb work boat overproduction
 	// MOD - END - Multiple City Water Areas
 	// MOD - END - Sea Improvements
 	int iWaterPercent = AI_calculateWaterWorldPercent();
@@ -13776,7 +13776,10 @@ void CvCityAI::AI_barbChooseProduction()
 		}
 	}
 
-	if (!bDanger && !bWaterDanger && (iNeededSeaWorkers > 0))
+	// MOD - START - RI - Barb work boat overproduction
+	//if (!bDanger && !bWaterDanger && (iNeededSeaWorkers > 0))
+	if (!bDanger && !bWaterDanger && (iExistingSeaWorkers < iNeededSeaWorkers))
+	// MOD - END - RI - Barb work boat overproduction
 	{
 		if (AI_chooseUnit(UNITAI_WORKER_SEA))
 		{

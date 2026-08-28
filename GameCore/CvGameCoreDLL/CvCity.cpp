@@ -17351,25 +17351,41 @@ void CvCity::doGreatPeople()
 
 	if (getGreatPeopleProgress() >= GET_PLAYER(getOwnerINLINE()).greatPeopleThreshold(false))
 	{
+		// MOD - START - RI - GP roll must fit getSorenRandNum's 16-bit range
+		// Per-type points are stored at 100x scale and their sum can exceed MAX_UNSIGNED_SHORT (65535),
+		// which getSorenRandNum() silently truncates - wrecking the type distribution. Scale every bucket
+		// down by the smallest divisor that makes the sum fit, and roll against the sum of the *scaled*
+		// buckets (never rawTotal/divisor: independent floors lose remainder, so a roll past the last
+		// bucket could select nothing). Divisor stays 1 - exact, stock behaviour - until the sum tops
+		// 65535. A uniform divisor preserves the type proportions.
+		int iRawTotalUnitProgress = 0;
+		for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
+		{
+			iRawTotalUnitProgress += getGreatPeopleUnitProgress((UnitTypes)iI);
+		}
+		int iRandDivisor = (iRawTotalUnitProgress / MAX_UNSIGNED_SHORT) + 1;
+
 		int iTotalGreatPeopleUnitProgress = 0;
 		for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
 		{
-			iTotalGreatPeopleUnitProgress += getGreatPeopleUnitProgress((UnitTypes)iI);
+			iTotalGreatPeopleUnitProgress += getGreatPeopleUnitProgress((UnitTypes)iI) / iRandDivisor;
 		}
+		// MOD - END - RI - GP roll must fit getSorenRandNum's 16-bit range
 
 		int iGreatPeopleUnitRand = GC.getGameINLINE().getSorenRandNum(iTotalGreatPeopleUnitProgress, "Great Person");
 
 		UnitTypes eGreatPeopleUnit = NO_UNIT;
 		for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
 		{
-			if (iGreatPeopleUnitRand < getGreatPeopleUnitProgress((UnitTypes)iI))
+			int iUnitProgress = getGreatPeopleUnitProgress((UnitTypes)iI) / iRandDivisor; // MOD - RI - scaled to match the roll basis
+			if (iGreatPeopleUnitRand < iUnitProgress)
 			{
 				eGreatPeopleUnit = ((UnitTypes)iI);
 				break;
 			}
 			else
 			{
-				iGreatPeopleUnitRand -= getGreatPeopleUnitProgress((UnitTypes)iI);
+				iGreatPeopleUnitRand -= iUnitProgress;
 			}
 		}
 
