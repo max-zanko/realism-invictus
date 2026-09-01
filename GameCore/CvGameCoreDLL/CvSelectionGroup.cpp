@@ -3937,7 +3937,8 @@ bool CvSelectionGroup::groupBuild(BuildTypes eBuild)
 	// Note. The only time this bit of code might matter is if the automated unit has orders queued. Ideally, the AI should never issue orders which violate the leave old improvements rule.
 	if (isAutomated() && GET_PLAYER(getOwnerINLINE()).isOption(PLAYEROPTION_SAFE_AUTOMATION) &&
 		GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT && pPlot->getImprovementType() != NO_IMPROVEMENT &&
-		pPlot->getImprovementType() != GC.getDefineINT("RUINS_IMPROVEMENT") && getAutomateType() != AUTOMATE_UPGRADE_FARMS)
+		pPlot->getImprovementType() != GC.getDefineINT("RUINS_IMPROVEMENT") && getAutomateType() != AUTOMATE_UPGRADE_FARMS &&
+		getAutomateType() != AUTOMATE_MECHANISE_FARMS) // MOD - RI - Mechanise Farms Automation
 	{
 		FAssertMsg(false, "AI has issued an order which violates PLAYEROPTION_SAFE_AUTOMATION"); 
 		return false;

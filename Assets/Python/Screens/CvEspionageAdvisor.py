@@ -54,6 +54,11 @@ class CvEspionageAdvisor:
 		self.iActiveCityID = -1
 		self.iSelectedMission = -1
 
+		# MOD - START - RI - Automate espionage weights (advisor toggle)
+		self.AUTOMATE_CHECKBOX_ID = "EspionageAutomateCheckbox"
+		self.szAutomateCaption = "EspionageAutomateCaption"
+		# MOD - END - RI - Automate espionage weights (advisor toggle)
+
 	def getScreen(self):
 		return CyGInterfaceScreen(self.SCREEN_NAME, CvScreenEnums.ESPIONAGE_ADVISOR)
 
@@ -178,6 +183,20 @@ class CvEspionageAdvisor:
 		self.Y_MAKING_TEXT = 85 - RIUIScale.scaleUp(30) + 30
 		szText = u"<font=4>" + localText.getText("TXT_KEY_ESPIONAGE_SCREEN_TOTAL_NUM_EPS", (pActivePlayer.getCommerceRate(CommerceTypes.COMMERCE_ESPIONAGE), )) + "</font>"
 		screen.setLabel(self.szMakingText, "Background", szText, CvUtil.FONT_LEFT_JUSTIFY, self.X_MAKING_TEXT, self.Y_MAKING_TEXT, self.Z_CONTROLS, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+
+		# MOD - START - RI - Automate espionage weights (advisor toggle)
+		# Checkbox at the right end of the "Total EPs Made Per Turn" pane; toggles whether the AI
+		# espionage-point allocation routine sets this player's per-rival spending weights each turn.
+		import SpyUtil
+		iBoxSize = 24
+		iBoxX = self.X_TOTAL_PANE + self.W_TOTAL_PANE - RIUIScale.scaleUp(30) - iBoxSize
+		szAutoText = u"<font=3>" + localText.getText("TXT_KEY_ESPIONAGE_AUTOMATE_WEIGHTS", ()) + "</font>"
+		# Fall back to WIDGET_GENERAL if the DLL hasn't been rebuilt with the new help widget type yet (no tooltip, but no crash).
+		wAutoHelp = getattr(WidgetTypes, "WIDGET_HELP_AUTOMATE_ESPIONAGE", WidgetTypes.WIDGET_GENERAL)
+		screen.setLabel(self.szAutomateCaption, "Background", szAutoText, CvUtil.FONT_RIGHT_JUSTIFY, iBoxX + 6 - RIUIScale.scaleUp(14), self.Y_MAKING_TEXT - 5 + RIUIScale.scaleUp(10), self.Z_CONTROLS, FontTypes.GAME_FONT, wAutoHelp, -1, -1 )
+		screen.addCheckBoxGFC(self.AUTOMATE_CHECKBOX_ID, ArtFileMgr.getInterfaceArtInfo("INTERFACE_CHECKBOX_OFF").getPath(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_CHECKBOX_ON").getPath(), iBoxX, self.Y_MAKING_TEXT - 25 + RIUIScale.scaleUp(30), iBoxSize, iBoxSize, wAutoHelp, -1, -1, ButtonStyles.BUTTON_STYLE_LABEL)
+		screen.setState(self.AUTOMATE_CHECKBOX_ID, SpyUtil.isAutomateWeights())
+		# MOD - END - RI - Automate espionage weights (advisor toggle)
 
 		############################
 		#### Right Panel
@@ -612,6 +631,15 @@ class CvEspionageAdvisor:
 				self.iActivePlayer = screen.getPullDownData(self.DEBUG_DROPDOWN_ID, iIndex)
 				self.drawContents()
 				CyInterface().setDirty(InterfaceDirtyBits.Espionage_Advisor_DIRTY_BIT, True)
+
+		# MOD - START - RI - Automate espionage weights (advisor toggle)
+		if (inputClass.getFunctionName() == self.AUTOMATE_CHECKBOX_ID):
+			import SpyUtil
+			SpyUtil.setAutomateWeights(not SpyUtil.isAutomateWeights())
+			SpyUtil.applyAutomatedEspionageWeights()
+			CyInterface().setDirty(InterfaceDirtyBits.Espionage_Advisor_DIRTY_BIT, True)
+			return 0
+		# MOD - END - RI - Automate espionage weights (advisor toggle)
 
 		if (self.iTargetPlayer != -1):
 

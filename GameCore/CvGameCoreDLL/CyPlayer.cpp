@@ -2296,6 +2296,37 @@ bool CyPlayer::AI_isFinancialTrouble()
 	return m_pPlayer ? m_pPlayer->AI_isFinancialTrouble() : false;
 }
 
+// MOD - START - RI - Automate espionage weights
+// Returns [ [targetTeamID, weight], ... ] for every met, living rival team: the spending
+// weights the AI would set for this player. Used by the "Automate espionage weights"
+// advisor toggle to push the AI's allocation through the normal (synced) weight-change path.
+boost::python::list CyPlayer::getEspionageWeightSuggestions()
+{
+	boost::python::list list;
+	if (m_pPlayer != NULL)
+	{
+		std::vector<int> aiWeight;
+		GET_PLAYER(m_pPlayer->getID()).AI_getEspionageWeights(aiWeight);
+		if ((int)aiWeight.size() == MAX_CIV_TEAMS)
+		{
+			TeamTypes eOurTeam = m_pPlayer->getTeam();
+			for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
+			{
+				if (iTeam != eOurTeam && GET_TEAM((TeamTypes)iTeam).isAlive() &&
+					GET_TEAM(eOurTeam).isHasMet((TeamTypes)iTeam))
+				{
+					boost::python::list pair;
+					pair.append(iTeam);
+					pair.append(aiWeight[iTeam]);
+					list.append(pair);
+				}
+			}
+		}
+	}
+	return list;
+}
+// MOD - END - RI - Automate espionage weights
+
 bool CyPlayer::AI_demandRebukedWar(int /*PlayerTypes*/ ePlayer)
 {
 	return m_pPlayer ? m_pPlayer->AI_demandRebukedWar((PlayerTypes)ePlayer) : false;

@@ -2029,6 +2029,47 @@ bool CvDLLButtonPopup::launchDoEspionagePopup(CvPopup* pPopup, CvPopupInfo &info
 		}
 	}
 	
+	// MOD - START - RI - Show unaffordable espionage missions
+	// List missions that are valid at this target but blocked solely by a lack of
+	// espionage points, so the player can see what they are saving up for.
+	PlayerTypes eShortfallTarget = pPlot->getOwnerINLINE();
+	if (NO_PLAYER != eShortfallTarget)
+	{
+		CvPlayer& kOwner = GET_PLAYER(pUnit->getOwnerINLINE());
+		int iHave = GET_TEAM(kOwner.getTeam()).getEspionagePointsAgainstTeam(GET_PLAYER(eShortfallTarget).getTeam());
+
+		for (int iLoop = 0; iLoop < GC.getNumEspionageMissionInfos(); iLoop++)
+		{
+			CvEspionageMissionInfo& kMission = GC.getEspionageMissionInfo((EspionageMissionTypes) iLoop);
+
+			// Doable except for the points check (bIgnoreEspionagePoints skips only that block).
+			if (!kMission.isPassive()
+				&& !kOwner.canDoEspionageMission((EspionageMissionTypes) iLoop, eShortfallTarget, pPlot, -1, pUnit)
+				&&  kOwner.canDoEspionageMission((EspionageMissionTypes) iLoop, eShortfallTarget, pPlot, -1, pUnit, true))
+			{
+				int iCost = kOwner.getEspionageMissionCost((EspionageMissionTypes) iLoop, eShortfallTarget, pPlot, -1, pUnit);
+				if (iCost > 0)
+				{
+					CvWString szText = gDLL->getText("TXT_KEY_RI_ESPIONAGE_MISSION_UNAFFORDABLE", kMission.getTextKeyWide(), iCost, iHave);
+					szBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_LIGHT_GREY"), szText.GetCString());
+
+					// Two-phase missions have no single-target cost tooltip (WIDGET_HELP_ESPIONAGE_COST
+					// with iExtraData -1 would try to resolve a non-existent sub-target), so match the
+					// active path and give them a plain widget.
+					if (kMission.isTwoPhases())
+					{
+						gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szBuffer, ARTFILEMGR.getInterfaceArtInfo("ESPIONAGE_BUTTON")->getPath(), NO_ESPIONAGEMISSION, WIDGET_GENERAL);
+					}
+					else
+					{
+						gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, szBuffer, ARTFILEMGR.getInterfaceArtInfo("ESPIONAGE_BUTTON")->getPath(), NO_ESPIONAGEMISSION, WIDGET_HELP_ESPIONAGE_COST, iLoop, -1);
+					}
+				}
+			}
+		}
+	}
+	// MOD - END - RI - Show unaffordable espionage missions
+
 	gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_NEVER_MIND"), ARTFILEMGR.getInterfaceArtInfo("INTERFACE_BUTTONS_CANCEL")->getPath(), NO_ESPIONAGEMISSION, WIDGET_GENERAL);
 
 	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);

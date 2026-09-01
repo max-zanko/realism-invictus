@@ -401,6 +401,10 @@ public:
 	int AI_calculateGoldenAgeValue(bool bConsiderRevolution = true) const;
 
 	void AI_doCommerce();
+	// MOD - START - RI - Automate espionage weights
+	void AI_calculateEspionageWeights(int iTargetTurns, bool bNoResearch, std::vector<int>& aiWeight, int& iEspionageTargetRate, bool& bCheapTechSteal, bool bReverseAttitude = false);
+	void AI_getEspionageWeights(std::vector<int>& aiWeight);
+	// MOD - END - RI - Automate espionage weights
 
 	EventTypes AI_chooseEvent(int iTriggeredId) const;
 	virtual void AI_launch(VictoryTypes eVictory);

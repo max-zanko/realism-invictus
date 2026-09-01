@@ -723,6 +723,12 @@ void CvDLLWidgetData::parseHelp(CvWStringBuffer &szBuffer, CvWidgetDataStruct &w
 	case WIDGET_WAR_STATUS:
 		parseWarStatusHelp(widgetDataStruct, szBuffer);
 		break;
+
+	// MOD - START - RI - Automate espionage weights
+	case WIDGET_HELP_AUTOMATE_ESPIONAGE:
+		szBuffer.append(gDLL->getText("TXT_KEY_ESPIONAGE_AUTOMATE_WEIGHTS_HELP"));
+		break;
+	// MOD - END - RI - Automate espionage weights
 	}
 }
 

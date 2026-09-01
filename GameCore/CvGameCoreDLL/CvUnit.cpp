@@ -3706,7 +3706,40 @@ bool CvUnit::canAutomate(AutomateTypes eAutomate) const
 		{
 			return false;
 		}
-		break;	
+		break;
+
+	// MOD - START - RI - Mechanise Farms Automation
+	case AUTOMATE_MECHANISE_FARMS:
+		if (AI_getUnitAIType() != UNITAI_WORKER)
+		{
+			return false;
+		}
+		else
+		{
+			// Only offer this automation once the player can actually build mechanised farms.
+			ImprovementTypes eMechFarm = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_FARM_MECHANIZED");
+			if (eMechFarm == NO_IMPROVEMENT)
+			{
+				return false;
+			}
+			CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+			const CvImprovementInfo& kMechFarm = GC.getImprovementInfo(eMechFarm);
+			bool bCanBuild = false;
+			for (int iRel = 0; iRel < kMechFarm.getNumBuilds(); iRel++)
+			{
+				if (kOwner.canBuild((BuildTypes)kMechFarm.getBuilds(iRel)))
+				{
+					bCanBuild = true;
+					break;
+				}
+			}
+			if (!bCanBuild)
+			{
+				return false;
+			}
+		}
+		break;
+	// MOD - END - RI - Mechanise Farms Automation
 
 	default:
 		FAssert(false);

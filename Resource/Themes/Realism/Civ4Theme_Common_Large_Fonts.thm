@@ -92,7 +92,7 @@ with GFC_Control
 			// Large preset: 32 to match the taller 32px table row so the highlight covers the first row.
 			GRectMargin .HudStat_Margin					=	GRectMargin(8,32,0,8);
 			// MOD - RI - UI scaling: main-menu popup window min size (ref'd by Window_MainMenu_Style in Civ4Theme_Window.thm). Per-font height so ONLY the menu grows; 64 = stock at Small/Normal (identity). Width stays 168.
-			GSize .Window_MainMenu_DefaultMin			=	GSize(400,540);   // MOD - RI - UI scaling: main-menu popup min. WIDTH 400 = matches where the SelfMod X-shift lands it (per-font HEIGHT for the button stack). 168 baseline at Small/Normal.
+			GSize .Window_MainMenu_DefaultMin			=	GSize(320,540);   // MOD - RI - UI scaling: main-menu popup min. WIDTH must scale Δ50/step with the SelfMod X-shift (margin 70 Large / 120 XL) or the EXE right-justify (content - margin) clips the min-forced width; Large 350 = XL 400 - 50 so both right-justify to the same effective edge (per-font HEIGHT for the button stack). 168 baseline at Small/Normal.
 			GSize .Window_Popup_DefaultMin			=	GSize(450,64);   // MOD - RI - UI scaling: per-font popup min WIDTH; paired with SelfMod setPopupXMargin (EXE right-margin) so the wider popup does not overflow. 168 = Small/Normal identity.
 			GSize .Table_Header_Cell				= GSize(22,29);   // MOD - RI - UI scaling: table column-header height, scales with the font like rows (ref by Civ4Theme_Table.thm); 22 at Normal.
 			GSize .Button_Default				= GSize(64,38);

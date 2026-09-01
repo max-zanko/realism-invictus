@@ -554,6 +554,9 @@ public:
 	void AI_updateFoundValues(bool bStartingLoc);
 	int AI_foundValue(int iX, int iY, int iMinUnitRange/* = -1*/, bool bStartingLoc/* = false*/);
 	bool AI_isFinancialTrouble();
+	// MOD - START - RI - Automate espionage weights
+	boost::python::list getEspionageWeightSuggestions();
+	// MOD - END - RI - Automate espionage weights
 	bool AI_isWillingToTalk(int /*PlayerTypes*/ ePlayer) { return m_pPlayer ? m_pPlayer->AI_isWillingToTalk((PlayerTypes)ePlayer) : false; } // K-Mod
 	bool AI_demandRebukedWar(int /*PlayerTypes*/ ePlayer);
 	AttitudeTypes AI_getAttitude(int /*PlayerTypes*/ ePlayer);

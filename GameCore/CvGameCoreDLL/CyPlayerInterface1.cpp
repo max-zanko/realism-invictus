@@ -482,6 +482,9 @@ void CyPlayerPythonInterface1(python::class_<CyPlayer>& x)
 		.def("getSingleCivicUpkeep", &CyPlayer::getSingleCivicUpkeep, "int (int /*CivicTypes*/ eCivic, bool bIgnoreAnarchy)")
 		.def("getCivicUpkeep", &CyPlayer::getCivicUpkeep, "int (int* /*CivicTypes*/ paiCivics, bool bIgnoreAnarchy)")
 		.def("setCivics", &CyPlayer::setCivics, "void (int iCivicOptionType, int iCivicType) - Used to forcibly set civics with no anarchy")
+		// MOD - START - RI - Automate espionage weights
+		.def("getEspionageWeightSuggestions", &CyPlayer::getEspionageWeightSuggestions, "list ( ) - [ [targetTeamID, weight], ... ] the AI-recommended espionage spending weights")
+		// MOD - END - RI - Automate espionage weights
 
 		.def("getCombatExperience", &CyPlayer::getCombatExperience, "int () - Combat experience used to produce Warlords")
 		.def("changeCombatExperience", &CyPlayer::changeCombatExperience, "void (int) - Combat experience used to produce Warlords")

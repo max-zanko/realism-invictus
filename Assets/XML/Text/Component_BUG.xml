@@ -1322,6 +1322,16 @@
 		<Italian>Show AI Espionage</Italian>
 		<Spanish>Mostrar Espionaje de la IA</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_AUTOMATE_WEIGHTS</Tag>
+		<English>Automate Allocation</English>
+		<German>Zuteilung automatisieren</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_AUTOMATE_WEIGHTS_HELP</Tag>
+		<English>When enabled, each turn the AI espionage routine sets your espionage-point spending weights against rival teams for you, the same way it manages its own. You still control how many espionage points you generate via the espionage slider.</English>
+		<German>Wenn aktiviert, verteilt die KI-Spionageroutine jede Runde deine Spionagepunkte-Gewichtung gegen rivalisierende Teams automatisch - so wie sie es auch f&#252;r sich selbst tut. Wie viele Spionagepunkte du erzeugst, bestimmst du weiterhin selbst &#252;ber den Spionageregler.</German>
+	</TEXT>
 
 	<!-- BUG Finance Advisor -->
 	
@@ -1531,6 +1541,11 @@
 		<Tag>TXT_KEY_UNIT_GROUPER_ORDER_GROUP_AUTO_UPGRADE_FARMS</Tag>
 		<English>Auto Upgrade Farms</English>
 		<German>Farmen automatisch verbessern</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GROUPER_ORDER_GROUP_AUTO_MECHANISE_FARMS</Tag>
+		<English>Auto Mechanise Farms</English>
+		<German>Farmen automatisch mechanisieren</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_NOT_A_VICTORY</Tag>

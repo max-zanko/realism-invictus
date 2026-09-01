@@ -18823,6 +18823,309 @@ void CvPlayerAI::AI_doResearch()
 	}
 }
 
+// MOD - START - RI - Automate espionage weights
+// Espionage spending-weight computation, lifted verbatim out of AI_doCommerce so a human
+// player can run the exact same routine (see AI_getEspionageWeights and the BUG
+// "Automate espionage weights" advisor toggle). iTargetTurns and bNoResearch are supplied
+// by the caller; the final per-team weights, target rate and cheap-tech-steal flag are output.
+void CvPlayerAI::AI_calculateEspionageWeights(int iTargetTurns, bool bNoResearch, std::vector<int>& aiWeight, int& iEspionageTargetRate, bool& bCheapTechSteal, bool bReverseAttitude)
+{
+	CvTeamAI& kTeam = GET_TEAM(getTeam());
+iEspionageTargetRate = 0;
+std::vector<int> aiTarget(MAX_CIV_TEAMS, 0);
+aiWeight.assign(MAX_CIV_TEAMS, 0);
+int iHighestTarget = 0;
+int iMinModifier = INT_MAX;
+int iApproxTechCost = 0;
+TeamTypes eMinModTeam = NO_TEAM;
+bool bFocusEspionage = AI_isDoStrategy(AI_STRATEGY_BIG_ESPIONAGE) && kTeam.getAnyWarPlanCount(true) == 0;
+
+// For this part of the AI, I will assume there is only mission for each purpose.
+EspionageMissionTypes eSeeDemographicsMission = NO_ESPIONAGEMISSION;
+EspionageMissionTypes eSeeResearchMission = NO_ESPIONAGEMISSION;
+EspionageMissionTypes eStealTechMission = NO_ESPIONAGEMISSION;
+EspionageMissionTypes eCityRevoltMission = NO_ESPIONAGEMISSION;
+
+for (int iMission = 0; iMission < GC.getNumEspionageMissionInfos(); ++iMission)
+{
+	CvEspionageMissionInfo& kMissionInfo = GC.getEspionageMissionInfo((EspionageMissionTypes)iMission);
+
+	if (kMissionInfo.isSeeDemographics())
+		eSeeDemographicsMission = (EspionageMissionTypes)iMission;
+
+	if (kMissionInfo.isSeeResearch())
+		eSeeResearchMission = (EspionageMissionTypes)iMission;
+
+	if (kMissionInfo.getBuyTechCostFactor() != 0)
+		eStealTechMission = (EspionageMissionTypes)iMission;
+
+	if (kMissionInfo.getCityRevoltCounter() > 0)
+		eCityRevoltMission = (EspionageMissionTypes)iMission;
+}
+
+for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
+{
+	CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iTeam);
+	if (kLoopTeam.isAlive() && iTeam != getTeam() && kTeam.isHasMet((TeamTypes)iTeam) &&
+		!kLoopTeam.isVassal(getTeam()) && !kTeam.isVassal((TeamTypes)iTeam))
+	{
+		int iTheirEspPoints = kLoopTeam.getEspionagePointsAgainstTeam(getTeam());
+		int iOurEspPoints = kTeam.getEspionagePointsAgainstTeam((TeamTypes)iTeam);
+		int iDesiredMissionPoints = 0;
+		// MOD - RI - Automate espionage weights: a human has no genuine outward attitude, so drive the
+		// weighting from how this rival feels toward us (matches the diplo screen / actual threat).
+		int iAttitude = range(bReverseAttitude ? GET_TEAM((TeamTypes)iTeam).AI_getAttitudeVal(getTeam()) : kTeam.AI_getAttitudeVal((TeamTypes)iTeam), -12, 12);
+		WarPlanTypes eWarPlan = kTeam.AI_getWarPlan((TeamTypes)iTeam);
+
+		aiWeight[iTeam] = 6;
+		int iRateDivisor = iTargetTurns*3;
+
+		if (eWarPlan != NO_WARPLAN)
+		{
+			int iMissionCost = std::max(getEspionageMissionCost(eSeeResearchMission, kLoopTeam.getLeaderID()), getEspionageMissionCost(eSeeDemographicsMission, kLoopTeam.getLeaderID()));
+			if (eWarPlan != WARPLAN_DOGPILE && AI_isDoStrategy(AI_STRATEGY_BIG_ESPIONAGE) && getCapitalCity())
+			{
+				CvCity* pTargetCity = getCapitalCity()->area()->getTargetCity(getID());
+				if (pTargetCity && pTargetCity->getTeam() == iTeam && pTargetCity->area()->getAreaAIType(getTeam()) != AREAAI_DEFENSIVE && pTargetCity->area()->getNumAIUnits(getID(), UNITAI_SPY) > 0)
+				{
+					iMissionCost = std::max(iMissionCost, getEspionageMissionCost(eCityRevoltMission, pTargetCity->getOwnerINLINE(), pTargetCity->plot()));
+					if (eWarPlan == WARPLAN_TOTAL || eWarPlan == WARPLAN_PREPARING_TOTAL)
+					{
+						iRateDivisor -= (iTargetTurns+2) / 4;
+					}
+				}
+				else
+					iMissionCost = std::max(iMissionCost, getEspionageMissionCost(eCityRevoltMission, kLoopTeam.getLeaderID()));
+			}
+
+			iMissionCost *= 12;
+			iMissionCost /= 10;
+
+			iDesiredMissionPoints = std::max(iDesiredMissionPoints, iMissionCost);
+
+			iRateDivisor -= iTargetTurns/2;
+			aiWeight[iTeam] += 6;
+
+		}
+		else
+		{
+			if (iAttitude <= -3)
+			{
+				int iMissionCost = std::max(getEspionageMissionCost(eSeeResearchMission, kLoopTeam.getLeaderID()), getEspionageMissionCost(eSeeDemographicsMission, kLoopTeam.getLeaderID()));
+				iMissionCost *= 11;
+				iMissionCost /= 10;
+				iDesiredMissionPoints = std::max(iDesiredMissionPoints, iMissionCost);
+			}
+			else if (iAttitude < 3)
+			{
+				int iMissionCost = getEspionageMissionCost(eSeeDemographicsMission, kLoopTeam.getLeaderID());
+				iMissionCost *= 11;
+				iMissionCost /= 10;
+				iDesiredMissionPoints = std::max(iDesiredMissionPoints, iMissionCost);
+			}
+		}
+
+		iRateDivisor += 4*range(iAttitude, -8, 8)/(5*iTargetTurns); // + or - 1 point, with the standard target turns.
+		iRateDivisor += AI_totalUnitAIs(UNITAI_SPY) == 0 ? 4 : 0;
+		aiWeight[iTeam] -= (iAttitude/3);
+		if (kTeam.AI_hasCitiesInPrimaryArea((TeamTypes)iTeam))
+		{
+			aiWeight[iTeam] *= 2;
+			aiWeight[iTeam] = std::max(0, aiWeight[iTeam]);
+			iRateDivisor -= iTargetTurns/2;
+		}
+		else
+			iRateDivisor += iTargetTurns/2;
+
+		// Individual player targeting
+		if (bFocusEspionage)
+		{
+			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
+			{
+				CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+				if (kLoopPlayer.getTeam() == iTeam && kLoopPlayer.getNumCities() > 0)
+				{
+					std::vector<int> cityModifiers;
+					CvCity* pLoopCity;
+					int iLoop;
+					int iTargetCities = 0;
+					for (pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+					{
+						if (pLoopCity->isRevealed(getTeam(), false) && pLoopCity->area() != NULL && AI_isPrimaryArea(pLoopCity->area()))
+						{
+							cityModifiers.push_back(getEspionageMissionCostModifier(NO_ESPIONAGEMISSION, (PlayerTypes)iPlayer, pLoopCity->plot()));
+						}
+					}
+					if (cityModifiers.size() > 0)
+					{
+						// Get the average of the lowest 3 cities.
+						int iSampleSize = std::min(3, (int)cityModifiers.size());
+						std::partial_sort(cityModifiers.begin(), cityModifiers.begin()+iSampleSize, cityModifiers.end());
+						int iModifier = 0;
+						for (std::vector<int>::iterator it = cityModifiers.begin(); it != cityModifiers.begin()+iSampleSize; ++it)
+						{
+							iModifier += *it;
+						}
+						iModifier /= iSampleSize;
+
+						if (iModifier < iMinModifier ||
+							(iModifier == iMinModifier && iAttitude < kTeam.AI_getAttitudeVal(eMinModTeam)))
+						{
+							// do they have any techs we can steal?
+							bool bValid = false;
+							for (int iT = 0; iT < GC.getNumTechInfos(); iT++)
+							{
+								if (canStealTech((PlayerTypes)iPlayer, (TechTypes)iT))
+								{
+									bValid = iApproxTechCost > 0; // don't set it true unless there are at least 2 stealable techs.
+									// get a (very rough) approximation of how much it will cost to steal a tech.
+									iApproxTechCost = (kTeam.getResearchCost((TechTypes)iT) + iApproxTechCost) / (iApproxTechCost != 0 ? 2 : 1);
+									break;
+								}
+							}
+							if (bValid)
+							{
+								iMinModifier = iModifier;
+								eMinModTeam = (TeamTypes)iTeam;
+							}
+						}
+					}
+				}
+			}
+		}
+		if (iTheirEspPoints > iDesiredMissionPoints
+			&& (bReverseAttitude ? GET_TEAM((TeamTypes)iTeam).AI_getAttitude(getTeam()) : kTeam.AI_getAttitude((TeamTypes)iTeam)) <= ATTITUDE_CAUTIOUS)
+		{
+			iRateDivisor += 1;
+			// adjust their points based on our current relationship
+			iTheirEspPoints *= 34 + (eWarPlan == NO_WARPLAN ? -iAttitude : 12);
+			iTheirEspPoints /= 36; // note. the scale here set by the range of iAttitude. [-12, 12]
+
+			// scale by esp points ever, so that we don't fall over ourselves trying to catch up with
+			// a civ that happens to be running an espionage economy.
+			int iOurTotal = std::max(4, kTeam.getEspionagePointsEver());
+			int iTheirTotal = std::max(4, kLoopTeam.getEspionagePointsEver());
+
+			iTheirEspPoints *= (3*iOurTotal + iTheirTotal);
+			iTheirEspPoints /= (2*iOurTotal + 4*iTheirTotal);
+			// That's a factor between 3/2 and 1/4, centered at 4/6
+			iDesiredMissionPoints = std::max(iTheirEspPoints, iDesiredMissionPoints);
+		}
+
+		aiTarget[iTeam] = (iDesiredMissionPoints - iOurEspPoints)/std::max(3*iTargetTurns/2,iRateDivisor);
+
+		iEspionageTargetRate += std::max(0, aiTarget[iTeam]);
+	}
+}
+
+// now, the big question is whether or not we can steal techs more easilly than we can research them.
+bCheapTechSteal = false;
+if (eMinModTeam != NO_TEAM && !AI_avoidScience() && !bNoResearch && !AI_isDoVictoryStrategy(AI_VICTORY_SPACE3))
+{
+	if (eStealTechMission != NO_ESPIONAGEMISSION)
+	{
+		iMinModifier *= 100 - GC.getDefineINT("MAX_FORTIFY_TURNS") * GC.getDefineINT("ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE");
+		iMinModifier /= 100;
+		iMinModifier *= 100 + GC.getEspionageMissionInfo(eStealTechMission).getBuyTechCostFactor();
+		iMinModifier /= 100;
+		// This is the espionage cost modifier for stealing techs.
+
+		// lets say "cheap" means 75% of the research cost.
+		bCheapTechSteal = ((AI_isDoStrategy(AI_STRATEGY_ESPIONAGE_ECONOMY) ? 8000 : 7500) * AI_averageCommerceMultiplier(COMMERCE_ESPIONAGE) / std::max(1, iMinModifier) > AI_averageCommerceMultiplier(COMMERCE_RESEARCH)*calculateResearchModifier(getCurrentResearch()));
+		if (bCheapTechSteal)
+		{
+			aiTarget[eMinModTeam] += iApproxTechCost / 10;
+			iEspionageTargetRate += iApproxTechCost / 10;
+			// I'm just using iApproxTechCost to get a rough sense of scale.
+			// cf. (iDesiredEspPoints - iOurEspPoints)/std::max(6,iRateDivisor);
+		}
+	}
+}
+
+
+for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
+{
+	if (aiTarget[iTeam] > 0)
+	{
+		//aiWeight[iTeam] += (150*aiTarget[iTeam])/std::max(4,iEspionageTargetRate);
+		aiWeight[iTeam] += (100*aiTarget[iTeam])/std::max(4,iEspionageTargetRate);
+	}
+	else if (aiTarget[iTeam] < 0)
+	{
+		if (iTeam != eMinModTeam &&
+			(!AI_isMaliciousEspionageTarget(GET_TEAM((TeamTypes)iTeam).getLeaderID()) || !kTeam.AI_hasCitiesInPrimaryArea((TeamTypes)iTeam)))
+			aiWeight[iTeam] = 0;
+	}
+	if (iTeam == eMinModTeam)
+	{
+		aiWeight[iTeam] = std::max(1, aiWeight[iTeam]);
+		aiWeight[iTeam] *= 3;
+		aiWeight[iTeam] /= 2;
+	}
+	else if (eMinModTeam != NO_TEAM && bCheapTechSteal)
+	{
+		aiWeight[iTeam] /= 2; // we want to focus hard on the best target
+	}
+	// note. bounds checks are done the set weight function
+	// one last ad-hoc correction to the target espionage rate...
+	if (aiWeight[iTeam] <= 0 && aiTarget[iTeam] > 0)
+		iEspionageTargetRate -= aiTarget[iTeam];
+}
+}
+
+// Human-facing entry point: recompute the same inputs AI_doCommerce derives, then run the
+// shared weight routine. Fills aiWeight with the per-team spending weights the AI would set.
+void CvPlayerAI::AI_getEspionageWeights(std::vector<int>& aiWeight)
+{
+	aiWeight.assign(MAX_CIV_TEAMS, 0);
+	if (isBarbarian() || GC.getGameINLINE().isOption(GAMEOPTION_NO_ESPIONAGE))
+		return;
+	CvTeamAI& kTeam = GET_TEAM(getTeam());
+	if (kTeam.getHasMetCivCount(true) <= 0)
+		return;
+	// Mirror the gold-target / target-turn horizon that AI_doCommerce computes before the block.
+	int iGoldTarget = AI_goldTarget();
+	int iGoldTargetBase = iGoldTarget - AI_goldTarget(true);
+	int acceleratedTechs = AI_getOpenBorderTechNumber();
+	if (acceleratedTechs >= 1 && acceleratedTechs <= 6)
+	{
+		int boost_level = 0;
+		for (int j = 0; j < MAX_CIV_TEAMS; j++)
+		{
+			if (AI_teamBoostsTech(j, (int)getCurrentResearch()))
+				boost_level++;
+		}
+		if (boost_level > 0)
+			iGoldTarget += (iGoldTargetBase * (4 + 2 * boost_level - acceleratedTechs)) / 2;
+	}
+	int iTargetTurns = 4 * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent();
+	iTargetTurns /= 100;
+	iTargetTurns = std::max(3, iTargetTurns);
+	if (!AI_isFinancialTrouble() && getGold() > iGoldTarget)
+		iTargetTurns = (iTargetTurns + 1) / 2;
+	bool bNoResearch = isNoResearchAvailable();
+	int iRate = 0;
+	bool bCheap = false;
+	// bReverseAttitude=true: a human has no real outward attitude, so weight by how each rival feels toward us.
+	AI_calculateEspionageWeights(iTargetTurns, bNoResearch, aiWeight, iRate, bCheap, true);
+
+	// Give every met rival a baseline weight so we always keep some intel on neighbours, even the
+	// ones the routine would otherwise zero out. Tunable via GlobalDefine (0 disables the floor).
+	int iMinWeight = GC.getDefineINT("ESPIONAGE_AUTOMATION_MIN_WEIGHT");
+	if (iMinWeight > 0)
+	{
+		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
+		{
+			if (iTeam != getTeam() && GET_TEAM((TeamTypes)iTeam).isAlive() && kTeam.isHasMet((TeamTypes)iTeam) &&
+				!GET_TEAM((TeamTypes)iTeam).isVassal(getTeam()) && !kTeam.isVassal((TeamTypes)iTeam))
+			{
+				aiWeight[iTeam] = std::max(aiWeight[iTeam], iMinWeight);
+			}
+		}
+	}
+}
+// MOD - END - RI - Automate espionage weights
+
 // This function has been heavily edited for K-Mod. (Most changes are unmarked. Lots of code has been rearranged / deleted.
 void CvPlayerAI::AI_doCommerce()
 {
@@ -18989,245 +19292,17 @@ void CvPlayerAI::AI_doCommerce()
 	// K-Mod - evaluate potential espionage missions to determine espionage weights, even if espionage isn't flexible. (loosely based on bbai)
 	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_ESPIONAGE) && kTeam.getHasMetCivCount(true) > 0 && (isCommerceFlexible(COMMERCE_ESPIONAGE) || getCommerceRate(COMMERCE_ESPIONAGE) > 0))
 	{
-		int iEspionageTargetRate = 0;
-		std::vector<int> aiTarget(MAX_CIV_TEAMS, 0);
-		std::vector<int> aiWeight(MAX_CIV_TEAMS, 0);
-		int iHighestTarget = 0;
-		int iMinModifier = INT_MAX;
-		int iApproxTechCost = 0;
-		TeamTypes eMinModTeam = NO_TEAM;
-		bool bFocusEspionage = AI_isDoStrategy(AI_STRATEGY_BIG_ESPIONAGE) && kTeam.getAnyWarPlanCount(true) == 0;
-
-		// For this part of the AI, I will assume there is only mission for each purpose.
-		EspionageMissionTypes eSeeDemographicsMission = NO_ESPIONAGEMISSION;
-		EspionageMissionTypes eSeeResearchMission = NO_ESPIONAGEMISSION;
-		EspionageMissionTypes eStealTechMission = NO_ESPIONAGEMISSION;
-		EspionageMissionTypes eCityRevoltMission = NO_ESPIONAGEMISSION;
-
-		for (int iMission = 0; iMission < GC.getNumEspionageMissionInfos(); ++iMission)
-		{
-			CvEspionageMissionInfo& kMissionInfo = GC.getEspionageMissionInfo((EspionageMissionTypes)iMission);
-
-			if (kMissionInfo.isSeeDemographics())
-				eSeeDemographicsMission = (EspionageMissionTypes)iMission;
-
-			if (kMissionInfo.isSeeResearch())
-				eSeeResearchMission = (EspionageMissionTypes)iMission;
-
-			if (kMissionInfo.getBuyTechCostFactor() != 0)
-				eStealTechMission = (EspionageMissionTypes)iMission;
-
-			if (kMissionInfo.getCityRevoltCounter() > 0)
-				eCityRevoltMission = (EspionageMissionTypes)iMission;
-		}
-
-		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
-		{
-			CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iTeam);
-			if (kLoopTeam.isAlive() && iTeam != getTeam() && kTeam.isHasMet((TeamTypes)iTeam) &&
-				!kLoopTeam.isVassal(getTeam()) && !kTeam.isVassal((TeamTypes)iTeam))
+			// MOD - START - RI - Automate espionage weights
+			// Weight computation moved to AI_calculateEspionageWeights so a human player can run it too.
+			std::vector<int> aiWeight(MAX_CIV_TEAMS, 0);
+			int iEspionageTargetRate = 0;
+			bool bCheapTechSteal = false;
+			AI_calculateEspionageWeights(iTargetTurns, bNoResearch, aiWeight, iEspionageTargetRate, bCheapTechSteal);
+			for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
 			{
-				int iTheirEspPoints = kLoopTeam.getEspionagePointsAgainstTeam(getTeam());
-				int iOurEspPoints = kTeam.getEspionagePointsAgainstTeam((TeamTypes)iTeam);
-				int iDesiredMissionPoints = 0;
-				int iAttitude = range(kTeam.AI_getAttitudeVal((TeamTypes)iTeam), -12, 12);
-				WarPlanTypes eWarPlan = kTeam.AI_getWarPlan((TeamTypes)iTeam);
-
-				aiWeight[iTeam] = 6;
-				int iRateDivisor = iTargetTurns*3;
-
-				if (eWarPlan != NO_WARPLAN)
-				{
-					int iMissionCost = std::max(getEspionageMissionCost(eSeeResearchMission, kLoopTeam.getLeaderID()), getEspionageMissionCost(eSeeDemographicsMission, kLoopTeam.getLeaderID()));
-					if (eWarPlan != WARPLAN_DOGPILE && AI_isDoStrategy(AI_STRATEGY_BIG_ESPIONAGE) && getCapitalCity())
-					{
-						CvCity* pTargetCity = getCapitalCity()->area()->getTargetCity(getID());
-						if (pTargetCity && pTargetCity->getTeam() == iTeam && pTargetCity->area()->getAreaAIType(getTeam()) != AREAAI_DEFENSIVE && pTargetCity->area()->getNumAIUnits(getID(), UNITAI_SPY) > 0)
-						{
-							iMissionCost = std::max(iMissionCost, getEspionageMissionCost(eCityRevoltMission, pTargetCity->getOwnerINLINE(), pTargetCity->plot()));
-							if (eWarPlan == WARPLAN_TOTAL || eWarPlan == WARPLAN_PREPARING_TOTAL)
-							{
-								iRateDivisor -= (iTargetTurns+2) / 4;
-							}
-						}
-						else
-							iMissionCost = std::max(iMissionCost, getEspionageMissionCost(eCityRevoltMission, kLoopTeam.getLeaderID()));
-					}
-
-					iMissionCost *= 12;
-					iMissionCost /= 10;
-
-					iDesiredMissionPoints = std::max(iDesiredMissionPoints, iMissionCost);
-
-					iRateDivisor -= iTargetTurns/2;
-					aiWeight[iTeam] += 6;
-
-				}
-				else
-				{
-					if (iAttitude <= -3)
-					{
-						int iMissionCost = std::max(getEspionageMissionCost(eSeeResearchMission, kLoopTeam.getLeaderID()), getEspionageMissionCost(eSeeDemographicsMission, kLoopTeam.getLeaderID()));
-						iMissionCost *= 11;
-						iMissionCost /= 10;
-						iDesiredMissionPoints = std::max(iDesiredMissionPoints, iMissionCost);
-					}
-					else if (iAttitude < 3)
-					{
-						int iMissionCost = getEspionageMissionCost(eSeeDemographicsMission, kLoopTeam.getLeaderID());
-						iMissionCost *= 11;
-						iMissionCost /= 10;
-						iDesiredMissionPoints = std::max(iDesiredMissionPoints, iMissionCost);
-					}
-				}
-
-				iRateDivisor += 4*range(iAttitude, -8, 8)/(5*iTargetTurns); // + or - 1 point, with the standard target turns.
-				iRateDivisor += AI_totalUnitAIs(UNITAI_SPY) == 0 ? 4 : 0;
-				aiWeight[iTeam] -= (iAttitude/3);
-				if (kTeam.AI_hasCitiesInPrimaryArea((TeamTypes)iTeam))
-				{
-					aiWeight[iTeam] *= 2;
-					aiWeight[iTeam] = std::max(0, aiWeight[iTeam]);
-					iRateDivisor -= iTargetTurns/2;
-				}
-				else
-					iRateDivisor += iTargetTurns/2;
-
-				// Individual player targeting
-				if (bFocusEspionage)
-				{
-					for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
-					{
-						CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
-						if (kLoopPlayer.getTeam() == iTeam && kLoopPlayer.getNumCities() > 0)
-						{
-							std::vector<int> cityModifiers;
-							CvCity* pLoopCity;
-							int iLoop;
-							int iTargetCities = 0;
-							for (pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
-							{
-								if (pLoopCity->isRevealed(getTeam(), false) && pLoopCity->area() != NULL && AI_isPrimaryArea(pLoopCity->area()))
-								{
-									cityModifiers.push_back(getEspionageMissionCostModifier(NO_ESPIONAGEMISSION, (PlayerTypes)iPlayer, pLoopCity->plot()));
-								}
-							}
-							if (cityModifiers.size() > 0)
-							{
-								// Get the average of the lowest 3 cities.
-								int iSampleSize = std::min(3, (int)cityModifiers.size());
-								std::partial_sort(cityModifiers.begin(), cityModifiers.begin()+iSampleSize, cityModifiers.end());
-								int iModifier = 0;
-								for (std::vector<int>::iterator it = cityModifiers.begin(); it != cityModifiers.begin()+iSampleSize; ++it)
-								{
-									iModifier += *it;
-								}
-								iModifier /= iSampleSize;
-
-								if (iModifier < iMinModifier ||
-									(iModifier == iMinModifier && iAttitude < kTeam.AI_getAttitudeVal(eMinModTeam)))
-								{
-									// do they have any techs we can steal?
-									bool bValid = false;
-									for (int iT = 0; iT < GC.getNumTechInfos(); iT++)
-									{
-										if (canStealTech((PlayerTypes)iPlayer, (TechTypes)iT))
-										{
-											bValid = iApproxTechCost > 0; // don't set it true unless there are at least 2 stealable techs.
-											// get a (very rough) approximation of how much it will cost to steal a tech.
-											iApproxTechCost = (kTeam.getResearchCost((TechTypes)iT) + iApproxTechCost) / (iApproxTechCost != 0 ? 2 : 1);
-											break;
-										}
-									}
-									if (bValid)
-									{
-										iMinModifier = iModifier;
-										eMinModTeam = (TeamTypes)iTeam;
-									}
-								}
-							}
-						}
-					}
-				}
-				if (iTheirEspPoints > iDesiredMissionPoints
-					&& kTeam.AI_getAttitude((TeamTypes)iTeam) <= ATTITUDE_CAUTIOUS)
-				{
-					iRateDivisor += 1;
-					// adjust their points based on our current relationship
-					iTheirEspPoints *= 34 + (eWarPlan == NO_WARPLAN ? -iAttitude : 12);
-					iTheirEspPoints /= 36; // note. the scale here set by the range of iAttitude. [-12, 12]
-
-					// scale by esp points ever, so that we don't fall over ourselves trying to catch up with
-					// a civ that happens to be running an espionage economy.
-					int iOurTotal = std::max(4, kTeam.getEspionagePointsEver());
-					int iTheirTotal = std::max(4, kLoopTeam.getEspionagePointsEver());
-
-					iTheirEspPoints *= (3*iOurTotal + iTheirTotal);
-					iTheirEspPoints /= (2*iOurTotal + 4*iTheirTotal);
-					// That's a factor between 3/2 and 1/4, centered at 4/6
-					iDesiredMissionPoints = std::max(iTheirEspPoints, iDesiredMissionPoints);
-				}
-
-				aiTarget[iTeam] = (iDesiredMissionPoints - iOurEspPoints)/std::max(3*iTargetTurns/2,iRateDivisor);
-
-				iEspionageTargetRate += std::max(0, aiTarget[iTeam]);
+				setEspionageSpendingWeightAgainstTeam((TeamTypes)iTeam, aiWeight[iTeam]);
 			}
-		}
-
-		// now, the big question is whether or not we can steal techs more easilly than we can research them.
-		bool bCheapTechSteal = false;
-		if (eMinModTeam != NO_TEAM && !AI_avoidScience() && !bNoResearch && !AI_isDoVictoryStrategy(AI_VICTORY_SPACE3))
-		{
-			if (eStealTechMission != NO_ESPIONAGEMISSION)
-			{
-				iMinModifier *= 100 - GC.getDefineINT("MAX_FORTIFY_TURNS") * GC.getDefineINT("ESPIONAGE_EACH_TURN_UNIT_COST_DECREASE");
-				iMinModifier /= 100;
-				iMinModifier *= 100 + GC.getEspionageMissionInfo(eStealTechMission).getBuyTechCostFactor();
-				iMinModifier /= 100;
-				// This is the espionage cost modifier for stealing techs.
-
-				// lets say "cheap" means 75% of the research cost.
-				bCheapTechSteal = ((AI_isDoStrategy(AI_STRATEGY_ESPIONAGE_ECONOMY) ? 8000 : 7500) * AI_averageCommerceMultiplier(COMMERCE_ESPIONAGE) / std::max(1, iMinModifier) > AI_averageCommerceMultiplier(COMMERCE_RESEARCH)*calculateResearchModifier(getCurrentResearch()));
-				if (bCheapTechSteal)
-				{
-					aiTarget[eMinModTeam] += iApproxTechCost / 10;
-					iEspionageTargetRate += iApproxTechCost / 10;
-					// I'm just using iApproxTechCost to get a rough sense of scale.
-					// cf. (iDesiredEspPoints - iOurEspPoints)/std::max(6,iRateDivisor);
-				}
-			}
-		}
-
-
-		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
-		{
-			if (aiTarget[iTeam] > 0)
-			{
-				//aiWeight[iTeam] += (150*aiTarget[iTeam])/std::max(4,iEspionageTargetRate);
-				aiWeight[iTeam] += (100*aiTarget[iTeam])/std::max(4,iEspionageTargetRate);
-			}
-			else if (aiTarget[iTeam] < 0)
-			{
-				if (iTeam != eMinModTeam &&
-					(!AI_isMaliciousEspionageTarget(GET_TEAM((TeamTypes)iTeam).getLeaderID()) || !kTeam.AI_hasCitiesInPrimaryArea((TeamTypes)iTeam)))
-					aiWeight[iTeam] = 0;
-			}
-			if (iTeam == eMinModTeam)
-			{
-				aiWeight[iTeam] = std::max(1, aiWeight[iTeam]);
-				aiWeight[iTeam] *= 3;
-				aiWeight[iTeam] /= 2;
-			}
-			else if (eMinModTeam != NO_TEAM && bCheapTechSteal)
-			{
-				aiWeight[iTeam] /= 2; // we want to focus hard on the best target
-			}
-			// note. bounds checks are done the set weight function
-			setEspionageSpendingWeightAgainstTeam((TeamTypes)iTeam, aiWeight[iTeam]);
-			// one last ad-hoc correction to the target espionage rate...
-			if (aiWeight[iTeam] <= 0 && aiTarget[iTeam] > 0)
-				iEspionageTargetRate -= aiTarget[iTeam];
-		}
+			// MOD - END - RI - Automate espionage weights
 		// K-Mod end
 
 		// K-Mod. Only try to control espionage rate if we can also control research,

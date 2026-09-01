@@ -176,23 +176,23 @@
 			<SpeedThresholds>
 				<SpeedThreshold>
 					<GameSpeedType>GAMESPEED_EPIC</GameSpeedType>
-					<iThreshold>720000</iThreshold>
+					<iThreshold>600000</iThreshold>
 				</SpeedThreshold>
 				<SpeedThreshold>
 					<GameSpeedType>GAMESPEED_REALISM</GameSpeedType>
-					<iThreshold>480000</iThreshold>
+					<iThreshold>400000</iThreshold>
 				</SpeedThreshold>
 				<SpeedThreshold>
 					<GameSpeedType>GAMESPEED_SEMI</GameSpeedType>
-					<iThreshold>360000</iThreshold>
+					<iThreshold>300000</iThreshold>
 				</SpeedThreshold>
 				<SpeedThreshold>
 					<GameSpeedType>GAMESPEED_DOUBLE</GameSpeedType>
-					<iThreshold>240000</iThreshold>
+					<iThreshold>200000</iThreshold>
 				</SpeedThreshold>
 				<SpeedThreshold>
 					<GameSpeedType>GAMESPEED_RC</GameSpeedType>
-					<iThreshold>120000</iThreshold>
+					<iThreshold>100000</iThreshold>
 				</SpeedThreshold>
 			</SpeedThresholds>
 		</CultureLevelInfo>

@@ -427,7 +427,30 @@
 			<Automate>AUTOMATE_UPGRADE_FARMS</Automate>
 			<bVisible>1</bVisible>
 			<Button>Art/Interface/Buttons/Actions/Automate_farm.dds</Button>
-		</AutomateInfo>		
+		</AutomateInfo>
 		<!-- MOD - END - Advanced Automation -->
+		<!-- MOD - START - RI - Mechanise Farms Automation -->
+		<AutomateInfo>
+			<Description>TXT_KEY_ACTION_AUTOMATE_MECHANISE_FARMS</Description>
+			<Help>TXT_KEY_ACTION_AUTOMATE_MECHANISE_FARMS_HELP</Help>
+			<HotKeyClasses>
+				<HotKeyClass>HOTKEYCLASS_UNIT</HotKeyClass>
+			</HotKeyClasses>
+			<HotKey>KB_M</HotKey>
+			<bAltDown>0</bAltDown>
+			<bShiftDown>1</bShiftDown>
+			<bCtrlDown>1</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<HotKeyAlt/>
+			<bAltDownAlt>0</bAltDownAlt>
+			<bShiftDownAlt>0</bShiftDownAlt>
+			<bCtrlDownAlt>0</bCtrlDownAlt>
+			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
+			<Command>COMMAND_AUTOMATE</Command>
+			<Automate>AUTOMATE_MECHANISE_FARMS</Automate>
+			<bVisible>1</bVisible>
+			<Button>Art/Interface/Buttons/Actions/Automate_mech.dds</Button>
+		</AutomateInfo>
+		<!-- MOD - END - RI - Mechanise Farms Automation -->
 	</AutomateInfos>
 </Civ4AutomateInfos>

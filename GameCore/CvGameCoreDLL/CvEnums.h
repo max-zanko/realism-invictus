@@ -613,6 +613,9 @@ enum WidgetTypes					// Exposed to Python
 	// K-Mod end
 	WIDGET_WAR_STATUS,
 	WIDGET_PICK_LEADER,
+	// MOD - START - RI - Automate espionage weights
+	WIDGET_HELP_AUTOMATE_ESPIONAGE,
+	// MOD - END - RI - Automate espionage weights
 
 #ifdef _USRDLL
 	NUM_WIDGET_TYPES
@@ -1564,11 +1567,14 @@ enum AutomateTypes			// Exposed to Python
 	AUTOMATE_PROMOTIONS,
 	AUTOMATE_CANCEL_PROMOTIONS,
 	AUTOMATE_SHADOW,
-	AUTOMATE_UPGRADE_FARMS,	
+	AUTOMATE_UPGRADE_FARMS,
 /************************************************************************************************/
 /* Afforess	                     END                                                            */
 /************************************************************************************************/
 	// MOD - END - Advanced Automations
+	// MOD - START - RI - Mechanise Farms Automation
+	AUTOMATE_MECHANISE_FARMS,
+	// MOD - END - RI - Mechanise Farms Automation
 
 #ifdef _USRDLL
 	NUM_AUTOMATE_TYPES

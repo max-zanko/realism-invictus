@@ -18856,7 +18856,7 @@ int CvPlayer::getEspionageSpending(TeamTypes eAgainstTeam) const
 	return iSpendingValue;
 }
 
-bool CvPlayer::canDoEspionageMission(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot, int iExtraData, const CvUnit* pUnit) const
+bool CvPlayer::canDoEspionageMission(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot, int iExtraData, const CvUnit* pUnit, bool bIgnoreEspionagePoints) const
 {
 	if (getID() == eTargetPlayer || NO_PLAYER == eTargetPlayer)
 	{
@@ -18890,7 +18890,9 @@ bool CvPlayer::canDoEspionageMission(EspionageMissionTypes eMission, PlayerTypes
 		return false;
 	}
 
-	if (NO_PLAYER != eTargetPlayer)
+	// MOD - START - RI - Show unaffordable espionage missions
+	if (!bIgnoreEspionagePoints && NO_PLAYER != eTargetPlayer)
+	// MOD - END - RI - Show unaffordable espionage missions
 	{
 		int iEspionagePoints = GET_TEAM(getTeam()).getEspionagePointsAgainstTeam(GET_PLAYER(eTargetPlayer).getTeam());
 

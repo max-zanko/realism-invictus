@@ -7,6 +7,11 @@
 <!-- Game Text Objects -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_RI_ESPIONAGE_MISSION_UNAFFORDABLE</Tag>
+		<English>%s1_espionage_mission: %d2[ICON_ESPIONAGE] (you have %d3[ICON_ESPIONAGE])</English>
+		<German>%s1_espionage_mission: %d2[ICON_ESPIONAGE] (vorhanden: %d3[ICON_ESPIONAGE])</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_SHIFT_ALT_PREPARE_WAR</Tag>
 		<English>(&lt;SHIFT>+&lt;ALT> to toggle War Plan)</English>
 		<French>(&lt;SHIFT>+&lt;ALT> pour commuter le plan de guerre)</French>

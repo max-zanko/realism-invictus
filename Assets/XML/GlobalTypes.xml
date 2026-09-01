@@ -112,6 +112,8 @@
 		<AutomateType>AUTOMATE_SHADOW</AutomateType>
 		<!-- MOD - END - Advanced Automation -->
 		<AutomateType>AUTOMATE_UPGRADE_FARMS</AutomateType>
+		<!-- MOD - RI - Mechanise Farms Automation -->
+		<AutomateType>AUTOMATE_MECHANISE_FARMS</AutomateType>
 	</AutomateTypes>
 	<DirectionTypes>
 		<!--Changes must be reflected in CvEnums.h-->

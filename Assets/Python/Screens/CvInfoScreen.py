@@ -260,7 +260,7 @@ class CvInfoScreen:
 		# Placement of Cities
 
 		self.X_COL_1_CITIES = self.X_LEFT_PANE + 20
-		self.Y_CITIES_BUFFER = 83 + RIUIScale.scaleUp(60) 
+		self.Y_CITIES_BUFFER = 3 + RIUIScale.scaleUp(120)
 
 		self.Y_ROWS_CITIES = []
 		self.Y_ROWS_CITIES.append(self.Y_LEFT_PANE + 20)

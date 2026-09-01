@@ -461,7 +461,10 @@ void CyEnumsPythonInterface()
 		.value("WIDGET_HELP_EXTRA_SPECIALIST_COMMERCE", WIDGET_HELP_EXTRA_SPECIALIST_COMMERCE)
 		// K-Mod end
 		.value("WIDGET_WAR_STATUS", WIDGET_WAR_STATUS)
-		.value("WIDGET_PICK_LEADER", WIDGET_PICK_LEADER)		
+		.value("WIDGET_PICK_LEADER", WIDGET_PICK_LEADER)
+		// MOD - START - RI - Automate espionage weights
+		.value("WIDGET_HELP_AUTOMATE_ESPIONAGE", WIDGET_HELP_AUTOMATE_ESPIONAGE)
+		// MOD - END - RI - Automate espionage weights
 		.value("NUM_WIDGET_TYPES", NUM_WIDGET_TYPES)
 		;
 /*
@@ -1167,6 +1170,9 @@ void CyEnumsPythonInterface()
 /************************************************************************************************/
 		// MOD - END - Advanced Automations
 		.value("AUTOMATE_UPGRADE_FARMS", AUTOMATE_UPGRADE_FARMS)
+		// MOD - START - RI - Mechanise Farms Automation
+		.value("AUTOMATE_MECHANISE_FARMS", AUTOMATE_MECHANISE_FARMS)
+		// MOD - END - RI - Mechanise Farms Automation
 		.value("NUM_AUTOMATE_TYPES", NUM_AUTOMATE_TYPES)
 		;
 

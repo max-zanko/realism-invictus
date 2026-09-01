@@ -284,7 +284,13 @@ bool CvUnitAI::AI_update()
 		case AUTOMATE_UPGRADE_FARMS:
 			AI_automateUpgradeFarms();
 			break;
-			
+
+		// MOD - START - RI - Mechanise Farms Automation
+		case AUTOMATE_MECHANISE_FARMS:
+			AI_automateMechaniseFarms();
+			break;
+		// MOD - END - RI - Mechanise Farms Automation
+
 		default:
 			FAssert(false);
 			break;
@@ -22823,6 +22829,135 @@ bool CvUnitAI::AI_upgradeFarmsAutomated()
 
 	return false;
 }
+
+// MOD - START - RI - Mechanise Farms Automation
+// A deliberately "dumb" companion to AI_automateUpgradeFarms: it evaluates nothing,
+// it just replaces every farm-class improvement with the mechanised farm.
+void CvUnitAI::AI_automateMechaniseFarms()
+{
+	if (!(getGroup()->canDefend()))
+	{
+		if (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot()))
+		{
+			if (AI_retreatToCity()) // XXX maybe not do this??? could be working productively somewhere else...
+			{
+				return;
+			}
+		}
+	}
+
+	if (AI_mechaniseFarmsAutomated())
+	{
+		return;
+	}
+
+	if (AI_retreatToCity())
+	{
+		return;
+	}
+
+	if (AI_safety())
+	{
+		return;
+	}
+
+	getGroup()->pushMission(MISSION_SKIP);
+	return;
+}
+
+bool CvUnitAI::AI_mechaniseFarmsAutomated()
+{
+	PROFILE_FUNC();
+
+	CvPlot* pLoopPlot;
+	CvPlot* pBestPlot = NULL;
+	ImprovementTypes ePlotImprovement;
+	BuildTypes eBestBuild = NO_BUILD;
+	int iPathTurns;
+	int iValue;
+	int iBestValue = 0;
+	int iI;
+
+	ImprovementClassTypes eFarmClass = (ImprovementClassTypes)GC.getInfoTypeForString("IMPROVEMENTCLASS_FARM");
+	ImprovementTypes eMechFarm = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_FARM_MECHANIZED");
+
+	if (eMechFarm == NO_IMPROVEMENT)
+	{
+		return false;
+	}
+
+	const CvImprovementInfo& kMechFarm = GC.getImprovementInfo(eMechFarm);
+
+	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+	{
+		pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+
+		if (AI_plotValid(pLoopPlot))
+		{
+			if (pLoopPlot->getOwnerINLINE() == getOwnerINLINE())
+			{
+				if (pLoopPlot->getWorkingCity() != NULL)
+				{
+					ePlotImprovement = pLoopPlot->getImprovementType();
+
+					// A farm that isn't already mechanised is our only target - no yield or civic assessment.
+					if (ePlotImprovement != NO_IMPROVEMENT && ePlotImprovement != eMechFarm)
+					{
+						const CvImprovementInfo& kPlotImprovement = GC.getImprovementInfo(ePlotImprovement);
+						if ((ImprovementClassTypes)kPlotImprovement.getImprovementClassType() == eFarmClass)
+						{
+							BuildTypes eProperBuild = NO_BUILD;
+							for (int iRel = 0; iRel < kMechFarm.getNumBuilds(); iRel++)
+							{
+								BuildTypes eBuild = (BuildTypes)kMechFarm.getBuilds(iRel);
+								if (canBuild(pLoopPlot, eBuild))
+								{
+									eProperBuild = eBuild;
+								}
+							}
+
+							if (eProperBuild != NO_BUILD)
+							{
+								if (!(pLoopPlot->isVisibleEnemyUnit(this)))
+								{
+									if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_BUILD, getGroup(), 1) == 0)
+									{
+										if (generatePath(pLoopPlot, 0, true, &iPathTurns))
+										{
+											iValue = 10000;
+
+											iValue /= (iPathTurns + 1);
+
+											if (iValue > iBestValue)
+											{
+												iBestValue = iValue;
+												pBestPlot = pLoopPlot;
+												eBestBuild = eProperBuild;
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if (eBestBuild != NO_BUILD && pBestPlot != NULL)
+	{
+		FAssertMsg(eBestBuild < GC.getNumBuildInfos(), "BestBuild is assigned a corrupt value");
+
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, true, false, MISSIONAI_BUILD, pBestPlot); // K-Mod
+
+		return true;
+	}
+
+	return false;
+}
+// MOD - END - RI - Mechanise Farms Automation
 
 bool CvUnitAI::AI_fortTerritory(bool bCanal, bool bAirbase)
 {

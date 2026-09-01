@@ -768,4 +768,11 @@
 		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - War Tension -->
+	<!-- MOD - START - RI - Automate espionage weights -->
+	<Define>
+		<DefineName>ESPIONAGE_AUTOMATION_MIN_WEIGHT</DefineName>
+		<!-- Baseline per-rival spending weight the "Automate espionage weights" toggle gives every met rival, so no neighbour drops to zero. 0 disables the floor. -->
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Automate espionage weights -->
 </Civ4Defines>

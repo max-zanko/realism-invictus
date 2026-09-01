@@ -10,6 +10,7 @@ from CvPythonExtensions import *
 import BugUtil
 import PlayerUtil
 import BugData
+import BugCore
 
 gc = CyGlobalContext()
 
@@ -135,3 +136,42 @@ def onBeginPlayerTurn(argsList):
 	if iPlayer != PlayerUtil.getActivePlayerID():
 		return
 	store()
+	applyAutomatedEspionageWeights()
+
+
+## Automated espionage-point allocation
+##
+## When the "Automate Espionage Weights" advisor toggle is on, run the same AI routine that
+## sets per-rival spending weights and push the result through the normal (synced) weight-change
+## message path. Only the active player's own machine sends, so this is multiplayer-safe.
+
+def isAutomateWeights():
+	try:
+		return bool(BugCore.game.BetterEspionage.isAutomateWeights())
+	except Exception, e:
+		return False
+
+def setAutomateWeights(bValue):
+	try:
+		BugCore.game.BetterEspionage.setAutomateWeights(bool(bValue))
+		import BugOptions
+		BugOptions.write()
+	except Exception, e:
+		BugUtil.warn("SpyUtil - could not set Automate Weights option: %s", e)
+
+def applyAutomatedEspionageWeights():
+	iPlayer = PlayerUtil.getActivePlayerID()
+	if iPlayer < 0:
+		return
+	pPlayer = gc.getPlayer(iPlayer)
+	if not pPlayer.isAlive() or not pPlayer.isHuman():
+		return
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_ESPIONAGE):
+		return
+	if not isAutomateWeights():
+		return
+	for entry in pPlayer.getEspionageWeightSuggestions():
+		iTeam = entry[0]
+		iDelta = entry[1] - pPlayer.getEspionageSpendingWeightAgainstTeam(iTeam)
+		if iDelta != 0:
+			CyMessageControl().sendEspionageSpendingWeightChange(iTeam, iDelta)

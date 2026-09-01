@@ -244,7 +244,11 @@ protected:
 	bool AI_nextCityToImproveAirlift();
 	bool AI_irrigateTerritory();
 	void AI_automateUpgradeFarms();
-	bool AI_upgradeFarmsAutomated();	
+	bool AI_upgradeFarmsAutomated();
+	// MOD - START - RI - Mechanise Farms Automation
+	void AI_automateMechaniseFarms();
+	bool AI_mechaniseFarmsAutomated();
+	// MOD - END - RI - Mechanise Farms Automation
 	bool AI_fortTerritory(bool bCanal, bool bAirbase);
 	//bool AI_improveBonus(int iMinValue = 0, CvPlot** ppBestPlot = NULL, BuildTypes* peBestBuild = NULL, int* piBestValue = NULL);
 	bool AI_improveBonus(); // K-Mod

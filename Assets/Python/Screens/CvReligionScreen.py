@@ -15,6 +15,7 @@ import BugUtil
 import BugCore
 import PlayerUtil
 import ReligionUtil
+import RIUIScale
 AdvisorOpt = BugCore.game.Advisors
 # BUG - end
 
@@ -49,38 +50,38 @@ class CvReligionScreen:
 		self.BUTTON_SIZE = 48
 		self.HIGHLIGHT_EXTRA_SIZE = 4
 
-		self.X_SCREEN = 500
-		self.Y_SCREEN = 396
-		self.W_SCREEN = 1024
-		self.H_SCREEN = 768
+		self.X_SCREEN = 1524 - RIUIScale.scaleUp(1024)
+		self.Y_SCREEN = 1164 - RIUIScale.scaleUp(768)
+		self.W_SCREEN = RIUIScale.scaleUp(1024)
+		self.H_SCREEN = 398 + RIUIScale.scaleUp(370)
 		self.Z_SCREEN = -6.1
 
-		self.Y_TITLE = 8
+		self.Y_TITLE = 22 - RIUIScale.scaleUp(14)
 		self.Z_TEXT = self.Z_SCREEN - 0.2
 		self.DZ = -0.2
 		self.Z_CONTROLS = self.Z_TEXT
 
-		self.X_EXIT = 994
-		self.Y_EXIT = 726
+		self.X_EXIT = self.W_SCREEN - 30
+		self.Y_EXIT = self.H_SCREEN - 28 - RIUIScale.scaleUp(14)
 
 		self.X_CANCEL = 552
-		self.Y_CANCEL = 726
+		self.Y_CANCEL = self.H_SCREEN - 28 - RIUIScale.scaleUp(14)
 
 		self.X_ANARCHY = 21
-		self.Y_ANARCHY = 726
+		self.Y_ANARCHY = self.H_SCREEN - 28 - RIUIScale.scaleUp(14)
 
 		self.LEFT_EDGE_TEXT = 10
 # MOD - START - More Religions
 #		self.X_RELIGION_START = 180
 #		self.DX_RELIGION = 98
-		self.X_RELIGION_START = 160
-		self.DX_RELIGION = 82
+		self.X_RELIGION_START = RIUIScale.scaleUp(160)
+		self.DX_RELIGION = RIUIScale.scaleUp(82)
 # MOD - END - More Religions
-		self.Y_RELIGION = 35
-		self.Y_FOUNDED = 90
-		self.Y_HOLY_CITY = 115
-		self.Y_INFLUENCE = 140
-		self.Y_RELIGION_NAME = 58
+		self.Y_RELIGION = RIUIScale.scaleUp(35)
+		self.Y_FOUNDED = RIUIScale.scaleUp(90)
+		self.Y_HOLY_CITY = RIUIScale.scaleUp(115)
+		self.Y_INFLUENCE = RIUIScale.scaleUp(140)
+		self.Y_RELIGION_NAME = RIUIScale.scaleUp(58)
 
 		self.X_SCROLLABLE_RELIGION_AREA = 0
 		self.Y_SCROLLABLE_RELIGION_AREA = 0
@@ -88,26 +89,26 @@ class CvReligionScreen:
 #		self.X_RELIGION_AREA = 45
 		self.X_RELIGION_AREA = 25
 # MOD - END - More Religions
-		self.Y_RELIGION_AREA = 84
+		self.Y_RELIGION_AREA = 64
 # MOD - START - More Religions
 #		self.W_RELIGION_AREA = 934
-		self.W_RELIGION_AREA = 974
+		self.W_RELIGION_AREA = self.W_SCREEN - 50
 # MOD - END - More Religions
-		self.H_RELIGION_AREA = 175
-		self.H_SCROLL_OFFSET = 20
+		self.H_RELIGION_AREA = RIUIScale.scaleUp(275) - 100
+		self.H_SCROLL_OFFSET = RIUIScale.scaleUp(20)
 
 # MOD - START - More Religions
 #		self.X_CITY1_AREA = 45
 #		self.X_CITY2_AREA = 522
 		self.X_CITY1_AREA = 25
-		self.X_CITY2_AREA = 562
+		self.X_CITY2_AREA = self.W_SCREEN / 2
 # MOD - START - More Religions
-		self.Y_CITY_AREA = 282
+		self.Y_CITY_AREA = self.Y_RELIGION_AREA + self.H_RELIGION_AREA + 15
 # MOD - START - More Religions
 #		self.W_CITY_AREA = 457
-		self.W_CITY_AREA = 497
+		self.W_CITY_AREA = self.W_SCREEN/2 - 30
 # MOD - END - More Religions
-		self.H_CITY_AREA = 395
+		self.H_CITY_AREA = self.H_SCREEN - 223 - self.H_RELIGION_AREA
 
 		self.X_CITY = 10
 		self.DY_CITY = 38
@@ -171,17 +172,17 @@ class CvReligionScreen:
 		screen.showScreen( PopupStates.POPUPSTATE_IMMEDIATE, False)
 
 		# Set the background and exit button, and show the screen
-		screen.setDimensions(screen.centerX(0), screen.centerY(0), self.W_SCREEN, self.H_SCREEN)
+		screen.setDimensions((screen.getXResolution() - self.W_SCREEN)/2, (screen.getYResolution()-self.H_SCREEN)/2, self.W_SCREEN, self.H_SCREEN)
 
 		screen.addDDSGFC(self.BACKGROUND_ID, ArtFileMgr.getInterfaceArtInfo("MAINMENU_SLIDESHOW_LOAD").getPath(), 0, 0, self.W_SCREEN, self.H_SCREEN, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.addPanel( "TechTopPanel", u"", u"", True, False, 0, 0, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_TOPBAR )
-		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, 713, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
+		screen.addPanel( "TechBottomPanel", u"", u"", True, False, 0, self.H_SCREEN - 55, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_BOTTOMBAR )
 		screen.setText(self.CANCEL_NAME, "Background", self.CANCEL_TEXT, CvUtil.FONT_CENTER_JUSTIFY, self.X_CANCEL, self.Y_CANCEL, self.Z_TEXT, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, 1, 0)
 
 		screen.showWindowBackground(False)
 
 		# Header...
-		screen.setLabel(self.HEADER_NAME, "Background", u"<font=4b>" + localText.getText("TXT_KEY_RELIGION_SCREEN_TITLE", ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.X_SCREEN, self.Y_TITLE, self.Z_TEXT, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel(self.HEADER_NAME, "Background", u"<font=4b>" + localText.getText("TXT_KEY_RELIGION_SCREEN_TITLE", ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.W_SCREEN/2, self.Y_TITLE, self.Z_TEXT, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		# Make the scrollable areas for the city list...
 
@@ -201,11 +202,11 @@ class CvReligionScreen:
 # MOD - START - More Religions
 #			self.X_RELIGION_AREA = 45
 # MOD - END - More Religions
-			self.Y_RELIGION_AREA = 84 - 40
+			self.Y_RELIGION_AREA = 64
 # MOD - START - More Religions
 #			self.W_RELIGION_AREA = 934
 # MOD - END - More Religions
-			self.H_RELIGION_AREA = 175 + 75
+			self.H_RELIGION_AREA = RIUIScale.scaleUp(275) - 25
 #			screen.addPanel(szArea, "", "", False, True, self.X_RELIGION_AREA, self.Y_RELIGION_AREA - 40, self.W_RELIGION_AREA, self.H_RELIGION_AREA + 80, PanelStyles.PANEL_STYLE_MAIN)
 			if AdvisorOpt.isShowAllReligions():
 				self.RELIGIONS = range(self.numReligionsToShow)
@@ -217,11 +218,11 @@ class CvReligionScreen:
 # MOD - START - More Religions
 #			self.X_RELIGION_AREA = 45
 # MOD - END - More Religions
-			self.Y_RELIGION_AREA = 84
+			self.Y_RELIGION_AREA = 64
 # MOD - START - More Religions
 #			self.W_RELIGION_AREA = 934
 # MOD - END - More Religions
-			self.H_RELIGION_AREA = 175
+			self.H_RELIGION_AREA = RIUIScale.scaleUp(275)
 			# self.RELIGIONS = ReligionUtil.getAllReligions() + (ReligionUtil.getNumReligions(),)
 			self.RELIGIONS = range(self.numReligionsToShow) # K-Mod. (the original BUG code simply doesn't run.)
 
@@ -369,7 +370,7 @@ class CvReligionScreen:
 						iMissionaries_Active[iRel] += 1
 
 			# number of cities...
-			iY = self.Y_INFLUENCE + 20
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(20)
 			screen.setLabelAt("", szArea, self.szCities, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -380,7 +381,7 @@ class CvReligionScreen:
 				xLoop += self.DX_RELIGION
 
 			# number of temples...
-			iY = self.Y_INFLUENCE + 40
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(40)
 			screen.setLabelAt("", szArea, self.szTemples, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -391,7 +392,7 @@ class CvReligionScreen:
 				xLoop += self.DX_RELIGION
 
 			# number of monasteries...
-			iY = self.Y_INFLUENCE + 60
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(60)
 			screen.setLabelAt("", szArea, self.szMonastaries, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -402,7 +403,7 @@ class CvReligionScreen:
 				xLoop += self.DX_RELIGION
 
 			# number of missionaries...
-			iY = self.Y_INFLUENCE + 80
+			iY = self.Y_INFLUENCE + RIUIScale.scaleUp(80)
 			screen.setLabelAt("", szArea, self.szMissionaries, CvUtil.FONT_LEFT_JUSTIFY, self.LEFT_EDGE_TEXT, iY, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 			xLoop = self.X_RELIGION_START
@@ -477,8 +478,8 @@ class CvReligionScreen:
 			#screen.addPanel(self.AREA1_ID, "", "", True, True, self.X_RELIGION_AREA, self.Y_RELIGION_AREA + self.H_RELIGION_AREA + 3, self.W_RELIGION_AREA, self.H_CITY_AREA, PanelStyles.PANEL_STYLE_MAIN)
 # Zappara end
 		else:
-			screen.addPanel(self.AREA1_ID, "", "", True, True, self.X_CITY1_AREA, self.Y_CITY_AREA, self.W_CITY_AREA, self.H_CITY_AREA, PanelStyles.PANEL_STYLE_MAIN)
-			screen.addPanel(self.AREA2_ID, "", "", True, True, self.X_CITY2_AREA, self.Y_CITY_AREA, self.W_CITY_AREA, self.H_CITY_AREA, PanelStyles.PANEL_STYLE_MAIN)
+			screen.addPanel(self.AREA1_ID, "", "", True, True, self.X_CITY1_AREA,  self.Y_RELIGION_AREA + self.H_RELIGION_AREA + 15, self.W_CITY_AREA, self.H_CITY_AREA - 10, PanelStyles.PANEL_STYLE_MAIN)
+			screen.addPanel(self.AREA2_ID, "", "", True, True, self.X_CITY2_AREA, self.Y_RELIGION_AREA + self.H_RELIGION_AREA + 15, self.W_CITY_AREA, self.H_CITY_AREA - 10, PanelStyles.PANEL_STYLE_MAIN)
 
 		szArea = self.RELIGION_PANEL_ID
 		for iRel in self.RELIGIONS:
@@ -503,23 +504,28 @@ class CvReligionScreen:
 			screen.enableSort(self.TABLE_ID)
 			
 			screen.setTableColumnHeader(self.TABLE_ID, self.COL_ZOOM_CITY, "", 30)
-			screen.setTableColumnHeader(self.TABLE_ID, self.COL_CITY_NAME, u"<font=1>" + self.sCity + u"</font>", 115)
+			screen.setTableColumnHeader(self.TABLE_ID, self.COL_CITY_NAME, u"<font=1>" + self.sCity + u"</font>", RIUIScale.scaleUp(250) - 135)
+			
+			iWidth = RIUIScale.scaleUp(250) - 105
 
 			for iRel in range(self.NUM_RELIGIONS):   # columns for religious icons
 				if (gc.getGame().getReligionGameTurnFounded(iRel) >= 0):
 					szReligionIcon = u"<font=1>%c</font>" %(gc.getReligionInfo(iRel).getChar())
 					screen.setTableColumnHeader(self.TABLE_ID, self.COL_FIRST_RELIGION + iRel, szReligionIcon, 25)
+					iWidth += 25
 
 			# columns for units (missionaries)
 			for type in ReligionUtil.getUnitTypes():
 				screen.setTableColumnHeader(self.TABLE_ID, self.COL_FIRST_UNIT + type.index, u"<font=1>%s</font>" % type.icon, 30)
+				iWidth += 30
 
 			# columns for buildings (temples, monasteries, cathedral, shrine)
 			for type in ReligionUtil.getBuildingTypes():
 				screen.setTableColumnHeader(self.TABLE_ID, self.COL_FIRST_BUILDING + type.index, u"<font=1>%s</font>" % type.icon, 30)
+				iWidth += 30
 
 			# column for religious impact
-			screen.setTableColumnHeader(self.TABLE_ID, self.COL_EFFECTS, "", 430)
+			screen.setTableColumnHeader(self.TABLE_ID, self.COL_EFFECTS, "", self.W_RELIGION_AREA - iWidth - 20)
 			
 			# Loop through the cities
 			for iCity in range(len(cityList)):
@@ -623,8 +629,8 @@ class CvReligionScreen:
 				else:
 					szRightCities += u"<font=3>" + szCityName + u"</font>\n"
 
-			screen.addMultilineText("Child" + self.AREA1_ID, szLeftCities, self.X_CITY1_AREA+5, self.Y_CITY_AREA+5, self.W_CITY_AREA-10, self.H_CITY_AREA-10, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-			screen.addMultilineText("Child" + self.AREA2_ID, szRightCities, self.X_CITY2_AREA+5, self.Y_CITY_AREA+5, self.W_CITY_AREA-10, self.H_CITY_AREA-10, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+			screen.addMultilineText("Child" + self.AREA1_ID, szLeftCities, self.X_CITY1_AREA+5, self.Y_RELIGION_AREA + self.H_RELIGION_AREA + 20, self.W_CITY_AREA-10, self.H_CITY_AREA-20, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+			screen.addMultilineText("Child" + self.AREA2_ID, szRightCities, self.X_CITY2_AREA+5, self.Y_RELIGION_AREA + self.H_RELIGION_AREA + 20, self.W_CITY_AREA-10, self.H_CITY_AREA-20, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 # end of BUG indent of original code
 
 		# Convert Button....
