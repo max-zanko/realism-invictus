@@ -775,4 +775,26 @@
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Automate espionage weights -->
+	<!-- MOD - START - RI - Runtime-patch kill switches -->
+	<!-- Diagnostic/safety switches for SelfMod's runtime memory patches. All default 0
+	     (patches applied = normal shipping behaviour). Set a value to 1 to disable. -->
+	<Define>
+		<DefineName>DISABLE_MEMORY_PATCHES</DefineName>
+		<!-- Master valve: 1 = skip ALL SelfMod runtime patches (every byte patch, the
+		     D3D9 vtable hooks, and the window subclass). Use to rule SelfMod in/out of a crash. -->
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>DISABLE_D3D9_RENDER_HOOKS</DefineName>
+		<!-- 1 = skip only the D3D9 device-vtable hooks (render tuning / UI-flag LOD bias).
+		     Suspect for errorless exit-to-main-menu CTDs; toggle independently to A/B test. -->
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>DISABLE_WASD_WINDOW_SUBCLASS</DefineName>
+		<!-- 1 = skip only the game-window subclass (WASD camera scroll). The other
+		     exit-crash suspect; toggle independently to A/B test. -->
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Runtime-patch kill switches -->
 </Civ4Defines>

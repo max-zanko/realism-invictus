@@ -10,6 +10,51 @@
 // ... and this in FAssert.h, but let's try to keep our changes local. */
 #define FErrorMsg(msg) FAssertMsg(false, msg)
 
+// MOD - START - RI - Runtime-patch kill switches
+/*	Blanket and per-hook disables for SelfMod's runtime memory patches, read once
+	from GlobalDefines (every switch defaults to 0 = patch applied, so the shipping
+	behaviour is unchanged unless a user opts in). The reads are cached: they run at
+	HUD cadence (setUIFlagKey) as well as at load, and the value cannot change within
+	a session. GlobalDefines load well before the earliest patch site
+	(patchSetupScreenSize, XML post-load) and independently of whether a game exists,
+	so the reads are safe at the front-end too.
+
+	  DISABLE_MEMORY_PATCHES        - master safety valve: skips every byte patch,
+	                                  the D3D9 vtable hooks, and the window subclass.
+	  DISABLE_D3D9_RENDER_HOOKS     - skips only the D3D9 device-vtable hooks.
+	  DISABLE_WASD_WINDOW_SUBCLASS  - skips only the game-window subclass.
+
+	The two granular switches exist so the persistent hooks (the exit-to-menu CTD
+	suspects) can be A/B-tested independently while the harmless one-time byte patches
+	stay on. Read via the default-taking getDefineINT overload, so a missing key just
+	reads 0 (patch on) with no assert. */
+namespace {
+	bool memoryPatchesDisabled()
+	{
+		static int s_iCache = -1;
+		if (s_iCache < 0)
+			s_iCache = (GC.getDefineINT("DISABLE_MEMORY_PATCHES", 0) != 0) ? 1 : 0;
+		return s_iCache != 0;
+	}
+	bool d3d9RenderHooksDisabled()
+	{
+		static int s_iCache = -1;
+		if (s_iCache < 0)
+			s_iCache = (memoryPatchesDisabled()
+					|| GC.getDefineINT("DISABLE_D3D9_RENDER_HOOKS", 0) != 0) ? 1 : 0;
+		return s_iCache != 0;
+	}
+	bool wasdWindowSubclassDisabled()
+	{
+		static int s_iCache = -1;
+		if (s_iCache < 0)
+			s_iCache = (memoryPatchesDisabled()
+					|| GC.getDefineINT("DISABLE_WASD_WINDOW_SUBCLASS", 0) != 0) ? 1 : 0;
+		return s_iCache != 0;
+	}
+}
+// MOD - END - RI - Runtime-patch kill switches
+
 Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	: m_bPlotIndicatorSizePatched(false)
 	, m_bAirMissionOpacityPatched(false)
@@ -1576,6 +1621,9 @@ public:
 
 void Civ4BeyondSwordMods::patchPlotIndicatorSize()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	int const iScreenHeight = GC.getGame().getScreenHeight();
 	if (iScreenHeight <= 0)
 	{
@@ -1591,6 +1639,9 @@ void Civ4BeyondSwordMods::patchPlotIndicatorSize()
 
 void Civ4BeyondSwordMods::patchBuildingRenderLayer()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	if (m_bBuildingRenderLayerPatched)
 		return;
 	m_bBuildingRenderLayerPatched = true;
@@ -1601,6 +1652,9 @@ void Civ4BeyondSwordMods::patchBuildingRenderLayer()
 
 void Civ4BeyondSwordMods::setPlotHelpWidth(int iCharUnits)
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	byte const iNewVal = static_cast<byte>(std::max(1, std::min(iCharUnits, 127)));
 	/*	Locate the push-imm operand once (the valid address is EXE-version
 		dependent), then cache it. Match the stock instruction (push 0x1D) so we
@@ -1645,6 +1699,9 @@ void Civ4BeyondSwordMods::setPlotHelpWidth(int iCharUnits)
 	the plot-help/tooltip width patches; reuses the PlotHelpWidthWrite byte-operand writer. */
 void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	byte const iNewVal = static_cast<byte>(std::max(20, std::min(iMarginPx, 127)));
 	if (m_pPopupXMarginOperand == NULL)
 	{
@@ -1703,6 +1760,9 @@ void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
 	plus the stock 850/569 value check can't bind the wrong site or the wrong variant. */
 void Civ4BeyondSwordMods::setSetupScreenSize(int iWidth, int iHeight)
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	INT32 const iW = static_cast<INT32>(std::max(400, std::min(iWidth, 4000)));
 	INT32 const iH = static_cast<INT32>(std::max(300, std::min(iHeight, 3000)));
 	if (m_pSetupSizeWidthOperand == NULL)
@@ -1824,6 +1884,9 @@ static int readActiveThemeFontIndex()
 	850x569), grown for Large/XL. Simple named arrays -- tune the two rows here. */
 void Civ4BeyondSwordMods::patchSetupScreenSize()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	static int const aSetupW[4] = { 850, 850, 1005, 1150 }; // Small, Normal, Large, XL
 	static int const aSetupH[4] = { 569, 569, 685, 800 };
 	int iFont = readActiveThemeFontIndex();
@@ -1921,6 +1984,9 @@ public:
 	Tune the per-font numerators (/256) here; keep Small/Normal at 256 (identity). */
 void Civ4BeyondSwordMods::patchWorldPickerSize()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	if (m_bWorldPickerPatched)
 		return;
 	m_bWorldPickerPatched = true;
@@ -2049,6 +2115,9 @@ public:
 	until the interface is ready and the probe passes. */
 void Civ4BeyondSwordMods::patchMessageBullet()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	if (m_bMessageBulletPatched)
 		return;
 	MessageBulletPatch patch;
@@ -2098,6 +2167,9 @@ static bool g_bWASDScrollEnabled = true;
 
 void Civ4BeyondSwordMods::refreshPlotHelp()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	/*	Plot-help (tile hover) tunables, formerly the GlobalDefines
 		PLOT_HELP_WIDTH / PLOT_HELP_MAX_INDIVIDUAL_UNITS, now BUG options on the
 		General options tab. Stored as strings (text edits); nonsense input
@@ -2140,6 +2212,9 @@ void Civ4BeyondSwordMods::refreshPlotHelp()
 
 void Civ4BeyondSwordMods::patchCityBucket()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	if (m_bCityBucketPatched)
 		return;
 	m_bCityBucketPatched = true;
@@ -2151,6 +2226,9 @@ void Civ4BeyondSwordMods::patchCityBucket()
 // MOD - START - RI - table row-height rescale
 void Civ4BeyondSwordMods::patchTableRowHeight()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	if (m_bTableRowHeightPatched)
 		return;
 	m_bTableRowHeightPatched = true;
@@ -2168,6 +2246,9 @@ void Civ4BeyondSwordMods::patchTableRowHeight()
 	plot-help width. V1 (GoG 3.19) address only; guarded, skips on V2/unknown EXE. */
 void Civ4BeyondSwordMods::setToolTipWidth(int iPixels)
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	INT32 const iNewVal = static_cast<INT32>(std::max(120, std::min(iPixels, 2000)));
 	if (m_pToolTipWidthOperand == NULL)
 	{
@@ -2211,6 +2292,9 @@ void Civ4BeyondSwordMods::setToolTipWidth(int iPixels)
 
 void Civ4BeyondSwordMods::patchAirMissionFigureOpacity()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	// All this witchcraft is needed to be able to display more than one figure in non-air units doing the interception; otherwise we get ugly blink in-out of constituent unit figures as they take their turns attacking 
 	if (m_bAirMissionOpacityPatched)
 		return;
@@ -2234,6 +2318,9 @@ void Civ4BeyondSwordMods::patchAirMissionFigureOpacity()
 
 void Civ4BeyondSwordMods::patchFlagArtKey()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	if (m_bFlagArtKeyPatched)
 		return;
 	m_bFlagArtKeyPatched = true;
@@ -2244,6 +2331,9 @@ void Civ4BeyondSwordMods::patchFlagArtKey()
 
 void Civ4BeyondSwordMods::patchBridgeRouteType()
 {
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
 	if (m_bBridgeRouteTypePatched)
 		return;
 	m_bBridgeRouteTypePatched = true;
@@ -2350,6 +2440,9 @@ static BOOL CALLBACK findMainWindowProc(HWND hWnd, LPARAM lParam)
 
 void Civ4BeyondSwordMods::patchWASDScroll()
 {
+	// MOD - RI - kill switch: skip the game-window subclass (WASD scroll)
+	if (wasdWindowSubclassDisabled())
+		return;
 	/*	No one-time latch: this is called from setScreenDimensions, which also
 		fires on resolution changes that recreate the game window.  Re-subclass
 		whenever the current window isn't already ours - this handles window
@@ -3369,6 +3462,10 @@ void Civ4BeyondSwordMods::setUIFlagKey(bool bUI)
 		restart. Independent of the D3D9 hooks below — the width write is a cheap
 		CPU byte patch. */
 	refreshPlotHelp();
+
+	// MOD - RI - kill switch: skip D3D9 render-hook install / re-read
+	if (d3d9RenderHooksDisabled())
+		return;
 
 	void* const pDev = getD3DDevice();
 	if (!g_bHooksInstalled && pDev != NULL)
