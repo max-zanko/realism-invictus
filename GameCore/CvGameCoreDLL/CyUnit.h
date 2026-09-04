@@ -424,6 +424,10 @@ public:
 	int getBuildKillChance();
 	// MOD - END - Slavery
 
+	// MOD - START - RI - Slave welfare
+	int getWelfare();
+	// MOD - END - RI - Slave welfare
+
 	const CvArtInfoUnit* getArtInfo(int i, EraTypes eEra) const;
 	std::string getButton() const;
 

@@ -421,6 +421,9 @@ void CyUnitPythonInterface1(python::class_<CyUnit>& x)
 		// chance to consume unit after improvement build by Mexico
 		.def("getBuildKillChance", &CyUnit::getBuildKillChance, "int () - chance that unit is \"consumed\" (destroyed) after improvement is built")
 		// MOD - END - Slavery
+		// MOD - START - RI - Slave welfare
+		.def("getWelfare", &CyUnit::getWelfare, "int () - a slave's remaining welfare (0-100); it decays with labour and the slave dies when spent")
+		// MOD - END - RI - Slave welfare
 
 		// Python Helper Functions
 		.def("centerCamera", &CyUnit::centerCamera, "void () - Centers the Camera on the unit")

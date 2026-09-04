@@ -7,6 +7,20 @@
 <!-- Actual Quotes for RI -->
 <!--[OUR_NAME], [CT_NAME], [OUR_CIV_SHORT], [CT_CIV_SHORT], [OUR_EMPIRE], [OUR_CIV_ADJ], [CT_CIV_ADJ]-->
 <Civ4GameText xmlns="http://www.firaxis.com">
+	<!-- MOD - START - RI - Vassal commitment -->
+	<TEXT>
+		<Tag>TXT_KEY_MISC_VASSAL_COMMITMENT</Tag>
+		<English>[NEWLINE]Bound by its pledge of vassalage for another %d1 turn(s).</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_VASSAL_PEACE_SUFFIX</Tag>
+		<English>(voluntary)</English>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_VASSAL_CAPITULATED_SUFFIX</Tag>
+		<English>(capitulated)</English>
+	</TEXT>
+	<!-- MOD - END - RI - Vassal commitment -->
 	<TEXT>
 		<Tag>AI_DIPLO_DECLARE_WAR_1</Tag>
 		<English>This world isn't big enough for the two of us! ([OUR_NAME] declares war!)</English>

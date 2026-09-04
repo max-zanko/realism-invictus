@@ -903,6 +903,12 @@ public:
 	int getBuildKillChance() const; // chance to consume unit after improvement build by Mexico
 	// MOD - END - Slavery
 
+	// MOD - START - RI - Slave welfare
+	bool isSlave() const;             // a slave is any unit flagged with iBuildKill > 0
+	int getWelfare() const;           // 0-100; slaves lose welfare per turn of labour and die when spent
+	void changeWelfare(int iChange);  // clamped to [0, SLAVE_WELFARE_START]
+	// MOD - END - RI - Slave welfare
+
 	// MOD - START - Advanced Automations
 /************************************************************************************************/
 /* Afforess	                  Start		 09/19/10                                               */
@@ -1023,6 +1029,10 @@ protected:
 	// MOD - START - Slavery
 	int m_bIgnoreObstacle;
 	// MOD - END - Slavery
+
+	// MOD - START - RI - Slave welfare
+	int m_iWelfare;
+	// MOD - END - RI - Slave welfare
 
 	bool m_bMiracleWon;
 	bool m_bMadeAttack;

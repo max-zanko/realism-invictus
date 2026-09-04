@@ -362,7 +362,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Archer/BerberArcher.nif</NIF>
 			<KFM>Art/Units/Archer_Egyptian/Archer_Egyptian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Archer/BerberArcher_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Archer/BerberArcher.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -1994,7 +1994,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber_composite/archer_eurasian.nif</NIF>
 			<KFM>Art/Units/Archer_Eurasian/Archer_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber_composite/archer_eurasian_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber_composite/archer_eurasian.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -3002,7 +3002,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber North African Bowman/BerberNorthAfricanArcher.nif</NIF>
 			<KFM>Art/Units/Longbowman/Longbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber North African Bowman/BerberNorthAfricanArcher_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber North African Bowman/BerberNorthAfricanArcher.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -4178,7 +4178,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Crossbowman (Bedouin)/BerberCrossbowmanBedouin.nif</NIF>
 			<KFM>Art/Units/Crossbowman/Crossbowman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Crossbowman (Bedouin)/BerberCrossbowmanBedouin_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Crossbowman (Bedouin)/BerberCrossbowmanBedouin.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -10322,7 +10322,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Militia/BerberSpearman.nif</NIF>
 			<KFM>Art/Units/Zulu_Impi/Zulu_Impi.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Militia/BerberSpearman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Militia/BerberSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -11714,7 +11714,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber_shortswordsman/warrior.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightSwordsman/LightSwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber_shortswordsman/warrior_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber_shortswordsman/warrior.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -13106,7 +13106,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber_Spearman/BerberMiddleAgeSpearman.nif</NIF>
 			<KFM>Art/Units/Spearman/Spearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber_Spearman/BerberMiddleAgeSpearman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber_Spearman/BerberMiddleAgeSpearman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -15410,7 +15410,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Axeman/BerberAxeman.nif</NIF>
 			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Axeman/BerberAxeman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Axeman/BerberAxeman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -17418,6 +17418,54 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_SWORDSMAN_AZTEC1</Type>
+			<Button>Art/Interface/Buttons/Units/Swordsman_aztec.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Aztec/Aztec_swordsman/aztecpikemanfinal1.nif</NIF>
+			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_swordsman/aztecpikemanfinal1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_SWORDSMAN_AZTEC2</Type>
+			<Button>Art/Interface/Buttons/Units/Swordsman_aztec.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Aztec/Aztec_swordsman/aztecpikemanfinal2.nif</NIF>
+			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_swordsman/aztecpikemanfinal2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SWORDSMAN_BERBER</Type>
 			<Button>Art/Interface/Buttons/Units/swordsman_arabian.dds</Button>
 			<fScale>0.44</fScale>
@@ -17426,7 +17474,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Swordsman/BerberSwordsman.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Swordsman/BerberSwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Swordsman/BerberSwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -19010,7 +19058,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Middle Age Swordsman/BerberMiddleagesSwordsman.nif</NIF>
 			<KFM>Art/Units/Unique_Sumeria_Vulture/Unique_Sumerian_Vulture.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Middle Age Swordsman/BerberMiddleagesSwordsman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Middle Age Swordsman/BerberMiddleagesSwordsman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -21738,6 +21786,54 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_PIKEMAN_AZTEC1</Type>
+			<Button>Art/Interface/Buttons/Units/Pikeman_aztec.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Aztec/Aztec Pikeman/AztecPikemanfinal1.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec Pikeman/AztecPikemanfinal1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_PIKEMAN_AZTEC2</Type>
+			<Button>Art/Interface/Buttons/Units/Pikeman_aztec.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Aztec/Aztec Pikeman/AztecPikemanfinal2.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec Pikeman/AztecPikemanfinal2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PIKEMAN_BERBER</Type>
 			<Button>Art/Interface/Buttons/Units/pikeman_middle_east.dds</Button>
 			<fScale>0.44</fScale>
@@ -21746,7 +21842,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Pikeman/BerberBedouinPikeman.nif</NIF>
 			<KFM>Art/Units/Pikeman/Pikeman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Pikeman/BerberBedouinPikeman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Pikeman/BerberBedouinPikeman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -23690,7 +23786,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Andalusian Heavy Infantry/BerberAndalusianHeavyInfantry.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Andalusian Heavy Infantry/BerberAndalusianHeavyInfantry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Andalusian Heavy Infantry/BerberAndalusianHeavyInfantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -25745,6 +25841,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_FOOT_KNIGHT_AZTEC_NOB2</Type>
+			<Button>Art/Interface/Buttons/Units/NU_aztec_jaguar.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Aztec/Aztec_Heavy_Footman/AztecHeavyFootmanfinal_nob2.nif</NIF>
+			<KFM>Art/Units/Unique/Aztec/Jaguar/Aztec_Jaguar.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_Heavy_Footman/AztecHeavyFootmanfinal_nob2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.4</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_FOOT_KNIGHT_BERBER</Type>
 			<Button>Art/Interface/Buttons/Units/foot_knight_eastern.dds</Button>
@@ -27895,7 +28015,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Chariot/BerberChariot.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Chariot_Celtic/Chariot_Celtic.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Chariot/BerberChariot_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Chariot/BerberChariot.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -29201,6 +29321,54 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_HORSE_COMPANION_AZTEC1</Type>
+			<Button>Art/Interface/Buttons/Units/horse_companion_meso.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/aztec/Aztec Horseman/AztecHorsemanfinal1.nif</NIF>
+			<KFM>Art/Units/Unique/Persia/Immortal/PersianImmortal.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/aztec/Aztec Horseman/AztecHorsemanfinal1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_HORSE_COMPANION_AZTEC2</Type>
+			<Button>Art/Interface/Buttons/Units/horse_companion_meso.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/aztec/Aztec Horseman/AztecHorsemanfinal2.nif</NIF>
+			<KFM>Art/Units/Unique/Persia/Immortal/PersianImmortal.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/aztec/Aztec Horseman/AztecHorsemanfinal2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HORSE_COMPANION_BERBER</Type>
 			<Button>Art/Interface/Buttons/Units/horse_companion_africa.dds</Button>
 			<fScale>0.42</fScale>
@@ -29209,7 +29377,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Cavalry/BerberMedievalCavalry.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Cavalry/BerberMedievalCavalry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Cavalry/BerberMedievalCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -31529,6 +31697,54 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_KNIGHT_AZTEC1</Type>
+			<Button>Art/Interface/Buttons/Units/knight_inca.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Aztec/Aztec_knight/AztecHeavyCavalryfinal1.nif</NIF>
+			<KFM>Art/Units/Knight/Knight.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_knight/AztecHeavyCavalryfinal1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_KNIGHT_AZTEC2</Type>
+			<Button>Art/Interface/Buttons/Units/knight_inca.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Aztec/Aztec_knight/AztecHeavyCavalryfinal2.nif</NIF>
+			<KFM>Art/Units/Knight/Knight.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Aztec/Aztec_knight/AztecHeavyCavalryfinal2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_KNIGHT_LITHUANIA</Type>
 			<Button>Art/Interface/Buttons/Units/knight_slavic.dds</Button>
 			<fScale>0.42</fScale>
@@ -31561,7 +31777,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber_Cavalry (knight)/NorthAfricanHeavyCavalry.nif</NIF>
 			<KFM>Art/Units/Unique/Mongol/Keshik/MongelKeshik.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber_Cavalry (knight)/NorthAfricanHeavyCavalry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber_Cavalry (knight)/NorthAfricanHeavyCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -33745,7 +33961,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Cuirassier/BerberCuirassier.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Cuirassier/BerberCuirassier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Cuirassier/BerberCuirassier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -39485,7 +39701,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Cannon/BerberCannon.nif</NIF>
 			<KFM>Art/Units/Cannon/Cannon.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Cannon/BerberCannon_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Cannon/BerberCannon.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CannonShadow.nif</ShadowNIF>
 				<ShadowAttachNode/>
@@ -56050,7 +56266,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Horseman/BerberHorseman.nif</NIF>
 			<KFM>Art/Units/Unique/Persia/Immortal/PersianImmortal.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Horseman/BerberHorseman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Horseman/BerberHorseman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -57322,7 +57538,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber_Improved_Horse_Archer/BerberNomadicCavalry.nif</NIF>
 			<KFM>Art/Units/Charlemagne_LightCavalry/LightCavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber_Improved_Horse_Archer/BerberNomadicCavalry_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber_Improved_Horse_Archer/BerberNomadicCavalry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -57509,7 +57725,7 @@
 			<Type>ART_DEF_UNIT_PISTOLIER_NEW_WORLD</Type>
 			<Button>Art/Interface/Buttons/Units/pistolier.dds</Button>
 			<fScale>0.44</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_LatinAmerica/LC_Pistolier_LatAm/pistolier.nif</NIF>
@@ -86236,6 +86452,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_AZTEC_EAGLE_NOB1</Type>
+			<Button>Art/Interface/Buttons/Units/NU_aztec_eagle_warrior.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Aztec/Eagle_Warrior_NU/DogSoldier_nob1.nif</NIF>
+			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Aztec/Eagle_Warrior_NU/DogSoldier_nob1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.4</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_BERBER_BARBARY_CORSAIR</Type>
 			<Button>Art/Interface/Buttons/Units/NU_berber_barbary_corsair.dds</Button>
 			<fScale>0.14</fScale>
@@ -86330,7 +86570,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/farfanes/Farfanes Swordsman/SpanishHeavyFootman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/farfanes/Farfanes Swordsman/SpanishHeavyFootman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/farfanes/Farfanes Swordsman/SpanishHeavyFootman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -90579,7 +90819,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Musketmen/BerberMusketman.nif</NIF>
 			<KFM>Art/Units/Musketman/Musketman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Musketmen/BerberMusketman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Musketmen/BerberMusketman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91683,7 +91923,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber_Fusilier/redcoat2.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber_Fusilier/redcoat2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber_Fusilier/redcoat2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91707,7 +91947,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber_Fusilier_Late/redcoat2.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber_Fusilier_Late/redcoat2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber_Fusilier_Late/redcoat2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -91731,7 +91971,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Black_Guard/redcoat2.nif</NIF>
 			<KFM>Art/Units/Unique/England/Redcoat/RedCoat.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Black_Guard/redcoat2_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Black_Guard/redcoat2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -93699,7 +93939,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Rifleman/BerberRifleman.nif</NIF>
 			<KFM>Art/Units/Rifleman/Rifleman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Rifleman/BerberRifleman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Rifleman/BerberRifleman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -98187,7 +98427,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_African/LI_Inf_WW2_Africa/african_infantry.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Infantry/NextWar_Automaton.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Inf_WW2_Africa/african_infantry_FX.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_African/LI_Inf_WW2_Africa/african_infantry.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -104901,7 +105141,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Berber/Berber Grenadier/BerberGernadier.nif</NIF>
 			<KFM>Art/Units/Grenadier/Grenadier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Berber/Berber Grenadier/BerberGernadier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Berber/Berber Grenadier/BerberGernadier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

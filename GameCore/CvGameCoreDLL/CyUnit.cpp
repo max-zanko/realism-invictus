@@ -1754,3 +1754,10 @@ int CyUnit::getBuildKillChance()
 	return m_pUnit ? m_pUnit->getBuildKillChance() : 0;
 }
 // MOD - END - Slavery
+
+// MOD - START - RI - Slave welfare
+int CyUnit::getWelfare()
+{
+	return m_pUnit ? m_pUnit->getWelfare() : 0;
+}
+// MOD - END - RI - Slave welfare

@@ -480,12 +480,20 @@ bool CvDeal::isUncancelableVassalDeal(PlayerTypes eByPlayer, CvWString* pszReaso
 			}
 		}
 
-		if (pNode->m_data.m_eItemType == TRADE_SURRENDER)
+		// MOD - START - RI - Vassal commitment
+		// Capitulated vassals are always held by the land/population revolt conditions. A
+		// voluntary (peace) vassal is held the same way, but only for a HUMAN vassal and only
+		// while its commitment window is still open; once it decays the human may leave freely.
+		// (AI vassals are eased gradually via CvTeamAI::AI_surrenderTrade, not locked here.)
+		if (pNode->m_data.m_eItemType == TRADE_SURRENDER || pNode->m_data.m_eItemType == TRADE_VASSAL)
 		{
 			CvTeam& kVassal = GET_TEAM(GET_PLAYER(getFirstPlayer()).getTeam());
 			TeamTypes eMaster = GET_PLAYER(getSecondPlayer()).getTeam();
-			
-			if (!kVassal.canVassalRevolt(eMaster))
+
+			bool bApplyRevoltGate = (pNode->m_data.m_eItemType == TRADE_SURRENDER)
+				|| (kVassal.isHuman() && kVassal.getVassalCommitmentCounter() > 0);
+
+			if (bApplyRevoltGate && !kVassal.canVassalRevolt(eMaster))
 			{
 				if (pszReason)
 				{
@@ -497,6 +505,7 @@ bool CvDeal::isUncancelableVassalDeal(PlayerTypes eByPlayer, CvWString* pszReaso
 				return true;
 			}
 		}
+		// MOD - END - RI - Vassal commitment
 	}
 
 	for (pNode = headSecondTradesNode(); (pNode != NULL); pNode = nextSecondTradesNode(pNode))
@@ -514,23 +523,28 @@ bool CvDeal::isUncancelableVassalDeal(PlayerTypes eByPlayer, CvWString* pszReaso
 			}
 		}
 
-		if (pNode->m_data.m_eItemType == TRADE_SURRENDER)
+		// MOD - START - RI - Vassal commitment (see matching note in the first-trades loop above)
+		if (pNode->m_data.m_eItemType == TRADE_SURRENDER || pNode->m_data.m_eItemType == TRADE_VASSAL)
 		{
 			CvTeam& kVassal = GET_TEAM(GET_PLAYER(getSecondPlayer()).getTeam());
 			TeamTypes eMaster = GET_PLAYER(getFirstPlayer()).getTeam();
-			
-			if (!kVassal.canVassalRevolt(eMaster))
+
+			bool bApplyRevoltGate = (pNode->m_data.m_eItemType == TRADE_SURRENDER)
+				|| (kVassal.isHuman() && kVassal.getVassalCommitmentCounter() > 0);
+
+			if (bApplyRevoltGate && !kVassal.canVassalRevolt(eMaster))
 			{
 				if (pszReason)
 				{
 					szBuffer.clear();
-					GAMETEXT.setVassalRevoltHelp(szBuffer, eMaster, GET_PLAYER(getFirstPlayer()).getTeam());
+					GAMETEXT.setVassalRevoltHelp(szBuffer, eMaster, GET_PLAYER(getSecondPlayer()).getTeam());
 					*pszReason = szBuffer.getCString();
 				}
 
 				return true;
 			}
 		}
+		// MOD - END - RI - Vassal commitment
 	}
 
 	return false;

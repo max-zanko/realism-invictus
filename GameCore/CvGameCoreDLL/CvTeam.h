@@ -220,8 +220,15 @@ public:
 
 	int getVassalPower() const;																							// Exposed to Python	
 	void setVassalPower(int iPower);																					// Exposed to Python	
-	int getMasterPower() const;																							// Exposed to Python	
-	void setMasterPower(int iPower);																					// Exposed to Python	
+	int getMasterPower() const;																							// Exposed to Python
+	void setMasterPower(int iPower);																					// Exposed to Python
+
+	// MOD - START - RI - Vassal commitment
+	int getVassalCommitmentCounter() const;
+	void setVassalCommitmentCounter(int iValue);
+	void changeVassalCommitmentCounter(int iChange);
+	int getVassalCommitmentInitial() const; // recomputed base length for this game speed
+	// MOD - END - RI - Vassal commitment
 
 	int getEnemyWarWearinessModifier() const;																																			// Exposed to Python
 	void changeEnemyWarWearinessModifier(int iChange);						// Exposed to Python
@@ -518,6 +525,9 @@ protected:
 	int m_iWaterWorkCount;
 	int m_iVassalPower;
 	int m_iMasterPower;
+	// MOD - START - RI - Vassal commitment
+	int m_iVassalCommitmentCounter;
+	// MOD - END - RI - Vassal commitment
 	int m_iEnemyWarWearinessModifier;
 	// MOD - START - Epidemics
 	// Epidemic system by Mexico

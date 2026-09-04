@@ -2821,6 +2821,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 	pCityPlot = pOldCity->plot();
 
+
 	pUnitNode = pCityPlot->headUnitNode();
 
 	while (pUnitNode != NULL)
@@ -9190,13 +9191,6 @@ RouteTypes CvPlayer::getBestRoute(const CvPlot* pPlot) const
 						{
 							const CivilizationTypes kCivilization = getCivilizationType();
 							const CivilizationTypes expCivilization = ((CivilizationTypes)14); // Hardcoded Germany
-							CvString szMessage;
-							szMessage = "Route debug";
-							gDLL->logMsg("debug.log", szMessage,true,true);
-							szMessage = GC.getCivilizationInfo(kCivilization).getType();
-							gDLL->logMsg("debug.log", szMessage,true,true);
-							szMessage = GC.getCivilizationInfo(expCivilization).getType();
-							gDLL->logMsg("debug.log", szMessage,true,true);
 							if (kCivilization == expCivilization)
 							{						
 							bValid = true;

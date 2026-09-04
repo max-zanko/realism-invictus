@@ -870,9 +870,19 @@
 		<German>[ICON_BULLET]Kann Gel&#228;ndefeld-Modernisierungen zerst&#246;ren und Stadtverteidigungen bombardieren (-%d1_Mod%%/Runde)</German>
 	</TEXT>		
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_BUILD_KILL</Tag>
-		<English>[ICON_BULLET]%d1_kill%% chance that unit is "consumed" after improvement is built</English>
-		<German>[ICON_BULLET]%d1_kill%% Chance, dass die Einheit nach Bau einer Verbesserung "Verbraucht" wird</German>
+		<Tag>TXT_KEY_UNIT_WELFARE_DECAY</Tag>
+		<English>[ICON_BULLET]Loses %d1%% welfare ([ICON_HEALTHY]) each turn when working</English>
+		<German>[ICON_BULLET]Verliert je Arbeitsrunde %d1%% Wohlergehen[ICON_HEALTHY]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WELFARE_HURRY</Tag>
+		<English>[ICON_BULLET]Welfare ([ICON_HEALTHY]) impacts [ICON_PRODUCTION] output when used to hurry</English>
+		<German>[ICON_BULLET]Wohlergehen[ICON_HEALTHY] beeinflusst die [ICON_PRODUCTION]-Ausbeute beim Beschleunigen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WELFARE_DEATH</Tag>
+		<English>[ICON_BULLET]Dies at 0 welfare ([ICON_HEALTHY])</English>
+		<German>[ICON_BULLET]Stirbt bei 0 Wohlergehen[ICON_HEALTHY]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COLLATERAL_DAMAGE</Tag>

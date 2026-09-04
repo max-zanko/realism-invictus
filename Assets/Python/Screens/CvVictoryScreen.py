@@ -495,20 +495,24 @@ class CvVictoryScreen:
 
 		iWidth = 0
 		if iNumVotesActive > 1:
+			iX = self.Vote_X
+			iWidth = 0
+			iBuffer = 0
 			if iRelVote != -1:  # both AP and UN are active
-				iX = self.Vote_X
 				sText = gc.getVoteSourceInfo(iRelVote).getDescription()
 				if iActiveVote == iRelVote: sText = BugUtil.colorText(sText, "COLOR_YELLOW")
 				screen.setText(self.Vote_AP_ID, "", sText, CvUtil.FONT_LEFT_JUSTIFY, iX, self.Vote_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				iWidth = CyInterface().determineWidth(sText)
+				iBuffer = 20
 			if iUNVote != -1:
-				iX += 20 + iWidth
+				iX += iBuffer + iWidth
 				sText = gc.getVoteSourceInfo(iUNVote).getDescription()
 				if iActiveVote == iUNVote: sText = BugUtil.colorText(sText, "COLOR_YELLOW")
 				screen.setText(self.Vote_UN_ID, "", sText, CvUtil.FONT_LEFT_JUSTIFY, iX, self.Vote_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				iWidth = CyInterface().determineWidth(sText)
+				iBuffer = 20
 			if iComVote != -1:
-				iX += 20 + iWidth
+				iX += iBuffer + iWidth
 				sText = gc.getVoteSourceInfo(iComVote).getDescription()
 				if iActiveVote == iComVote: sText = BugUtil.colorText(sText, "COLOR_YELLOW")
 				screen.setText(self.Vote_COM_ID, "", sText, CvUtil.FONT_LEFT_JUSTIFY, iX, self.Vote_Y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)			

@@ -106,6 +106,7 @@ public:
 
 	//int AI_startWarVal(TeamTypes eTeam) const;
 	int AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const; // K-Mod
+	bool AI_isBlocWarTarget(TeamTypes eTarget) const; // MOD - RI - bloc/runaway total-war target test
 	int AI_endWarVal(TeamTypes eTeam) const;
 
 	int CvTeamAI::AI_knownTechValModifier(TechTypes eTech) const; // K-Mod

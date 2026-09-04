@@ -333,8 +333,17 @@ def onEndPlayerTurn(argsList):
 			if (iReplacementUnitType != UnitTypes.NO_UNIT):
 				for pUnit in unitList:
 					if (pUnit.getUnitClassType() == iSlaveClass):
+						# MOD - START - RI - Slave welfare affects the chance to be freed as a Worker
+						# A well-kept slave (full welfare) keeps the original ~20% chance; a worn-down
+						# one is proportionally less likely to survive the transition into a free Worker.
+						# Barbarians (rebel conversion) keep the flat chance. The getBuildKillChance()>0
+						# guard is defensive: every current UNITCLASS_SLAVE unit is a welfare slave anyway.
+						iThreshold = 50
+						if (not pPlayer.isBarbarian() and pUnit.getBuildKillChance() > 0):
+							iThreshold = 50 * pUnit.getWelfare() / 100
+						# MOD - END - RI - Slave welfare affects the chance to be freed as a Worker
 						iRand = gc.getGame().getSorenRandNum(iReleaseChance, "Releasing slave")
-						if (iRand < 50):
+						if (iRand < iThreshold):
 							# Report the new unit
 							szMessage = localText.getText("TXT_KEY_SLAVE_FREE_MESSAGE", ("",))
 							CyInterface().addMessage(iPlayer, false, gc.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_REVOLTEND", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(iReplacementUnitType).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), pUnit.getX(), pUnit.getY(), true, true)

@@ -8567,6 +8567,7 @@ void CvPlayerAI::AI_updateAttitudeCache(PlayerTypes ePlayer)
 	iAttitude += AI_getOpenBordersAttitude(ePlayer);
 	iAttitude += AI_getDefensivePactAttitude(ePlayer);
 	iAttitude += AI_getRivalDefensivePactAttitude(ePlayer);
+	iAttitude += AI_getAllianceBlocAttitude(ePlayer); // MOD - RI - Alliance-bloc attitude penalty (re-enabled 2026-09-03 after 0-war baseline confirmed)
 	iAttitude += AI_getRivalVassalAttitude(ePlayer);
 	iAttitude += AI_getShareWarAttitude(ePlayer);
 	iAttitude += AI_getFavoriteCivicAttitude(ePlayer);
@@ -8916,6 +8917,93 @@ int CvPlayerAI::AI_getRivalDefensivePactAttitude(PlayerTypes ePlayer) const
 
 	return iAttitude;
 }
+
+
+// MOD - START - RI - Alliance-bloc attitude penalty
+// Holding offensive alliances (RI runs BBAI_DEFENSIVE_PACT_BEHAVIOR=2, so pact
+// partners join your attacks) breeds contempt for outsiders. For every one of MY
+// defensive pacts, a penalty toward a civ I'm not allied with - exempted per-alliance
+// when the target also shares that ally (same extended bloc), and doubled overall when
+// the target is itself allied to one of MY non-allies (a rival bloc). 
+int CvPlayerAI::AI_getAllianceBlocAttitude(PlayerTypes ePlayer) const
+{
+	int iBase = GC.getDefineINT("ALLIANCE_BLOC_ATTITUDE_PENALTY");
+	if (iBase <= 0)
+	{
+		return 0;
+	}
+
+	// Offensive-alliance behaviour only - if pacts are purely defensive, they don't
+	// pull you into attacks, so bloc rivalry over them isn't warranted.
+	if (GC.getBBAI_DEFENSIVE_PACT_BEHAVIOR() <= 1)
+	{
+		return 0;
+	}
+
+	CvTeamAI& kMyTeam = GET_TEAM(getTeam());
+	TeamTypes eTheirTeam = GET_PLAYER(ePlayer).getTeam();
+
+	if (getTeam() == eTheirTeam)
+	{
+		return 0;
+	}
+	
+	if (kMyTeam.isVassal(eTheirTeam) || GET_TEAM(eTheirTeam).isVassal(getTeam()))
+	{
+		return 0;
+	}
+
+	if (kMyTeam.isDefensivePact(eTheirTeam))
+	{
+		return 0;
+	}
+
+	int iUnsharedAllies = 0; // my pacts the target does NOT also share (exemption is per-ally)
+	bool bTargetInRivalBloc = false; // target is allied to one of my non-allies -> doubling
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		if (iI == getTeam() || iI == eTheirTeam)
+		{
+			continue;
+		}
+		if (!GET_TEAM((TeamTypes)iI).isAlive())
+		{
+			continue;
+		}
+
+		bool bMyAlly = kMyTeam.isDefensivePact((TeamTypes)iI);
+		bool bTheirAlly = GET_TEAM(eTheirTeam).isDefensivePact((TeamTypes)iI);
+
+		if (bMyAlly && !bTheirAlly)
+		{
+			iUnsharedAllies++; // one of my alliances the target isn't part of
+		}
+		else if (bTheirAlly && !bMyAlly)
+		{
+			bTargetInRivalBloc = true; // target allied to someone outside my bloc
+		}
+	}
+
+	if (iUnsharedAllies == 0)
+	{
+		return 0; // I hold no alliances, or the target shares every one of them
+	}
+
+	int iPenalty = iUnsharedAllies * iBase;
+	if (bTargetInRivalBloc)
+	{
+		iPenalty *= 2;
+	}
+
+	int iMax = GC.getDefineINT("ALLIANCE_BLOC_ATTITUDE_MAX");
+	if (iMax > 0)
+	{
+		iPenalty = std::min(iPenalty, iMax);
+	}
+
+	return -iPenalty;
+}
+// MOD - END - RI - Alliance-bloc attitude penalty
 
 
 int CvPlayerAI::AI_getRivalVassalAttitude(PlayerTypes ePlayer) const

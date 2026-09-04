@@ -339,6 +339,27 @@
 		<DefineName>VASSAL_STAY_ATTITUDE_BUFFER</DefineName>
 		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
+	<!-- MOD - START - RI - Vassal commitment -->
+	<!-- Base length (Normal speed) of the commitment window a new voluntary (peace) vassal takes on;
+	     scaled by game speed via VictoryDelayPercent (Normal 75 / Epic ~112 / Marathon 225 / Quick ~50).
+	     While the window is open the vassalage is much stickier, easing back to normal as it decays. 0 disables. -->
+	<Define>
+		<DefineName>VASSAL_COMMITMENT_TURNS</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<!-- Max % by which an AI vassal's perceived own power is reduced at full commitment (fades to 0 as the
+	     window decays). Higher = the AI tolerates being far stronger than its master before breaking off. -->
+	<Define>
+		<DefineName>VASSAL_COMMITMENT_POWER_DAMP</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<!-- Max extra attitude tolerance (attitude-value units, on top of VASSAL_STAY_ATTITUDE_BUFFER) an AI vassal
+	     grants its master at full commitment, fading to 0 as the window decays. -->
+	<Define>
+		<DefineName>VASSAL_COMMITMENT_ATTITUDE_BONUS</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Vassal commitment -->
 	<Define>
 		<DefineName>MIN_CITY_ATTACK_MODIFIER_FOR_SIEGE_TOWER</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
@@ -768,6 +789,18 @@
 		<iDefineIntVal>100</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - War Tension -->
+	<!-- MOD - START - RI - Alliance-bloc attitude penalty -->
+	<Define>
+		<DefineName>ALLIANCE_BLOC_ATTITUDE_PENALTY</DefineName>
+		<!-- Diplomacy penalty per one of YOUR defensive-pact alliances toward a civ you are not allied with (offensive-alliance/BBAI_DEFENSIVE_PACT_BEHAVIOR>1 only). Exempted per-alliance when the target also shares that ally; the whole penalty doubles when the target is allied to one of your non-allies (a rival bloc). 0 disables. Attitude bands: Pleased needs val>=3, Cautious -2..2, Annoyed <=-3. -->
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>ALLIANCE_BLOC_ATTITUDE_MAX</DefineName>
+		<!-- Cap on the magnitude of the alliance-bloc penalty, so a heavily-webbed civ can't be dragged straight to Furious over alliances alone. -->
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Alliance-bloc attitude penalty -->
 	<!-- MOD - START - RI - Automate espionage weights -->
 	<Define>
 		<DefineName>ESPIONAGE_AUTOMATION_MIN_WEIGHT</DefineName>
@@ -797,4 +830,18 @@
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Runtime-patch kill switches -->
+	<!-- MOD - START - RI - Slave welfare -->
+	<Define>
+		<DefineName>SLAVE_WELFARE_START</DefineName>
+		<!-- Welfare (%) a freshly created slave starts with. Slaves lose welfare for each turn
+		     of labour and die when it reaches 0; welfare also scales rush-production output and
+		     the chance of being freed as a Worker when Slavery is dropped. -->
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>SLAVE_WELFARE_WORK_DECAY</DefineName>
+		<!-- Welfare (%) a slave loses for each turn it spends building an improvement. -->
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Slave welfare -->
 </Civ4Defines>

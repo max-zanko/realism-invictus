@@ -6545,13 +6545,39 @@ void CvGame::doTurn()
 		int iInc = GC.getDefineINT("WAR_TENSION_PER_TURN");
 		if (iInc > 0)
 		{
-			if (isOption(GAMEOPTION_AGGRESSIVE_AI))
+			bool bAnyMajorWar = false;
+			for (int iTeamA = 0; iTeamA < MAX_CIV_TEAMS && !bAnyMajorWar; iTeamA++)
 			{
-				iInc = iInc * GC.getDefineINT("WAR_TENSION_AGGRESSIVE_PERCENT") / 100;
+				const CvTeam& kTeamA = GET_TEAM((TeamTypes)iTeamA);
+				if (!kTeamA.isAlive() || kTeamA.isBarbarian() || kTeamA.isMinorCiv())
+					continue;
+				for (int iTeamB = iTeamA + 1; iTeamB < MAX_CIV_TEAMS; iTeamB++)
+				{
+					const CvTeam& kTeamB = GET_TEAM((TeamTypes)iTeamB);
+					if (!kTeamB.isAlive() || kTeamB.isBarbarian() || kTeamB.isMinorCiv())
+						continue;
+					if (kTeamA.isAtWar((TeamTypes)iTeamB))
+					{
+						bAnyMajorWar = true;
+						break;
+					}
+				}
 			}
-			// Normalise to game-time so buildup feels the same across game speeds.
-			iInc = iInc * 100 / std::max(1, GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent());
-			setWarTension(std::min(GC.getDefineINT("WAR_TENSION_MAX"), getWarTension() + std::max(1, iInc)));
+
+			if (bAnyMajorWar)
+			{
+				setWarTension(0);
+			}
+			else
+			{
+				if (isOption(GAMEOPTION_AGGRESSIVE_AI))
+				{
+					iInc = iInc * GC.getDefineINT("WAR_TENSION_AGGRESSIVE_PERCENT") / 100;
+				}
+				// Normalise to game-time so buildup feels the same across game speeds.
+				iInc = iInc * 100 / std::max(1, GC.getGameSpeedInfo(getGameSpeedType()).getVictoryDelayPercent());
+				setWarTension(std::min(GC.getDefineINT("WAR_TENSION_MAX"), getWarTension() + std::max(1, iInc)));
+			}
 		}
 	}
 	// MOD - END - RI - War Tension

@@ -11059,6 +11059,23 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_FOUND_CITY"));
 	}
 
+	// MOD - START - RI - Slave welfare (was: BuildKillChance consume-on-completion text)
+	if (kUnit.getBuildKillChance() > 0)
+	{
+		int iDecay = GC.getDefineINT("SLAVE_WELFARE_WORK_DECAY");
+		if (iDecay <= 0)
+		{
+			iDecay = 10;
+		}
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_WELFARE_DECAY", iDecay));
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_WELFARE_HURRY"));
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_WELFARE_DEATH"));
+	}
+	// MOD - END - RI - Slave welfare
+
 	iCount = 0;
 
 	// MOD - START - Relation Caching
@@ -11079,7 +11096,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	else
 	{
 		bFirst = true;
-		
+
 		for (int iRel = 0; iRel < kUnit.getNumRelatedBuilds(); iRel++)
 		{
 			BuildTypes eLoopBuild = (BuildTypes)kUnit.getRelatedBuilds(iRel);
@@ -11095,14 +11112,6 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	}
 	// MOD - END - Relation Caching
 
-	// MOD - START - Slavery
-	if (kUnit.getBuildKillChance() > 0)
-	{
-		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_BUILD_KILL", kUnit.getBuildKillChance()));
-	}
-	// MOD - END - Slavery
-	
 	if (kUnit.getNukeRange() != -1)
 	{
 		szBuffer.append(NEWLINE);
@@ -19260,6 +19269,17 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 			iTotal += iAttitudeChange;
 		}
 
+		// MOD - START - RI - Alliance-bloc attitude penalty (re-enabled 2026-09-03)
+		iAttitudeChange = kPlayer.AI_getAllianceBlocAttitude(eTargetPlayer);
+		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+		{
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_ALLIANCE_BLOC", iAttitudeChange).GetCString());
+			szBreakdown.append(NEWLINE);
+			szBreakdown.append(szTempBuffer);
+			iTotal += iAttitudeChange;
+		}
+		// MOD - END - RI - Alliance-bloc attitude penalty
+
 		iAttitudeChange = kPlayer.AI_getRivalVassalAttitude(eTargetPlayer);
 		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
 		{
@@ -19530,6 +19550,11 @@ void CvGameTextMgr::getVassalInfoString(CvWStringBuffer& szBuffer, PlayerTypes e
 				szBuffer.append(NEWLINE);
 				szBuffer.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_LIGHT_GREY")));
 				szBuffer.append(gDLL->getText("TXT_KEY_ATTITUDE_VASSAL_OF", kLoopTeam.getName().GetCString()));
+				// MOD - START - RI - Vassal commitment: distinguish voluntary vs capitulated vassalage
+				// (leading space added here since the text loader trims it from the XML string)
+				szBuffer.append(L" ");
+				szBuffer.append(gDLL->getText(kTeam.isCapitulated() ? "TXT_KEY_MISC_VASSAL_CAPITULATED_SUFFIX" : "TXT_KEY_MISC_VASSAL_PEACE_SUFFIX"));
+				// MOD - END - RI - Vassal commitment
 				setVassalRevoltHelp(szBuffer, i, kTeam.getID());
 				szBuffer.append(ENDCOLR);
 			}
@@ -19538,6 +19563,11 @@ void CvGameTextMgr::getVassalInfoString(CvWStringBuffer& szBuffer, PlayerTypes e
 				szBuffer.append(NEWLINE);
 				szBuffer.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_LIGHT_GREY")));
 				szBuffer.append(gDLL->getText("TXT_KEY_ATTITUDE_MASTER_OF", kLoopTeam.getName().GetCString()));
+				// MOD - START - RI - Vassal commitment: distinguish voluntary vs capitulated vassalage (kLoopTeam is our vassal here)
+				// (leading space added here since the text loader trims it from the XML string)
+				szBuffer.append(L" ");
+				szBuffer.append(gDLL->getText(kLoopTeam.isCapitulated() ? "TXT_KEY_MISC_VASSAL_CAPITULATED_SUFFIX" : "TXT_KEY_MISC_VASSAL_PEACE_SUFFIX"));
+				// MOD - END - RI - Vassal commitment
 				szBuffer.append(ENDCOLR);
 			}
 		}
@@ -21586,10 +21616,16 @@ void CvGameTextMgr::setVassalRevoltHelp(CvWStringBuffer& szBuffer, TeamTypes eMa
 		return;
 	}
 
-	if (!GET_TEAM(eVassal).isCapitulated())
+	// MOD - START - RI - Vassal commitment
+	// This help normally explains a capitulated vassal's revolt conditions. A voluntary (peace)
+	// vassal that is still inside its commitment window is held by the very same conditions, so
+	// show them for that case too (plus the remaining commitment turns, appended below).
+	bool bCommitted = (!GET_TEAM(eVassal).isCapitulated() && GET_TEAM(eVassal).getVassalCommitmentCounter() > 0);
+	if (!GET_TEAM(eVassal).isCapitulated() && !bCommitted)
 	{
 		return;
 	}
+	// MOD - END - RI - Vassal commitment
 
 	if (GET_TEAM(eMaster).isParent(eVassal))
 	{
@@ -21622,6 +21658,13 @@ void CvGameTextMgr::setVassalRevoltHelp(CvWStringBuffer& szBuffer, TeamTypes eMa
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_MISC_MASTER_AREA_LOSS", (iMasterLand * 100) / kVassal.getMasterPower(), GC.getDefineINT("VASSAL_REVOLT_MASTER_LOSSES_FACTOR")));
 	}
+
+	// MOD - START - RI - Vassal commitment
+	if (bCommitted)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_VASSAL_COMMITMENT", kVassal.getVassalCommitmentCounter()));
+	}
+	// MOD - END - RI - Vassal commitment
 }
 
 void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city)

@@ -427,6 +427,22 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	// MOD - START - RI - Promotions Affect Power
 	m_iPowerTimes10 = (NO_UNIT != m_eUnitType) ? m_pUnitInfo->getPowerValue() * 10 : 0;
 	// MOD - END - RI - Promotions Affect Power
+	// MOD - START - RI - Slave welfare
+	// Slaves start at full welfare; every other unit stays at 0 (welfare is meaningless for them).
+	if (NO_UNIT != m_eUnitType && m_pUnitInfo->getBuildKillChance() > 0)
+	{
+		int iStart = GC.getDefineINT("SLAVE_WELFARE_START");
+		if (iStart <= 0)
+		{
+			iStart = 100; // safety fallback if the define is missing
+		}
+		m_iWelfare = iStart;
+	}
+	else
+	{
+		m_iWelfare = 0;
+	}
+	// MOD - END - RI - Slave welfare
 	m_eLeaderUnitType = NO_UNIT;
 	m_iCargoCapacity = (NO_UNIT != m_eUnitType) ? m_pUnitInfo->getCargoSpace() : 0;
 
@@ -3982,6 +3998,19 @@ bool CvUnit::canLoadUnit(const CvUnit* pUnit, const CvPlot* pPlot) const
 		return false;
 	}
 
+	// MOD - START - RI - No AI boarding of human ally transports
+	// An AI unit must never take passage on a transport owned by a human teammate (permanent
+	// alliance). The load is legal by team, but once aboard the AI cannot tell the human where to
+	// sail, so the embarked troops are effectively lost to it. Human-issued loads are unaffected
+	// (cargo owner is human), as is any AI boarding its own boats or an AI ally's boats.
+	if (!GET_PLAYER(getOwnerINLINE()).isHuman()
+		&& getOwnerINLINE() != pUnit->getOwnerINLINE()
+		&& GET_PLAYER(pUnit->getOwnerINLINE()).isHuman())
+	{
+		return false;
+	}
+	// MOD - END - RI - No AI boarding of human ally transports
+
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       06/23/10                     Mongoose & jdog5000      */
 /*                                                                                              */
@@ -7497,6 +7526,15 @@ int CvUnit::getMaxHurryProduction(CvCity* pCity) const
 	iProduction *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getUnitHurryPercent();
 	iProduction /= 100;
 
+	// MOD - START - RI - Slave welfare
+	// A worn-down slave rushes proportionally less production; a fresh slave (welfare 100) is
+	// unchanged. Scales the value the AI sees too, since both AI hurry sites route through here.
+	if (isSlave())
+	{
+		iProduction = iProduction * getWelfare() / 100;
+	}
+	// MOD - END - RI - Slave welfare
+
 	return std::max(0, iProduction);
 }
 
@@ -8190,20 +8228,28 @@ bool CvUnit::build(BuildTypes eBuild)
 		{
 			kill(true);
 		}
-
-		// MOD - START - Slavery
-		// chance to consume unit after improvement build by Mexico
-		else if (getBuildKillChance() > 0)
-			{
-				int iRandom = GC.getGameINLINE().getSorenRandNum(100,"Kill worker after built");
-				if (iRandom < getBuildKillChance())
-				{
-					kill(true);
-					gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MISC_UNIT_CONSUMED", GC.getUnitInfo(getUnitType()).getDescription()), NULL, MESSAGE_TYPE_DISPLAY_ONLY, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE(), true);
-				}
-			}
-		// MOD - END - Slavery
 	}
+
+	// MOD - START - RI - Slave welfare
+	// A slave expends welfare for each turn of labour - reaching this point means it worked
+	// this turn - and dies when its welfare is spent, even mid-improvement. This replaces the
+	// old random consume-on-completion (BuildKillChance), which was trivially cheesed by
+	// finishing the last turn of a build with a regular worker.
+	if (!isDelayedDeath() && isSlave())
+	{
+		int iDecay = GC.getDefineINT("SLAVE_WELFARE_WORK_DECAY");
+		if (iDecay <= 0)
+		{
+			iDecay = 10; // safety fallback if the define is missing
+		}
+		changeWelfare(-iDecay);
+		if (getWelfare() <= 0)
+		{
+			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MISC_SLAVE_WELFARE_SPENT", GC.getUnitInfo(getUnitType()).getDescription()), NULL, MESSAGE_TYPE_DISPLAY_ONLY, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE(), true);
+			kill(true);
+		}
+	}
+	// MOD - END - RI - Slave welfare
 
 	// Python Event
 	CvEventReporter::getInstance().unitBuildImprovement(this, eBuild, bFinished);
@@ -14467,6 +14513,10 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(&m_bIgnoreObstacle); // slave rebels ignore obstacles (great wall) tag
 	// MOD - END - Slavery
 
+	// MOD - START - RI - Slave welfare
+	pStream->Read(&m_iWelfare);
+	// MOD - END - RI - Slave welfare
+
 	pStream->Read((int*)&m_eOwner);
 	pStream->Read((int*)&m_eCapturingPlayer);
 	pStream->Read((int*)&m_eUnitType);
@@ -14600,6 +14650,10 @@ void CvUnit::write(FDataStreamBase* pStream)
 	// MOD - START - Slavery
 	pStream->Write(m_bIgnoreObstacle); // slave rebels ignore obstacles (great wall) tag
 	// MOD - END - Slavery
+
+	// MOD - START - RI - Slave welfare
+	pStream->Write(m_iWelfare);
+	// MOD - END - RI - Slave welfare
 
 	pStream->Write(m_eOwner);
 	pStream->Write(m_eCapturingPlayer);
@@ -16275,6 +16329,33 @@ int CvUnit::getBuildKillChance() const
 	return GC.getUnitInfo(getUnitType()).getBuildKillChance();
 }
 // MOD - END - Slavery
+
+// MOD - START - RI - Slave welfare
+// A slave is any unit flagged with iBuildKill > 0. The welfare counter is only meaningful
+// for such units; every other unit carries welfare 0 and never touches this code.
+bool CvUnit::isSlave() const
+{
+	return (getBuildKillChance() > 0);
+}
+
+int CvUnit::getWelfare() const
+{
+	return m_iWelfare;
+}
+
+void CvUnit::changeWelfare(int iChange)
+{
+	if (iChange != 0)
+	{
+		int iMax = GC.getDefineINT("SLAVE_WELFARE_START");
+		if (iMax <= 0)
+		{
+			iMax = 100; // safety fallback if the define is missing
+		}
+		m_iWelfare = range(m_iWelfare + iChange, 0, iMax);
+	}
+}
+// MOD - END - RI - Slave welfare
 
 
 // MOD - START - Advanced Automations

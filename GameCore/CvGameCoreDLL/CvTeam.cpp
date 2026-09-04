@@ -250,6 +250,9 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 	m_iWaterWorkCount = 0;
 	m_iVassalPower = 0;
 	m_iMasterPower = 0;
+	// MOD - START - RI - Vassal commitment
+	m_iVassalCommitmentCounter = 0;
+	// MOD - END - RI - Vassal commitment
 	m_iEnemyWarWearinessModifier = 0;
 	// MOD - START - Epidemics
 	// Epidemic system by Mexico
@@ -1183,6 +1186,16 @@ void CvTeam::doTurn()
 
 	AI_doTurnPre();
 
+	// MOD - START - RI - Vassal commitment
+	// A fresh peace-vassalage starts with a high commitment counter that decays one per turn.
+	// While it is above zero the relationship is much stickier (see CvTeamAI::AI_surrenderTrade
+	// for the AI easing, and CvDeal::isUncancelableVassalDeal for the human lock).
+	if (isAVassal() && getVassalCommitmentCounter() > 0)
+	{
+		changeVassalCommitmentCounter(-1);
+	}
+	// MOD - END - RI - Vassal commitment
+
 	if (isBarbarian())
 	{
 		// K-Mod. Delay the start of the barbarian research. (This is an experimental change. It is currently compensated by an increase in the barbarian tech rate.)
@@ -2002,6 +2015,7 @@ void CvTeam::makePeace(TeamTypes eTeam, bool bBumpUnits)
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
+
 
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
@@ -3958,6 +3972,38 @@ void CvTeam::setMasterPower(int iPower)
 	m_iMasterPower = iPower;
 }
 
+// MOD - START - RI - Vassal commitment
+int CvTeam::getVassalCommitmentCounter() const
+{
+	return m_iVassalCommitmentCounter;
+}
+
+void CvTeam::setVassalCommitmentCounter(int iValue)
+{
+	m_iVassalCommitmentCounter = std::max(0, iValue);
+}
+
+void CvTeam::changeVassalCommitmentCounter(int iChange)
+{
+	setVassalCommitmentCounter(getVassalCommitmentCounter() + iChange);
+}
+
+// The base commitment length (GlobalDefine) scaled by game speed, matching the scaler used for
+// other turn-count durations (golden ages, vote timers, etc.). Recomputed rather than stored,
+// since game speed never changes mid-game.
+int CvTeam::getVassalCommitmentInitial() const
+{
+	int iTurns = GC.getDefineINT("VASSAL_COMMITMENT_TURNS");
+	if (iTurns <= 0)
+	{
+		return 0;
+	}
+	iTurns *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent();
+	iTurns /= 100;
+	return std::max(1, iTurns);
+}
+// MOD - END - RI - Vassal commitment
+
 int CvTeam::getEnemyWarWearinessModifier() const
 {
 	return m_iEnemyWarWearinessModifier;
@@ -4729,6 +4775,20 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 			setMasterPower(GET_TEAM(eIndex).getTotalLand());
 			setVassalPower(getTotalLand(false));
 
+			// MOD - START - RI - Vassal commitment
+			// Voluntary (peace) vassals start with a decaying commitment window that makes the
+			// relationship hard to walk away from for a while. Capitulated vassals are already
+			// held by the land/population revolt conditions, so they get no commitment counter.
+			if (!bCapitulated)
+			{
+				setVassalCommitmentCounter(getVassalCommitmentInitial());
+			}
+			else
+			{
+				setVassalCommitmentCounter(0);
+			}
+			// MOD - END - RI - Vassal commitment
+
 			if (GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 			{
 				CvWString szReplayMessage;
@@ -4760,6 +4820,9 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 		{
 			setMasterPower(0);
 			setVassalPower(0);
+			// MOD - START - RI - Vassal commitment
+			setVassalCommitmentCounter(0);
+			// MOD - END - RI - Vassal commitment
 
 			if (GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()) && isAlive() && GET_TEAM(eIndex).isAlive())
 			{
@@ -8050,6 +8113,10 @@ void CvTeam::read(FDataStreamBase* pStream)
 		m_aeLivingTeamMembers.push_back(ePlayer);
 	}
 	// MOD - END - Cached Team Members (poyuzhe)
+
+	// MOD - START - RI - Vassal commitment
+	pStream->Read(&m_iVassalCommitmentCounter);
+	// MOD - END - RI - Vassal commitment
 }
 
 
@@ -8181,6 +8248,10 @@ void CvTeam::write(FDataStreamBase* pStream)
 		pStream->Write(*it);
 	}
 	// MOD - END - Cached Team Members (poyuzhe)
+
+	// MOD - START - RI - Vassal commitment (written only when uiFlag >= 1; see below)
+	pStream->Write(m_iVassalCommitmentCounter);
+	// MOD - END - RI - Vassal commitment
 }
 
 // CACHE: cache frequently used values

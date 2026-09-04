@@ -41,6 +41,7 @@ static int countCapableCityAttackers(const CvSelectionGroup* pGroup);
 static int countCaptureCapable(const CvSelectionGroup* pGroup);
 // MOD - END - RI - City Attack Stack Composition
 
+
 // Public Functions...
 
 CvUnitAI::CvUnitAI()
@@ -3081,12 +3082,39 @@ void CvUnitAI::AI_paratrooperMove()
 	return;
 }
 
+// MOD - RI - City Assault: does the AI actually WANT to upgrade this unit? Mirrors AI_upgrade's eligibility
+// (a value-improving upgrade that passes the irregular rule: irr->irr / reg->reg, or warlord-led irr->reg).
+// The upgrade-wait must use THIS, not getUpgradeCity(), which ignores the irregular rule and so counts
+// irregulars that will never actually upgrade -- freezing a ready stack in a perpetual upgrade wait.
+static bool ca_aiWouldUpgrade(CvUnit* pUnit, const CvPlayerAI& kOwner)
+{
+	bool bIrregular = pUnit->getUnitInfo().isFoodProduction();
+	UnitAITypes eUnitAI = pUnit->AI_getUnitAIType();
+	CvArea* pArea = pUnit->area();
+	int iCur = kOwner.AI_unitValue(pUnit->getUnitType(), eUnitAI, pArea);
+	std::vector<UnitTypes> aUp;
+	GC.getCivilizationInfo(kOwner.getCivilizationType()).getUpgradesForUnit(pUnit->getUnitType(), aUp);
+	for (std::vector<UnitTypes>::const_iterator it = aUp.begin(); it != aUp.end(); ++it)
+	{
+		bool bIrrUp = GC.getUnitInfo(*it).isFoodProduction();
+		if (!(bIrregular == bIrrUp || (bIrregular && !bIrrUp && pUnit->getLeaderUnitType() != NO_UNIT)))
+			continue;
+		if (kOwner.AI_unitValue(*it, eUnitAI, pArea) > iCur && pUnit->canUpgrade(*it))
+			return true;
+	}
+	return false;
+}
+
 // This function has been heavily edited by K-Mod and by BBAI
 
 void CvUnitAI::AI_attackCityMove()
 {
 	PROFILE_FUNC();
 	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE()); // K-Mod
+
+	// MOD - RI - City Assault Multi-Plot: a spread sub-stack positions and joins the simultaneous strike.
+	if (!isBarbarian() && AI_cityAssaultCoAttack())
+		return;
 
 	AreaAITypes eAreaAIType = area()->getAreaAIType(getTeam());
     //bool bLandWar = !isBarbarian() && ((eAreaAIType == AREAAI_OFFENSIVE) || (eAreaAIType == AREAAI_DEFENSIVE) || (eAreaAIType == AREAAI_MASSING));
@@ -3244,35 +3272,52 @@ void CvUnitAI::AI_attackCityMove()
 		}
 	}
 
-	// MOD - START - Realism: a count-sized stack isn't truly "ready" if it can't realistically take the city it is mustering against. Compare it to the area's target city using the same
-	// post-bombard estimate the assault logic uses (so it's bombard-aware -- a siege-poor stack gets no wall credit and is correctly judged not ready vs a fortified city, while no fortified-city
-	// deadlock arises for a siege-capable one). Require at least ~2/3 of the attack ratio; full ratio is only reached after bombarding at the gate, so a fraction here leaves room for that. Below it,
-	// the stack stays in defensive/massing posture instead of marching out underpowered to be slaughtered. Barb-hunting and target-less operations keep the plain count-based readiness.
+	// MOD - START - Realism: a count-sized stack isn't truly "ready" if it can't realistically take a city.
+	// Judge readiness against the most TAKEABLE enemy city in our area, NOT the area's designated target city
+	// (AI_findTargetCity picks the highest AI_targetCityValue = population/wonders = almost always the enemy
+	// CAPITAL, which is also the best-defended). Requiring a stack to out-muscle the capital before it would
+	// even be handed a target left whole armies massing at home forever against any bloc. Instead: ready if
+	// there is SOME enemy city here the stack can crack at ~2/3 of the attack ratio (same post-bombard/FoW
+	// estimate as before). Still honours "don't march out underpowered" -- if it can't take anything it stays
+	// massing. Barb-hunting and target-less operations keep the plain count-based readiness.
 	if (bReadyToAttack && !bHuntBarbs)
 	{
-		CvCity* pReadyTarget = area()->getTargetCity(getOwnerINLINE());
-		if (pReadyTarget != NULL && pReadyTarget->area() == area())
+		CvTeamAI& kOurTeamReady = GET_TEAM(getTeam());
+		bool bAnyEnemyCity = false;
+		bool bCanTakeSome = false;
+		for (int iRP = 0; iRP < MAX_CIV_PLAYERS && !bCanTakeSome; iRP++)
 		{
-			int iReadyCompare = getGroup()->AI_compareStacks(pReadyTarget->plot(), true);
-			int iReadyBombardTurns = getGroup()->getBombardTurns(pReadyTarget);
-			int iReadyDefMod = pReadyTarget->getDefenseModifier(false);
-			int iReadyReducedMod = iReadyDefMod * std::min(20, iReadyBombardTurns) / 20;
-			int iReadyBase = 210 + (pReadyTarget->plot()->isHills() ? GC.getHILLS_EXTRA_DEFENSE() : 0);
-			iReadyCompare = iReadyCompare * iReadyBase / std::max(1, iReadyBase + iReadyReducedMod - iReadyDefMod);
-
-			// MOD - RI: if we can't actually see the target, AI_compareStacks ran on empty/stale memory and over-rated
-			// us; fold in the deduced garrison so an unscouted city isn't read as a soft touch (this is what keeps a stack
-			// from marching out -- or pulling it up short en route -- against a city its tech-level should be defending well).
-			if (!pReadyTarget->isVisible(getTeam(), false))
+			const CvPlayerAI& kReadyEnemy = GET_PLAYER((PlayerTypes)iRP);
+			if (!kReadyEnemy.isAlive() || kReadyEnemy.getTeam() == getTeam())
+				continue;
+			if (!kOurTeamReady.isAtWar(kReadyEnemy.getTeam()) && kOurTeamReady.AI_getWarPlan(kReadyEnemy.getTeam()) == NO_WARPLAN)
+				continue; // only cities of enemies we are fighting or planning to fight
+			int iRLoop;
+			for (CvCity* pReadyCity = kReadyEnemy.firstCity(&iRLoop); pReadyCity != NULL && !bCanTakeSome; pReadyCity = kReadyEnemy.nextCity(&iRLoop))
 			{
-				int iEstDef = kOwner.AI_estimateCityDefence(pReadyTarget);
-				if (iEstDef > 0)
-					iReadyCompare = std::min(iReadyCompare, 100 * getGroup()->AI_sumStrength(pReadyTarget->plot()) / iEstDef);
+				if (pReadyCity->area() != area())
+					continue;
+				bAnyEnemyCity = true;
+				int iReadyCompare = getGroup()->AI_compareStacks(pReadyCity->plot(), true);
+				int iReadyBombardTurns = getGroup()->getBombardTurns(pReadyCity);
+				int iReadyDefMod = pReadyCity->getDefenseModifier(false);
+				int iReadyReducedMod = iReadyDefMod * std::min(20, iReadyBombardTurns) / 20;
+				int iReadyBase = 210 + (pReadyCity->plot()->isHills() ? GC.getHILLS_EXTRA_DEFENSE() : 0);
+				iReadyCompare = iReadyCompare * iReadyBase / std::max(1, iReadyBase + iReadyReducedMod - iReadyDefMod);
+				if (!pReadyCity->isVisible(getTeam(), false))
+				{
+					int iEstDef = kOwner.AI_estimateCityDefence(pReadyCity);
+					if (iEstDef > 0)
+						iReadyCompare = std::min(iReadyCompare, 100 * getGroup()->AI_sumStrength(pReadyCity->plot()) / iEstDef);
+				}
+				if (3 * iReadyCompare >= 2 * GC.getBBAI_ATTACK_CITY_STACK_RATIO()) // can crack this one
+					bCanTakeSome = true;
 			}
-
-			if (3 * iReadyCompare < 2 * GC.getBBAI_ATTACK_CITY_STACK_RATIO()) // below ~2/3 of the attack ratio
-				bReadyToAttack = false;
 		}
+		// Enemy cities in reach but none crackable -> hold in massing posture. No known enemy cities in this
+		// area at all -> leave readiness unchanged (nothing here to be "ready" against).
+		if (bAnyEnemyCity && !bCanTakeSome)
+			bReadyToAttack = false;
 	}
 	// MOD - END - Realism
 
@@ -3410,6 +3455,7 @@ void CvUnitAI::AI_attackCityMove()
 
 		bTargetTooStrong = iComparePostBombard < iAttackRatio;
 
+
 		if (pTargetCity->isBarbarian() && !isBarbarian())
 		{
 			int iBarbCompare = iComparePostBombard;
@@ -3535,6 +3581,25 @@ void CvUnitAI::AI_attackCityMove()
 				}
 				else
 				{
+					// MOD - START - RI - City Assault Multi-Plot: spread + combined strike before the bombard-loop.
+					// An over-cap stack piled on one tile is congestion-throttled, and against a fortress bombardment is
+					// futile (bombTurns can be 80-220) so it would bombard-loop forever while the garrison reinforces.
+					// So when this single tile reads too strong but we are NOT locally outmatched: (1) spread the over-cap
+					// stack across the usable adjacent tiles so the whole force can bombard AND strike uncongested, and
+					// (2) once the distributed force is positioned, commit if its COMBINED strength clears the ratio -
+					// even though this one tile does not. The combined-compare gate means a genuinely outmatched force
+					// still won't attack (it just repositions and keeps bombarding), so this cannot march a losing stack in.
+					if (!isBarbarian())
+					{
+						int iGateCap = AI_congestionUnitCap(plot(), true);
+						if (getGroup()->getNumUnits() > iGateCap && AI_cityAssaultSpread(pTargetCity, iGateCap))
+							return;
+						if (AI_cityAssaultCombinedCompare(pTargetCity) >= iAttackRatio && AI_stackAttackCity(1))
+						{
+							return;
+						}
+					}
+					// MOD - END - RI - City Assault Multi-Plot: spread + combined strike before the bombard-loop
 					if (AI_omniGroup(UNITAI_ATTACK_CITY, -1, -1, true, iMoveFlags, 3, true, false, bIgnoreFaster)) // bigger groups only
 					{
 						return;
@@ -3577,7 +3642,9 @@ void CvUnitAI::AI_attackCityMove()
 					{
 						// MOD - RI - City Attack Stack Composition: near-target repositioning respects the composition floor and capture core
 						if (bCompositionOK && bHasCaptureCore && AI_goToTargetCity(iMoveFlags, 2, pTargetCity))
+						{
 							return;
+						}
 					}
 					// Note: bombard may skip if stack is powerful enough
 					if (AI_bombardCity())
@@ -3591,12 +3658,33 @@ void CvUnitAI::AI_attackCityMove()
 				else if (iComparePostBombard >= iAttackRatio) // we're satisfied with our position already. But we still want to consider bombarding.
 				{
 					if (AI_bombardCity())
+					{
 						return;
+					}
 
 					if (AI_rangeAttackCity())
+					{
 						return;
+					}
 				}
 				// MOD - END - Ranged Strike AI
+
+				// MOD - START - RI - City Assault Multi-Plot: bring the whole force to bear from several tiles.
+				// An over-cap stack at the gate spreads across the usable tiles around the city (positions this turn);
+				// once positioned the strike fires on the COMBINED adjacent strength, so a force too weak piled on one
+				// tile (congestion) still commits, without ever capping the assault below winning size.
+				if (!isBarbarian())
+				{
+					int iGateCap = AI_congestionUnitCap(plot(), true);
+					if (getGroup()->getNumUnits() > iGateCap && AI_cityAssaultSpread(pTargetCity, iGateCap))
+						return;
+					if (iComparePostBombard < iAttackRatio && AI_cityAssaultCombinedCompare(pTargetCity) >= iAttackRatio
+						&& AI_stackAttackCity(1))
+					{
+						return;
+					}
+				}
+				// MOD - END - RI - City Assault Multi-Plot
 
 				if (iComparePostBombard >= iAttackRatio)
 				{
@@ -3604,19 +3692,28 @@ void CvUnitAI::AI_attackCityMove()
 
 					// MOD - START - Ranged Strike AI
 					if (AI_rangeAttackCity())
+					{
 						return;
+					}
 					// MOD - END - Ranged Strike AI
 
 					if (AI_stackAttackCity(iAttackRatio))
+					{
 						return;
+					}
 				}
 			}
 
 			// MOD - City Attack Stack Composition: this near-target march only checks raw strength vs the
 			// city, which lets all-junk border stacks out of the gate (the round-2 leak) -- so it also
 			// respects the composition floor now. Blocked stacks fall through to pillage/choke/retreat.
-			if (iComparePostBombard >= iAttackRatio && bCompositionOK && bHasCaptureCore && AI_goToTargetCity(iMoveFlags, 4, pTargetCity))
-				return;
+			if (iComparePostBombard >= iAttackRatio && bCompositionOK && bHasCaptureCore)
+			{
+				if (AI_goToTargetCity(iMoveFlags, 4, pTargetCity))
+				{
+					return;
+				}
+			}
 			// K-Mod end
 		}
 	}
@@ -3631,19 +3728,27 @@ void CvUnitAI::AI_attackCityMove()
 		{
 			// note. if we are 2 steps from the target city, this check here is redundant. (see code above)
 			if (AI_stackVsStack(1, 160, 95, iMoveFlags))
+			{
 				return;
+			}
 		}
 		else
 		{
 			if (eAreaAIType == AREAAI_DEFENSIVE && plot()->getOwnerINLINE() == getOwnerINLINE())
 			{
 				if (AI_stackVsStack(4, 110, 55, iMoveFlags))
+				{
 					return;
+				}
 				if (AI_stackVsStack(4, 180, 30, iMoveFlags))
+				{
 					return;
+				}
 			}
 			else if (AI_stackVsStack(4, 130, 60, iMoveFlags))
+			{
 				return;
+			}
 		}
 	}
 	//
@@ -3700,21 +3805,29 @@ void CvUnitAI::AI_attackCityMove()
 			// the above path check is just for efficiency.
 			// Otherwise we'd be checking every surrounding tile.
 			if (AI_pillageAroundCity(pTargetCity, 11, iMoveFlags, 2)) // was 3 turns
+			{
 				return;
+			}
 
 			if (AI_pillageAroundCity(pTargetCity, 0, iMoveFlags, 4)) // was 5 turns
+			{
 				return;
+			}
 		}
 
 		// choke the city -- only worthwhile if we mean to stay (reinforcements inbound, stack healthy).
 		if (!bAbandonSiege)
 		{
 			if (iStepDistToTarget <= 2 && AI_choke(1, false, iMoveFlags))
+			{
 				return;
+			}
 
 			// if we're already standing right next to the city, then goToTargetCity can fail - and we might end up doing something stupid instead. So try again to choke.
 			if (iStepDistToTarget <= 1 && AI_choke(3, false, iMoveFlags))
+			{
 				return;
+			}
 		}
 	}
 
@@ -3935,7 +4048,7 @@ void CvUnitAI::AI_attackCityMove()
 			if( bInCity && plot()->getOwnerINLINE() == getOwnerINLINE() )
 			{
 				//if( !(GET_PLAYER(getOwnerINLINE()).AI_isFinancialTrouble()) )
-				if (!kOwner.AI_isFinancialTrouble() && !pTargetCity->isBarbarian())
+				if (bTargetTooStrong && !kOwner.AI_isFinancialTrouble() && !pTargetCity->isBarbarian())
 				{
 					// Check if stack has units which can upgrade
 					int iNeedUpgradeCount = 0;
@@ -3946,7 +4059,7 @@ void CvUnitAI::AI_attackCityMove()
 						CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
 						pUnitNode = getGroup()->nextUnitNode(pUnitNode);
 
-						if( pLoopUnit->getUpgradeCity(false) != NULL )
+						if( ca_aiWouldUpgrade(pLoopUnit, kOwner) )
 						{
 							iNeedUpgradeCount++;
 
@@ -4003,9 +4116,13 @@ void CvUnitAI::AI_attackCityMove()
 							return;
 						// Reinforcements are close: hold, but loot something rather than sit idle.
 						if (AI_pillageRange(2, 0, iMoveFlags))
+						{
 							return;
+						}
 						if (AI_safety())
+						{
 							return;
+						}
 						getGroup()->pushMission(MISSION_SKIP);
 						return;
 					}
@@ -4129,7 +4246,9 @@ void CvUnitAI::AI_attackCityMove()
 
 	// K-Mod
 	if (AI_handleStranded())
+	{
 		return;
+	}
 	// K-Mod end
 
 	if (AI_safety())
@@ -6537,7 +6656,16 @@ void CvUnitAI::AI_engineerMove()
 	
 	if (m_pUnitInfo->getWorkRate() > 0)
 	{
-		AI_workerMove();	
+		// MOD - START - RI - Slave (hurry-capable worker) hoarding fix
+		// AI_workerMove() already makes a complete, terminal decision - field work, redistribution
+		// to needier cities via AI_nextCityToImprove, and an idle fallback. Without this return,
+		// control fell through to the AI_retreatToCity() below, which pulled hurry-capable workers
+		// (RI's slaves: workRate>0) back into cities and undid the worker logic's spread, causing
+		// idle slaves to pile up in cities during long unit-building stretches. Real great people
+		// (workRate==0) skip this block and still pool in cities as intended.
+		AI_workerMove();
+		return;
+		// MOD - END - RI - Slave (hurry-capable worker) hoarding fix
 	}
 
 	if (AI_retreatToCity())
@@ -12596,6 +12724,8 @@ bool CvUnitAI::AI_omniGroup(UnitAITypes eUnitAI, int iMaxGroup, int iMaxOwnUnitA
 							// MOD - START - RI - City Attack Stack Composition: don't dilute city attack stacks below the capable-attacker floor
 							&& (eUnitAI != UNITAI_ATTACK_CITY || AI_allowCityAttackStackJoin(pLoopGroup, bMergeGroups))
 							// MOD - END - RI - City Attack Stack Composition
+							// MOD - RI - City Assault Feeder: never re-absorb a staged feeder via the generic merge (only the controlled feed moves its units)
+							&& (eUnitAI != UNITAI_ATTACK_CITY || pLoopGroup->AI_getMissionAIType() != MISSIONAI_REINFORCE)
 							// MOD - START - RI - Turn hang fix: an always-hostile unit (e.g. Privateer) treats every
 							// foreign unit as an enemy and cannot coexist, so it can never peacefully move onto an
 							// enemy-occupied plot to group there. Targeting one livelocks in MISSION_MOVE_TO_UNIT /
@@ -17188,6 +17318,24 @@ CvCity* CvUnitAI::AI_pickTargetCity(int iFlags, int iMaxPathTurns, bool bHuntBar
 									// note: the value reduction from high defences which are bombardable should not be more than
 									// the value reduction from simply having higher iPathTurns.
 								}
+								// MOD - START - RI - prefer cities we can actually TAKE, not just juicy ones. The wall discount above
+								// reflects only the defence MODIFIER, never the GARRISON size, so a lightly-held border town and a
+								// 30-defender fortress of equal walls/pop scored the same - the root of the capital fixation.
+								// iEnemyDefence (the real defenders) was computed only to SKIP covered cities; use it to VALUE the
+								// target too: scale by our force vs the city's defence, so a modest takeable city beats an unbeatable
+								// capital unless our force can crush the capital outright (then it wins on base value, as it should).
+								{
+									int iDef = iEnemyDefence;
+									if (iDef <= 0) // fogged: don't let an unscouted fortress read as a soft touch
+										iDef = kOwner.AI_estimateCityDefence(pLoopCity);
+									if (iDef > 0)
+									{
+										int iTakeRatio = 100 * iTotalOffence / iDef; // percent of the garrison our force covers
+										iValue = iValue * range(iTakeRatio, 20, 125) / 125; // full value once we outweigh it; floor 1/5
+									}
+								}
+								// MOD - END - RI - prefer cities we can actually take
+
 
 								// prefer cities which are close to the main target.
 								if (pLoopCity == pTargetCity)
@@ -17435,6 +17583,199 @@ void CvUnitAI::AI_trimNonCapableCityAttackers()
 	}
 }
 // MOD - END - RI - City Attack Stack Composition
+
+
+// MOD - START - RI - City Assault Feeder
+// Spearhead priority of a unit: capable city-attackers, then siege (collateral) and ranged (standoff
+// fire) belong at the gate; plain soakers are shed first (they become the feeder's shield/reserve).
+static int ca_spearheadScore(const CvUnit* pU, const CvPlayerAI& kOwner)
+{
+	int s = 0;
+	if (kOwner.AI_isCapableCityAttacker(pU->getUnitType(), pU->area())) s += 4;
+	if (pU->bombardRate() > 0) s += 2;
+	if (pU->isRangeStrikeCapable()) s += 2;
+	if (pU->baseMoves() >= 2) s += 1;
+	return s;
+}
+static bool ca_scoreLess(const std::pair<int,CvUnit*>& a, const std::pair<int,CvUnit*>& b)
+{
+	return a.first < b.first;
+}
+
+// Combined post-bombard strength (as a % of the city's defence, like iComparePostBombard) of EVERY one of
+// our ATTACK_CITY groups standing on a tile adjacent to the city -- i.e. the whole force that can strike
+// this turn. This is the gate for the simultaneous multi-plot assault.
+int CvUnitAI::AI_cityAssaultCombinedCompare(const CvCity* pCity) const
+{
+	if (pCity == NULL)
+		return 0;
+	CvPlot* pCityPlot = pCity->plot();
+	int iOur = 0;
+	std::vector<int> aSeen;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdj = plotDirection(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), (DirectionTypes)iI);
+		if (pAdj == NULL) continue;
+		CLLNode<IDInfo>* pn = pAdj->headUnitNode();
+		while (pn != NULL)
+		{
+			CvUnit* pU = ::getUnit(pn->m_data);
+			pn = pAdj->nextUnitNode(pn);
+			if (pU == NULL || pU->getTeam() != getTeam()) continue;
+			CvSelectionGroup* pG = pU->getGroup();
+			if (pG == NULL || pG->getHeadUnit() == NULL) continue;
+			if (pG->getHeadUnit()->AI_getUnitAIType() != UNITAI_ATTACK_CITY) continue;
+			bool bSeen = false;
+			for (int j = 0; j < (int)aSeen.size(); j++) { if (aSeen[j] == pG->getID()) { bSeen = true; break; } }
+			if (bSeen) continue;
+			aSeen.push_back(pG->getID());
+			iOur += pG->AI_sumStrength(pCityPlot, DOMAIN_LAND, true);
+		}
+	}
+	if (iOur <= 0)
+		return 0;
+
+	int iDef = GET_PLAYER(pCity->getOwnerINLINE()).AI_localDefenceStrength(pCityPlot, NO_TEAM, DOMAIN_LAND, 0);
+	int iCompare = 100 * iOur / std::max(1, iDef);
+	// post-bombard adjustment, mirroring AI_attackCityMove's iComparePostBombard math
+	int iBombardTurns = getGroup()->getBombardTurns((CvCity*)pCity);
+	int iDefMod = pCity->getDefenseModifier(false);
+	int iReduced = iDefMod * std::min(20, iBombardTurns) / 20;
+	int iBase = 210 + (pCityPlot->isHills() ? GC.getHILLS_EXTRA_DEFENSE() : 0);
+	return iCompare * iBase / std::max(1, iBase + iReduced - iDefMod);
+}
+
+// Over-cap stack at the gate -> spread it across the usable tiles around the city (<= iCap on each) so the
+// whole force can strike simultaneously with no congestion penalty. Sub-stacks are tagged MISSIONAI_REINFORCE
+// (merge-excluded, driven by AI_cityAssaultCoAttack). The gate group holds this turn while they position.
+// Returns true if a spread happened.
+bool CvUnitAI::AI_cityAssaultSpread(CvCity* pTargetCity, int iCap)
+{
+	CvSelectionGroup* pGroup = getGroup();
+	if (pTargetCity == NULL || getDomainType() != DOMAIN_LAND || iCap < 1 || pGroup->getNumUnits() <= iCap)
+		return false;
+	CvPlot* pCityPlot = pTargetCity->plot();
+
+	// first congestion level = smallest sub-stack worth splitting off (dynamic, per-team)
+	int iMinSub = RI_congestionOnset(getTeam(), false);
+	if (iMinSub == MAX_INT || iMinSub < 1) iMinSub = 1;
+
+	// usable OTHER tiles that have real congestion headroom: only split to a tile where the sub-stack lands
+	// uncongested (room for at least a viable stack after counting who's already standing there), so the split
+	// actually buys a congestion benefit rather than just relocating the penalty.
+	std::vector<CvPlot*> aTiles;
+	std::vector<int> aHead;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdj = plotDirection(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), (DirectionTypes)iI);
+		if (pAdj == NULL || pAdj == plot()) continue;
+		if (pAdj->area() != area() || !AI_plotValid(pAdj) || pAdj->isVisibleEnemyUnit(this)) continue;
+		int iHead = iCap - pAdj->getCombatUnitDomainCount(getTeam(), DOMAIN_LAND);
+		if (iHead < iMinSub) continue; // no uncongested room here -> splitting to it buys nothing
+		aTiles.push_back(pAdj);
+		aHead.push_back(iHead);
+	}
+	if (aTiles.empty())
+		return false; // no tile can take a beneficial sub-stack -> attack piled up
+
+	int iOverflow = pGroup->getNumUnits() - iCap;
+	int iNeedPos = (pGroup->getNumUnits() + iCap - 1) / iCap; // positions to get every tile <= iCap
+	int iSubTiles = std::min((int)aTiles.size(), iNeedPos - 1);
+	iSubTiles = std::min(iSubTiles, iOverflow / iMinSub);      // each sub-stack >= the first congestion level
+	if (iSubTiles < 1)
+		return false;
+
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	std::vector<std::pair<int,CvUnit*> > aUnits;
+	CLLNode<IDInfo>* pNode = pGroup->headUnitNode();
+	while (pNode != NULL)
+	{
+		CvUnit* pU = ::getUnit(pNode->m_data);
+		pNode = pGroup->nextUnitNode(pNode);
+		if (pU == NULL || pU == this) continue; // the head anchors the gate stack
+		aUnits.push_back(std::make_pair(ca_spearheadScore(pU, kOwner), pU));
+	}
+	std::sort(aUnits.begin(), aUnits.end(), ca_scoreLess); // ascending -> best taken from the back
+
+	std::vector<CvSelectionGroup*> aSub(iSubTiles, (CvSelectionGroup*)NULL);
+	int iGateKept = 1; // this unit stays on the gate
+	int iRR = 0;
+	for (int i = (int)aUnits.size() - 1; i >= 0; i--) // best first
+	{
+		CvUnit* pU = aUnits[i].second;
+		if (iGateKept < iCap) { iGateKept++; continue; } // fill the gate to the cap first
+		// deal to a sub-tile round-robin, skipping full ones
+		for (int tries = 0; tries < iSubTiles; tries++)
+		{
+			int t = iRR % iSubTiles; iRR++;
+			int iCur = (aSub[t] == NULL) ? 0 : aSub[t]->getNumUnits();
+			if (iCur < aHead[t])
+			{
+				pU->joinGroup(aSub[t]);
+				if (aSub[t] == NULL) aSub[t] = pU->getGroup();
+				break;
+			}
+		}
+	}
+
+	int iSpread = 0;
+	for (int t = 0; t < iSubTiles; t++)
+	{
+		if (aSub[t] == NULL) continue;
+		aSub[t]->pushMission(MISSION_MOVE_TO, aTiles[t]->getX_INLINE(), aTiles[t]->getY_INLINE(), MOVE_AVOID_ENEMY_WEIGHT_2, false, false, MISSIONAI_REINFORCE, aTiles[t]);
+		iSpread++;
+	}
+	if (iSpread == 0)
+		return false;
+
+	// gate holds this turn while the sub-stacks position; it strikes via the combined gate next turn.
+	pGroup->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_ASSAULT, pCityPlot);
+	return true;
+}
+
+// A spread sub-stack (MISSIONAI_REINFORCE, land, an adjacent staging tile as its mission plot): move to its
+// tile, then join the simultaneous strike once the COMBINED adjacent force clears the ratio. Returns false
+// when the target city is gone / unreachable, so the group falls back to normal AI_attackCityMove behaviour.
+bool CvUnitAI::AI_cityAssaultCoAttack()
+{
+	CvSelectionGroup* pGroup = getGroup();
+	if (getDomainType() != DOMAIN_LAND || pGroup->AI_getMissionAIType() != MISSIONAI_REINFORCE)
+		return false;
+	CvPlot* pTile = pGroup->AI_getMissionAIPlot();
+	if (pTile == NULL)
+		return false;
+
+	CvCity* pCity = NULL; // the enemy city this staging tile is adjacent to
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES && pCity == NULL; iI++)
+	{
+		CvPlot* pAdj = plotDirection(pTile->getX_INLINE(), pTile->getY_INLINE(), (DirectionTypes)iI);
+		if (pAdj != NULL && pAdj->getPlotCity() != NULL && isEnemy(pAdj->getPlotCity()->getTeam(), pAdj))
+			pCity = pAdj->getPlotCity();
+	}
+	if (pCity == NULL)
+		return false; // city taken / gone -> resume normal behaviour
+
+	if (!atPlot(pTile))
+	{
+		if (generatePath(pTile, MOVE_AVOID_ENEMY_WEIGHT_2, true, NULL, 4))
+		{
+			pGroup->pushMission(MISSION_MOVE_TO, pTile->getX_INLINE(), pTile->getY_INLINE(), MOVE_AVOID_ENEMY_WEIGHT_2, false, false, MISSIONAI_REINFORCE, pTile);
+			return true;
+		}
+		return false; // can't reach the assigned tile -> drop the reservation
+	}
+
+	int iRatio = GC.getBBAI_ATTACK_CITY_STACK_RATIO();
+	int iCombined = AI_cityAssaultCombinedCompare(pCity);
+	if (iCombined >= iRatio)
+	{
+		if (AI_stackAttackCity(1)) // combined gate validated; strike regardless of our own size
+			return true;
+	}
+	pGroup->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_REINFORCE, pTile); // hold, keep the reservation
+	return true;
+}
+// MOD - END - RI - City Assault Feeder
 
 // Returns true if a mission was pushed...
 bool CvUnitAI::AI_goToTargetCity(int iFlags, int iMaxPathTurns, CvCity* pTargetCity )

@@ -139,6 +139,11 @@ protected:
 	bool AI_allowCityAttackStackJoin(const CvSelectionGroup* pTargetGroup, bool bMergeGroups) const;
 	// MOD - RI - City Attack Stack Composition: shed non-capable units off the group down to the composition floor
 	void AI_trimNonCapableCityAttackers();
+	// MOD - RI - City Assault Multi-Plot: spread an over-cap stack across the usable tiles around a city so the
+	// whole force attacks at once with no congestion penalty; attack is gated on the COMBINED adjacent strength.
+	bool AI_cityAssaultSpread(CvCity* pTargetCity, int iCap);
+	bool AI_cityAssaultCoAttack();
+	int AI_cityAssaultCombinedCompare(const CvCity* pCity) const;
 	bool AI_group(UnitAITypes eUnitAI, int iMaxGroup = -1, int iMaxOwnUnitAI = -1, int iMinUnitAI = -1, bool bIgnoreFaster = false, bool bIgnoreOwnUnitType = false, bool bStackOfDoom = false, int iMaxPath = MAX_INT, bool bAllowRegrouping = false, bool bWithCargoOnly = false, bool bInCityOnly = false, MissionAITypes eIgnoreMissionAIType = NO_MISSIONAI);
 	//bool AI_load(UnitAITypes eUnitAI, MissionAITypes eMissionAI, UnitAITypes eTransportedUnitAI = NO_UNITAI, int iMinCargo = -1, int iMinCargoSpace = -1, int iMaxCargoSpace = -1, int iMaxCargoOurUnitAI = -1, int iFlags = 0, int iMaxPath = MAX_INT, int iMaxTransportPath = MAX_INT);
 /************************************************************************************************/

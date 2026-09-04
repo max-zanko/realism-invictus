@@ -2018,6 +2018,24 @@ int CvTeamAI::AI_warCommitmentCost(TeamTypes eTarget, WarPlanTypes eWarPlan) con
 		{
 			int iWarSuccessRating = isAtWar(eTarget) ? AI_getWarSuccessRating() : 0;
 			int iOurRelativeStrength = 100 * getPower(true) / (AI_countMilitaryWeight(0) + 20); // whether to include vassals is a tricky issue...
+			// MOD - START - RI - Offensive-alliance symmetric war valuation
+			// The enemy sum below counts the target's defensive-pact allies (they defend it). RI pacts
+			// are offensive (BBAI_DEFENSIVE_PACT_BEHAVIOR=2), so OUR pact allies join our attack too -
+			// count their strength on our side, mirroring the line above. Otherwise a lone civ prices
+			// every war on an allied bloc as unaffordable, AI_startWarVal returns <=0, and the
+			// PREPARING_LIMITED maturation re-check (AI_doWar) bins the plan before it can declare.
+			if (bPendingDoW && GC.getBBAI_DEFENSIVE_PACT_BEHAVIOR() > 1)
+			{
+				for (TeamTypes iAlly = (TeamTypes)0; iAlly < MAX_CIV_TEAMS; iAlly = (TeamTypes)(iAlly + 1))
+				{
+					const CvTeamAI& kAllyTeam = GET_TEAM(iAlly);
+					if (!kAllyTeam.isAlive() || iAlly == getID() || iAlly == eTarget)
+						continue;
+					if (isDefensivePact(iAlly)) // a pact partner that would join our declared war
+						iOurRelativeStrength += 100 * kAllyTeam.getPower(true) / (kAllyTeam.AI_countMilitaryWeight(0) + 20);
+				}
+			}
+			// MOD - END - RI - Offensive-alliance symmetric war valuation
 			// Sum the relative strength for all enemies, including existing wars and wars with civs attached to the target team.
 			int iEnemyRelativeStrength = 0;
 			int iFreePowerBonus = GC.getUnitInfo(GC.getGameINLINE().getBestLandUnit()).getPowerValue() * 2;
@@ -2059,6 +2077,12 @@ int CvTeamAI::AI_warCommitmentCost(TeamTypes eTarget, WarPlanTypes eWarPlan) con
 
 				if (kLoopTeam.isVassal(getID()))
 					iOurTotalProduction += kLoopTeam.AI_estimateTotalYieldRate(YIELD_PRODUCTION) * iVassalFactor;
+				// MOD - RI - Offensive-alliance symmetric war valuation: our own pact allies join our
+				// attack (BBAI_DEFENSIVE_PACT_BEHAVIOR=2), so their production supports the war too -
+				// mirror the enemy-bloc production counted below, or this ratio prices a bloc-backed war
+				// as if we fought it alone (the second half of why commit stayed huge even at bloc parity).
+				else if (bPendingDoW && GC.getBBAI_DEFENSIVE_PACT_BEHAVIOR() > 1 && isDefensivePact(i))
+					iOurTotalProduction += kLoopTeam.AI_estimateTotalYieldRate(YIELD_PRODUCTION) * 100;
 				else if (i == eTargetMaster)
 					iEnemyTotalProduction += kLoopTeam.AI_estimateTotalYieldRate(YIELD_PRODUCTION) * 100;
 				else if (kLoopTeam.isVassal(eTargetMaster))
@@ -2309,6 +2333,41 @@ int CvTeamAI::AI_warDiplomacyCost(TeamTypes eTarget) const
 /// to pick the best target.
 
 // K-Mod. Complete remake of the function.
+// MOD - START - RI - bloc/runaway total-war target test
+// Is a war on eTarget "total-worthy" for alliance reasons? Two cases (offensive-alliance regime only):
+//  (1) BLOC  - the target itself carries a defensive-pact bloc, so a "limited" war on it becomes a bloc
+//              war regardless (the whole bloc joins); plan it as the total war it will actually be.
+//  (2) RUNAWAY - WE carry a bloc and the target is a lone civ stronger than any single one of our
+//              members, so no member can take it alone and the alliance must gang up.
+// Used both to route such wars to TOTAL and to let them mature on value alone (their enemyPowerPercent
+// is high precisely because of the bloc we chose to fight, so the ordinary "don't overextend while
+// surrounded" total-maturation gate would otherwise hold them forever).
+bool CvTeamAI::AI_isBlocWarTarget(TeamTypes eTarget) const
+{
+	if (eTarget == NO_TEAM || eTarget == getID() || GC.getBBAI_DEFENSIVE_PACT_BEHAVIOR() <= 1)
+		return false;
+
+	// (1) target carries a defensive-pact bloc
+	if (GET_TEAM(eTarget).getDefensivePower(getID()) > GET_TEAM(eTarget).getPower(true))
+		return true;
+
+	// (2) we carry a bloc, and the target is a runaway no single member of ours can take alone
+	if (getDefensivePower(NO_TEAM) > getPower(true))
+	{
+		int iStrongestMember = getPower(true);
+		for (int iMbr = 0; iMbr < MAX_CIV_TEAMS; iMbr++)
+		{
+			if (iMbr != getID() && GET_TEAM((TeamTypes)iMbr).isAlive() && isDefensivePact((TeamTypes)iMbr))
+				iStrongestMember = std::max(iStrongestMember, GET_TEAM((TeamTypes)iMbr).getPower(true));
+		}
+		if (GET_TEAM(eTarget).getPower(true) > iStrongestMember)
+			return true;
+	}
+
+	return false;
+}
+// MOD - END - RI - bloc/runaway total-war target test
+
 int CvTeamAI::AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 {
 	TeamTypes eTargetMaster = GET_TEAM(eTarget).getMasterTeam(); // we need this for checking defensive pacts.
@@ -3144,6 +3203,26 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 		int iOurPower = getPower(true); // K-Mod (this value is used a bunch of times separately)
 		int iVassalPower = (iOurPower * (iPowerMultiplier + iPersonalityModifier / std::max(1, iMembers))) / 100;
 
+		// MOD - START - RI - Vassal commitment
+		// While a fresh voluntary vassalage is still within its commitment window, damp our
+		// perceived own strength so the power-based break-off tests below trip much later. The
+		// damping fades linearly as the counter decays, so we ease back to normal behaviour
+		// rather than snapping free the moment the window ends. Only applies when we are already
+		// a vassal of eTeam (not when weighing an initial offer, where the counter is still 0).
+		if (isVassal(eTeam) && getVassalCommitmentCounter() > 0)
+		{
+			int iInitial = getVassalCommitmentInitial();
+			if (iInitial > 0)
+			{
+				// iFraction is the share of the commitment window remaining, in [0, 100].
+				int iFraction = std::min(100, (100 * getVassalCommitmentCounter()) / iInitial);
+				int iDamp = (GC.getDefineINT("VASSAL_COMMITMENT_POWER_DAMP") * iFraction) / 100;
+				iDamp = std::max(0, std::min(99, iDamp));
+				iVassalPower = (iVassalPower * (100 - iDamp)) / 100;
+			}
+		}
+		// MOD - END - RI - Vassal commitment
+
 		if (isAtWar(eTeam))
 		{
 			int iTheirSuccess = std::max(10, GET_TEAM(eTeam).AI_getWarSuccess(getID()));
@@ -3336,6 +3415,20 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier) c
 
 		// Once already a vassal, tolerate a slightly worse attitude before breaking off (hysteresis on the attitude gate).
 		int iVassalStayBuffer = isAVassal() ? GC.getDefineINT("VASSAL_STAY_ATTITUDE_BUFFER") : 0;
+		// MOD - START - RI - Vassal commitment
+		// During the commitment window, add a further attitude tolerance on top of the standing
+		// buffer, fading linearly as the counter decays. So a fresh vassal will put up with a
+		// much colder master, easing back to the normal buffer as the commitment expires.
+		if (isVassal(eTeam) && getVassalCommitmentCounter() > 0)
+		{
+			int iInitial = getVassalCommitmentInitial();
+			if (iInitial > 0)
+			{
+				int iFraction = std::min(100, (100 * getVassalCommitmentCounter()) / iInitial);
+				iVassalStayBuffer += (GC.getDefineINT("VASSAL_COMMITMENT_ATTITUDE_BONUS") * iFraction) / 100;
+			}
+		}
+		// MOD - END - RI - Vassal commitment
 		AttitudeTypes eModifiedAttitude = CvPlayerAI::AI_getAttitudeFromValue(AI_getAttitudeVal(eTeam, false) + iAttitudeModifier + iVassalStayBuffer);
 
 		// MOD - START - Cached Team Members (poyuzhe)
@@ -6016,6 +6109,7 @@ void CvTeamAI::AI_doWar()
 
 	int iEnemyPowerPercent = AI_getEnemyPowerPercent();
 
+
 	// K-Mod note: This first section also used for vassals, and for human players.
 	for (TeamTypes eLoopTeam = (TeamTypes)0; eLoopTeam < MAX_CIV_TEAMS; eLoopTeam=(TeamTypes)(eLoopTeam+1))
 	{
@@ -6262,7 +6356,14 @@ void CvTeamAI::AI_doWar()
 					}
 				}
 
-				if (((bAreaValid && iEnemyPowerPercent < 135) || (!bShareValid && iEnemyPowerPercent < 110) || GET_TEAM(eLoopTeam).AI_getLowestVictoryCountdown() >= 0) &&
+
+				// MOD - RI - bloc/runaway total wars mature on value alone. The area/enemyPowerPercent gate is
+				// unsatisfiable in a militarised late game (enemyPowerPercent measured 400-530 >> 135, shared
+				// areas read DEFENSIVE), so it held every bloc total-war forever (633 HOLD / 2 MATURE). For a
+				// war we deliberately routed to total against a bloc/runaway, AI_startWarVal(TOTAL)>0 - which
+				// already weighs our whole bloc via the symmetric commitment fix - is the real check; the
+				// "surroundings" are just the bloc we chose to fight. Ordinary total wars keep the full gate.
+				if ((AI_isBlocWarTarget(eLoopTeam) || (bAreaValid && iEnemyPowerPercent < 135) || (!bShareValid && iEnemyPowerPercent < 110) || GET_TEAM(eLoopTeam).AI_getLowestVictoryCountdown() >= 0) &&
 					AI_startWarVal(eLoopTeam, WARPLAN_TOTAL) > 0) // K-Mod. Last chance to change our mind if circumstances have changed
 				{
 					if( gTeamLogLevel >= 1 )
@@ -6700,6 +6801,22 @@ void CvTeamAI::AI_doWar()
 		{
 			int iOurPower = getPower(true);
 
+			// MOD - START - RI - Offensive-alliance symmetric power gate
+			// RI runs BBAI_DEFENSIVE_PACT_BEHAVIOR=2, which turns defensive pacts into
+			// alliances: our pact partners join our declared wars (CvTeam::declareWar,
+			// the "For alliance option" branch). Every power gate below weighs the
+			// target's power bloc-wide via getDefensivePower(), so weigh our own alliance
+			// bloc against it too - otherwise a lone team can never clear the gate against
+			// any allied defender, and a map webbed with pacts ossifies into permanent
+			// peace. Scoped to the go/no-go gate only; AI_startWarVal spoils pricing is
+			// left solo-vs-bloc so this stays a one-variable test. NO_TEAM excludes nobody
+			// (a war candidate is never our own pact partner, so nothing to exclude).
+			if (GC.getBBAI_DEFENSIVE_PACT_BEHAVIOR() > 1)
+			{
+				iOurPower = std::max(iOurPower, getDefensivePower(NO_TEAM));
+			}
+			// MOD - END - RI - Offensive-alliance symmetric power gate
+
 			if (bAggressive && (getAnyWarPlanCount(true) == 0))
 			{
 				iOurPower *= 4;
@@ -6836,7 +6953,22 @@ void CvTeamAI::AI_doWar()
 						logBBAI("    Team %d (%S) starting LIMITED warplan preparations against team %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eBestTeam );
 					}
 
-					AI_setWarPlan(eBestTeam, (iDaggerCount > 0) ? WARPLAN_LIMITED : WARPLAN_PREPARING_LIMITED);
+					// MOD - START - RI - Bloc war -> total. A "limited" war on a civ that carries a
+					// defensive-pact bloc is a fiction: the whole bloc joins (offensive alliances,
+					// BBAI_DEFENSIVE_PACT_BEHAVIOR>1), so a raid-scale limited muster stages forever and never
+					// launches (measured: matured limited plans held 300+ turns with 0 declarations). Route
+					// bloc targets to TOTAL, which drives an offensive/massing area posture and a
+					// stack-of-doom-scale muster that can actually declare and prosecute. The total maturation
+					// re-check (AI_startWarVal TOTAL, ~2x commitment) then keeps only the winnable ones -
+					// marginal/even blocs correctly drop out instead of bleeding into a stalemate. Scoped to
+					// blocs on purpose: the early game has no such web and no peace problem (warlike-leader vs
+					// lone evenly-matched rival is a separate, later lever).
+					bool bBlocTarget = AI_isBlocWarTarget(eBestTeam);
+					WarPlanTypes eBlocPlan = bBlocTarget
+						? ((iDaggerCount > 0) ? WARPLAN_TOTAL : WARPLAN_PREPARING_TOTAL)
+						: ((iDaggerCount > 0) ? WARPLAN_LIMITED : WARPLAN_PREPARING_LIMITED);
+					AI_setWarPlan(eBestTeam, eBlocPlan);
+					// MOD - END - RI - Bloc war -> total
 				}
 			}
 			else if ((bFinancesProDogpileWar || !bFinancesOpposeWar) &&

@@ -6969,6 +6969,18 @@ class CvMainInterface:
 						screen.show( "SelectedUnitPanel" )
 						iRow += 1
 
+					# MOD - START - RI - Slave welfare
+					if (pHeadSelectedUnit.getBuildKillChance() > 0):
+						szLeftBuffer = localText.getText("TXT_KEY_INTERFACE_PANE_WELFARE", ())
+						szRightBuffer = u"%d%%%c" %(pHeadSelectedUnit.getWelfare(), CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR))
+						screen.appendTableRow( "SelectedUnitText" )
+						screen.setTableText( "SelectedUnitText", 0, iRow, szLeftBuffer, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+						screen.setTableText( "SelectedUnitText", 1, iRow, szRightBuffer, "", WidgetTypes.WIDGET_HELP_SELECTED, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY )
+						screen.show( "SelectedUnitText" )
+						screen.show( "SelectedUnitPanel" )
+						iRow += 1
+					# MOD - END - RI - Slave welfare
+
 					iPromotionCount = 0
 					i = 0
 					for i in range(gc.getNumPromotionInfos()):

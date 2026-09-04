@@ -196,6 +196,9 @@ public:
 	int AI_getOpenBordersAttitude(PlayerTypes ePlayer) const;
 	int AI_getDefensivePactAttitude(PlayerTypes ePlayer) const;
 	int AI_getRivalDefensivePactAttitude(PlayerTypes ePlayer) const;
+	// MOD - START - RI - Alliance-bloc attitude penalty
+	int AI_getAllianceBlocAttitude(PlayerTypes ePlayer) const;
+	// MOD - END - RI - Alliance-bloc attitude penalty
 	int AI_getRivalVassalAttitude(PlayerTypes ePlayer) const;
 	int AI_getShareWarAttitude(PlayerTypes ePlayer) const;
 	int AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const;
