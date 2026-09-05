@@ -3363,7 +3363,17 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 
 			if (!CvWString(GC.getMissionInfo((MissionTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType())).getHelp()).empty())
 			{
-				szBuffer.append(CvWString::format(L"%s%s", NEWLINE, GC.getMissionInfo((MissionTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType())).getHelp()).c_str());
+				// MOD - START - RI - advc.004a - Discover path help
+				// advc.004a: Replaces the generic mission help for the bulb button
+				if (GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType() == MISSION_DISCOVER)
+				{
+					GAMETEXT.setDiscoverPathHelp(szBuffer, pHeadSelectedUnit->getUnitType());
+				}
+				else
+				// MOD - END - RI - advc.004a - Discover path help
+				{
+					szBuffer.append(CvWString::format(L"%s%s", NEWLINE, GC.getMissionInfo((MissionTypes)(GC.getActionInfo(widgetDataStruct.m_iData1).getMissionType())).getHelp()).c_str());
+				}
 			}
 		}
 

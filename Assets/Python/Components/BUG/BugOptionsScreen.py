@@ -186,6 +186,31 @@ def handleBugApplyFontSize(argsList):
 			bOK = True
 		except Exception, e:
 			BugUtil.trace("UI scaling: failed to write '%s' (%s)", dst, e)
+		# MOD - RI - UI scaling: city automation button backgrounds. Civ4Theme_HUD.thm always reads
+		# city_btnNN.tga; swap that file's content per font (like the Common_Active theme swap) so
+		# Extra Large uses the wider city_btnNN_wide.tga backgrounds and every other size uses the
+		# pristine regular kept aside as city_btnNN_normal.tga. CvMainInterface spaces the buttons
+		# out to match at XL. Guarded so it can never break the Options-screen close.
+		try:
+			hudDir = os.path.join(modDir, "Resource", "Civ4", "HUD")
+			if iIndex >= 3:
+				szBtnSuffix = "_wide"
+			else:
+				szBtnSuffix = "_normal"
+			for iBtn in range(1, 12):
+				szBase = os.path.join(hudDir, "city_btn%02d" % iBtn)
+				szBtnSrc = szBase + szBtnSuffix + ".tga"
+				if os.path.exists(szBtnSrc):
+					shutil.copyfile(szBtnSrc, szBase + ".tga")
+			# The foreground icon atlas (city_icons.tga, referenced only by these CityC/CityB button
+			# styles) is drawn to the control size too, so swap it to a matching _wide atlas at XL so the
+			# icons render at the wider aspect instead of stretched.
+			szIconBase = os.path.join(hudDir, "city_icons")
+			szIconSrc = szIconBase + szBtnSuffix + ".tga"
+			if os.path.exists(szIconSrc):
+				shutil.copyfile(szIconSrc, szIconBase + ".tga")
+		except Exception, e:
+			BugUtil.trace("UI scaling: city button skin swap failed (%s)", e)
 	else:
 		BugUtil.trace("UI scaling: BugPath.getModDir() returned None")
 	# Close the screen first so the message is not hidden behind the modal.

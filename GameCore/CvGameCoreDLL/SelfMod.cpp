@@ -1897,6 +1897,626 @@ void Civ4BeyondSwordMods::patchSetupScreenSize()
 // MOD - END - RI
 
 
+// MOD - START - RI - UI scaling: diplo screen rescale
+/*	The diplomacy screen is laid out by the EXE on a fixed 1024x768 design canvas that
+	is centred on the real screen. Each of its ten panels is built as
+
+	    x = (screenWidth  - 1024) / 2 + <x-offset>      w = <width>
+	    y = (screenHeight -  768) / 2 + <y-offset>      h = <height>
+
+	with all six numbers hardcoded as immediates, spread over three functions (the four
+	side panels share one; the middle column has an SP and an MP variant). The canvas:
+
+	      x:      7..265       271..752      758..1016
+	  y:  18  | LeftTop     | MidHeadline | RightTop    |   headline h  43
+	      61  |   (h 505)   | MidCentre   |   (h 505)   |   centre   h 462
+	     523  | LeftBottom  | MidBottom   | RightBottom |            h 232
+	  (7 + 258 + 6 + 481 + 6 + 258 + 8 = 1024 exactly)
+
+	Multiplying every horizontal immediate (x-offsets, widths, the ten -1024s) by one
+	factor and every vertical immediate (y-offsets, heights, the ten -768s) by another
+	leaves the EXE's own centring arithmetic untouched, so the screen stays centred and
+	correct at every resolution. The two axes never share a site, which is what lets the
+	screen widen with the monitor while its height follows only the UI font size.
+
+	One exception, the leaderhead portrait. In the SP branch MidCentre is nothing but the
+	portrait's frame: a 353x452 image placed at a hardcoded (64,5) inside a 481x462
+	panel, i.e. 64 + 353 + 64 = 481 across and 5 + 452 + 5 = 462 down.
+	The portrait itself scales by the VERTICAL factor, never the horizontal one, so the
+	art keeps its proportions. Its MARGINS, though, must stay at their stock 64 and 5:
+	the frame's border art is drawn at a fixed inset from the panel edge and does not
+	scale, so growing the margins merely opens a gap between the portrait and the border
+	-- 64*(fY-1) at the sides and 5*(fY-1) top and bottom, which is exactly the 25px and
+	2px seen at XL. The frame is therefore sized as (scaled portrait) + (unscaled border)
+	rather than scaled as a whole (DIPLO_FRAME), and centred in the horizontally scaled
+	canvas (DIPLO_CENTRE_FRAME). One consequence: the frame ends up 10*(fY-1) shorter
+	than a uniformly scaled MidCentre would be, leaving a few pixels between it and
+	MidBottom -- 4px at XL, 2px at Large.
+	The portrait's own size lives at a separate site (the height and width handed to
+	addLeaderheadGFC). If that cannot be located the frame falls back to holding its
+	stock 481 width, centred (DIPLO_FIXED + DIPLO_CENTRE_FIXED) -- still self-consistent,
+	just without the growth.
+
+	The header icons (the leader-title icon and the attitude/civic row beside it) are a
+	hardcoded 20x20 square, far too small once the UI font grows; they are driven off a
+	separate per-font pixel size rather than either scale factor.
+
+	Sites are found by byte signature rather than by hardcoded address, so both EXE
+	variants (V1 GoG/non-Steam, V2 Steam) are covered. Panel locating is all-or-nothing:
+	nothing is written unless all ten panels resolve completely, since a half-applied
+	layout would be worse than none. The header icons are independent and optional -- if
+	their signature does not resolve, the panels still scale.
+
+	Origin of the patch sites: Ramkhamhaeng's diplo-menu MinHook detours in f1rpo's
+	Civ4_SMC_PoC (forums.civfanatics.com/threads/676727), reworked here into plain
+	immediate patches -- no hooking library, no extra DLL to ship. */
+
+/*	How a site's new value is derived from its stock value. */
+enum DiploScaleMode
+{
+	DIPLO_SCALE_X,        // stock * horizontal factor
+	DIPLO_SCALE_Y,        // stock * vertical factor
+	DIPLO_FIXED,          // left at stock
+	DIPLO_FRAME,          // (stock - iParam) * fY + iParam: content grows, border does not
+	DIPLO_CENTRE_FIXED,   // x-offset centring the unscaled iParam-wide frame in the canvas
+	DIPLO_CENTRE_FRAME,   // x-offset centring the DIPLO_FRAME-sized frame in the canvas
+	DIPLO_ICON,           // absolute pixel size from the per-font header-icon row
+};
+
+/*	One patchable immediate: where it lives, how wide it is, how it scales, and the
+	stock value read when it was located (so re-applying at a new resolution always
+	scales from stock, never from an already-scaled value). */
+struct DiploSite
+{
+	byte* pOperand;
+	int   iSize;    // 1 = imm8, 4 = imm32
+	DiploScaleMode eMode;
+	INT32 iStock;
+	/*	DIPLO_FRAME: the unscaled border total (128 across, 10 down).
+		DIPLO_CENTRE_FIXED: the stock panel width to centre. Unused by the rest. */
+	INT32 iParam;
+};
+static std::vector<DiploSite> g_aDiploSites;
+static bool g_bDiploLocateDone = false;
+
+/*	One panel's stock width and height. File scope, not function-local: ARRAYSIZE
+	expands to a template helper and C++03 forbids a local type as a template arg. */
+struct DiploPanel { INT32 iW; INT32 iH; };
+
+static INT32 const kDiploCanvasW = -1024; // ADD EAX,-1024    before the /2 centring
+static INT32 const kDiploCanvasH = -768;  // LEA EAX,[r32-768] before the /2 centring
+static INT32 const kDiploCanvasBaseW = 1024; // the design canvas the -1024 above encodes
+static int const kDiploWindow = 0x60;     // search radius around a panel's w/h anchor
+
+/*	The portrait frame, stock. Its border art sits at a FIXED inset from the panel edge
+	-- 64px each side, 5px top and bottom -- and does not scale with the panel, so the
+	panel must be sized as (scaled portrait) + (unscaled border). The anchor pattern that
+	finds this panel matches 481 and 462 literally, so these are verified by the search
+	itself. */
+static INT32 const kDiploFrameW = 481;        // = 64 + 353 + 64
+static INT32 const kDiploFrameMarginX = 128;  // = 2 * 64, never scaled
+static INT32 const kDiploFrameMarginY = 10;   // = 2 * 5,  never scaled
+
+// Round half away from zero, shared so sibling values agree to the pixel.
+static INT32 diploRound(float f)
+{
+	return static_cast<INT32>(f < 0 ? f - 0.5f : f + 0.5f);
+}
+
+/*	Locates the EXE's .text section (the image base is fixed in practice, but read it
+	rather than assume 0x00400000). */
+static bool getTextSection(byte*& pStart, byte*& pEnd)
+{
+	byte* const pBase = reinterpret_cast<byte*>(GetModuleHandle(NULL));
+	if (pBase == NULL || !isReadableMem(pBase, sizeof(IMAGE_DOS_HEADER)))
+		return false;
+	IMAGE_DOS_HEADER const* const pDos = reinterpret_cast<IMAGE_DOS_HEADER const*>(pBase);
+	if (pDos->e_magic != IMAGE_DOS_SIGNATURE)
+		return false;
+	IMAGE_NT_HEADERS const* const pNt =
+			reinterpret_cast<IMAGE_NT_HEADERS const*>(pBase + pDos->e_lfanew);
+	if (!isReadableMem(pNt, sizeof(IMAGE_NT_HEADERS)) ||
+		pNt->Signature != IMAGE_NT_SIGNATURE)
+	{
+		return false;
+	}
+	IMAGE_SECTION_HEADER const* const pSec = IMAGE_FIRST_SECTION(pNt);
+	for (int i = 0; i < pNt->FileHeader.NumberOfSections; i++)
+	{
+		if (memcmp(pSec[i].Name, ".text", 5) == 0)
+		{
+			pStart = pBase + pSec[i].VirtualAddress;
+			pEnd = pStart + pSec[i].Misc.VirtualSize;
+			return (pEnd > pStart && isReadableMem(pStart, pEnd - pStart));
+		}
+	}
+	return false;
+}
+
+/*	The three encodings the compiler used for the x-offset add, and the two for the
+	y-offset add. The two sets are disjoint by immediate value (x is 7, 758 or 271;
+	y is 18, 61 or 523), so a window can be searched for one without hitting the other. */
+static bool isDiploXForm(byte const* p, int& iOperandOff, int& iOperandSize)
+{
+	if (p[0] == 0x83 && p[1] == 0xC0 && p[2] == 7) // ADD EAX,7
+	{
+		iOperandOff = 2; iOperandSize = 1; return true;
+	}
+	if (p[0] == 0x05 && *reinterpret_cast<INT32 const*>(p + 1) == 758) // ADD EAX,758
+	{
+		iOperandOff = 1; iOperandSize = 4; return true;
+	}
+	if (p[0] == 0x81 && p[1] >= 0xC0 && p[1] <= 0xC7 && // ADD r32,271
+		*reinterpret_cast<INT32 const*>(p + 2) == 271)
+	{
+		iOperandOff = 2; iOperandSize = 4; return true;
+	}
+	return false;
+}
+static bool isDiploYForm(byte const* p, int& iOperandOff, int& iOperandSize)
+{
+	if (p[0] == 0x83 && p[1] == 0xC0 && (p[2] == 18 || p[2] == 61)) // ADD EAX,18|61
+	{
+		iOperandOff = 2; iOperandSize = 1; return true;
+	}
+	if (p[0] == 0x05 && *reinterpret_cast<INT32 const*>(p + 1) == 523) // ADD EAX,523
+	{
+		iOperandOff = 1; iOperandSize = 4; return true;
+	}
+	return false;
+}
+static bool isDiploHCanvas(byte const* p) // ADD EAX,-1024
+{
+	return (p[0] == 0x05 && *reinterpret_cast<INT32 const*>(p + 1) == kDiploCanvasW);
+}
+static bool isDiploVCanvas(byte const* p) // LEA EAX,[r32-768]
+{
+	return (p[0] == 0x8D && *reinterpret_cast<INT32 const*>(p + 2) == kDiploCanvasH);
+}
+
+enum DiploFormKind { DIPLO_HCANVAS, DIPLO_VCANVAS, DIPLO_XOFF, DIPLO_YOFF };
+
+/*	Scans [pLo,pHi) for the one instruction of the given kind and appends its immediate
+	as a site. Fails unless exactly one match was found: a second one would mean the
+	window has run into a neighbouring panel and the two can no longer be told apart. */
+static bool addDiploSite(byte* pLo, byte* pHi, DiploFormKind eKind,
+	std::vector<DiploSite>& aSites)
+{
+	byte* pFound = NULL;
+	int iFoundOff = 0;
+	int iFoundSize = 0;
+	int iMatches = 0;
+	for (byte* p = pLo; p + 6 <= pHi; p++)
+	{
+		int iOff = 0, iSize = 0;
+		bool bHit = false;
+		switch (eKind)
+		{
+		case DIPLO_HCANVAS:
+			if (isDiploHCanvas(p)) { iOff = 1; iSize = 4; bHit = true; }
+			break;
+		case DIPLO_VCANVAS:
+			if (isDiploVCanvas(p)) { iOff = 2; iSize = 4; bHit = true; }
+			break;
+		case DIPLO_XOFF: bHit = isDiploXForm(p, iOff, iSize); break;
+		case DIPLO_YOFF: bHit = isDiploYForm(p, iOff, iSize); break;
+		}
+		if (!bHit)
+			continue;
+		iMatches++;
+		pFound = p; iFoundOff = iOff; iFoundSize = iSize;
+	}
+	if (iMatches != 1)
+		return false;
+	DiploSite kSite;
+	kSite.pOperand = pFound + iFoundOff;
+	kSite.iSize = iFoundSize;
+	kSite.eMode = ((eKind == DIPLO_HCANVAS || eKind == DIPLO_XOFF)
+			? DIPLO_SCALE_X : DIPLO_SCALE_Y);
+	kSite.iParam = 0;
+	kSite.iStock = (iFoundSize == 1
+			? static_cast<INT32>(*reinterpret_cast<signed char*>(kSite.pOperand))
+			: *reinterpret_cast<INT32*>(kSite.pOperand));
+	aSites.push_back(kSite);
+	return true;
+}
+
+/*	The leaderhead placement call, which follows the SP MidCentre panel's creation:
+	  PUSH 6 / PUSH 0 / PUSH 0 / PUSH 5 / PUSH 40h
+	i.e. the portrait's (64,5) offset inside that panel. Unique in .text, and it is what
+	tells the SP MidCentre (the portrait's frame) apart from the identically sized MP
+	one -- a semantic test rather than one that depends on stack layout. */
+static byte const kDiploPortraitSeq[] =
+		{ 0x6A, 0x06, 0x6A, 0x00, 0x6A, 0x00, 0x6A, 0x05, 0x6A, 0x40 };
+/*	Within that sequence the y margin (5) sits at +7 and the x margin (64) at +9,
+	both PUSH imm8. Neither is patched -- the border art they position is a fixed
+	inset -- but matching them exactly is what verifies the two margin constants. */
+
+/*	The leaderhead's own size, as handed to addLeaderheadGFC (0x0054F180 in V1):
+	  68 C4010000   PUSH 452        ; height, ends up at [ESP+8] on entry
+	  50            PUSH EAX
+	  B2 01         MOV DL,1
+	  B9 61010000   MOV ECX,353     ; width, passed in ECX
+	452 = 462 - 2*5 and 353 = 481 - 2*64, i.e. exactly the frame less its margins.
+	Unique in .text. Height imm32 at +1, width imm32 at +9. */
+static byte const kDiploPortraitSize[] =
+{
+	0x68, 0xC4, 0x01, 0x00, 0x00,
+	0x50, 0xB2, 0x01,
+	0xB9, 0x61, 0x01, 0x00, 0x00
+};
+static int const kDiploPortraitSizeH = 1;
+static int const kDiploPortraitSizeW = 9;
+
+/*	Appends a site whose operand address is already known, reading its stock value
+	straight out of the EXE. */
+static void addDiploKnownSite(byte* pOperand, int iSize, DiploScaleMode eMode,
+	std::vector<DiploSite>& aSites)
+{
+	DiploSite kSite;
+	kSite.pOperand = pOperand;
+	kSite.iSize = iSize;
+	kSite.eMode = eMode;
+	kSite.iParam = 0;
+	kSite.iStock = (iSize == 1
+			? static_cast<INT32>(*reinterpret_cast<signed char*>(pOperand))
+			: *reinterpret_cast<INT32*>(pOperand));
+	aSites.push_back(kSite);
+}
+
+/*	The header icons' hardcoded 20x20 size. One MOV EAX feeds both the width and the
+	height store, so a single imm32 resizes the square:
+	  B8 14000000   MOV EAX,20
+	  89 44 24 dd   MOV [ESP+d],EAX      ; width
+	  89 44 24 dd   MOV [ESP+d],EAX      ; height
+	  8D 44 24 dd   LEA EAX,[ESP+d]
+	  50 8B CE      PUSH EAX / MOV ECX,ESI
+	Four sites: the title icon and the icon row, in each of the SP and MP branches. The
+	lea/push/mov tail is part of the signature because without it the pattern also
+	matches an unrelated fifth site. */
+static byte const kDiploIconPattern[] =
+{
+	0xB8, 0x14, 0x00, 0x00, 0x00,
+	0x89, 0x44, 0x24, 0x00,
+	0x89, 0x44, 0x24, 0x00,
+	0x8D, 0x44, 0x24, 0x00,
+	0x50, 0x8B, 0xCE
+};
+static byte const kDiploIconMask[] =
+{
+	0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+	0xFF, 0xFF, 0xFF, 0x00,
+	0xFF, 0xFF, 0xFF, 0x00,
+	0xFF, 0xFF, 0xFF, 0x00,
+	0xFF, 0xFF, 0xFF
+};
+static int const kDiploIconSites = 4;
+static INT32 const kDiploIconStock = 32;
+
+/*	Finds all ten panels and their 60 immediates. Each panel is anchored on its
+	"MOV [ESP+d],<width> ; MOV [ESP+d],<height>" pair (the stack displacement d differs
+	between the SP and MP variants and is wildcarded); the other four immediates are then
+	picked out of the window around that anchor. The four header-icon sizes are located
+	separately and are optional. */
+static bool locateDiploSites()
+{
+	static DiploPanel const aPanels[] =
+	{
+		{ 258, 505 }, // Left top    + Right top
+		{ 258, 232 }, // Left bottom + Right bottom
+		{ 481,  43 }, // Mid headline (SP + MP)
+		{ 481, 462 }, // Mid centre   (SP + MP; the SP one frames the portrait)
+		{ 481, 232 }, // Mid bottom   (SP + MP)
+	};
+	int const iHitsPerPanel = 2; // left and right, or the SP and MP variant
+
+	byte* pTextStart;
+	byte* pTextEnd;
+	if (!getTextSection(pTextStart, pTextEnd))
+	{
+		gDLL->logMsg("SelfMod.log", "locateDiploSites: no .text section; skipped");
+		return false;
+	}
+	char szMsg[200];
+	/*	The portrait's own width and height. Located up front because it decides how the
+		frame around it is treated: with it, frame and portrait grow together; without
+		it, the frame holds its stock width. Optional -- a variant whose register
+		allocation differs here still gets everything else. */
+	byte* pPortraitSize = NULL;
+	{
+		int iSizeHits = 0;
+		for (byte* p = pTextStart;
+			p + (int)ARRAYSIZE(kDiploPortraitSize) <= pTextEnd; p++)
+		{
+			if (*p != 0x68)
+				continue;
+			if (matchBytes(p, kDiploPortraitSize, NULL,
+				(int)ARRAYSIZE(kDiploPortraitSize)))
+			{
+				pPortraitSize = p;
+				iSizeHits++;
+			}
+		}
+		if (iSizeHits != 1)
+		{
+			sprintf(szMsg, "locateDiploSites: portrait size matched %d times, expected 1; "
+					"frame will hold its stock width", iSizeHits);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			pPortraitSize = NULL;
+		}
+	}
+	std::vector<DiploSite> aSites;
+	for (int i = 0; i < ARRAYSIZE(aPanels); i++)
+	{
+		byte aPattern[16] =
+		{
+			0xC7, 0x44, 0x24, 0x00, 0, 0, 0, 0,
+			0xC7, 0x44, 0x24, 0x00, 0, 0, 0, 0
+		};
+		byte const aMask[16] =
+		{
+			0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0xFF
+		};
+		*reinterpret_cast<INT32*>(aPattern + 4) = aPanels[i].iW;
+		*reinterpret_cast<INT32*>(aPattern + 12) = aPanels[i].iH;
+		int iHits = 0;
+		for (byte* p = pTextStart; p + 16 <= pTextEnd; p++)
+		{
+			if (*p != 0xC7) // cheap pre-filter; .text is ~7 MB and we sweep it per panel
+				continue;
+			if (!matchBytes(p, aPattern, aMask, 16))
+				continue;
+			iHits++;
+			if (iHits > iHitsPerPanel)
+				break;
+			size_t const uiPanelBase = aSites.size();
+			// The width and height immediates themselves.
+			DiploSite kW;
+			kW.pOperand = p + 4; kW.iSize = 4; kW.eMode = DIPLO_SCALE_X;
+			kW.iStock = aPanels[i].iW; kW.iParam = 0;
+			aSites.push_back(kW);
+			DiploSite kH;
+			kH.pOperand = p + 12; kH.iSize = 4; kH.eMode = DIPLO_SCALE_Y;
+			kH.iStock = aPanels[i].iH; kH.iParam = 0;
+			aSites.push_back(kH);
+			// The four positioning immediates around it.
+			byte* const pLo = std::max(pTextStart, p - kDiploWindow);
+			byte* const pHi = std::min(pTextEnd, p + 16 + kDiploWindow);
+			if (!addDiploSite(pLo, pHi, DIPLO_HCANVAS, aSites) ||
+				!addDiploSite(pLo, pHi, DIPLO_VCANVAS, aSites) ||
+				!addDiploSite(pLo, pHi, DIPLO_XOFF, aSites) ||
+				!addDiploSite(pLo, pHi, DIPLO_YOFF, aSites))
+			{
+				sprintf(szMsg, "locateDiploSites: panel %dx%d at 0x%p incomplete; aborted",
+						(int)aPanels[i].iW, (int)aPanels[i].iH, p);
+				gDLL->logMsg("SelfMod.log", szMsg);
+				return false;
+			}
+			/*	Is this the SP MidCentre, i.e. the portrait's frame? Then it does not
+				follow the horizontal factor: the frame, the portrait inside it and the
+				margins between them all scale by the vertical factor together, so the
+				art keeps its proportions, and the frame is centred in the widened
+				canvas. Sites were pushed in the order W, H, HCANVAS, VCANVAS, XOFF,
+				YOFF. */
+			byte* const pSeqHi = std::min(pTextEnd, p + 16 + kDiploWindow);
+			byte* const pSeq = findBytes(p, pSeqHi, kDiploPortraitSeq, NULL,
+					(int)ARRAYSIZE(kDiploPortraitSeq));
+			if (pSeq != NULL)
+			{
+				bool const bGrow = (pPortraitSize != NULL);
+				if (bGrow)
+				{
+					aSites[uiPanelBase].eMode = DIPLO_FRAME;      // width
+					aSites[uiPanelBase].iParam = kDiploFrameMarginX;
+					aSites[uiPanelBase + 1].eMode = DIPLO_FRAME;  // height
+					aSites[uiPanelBase + 1].iParam = kDiploFrameMarginY;
+				}
+				else aSites[uiPanelBase].eMode = DIPLO_FIXED;
+				aSites[uiPanelBase + 4].eMode =
+						(bGrow ? DIPLO_CENTRE_FRAME : DIPLO_CENTRE_FIXED);
+				aSites[uiPanelBase + 4].iParam = aPanels[i].iW;
+				if (bGrow)
+				{
+					addDiploKnownSite(pPortraitSize + kDiploPortraitSizeH, 4,
+							DIPLO_SCALE_Y, aSites); // portrait height 452
+					addDiploKnownSite(pPortraitSize + kDiploPortraitSizeW, 4,
+							DIPLO_SCALE_Y, aSites); // portrait width 353
+				}
+				sprintf(szMsg, "locateDiploSites: portrait frame at 0x%p (%s)", p,
+						bGrow ? "portrait scales with height, border inset held"
+							  : "portrait size not found; frame held at stock width");
+				gDLL->logMsg("SelfMod.log", szMsg);
+			}
+		}
+		if (iHits != iHitsPerPanel)
+		{
+			sprintf(szMsg, "locateDiploSites: panel %dx%d matched %d times, expected %d; aborted",
+					(int)aPanels[i].iW, (int)aPanels[i].iH, iHits, iHitsPerPanel);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return false;
+		}
+	}
+	/*	Header icon sizes. Optional: if the signature does not resolve (an EXE variant
+		whose register allocation differs, say), the panels still scale. All four or
+		none, so the header can't end up with mismatched icons. */
+	{
+		std::vector<DiploSite> aIcons;
+		for (byte* p = pTextStart; p + ARRAYSIZE(kDiploIconPattern) <= pTextEnd; p++)
+		{
+			if (*p != 0xB8)
+				continue;
+			if (!matchBytes(p, kDiploIconPattern, kDiploIconMask,
+				(int)ARRAYSIZE(kDiploIconPattern)))
+			{
+				continue;
+			}
+			DiploSite kIcon;
+			kIcon.pOperand = p + 1; kIcon.iSize = 4; kIcon.eMode = DIPLO_ICON;
+			kIcon.iStock = kDiploIconStock; kIcon.iParam = 0;
+			aIcons.push_back(kIcon);
+		}
+		if ((int)aIcons.size() == kDiploIconSites)
+		{
+			for (size_t j = 0; j < aIcons.size(); j++)
+				aSites.push_back(aIcons[j]);
+		}
+		else
+		{
+			sprintf(szMsg, "locateDiploSites: header icons matched %d times, expected %d; "
+					"icons left at %d", (int)aIcons.size(), kDiploIconSites,
+					(int)kDiploIconStock);
+			gDLL->logMsg("SelfMod.log", szMsg);
+		}
+	}
+	g_aDiploSites = aSites;
+	sprintf(szMsg, "locateDiploSites: %d panels, %d immediates located",
+			(int)(ARRAYSIZE(aPanels) * iHitsPerPanel), (int)aSites.size());
+	gDLL->logMsg("SelfMod.log", szMsg);
+	for (size_t j = 0; j < aSites.size(); j++)
+	{
+		static char const* const aszMode[] =
+				{ "scaleX ", "scaleY ", "fixed  ", "frame  ", "cenFix ", "cenFrm ", "icon   " };
+		sprintf(szMsg, "  0x%p  imm%d  %s  stock %d",
+				aSites[j].pOperand, aSites[j].iSize * 8,
+				aszMode[aSites[j].eMode], (int)aSites[j].iStock);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+	return true;
+}
+
+/*	Rescales the diplomacy screen's design canvas. The vertical scale follows the UI font
+	size only (the screen has to grow to fit taller text); the horizontal scale also takes
+	whatever width the resolution affords, up to kDiploWidthMaxScale times the font scale.
+	Neither axis ever goes below 1.0 -- the stock screen is compact enough at Small, so
+	Small and Normal keep the stock height and only widen.
+	Idempotent: every site is scaled from its stock value, so this may be re-applied when
+	the resolution changes. Call from CvGame::setScreenDimensions. */
+void Civ4BeyondSwordMods::patchDiploScreenSize()
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	// Per UI font size (Small, Normal, Large, XL). Simple named rows -- tune here.
+	static float const aDiploFontScale[4] = { 1.0f, 1.0f, 1.20f, 1.40f };
+	// Header icon size in pixels, per font. Stock is 20x20, which is lost next to a
+	// large UI font; clamped below so an icon still fits the headline bar.
+	static int const aDiploIconPx[4] = { 20, 20, 30, 40 };
+	// Share of the screen width the diplo screen should aim to occupy, and the cap on how
+	// much wider than the font scale it may grow (1.275 = just over a quarter again).
+	float const kDiploWidthFraction = 0.68f;
+	float const kDiploWidthMaxScale = 1.275f;
+
+	int const iScreenW = GC.getGame().getScreenWidth();
+	int const iScreenH = GC.getGame().getScreenHeight();
+	if (iScreenW <= 0 || iScreenH <= 0)
+	{
+		FErrorMsg("Caller should've ensured that screen dims are set");
+		return;
+	}
+	int iFont = readActiveThemeFontIndex();
+	if (iFont < 0 || iFont > 3)
+		iFont = 1;
+	// Vertical: font-driven, never shrinking, never taller than the screen.
+	float fY = aDiploFontScale[iFont];
+	fY = std::min(fY, iScreenH / 768.0f);
+	fY = std::max(fY, 1.0f);
+	/*	Horizontal: fill kDiploWidthFraction of the screen, but never narrower than the
+		font scale demands, never more than kDiploWidthMaxScale times it, and never wider
+		than the screen itself. */
+	float fX = (iScreenW * kDiploWidthFraction) / 1024.0f;
+	fX = std::max(fX, fY);
+	fX = std::min(fX, fY * kDiploWidthMaxScale);
+	fX = std::min(fX, iScreenW / 1024.0f);
+	fX = std::max(fX, 1.0f);
+	/*	Header icons: the row sits in the headline bar, which is 43 * fY tall, so cap the
+		icon so it cannot outgrow the bar it lives in. */
+	INT32 iIconPx = aDiploIconPx[iFont];
+	iIconPx = std::min(iIconPx, static_cast<INT32>(43 * fY - 6));
+	iIconPx = std::max(iIconPx, kDiploIconStock);
+
+	/*	Stock geometry. Leave the EXE alone if we have never touched it -- but if we
+		have (a previous, larger resolution), fall through and write the stock values
+		back rather than leave the screen scaled for a resolution we are no longer in. */
+	if (fX <= 1.001f && fY <= 1.001f && iIconPx == kDiploIconStock &&
+		g_aDiploSites.empty())
+	{
+		return;
+	}
+	if (!g_bDiploLocateDone)
+	{
+		/*	One-shot. EXE code addresses are constant for the life of the process, so a
+			successful search never needs redoing and a failed one never needs retrying. */
+		g_bDiploLocateDone = true;
+		locateDiploSites();
+	}
+	if (g_aDiploSites.empty())
+		return;
+	/*	Compute every new value before writing any of them: an imm8 offset that no longer
+		fits would otherwise leave the layout half-scaled. */
+	std::vector<INT32> aNew(g_aDiploSites.size());
+	char szMsg[200];
+	for (size_t i = 0; i < g_aDiploSites.size(); i++)
+	{
+		DiploSite const& kSite = g_aDiploSites[i];
+		switch (kSite.eMode)
+		{
+		case DIPLO_SCALE_X: aNew[i] = diploRound(kSite.iStock * fX); break;
+		case DIPLO_SCALE_Y: aNew[i] = diploRound(kSite.iStock * fY); break;
+		case DIPLO_ICON:    aNew[i] = iIconPx; break;
+		case DIPLO_FIXED:   aNew[i] = kSite.iStock; break;
+		case DIPLO_FRAME:
+			/*	Only the content inside the border scales. diploRound is shared with the
+				portrait's own sites, so the two land on the same pixel and the art stays
+				flush against the border. */
+			aNew[i] = diploRound((kSite.iStock - kSite.iParam) * fY) + kSite.iParam;
+			break;
+		case DIPLO_CENTRE_FIXED:
+			/*	Truncated, not rounded: the stock 271 is (1024 - 481) / 2 floored, and
+				matching that keeps a scale of 1.0 an exact restore. */
+			aNew[i] = static_cast<INT32>((kDiploCanvasBaseW * fX - kSite.iParam) / 2);
+			break;
+		case DIPLO_CENTRE_FRAME: // same, against the frame's affine width
+			aNew[i] = static_cast<INT32>((kDiploCanvasBaseW * fX -
+					(diploRound((kDiploFrameW - kDiploFrameMarginX) * fY)
+					+ kDiploFrameMarginX)) / 2);
+			break;
+		default: FErrorMsg("Unknown diplo scale mode"); return;
+		}
+		if (kSite.iSize == 1 && (aNew[i] < -128 || aNew[i] > 127))
+		{
+			sprintf(szMsg, "patchDiploScreenSize: %d overflows imm8 at 0x%p; skipped",
+					(int)aNew[i], kSite.pOperand);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+	}
+	for (size_t i = 0; i < g_aDiploSites.size(); i++)
+	{
+		DiploSite const& kSite = g_aDiploSites[i];
+		if (kSite.iSize == 1)
+		{
+			if (*reinterpret_cast<signed char*>(kSite.pOperand) == (signed char)aNew[i])
+				continue;
+			PlotHelpWidthWrite patch(kSite.pOperand, static_cast<byte>(aNew[i]));
+			patch.apply();
+		}
+		else
+		{
+			if (*reinterpret_cast<INT32*>(kSite.pOperand) == aNew[i])
+				continue;
+			ToolTipWidthWrite patch(kSite.pOperand, aNew[i]);
+			patch.apply();
+		}
+	}
+	sprintf(szMsg, "patchDiploScreenSize: font %d, screen %dx%d -> canvas %dx%d "
+			"(x %.3f, y %.3f), icons %d", iFont, iScreenW, iScreenH,
+			(int)(1024 * fX + 0.5f), (int)(768 * fY + 0.5f), fX, fY, (int)iIconPx);
+	gDLL->logMsg("SelfMod.log", szMsg);
+}
+// MOD - END - RI - UI scaling: diplo screen rescale
+
+
 // MOD - START - RI - UI scaling: scale the pre-game world-picker (globe) preview at Large/XL
 /*	The setup screens (Custom Game / Final Setup / map & world-size pickers) show a rotating 3D
 	world-picker (globe). All four builders create it through one shared function -- FUN_004d2b90

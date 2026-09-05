@@ -465,6 +465,10 @@ class CvMainInterface:
 		self.iWiden2 = 0
 		if RIUIScale.getFontIndex() >= 3:
 			self.iWiden2 = 40
+			
+		self.iWiden3 = 0
+		if RIUIScale.getFontIndex() >= 3:
+			self.iWiden3 = 90		
 
 		self.CITY_LEFT_BG_ID = "CityLeftBackground"
 		self.CITY_LEFT_BG_X = 0
@@ -556,7 +560,7 @@ class CvMainInterface:
 		else:
 			self.MAIN_BOTTOM_LEFT_BG_W = 454
 		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - widen the lower-left (unit info) panel 50px; the central cluster (chooser, plot list, filters) shifts right to match. Covers the LARGE variant too (same W).
-			self.MAIN_BOTTOM_LEFT_BG_W += 50 + self.iWiden2   # MOD - RI - UI scaling: +40 more at XL for the moved 3D render + wider production list
+			self.MAIN_BOTTOM_LEFT_BG_W += self.iWiden3   # MOD - RI - UI scaling: +40 more at XL for the moved 3D render + wider production list
 		self.MAIN_BOTTOM_LEFT_BG_H = 188
 		self.MAIN_BOTTOM_LEFT_BG_LARGE_H = 330
 		
@@ -577,8 +581,8 @@ class CvMainInterface:
 		else:
 			self.MAIN_BOTTOM_CENTER_BG_W = self.SCREEN_W - (371*2)
 		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the central bottom bg right 50px (narrower to keep its right edge) so it no longer overlaps the widened lower-left panel
-			self.MAIN_BOTTOM_CENTER_BG_X += 50 + self.iWiden2   # MOD - RI - UI scaling: +40 more at XL so it clears the +40-wider lower-left panel
-			self.MAIN_BOTTOM_CENTER_BG_W -= 50 + self.iWiden2
+			self.MAIN_BOTTOM_CENTER_BG_X += self.iWiden3   # MOD - RI - UI scaling: +40 more at XL so it clears the +40-wider lower-left panel
+			self.MAIN_BOTTOM_CENTER_BG_W -= self.iWiden3
 
 		self.MAIN_BOTTOM_CENTER_BG_H = 133 + 7 + 2
 		self.MAIN_BOTTOM_CENTER_BG_LARGE_H = 165 + 7 + 2
@@ -712,8 +716,8 @@ class CvMainInterface:
 		else:
 			self.MAIN_MULTILIST_X = 458
 		if self.iXL:   # MOD - RI - UI scaling: XL - order/production chooser shifts right 50px (narrower by 50) to clear the widened lower-left panel. CITY_MULTILIST_X inherits this below.
-			self.MAIN_MULTILIST_X += 50 + self.iWiden2   # MOD - RI - UI scaling: +40 more at XL to clear the +40-wider lower-left panel
-			self.MAIN_MULTILIST_W -= 50 + self.iWiden2
+			self.MAIN_MULTILIST_X += self.iWiden3   # MOD - RI - UI scaling: +40 more at XL to clear the +40-wider lower-left panel
+			self.MAIN_MULTILIST_W -= self.iWiden3
 		self.MAIN_MULTILIST_Y = self.SCREEN_H - self.MAIN_MULTILIST_H - 12
 
 		if CityScreenOpt.isLargerIcons():
@@ -733,7 +737,7 @@ class CvMainInterface:
 		else:
 			self.CITY_MULTILIST_W = self.SCREEN_W - (458 + 322)
 		if self.iXL:   # MOD - RI - UI scaling: XL - city production chooser narrower by 50 (its X already carries +50 from MAIN_MULTILIST_X)
-			self.CITY_MULTILIST_W -= 50 + self.iWiden2   # MOD - RI - UI scaling: match the +40 more X shift at XL
+			self.CITY_MULTILIST_W -= self.iWiden3   # MOD - RI - UI scaling: match the +40 more X shift at XL
 
 		if CityScreenOpt.isSmallerIcons():
 			self.CITY_MULTILIST_H = self.MAIN_MULTILIST_H + 6
@@ -2999,7 +3003,6 @@ class CvMainInterface:
 #		if ( pPlot and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyEngine().isGlobeviewUp() == False):
 
 
-
 		# skip this if we don't need to display any units
 #		if not (pPlot
 #		and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL
@@ -3030,16 +3033,6 @@ class CvMainInterface:
 		timer = BugUtil.Timer("draw plot list")
 		self.BupPanel.Draw()
 		timer.log()
-
-
-
-#
-
-
-
-
-
-
 
 #		iVisibleUnits = CyInterface().getNumVisibleUnits()
 #		iCount = -(CyInterface().getPlotListColumn())
@@ -3339,6 +3332,16 @@ class CvMainInterface:
 				iBtnH = 30
 
 				# Conscript button
+				# MOD - RI - UI scaling: at XL the city automation buttons use ~1.25x wider art (both the
+				# city_btnNN backgrounds AND the city_icons foreground atlas are swapped to _wide variants in
+				# handleBugApplyFontSize). Skin + icon are control-bound (drawn to the control size), so widen the
+				# button CONTROLS here to reveal the wider art; the iBtnW-based spacing grows with them. Then shift
+				# the cluster left by the per-row growth (~16px) so its right edge stays put instead of clipping.
+				bXLBtn = (RIUIScale.getFontIndex() >= 3)
+				if bXLBtn:
+					iBtnW = 80
+					iBtnSX -= 10
+					iBtnX = iBtnSX
 				szText = "<font=1>" + localText.getText("TXT_KEY_DRAFT", ()) + "</font>"
 				screen.setButtonGFC( "Conscript", szText, "", iBtnX, iBtnY, iBtnW, iBtnH, WidgetTypes.WIDGET_CONSCRIPT, -1, -1, ButtonStyles.BUTTON_STYLE_STANDARD )
 				screen.setStyle( "Conscript", "Button_CityT1_Style" )
@@ -3346,9 +3349,11 @@ class CvMainInterface:
 
 				iBtnY += iBtnH
 				iBtnW = 32
+				if bXLBtn:
+					iBtnW = 40
 				iBtnH = 28
-				
-				# Hurry Buttons		
+
+				# Hurry Buttons
 				screen.setButtonGFC( "Hurry0", "", "", iBtnX, iBtnY, iBtnW, iBtnH, WidgetTypes.WIDGET_HURRY, 0, -1, ButtonStyles.BUTTON_STYLE_STANDARD )
 				screen.setStyle( "Hurry0", "Button_CityC1_Style" )
 				screen.hide( "Hurry0" )
@@ -3385,7 +3390,11 @@ class CvMainInterface:
 				
 				# Number of columns and their widths
 				columns = [22, 20, 22]
-				
+				# MOD - RI - UI scaling: XL widens the emphasize control widths to the wide-background widths
+				# (city_btn06-11_wide: 28/25/28) to reveal the wider backgrounds; icons stay centered on them.
+				if bXLBtn:
+					columns = [28, 24, 28]
+
 				for row in range (len(rows)):
 					iOffsetX = 0
 					iBtnH = rows[row]
@@ -6612,9 +6621,9 @@ class CvMainInterface:
 #		screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109, 183, 102, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 		# MOD - START - Congestion
 		if (self.bCongestionVisible):
-			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109 + getattr(self, "iCongestionGrow", 0) - iAddedHeight + 15 * getattr(self, "iXL", 0), 215 + 50 * getattr(self, "iXL", 0), 96 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
+			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109 + getattr(self, "iCongestionGrow", 0) - iAddedHeight + 15 * getattr(self, "iXL", 0), 215 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden3", 0), 96 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
 		else:
-			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 129 - iAddedHeight + 15 * getattr(self, "iXL", 0), 215 + 50 * getattr(self, "iXL", 0), 116 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
+			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 129 - iAddedHeight + 15 * getattr(self, "iXL", 0), 215 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden3", 0), 116 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
 ## Platy City Display ##
 		screen.setStyle( "SelectedUnitText", "Table_EmptyScroll_Style" )
 		screen.hide( "SelectedUnitText" )
@@ -7590,9 +7599,9 @@ class CvMainInterface:
 			iAddedHeight = 142		
 		yResolution = screen.getYResolution()
 		if self.SCREEN_W == 1024:
-			return (316 + getattr(self, "iWiden2", 0) - (24 * (iPromotionCount / 6 + 6 * (iAddedHeight / 142))), yResolution - 144 - iAddedHeight + getattr(self, "iCongestionGrow", 0) + (24 * (iPromotionCount % (6 + 6 * (iAddedHeight / 142)))))
+			return (316 + getattr(self, "iWiden3", 0) - (24 * (iPromotionCount / 6 + 6 * (iAddedHeight / 142))), yResolution - 144 - iAddedHeight + getattr(self, "iCongestionGrow", 0) + (24 * (iPromotionCount % (6 + 6 * (iAddedHeight / 142)))))
 		else:
-			return (416 + getattr(self, "iWiden2", 0) - (24 * (iPromotionCount / (6 + 6 * (iAddedHeight / 142)))), yResolution - iAddedHeight - 144 + getattr(self, "iCongestionGrow", 0) + (24 * (iPromotionCount % (6 + 6 * (iAddedHeight / 142)))))
+			return (416 + getattr(self, "iWiden3", 0) - (24 * (iPromotionCount / (6 + 6 * (iAddedHeight / 142)))), yResolution - iAddedHeight - 144 + getattr(self, "iCongestionGrow", 0) + (24 * (iPromotionCount % (6 + 6 * (iAddedHeight / 142)))))
 	# Will set the selection button position
 	def setResearchButtonPosition( self, szButtonID, iCount ):
 		

@@ -92,6 +92,9 @@ public:
 	void setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, CivilizationTypes eCivilization = NO_CIVILIZATION, PlayerTypes ePlayer = NO_PLAYER, bool bCivilopediaText = false, bool bStrategyText = false, bool bTreeInfo = false, TechTypes eFromTech = NO_TECH);
 	// MOD - END - Improved Help Context
 	void setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText = false);
+	// MOD - START - RI - advc.004a - Discover path help
+	void setDiscoverPathHelp(CvWStringBuffer& szBuffer, UnitTypes eUnit);
+	// MOD - END - RI - advc.004a - Discover path help
 	void setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText = false, bool bStrategyText = false, bool bTechChooserText = false, CvCity* pCity = NULL);
 	void setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBuilding, bool bCivilopediaText = false, bool bStrategyText = false, bool bTechChooserText = false, CvCity* pCity = NULL);
 // BUG - Building Additional Happiness - start

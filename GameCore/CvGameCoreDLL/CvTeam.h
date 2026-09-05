@@ -388,6 +388,11 @@ public:
 
 	bool isHasTech(TechTypes eIndex) const;																																			// Exposed to Python
 	void setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, bool bFirst, bool bAnnounce);	// Exposed to Python
+	// MOD - START - RI - advc.004a - Discover path help
+	/*	advc.004a: A hack that allows other classes to pretend that a team knows
+		a tech for some computation. Should be toggled back afterwards. */
+	void setHasTechTemporarily(TechTypes eTech, bool b) { m_pabHasTech[eTech] = b; }
+	// MOD - END - RI - advc.004a - Discover path help
 
 	bool isNoTradeTech(TechTypes eIndex) const;																														// Exposed to Python
 	void setNoTradeTech(TechTypes eIndex, bool bNewValue);																					// Exposed to Python

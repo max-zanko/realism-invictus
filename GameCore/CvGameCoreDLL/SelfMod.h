@@ -71,6 +71,13 @@ public:
 	// reach) returns the CP1252 bullet 0x95 at normal text height instead of the tall
 	// gamefont glyph. One-shot; call from setScreenDimensions (interface must be live).
 	void patchMessageBullet();
+	// MOD - RI - UI scaling: rescales the diplomacy screen's hardcoded 1024x768 design
+	// canvas (ten panels, 60 immediates across three EXE functions). Height follows the
+	// UI font size; width additionally takes whatever the resolution affords, capped at
+	// 1.5x the font scale. Sites are located by byte signature (covers both EXE variants)
+	// and applied all-or-nothing. Idempotent - safe to re-call on resolution change.
+	// Call from CvGame::setScreenDimensions (needs the screen dims to be set).
+	void patchDiploScreenSize();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.

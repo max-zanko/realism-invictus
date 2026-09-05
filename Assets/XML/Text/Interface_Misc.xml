@@ -1259,4 +1259,150 @@
 		<English>The following buildings were lost in %s1: %s2</English>
 		<German>Die folgenden Geb&#228;ude gingen in %s1 verloren: %s2</German>
 	</TEXT>
+	<!-- MOD - START - RI - advc.004a - Discover path help -->
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_SCIENCE_TECH</Tag>
+		<English>science technology</English>
+		<French>technologie de la science</French>
+		<German>Wissenschaftstechnologie</German>
+		<Italian>tecnologia di scienza</Italian>
+		<Spanish>tecnolog&#237;a de ciencia</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_SCIENCE_PLURAL</Tag>
+		<English>science techs</English>
+		<French>techs de la science</French>
+		<German>Wissenschaftstechs</German>
+		<Italian>tec di scienza</Italian>
+		<Spanish>tecs de ciencia</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_MILITARY_TECH</Tag>
+		<English>military technology</English>
+		<French>technologie militaire</French>
+		<German>Milit&#228;rtechnologie</German>
+		<Italian>tecnologia militare</Italian>
+		<Spanish>tecnolog&#237;a militar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_MILITARY_PLURAL</Tag>
+		<English>military techs</English>
+		<French>techs militaires</French>
+		<German>Milit&#228;rtechs</German>
+		<Italian>tec militari</Italian>
+		<Spanish>tecs militares</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_RELIGION_TECH</Tag>
+		<English>religion technology</English>
+		<French>technologie de la religion</French>
+		<German>Religionstechnologie</German>
+		<Italian>tecnologia di religione</Italian>
+		<Spanish>tecnolog&#237;a de religi&#243;n</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_RELIGION_PLURAL</Tag>
+		<English>religion techs</English>
+		<French>techs de la religion</French>
+		<German>Religionstechs</German>
+		<Italian>tec di religione</Italian>
+		<Spanish>tecs de religi&#243;n</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_PRODUCTION_TECH</Tag>
+		<English>production technology</English>
+		<French>technologie de la production</French>
+		<German>Produktionstechnologie</German>
+		<Italian>tecnologia di produzione</Italian>
+		<Spanish>tecnolog&#237;a de producci&#243;n</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_PRODUCTION_PLURAL</Tag>
+		<English>production techs</English>
+		<French>techs de la production</French>
+		<German>Produktionstechs</German>
+		<Italian>tec di produzione</Italian>
+		<Spanish>tecs de producci&#243;n</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_GOLD_TECH</Tag>
+		<English>gold technology</English>
+		<French>technologie d'or</French>
+		<German>Goldtechnologie</German>
+		<Italian>tecnologia d'oro</Italian>
+		<Spanish>tecnolog&#237;a de oro</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_GOLD_PLURAL</Tag>
+		<English>gold techs</English>
+		<French>techs d'or</French>
+		<German>Goldtechnologien</German>
+		<Italian>tec d'oro</Italian>
+		<Spanish>tecs de oro</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_CULTURE_TECH</Tag>
+		<English>culture technology</English>
+		<French>technologie de la culture</French>
+		<German>Kulturtechnologie</German>
+		<Italian>tecnologia di cultura</Italian>
+		<Spanish>tecnolog&#237;a de cultura</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_CULTURE_PLURAL</Tag>
+		<English>culture techs</English>
+		<French>techs de la culture</French>
+		<German>Kulturtechnologien</German>
+		<Italian>tec di cultura</Italian>
+		<Spanish>tecs de cultura</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_GROWTH_TECH</Tag>
+		<English>growth technology</English>
+		<French>technologie du d&#233;veloppement</French>
+		<German>Wachstumstechnologie</German>
+		<Italian>tecnologia di incremento</Italian>
+		<Spanish>tecnolog&#237;a de crecimiento</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FLAVOR_GROWTH_PLURAL</Tag>
+		<English>growth techs</English>
+		<French>techs du d&#233;veloppement</French>
+		<German>Wachstumstechnologien</German>
+		<Italian>tec di incremento</Italian>
+		<Spanish>tecs de crecimiento</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_DISCOVER_HELP1</Tag>
+		<English>Consume the Great Person to help research the current</English>
+		<French>Consomme la grande personnalit&#233; pour avancer la recherche de la courante</French>
+		<German>Verbrauche die gro&#223;e Pers&#246;nlichkeit zur Forschung an der aktuellen</German>
+		<Italian>Consuma il grande personaggio per avanzare la ricerca dell'attuale</Italian>
+		<Spanish>Consume el gran personaje por avanzar la investigaci&#243;n de la actual</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_DISCOVER_HELP2</Tag>
+		<English>Next</English>
+		<French>Prochaines</French>
+		<German>N&#228;chste</German>
+		<Italian>Prossime</Italian>
+		<Spanish>Pr&#243;ximas</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_DISCOVER_REQ</Tag>
+		<English>with</English>
+		<French>avec</French>
+		<German>mit</German>
+		<Italian>con</Italian>
+		<Spanish>con</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISSION_DISCOVER_OR</Tag>
+		<English>or</English>
+		<French>ou</French>
+		<German>oder</German>
+		<Italian>o</Italian>
+		<Spanish>o</Spanish>
+	</TEXT>
+	<!-- MOD - END - RI - advc.004a - Discover path help -->
 </Civ4GameText>

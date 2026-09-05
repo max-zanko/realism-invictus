@@ -10564,24 +10564,27 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, Civi
 				}
 			}
 			*/
-			// TODO: Cache the discovery techs for each player so that we save on a bunch of loops in places like this
-			for (int iI = 0; iI < GC.getNumUnitClassInfos(); ++iI)
-			{
-				UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationUnits(iI);
-				if (eLoopUnit != NO_UNIT)
-				{
-					const CvUnitInfo& kUnit = GC.getUnitInfo(eLoopUnit);
-
-					if (kUnit.getBaseDiscover() > 0 || kUnit.getDiscoverMultiplier() > 0)
-					{
-						if (::getDiscoveryTech((UnitTypes)iI, GC.getGameINLINE().getActivePlayer()) == eTech)
-						{
-							szBuffer.append(NEWLINE);
-							szBuffer.append(gDLL->getText("TXT_KEY_TECH_GREAT_PERSON_DISCOVER", kUnit.getTextKeyWide()));
-						}
-					}
-				}
-			}
+			// MOD - START - RI - advc.004a - Discover path help
+			// advc.004a: Commented out. The bulb button help (setDiscoverPathHelp) covers this now.
+			//	// TODO: Cache the discovery techs for each player so that we save on a bunch of loops in places like this
+			//	for (int iI = 0; iI < GC.getNumUnitClassInfos(); ++iI)
+			//	{
+			//		UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationUnits(iI);
+			//		if (eLoopUnit != NO_UNIT)
+			//		{
+			//			const CvUnitInfo& kUnit = GC.getUnitInfo(eLoopUnit);
+			//
+			//			if (kUnit.getBaseDiscover() > 0 || kUnit.getDiscoverMultiplier() > 0)
+			//			{
+			//				if (::getDiscoveryTech((UnitTypes)iI, GC.getGameINLINE().getActivePlayer()) == eTech)
+			//				{
+			//					szBuffer.append(NEWLINE);
+			//					szBuffer.append(gDLL->getText("TXT_KEY_TECH_GREAT_PERSON_DISCOVER", kUnit.getTextKeyWide()));
+			//				}
+			//			}
+			//		}
+			//	}
+			// MOD - END - RI - advc.004a - Discover path help
 			// MOD - END - Show only player-specific unit (or default) in Tech Help
 
 			if (GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCurrentEra() < kTech.getEra())
@@ -10613,6 +10616,125 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, Civi
 	}
 }
 
+
+// MOD - START - RI - advc.004a - Discover path help
+/*	advc.004a: Help text for the bulb button. Says which kind of tech the Great
+	Person goes for and which other techs it would target if one more tech was
+	researched. */
+void CvGameTextMgr::setDiscoverPathHelp(CvWStringBuffer& szBuffer, UnitTypes eUnit)
+{
+	szBuffer.append(NEWLINE);
+	PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
+	if (eActivePlayer == NO_PLAYER || eUnit == NO_UNIT)
+	{
+		return;
+	}
+	CvPlayer const& kPlayer = GET_PLAYER(eActivePlayer);
+	/*	Could have ported the code in BUG TechPrefs.py, but it's unnecessarily
+		complicated for what I'm trying to do. Use getDiscoveryTech and,
+		in between calls, pretend that the previous tech has already been discovered. */
+	TechTypes eCurrentDiscover = ::getDiscoveryTech(eUnit, eActivePlayer);
+	if (eCurrentDiscover == NO_TECH)
+	{
+		return;
+	}
+	FlavorTypes eGPFlavor = NO_FLAVOR;
+	int iMaxFlavor = -1;
+	CvUnitInfo const& kUnit = GC.getUnitInfo(eUnit);
+	for (int iFlavorLoop = 0; iFlavorLoop < GC.getNumFlavorTypes(); iFlavorLoop++)
+	{
+		int iFlavor = kUnit.getFlavorValue(iFlavorLoop);
+		if (iFlavor > iMaxFlavor)
+		{
+			eGPFlavor = (FlavorTypes)iFlavorLoop;
+			iMaxFlavor = iFlavor;
+		}
+	}
+	CvString szFlavor;
+	switch (eGPFlavor)
+	{
+		case FLAVOR_SCIENCE: szFlavor = "SCIENCE"; break;
+		case FLAVOR_MILITARY: szFlavor = "MILITARY"; break;
+		case FLAVOR_RELIGION: szFlavor = "RELIGION"; break;
+		case FLAVOR_PRODUCTION: szFlavor = "PRODUCTION"; break;
+		case FLAVOR_GOLD: szFlavor = "GOLD"; break;
+		case FLAVOR_CULTURE: szFlavor = "CULTURE"; break;
+		case FLAVOR_GROWTH: szFlavor = "GROWTH"; break;
+		/*	RI: K-Mod adds flavors (espionage, monarchy, ...) that no discover-capable
+			unit currently uses. Stay silent instead of asserting if that changes. */
+		default: return;
+	}
+	szBuffer.append(gDLL->getText("TXT_KEY_MISSION_DISCOVER_HELP1"));
+	szBuffer.append(L" ");
+	CvString szFlavorKey("TXT_KEY_FLAVOR_" + szFlavor + "_TECH");
+	szBuffer.append(gDLL->getText(szFlavorKey));
+	szBuffer.append(L". ");
+	CvTeam& kTeam = GET_TEAM(kPlayer.getTeam());
+	/*	The same discovery could be enabled by multiple currently researchable techs.
+		The map lists the alt. reqs for each target tech. */
+	std::map<TechTypes, std::vector<TechTypes> > discoverMap;
+	for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
+	{
+		TechTypes eResearchOption = (TechTypes)iI;
+		if (!kPlayer.canResearch(eResearchOption))
+		{
+			continue;
+		}
+		kTeam.setHasTechTemporarily(eResearchOption, true);
+		TechTypes eNextDiscover = ::getDiscoveryTech(eUnit, eActivePlayer);
+		kTeam.setHasTechTemporarily(eResearchOption, false);
+		if (eNextDiscover != eCurrentDiscover && eNextDiscover != NO_TECH)
+		{
+			discoverMap[eNextDiscover].push_back(eResearchOption);
+		}
+	}
+	if (discoverMap.empty())
+	{
+		return;
+	}
+	szBuffer.append(gDLL->getText("TXT_KEY_MISSION_DISCOVER_HELP2"));
+	szBuffer.append(L" ");
+	if (discoverMap.size() == 1)
+	{
+		szBuffer.append(gDLL->getText(szFlavorKey));
+	}
+	else
+	{
+		CvString szPluralKey("TXT_KEY_FLAVOR_" + szFlavor + "_PLURAL");
+		szBuffer.append(gDLL->getText(szPluralKey));
+	}
+	szBuffer.append(L": ");
+	bool bFirst = true;
+	for (std::map<TechTypes, std::vector<TechTypes> >::const_iterator it = discoverMap.begin();
+		it != discoverMap.end(); ++it)
+	{
+		if (bFirst)
+		{
+			bFirst = false;
+		}
+		else
+		{
+			szBuffer.append(L", ");
+		}
+		szBuffer.append(getColoredTechName(it->first));
+		szBuffer.append(L" (");
+		szBuffer.append(gDLL->getText("TXT_KEY_MISSION_DISCOVER_REQ"));
+		szBuffer.append(L" ");
+		for (size_t i = 0; i < it->second.size(); i++)
+		{
+			if (i > 0)
+			{
+				szBuffer.append(L" ");
+				szBuffer.append(gDLL->getText("TXT_KEY_MISSION_DISCOVER_OR"));
+				szBuffer.append(L" ");
+			}
+			szBuffer.append(getColoredTechName(it->second[i]));
+		}
+		szBuffer.append(L")");
+	}
+	szBuffer.append(L".");
+}
+// MOD - END - RI - advc.004a - Discover path help
 
 void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool bCivilopediaText)
 {
