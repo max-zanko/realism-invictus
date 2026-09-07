@@ -977,6 +977,9 @@ void CyInfoPythonInterface1()
 		// MOD - START - Advanced Building Prerequisites (Power)
 		.def("isPrereqPower", &CvBuildingInfo::isPrereqPower, "bool ()")
 		.def("isInactiveWithoutPower", &CvBuildingInfo::isInactiveWithoutPower, "bool ()")
+		// MOD - START - RI - Exclusive power plants
+		.def("isPowerPlant", &CvBuildingInfo::isPowerPlant, "bool ()")
+		// MOD - END - RI - Exclusive power plants
 		// MOD - END - Advanced Building Prerequisites (Power)
 		// MOD - START - Advanced Building Prerequisites (Religion)
 		.def("isInactiveWithoutPrereqStateReligion", &CvBuildingInfo::isInactiveWithoutPrereqStateReligion, "bool ()")

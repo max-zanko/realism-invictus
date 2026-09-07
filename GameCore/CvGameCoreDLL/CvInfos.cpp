@@ -10767,6 +10767,9 @@ m_bBonusConverter(false),
 m_bPrereqPower(false),
 m_bInactiveWithoutPower(false),
 // MOD - END - Advanced Building Prerequisites (Power)
+// MOD - START - RI - Exclusive power plants
+m_bPowerPlant(false),
+// MOD - END - RI - Exclusive power plants
 // MOD - START - Advanced Building Prerequisites (Religion)
 m_bInactiveWithoutPrereqStateReligion(false),
 // MOD - END - Advanced Building Prerequisites (Religion)
@@ -12122,6 +12125,13 @@ bool CvBuildingInfo::isInactiveWithoutPower() const
 }
 // MOD - END - Advanced Building Prerequisites (Power)
 
+// MOD - START - RI - Exclusive power plants
+bool CvBuildingInfo::isPowerPlant() const
+{
+	return m_bPowerPlant;
+}
+// MOD - END - RI - Exclusive power plants
+
 // MOD - START - Advanced Building Prerequisites (Religion)
 bool CvBuildingInfo::isInactiveWithoutPrereqStateReligion() const
 {
@@ -13412,6 +13422,9 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bPrereqPower);
 	stream->Read(&m_bInactiveWithoutPower);
 	// MOD - END - Advanced Building Prerequisites (Power)
+	// MOD - START - RI - Exclusive power plants
+	stream->Read(&m_bPowerPlant);
+	// MOD - END - RI - Exclusive power plants
 	// MOD - START - Advanced Building Prerequisites (Religion)
 	stream->Read(&m_bInactiveWithoutPrereqStateReligion);
 	// MOD - END - Advanced Building Prerequisites (Religion)
@@ -14180,6 +14193,9 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bPrereqPower);
 	stream->Write(m_bInactiveWithoutPower);
 	// MOD - END - Advanced Building Prerequisites (Power)
+	// MOD - START - RI - Exclusive power plants
+	stream->Write(m_bPowerPlant);
+	// MOD - END - RI - Exclusive power plants
 	// MOD - START - Advanced Building Prerequisites (Religion)
 	stream->Write(m_bInactiveWithoutPrereqStateReligion);
 	// MOD - END - Advanced Building Prerequisites (Religion)
@@ -14604,6 +14620,10 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bInactiveWithoutPrereqStateReligion, "bInactiveWithoutPrereqStateReligion", false);
 	pXML->GetChildXmlValByName(&m_bInactiveWithoutPrereqCivics, "bInactiveWithoutPrereqCivics", false);
 	// MOD - END - Advanced Building Prerequisites
+
+	// MOD - START - RI - Exclusive power plants
+	pXML->GetChildXmlValByName(&m_bPowerPlant, "bPowerPlant", false);
+	// MOD - END - RI - Exclusive power plants
 
 	pXML->GetChildXmlValByName(szTextVal, "HolyCity");
 	m_iHolyCity = pXML->FindInInfoClass(szTextVal);

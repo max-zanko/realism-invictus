@@ -1557,6 +1557,10 @@
 			<Path>Art/PlotListEnhancements/medallion_action_auto_religion.dds</Path>
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
+			<Type>OVERLAY_ACTION_AUTO_FARMS</Type>
+			<Path>Art/PlotListEnhancements/medallion_action_auto_farm.dds.dds</Path>
+		</InterfaceArtInfo>		
+		<InterfaceArtInfo>
 			<Type>OVERLAY_ACTION_EXPLORE</Type>
 			<Path>Art/PlotListEnhancements/medallion_action_explore.dds</Path>
 		</InterfaceArtInfo>

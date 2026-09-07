@@ -57,7 +57,7 @@ class CvInfoScreen:
 		self.W_SCREEN = RIUIScale.scaleUp(1024)
 		self.H_SCREEN = RIUIScale.scaleUp(768)
 		self.X_TITLE = self.W_SCREEN / 2
-		self.Y_TITLE = 22 -RIUIScale.scaleUp(14)
+		self.Y_TITLE = 22 - RIUIScale.scaleUp(14)
 		self.BORDER_WIDTH = 4
 		self.W_HELP_AREA = 200
 
@@ -241,9 +241,9 @@ class CvInfoScreen:
 
 ############################################### TOP CITIES ###############################################
 
-		self.X_LEFT_PANE = 45
+		self.X_LEFT_PANE = 25
 		self.Y_LEFT_PANE = 70
-		self.W_LEFT_PANE = self.W_SCREEN / 2 - 67
+		self.W_LEFT_PANE = self.W_SCREEN / 2 - 25
 		self.H_LEFT_PANE = self.H_SCREEN - 128
 
 		# Text
@@ -288,9 +288,9 @@ class CvInfoScreen:
 
 ############################################### WONDERS ###############################################
 
-		self.X_RIGHT_PANE = self.W_LEFT_PANE + 90
+		self.X_RIGHT_PANE = self.W_LEFT_PANE + 25
 		self.Y_RIGHT_PANE = 70
-		self.W_RIGHT_PANE = self.W_SCREEN / 2 - 67
+		self.W_RIGHT_PANE = self.W_SCREEN / 2 - 25
 		self.H_RIGHT_PANE = self.H_SCREEN - 128
 
 		# Info about this wonder, e.g. name, cost so on
@@ -379,7 +379,7 @@ class CvInfoScreen:
 		self.X_STATS_TOP_CHART = 400
 		self.Y_STATS_TOP_CHART = 130
 		self.W_STATS_TOP_CHART = self.W_SCREEN/2 - 132
-		self.H_STATS_TOP_CHART = RIUIScale.scaleUp(102)
+		self.H_STATS_TOP_CHART = self.H_STATS_TOP_PANEL - 58 - RIUIScale.scaleUp(20)
 
 		self.STATS_TOP_CHART_W_COL_0 = RIUIScale.scaleUp(304)
 		self.STATS_TOP_CHART_W_COL_1 = RIUIScale.scaleUp(76)

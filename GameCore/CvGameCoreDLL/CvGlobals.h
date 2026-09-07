@@ -562,6 +562,11 @@ public:
 	BuildingClassTypes getBuildingClassesInactiveWithoutPower(int iMem) const;
 	// MOD - END - Advanced Building Prerequisites (Power)
 
+	// MOD - START - RI - Exclusive power plants
+	inline int getNumPowerPlantBuildingClasses() const { return m_iNumPowerPlantBuildingClasses; }
+	BuildingClassTypes getPowerPlantBuildingClasses(int iMem) const;
+	// MOD - END - RI - Exclusive power plants
+
 	// MOD - START - Advanced Building Prerequisites (Religion)
 	inline int getNumBuildingClassesInactiveWithoutPrereqStateReligion() const { return m_iNumBuildingClassesInactiveWithoutPrereqStateReligion; }
 	BuildingClassTypes getBuildingClassesInactiveWithoutStateRelgion(int iMem) const;
@@ -1280,6 +1285,9 @@ protected:
 	int m_iNumBuildingClassesRequiringPower;
 	int m_iNumBuildingClassesInactiveWithoutPower;
 	// MOD - END - Advanced Building Prerequisites (Power)
+	// MOD - START - RI - Exclusive power plants
+	int m_iNumPowerPlantBuildingClasses;
+	// MOD - END - RI - Exclusive power plants
 	// MOD - START - Advanced Building Prerequisites (Religion)
 	int m_iNumBuildingClassesInactiveWithoutPrereqStateReligion;
 	// MOD - END - Advanced Building Prerequisites (Religion)
@@ -1288,6 +1296,9 @@ protected:
 	BuildingClassTypes* m_piBuildingClassesRequiringPower;
 	BuildingClassTypes* m_piBuildingClassesInactiveWithoutPower;
 	// MOD - END - Advanced Building Prerequisites (Power)
+	// MOD - START - RI - Exclusive power plants
+	BuildingClassTypes* m_piPowerPlantBuildingClasses;
+	// MOD - END - RI - Exclusive power plants
 	// MOD - START - Advanced Building Prerequisites (Religion)
 	BuildingClassTypes* m_piBuildingClassesInactiveWithoutPrereqStateReligion;
 	// MOD - END - Advanced Building Prerequisites (Religion)

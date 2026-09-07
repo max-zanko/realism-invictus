@@ -6795,12 +6795,12 @@
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GLADIATOR_SCHOOL_HELP</Tag>
 		<English>[ICON_BULLET]Constructed by a [COLOR_UNIT_TEXT]Famous Gladiator[COLOR_REVERT][NEWLINE][ICON_BULLET]Double chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn</English>
-		<German>[ICON_BULLET]Von einem [COLOR_UNIT_TEXT]Berühmten Gladiator erbaut[COLOR_REVERT][NEWLINE][ICON_BULLET]Doppelte  Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
+		<German>[ICON_BULLET]Von einem [COLOR_UNIT_TEXT]Ber&#252;hmten Gladiator erbaut[COLOR_REVERT][NEWLINE][ICON_BULLET]Doppelte  Wahrscheinlichkeit einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BREAD_AND_CIRCUSES_HELP</Tag>
 		<English>[ICON_BULLET]Constructed by a [COLOR_UNIT_TEXT]Famous Gladiator[COLOR_REVERT]</English>
-		<German>[ICON_BULLET]Von einem [COLOR_UNIT_TEXT]Berühmten Gladiator erbaut[COLOR_REVERT]</German>
+		<German>[ICON_BULLET]Von einem [COLOR_UNIT_TEXT]Ber&#252;hmten Gladiator erbaut[COLOR_REVERT]</German>
 	</TEXT>	
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_GREENWICH_HELP</Tag>
@@ -6956,6 +6956,18 @@
 		<Tag>TXT_KEY_BUILDING_DISABLED</Tag>
 		<English>[COLOR_WARNING_TEXT]Disabled[COLOR_REVERT]</English>
 		<German>[COLOR_WARNING_TEXT]Deaktiviert[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POWER_PLANT_SUPERSEDED</Tag>
+		<!-- s1_Name = Building Name of the power plant that is active instead -->
+		<English>[COLOR_WARNING_TEXT]Superseded by[COLOR_REVERT] %s1_Name</English>
+		<German>[COLOR_WARNING_TEXT]Ersetzt durch[COLOR_REVERT] %s1_Name</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POWER_PLANT_WILL_SUPERSEDE</Tag>
+		<!-- s1_Name = Building Name of the power plant that would be deactivated -->
+		<English>[ICON_BULLET]Will deactivate %s1_Name</English>
+		<German>[ICON_BULLET]Deaktiviert %s1_Name</German>
 	</TEXT>
   <TEXT>
     <Tag>TXT_KEY_BUILDING_DISCONTINUED_WITH</Tag>

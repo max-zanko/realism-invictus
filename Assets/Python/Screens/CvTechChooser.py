@@ -7,6 +7,7 @@ import CvScreenEnums
 import CvScreensInterface
 import math
 import PyTechGraph
+import RIUIScale
 
 # globals
 gc = CyGlobalContext()
@@ -91,6 +92,8 @@ class CvTechChooser:
 		self.m_eSelectedTech = -1
 		self.m_bSelectedTechDirty = False
 		self.m_bTechRecordsDirty = False
+
+		self.m_iWarmRedraw = -1  # MOD - RI - tooltip width: >=0 = counting frames after createScreen
 		
 # BUG - GP Tech Prefs - start
 		self.bPrefsShowing = False
@@ -123,7 +126,16 @@ class CvTechChooser:
 	def update(self, fDelta):
 		if (CyGame().isPitbossHost()):
 			return
-		
+
+		# MOD - RI - tooltip width: the initial graph.draw() in createScreen runs before the advisor has
+		# rendered a frame, so its tech-box/name tooltips bake at the narrow default wrap width. After a
+		# frame renders the width is warm; rebuild once so every tooltip bakes wide (like the pedia).
+		if (self.m_iWarmRedraw >= 0):
+			self.m_iWarmRedraw += 1
+			if (self.m_iWarmRedraw >= 2):
+				self.m_iWarmRedraw = -1
+				self.graph.redraw()
+
 		if (CyInterface().isDirty(InterfaceDirtyBits.Advanced_Start_DIRTY_BIT)):
 			CyInterface().setDirty(InterfaceDirtyBits.Advanced_Start_DIRTY_BIT, False)
 			
@@ -168,6 +180,7 @@ class CvTechChooser:
 		self.updateControls()
 		self.graph.calculateLayout()
 		self.graph.draw()
+		self.m_iWarmRedraw = 0   # MOD - RI - schedule the one-time warm redraw (see update)
 	
 	def updateScreen(self, bRedraw):
 		BugUtil.debug("CvTechChooser: updateScreen")
@@ -254,7 +267,7 @@ class CvTechChooser:
 		self.SELECTED_TECH_Y = self.ADVANCED_START_POINTS_Y
 		
 		self.EXIT_X = self.SCREEN_W - 30
-		self.EXIT_Y = self.SCREEN_H - (self.BOTTOM_PANEL_H - self.BAR_SHADOW_DIAMETER) + (self.BOTTOM_PANEL_H - self.BAR_SHADOW_DIAMETER - 30) / 2
+		self.EXIT_Y = self.SCREEN_H - (self.BOTTOM_PANEL_H - self.BAR_SHADOW_DIAMETER) + (self.BOTTOM_PANEL_H - self.BAR_SHADOW_DIAMETER - 30) / 2 + 20 - RIUIScale.scaleUp(20)
 	
 	def createControls(self):
 		BugUtil.debug("CvTechChooser: createControls")

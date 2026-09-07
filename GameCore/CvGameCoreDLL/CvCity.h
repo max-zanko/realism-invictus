@@ -26,6 +26,13 @@ void subtractGoodOrBad(int iValue, int& iGood, int& iBad);
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
 
+// MOD - START - RI - Exclusive power plants
+// Upper bound for CvCity::getBuildingsDeactivatedBy: the longest static replacement
+// chain in the data plus every power plant class. Sized generously; the helper
+// clamps rather than overruns.
+#define MAX_DEACTIVATED_BUILDINGS (32)
+// MOD - END - RI - Exclusive power plants
+
 class CvCity : public CvDLLEntity
 {
 
@@ -482,6 +489,15 @@ public:
 	// MOD - START - Advanced Building Prerequisites (Power)
 	void updatePowerBuildings();
 	// MOD - END - Advanced Building Prerequisites (Power)
+
+	// MOD - START - RI - Exclusive power plants
+	bool isPowerPlantSupplying(BuildingTypes eBuilding) const;					// Exposed to Python
+	int getPowerPlantUnhealth(BuildingTypes eBuilding) const;					// Exposed to Python
+	BuildingTypes getActivePowerPlant() const;									// Exposed to Python
+	bool isSupersededPowerPlant(BuildingTypes eIndex) const;						// Exposed to Python
+	void updatePowerPlantBuildings();
+	int getBuildingsDeactivatedBy(BuildingTypes eBuilding, BuildingTypes* aeBuildings, int iMaxBuildings) const;
+	// MOD - END - RI - Exclusive power plants
 
 	int getBonusGoodHealth() const;																				// Exposed to Python  
 	int getBonusBadHealth() const;															// Exposed to Python 

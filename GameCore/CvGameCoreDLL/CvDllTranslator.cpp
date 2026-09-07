@@ -12,7 +12,7 @@ void CvDllTranslator::initializeTags(CvWString& szTagStartIcon, CvWString& szTag
 	szEndLinkReplacement = L"</link>";
 
 	//create icons map
-	aIconMap[L"[ICON_BULLET]"] = std::wstring(1, (wchar)BULLET_POINT) + L"\240\240";	// MOD - RI - two CP1252 nbsp after the bullet, matching the DLL Format bullets (see BULLET_POINT in CvDefines.h)
+	aIconMap[L"[ICON_BULLET]"] = std::wstring(1, (wchar)BULLET_POINT) + L"  ";	// MOD - RI - two CP1252 nbsp after the bullet, matching the DLL Format bullets (see BULLET_POINT in CvDefines.h)
 	aIconMap[L"[ICON_HAPPY]"] = std::wstring(1, (wchar)gDLL->getSymbolID(HAPPY_CHAR));
 	aIconMap[L"[ICON_UNHAPPY]"] = std::wstring(1, (wchar)gDLL->getSymbolID(UNHAPPY_CHAR));
 	aIconMap[L"[ICON_HEALTHY]"] = std::wstring(1, (wchar)gDLL->getSymbolID(HEALTHY_CHAR));

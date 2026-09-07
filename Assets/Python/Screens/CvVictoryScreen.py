@@ -141,12 +141,12 @@ class CvVictoryScreen:
 		self.Y_LINK = sc(726)
 		self.MARGIN = sc(20)
 
-		self.SETTINGS_PANEL_X1 = sc(50)
-		self.SETTINGS_PANEL_X2 = sc(355)
-		self.SETTINGS_PANEL_X3 = sc(660)
-		self.SETTINGS_PANEL_Y = sc(150)
-		self.SETTINGS_PANEL_WIDTH = sc(300)
-		self.SETTINGS_PANEL_HEIGHT = sc(500)
+		self.SETTINGS_PANEL_X1 = sc(10)
+		self.SETTINGS_PANEL_X2 = sc(345)
+		self.SETTINGS_PANEL_X3 = sc(680)
+		self.SETTINGS_PANEL_Y = sc(100)
+		self.SETTINGS_PANEL_WIDTH = sc(330)
+		self.SETTINGS_PANEL_HEIGHT = sc(600)
 
 		# Bar heights and table row/heading heights - scaled so the top/bottom bars
 		# stay flush and table rows grow with the font (taller line height at Large).

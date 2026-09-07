@@ -415,7 +415,7 @@ class CvMainInterface:
 		self.pBarProductionBar_Whip.addBarItem("ProductionText")
 # BUG - Progress Bar - Tick Marks - end
 
-		self.m_iNumPlotListButtonsPerRow = (self.xResolution - (iMultiListXL+iMultiListXR) - 98) / 34
+		self.m_iNumPlotListButtonsPerRow = (self.xResolution - (iMultiListXL+iMultiListXR) - 98) / max(34, self.getPlotIconSize() + 2)   # MOD - RI - UI scaling: fewer per row at larger plot-icon sizes
 
 # BUG - BUG unit plot draw method - start
 # bug unit panel
@@ -820,10 +820,12 @@ class CvMainInterface:
 			self.END_TURN_BUTTON_Y = self.SCREEN_H - 167 - (self.END_TURN_BUTTON_H / 2) # Was 147
 		
 		#self.PLOT_LIST_Y = self.SCREEN_H - 179 # Was 169
+		# MOD - RI - UI scaling: additionally shift the plot list UP by (plot-icon size - 32) so taller
+		# unit icons keep a fixed bottom edge instead of overflowing the bottom bar. Identity at 32.
 		if CityScreenOpt.isLargerIcons():
-			self.PLOT_LIST_Y = self.SCREEN_H - 201			
+			self.PLOT_LIST_Y = self.SCREEN_H - 201 - (self.getPlotIconSize() - 32)
 		else:
-			self.PLOT_LIST_Y = self.SCREEN_H - 169
+			self.PLOT_LIST_Y = self.SCREEN_H - 169 - (self.getPlotIconSize() - 32)
 		
 		self.MAIN_RESEARCH_BAR_ID = "ResearchBar"
 		if (self.SCREEN_W > 1600 and (MainOpt.isShowGGProgressBar() or MainOpt.isShowGPProgressBar())):
@@ -1405,15 +1407,23 @@ class CvMainInterface:
 		# *********************************************************************************
 
 # BUG - PLE - begin
+		# MOD - RI - UI scaling: plot-list unit icon size RIUISCALE__PlotIconSize (32/48/64). Pitch =
+		# max(stock 34, size+2) so cells never overlap; health/move overlays scale with the icon. All
+		# identity at 32.
+		iPI = self.getPlotIconSize()
+		iPitch = max(34, iPI + 2)
+		iHealthH = 11 * iPI / 32
+		iHealthY = iPI - iHealthH + 5
+		iMove = 12 * iPI / 32
 		for j in range(self.numPlotListRows()):
-			yRow = (j - self.numPlotListRows() + 1) * 34
+			yRow = (j - self.numPlotListRows() + 1) * iPitch
 			yPixel = self.PLOT_LIST_Y + yRow - 3
 			if self.SCREEN_W == 1024:
-				xPixel = 365 - 3 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0)  
-			else: 
+				xPixel = 365 - 3 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0)
+			else:
 				xPixel = 465 - 3 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0)
-			xWidth = self.numPlotListButtonsPerRow() * 34 + 3
-			yHeight = 32 + 3
+			xWidth = self.numPlotListButtonsPerRow() * iPitch + 3
+			yHeight = iPI + 3
 
 			szStringPanel = "PlotListPanel" + str(j)
 			screen.addPanel(szStringPanel, u"", u"", True, False, xPixel, yPixel, xWidth, yHeight, PanelStyles.PANEL_STYLE_EMPTY)
@@ -1421,26 +1431,26 @@ class CvMainInterface:
 			for i in range(self.numPlotListButtonsPerRow()):
 				k = j * self.numPlotListButtonsPerRow() + i
 
-				xOffset = i * 34
+				xOffset = i * iPitch
 				szString = "PlotListButton" + str(k)
 
 # BUG - plot list - start
 				szFileNamePromo = ArtFileMgr.getInterfaceArtInfo("OVERLAY_PROMOTION_FRAME").getPath()
 				szStringPromoFrame  = szString + "PromoFrame"
-				screen.addDDSGFCAt( szStringPromoFrame , szStringPanel, szFileNamePromo, xOffset +  2,  2, 32, 32, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
+				screen.addDDSGFCAt( szStringPromoFrame , szStringPanel, szFileNamePromo, xOffset +  2,  2, iPI, iPI, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
 				screen.hide( szStringPromoFrame  )
 # BUG - plot list - end
 
-				screen.addCheckBoxGFCAt(szStringPanel, szString, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_GOVERNOR").getPath(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(), xOffset + 3, 3, 32, 32, WidgetTypes.WIDGET_PLOT_LIST, k, -1, ButtonStyles.BUTTON_STYLE_LABEL, True )
+				screen.addCheckBoxGFCAt(szStringPanel, szString, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_GOVERNOR").getPath(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(), xOffset + 3, 3, iPI, iPI, WidgetTypes.WIDGET_PLOT_LIST, k, -1, ButtonStyles.BUTTON_STYLE_LABEL, True )
 				screen.hide( szString )
 
 				szStringHealth = szString + "Health"
-				screen.addStackedBarGFCAt( szStringHealth, szStringPanel, xOffset + 3, 26, 32, 11, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, k, -1 )
+				screen.addStackedBarGFCAt( szStringHealth, szStringPanel, xOffset + 3, iHealthY, iPI, iHealthH, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, k, -1 )
 				screen.hide( szStringHealth )
 
 				szStringIcon = szString + "Icon"
 				szFileName = ArtFileMgr.getInterfaceArtInfo("OVERLAY_MOVE").getPath()
-				screen.addDDSGFCAt( szStringIcon, szStringPanel, szFileName, xOffset, 0, 12, 12, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
+				screen.addDDSGFCAt( szStringIcon, szStringPanel, szFileName, xOffset, 0, iMove, iMove, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
 				screen.hide( szStringIcon )
 
 		self.PLE.preparePlotListObjects(screen)
@@ -1461,10 +1471,12 @@ class CvMainInterface:
 		# RESEARCH BUTTONS
 		# *********************************************************************************
 
+		iTechIcon = self.getTechIconSize()   # MOD - RI - UI scaling: RIUISCALE__TechIconSize (32/48/64)
+
 		i = 0
 		for i in range( gc.getNumTechInfos() ):
 			szName = "ResearchButton" + str(i)
-			screen.setImageButton( szName, gc.getTechInfo(i).getButton(), 0, 0, 32, 32, WidgetTypes.WIDGET_RESEARCH, i, -1 )
+			screen.setImageButton( szName, gc.getTechInfo(i).getButton(), 0, 0, iTechIcon, iTechIcon, WidgetTypes.WIDGET_RESEARCH, i, -1 )
 			screen.hide( szName )
 
 		i = 0
@@ -1474,7 +1486,7 @@ class CvMainInterface:
 				szButton = gc.getReligionInfo(i).getGenericTechButton()
 			else:
 				szButton = gc.getReligionInfo(i).getTechButton()
-			screen.setImageButton( szName, szButton, 0, 0, 32, 32, WidgetTypes.WIDGET_RESEARCH, gc.getReligionInfo(i).getTechPrereq(), -1 )
+			screen.setImageButton( szName, szButton, 0, 0, iTechIcon, iTechIcon, WidgetTypes.WIDGET_RESEARCH, gc.getReligionInfo(i).getTechPrereq(), -1 )
 			screen.hide( szName )
 		
 		# *********************************************************************************
@@ -2015,6 +2027,9 @@ class CvMainInterface:
 					self.CITY_MULTILIST_H = self.MAIN_MULTILIST_H
 					self.PLOT_LIST_Y = self.SCREEN_H - 169
 
+				# MOD - RI - UI scaling: additionally shift the plot list up for the plot-icon size (identity at 32)
+				self.PLOT_LIST_Y = self.PLOT_LIST_Y - (self.getPlotIconSize() - 32)
+
 				self.MAIN_MULTILIST_Y = self.SCREEN_H - self.MAIN_MULTILIST_H - 12
 				self.CITY_MULTILIST_Y = self.MAIN_MULTILIST_Y
 
@@ -2029,40 +2044,46 @@ class CvMainInterface:
 				screen.hide( self.CITY_MULTILIST_ID )
 
 				# Recreate plot list panels and their child widgets at the new Y position
+				# MOD - RI - UI scaling: plot-icon size/pitch (identity at 32) - mirrors the creation block.
+				iPI = self.getPlotIconSize()
+				iPitch = max(34, iPI + 2)
+				iHealthH = 11 * iPI / 32
+				iHealthY = iPI - iHealthH + 5
+				iMove = 12 * iPI / 32
 				for j in range(self.numPlotListRows()):
 					szStringPanel = "PlotListPanel" + str(j)
 					screen.deleteWidget(szStringPanel)
-					yRow = (j - self.numPlotListRows() + 1) * 34
+					yRow = (j - self.numPlotListRows() + 1) * iPitch
 					yPixel = self.PLOT_LIST_Y + yRow - 3
 					if self.SCREEN_W == 1024:
 						xPixel = 365 - 3 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0)
 					else:
 						xPixel = 465 - 3 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0)
-					xWidth = self.numPlotListButtonsPerRow() * 34 + 3
-					yHeight = 32 + 3
+					xWidth = self.numPlotListButtonsPerRow() * iPitch + 3
+					yHeight = iPI + 3
 					screen.addPanel(szStringPanel, u"", u"", True, False, xPixel, yPixel, xWidth, yHeight, PanelStyles.PANEL_STYLE_EMPTY)
 
 					# Recreate child widgets inside this panel
 					for i in range(self.numPlotListButtonsPerRow()):
 						k = j * self.numPlotListButtonsPerRow() + i
-						xOffset = i * 34
+						xOffset = i * iPitch
 						szString = "PlotListButton" + str(k)
 
 						szFileNamePromo = ArtFileMgr.getInterfaceArtInfo("OVERLAY_PROMOTION_FRAME").getPath()
 						szStringPromoFrame = szString + "PromoFrame"
-						screen.addDDSGFCAt( szStringPromoFrame, szStringPanel, szFileNamePromo, xOffset + 2, 2, 32, 32, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
+						screen.addDDSGFCAt( szStringPromoFrame, szStringPanel, szFileNamePromo, xOffset + 2, 2, iPI, iPI, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
 						screen.hide( szStringPromoFrame )
 
-						screen.addCheckBoxGFCAt(szStringPanel, szString, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_GOVERNOR").getPath(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(), xOffset + 3, 3, 32, 32, WidgetTypes.WIDGET_PLOT_LIST, k, -1, ButtonStyles.BUTTON_STYLE_LABEL, True )
+						screen.addCheckBoxGFCAt(szStringPanel, szString, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_GOVERNOR").getPath(), ArtFileMgr.getInterfaceArtInfo("BUTTON_HILITE_SQUARE").getPath(), xOffset + 3, 3, iPI, iPI, WidgetTypes.WIDGET_PLOT_LIST, k, -1, ButtonStyles.BUTTON_STYLE_LABEL, True )
 						screen.hide( szString )
 
 						szStringHealth = szString + "Health"
-						screen.addStackedBarGFCAt( szStringHealth, szStringPanel, xOffset + 3, 26, 32, 11, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, k, -1 )
+						screen.addStackedBarGFCAt( szStringHealth, szStringPanel, xOffset + 3, iHealthY, iPI, iHealthH, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, k, -1 )
 						screen.hide( szStringHealth )
 
 						szStringIcon = szString + "Icon"
 						szFileName = ArtFileMgr.getInterfaceArtInfo("OVERLAY_MOVE").getPath()
-						screen.addDDSGFCAt( szStringIcon, szStringPanel, szFileName, xOffset, 0, 12, 12, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
+						screen.addDDSGFCAt( szStringIcon, szStringPanel, szFileName, xOffset, 0, iMove, iMove, WidgetTypes.WIDGET_PLOT_LIST, k, -1, False )
 						screen.hide( szStringIcon )
 
 # MOD - START - RI - rebuild the BUG unit plot panel at the new Y too (BupPanel reads Larger icons in its ctor)
@@ -2946,11 +2967,14 @@ class CvMainInterface:
 						screen.show( szStringIcon )
 
 						if bEnable:
+							# MOD - RI - UI scaling: markers must use the SAME cell pitch as the icons (max(34, size+2)),
+							# else they drift left of the larger icons and cluster upper-left. Identity at 32.
+							iPitch = max(34, self.getPlotIconSize() + 2)
 							if self.SCREEN_W == 1024:
-								x = 365 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0) + ((iCount % self.numPlotListButtonsPerRow()) * 34)   # MOD - RI - UI scaling: XL - status overlays follow the +50 plot-list shift
+								x = 365 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0) + ((iCount % self.numPlotListButtonsPerRow()) * iPitch)   # MOD - RI - UI scaling: XL - status overlays follow the +50 plot-list shift
 							else:
-								x = 465 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0) + ((iCount % self.numPlotListButtonsPerRow()) * 34)
-							y = self.PLOT_LIST_Y + (iCount / self.numPlotListButtonsPerRow() - self.numPlotListRows() + 1) * 34
+								x = 465 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0) + ((iCount % self.numPlotListButtonsPerRow()) * iPitch)
+							y = self.PLOT_LIST_Y + (iCount / self.numPlotListButtonsPerRow() - self.numPlotListRows() + 1) * iPitch
 
 							self.PLE._displayUnitPlotList_Dot( screen, pLoopUnit, szString, iCount, x, y + 4 )
 							self.PLE._displayUnitPlotList_Promo( screen, pLoopUnit, szString )
@@ -6621,9 +6645,9 @@ class CvMainInterface:
 #		screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109, 183, 102, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 		# MOD - START - Congestion
 		if (self.bCongestionVisible):
-			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109 + getattr(self, "iCongestionGrow", 0) - iAddedHeight + 15 * getattr(self, "iXL", 0), 215 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden3", 0), 96 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
+			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109 + getattr(self, "iCongestionGrow", 0) - iAddedHeight + 25 * getattr(self, "iXL", 0)  - RIUIScale.scaleUp(10), 215 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden3", 0), 96 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
 		else:
-			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 129 - iAddedHeight + 15 * getattr(self, "iXL", 0), 215 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden3", 0), 116 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
+			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 129 - iAddedHeight + 25 * getattr(self, "iXL", 0) - RIUIScale.scaleUp(10), 215 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden3", 0), 116 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
 ## Platy City Display ##
 		screen.setStyle( "SelectedUnitText", "Table_EmptyScroll_Style" )
 		screen.hide( "SelectedUnitText" )
@@ -6632,10 +6656,10 @@ class CvMainInterface:
 #		screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 139, 183, 128, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 		#screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 138, 335, 120, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 		if self.SCREEN_W == 1024:
-			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 335 + 60 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0), 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 148 - iAddedHeight - RIUIScale.scaleUp(10), 335 + 60 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0), 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 		else:
 			# width kept narrow so the 3D model widget (x=225-441) stays exposed for drag-rotation
-			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 158 - iAddedHeight, 230 + 60 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0), 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+			screen.addTableControlGFC( "SelectedCityText", 3, 10, yResolution - 148 - iAddedHeight - RIUIScale.scaleUp(10), 230 + 60 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0), 140 + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 ## Platy City Display ##
 		screen.setStyle( "SelectedCityText", "Table_EmptyScroll_Style" )
 		screen.hide( "SelectedCityText" )
@@ -7603,21 +7627,45 @@ class CvMainInterface:
 		else:
 			return (416 + getattr(self, "iWiden3", 0) - (24 * (iPromotionCount / (6 + 6 * (iAddedHeight / 142)))), yResolution - iAddedHeight - 144 + getattr(self, "iCongestionGrow", 0) + (24 * (iPromotionCount % (6 + 6 * (iAddedHeight / 142)))))
 	# Will set the selection button position
+	# MOD - RI - UI scaling: main-HUD research (tech) icon size, RIUISCALE__TechIconSize
+	# (index 0=32 stock / 1=48 / 2=64 native). Guarded; default 32 (identity).
+	def getTechIconSize( self ):
+		try:
+			return (32, 48, 64)[BugOptions.getOptions().getOption("RIUISCALE__TechIconSize").getIndex()]
+		except:
+			return 32
+
+	# MOD - RI - UI scaling: plot-list (unit bar) icon size, RIUISCALE__PlotIconSize
+	# (index 0=32 stock / 1=48 / 2=64 native). Guarded; default 32 (identity). iPlotPitch = size + 2.
+	def getPlotIconSize( self ):
+		try:
+			return (32, 48, 64)[BugOptions.getOptions().getOption("RIUISCALE__PlotIconSize").getIndex()]
+		except:
+			return 32
+
 	def setResearchButtonPosition( self, szButtonID, iCount ):
-		
+
 		screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
 		xResolution = screen.getXResolution()
+
+		# MOD - RI - UI scaling: scale the icon pitch with the chosen size, and keep the row's
+		# horizontal footprint ~constant (15 icons at the stock 32px) so bigger icons wrap into more
+		# rows instead of overflowing to the right. iPitch/iPerRow are identity at 32px.
+		iPitch = self.getTechIconSize() + 2
+		iPerRow = (15 * 34) / iPitch
+		if iPerRow < 1:
+			iPerRow = 1
 
 # BUG - Bars on single line for higher resolution screens - start
 		if (xResolution >= 1440
 		and (MainOpt.isShowGGProgressBar() or MainOpt.isShowGPProgressBar())):
 			xCoord = 268 + (xResolution - 1440) / 2
 			xCoord += 6 + 84
-			screen.moveItem( szButtonID, 264 + ( ( xResolution - 1024 ) / 2 ) + ( 34 * ( iCount % 15 ) ), 0 + ( 34 * ( iCount / 15 ) ), -0.3 )
+			screen.moveItem( szButtonID, 264 + ( ( xResolution - 1024 ) / 2 ) + ( iPitch * ( iCount % iPerRow ) ), 0 + ( iPitch * ( iCount / iPerRow ) ), -0.3 )
 		else:
 			xCoord = 264 + ( ( xResolution - 1024 ) / 2 )
 
-		screen.moveItem( szButtonID, xCoord + ( 34 * ( iCount % 15 ) ), 0 + ( 34 * ( iCount / 15 ) ), -0.3 )
+		screen.moveItem( szButtonID, xCoord + ( iPitch * ( iCount % iPerRow ) ), 0 + ( iPitch * ( iCount / iPerRow ) ), -0.3 )
 # BUG - Bars on single line for higher resolution screens - end
 
 	# Will set the selection button position

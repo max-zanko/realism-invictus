@@ -3,6 +3,7 @@
 from CvPythonExtensions import *
 import CvUtil
 import CvPediaPage
+import RIUIScale
 
 # globals
 gc = CyGlobalContext()
@@ -99,7 +100,7 @@ class CvPediaTech(CvPediaPage.CvPediaPage):
 
 	def calculateLayout(self):
 		self.calculateTitleLayout()
-		self.calculateTwoColumnLayout(368, 0)
+		self.calculateTwoColumnLayout(50 + RIUIScale.scaleUp(368), 0)
 		self.calculateSynopsisLayout(self.COLUMN1_W)
 
 		self.COST_X = self.STATS_X

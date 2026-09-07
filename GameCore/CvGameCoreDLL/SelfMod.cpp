@@ -2323,10 +2323,6 @@ static bool locateDiploSites()
 					addDiploKnownSite(pPortraitSize + kDiploPortraitSizeW, 4,
 							DIPLO_SCALE_Y, aSites); // portrait width 353
 				}
-				sprintf(szMsg, "locateDiploSites: portrait frame at 0x%p (%s)", p,
-						bGrow ? "portrait scales with height, border inset held"
-							  : "portrait size not found; frame held at stock width");
-				gDLL->logMsg("SelfMod.log", szMsg);
 			}
 		}
 		if (iHits != iHitsPerPanel)
@@ -2370,18 +2366,6 @@ static bool locateDiploSites()
 		}
 	}
 	g_aDiploSites = aSites;
-	sprintf(szMsg, "locateDiploSites: %d panels, %d immediates located",
-			(int)(ARRAYSIZE(aPanels) * iHitsPerPanel), (int)aSites.size());
-	gDLL->logMsg("SelfMod.log", szMsg);
-	for (size_t j = 0; j < aSites.size(); j++)
-	{
-		static char const* const aszMode[] =
-				{ "scaleX ", "scaleY ", "fixed  ", "frame  ", "cenFix ", "cenFrm ", "icon   " };
-		sprintf(szMsg, "  0x%p  imm%d  %s  stock %d",
-				aSites[j].pOperand, aSites[j].iSize * 8,
-				aszMode[aSites[j].eMode], (int)aSites[j].iStock);
-		gDLL->logMsg("SelfMod.log", szMsg);
-	}
 	return true;
 }
 
@@ -2509,10 +2493,6 @@ void Civ4BeyondSwordMods::patchDiploScreenSize()
 			patch.apply();
 		}
 	}
-	sprintf(szMsg, "patchDiploScreenSize: font %d, screen %dx%d -> canvas %dx%d "
-			"(x %.3f, y %.3f), icons %d", iFont, iScreenW, iScreenH,
-			(int)(1024 * fX + 0.5f), (int)(768 * fY + 0.5f), fX, fY, (int)iIconPx);
-	gDLL->logMsg("SelfMod.log", szMsg);
 }
 // MOD - END - RI - UI scaling: diplo screen rescale
 

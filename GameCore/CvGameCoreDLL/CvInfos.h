@@ -2692,6 +2692,9 @@ public:
 	bool isPrereqPower() const;
 	bool isInactiveWithoutPower() const;
 	// MOD - END - Advanced Building Prerequisites (Power)
+	// MOD - START - RI - Exclusive power plants
+	bool isPowerPlant() const; // Exposed to Python
+	// MOD - END - RI - Exclusive power plants
 	// MOD - START - Advanced Building Prerequisites (Religion)
 	bool isInactiveWithoutPrereqStateReligion() const;
 	// MOD - END - Advanced Building Prerequisites (Religion)
@@ -3146,6 +3149,9 @@ protected:
 	bool m_bPrereqPower;
 	bool m_bInactiveWithoutPower;
 	// MOD - END - Advanced Building Prerequisites (Power)
+	// MOD - START - RI - Exclusive power plants
+	bool m_bPowerPlant;
+	// MOD - END - RI - Exclusive power plants
 	// MOD - START - Advanced Building Prerequisites (Religion)
 	bool m_bInactiveWithoutPrereqStateReligion;
 	// MOD - END - Advanced Building Prerequisites (Religion)

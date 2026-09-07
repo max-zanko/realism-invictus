@@ -113,6 +113,9 @@ CvPlayer::CvPlayer()
 	// MOD - END - Player Build Caching
 	m_paiBuildingClassCount = NULL;
 	m_paiBuildingClassMaking = NULL;
+	// MOD - START - RI - Player active building count
+	m_paiNumActiveBuilding = NULL;
+	// MOD - END - RI - Player active building count
 	m_paiHurryCount = NULL;
 	m_paiSpecialBuildingNotRequiredCount = NULL;
 	m_paiHasCivicOptionCount = NULL;
@@ -918,6 +921,9 @@ void CvPlayer::uninit()
 	// MOD - END - Player Build Caching
 	SAFE_DELETE_ARRAY(m_paiBuildingClassCount);
 	SAFE_DELETE_ARRAY(m_paiBuildingClassMaking);
+	// MOD - START - RI - Player active building count
+	SAFE_DELETE_ARRAY(m_paiNumActiveBuilding);
+	// MOD - END - RI - Player active building count
 	SAFE_DELETE_ARRAY(m_paiHurryCount);
 	SAFE_DELETE_ARRAY(m_paiSpecialBuildingNotRequiredCount);
 	SAFE_DELETE_ARRAY(m_paiHasCivicOptionCount);
@@ -1440,6 +1446,15 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 			m_paiBuildingClassCount[iI] = 0;
 			m_paiBuildingClassMaking[iI] = 0;
 		}
+
+		// MOD - START - RI - Player active building count
+		FAssertMsg(m_paiNumActiveBuilding==NULL, "about to leak memory, CvPlayer::m_paiNumActiveBuilding");
+		m_paiNumActiveBuilding = new int [GC.getNumBuildingInfos()];
+		for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+		{
+			m_paiNumActiveBuilding[iI] = 0;
+		}
+		// MOD - END - RI - Player active building count
 
 		FAssertMsg(m_paiHurryCount==NULL, "about to leak memory, CvPlayer::m_paiHurryCount");
 		m_paiHurryCount = new int [GC.getNumHurryInfos()];
@@ -8832,6 +8847,12 @@ void CvPlayer::removeBuildingClass(BuildingClassTypes eBuildingClass)
 void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pArea)
 {
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+
+	// MOD - START - RI - Player active building count
+	// This function is called by CvCity::processBuildingActivation with the same iChange that
+	// applies the building's empire-wide effects below, so the counter cannot drift from them.
+	changeNumActiveBuilding(eBuilding, iChange);
+	// MOD - END - RI - Player active building count
 
 	if (GC.getBuildingInfo(eBuilding).getFreeBuildingClass() != NO_BUILDINGCLASS)
 	{
@@ -16552,6 +16573,29 @@ void CvPlayer::changeBuildingClassCount(BuildingClassTypes eIndex, int iChange)
 }
 
 
+// MOD - START - RI - Player active building count
+// Counts instances of eIndex that are currently ACTIVE anywhere in this player's cities
+// (i.e. not obsolete, replaced, disabled, or a starved bonus converter). Unlike
+// getBuildingClassCount, which is existence-based, this tracks the state that actually
+// governs whether the building's empire-wide effects are in force.
+int CvPlayer::getNumActiveBuilding(BuildingTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumBuildingInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	return m_paiNumActiveBuilding[eIndex];
+}
+
+
+void CvPlayer::changeNumActiveBuilding(BuildingTypes eIndex, int iChange)
+{
+	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	FAssertMsg(eIndex < GC.getNumBuildingInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
+	m_paiNumActiveBuilding[eIndex] = (m_paiNumActiveBuilding[eIndex] + iChange);
+	FAssert(getNumActiveBuilding(eIndex) >= 0);
+}
+// MOD - END - RI - Player active building count
+
+
 int CvPlayer::getBuildingClassMaking(BuildingClassTypes eIndex) const
 {
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
@@ -22045,6 +22089,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	// MOD - END - Player Build Caching
 	pStream->Read(GC.getNumBuildingClassInfos(), m_paiBuildingClassCount);
 	pStream->Read(GC.getNumBuildingClassInfos(), m_paiBuildingClassMaking);
+	pStream->Read(GC.getNumBuildingInfos(), m_paiNumActiveBuilding);	// MOD - RI - Player active building count
 	pStream->Read(GC.getNumHurryInfos(), m_paiHurryCount);
 	pStream->Read(GC.getNumSpecialBuildingInfos(), m_paiSpecialBuildingNotRequiredCount);
 	pStream->Read(GC.getNumCivicOptionInfos(), m_paiHasCivicOptionCount);
@@ -22716,6 +22761,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	// MOD - END - Player Build Caching
 	pStream->Write(GC.getNumBuildingClassInfos(), m_paiBuildingClassCount);
 	pStream->Write(GC.getNumBuildingClassInfos(), m_paiBuildingClassMaking);
+	pStream->Write(GC.getNumBuildingInfos(), m_paiNumActiveBuilding);	// MOD - RI - Player active building count
 	pStream->Write(GC.getNumHurryInfos(), m_paiHurryCount);
 	pStream->Write(GC.getNumSpecialBuildingInfos(), m_paiSpecialBuildingNotRequiredCount);
 	pStream->Write(GC.getNumCivicOptionInfos(), m_paiHasCivicOptionCount);

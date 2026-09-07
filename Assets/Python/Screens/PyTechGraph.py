@@ -121,7 +121,7 @@ class PyTechGraph:
 		self.ICON_TEXTURE_SIZE = 24
 		self.ICON_SPACING = 3
 		
-		self.PIXELS_RESERVED_PER_CHARACTER = RIUIScale.scaleUp(6)   # MOD - RI - UI scaling: tech card length grows with the font so the (wider) tech name fits; column X-advance + viewport follow it
+		self.PIXELS_RESERVED_PER_CHARACTER = RIUIScale.scaleUp(8)   # MOD - RI - UI scaling: tech card length grows with the font so the (wider) tech name fits; column X-advance + viewport follow it
 		self.TECH_NAME_UP = 0   # MOD - RI - UI scaling: raise the tech name on the card at Large/XL
 		if RIUIScale.getFontIndex() == 2:      # Large
 			self.TECH_NAME_UP = 2
@@ -401,7 +401,7 @@ class PyTechGraph:
 				
 				szTechNameID = szTech + "Name"
 				szTechString = self.getTechPanelDescription(eTech)
-				screen.setTextAt(szTechNameID, szTechPanelID, szTechString, CvUtil.FONT_LEFT_JUSTIFY, self.TECH_PANEL_BORDER_LEFT + self.TECH_PANEL_PADDING_LEFT + self.ICON_TEXTURE_SIZE * 2 + self.ICON_SPACING, self.TECH_PANEL_BORDER_TOP + self.TECH_PANEL_PADDING_TOP, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_TECH_TREE, eTech, iContext)
+				screen.setTextAt(szTechNameID, szTechPanelID, szTechString, CvUtil.FONT_LEFT_JUSTIFY, self.TECH_PANEL_BORDER_LEFT + self.TECH_PANEL_PADDING_LEFT + self.ICON_TEXTURE_SIZE * 2 + self.ICON_SPACING, self.TECH_PANEL_BORDER_TOP + self.TECH_PANEL_PADDING_TOP - 2 - self.TECH_NAME_UP, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_TECH_TREE, eTech, iContext)
 				screen.setActivation(szTechNameID, ActivationTypes.ACTIVATE_MIMICPARENTFOCUS)
 	
 	def getTechPanelState(self, eTech):

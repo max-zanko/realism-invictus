@@ -5,6 +5,7 @@ import CvUtil
 import ScreenInput
 import CvScreenEnums
 import math
+import RIUIScale
 
 # globals
 gc = CyGlobalContext()
@@ -35,22 +36,22 @@ class CvForeignAdvisor:
 		self.Y_SCREEN = 396
 		self.W_SCREEN = 1024
 		self.H_SCREEN = 768
-		self.Y_TITLE = 8
+		self.Y_TITLE = 22 - RIUIScale.scaleUp(14)
 		self.X_EXIT = 994
-		self.Y_EXIT = 726
+		self.Y_EXIT = 740 - RIUIScale.scaleUp(14)
 		self.X_LEADER = 80
 		self.Y_LEADER = 115
 		self.H_LEADER = 64
 		self.W_LEADER = 64
 		self.X_LINK = 50
 		self.DX_LINK = 220
-		self.Y_LINK = 726
+		self.Y_LINK = 740 - RIUIScale.scaleUp(14)
 		
 		self.X_LEGEND = 20
 		self.Y_LEGEND = 530
 		self.H_LEGEND = 180
 		self.W_LEGEND = 160
-		self.MARGIN_LEGEND = 10
+		self.MARGIN_LEGEND = RIUIScale.scaleUp(10)
 		
 		self.X_LEADER_CIRCLE_TOP = self.X_SCREEN
 		self.Y_LEADER_CIRCLE_TOP = 87
@@ -739,17 +740,17 @@ class CvForeignAdvisor:
 		y = self.Y_TITLE + 50
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_HIDE_VASSALS", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:
-			screen.addCheckBoxGFC("HideVassal", ButtonArt, ButtonBorder, x - 15, y, iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+			screen.addCheckBoxGFC("HideVassal", ButtonArt, ButtonBorder, x - 15, y - 14 + RIUIScale.scaleUp(14), iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 		y += 2 * self.MARGIN_LEGEND
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_HIDE_TEAM", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:
-			screen.addCheckBoxGFC("HideTeam", ButtonArt, ButtonBorder, x - 15, y, iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+			screen.addCheckBoxGFC("HideTeam", ButtonArt, ButtonBorder, x - 15, y - 14 + RIUIScale.scaleUp(14), iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 
 		x = self.X_LEGEND + self.MARGIN_LEGEND
 		y = self.Y_LEGEND + self.MARGIN_LEGEND
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_FOREIGN_ADVISOR_CONTACT", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y-10, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:
-			screen.addCheckBoxGFC("ToggleContact", ButtonArt, ButtonBorder, x - 15, y - 10, iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+			screen.addCheckBoxGFC("ToggleContact", ButtonArt, ButtonBorder, x - 15, y - 24 + RIUIScale.scaleUp(14), iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 			# MOD - START - RI - Contact lines hidden by default
 			if bInitial:
 				screen.setState("ToggleContact", True)
@@ -757,23 +758,23 @@ class CvForeignAdvisor:
 		y += 3 * self.MARGIN_LEGEND
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_CONCEPT_WAR", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y-10, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:
-			screen.addCheckBoxGFC("ToggleWar", ButtonArt, ButtonBorder, x - 15, y - 10, iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+			screen.addCheckBoxGFC("ToggleWar", ButtonArt, ButtonBorder, x - 15, y - 24 + RIUIScale.scaleUp(14), iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 		y += 3 * self.MARGIN_LEGEND
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_TRADE_DEFENSIVE_PACT_STRING", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y-10, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:
-			screen.addCheckBoxGFC("ToggleDefensive", ButtonArt, ButtonBorder, x - 15, y - 10, iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+			screen.addCheckBoxGFC("ToggleDefensive", ButtonArt, ButtonBorder, x - 15, y - 24 + RIUIScale.scaleUp(14), iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 		y += 3 * self.MARGIN_LEGEND
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_TRADE_OPEN_BORDERS_STRING", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y-10, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:
-			screen.addCheckBoxGFC("ToggleOpenBorder", ButtonArt, ButtonBorder, x - 15, y - 10, iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+			screen.addCheckBoxGFC("ToggleOpenBorder", ButtonArt, ButtonBorder, x - 15, y - 24 + RIUIScale.scaleUp(14), iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 		y += 3 * self.MARGIN_LEGEND
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_PITBOSS_TEAM", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y-10, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:
-			screen.addCheckBoxGFC("ToggleTeam", ButtonArt, ButtonBorder, x - 15, y - 10, iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+			screen.addCheckBoxGFC("ToggleTeam", ButtonArt, ButtonBorder, x - 15, y - 24 + RIUIScale.scaleUp(14), iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 		y += 3 * self.MARGIN_LEGEND
 		screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + localText.getText("TXT_KEY_MISC_VASSAL_SHORT", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, x, y-10, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		if bRedraw:
-			screen.addCheckBoxGFC("ToggleVassal", ButtonArt, ButtonBorder, x - 15, y - 10, iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
+			screen.addCheckBoxGFC("ToggleVassal", ButtonArt, ButtonBorder, x - 15, y - 24 + RIUIScale.scaleUp(14), iButtonSize, iButtonSize, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_IMAGE)
 
 	def drawLeaders(self):
 		screen = self.getScreen()
@@ -908,7 +909,7 @@ class CvForeignAdvisor:
 	def drawLines(self):
 		screen = self.getScreen()
 		x = self.X_LEGEND + self.MARGIN_LEGEND
-		y = self.Y_LEGEND + 2 * self.MARGIN_LEGEND
+		y = self.Y_LEGEND + 2 * self.MARGIN_LEGEND - 14 + RIUIScale.scaleUp(14)
 		screen.addLineGFC(self.BACKGROUND_ID, self.getNextLineName(), x, y, x + self.W_LEGEND - 2*self.MARGIN_LEGEND, y, gc.getInfoTypeForString("COLOR_WHITE"))
 		y += 3 * self.MARGIN_LEGEND
 		screen.addLineGFC(self.BACKGROUND_ID, self.getNextLineName(), x, y, x + self.W_LEGEND - 2*self.MARGIN_LEGEND, y, gc.getInfoTypeForString("COLOR_RED"))

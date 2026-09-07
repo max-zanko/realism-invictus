@@ -156,6 +156,9 @@ m_aeTurnRightDirection(NULL),
 m_iNumBuildingClassesRequiringPower(0),
 m_iNumBuildingClassesInactiveWithoutPower(0),
 // MOD - END - Advanced Building Prerequisites (Power)
+// MOD - START - RI - Exclusive power plants
+m_iNumPowerPlantBuildingClasses(0),
+// MOD - END - RI - Exclusive power plants
 // MOD - START - Advanced Building Prerequisites (Religion)
 m_iNumBuildingClassesInactiveWithoutPrereqStateReligion(0),
 // MOD - END - Advanced Building Prerequisites (Religion)
@@ -163,6 +166,9 @@ m_iNumBuildingClassesInactiveWithoutPrereqStateReligion(0),
 m_piBuildingClassesRequiringPower(NULL),
 m_piBuildingClassesInactiveWithoutPower(NULL),
 // MOD - END - Advanced Building Prerequisites (Power)
+// MOD - START - RI - Exclusive power plants
+m_piPowerPlantBuildingClasses(NULL),
+// MOD - END - RI - Exclusive power plants
 // MOD - START - Advanced Building Prerequisites (Religion)
 m_piBuildingClassesInactiveWithoutPrereqStateReligion(NULL),
 // MOD - END - Advanced Building Prerequisites (Religion)
@@ -2108,6 +2114,14 @@ BuildingClassTypes CvGlobals::getBuildingClassesInactiveWithoutPower(int iMem) c
 }
 // MOD - END - Advanced Building Prerequisites (Power)
 
+// MOD - START - RI - Exclusive power plants
+BuildingClassTypes CvGlobals::getPowerPlantBuildingClasses(int iMem) const
+{
+	FASSERT_BOUNDS(0, getNumPowerPlantBuildingClasses(), iMem, "CvGlobals::getPowerPlantBuildingClasses");
+	return m_piPowerPlantBuildingClasses[iMem];
+}
+// MOD - END - RI - Exclusive power plants
+
 BuildingClassTypes CvGlobals::getBuildingClassesInactiveWithoutStateRelgion(int iMem) const
 {
 	FASSERT_BOUNDS(0, getNumBuildingClassesInactiveWithoutPrereqStateReligion(), iMem, "CvGlobals::getBuildingClassesInactiveWithoutStateRelgion");
@@ -3187,6 +3201,30 @@ void CvGlobals::cacheAttributes()
 	}
 	aInactiveWithoutPowerBuildingClasses.clear();
 	// MOD - END - Advanced Building Prerequisites (Power)
+
+	// MOD - START - RI - Exclusive power plants
+	std::set<BuildingClassTypes> aPowerPlantBuildingClasses;
+	for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
+	{
+		if (getBuildingInfo((BuildingTypes)iBuilding).isPowerPlant())
+		{
+			aPowerPlantBuildingClasses.insert((BuildingClassTypes)GC.getBuildingInfo((BuildingTypes)iBuilding).getBuildingClassType());
+		}
+	}
+
+	m_iNumPowerPlantBuildingClasses = (int)aPowerPlantBuildingClasses.size();
+	SAFE_DELETE_ARRAY(m_piPowerPlantBuildingClasses);
+	if (m_iNumPowerPlantBuildingClasses > 0)
+	{
+		m_piPowerPlantBuildingClasses = new BuildingClassTypes[m_iNumPowerPlantBuildingClasses];
+		int iMem = 0;
+		for (std::set<BuildingClassTypes>::const_iterator it=aPowerPlantBuildingClasses.begin(); it!=aPowerPlantBuildingClasses.end(); ++it)
+		{
+			m_piPowerPlantBuildingClasses[iMem++] = *it;
+		}
+	}
+	aPowerPlantBuildingClasses.clear();
+	// MOD - END - RI - Exclusive power plants
 
 	// MOD - START - Advanced Building Prerequisites (Religion)
 	std::set<BuildingClassTypes> aReligiousBuildingClasses;

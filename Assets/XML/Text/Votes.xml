@@ -18,7 +18,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_AUTOCRACY</Tag>
-		<English>U.N. Resolution A/RES/2263 A (XXI) "Declaration of Autocrat rule" (Global Civic - Despotism)</English>
+		<English>U.N. Resolution A/RES/2263 A (XXI) "Declaration of Autocratic rule" (Global Civic - Autocracy)</English>
 		<German>U.N. Resolution A/RES/2263 A (XXI) "Internationale Verpflichtung zu b&#252;rgelichen und politischen Rechten von freien St&#228;dten" (Globale Staatsform - Despotismus)</German>
 	</TEXT>
 	<TEXT>
@@ -83,7 +83,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_EMANCIPATION</Tag>
-		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on the Elimination of All Forms of Enforced Social Inequalities" (Global Civic - Free Commoners)</English>
+		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on the Land Rights" (Global Civic - Tenant Farmers)</English>
 		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Freie B&#252;rger)</German>
 	</TEXT>
 	<TEXT>
@@ -183,7 +183,7 @@
 	</TEXT>		
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_PROLETARIAT</Tag>
-		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on the Etablishment of a Laborer Class" (Global Civic - Working Class)</English>
+		<English>U.N. Resolution A/RES/2106 A (XX) "International Convention on the Establishment of a Laborer Class" (Global Civic - Working Class)</English>
 		<German>U.N. Resolution A/RES/2106 A (XX) "Internationales Abkommen zur Beseitigung aller Formen von Erzwungenen sozialen Ungleichheiten" (Globale Staatsform - Arbeiterklasse)</German>
 	</TEXT>
 	<TEXT>
@@ -198,7 +198,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_RULEOFFEAR</Tag>
-		<English>U.N. Resolution A/RES/7 A (III) "Might Makes Right" (Global Civic - Rule of fear)</English>
+		<English>U.N. Resolution A/RES/7 A (III) "Might Makes Right" (Global Civic - Rule of Fear)</English>
 		<German>U.N. Resolution (Globale Staatsform - Schreckensherrschaft)</German>
 	</TEXT>
 	<TEXT>
@@ -223,7 +223,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_VOTE_SOCIAL_JUSTICE</Tag>
-		<English>U.N. Resolution A/RES/217 A (III) "Universal Declaration of Human Rights" (Global Civic - Social Justice)</English>
+		<English>U.N. Resolution A/RES/217 A (III) "Universal Declaration of Human Rights" (Global Civic - Inclusivity)</English>
 		<German>U.N. Resolution A/RES/217 A (III) "Allgemeine Erkl&#228;rung der Menschenrechte" (Globale Staatsform - Soziale Gerechtigkeit)</German>
 	</TEXT>
 	<TEXT>

@@ -133,7 +133,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		# you'll need to set a higher value for this variable (110 is recommended).
 		self.RES_SURPLUS_HEIGHT = 160
 		
-		self.RES_GOLD_COL_WIDTH = 25
+		self.RES_GOLD_COL_WIDTH = RIUIScale.scaleUp(25)
 		
 		# Space between the two panels.
 		self.RES_PANEL_SPACE = 0
@@ -146,15 +146,15 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		# If 'False', use icon size 64x64
 		self.TECH_USE_SMALL_ICONS = True
 		
-		self.TECH_STATUS_COL_WIDTH = 40
-		self.TECH_GOLD_COL_WIDTH = 60
+		self.TECH_STATUS_COL_WIDTH = RIUIScale.scaleUp(40)
+		self.TECH_GOLD_COL_WIDTH = RIUIScale.scaleUp(60)
 		
 		###############
 		# End options #
 		###############
 		
-		self.TITLE_HEIGHT = 24
-		self.TABLE_CONTROL_HEIGHT = 24
+		self.TITLE_HEIGHT = RIUIScale.scaleUp(24)
+		self.TABLE_CONTROL_HEIGHT = RIUIScale.scaleUp(24)
 		self.RESOURCE_ICON_SIZE = 34
 		self.SCROLL_TABLE_UP = 1
 		self.SCROLL_TABLE_DOWN = 2
@@ -280,8 +280,8 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		# RJG End
 		#self.DX_LINK = (self.X_EXIT - self.X_LINK) / (len (self.SCREEN_DICT) + 1) # disabled by K-Mod
 
-		self.Y_EXIT = self.H_SCREEN - 42
-		self.Y_LINK = self.H_SCREEN - 42
+		self.Y_EXIT = self.H_SCREEN - 28 - RIUIScale.scaleUp(14)
+		self.Y_LINK = self.H_SCREEN - 28 - RIUIScale.scaleUp(14)
 		self.Y_BOTTOM_PANEL = self.H_SCREEN - 55
 		
 		# Set the background and exit button, and show the screen
@@ -479,7 +479,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		mainPanelName = self.getNextWidgetName()
 		screen.addPanel(mainPanelName, "", "", True, True, 50, 100, self.W_SCREEN - 100, self.H_SCREEN - 200, PanelStyles.PANEL_STYLE_EMPTY)
 
-		ltCivicOptions = range (gc.getNumCivicOptionInfos()) - 1
+		ltCivicOptions = range (gc.getNumCivicOptionInfos() - 1)
 
 		# loop through all players and display leaderheads
 		# Their leaderheads		
@@ -537,7 +537,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		iOutsideGap = 6
 		iInsideGap = 10
 		iBetweenGap = iOutsideGap - 2
-		iHeaderHeight = 32
+		iHeaderHeight = RIUIScale.scaleUp(32)
 
 		# Header
 		headerBackgroundPanelName = self.getNextWidgetName()
@@ -556,36 +556,48 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		iHeight = iHeaderHeight
 		screen.addPanel(headerPanelName, "", "", False, True, iLeft, iTop, iWidth, iHeight, PanelStyles.PANEL_STYLE_EMPTY)
 
-		iOffset = 0
 
 		if FavoriteCivicDetector.isDetectionNecessary():
 			fcHeaderText = BugUtil.getPlainText("TXT_KEY_FOREIGN_ADVISOR_POSSIBLE_FAV_CIVICS")
 		else:
 			fcHeaderText = BugUtil.getPlainText("TXT_KEY_PEDIA_FAV_CIVIC")
 			
-		if self.areThereCommunists():
-			comHeaderText = BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_KOMINTERN")
-		else:
-			comHeaderText = ""
+		comHeaderText = BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_KOMINTERN")
 		
-		for headerText in (BugUtil.getPlainText("TXT_KEY_FOREIGN_ADVISOR_ABBR_LEADER"),
+		self.calcInfoColumns(iWidth)
+		iHdrTextY = (iHeaderHeight - RIUIScale.scaleUp(18)) / 2
+		if self.areThereCommunists():
+			aHeaderText = (BugUtil.getPlainText("TXT_KEY_FOREIGN_ADVISOR_ABBR_LEADER"),
 						   BugUtil.getPlainText("TXT_KEY_FOREIGN_ADVISOR_ABBR_ATTITUDE"),
-						   u"%c" %(CyGame().getSymbolID(FontSymbols.RELIGION_CHAR)), 
-						   u"%c" %(CyGame().getSymbolID(FontSymbols.TRADE_CHAR)),
-						   u"%c%c" %(CyGame().getSymbolID(FontSymbols.TRADE_CHAR),gc.getYieldInfo(YieldTypes.YIELD_COMMERCE).getChar()),
+						   u"%c" % (CyGame().getSymbolID(FontSymbols.RELIGION_CHAR)),
+						   u"%c" % (CyGame().getSymbolID(FontSymbols.TRADE_CHAR)),
+						   u"%c%c" % (CyGame().getSymbolID(FontSymbols.TRADE_CHAR), gc.getYieldInfo(YieldTypes.YIELD_COMMERCE).getChar()),
 						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_GOVERNMENT"),
 						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_LEGAL"),
 						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_LABOR"),
 						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_ECONOMY"),
 						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_RELIGION"),
-						   "",
-						   fcHeaderText,
-						   "",
-						   comHeaderText):
+						   fcHeaderText, comHeaderText)
+			aHeaderCol = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13)						   
+		else:
+			aHeaderText = (BugUtil.getPlainText("TXT_KEY_FOREIGN_ADVISOR_ABBR_LEADER"),
+						   BugUtil.getPlainText("TXT_KEY_FOREIGN_ADVISOR_ABBR_ATTITUDE"),
+						   u"%c" % (CyGame().getSymbolID(FontSymbols.RELIGION_CHAR)),
+						   u"%c" % (CyGame().getSymbolID(FontSymbols.TRADE_CHAR)),
+						   u"%c%c" % (CyGame().getSymbolID(FontSymbols.TRADE_CHAR), gc.getYieldInfo(YieldTypes.YIELD_COMMERCE).getChar()),
+						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_GOVERNMENT"),
+						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_LEGAL"),
+						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_LABOR"),
+						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_ECONOMY"),
+						   BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_RELIGION"),
+						   fcHeaderText)			
+			aHeaderCol = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11)
+		for i in range(len(aHeaderText)):
+			if aHeaderText[i] == "":
+				continue
 			itemName = self.getNextWidgetName()
-			screen.attachTextGFC(headerPanelName, itemName, headerText, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setTextAt(itemName, headerPanelName, aHeaderText[i], CvUtil.FONT_CENTER_JUSTIFY, self.aInfoColX[i], iHdrTextY, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
-			iOffset = iOffset + 65
 
 		# Main
 		mainBackgroundPanelName = self.getNextWidgetName()
@@ -624,166 +636,187 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		for iLoopPlayer in lUnknownPlayers:
 			self.drawInfoRow(screen, mainPanelName, iLoopPlayer, PanelStyles.PANEL_STYLE_OUT)
 
+	def calcInfoColumns(self, iAvailW):
+		# MOD - RI - UI scaling: per-column widths (Normal baseline px) - the header and every row read
+		# these so columns cannot desync. Cols: 0 leader,1 attitude,2 religion,3 trade routes,4 trade
+		# yield,5-9 civics,10 gap,11 favourite,12 gap,13 komintern. Widths scale up for Large/XL fonts,
+		# then STRETCH to fill iAvailW so the grid uses the whole panel. Icon size + spacing follow the
+		# ROW HEIGHT (which tracks vertical resolution), not the font. Tune aBaseW / the 42 row base here.
+		if self.areThereCommunists():
+			aBaseW = (52, 58, 58, 46, 60, 52, 52, 52, 52, 52, 22, 64, 22, 52)
+		else:
+			aBaseW = (52, 58, 58, 46, 60, 52, 52, 52, 52, 52, 22, 64)
+		iLeft = RIUIScale.scaleUp(6)
+		aW = [RIUIScale.scaleUp(w) for w in aBaseW]
+		iTotal = iLeft + sum(aW)
+		fStretch = 1.0
+		if iTotal > 0:
+			fStretch = float(iAvailW) / iTotal
+			if fStretch > 1.6:
+				fStretch = 1.6
+			aW = [int(round(w * fStretch)) for w in aW]
+			iLeft = int(round(iLeft * fStretch))
+		self.aInfoColW = aW
+		self.aInfoColX = []
+		x = iLeft
+		for w in aW:
+			self.aInfoColX.append(x)
+			x = x + w
+		# Row height (=> icon size) tracks vertical room, not the font: short at min resolution, taller
+		# at high res. Icons fill the row, bounded by the civic column so they never overflow their cell.
+		fRes = self.H_SCREEN / 720.0
+		if fRes < 1.0:
+			fRes = 1.0
+		if fRes > 1.5:
+			fRes = 1.5
+		self.iInfoRowH = int(round(RIUIScale.scaleUp(42) * fRes))
+		self.iInfoIcon = min(self.iInfoRowH - RIUIScale.scaleUp(4), self.aInfoColW[5] - RIUIScale.scaleUp(6), 64)
+
+	def infoColCentre(self, iCol):
+		return self.aInfoColX[iCol] + self.aInfoColW[iCol] / 2
+
+	def infoIconX(self, iCol):
+		return self.aInfoColX[iCol] + self.aInfoColW[iCol] / 2 - self.iInfoIcon
+
 	def drawInfoRow (self, screen, mainPanelName, iLoopPlayer, ePanelStyle):
 		objLoopPlayer = gc.getPlayer(iLoopPlayer)
 		iLoopTeam = objLoopPlayer.getTeam()
-		objLoopTeam = gc.getTeam(iLoopTeam)
 		bIsActivePlayer = (iLoopPlayer == self.iActiveLeader)
-		if (objLoopPlayer.isAlive()
-			#and (self.objActiveTeam.isHasMet(iLoopTeam) or gc.getGame().isDebugMode())
-			and not objLoopPlayer.isBarbarian()
-			and not objLoopPlayer.isMinorCiv()):
-			
-			objLeaderHead = gc.getLeaderHeadInfo (objLoopPlayer.getLeaderType())
-			objAttitude = AttitudeUtil.Attitude(iLoopPlayer, self.iActiveLeader)
+		if not (objLoopPlayer.isAlive() and not objLoopPlayer.isBarbarian() and not objLoopPlayer.isMinorCiv()):
+			return
 
-			# Player panel
-			playerPanelName = self.getNextWidgetName()
-			szPlayerLabel = "" # objLoopPlayer.getName()
-			screen.attachPanel(mainPanelName, playerPanelName, szPlayerLabel, "", False, True, ePanelStyle)
+		objLeaderHead = gc.getLeaderHeadInfo(objLoopPlayer.getLeaderType())
+		objAttitude = AttitudeUtil.Attitude(iLoopPlayer, self.iActiveLeader)
 
-			# Panels always created but essentially blank if unmet
-			itemName = self.getNextWidgetName()
-			if (not self.objActiveTeam.isHasMet(iLoopTeam) and not gc.getGame().isDebugMode()):
-				screen.attachImageButton(playerPanelName, itemName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_RANDOM_LEADER").getPath(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
-				return
-			else:
-				screen.attachImageButton(playerPanelName, itemName, objLeaderHead.getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader, False)
-			#screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
-					
-			infoPanelName = self.getNextWidgetName()
-			screen.attachPanel(playerPanelName, infoPanelName, "", "", False, False, PanelStyles.PANEL_STYLE_EMPTY)
+		# MOD - RI - UI scaling: one row panel; every cell placed at a fixed, scaled column X (see
+		# calcInfoColumns). Replaces the hand-tuned attach-flow that only lined up at Normal font.
+		playerPanelName = self.getNextWidgetName()
+		# bVerticalLayout=True: a horizontal-layout panel FLOWS image children along X (drift); a vertical
+		# one honors absolute X+Y for addDDSGFCAt/setTextAt (as PyTechGraph does). We place every cell by
+		# explicit coordinate, so we want the non-flowing (vertical) layout.
+		screen.attachPanel(mainPanelName, playerPanelName, "", "", True, True, ePanelStyle)
 
-			# Attitude
-			itemName = self.getNextWidgetName()
+		iIcon  = self.iInfoIcon
+		iIconY = self.iInfoRowH - iIcon + 40 - RIUIScale.scaleUp(40)
+		iTextY = (self.iInfoRowH - RIUIScale.scaleUp(18)) / 2
+		relWidget = BugDll.widgetVersion(2, "WIDGET_LEADERHEAD_RELATIONS", iLoopPlayer, self.iActiveLeader, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader)
+
+		# Leader (col 0) - blank random-leader button if unmet
+		itemName = self.getNextWidgetName()
+		if (not self.objActiveTeam.isHasMet(iLoopTeam) and not gc.getGame().isDebugMode()):
+			screen.addDDSGFCAt(itemName, playerPanelName, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_RANDOM_LEADER").getPath(), self.aInfoColX[0], iIconY, iIcon, iIcon, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
+			return
+		screen.addDDSGFCAt(itemName, playerPanelName, objLeaderHead.getButton(), self.aInfoColX[0], iIconY, iIcon, iIcon, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader, False)
+
+		# Attitude (col 1)
+		itemName = self.getNextWidgetName()
+		if (not bIsActivePlayer):
+			szAttStr = "<font=2>" + objAttitude.getText(True, True, False, False) + "</font>"
+		else:
+			szAttStr = ""
+		screen.setTextAt(itemName, playerPanelName, szAttStr, CvUtil.FONT_CENTER_JUSTIFY, self.aInfoColX[1], iTextY, -0.1, FontTypes.GAME_FONT, *relWidget)
+		if bIsActivePlayer:
+			screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
+
+		# Religion (col 2)
+		szPlayerReligion = ""
+		nReligion = objLoopPlayer.getStateReligion()
+		if (nReligion != -1):
+			objReligion = gc.getReligionInfo(nReligion)
+			if (objLoopPlayer.hasHolyCity(nReligion)):
+				szPlayerReligion = u"%c" % (objReligion.getHolyCityChar())
+			elif objReligion:
+				szPlayerReligion = u"%c" % (objReligion.getChar())
 			if (not bIsActivePlayer):
-				szAttStr = "<font=2>" + objAttitude.getText(True, True, False, False) + "</font>"
-			else:
-				szAttStr = ""
-			screen.attachTextGFC(infoPanelName, itemName, szAttStr, FontTypes.GAME_FONT, 
-								*BugDll.widgetVersion(2, "WIDGET_LEADERHEAD_RELATIONS", iLoopPlayer, self.iActiveLeader, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader))
-			# Disable the widget if this is active player since it's a blank string.
-			if bIsActivePlayer:
-				screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
-
-			# Religion
-			itemName = self.getNextWidgetName()
-			nReligion = objLoopPlayer.getStateReligion()
-			if (nReligion != -1):
-				objReligion = gc.getReligionInfo (nReligion)
-
-				if (objLoopPlayer.hasHolyCity (nReligion)):
-					szPlayerReligion = u"%c" %(objReligion.getHolyCityChar())
-				elif objReligion:
-					szPlayerReligion = u"%c" %(objReligion.getChar())
-
-				if (not bIsActivePlayer):
-					iDiploModifier = 0
-					if (nReligion == self.objActiveLeader.getStateReligion()):
-						iDiploModifier = objAttitude.getModifier("TXT_KEY_MISC_ATTITUDE_SAME_RELIGION")
+				if (nReligion == self.objActiveLeader.getStateReligion()):
+					iDiploModifier = objAttitude.getModifier("TXT_KEY_MISC_ATTITUDE_SAME_RELIGION")
+				else:
+					iDiploModifier = objAttitude.getModifier("TXT_KEY_MISC_ATTITUDE_DIFFERENT_RELIGION")
+				if (iDiploModifier):
+					if (iDiploModifier > 0):
+						szColor = "COLOR_GREEN"
 					else:
-						iDiploModifier = objAttitude.getModifier("TXT_KEY_MISC_ATTITUDE_DIFFERENT_RELIGION")
+						szColor = "COLOR_RED"
+					szPlayerReligion = localText.changeTextColor(szPlayerReligion + " [%+d]" % (iDiploModifier), gc.getInfoTypeForString(szColor))
+			szPlayerReligion = "<font=2>" + szPlayerReligion + "</font>"
+		itemName = self.getNextWidgetName()
+		screen.setTextAt(itemName, playerPanelName, szPlayerReligion, CvUtil.FONT_CENTER_JUSTIFY, self.aInfoColX[2], iTextY, -0.1, FontTypes.GAME_FONT, *relWidget)
+		if bIsActivePlayer:
+			screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
+
+		# Trade (col 3 routes, col 4 yield)
+		if (bIsActivePlayer or objLoopPlayer.canHaveTradeRoutesWith(self.iActiveLeader)):
+			(iTradeCommerce, iTradeRoutes) = self.calculateTrade(self.iActiveLeader, iLoopPlayer)
+			if TradeUtil.isFractionalTrade():
+				iTradeCommerce //= 100
+			szTradeYield  = u"%d %c" % (iTradeCommerce, gc.getYieldInfo(YieldTypes.YIELD_COMMERCE).getChar())
+			szTradeRoutes = u"%d" % (iTradeRoutes)
+		else:
+			szTradeYield  = u"-"
+			szTradeRoutes = u"-"
+		tradeWidget = BugDll.widget("WIDGET_TRADE_ROUTES", self.iActiveLeader, iLoopPlayer)
+		itemName = self.getNextWidgetName()
+		screen.setTextAt(itemName, playerPanelName, szTradeRoutes, CvUtil.FONT_CENTER_JUSTIFY, self.aInfoColX[3], iTextY, -0.1, FontTypes.GAME_FONT, *tradeWidget)
+		if not BugDll.isPresent():
+			screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
+		itemName = self.getNextWidgetName()
+		screen.setTextAt(itemName, playerPanelName, szTradeYield, CvUtil.FONT_CENTER_JUSTIFY, self.aInfoColX[4], iTextY, -0.1, FontTypes.GAME_FONT, *tradeWidget)
+		if not BugDll.isPresent():
+			screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
+
+		# Civics (cols 5-9)
+		bComintern = false
+		iCol = 5
+		for nCivicOption in range(gc.getNumCivicOptionInfos() - 1):
+			nCivic = objLoopPlayer.getCivics(nCivicOption)
+			if (gc.getCivicInfo(nCivic).isAffectedByAspects()): bComintern = true
+			buttonName = self.getNextWidgetName()
+			# TEST: render the icon via setTextAt image markup (the only call that provably aligns here)
+			screen.setTextAt(buttonName, playerPanelName, "<img=%s size=%d></img>" % (gc.getCivicInfo(nCivic).getButton().replace(" ", "_"), iIcon), CvUtil.FONT_CENTER_JUSTIFY, self.aInfoColX[iCol], iIconY, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nCivic, 1)
+			iCol = iCol + 1
+
+		# Favourite civic (col 11) - variable count flows right from the column
+		iFavX = self.aInfoColX[11]
+		iFavStep = iIcon + RIUIScale.scaleUp(6)
+		if (not bIsActivePlayer):
+			nFavoriteCivic = objLeaderHead.getFavoriteCivic()
+			if FavoriteCivicDetector.isDetectionNecessary():
+				objFavorite = FavoriteCivicDetector.getFavoriteCivicInfo(iLoopPlayer)
+				if objFavorite.isKnown():
+					nFavoriteCivic = objFavorite.getFavorite()
+				elif objFavorite.getNumPossibles() > 5:
+					itemName = self.getNextWidgetName()
+					screen.addDDSGFCAt(itemName, playerPanelName, "Art/BUG/QuestionMark.dds", iFavX, iIconY, iIcon, iIcon, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
+					return
+				else:
+					for nFavoriteCivic in objFavorite.getPossibles():
+						itemName = self.getNextWidgetName()
+						screen.addDDSGFCAt(itemName, playerPanelName, gc.getCivicInfo(nFavoriteCivic).getButton(), iFavX, iIconY, iIcon, iIcon, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nFavoriteCivic, 1, False)
+						iFavX = iFavX + iFavStep
+					return
+			if nFavoriteCivic != -1:
+				itemName = self.getNextWidgetName()
+				screen.addDDSGFCAt(itemName, playerPanelName, gc.getCivicInfo(nFavoriteCivic).getButton(), iFavX, iIconY, iIcon, iIcon, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nFavoriteCivic, 1, False)
+				if (self.objActiveLeader.isCivic(nFavoriteCivic)):
+					iDiploModifier = objAttitude.getModifier("TXT_KEY_MISC_ATTITUDE_FAVORITE_CIVIC")
 					if (iDiploModifier):
 						if (iDiploModifier > 0):
 							szColor = "COLOR_GREEN"
 						else:
 							szColor = "COLOR_RED"
-						szPlayerReligion = localText.changeTextColor(szPlayerReligion + " [%+d]" % (iDiploModifier), gc.getInfoTypeForString(szColor))
-				szPlayerReligion = "<font=2>" + szPlayerReligion + "</font>"
-			else:
-				szPlayerReligion = ""
-			
-			screen.attachTextGFC(infoPanelName, itemName, szPlayerReligion, FontTypes.GAME_FONT, 
-								*BugDll.widgetVersion(2, "WIDGET_LEADERHEAD_RELATIONS", iLoopPlayer, self.iActiveLeader, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader))
-			# Disable the widget if this is active player since we don't have diplo info.
-			if bIsActivePlayer:
-				screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
-			
-			# Trade
-			if (bIsActivePlayer or objLoopPlayer.canHaveTradeRoutesWith(self.iActiveLeader)):
-				(iTradeCommerce, iTradeRoutes) = self.calculateTrade (self.iActiveLeader, iLoopPlayer)
-				if TradeUtil.isFractionalTrade():
-					iTradeCommerce //= 100
-				szTradeYield = u"%d %c" % (iTradeCommerce, gc.getYieldInfo(YieldTypes.YIELD_COMMERCE).getChar())
-				szTradeRoutes = u"%d" % (iTradeRoutes)
-			else:
-				szTradeYield = u"-"
-				szTradeRoutes = u"-"
-			itemName = self.getNextWidgetName()
-			screen.attachTextGFC(infoPanelName, itemName, szTradeRoutes, FontTypes.GAME_FONT, 
-								 *BugDll.widget("WIDGET_TRADE_ROUTES", self.iActiveLeader, iLoopPlayer))
-			if not BugDll.isPresent():
-				# Trade has no useful widget so disable hit testing.
-				screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
-			itemName = self.getNextWidgetName()
-			screen.attachTextGFC(infoPanelName, itemName, szTradeYield, FontTypes.GAME_FONT, 
-								 *BugDll.widget("WIDGET_TRADE_ROUTES", self.iActiveLeader, iLoopPlayer))
-			if not BugDll.isPresent():
-				# Trade has no useful widget so disable hit testing.
-				screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
-			
-			# Civics
-			bComintern = false
-			for nCivicOption in range (gc.getNumCivicOptionInfos() - 1):
-				nCivic = objLoopPlayer.getCivics (nCivicOption)
-				if (gc.getCivicInfo(nCivic).isAffectedByAspects()): bComintern = true 
-				buttonName = self.getNextWidgetName()
-				screen.attachImageButton (infoPanelName, buttonName, gc.getCivicInfo (nCivic).getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nCivic, 1, False)
-
-			# Spacer so Favorite Civics aren't right next to current civics
-			screen.attachTextGFC(infoPanelName, "", " ", FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-			
-			# Favorite Civic
-			if (not bIsActivePlayer):
-				nFavoriteCivic = objLeaderHead.getFavoriteCivic()
-				if FavoriteCivicDetector.isDetectionNecessary():
-					objFavorite = FavoriteCivicDetector.getFavoriteCivicInfo(iLoopPlayer)
-					if objFavorite.isKnown():
-						# We know it. Fall through to standard procedure after setting it.
-						nFavoriteCivic = objFavorite.getFavorite()
-					else:
-						iNumPossibles = objFavorite.getNumPossibles()
-						BugUtil.debug("CvExoticForeignAdvisor::drawInfoRows() Number of Guesses: %d" %(iNumPossibles))
-						if iNumPossibles > 5:
-							# Too many possibilities; display question mark
-							screen.attachImageButton (infoPanelName, "", "Art/BUG/QuestionMark.dds", GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
-							return
-						else:
-							# Loop over possibles and display all
-							for nFavoriteCivic in objFavorite.getPossibles():
-								objCivicInfo = gc.getCivicInfo (nFavoriteCivic)
-								screen.attachImageButton (infoPanelName, "", objCivicInfo.getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nFavoriteCivic, 1, False)
-							return
-					
-				if nFavoriteCivic != -1:
-					objCivicInfo = gc.getCivicInfo (nFavoriteCivic)
-					screen.attachImageButton (infoPanelName, "", objCivicInfo.getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nFavoriteCivic, 1, False)
-					if (self.objActiveLeader.isCivic (nFavoriteCivic)):
-						iDiploModifier = objAttitude.getModifier("TXT_KEY_MISC_ATTITUDE_FAVORITE_CIVIC")
-						if (iDiploModifier):
-							if (iDiploModifier > 0):
-								szColor = "COLOR_GREEN"
-							else:
-								szColor = "COLOR_RED"
-							szDiplo = "<font=2>" + localText.changeTextColor(" [%+d]" % (iDiploModifier), gc.getInfoTypeForString(szColor)) + "</font>"
-						else:
-							szDiplo = ""
+						szDiplo = "<font=2>" + localText.changeTextColor(" [%+d]" % (iDiploModifier), gc.getInfoTypeForString(szColor)) + "</font>"
 						itemName = self.getNextWidgetName()
-						screen.attachTextGFC(infoPanelName, itemName, szDiplo, FontTypes.GAME_FONT, 
-								*BugDll.widgetVersion(2, "WIDGET_LEADERHEAD_RELATIONS", iLoopPlayer, self.iActiveLeader, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader))
-						#screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
-			else:
-				screen.attachImageButton (infoPanelName, "", "Art/BUG/QuestionMark.dds", GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
-						
-			# Comintern Doctrine if applicable
-			if (bComintern == true):
-				screen.attachTextGFC(infoPanelName, "", " ", FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)	
-				nComCivic = objLoopPlayer.getCivics (gc.getNumCivicOptionInfos() - 1)
-				
-				objCivicInfo = gc.getCivicInfo (nComCivic)
-				screen.attachImageButton (infoPanelName, "", objCivicInfo.getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nComCivic, 1, False)			
-				
+						screen.setTextAt(itemName, playerPanelName, szDiplo, CvUtil.FONT_LEFT_JUSTIFY, iFavX + iIcon, iTextY, -0.1, FontTypes.GAME_FONT, *relWidget)
+		else:
+			itemName = self.getNextWidgetName()
+			screen.addDDSGFCAt(itemName, playerPanelName, "Art/BUG/QuestionMark.dds", iFavX, iIconY, iIcon, iIcon, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
 
+		# Komintern (col 13)
+		if self.areThereCommunists():
+			if (bComintern == true):
+				nComCivic = objLoopPlayer.getCivics(gc.getNumCivicOptionInfos() - 1)
+				itemName = self.getNextWidgetName()
+				screen.addDDSGFCAt(itemName, playerPanelName, gc.getCivicInfo(nComCivic).getButton(), self.aInfoColX[13], iIconY, iIcon, iIcon, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nComCivic, 1, False)
 	def calculateTrade (self, nPlayer, nTradePartner):
 		# Trade status...
 		iDomesticYield, iDomesticCount, iForeignYield, iForeignCount = TradeUtil.calculateTradeRoutes(nPlayer, nTradePartner)

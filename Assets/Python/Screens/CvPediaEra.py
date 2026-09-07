@@ -3,6 +3,7 @@
 from CvPythonExtensions import *
 import CvUtil
 import CvPediaPage
+import RIUIScale
 
 # globals
 gc = CyGlobalContext()
@@ -34,7 +35,7 @@ class CvPediaEra(CvPediaPage.CvPediaPage):
 		self.calculateTitleLayout()
 		
 		self.EFFECTS_PANEL_Y = self.PAGE_CONTENT_Y
-		self.EFFECTS_PANEL_H = 100
+		self.EFFECTS_PANEL_H = 50 + RIUIScale.scaleUp(50)
 		
 		self.ERA_GRAPHIC_Y = self.EFFECTS_PANEL_Y + self.EFFECTS_PANEL_H + self.main.COMMON_MARGIN_H
 		self.ERA_GRAPHIC_H = self.main.PAGE_AREA_Y + self.main.PAGE_AREA_H - self.ERA_GRAPHIC_Y

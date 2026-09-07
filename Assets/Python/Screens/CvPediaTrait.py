@@ -3,6 +3,7 @@
 from CvPythonExtensions import *
 import CvUtil
 import CvPediaPage
+import RIUIScale
 
 # globals
 gc = CyGlobalContext()
@@ -49,14 +50,14 @@ class CvPediaTrait(CvPediaPage.CvPediaPage):
 		
 		self.LEADER_ICON_SIZE = 46
 		
-		self.LEADERS_PLAYABLE_LABEL_W = 120
+		self.LEADERS_PLAYABLE_LABEL_W = RIUIScale.scaleUp(120)
 		self.LEADERS_PLAYABLE_LABEL_X = self.LEADERS_PANEL_X + self.LEADERS_PANEL_W - self.LEADERS_PLAYABLE_LABEL_W
 		self.LEADERS_PLAYABLE_LABEL_Y = self.LEADERS_PANEL_Y + 2
 		
 		self.LEADERS_PLAYABLE_CHECKBOX_W = 24
 		self.LEADERS_PLAYABLE_CHECKBOX_H = 24
 		self.LEADERS_PLAYABLE_CHECKBOX_X = self.LEADERS_PLAYABLE_LABEL_X - self.LEADERS_PLAYABLE_CHECKBOX_W
-		self.LEADERS_PLAYABLE_CHECKBOX_Y = self.LEADERS_PLAYABLE_LABEL_Y + 1
+		self.LEADERS_PLAYABLE_CHECKBOX_Y = self.LEADERS_PLAYABLE_LABEL_Y + 1 + RIUIScale.scaleUp(15) - 15
 		
 		self.calculateTwoColumnLayout(0, 50, 0, 50)
 		

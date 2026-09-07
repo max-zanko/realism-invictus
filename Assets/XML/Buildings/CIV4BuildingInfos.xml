@@ -30224,7 +30224,7 @@
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
-			<ObsoleteBuildingClass>BUILDINGCLASS_GAS_PLANT</ObsoleteBuildingClass>
+			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
@@ -30249,6 +30249,7 @@
 			<bPower>0</bPower>
 			<bDirtyPower>1</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
+			<bPowerPlant>1</bPowerPlant>
 			<DiploVoteType>NONE</DiploVoteType>
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>
@@ -30450,6 +30451,7 @@
 			<bPower>1</bPower>
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
+			<bPowerPlant>1</bPowerPlant>
 			<DiploVoteType>NONE</DiploVoteType>
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>
@@ -30668,6 +30670,7 @@
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
 			<bCleanPower>1</bCleanPower>
+			<bPowerPlant>1</bPowerPlant>
 			<DiploVoteType>NONE</DiploVoteType>
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>
@@ -30839,7 +30842,7 @@
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
-			<ObsoleteBuildingClass>BUILDINGCLASS_SOLAR_PLANT</ObsoleteBuildingClass>
+			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
@@ -30871,6 +30874,7 @@
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
 			<bCleanPower>1</bCleanPower>
+			<bPowerPlant>1</bPowerPlant>
 			<DiploVoteType>NONE</DiploVoteType>
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>
@@ -62629,7 +62633,7 @@
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
-			<ObsoleteBuildingClass>BUILDINGCLASS_SOLAR_PLANT</ObsoleteBuildingClass>
+			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
@@ -62660,6 +62664,7 @@
 			<bPower>0</bPower>
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
+			<bPowerPlant>1</bPowerPlant>
 			<DiploVoteType>NONE</DiploVoteType>
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>
@@ -62836,7 +62841,7 @@
 			<GlobalCorporationCommerce>NONE</GlobalCorporationCommerce>
 			<FreeStartEra>NONE</FreeStartEra>
 			<MaxStartEra>NONE</MaxStartEra>
-			<ObsoleteBuildingClass>BUILDINGCLASS_HYDRO_PLANT</ObsoleteBuildingClass>
+			<ObsoleteBuildingClass>NONE</ObsoleteBuildingClass>
 			<ObsoleteTech>NONE</ObsoleteTech>
 			<DiscontinueTech>NONE</DiscontinueTech>
 			<ProductionTraits/>
@@ -62862,6 +62867,7 @@
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
 			<bCleanPower>1</bCleanPower>
+			<bPowerPlant>1</bPowerPlant>
 			<DiploVoteType>NONE</DiploVoteType>
 			<bForceTeamVoteEligible>0</bForceTeamVoteEligible>
 			<bCapital>0</bCapital>

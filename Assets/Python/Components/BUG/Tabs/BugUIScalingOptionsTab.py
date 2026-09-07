@@ -66,3 +66,12 @@ class BugUIScalingOptionsTab(BugOptionsTab.BugOptionsTab):
 		self.addNarrowTextEdit(screen, left, mid, "MainInterface__PlotHelpWidth")
 		self.addNarrowTextEdit(screen, left, mid, "MainInterface__PlotHelpMaxIndividualUnits")
 		screen.setLayoutFlag(right, "LAYOUT_SIZE_HPREFERREDEXPANDING")
+
+		# ===== Icon sizes =====
+		# Python-only int lists read in CvMainInterface (pixels 32/48/64). Apply on the next interface
+		# rebuild (reopen a menu / next turn), not live.
+		self.addSpacer(screen, column, "RIUISCALE_IconSp")
+		self.addLabel(screen, column, "RIUISCALE_HdrIcon", "Icon sizes:")
+		ia, ib = self.addTwoColumnLayout(screen, column, "RIUISCALE_IconC")
+		self.addTextDropdown(screen, ia, ib, "RIUISCALE__TechIconSize")
+		self.addTextDropdown(screen, ia, ib, "RIUISCALE__PlotIconSize")

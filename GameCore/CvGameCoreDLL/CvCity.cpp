@@ -2188,6 +2188,15 @@ bool CvCity::isDisabledBuilding(BuildingTypes eIndex, bool bIgnorePower, bool bI
 	}
 	// MOD - END - Holy City Migration
 
+	// MOD - START - RI - Exclusive power plants
+	// Kept last: getActivePowerPlant() reads getBuildingDisablementCount() directly
+	// rather than calling back into this function.
+	if (isSupersededPowerPlant(eIndex))
+	{
+		return true;
+	}
+	// MOD - END - RI - Exclusive power plants
+
 	return (getBuildingDisablementCount(eIndex) > 0);
 }
 // MOD - END - Building Disablement
@@ -4385,6 +4394,15 @@ void CvCity::processBonus(BonusTypes eBonus, int iChange)
 	changePowerCount((getBonusPower(eBonus, true) * iChange), true);
 	changePowerCount((getBonusPower(eBonus, false) * iChange), false);
 	changeCleanPowerCount(getBonusCleanPower(eBonus) * iChange);
+
+	// MOD - START - RI - Exclusive power plants
+	// Connecting or losing a bonus can change which plants are able to supply power,
+	// and hence which one should be active. This must run AFTER the power deltas
+	// above: those are computed from getBonusPower(), which reads getNumActiveBuilding(),
+	// so re-deciding activation first would make a disconnect subtract nothing and
+	// strand the count.
+	updatePowerPlantBuildings();
+	// MOD - END - RI - Exclusive power plants
 
 	// MOD - START - Advanced Yield and Commerce Effects
 	/*
@@ -8078,6 +8096,224 @@ void CvCity::updatePowerBuildings()
 // MOD - END - Advanced Building Prerequisites (Power)
 
 
+// MOD - START - RI - Exclusive power plants
+// True if this plant would actually supply power to this city right now. A plant
+// gated on a PowerBonus supplies nothing while that bonus is disconnected.
+bool CvCity::isPowerPlantSupplying(BuildingTypes eBuilding) const
+{
+	FAssertMsg(eBuilding >= 0, "eBuilding expected to be >= 0");
+	FAssertMsg(eBuilding < GC.getNumBuildingInfos(), "eBuilding expected to be < GC.getNumBuildingInfos()");
+
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+
+	if (kBuilding.getPowerBonus() != NO_BONUS)
+	{
+		return hasBonus((BonusTypes)kBuilding.getPowerBonus());
+	}
+
+	return (kBuilding.isPower() || kBuilding.isCleanPower());
+}
+
+
+// Health cost of running this plant, on the mod's own good/bad health scale.
+// Used only to break ties between plants acquired on the same turn - i.e. the
+// buildings that survived a city capture, which setNumRealBuildingTimed all
+// stamps with the capture turn.
+int CvCity::getPowerPlantUnhealth(BuildingTypes eBuilding) const
+{
+	FAssertMsg(eBuilding >= 0, "eBuilding expected to be >= 0");
+	FAssertMsg(eBuilding < GC.getNumBuildingInfos(), "eBuilding expected to be < GC.getNumBuildingInfos()");
+
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+
+	int iUnhealth = 0;
+
+	// Non-clean power costs the city POWER_HEALTH_CHANGE as a whole
+	bool bSuppliesDirtyPower = (kBuilding.isPower()
+		|| (kBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kBuilding.getPowerBonus())))
+		&& !kBuilding.isCleanPower();
+
+	if (bSuppliesDirtyPower)
+	{
+		iUnhealth -= GC.getDefineINT("POWER_HEALTH_CHANGE");
+	}
+
+	// The plant's own health, and its contribution to epidemic risk
+	// (/10 matches the scale used by getAdditionalEpidemicModifierByBuilding)
+	iUnhealth -= kBuilding.getHealth();
+	iUnhealth += kBuilding.getEpidemicModifier() / 10;
+
+	// Meltdown risk ranks a nuclear plant below the other clean plants
+	if (kBuilding.getNukeExplosionRand() > 0)
+	{
+		iUnhealth++;
+	}
+
+	return iUnhealth;
+}
+
+
+// The single power plant that is allowed to be active in this city:
+//   1. a plant that can supply power beats one that cannot
+//   2. then the most recently acquired plant (a player-built swap wins)
+//   3. then the least unhealthy plant (the city-acquisition tie)
+//   4. then the lowest building class index (the loop keeps the incumbent)
+// Note: deliberately avoids isDisabledBuilding(), which calls back into
+// isSupersededPowerPlant() and hence into this function. No power plant carries
+// any of the flag-based disablement reasons (isInactiveWithout*, HolyCity), so
+// testing obsolescence and the explicit disablement counter here is sufficient.
+BuildingTypes CvCity::getActivePowerPlant() const
+{
+	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
+
+	BuildingTypes eBest = NO_BUILDING;
+	bool bBestSupplying = false;
+	int iBestTurn = MIN_INT;
+	int iBestUnhealth = MAX_INT;
+
+	for (int iMem = 0; iMem < GC.getNumPowerPlantBuildingClasses(); iMem++)
+	{
+		BuildingTypes eLoopBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings(GC.getPowerPlantBuildingClasses(iMem));
+
+		if (eLoopBuilding == NO_BUILDING || getNumBuilding(eLoopBuilding) <= 0)
+		{
+			continue;
+		}
+
+		if (isObsoleteBuilding(eLoopBuilding) || getBuildingDisablementCount(eLoopBuilding) > 0)
+		{
+			continue;
+		}
+
+		bool bSupplying = isPowerPlantSupplying(eLoopBuilding);
+		int iTurn = getBuildingOriginalTurn(eLoopBuilding);
+		int iUnhealth = getPowerPlantUnhealth(eLoopBuilding);
+
+		bool bBetter;
+		if (eBest == NO_BUILDING)
+		{
+			bBetter = true;
+		}
+		else if (bSupplying != bBestSupplying)
+		{
+			bBetter = bSupplying;
+		}
+		else if (iTurn != iBestTurn)
+		{
+			bBetter = (iTurn > iBestTurn);
+		}
+		else
+		{
+			bBetter = (iUnhealth < iBestUnhealth);
+		}
+
+		if (bBetter)
+		{
+			eBest = eLoopBuilding;
+			bBestSupplying = bSupplying;
+			iBestTurn = iTurn;
+			iBestUnhealth = iUnhealth;
+		}
+	}
+
+	return eBest;
+}
+
+
+bool CvCity::isSupersededPowerPlant(BuildingTypes eIndex) const
+{
+	FAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
+	FAssertMsg(eIndex < GC.getNumBuildingInfos(), "eIndex expected to be < GC.getNumBuildingInfos()");
+
+	if (!GC.getBuildingInfo(eIndex).isPowerPlant())
+	{
+		return false;
+	}
+
+	BuildingTypes eActive = getActivePowerPlant();
+	return (eActive != NO_BUILDING && eActive != eIndex);
+}
+
+
+void CvCity::updatePowerPlantBuildings()
+{
+	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
+
+	for (int iMem = 0; iMem < GC.getNumPowerPlantBuildingClasses(); iMem++)
+	{
+		BuildingTypes eLoopBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings(GC.getPowerPlantBuildingClasses(iMem));
+
+		if (eLoopBuilding != NO_BUILDING)
+		{
+			updateNumActiveBuilding(eLoopBuilding);
+		}
+	}
+}
+
+
+// Buildings that adding eBuilding would deactivate: its static replacement chain,
+// plus - for a power plant that would take over - every other plant currently
+// active in this city. Fills a caller-supplied array so the projection helpers
+// (getAdditional*ByBuilding, called per candidate building by the AI) allocate
+// nothing. Returns the number written.
+int CvCity::getBuildingsDeactivatedBy(BuildingTypes eBuilding, BuildingTypes* aeBuildings, int iMaxBuildings) const
+{
+	FAssertMsg(eBuilding >= 0, "eBuilding expected to be >= 0");
+	FAssertMsg(eBuilding < GC.getNumBuildingInfos(), "eBuilding expected to be < GC.getNumBuildingInfos()");
+
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	const CvBuildingClassInfo& kBuildingClass = GC.getBuildingClassInfo((BuildingClassTypes)kBuilding.getBuildingClassType());
+
+	int iNum = 0;
+
+	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings() && iNum < iMaxBuildings; iRep++)
+	{
+		aeBuildings[iNum++] = (BuildingTypes)kBuildingClass.getReplacedBuildings(iRep);
+	}
+
+	if (kBuilding.isPowerPlant())
+	{
+		const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
+
+		for (int iMem = 0; iMem < GC.getNumPowerPlantBuildingClasses() && iNum < iMaxBuildings; iMem++)
+		{
+			BuildingTypes eLoopBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings(GC.getPowerPlantBuildingClasses(iMem));
+
+			if (eLoopBuilding == NO_BUILDING || eLoopBuilding == eBuilding || getNumActiveBuilding(eLoopBuilding) <= 0)
+			{
+				continue;
+			}
+
+			// The new plant only takes over if it would rank ahead of the incumbent
+			if (!isPowerPlantSupplying(eBuilding) && isPowerPlantSupplying(eLoopBuilding))
+			{
+				continue;
+			}
+
+			bool bDuplicate = false;
+			for (int iI = 0; iI < iNum; iI++)
+			{
+				if (aeBuildings[iI] == eLoopBuilding)
+				{
+					bDuplicate = true;
+					break;
+				}
+			}
+
+			if (!bDuplicate)
+			{
+				aeBuildings[iNum++] = eLoopBuilding;
+			}
+		}
+	}
+
+	FAssertMsg(iNum < iMaxBuildings, "MAX_DEACTIVATED_BUILDINGS is too small");
+
+	return iNum;
+}
+// MOD - END - RI - Exclusive power plants
+
+
 int CvCity::getBonusGoodHealth() const
 {
 	return m_iBonusGoodHealth;
@@ -8294,7 +8530,6 @@ int CvCity::getAdditionalHappinessByBuilding(BuildingTypes eBuilding, int& iGood
 
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
-	const CvBuildingClassInfo& kBuildingClass = GC.getBuildingClassInfo(eBuildingClass);
 
 	int iStarting = iGood - iBad;
 	int iStartingBad = iBad;
@@ -8302,9 +8537,16 @@ int CvCity::getAdditionalHappinessByBuilding(BuildingTypes eBuilding, int& iGood
 	int iWarWearinessModifier = kBuilding.getWarWearinessModifier();
 	int iIsNoUnhappinessChange = kBuilding.isNoUnhappiness() ? 1 : 0;
 
-	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings(); iRep++)
+	// MOD - START - RI - Exclusive power plants
+	// Was: a loop over the static replacement chain. getBuildingsDeactivatedBy adds
+	// the power plants this building would supersede, so every projection below
+	// accounts for the plant it replaces.
+	BuildingTypes aeDeactivated[MAX_DEACTIVATED_BUILDINGS];
+	int iNumDeactivated = getBuildingsDeactivatedBy(eBuilding, aeDeactivated, MAX_DEACTIVATED_BUILDINGS);
+	for (int iRep = 0; iRep < iNumDeactivated; iRep++)
 	{
-		BuildingTypes eReplacedBuilding = (BuildingTypes)kBuildingClass.getReplacedBuildings(iRep);
+		BuildingTypes eReplacedBuilding = aeDeactivated[iRep];
+		// MOD - END - RI - Exclusive power plants
 
 		int iNumBuildings = getNumActiveBuilding(eReplacedBuilding);
 		if (iNumBuildings > 0)
@@ -8472,7 +8714,6 @@ int CvCity::getAdditionalHealthByBuilding(BuildingTypes eBuilding, int& iGood, i
 
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
-	const CvBuildingClassInfo& kBuildingClass = GC.getBuildingClassInfo(eBuildingClass);
 
 	int iStarting = iGood - iBad;
 	int iStartingBad = iBad;
@@ -8488,9 +8729,16 @@ int CvCity::getAdditionalHealthByBuilding(BuildingTypes eBuilding, int& iGood, i
 	int iLostBonusGood = 0;
 	int iLostBonusBad = 0;
 
-	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings(); iRep++)
+	// MOD - START - RI - Exclusive power plants
+	// Was: a loop over the static replacement chain. getBuildingsDeactivatedBy adds
+	// the power plants this building would supersede, so every projection below
+	// accounts for the plant it replaces.
+	BuildingTypes aeDeactivated[MAX_DEACTIVATED_BUILDINGS];
+	int iNumDeactivated = getBuildingsDeactivatedBy(eBuilding, aeDeactivated, MAX_DEACTIVATED_BUILDINGS);
+	for (int iRep = 0; iRep < iNumDeactivated; iRep++)
 	{
-		BuildingTypes eReplacedBuilding = (BuildingTypes)kBuildingClass.getReplacedBuildings(iRep);
+		BuildingTypes eReplacedBuilding = aeDeactivated[iRep];
+		// MOD - END - RI - Exclusive power plants
 
 		int iNumBuildings = getNumActiveBuilding(eReplacedBuilding);
 		if (iNumBuildings > 0)
@@ -8676,14 +8924,20 @@ int CvCity::getAdditionalEpidemicModifierByBuilding(BuildingTypes eBuilding, int
 
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
-	const CvBuildingClassInfo& kBuildingClass = GC.getBuildingClassInfo(eBuildingClass);	
 
 	int iStarting = iGood - iBad;
 
 	// MOD - START - Relation Caching
-	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings(); iRep++)
+	// MOD - START - RI - Exclusive power plants
+	// Was: a loop over the static replacement chain. getBuildingsDeactivatedBy adds
+	// the power plants this building would supersede, so every projection below
+	// accounts for the plant it replaces.
+	BuildingTypes aeDeactivated[MAX_DEACTIVATED_BUILDINGS];
+	int iNumDeactivated = getBuildingsDeactivatedBy(eBuilding, aeDeactivated, MAX_DEACTIVATED_BUILDINGS);
+	for (int iRep = 0; iRep < iNumDeactivated; iRep++)
 	{
-		BuildingTypes eReplacedBuilding = (BuildingTypes)kBuildingClass.getReplacedBuildings(iRep);
+		BuildingTypes eReplacedBuilding = aeDeactivated[iRep];
+		// MOD - END - RI - Exclusive power plants
 
 		int iNumBuildings = getNumActiveBuilding(eReplacedBuilding);
 		if (iNumBuildings > 0)
@@ -9444,14 +9698,20 @@ int CvCity::getAdditionalDefenseByBuilding(BuildingTypes eBuilding) const
 
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
-	const CvBuildingClassInfo& kBuildingClass = GC.getBuildingClassInfo(eBuildingClass);
 
 	int iDefenseModifier = kBuilding.getDefenseModifier() + kBuilding.getObsoleteSafeDefenseModifier();
 	int iAllCityDefenseModifier = kBuilding.getAllCityDefenseModifier();
 
-	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings(); iRep++)
+	// MOD - START - RI - Exclusive power plants
+	// Was: a loop over the static replacement chain. getBuildingsDeactivatedBy adds
+	// the power plants this building would supersede, so every projection below
+	// accounts for the plant it replaces.
+	BuildingTypes aeDeactivated[MAX_DEACTIVATED_BUILDINGS];
+	int iNumDeactivated = getBuildingsDeactivatedBy(eBuilding, aeDeactivated, MAX_DEACTIVATED_BUILDINGS);
+	for (int iRep = 0; iRep < iNumDeactivated; iRep++)
 	{
-		BuildingTypes eReplacedBuilding = (BuildingTypes)kBuildingClass.getReplacedBuildings(iRep);
+		BuildingTypes eReplacedBuilding = aeDeactivated[iRep];
+		// MOD - END - RI - Exclusive power plants
 
 		int iNumBuildings = getNumActiveBuilding(eReplacedBuilding);
 		if (iNumBuildings > 0)
@@ -10369,16 +10629,22 @@ int CvCity::getAdditionalBaseYieldRateByBuilding(YieldTypes eIndex, BuildingType
 
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
-	const CvBuildingClassInfo& kBuildingClass = GC.getBuildingClassInfo(eBuildingClass);
 
 	int iExtraRate = 0;
 
 	int iBuildingTradeRouteModifier = kBuilding.getTradeRouteModifier();
 	int iBuildingForeignTradeRouteModifier = kBuilding.getForeignTradeRouteModifier();
 
-	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings(); iRep++)
+	// MOD - START - RI - Exclusive power plants
+	// Was: a loop over the static replacement chain. getBuildingsDeactivatedBy adds
+	// the power plants this building would supersede, so every projection below
+	// accounts for the plant it replaces.
+	BuildingTypes aeDeactivated[MAX_DEACTIVATED_BUILDINGS];
+	int iNumDeactivated = getBuildingsDeactivatedBy(eBuilding, aeDeactivated, MAX_DEACTIVATED_BUILDINGS);
+	for (int iRep = 0; iRep < iNumDeactivated; iRep++)
 	{
-		BuildingTypes eReplacedBuilding = (BuildingTypes)kBuildingClass.getReplacedBuildings(iRep);
+		BuildingTypes eReplacedBuilding = aeDeactivated[iRep];
+		// MOD - END - RI - Exclusive power plants
 
 		int iNumBuildings = getNumActiveBuilding(eReplacedBuilding);
 		if (iNumBuildings > 0)
@@ -10718,7 +10984,6 @@ int CvCity::getAdditionalYieldRateModifierByBuilding(YieldTypes eIndex, Building
 
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
-	const CvBuildingClassInfo& kBuildingClass = GC.getBuildingClassInfo(eBuildingClass);
 
 	int iExtraModifier = 0;
 
@@ -10729,9 +10994,16 @@ int CvCity::getAdditionalYieldRateModifierByBuilding(YieldTypes eIndex, Building
 	int iCleanPowerCountChange = (kBuilding.isCleanPower() && (kBuilding.getPowerBonus() == NO_BONUS || hasBonus((BonusTypes)kBuilding.getPowerBonus()))) ? 1 : 0;
 	int iLostPowerYieldModifier = 0;
 
-	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings(); iRep++)
+	// MOD - START - RI - Exclusive power plants
+	// Was: a loop over the static replacement chain. getBuildingsDeactivatedBy adds
+	// the power plants this building would supersede, so every projection below
+	// accounts for the plant it replaces.
+	BuildingTypes aeDeactivated[MAX_DEACTIVATED_BUILDINGS];
+	int iNumDeactivated = getBuildingsDeactivatedBy(eBuilding, aeDeactivated, MAX_DEACTIVATED_BUILDINGS);
+	for (int iRep = 0; iRep < iNumDeactivated; iRep++)
 	{
-		BuildingTypes eReplacedBuilding = (BuildingTypes)kBuildingClass.getReplacedBuildings(iRep);
+		BuildingTypes eReplacedBuilding = aeDeactivated[iRep];
+		// MOD - END - RI - Exclusive power plants
 
 		int iNumBuildings = getNumActiveBuilding(eReplacedBuilding);
 		if (iNumBuildings > 0)
@@ -11873,7 +12145,6 @@ int CvCity::getAdditionalBaseCommerceRateByBuildingImpl(CommerceTypes eIndex, Bu
 
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
-	const CvBuildingClassInfo& kBuildingClass = GC.getBuildingClassInfo(eBuildingClass);
 
 	int iExtraRate = kBuilding.getObsoleteSafeCommerceChange(eIndex);
 
@@ -11882,9 +12153,16 @@ int CvCity::getAdditionalBaseCommerceRateByBuildingImpl(CommerceTypes eIndex, Bu
 		return iExtraRate;
 	}
 
-	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings(); iRep++)
+	// MOD - START - RI - Exclusive power plants
+	// Was: a loop over the static replacement chain. getBuildingsDeactivatedBy adds
+	// the power plants this building would supersede, so every projection below
+	// accounts for the plant it replaces.
+	BuildingTypes aeDeactivated[MAX_DEACTIVATED_BUILDINGS];
+	int iNumDeactivated = getBuildingsDeactivatedBy(eBuilding, aeDeactivated, MAX_DEACTIVATED_BUILDINGS);
+	for (int iRep = 0; iRep < iNumDeactivated; iRep++)
 	{
-		BuildingTypes eReplacedBuilding = (BuildingTypes)kBuildingClass.getReplacedBuildings(iRep);
+		BuildingTypes eReplacedBuilding = aeDeactivated[iRep];
+		// MOD - END - RI - Exclusive power plants
 
 		int iNumBuildings = getNumActiveBuilding(eReplacedBuilding);
 		if (iNumBuildings > 0)
@@ -12110,13 +12388,19 @@ int CvCity::getAdditionalCommerceRateModifierByBuildingImpl(CommerceTypes eIndex
 
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes)kBuilding.getBuildingClassType();
-	const CvBuildingClassInfo& kBuildingClass = GC.getBuildingClassInfo(eBuildingClass);
 
 	int iExtraModifier = 0;
 
-	for (int iRep = 0; iRep < kBuildingClass.getNumReplacedBuildings(); iRep++)
+	// MOD - START - RI - Exclusive power plants
+	// Was: a loop over the static replacement chain. getBuildingsDeactivatedBy adds
+	// the power plants this building would supersede, so every projection below
+	// accounts for the plant it replaces.
+	BuildingTypes aeDeactivated[MAX_DEACTIVATED_BUILDINGS];
+	int iNumDeactivated = getBuildingsDeactivatedBy(eBuilding, aeDeactivated, MAX_DEACTIVATED_BUILDINGS);
+	for (int iRep = 0; iRep < iNumDeactivated; iRep++)
 	{
-		BuildingTypes eReplacedBuilding = (BuildingTypes)kBuildingClass.getReplacedBuildings(iRep);
+		BuildingTypes eReplacedBuilding = aeDeactivated[iRep];
+		// MOD - END - RI - Exclusive power plants
 
 		int iNumBuildings = getNumActiveBuilding(eReplacedBuilding);
 		if (iNumBuildings > 0)
@@ -14802,6 +15086,14 @@ void CvCity::setNumRealBuildingTimed(BuildingTypes eIndex, int iNewValue, bool b
 			processBuildingExistence(eIndex, getNumBuilding(eIndex) - iOldNumBuilding);
 			updateNumActiveBuilding(eIndex);
 			// MOD - END - Building Activation
+
+			// MOD - START - RI - Exclusive power plants
+			// Gaining or losing a plant re-decides which plant is the active one
+			if (GC.getBuildingInfo(eIndex).isPowerPlant())
+			{
+				updatePowerPlantBuildings();
+			}
+			// MOD - END - RI - Exclusive power plants
 		}
 
 		if (!(GC.getBuildingClassInfo((BuildingClassTypes)(GC.getBuildingInfo(eIndex).getBuildingClassType())).isNoLimit()))

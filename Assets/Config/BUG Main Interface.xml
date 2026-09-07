@@ -121,7 +121,7 @@
 
 			<!-- Field of View -->
 			<option id="FieldOfView" key="Field of View" 
-					type="boolean" default="True" 
+					type="boolean" default="False" 
 					get="isShowFieldOfView" dirtyBit="MiscButtons"/>
 			<option id="FieldOfView_Remember" key="Remember Field of View" 
 					type="boolean" default="True"
@@ -179,6 +179,13 @@
 			<option id="WarIndicators" key="Display War Indicators"
 					type="boolean" default="True"
 					get="isWarIndicators" dirtyBit="MiscButtons"/>
+
+			<!-- MOD - START - RI - advc.004m - Start with resource icons -->
+			<option id="StartWithResourceIcons" key="Start With Resource Icons"
+					type="boolean" default="True"
+					label="Start with resource display"
+					help="When checked, the Resource Display (resource 'bubbles' on the map) is enabled at the start of every new game. Otherwise it starts disabled, as in unmodded Civ4."/>
+			<!-- MOD - END - RI - advc.004m - Start with resource icons -->
 
 			<!-- Sea-border display on minimap -->
 			<list id="MinimapWaterMode" key="Minimap Water Mode"

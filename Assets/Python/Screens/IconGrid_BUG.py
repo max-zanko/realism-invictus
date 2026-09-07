@@ -5,7 +5,7 @@ import ScreenInput
 import CvScreenEnums
 import BugUtil
 import math
-
+import RIUIScale
 
 # globals
 gc = CyGlobalContext()
@@ -110,8 +110,8 @@ class IconGrid_BUG:
 			self.header.append("")
 			self.headerFont.append(3)
 	
-		self.groupTitleHeight = 24
-		self.headerHeight = 24
+		self.groupTitleHeight = RIUIScale.scaleUp(26)
+		self.headerHeight = RIUIScale.scaleUp(26)
 		self.rowHeight = 68
 		self.rowHeaderHeight = 17
 		self.scrollArrowSize = 24
@@ -119,7 +119,7 @@ class IconGrid_BUG:
 		self.scrollSpace = 3
 
 		iTemp = [0, 0, 35, 30, 0]
-		self.iconColWidth = 55 + iTemp[CyGame().getCurrentLanguage()]
+		self.iconColWidth = RIUIScale.scaleUp(55) + iTemp[CyGame().getCurrentLanguage()]
 
 		self.groupBorder = 10
 		self.groupLabelOffset = "  "

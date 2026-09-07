@@ -57,7 +57,7 @@ class CvTopCivs:
 		self.H_RANK_TEXT = RIUIScale.scaleUp(30)
 		
 		self.X_EXIT = 460
-		self.Y_EXIT = self.Y_MAIN_PANEL + 440 - 350 + RIUIScale.scaleUp(350)
+		self.Y_EXIT = self.Y_MAIN_PANEL + 440 - 330 + RIUIScale.scaleUp(350)
 		self.W_EXIT = 120
 		self.H_EXIT = RIUIScale.scaleUp(30)
 

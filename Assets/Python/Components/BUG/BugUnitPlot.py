@@ -12,6 +12,7 @@ import BugUtil
 import UnitUtil
 
 import BugCore
+import BugOptions
 import RIUIScale
 PleOpt = BugCore.game.PLE
 CityScreenOpt = BugCore.game.CityScreen
@@ -52,10 +53,18 @@ class BupPanel:
 		if CityScreenOpt.isLargerIcons():
 			iTop = 201
 		# MOD - END - RI - plot list clears taller HUD with Larger production icons
+		# MOD - RI - UI scaling: plot-icon size RIUISCALE__PlotIconSize (32/48/64). Cell pitch =
+		# max(stock 34, size+2); shift the panel up by (size-32). All identity at 32.
+		try:
+			self.iBupIcon = (32, 48, 64)[BugOptions.getOptions().getOption("RIUISCALE__PlotIconSize").getIndex()]
+		except:
+			self.iBupIcon = 32
+		self.iBupCell = max(cBupCellSize, self.iBupIcon + 2)
+		iTop = iTop + (self.iBupIcon - 32)
 		self.xPanel = 465 + iBupXL - cBupCellSpacing
-		self.yPanel = yRes - iTop + (1 - iVanRows) * cBupCellSize - cBupCellSpacing
-		self.wPanel = iVanCols * cBupCellSize + cBupCellSpacing
-		self.hPanel = iVanRows * cBupCellSize + cBupCellSpacing
+		self.yPanel = yRes - iTop + (1 - iVanRows) * self.iBupCell - cBupCellSpacing
+		self.wPanel = iVanCols * self.iBupCell + cBupCellSpacing
+		self.hPanel = iVanRows * self.iBupCell + cBupCellSpacing
 
 #		BugUtil.debug("BupPanel %i %i %i %i", self.xPanel, self.yPanel, self.wPanel, self.hPanel)
 
@@ -76,17 +85,17 @@ class BupPanel:
 			# Important to have it at first place within the for loop
 			# so that it sits behind the unit icon button
 			szStringPromoFrame = szBupCell + "PromoFrame"
-			screen.addDDSGFC(szStringPromoFrame, sPromoFrame, iX, iY, 32, 32, WidgetTypes.WIDGET_GENERAL, iIndex, -1 )
+			screen.addDDSGFC(szStringPromoFrame, sPromoFrame, iX, iY, self.iBupIcon, self.iBupIcon, WidgetTypes.WIDGET_GENERAL, iIndex, -1 )
 			screen.hide(szStringPromoFrame)
 
 
 			# unit icon
-			screen.addCheckBoxGFC(szBupCell, sTexture, sHiLiteTexture, iX, iY, 32, 32, WidgetTypes.WIDGET_PLOT_LIST, iIndex, -1, ButtonStyles.BUTTON_STYLE_LABEL)
+			screen.addCheckBoxGFC(szBupCell, sTexture, sHiLiteTexture, iX, iY, self.iBupIcon, self.iBupIcon, WidgetTypes.WIDGET_PLOT_LIST, iIndex, -1, ButtonStyles.BUTTON_STYLE_LABEL)
 			screen.hide(szBupCell)
 
 			# health bar
 			szStringHealth = szBupCell + "Health"
-			screen.addStackedBarGFC(szStringHealth, iX, iY + 23, 32, 11, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, iIndex, -1 )
+			screen.addStackedBarGFC(szStringHealth, iX, iY + self.iBupIcon - 9, self.iBupIcon, 11, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, iIndex, -1 )
 			screen.hide(szStringHealth)
 
 			self.BupCell_Displayed.append(False)
@@ -372,23 +381,27 @@ class BupPanel:
 		if BupUnit.DotStatus != BupUnit_Prior.DotStatus:
 			self._drawDot(BupUnit, szCell, iCount, x, y)
 
+	# MOD - RI - UI scaling: scale a 32px-baseline offset/size to the current plot-icon size (identity at 32)
+	def _s(self, v):
+		return v * self.iBupIcon / 32
+
 	def _drawDot(self, BupUnit, szCell, iCount, x, y):
 		# handles the display of the colored buttons in the upper left corner of each unit icon.
 		# Units lead by a GG will get a star instead of a dot - and the location and size of star differs
 		if (PleOpt.isShowGreatGeneralIndicator()
 		and BupUnit.isLeadByGreatGeneral):
-			xSize = 16
-			ySize = 16
-			xOffset = -3
-			yOffset = -3
+			xSize = self._s(16)
+			ySize = self._s(16)
+			xOffset = self._s(-3)
+			yOffset = self._s(-3)
 		else:
-			xSize = 12
-			ySize = 12
+			xSize = self._s(12)
+			ySize = self._s(12)
 			xOffset = 0
 			yOffset = 0
 
 		# display the colored spot icon
-		self.screen.addDDSGFC(szCell + "Dot", getArt(BupUnit.DotStatus), x-3+xOffset, y-7+yOffset, xSize, ySize, WidgetTypes.WIDGET_GENERAL, iCount, -1 )
+		self.screen.addDDSGFC(szCell + "Dot", getArt(BupUnit.DotStatus), x + self._s(-3) + xOffset, y + self._s(-7) + yOffset, xSize, ySize, WidgetTypes.WIDGET_GENERAL, iCount, -1 )
 
 
 ############## promotion available ##############
@@ -424,7 +437,7 @@ class BupPanel:
 	def _drawUpgrade(self, BupUnit, szCell, iCount, x, y):
 		if (BupUnit.isCanUpgrade):
 			# place the upgrade arrow
-			self.screen.addDDSGFC(szCell + "Upgrade", getArt("OVERLAY_UPGRADE"), x+2, y+14, 8, 16, WidgetTypes.WIDGET_GENERAL, iCount, -1 )
+			self.screen.addDDSGFC(szCell + "Upgrade", getArt("OVERLAY_UPGRADE"), x + self._s(2), y + self._s(14), self._s(8), self._s(16), WidgetTypes.WIDGET_GENERAL, iCount, -1 )
 		else:
 			self.screen.hide(szCell + "Upgrade")
 
@@ -443,7 +456,7 @@ class BupPanel:
 	def _drawMission(self, BupUnit, szCell, iCount, x, y):
 		if PleOpt.isShowMissionInfo():
 			if BupUnit.Mission != "":
-				self.screen.addDDSGFC(szCell + "Mission", getArt(BupUnit.Mission), x+20, y+20, 12, 12, WidgetTypes.WIDGET_GENERAL, iCount, -1)
+				self.screen.addDDSGFC(szCell + "Mission", getArt(BupUnit.Mission), x + self._s(20), y + self._s(20), self._s(12), self._s(12), WidgetTypes.WIDGET_GENERAL, iCount, -1)
 			else:
 				self.screen.hide(szCell + "Mission")
 
@@ -500,10 +513,10 @@ class BupPanel:
 		return i % self._getMaxCols()
 
 	def _getX(self, nCol): # measures from the top left of screen!
-		return nCol * cBupCellSize + self.xPanel
+		return nCol * self.iBupCell + self.xPanel
 
 	def _getY(self, nRow): # measures from the top left of screen!
-		return nRow * cBupCellSize + self.yPanel
+		return nRow * self.iBupCell + self.yPanel
 
 	def _getCellWidget(self, index):
 		return sBupStringBase + "Cell" + str(index)

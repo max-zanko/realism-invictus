@@ -6,6 +6,7 @@ import ScreenInput
 import CvScreenEnums
 import string
 import CvScreensInterface
+import RIUIScale
 # globals
 gc = CyGlobalContext()
 ArtFileMgr = CyArtFileMgr()
@@ -37,22 +38,22 @@ class CvCivicsScreen:
 		self.TEXT_MARGIN = 10 # was 15
 		self.BUTTON_SIZE = 20 # was 24
 		self.BIG_BUTTON_SIZE = 64
-		self.BOTTOM_LINE_TOP = 660
+		self.BOTTOM_LINE_TOP = 685 - RIUIScale.scaleUp(25)
 		self.BOTTOM_LINE_WIDTH = 1014
-		self.BOTTOM_LINE_HEIGHT = 50
+		self.BOTTOM_LINE_HEIGHT = RIUIScale.scaleUp(50)
 
 		self.X_EXIT = 994
-		self.Y_EXIT = 726
+		self.Y_EXIT = 740 - RIUIScale.scaleUp(14)
 
 		self.X_CANCEL = 552
-		self.Y_CANCEL = 726
+		self.Y_CANCEL = 740 - RIUIScale.scaleUp(14)
 
 		self.X_SCREEN = 500
 		self.Y_SCREEN = 396
 		self.W_SCREEN = 1024
 		self.H_SCREEN = 768
 		self.Z_SCREEN = -6.1
-		self.Y_TITLE = 8		
+		self.Y_TITLE = 22 - RIUIScale.scaleUp(14)
 		self.Z_TEXT = self.Z_SCREEN - 0.2
 
 		self.CivicsScreenInputMap = {
@@ -116,7 +117,7 @@ class CvCivicsScreen:
 		self.HEADINGS_WIDTH = (self.W_SCREEN - 39) / 5
 		self.HEADINGS_BOTTOM = self.H_SCREEN - 513 - ((self.H_SCREEN - 768)*2/3) # was 280
 		self.HELP_TOP = self.H_SCREEN - 448 - ((self.H_SCREEN - 768)*2/3) # was 350
-		self.HELP_BOTTOM = self.H_SCREEN - 108 # was 630
+		self.HELP_BOTTOM = self.H_SCREEN - 48  - RIUIScale.scaleUp(60)# was 630
 		self.TEXT_MARGIN = (self.HEADINGS_BOTTOM - self.HEADINGS_TOP) / 20 # was 15
 		if self.TEXT_MARGIN == 10: 
 			self.BUTTON_SIZE = 20 # was 24
@@ -129,15 +130,15 @@ class CvCivicsScreen:
 		else:
 			self.BUTTON_SIZE = 64
 		self.BIG_BUTTON_SIZE = 64
-		self.BOTTOM_LINE_TOP = self.H_SCREEN - 108
+		self.BOTTOM_LINE_TOP = self.H_SCREEN - 48 - RIUIScale.scaleUp(60)
 		self.BOTTOM_LINE_WIDTH = self.W_SCREEN - 10
-		self.BOTTOM_LINE_HEIGHT = 60
+		self.BOTTOM_LINE_HEIGHT = RIUIScale.scaleUp(60)
 		
 		self.X_EXIT = self.W_SCREEN - 30
-		self.Y_EXIT = self.H_SCREEN - 47
+		self.Y_EXIT = self.H_SCREEN - 33 - RIUIScale.scaleUp(14)
 
 		self.X_CANCEL = self.W_SCREEN - 472
-		self.Y_CANCEL = self.H_SCREEN - 47
+		self.Y_CANCEL = self.H_SCREEN - 33 - RIUIScale.scaleUp(14)
 		
 		screen.setRenderInterfaceOnly(True);
 		screen.showScreen( PopupStates.POPUPSTATE_IMMEDIATE, False)
@@ -214,9 +215,9 @@ class CvCivicsScreen:
 			screen = self.getScreen()
 			screen.addPanel(szAreaID, "", "", True, True, fX, fY, self.HEADINGS_WIDTH, self.HEADINGS_BOTTOM - self.HEADINGS_TOP, PanelStyles.PANEL_STYLE_MAIN)
 			if self.TEXT_MARGIN < 15:
-				screen.setLabel("", "Background",  u"<font=3>" + gc.getCivicOptionInfo(i).getDescription().upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, fX + self.HEADINGS_WIDTH/2, self.HEADINGS_TOP + self.TEXT_MARGIN, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				screen.setLabel("", "Background",  u"<font=3>" + gc.getCivicOptionInfo(i).getDescription().upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, fX + self.HEADINGS_WIDTH/2, self.HEADINGS_TOP + self.TEXT_MARGIN + 14 - RIUIScale.scaleUp(14), 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 			else:
-				screen.setLabel("", "Background",  u"<font=4>" + gc.getCivicOptionInfo(i).getDescription().upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, fX + self.HEADINGS_WIDTH/2, self.HEADINGS_TOP + self.TEXT_MARGIN, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				screen.setLabel("", "Background",  u"<font=4>" + gc.getCivicOptionInfo(i).getDescription().upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, fX + self.HEADINGS_WIDTH/2, self.HEADINGS_TOP + self.TEXT_MARGIN + 14 - RIUIScale.scaleUp(14), 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 			fY += self.TEXT_MARGIN
 			
@@ -378,7 +379,7 @@ class CvCivicsScreen:
 		# Maintenance
 		#szText = localText.getText("TXT_KEY_CIVIC_SCREEN_UPKEEP", (activePlayer.getCivicUpkeep(self.m_paeDisplayCivics, True), ))
 		szText = localText.getText("TXT_KEY_CIVIC_SCREEN_UPKEEP", (activePlayer.getCivicUpkeep(self.m_paeDisplayCivics, True)*(100+activePlayer.getInflationRate())/100, )) # K-Mod
-		screen.setLabel("CivicsUpkeepText", "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.X_SCREEN, self.BOTTOM_LINE_TOP + self.BOTTOM_LINE_HEIGHT - 3 * 10, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel("CivicsUpkeepText", "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, self.X_SCREEN, self.BOTTOM_LINE_TOP + self.BOTTOM_LINE_HEIGHT - 12 - RIUIScale.scaleUp(18), 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		
 	# Revolution!!!
 	def Revolution(self, inputClass):

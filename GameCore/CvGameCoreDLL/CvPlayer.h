@@ -1177,6 +1177,11 @@ public:
 	void changeBuildingClassMaking(BuildingClassTypes eIndex, int iChange);
 	int getBuildingClassCountPlusMaking(BuildingClassTypes eIndex) const;															// Exposed to Python
 
+	// MOD - START - RI - Player active building count
+	int getNumActiveBuilding(BuildingTypes eIndex) const;
+	void changeNumActiveBuilding(BuildingTypes eIndex, int iChange);
+	// MOD - END - RI - Player active building count
+
 	int getHurryCount(HurryTypes eIndex) const;																												// Exposed to Python
 	bool canHurry(HurryTypes eIndex) const;																									// Exposed to Python
 	bool canPopRush() const;
@@ -1824,6 +1829,9 @@ protected:
 	// MOD - END - Player Build Caching
 	int* m_paiBuildingClassCount;
 	int* m_paiBuildingClassMaking;
+	// MOD - START - RI - Player active building count
+	int* m_paiNumActiveBuilding;
+	// MOD - END - RI - Player active building count
 	int* m_paiHurryCount;
 	int* m_paiSpecialBuildingNotRequiredCount;
 	int* m_paiHasCivicOptionCount;

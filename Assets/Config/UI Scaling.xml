@@ -40,6 +40,40 @@
 				<choice id="ExtraLarge"/>
 			</list>
 
+			<!-- TechIconSize : int list, stored as the selected INDEX (0..2). PYTHON-ONLY, read in
+				CvMainInterface.getTechIconSize() and mapped to pixels 32/48/64. Sizes the tech icons
+				shown on the main HUD when choosing what to research (in place of the progress bar). 32
+				is the stock game size (default, identity); 64 is the icons' native resolution. The icon
+				size is baked when the main interface is built, so a change applies after a reload /
+				restart (the pitch updates as soon as the research buttons are next shown). Labels come
+				from TXT_KEY_BUG_OPT_RIUISCALE__TECHICONSIZE_LIST. -->
+			<list id="TechIconSize" key="Tech Icon Size"
+					type="int" listType="string"
+					values="32|48|64" default="0"
+					label="Research icon size (requires reload)"
+					help="Size (pixels) of the technology icons on the main screen when choosing what to research. 32 is the standard game size; 64 is the icons' native resolution. Bigger icons wrap into more rows to keep the same width.">
+				<choice id="Size32"/>
+				<choice id="Size48"/>
+				<choice id="Size64"/>
+			</list>
+
+			<!-- PlotIconSize : int list, stored as the selected INDEX (0..2). PYTHON-ONLY, read in
+				CvMainInterface.getPlotIconSize() and mapped to pixels 32/48/64. Sizes the unit icons in
+				the plot list (the unit bar along the bottom of the screen), across all three renderers
+				(the vanilla path, PLE, and the BUG unit-plot panel). 32 is the stock size (default,
+				identity); 64 is native. The bar shifts UP to make room for taller icons. The icon size
+				is baked when the interface is built, so a change applies after a reload / restart.
+				Labels come from TXT_KEY_BUG_OPT_RIUISCALE__PLOTICONSIZE_LIST. -->
+			<list id="PlotIconSize" key="Plot Icon Size"
+					type="int" listType="string"
+					values="32|48|64" default="0"
+					label="Plot-list icon size (requires reload)"
+					help="Size (pixels) of the unit icons in the plot list along the bottom of the screen. 32 is the standard game size; 64 is native. The bar moves up to fit taller icons. Fewer icons fit per row at larger sizes.">
+				<choice id="Size32"/>
+				<choice id="Size48"/>
+				<choice id="Size64"/>
+			</list>
+
 		</section>
 	</options>
 

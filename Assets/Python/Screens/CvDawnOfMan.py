@@ -181,7 +181,7 @@ class CvDawnOfMan:
 		if RIUIScale.isLarge():
 			iDawnTitleY -= 3   # MOD - RI - UI scaling (#1): the larger title sits a touch low; lift it a couple px (Normal unchanged)
 		screen.setLabel("DawnTitle", "Background", szDawnTitle, CvUtil.FONT_CENTER_JUSTIFY,
-				self.X_TEXT_PANEL + (self.W_TEXT_PANEL / 2), iDawnTitleY, -2.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				self.X_TEXT_PANEL + (self.W_TEXT_PANEL / 2), iDawnTitleY + 10 - RIUIScale.scaleUp(10), -2.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		bodyString = localText.getText("TXT_KEY_DAWN_OF_MAN_TEXT", (CyGameTextMgr().getTimeStr(gc.getGame().getGameTurn(), false), self.player.getCivilizationAdjectiveKey(), self.player.getNameKey()))
 ## Leader Unique DOM Map Specific ##
 		sLeader = gc.getLeaderHeadInfo(self.player.getLeaderType()).getType()[7:]

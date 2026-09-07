@@ -34,6 +34,7 @@ import BugDll
 import PlayerUtil
 import UnitGrouper
 import UnitUtil
+import RIUIScale
 
 # BUG - Mac Support - start
 BugUtil.fixSets(globals())
@@ -142,11 +143,11 @@ class CvMilitaryAdvisor:
 		self.Y_SCREEN = 396
 		self.W_SCREEN = 1024
 		self.H_SCREEN = 768
-		self.Y_TITLE = 12
+		self.Y_TITLE = 26 - RIUIScale.scaleUp(14)
 		self.L_SCREEN = 20
 
 		self.X_EXIT = self.W_SCREEN - 30
-		self.Y_EXIT = self.H_SCREEN - 42
+		self.Y_EXIT = self.H_SCREEN - 28 - RIUIScale.scaleUp(14)
 		self.Y_LINK = self.Y_EXIT
 		self.DX_LINK = self.X_EXIT / (3 + 1) # where "3" is the number of pages.
 		# K-Mod end
@@ -221,7 +222,7 @@ class CvMilitaryAdvisor:
 		
 		self.X_EXIT = self.W_SCREEN - 30
 		# (above code disabled by K-Mod)
-		self.Y_EXIT = self.H_SCREEN - 47
+		self.Y_EXIT = self.H_SCREEN - 33 - RIUIScale.scaleUp(14)
 		self.Y_LINK = self.Y_EXIT
 		self.DX_LINK = self.X_EXIT / (3 + 1) # where "3" is the number of pages.
 
@@ -524,7 +525,7 @@ class CvMilitaryAdvisor:
 		self.iconGrid.createColumnGroup(localText.getText("TXT_KEY_MILITARY_SITREP_POSSIBLE_EMBARGOS_1", ()), 1)
 
 		self.iconGrid.setTextColWidth(self.Col_WHEOOH, 25)
-		self.iconGrid.setStackedBarColWidth(self.Col_Threat, 120)
+		self.iconGrid.setStackedBarColWidth(self.Col_Threat, RIUIScale.scaleUp(120))
 				
 		gridWidth = self.iconGrid.getPrefferedWidth()
 		gridHeight = self.iconGrid.getPrefferedHeight()
@@ -909,7 +910,7 @@ class CvMilitaryAdvisor:
 
 		self.X_GREAT_GENERAL_BAR = self.X_MAP + 50
 		self.W_GREAT_GENERAL_BAR = self.W_MAP - 100
-		self.H_GREAT_GENERAL_BAR = 29
+		self.H_GREAT_GENERAL_BAR = RIUIScale.scaleUp(29)
 
 		szPanel_ID = self.MINIMAP_PANEL
 		screen.addPanel(szPanel_ID, u"", "", False, False, self.X_MAP, self.Y_MAP, self.W_MAP, self.H_MAP, PanelStyles.PANEL_STYLE_MAIN)
@@ -941,9 +942,9 @@ class CvMilitaryAdvisor:
 	
 	def UL_drawUnitSelectionControls(self, screen):
 		self.szDropdownWidgetGroup1 = self.getNextWidgetName()
-		screen.addDropDownBoxGFC(self.szDropdownWidgetGroup1, self.X_GROUP_LIST, self.Y_GROUP_LIST, self.W_GROUP_LIST, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC(self.szDropdownWidgetGroup1, self.X_GROUP_LIST, self.Y_GROUP_LIST + 20 - RIUIScale.scaleUp(20), self.W_GROUP_LIST, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		self.szDropdownWidgetGroup2 = self.getNextWidgetName()
-		screen.addDropDownBoxGFC(self.szDropdownWidgetGroup2, self.X_GROUP_LIST + self.W_GROUP_LIST + 20, self.Y_GROUP_LIST, self.W_GROUP_LIST, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
+		screen.addDropDownBoxGFC(self.szDropdownWidgetGroup2, self.X_GROUP_LIST + self.W_GROUP_LIST + 20, self.Y_GROUP_LIST + 20 - RIUIScale.scaleUp(20), self.W_GROUP_LIST, WidgetTypes.WIDGET_GENERAL, -1, -1, FontTypes.GAME_FONT)
 		self.groupDropDowns = [self.szDropdownWidgetGroup1, self.szDropdownWidgetGroup2]
 		for grouping in self.grouper:
 			screen.addPullDownString(self.szDropdownWidgetGroup1, grouping.title, grouping.index, grouping.index, grouping.key == self.groupingKeys[0])
@@ -1019,11 +1020,11 @@ class CvMilitaryAdvisor:
 			if (self.bUnitDetails):
 				szText = localText.getText("TXT_KEY_MILITARY_ADVISOR_UNIT_TOGGLE_OFF", ())
 				screen.setButtonGFC(self.UNIT_BUTTON_ID, u"", "", iBtn_X, iBtn_Y, 20, 20, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_CITY_MINUS )
-				screen.setLabel(self.UNIT_BUTTON_LABEL_ID, "", szText, CvUtil.FONT_LEFT_JUSTIFY, iTxt_X, iTxt_Y, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setLabel(self.UNIT_BUTTON_LABEL_ID, "", szText, CvUtil.FONT_LEFT_JUSTIFY, iTxt_X, iTxt_Y + 14 - RIUIScale.scaleUp(14), 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			else:
 				szText = localText.getText("TXT_KEY_MILITARY_ADVISOR_UNIT_TOGGLE_ON", ())
 				screen.setButtonGFC(self.UNIT_BUTTON_ID, u"", "", iBtn_X, iBtn_Y, 20, 20, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_CITY_PLUS )
-				screen.setLabel(self.UNIT_BUTTON_LABEL_ID, "", szText, CvUtil.FONT_LEFT_JUSTIFY, iTxt_X, iTxt_Y, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setLabel(self.UNIT_BUTTON_LABEL_ID, "", szText, CvUtil.FONT_LEFT_JUSTIFY, iTxt_X, iTxt_Y + 14 - RIUIScale.scaleUp(14), 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		if bReload:
 			self.timer.start()
@@ -1214,7 +1215,7 @@ class CvMilitaryAdvisor:
 			screen.setStackedBarColors(szGGBar_ID, InfoBarTypes.INFOBAR_EMPTY, gc.getInfoTypeForString("COLOR_EMPTY"))
 			screen.setBarPercentage(szGGBar_ID, InfoBarTypes.INFOBAR_STORED, float(iExperience) / float(gc.getPlayer(self.iActivePlayer).greatPeopleThreshold(true)))
 
-			screen.setLabel(szGGTxt_ID, "", localText.getText("TXT_KEY_MISC_COMBAT_EXPERIENCE", ()), CvUtil.FONT_CENTER_JUSTIFY, self.X_GREAT_GENERAL_BAR + self.W_GREAT_GENERAL_BAR/2, self.Y_GREAT_GENERAL_BAR + 6, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_GREAT_GENERAL, -1, -1)
+			screen.setLabel(szGGTxt_ID, "", localText.getText("TXT_KEY_MISC_COMBAT_EXPERIENCE", ()), CvUtil.FONT_CENTER_JUSTIFY, self.X_GREAT_GENERAL_BAR + self.W_GREAT_GENERAL_BAR/2, self.Y_GREAT_GENERAL_BAR + 20 - RIUIScale.scaleUp(14), 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_GREAT_GENERAL, -1, -1)
 
 
 	def minimapClicked(self):

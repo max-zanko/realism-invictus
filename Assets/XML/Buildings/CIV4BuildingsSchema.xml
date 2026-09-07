@@ -141,6 +141,9 @@
 	<ElementType name="bDirtyPower" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAreaCleanPower" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCleanPower" content="textOnly" dt:type="boolean"/>
+	<!-- MOD - START - RI - Exclusive power plants -->
+	<ElementType name="bPowerPlant" content="textOnly" dt:type="boolean"/>
+	<!-- MOD - END - RI - Exclusive power plants -->
 	<ElementType name="DiploVoteType" content="textOnly"/>
 	<ElementType name="bForceTeamVoteEligible" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCapital" content="textOnly" dt:type="boolean"/>
@@ -664,6 +667,9 @@
 		<element type="bDirtyPower"/>
 		<element type="bAreaCleanPower"/>
 		<element type="bCleanPower" minOccurs="0"/>
+		<!-- MOD - START - RI - Exclusive power plants -->
+		<element type="bPowerPlant" minOccurs="0"/>
+		<!-- MOD - END - RI - Exclusive power plants -->
 		<element type="DiploVoteType"/>
 		<element type="bForceTeamVoteEligible"/>
 		<element type="bCapital"/>

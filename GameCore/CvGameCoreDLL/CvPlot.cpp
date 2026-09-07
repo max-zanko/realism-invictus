@@ -3063,7 +3063,8 @@ int CvPlot::getBuildTime(BuildTypes eBuild) const
 }
 
 
-int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, int iNowExtra, int iThenExtra) const
+int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, int iNowExtra, int iThenExtra,
+	bool bIncludeUnits) const // advc.011c: param added
 {
 	CLLNode<IDInfo>* pUnitNode;
 	CvUnit* pLoopUnit;
@@ -3075,6 +3076,8 @@ int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, int iNowExtra, int iThenExtra) 
 	iNowBuildRate = iNowExtra;
 	iThenBuildRate = iThenExtra;
 
+	if (bIncludeUnits) // advc.011c
+	{
 	pUnitNode = headUnitNode();
 
 	while (pUnitNode != NULL)
@@ -3091,6 +3094,7 @@ int CvPlot::getBuildTurnsLeft(BuildTypes eBuild, int iNowExtra, int iThenExtra) 
 			iThenBuildRate += pLoopUnit->workRate(true);
 		}
 	}
+	} // advc.011c
 
 	if (iThenBuildRate == 0)
 	{

@@ -4,6 +4,7 @@ from CvPythonExtensions import *
 import CvUtil
 import CvPediaPage
 import ScreenInput
+import RIUIScale
 
 # globals
 gc = CyGlobalContext()
@@ -44,7 +45,7 @@ class CvPediaCivilization(CvPediaPage.CvPediaPage):
 	def calculateLayout(self):
 		self.calculateTitleLayout()
 		self.calculateSynopsisLayout(-1, self.main.COMMON_ICON_PANEL_SIZE * 2 + self.main.COMMON_MARGIN_H)
-		self.calculateThreeColumnLayout(self.SYNOPSIS_PANEL_W, 0, 0, 100, 180, 0)
+		self.calculateThreeColumnLayout(self.SYNOPSIS_PANEL_W, 0)
 		
 		self.LEADERS_PANEL_X = self.COLUMN2_X
 		self.LEADERS_PANEL_Y = self.PAGE_CONTENT_Y
@@ -148,7 +149,7 @@ class CvPediaCivilization(CvPediaPage.CvPediaPage):
 	def drawDistinctiveUnits(self, screen, info, ePlayer):
 		screen.addPanel(self.record(self.DISTINCTIVE_UNITS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_DISTINCTIVE_UNITS", ()), "", False, True, self.DISTINCTIVE_UNITS_PANEL_X, self.DISTINCTIVE_UNITS_PANEL_Y, self.DISTINCTIVE_UNITS_PANEL_W, self.DISTINCTIVE_UNITS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		#screen.attachLabel(self.DISTINCTIVE_UNITS_PANEL_ID, "", "  ")
-		screen.addMultiListControlGFC(self.record(self.DISTINCTIVE_UNITS_LIST_ID), "", self.DISTINCTIVE_UNITS_PANEL_X+15, self.DISTINCTIVE_UNITS_PANEL_Y+40, self.DISTINCTIVE_UNITS_PANEL_W-20, self.DISTINCTIVE_UNITS_PANEL_H-40, 1, self.DISTINCTIVE_ICON_SIZE, self.DISTINCTIVE_ICON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addMultiListControlGFC(self.record(self.DISTINCTIVE_UNITS_LIST_ID), "", self.DISTINCTIVE_UNITS_PANEL_X + 15, self.DISTINCTIVE_UNITS_PANEL_Y + RIUIScale.scaleUp(40), self.DISTINCTIVE_UNITS_PANEL_W-20, self.DISTINCTIVE_UNITS_PANEL_H-40, 1, self.DISTINCTIVE_ICON_SIZE, self.DISTINCTIVE_ICON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 		
 		for eLoopUnitClass in range(gc.getNumUnitClassInfos()):
 			eLoopUnit = info.getCivilizationUnits(eLoopUnitClass)
@@ -178,7 +179,7 @@ class CvPediaCivilization(CvPediaPage.CvPediaPage):
 	def drawDistinctiveBuildings(self, screen, info):
 		screen.addPanel(self.record(self.DISTINCTIVE_BUILDINGS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_DISTINCTIVE_BUILDINGS", ()), "", True, True, self.DISTINCTIVE_BUILDINGS_PANEL_X, self.DISTINCTIVE_BUILDINGS_PANEL_Y, self.DISTINCTIVE_BUILDINGS_PANEL_W, self.DISTINCTIVE_BUILDINGS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
 		
-		screen.addMultiListControlGFC(self.record(self.DISTINCTIVE_BUILDINGS_LIST_ID), "", self.DISTINCTIVE_BUILDINGS_PANEL_X+15, self.DISTINCTIVE_BUILDINGS_PANEL_Y+40, self.DISTINCTIVE_BUILDINGS_PANEL_W-20, self.DISTINCTIVE_BUILDINGS_PANEL_H-40, 1, self.DISTINCTIVE_ICON_SIZE, self.DISTINCTIVE_ICON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
+		screen.addMultiListControlGFC(self.record(self.DISTINCTIVE_BUILDINGS_LIST_ID), "", self.DISTINCTIVE_BUILDINGS_PANEL_X + 15, self.DISTINCTIVE_BUILDINGS_PANEL_Y + RIUIScale.scaleUp(40), self.DISTINCTIVE_BUILDINGS_PANEL_W-20, self.DISTINCTIVE_BUILDINGS_PANEL_H-40, 1, self.DISTINCTIVE_ICON_SIZE, self.DISTINCTIVE_ICON_SIZE, TableStyles.TABLE_STYLE_STANDARD)
 		
 		#screen.attachLabel(self.DISTINCTIVE_BUILDINGS_PANEL_ID, "", "  ")
 		

@@ -2277,6 +2277,21 @@ void CvGame::update()
 			gDLL->getEngineIFace()->AutoSave(true);
 		}
 
+		// MOD - START - RI - advc.004m - Start with resource icons
+		/*	advc.004m: Slice 0 seems to be the earliest time when plot indicators
+			can be enabled w/o crashing. But it appears that, for some players,
+			the indicators do not actually appear then - race condition? Slice 1
+			doesn't seem to help either. 4 was maybe an improvement. Try 7?
+			(It's a continuous count.) At some point, the delay gets noticeable.
+			RI: the turn slice is serialized and never reset, so this fires once
+			per new game; a loaded savegame is normally well past slice 7. */
+		if (getTurnSlice() == 7 &&
+			getBugOptionBOOL("MainInterface__StartWithResourceIcons", true))
+		{
+			gDLL->getEngineIFace()->setResourceLayer(true);
+		}
+		// MOD - END - RI - advc.004m - Start with resource icons
+
 		if (getNumGameTurnActive() == 0)
 		{
 			if (!isPbem() || !getPbemTurnSent())

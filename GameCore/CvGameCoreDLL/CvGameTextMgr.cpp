@@ -6649,6 +6649,69 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			szString.append(NEWLINE);
 			szString.append(GC.getRouteInfo(pPlot->getRevealedRouteType(GC.getGameINLINE().getActiveTeam(), true)).getDescription());
 		}
+		// MOD - START - RI - advc.011b - Partial build progress in tile hover
+		/*	advc.011b (loop skeleton from advc.011c, which is adopted from BULL):
+			List every unfinished build on this plot with its progress. Shown while
+			Ctrl is held, or always if the BUG option is enabled. */
+		if (bCtrl || getBugOptionBOOL("MiscHover__PartialBuilds", true, "BUG_PLOT_PARTIAL_BUILDS"))
+		{
+			PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
+			if (eActivePlayer != NO_PLAYER)
+			{
+				/*	RI: assume a standard Worker. Every Worker unit in RI has
+					iWorkRate 100 (Slaves are faster at 200, Foragers slower at 75),
+					so the turn counts are a standard-Worker projection. */
+				int iWorkRate = std::max(1, std::max(0, 100 +
+						GET_PLAYER(eActivePlayer).getWorkerSpeedModifier()));
+				for (int iBuild = 0; iBuild < GC.getNumBuildInfos(); iBuild++)
+				{
+					BuildTypes eBuild = (BuildTypes)iBuild;
+					if (pPlot->getBuildProgress(eBuild) <= 0 ||
+						!pPlot->canBuild(eBuild, eActivePlayer, false))
+					{
+						continue;
+					}
+					// Ignore Workers on the plot so that the projection stays stable
+					int iTurnsLeft = pPlot->getBuildTurnsLeft(eBuild, iWorkRate, iWorkRate, false);
+					if (iTurnsLeft <= 0 || iTurnsLeft == MAX_INT)
+					{
+						continue;
+					}
+					int iBuildTime = pPlot->getBuildTime(eBuild);
+					int iInitialTurnsNeeded = (iBuildTime + iWorkRate - 1) / iWorkRate;
+					int iTurnsSpent = iInitialTurnsNeeded - iTurnsLeft;
+					if (iTurnsSpent <= 0)
+					{
+						continue;
+					}
+					/*	Nicer to use the structure (improvement or route) name if it
+						isn't a build that only removes a feature. */
+					const CvBuildInfo& kBuild = GC.getBuildInfo(eBuild);
+					CvWString szBuildDescr;
+					ImprovementTypes eImprovementBuilt = (ImprovementTypes)kBuild.getImprovement();
+					RouteTypes eRouteBuilt = (RouteTypes)kBuild.getRoute();
+					if (eImprovementBuilt != NO_IMPROVEMENT)
+					{
+						szBuildDescr = getColoredImprovementName(eImprovementBuilt);
+					}
+					else
+					{
+						szTempBuffer.Format(SETCOLR L"%s" ENDCOLR,
+								TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"),
+								eRouteBuilt != NO_ROUTE ?
+								GC.getRouteInfo(eRouteBuilt).getDescription() :
+								kBuild.getDescription());
+						szBuildDescr = szTempBuffer;
+					}
+					szString.append(NEWLINE);
+					szString.append(szBuildDescr);
+					szString.append(CvWString::format(L" (%d/%d %s)",
+							iTurnsSpent, iInitialTurnsNeeded,
+							gDLL->getText("TXT_KEY_REPLAY_SCREEN_TURNS").c_str()));
+				}
+			}
+		}
+		// MOD - END - RI - advc.011b - Partial build progress in tile hover
 
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      07/11/08                                jdog5000      */
@@ -7293,7 +7356,7 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 			{
 				if (kTrait.isFreePromotionUnitCombat(iJ))
 				{
-					szTempBuffer.Format(L"\n        %c\240\240<link=literal>%s</link>", BULLET_POINT, GC.getUnitCombatInfo((UnitCombatTypes)iJ).getDescription());
+					szTempBuffer.Format(L"\n        %c  <link=literal>%s</link>", BULLET_POINT, GC.getUnitCombatInfo((UnitCombatTypes)iJ).getDescription());
 					szHelpString.append(szTempBuffer);
 				}
 			}
@@ -7303,7 +7366,7 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 			{
 				if (kTrait.isFreePromotionUnitClass(iJ))
 				{
-					szTempBuffer.Format(L"\n        %c\240\240<link=literal>%s</link>", BULLET_POINT, GC.getUnitClassInfo((UnitClassTypes)iJ).getDescription());
+					szTempBuffer.Format(L"\n        %c  <link=literal>%s</link>", BULLET_POINT, GC.getUnitClassInfo((UnitClassTypes)iJ).getDescription());
 					szHelpString.append(szTempBuffer);
 				}
 			}
@@ -7662,7 +7725,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				bFound = true;
 				// Add Tech
 				szText = (bLinks ? getColoredTechName((TechTypes)iI) : CvWString::format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_TECH_TEXT"), GC.getTechInfo((TechTypes)iI).getDescription()));
-				szList.Format(L"%s  %c\240\240%s", NEWLINE, BULLET_POINT, szText.GetCString());
+				szList.Format(L"%s  %c  %s", NEWLINE, BULLET_POINT, szText.GetCString());
 			}
 		}
 
@@ -7719,7 +7782,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				}
 				else
 				{
-					szBuffer.Format(L"\n  %c\240\240%s - (%s)", BULLET_POINT,
+					szBuffer.Format(L"\n  %c  %s - (%s)", BULLET_POINT,
 						GC.getUnitInfo(eDefaultUnit).getDescription(),
 						GC.getUnitInfo(eUniqueUnit).getDescription());
 				}
@@ -7746,7 +7809,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				}
 				else
 				{
-					szBuffer.Format(L"\n  %c\240\240", BULLET_POINT);
+					szBuffer.Format(L"\n  %c  ", BULLET_POINT);
 					szInfoText.append(szBuffer);
 				}
 
@@ -7824,7 +7887,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				}
 				else
 				{
-					szBuffer.Format(L"\n  %c\240\240%s - (%s)", BULLET_POINT,
+					szBuffer.Format(L"\n  %c  %s - (%s)", BULLET_POINT,
 						GC.getBuildingInfo(eDefaultBuilding).getDescription(),
 						GC.getBuildingInfo(eUniqueBuilding).getDescription());
 				}
@@ -7851,7 +7914,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				}
 				else
 				{
-					szBuffer.Format(L"\n  %c\240\240", BULLET_POINT);
+					szBuffer.Format(L"\n  %c  ", BULLET_POINT);
 					szInfoText.append(szBuffer);
 				}
 
@@ -7919,7 +7982,7 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 				}
 				else
 				{
-					szBuffer.Format(L"\n  %c\240\240", BULLET_POINT);
+					szBuffer.Format(L"\n  %c  ", BULLET_POINT);
 					szInfoText.append(szBuffer);
 				}
 
@@ -7957,12 +8020,18 @@ void CvGameTextMgr::parseCivInfos(CvWStringBuffer &szInfoText, CivilizationTypes
 // listed under a greyed-out "potential" header instead of alongside the active ones.
 static void appendConditionalChange(CvWStringBuffer& szActive, CvWStringBuffer& szPotential,
 	bool bSegregate, bool bSourceActive, int iChange, int& iLastActive, int& iLastPotential,
-	const CvWString& szPrefix, const CvWString& szItem)
+	const CvWString& szPrefix, const CvWString& szItem, int* piActiveTotal = NULL)
 {
 	if (!bSegregate || bSourceActive)
 	{
 		setListHelp(szActive, szPrefix, szItem, L", ", (iChange != iLastActive));
 		iLastActive = iChange;
+		// MOD - RI - optional running total of everything listed as active, so a caller can
+		// reconcile the itemised list against the authoritative value printed in the header
+		if (piActiveTotal != NULL)
+		{
+			*piActiveTotal += iChange;
+		}
 	}
 	else
 	{
@@ -8243,6 +8312,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 			YieldTypes eLoopYield = (YieldTypes)iI;
 			int iLastActive = 0; // MOD - RI - was iLast; segregation adds a second accumulator
 			int iLastPotential = 0;
+			int iActiveTotal = 0; // MOD - RI - sum of everything routed to the active list
 
 			// Trait Yield Changes
 			for (int iRel = 0; iRel < kSpecialist.getNumRelatedTraits(); iRel++)
@@ -8256,7 +8326,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 					CvWString szTrait = gDLL->getText("TXT_KEY_MISC_TRAIT_EFFECT", kLoopTrait.getTextKeyWide());
 					// MOD - RI - segregate inactive sources
 					bool bActive = bSeg && GET_PLAYER(eActivePlayer).hasTrait(eLoopTrait);
-					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szTrait);
+					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szTrait, &iActiveTotal);
 				}
 			}
 
@@ -8272,7 +8342,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 					CvWString szCivic = gDLL->getText("TXT_KEY_MISC_CIVIC_EFFECT", kLoopCivic.getTextKeyWide());
 					// MOD - RI - segregate inactive sources
 					bool bActive = bSeg && GET_PLAYER(eActivePlayer).isCivic(eLoopCivic);
-					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szCivic);
+					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szCivic, &iActiveTotal);
 				}
 			}
 
@@ -8290,8 +8360,11 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 					if (eLoopBuilding != NO_BUILDING)
 					{
 						const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
-						// MOD - RI - segregate inactive sources (a building the player has built is active)
-						bool bActive = bSeg && (pCity != NULL ? pCity->getNumActiveBuilding(eLoopBuilding) > 0 : GET_PLAYER(eActivePlayer).getBuildingClassCount(eLoopBuildingClass) > 0);
+						// MOD - RI - segregate inactive sources. A local effect is in force only if THIS city
+						// has the building; a global (all-cities) effect is in force if the player has an
+						// active instance anywhere, so the two need different tests.
+						bool bLocalActive = bSeg && (pCity != NULL ? pCity->getNumActiveBuilding(eLoopBuilding) > 0 : GET_PLAYER(eActivePlayer).getNumActiveBuilding(eLoopBuilding) > 0);
+						bool bGlobalActive = bSeg && GET_PLAYER(eActivePlayer).getNumActiveBuilding(eLoopBuilding) > 0;
 
 						int aiYieldChanges[NUM_YIELD_TYPES] = {};
 						kLoopBuilding.getSpecialistYieldChangeArray(eSpecialist, aiYieldChanges);
@@ -8300,7 +8373,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT", kLoopBuilding.getTextKeyWide());
-							appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
+							appendConditionalChange(szHelpString, szPotential, bSeg, bLocalActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding, &iActiveTotal);
 						}
 
 						int aiGlobalYieldChanges[NUM_YIELD_TYPES] = {};
@@ -8310,7 +8383,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES", kLoopBuilding.getTextKeyWide());
-							appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
+							appendConditionalChange(szHelpString, szPotential, bSeg, bGlobalActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding, &iActiveTotal);
 						}
 					}
 				}
@@ -8335,7 +8408,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT", kLoopBuilding.getTextKeyWide());
 							// MOD - RI - no player context here (bSeg false) so this stays in the active buffer
-							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
+							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding, &iActiveTotal);
 						}
 
 						int aiGlobalYieldChanges[NUM_YIELD_TYPES] = {};
@@ -8345,12 +8418,28 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_CIVIC_IMPROVEMENT_YIELD_CHANGE", iChange, GC.getYieldInfo(eLoopYield).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES", kLoopBuilding.getTextKeyWide());
-							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
+							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding, &iActiveTotal);
 						}
 					}
 				}
 			}
 			// MOD - END - Relation Caching
+
+			// MOD - START - RI - Reconcile the itemised sources against the authoritative total.
+			// Anything the enumeration above cannot name or attribute - a captured foreign UB whose
+			// class maps elsewhere for our civ, or a source with no per-specialist relation list -
+			// still counts in getYieldPerSpecialist, so surface the difference rather than losing it.
+			if (bSeg && pCity != NULL && pCity->getOwnerINLINE() == eActivePlayer)
+			{
+				int iResidual = pCity->getYieldPerSpecialist(eSpecialist, eLoopYield) - kSpecialist.getYieldChange(eLoopYield) - iActiveTotal;
+				if (iResidual != 0)
+				{
+					szHelpString.append(NEWLINE);
+					szHelpString.append(gDLL->getText("TXT_KEY_YIELD_CHANGE_FROM", iResidual, GC.getYieldInfo(eLoopYield).getChar()));
+					szHelpString.append(gDLL->getText("TXT_KEY_MISC_OTHER_SOURCES"));
+				}
+			}
+			// MOD - END - RI
 		}
 
 		for (int iI = 0; iI < NUM_COMMERCE_TYPES; ++iI)
@@ -8358,6 +8447,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 			CommerceTypes eLoopCommerce = (CommerceTypes)iI;
 			int iLastActive = 0; // MOD - RI - was iLast; segregation adds a second accumulator
 			int iLastPotential = 0;
+			int iActiveTotal = 0; // MOD - RI - sum of everything routed to the active list
 
 			// Trait Commerce Changes
 			for (int iRel = 0; iRel < kSpecialist.getNumRelatedTraits(); iRel++)
@@ -8371,7 +8461,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 					CvWString szTrait = gDLL->getText("TXT_KEY_MISC_TRAIT_EFFECT", kLoopTrait.getTextKeyWide());
 					// MOD - RI - segregate inactive sources
 					bool bActive = bSeg && GET_PLAYER(eActivePlayer).hasTrait(eLoopTrait);
-					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szTrait);
+					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szTrait, &iActiveTotal);
 				}
 			}
 
@@ -8387,7 +8477,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 					CvWString szCivic = gDLL->getText("TXT_KEY_MISC_CIVIC_EFFECT", kLoopCivic.getTextKeyWide());
 					// MOD - RI - segregate inactive sources
 					bool bActive = bSeg && GET_PLAYER(eActivePlayer).isCivic(eLoopCivic);
-					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szCivic);
+					appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szCivic, &iActiveTotal);
 				}
 			}
 
@@ -8404,8 +8494,11 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 					if (eLoopBuilding != NO_BUILDING)
 					{
 						const CvBuildingInfo& kLoopBuilding = GC.getBuildingInfo(eLoopBuilding);
-						// MOD - RI - segregate inactive sources (a building the player has built is active)
-						bool bActive = bSeg && (pCity != NULL ? pCity->getNumActiveBuilding(eLoopBuilding) > 0 : GET_PLAYER(eActivePlayer).getBuildingClassCount(eLoopBuildingClass) > 0);
+						// MOD - RI - segregate inactive sources. A local effect is in force only if THIS city
+						// has the building; a global (all-cities) effect is in force if the player has an
+						// active instance anywhere, so the two need different tests.
+						bool bLocalActive = bSeg && (pCity != NULL ? pCity->getNumActiveBuilding(eLoopBuilding) > 0 : GET_PLAYER(eActivePlayer).getNumActiveBuilding(eLoopBuilding) > 0);
+						bool bGlobalActive = bSeg && GET_PLAYER(eActivePlayer).getNumActiveBuilding(eLoopBuilding) > 0;
 
 						int aiCommerceChanges[NUM_COMMERCE_TYPES] = {};
 						kLoopBuilding.getSpecialistCommerceChangeArray(eSpecialist, aiCommerceChanges);
@@ -8414,7 +8507,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iChange, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT", kLoopBuilding.getTextKeyWide());
-							appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
+							appendConditionalChange(szHelpString, szPotential, bSeg, bLocalActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding, &iActiveTotal);
 						}
 
 						int aiGlobalCommerceChanges[NUM_COMMERCE_TYPES] = {};
@@ -8424,7 +8517,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iChange, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES", kLoopBuilding.getTextKeyWide());
-							appendConditionalChange(szHelpString, szPotential, bSeg, bActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
+							appendConditionalChange(szHelpString, szPotential, bSeg, bGlobalActive, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding, &iActiveTotal);
 						}
 					}
 				}
@@ -8449,7 +8542,7 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iChange, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT", kLoopBuilding.getTextKeyWide());
 							// MOD - RI - no player context here (bSeg false) so this stays in the active buffer
-							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
+							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding, &iActiveTotal);
 						}
 
 						int aiGlobalCommerceChanges[NUM_COMMERCE_TYPES] = {};
@@ -8459,12 +8552,26 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 						{
 							szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iChange, GC.getCommerceInfo(eLoopCommerce).getChar()).c_str());
 							CvWString szBuilding = gDLL->getText("TXT_KEY_MISC_BUILDING_EFFECT_ALL_CITIES", kLoopBuilding.getTextKeyWide());
-							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding);
+							appendConditionalChange(szHelpString, szPotential, bSeg, false, iChange, iLastActive, iLastPotential, szFirstBuffer, szBuilding, &iActiveTotal);
 						}
 					}
 				}
 			}
 			// MOD - END - Relation Caching
+
+			// MOD - START - RI - Reconcile the itemised sources against the authoritative total
+			// (catches AllSpecialistCommerce, which has no per-specialist relation list to walk).
+			if (bSeg && pCity != NULL && pCity->getOwnerINLINE() == eActivePlayer)
+			{
+				int iResidual = pCity->getCommercePerSpecialist(eSpecialist, eLoopCommerce) - kSpecialist.getCommerceChange(eLoopCommerce) - iActiveTotal;
+				if (iResidual != 0)
+				{
+					szHelpString.append(NEWLINE);
+					szHelpString.append(gDLL->getText("TXT_KEY_COMMERCE_CHANGE_FROM", iResidual, GC.getCommerceInfo(eLoopCommerce).getChar()));
+					szHelpString.append(gDLL->getText("TXT_KEY_MISC_OTHER_SOURCES"));
+				}
+			}
+			// MOD - END - RI
 		}
 		// MOD - END - Advanced Yield and Commerce Effects
 
@@ -8961,6 +9068,76 @@ void CvGameTextMgr::parsePromotionHelp(CvWStringBuffer &szBuffer, PromotionTypes
 		szBuffer.append(pcNewline);
 		szBuffer.append(kPromotion.getHelp());
 	}
+	// MOD - START - RI - advc.004e - Leads-to info on promotion buttons
+	/*	advc.004e: Show the promotions that ePromotion leads to.
+		Based on CvPediaPromotion.py and CvUnit::canAcquirePromotion. */
+	{
+		const CvUnit* pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
+		std::vector<PromotionTypes> aeReq;
+		std::vector<PromotionTypes> aeAltReq;
+		for (int iLoopPromo = 0; iLoopPromo < GC.getNumPromotionInfos(); iLoopPromo++)
+		{
+			PromotionTypes eLoopPromo = (PromotionTypes)iLoopPromo;
+			const CvPromotionInfo& kLoopPromo = GC.getPromotionInfo(eLoopPromo);
+			if (pHeadSelectedUnit != NULL && pHeadSelectedUnit->getOwnerINLINE() != NO_PLAYER)
+			{
+				// Don't show eLoopPromo if any requirements other than ePromotion aren't met
+				const CvUnit& kUnit = *pHeadSelectedUnit;
+				if (!kUnit.isPromotionValid(eLoopPromo))
+				{
+					continue;
+				}
+				if (kUnit.isHasPromotion(eLoopPromo) || kUnit.canAcquirePromotion(eLoopPromo))
+				{
+					continue;
+				}
+				const CvPlayer& kOwner = GET_PLAYER(kUnit.getOwnerINLINE());
+				if (kLoopPromo.getTechPrereq() != NO_TECH &&
+					!GET_TEAM(kOwner.getTeam()).isHasTech((TechTypes)kLoopPromo.getTechPrereq()))
+				{
+					continue;
+				}
+				if (kLoopPromo.getStateReligionPrereq() != NO_RELIGION &&
+					kOwner.getStateReligion() != kLoopPromo.getStateReligionPrereq())
+				{
+					continue;
+				}
+			}
+			if (kLoopPromo.getPrereqPromotion() == ePromotion)
+			{
+				aeReq.push_back(eLoopPromo);
+			}
+			if (kLoopPromo.getPrereqOrPromotion1() == ePromotion ||
+				kLoopPromo.getPrereqOrPromotion2() == ePromotion ||
+				kLoopPromo.getPrereqOrPromotion3() == ePromotion)
+			{
+				aeAltReq.push_back(eLoopPromo);
+			}
+		}
+		if (!aeReq.empty())
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_REQUIRED_FOR"));
+			bool bFirst = true;
+			for (size_t i = 0; i < aeReq.size(); i++)
+			{
+				setListHelp(szBuffer, L" ", GC.getPromotionInfo(aeReq[i]).getDescription(),
+						L", ", bFirst);
+			}
+		}
+		if (!aeAltReq.empty())
+		{
+			szBuffer.append(pcNewline);
+			szBuffer.append(gDLL->getText("TXT_KEY_LEADS_TO"));
+			bool bFirst = true;
+			for (size_t i = 0; i < aeAltReq.size(); i++)
+			{
+				setListHelp(szBuffer, L" ", GC.getPromotionInfo(aeAltReq[i]).getDescription(),
+						L", ", bFirst);
+			}
+		}
+	}
+	// MOD - END - RI - advc.004e - Leads-to info on promotion buttons
 }
 
 // MOD - START - Aid
@@ -9861,7 +10038,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 	{
 		if (kCivic.isHurry(iI))
 		{
-			szHelpText.append(CvWString::format(L"%s%c\240\240%s", NEWLINE, BULLET_POINT, GC.getHurryInfo((HurryTypes)iI).getDescription()));
+			szHelpText.append(CvWString::format(L"%s%c  %s", NEWLINE, BULLET_POINT, GC.getHurryInfo((HurryTypes)iI).getDescription()));
 		}
 	}
 
@@ -9872,7 +10049,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		/* szHelpText.append(NEWLINE);
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_SUPPORT_COSTS", (kCivic.getGoldPerUnit() > 0), GC.getCommerceInfo(COMMERCE_GOLD).getChar())); */
 		// K-Mod.
-		szHelpText.append(CvWString::format(L"\n%c\240\240%+.2f%c %s", BULLET_POINT, (float)kCivic.getGoldPerUnit()*fInflationFactor/100, GC.getCommerceInfo(COMMERCE_GOLD).getChar(),
+		szHelpText.append(CvWString::format(L"\n%c  %+.2f%c %s", BULLET_POINT, (float)kCivic.getGoldPerUnit()*fInflationFactor/100, GC.getCommerceInfo(COMMERCE_GOLD).getChar(),
 			gDLL->getText("TXT_KEY_CIVIC_SUPPORT_COSTS").GetCString()));
 		// K-Mod end
 	}
@@ -9883,7 +10060,7 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		/* szHelpText.append(NEWLINE);
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_MILITARY_SUPPORT_COSTS", (kCivic.getGoldPerMilitaryUnit() > 0), GC.getCommerceInfo(COMMERCE_GOLD).getChar())); */
 		// K-Mod
-		szHelpText.append(CvWString::format(L"\n%c\240\240%+.2f%c %s", BULLET_POINT, (float)kCivic.getGoldPerMilitaryUnit()*fInflationFactor/100, GC.getCommerceInfo(COMMERCE_GOLD).getChar(),
+		szHelpText.append(CvWString::format(L"\n%c  %+.2f%c %s", BULLET_POINT, (float)kCivic.getGoldPerMilitaryUnit()*fInflationFactor/100, GC.getCommerceInfo(COMMERCE_GOLD).getChar(),
 			gDLL->getText("TXT_KEY_CIVIC_MILITARY_SUPPORT_COSTS").GetCString()));
 		// K-Mod end
 	}
@@ -10823,7 +11000,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 
 	if (NO_PROMOTION != kUnit.getLeaderPromotion())
 	{
-		szBuffer.append(CvWString::format(L"%s%c\240\240%s", NEWLINE, BULLET_POINT, gDLL->getText("TXT_KEY_PROMOTION_WHEN_LEADING").GetCString()));
+		szBuffer.append(CvWString::format(L"%s%c  %s", NEWLINE, BULLET_POINT, gDLL->getText("TXT_KEY_PROMOTION_WHEN_LEADING").GetCString()));
 		parsePromotionHelp(szBuffer, (PromotionTypes)kUnit.getLeaderPromotion(), L"\n   ");
 	}
 
@@ -12440,7 +12617,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 			}
 			else
 			{
-				szTempBuffer.Format(L"%s%c\240\240", NEWLINE, BULLET_POINT, szTempBuffer.GetCString());
+				szTempBuffer.Format(L"%s%c  ", NEWLINE, BULLET_POINT, szTempBuffer.GetCString());
 				szBuffer.append(szTempBuffer);
 			}
 			if (kUnit.getBonusProductionModifier(eLoopBonus) == 100)
@@ -12596,6 +12773,25 @@ void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer, Buildin
 
 		if (bStarted)
 			szBuffer.append(L")" ENDCOLR);
+
+		// MOD - START - RI - Exclusive power plants
+		// Named after the resumable chain closes, so it doesn't break that run.
+		// The numbers above already show the net effect of the swap.
+		if (GC.getBuildingInfo(eBuilding).isPowerPlant() && pCity->getNumBuilding(eBuilding) == 0)
+		{
+			BuildingTypes aeDeactivated[MAX_DEACTIVATED_BUILDINGS];
+			int iNumDeactivated = pCity->getBuildingsDeactivatedBy(eBuilding, aeDeactivated, MAX_DEACTIVATED_BUILDINGS);
+
+			for (int iRep = 0; iRep < iNumDeactivated; iRep++)
+			{
+				if (GC.getBuildingInfo(aeDeactivated[iRep]).isPowerPlant())
+				{
+					szBuffer.append(NEWLINE);
+					szBuffer.append(gDLL->getText("TXT_KEY_POWER_PLANT_WILL_SUPERSEDE", getColoredBuildingName(aeDeactivated[iRep]).GetCString()));
+				}
+			}
+		}
+		// MOD - END - RI - Exclusive power plants
 	}
 }
 
@@ -14549,7 +14745,7 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 				}
 				else
 				{
-					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT, szTempBuffer.GetCString());
+					szTempBuffer.Format(L"\n%c  ", BULLET_POINT, szTempBuffer.GetCString());
 					szBuffer.append(szTempBuffer);
 				}
 				if (kBuilding.getBonusProductionModifier(eLoopBonus) == 100)
@@ -14788,6 +14984,18 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 					}
 				}
 				// MOD - END - Advanced Building Prerequisites (Power)
+
+				// MOD - START - RI - Exclusive power plants
+				if (pCity->isSupersededPowerPlant(eBuilding))
+				{
+					BuildingTypes eActivePlant = pCity->getActivePowerPlant();
+					if (eActivePlant != NO_BUILDING)
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_POWER_PLANT_SUPERSEDED", getColoredBuildingName(eActivePlant).GetCString()));
+					}
+				}
+				// MOD - END - RI - Exclusive power plants
 
 				// MOD - START - Advanced Building Prerequisites (Religion)
 				if (kBuilding.isInactiveWithoutPrereqStateReligion() && ePlayer != NO_PLAYER && kBuilding.getStateReligion() != NO_RELIGION)
@@ -15648,7 +15856,7 @@ void CvGameTextMgr::setProjectHelp(CvWStringBuffer &szBuffer, ProjectTypes eProj
 			}
 			else
 			{
-				szTempBuffer.Format(L"%s%c\240\240", NEWLINE, BULLET_POINT, szTempBuffer.GetCString());
+				szTempBuffer.Format(L"%s%c  ", NEWLINE, BULLET_POINT, szTempBuffer.GetCString());
 				szBuffer.append(szTempBuffer);
 			}
 			if (kProject.getBonusProductionModifier(iI) == 100)
@@ -16490,7 +16698,7 @@ void CvGameTextMgr::setYieldChangeHelp(CvWStringBuffer &szBuffer, const CvWStrin
 			{
 				if (bNewLine)
 				{
-					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
+					szTempBuffer.Format(L"\n%c  ", BULLET_POINT);
 				}
 				szTempBuffer += CvWString::format(L"%s%s%s%d%s%c",
 					szStart.GetCString(),
@@ -16536,7 +16744,7 @@ void CvGameTextMgr::setCommerceChangeHelp(CvWStringBuffer &szBuffer, const CvWSt
 			{
 				if (bNewLine)
 				{
-					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
+					szTempBuffer.Format(L"\n%c  ", BULLET_POINT);
 				}
 				szTempBuffer += CvWString::format(L"%s%s%s%d%s%c", szStart.GetCString(), szSpace.GetCString(), ((piCommerceChange[iI] > 0) ? L"+" : L""), piCommerceChange[iI], ((bPercent) ? L"%" : L""), GC.getCommerceInfo((CommerceTypes) iI).getChar());
 			}
@@ -16582,7 +16790,7 @@ bool CvGameTextMgr::setResumableYieldChangeHelp(CvWStringBuffer &szBuffer, const
 			{
 				if (bNewLine)
 				{
-					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
+					szTempBuffer.Format(L"\n%c  ", BULLET_POINT);
 				}
 				szTempBuffer += CvWString::format(L"%s%s%s%d%s%c",
 					szStart.GetCString(),
@@ -16640,7 +16848,7 @@ bool CvGameTextMgr::setResumableCommerceChangeHelp(CvWStringBuffer &szBuffer, co
 			{
 				if (bNewLine)
 				{
-					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
+					szTempBuffer.Format(L"\n%c  ", BULLET_POINT);
 				}
 				szTempBuffer += CvWString::format(L"%s%s%s%d%s%c", szStart.GetCString(), szSpace.GetCString(), ((piCommerceChange[iI] > 0) ? L"+" : L""), piCommerceChange[iI], ((bPercent) ? L"%" : L""), GC.getCommerceInfo((CommerceTypes) iI).getChar());
 			}
@@ -16688,7 +16896,7 @@ bool CvGameTextMgr::setResumableCommerceTimes100ChangeHelp(CvWStringBuffer &szBu
 			{
 				if (bNewLine)
 				{
-					szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
+					szTempBuffer.Format(L"\n%c  ", BULLET_POINT);
 				}
 				szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
 				bStarted = true;
@@ -16754,7 +16962,7 @@ bool CvGameTextMgr::setResumableValueChangeHelp(CvWStringBuffer &szBuffer, const
 		{
 			if (bNewLine)
 			{
-				szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
+				szTempBuffer.Format(L"\n%c  ", BULLET_POINT);
 			}
 			szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
 		}
@@ -16787,7 +16995,7 @@ bool CvGameTextMgr::setResumableValueTimes100ChangeHelp(CvWStringBuffer &szBuffe
 		{
 			if (bNewLine)
 			{
-				szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
+				szTempBuffer.Format(L"\n%c  ", BULLET_POINT);
 			}
 			szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
 		}
@@ -16832,7 +17040,7 @@ bool CvGameTextMgr::setResumableValueTimes10ChangeHelp(CvWStringBuffer &szBuffer
 		{
 			if (bNewLine)
 			{
-				szTempBuffer.Format(L"\n%c\240\240", BULLET_POINT);
+				szTempBuffer.Format(L"\n%c  ", BULLET_POINT);
 			}
 			szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
 		}
@@ -16888,11 +17096,11 @@ void CvGameTextMgr::setBonusHelp(CvWStringBuffer &szBuffer, BonusTypes eBonus, b
 		// (they are displayed beside the name of the bonus when outside of the civilopedia.)
 		if (iHappiness != 0)
 		{
-			szBuffer.append(CvWString::format(L"\n%c\240\240+%d%c", BULLET_POINT, abs(iHappiness), iHappiness > 0 ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)));
+			szBuffer.append(CvWString::format(L"\n%c  +%d%c", BULLET_POINT, abs(iHappiness), iHappiness > 0 ? gDLL->getSymbolID(HAPPY_CHAR) : gDLL->getSymbolID(UNHAPPY_CHAR)));
 		}
 		if (iHealth != 0)
 		{
-			szBuffer.append(CvWString::format(L"\n%c\240\240+%d%c", BULLET_POINT, abs(iHealth), iHealth > 0 ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)));
+			szBuffer.append(CvWString::format(L"\n%c  +%d%c", BULLET_POINT, abs(iHealth), iHealth > 0 ? gDLL->getSymbolID(HEALTHY_CHAR) : gDLL->getSymbolID(UNHEALTHY_CHAR)));
 		}
 	}
 	else
@@ -18345,7 +18553,7 @@ void CvGameTextMgr::buildYieldChangeString(CvWStringBuffer &szBuffer, TechTypes 
 		}
 		else
 		{
-			szTempBuffer.Format(L"%c\240\240<link=%s>%s</link>", BULLET_POINT, CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
+			szTempBuffer.Format(L"%c  <link=%s>%s</link>", BULLET_POINT, CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
 		}
 
 		setYieldChangeHelp(szBuffer, szTempBuffer, L": ", L"", kImprovement.getTechYieldChangesArray(eTech), false, bList);
@@ -18379,7 +18587,7 @@ void CvGameTextMgr::buildIrrigatedYieldChangeString( CvWStringBuffer& szBuffer, 
 		}
 		else
 		{
-			szTempBuffer.Format(L"%c\240\240<link=%s>%s</link>", BULLET_POINT, CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
+			szTempBuffer.Format(L"%c  <link=%s>%s</link>", BULLET_POINT, CvWString(kImprovement.getType()).GetCString(), kImprovement.getDescription());
 		}
 
 		setYieldChangeHelp(szBuffer, szTempBuffer, L": ", gDLL->getText("TXT_KEY_MISC_WITH_IRRIGATION_QUALIFIER").c_str(), kImprovement.getTechIrrigatedYieldChangeArray(eTech), false, bList);
@@ -21084,7 +21292,7 @@ void CvGameTextMgr::getActiveDealsString(CvWStringBuffer &szBuffer, PlayerTypes 
 			|| (pDeal->getFirstPlayer() == eOtherPlayer && pDeal->getSecondPlayer() == eThisPlayer))
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(CvWString::format(L"%c\240\240", BULLET_POINT));
+			szBuffer.append(CvWString::format(L"%c  ", BULLET_POINT));
 			getDealString(szBuffer, *pDeal, eThisPlayer);
 		}
 		pDeal = GC.getGameINLINE().nextDeal(&iIndex);
@@ -21195,7 +21403,7 @@ void CvGameTextMgr::buildHintsList(CvWStringBuffer& szBuffer)
 {
 	for (int i = 0; i < GC.getNumHints(); i++)
 	{
-		szBuffer.append(CvWString::format(L"%c\240\240%s", BULLET_POINT, GC.getHints(i).getText()));
+		szBuffer.append(CvWString::format(L"%c  %s", BULLET_POINT, GC.getHints(i).getText()));
 		szBuffer.append(NEWLINE);
 		szBuffer.append(NEWLINE);
 	}

@@ -9,6 +9,7 @@ import BugDll
 import BugUtil
 import PlayerUtil
 import TradeUtil
+import RIUIScale
 
 # globals
 gc = CyGlobalContext()
@@ -24,17 +25,17 @@ class EconomicsAdvisor:
 		self.WIDGET_HEADER = "FinanceAdvisorWidgetHeader"
 		self.EXIT_ID = "FinanceAdvisorExitWidget"
 		self.BACKGROUND_ID = "FinanceAdvisorBackground"
-		self.X_SCREEN = 500
+		self.X_SCREEN = RIUIScale.scaleUp(500)
 		self.Y_SCREEN = 396
-		self.W_SCREEN = 1024
+		self.W_SCREEN = 180 + RIUIScale.scaleUp(844)
 		self.H_SCREEN = 768
-		self.Y_TITLE = 12
+		self.Y_TITLE = 26 - RIUIScale.scaleUp(14)
 		self.BORDER_WIDTH = 4
 		self.PANE_HEIGHT = 450
-		self.PANE_WIDTH = 283
+		self.PANE_WIDTH = RIUIScale.scaleUp(283)
 		self.X_LEFT_PANEL = 50
-		self.X_MIDDLE_PANEL = 373
-		self.X_RIGHT_PANEL = 696
+		self.X_MIDDLE_PANEL = 90 + RIUIScale.scaleUp(283)
+		self.X_RIGHT_PANEL = 130 + RIUIScale.scaleUp(566)
 		self.Y_TOP_PANEL = 90
 		self.H_TOP_PANEL = 100
 		self.Y_LOCATION = 230
@@ -46,7 +47,7 @@ class EconomicsAdvisor:
 		#self.X_EXIT = 994
 		self.X_EXIT = self.W_SCREEN - 30
 		#self.Y_EXIT = 726
-		self.Y_EXIT = self.H_SCREEN - 42
+		self.Y_EXIT = self.H_SCREEN - 28 - RIUIScale.scaleUp(14)
 
 		self.PAGE_NAME_LIST = [
 			"TXT_KEY_ECONOMICS_ADVISOR_FINANCE_TAB",
@@ -59,7 +60,7 @@ class EconomicsAdvisor:
 			
 #		self.DX_LINK = (self.X_EXIT - self.X_LINK) / (len (self.PAGE_NAME_LIST) + 1)
 		self.DX_LINK = self.X_EXIT / (len (self.PAGE_NAME_LIST) + 1)
-		self.Y_LINK = self.H_SCREEN - 42		
+		self.Y_LINK = self.H_SCREEN - 28 - RIUIScale.scaleUp(14)
 		
 		self.iPage = 0
 		
@@ -81,7 +82,7 @@ class EconomicsAdvisor:
 		screen.showScreen( PopupStates.POPUPSTATE_IMMEDIATE, False)
 	
 		# Set the background and exit button, and show the screen
-		screen.setDimensions(screen.centerX(0), screen.centerY(0), self.W_SCREEN, self.H_SCREEN)
+		screen.setDimensions((screen.getXResolution() - self.W_SCREEN)/2, (screen.getYResolution()-self.H_SCREEN)/2, self.W_SCREEN, self.H_SCREEN)
 
 		screen.addDDSGFC(self.BACKGROUND_ID, ArtFileMgr.getInterfaceArtInfo("MAINMENU_SLIDESHOW_LOAD").getPath(), 0, 0, self.W_SCREEN, self.H_SCREEN, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		screen.addPanel( "TechTopPanel", u"", u"", True, False, 0, 0, self.W_SCREEN, 55, PanelStyles.PANEL_STYLE_TOPBAR )
@@ -274,8 +275,8 @@ class EconomicsAdvisor:
 
 			if (player.isCommerceFlexible(eCommerce)):
 				yLocation += self.Y_SPACING
-				screen.setButtonGFC(self.getNextWidgetName(), u"", "", self.X_LEFT_PANEL + self.TEXT_MARGIN, int(yLocation) + self.TEXT_MARGIN, 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_PLUS )
-				screen.setButtonGFC(self.getNextWidgetName(), u"", "", self.X_LEFT_PANEL + self.TEXT_MARGIN + 24, int(yLocation) + self.TEXT_MARGIN, 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, -gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_MINUS )
+				screen.setButtonGFC(self.getNextWidgetName(), u"", "", self.X_LEFT_PANEL + self.TEXT_MARGIN, int(yLocation) + self.TEXT_MARGIN - 18 + RIUIScale.scaleUp(18), 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_PLUS )
+				screen.setButtonGFC(self.getNextWidgetName(), u"", "", self.X_LEFT_PANEL + self.TEXT_MARGIN + 24, int(yLocation) + self.TEXT_MARGIN - 18 + RIUIScale.scaleUp(18), 20, 20, WidgetTypes.WIDGET_CHANGE_PERCENT, eCommerce, -gc.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"), ButtonStyles.BUTTON_STYLE_CITY_MINUS )
 
 				szText = u"<font=3>" + gc.getCommerceInfo(eCommerce).getDescription() + u" (" + unicode(player.getCommercePercent(eCommerce)) + u"%)</font>"
 				screen.setLabel(self.getNextWidgetName(), "Background",  szText, CvUtil.FONT_LEFT_JUSTIFY, self.X_LEFT_PANEL + self.TEXT_MARGIN + 50, yLocation + self.TEXT_MARGIN, self.Z_CONTROLS + self.DZ, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )

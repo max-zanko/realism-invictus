@@ -14,6 +14,7 @@ PyPlayer = PyHelpers.PyPlayer
 
 import BugUtil
 import BugCore
+import BugOptions
 import RIUIScale
 PleOpt = BugCore.game.PLE
 CityScreenOpt = BugCore.game.CityScreen
@@ -874,13 +875,33 @@ class PLE:
 		
 	############## base functions to calculate/transform the number of objects dependent on the screen resolution ######################
 
+	# MOD - RI - UI scaling: plot-icon size RIUISCALE__PlotIconSize (32/48/64) and effective pitches
+	# = max(user PLE spacing, size+2) so bigger icons never overlap. All identity at 32 (H spacing 34,
+	# V spacing 42 both already >= 34).
+	def getPlotIconSize(self):
+		try:
+			return (32, 48, 64)[BugOptions.getOptions().getOption("RIUISCALE__PlotIconSize").getIndex()]
+		except:
+			return 32
+
+	def getPlotHPitch(self):
+		return max(PleOpt.getHoriztonalSpacing(), self.getPlotIconSize() + 2)
+
+	def getPlotVPitch(self):
+		return max(PleOpt.getVerticalSpacing(), self.getPlotIconSize() + 2)
+
+	# MOD - RI - UI scaling: scale a 32px-baseline offset/size to the plot-icon size (identity at 32)
+	def _plotScale(self, v):
+		return v * self.getPlotIconSize() / 32
+
 	def getMaxCol(self):
+		iP = self.getPlotHPitch()
 		if (self.xResolution == 1024):
-			return ((self.xResolution - (iMultiListXL+iMultiListXR) - 68) / 34)
+			return ((self.xResolution - (iMultiListXL+iMultiListXR) - 68) / iP)
 		elif (self.xResolution < 1440):
-			return ((self.xResolution - (iMultiListXL+iMultiListXR) - 128) / 34)
+			return ((self.xResolution - (iMultiListXL+iMultiListXR) - 128) / iP)
 		else:
-			return ((self.xResolution - (iMultiListXL+iMultiListXR) - 408) / 34)
+			return ((self.xResolution - (iMultiListXL+iMultiListXR) - 408) / iP)
 		
 	def getMaxRow(self):
 		return ((self.yResolution - 160) / max(PleOpt.getVerticalSpacing(),1)) 
@@ -893,19 +914,21 @@ class PLE:
 #Adjust the horizontal position
 	def getX(self, nCol):
 		iXL = 0
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the PLE plot list right 50px to clear the widened lower-left panel
-			iXL = 50
+		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the PLE plot list right 90px (50 + the later +40 iWiden2 pass) to clear the widened lower-left panel, matching the vanilla path and BupPanel
+			iXL = 90
 		if (self.xResolution == 1024):
-			return 365 + iXL + (nCol * PleOpt.getHoriztonalSpacing())
+			return 365 + iXL + (nCol * self.getPlotHPitch())
 		else:
-			return 465 + iXL + (nCol * PleOpt.getHoriztonalSpacing())
+			return 465 + iXL + (nCol * self.getPlotHPitch())
 #Adjust the vertical position of units
 	def getY(self, nRow):
 		# MOD - START - RI - plot list clears taller HUD with Larger production icons (mirror PLOT_LIST_Y in CvMainInterface)
 		iTop = 169
 		if CityScreenOpt.isLargerIcons():
 			iTop = 201
-		return self.yResolution - iTop - (nRow * PleOpt.getVerticalSpacing())
+		# MOD - RI - UI scaling: additionally shift up for the plot-icon size, and use the effective V pitch (identity at 32)
+		iTop = iTop + (self.getPlotIconSize() - 32)
+		return self.yResolution - iTop - (nRow * self.getPlotVPitch())
 		# MOD - END - RI - plot list clears taller HUD with Larger production icons
 		
 	def getI(self, nRow, nCol):
@@ -1111,26 +1134,30 @@ class PLE:
 			x = self.getX( self.getCol( i ) )
 			y = self.getY( self.getRow( i ) )
 
+			# MOD - RI - UI scaling: plot-icon size (identity at 32); bar width tracks the icon.
+			iPI = self.getPlotIconSize()
+			iBar = iPI - 3
+
 			# place/init the promotion frame. Important to have it at first place within the for loop.
 			szStringPromoFrame = szString + "PromoFrame"
-			screen.addDDSGFC( szStringPromoFrame, szFileNamePromo, x, y, 32, 32, WidgetTypes.WIDGET_GENERAL, i, -1 )
+			screen.addDDSGFC( szStringPromoFrame, szFileNamePromo, x, y, iPI, iPI, WidgetTypes.WIDGET_GENERAL, i, -1 )
 			screen.hide( szStringPromoFrame )
 
 			# place the plot list unit button
-			screen.addCheckBoxGFC( szString, szFileNameGovernor, szFileNameHilite, x, y, 32, 32, WidgetTypes.WIDGET_GENERAL, i, -1, ButtonStyles.BUTTON_STYLE_LABEL )
+			screen.addCheckBoxGFC( szString, szFileNameGovernor, szFileNameHilite, x, y, iPI, iPI, WidgetTypes.WIDGET_GENERAL, i, -1, ButtonStyles.BUTTON_STYLE_LABEL )
 			screen.hide( szString )
 
 			# place/init the health bar. Important to have it at last place within the for loop.
 			szStringHealthBar = szString + "HealthBar"
 #			screen.addStackedBarGFC( szStringHealthBar, x+7, y-7, 25, 14, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-			screen.addStackedBarGFC( szStringHealthBar, x+5, y-9, 29, 11, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, i, -1 )
+			screen.addStackedBarGFC( szStringHealthBar, x+5, y-9, iBar, 11, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, i, -1 )
 			screen.setStackedBarColors( szStringHealthBar, InfoBarTypes.INFOBAR_STORED, iHealthyColor )
 			screen.setStackedBarColors( szStringHealthBar, InfoBarTypes.INFOBAR_RATE, iWoundedColor )
 			screen.hide( szStringHealthBar )
 
 			# place/init the movement bar. Important to have it at last place within the for loop.
 			szStringMoveBar = szString + "MoveBar"
-			screen.addStackedBarGFC( szStringMoveBar, x+5, y-5, 29, 11, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, i, -1 )
+			screen.addStackedBarGFC( szStringMoveBar, x+5, y-5, iBar, 11, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, i, -1 )
 			screen.setStackedBarColors( szStringMoveBar, InfoBarTypes.INFOBAR_STORED, iMovementColor )
 			screen.setStackedBarColors( szStringMoveBar, InfoBarTypes.INFOBAR_RATE, iHasMovedColor )
 			screen.setStackedBarColors( szStringMoveBar, InfoBarTypes.INFOBAR_EMPTY, iNoMovementColor )
@@ -1146,7 +1173,9 @@ class PLE:
 			nXOff = 336 - 12
 		else:	
 			nXOff = 436 - 12
-
+		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the PLE plot list right 40px (50 + the later +40 iWiden2 pass) to clear the widened lower-left panel, matching the vanilla path and BupPanel
+			nXOff += 90
+			
 		nSize	= 24
 		nDist	= 22
 #Adjust the gap between the small buttons
@@ -2232,8 +2261,8 @@ class PLE:
 
 	def _displayUnitPlotList_Dot( self, screen, pLoopUnit, szString, iCount, x, y ):
 		# this if statement and everything inside, handles the display of the colored buttons in the upper left corner of each unit icon.
-		xSize = 12
-		ySize = 12
+		xSize = self._plotScale(12)
+		ySize = self._plotScale(12)
 		xOffset = 0
 		yOffset = 0
 		if ((pLoopUnit.getTeam() != gc.getGame().getActiveTeam()) or pLoopUnit.isWaiting()):
@@ -2260,16 +2289,16 @@ class PLE:
 			iLeaderPromo = gc.getInfoTypeForString('PROMOTION_LEADER')
 			if (iLeaderPromo != -1 and pLoopUnit.isHasPromotion(iLeaderPromo)):
 				szDotState += "_GG"
-				xSize = 16
-				ySize = 16
-				xOffset = -3
-				yOffset = -3
+				xSize = self._plotScale(16)
+				ySize = self._plotScale(16)
+				xOffset = self._plotScale(-3)
+				yOffset = self._plotScale(-3)
 
 		szFileNameState = ArtFileMgr.getInterfaceArtInfo(szDotState).getPath()
 
 		# display the colored spot icon
 		szStringIcon = szString+"Icon"
-		screen.addDDSGFC( szStringIcon, szFileNameState, x-3+xOffset, y-7+yOffset, xSize, ySize, WidgetTypes.WIDGET_GENERAL, iCount, -1 )
+		screen.addDDSGFC( szStringIcon, szFileNameState, x + self._plotScale(-3) + xOffset, y + self._plotScale(-7) + yOffset, xSize, ySize, WidgetTypes.WIDGET_GENERAL, iCount, -1 )
 		screen.show( szStringIcon )
 
 		return 0
@@ -2291,7 +2320,7 @@ class PLE:
 				# place the upgrade arrow
 				szStringUpgrade = szString+"Upgrade"
 				szFileNameUpgrade = ArtFileMgr.getInterfaceArtInfo("OVERLAY_UPGRADE").getPath()	
-				screen.addDDSGFC( szStringUpgrade, szFileNameUpgrade, x+2, y+14, 8, 16, WidgetTypes.WIDGET_GENERAL, iCount, -1 )
+				screen.addDDSGFC( szStringUpgrade, szFileNameUpgrade, x + self._plotScale(2), y + self._plotScale(14), self._plotScale(8), self._plotScale(16), WidgetTypes.WIDGET_GENERAL, iCount, -1 )
 				screen.show( szStringUpgrade )
 
 		return 0
@@ -2382,6 +2411,10 @@ class PLE:
 			elif (eAutomationType == AutomateTypes.AUTOMATE_RELIGION):
 				szFileNameAction = ArtFileMgr.getInterfaceArtInfo("OVERLAY_ACTION_AUTO_RELIGION").getPath()
 			# has unit a mission
+			elif (eAutomationType == AutomateTypes.AUTOMATE_UPGRADE_FARMS):
+				szFileNameAction = ArtFileMgr.getInterfaceArtInfo("OVERLAY_ACTION_AUTO_FARMS").getPath()
+			elif (eAutomationType == AutomateTypes.AUTOMATE_MECHANISE_FARMS):
+				szFileNameAction = ArtFileMgr.getInterfaceArtInfo("OVERLAY_ACTION_AUTO_FARMS").getPath()				
 			elif (pLoopUnit.getGroup().getLengthMissionQueue() > 0):
 				eMissionType = pLoopUnit.getGroup().getMissionType(0)
 				# is the mission to build an improvement
@@ -2400,7 +2433,7 @@ class PLE:
 			# display the mission icon
 			if (szFileNameAction != ""):
 				szStringActionIcon = szString+"ActionIcon"
-				screen.addDDSGFC( szStringActionIcon, szFileNameAction, x+20, y+20, iSize, iSize, WidgetTypes.WIDGET_GENERAL, iCount, -1 )
+				screen.addDDSGFC( szStringActionIcon, szFileNameAction, x + self._plotScale(20), y + self._plotScale(20), self._plotScale(iSize), self._plotScale(iSize), WidgetTypes.WIDGET_GENERAL, iCount, -1 )
 				screen.show( szStringActionIcon )
 
 		return 0

@@ -3,6 +3,7 @@
 from CvPythonExtensions import *
 import CvUtil
 import CvPediaPage
+import RIUIScale
 #import ScreenInput
 
 # globals
@@ -43,14 +44,14 @@ class CvPediaLeader(CvPediaPage.CvPediaPage):
 	
 	def calculateLayout(self):
 		self.calculateTitleLayout()
-		self.calculateThreeColumnLayout(287, 0, 40, 50, 140, 50)
+		self.calculateThreeColumnLayout(RIUIScale.scaleUp(287), 0, 40, 50, 140, 50)
 		
 		iLeaderGraphicPadding = 16
 		
 		self.LEADERHEAD_PANEL_X = self.COLUMN1_X
 		self.LEADERHEAD_PANEL_Y = self.PAGE_CONTENT_Y
 		self.LEADERHEAD_PANEL_W = self.COLUMN1_W
-		self.LEADERHEAD_PANEL_H = 360
+		self.LEADERHEAD_PANEL_H = RIUIScale.scaleUp(360)
 		
 		self.LEADERHEAD_W = self.LEADERHEAD_PANEL_W - iLeaderGraphicPadding * 2
 		self.LEADERHEAD_H = self.LEADERHEAD_PANEL_H - (iLeaderGraphicPadding * 2 + 4) # Fudge factor

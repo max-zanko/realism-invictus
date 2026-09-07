@@ -283,7 +283,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		iBarGrow = iBarH - 55
 
 		self.SECTION_NAV_PANEL_X = 200
-		self.SECTION_NAV_PANEL_Y = 1 + iBarGrow   # MOD - RI - UI scaling: major-category nav titles 5px up (was 6)
+		self.SECTION_NAV_PANEL_Y = 15 + iBarGrow - RIUIScale.scaleUp(14)  # MOD - RI - UI scaling: major-category nav titles 5px up (was 6)
 		self.SECTION_NAV_PANEL_W = self.SCREEN_W - self.SECTION_NAV_PANEL_X
 		self.SECTION_NAV_PANEL_H = 50
 		self.SECTION_NAV_PANEL_SPACING_X = 20
@@ -299,7 +299,7 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 		self.BOTTOM_PANEL_H = iBarH
 
 		self.TITLE_X = 110   # MOD - RI - UI scaling: "Civilopedia" title 10px right (was 100)
-		self.TITLE_Y = 5 + iBarGrow   # MOD - RI - UI scaling: title 5px up (was 10)
+		self.TITLE_Y = 19 + iBarGrow - RIUIScale.scaleUp(14)   # MOD - RI - UI scaling: title 5px up (was 10)
 
 		self.EXIT_X = self.SCREEN_W - 30
 		self.EXIT_Y = self.SCREEN_H - 38 - iBarGrow

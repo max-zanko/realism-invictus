@@ -5356,6 +5356,26 @@
 		<German>Klein|Normal|Gro&#223;|Sehr Gro&#223;</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTLABEL_RIUISCALE__TECHICONSIZE</Tag>
+		<English>Research icon size (requires reload)</English>
+		<German>Gr&#246;&#223;e der Forschungssymbole (Neustart erforderlich)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIUISCALE__TECHICONSIZE_LIST</Tag>
+		<English>32 px|48 px|64 px</English>
+		<German>32 px|48 px|64 px</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTLABEL_RIUISCALE__PLOTICONSIZE</Tag>
+		<English>Plot-list icon size (requires reload)</English>
+		<German>Gr&#246;&#223;e der Einheitensymbole (Neustart erforderlich)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIUISCALE__PLOTICONSIZE_LIST</Tag>
+		<English>32 px|48 px|64 px</English>
+		<German>32 px|48 px|64 px</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUG_OPTBUTTON_RIUISCALE_APPLYFONT</Tag>
 		<English>Apply font size</English>
 		<German>Schriftgr&#246;&#223;e anwenden</German>
