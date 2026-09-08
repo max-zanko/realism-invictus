@@ -56290,7 +56290,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/carthage/Punic_Horseman/Horseman_Eurasian.nif</NIF>
 			<KFM>Art/Units/Horseman_Eurasian/Horseman_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/carthage/Punic_Horseman/Horseman_Eurasian_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/carthage/Punic_Horseman/Horseman_Eurasian.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -56314,7 +56314,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Celt/Horseman_Celtic/Horseman_Eurasian.nif</NIF>
 			<KFM>Art/Units/Horseman_Eurasian/Horseman_Eurasian.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Celt/Horseman_Celtic/Horseman_Eurasian_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Celt/Horseman_Celtic/Horseman_Eurasian.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

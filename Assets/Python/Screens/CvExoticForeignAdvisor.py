@@ -564,7 +564,10 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 			
 		comHeaderText = BugUtil.getPlainText("TXT_KEY_CIVICOPTION_ABBR_KOMINTERN")
 		
-		self.calcInfoColumns(iWidth)
+		# MOD - RI - UI scaling: reserve room for the vertical scroll bar so the rows + columns fit the
+		# scroll panel's visible width and don't spawn a horizontal scroll bar of their own.
+		iScrollBar = 40
+		self.calcInfoColumns(iWidth - iScrollBar)
 		iHdrTextY = (iHeaderHeight - RIUIScale.scaleUp(18)) / 2
 		if self.areThereCommunists():
 			aHeaderText = (BugUtil.getPlainText("TXT_KEY_FOREIGN_ADVISOR_ABBR_LEADER"),
@@ -614,7 +617,14 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		iTop = iTop + iInsideGap
 		iWidth = iWidth - (2 * iInsideGap)
 		iHeight = iHeight - (2 * iInsideGap)
-		screen.addPanel(mainPanelName, "", "", True, True, iLeft, iTop, iWidth, iHeight, PanelStyles.PANEL_STYLE_EMPTY)
+		iHeight = iHeight - 20
+		# MOD - RI - UI scaling: a scroll panel with fixed-height rows (attachPanelAt at explicit Y)
+		# instead of a vertical-layout panel, so many civs SCROLL instead of squashing below the icon
+		# height. iInfoPanelW/H + m_iInfoRowY are consumed by drawInfoRow.
+		screen.addScrollPanel(mainPanelName, "", iLeft, iTop, iWidth, iHeight, PanelStyles.PANEL_STYLE_EMPTY)
+		self.iInfoPanelW = iWidth - iScrollBar
+		self.iInfoPanelH = iHeight
+		self.m_iInfoRowY = 0
 
 		FavoriteCivicDetector.doUpdate()
 		
@@ -635,6 +645,9 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 			self.drawInfoRow(screen, mainPanelName, iLoopPlayer, PanelStyles.PANEL_STYLE_OUT)
 		for iLoopPlayer in lUnknownPlayers:
 			self.drawInfoRow(screen, mainPanelName, iLoopPlayer, PanelStyles.PANEL_STYLE_OUT)
+
+		# MOD - RI - UI scaling: expose the full stacked height so the scroll panel scrolls past its box
+		screen.setViewMin(mainPanelName, self.iInfoPanelW, max(self.iInfoPanelH, self.m_iInfoRowY))
 
 	def calcInfoColumns(self, iAvailW):
 		# MOD - RI - UI scaling: per-column widths (Normal baseline px) - the header and every row read
@@ -671,6 +684,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 			fRes = 1.5
 		self.iInfoRowH = int(round(RIUIScale.scaleUp(42) * fRes))
 		self.iInfoIcon = min(self.iInfoRowH - RIUIScale.scaleUp(4), self.aInfoColW[5] - RIUIScale.scaleUp(6), 64)
+		self.iInfoRowH = self.iInfoRowH + 10
 
 	def infoColCentre(self, iCol):
 		return self.aInfoColX[iCol] + self.aInfoColW[iCol] / 2
@@ -691,13 +705,15 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 		# MOD - RI - UI scaling: one row panel; every cell placed at a fixed, scaled column X (see
 		# calcInfoColumns). Replaces the hand-tuned attach-flow that only lined up at Normal font.
 		playerPanelName = self.getNextWidgetName()
-		# bVerticalLayout=True: a horizontal-layout panel FLOWS image children along X (drift); a vertical
-		# one honors absolute X+Y for addDDSGFCAt/setTextAt (as PyTechGraph does). We place every cell by
-		# explicit coordinate, so we want the non-flowing (vertical) layout.
-		screen.attachPanel(mainPanelName, playerPanelName, "", "", True, True, ePanelStyle)
+		# MOD - RI - UI scaling: fixed-height row placed at an explicit Y in the scroll panel, so rows never
+		# squash below the icon height and the list scrolls when there are many civs. bVerticalLayout=True so
+		# the cells' absolute addDDSGFCAt/setTextAt coords are honored (as PyTechGraph does).
+		iRowY = self.m_iInfoRowY
+		self.m_iInfoRowY = self.m_iInfoRowY + self.iInfoRowH
+		screen.attachPanelAt(mainPanelName, playerPanelName, "", "", True, False, ePanelStyle, 0, iRowY, self.iInfoPanelW, self.iInfoRowH, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 		iIcon  = self.iInfoIcon
-		iIconY = self.iInfoRowH - iIcon + 40 - RIUIScale.scaleUp(40)
+		iIconY = self.iInfoRowH - iIcon + 32 - RIUIScale.scaleUp(40)
 		iTextY = (self.iInfoRowH - RIUIScale.scaleUp(18)) / 2
 		relWidget = BugDll.widgetVersion(2, "WIDGET_LEADERHEAD_RELATIONS", iLoopPlayer, self.iActiveLeader, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, self.iActiveLeader)
 
