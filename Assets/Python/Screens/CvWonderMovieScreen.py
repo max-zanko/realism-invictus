@@ -5,6 +5,7 @@ import PyHelpers
 import CvUtil
 import ScreenInput
 import CvScreenEnums
+import RIUIScale
 
 PyPlayer = PyHelpers.PyPlayer
 PyInfo = PyHelpers.PyInfo
@@ -42,14 +43,14 @@ class CvWonderMovieScreen:
 		self.X_WINDOW = 250
 		self.Y_WINDOW = 40
 		self.W_WINDOW = 760
-		self.H_WINDOW = 590
-		self.Y_TITLE = self.Y_WINDOW + 20
+		self.H_WINDOW = 540 + RIUIScale.scaleUp(50)
+		self.Y_TITLE = self.Y_WINDOW + 50 - RIUIScale.scaleUp(30)
 		self.iWonderId = iMovieItem
 		
-		self.X_EXIT = self.X_WINDOW + self.W_WINDOW/2 - 50
-		self.Y_EXIT = self.Y_WINDOW + self.H_WINDOW - 50
+		self.X_EXIT = self.X_WINDOW + self.W_WINDOW/2 - 50 
+		self.Y_EXIT = self.Y_WINDOW + self.H_WINDOW - 36 - RIUIScale.scaleUp(14)
 		self.W_EXIT = 120
-		self.H_EXIT = 30
+		self.H_EXIT = RIUIScale.scaleUp(30)
 		
 		self.X_MOVIE = 20
 		self.Y_MOVIE = 50

@@ -23,6 +23,7 @@ import WBProjectScreen
 import WBPlayerUnits
 import WBInfoScreen
 import WBTradeScreen
+import RIUIScale
 import CvEventManager
 import Popup
 
@@ -880,6 +881,10 @@ class CvWorldBuilderScreen:
 	def setSideMenu(self):
 		screen = CyGInterfaceScreen( "WorldBuilderScreen", CvScreenEnums.WORLDBUILDER_SCREEN )
 		iButtonWidth = 32
+		if RIUIScale.isLarge():
+			iButtonWidth = 48
+		if RIUIScale.isXL():
+			iButtonWidth = 48		
 		iAdjust = iButtonWidth + 3
 
 		iScreenWidth = 16 + iAdjust * 6
@@ -997,6 +1002,10 @@ class CvWorldBuilderScreen:
 		CyEngine().clearAreaBorderPlots(AreaBorderLayers.AREA_BORDER_LAYER_WORLD_BUILDER)
 		CyEngine().clearAreaBorderPlots(AreaBorderLayers.AREA_BORDER_LAYER_REVEALED_PLOTS)
 		iButtonWidth = 32
+		if RIUIScale.isLarge():
+			iButtonWidth = 48
+		if RIUIScale.isXL():
+			iButtonWidth = 48
 		iAdjust = iButtonWidth + 3
 		iScreenWidth = 16 + iAdjust * 6
 		iScreenHeight = 16 + iAdjust * 4
@@ -1246,7 +1255,7 @@ class CvWorldBuilderScreen:
 
 	def setSelectionTable(self):
 		screen = CyGInterfaceScreen( "WorldBuilderScreen", CvScreenEnums.WORLDBUILDER_SCREEN)
-		iWidth = 200
+		iWidth = RIUIScale.scaleUp(250)
 		iCivilization = gc.getPlayer(self.m_iCurrentPlayer).getCivilizationType()
 		if self.iPlayerAddMode == "Units":
 			iY = 25

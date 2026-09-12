@@ -51,13 +51,13 @@ class CvTopCivs:
 		self.H_TEXT_PANEL = self.H_MAIN_PANEL - self.H_LEADER_TITLE_TEXT - (self.iMarginSpace * 3) + 10 #10 is the fudge factor
 		self.iTEXT_PANEL_MARGIN = RIUIScale.scaleUp(35)
 		
-		self.X_RANK_TEXT = 350 + 250 - RIUIScale.scaleUp(250)
+		self.X_RANK_TEXT = 300 + 200 - RIUIScale.scaleUp(200)
 		self.Y_RANK_TEXT = 60 + RIUIScale.scaleUp(170)
 		self.W_RANK_TEXT = RIUIScale.scaleUp(450)
 		self.H_RANK_TEXT = RIUIScale.scaleUp(30)
 		
 		self.X_EXIT = 460
-		self.Y_EXIT = self.Y_MAIN_PANEL + 440 - 330 + RIUIScale.scaleUp(350)
+		self.Y_EXIT = self.Y_MAIN_PANEL + 440 - 300 + RIUIScale.scaleUp(320)
 		self.W_EXIT = 120
 		self.H_EXIT = RIUIScale.scaleUp(30)
 

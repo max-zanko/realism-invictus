@@ -21997,6 +21997,22 @@ void CvGameTextMgr::setVassalRevoltHelp(CvWStringBuffer& szBuffer, TeamTypes eMa
 	// MOD - END - RI - Vassal commitment
 }
 
+// MOD - START - RI - GP hover matches GP bar
+static void appendGPTypeList(CvWStringBuffer& szBuffer, const CvWString& szHeader,
+	const std::vector< std::pair<UnitTypes, int> >& aTypes)
+{
+	szBuffer.append(SEPARATOR);
+	szBuffer.append(NEWLINE);
+	szBuffer.append(szHeader);
+
+	for (int i = 0; i < (int)aTypes.size(); ++i)
+	{
+		szBuffer.append(CvWString::format(L"%s%s - %d%%", NEWLINE,
+			GC.getUnitInfo(aTypes[i].first).getDescription(), aTypes[i].second));
+	}
+}
+// MOD - END - RI - GP hover matches GP bar
+
 void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city)
 {
 	int iTotalGreatPeopleUnitProgress;
@@ -22028,6 +22044,16 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 		}
 	}
 
+	// MOD - START - RI - GP hover matches GP bar
+	// "Probabilities" is the birth-turn projection (CvCity::GPProjection, advc.001c) -
+	// the same figures the GP bar text shows, so the two can no longer disagree.
+	// The raw accumulated distribution follows as a second block, but only when it
+	// actually differs from the projection. GPProjection yields nothing during disorder
+	// or with no GP rate; the accumulated block then stands alone.
+	std::vector< std::pair<UnitTypes, int> > aProjection;
+	city.GPProjection(aProjection);
+
+	std::vector< std::pair<UnitTypes, int> > aCurrent;
 	iTotalGreatPeopleUnitProgress = 0;
 
 	for (iI = 0; iI < GC.getNumUnitInfos(); ++iI)
@@ -22037,11 +22063,6 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 
 	if (iTotalGreatPeopleUnitProgress > 0)
 	{
-		szBuffer.append(SEPARATOR);
-		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_PROB"));
-
-		std::vector< std::pair<UnitTypes, int> > aUnitProgress;
 		int iTotalTruncated = 0;
 		for (iI = 0; iI < GC.getNumUnitInfos(); ++iI)
 		{
@@ -22049,20 +22070,26 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 			if (iProgress > 0)
 			{
 				iTotalTruncated += iProgress;
-				aUnitProgress.push_back(std::make_pair((UnitTypes)iI, iProgress));
+				aCurrent.push_back(std::make_pair((UnitTypes)iI, iProgress));
 			}
 		}
 
-		if (iTotalTruncated < 100 && aUnitProgress.size() > 0)
+		if (iTotalTruncated < 100 && aCurrent.size() > 0)
 		{
-			aUnitProgress[0].second += 100 - iTotalTruncated;
-		}
-
-		for (iI = 0; iI < (int)aUnitProgress.size(); ++iI)
-		{
-			szBuffer.append(CvWString::format(L"%s%s - %d%%", NEWLINE, GC.getUnitInfo(aUnitProgress[iI].first).getDescription(), aUnitProgress[iI].second));
+			aCurrent[0].second += 100 - iTotalTruncated;
 		}
 	}
+
+	if (!aProjection.empty())
+	{
+		appendGPTypeList(szBuffer, gDLL->getText("TXT_KEY_MISC_PROB"), aProjection);
+	}
+
+	if (!aCurrent.empty() && aCurrent != aProjection)
+	{
+		appendGPTypeList(szBuffer, gDLL->getText("TXT_KEY_MISC_GP_ACCUMULATED"), aCurrent);
+	}
+	// MOD - END - RI - GP hover matches GP bar
 
 	//if (city.getGreatPeopleRate() == 0)
 // BUG - Building Additional Great People - start

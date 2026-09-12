@@ -228,7 +228,7 @@ class CvDawnOfMan:
 		iDomBlockDown = 0
 		if RIUIScale.getFontIndex() == 2:      # Large
 			iDomBlockDown = 7
-		elif RIUIScale.getFontIndex() >= 3:    # Extra Large
+		elif RIUIScale.isXL():    # Extra Large
 			iDomBlockDown = 24
 
 		self.W_RELIGION = 425

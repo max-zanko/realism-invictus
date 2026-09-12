@@ -914,7 +914,7 @@ class PLE:
 #Adjust the horizontal position
 	def getX(self, nCol):
 		iXL = 0
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the PLE plot list right 90px (50 + the later +40 iWiden2 pass) to clear the widened lower-left panel, matching the vanilla path and BupPanel
+		if RIUIScale.isXL():   # MOD - RI - UI scaling: XL - shift the PLE plot list right 90px (50 + the later +40 iWiden2 pass) to clear the widened lower-left panel, matching the vanilla path and BupPanel
 			iXL = 90
 		if (self.xResolution == 1024):
 			return 365 + iXL + (nCol * self.getPlotHPitch())
@@ -1173,7 +1173,7 @@ class PLE:
 			nXOff = 336 - 12
 		else:	
 			nXOff = 436 - 12
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the PLE plot list right 40px (50 + the later +40 iWiden2 pass) to clear the widened lower-left panel, matching the vanilla path and BupPanel
+		if RIUIScale.isXL():   # MOD - RI - UI scaling: XL - shift the PLE plot list right 40px (50 + the later +40 iWiden2 pass) to clear the widened lower-left panel, matching the vanilla path and BupPanel
 			nXOff += 90
 			
 		nSize	= 24

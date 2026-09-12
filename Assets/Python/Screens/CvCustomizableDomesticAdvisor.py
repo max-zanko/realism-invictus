@@ -831,7 +831,7 @@ class CvCustomizableDomesticAdvisor:
 			self.nCultureIconXLeft = 70
 			self.nCultureIconYDrop = 28        # 40 down, then 12 up
 			iCultBlockUp = 19
-		elif RIUIScale.getFontIndex() >= 3:    # Extra Large
+		elif RIUIScale.isXL():    # Extra Large
 			iCultExtra = 7
 			self.nCultureLevelLabelShift = 50
 			self.nCultureIconXLeft = 77        # 70 + 7 left

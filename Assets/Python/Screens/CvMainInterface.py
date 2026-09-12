@@ -456,18 +456,18 @@ class CvMainInterface:
 		self.iWiden = 0
 		if RIUIScale.isLarge():
 			self.iWiden = 40
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: Extra Large needs ~20px more horizontal for the commerce block
+		if RIUIScale.isXL():   # MOD - RI - UI scaling: Extra Large needs ~20px more horizontal for the commerce block
 			self.iWiden = 60
 		# MOD - RI - UI scaling: Extra-Large-only ADDITIONAL +40 left-column widening, stacked on
 		# top of iWiden's XL state (so XL left panels/tables/bars grow 40px beyond their current XL
 		# size). 0 at Normal/Small/Large. Applied to the left backgrounds, commerce block, epidemic
 		# row, trade-route + building tables, the three status bars, production list and 3D window.
 		self.iWiden2 = 0
-		if RIUIScale.getFontIndex() >= 3:
+		if RIUIScale.isXL():
 			self.iWiden2 = 40
 			
 		self.iWiden3 = 0
-		if RIUIScale.getFontIndex() >= 3:
+		if RIUIScale.isXL():
 			self.iWiden3 = 90		
 
 		self.CITY_LEFT_BG_ID = "CityLeftBackground"
@@ -492,7 +492,7 @@ class CvMainInterface:
 			self.CITY_TOP_BG_W = self.SCREEN_W - 566 - self.iWiden - self.iWiden2   # keep the right edge put (shrink as the left column grows)
 		else:
 			self.CITY_TOP_BG_W = self.SCREEN_W - 666 - self.iWiden - self.iWiden2
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - pull the city-view frame right edge in 20px so it clears the right panel (grown left 20 for the resource table)
+		if RIUIScale.isXL():   # MOD - RI - UI scaling: XL - pull the city-view frame right edge in 20px so it clears the right panel (grown left 20 for the resource table)
 			self.CITY_TOP_BG_W -= 20
 		self.CITY_TOP_BG_H = self.SCREEN_H - 149 - iCityFrameDrop
 
@@ -500,7 +500,7 @@ class CvMainInterface:
 		self.CITY_RIGHT_BG_X = self.SCREEN_W - 258
 		self.CITY_RIGHT_BG_Y = iCityFrameDrop
 		self.CITY_RIGHT_BG_W = 258
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - grow the right panel 20px leftward to fit the wider resource-table value columns
+		if RIUIScale.isXL():   # MOD - RI - UI scaling: XL - grow the right panel 20px leftward to fit the wider resource-table value columns
 			self.CITY_RIGHT_BG_X -= 20
 			self.CITY_RIGHT_BG_W += 20
 		self.CITY_RIGHT_BG_H = self.SCREEN_H - 169 - iCityFrameDrop # Was 149
@@ -508,7 +508,7 @@ class CvMainInterface:
 		self.CITY_ADJUSTMENT_PANEL_ID = "CityAdjustmentPanel"
 		self.CITY_ADJUSTMENT_PANEL_X = 10
 		self.CITY_ADJUSTMENT_PANEL_Y = 44
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: Extra Large - drop the commerce block's background 20px (content drops 5px via iCommDown; spare room above)
+		if RIUIScale.isXL():   # MOD - RI - UI scaling: Extra Large - drop the commerce block's background 20px (content drops 5px via iCommDown; spare room above)
 			self.CITY_ADJUSTMENT_PANEL_Y = 44 + 20
 		self.CITY_ADJUSTMENT_PANEL_W = 238 + self.iWiden2   # MOD - RI - UI scaling: +40 wider at XL (the epidemic-rate line now shifts right with iWiden2, so no overrun); also made taller
 		self.CITY_ADJUSTMENT_PANEL_H = 105 + (RIUIScale.scale(60) - 60) + 3 * (RIUIScale.scaleUp(19) - 19)   # MOD - RI - UI scaling (#2/#3): taller for the dropped + wider-spaced commerce rows
@@ -532,7 +532,7 @@ class CvMainInterface:
 		self.CITY_STATUS_RIGHT_BG_X = self.SCREEN_W / 2
 		self.CITY_STATUS_RIGHT_BG_Y = 70
 		self.CITY_STATUS_RIGHT_BG_W = self.SCREEN_W / 2 - 260
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - pull the food/prod bar bg right edge in 20px so it clears the right panel (grown left 20 for the resource table)
+		if RIUIScale.isXL():   # MOD - RI - UI scaling: XL - pull the food/prod bar bg right edge in 20px so it clears the right panel (grown left 20 for the resource table)
 			self.CITY_STATUS_RIGHT_BG_W -= 20
 		self.CITY_STATUS_RIGHT_BG_H = 60 + 3 * (RIUIScale.scale(27) - 27)   # MOD - RI - UI scaling (#2): match the left status bg (production bar spans both)
 		
@@ -546,7 +546,7 @@ class CvMainInterface:
 		self.CITY_NAME_BG_X = 260 + self.iWiden2   # MOD - RI - UI scaling: shift left edge right to clear the +40-wider left column at XL
 		self.CITY_NAME_BG_Y = 31
 		self.CITY_NAME_BG_W = self.SCREEN_W - (260*2) - self.iWiden2
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - pull the name bar right edge in 20px so it clears the right panel (grown left 20 for the resource table)
+		if RIUIScale.isXL():   # MOD - RI - UI scaling: XL - pull the name bar right edge in 20px so it clears the right panel (grown left 20 for the resource table)
 			self.CITY_NAME_BG_W -= 20
 		self.CITY_NAME_BG_H = RIUIScale.scale(38)   # MOD - RI - UI scaling (#1): taller city-name bar
 		
@@ -559,7 +559,7 @@ class CvMainInterface:
 			self.MAIN_BOTTOM_LEFT_BG_W = 354
 		else:
 			self.MAIN_BOTTOM_LEFT_BG_W = 454
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - widen the lower-left (unit info) panel 50px; the central cluster (chooser, plot list, filters) shifts right to match. Covers the LARGE variant too (same W).
+		if RIUIScale.isXL():   # MOD - RI - UI scaling: XL - widen the lower-left (unit info) panel 50px; the central cluster (chooser, plot list, filters) shifts right to match. Covers the LARGE variant too (same W).
 			self.MAIN_BOTTOM_LEFT_BG_W += self.iWiden3   # MOD - RI - UI scaling: +40 more at XL for the moved 3D render + wider production list
 		self.MAIN_BOTTOM_LEFT_BG_H = 188
 		self.MAIN_BOTTOM_LEFT_BG_LARGE_H = 330
@@ -580,7 +580,7 @@ class CvMainInterface:
 			self.MAIN_BOTTOM_CENTER_BG_W = self.SCREEN_W - (580+440)
 		else:
 			self.MAIN_BOTTOM_CENTER_BG_W = self.SCREEN_W - (371*2)
-		if RIUIScale.getFontIndex() >= 3:   # MOD - RI - UI scaling: XL - shift the central bottom bg right 50px (narrower to keep its right edge) so it no longer overlaps the widened lower-left panel
+		if RIUIScale.isXL():   # MOD - RI - UI scaling: XL - shift the central bottom bg right 50px (narrower to keep its right edge) so it no longer overlaps the widened lower-left panel
 			self.MAIN_BOTTOM_CENTER_BG_X += self.iWiden3   # MOD - RI - UI scaling: +40 more at XL so it clears the +40-wider lower-left panel
 			self.MAIN_BOTTOM_CENTER_BG_W -= self.iWiden3
 
@@ -621,7 +621,7 @@ class CvMainInterface:
 		# city food bar sit uncomfortably high; drop them 6px. The +/- buttons keep their
 		# iTopGrow anchor (unmoved). 0 below XL - Small/Normal/Large stay byte-identical.
 		self.iXLDrop = 0
-		if RIUIScale.getFontIndex() >= 3:   # ternary avoided - game Python is 2.4 (no A-if-C-else-B)
+		if RIUIScale.isXL():   # ternary avoided - game Python is 2.4 (no A-if-C-else-B)
 			self.iXLDrop = 6
 		# MOD - RI - UI scaling: at Large/Extra Large the commerce-rate block is cramped. Shift its
 		# +/- buttons right (iCommBtnX: 3 at Large, 11 at XL) and give the whole block more vertical
@@ -638,7 +638,7 @@ class CvMainInterface:
 			self.iCommBtnX = 3 * (RIUIScale.getFontIndex() - 1) + 7   # MOD - RI - UI scaling: +7px right on Large + XL (commerce % / per-turn rate buttons)
 			self.iCommVSpace = 5 * (RIUIScale.getFontIndex() - 1)
 			self.iMaintUp = 7   # MOD - RI - UI scaling: Large - maintenance line 7px up
-			if RIUIScale.getFontIndex() >= 3:   # Extra Large: buttons further right, maintenance up, whole block down
+			if RIUIScale.isXL():   # Extra Large: buttons further right, maintenance up, whole block down
 				self.iCommBtnX = self.iCommBtnX + 5 + 2   # +2 more on XL (per-turn +/- line in the main screen)
 				self.iMaintUp = 6
 				self.iCommDown = 5
@@ -3361,7 +3361,7 @@ class CvMainInterface:
 				# handleBugApplyFontSize). Skin + icon are control-bound (drawn to the control size), so widen the
 				# button CONTROLS here to reveal the wider art; the iBtnW-based spacing grows with them. Then shift
 				# the cluster left by the per-row growth (~16px) so its right edge stays put instead of clipping.
-				bXLBtn = (RIUIScale.getFontIndex() >= 3)
+				bXLBtn = (RIUIScale.isXL())
 				if bXLBtn:
 					iBtnW = 80
 					iBtnSX -= 10
@@ -6645,9 +6645,9 @@ class CvMainInterface:
 #		screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109, 183, 102, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 		# MOD - START - Congestion
 		if (self.bCongestionVisible):
-			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 109 + getattr(self, "iCongestionGrow", 0) - iAddedHeight + 25 * getattr(self, "iXL", 0)  - RIUIScale.scaleUp(10), 215 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden3", 0), 96 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
+			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 99 + getattr(self, "iCongestionGrow", 0) - iAddedHeight + 10 * getattr(self, "iXL", 0)  - RIUIScale.scaleUp(10), 215 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden3", 0), 96 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
 		else:
-			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 129 - iAddedHeight + 25 * getattr(self, "iXL", 0) - RIUIScale.scaleUp(10), 215 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden3", 0), 116 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
+			screen.addTableControlGFC( "SelectedUnitText", 3, 10, yResolution - 119 - iAddedHeight + 10 * getattr(self, "iXL", 0) - RIUIScale.scaleUp(10), 215 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden3", 0), 116 - 15 * getattr(self, "iXL", 0) + iAddedHeight, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )   # MOD - RI - UI scaling: XL - drop the stats 15px so the gap under the unit name matches the inter-line spacing
 ## Platy City Display ##
 		screen.setStyle( "SelectedUnitText", "Table_EmptyScroll_Style" )
 		screen.hide( "SelectedUnitText" )

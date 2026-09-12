@@ -58,7 +58,7 @@ class CvTechSplashScreen:
 		self.H_UPPER_PANEL = 120 + RIUIScale.scaleUp(200)
 		
 		self.X_TITLE = self.X_MAIN_PANEL + (self.W_MAIN_PANEL / 2)
-		self.Y_TITLE = self.Y_UPPER_PANEL + 16 - RIUIScale.scaleUp(10)
+		self.Y_TITLE = self.Y_UPPER_PANEL + 20 - RIUIScale.scaleUp(10)
 		
 		self.W_ICON = 96 # 90
 		self.H_ICON = 96 # 90

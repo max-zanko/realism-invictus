@@ -125,7 +125,7 @@ class PyTechGraph:
 		self.TECH_NAME_UP = 0   # MOD - RI - UI scaling: raise the tech name on the card at Large/XL
 		if RIUIScale.getFontIndex() == 2:      # Large
 			self.TECH_NAME_UP = 2
-		elif RIUIScale.getFontIndex() >= 3:    # Extra Large
+		elif RIUIScale.isXL():    # Extra Large
 			self.TECH_NAME_UP = 5
 		
 		self.TECH_PANEL_HEIGHT = self.TECH_PANEL_BORDER_TOP + self.TECH_PANEL_PADDING_TOP + self.ICON_TEXTURE_SIZE + self.ICON_SPACING + self.ICON_TEXTURE_SIZE + self.TECH_PANEL_PADDING_BOTTOM + self.TECH_PANEL_BORDER_BOTTOM

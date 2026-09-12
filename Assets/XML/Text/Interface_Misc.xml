@@ -1430,4 +1430,11 @@
 		<Spanish>Lleva a</Spanish>
 	</TEXT>
 	<!-- MOD - END - RI - advc.004e - Leads-to info on promotion buttons -->
+	<!-- MOD - START - RI - GP hover matches GP bar -->
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GP_ACCUMULATED</Tag>
+		<English>Accumulated points:</English>
+		<German>Angesammelte Punkte:</German>
+	</TEXT>
+	<!-- MOD - END - RI - GP hover matches GP bar -->
 </Civ4GameText>

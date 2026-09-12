@@ -110,8 +110,8 @@ class IconGrid_BUG:
 			self.header.append("")
 			self.headerFont.append(3)
 	
-		self.groupTitleHeight = RIUIScale.scaleUp(26)
-		self.headerHeight = RIUIScale.scaleUp(26)
+		self.groupTitleHeight = RIUIScale.scaleUp(36)
+		self.headerHeight = RIUIScale.scaleUp(36)
 		self.rowHeight = 68
 		self.rowHeaderHeight = 17
 		self.scrollArrowSize = 24

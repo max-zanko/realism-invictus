@@ -229,6 +229,9 @@ def isNormal():
 
 def isLarge():
 	return _index() > _NORMAL_INDEX
+	
+def isXL():
+	return _index() > _NORMAL_INDEX + 1
 
 def isSmall():
 	return _index() < _NORMAL_INDEX
