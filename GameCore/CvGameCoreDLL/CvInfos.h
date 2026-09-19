@@ -1547,6 +1547,11 @@ public:
 	// MOD - START - Slavery
 	int getBuildKillChance() const; // chance to consume unit after improvement build by Mexico
 	// MOD - END - Slavery
+	// MOD - START - RI - Slavery in DLL
+	bool isSlaveRebel() const;						// Exposed to Python
+	bool isBarbarianSlaveRebel() const;				// Exposed to Python
+	int getFreedUnitClass() const;					// Exposed to Python
+	// MOD - END - RI - Slavery in DLL
 
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 
@@ -1664,6 +1669,11 @@ protected:
 	// MOD - START - Slavery
 	int m_iBuildKill; // chance to consume unit after improvement build by Mexico
 	// MOD - END - Slavery
+	// MOD - START - RI - Slavery in DLL
+	bool m_bSlaveRebel;
+	bool m_bBarbarianSlaveRebel;
+	int m_iFreedUnitClass;
+	// MOD - END - RI - Slavery in DLL
 
 	// MOD - START - Unique Units
 	int m_bUniqueUnit;
@@ -2106,6 +2116,12 @@ public:
 	void getSpecialistYieldChangeArray(SpecialistTypes eSpecialist, int* piYieldChanges) const;
 	void getSpecialistCommerceChangeArray(SpecialistTypes eSpecialist, int* piCommerceChanges) const;
 	// MOD - END - Advanced Yield and Commerce Effects
+	// MOD - START - RI - Slavery in DLL
+	int getSlaveUnitClass() const;					// Exposed to Python
+	int getSlaveCaptureChance() const;				// Exposed to Python
+	int getSlaveRebellionChance() const;			// Exposed to Python
+	bool isPeasantRebellion() const;				// Exposed to Python
+	// MOD - END - RI - Slavery in DLL
 	#if SERIALIZE_CVINFOS
 	void read(FDataStreamBase* stream);
 	void write(FDataStreamBase* stream);
@@ -2246,6 +2262,13 @@ protected:
 	SpecialistYieldChange* m_paSpecialistYieldChanges;
 	SpecialistCommerceChange* m_paSpecialistCommerceChanges;
 	// MOD - END - Advanced Yield and Commerce Effects
+
+	// MOD - START - RI - Slavery in DLL
+	int m_iSlaveUnitClass;
+	int m_iSlaveCaptureChance;
+	int m_iSlaveRebellionChance;
+	bool m_bPeasantRebellion;
+	// MOD - END - RI - Slavery in DLL
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -2362,6 +2385,9 @@ public:
 	// MOD - END - Relation Caching
 	bool isRoleLimited() const;
 	bool isAlternative() const;	
+	// MOD - START - RI - Slavery in DLL
+	bool isPeasantRebel() const;					// Exposed to Python
+	// MOD - END - RI - Slavery in DLL
 
 	// Arrays
 
@@ -2409,6 +2435,9 @@ protected:
 	// MOD - END - Relation Caching
 	bool m_bRoleLimited;
 	bool m_bAlternative;	
+	// MOD - START - RI - Slavery in DLL
+	bool m_bPeasantRebel;
+	// MOD - END - RI - Slavery in DLL
 
 	// Arrays
 
@@ -2919,6 +2948,14 @@ public:
 	const TCHAR* getButton() const;
 	const TCHAR* getMovie() const;
 
+	// MOD - START - RI - Slavery in DLL
+	int getSlaveRebellionChance() const;			// Exposed to Python
+	int getSlaveRebellionModifier() const;			// Exposed to Python
+	int getPeasantRebellionChance() const;			// Exposed to Python
+	int getSlaveCaptureModifier() const;			// Exposed to Python
+	int getSlaveCaptureUnitClass() const;			// Exposed to Python
+	int getSlaveCaptureUnitInterval() const;		// Exposed to Python
+	// MOD - END - RI - Slavery in DLL
 	// serialization
 	#if SERIALIZE_CVINFOS	
 	void read(FDataStreamBase*);
@@ -3291,6 +3328,14 @@ protected:
 	std::vector<CvString> m_aszExtraXMLforCivicPrereqsPass3;
 	// MOD - END - Advanced Building Prerequisites (Civic)
 
+	// MOD - START - RI - Slavery in DLL
+	int m_iSlaveRebellionChance;		// hundredths of a percent per turn
+	int m_iSlaveRebellionModifier;
+	int m_iPeasantRebellionChance;		// hundredths of a percent per turn
+	int m_iSlaveCaptureModifier;
+	int m_iSlaveCaptureUnitClass;
+	int m_iSlaveCaptureUnitInterval;
+	// MOD - END - RI - Slavery in DLL
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

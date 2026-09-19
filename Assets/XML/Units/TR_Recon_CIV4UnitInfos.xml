@@ -9519,10 +9519,20 @@
 				<iMeleeWaveSize>3</iMeleeWaveSize>
 				<iRangedWaveSize>3</iRangedWaveSize>
 				<UnitMeshGroup>
-					<iRequired>3</iRequired>
+					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_GREECE</EarlyArtDefineTag>
 					<MiddleArtDefineTag>ART_DEF_UNIT_SKIRMISHER_GREECE_MEDIEVAL</MiddleArtDefineTag>
 				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_GREECE1</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SKIRMISHER_GREECE_MEDIEVAL</MiddleArtDefineTag>
+				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_GREECE2</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SKIRMISHER_GREECE_MEDIEVAL</MiddleArtDefineTag>
+				</UnitMeshGroup>				
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
 			<HotKey/>

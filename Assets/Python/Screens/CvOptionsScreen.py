@@ -5,6 +5,8 @@
 
 import CvUtil
 from CvPythonExtensions import *
+import CvScreenEnums   # MOD - RI - UI scaling: OPTIONS_SCREEN enum for the resolution probe
+import RIUIScale       # MOD - RI - UI scaling: per-font window growth
 
 # globals
 gc = CyGlobalContext()
@@ -230,10 +232,30 @@ class CvOptionsScreen:
 	def interfaceScreen (self):
 		"Initial creation of the screen"
 		self.initText()
-		
+
+		# MOD - START - RI - UI scaling: grow the Options window for larger UI fonts so the (font-enlarged)
+		# controls are not cramped. RIUIScale.scaleUp() = identity at Small/Normal, larger at Large/XL
+		# (~1.38x at XL). Clamp to the current display (minus a margin) so it never overflows a small
+		# resolution; never shrink below the stock 800x600. The expanding scroll panels fill the new size.
+		iW = RIUIScale.scaleUp(800)
+		iH = RIUIScale.scaleUp(600)
+		iMaxW = 984   # safe fallback if the resolution probe fails: 1024 - 40 (Civ4 min width)
+		iMaxH = 728   # safe fallback: 768 - 40 (Civ4 min height)
+		try:
+			probe = CyGInterfaceScreen("CvOptionsScreenSizeProbe", CvScreenEnums.OPTIONS_SCREEN)
+			iMaxW = probe.getXResolution() - 40
+			iMaxH = probe.getYResolution() - 40
+		except:
+			pass
+		if iW > iMaxW: iW = iMaxW
+		if iH > iMaxH: iH = iMaxH
+		if iW < 800: iW = 800
+		if iH < 600: iH = 600
+		# MOD - END - RI
+
 		self.pTabControl = CyGTabCtrl(self.szTabControlName, false, false)
 		self.pTabControl.setModal(1)
-		self.pTabControl.setSize(800,600)
+		self.pTabControl.setSize(iW, iH)
 		self.pTabControl.setControlsExpanding(false)
 		self.pTabControl.setColumnLength(self.iScreenHeight)
 		

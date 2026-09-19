@@ -531,7 +531,10 @@ CvUnit* CvSelectionGroupAI::AI_getBestGroupRangeAttacker(const CvPlot* pPlot) co
 			CvUnit* pDefender = pLoopUnit->airStrikeTarget(pPlot);
 
 			FAssert(pDefender != NULL);
-			FAssert(pDefender->canDefend());
+			// MOD - START - RI - Strike Targets Must Defend
+			// air-strike defence rules, as the target was chosen by (a ship in a city is a valid target)
+			FAssert(pDefender->canDefend(NULL, true));
+			// MOD - END - RI - Strike Targets Must Defend
 
 			int iDamage = pLoopUnit->rangeCombatDamage(pDefender);
 

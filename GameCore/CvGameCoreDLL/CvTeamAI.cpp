@@ -6146,7 +6146,10 @@ void CvTeamAI::AI_doWar()
 			CvTeamAI& kOurMaster = GET_TEAM(getMasterTeam());
 			if (!isAtWar(eLoopTeam))
 			{
-				FAssert(AI_getWarPlan(eLoopTeam) == WARPLAN_PREPARING_TOTAL || AI_getWarPlan(eLoopTeam) == WARPLAN_LIMITED);
+				// MOD - START - RI - Autoplay War Plan Handover
+				// No war plan type assert: after AI autoplay hands control back, the human team keeps whatever plans the AI
+				// drew up (deliberately - the AI resumes them in the next autoplay run), not just the two K-Mod expects here
+				// MOD - END - RI - Autoplay War Plan Handover
 				if (isHuman() || kOurMaster.isHuman())
 				{
 					if (AI_getWarPlanStateCounter(eLoopTeam) > 20 * iAbandonTimeModifier / 100)

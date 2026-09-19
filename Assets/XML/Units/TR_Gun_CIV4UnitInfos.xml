@@ -81706,6 +81706,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bBarbarianSlaveRebel>1</bBarbarianSlaveRebel>
 		</UnitInfo>
 		<!-- OTHER CIV IRREGULARS - END -->
 		<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
@@ -86662,6 +86663,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bBarbarianSlaveRebel>1</bBarbarianSlaveRebel>
 		</UnitInfo>
 		<!-- OTHER CIV CONSCRIPT - END -->
 		<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->

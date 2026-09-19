@@ -90,11 +90,17 @@ public:
 	// MOD - END - Captured City Highest Culture Art (DPII 2008-07-28)
 	void acquireCity(CvCity* pCity, bool bConquest, bool bTrade, bool bUpdatePlotGroups);																							// Exposed to Python
 	void killCities();																																												// Exposed to Python
-	CvWString getNewCityName() const;																																								// Exposed to Python
+	// MOD - START - RI - Barbarian Regional City Names
+	//CvWString getNewCityName() const;
+	CvWString getNewCityName(int iBarbarianRegionStyle = FORCED_UNIT_ARTSTYLE_NONE) const;	// Exposed to Python (without iBarbarianRegionStyle)
+	// MOD - END - RI - Barbarian Regional City Names
 	void getCivilizationCityName(CvWString& szBuffer, CivilizationTypes eCivilization) const;
 	bool isCityNameValid(CvWString& szName, bool bTestDestroyed = true) const;
 
-	CvUnit* initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION);							// Exposed to Python
+	// MOD - START - RI - Unit Art Style Override
+	//CvUnit* initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION);							// Exposed to Python
+	CvUnit* initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI = NO_UNITAI, DirectionTypes eFacingDirection = NO_DIRECTION, int iForcedUnitArtStyle = FORCED_UNIT_ARTSTYLE_NONE);							// Exposed to Python (without iForcedUnitArtStyle)
+	// MOD - END - RI - Unit Art Style Override
 	void setFlagDecal(CvWString const& szFlagDecal, bool bUpdate); // advc.127c
 	void disbandUnit(bool bAnnounce);																																					// Exposed to Python
 	void killUnits();																																													// Exposed to Python
@@ -609,20 +615,34 @@ public:
 	void calculateRevModifierWarExhaustion();
 	// MOD - END - RI Revolution
 
-	int getSlaveAfrican() const;
-	void incrementSlaveAfrican();
-	int getSlaveAsian() const;
-	void incrementSlaveAsian();
-	int getSlaveEuropean() const;
-	void incrementSlaveEuropean();
-	int getSlaveIndian() const;
-	void incrementSlaveIndian();
-	int getSlaveMid() const;
-	void incrementSlaveMid();
-	int getSlaveNewworld() const;
-	void incrementSlaveNewworld();
-	int getSlaveSlavic() const;
-	void incrementSlaveSlavic();
+	// MOD - START - RI - Slavery in DLL
+	// Captured slaves per culture, where a culture is a unit art style; iStyle -1 (NO_UNIT_ARTSTYLE) counts
+	// slaves taken from units drawn without one.
+	int getSlaveCount(int iStyle) const;																// Exposed to Python
+	void changeSlaveCount(int iStyle, int iChange);														// Exposed to Python
+	int getTotalSlaveCount() const;																		// Exposed to Python
+	int pickSlaveArtStyle();
+	// From the current civics
+	bool isSlavery() const;
+	UnitClassTypes getSlaveUnitClass() const;
+	int getSlaveCaptureChance() const;
+	int getSlaveRebellionChance() const;
+	bool isPeasantRebellion() const;
+	// From active buildings
+	int getSlaveCaptureModifier() const;
+	void changeSlaveCaptureModifier(int iChange);
+	int getNumSlaveUnits() const;
+	void changeNumSlaveUnits(int iChange);
+	UnitTypes getSlaveRebelUnit() const;
+	UnitTypes getPeasantRebelUnit() const;
+	UnitTypes getSlaveCaptureUnit(BuildingTypes eBuilding) const;
+	void doSlaveCapture(CvUnit* pWinner, CvUnit* pLoser);
+	void doSlaveRelease();
+	void doSlaveBuildingBuilt(CvCity* pCity, BuildingTypes eBuilding);
+	// MOD - START - RI - Slave event sounds
+	const char* getSlaveEventSound(bool bDeath, const char* szSound);
+	// MOD - END - RI - Slave event sounds
+	// MOD - END - RI - Slavery in DLL
 	LeaderHeadTypes chooseRandomLeader();
 
 	int getFeatureProductionModifier() const;																															// Exposed to Python
@@ -1519,7 +1539,10 @@ public:
 	// MOD - END - Multiple City Water Areas
 	virtual int AI_plotTargetMissionAIs(CvPlot* pPlot, MissionAITypes eMissionAI, CvSelectionGroup* pSkipSelectionGroup = NULL, int iRange = 0) const = 0;
 	virtual int AI_unitTargetMissionAIs(CvUnit* pUnit, MissionAITypes eMissionAI, CvSelectionGroup* pSkipSelectionGroup = NULL) const = 0;
-	virtual int AI_civicValue(CivicTypes eCivic) const = 0;   // Exposed to Python
+	// MOD - START - RI - Async Civic Value
+	//virtual int AI_civicValue(CivicTypes eCivic) const = 0;   // Exposed to Python
+	virtual int AI_civicValue(CivicTypes eCivic, bool bAsync = false) const = 0;   // Exposed to Python
+	// MOD - END - RI - Async Civic Value
 	virtual int AI_getNumAIUnits(UnitAITypes eIndex) const = 0;																					// Exposed to Python
 	virtual void AI_changePeacetimeTradeValue(PlayerTypes eIndex, int iChange) = 0;
 	virtual void AI_changePeacetimeGrantValue(PlayerTypes eIndex, int iChange) = 0;
@@ -1739,13 +1762,15 @@ protected:
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/
 
-	int m_iSlaveAfrican; 
-	int m_iSlaveAsian; 
-	int m_iSlaveEuropean; 
-	int m_iSlaveIndian; 
-	int m_iSlaveMid;
-	int m_iSlaveNewworld;
-	int m_iSlaveSlavic;
+	// MOD - START - RI - Slavery in DLL
+	int* m_paiSlaveCount;	// indexed by unit art style + 1, so slot 0 is NO_UNIT_ARTSTYLE
+	int m_iSlaveCaptureModifier;
+	int m_iNumSlaveUnits;
+	// MOD - START - RI - Slave event sounds
+	int m_iSlaveDeathSoundTurn;		// game turn a slave death last played its sound
+	int m_iSlaveFreedSoundTurn;		// game turn a freed slave last played its sound
+	// MOD - END - RI - Slave event sounds
+	// MOD - END - RI - Slavery in DLL
 	
 	PlayerTypes m_eID;
 	LeaderHeadTypes m_ePersonalityType;

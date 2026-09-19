@@ -3475,6 +3475,7 @@
 			<DefaultPlayerColor>PLAYERCOLOR_ARAWAK</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_ARAWAK</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_SOUTH_AMERICA</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
 			<bAIPlayable>0</bAIPlayable>
 			<bDerivative>0</bDerivative>
@@ -10152,6 +10153,7 @@
 			<DefaultPlayerColor>PLAYERCOLOR_PATAGONIA</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_PATAGONIA</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_NATIVE</ArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_SOUTH_AMERICA</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
 			<bAIPlayable>0</bAIPlayable>
 			<bDerivative>0</bDerivative>
@@ -14743,6 +14745,7 @@
 			<DefaultPlayerColor>PLAYERCOLOR_TUPI</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_TUPI</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_NATIVE</ArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_SOUTH_AMERICA</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
 			<bAIPlayable>0</bAIPlayable>
 			<bDerivative>0</bDerivative>
@@ -17684,7 +17687,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
-					<UnitType>UNIT_MONGOL_SETTLER</UnitType>
+					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_WORKER</UnitClassType>

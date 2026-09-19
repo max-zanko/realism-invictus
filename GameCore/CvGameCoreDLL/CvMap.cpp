@@ -1298,7 +1298,515 @@ void CvMap::recalculateAreas()
 	m_areas.removeAll();
 
 	calculateAreas();
+
+	// MOD - START - RI - Barbarian Regional Art Styles
+	updateBarbarianRegions();
+	// MOD - END - RI - Barbarian Regional Art Styles
 }
+// MOD - START - RI - Barbarian Regional Art Styles
+namespace
+{
+	enum BarbarianRegionKind
+	{
+		BARBARIAN_REGION_EURASIAN,
+		BARBARIAN_REGION_AFRICAN,
+		BARBARIAN_REGION_NEW_WORLD
+	};
+
+	struct BarbarianRegionArea
+	{
+		CvArea* pArea;
+		int iTiles;
+		bool bBig;
+		int iAfrican;			// starting plots of civs drawn in the African region style
+		int iNewWorld;			// ... in the New World region style
+		int iOther;				// ... in any other style (or none)
+		int iKind;
+		int iStyle;
+		int iMinPlotIndex;
+		int iMinX;
+		int iMaxX;
+		int iMinY;
+		int iMaxY;
+		int iNearAfricanTiles;	// tiles of a split Eurasian landmass given the African style
+		std::vector<CvPlot*> apPlots;
+
+		int getNumStarts() const
+		{
+			return iAfrican + iNewWorld + iOther;
+		}
+	};
+
+	struct BarbarianRegionStart
+	{
+		CvPlot* pPlot;
+		int iArea;		// index into the area list
+		int iKind;		// the region kind the civ counts towards (BARBARIAN_REGION_EURASIAN for "other")
+	};
+
+	// A coin per landmass that comes up the same every time regions are recomputed for the same map, whatever the
+	// area IDs (keyed on the landmass's first tile)
+	bool isRegionCoinHeads(const BarbarianRegionArea& kArea)
+	{
+		unsigned int uiHash = ((unsigned int) kArea.iMinPlotIndex + 1) * 2654435761u;
+		return ((uiHash >> 15) & 1) != 0;
+	}
+
+	// The candidate nearest to any tile of apFrom; ties go to the candidate on the larger area, then the lower area ID
+	int findNearestRegionPlot(const std::vector<CvPlot*>& apFrom, const std::vector<CvPlot*>& apCandidates, int& iNearestDistance)
+	{
+		int iNearest = -1;
+		iNearestDistance = MAX_INT;
+
+		for (size_t p = 0; p < apFrom.size(); p++)
+		{
+			for (size_t q = 0; q < apCandidates.size(); q++)
+			{
+				int iDistance = plotDistance(apFrom[p]->getX_INLINE(), apFrom[p]->getY_INLINE(), apCandidates[q]->getX_INLINE(), apCandidates[q]->getY_INLINE());
+				if (iNearest >= 0)
+				{
+					if (iDistance > iNearestDistance)
+					{
+						continue;
+					}
+
+					if (iDistance == iNearestDistance)
+					{
+						const CvArea* pArea = apCandidates[q]->area();
+						const CvArea* pNearestArea = apCandidates[iNearest]->area();
+						if (pArea->getNumTiles() < pNearestArea->getNumTiles() || (pArea->getNumTiles() == pNearestArea->getNumTiles() && pArea->getID() >= pNearestArea->getID()))
+						{
+							continue;
+						}
+					}
+				}
+
+				iNearest = (int) q;
+				iNearestDistance = iDistance;
+			}
+		}
+
+		return iNearest;
+	}
+}
+
+// Gives every land tile the unit art style barbarian units appearing on it are drawn in, judged by who starts where
+// (CvPlot::getBarbarianUnitArtStyle adds WorldBuilder overrides and coasts). Among landmasses of at least
+// BARBARIAN_REGION_MIN_LANDMASS_TILES tiles:
+//  - Eurasia is the one where the most civs of neither the African nor the New World style start;
+//  - a landmass where only New World civs start is New World;
+//  - African: the landmass other than Eurasia with the most African starts;
+//  - any other landmass with starts is Eurasian, but on one with African starts the tiles nearer an African start
+//    than any other start are African;
+//  - landmasses without starts, largest first: if no land is African yet (neither a landmass nor split tiles) and
+//    there are at least two New World candidates, the largest becomes African; the next BARBARIAN_REGION_GUARANTEED_NEW_WORLD are New World; each
+//    one after that is New World on a coin flip, or else copies the nearest tile of a landmass with starts.
+// Smaller islands copy the nearest landmass tile. Skipped until starting plots exist, since map scripts
+// recalculate areas many times while generating the map.
+void CvMap::updateBarbarianRegions()
+{
+	bool bAnyStart = false;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes) iI).getStartingPlot() != NULL)
+		{
+			bAnyStart = true;
+			break;
+		}
+	}
+
+	if (!bAnyStart)
+	{
+		return;
+	}
+
+	const int iEurasianStyle = GC.getBarbarianRegionEurasianUnitArtStyle();
+	const int iAfricanStyle = GC.getBarbarianRegionAfricanUnitArtStyle();
+	const int iNewWorldStyle = GC.getBarbarianRegionNewWorldUnitArtStyle();
+	const int iMinTiles = GC.getDefineINT("BARBARIAN_REGION_MIN_LANDMASS_TILES", 9);
+	const int iGuaranteedNewWorld = GC.getDefineINT("BARBARIAN_REGION_GUARANTEED_NEW_WORLD", 3);
+	const int aiKindStyle[] = {iEurasianStyle, iAfricanStyle, iNewWorldStyle};
+
+	std::vector<BarbarianRegionArea> aAreas;
+	std::map<int, int> aiAreaIndex;		// area ID -> index into aAreas
+	int iLoop;
+
+	for (CvArea* pLoopArea = firstArea(&iLoop); pLoopArea != NULL; pLoopArea = nextArea(&iLoop))
+	{
+		if (pLoopArea->isWater())
+		{
+			pLoopArea->setBarbarianUnitArtStyle(FORCED_UNIT_ARTSTYLE_NONE);
+			continue;
+		}
+
+		BarbarianRegionArea kArea;
+		kArea.pArea = pLoopArea;
+		kArea.iTiles = pLoopArea->getNumTiles();
+		kArea.bBig = (kArea.iTiles >= iMinTiles);
+		kArea.iAfrican = 0;
+		kArea.iNewWorld = 0;
+		kArea.iOther = 0;
+		kArea.iKind = BARBARIAN_REGION_EURASIAN;
+		kArea.iStyle = iEurasianStyle;
+		kArea.iMinPlotIndex = MAX_INT;
+		kArea.iMinX = MAX_INT;
+		kArea.iMaxX = -1;
+		kArea.iMinY = MAX_INT;
+		kArea.iMaxY = -1;
+		kArea.iNearAfricanTiles = 0;
+
+		aiAreaIndex[pLoopArea->getID()] = (int) aAreas.size();
+		aAreas.push_back(kArea);
+	}
+
+	for (int iI = 0; iI < numPlotsINLINE(); iI++)
+	{
+		CvPlot* pLoopPlot = plotByIndexINLINE(iI);
+		if (pLoopPlot->isWater())
+		{
+			continue;
+		}
+
+		std::map<int, int>::iterator it = aiAreaIndex.find(pLoopPlot->getArea());
+		if (it == aiAreaIndex.end())
+		{
+			continue;
+		}
+
+		BarbarianRegionArea& kArea = aAreas[it->second];
+		kArea.apPlots.push_back(pLoopPlot);
+		kArea.iMinPlotIndex = std::min(kArea.iMinPlotIndex, iI);
+		kArea.iMinX = std::min(kArea.iMinX, pLoopPlot->getX_INLINE());
+		kArea.iMaxX = std::max(kArea.iMaxX, pLoopPlot->getX_INLINE());
+		kArea.iMinY = std::min(kArea.iMinY, pLoopPlot->getY_INLINE());
+		kArea.iMaxY = std::max(kArea.iMaxY, pLoopPlot->getY_INLINE());
+	}
+
+	// With no landmass of the minimum size (an extreme archipelago), every land area follows the rules itself
+	int iNumBig = 0;
+	for (size_t i = 0; i < aAreas.size(); i++)
+	{
+		if (aAreas[i].bBig)
+		{
+			iNumBig++;
+		}
+	}
+
+	bool bAllBig = (iNumBig == 0);
+	if (bAllBig)
+	{
+		for (size_t i = 0; i < aAreas.size(); i++)
+		{
+			aAreas[i].bBig = true;
+		}
+	}
+
+	// Starting plots
+	std::vector<BarbarianRegionStart> aStarts;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes) iI);
+		CvPlot* pStartingPlot = kPlayer.getStartingPlot();
+		if (pStartingPlot == NULL)
+		{
+			continue;
+		}
+
+		std::map<int, int>::iterator it = aiAreaIndex.find(pStartingPlot->getArea());
+		if (it == aiAreaIndex.end())
+		{
+			continue;
+		}
+
+		BarbarianRegionArea& kArea = aAreas[it->second];
+		BarbarianRegionStart kStart;
+		kStart.pPlot = pStartingPlot;
+		kStart.iArea = it->second;
+
+		int iCivStyle = GC.getCivilizationInfo(kPlayer.getCivilizationType()).getUnitArtStyleType();
+		if (iAfricanStyle >= 0 && iCivStyle == iAfricanStyle)
+		{
+			kArea.iAfrican++;
+			kStart.iKind = BARBARIAN_REGION_AFRICAN;
+		}
+		else if (iNewWorldStyle >= 0 && iCivStyle == iNewWorldStyle)
+		{
+			kArea.iNewWorld++;
+			kStart.iKind = BARBARIAN_REGION_NEW_WORLD;
+		}
+		else
+		{
+			kArea.iOther++;
+			kStart.iKind = BARBARIAN_REGION_EURASIAN;
+		}
+
+		if (kArea.bBig)
+		{
+			aStarts.push_back(kStart);
+		}
+	}
+
+	// Eurasia: the landmass where the most other civs start (ties: more starts in total, then the lower area ID)
+	int iEurasia = -1;
+	for (int i = 0; i < (int) aAreas.size(); i++)
+	{
+		const BarbarianRegionArea& k = aAreas[i];
+		if (!k.bBig || k.iOther <= 0)
+		{
+			continue;
+		}
+
+		if (iEurasia >= 0)
+		{
+			const BarbarianRegionArea& b = aAreas[iEurasia];
+			if (k.iOther < b.iOther || (k.iOther == b.iOther && (k.getNumStarts() < b.getNumStarts() || (k.getNumStarts() == b.getNumStarts() && k.pArea->getID() > b.pArea->getID()))))
+			{
+				continue;
+			}
+		}
+
+		iEurasia = i;
+	}
+
+	if (iEurasia >= 0)
+	{
+	}
+
+	// Landmasses with starts: New World if only New World civs start there
+	int iNumNewWorld = 0;
+	for (int i = 0; i < (int) aAreas.size(); i++)
+	{
+		BarbarianRegionArea& k = aAreas[i];
+		if (k.bBig && k.getNumStarts() > 0 && k.iAfrican == 0 && k.iOther == 0)
+		{
+			k.iKind = BARBARIAN_REGION_NEW_WORLD;
+			k.iStyle = iNewWorldStyle;
+			iNumNewWorld++;
+		}
+	}
+
+	// African: the landmass other than Eurasia with the most African starts (ties: fewer other starts, lower ID)
+	int iAfrica = -1;
+	for (int i = 0; i < (int) aAreas.size(); i++)
+	{
+		const BarbarianRegionArea& k = aAreas[i];
+		if (!k.bBig || k.iKind == BARBARIAN_REGION_NEW_WORLD || i == iEurasia || k.iAfrican <= 0)
+		{
+			continue;
+		}
+
+		if (iAfrica >= 0)
+		{
+			const BarbarianRegionArea& b = aAreas[iAfrica];
+			if (k.iAfrican < b.iAfrican || (k.iAfrican == b.iAfrican && (k.iOther > b.iOther || (k.iOther == b.iOther && k.pArea->getID() > b.pArea->getID()))))
+			{
+				continue;
+			}
+		}
+
+		iAfrica = i;
+	}
+
+	if (iAfrica >= 0)
+	{
+		aAreas[iAfrica].iKind = BARBARIAN_REGION_AFRICAN;
+		aAreas[iAfrica].iStyle = iAfricanStyle;
+	}
+
+	// Tiles of landmasses with starts. On a Eurasian one with African starts, tiles nearer an African start than any
+	// other start of that landmass are African.
+	std::vector<int> aiTileKind(numPlotsINLINE(), -1);
+	std::vector<int> aiTileStyle(numPlotsINLINE(), FORCED_UNIT_ARTSTYLE_NONE);
+	std::vector<CvPlot*> apStartedCoast;
+
+	for (int i = 0; i < (int) aAreas.size(); i++)
+	{
+		BarbarianRegionArea& k = aAreas[i];
+		if (!k.bBig || k.getNumStarts() <= 0)
+		{
+			continue;
+		}
+
+		bool bSplit = (k.iKind == BARBARIAN_REGION_EURASIAN && k.iAfrican > 0);
+
+		for (size_t p = 0; p < k.apPlots.size(); p++)
+		{
+			CvPlot* pLoopPlot = k.apPlots[p];
+			int iKind = k.iKind;
+
+			if (bSplit)
+			{
+				int iAfricanDistance = MAX_INT;
+				int iOtherDistance = MAX_INT;
+
+				for (size_t s = 0; s < aStarts.size(); s++)
+				{
+					if (aStarts[s].iArea != i)
+					{
+						continue;
+					}
+
+					int iDistance = plotDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), aStarts[s].pPlot->getX_INLINE(), aStarts[s].pPlot->getY_INLINE());
+					if (aStarts[s].iKind == BARBARIAN_REGION_AFRICAN)
+					{
+						iAfricanDistance = std::min(iAfricanDistance, iDistance);
+					}
+					else
+					{
+						iOtherDistance = std::min(iOtherDistance, iDistance);
+					}
+				}
+
+				if (iAfricanDistance < iOtherDistance)
+				{
+					iKind = BARBARIAN_REGION_AFRICAN;
+					k.iNearAfricanTiles++;
+				}
+			}
+
+			int iPlotIndex = plotNumINLINE(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+			aiTileKind[iPlotIndex] = iKind;
+			aiTileStyle[iPlotIndex] = aiKindStyle[iKind];
+
+			if (pLoopPlot->isCoastalLand(0))
+			{
+				apStartedCoast.push_back(pLoopPlot);
+			}
+		}
+	}
+
+	// Landmasses without starts, largest first (ties: lower ID)
+	std::vector<int> aiEmpty;
+	for (int i = 0; i < (int) aAreas.size(); i++)
+	{
+		const BarbarianRegionArea& k = aAreas[i];
+		if (!k.bBig || k.getNumStarts() > 0)
+		{
+			continue;
+		}
+
+		std::vector<int>::iterator it = aiEmpty.begin();
+		while (it != aiEmpty.end() && (aAreas[*it].iTiles > k.iTiles || (aAreas[*it].iTiles == k.iTiles && aAreas[*it].pArea->getID() < k.pArea->getID())))
+		{
+			++it;
+		}
+		aiEmpty.insert(it, i);
+	}
+
+	size_t iNextEmpty = 0;
+
+	// A Eurasian landmass split around African starts already gives Africa a place
+	bool bAnyNearAfricanTiles = false;
+	for (size_t i = 0; i < aAreas.size(); i++)
+	{
+		if (aAreas[i].iNearAfricanTiles > 0)
+		{
+			bAnyNearAfricanTiles = true;
+			break;
+		}
+	}
+
+	if (iAfrica < 0 && !bAnyNearAfricanTiles && !aiEmpty.empty() && iNumNewWorld + (int) aiEmpty.size() >= 2)
+	{
+		iAfrica = aiEmpty[0];
+		aAreas[iAfrica].iKind = BARBARIAN_REGION_AFRICAN;
+		aAreas[iAfrica].iStyle = iAfricanStyle;
+		iNextEmpty = 1;
+	}
+
+	int iNumGuaranteed = 0;
+	for (; iNextEmpty < aiEmpty.size(); iNextEmpty++)
+	{
+		BarbarianRegionArea& k = aAreas[aiEmpty[iNextEmpty]];
+
+		if (iNumGuaranteed < iGuaranteedNewWorld)
+		{
+			iNumGuaranteed++;
+			k.iKind = BARBARIAN_REGION_NEW_WORLD;
+			k.iStyle = iNewWorldStyle;
+		}
+		else if (isRegionCoinHeads(k) || apStartedCoast.empty())
+		{
+			k.iKind = BARBARIAN_REGION_NEW_WORLD;
+			k.iStyle = iNewWorldStyle;
+		}
+		else
+		{
+			int iDistance;
+			const CvPlot* pNearest = apStartedCoast[findNearestRegionPlot(k.apPlots, apStartedCoast, iDistance)];
+			int iNearestIndex = plotNumINLINE(pNearest->getX_INLINE(), pNearest->getY_INLINE());
+			k.iKind = aiTileKind[iNearestIndex];
+			k.iStyle = aiTileStyle[iNearestIndex];
+		}
+	}
+
+	for (size_t e = 0; e < aiEmpty.size(); e++)
+	{
+		const BarbarianRegionArea& k = aAreas[aiEmpty[e]];
+		for (size_t p = 0; p < k.apPlots.size(); p++)
+		{
+			int iPlotIndex = plotNumINLINE(k.apPlots[p]->getX_INLINE(), k.apPlots[p]->getY_INLINE());
+			aiTileKind[iPlotIndex] = k.iKind;
+			aiTileStyle[iPlotIndex] = k.iStyle;
+		}
+	}
+
+	// Small islands copy the nearest landmass tile
+	if (!bAllBig)
+	{
+		std::vector<CvPlot*> apLandmassCoast;
+		for (size_t i = 0; i < aAreas.size(); i++)
+		{
+			if (!aAreas[i].bBig)
+			{
+				continue;
+			}
+
+			for (size_t p = 0; p < aAreas[i].apPlots.size(); p++)
+			{
+				if (aAreas[i].apPlots[p]->isCoastalLand(0))
+				{
+					apLandmassCoast.push_back(aAreas[i].apPlots[p]);
+				}
+			}
+		}
+
+		for (size_t i = 0; i < aAreas.size(); i++)
+		{
+			BarbarianRegionArea& k = aAreas[i];
+			if (k.bBig || apLandmassCoast.empty())
+			{
+				continue;
+			}
+
+			int iDistance;
+			const CvPlot* pNearest = apLandmassCoast[findNearestRegionPlot(k.apPlots, apLandmassCoast, iDistance)];
+			int iNearestIndex = plotNumINLINE(pNearest->getX_INLINE(), pNearest->getY_INLINE());
+			k.iKind = aiTileKind[iNearestIndex];
+			k.iStyle = aiTileStyle[iNearestIndex];
+
+			for (size_t p = 0; p < k.apPlots.size(); p++)
+			{
+				int iPlotIndex = plotNumINLINE(k.apPlots[p]->getX_INLINE(), k.apPlots[p]->getY_INLINE());
+				aiTileKind[iPlotIndex] = k.iKind;
+				aiTileStyle[iPlotIndex] = k.iStyle;
+			}
+		}
+	}
+
+	// Store
+	for (int iI = 0; iI < numPlotsINLINE(); iI++)
+	{
+		plotByIndexINLINE(iI)->setBarbarianRegionStyle(aiTileStyle[iI]);
+	}
+
+	for (size_t i = 0; i < aAreas.size(); i++)
+	{
+		const BarbarianRegionArea& k = aAreas[i];
+		k.pArea->setBarbarianUnitArtStyle(k.iStyle);
+	}
+}
+// MOD - END - RI - Barbarian Regional Art Styles
 
 
 void CvMap::resetPathDistance()

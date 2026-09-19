@@ -16,12 +16,6 @@ class CvReplayInfo;
 
 typedef std::vector<const CvReplayMessage*> ReplayMessageList;
 
-// MOD - START - RI - Pedia model selection
-// "No unit art style is being forced". Distinct from NO_UNIT_ARTSTYLE (-1), which the
-// Civilopedia can force deliberately to show a unit's own art rather than a styled variant.
-#define FORCED_UNIT_ARTSTYLE_NONE (-2)
-// MOD - END - RI - Pedia model selection
-
 class CvGame
 {
 

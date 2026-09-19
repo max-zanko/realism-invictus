@@ -438,11 +438,6 @@
 		<German>[ICON_BULLET]Kann [COLOR_BUILDING_TEXT]heidnische Tempel[COLOR_REVERT] ohne Status [ICON_RELIGION] oder [COLOR_BUILDING_TEXT]Standard-Religionsgeb&#228;ude[COLOR_REVERT] mit Status [ICON_RELIGION] errichten.</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_SLAVERY_HELP</Tag>
-		<English>[ICON_BULLET]10% chance of capturing a Slave in combat[NEWLINE][ICON_BULLET]0.5% chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn per city</English>
-		<German>[ICON_BULLET]10% Chance, einen Sklaven im Kampf zu fangen[NEWLINE][ICON_BULLET]0,5% Chance auf einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde pro Stadt</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_CIVIC_STATE_PROPERTY_HELP</Tag>
 		<English>[ICON_BULLET]Mutually decreases relations with civilizations not running this civic</English>
 		<German>[ICON_BULLET]Verringert die Beziehungen zu Zivilisationen, die diese Zivilgesellschaft nicht betreiben</German>

@@ -615,20 +615,11 @@ public:
 	void calculateRevModifierWarExhaustion();
 	// MOD - END - RI Revolution
 
-	int getSlaveAfrican() const;
-	void incrementSlaveAfrican();
-	int getSlaveAsian() const;
-	void incrementSlaveAsian();	
-	int getSlaveEuropean() const;
-	void incrementSlaveEuropean();	
-	int getSlaveIndian() const;
-	void incrementSlaveIndian();	
-	int getSlaveMid() const;
-	void incrementSlaveMid();	
-	int getSlaveNewworld() const;
-	void incrementSlaveNewworld();	
-	int getSlaveSlavic() const;
-	void incrementSlaveSlavic();	
+	// MOD - START - RI - Slavery in DLL
+	int getSlaveCount(int iStyle);
+	void changeSlaveCount(int iStyle, int iChange);
+	int getTotalSlaveCount();
+	// MOD - END - RI - Slavery in DLL
 
 private:
 	CvPlayer* m_pPlayer;

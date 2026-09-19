@@ -95,7 +95,10 @@ void CvUnit::reloadEntity()
 }
 
 
-void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection)
+// MOD - START - RI - Unit Art Style Override
+//void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection)
+void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection, int iForcedUnitArtStyle)
+// MOD - END - RI - Unit Art Style Override
 {
 	CvWString szBuffer;
 	int iUnitName;
@@ -106,6 +109,12 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 	//--------------------------------
 	// Init saved data
 	reset(iID, eUnit, eOwner);
+
+	// MOD - START - RI - Unit Art Style Override
+	// Set before setupGraphical() so the entity is built with the forced style from the start.
+	FAssert(iForcedUnitArtStyle >= FORCED_UNIT_ARTSTYLE_NONE && iForcedUnitArtStyle < GC.getNumUnitArtStyleTypeInfos());
+	m_iForcedUnitArtStyle = iForcedUnitArtStyle;
+	// MOD - END - RI - Unit Art Style Override
 
 	if(eFacingDirection == NO_DIRECTION)
 		m_eFacingDirection = DIRECTION_SOUTH;
@@ -172,6 +181,12 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 	// MOD - END - Unit Roles
 	GET_TEAM(getTeam()).changeUnitClassCount(((UnitClassTypes)(m_pUnitInfo->getUnitClassType())), 1);
 	GET_PLAYER(getOwnerINLINE()).changeUnitClassCount(((UnitClassTypes)(m_pUnitInfo->getUnitClassType())), 1);
+	// MOD - START - RI - Slavery in DLL
+	if (isSlave())
+	{
+		GET_PLAYER(getOwnerINLINE()).changeNumSlaveUnits(1);
+	}
+	// MOD - END - RI - Slavery in DLL
 	// MOD - START - Player Build Caching
 	// MOD - START - Relation Caching
 	for (int iRel = 0; iRel < m_pUnitInfo->getNumRelatedBuilds(); iRel++)
@@ -444,6 +459,9 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	}
 	// MOD - END - RI - Slave welfare
 	m_eLeaderUnitType = NO_UNIT;
+	// MOD - START - RI - Unit Art Style Override
+	m_iForcedUnitArtStyle = FORCED_UNIT_ARTSTYLE_NONE;
+	// MOD - END - RI - Unit Art Style Override
 	m_iCargoCapacity = (NO_UNIT != m_eUnitType) ? m_pUnitInfo->getCargoSpace() : 0;
 
 	m_combatUnit.reset();
@@ -551,6 +569,9 @@ void CvUnit::convert(CvUnit* pUnit)
 	setGameTurnCreated(pUnit->getGameTurnCreated());
 	setDamage(pUnit->getDamage());
 	setMoves(pUnit->getMoves());
+	// MOD - START - RI - Unit Art Style Override
+	setForcedUnitArtStyle(pUnit->getForcedUnitArtStyle());
+	// MOD - END - RI - Unit Art Style Override
 	// MOD - START - Advanced Automations
 /************************************************************************************************/
 /* Afforess	                  Start		 08/20/10                                               */
@@ -729,6 +750,12 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	// MOD - END - Unit Roles
 	GET_TEAM(getTeam()).changeUnitClassCount((UnitClassTypes)m_pUnitInfo->getUnitClassType(), -1);
 	GET_PLAYER(getOwnerINLINE()).changeUnitClassCount((UnitClassTypes)m_pUnitInfo->getUnitClassType(), -1);
+	// MOD - START - RI - Slavery in DLL
+	if (isSlave())
+	{
+		GET_PLAYER(getOwnerINLINE()).changeNumSlaveUnits(-1);
+	}
+	// MOD - END - RI - Slavery in DLL
 	// MOD - START - Player Build Caching
 	// MOD - START - Relation Caching
 	for (int iRel = 0; iRel < m_pUnitInfo->getNumRelatedBuilds(); iRel++)
@@ -765,6 +792,10 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	PlayerTypes eOwner = getOwnerINLINE();
 	PlayerTypes eCapturingPlayer = getCapturingPlayer();
 	UnitTypes eCaptureUnitType = ((eCapturingPlayer != NO_PLAYER) ? getCaptureUnitType(GET_PLAYER(eCapturingPlayer).getCivilizationType()) : NO_UNIT);
+	// MOD - START - RI - Unit Art Style Override
+	// Copied out now: deleteUnit() below frees this unit before the captured unit is created.
+	int iCaptureForcedUnitArtStyle = m_iForcedUnitArtStyle;
+	// MOD - END - RI - Unit Art Style Override
 
 	setXY(INVALID_PLOT_COORD, INVALID_PLOT_COORD, true);
 
@@ -778,7 +809,10 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	{
 		if (GET_PLAYER(eCapturingPlayer).isHuman() || GET_PLAYER(eCapturingPlayer).AI_captureUnit(eCaptureUnitType, pPlot) || 0 == GC.getDefineINT("AI_CAN_DISBAND_UNITS"))
 		{
-			CvUnit* pkCapturedUnit = GET_PLAYER(eCapturingPlayer).initUnit(eCaptureUnitType, pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			// MOD - START - RI - Unit Art Style Override
+			//CvUnit* pkCapturedUnit = GET_PLAYER(eCapturingPlayer).initUnit(eCaptureUnitType, pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			CvUnit* pkCapturedUnit = GET_PLAYER(eCapturingPlayer).initUnit(eCaptureUnitType, pPlot->getX_INLINE(), pPlot->getY_INLINE(), NO_UNITAI, NO_DIRECTION, iCaptureForcedUnitArtStyle);
+			// MOD - END - RI - Unit Art Style Override
 
 			if (pkCapturedUnit != NULL)
 			{
@@ -1482,10 +1516,16 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 		{
 			if (pDefender->getDamage() + iDefenderDamage >= pDefender->maxHitPoints() && isBarbarian() && (GET_PLAYER(pDefender->getOwnerINLINE()).getWinsVsBarbs() < GC.getHandicapInfo(GET_PLAYER(pDefender->getOwnerINLINE()).getHandicapType()).getFreeWinsVsBarbs()))
 				{
+					// MOD - START - RI - Free Win Combat Log
+					// log the damage actually dealt to the (barbarian) attacker, so the battle animation replays to the real end state
+					int iFreeWinDamageBefore = getDamage();
+					// MOD - END - RI - Free Win Combat Log
 					changeDamage(GC.getMAX_HIT_POINTS());
 					setMiracleWon(true);
 					pDefender->changeExperience(1, maxXPValue(this), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), isAnimal());
-					combat_log.push_back(0); 
+					// MOD - START - RI - Free Win Combat Log
+					combat_log.push_back(-(getDamage() - iFreeWinDamageBefore));
+					// MOD - END - RI - Free Win Combat Log
 					cdDefenderDetails.iCurrHitPoints = currHitPoints();
 					GET_PLAYER(pDefender->getOwnerINLINE()).changeWinsVsBarbs(1);
 					break;
@@ -1873,6 +1913,10 @@ void CvUnit::updateCombat(bool bQuick)
 				gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			}
 
+			// MOD - START - RI - Slavery in DLL
+			GET_PLAYER(pDefender->getOwnerINLINE()).doSlaveCapture(pDefender, this);
+			// MOD - END - RI - Slavery in DLL
+
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(pDefender, this);
 		}
@@ -1928,6 +1972,10 @@ void CvUnit::updateCombat(bool bQuick)
 			}
 			
 			gDLL->getInterfaceIFace()->addHumanMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+
+			// MOD - START - RI - Slavery in DLL
+			GET_PLAYER(getOwnerINLINE()).doSlaveCapture(this, pDefender);
+			// MOD - END - RI - Slavery in DLL
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(this, pDefender);
@@ -7407,6 +7455,9 @@ bool CvUnit::construct(BuildingTypes eBuilding)
 	{
 		pCity->setNumRealBuilding(eBuilding, pCity->getNumRealBuilding(eBuilding) + 1);
 
+		// MOD - START - RI - Slavery in DLL
+		GET_PLAYER(pCity->getOwnerINLINE()).doSlaveBuildingBuilt(pCity, eBuilding);
+		// MOD - END - RI - Slavery in DLL
 		CvEventReporter::getInstance().buildingBuilt(pCity, eBuilding);
 	}
 
@@ -8245,7 +8296,12 @@ bool CvUnit::build(BuildTypes eBuild)
 		changeWelfare(-iDecay);
 		if (getWelfare() <= 0)
 		{
-			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MISC_SLAVE_WELFARE_SPENT", GC.getUnitInfo(getUnitType()).getDescription()), NULL, MESSAGE_TYPE_DISPLAY_ONLY, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE(), true);
+			// MOD - START - RI - Slave event sounds
+			//gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MISC_SLAVE_WELFARE_SPENT", GC.getUnitInfo(getUnitType()).getDescription()), NULL, MESSAGE_TYPE_DISPLAY_ONLY, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE(), true);
+			// Logged event with a negative map marker, like a discovered resource but red; only the first death of the
+			// turn plays the sound
+			gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_SLAVE_WELFARE_SPENT", GC.getUnitInfo(getUnitType()).getDescription()), GET_PLAYER(getOwnerINLINE()).getSlaveEventSound(true, "AS2D_UNITDISBANDED"), MESSAGE_TYPE_MINOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), plot()->getX_INLINE(), plot()->getY_INLINE(), true, true);
+			// MOD - END - RI - Slave event sounds
 			kill(true);
 		}
 	}
@@ -13082,6 +13138,35 @@ void CvUnit::setLeaderUnitType(UnitTypes leaderUnitType)
 	}
 }
 
+// MOD - START - RI - Unit Art Style Override
+int CvUnit::getForcedUnitArtStyle() const
+{
+	return m_iForcedUnitArtStyle;
+}
+
+void CvUnit::setForcedUnitArtStyle(int iNewValue)
+{
+	FAssert(iNewValue >= FORCED_UNIT_ARTSTYLE_NONE && iNewValue < GC.getNumUnitArtStyleTypeInfos());
+	if (m_iForcedUnitArtStyle != iNewValue)
+	{
+		m_iForcedUnitArtStyle = iNewValue;
+		reloadEntity();
+	}
+}
+
+int CvUnit::getUnitArtStyleType() const
+{
+	// A forced style outside the style list (FORCED_UNIT_ARTSTYLE_NONE, or a style since removed from XML) means
+	// the owner's style
+	if (m_iForcedUnitArtStyle >= NO_UNIT_ARTSTYLE && m_iForcedUnitArtStyle < GC.getNumUnitArtStyleTypeInfos())
+	{
+		return m_iForcedUnitArtStyle;
+	}
+
+	return GC.getCivilizationInfo(getCivilizationType()).getUnitArtStyleType();
+}
+// MOD - END - RI - Unit Art Style Override
+
 CvUnit* CvUnit::getCombatUnit() const
 {
 	return getUnit(m_combatUnit);
@@ -14550,6 +14635,10 @@ void CvUnit::read(FDataStreamBase* pStream)
 	// MOD - START - RI - Promotions Affect Power
 	pStream->Read(&m_iPowerTimes10);
 	// MOD - END - RI - Promotions Affect Power
+
+	// MOD - START - RI - Unit Art Style Override
+	pStream->Read(&m_iForcedUnitArtStyle);
+	// MOD - END - RI - Unit Art Style Override
 }
 
 
@@ -14686,6 +14775,10 @@ void CvUnit::write(FDataStreamBase* pStream)
 	// MOD - START - RI - Promotions Affect Power
 	pStream->Write(m_iPowerTimes10);
 	// MOD - END - RI - Promotions Affect Power
+
+	// MOD - START - RI - Unit Art Style Override
+	pStream->Write(m_iForcedUnitArtStyle);
+	// MOD - END - RI - Unit Art Style Override
 }
 
 // Protected Functions...
@@ -14930,6 +15023,12 @@ CvUnit* CvUnit::airStrikeTarget(const CvPlot* pPlot) const
 				continue;
 			if (pLoopUnit->getDamage() >= airCombatLimit())
 				continue;
+			// MOD - START - RI - Strike Targets Must Defend
+			// isBetterDefenderThan accepts the first candidate unconditionally, so a plot holding only non-combatants
+			// would yield one; filter by the same air-strike defence rules it uses (a ship in a city stays a target)
+			if (!pLoopUnit->canDefend(NULL, true))
+				continue;
+			// MOD - END - RI - Strike Targets Must Defend
 			if (pLoopUnit->isBetterDefenderThan(pBestUnit, this, &iBestUnitRank, true, true))
 				pBestUnit = pLoopUnit;
 		}
@@ -15187,7 +15286,10 @@ bool CvUnit::rangeStrike(int iX, int iY)
 	pDefender = airStrikeTarget(pPlot);
 
 	FAssert(pDefender != NULL);
-	FAssert(pDefender->canDefend());
+	// MOD - START - RI - Strike Targets Must Defend
+	// air-strike defence rules, as the target was chosen by (a ship in a city is a valid target)
+	FAssert(pDefender->canDefend(NULL, true));
+	// MOD - END - RI - Strike Targets Must Defend
 
 	if (GC.getDefineINT("RANGED_ATTACKS_USE_MOVES") == 0)
 	{
@@ -15726,7 +15828,10 @@ void CvUnit::applyEvent(EventTypes eEvent)
 
 const CvArtInfoUnit* CvUnit::getArtInfo(int i, EraTypes eEra) const
 {
-	return m_pUnitInfo->getArtInfo(i, eEra, (UnitArtStyleTypes) GC.getCivilizationInfo(getCivilizationType()).getUnitArtStyleType());
+	// MOD - START - RI - Unit Art Style Override
+	//return m_pUnitInfo->getArtInfo(i, eEra, (UnitArtStyleTypes) GC.getCivilizationInfo(getCivilizationType()).getUnitArtStyleType());
+	return m_pUnitInfo->getArtInfo(i, eEra, (UnitArtStyleTypes) getUnitArtStyleType());
+	// MOD - END - RI - Unit Art Style Override
 }
 
 const TCHAR* CvUnit::getButton() const

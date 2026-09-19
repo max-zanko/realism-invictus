@@ -45361,6 +45361,7 @@
 			<PrereqOrBonuses>
 				<BonusType>BONUS_FUR</BonusType>
 				<BonusType>BONUS_SILK</BonusType>
+				<BonusType>BONUS_COTTON</BonusType>
 			</PrereqOrBonuses>
 			<PrereqGlobalBuildings/>
 			<PrereqAndBuildings/>
@@ -45566,7 +45567,6 @@
 			<Description>TXT_KEY_BUILDING_SLAVE_MARKET</Description>
 			<Civilopedia>TXT_KEY_BUILDING_SLAVE_MARKET_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SLAVE_MARKET_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_SLAVE_MARKET_HELP</Help>		
 			<bRebellionRelated>1</bRebellionRelated>		
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_SLAVE_MARKET</ArtDefineTag>
@@ -45887,6 +45887,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
+			<iSlaveRebellionChance>50</iSlaveRebellionChance>
 		</BuildingInfo>
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_MANOR</BuildingClass>
@@ -45895,7 +45896,6 @@
 			<Description>TXT_KEY_BUILDING_MANOR</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MANOR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MANOR_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_MANOR_HELP</Help>	
 			<bRebellionRelated>1</bRebellionRelated>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_MANOR</ArtDefineTag>
@@ -46192,6 +46192,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
+			<iPeasantRebellionChance>50</iPeasantRebellionChance>
 		</BuildingInfo>
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_MANOR</BuildingClass>
@@ -46200,7 +46201,6 @@
 			<Description>TXT_KEY_BUILDING_HACIENDA</Description>
 			<Civilopedia>TXT_KEY_BUILDING_HACIENDA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_HACIENDA_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_MANOR_HELP</Help>
 			<bRebellionRelated>1</bRebellionRelated>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_HACIENDA</ArtDefineTag>
@@ -46495,6 +46495,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
+			<iPeasantRebellionChance>50</iPeasantRebellionChance>
 		</BuildingInfo>
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_MANOR</BuildingClass>
@@ -46503,7 +46504,6 @@
 			<Description>TXT_KEY_BUILDING_FAZENDA</Description>
 			<Civilopedia>TXT_KEY_BUILDING_FAZENDA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_FAZENDA_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_MANOR_HELP</Help>
 			<bRebellionRelated>1</bRebellionRelated>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_FAZENDA</ArtDefineTag>
@@ -46790,6 +46790,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
+			<iPeasantRebellionChance>50</iPeasantRebellionChance>
 		</BuildingInfo>
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_AGRICULTURAL_COOPERATIVE</BuildingClass>

@@ -92,8 +92,8 @@ with GFC_Control
 			// Extra Large preset: 40 to match the taller 40px table row so the highlight covers the first row.
 			GRectMargin .HudStat_Margin					=	GRectMargin(8,40,0,8);
 			// MOD - RI - UI scaling: main-menu popup window min size (ref'd by Window_MainMenu_Style in Civ4Theme_Window.thm). Per-font height so ONLY the menu grows; 64 = stock at Small/Normal (identity). Width stays 168.
-			GSize .Window_MainMenu_DefaultMin			=	GSize(400,600);   // MOD - RI - UI scaling: main-menu popup min. WIDTH 400 = matches where the SelfMod X-shift lands it (per-font HEIGHT for the button stack). 168 baseline at Small/Normal.
-			GSize .Window_Popup_DefaultMin			=	GSize(500,64);   // MOD - RI - UI scaling: per-font popup min WIDTH; paired with SelfMod setPopupXMargin (EXE right-margin) so the wider popup does not overflow. 168 = Small/Normal identity.
+			GSize .Window_MainMenu_DefaultMin			=	GSize(530,600);   // MOD - RI - UI scaling: main-menu popup min. WIDTH tracks the shared popup margin (now 260 via the imm32 cave): ~273 natural + 260 = 530 so it right-justifies to the same edge as the wider generic popup. Tune with the popup width. 168 baseline at Small/Normal.
+			GSize .Window_Popup_DefaultMin			=	GSize(640,64);   // MOD - RI - UI scaling: per-font popup min WIDTH. The imm8 127px cap is LIFTED (SelfMod imm32 SUB-EAX cave), so this can grow freely; paired with SelfMod aPopupXShift XL=240 (margin 260 = 640 - ~380 natural). 168 = Small/Normal identity.
 			GSize .Table_Header_Cell				= GSize(22,37);   // MOD - RI - UI scaling: table column-header height, scales with the font like rows (ref by Civ4Theme_Table.thm); 22 at Normal.
 			GSize .Button_Default				= GSize(64,45);
 			GSize .ComboBox_Default			= GSize(96,45);   // MOD - RI - UI scaling: dropdown/combobox height = button height (ref by Civ4Theme_ComboBox.thm)   // MOD - RI - UI scaling: default button min height, scales with the font (ref by Civ4Theme_Button.thm); 31 at Normal/Small.
@@ -410,8 +410,11 @@ with GFC_Control
 			.Italic								=	SF_CtrlTheme_Civ4_Control_Font_Size3_Italic;
 			.BoldItalic							=	SF_CtrlTheme_Civ4_Control_Font_Size3_BoldItalic;
 			
-			.Header								=	SF_CtrlTheme_Civ4_Control_Font_Size4_Normal;
-			.HeaderBold							=	SF_CtrlTheme_Civ4_Control_Font_Size4_Bold;
+			// MOD - RI - UI scaling: at XL the Header role (popup headers etc.) at Size4 (36pt) is oversized
+			// and leaves a large gap above the body; drop it one step to Size3 (26pt, still bold) so headers
+			// read without dominating. XL preset only; Small/Normal/Large keep Size4.
+			.Header								=	SF_CtrlTheme_Civ4_Control_Font_Size3_Normal;
+			.HeaderBold							=	SF_CtrlTheme_Civ4_Control_Font_Size3_Bold;
 			
 			.Footer								=	SF_CtrlTheme_Civ4_Control_Font_Size1_Normal;
 			.FooterBold							=	SF_CtrlTheme_Civ4_Control_Font_Size1_Bold;

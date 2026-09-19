@@ -119,6 +119,7 @@
 		<element type="Button"/>
 	</ElementType>
 	<!-- MOD - END - Unit Roles -->
+	<ElementType name="bPeasantRebel" content="textOnly" dt:type="boolean"/>
 	<ElementType name="UnitClassInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -141,6 +142,9 @@
 		<!-- MOD - START - Aid -->
 		<element type="DetrimentTypes"/>
 		<!-- MOD - END - Aid -->
+		<!-- MOD - START - RI - Slavery in DLL -->
+		<element type="bPeasantRebel" minOccurs="0"/>
+		<!-- MOD - END - RI - Slavery in DLL -->
 	</ElementType>
 	<ElementType name="UnitClassInfos" content="eltOnly">
 		<element type="UnitClassInfo" maxOccurs="*"/>
@@ -663,6 +667,9 @@
 	<!-- MOD - START - Slavery Mod -->
 	<ElementType name="iBuildKill" content="textOnly" dt:type="int"/>
 	<!-- MOD - END - Slavery Mod -->
+	<ElementType name="bSlaveRebel" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bBarbarianSlaveRebel" content="textOnly" dt:type="boolean"/>
+	<ElementType name="FreedUnitClass" content="textOnly"/>
 	<ElementType name="UnitInfo" content="eltOnly">
 		<element type="Class"/>
 		<element type="Type"/>
@@ -871,6 +878,11 @@
 		<element type="iLeaderExperience"/>
 		<element type="bDCMFighterEngage" minOccurs="0"/>		
 		<element type="iOrderPriority" minOccurs="0"/>
+		<!-- MOD - START - RI - Slavery in DLL -->
+		<element type="bSlaveRebel" minOccurs="0"/>
+		<element type="bBarbarianSlaveRebel" minOccurs="0"/>
+		<element type="FreedUnitClass" minOccurs="0"/>
+		<!-- MOD - END - RI - Slavery in DLL -->
 	</ElementType>
 	<ElementType name="UnitInfos" content="eltOnly">
 		<element type="UnitInfo" maxOccurs="*"/>

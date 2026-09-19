@@ -184,14 +184,18 @@ class BarbCiv:
 											lCiv.append(gc.getPlayer(iPotentialPlayer).getCivilizationType())
 											break
 										(civCity, iter) = pCiv.nextCity(iter, False)
+						# RI - Barbarian Regional Art Styles: prefer civilizations drawn in the style of the barbarians' region
+						pRegionPlot = barbCityTree[maxListIdx][0].GetCy().plot()
 						if len(lCiv) > 0:
-							iNewCiv = lCiv[CyGame().getSorenRandNum(len(lCiv), "Chose Barbarian Civ")]
+							lPick = self.getRegionCivs(lCiv, pRegionPlot)
+							iNewCiv = lPick[CyGame().getSorenRandNum(len(lPick), "Chose Barbarian Civ")]
 						if iNewCiv == -1:
 							for iCiv in xrange(gc.getNumCivilizationInfos()):
 								if gc.getCivilizationInfo(iCiv).isPlayable():
 									lCiv.append(iCiv)
 							if len(lCiv) > 0:
-								iNewCiv = lCiv[CyGame().getSorenRandNum(len(lCiv), "Chose Barbarian Civ")]
+								lPick = self.getRegionCivs(lCiv, pRegionPlot)
+								iNewCiv = lPick[CyGame().getSorenRandNum(len(lPick), "Chose Barbarian Civ")]
 						if iNewCiv == -1: return
 
 						iNewLeader = -1
@@ -209,6 +213,29 @@ class BarbCiv:
 						CyGame().addPlayer(iNewPlayer, iNewLeader, iNewCiv, false)
 						self.spawnBarbCities(iNewPlayer, pBarbPlayer, barbCityTree[maxListIdx])
 						print ("Barbarians settle under " + pNewPlayer.getName() + " forming " + gc.getCivilizationInfo(pNewPlayer.getCivilizationType()).getDescription())
+
+	# RI - Barbarian Regional Art Styles: the civilizations of lCiv drawn in the style of pPlot's barbarian region (for a
+	# Eurasian region, any that is neither African nor New World); all of lCiv if none match or no regions exist
+	def getRegionCivs(self, lCiv, pPlot):
+		iRegionStyle = pPlot.getBarbarianUnitArtStyle()
+		if iRegionStyle == -2:
+			return lCiv
+		lRegionStyles = []
+		for szDefine in ("BARBARIAN_REGION_AFRICAN_UNIT_ARTSTYLE", "BARBARIAN_REGION_NEW_WORLD_UNIT_ARTSTYLE"):
+			iStyle = CvUtil.findInfoTypeNum(gc.getUnitArtStyleTypeInfo, gc.getNumUnitArtStyleTypeInfos(), gc.getDefineSTRING(szDefine))
+			if iStyle >= 0:
+				lRegionStyles.append(iStyle)
+		lMatch = []
+		for iCiv in lCiv:
+			iCivStyle = gc.getCivilizationInfo(iCiv).getUnitArtStyleType()
+			if iRegionStyle in lRegionStyles:
+				if iCivStyle == iRegionStyle:
+					lMatch.append(iCiv)
+			elif not (iCivStyle in lRegionStyles):
+				lMatch.append(iCiv)
+		if len(lMatch) > 0:
+			return lMatch
+		return lCiv
 
 	def spawnBarbCities(self, iPlayer, pBarbPlayer, cityList):
 		iBarbPlayer = gc.getBARBARIAN_PLAYER()
@@ -257,6 +284,8 @@ class BarbCiv:
 					pNewUnit = pPlayer.initUnit(iUnitType, pNewUnitPlot.getX(), pNewUnitPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
 					if( self.LOG_DEBUG ) : print ("Spawned new unit",  pNewUnit.getName(), "in city ", pCity.getName())
 					pNewUnit.convert(pUnit)
+					# RI - Barbarian Regional Art Styles: the new civilization's units take its own look
+					pNewUnit.setForcedUnitArtStyle(-2)
 					pUnit.kill(false,iPlayer)
 
 			(pUnit, iter) = pBarbPlayer.nextUnit(iter, false)

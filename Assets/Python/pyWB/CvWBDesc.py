@@ -888,6 +888,7 @@ class CvUnitDesc:
 		self.unitType = None
 		self.szName = None
 		self.leaderUnitType = None
+		self.szForcedUnitArtStyle = None
 		self.owner =-1
 		self.damage = 0
 		self.level = 0
@@ -915,6 +916,12 @@ class CvUnitDesc:
 			f.write("\t\tUnitName=%s\n" %(unit.getNameNoDesc().encode(fileencoding),))
 		if unit.getLeaderUnitType() != -1:
 			f.write("\t\tLeaderUnitType=%s\n" %(gc.getUnitInfo(unit.getLeaderUnitType()).getType()))
+		# RI - Unit Art Style Override: -2 = owner's style (not written), -1 = plain unit art, >= 0 = that style
+		iForcedStyle = unit.getForcedUnitArtStyle()
+		if iForcedStyle >= 0:
+			f.write("\t\tForcedUnitArtStyle=%s\n" %(gc.getUnitArtStyleTypeInfo(iForcedStyle).getType()))
+		elif iForcedStyle == -1:
+			f.write("\t\tForcedUnitArtStyle=NONE\n")
 		if unit.getDamage() > 0:
 			f.write("\t\tDamage=%d\n" %(unit.getDamage(),))
 		f.write("\t\tLevel=%d, Experience=%d\n" %(unit.getLevel(), unit.getExperience()))
@@ -974,6 +981,12 @@ class CvUnitDesc:
 			v = parser.findTokenValue(toks, "LeaderUnitType")
 			if (v != -1):
 				self.leaderUnitType = v
+				continue
+
+			# RI - Unit Art Style Override
+			v = parser.findTokenValue(toks, "ForcedUnitArtStyle")
+			if (v != -1):
+				self.szForcedUnitArtStyle = v
 				continue
 
 			v = parser.findTokenValue(toks, "Damage")
@@ -1065,6 +1078,14 @@ class CvUnitDesc:
 					leaderUnitTypeNum = CvUtil.findInfoTypeNum(gc.getUnitInfo, gc.getNumUnitInfos(), self.leaderUnitType)
 					if leaderUnitTypeNum >= 0:
 						unit.setLeaderUnitType(leaderUnitTypeNum);
+				# RI - Unit Art Style Override
+				if (self.szForcedUnitArtStyle != None):
+					if (self.szForcedUnitArtStyle == "NONE"):
+						unit.setForcedUnitArtStyle(-1)
+					else:
+						iStyle = CvUtil.findInfoTypeNum(gc.getUnitArtStyleTypeInfo, gc.getNumUnitArtStyleTypeInfos(), self.szForcedUnitArtStyle)
+						if iStyle >= 0:
+							unit.setForcedUnitArtStyle(iStyle)
 
 				#other properties
 				if self.damage != 0:
@@ -1468,6 +1489,7 @@ class CvPlotDesc:
 		self.unitDescs = list()
 		self.cityDesc = None
 		self.szLandmark = ""
+		self.szForcedUnitArtStyle = None	# RI - Barbarian Regional Art Styles
 	## Platy Builder ##
 		self.szScriptData = ""
 		self.abTeamPlotRevealed = []
@@ -1494,6 +1516,12 @@ class CvPlotDesc:
 		# scriptData
 		if (plot.getScriptData() != ""):
 			f.write("\tScriptData=%s\n" %plot.getScriptData())
+		# RI - Barbarian Regional Art Styles: -2 = unset (not written), -1 = plain unit art, >= 0 = that style
+		iForcedStyle = plot.getForcedUnitArtStyle()
+		if iForcedStyle >= 0:
+			f.write("\tForcedUnitArtStyle=%s\n" %(gc.getUnitArtStyleTypeInfo(iForcedStyle).getType()))
+		elif iForcedStyle == -1:
+			f.write("\tForcedUnitArtStyle=NONE\n")
 		# rivers
 		if (plot.getRiverNSDirection() != CardinalDirectionTypes.NO_CARDINALDIRECTION):
 			f.write("\tRiverNSDirection=%d\n" %(int(plot.getRiverNSDirection()),) )
@@ -1575,6 +1603,11 @@ class CvPlotDesc:
 			v = parser.findTokenValue(toks, "Landmark")
 			if v!=-1:
 				self.szLandmark=v
+				continue
+			# RI - Barbarian Regional Art Styles
+			v = parser.findTokenValue(toks, "ForcedUnitArtStyle")
+			if v!=-1:
+				self.szForcedUnitArtStyle=v
 				continue
 
 			v = parser.findTokenValue(toks, "ScriptData")
@@ -1707,6 +1740,14 @@ class CvPlotDesc:
 
 		if (self.szScriptData != ""):
 			plot.setScriptData(self.szScriptData)
+		# RI - Barbarian Regional Art Styles
+		if (self.szForcedUnitArtStyle != None):
+			if (self.szForcedUnitArtStyle == "NONE"):
+				plot.setForcedUnitArtStyle(-1)
+			else:
+				iStyle = CvUtil.findInfoTypeNum(gc.getUnitArtStyleTypeInfo, gc.getNumUnitArtStyleTypeInfos(), self.szForcedUnitArtStyle)
+				if iStyle >= 0:
+					plot.setForcedUnitArtStyle(iStyle)
 
 	def applyUnits(self):
 		#print "--apply units"

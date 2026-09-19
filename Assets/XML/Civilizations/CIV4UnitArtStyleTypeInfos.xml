@@ -225,6 +225,54 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_PARATROOPER_ASIA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>				
+				<StyleUnit>
+					<UnitType>UNIT_PRIMITIVE_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_CLUB_ASI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ANCIENT_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_STICK_ASI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SWORD_ASI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_PICK_ASI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MEDIEVAL_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SPEAR_ASI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MACE_ASI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_AXE_ASI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_MUSKETMAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MUSKET_ASIA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_INDUSTRIAL</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_ASI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MODERN_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MODERN_ASI</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -421,6 +469,15 @@
 						<IndustrialArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_JEWISH_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_JEWISH_REPRESENTATIVE</UnitType>
@@ -444,6 +501,15 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_CHRISTIAN_MISSIONARY_AFRICAN</MiddleArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -469,6 +535,15 @@
 						<IndustrialArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ISLAMIC_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_ISLAMIC_REPRESENTATIVE</UnitType>
@@ -492,6 +567,15 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_HINDU_MISSIONARY_AFRICAN</MiddleArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -517,6 +601,15 @@
 						<IndustrialArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_BUDDHIST_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_BUDDHIST_REPRESENTATIVE</UnitType>
@@ -540,6 +633,15 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ZOROASTRIAN_MISSIONARY_AFRICAN</MiddleArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -565,6 +667,15 @@
 						<IndustrialArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_TAOIST_MISSIONARY_AFRICAN</MiddleArtDefineTag>
 					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_TAOIST_REPRESENTATIVE</UnitType>
@@ -585,9 +696,18 @@
 				<StyleUnit>
 					<UnitType>UNIT_INQUISITOR_SOLAR_CULT_ATENISM</UnitType>
 					<UnitMeshGroup>
-						<EarlyArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</EarlyArtDefineTag>
-						<IndustrialArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</IndustrialArtDefineTag>
-						<MiddleArtDefineTag>ART_DEF_UNIT_SOLAR_CULT_MISSIONARY_ATENISM_AFRICAN</MiddleArtDefineTag>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_SOLAR_CULT_ATENISM_AFRICAN</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_INQUISITOR_SOLAR_CULT_ATENISM_AFRICAN</IndustrialArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_INQUISITOR_SOLAR_CULT_ATENISM_AFRICAN</MiddleArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -612,6 +732,15 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_ORTHODOX_MISSIONARY_AFRICAN</MiddleArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_INQUISITOR_AFRICAN</EarlyArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
@@ -890,6 +1019,303 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_MORTAR_AFRICA</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>					
+				<StyleUnit>
+					<UnitType>UNIT_PRIMITIVE_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_CLUB_AFR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ANCIENT_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_STICK_AFR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SWORD_AFR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_PICK_AFR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MEDIEVAL_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SPEAR_AFR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MACE_AFR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_AXE_AFR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_MUSKETMAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MUSKET_AFRICA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_INDUSTRIAL</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_AFR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MODERN_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MODERN_AFR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_GLADIATOR</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GLADIATOR_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<!-- MOD - START - RI - Barbarian Regional Art Styles -->
+				<StyleUnit>
+					<UnitType>UNIT_BARBARIAN_FORT</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BARBARIAN_FORT_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_WORKER_BARB</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_BARBARIAN_AFRICAN</IndustrialArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SCOUT_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SKIRMISHER_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_WARRIOR_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR_BARBARIAN_V2_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR_BARBARIAN_V3_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_HYAPIST_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HYAPIST_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HYAPIST_BARBARIAN_V2_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HYAPIST_BARBARIAN_V3_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_AXEMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_AXEMAN_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MACEMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MACEMAN_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MILITIA_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MILITIA_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MILITIA_BARBARIAN_V1_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MILITIA_BARBARIAN_V2_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SPEARMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_BARBARIAN_V1_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_BARBARIAN_V2_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_PIKEMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_LEVY_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LEVY_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LEVY_BARBARIAN_V1_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LEVY_BARBARIAN_V2_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_IRREGULARS_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_IRREGULARS_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_IRREGULARS_BARBARIAN2_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_IRREGULARS_BARBARIAN3_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_CONSCRIPT_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_CONSCRIPT_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ARCHER_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ARCHER_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_COMPOSITE_BOWMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_COMPOSITE_BOWMAN_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_LONGBOWMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MOUNTED_WARRIOR</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MOUNTED_WARRIOR_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_HORSE_COMPANION_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_BARBARIAN_V1_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_BARBARIAN_V2_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MEDIUM_CAVALRY_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MEDIUM_CAVALRY_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_HORSE_ARCHER_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_IMPROVED_HORSE_ARCHER_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_IMPROVED_HORSE_ARCHER_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_BARBARIAN_MODERN_GRENADIER</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BARBARIAN_MODERN_GRENADIER_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_BARBARIAN_REBEL</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BARBARIAN_REBEL_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_RAM_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_RAM_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_TRIREME_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_TRIREME_NORDIC_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_WAR_GALLEY_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WAR_GALLEY_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_GALLIOT_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GALLIOT_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_GALLEY_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GALLEY_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_KOGGE_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_KOGGE_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_CARAVEL_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_CARAVEL_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLOOP_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLOOP_BARBARIAN_AFRICAN</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<!-- MOD - END - RI - Barbarian Regional Art Styles -->
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -965,6 +1391,54 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_EUROPE</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_PRIMITIVE_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_CLUB_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ANCIENT_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_STICK_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SWORD_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_PICK_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MEDIEVAL_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SPEAR_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MACE_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_AXE_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_MUSKETMAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MUSKET_EUROPE</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_INDUSTRIAL</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MODERN_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MODERN_EUR</EarlyArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -1044,6 +1518,54 @@
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_EUROPE</MiddleArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_PRIMITIVE_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_CLUB_SLA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ANCIENT_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_STICK_SLA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SWORD_SLA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_PICK_SLA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MEDIEVAL_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SPEAR_SLA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MACE_SLA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_AXE_SLA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_MUSKETMAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MUSKET_SLAVIC</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_INDUSTRIAL</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_SLA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MODERN_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MODERN_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
 			</StyleUnits>
 		</UnitArtStyleTypeInfo>
 		<UnitArtStyleTypeInfo>
@@ -1079,6 +1601,54 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_EUROPE</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_PRIMITIVE_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_CLUB_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ANCIENT_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_STICK_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SWORD_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_PICK_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MEDIEVAL_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SPEAR_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MACE_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_AXE_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_MUSKETMAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MUSKET_EUROPE</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_INDUSTRIAL</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_EUR</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MODERN_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MODERN_EUR</EarlyArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>
@@ -1185,6 +1755,416 @@
 						<EarlyArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</EarlyArtDefineTag>
 						<IndustrialArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</IndustrialArtDefineTag>
 						<MiddleArtDefineTag>ART_DEF_UNIT_GREAT_BOMBARD_EURO_EARLY</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_PRIMITIVE_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_CLUB_NEW</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ANCIENT_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_STICK_NEW</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SWORD_NEW</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_PICK_NEW</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MEDIEVAL_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SPEAR_NEW</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MACE_NEW</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_AXE_NEW</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_MUSKETMAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MUSKET_NEWWORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_INDUSTRIAL</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_NEW</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<!-- MOD - START - RI - Barbarian Regional Art Styles -->
+				<StyleUnit>
+					<UnitType>UNIT_BARBARIAN_FORT</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BARBARIAN_FORT_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_WORKER_BARB</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKER_MODERN_BARBARIAN_NEW_WORLD</IndustrialArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SCOUT_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SKIRMISHER_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_WARRIOR_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR_BARBARIAN_V2_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR_BARBARIAN_V3_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_HYAPIST_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HYAPIST_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HYAPIST_BARBARIAN_V2_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HYAPIST_BARBARIAN_V3_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_AXEMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_AXEMAN_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MACEMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MACEMAN_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MILITIA_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MILITIA_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MILITIA_BARBARIAN_V1_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MILITIA_BARBARIAN_V2_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SPEARMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_BARBARIAN_V1_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_BARBARIAN_V2_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_PIKEMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_LEVY_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LEVY_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LEVY_BARBARIAN_V1_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LEVY_BARBARIAN_V2_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_IRREGULARS_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_IRREGULARS_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_IRREGULARS_BARBARIAN2_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_IRREGULARS_BARBARIAN3_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_CONSCRIPT_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_CONSCRIPT_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ARCHER_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ARCHER_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_COMPOSITE_BOWMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_COMPOSITE_BOWMAN_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_LONGBOWMAN_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MOUNTED_WARRIOR</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MOUNTED_WARRIOR_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_HORSE_COMPANION_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_BARBARIAN_V1_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_COMPANION_BARBARIAN_V2_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MEDIUM_CAVALRY_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MEDIUM_CAVALRY_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_HORSE_ARCHER_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_HORSE_ARCHER_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_IMPROVED_HORSE_ARCHER_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_IMPROVED_HORSE_ARCHER_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_BARBARIAN_MODERN_GRENADIER</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BARBARIAN_MODERN_GRENADIER_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_BARBARIAN_REBEL</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BARBARIAN_REBEL_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_RAM_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_RAM_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_TRIREME_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_TRIREME_NORDIC_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_WAR_GALLEY_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WAR_GALLEY_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_GALLIOT_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GALLIOT_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_GALLEY_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GALLEY_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_KOGGE_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_KOGGE_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_CARAVEL_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_CARAVEL_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLOOP_BARBARIAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLOOP_BARBARIAN_NEW_WORLD</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<!-- MOD - END - RI - Barbarian Regional Art Styles -->
+			</StyleUnits>
+		</UnitArtStyleTypeInfo>
+		<UnitArtStyleTypeInfo>
+			<Type>UNIT_ARTSTYLE_INDIAN</Type>
+			<StyleUnits>
+				<StyleUnit>
+					<UnitType>UNIT_SPY</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_MIDDLE_EAST</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_SPY</IndustrialArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ANCIENT_SPY_MIDDLE_EAST</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_CRUSADER</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_CRUSADER_MIDEAST</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_CRUSADER_MIDEAST</IndustrialArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_CRUSADER_MIDEAST</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_BOMBARD</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_BOMBARD_ME</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_BOMBARD_ME</IndustrialArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_BOMBARD_ME</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_GUN_BATTERY</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ME</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ME</IndustrialArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_GUN_BATTERY_ME</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ARTILLERY</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ARTILLERY_ME</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ARTILLERY_ME</IndustrialArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ARTILLERY_ME</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ARTILLERY_HEAVY_WW2_ARMENIA</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_ARMENIA_MIDEAST</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_ARMENIA_MIDEAST</IndustrialArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_ARMENIA_MIDEAST</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ARTILLERY_HEAVY_WW2_RUSSIA</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_MIDEAST</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_MIDEAST</IndustrialArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_ARTILLERY_HEAVY_WW2_RUSSIA_MIDEAST</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_WORKBOAT</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_WORKBOAT</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_WORKBOAT_MODERN</IndustrialArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_WORKBOAT_ME</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MORTAR</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_MORTAR_MIDEAST</EarlyArtDefineTag>
+						<IndustrialArtDefineTag>ART_DEF_UNIT_MORTAR_MIDEAST</IndustrialArtDefineTag>
+						<MiddleArtDefineTag>ART_DEF_UNIT_MORTAR_MIDEAST</MiddleArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>					
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDIA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_PRIMITIVE_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_CLUB_IND</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_ANCIENT_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_STICK_IND</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SWORD_IND</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_PICK_IND</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_MEDIEVAL_UPRISING_SLAVES</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_SPEAR_IND</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MACE_IND</EarlyArtDefineTag>
+					</UnitMeshGroup>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_AXE_IND</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_MUSKETMAN</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_MUSKET_INDIA</EarlyArtDefineTag>
+					</UnitMeshGroup>
+				</StyleUnit>
+				<StyleUnit>
+					<UnitType>UNIT_SLAVE_INDUSTRIAL</UnitType>
+					<UnitMeshGroup>
+						<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE_INDUSTRIAL_IND</EarlyArtDefineTag>
 					</UnitMeshGroup>
 				</StyleUnit>
 			</StyleUnits>

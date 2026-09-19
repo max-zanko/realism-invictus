@@ -108,6 +108,12 @@
 #define AI_CITY_ASSAULT_LAST_CAPTURER_MIN_ODDS	(80)
 // MOD - END - RI - City attack stack composition tuning constants
 
+// MOD - START - RI - Settler Escort tuning constants
+#define AI_SETTLER_MIN_ESCORTS					(2)		// defending units a settler leaves its city with
+#define AI_SETTLER_ESCORT_PATIENCE				(15)	// settler age (turns) after which one escort will do again
+#define AI_SETTLER_DONOR_MIN_GARRISON			(1)		// guard units a city keeps when donating escorts
+// MOD - END - RI - Settler Escort tuning constants
+
 // MOD - START - RI - Reef-locked port tuning constants
 // A reef-walled port stops building ships once another of the owner's ports on the same
 // sea, itself not reef-walled, reaches ENTER percent of its production, and resumes only

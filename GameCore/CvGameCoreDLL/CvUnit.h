@@ -80,7 +80,10 @@ public:
 	virtual ~CvUnit();
 	
 	void reloadEntity();
-	void init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection);
+	// MOD - START - RI - Unit Art Style Override
+	//void init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection);
+	void init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOwner, int iX, int iY, DirectionTypes eFacingDirection, int iForcedUnitArtStyle = FORCED_UNIT_ARTSTYLE_NONE);
+	// MOD - END - RI - Unit Art Style Override
 	void uninit();
 	void reset(int iID = 0, UnitTypes eUnit = NO_UNIT, PlayerTypes eOwner = NO_PLAYER, bool bConstructorCall = false);
 	void setupGraphical();
@@ -709,6 +712,11 @@ public:
 
 	DllExport const UnitTypes getLeaderUnitType() const;
 	void setLeaderUnitType(UnitTypes leaderUnitType);
+	// MOD - START - RI - Unit Art Style Override
+	int getForcedUnitArtStyle() const;																// Exposed to Python
+	void setForcedUnitArtStyle(int iNewValue);														// Exposed to Python
+	int getUnitArtStyleType() const;	// the style the unit is drawn in: its forced style, else its owner's; -1 = plain unit art
+	// MOD - END - RI - Unit Art Style Override
 
 	DllExport CvUnit* getCombatUnit() const;
 	void setCombatUnit(CvUnit* pUnit, bool bAttacking = false);
@@ -1048,6 +1056,10 @@ protected:
 	PlayerTypes m_eCapturingPlayer;
 	UnitTypes m_eUnitType;
 	UnitTypes m_eLeaderUnitType;
+	// MOD - START - RI - Unit Art Style Override
+	// FORCED_UNIT_ARTSTYLE_NONE = owner civ's style, -1 (NO_UNIT_ARTSTYLE) = plain unit art, >= 0 = that style
+	int m_iForcedUnitArtStyle;
+	// MOD - END - RI - Unit Art Style Override
 	CvUnitInfo *m_pUnitInfo;
 
 	IDInfo m_combatUnit;

@@ -39,7 +39,42 @@
 static int countCapableCityAttackers(const CvSelectionGroup* pGroup);
 // Units that can actually TAKE a city: can attack, can capture, and aren't combat-limited.
 static int countCaptureCapable(const CvSelectionGroup* pGroup);
+
+// Roles that ride an assault transport to fight. Only their cargo is held to the invasion composition floor,
+// both when boarding (AI_findTransport) and at launch (AI_assaultSeaTransport); defenders, medics and generals
+// sailing with an invasion are neither counted nor refused nor ejected.
+static bool ca_isOffensiveCargoRole(UnitAITypes eUnitAI)
+{
+	switch (eUnitAI)
+	{
+	case UNITAI_ATTACK:
+	case UNITAI_ATTACK_CITY:
+	case UNITAI_COLLATERAL:
+	case UNITAI_COUNTER:
+	case UNITAI_PILLAGE:
+		return true;
+	default:
+		return false;
+	}
+}
+
+// Siege always counts and is never junk; otherwise the unit must be a capable city attacker.
+static bool ca_isCapableOrSiege(const CvUnit* pUnit, const CvPlayerAI& kOwner)
+{
+	return pUnit->bombardRate() > 0 || kOwner.AI_isCapableCityAttacker(pUnit->getUnitType(), pUnit->area());
+}
 // MOD - END - RI - City Attack Stack Composition
+
+// MOD - START - RI - Truthful AI_load
+// Did a boarding order actually do anything? A load that silently fails (setTransportUnit finding no space) or a
+// move-to-transport dropped on the spot spends no moves and leaves no mission; if AI_load still reported success,
+// the caller would re-issue it every iteration until BBAI's "unit stuck in a loop" breaker fires.
+static bool ai_loadTookEffect(const CvUnit* pUnit, const CvPlot* pOldPlot, int iOldMovesLeft)
+{
+	return pUnit->isCargo() || pUnit->plot() != pOldPlot || pUnit->movesLeft() < iOldMovesLeft
+		|| pUnit->getGroup()->getLengthMissionQueue() > 0;
+}
+// MOD - END - RI - Truthful AI_load
 
 
 // Public Functions...
@@ -82,8 +117,13 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 	m_iBirthmark = 0;
 
 	m_eUnitAIType = eUnitAI;
-	
+
 	m_iAutomatedAbortTurn = -1;
+
+	// MOD - START - RI - Trapped Ship
+	m_iTrappedSinceTurn = -1;
+	m_iTrappedLastTurn = -1;
+	// MOD - END - RI - Trapped Ship
 }
 
 // AI_update returns true when we should abort the loop and wait until next slice
@@ -3371,8 +3411,11 @@ void CvUnitAI::AI_attackCityMove()
 	if (getGroup()->AI_getMissionAIType() == MISSIONAI_PILLAGE)
 	{
 		CvPlot* pMissionPlot = getGroup()->AI_getMissionAIPlot();
-		
-		if (pMissionPlot != NULL && !isEnemy(pMissionPlot->getTeam()))
+
+		// MOD - START - RI - Pillage Mission Unowned Plot
+		// an unowned plot has no team to sneak-attack (NO_TEAM would index the war arrays at -1)
+		if (pMissionPlot != NULL && pMissionPlot->getTeam() != NO_TEAM && !isEnemy(pMissionPlot->getTeam()))
+		// MOD - END - RI - Pillage Mission Unowned Plot
 		{
 			
 			CvTeamAI& kOurTeam = GET_TEAM(getTeam());
@@ -5111,6 +5154,15 @@ void CvUnitAI::AI_cityDefenseMove()
 		}
 	}
 	// MOD - END - RI - Island Foothold AI
+
+	// MOD - START - RI - Settler Escort
+	// Runs before the guard calls below, which would otherwise keep every defender at home while the city
+	// is at its minimum garrison - for a young city, always.
+	if (!bDanger && AI_joinWaitingSettler())
+	{
+		return;
+	}
+	// MOD - END - RI - Settler Escort
 
 	if (AI_guardCityBestDefender())
 	{
@@ -9112,6 +9164,12 @@ void CvUnitAI::AI_assaultSeaMove()
 					{
 						return;
 					}
+					// MOD - START - RI - City Attack Stack Composition
+					// AI_assaultSeaTransport may put junk cargo ashore and still decline to sail; recount
+					iCargo = getGroup()->getCargo();
+					bEmpty = (iCargo == 0);
+					bFull = iCargo > 0 && getGroup()->AI_isFull();
+					// MOD - END - RI - City Attack Stack Composition
 				}
 			}
 		}
@@ -9334,6 +9392,12 @@ void CvUnitAI::AI_assaultSeaMove()
 			{
 				return;
 			}
+			// MOD - START - RI - City Attack Stack Composition
+			// AI_assaultSeaTransport may put junk cargo ashore and still decline to sail; recount
+			iCargo = getGroup()->getCargo();
+			bEmpty = (iCargo == 0);
+			bFull = iCargo > 0 && getGroup()->AI_isFull();
+			// MOD - END - RI - City Attack Stack Composition
 		}
 		else
 		{
@@ -9406,6 +9470,12 @@ void CvUnitAI::AI_assaultSeaMove()
 				{
 					return;
 				}
+				// MOD - START - RI - City Attack Stack Composition
+				// AI_assaultSeaTransport may put junk cargo ashore and still decline to sail; recount
+				iCargo = getGroup()->getCargo();
+				bEmpty = (iCargo == 0);
+				bFull = iCargo > 0 && getGroup()->AI_isFull();
+				// MOD - END - RI - City Attack Stack Composition
 			}
 
 			// If not enough troops for own invasion, 
@@ -9493,6 +9563,12 @@ void CvUnitAI::AI_assaultSeaMove()
 				{
 					return;
 				}
+				// MOD - START - RI - City Attack Stack Composition
+				// AI_assaultSeaTransport may put junk cargo ashore and still decline to sail; recount
+				iCargo = getGroup()->getCargo();
+				bEmpty = (iCargo == 0);
+				bFull = iCargo > 0 && getGroup()->AI_isFull();
+				// MOD - END - RI - City Attack Stack Composition
 			}
 			else
 			{
@@ -12900,6 +12976,41 @@ CvUnit* CvUnitAI::AI_findTransport(UnitAITypes eUnitAI, int iFlags, int iMaxPath
 		&& kFindOwner.AI_canTrainOceanCapableAI(UNITAI_ASSAULT_SEA));
 	// MOD - END - RI - Island Foothold AI
 
+	// MOD - START - RI - City Attack Stack Composition
+	// The invasion launch (AI_assaultSeaTransport) puts offensive cargo that isn't capable or siege ashore in a
+	// home port while it is below the capable floor, and it would simply board again - a board/eject loop every
+	// turn. So refuse, at boarding, exactly the transports whose offensive load this group would leave below that
+	// floor, with the launch check's own exceptions (barbarians, a barbarian siege being fed). A group that brings
+	// no junk is never refused: it can only raise the share.
+	bool bCompositionFloor = false;
+	int iOurOffensive = 0;
+	int iOurCapable = 0;
+	int iMinCapablePercent = AI_CITY_ATTACK_STACK_MIN_CAPABLE_PERCENT;
+	if (eUnitAI == UNITAI_ASSAULT_SEA && !isBarbarian()
+		&& !(AI_ISLAND_FOOTHOLD_ENABLE > 0 && kFindOwner.AI_hasBarbSiegeInProgress()))
+	{
+		CLLNode<IDInfo>* pOurNode = getGroup()->headUnitNode();
+		while (pOurNode != NULL)
+		{
+			CvUnit* pOurUnit = ::getUnit(pOurNode->m_data);
+			pOurNode = getGroup()->nextUnitNode(pOurNode);
+			if (ca_isOffensiveCargoRole(pOurUnit->AI_getUnitAIType()))
+			{
+				iOurOffensive++;
+				if (ca_isCapableOrSiege(pOurUnit, kFindOwner))
+				{
+					iOurCapable++;
+				}
+			}
+		}
+		bCompositionFloor = (iOurCapable < iOurOffensive);
+		if (kFindOwner.AI_isDoStrategy(AI_STRATEGY_CRUSH))
+		{
+			iMinCapablePercent /= 2;
+		}
+	}
+	// MOD - END - RI - City Attack Stack Composition
+
 	int iLoop;
 	for (CvUnit* pLoopUnit = GET_PLAYER(getOwnerINLINE()).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER(getOwnerINLINE()).nextUnit(&iLoop))
 	{
@@ -12932,6 +13043,34 @@ CvUnit* CvUnitAI::AI_findTransport(UnitAITypes eUnitAI, int iFlags, int iMaxPath
 									CvUnit const* u = pLoopUnit->getGroup()->AI_getMissionAIUnit();
 									if(u != NULL && u->plot()->getTeam() != getTeam() && u->plot() != plot())
 										continue; // </f1rpo>
+									// MOD - START - RI - City Attack Stack Composition
+									if (bCompositionFloor)
+									{
+										int iOffensive = iOurOffensive;
+										int iCapable = iOurCapable;
+										CvPlot* pTransportPlot = pLoopUnit->plot();
+										CLLNode<IDInfo>* pCargoNode = pTransportPlot->headUnitNode();
+										while (pCargoNode != NULL)
+										{
+											CvUnit* pCargoUnit = ::getUnit(pCargoNode->m_data);
+											pCargoNode = pTransportPlot->nextUnitNode(pCargoNode);
+											CvUnit* pCargoTransport = pCargoUnit->getTransportUnit();
+											if (pCargoTransport != NULL && pCargoTransport->getGroup() == pLoopUnit->getGroup()
+												&& ca_isOffensiveCargoRole(pCargoUnit->AI_getUnitAIType()))
+											{
+												iOffensive++;
+												if (ca_isCapableOrSiege(pCargoUnit, kFindOwner))
+												{
+													iCapable++;
+												}
+											}
+										}
+										if (100 * iCapable < iMinCapablePercent * iOffensive)
+										{
+											continue;
+										}
+									}
+									// MOD - END - RI - City Attack Stack Composition
 									CvPlot* pUnitTargetPlot = pLoopUnit->getGroup()->AI_getMissionAIPlot();
 									if (pUnitTargetPlot == NULL || pUnitTargetPlot->getTeam() == getTeam() || (!pUnitTargetPlot->isOwned() || !isPotentialEnemy(pUnitTargetPlot->getTeam(), pUnitTargetPlot)))
 									{
@@ -13055,6 +13194,11 @@ bool CvUnitAI::AI_load(UnitAITypes eUnitAI, MissionAITypes eMissionAI, UnitAITyp
 
 	if (pBestUnit != NULL)
 	{
+		// MOD - START - RI - Truthful AI_load
+		CvPlot* pLoadOldPlot = plot();
+		int iLoadOldMovesLeft = movesLeft();
+		// MOD - END - RI - Truthful AI_load
+
 		if (atPlot(pBestUnit->plot()))
 		{
 			CvSelectionGroup* pRemainderGroup = NULL; // K-Mod renamed from 'pOtherGroup'
@@ -13082,10 +13226,30 @@ bool CvUnitAI::AI_load(UnitAITypes eUnitAI, MissionAITypes eMissionAI, UnitAITyp
 				pRemainderGroup->AI_separate();
 			// K-Mod end
 
+			// MOD - START - RI - Truthful AI_load
+			if (!ai_loadTookEffect(this, pLoadOldPlot, iLoadOldMovesLeft))
+			{
+				return false;
+			}
+			// MOD - END - RI - Truthful AI_load
 			return true;
 		}
 		else
 		{
+			// MOD - START - RI - Best Defender Stays
+			// continueMission vetoes MISSION_MOVE_TO_UNIT for a city-defence group that is its own city's best defender,
+			// so walking to this transport would be dropped on the spot; leave it to units that may leave (boarding a
+			// transport already on our plot, above, is unaffected)
+			if (getGroup()->getHeadUnitAI() == UNITAI_CITY_DEFENSE && plot()->isCity() && plot()->getTeam() == getTeam())
+			{
+				CvUnit* pBestDefender = plot()->getBestDefender(getOwnerINLINE());
+				if (pBestDefender != NULL && pBestDefender->getGroup() == getGroup())
+				{
+					return false;
+				}
+			}
+			// MOD - END - RI - Best Defender Stays
+
 			// BBAI TODO: To split or not to split?
 			// K-Mod. How about we this:
 			// Split the group only if it is going to take more than 1 turn to get to the transport.
@@ -13093,6 +13257,12 @@ bool CvUnitAI::AI_load(UnitAITypes eUnitAI, MissionAITypes eMissionAI, UnitAITyp
 			{
 				// only 1 turn. Don't split.
 				getGroup()->pushMission(MISSION_MOVE_TO_UNIT, pBestUnit->getOwnerINLINE(), pBestUnit->getID(), iFlags, false, false, eMissionAI, NULL, pBestUnit);
+				// MOD - START - RI - Truthful AI_load
+				if (!ai_loadTookEffect(this, pLoadOldPlot, iLoadOldMovesLeft))
+				{
+					return false;
+				}
+				// MOD - END - RI - Truthful AI_load
 				return true;
 			}
 			else
@@ -13122,6 +13292,12 @@ bool CvUnitAI::AI_load(UnitAITypes eUnitAI, MissionAITypes eMissionAI, UnitAITyp
 					if (pRemainderGroup && pRemainderGroup->AI_isForceSeparate())
 						pRemainderGroup->AI_separate();
 					// K-Mod end
+					// MOD - START - RI - Truthful AI_load
+					if (!ai_loadTookEffect(this, pLoadOldPlot, iLoadOldMovesLeft))
+					{
+						return false;
+					}
+					// MOD - END - RI - Truthful AI_load
 					return true;
 				}
 			}
@@ -13301,6 +13477,96 @@ bool CvUnitAI::AI_guardCityMinDefender(bool bSearch)
 	
 	return false;
 }
+
+// MOD - START - RI - Settler Escort
+// A city defender donates itself to a settler waiting in its city for an escort. Settler escorts used to
+// come almost only from attack and reserve units, because a city defender stays home while its city is at
+// AI_minDefenders - and a young city always is - so settlers left with whatever attack or recon unit was
+// around. A settler is worth a temporary dip in the garrison: the city keeps its best defender and at least
+// AI_SETTLER_DONOR_MIN_GARRISON guard units, and the escort AI_chooseProduction queues for the settler
+// refills the gap. Only joins where it helps: the settler is short of escorts, or it has no unit that can
+// hold a city and this unit can. Returns true if we joined a settler.
+bool CvUnitAI::AI_joinWaitingSettler()
+{
+	PROFILE_FUNC();
+
+	CvCity* pCity = plot()->getPlotCity();
+	if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
+	{
+		return false;
+	}
+
+	if (getGroup()->getNumUnits() != 1 || isCargo())
+	{
+		return false;
+	}
+
+	if (area()->getAreaAIType(getTeam()) == AREAAI_DEFENSIVE)
+	{
+		return false;
+	}
+
+	// (the caller has already ruled out danger)
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	// the city's best defender stays
+	CvUnit* pBestDefender = plot()->getBestDefender(getOwnerINLINE());
+	if (pBestDefender == NULL || pBestDefender->getGroup() == getGroup())
+	{
+		return false;
+	}
+
+	int iGarrisonLeft = plot()->plotCount(PUF_isMissionAIType, MISSIONAI_GUARD_CITY, -1, getOwnerINLINE());
+	if (getGroup()->AI_getMissionAIType() == MISSIONAI_GUARD_CITY)
+	{
+		iGarrisonLeft--;
+	}
+	if (iGarrisonLeft < AI_SETTLER_DONOR_MIN_GARRISON)
+	{
+		return false;
+	}
+
+	bool bDefenderType = m_pUnitInfo->getUnitAIType(UNITAI_CITY_DEFENSE);
+
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+
+		if (pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->AI_getUnitAIType() != UNITAI_SETTLE
+			|| !pLoopUnit->isGroupHead() || pLoopUnit->isCargo())
+		{
+			continue;
+		}
+
+		CvSelectionGroup* pSettlerGroup = pLoopUnit->getGroup();
+		if (pSettlerGroup->AI_getMissionAIType() == MISSIONAI_LOAD_SETTLER)
+		{
+			continue; // boarding a transport - we might not fit
+		}
+
+		bool bNeedDefenderType = false;
+		int iShortfall = kOwner.AI_settlerEscortShortfall(pSettlerGroup, pCity, bNeedDefenderType);
+		iShortfall -= kOwner.AI_unitTargetMissionAIs(pLoopUnit, MISSIONAI_GROUP, getGroup());
+
+		if (iShortfall <= 0 && !(bNeedDefenderType && bDefenderType))
+		{
+			continue;
+		}
+
+		joinGroup(pSettlerGroup);
+		if (getGroup() != pSettlerGroup)
+		{
+			continue; // canJoinGroup refused
+		}
+
+		return true;
+	}
+
+	return false;
+}
+// MOD - END - RI - Settler Escort
 
 // Returns true if a mission was pushed...
 // K-Mod. This function was so full of useless cruft and duplicated code and double-counting mistakes...
@@ -17635,7 +17901,7 @@ int CvUnitAI::AI_cityAssaultCombinedCompare(const CvCity* pCity) const
 	if (iOur <= 0)
 		return 0;
 
-	int iDef = GET_PLAYER(pCity->getOwnerINLINE()).AI_localDefenceStrength(pCityPlot, NO_TEAM, DOMAIN_LAND, 0);
+	int iDef = GET_PLAYER(getOwnerINLINE()).AI_localDefenceStrength(pCityPlot, NO_TEAM, DOMAIN_LAND, 0);
 	int iCompare = 100 * iOur / std::max(1, iDef);
 	// post-bombard adjustment, mirroring AI_attackCityMove's iComparePostBombard math
 	int iBombardTurns = getGroup()->getBombardTurns((CvCity*)pCity);
@@ -19640,6 +19906,28 @@ bool CvUnitAI::AI_found(int iFlags)
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pBestFoundPlot = NULL;
 
+	// MOD - START - RI - Settler Escort
+	// While the settler stands in one of our cities, it leaves only with a proper escort: at least
+	// AI_SETTLER_MIN_ESCORTS defending units, one of them a unit that can hold a city (see
+	// AI_settlerEscortShortfall). Defenders already on their way to the site count towards the number.
+	// The stock rule - any single defender - used to send settlers off with one attack or recon unit,
+	// which then became the new city's entire garrison. Outside a city the stock rule still applies, so a
+	// settler already on the road never turns back. Once the settler is older than
+	// AI_SETTLER_ESCORT_PATIENCE turns the stock rule applies in the city too, so a city that cannot
+	// produce or spare escorts does not hold its settler forever.
+	const CvPlayerAI& kEscortOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pEscortCity = plot()->getPlotCity();
+	bool bInOwnCity = (pEscortCity != NULL && pEscortCity->getOwnerINLINE() == getOwnerINLINE());
+	int iSettlerAge = GC.getGameINLINE().getGameTurn() - getGameTurnCreated();
+	bool bStrictEscort = (bInOwnCity && iSettlerAge <= AI_SETTLER_ESCORT_PATIENCE);
+	int iEscortShortfall = 0;
+	bool bNeedDefenderType = false;
+	if (bInOwnCity)
+	{
+		iEscortShortfall = kEscortOwner.AI_settlerEscortShortfall(getGroup(), pEscortCity, bNeedDefenderType);
+	}
+	// MOD - END - RI - Settler Escort
+
 	for (int iI = 0; iI < GET_PLAYER(getOwnerINLINE()).AI_getNumCitySites(); iI++)
 	{
 		CvPlot* pCitySitePlot = GET_PLAYER(getOwnerINLINE()).AI_getCitySite(iI);
@@ -19660,7 +19948,20 @@ bool CvUnitAI::AI_found(int iFlags)
 			{
 				if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pCitySitePlot, MISSIONAI_FOUND, getGroup()) == 0)
 				{
-					if (getGroup()->canDefend() || GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pCitySitePlot, MISSIONAI_GUARD_CITY) > 0)
+					// MOD - START - RI - Settler Escort
+					//if (getGroup()->canDefend() || GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pCitySitePlot, MISSIONAI_GUARD_CITY) > 0)
+					bool bEscorted;
+					if (bStrictEscort)
+					{
+						bEscorted = (!bNeedDefenderType
+							&& (iEscortShortfall == 0 || iEscortShortfall <= kEscortOwner.AI_plotTargetMissionAIs(pCitySitePlot, MISSIONAI_GUARD_CITY)));
+					}
+					else
+					{
+						bEscorted = (getGroup()->canDefend() || kEscortOwner.AI_plotTargetMissionAIs(pCitySitePlot, MISSIONAI_GUARD_CITY) > 0);
+					}
+					if (bEscorted)
+					// MOD - END - RI - Settler Escort
 					{
 						if (generatePath(pCitySitePlot, iFlags, true, &iPathTurns))
 						{
@@ -19706,6 +20007,7 @@ bool CvUnitAI::AI_found(int iFlags)
 			return true;
 		}
 	}
+
 
 	return false;
 }
@@ -19880,6 +20182,9 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 			iMinPercent /= 2;
 		}
 
+		// iTotal/iCapable cover offensive-role cargo only (ca_isOffensiveCargoRole): defenders, medics and generals
+		// sailing with the invasion are its garrison and support, not junk. The capture-core rule counts all cargo.
+		int iCargoTotal = 0;
 		int iTotal = 0;
 		int iCapable = 0;
 		int iCaptureCore = 0;
@@ -19894,7 +20199,7 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 				CvUnit* pTransport = pLoopUnit->getTransportUnit();
 				if (pTransport != NULL && pTransport->getGroup() == getGroup())
 				{
-					iTotal++;
+					iCargoTotal++;
 					if (pLoopUnit->canAttack() && !pLoopUnit->isNoCapture() && pLoopUnit->combatLimit() >= 100)
 					{
 						iCaptureCore++;
@@ -19902,23 +20207,32 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 					// Siege always counts and is never junk. The capable test measures a unit against the
 					// best assault unit we could train, which is the wrong question to ask of a support
 					// arm: a catapult is not a bad swordsman, it is the thing that opens the wall so the
-					// swordsmen can get in. 
-					
-					if (pLoopUnit->bombardRate() > 0
-						|| kOwner.AI_isCapableCityAttacker(pLoopUnit->getUnitType(), pLoopUnit->area()))
+					// swordsmen can get in.
+
+					if (ca_isOffensiveCargoRole(pLoopUnit->AI_getUnitAIType()))
 					{
-						iCapable++;
-					}
-					else
-					{
-						aJunkCargo.push_back(pLoopUnit);
+						iTotal++;
+						if (ca_isCapableOrSiege(pLoopUnit, kOwner))
+						{
+							iCapable++;
+						}
+						else
+						{
+							aJunkCargo.push_back(pLoopUnit);
+						}
 					}
 				}
 			}
 		}
 
 		// The invasion must carry at least a couple of units that can actually take the city.
-		if (iTotal > 0 && iCaptureCore < 2)
+		if (iCargoTotal > 0 && iCaptureCore < 2)
+		{
+			return false;
+		}
+
+		// Garrison and support alone are no invasion.
+		if (iCargoTotal > 0 && iTotal == 0)
 		{
 			return false;
 		}
@@ -24389,8 +24703,74 @@ bool CvUnitAI::AI_retreatToCity(bool bPrimary, bool bPrioritiseAirlift, int iMax
 		}
 	}
 
+	// MOD - START - RI - Trapped Ship
+	// A full search (any city, no path limit) found no way to any of our cities. For a ship outside our territory
+	// the way home is blocked, typically by a civ we have no open borders with.
+	if (getDomainType() == DOMAIN_SEA && !bPrimary && !bPrioritiseAirlift && iMaxPath == MAX_INT && AI_trappedShip())
+	{
+		return true; // disbanded
+	}
+	// MOD - END - RI - Trapped Ship
+
 	return false;
 }
+
+// MOD - START - RI - Trapped Ship
+// Called when a ship's full retreat search found no path to any of our cities. Outside our own territory that means
+// the way home is blocked, typically by a civ we have no open borders with. Counts consecutive trapped turns for the
+// whole group; once the blockage has outlasted both 30 turns and two peace treaties (time for a war on the blocking
+// civ to reopen the way), the group disbands along with its cargo. Returns true if it did.
+bool CvUnitAI::AI_trappedShip()
+{
+	// barbarian ships spawn at sea with no city to go home to; that is their normal state
+	if (isBarbarian() || plot()->getTeam() == getTeam())
+	{
+		return false;
+	}
+
+	CvSelectionGroup* pGroup = getGroup();
+	int iTurn = GC.getGameINLINE().getGameTurn();
+
+	if (m_iTrappedLastTurn != iTurn && m_iTrappedLastTurn != iTurn - 1)
+	{
+		m_iTrappedSinceTurn = iTurn; // a new trap, or the previous one was broken off
+	}
+
+	// the whole group is trapped together; stamp every ship, so the count carries on if another ship becomes the head
+	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnitAI* pLoopUnit = (CvUnitAI*)::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+		pLoopUnit->m_iTrappedSinceTurn = m_iTrappedSinceTurn;
+		pLoopUnit->m_iTrappedLastTurn = iTurn;
+	}
+
+	if (iTurn - m_iTrappedSinceTurn < std::max(30, 2 * GC.getDefineINT("PEACE_TREATY_LENGTH")))
+	{
+		return false;
+	}
+
+	// cargo first: in a city, killing a transport would only unload its cargo
+	std::vector<CvUnit*> aUnits;
+	pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+		std::vector<CvUnit*> aCargo;
+		pLoopUnit->getCargoUnits(aCargo);
+		aUnits.insert(aUnits.end(), aCargo.begin(), aCargo.end());
+		aUnits.push_back(pLoopUnit);
+	}
+	for (size_t i = 0; i < aUnits.size(); i++)
+	{
+		aUnits[i]->scrap();
+	}
+	return true;
+}
+
+// MOD - END - RI - Trapped Ship
 
 // K-Mod
 // Decide whether or not this group is stranded.
@@ -24402,8 +24782,12 @@ bool CvUnitAI::AI_handleStranded(int iFlags)
 
 	if (isCargo())
 	{
-		// This is possible, in some rare cases, but I'm currently trying to pin down precisely what those cases are.
-		FAssertMsg(false, "AI_handleStranded: this unit is already cargo.");
+		// MOD - START - RI - Idle Transport Cargo
+		// (K-Mod asserted here while pinning down how cargo gets here.) Answer: a sleeping cargo group is force-updated each
+		// turn its transport ends idle with no pending mission - a deliberate wait (joiners, water danger, feeding a siege
+		// from a friendly port) or a transport with no way home (AI_trappedShip). Its own move logic then has nothing to do
+		// from aboard; the transport steers, so just wait.
+		// MOD - END - RI - Idle Transport Cargo
 		getGroup()->pushMission(MISSION_SKIP);
 		return true;
 	}
@@ -29232,6 +29616,11 @@ void CvUnitAI::read(FDataStreamBase* pStream)
 
 	pStream->Read((int*)&m_eUnitAIType);
 	pStream->Read(&m_iAutomatedAbortTurn);
+
+	// MOD - START - RI - Trapped Ship
+	pStream->Read(&m_iTrappedSinceTurn);
+	pStream->Read(&m_iTrappedLastTurn);
+	// MOD - END - RI - Trapped Ship
 }
 
 
@@ -29246,6 +29635,11 @@ void CvUnitAI::write(FDataStreamBase* pStream)
 
 	pStream->Write(m_eUnitAIType);
 	pStream->Write(m_iAutomatedAbortTurn);
+
+	// MOD - START - RI - Trapped Ship
+	pStream->Write(m_iTrappedSinceTurn);
+	pStream->Write(m_iTrappedLastTurn);
+	// MOD - END - RI - Trapped Ship
 }
 
 // Private Functions...

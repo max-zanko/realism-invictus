@@ -5014,8 +5014,13 @@ m_paszLateArtDefineTags(NULL),
 m_paszFutureArtDefineTags(NULL),
 m_paszUnitNames(NULL),
 // MOD - START - Slavery
-m_iBuildKill(0)				// chance to consume unit after improvement built
+m_iBuildKill(0),				// chance to consume unit after improvement built
 // MOD - END - Slavery
+// MOD - START - RI - Slavery in DLL
+m_bSlaveRebel(false),
+m_bBarbarianSlaveRebel(false),
+m_iFreedUnitClass(NO_UNITCLASS)
+// MOD - END - RI - Slavery in DLL
 {
 }
 
@@ -5881,6 +5886,25 @@ int CvUnitInfo::getBuildKillChance() const
 	return m_iBuildKill;
 }
 // MOD - END - Slavery
+// MOD - START - RI - Slavery in DLL
+// A slave rebellion under a slavery civic spawns the strongest of these whose tech prerequisites the owner has.
+bool CvUnitInfo::isSlaveRebel() const
+{
+	return m_bSlaveRebel;
+}
+
+// The same, for slaves kept by barbarians when they turn on their owners.
+bool CvUnitInfo::isBarbarianSlaveRebel() const
+{
+	return m_bBarbarianSlaveRebel;
+}
+
+// The unit class a slave of this type becomes when freed.
+int CvUnitInfo::getFreedUnitClass() const
+{
+	return m_iFreedUnitClass;
+}
+// MOD - END - RI - Slavery in DLL
 
 // Arrays
 
@@ -6723,6 +6747,11 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	// MOD - START - Slavery
 	stream->Read(&m_iBuildKill);
 	// MOD - END - Slavery
+	// MOD - START - RI - Slavery in DLL
+	stream->Read(&m_bSlaveRebel);
+	stream->Read(&m_bBarbarianSlaveRebel);
+	stream->Read(&m_iFreedUnitClass);
+	// MOD - END - RI - Slavery in DLL
 	stream->Read(&m_bIgnoreUpgrades);
 	stream->Read(&m_bAnimal);
 	// MOD - START - Unique Units
@@ -7222,6 +7251,11 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	// MOD - START - Slavery
 	stream->Write(m_iBuildKill);
 	// MOD - END - Slavery
+	// MOD - START - RI - Slavery in DLL
+	stream->Write(m_bSlaveRebel);
+	stream->Write(m_bBarbarianSlaveRebel);
+	stream->Write(m_iFreedUnitClass);
+	// MOD - END - RI - Slavery in DLL
 
 	stream->Write(m_bIgnoreUpgrades);
 	stream->Write(m_bAnimal);
@@ -7578,6 +7612,12 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - START - Slavery
 	pXML->GetChildXmlValByName(&m_iBuildKill,"iBuildKill",0);
 	// MOD - END - SLavery
+	// MOD - START - RI - Slavery in DLL
+	pXML->GetChildXmlValByName(&m_bSlaveRebel, "bSlaveRebel");
+	pXML->GetChildXmlValByName(&m_bBarbarianSlaveRebel, "bBarbarianSlaveRebel");
+	pXML->GetChildXmlValByName(szTextVal, "FreedUnitClass");
+	m_iFreedUnitClass = pXML->FindInInfoClass(szTextVal);
+	// MOD - END - RI - Slavery in DLL
 
 	pXML->SetVariableListTagPair(&m_piReligionSpreads, "ReligionSpreads", sizeof(GC.getReligionInfo((ReligionTypes)0)), GC.getNumReligionInfos());
 	pXML->SetVariableListTagPair(&m_piCorporationSpreads, "CorporationSpreads", sizeof(GC.getCorporationInfo((CorporationTypes)0)), GC.getNumCorporationInfos());
@@ -8466,8 +8506,14 @@ m_ppiSpecialistYieldChanges(NULL),
 m_ppiSpecialistCommerceChanges(NULL),
 m_paImprovementYieldChanges(NULL),
 m_paSpecialistYieldChanges(NULL),
-m_paSpecialistCommerceChanges(NULL)
+m_paSpecialistCommerceChanges(NULL),
 // MOD - END - Advanced Yield and Commerce Effects
+// MOD - START - RI - Slavery in DLL
+m_iSlaveUnitClass(NO_UNITCLASS),
+m_iSlaveCaptureChance(0),
+m_iSlaveRebellionChance(0),
+m_bPeasantRebellion(false)
+// MOD - END - RI - Slavery in DLL
 {
 }
 
@@ -9469,6 +9515,12 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 	}
 	// MOD - END - Advanced Yield and Commerce Effects
 
+	// MOD - START - RI - Slavery in DLL
+	stream->Read(&m_iSlaveUnitClass);
+	stream->Read(&m_iSlaveCaptureChance);
+	stream->Read(&m_iSlaveRebellionChance);
+	stream->Read(&m_bPeasantRebellion);
+	// MOD - END - RI - Slavery in DLL
 	stream->ReadString(m_szWeLoveTheKingKey);
 }
 
@@ -9649,9 +9701,40 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 	}
 	// MOD - END - Advanced Yield and Commerce Effects
 
+	// MOD - START - RI - Slavery in DLL
+	stream->Write(m_iSlaveUnitClass);
+	stream->Write(m_iSlaveCaptureChance);
+	stream->Write(m_iSlaveRebellionChance);
+	stream->Write(m_bPeasantRebellion);
+	// MOD - END - RI - Slavery in DLL
 	stream->WriteString(m_szWeLoveTheKingKey);
 }
 #endif
+// MOD - START - RI - Slavery in DLL
+// A civic with a slave unit class is a slavery civic: land units beaten in combat may become slaves of that
+// class, slaves may rebel, and leaving every such civic frees them.
+int CvCivicInfo::getSlaveUnitClass() const
+{
+	return m_iSlaveUnitClass;
+}
+
+int CvCivicInfo::getSlaveCaptureChance() const
+{
+	return m_iSlaveCaptureChance;
+}
+
+// Hundredths of a percent per turn, per city
+int CvCivicInfo::getSlaveRebellionChance() const
+{
+	return m_iSlaveRebellionChance;
+}
+
+// Enables the peasant rebellion chance of buildings (CvBuildingInfo::getPeasantRebellionChance)
+bool CvCivicInfo::isPeasantRebellion() const
+{
+	return m_bPeasantRebellion;
+}
+// MOD - END - RI - Slavery in DLL
 bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
@@ -9901,6 +9984,13 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 	aSpecialistCommerceMap.clear();
 	// MOD - END - Advanced Yield and Commerce Effects
 
+	// MOD - START - RI - Slavery in DLL
+	pXML->GetChildXmlValByName(szTextVal, "SlaveUnitClass");
+	m_iSlaveUnitClass = pXML->FindInInfoClass(szTextVal);
+	pXML->GetChildXmlValByName(&m_iSlaveCaptureChance, "iSlaveCaptureChance");
+	pXML->GetChildXmlValByName(&m_iSlaveRebellionChance, "iSlaveRebellionChance");
+	pXML->GetChildXmlValByName(&m_bPeasantRebellion, "bPeasantRebellion");
+	// MOD - END - RI - Slavery in DLL
 	pXML->GetChildXmlValByName(szTextVal, "WeLoveTheKing");
 	setWeLoveTheKingKey(szTextVal);
 
@@ -10286,7 +10376,10 @@ m_iNumUnitTypes(0),
 m_piUnitTypes(NULL),
 // MOD - END - Relation Caching
 m_bRoleLimited(false),
-m_bAlternative(false)
+m_bAlternative(false),
+// MOD - START - RI - Slavery in DLL
+m_bPeasantRebel(false)
+// MOD - END - RI - Slavery in DLL
 {
 }
 
@@ -10406,6 +10499,14 @@ bool CvUnitClassInfo::isAlternative() const
 {
 	return m_bAlternative;
 }
+// MOD - START - RI - Slavery in DLL
+// A peasant rebellion spawns this civilization's unit of the strongest such class whose tech prerequisites
+// the owner has.
+bool CvUnitClassInfo::isPeasantRebel() const
+{
+	return m_bPeasantRebel;
+}
+// MOD - END - RI - Slavery in DLL
 
 // MOD - START - Unit Roles
 int CvUnitClassInfo::getRoles(int i) const
@@ -10455,6 +10556,9 @@ bool CvUnitClassInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bRoleLimited, "bRoleLimited");
 	// MOD - END - Unit Roles
 	pXML->GetChildXmlValByName(&m_bAlternative, "bAlternative");
+	// MOD - START - RI - Slavery in DLL
+	pXML->GetChildXmlValByName(&m_bPeasantRebel, "bPeasantRebel");
+	// MOD - END - RI - Slavery in DLL
 
 	CvString szTextVal;
 	pXML->GetChildXmlValByName(szTextVal, "DefaultUnit");
@@ -10889,8 +10993,16 @@ m_paGlobalImprovementYieldChanges(NULL),
 m_paGlobalSpecialistYieldChanges(NULL),
 m_paGlobalSpecialistCommerceChanges(NULL),
 m_paGlobalBuildingYieldChanges(NULL),
-m_paGlobalBuildingCommerceChanges(NULL)
+m_paGlobalBuildingCommerceChanges(NULL),
 // MOD - END - Advanced Yield and Commerce Effects
+// MOD - START - RI - Slavery in DLL
+m_iSlaveRebellionChance(0),
+m_iSlaveRebellionModifier(0),
+m_iPeasantRebellionChance(0),
+m_iSlaveCaptureModifier(0),
+m_iSlaveCaptureUnitClass(NO_UNITCLASS),
+m_iSlaveCaptureUnitInterval(0)
+// MOD - END - RI - Slavery in DLL
 {
 }
 
@@ -14011,6 +14123,15 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 		}
 	}
 	// MOD - END - Advanced Yield and Commerce Effects
+
+	// MOD - START - RI - Slavery in DLL
+	stream->Read(&m_iSlaveRebellionChance);
+	stream->Read(&m_iSlaveRebellionModifier);
+	stream->Read(&m_iPeasantRebellionChance);
+	stream->Read(&m_iSlaveCaptureModifier);
+	stream->Read(&m_iSlaveCaptureUnitClass);
+	stream->Read(&m_iSlaveCaptureUnitInterval);
+	// MOD - END - RI - Slavery in DLL
 }
 
 void CvBuildingInfo::write(FDataStreamBase* stream)
@@ -14520,11 +14641,57 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 		}
 	}
 	// MOD - END - Advanced Yield and Commerce Effects
+
+	// MOD - START - RI - Slavery in DLL
+	stream->Write(m_iSlaveRebellionChance);
+	stream->Write(m_iSlaveRebellionModifier);
+	stream->Write(m_iPeasantRebellionChance);
+	stream->Write(m_iSlaveCaptureModifier);
+	stream->Write(m_iSlaveCaptureUnitClass);
+	stream->Write(m_iSlaveCaptureUnitInterval);
+	// MOD - END - RI - Slavery in DLL
 }
 #endif
 //
 // read from XML
 //
+// MOD - START - RI - Slavery in DLL
+// Added to the slavery civic's base slave rebellion chance in this city; hundredths of a percent per turn
+int CvBuildingInfo::getSlaveRebellionChance() const
+{
+	return m_iSlaveRebellionChance;
+}
+
+// Percent modifier to this city's slave rebellion chance
+int CvBuildingInfo::getSlaveRebellionModifier() const
+{
+	return m_iSlaveRebellionModifier;
+}
+
+// Peasant rebellion chance in this city under a civic that allows peasant rebellions; hundredths of a percent per turn
+int CvBuildingInfo::getPeasantRebellionChance() const
+{
+	return m_iPeasantRebellionChance;
+}
+
+// Percent modifier to the owner's chance of capturing slaves
+int CvBuildingInfo::getSlaveCaptureModifier() const
+{
+	return m_iSlaveCaptureModifier;
+}
+
+// Every getSlaveCaptureUnitInterval()-th captured slave gives this city a unit of this class; when the building
+// is completed it also gives one per interval already captured, plus one.
+int CvBuildingInfo::getSlaveCaptureUnitClass() const
+{
+	return m_iSlaveCaptureUnitClass;
+}
+
+int CvBuildingInfo::getSlaveCaptureUnitInterval() const
+{
+	return m_iSlaveCaptureUnitInterval;
+}
+// MOD - END - RI - Slavery in DLL
 bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
@@ -15345,6 +15512,15 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_piUnitCombatSimultaneousProduction, "UnitCombatSimultaneousProductions", sizeof(GC.getUnitCombatInfo((UnitCombatTypes)0)), GC.getNumUnitCombatInfos());
 	// MOD - END - Simultaneous Production
 
+	// MOD - START - RI - Slavery in DLL
+	pXML->GetChildXmlValByName(&m_iSlaveRebellionChance, "iSlaveRebellionChance");
+	pXML->GetChildXmlValByName(&m_iSlaveRebellionModifier, "iSlaveRebellionModifier");
+	pXML->GetChildXmlValByName(&m_iPeasantRebellionChance, "iPeasantRebellionChance");
+	pXML->GetChildXmlValByName(&m_iSlaveCaptureModifier, "iSlaveCaptureModifier");
+	pXML->GetChildXmlValByName(szTextVal, "SlaveCaptureUnitClass");
+	m_iSlaveCaptureUnitClass = pXML->FindInInfoClass(szTextVal);
+	pXML->GetChildXmlValByName(&m_iSlaveCaptureUnitInterval, "iSlaveCaptureUnitInterval");
+	// MOD - END - RI - Slavery in DLL
 	pXML->SetVariableListTagPair(&m_piBuildingHappinessChanges, "BuildingHappinessChanges", sizeof(GC.getBuildingClassInfo((BuildingClassTypes)0)), GC.getNumBuildingClassInfos());
 
 	return true;
@@ -32811,20 +32987,47 @@ bool CvUnitArtStyleTypeInfo::read(CvXMLLoadUtility* pXML)
 								for (j = 0; j < iMesh; j++)
 								{
 								    // Overwrite with the Style Art
+									// MOD - START - RI - Unit Art Style Override
+									// Store only the tags actually given. An absent tag used to be stored as "", which
+									// overrode the unit's own art for that figure group and era with nothing. Now it
+									// falls back to the unit's own tag, so a StyleUnit can restyle any subset of eras,
+									// and an empty <UnitMeshGroup/> leaves that figure group's art untouched.
 									pXML->GetChildXmlValByName(szTextVal, "EarlyArtDefineTag");
-									setEarlyArtDefineTag(j, iIndex, szTextVal);
+									if (!szTextVal.empty())
+									{
+										setEarlyArtDefineTag(j, iIndex, szTextVal);
+									}
 									pXML->GetChildXmlValByName(szTextVal, "ClassicalArtDefineTag");
-									setClassicalArtDefineTag(j, iIndex, szTextVal);
+									if (!szTextVal.empty())
+									{
+										setClassicalArtDefineTag(j, iIndex, szTextVal);
+									}
 									pXML->GetChildXmlValByName(szTextVal, "MiddleArtDefineTag");
-									setMiddleArtDefineTag(j, iIndex, szTextVal);
+									if (!szTextVal.empty())
+									{
+										setMiddleArtDefineTag(j, iIndex, szTextVal);
+									}
 									pXML->GetChildXmlValByName(szTextVal, "RennArtDefineTag");
-									setRennArtDefineTag(j, iIndex, szTextVal);
+									if (!szTextVal.empty())
+									{
+										setRennArtDefineTag(j, iIndex, szTextVal);
+									}
 									pXML->GetChildXmlValByName(szTextVal, "IndustrialArtDefineTag");
-									setIndustrialArtDefineTag(j, iIndex, szTextVal);
+									if (!szTextVal.empty())
+									{
+										setIndustrialArtDefineTag(j, iIndex, szTextVal);
+									}
 									pXML->GetChildXmlValByName(szTextVal, "LateArtDefineTag");
-									setLateArtDefineTag(j, iIndex, szTextVal);
+									if (!szTextVal.empty())
+									{
+										setLateArtDefineTag(j, iIndex, szTextVal);
+									}
 									pXML->GetChildXmlValByName(szTextVal, "FutureArtDefineTag");
-									setFutureArtDefineTag(j, iIndex, szTextVal);
+									if (!szTextVal.empty())
+									{
+										setFutureArtDefineTag(j, iIndex, szTextVal);
+									}
+									// MOD - END - RI - Unit Art Style Override
 
 									if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()))
 									{

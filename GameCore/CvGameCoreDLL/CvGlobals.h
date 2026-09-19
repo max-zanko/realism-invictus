@@ -571,6 +571,30 @@ public:
 	inline int getNumBuildingClassesInactiveWithoutPrereqStateReligion() const { return m_iNumBuildingClassesInactiveWithoutPrereqStateReligion; }
 	BuildingClassTypes getBuildingClassesInactiveWithoutStateRelgion(int iMem) const;
 	// MOD - END - Advanced Building Prerequisites (Religion)
+	// MOD - START - RI - Slavery in DLL
+	// Units, unit classes and buildings flagged in XML for the slavery rules, so rebellions and captures
+	// don't scan every info
+	inline int getNumSlaveRebelUnits() const { return (int)m_aeSlaveRebelUnits.size(); }
+	UnitTypes getSlaveRebelUnits(int iMem) const;
+	inline int getNumBarbarianSlaveRebelUnits() const { return (int)m_aeBarbarianSlaveRebelUnits.size(); }
+	UnitTypes getBarbarianSlaveRebelUnits(int iMem) const;
+	inline int getNumPeasantRebelUnitClasses() const { return (int)m_aePeasantRebelUnitClasses.size(); }
+	UnitClassTypes getPeasantRebelUnitClasses(int iMem) const;
+	inline int getNumSlaveCaptureUnitBuildings() const { return (int)m_aeSlaveCaptureUnitBuildings.size(); }
+	BuildingTypes getSlaveCaptureUnitBuildings(int iMem) const;
+	// MOD - END - RI - Slavery in DLL
+	// MOD - START - RI - Barbarian Regional Art Styles
+	// Region styles from GlobalDefines, resolved once: unit art styles (NO_UNIT_ARTSTYLE = plain unit art) and city
+	// art styles (NO_ARTSTYLE = the barbarians' own)
+	inline int getBarbarianRegionEurasianUnitArtStyle() const { return m_iBarbarianRegionEurasianUnitArtStyle; }
+	inline int getBarbarianRegionAfricanUnitArtStyle() const { return m_iBarbarianRegionAfricanUnitArtStyle; }
+	inline int getBarbarianRegionNewWorldUnitArtStyle() const { return m_iBarbarianRegionNewWorldUnitArtStyle; }
+	inline ArtStyleTypes getBarbarianRegionEurasianCityArtStyle() const { return m_eBarbarianRegionEurasianCityArtStyle; }
+	inline ArtStyleTypes getBarbarianRegionAfricanCityArtStyle() const { return m_eBarbarianRegionAfricanCityArtStyle; }
+	inline ArtStyleTypes getBarbarianRegionNewWorldCityArtStyle() const { return m_eBarbarianRegionNewWorldCityArtStyle; }
+	inline UnitTypes getBarbarianRegionAfricanGreatGeneral() const { return m_eBarbarianRegionAfricanGreatGeneral; }
+	inline UnitTypes getBarbarianRegionNewWorldGreatGeneral() const { return m_eBarbarianRegionNewWorldGreatGeneral; }
+	// MOD - END - RI - Barbarian Regional Art Styles
 	// MOD - END - Attribute Caching
 
 	int getNumBuildingInfos();
@@ -1302,6 +1326,22 @@ protected:
 	// MOD - START - Advanced Building Prerequisites (Religion)
 	BuildingClassTypes* m_piBuildingClassesInactiveWithoutPrereqStateReligion;
 	// MOD - END - Advanced Building Prerequisites (Religion)
+	// MOD - START - RI - Slavery in DLL
+	std::vector<UnitTypes> m_aeSlaveRebelUnits;
+	std::vector<UnitTypes> m_aeBarbarianSlaveRebelUnits;
+	std::vector<UnitClassTypes> m_aePeasantRebelUnitClasses;
+	std::vector<BuildingTypes> m_aeSlaveCaptureUnitBuildings;
+	// MOD - END - RI - Slavery in DLL
+	// MOD - START - RI - Barbarian Regional Art Styles
+	int m_iBarbarianRegionEurasianUnitArtStyle;
+	int m_iBarbarianRegionAfricanUnitArtStyle;
+	int m_iBarbarianRegionNewWorldUnitArtStyle;
+	ArtStyleTypes m_eBarbarianRegionEurasianCityArtStyle;
+	ArtStyleTypes m_eBarbarianRegionAfricanCityArtStyle;
+	ArtStyleTypes m_eBarbarianRegionNewWorldCityArtStyle;
+	UnitTypes m_eBarbarianRegionAfricanGreatGeneral;
+	UnitTypes m_eBarbarianRegionNewWorldGreatGeneral;
+	// MOD - END - RI - Barbarian Regional Art Styles
 	// MOD - END - Attribute Caching
 
 	//////////////////////////////////////////////////////////////////////////

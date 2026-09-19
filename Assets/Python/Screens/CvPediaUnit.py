@@ -438,7 +438,13 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		szStrength = localText.getText("TXT_KEY_PEDIA_STRENGTH", ( iStrength, ) )
 		screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szStrength.upper() + u"%c" % CyGame().getSymbolID(FontSymbols.STRENGTH_CHAR) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
 		
-		szMovement = localText.getText("TXT_KEY_PEDIA_MOVEMENT", ( info.getMoves(), ) )
+		# MOD - START - RI - Unit panel actions label
+		eDomain = info.getDomainType()
+		if eDomain == DomainTypes.DOMAIN_AIR or eDomain == DomainTypes.DOMAIN_IMMOBILE:
+			szMovement = localText.getText("TXT_KEY_RI_PEDIA_ACTIONS", ( info.getMoves(), ) )
+		else:
+			szMovement = localText.getText("TXT_KEY_PEDIA_MOVEMENT", ( info.getMoves(), ) )
+		# MOD - END - RI - Unit panel actions label
 		screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szMovement.upper() + u"%c" % CyGame().getSymbolID(FontSymbols.MOVES_CHAR) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
 
 		if (info.getProductionCost() >= 0 and not info.isFound()):

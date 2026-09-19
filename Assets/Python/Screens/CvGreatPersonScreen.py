@@ -8,6 +8,7 @@ import string
 import os
 import BugPath
 import GreatPersonNaming
+import RIUIScale
 
 # ScS  import the new file that we created with the .bat file
 # ScS  import os.path to deal with checking whether files exist.
@@ -29,7 +30,7 @@ class CvGreatPersonScreen:
 
 		self.X_SCREEN = 255
 		self.Y_SCREEN = 40
-		self.W_SCREEN = 515
+		self.W_SCREEN = RIUIScale.scaleUp(515)
 		self.H_SCREEN = 570
 		self.Z_BACKGROUND = -1.1
 		self.Z_CONTROLS = self.Z_BACKGROUND - 0.2
@@ -39,15 +40,15 @@ class CvGreatPersonScreen:
 		self.iMarginSpace = 15
 
 		
-		self.Y_TITLE = self.Y_SCREEN + 25
+		self.Y_TITLE = self.Y_SCREEN + 45 - RIUIScale.scaleUp(20)
 		
 		self.W_PORTRAIT = 460
 		self.H_PORTRAIT = 460
 				
 		self.X_EXIT = self.X_SCREEN + self.W_SCREEN/2 - 66
-		self.Y_EXIT = self.Y_SCREEN + self.H_SCREEN - 50
+		self.Y_EXIT = self.Y_SCREEN + self.H_SCREEN - 20 - RIUIScale.scaleUp(30)
 		self.W_EXIT = 120
-		self.H_EXIT = 30
+		self.H_EXIT = RIUIScale.scaleUp(30)
 		
 		self.PICTURE_DIR = "Art\\GreatPeople\\"
 		self.PICTURE_FILE = "%s.dds"
@@ -102,7 +103,7 @@ class CvGreatPersonScreen:
 		szHeaderId = "GreatPersonTitleHeader"
 		screen.setText(szHeaderId, "Background", szHeader, CvUtil.FONT_CENTER_JUSTIFY,self.X_SCREEN + self.W_SCREEN / 2, self.Y_TITLE, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		screen.setButtonGFC("GreatPersonExit", localText.getText("TXT_KEY_MAIN_MENU_OK", ()), "", self.X_EXIT, self.Y_EXIT, self.W_EXIT, self.H_EXIT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1, ButtonStyles.BUTTON_STYLE_STANDARD )
-		screen.addDDSGFC("GreatPersonPortrait", szPicturePath, self.X_SCREEN + 27, self.Y_SCREEN + 50, self.W_PORTRAIT, self.H_PORTRAIT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.addDDSGFC("GreatPersonPortrait", szPicturePath, self.X_SCREEN + 27 + (self.W_SCREEN - 515)/2, self.Y_SCREEN + 50, self.W_PORTRAIT, self.H_PORTRAIT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
 		return 0
 		

@@ -1437,4 +1437,34 @@
 		<German>Angesammelte Punkte:</German>
 	</TEXT>
 	<!-- MOD - END - RI - GP hover matches GP bar -->
+	<!-- MOD - START - RI - Unit panel actions label -->
+	<!-- Selected-unit panel label that replaces "Movement:" for air and immobile units.
+	     Translations mirror TXT_KEY_BUG_OPTLABEL_ACTIONS. -->
+	<TEXT>
+		<Tag>TXT_KEY_RI_INTERFACE_PANE_ACTIONS</Tag>
+		<English>Actions:</English>
+		<French>Actions:</French>
+		<German>Aktionen:</German>
+		<Italian>Azioni:</Italian>
+		<Spanish>Acciones:</Spanish>
+	</TEXT>
+	<!-- Tooltip form: count, moves icon, then the word. -->
+	<TEXT>
+		<Tag>TXT_KEY_RI_UNIT_HELP_ACTIONS</Tag>
+		<English>%s1_Num%F2_Moves Actions</English>
+		<French>%s1_Num%F2_Moves actions</French>
+		<German>%s1_Num%F2_Moves Aktionen</German>
+		<Italian>%s1_Num%F2_Moves azioni</Italian>
+		<Spanish>%s1_Num%F2_Moves acciones</Spanish>
+	</TEXT>
+	<!-- Civilopedia stats form; mirrors TXT_KEY_PEDIA_MOVEMENT. -->
+	<TEXT>
+		<Tag>TXT_KEY_RI_PEDIA_ACTIONS</Tag>
+		<English>Actions: %d1_Num</English>
+		<French>Actions : %d1_Num</French>
+		<German>Aktionen: %d1_Num</German>
+		<Italian>Azioni: %d1_Num</Italian>
+		<Spanish>Acciones: %d1_Num</Spanish>
+	</TEXT>
+	<!-- MOD - END - RI - Unit panel actions label -->
 </Civ4GameText>

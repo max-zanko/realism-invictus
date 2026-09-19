@@ -909,6 +909,11 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	smc::BtS_EXE.patchWorldPickerSize();
 	// MOD - END - RI
 
+	// MOD - START - RI - Map-centering camera distance: applied before any camera exists;
+	// skips the max-distance recalc on a mid-game round-flag flip (see SelfMod.cpp).
+	smc::BtS_EXE.patchCameraMaxDistance();
+	// MOD - END - RI - Map-centering camera distance
+
 	// MOD - START - Relation Caching
 	for (int i=0; i < GC.getNumTechInfos(); ++i)
 	{

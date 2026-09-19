@@ -932,12 +932,15 @@ bool CvDLLButtonPopup::launchButtonPopup(CvPopup* pPopup, CvPopupInfo &info)
 	bool bLaunched = false;
 
 	// MOD - START - RI - UI scaling: routes every button-popup through a dedicated window style
-	// (Window_Popup_Style in Civ4Theme_Window.thm) whose per-font min WIDTH lives in the Common presets.
-	// Currently DORMANT (min 168 = identity at every font): widening the popups overflowed the right
-	// screen edge because popup screen position is engine-owned with no reposition lever (no
-	// popupSetPosition, no CvPopupInfo position, no theme anchor). Re-enable the per-font widths in the
-	// presets once popup positioning is patched in the EXE. launchMainMenuPopup re-styles itself
-	// (Window_MainMenu_Style, which grows in HEIGHT only) so it is unaffected either way.
+	// (Window_Popup_Style in Civ4Theme_Window.thm) whose per-font min WIDTH lives in the Common presets
+	// (Window_Popup_DefaultMin: 168/168/450/510 at Small/Normal/Large/XL - LIVE, widens at Large/XL).
+	// Popup screen position is engine-owned with no per-popup reposition lever (no popupSetPosition, no
+	// CvPopupInfo position, no theme anchor), so the wider min would overflow the right edge; the EXE
+	// right-margin (SelfMod::setPopupXMargin, margin = width - natural(~390)) compensates globally to
+	// shift every right-justified popup left. BYTE CAP: that margin is an imm8 clamped to 127, so a
+	// right-justified popup can be at most ~natural+127 (~510) wide before it clips - going wider needs
+	// an EXE code cave (imm8->imm32). launchMainMenuPopup re-styles itself (Window_MainMenu_Style, grows
+	// in HEIGHT) and keeps its original width, sitting near its old edge under the shared margin.
 	gDLL->getInterfaceIFace()->popupSetStyle( pPopup, "Window_Popup_Style" );
 	// MOD - END - RI
 

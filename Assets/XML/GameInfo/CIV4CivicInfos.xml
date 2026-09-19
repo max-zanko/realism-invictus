@@ -2036,7 +2036,6 @@
 			<Description>TXT_KEY_CIVIC_SLAVERY</Description>
 			<Civilopedia>TXT_KEY_CIVIC_SLAVERY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_SLAVERY_STRATEGY</Strategy>
-			<Help>TXT_KEY_CIVIC_SLAVERY_HELP</Help>
 			<bRebellionRelated>1</bRebellionRelated>
 			<Button>,Art/Interface/Buttons/Civics/Slavery.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,2</Button>
 			<TechPrereq>TECH_MINING</TechPrereq>
@@ -2147,6 +2146,9 @@
 				  <iFlavor>1</iFlavor>
 				</Flavor>
 			</Flavors>
+			<SlaveUnitClass>UNITCLASS_SLAVE</SlaveUnitClass>
+			<iSlaveCaptureChance>10</iSlaveCaptureChance>
+			<iSlaveRebellionChance>50</iSlaveRebellionChance>
 		</CivicInfo>
 		<CivicInfo>
 			<CivicOptionType>CIVICOPTION_LABOR</CivicOptionType>
@@ -2245,6 +2247,7 @@
 				  <iFlavor>3</iFlavor>
 				</Flavor>
 			</Flavors>
+			<bPeasantRebellion>1</bPeasantRebellion>
 		</CivicInfo>
 		<CivicInfo>
 			<CivicOptionType>CIVICOPTION_LABOR</CivicOptionType>

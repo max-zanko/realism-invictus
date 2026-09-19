@@ -381,6 +381,10 @@ public:
 	int /*UnitClassTypes*/ getUnitClassType();
 	int /*UnitTypes*/ getLeaderUnitType();
 	void setLeaderUnitType(int /*UnitTypes*/ leaderUnitType);
+	// MOD - START - RI - Unit Art Style Override
+	int getForcedUnitArtStyle();
+	void setForcedUnitArtStyle(int iNewValue);
+	// MOD - END - RI - Unit Art Style Override
 
 	CyUnit* getTransportUnit() const;
 	bool isCargo();

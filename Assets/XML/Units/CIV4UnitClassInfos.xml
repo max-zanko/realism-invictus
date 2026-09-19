@@ -886,6 +886,7 @@
 				<AidType>AID_ASSAULT</AidType>
 			</AidTypes>
 			<DetrimentTypes/>
+			<bPeasantRebel>1</bPeasantRebel>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_IRREGULARS</Type>
@@ -904,6 +905,7 @@
 				<AidType>AID_RANGED</AidType>
 			</AidTypes>
 			<DetrimentTypes/>
+			<bPeasantRebel>1</bPeasantRebel>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_CONSCRIPT</Type>
@@ -922,6 +924,7 @@
 				<AidType>AID_RANGED</AidType>
 			</AidTypes>
 			<DetrimentTypes/>
+			<bPeasantRebel>1</bPeasantRebel>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_PARAMILITARY</Type>
@@ -940,6 +943,7 @@
 				<AidType>AID_RANGED</AidType>
 			</AidTypes>
 			<DetrimentTypes/>
+			<bPeasantRebel>1</bPeasantRebel>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_CRUSADER</Type>

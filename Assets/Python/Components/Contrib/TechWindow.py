@@ -58,7 +58,7 @@ class CvTechSplashScreen:
 		self.H_UPPER_PANEL = RIUIScale.scaleUp(200)
 		
 		self.X_TITLE = self.X_MAIN_PANEL + (self.W_MAIN_PANEL / 2)
-		self.Y_TITLE = self.Y_UPPER_PANEL + 20 - RIUIScale.scaleUp(10)
+		self.Y_TITLE = self.Y_UPPER_PANEL + 30 - RIUIScale.scaleUp(20)
 		
 		self.W_ICON = 64#90
 		self.H_ICON = 64#90
@@ -73,7 +73,7 @@ class CvTechSplashScreen:
 		self.X_QUOTE = self.X_UPPER_PANEL + self.W_ICON_PANEL + self.iMarginSpace
 		self.Y_QUOTE = self.Y_UPPER_PANEL + self.iMarginSpace + 26 + 36 - RIUIScale.scaleUp(36)
 		self.W_QUOTE = self.W_MAIN_PANEL - 220 - 50 + RIUIScale.scaleUp(50)   
-		self.H_QUOTE = self.H_UPPER_PANEL - (self.iMarginSpace * 2) - 38
+		self.H_QUOTE = self.H_UPPER_PANEL - (self.iMarginSpace * 2) - 36
 		
 #---Ge�ndert START - siehe original Datei -----------------		
 		# Lower Panel
@@ -106,7 +106,7 @@ class CvTechSplashScreen:
 		# Contents
 		
 		self.X_EXIT = self.X_MAIN_PANEL + (self.W_MAIN_PANEL / 2) - 55
-		self.Y_EXIT = self.Y_MAIN_PANEL + self.H_MAIN_PANEL - 35 - RIUIScale.scaleUp(10)
+		self.Y_EXIT = self.Y_MAIN_PANEL + self.H_MAIN_PANEL - 25 - RIUIScale.scaleUp(20)
 		self.W_EXIT = 120
 		self.H_EXIT = RIUIScale.scaleUp(30)	
 		

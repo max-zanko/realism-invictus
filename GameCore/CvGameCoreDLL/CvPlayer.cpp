@@ -171,13 +171,9 @@ CvPlayer::CvPlayer()
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/
 
-	int m_iSlaveAfrican = 0; // Slavery tracker
-	int m_iSlaveAsian = 0; // Slavery tracker	
-	int m_iSlaveEuropean = 0; // Slavery tracker
-	int m_iSlaveIndian = 0; // Slavery tracker
-	int m_iSlaveMid = 0; // Slavery tracker	
-	int m_iSlaveNewworld = 0; // Slavery tracker	
-	int m_iSlaveSlavic = 0; // Slavery tracker	
+	// MOD - START - RI - Slavery in DLL
+	m_paiSlaveCount = NULL;
+	// MOD - END - RI - Slavery in DLL
 	
 	
 	m_bDisableHuman = false; // bbai
@@ -905,6 +901,9 @@ void CvPlayer::uninit()
 	SAFE_DELETE_ARRAY(m_paiBonusImport);
 	SAFE_DELETE_ARRAY(m_paiBonusIndustrial);	
 	SAFE_DELETE_ARRAY(m_paiImprovementCount);
+	// MOD - START - RI - Slavery in DLL
+	SAFE_DELETE_ARRAY(m_paiSlaveCount);
+	// MOD - END - RI - Slavery in DLL
 	SAFE_DELETE_ARRAY(m_paiFreeBuildingCount);
 	SAFE_DELETE_ARRAY(m_paiExtraBuildingHappiness);
 	SAFE_DELETE_ARRAY(m_paiExtraBuildingHealth);
@@ -1210,13 +1209,15 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/
 
-	m_iSlaveAfrican = 0; 
-	m_iSlaveAsian = 0; 
-	m_iSlaveEuropean = 0; 
-	m_iSlaveIndian = 0; 
-	m_iSlaveMid = 0;
-	m_iSlaveNewworld = 0;
-	m_iSlaveSlavic = 0;
+	// MOD - START - RI - Slavery in DLL
+	// (slave counters are allocated with the other per-info arrays below)
+	m_iSlaveCaptureModifier = 0;
+	m_iNumSlaveUnits = 0;
+	// MOD - START - RI - Slave event sounds
+	m_iSlaveDeathSoundTurn = -1;
+	m_iSlaveFreedSoundTurn = -1;
+	// MOD - END - RI - Slave event sounds
+	// MOD - END - RI - Slavery in DLL
 
 	// MOD - START - City Messages
 	m_bCityMessagesDirty = false;
@@ -1382,6 +1383,15 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		{
 			m_paiImprovementCount[iI] = 0;
 		}
+
+		// MOD - START - RI - Slavery in DLL
+		FAssertMsg(m_paiSlaveCount==NULL, "about to leak memory, CvPlayer::m_paiSlaveCount");
+		m_paiSlaveCount = new int [GC.getNumUnitArtStyleTypeInfos() + 1];
+		for (iI = 0; iI < GC.getNumUnitArtStyleTypeInfos() + 1; iI++)
+		{
+			m_paiSlaveCount[iI] = 0;
+		}
+		// MOD - END - RI - Slavery in DLL
 
 		FAssertMsg(m_paiFreeBuildingCount==NULL, "about to leak memory, CvPlayer::m_paiFreeBuildingCount");
 		m_paiFreeBuildingCount = new int [GC.getNumBuildingInfos()];
@@ -3473,7 +3483,10 @@ void CvPlayer::killCities()
 }
 
 
-CvWString CvPlayer::getNewCityName() const
+// MOD - START - RI - Barbarian Regional City Names
+//CvWString CvPlayer::getNewCityName() const
+CvWString CvPlayer::getNewCityName(int iBarbarianRegionStyle) const
+// MOD - END - RI - Barbarian Regional City Names
 {
 	CLLNode<CvWString>* pNode;
 	CvWString szName;
@@ -3482,6 +3495,9 @@ CvWString CvPlayer::getNewCityName() const
 	// MOD - START - Dynamic City Naming
 	CyArgsList argsList;
 	argsList.add(getID());      // pass the player's ID
+	// MOD - START - RI - Barbarian Regional City Names
+	argsList.add(iBarbarianRegionStyle);	// a barbarian city's region style picks its name list (DynamicCityNaming.selectCityName)
+	// MOD - END - RI - Barbarian Regional City Names
 	CvWString szResult;
 	gDLL->getPythonIFace()->callFunction(PYGameModule, "ChooseLeaderSpecificCityName", argsList.makeFunctionArgs(), &szResult);
 	szName = szResult;
@@ -3625,17 +3641,57 @@ bool CvPlayer::isCityNameValid(CvWString& szName, bool bTestDestroyed) const
 }
 
 
-CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI, DirectionTypes eFacingDirection)
+// MOD - START - RI - Unit Art Style Override
+//CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI, DirectionTypes eFacingDirection)
+CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI, DirectionTypes eFacingDirection, int iForcedUnitArtStyle)
+// MOD - END - RI - Unit Art Style Override
 {
 	PROFILE_FUNC();
 
 	FAssertMsg(eUnit != NO_UNIT, "Unit is not assigned a valid value");
 
+	// MOD - START - RI - Barbarian Regional Art Styles
+	// Barbarian units take the look of the region they appear in (CvPlot::getBarbarianUnitArtStyle). Units given a
+	// style explicitly - slave and peasant rebels - keep theirs, and animals are left alone.
+	if (iForcedUnitArtStyle == FORCED_UNIT_ARTSTYLE_NONE && isBarbarian() && eUnit != NO_UNIT && !GC.getUnitInfo(eUnit).isAnimal())
+	{
+		CvPlot* pSpawnPlot = GC.getMapINLINE().plot(iX, iY);
+		if (pSpawnPlot != NULL)
+		{
+			iForcedUnitArtStyle = pSpawnPlot->getBarbarianUnitArtStyle();
+
+			// A great general gets a unit type of its own per region: once it leads a unit, the exe draws it from that
+			// unit type's own art, where a forced style does not reach.
+			const CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+			if (kUnit.getLeaderExperience() > 0 || kUnit.getLeaderPromotion() != NO_PROMOTION)
+			{
+				UnitTypes eRegionUnit = NO_UNIT;
+				if (GC.getBarbarianRegionAfricanUnitArtStyle() >= 0 && iForcedUnitArtStyle == GC.getBarbarianRegionAfricanUnitArtStyle())
+				{
+					eRegionUnit = GC.getBarbarianRegionAfricanGreatGeneral();
+				}
+				else if (GC.getBarbarianRegionNewWorldUnitArtStyle() >= 0 && iForcedUnitArtStyle == GC.getBarbarianRegionNewWorldUnitArtStyle())
+				{
+					eRegionUnit = GC.getBarbarianRegionNewWorldGreatGeneral();
+				}
+
+				if (eRegionUnit != NO_UNIT)
+				{
+					eUnit = eRegionUnit;
+				}
+			}
+		}
+	}
+	// MOD - END - RI - Barbarian Regional Art Styles
+
 	CvUnit* pUnit = addUnit();
 	FAssertMsg(pUnit != NULL, "Unit is not assigned a valid value");
 	if (NULL != pUnit)
 	{
-		pUnit->init(pUnit->getID(), eUnit, ((eUnitAI == NO_UNITAI) ? ((UnitAITypes)(GC.getUnitInfo(eUnit).getDefaultUnitAIType())) : eUnitAI), getID(), iX, iY, eFacingDirection);
+		// MOD - START - RI - Unit Art Style Override
+		//pUnit->init(pUnit->getID(), eUnit, ((eUnitAI == NO_UNITAI) ? ((UnitAITypes)(GC.getUnitInfo(eUnit).getDefaultUnitAIType())) : eUnitAI), getID(), iX, iY, eFacingDirection);
+		pUnit->init(pUnit->getID(), eUnit, ((eUnitAI == NO_UNITAI) ? ((UnitAITypes)(GC.getUnitInfo(eUnit).getDefaultUnitAIType())) : eUnitAI), getID(), iX, iY, eFacingDirection, iForcedUnitArtStyle);
+		// MOD - END - RI - Unit Art Style Override
 	}
 
 	return pUnit;
@@ -3645,7 +3701,10 @@ CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI,
 // RI change flag
 void CvPlayer::setFlagDecal(CvWString const& szFlagDecal, bool bUpdate)
 {
-	if (&szFlagDecal == &GC.getInitCore().getFlagDecal(getID()))
+	// MOD - START - RI - Flag Decal Unchanged Check
+	//if (&szFlagDecal == &GC.getInitCore().getFlagDecal(getID()))
+	if (szFlagDecal == GC.getInitCore().getFlagDecal(getID()))
+	// MOD - END - RI - Flag Decal Unchanged Check
 		return;
 	GC.getInitCore().setFlagDecal(getID(), szFlagDecal);
 	if (!bUpdate)
@@ -4639,6 +4698,10 @@ void CvPlayer::doTurn()
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
+
+	// MOD - START - RI - Slavery in DLL
+	doSlaveRelease();
+	// MOD - END - RI - Slavery in DLL
 
 	CvEventReporter::getInstance().endPlayerTurn( GC.getGameINLINE().getGameTurn(),  getID());
 }
@@ -18896,6 +18959,15 @@ int CvPlayer::getEspionageSpending(TeamTypes eAgainstTeam) const
 
 bool CvPlayer::canDoEspionageMission(EspionageMissionTypes eMission, PlayerTypes eTargetPlayer, const CvPlot* pPlot, int iExtraData, const CvUnit* pUnit, bool bIgnoreEspionagePoints) const
 {
+	// MOD - START - RI - Barbarian Espionage
+	// Barbarians never hold espionage points, so no mission is ever possible for them; bail out before the cost
+	// calculation, which asserts on a barbarian spender (reached e.g. via canSeeDemographics from barbarian tech AI)
+	if (isBarbarian())
+	{
+		return false;
+	}
+	// MOD - END - RI - Barbarian Espionage
+
 	if (getID() == eTargetPlayer || NO_PLAYER == eTargetPlayer)
 	{
 		return false;
@@ -21995,13 +22067,26 @@ void CvPlayer::read(FDataStreamBase* pStream)
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/
 
-	pStream->Read(&m_iSlaveAfrican);
-	pStream->Read(&m_iSlaveAsian);
-	pStream->Read(&m_iSlaveEuropean);
-	pStream->Read(&m_iSlaveIndian);
-	pStream->Read(&m_iSlaveMid);
-	pStream->Read(&m_iSlaveNewworld);
-	pStream->Read(&m_iSlaveSlavic);
+	// MOD - START - RI - Slavery in DLL
+	// Saved with its length, so a save survives unit art styles being appended to or dropped from the end of the list
+	int iNumSlaveCounts;
+	pStream->Read(&iNumSlaveCounts);
+	for (int iSlaveCount = 0; iSlaveCount < iNumSlaveCounts; iSlaveCount++)
+	{
+		int iCount;
+		pStream->Read(&iCount);
+		if (iSlaveCount < GC.getNumUnitArtStyleTypeInfos() + 1)
+		{
+			m_paiSlaveCount[iSlaveCount] = iCount;
+		}
+	}
+	pStream->Read(&m_iSlaveCaptureModifier);
+	pStream->Read(&m_iNumSlaveUnits);
+	// MOD - START - RI - Slave event sounds
+	pStream->Read(&m_iSlaveDeathSoundTurn);
+	pStream->Read(&m_iSlaveFreedSoundTurn);
+	// MOD - END - RI - Slave event sounds
+	// MOD - END - RI - Slavery in DLL
 	
 	// MOD - START - City Messages
 	pStream->Read(&m_bCityMessagesDirty);
@@ -22668,13 +22753,16 @@ void CvPlayer::write(FDataStreamBase* pStream)
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/
 
-	pStream->Write(m_iSlaveAfrican);
-	pStream->Write(m_iSlaveAsian);
-	pStream->Write(m_iSlaveEuropean);
-	pStream->Write(m_iSlaveIndian);
-	pStream->Write(m_iSlaveMid);
-	pStream->Write(m_iSlaveNewworld);
-	pStream->Write(m_iSlaveSlavic);
+	// MOD - START - RI - Slavery in DLL
+	pStream->Write(GC.getNumUnitArtStyleTypeInfos() + 1);
+	pStream->Write(GC.getNumUnitArtStyleTypeInfos() + 1, m_paiSlaveCount);
+	pStream->Write(m_iSlaveCaptureModifier);
+	pStream->Write(m_iNumSlaveUnits);
+	// MOD - START - RI - Slave event sounds
+	pStream->Write(m_iSlaveDeathSoundTurn);
+	pStream->Write(m_iSlaveFreedSoundTurn);
+	// MOD - END - RI - Slave event sounds
+	// MOD - END - RI - Slavery in DLL
 		
 	// MOD - START - City Messages
 	pStream->Write(m_bCityMessagesDirty);
@@ -28755,75 +28843,429 @@ void CvPlayer::calculateRevModifierWarExhaustion()
 
 // MOD - END - RI Revolution
 
-int CvPlayer::getSlaveAfrican() const
+// MOD - START - RI - Slavery in DLL
+// Formerly SlaveryRebellion.py. A slave's culture is a unit art style: captured slaves and slave rebels are
+// single unit types drawn in a per-unit forced style (CvUnit::m_iForcedUnitArtStyle) instead of one unit type
+// per culture. Which civics, buildings and units take part is set in XML (see the getters on CvCivicInfo,
+// CvBuildingInfo, CvUnitInfo and CvUnitClassInfo).
+
+static bool teamHasUnitTechs(const CvTeam& kTeam, const CvUnitInfo& kUnit)
 {
-	return m_iSlaveAfrican;
+	for (int iI = 0; iI < kUnit.getNumPrereqAndTechs(); iI++)
+	{
+		if (!kTeam.isHasTech((TechTypes) kUnit.getPrereqAndTechs(iI)))
+		{
+			return false;
+		}
+	}
+	return true;
 }
 
-void CvPlayer::incrementSlaveAfrican()
+int CvPlayer::getSlaveCount(int iStyle) const
 {
-	m_iSlaveAfrican++;
+	FAssertMsg(iStyle >= NO_UNIT_ARTSTYLE && iStyle < GC.getNumUnitArtStyleTypeInfos(), "Index out of bounds");
+	return m_paiSlaveCount[iStyle + 1];
 }
 
-int CvPlayer::getSlaveAsian() const
+void CvPlayer::changeSlaveCount(int iStyle, int iChange)
 {
-	return m_iSlaveAsian;
+	FAssertMsg(iStyle >= NO_UNIT_ARTSTYLE && iStyle < GC.getNumUnitArtStyleTypeInfos(), "Index out of bounds");
+	m_paiSlaveCount[iStyle + 1] += iChange;
+	FAssert(m_paiSlaveCount[iStyle + 1] >= 0);
 }
 
-void CvPlayer::incrementSlaveAsian()
+int CvPlayer::getTotalSlaveCount() const
 {
-	m_iSlaveAsian++;
+	int iTotal = 0;
+	for (int iStyle = NO_UNIT_ARTSTYLE; iStyle < GC.getNumUnitArtStyleTypeInfos(); iStyle++)
+	{
+		iTotal += getSlaveCount(iStyle);
+	}
+	return iTotal;
 }
 
-int CvPlayer::getSlaveEuropean() const
+// The culture of a new slave rebel or slave-capture unit: a random captured slave's, weighted by how many of
+// each culture were captured. Before any are captured, this civilization's own.
+int CvPlayer::pickSlaveArtStyle()
 {
-	return m_iSlaveEuropean;
+	int iTotal = getTotalSlaveCount();
+	if (iTotal <= 0)
+	{
+		return GC.getCivilizationInfo(getCivilizationType()).getUnitArtStyleType();
+	}
+
+	int iRoll = GC.getGameINLINE().getSorenRandNum(iTotal, "Slave culture");
+	for (int iStyle = NO_UNIT_ARTSTYLE; iStyle < GC.getNumUnitArtStyleTypeInfos(); iStyle++)
+	{
+		iRoll -= getSlaveCount(iStyle);
+		if (iRoll < 0)
+		{
+			return iStyle;
+		}
+	}
+
+	FAssertMsg(false, "pickSlaveArtStyle: roll exceeded the slave total");
+	return NO_UNIT_ARTSTYLE;
 }
 
-void CvPlayer::incrementSlaveEuropean()
+bool CvPlayer::isSlavery() const
 {
-	m_iSlaveEuropean++;
+	return (getSlaveUnitClass() != NO_UNITCLASS);
 }
 
-int CvPlayer::getSlaveIndian() const
+UnitClassTypes CvPlayer::getSlaveUnitClass() const
 {
-	return m_iSlaveIndian;
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		CivicTypes eCivic = getCivics((CivicOptionTypes) iI);
+		if (eCivic != NO_CIVIC && GC.getCivicInfo(eCivic).getSlaveUnitClass() != NO_UNITCLASS)
+		{
+			return (UnitClassTypes) GC.getCivicInfo(eCivic).getSlaveUnitClass();
+		}
+	}
+	return NO_UNITCLASS;
 }
 
-void CvPlayer::incrementSlaveIndian()
+int CvPlayer::getSlaveCaptureChance() const
 {
-	m_iSlaveIndian++;
+	int iChance = 0;
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		CivicTypes eCivic = getCivics((CivicOptionTypes) iI);
+		if (eCivic != NO_CIVIC)
+		{
+			iChance += GC.getCivicInfo(eCivic).getSlaveCaptureChance();
+		}
+	}
+	return iChance;
 }
 
-int CvPlayer::getSlaveMid() const
+int CvPlayer::getSlaveRebellionChance() const
 {
-	return m_iSlaveMid;
+	int iChance = 0;
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		CivicTypes eCivic = getCivics((CivicOptionTypes) iI);
+		if (eCivic != NO_CIVIC)
+		{
+			iChance += GC.getCivicInfo(eCivic).getSlaveRebellionChance();
+		}
+	}
+	return iChance;
 }
 
-void CvPlayer::incrementSlaveMid()
+bool CvPlayer::isPeasantRebellion() const
 {
-	m_iSlaveMid++;
+	for (int iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+	{
+		CivicTypes eCivic = getCivics((CivicOptionTypes) iI);
+		if (eCivic != NO_CIVIC && GC.getCivicInfo(eCivic).isPeasantRebellion())
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
-int CvPlayer::getSlaveNewworld() const
+int CvPlayer::getSlaveCaptureModifier() const
 {
-	return m_iSlaveNewworld;
+	return m_iSlaveCaptureModifier;
 }
 
-void CvPlayer::incrementSlaveNewworld()
+void CvPlayer::changeSlaveCaptureModifier(int iChange)
 {
-	m_iSlaveNewworld++;
+	m_iSlaveCaptureModifier += iChange;
+}
+// Units with CvUnit::isSlave(); kept by CvUnit::init / kill so the end-of-turn release can skip the unit list
+int CvPlayer::getNumSlaveUnits() const
+{
+	return m_iNumSlaveUnits;
 }
 
-int CvPlayer::getSlaveSlavic() const
+void CvPlayer::changeNumSlaveUnits(int iChange)
 {
-	return m_iSlaveSlavic;
+	m_iNumSlaveUnits += iChange;
+	FAssert(m_iNumSlaveUnits >= 0);
+}
+// MOD - START - RI - Slave event sounds
+// Slave deaths and releases can come by the dozen in one turn; only the first of each kind per turn plays its sound.
+// Returns szSound the first time per game turn for this kind of event, NULL afterwards.
+const char* CvPlayer::getSlaveEventSound(bool bDeath, const char* szSound)
+{
+	int& iTurn = bDeath ? m_iSlaveDeathSoundTurn : m_iSlaveFreedSoundTurn;
+	if (iTurn == GC.getGameINLINE().getGameTurn())
+	{
+		return NULL;
+	}
+
+	iTurn = GC.getGameINLINE().getGameTurn();
+	return szSound;
+}
+// MOD - END - RI - Slave event sounds
+
+// The strongest unit flagged as a slave rebel (barbarian slave rebel, for barbarian slave owners) whose tech
+// prerequisites this team has.
+UnitTypes CvPlayer::getSlaveRebelUnit() const
+{
+	const CvTeam& kTeam = GET_TEAM(getTeam());
+	bool bBarbarian = isBarbarian();
+	int iNumCandidates = bBarbarian ? GC.getNumBarbarianSlaveRebelUnits() : GC.getNumSlaveRebelUnits();
+	UnitTypes eBestUnit = NO_UNIT;
+	int iBestCombat = -1;
+
+	for (int iMem = 0; iMem < iNumCandidates; iMem++)
+	{
+		UnitTypes eUnit = bBarbarian ? GC.getBarbarianSlaveRebelUnits(iMem) : GC.getSlaveRebelUnits(iMem);
+		const CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+
+		if (kUnit.getCombat() >= iBestCombat && teamHasUnitTechs(kTeam, kUnit))
+		{
+			eBestUnit = eUnit;
+			iBestCombat = kUnit.getCombat();
+		}
+	}
+
+	return eBestUnit;
 }
 
-void CvPlayer::incrementSlaveSlavic()
+// This civilization's unit of the strongest peasant rebel class whose tech prerequisites this team has; with
+// none available yet, the weakest of them.
+UnitTypes CvPlayer::getPeasantRebelUnit() const
 {
-	m_iSlaveSlavic++;
+	const CvTeam& kTeam = GET_TEAM(getTeam());
+	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
+	UnitTypes eBestUnit = NO_UNIT;
+	int iBestCombat = -1;
+	UnitTypes eWeakestUnit = NO_UNIT;
+	int iWeakestCombat = MAX_INT;
+
+	for (int iMem = 0; iMem < GC.getNumPeasantRebelUnitClasses(); iMem++)
+	{
+		UnitTypes eUnit = (UnitTypes) kCivilization.getCivilizationUnits(GC.getPeasantRebelUnitClasses(iMem));
+		if (eUnit == NO_UNIT)
+		{
+			continue;
+		}
+
+		const CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+		if (kUnit.getCombat() < iWeakestCombat)
+		{
+			eWeakestUnit = eUnit;
+			iWeakestCombat = kUnit.getCombat();
+		}
+
+		if (kUnit.getCombat() >= iBestCombat && teamHasUnitTechs(kTeam, kUnit))
+		{
+			eBestUnit = eUnit;
+			iBestCombat = kUnit.getCombat();
+		}
+	}
+
+	return (eBestUnit != NO_UNIT) ? eBestUnit : eWeakestUnit;
 }
+
+// The unit a building hands out for captured slaves (CvBuildingInfo::getSlaveCaptureUnitClass), if any.
+UnitTypes CvPlayer::getSlaveCaptureUnit(BuildingTypes eBuilding) const
+{
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	if (kBuilding.getSlaveCaptureUnitClass() == NO_UNITCLASS || kBuilding.getSlaveCaptureUnitInterval() <= 0)
+	{
+		return NO_UNIT;
+	}
+
+	return (UnitTypes) GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(kBuilding.getSlaveCaptureUnitClass());
+}
+
+// Called for the winner of a fight, before the combat result is reported (the loser still exists).
+// Under a slavery civic, beating a land unit that isn't otherwise captured may yield a slave of the loser's
+// culture: the loser's forced art style if it has one, else its civilization's.
+void CvPlayer::doSlaveCapture(CvUnit* pWinner, CvUnit* pLoser)
+{
+	UnitClassTypes eSlaveClass = getSlaveUnitClass();
+	if (eSlaveClass == NO_UNITCLASS)
+	{
+		return;
+	}
+
+	if (pLoser->getDomainType() != DOMAIN_LAND || pLoser->isNoCapture() || pLoser->getCaptureUnitType(getCivilizationType()) != NO_UNIT)
+	{
+		return;
+	}
+
+	int iChance = getSlaveCaptureChance() * std::max(0, 100 + getSlaveCaptureModifier()) / 100;
+	if (iChance <= 0 || GC.getGameINLINE().getSorenRandNum(100, "Capturing slave possibility") >= iChance)
+	{
+		return;
+	}
+
+	// Buildings that turn every Nth captured slave into a unit in their city
+	int iTotal = getTotalSlaveCount();
+	if (iTotal > 0 && GC.getNumSlaveCaptureUnitBuildings() > 0)
+	{
+		int iLoop;
+		for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+		{
+			for (int iMem = 0; iMem < GC.getNumSlaveCaptureUnitBuildings(); iMem++)
+			{
+				BuildingTypes eBuilding = GC.getSlaveCaptureUnitBuildings(iMem);
+				if ((iTotal % GC.getBuildingInfo(eBuilding).getSlaveCaptureUnitInterval()) != 0 || pLoopCity->getNumActiveBuilding(eBuilding) <= 0)
+				{
+					continue;
+				}
+
+				UnitTypes eUnit = getSlaveCaptureUnit(eBuilding);
+				if (eUnit == NO_UNIT)
+				{
+					continue;
+				}
+
+				CvUnit* pUnit = initUnit(eUnit, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), NO_UNITAI, NO_DIRECTION, pickSlaveArtStyle());
+				if (pUnit != NULL)
+				{
+					gDLL->getInterfaceIFace()->addHumanMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_GLADIATOR_MESSAGE"), NULL, MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes) GC.getInfoTypeForString("COLOR_GREEN"), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), true, true);
+				}
+			}
+		}
+	}
+
+	int iStyle = pLoser->getUnitArtStyleType();
+	changeSlaveCount(iStyle, 1);
+
+	UnitTypes eSlave = (UnitTypes) GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eSlaveClass);
+	if (eSlave == NO_UNIT)
+	{
+		return;
+	}
+
+	CvUnit* pSlave = initUnit(eSlave, pWinner->getX_INLINE(), pWinner->getY_INLINE(), NO_UNITAI, NO_DIRECTION, iStyle);
+	// A winner fighting from a transport leaves the slave at sea: board that transport if there is room, else go ashore
+	if (pSlave != NULL && !pSlave->plot()->isValidDomainForLocation(*pSlave))
+	{
+		CvUnit* pTransport = pWinner->getTransportUnit();
+		if (pTransport != NULL && pSlave->canLoadUnit(pTransport, pSlave->plot()))
+		{
+			pSlave->setTransportUnit(pTransport);
+		}
+		else if (!pSlave->jumpToNearestValidPlot())
+		{
+			pSlave = NULL;	// no valid tile anywhere; the unit was killed
+		}
+	}
+
+	if (pSlave != NULL)
+	{
+		gDLL->getInterfaceIFace()->addHumanMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_SLAVE_CAPTURED_MESSAGE"), NULL, MESSAGE_TYPE_INFO, pSlave->getButton(), (ColorTypes) GC.getInfoTypeForString("COLOR_GREEN"), pSlave->getX_INLINE(), pSlave->getY_INLINE(), true, true);
+	}
+}
+
+// Called at the end of this player's turn. Outside a slavery civic (and outside anarchy), every slave is
+// released: barbarians turn each into a rebel; other players free about 20% of well-kept slaves as their
+// freed unit class (less for worn-down ones) and the rest simply go. Freed units keep the slave's forced art style.
+void CvPlayer::doSlaveRelease()
+{
+	if (isSlavery() || isAnarchy() || getNumSlaveUnits() <= 0)
+	{
+		return;
+	}
+
+	std::vector<IDInfo> aSlaves;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->isSlave())
+		{
+			aSlaves.push_back(pLoopUnit->getIDInfo());
+		}
+	}
+
+	if (aSlaves.empty())
+	{
+		return;
+	}
+
+	UnitTypes eBarbarianRebel = isBarbarian() ? getSlaveRebelUnit() : NO_UNIT;
+
+	for (size_t i = 0; i < aSlaves.size(); i++)
+	{
+		CvUnit* pSlave = ::getUnit(aSlaves[i]);
+		if (pSlave == NULL)
+		{
+			continue;
+		}
+
+		UnitTypes eReplacement = NO_UNIT;
+		int iReleaseRange;
+		int iThreshold = 50;
+
+		if (isBarbarian())
+		{
+			eReplacement = eBarbarianRebel;
+			iReleaseRange = 50;
+		}
+		else
+		{
+			int iFreedClass = GC.getUnitInfo(pSlave->getUnitType()).getFreedUnitClass();
+			if (iFreedClass != NO_UNITCLASS)
+			{
+				eReplacement = (UnitTypes) GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iFreedClass);
+			}
+			iReleaseRange = 250;
+			// A well-kept slave (full welfare) keeps the full chance to be freed; a worn-down one is
+			// proportionally less likely
+			iThreshold = 50 * pSlave->getWelfare() / 100;
+		}
+
+		// This civilization may have no unit to free the slave into; the slave then stays
+		if (eReplacement == NO_UNIT)
+		{
+			continue;
+		}
+
+		if (GC.getGameINLINE().getSorenRandNum(iReleaseRange, "Releasing slave") < iThreshold)
+		{
+			UnitAITypes eUnitAI = isBarbarian() ? UNITAI_ATTACK : (isHuman() ? NO_UNITAI : UNITAI_WORKER);
+			CvUnit* pFreed = initUnit(eReplacement, pSlave->getX_INLINE(), pSlave->getY_INLINE(), eUnitAI, NO_DIRECTION, pSlave->getForcedUnitArtStyle());
+			if (pFreed != NULL)
+			{
+				// MOD - START - RI - Slave event sounds
+				// Positive map marker at the freed unit; only the first release of the turn plays the sound
+				gDLL->getInterfaceIFace()->addHumanMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_SLAVE_FREE_MESSAGE"), getSlaveEventSound(false, "AS2D_REVOLTEND"), MESSAGE_TYPE_MINOR_EVENT, pFreed->getButton(), (ColorTypes) GC.getInfoTypeForString("COLOR_GREEN"), pSlave->getX_INLINE(), pSlave->getY_INLINE(), true, true);
+				// MOD - END - RI - Slave event sounds
+			}
+		}
+
+		pSlave->kill(false);
+	}
+}
+
+// A completed building with a slave capture unit pays out retroactively: one unit per interval of slaves
+// already captured, plus one.
+void CvPlayer::doSlaveBuildingBuilt(CvCity* pCity, BuildingTypes eBuilding)
+{
+	UnitTypes eUnit = getSlaveCaptureUnit(eBuilding);
+	if (eUnit == NO_UNIT)
+	{
+		return;
+	}
+
+	int iCount = getTotalSlaveCount() / GC.getBuildingInfo(eBuilding).getSlaveCaptureUnitInterval() + 1;
+	CvUnit* pLastUnit = NULL;
+
+	for (int iI = 0; iI < iCount; iI++)
+	{
+		CvUnit* pUnit = initUnit(eUnit, pCity->getX_INLINE(), pCity->getY_INLINE(), NO_UNITAI, NO_DIRECTION, pickSlaveArtStyle());
+		if (pUnit != NULL)
+		{
+			pLastUnit = pUnit;
+		}
+	}
+
+	if (pLastUnit != NULL)
+	{
+		gDLL->getInterfaceIFace()->addHumanMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_GLADIATOR_MESSAGE"), NULL, MESSAGE_TYPE_INFO, pLastUnit->getButton(), (ColorTypes) GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+	}
+}
+// MOD - END - RI - Slavery in DLL
 
 LeaderHeadTypes CvPlayer::chooseRandomLeader()
 {

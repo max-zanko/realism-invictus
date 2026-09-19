@@ -658,6 +658,15 @@ public:
 
 	int getFreeExperience() const;												// Exposed to Python
 	void changeFreeExperience(int iChange);															
+	// MOD - START - RI - Slavery in DLL
+	// From active buildings; chances in hundredths of a percent per turn
+	int getSlaveRebellionChance() const;
+	void changeSlaveRebellionChance(int iChange);
+	int getSlaveRebellionModifier() const;
+	void changeSlaveRebellionModifier(int iChange);
+	int getPeasantRebellionChance() const;
+	void changePeasantRebellionChance(int iChange);
+	// MOD - END - RI - Slavery in DLL
 
 	int getCurrAirlift() const;													// Exposed to Python
 	void setCurrAirlift(int iNewValue);
@@ -1409,6 +1418,11 @@ protected:
 	int m_iBuildingNaturalDefense;	
 	int m_iBuildingBombardDefense;
 	int m_iFreeExperience;
+	// MOD - START - RI - Slavery in DLL
+	int m_iSlaveRebellionChance;
+	int m_iSlaveRebellionModifier;
+	int m_iPeasantRebellionChance;
+	// MOD - END - RI - Slavery in DLL
 	int m_iCurrAirlift;
 	int m_iMaxAirlift;
 	int m_iAirModifier;
@@ -1586,6 +1600,9 @@ protected:
 	// K-Mod. I've made this function public so that I can use it for the "insert culture" espionage mission. (I've also changed the functionality of it quite a bit.)
 public:
 	void doPlotCultureTimes100(bool bUpdate, PlayerTypes ePlayer, int iCultureRateTimes100, bool bCityCulture);
+	// MOD - START - RI - Model Plot Culture Loss
+	void doPlotCultureLossTimes100(PlayerTypes ePlayer, int iOldCultureTimes100, int iNewCultureTimes100);
+	// MOD - END - RI - Model Plot Culture Loss
 	// MOD - START - Building Timer
 	int getBuildingOriginalTurn(BuildingTypes eIndex) const;
 	void doBuildingTimed();
@@ -1617,6 +1634,9 @@ protected:
 	void doReligion();
 	void doGreatPeople();
 	void doMeltdown();
+	// MOD - START - RI - Slavery in DLL
+	void doSlaveRebellion();
+	// MOD - END - RI - Slavery in DLL
 	// MOD - START - Epidemics
 	// Epidemic system by Mexico
 	void doEpidemic();

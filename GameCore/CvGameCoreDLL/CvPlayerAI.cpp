@@ -6549,8 +6549,12 @@ int CvPlayerAI::AI_techValue(TechTypes eTech, int iPathLength, bool bFreeTech, b
 		{
 			CivicTypes eCivic = getCivics((CivicOptionTypes)(GC.getCivicInfo((CivicTypes)iJ).getCivicOptionType()));
 
-			int iCurrentCivicValue = AI_civicValue(eCivic); // Note: scale of AI_civicValue is 1 = commerce/turn
-			int iNewCivicValue = AI_civicValue((CivicTypes)iJ);
+			// MOD - START - RI - Async Civic Value
+			//int iCurrentCivicValue = AI_civicValue(eCivic); // Note: scale of AI_civicValue is 1 = commerce/turn
+			//int iNewCivicValue = AI_civicValue((CivicTypes)iJ);
+			int iCurrentCivicValue = AI_civicValue(eCivic, bAsync); // Note: scale of AI_civicValue is 1 = commerce/turn
+			int iNewCivicValue = AI_civicValue((CivicTypes)iJ, bAsync);
+			// MOD - END - RI - Async Civic Value
 
 			if (iNewCivicValue > iCurrentCivicValue)
 			{
@@ -7200,7 +7204,11 @@ int CvPlayerAI::AI_obsoleteBuildingPenalty(TechTypes eTech, bool bConstCache) co
 int CvPlayerAI::AI_techBuildingValue(TechTypes eTech, bool bConstCache, bool& bEnablesWonder) const
 {
 	PROFILE_FUNC();
-	FAssertMsg(!isAnarchy(), "AI_techBuildingValue should not be used while in anarchy. Results will be inaccurate.");
+	// MOD - START - RI - Anarchy Tech Advice
+	// UI/advisory calls (bConstCache, e.g. the human's choose-tech popup recommendations) may run during anarchy; the
+	// result is only a hint there. Synchronized AI decisions must still not value techs while in anarchy.
+	FAssertMsg(!isAnarchy() || bConstCache, "AI_techBuildingValue should not be used while in anarchy. Results will be inaccurate.");
+	// MOD - END - RI - Anarchy Tech Advice
 	bEnablesWonder = false; // f1rpo (bugfix): Don't rely on caller to initialize this	
 
 	int iCities = getNumCities();
@@ -8553,11 +8561,9 @@ void CvPlayerAI::AI_updateAttitudeCache(PlayerTypes ePlayer)
 	//iAttitude += AI_getLostWarAttitude(ePlayer);
 	iAttitude += AI_getRankDifferenceAttitude(ePlayer);
 	// </advc.sha>
-	/*  advc.130c: Disable rank bonus for civs in the bottom half of the leaderboard.
-		Caveat in case this code fragment is re-activated: ranks start at 0. */
-	if ((GC.getGame().getPlayerRank(getID()) >= (GC.getGameINLINE().countCivPlayersAlive() / 2)) &&
-		  (GC.getGame().getPlayerRank(ePlayer) >= (GC.getGameINLINE().countCivPlayersAlive() / 2)))
-		iAttitude++;
+	// MOD - START - RI - Bottom-Half Attitude
+	iAttitude += AI_getBottomHalfAttitude(ePlayer);
+	// MOD - END - RI - Bottom-Half Attitude
 	iAttitude += AI_getCloseBordersAttitude(ePlayer);
 	iAttitude += AI_getPeaceAttitude(ePlayer);
 	iAttitude += AI_getSameReligionAttitude(ePlayer);
@@ -9255,6 +9261,20 @@ int CvPlayerAI::AI_getRankDifferenceAttitude(PlayerTypes ePlayer) const
 		return 0;
 	return r;
 } // </advc.130c>
+
+// MOD - START - RI - Bottom-Half Attitude
+// +1 when both civs are in the bottom half of the scoreboard (ranks start at 0): no point resenting each other there
+int CvPlayerAI::AI_getBottomHalfAttitude(PlayerTypes ePlayer) const
+{
+	CvGame const& g = GC.getGameINLINE();
+	int iHalf = g.countCivPlayersAlive() / 2;
+	if (g.getPlayerRank(getID()) >= iHalf && g.getPlayerRank(ePlayer) >= iHalf)
+	{
+		return 1;
+	}
+	return 0;
+}
+// MOD - END - RI - Bottom-Half Attitude
 
 int CvPlayerAI::AI_getLostWarAttitude(PlayerTypes ePlayer) const
 {
@@ -15641,7 +15661,10 @@ CivicTypes CvPlayerAI::AI_bestCivic(CivicOptionTypes eCivicOption, int* piBestVa
 int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bConstCache) const
 {
 	PROFILE_FUNC();
-	FAssertMsg(!isAnarchy(), "AI_civicBuildingValue should not be used while in anarchy. Results will be inaccurate.");
+	// MOD - START - RI - Async Civic Value
+	// UI/advisory calls (bConstCache) may run during anarchy - e.g. the human's choose-tech popup; the result is only a hint
+	FAssertMsg(!isAnarchy() || bConstCache, "AI_civicBuildingValue should not be used while in anarchy. Results will be inaccurate.");
+	// MOD - END - RI - Async Civic Value
 
 	int iTotalBuildingValue = 0;
 	int iTotalHappinessValue = 0;
@@ -16015,7 +16038,10 @@ int CvPlayerAI::AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bCons
 // Note: the value is roughly in units of commerce per turn.
 // Also, this function could probably be made a bit more accurate and perhaps even faster if it calculated effects on a city-by-city basis,
 // rather than averaging effects across all cities. (certainly this would work better for happiness modifiers.)
-int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
+// MOD - START - RI - Async Civic Value
+//int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
+int CvPlayerAI::AI_civicValue(CivicTypes eCivic, bool bAsync) const
+// MOD - END - RI - Async Civic Value
 {
 	PROFILE_FUNC();
 
@@ -17311,7 +17337,9 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 		}
 	}
 	*/
-	bool bAsync = false;
+	// MOD - START - RI - Async Civic Value
+	// (was a hard-coded bool bAsync = false; the caller's flag is now passed in, so UI calls don't update caches)
+	// MOD - END - RI - Async Civic Value
 	int iBuildingValue = AI_civicBuildingValue(eCivic, iS, bAsync);
 	iValue += iBuildingValue;
 	// MOD - END - Advanced Building Prerequisites (Civic)
@@ -17466,7 +17494,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 				}
 			}
 		}	
-		iValue += AI_civicValue((CivicTypes)iCurrentAspectCivic);
+		iValue += AI_civicValue((CivicTypes)iCurrentAspectCivic, bAsync); // MOD - RI - Async Civic Value: keep the caller's flag
 	}
 
 	// End-game superpower rivalry:
@@ -27408,6 +27436,47 @@ bool CvPlayerAI::AI_isFootholdReady(CvPlot* pSite, int iDefendersOnHand) const
 	return iDefendersOnHand + AI_plotTargetMissionAIs(pSite, MISSIONAI_GUARD_CITY) >= iNeeded;
 }
 // MOD - END - RI - Island Foothold AI
+
+// MOD - START - RI - Settler Escort
+// How far a settler's group falls short of the escort it should found a city with. Returns the number of
+// defending units still missing; bNeedDefenderType is set when none of the escorts is a unit type that can
+// hold a city (UNITAI_CITY_DEFENSE among its UnitAIs). A single escort of any kind used to be enough to
+// send a settler off, and that unit - often an attack or recon unit - then became the new city's entire
+// garrison. The defender-type requirement is only raised when pCity can actually train such a unit, so
+// early-era warriors (which are kept out of UNITAI_CITY_DEFENSE) still count as a proper escort. Pass
+// pCity = NULL to count escorts without testing the type requirement.
+int CvPlayerAI::AI_settlerEscortShortfall(CvSelectionGroup* pSettlerGroup, CvCity* pCity, bool& bNeedDefenderType, bool* pbHasDefenderType) const
+{
+	int iEscorts = 0;
+	bool bHasDefenderType = false;
+
+	CLLNode<IDInfo>* pUnitNode = pSettlerGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pSettlerGroup->nextUnitNode(pUnitNode);
+
+		if (pLoopUnit->AI_getUnitAIType() != UNITAI_SETTLE && pLoopUnit->canDefend())
+		{
+			iEscorts++;
+			if (pLoopUnit->getUnitInfo().getUnitAIType(UNITAI_CITY_DEFENSE))
+			{
+				bHasDefenderType = true;
+			}
+		}
+	}
+
+	if (pbHasDefenderType != NULL)
+	{
+		*pbHasDefenderType = bHasDefenderType;
+	}
+
+	bNeedDefenderType = (!bHasDefenderType && pCity != NULL
+		&& AI_bestCityUnitAIValue(UNITAI_CITY_DEFENSE, pCity) > 0);
+
+	return std::max(0, AI_SETTLER_MIN_ESCORTS - iEscorts);
+}
+// MOD - END - RI - Settler Escort
 
 int CvPlayerAI::AI_getNumAdjacentAreaCitySites(int iWaterAreaID, int iExcludeArea, int& iBestValue) const
 {

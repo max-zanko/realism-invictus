@@ -493,6 +493,23 @@ int CyPlot::getArea()
 {
 	return m_pPlot ? m_pPlot->getArea() : -1;
 }
+// MOD - START - RI - Barbarian Regional Art Styles
+int CyPlot::getForcedUnitArtStyle()
+{
+	return m_pPlot ? m_pPlot->getForcedUnitArtStyle() : FORCED_UNIT_ARTSTYLE_NONE;
+}
+
+void CyPlot::setForcedUnitArtStyle(int iNewValue)
+{
+	if (m_pPlot && iNewValue >= FORCED_UNIT_ARTSTYLE_NONE && iNewValue < GC.getNumUnitArtStyleTypeInfos())
+		m_pPlot->setForcedUnitArtStyle(iNewValue);
+}
+
+int CyPlot::getBarbarianUnitArtStyle()
+{
+	return m_pPlot ? m_pPlot->getBarbarianUnitArtStyle() : FORCED_UNIT_ARTSTYLE_NONE;
+}
+// MOD - END - RI - Barbarian Regional Art Styles
 
 int CyPlot::getUpgradeProgress()
 {

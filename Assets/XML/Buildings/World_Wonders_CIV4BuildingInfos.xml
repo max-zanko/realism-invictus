@@ -12191,7 +12191,6 @@
 			<Description>TXT_KEY_BUILDING_COLOSSEUM1</Description>
 			<Civilopedia>TXT_KEY_BUILDING_COLOSSEUM1_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_COLOSSEUM_STRATEGY</Strategy>
-			<Help>TXT_KEY_BUILDING_COLOSSEUM1_HELP</Help>					
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_COLOSSEUM1</ArtDefineTag>
 			<MovieDefineTag>ART_DEF_MOVIE_COLOSSEUM1</MovieDefineTag>
@@ -12302,7 +12301,6 @@
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
-			<iPythonServiceFlag>4</iPythonServiceFlag>	
 			<iHappiness>2</iHappiness>
 			<iAreaHappiness>0</iAreaHappiness>
 			<iGlobalHappiness>0</iGlobalHappiness>
@@ -12403,6 +12401,9 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
+			<iSlaveCaptureModifier>100</iSlaveCaptureModifier>
+			<SlaveCaptureUnitClass>UNITCLASS_GLADIATOR</SlaveCaptureUnitClass>
+			<iSlaveCaptureUnitInterval>10</iSlaveCaptureUnitInterval>
 		</BuildingInfo>
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_GLADIATOR_SCHOOL</BuildingClass>
@@ -12611,6 +12612,7 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
+			<iSlaveRebellionModifier>100</iSlaveRebellionModifier>
 		</BuildingInfo>	
 		<BuildingInfo>
 			<BuildingClass>BUILDINGCLASS_BREAD_AND_CIRCUSES</BuildingClass>

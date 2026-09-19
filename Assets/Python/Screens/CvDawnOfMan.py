@@ -178,10 +178,8 @@ class CvDawnOfMan:
 		# Main Body text
 		szDawnTitle = u"<font=3>" + localText.getText("TXT_KEY_DAWN_OF_MAN_SCREEN_TITLE", ()).upper() + u"</font>"
 		iDawnTitleY = self.Y_TEXT_PANEL + 15
-		if RIUIScale.isLarge():
-			iDawnTitleY -= 3   # MOD - RI - UI scaling (#1): the larger title sits a touch low; lift it a couple px (Normal unchanged)
 		screen.setLabel("DawnTitle", "Background", szDawnTitle, CvUtil.FONT_CENTER_JUSTIFY,
-				self.X_TEXT_PANEL + (self.W_TEXT_PANEL / 2), iDawnTitleY + 10 - RIUIScale.scaleUp(10), -2.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+				self.X_TEXT_PANEL + (self.W_TEXT_PANEL / 2), iDawnTitleY + 14 - RIUIScale.scaleUp(14), -2.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 		bodyString = localText.getText("TXT_KEY_DAWN_OF_MAN_TEXT", (CyGameTextMgr().getTimeStr(gc.getGame().getGameTurn(), false), self.player.getCivilizationAdjectiveKey(), self.player.getNameKey()))
 ## Leader Unique DOM Map Specific ##
 		sLeader = gc.getLeaderHeadInfo(self.player.getLeaderType()).getType()[7:]
@@ -224,17 +222,10 @@ class CvDawnOfMan:
 		self.W_SCREEN = screen.getXResolution()
 		self.H_SCREEN = screen.getYResolution()		
 		
-		# MOD - RI - UI scaling: move the stats block (fav religion, unique units) down at Large/XL.
-		iDomBlockDown = 0
-		if RIUIScale.getFontIndex() == 2:      # Large
-			iDomBlockDown = 7
-		elif RIUIScale.isXL():    # Extra Large
-			iDomBlockDown = 24
-
 		self.W_RELIGION = 425
 		self.H_RELIGION = 80
 
-		self.W_MAIN_PANEL = RIUIScale.scaleUp(750) # Was 550; MOD - RI - UI scaling: width scales with the font (per request).
+		self.W_MAIN_PANEL = RIUIScale.scaleUp(750)
 
 		if self.H_SCREEN > 900:
 			iBaseMainH = 600
@@ -283,8 +274,8 @@ class CvDawnOfMan:
 		
 		self.X_STATS_TEXT = self.X_FANCY_ICON1# + self.W_LEADER_ICON + (self.iMarginSpace * 2) + 5
 		
-		self.Y_STATS_TEXT = self.Y_LEADER_TITLE_TEXT + 60 + iDomBlockDown
-		self.W_STATS_TEXT = int(self.W_HEADER_PANEL * (5 / 7.0)) + (self.iMarginSpace * 2)
+		self.Y_STATS_TEXT = self.Y_LEADER_TITLE_TEXT + RIUIScale.scaleUp(60)
+		self.W_STATS_TEXT = int(self.W_MAIN_PANEL - self.W_LEADER_ICON - (self.iMarginSpace * 2))
 		self.H_STATS_TEXT = int(self.H_HEADER_PANEL * (3 / 5.0)) - (self.iMarginSpace * 2)
 		
 		self.X_TEXT_PANEL = self.X_HEADER_PANEL

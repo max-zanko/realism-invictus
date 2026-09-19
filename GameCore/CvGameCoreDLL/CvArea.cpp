@@ -135,6 +135,9 @@ void CvArea::reset(int iID, bool bWater, bool bConstructorCall)
 	m_iNumCities = 0;
 	m_iTotalPopulation = 0;
 	m_iNumStartingPlots = 0;
+	// MOD - START - RI - Barbarian Regional Art Styles
+	m_iBarbarianUnitArtStyle = FORCED_UNIT_ARTSTYLE_NONE;
+	// MOD - END - RI - Barbarian Regional Art Styles
 
 	m_bWater = bWater;
 
@@ -361,6 +364,17 @@ bool CvArea::isLake() const
 }
 
 
+// MOD - START - RI - Barbarian Regional Art Styles
+int CvArea::getBarbarianUnitArtStyle() const
+{
+	return m_iBarbarianUnitArtStyle;
+}
+
+void CvArea::setBarbarianUnitArtStyle(int iNewValue)
+{
+	m_iBarbarianUnitArtStyle = iNewValue;
+}
+// MOD - END - RI - Barbarian Regional Art Styles
 void CvArea::changeNumTiles(int iChange)
 {
 	bool bOldLake;
@@ -970,6 +984,9 @@ void CvArea::read(FDataStreamBase* pStream)
 
 	pStream->Read(GC.getNumBonusInfos(), m_paiNumBonuses);
 	pStream->Read(GC.getNumImprovementInfos(), m_paiNumImprovements);
+	// MOD - START - RI - Barbarian Regional Art Styles
+	pStream->Read(&m_iBarbarianUnitArtStyle);
+	// MOD - END - RI - Barbarian Regional Art Styles
 }
 
 
@@ -1027,6 +1044,9 @@ void CvArea::write(FDataStreamBase* pStream)
 	}
 	pStream->Write(GC.getNumBonusInfos(), m_paiNumBonuses);
 	pStream->Write(GC.getNumImprovementInfos(), m_paiNumImprovements);
+	// MOD - START - RI - Barbarian Regional Art Styles
+	pStream->Write(m_iBarbarianUnitArtStyle);
+	// MOD - END - RI - Barbarian Regional Art Styles
 }
 
 // Protected Functions...

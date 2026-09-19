@@ -217,6 +217,14 @@ def onSwitchHotSeatPlayer(argsList):
 	g_mainInterface.resetEndTurnObjects()
 # BUG - end
 
+# RI - Scoreboard Hunter-Gatherers - start
+# Scenario hunter-gatherer civs fall under the scoreboard's Show Minor Civilizations option.
+def isScoreboardMinor(pPlayer, eHunterGatherer):
+	if pPlayer.isMinorCiv():
+		return True
+	return eHunterGatherer >= 0 and pPlayer.hasTrait(eHunterGatherer)
+# RI - Scoreboard Hunter-Gatherers - end
+
 class CvMainInterface:
 	"Main Interface Screen"
 	
@@ -779,17 +787,17 @@ class CvMainInterface:
 		self.CONGESTION_CONTEXT_ICON_H = RIUIScale.scale(20)
 		
 		self.CONGESTION_PREVIOUS_LEVEL_TEXT_ID = "CongestionPreviousLevelText"
-		self.CONGESTION_PREVIOUS_LEVEL_TEXT_W = 12
+		self.CONGESTION_PREVIOUS_LEVEL_TEXT_W = RIUIScale.scaleUp(12)
 		self.CONGESTION_PREVIOUS_LEVEL_TEXT_X = self.CONGESTION_CONTEXT_ICON_X + self.CONGESTION_CONTEXT_ICON_W + 5 + (self.CONGESTION_PREVIOUS_LEVEL_TEXT_W / 2) # Center Justified
 		self.CONGESTION_PREVIOUS_LEVEL_TEXT_Y = 3
 		
 		self.CONGESTION_CURRENT_LEVEL_TEXT_ID = "CongestionCombatUnitCountText"
-		self.CONGESTION_CURRENT_LEVEL_TEXT_W = 12
+		self.CONGESTION_CURRENT_LEVEL_TEXT_W = RIUIScale.scaleUp(12)
 		self.CONGESTION_CURRENT_LEVEL_TEXT_X = self.CONGESTION_PREVIOUS_LEVEL_TEXT_X + self.CONGESTION_PREVIOUS_LEVEL_TEXT_W + 5 + (self.CONGESTION_CURRENT_LEVEL_TEXT_W / 2) # Center Justified
 		self.CONGESTION_CURRENT_LEVEL_TEXT_Y = 3
 		
 		self.CONGESTION_NEXT_LEVEL_TEXT_ID = "CongestionNextLevelText"
-		self.CONGESTION_NEXT_LEVEL_TEXT_W = 12
+		self.CONGESTION_NEXT_LEVEL_TEXT_W = RIUIScale.scaleUp(12)
 		self.CONGESTION_NEXT_LEVEL_TEXT_X = self.CONGESTION_CURRENT_LEVEL_TEXT_X + self.CONGESTION_CURRENT_LEVEL_TEXT_W + 5 + (self.CONGESTION_NEXT_LEVEL_TEXT_W / 2) # Center Justified
 		self.CONGESTION_NEXT_LEVEL_TEXT_Y = 3
 		
@@ -827,6 +835,10 @@ class CvMainInterface:
 		else:
 			self.PLOT_LIST_Y = self.SCREEN_H - 169 - (self.getPlotIconSize() - 32)
 		
+		bLotsOfSpace = false
+		if self.SCREEN_W > 1900:
+			bLotsOfSpace = true
+		
 		self.MAIN_RESEARCH_BAR_ID = "ResearchBar"
 		if (self.SCREEN_W > 1600 and (MainOpt.isShowGGProgressBar() or MainOpt.isShowGPProgressBar())):
 			# Widescreen
@@ -835,7 +847,10 @@ class CvMainInterface:
 			# Normal
 			self.MAIN_RESEARCH_BAR_X = 268 + (self.SCREEN_W  - 1024) / 2
 		self.MAIN_RESEARCH_BAR_Y = 2
-		self.MAIN_RESEARCH_BAR_W = 487
+		if bLotsOfSpace:
+			self.MAIN_RESEARCH_BAR_W = 587
+		else:
+			self.MAIN_RESEARCH_BAR_W = 487
 		self.MAIN_RESEARCH_BAR_H = self.iTopBarH   # MOD - RI - UI scaling: taller bar, same width
 		self.MAIN_RESEARCH_BAR_TICK_CANVAS_ID = "ResearchBarTickCanvas"
 		
@@ -859,6 +874,10 @@ class CvMainInterface:
 			self.MAIN_GREAT_GENERAL_BAR_X = 268 + (self.SCREEN_W - 1024) / 2
 			self.MAIN_GREAT_GENERAL_BAR_Y = 27
 			self.MAIN_GREAT_GENERAL_BAR_W = 100
+		elif bLotsOfSpace:	
+			self.MAIN_GREAT_GENERAL_BAR_X = 168 + (self.SCREEN_W - 1440) / 2
+			self.MAIN_GREAT_GENERAL_BAR_Y = 2
+			self.MAIN_GREAT_GENERAL_BAR_W = 134		
 		else:
 			# Widescreen
 			self.MAIN_GREAT_GENERAL_BAR_X = 268 + (self.SCREEN_W - 1440) / 2
@@ -876,6 +895,10 @@ class CvMainInterface:
 			self.MAIN_GREAT_PEOPLE_BAR_X = 268 + (self.SCREEN_W - 1024) / 2 + 7 + 100
 			self.MAIN_GREAT_PEOPLE_BAR_Y = 27
 			self.MAIN_GREAT_PEOPLE_BAR_W = 380
+		elif bLotsOfSpace:
+			self.MAIN_GREAT_PEOPLE_BAR_X = 268 + (self.SCREEN_W - 1440) / 2 + 6 + 84 + 6 + 637
+			self.MAIN_GREAT_PEOPLE_BAR_Y = 2
+			self.MAIN_GREAT_PEOPLE_BAR_W = 420			
 		else:
 			# Widescreen
 			self.MAIN_GREAT_PEOPLE_BAR_X = 268 + (self.SCREEN_W - 1440) / 2 + 6 + 84 + 6 + 487
@@ -4870,9 +4893,9 @@ class CvMainInterface:
 							if (iEraColor >= 0):
 								szText = localText.changeTextColor(szText, iEraColor)
 						if self.SCREEN_W == 1024:
-							screen.setLabel( "EraText", "Background", szText, CvUtil.FONT_RIGHT_JUSTIFY, 250 - 80*getattr(self, "iSmall", 0), 6 - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )   # MOD - RI - UI scaling: Era label 80px left at Small, 3px up at XL
+							screen.setLabel( "EraText", "Background", szText, CvUtil.FONT_RIGHT_JUSTIFY, 250 - 80*getattr(self, "iSmall", 0) + 80*getattr(self, "iXL", 0), 6 - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )   # MOD - RI - UI scaling: Era label 80px left at Small, 3px up at XL
 						else:
-							screen.setLabel( "EraText", "Background", szText, CvUtil.FONT_RIGHT_JUSTIFY, 344 - 80*getattr(self, "iSmall", 0), 6 - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )   # MOD - RI - UI scaling: Era label 80px left at Small, 3px up at XL
+							screen.setLabel( "EraText", "Background", szText, CvUtil.FONT_RIGHT_JUSTIFY, 344 - 80*getattr(self, "iSmall", 0) + 80*getattr(self, "iXL", 0), 6 - 3*getattr(self, "iXL", 0), -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )   # MOD - RI - UI scaling: Era label 80px left at Small, 3px up at XL
 						screen.show( "EraText" )
 # BUG - NJAGC - end
 					if (gc.getPlayer(ePlayer).isAnarchy()):
@@ -6680,8 +6703,8 @@ class CvMainInterface:
 		if (pHeadSelectedCity):
 			iOrders = CyInterface().getNumOrdersQueued()
 
-			screen.setTableColumnHeader( "SelectedCityText", 0, u"", 160 + 50 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0) )   # MOD - RI - UI scaling: XL - name column takes the +50 panel width (icon cell stays 24x24); +40 more at XL
-			screen.setTableColumnHeader( "SelectedCityText", 1, u"", 45 + 10 * getattr(self, "iXL", 0) )   # MOD - RI - UI scaling: XL - wider turns column so 2-digit turns are not cut off
+			screen.setTableColumnHeader( "SelectedCityText", 0, u"", 160 + 40 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0) )   # MOD - RI - UI scaling: XL - name column takes the +50 panel width (icon cell stays 24x24); +40 more at XL
+			screen.setTableColumnHeader( "SelectedCityText", 1, u"", 45 + 20 * getattr(self, "iXL", 0) )   # MOD - RI - UI scaling: XL - wider turns column so 2-digit turns are not cut off
 			screen.setTableColumnHeader( "SelectedCityText", 2, u"", 10 )
 			screen.setTableColumnRightJustify( "SelectedCityText", 1 )
 
@@ -6948,7 +6971,13 @@ class CvMainInterface:
 					#szRightBuffer = u""
 				
 # BUG - Unit Movement Fraction - start
-					szLeftBuffer = localText.getText("INTERFACE_PANE_MOVEMENT", ())
+					# MOD - START - RI - Unit panel actions label
+					eDomain = pHeadSelectedUnit.getDomainType()
+					if eDomain == DomainTypes.DOMAIN_AIR or eDomain == DomainTypes.DOMAIN_IMMOBILE:
+						szLeftBuffer = localText.getText("TXT_KEY_RI_INTERFACE_PANE_ACTIONS", ())
+					else:
+						szLeftBuffer = localText.getText("INTERFACE_PANE_MOVEMENT", ())
+					# MOD - END - RI - Unit panel actions label
 					if MainOpt.isShowUnitMovementPointsFraction():
 						szRightBuffer = u"%d%c" %(pHeadSelectedUnit.baseMoves(), CyGame().getSymbolID(FontSymbols.MOVES_CHAR))
 						if (pHeadSelectedUnit.movesLeft() == 0):
@@ -6978,7 +7007,10 @@ class CvMainInterface:
 					screen.show( "SelectedUnitPanel" )
 					iRow += 1
 
-					if (pHeadSelectedUnit.getLevel() > 0):
+					# MOD - START - RI - Hide level 1 on unit panel
+					# Every unit starts at level 1 (incl. civilians); only show it once promoted
+					if (pHeadSelectedUnit.getLevel() > 1):
+					# MOD - END - RI - Hide level 1 on unit panel
 					
 						szLeftBuffer = localText.getText("INTERFACE_PANE_LEVEL", ())
 						szRightBuffer = u"%d" %(pHeadSelectedUnit.getLevel())
@@ -7054,6 +7086,7 @@ class CvMainInterface:
 		
 	# Will update the scores
 	def updateScoreStrings( self ):
+                eHunterGatherer = gc.getInfoTypeForString("TRAIT_HUNTER_GATHERER") # RI - Scoreboard Hunter-Gatherers
                 # Platy Scoreboard - Start
                 if ScoreOpt.isPlaty():
                         screen = CyGInterfaceScreen( "MainInterface", CvScreenEnums.MAIN_INTERFACE )
@@ -7087,7 +7120,8 @@ class CvMainInterface:
                                                 break
                                 else:
                                         pPlayerX = gc.getPlayer(iPlayerX)
-                                        if pPlayerX.isAlive():
+                                        # RI - Scoreboard Hunter-Gatherers: honour Show Minor Civilizations; the active player is always shown
+                                        if pPlayerX.isAlive() and (ScoreOpt.isShowMinorCivs() or iPlayerX == CyGame().getActivePlayer() or not isScoreboardMinor(pPlayerX, eHunterGatherer)):
                                                 iTeamX = pPlayerX.getTeam()
                                                 pTeamX = gc.getTeam(iTeamX)
                                                 if pTeamX.isHasMet(CyGame().getActiveTeam()) or CyGame().isDebugMode():
@@ -7294,7 +7328,7 @@ class CvMainInterface:
                                                                                 and (gc.getPlayer(ePlayer).isAlive() or ScoreOpt.isShowDeadCivs())):
         # BUG - Dead Civs - end
         # BUG - Minor Civs - start
-                                                                                if (not gc.getPlayer(ePlayer).isMinorCiv() or ScoreOpt.isShowMinorCivs()):
+                                                                                if (not isScoreboardMinor(gc.getPlayer(ePlayer), eHunterGatherer) or ScoreOpt.isShowMinorCivs() or ePlayer == gc.getGame().getActivePlayer()): # RI - Scoreboard Hunter-Gatherers
         # BUG - Minor Civs - end
                                                                                         if (gc.getPlayer(ePlayer).getTeam() == eTeam):
                                                                                                 szBuffer = u"<font=2>"

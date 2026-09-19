@@ -585,6 +585,12 @@
 		<element type="UnitCombatSimultaneousProduction" minOccurs="0"/>
 	</ElementType>
 	<!-- MOD - END - Simultaneous Production -->
+	<ElementType name="iSlaveRebellionChance" content="textOnly" dt:type="int"/>
+	<ElementType name="iSlaveRebellionModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iPeasantRebellionChance" content="textOnly" dt:type="int"/>
+	<ElementType name="iSlaveCaptureModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="SlaveCaptureUnitClass" content="textOnly"/>
+	<ElementType name="iSlaveCaptureUnitInterval" content="textOnly" dt:type="int"/>
 	<ElementType name="BuildingInfo" content="eltOnly">
 		<element type="BuildingClass"/>
 		<element type="Type"/>
@@ -845,6 +851,14 @@
 		<element type="bCtrlDown"/>
 		<element type="iHotKeyPriority"/>
 		<element type="iOrderPriority" minOccurs="0"/>
+		<!-- MOD - START - RI - Slavery in DLL -->
+		<element type="iSlaveRebellionChance" minOccurs="0"/>
+		<element type="iSlaveRebellionModifier" minOccurs="0"/>
+		<element type="iPeasantRebellionChance" minOccurs="0"/>
+		<element type="iSlaveCaptureModifier" minOccurs="0"/>
+		<element type="SlaveCaptureUnitClass" minOccurs="0"/>
+		<element type="iSlaveCaptureUnitInterval" minOccurs="0"/>
+		<!-- MOD - END - RI - Slavery in DLL -->
 	</ElementType>
 	<ElementType name="BuildingInfos" content="eltOnly">
 		<element type="BuildingInfo" maxOccurs="*"/>

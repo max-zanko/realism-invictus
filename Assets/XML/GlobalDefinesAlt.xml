@@ -14,6 +14,11 @@
 		<iDefineIntVal>15</iDefineIntVal>
 	</Define>
 	<Define>
+		<!-- BtS 20; raised so the worst city congestion (PROMOTION_CONGESTED_CITY6, -20 friendly heal) still leaves healing possible -->
+		<DefineName>CITY_HEAL_RATE</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
 		<DefineName>INITIAL_GOLD_PER_UNIT</DefineName>
 		<iDefineIntVal>100</iDefineIntVal> <!-- this is now percent cost, so I've changed it from 1 to 100 -->
 	</Define>
@@ -844,4 +849,56 @@
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Slave welfare -->
+	<!-- MOD - START - RI - Barbarian Regional Art Styles -->
+	<Define>
+		<DefineName>BARBARIAN_REGION_EURASIAN_UNIT_ARTSTYLE</DefineName>
+		<!-- Unit art style forced on barbarian units appearing in Eurasian regions (NONE = plain unit art). -->
+		<DefineTextVal>NONE</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_AFRICAN_UNIT_ARTSTYLE</DefineName>
+		<!-- Unit art style of African regions; civs drawn in this style count as African starts. -->
+		<DefineTextVal>UNIT_ARTSTYLE_AFRICAN</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_NEW_WORLD_UNIT_ARTSTYLE</DefineName>
+		<!-- Unit art style of New World regions; civs drawn in this style count as New World starts. -->
+		<DefineTextVal>UNIT_ARTSTYLE_SOUTH_AMERICA</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_MIN_LANDMASS_TILES</DefineName>
+		<!-- Land areas smaller than this copy the region of the nearest larger landmass. -->
+		<iDefineIntVal>9</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_GUARANTEED_NEW_WORLD</DefineName>
+		<!-- Landmasses without starting plots, largest first, that are always New World; each one after them is New World on a coin flip, or else copies the nearest landmass with starts. -->
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_EURASIAN_CITY_ARTSTYLE</DefineName>
+		<!-- City art style of barbarian cities in Eurasian regions (NONE = the barbarians' own). -->
+		<DefineTextVal>NONE</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_AFRICAN_CITY_ARTSTYLE</DefineName>
+		<!-- City art style of barbarian cities in African regions. -->
+		<DefineTextVal>ARTSTYLE_AFRICAN</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_NEW_WORLD_CITY_ARTSTYLE</DefineName>
+		<!-- City art style of barbarian cities in New World regions. -->
+		<DefineTextVal>ARTSTYLE_NATIVE</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_AFRICAN_GREAT_GENERAL</DefineName>
+		<!-- The great general spawned in African regions instead of the standard barbarian one, so that a general leading a unit is drawn in the region's style too (the exe takes that art from the unit type itself). NONE = the standard one. -->
+		<DefineTextVal>UNIT_GREAT_GENERAL_BARBARIAN_AFRICAN</DefineTextVal>
+	</Define>
+	<Define>
+		<DefineName>BARBARIAN_REGION_NEW_WORLD_GREAT_GENERAL</DefineName>
+		<!-- The great general spawned in New World regions. -->
+		<DefineTextVal>UNIT_GREAT_GENERAL_BARBARIAN_NEW_WORLD</DefineTextVal>
+	</Define>
+	<!-- MOD - END - RI - Barbarian Regional Art Styles -->
 </Civ4Defines>

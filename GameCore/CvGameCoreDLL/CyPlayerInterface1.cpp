@@ -550,19 +550,10 @@ void CyPlayerPythonInterface1(python::class_<CyPlayer>& x)
 		.def("changeRevModifierWarExhaustion", &CyPlayer::changeRevModifierWarExhaustion, "void (int)")
 		.def("calculateRevModifierWarExhaustion", &CyPlayer::calculateRevModifierWarExhaustion, "void")
 		
-		.def("getSlaveAfrican", &CyPlayer::getSlaveAfrican, "int")
-		.def("incrementSlaveAfrican", &CyPlayer::incrementSlaveAfrican, "void")
-		.def("getSlaveAsian", &CyPlayer::getSlaveAsian, "int")
-		.def("incrementSlaveAsian", &CyPlayer::incrementSlaveAsian, "void")		
-		.def("getSlaveEuropean", &CyPlayer::getSlaveEuropean, "int")
-		.def("incrementSlaveEuropean", &CyPlayer::incrementSlaveEuropean, "void")		
-		.def("getSlaveIndian", &CyPlayer::getSlaveIndian, "int")
-		.def("incrementSlaveIndian", &CyPlayer::incrementSlaveIndian, "void")		
-		.def("getSlaveMid", &CyPlayer::getSlaveMid, "int")
-		.def("incrementSlaveMid", &CyPlayer::incrementSlaveMid, "void")		
-		.def("getSlaveNewworld", &CyPlayer::getSlaveNewworld, "int")
-		.def("incrementSlaveNewworld", &CyPlayer::incrementSlaveNewworld, "void")		
-		.def("getSlaveSlavic", &CyPlayer::getSlaveSlavic, "int")
-		.def("incrementSlaveSlavic", &CyPlayer::incrementSlaveSlavic, "void")				
+		// MOD - START - RI - Slavery in DLL
+		.def("getSlaveCount", &CyPlayer::getSlaveCount, "int (int iUnitArtStyle) - captured slaves of that culture; -1 = no art style")
+		.def("changeSlaveCount", &CyPlayer::changeSlaveCount, "void (int iUnitArtStyle, int iChange)")
+		.def("getTotalSlaveCount", &CyPlayer::getTotalSlaveCount, "int ()")
+		// MOD - END - RI - Slavery in DLL
 		;
 }

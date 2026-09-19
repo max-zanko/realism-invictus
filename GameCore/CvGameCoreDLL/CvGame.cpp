@@ -312,6 +312,9 @@ void CvGame::setInitialItems()
 	initIsthmus();
 	assignStartingPlots();
 	normalizeStartingPlots();
+	// MOD - START - RI - Barbarian Regional Art Styles
+	GC.getMapINLINE().updateBarbarianRegions();
+	// MOD - END - RI - Barbarian Regional Art Styles
 	initFreeUnits();
 
 	for (int i = 0; i < MAX_PLAYERS; ++i)

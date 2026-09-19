@@ -78,6 +78,12 @@ public:
 	// and applied all-or-nothing. Idempotent - safe to re-call on resolution change.
 	// Call from CvGame::setScreenDimensions (needs the screen dims to be set).
 	void patchDiploScreenSize();
+	// MOD - RI - Map-centering camera distance: stops the engine recalculating the max
+	// camera distance (FUN_00429e60) when the globe's "round" state flips mid-game (map
+	// centering / circumnavigation), which moved the camera; the load-time value is kept.
+	// Six bytes NOPped in FUN_0042a530, both EXE variants via signature. Call once at XML
+	// post-load, before any camera exists.
+	void patchCameraMaxDistance();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
@@ -91,6 +97,17 @@ private:
 	// MOD - RI - UI scaling: per-font popup right-margin so widened button-popups
 	// stay on-screen (see setPopupXMargin in SelfMod.cpp).
 	void setPopupXMargin(int iMarginPx);
+	// MOD - RI - UI scaling: per-font popup HEADER font size - rewrites the '4' digit in the
+	// EXE's hardcoded "<font=4>%s</font>" popup-header template (see setPopupHeaderFont in SelfMod.cpp).
+	void setPopupHeaderFont(int iAsciiDigit);
+	// MOD - RI - UI scaling: per-font popup CONTENT reserve - rewrites the hardcoded +200px
+	// that the engine (FUN_007c4a73) adds to a bodyless popup's content height (the header/body
+	// gap). See setPopupContentReserve in SelfMod.cpp.
+	void setPopupContentReserve(int iPx);
+	// MOD - RI - UI scaling: per-font popup header/body wrap width - fixes the header/body gap by
+	// overriding the header/body label's fixed wrap width [inner+0x168] (seeded to the natural content
+	// width) so its preferred height is measured at the widened popup width. See setPopupHeaderWrap.
+	void setPopupHeaderWrap(int iWidthPx);
 	// MOD - RI - UI scaling: writes width/height imm32s into the shared setup-screen
 	// getSize (FUN_0059acf0). Locates the operand pair once, caches it, re-applies
 	// idempotently. Driven by patchSetupScreenSize() from the font read.
@@ -107,9 +124,16 @@ private:
 	bool m_bTableRowHeightPatched;
 	unsigned char* m_pToolTipWidthOperand; // cached tooltip-width push-imm32 operand (NULL until located)
 	unsigned char* m_pPopupXMarginOperand; // cached SUB EAX,0x14 popup right-margin operand (NULL until located)
+	unsigned char* m_pPopupHeaderFontOperand; // cached '4' byte in the "<font=4>%s</font>" popup-header template (NULL until located)
+	unsigned char* m_pPopupContentReserveOperand; // cached MOV EAX,0xC8 (+200) imm in FUN_007c4a73 (NULL until located)
+	bool m_bPopupMarginCavePatched; // SUB EAX,0x14 -> SUB EAX,[g_iPopupXMargin] imm32 cave installed (one-shot)
+	bool m_bPopupMarginCaveFailed;  // cave install was attempted and failed; use the imm8 (cap-127) fallback
+	bool m_bPopupHeaderWrapCavePatched; // FUN_00577090 header/body wrap-width override cave installed (one-shot)
+	bool m_bPopupHeaderWrapCaveFailed;  // header/body wrap-width cave install attempted and failed
 	unsigned char* m_pSetupSizeWidthOperand; // cached setup-screen getSize width imm32 (NULL until located; height = +7)
 	bool m_bWorldPickerPatched; // world-picker (globe) size detour installed (one-shot)
 	bool m_bMessageBulletPatched; // engine getSymbolID vtable hook installed (one-shot)
+	bool m_bCameraMaxDistancePatched; // MOD - RI - map-centering camera distance flip-recalc skip applied (one-shot)
 };
 
 namespace smc

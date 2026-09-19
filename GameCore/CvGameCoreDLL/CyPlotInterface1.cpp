@@ -141,6 +141,11 @@ void CyPlotPythonInterface1(python::class_<CyPlot>& x)
 		.def("area", &CyPlot::area, python::return_value_policy<python::manage_new_object>(), "CyArea* ()")
 		.def("waterArea", &CyPlot::waterArea, python::return_value_policy<python::manage_new_object>(), "CyArea* ()")
 		.def("getArea", &CyPlot::getArea, "int ()")
+		// MOD - START - RI - Barbarian Regional Art Styles
+		.def("getForcedUnitArtStyle", &CyPlot::getForcedUnitArtStyle, "int () - WorldBuilder region override: -2 unset, -1 plain unit art, >= 0 style")
+		.def("setForcedUnitArtStyle", &CyPlot::setForcedUnitArtStyle, "void (int iNewValue)")
+		.def("getBarbarianUnitArtStyle", &CyPlot::getBarbarianUnitArtStyle, "int () - style barbarian units appearing here get")
+		// MOD - END - RI - Barbarian Regional Art Styles
 		.def("getFeatureVariety", &CyPlot::getFeatureVariety, "int ()")
 
 		.def("getOwnershipDuration", &CyPlot::getOwnershipDuration, "int ()")

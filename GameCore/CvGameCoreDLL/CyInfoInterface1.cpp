@@ -340,6 +340,11 @@ void CyInfoPythonInterface1()
 	python::class_<CvUnitInfo, python::bases<CvInfoBase, CvScalableInfo> >("CvUnitInfo")
 
 		.def("getAIWeight", &CvUnitInfo::getAIWeight, "int ()")
+		// MOD - START - RI - Slavery in DLL
+		.def("isSlaveRebel", &CvUnitInfo::isSlaveRebel, "bool ()")
+		.def("isBarbarianSlaveRebel", &CvUnitInfo::isBarbarianSlaveRebel, "bool ()")
+		.def("getFreedUnitClass", &CvUnitInfo::getFreedUnitClass, "int ()")
+		// MOD - END - RI - Slavery in DLL
 		// MOD - START - Unit AI
 		.def("getMaxTechEra", &CvUnitInfo::getMaxTechEra, "int ()")
 		// MOD - END - Unit AI
@@ -614,6 +619,12 @@ void CyInfoPythonInterface1()
 	python::class_<CvCivicInfo, python::bases<CvInfoBase> >("CvCivicInfo")
 
 		.def("getCivicOptionType", &CvCivicInfo::getCivicOptionType, "int ()")
+		// MOD - START - RI - Slavery in DLL
+		.def("getSlaveUnitClass", &CvCivicInfo::getSlaveUnitClass, "int ()")
+		.def("getSlaveCaptureChance", &CvCivicInfo::getSlaveCaptureChance, "int ()")
+		.def("getSlaveRebellionChance", &CvCivicInfo::getSlaveRebellionChance, "int ()")
+		.def("isPeasantRebellion", &CvCivicInfo::isPeasantRebellion, "bool ()")
+		// MOD - END - RI - Slavery in DLL
 		.def("getAnarchyLength", &CvCivicInfo::getAnarchyLength, "int ()")
 		.def("getUpkeep", &CvCivicInfo::getUpkeep, "int ()")
 		.def("getAIWeight", &CvCivicInfo::getAIWeight, "int ()")
@@ -755,6 +766,9 @@ void CyInfoPythonInterface1()
 		// MOD - END - Unit Roles
 		.def("getDefaultUnitIndex", &CvUnitClassInfo::getDefaultUnitIndex, "int ()")
 		.def("isAlternative", &CvUnitClassInfo::isAlternative, "bool ()")		
+		// MOD - START - RI - Slavery in DLL
+		.def("isPeasantRebel", &CvUnitClassInfo::isPeasantRebel, "bool ()")
+		// MOD - END - RI - Slavery in DLL
 		// MOD - START - Relation Caching
 		.def("getRepresentativeUnit", &CvUnitClassInfo::getRepresentativeUnit, "int ()")
 		// MOD - START - Aid
@@ -783,6 +797,14 @@ void CyInfoPythonInterface1()
 	python::class_<CvBuildingInfo, python::bases<CvInfoBase, CvScalableInfo> >("CvBuildingInfo")
 
 		.def("getBuildingClassType", &CvBuildingInfo::getBuildingClassType, "int ()")
+		// MOD - START - RI - Slavery in DLL
+		.def("getSlaveRebellionChance", &CvBuildingInfo::getSlaveRebellionChance, "int ()")
+		.def("getSlaveRebellionModifier", &CvBuildingInfo::getSlaveRebellionModifier, "int ()")
+		.def("getPeasantRebellionChance", &CvBuildingInfo::getPeasantRebellionChance, "int ()")
+		.def("getSlaveCaptureModifier", &CvBuildingInfo::getSlaveCaptureModifier, "int ()")
+		.def("getSlaveCaptureUnitClass", &CvBuildingInfo::getSlaveCaptureUnitClass, "int ()")
+		.def("getSlaveCaptureUnitInterval", &CvBuildingInfo::getSlaveCaptureUnitInterval, "int ()")
+		// MOD - END - RI - Slavery in DLL
 		.def("getVictoryPrereq", &CvBuildingInfo::getVictoryPrereq, "int ()")
 		.def("getFreeStartEra", &CvBuildingInfo::getFreeStartEra, "int ()")
 		.def("getMaxStartEra", &CvBuildingInfo::getMaxStartEra, "int ()")

@@ -6846,7 +6846,10 @@ void CvTeam::changeImprovementYieldChange(ImprovementTypes eIndex1, YieldTypes e
 	if (iChange != 0)
 	{
 		m_ppaaiImprovementYieldChange[eIndex1][eIndex2] = (m_ppaaiImprovementYieldChange[eIndex1][eIndex2] + iChange);
-		FAssert(getImprovementYieldChange(eIndex1, eIndex2) >= 0);
+		// MOD - START - RI - Negative Tech Improvement Yields
+		// No non-negative assert: tech yield changes may be penalties (IMPROVEMENT_FARM_SLAVE -2 food at
+		// TECH_LABOR_SPECIALIZATION); plot yields clamp the total at 0
+		// MOD - END - RI - Negative Tech Improvement Yields
 
 		updateYield();
 	}

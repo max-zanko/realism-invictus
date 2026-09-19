@@ -35,12 +35,12 @@ dLeaderCities = {
 'LEADER_FRANKLIN_ROOSEVELT'	: [("Washington", 9, "-1"), ("New York", 8, "VARIETY_NEW_YORK"), ("Chicago", 7, "VARIETY_CHICAGO"), ("Philadelphia", 7, "-1"), ("Detroit", 7, "VARIETY_DETROIT"), ("Los Angeles", 7, "-1"), ("Cleveland", 6, "-1"), 
 								("Baltimore", 6, "-1"), ("St. Louis", 6, "-1"), ("Boston", 6, "-1"), ("Pittsburgh", 6, "-1"), ("San Francisco", 6, "-1"), ("Milwaukee", 5, "-1"), ("Buffalo", 5, "-1"), ("New Orleans", 5, "-1"), ("Minneapolis", 5, "-1"), 
 								("Cincinnati", 5, "-1"), ("Newark", 5, "-1"), ("Kansas City", 4, "VARIETY_KANSAS"), ("Indianapolis", 4, "VARIETY_INDIANAPOLIS"), ("Houston", 4, "-1"), ("Seattle", 4, "VARIETY_SEATTLE"), ("Rochester", 4, "-1"), 
-								("Denver", 4, "-1"), ("Louisville", 4, "-1"), ("Columbus", 4, "-1"), ("Portland", 4, "VARIETY_CHINOOK"), ("Atlanta", 4, "-1"), ("Oakland", 4, "-1"), ("Jersey City", 4, "-1"), ("Dallas", 3, "VARIETY_DALLAS"), 
+								("Denver", 4, "VARIETY_DENVER"), ("Louisville", 4, "-1"), ("Columbus", 4, "-1"), ("Portland", 4, "VARIETY_CHINOOK"), ("Atlanta", 4, "-1"), ("Oakland", 4, "-1"), ("Jersey City", 4, "-1"), ("Dallas", 3, "VARIETY_DALLAS"), 
 								("Memphis", 2, "-1"), ("St. Paul", 2, "-1"), ("Toledo", 2, "-1"), ("Birmingham", 2, "-1"), ("San Antonio", 2, "VARIETY_SANANTONIO")],
 'LEADER_THEODORE_ROOSEVELT'	: [("Washington", 9, "-1"), ("New York", 8, "VARIETY_NEW_YORK"), ("Chicago", 7, "VARIETY_CHICAGO"), ("Philadelphia", 7, "-1"), ("St. Louis", 6, "-1"), ("Boston", 6, "-1"), ("Cleveland", 6, "-1"), ("Baltimore", 6, "-1"), 
 								("Pittsburgh", 6, "-1"), ("Detroit", 5, "VARIETY_DETROIT"), ("Buffalo", 5, "-1"), ("San Francisco", 5, "-1"), ("Milwaukee", 4, "-1"), ("Cincinnati", 4, "-1"), ("Newark", 4, "-1"), ("New Orleans", 4, "-1"), 
 								("Los Angeles", 4, "-1"), ("Minneapolis", 4, "-1"), ("Jersey City", 3, "-1"), ("Kansas City", 3, "-1"), ("Seattle", 3, "VARIETY_SEATTLE"), ("Indianapolis", 3, "VARIETY_INDIANAPOLIS"), ("Providence", 3, "-1"), 
-								("Louisville", 3, "-1"), ("Rochester", 3, "-1"), ("St. Paul", 3, "-1"), ("Denver", 3, "-1"), ("Portland", 3, "VARIETY_CHINOOK"), ("Columbus", 2, "-1"), ("Toledo", 2, "-1"), ("Atlanta", 2, "-1"), 
+								("Louisville", 3, "-1"), ("Rochester", 3, "-1"), ("St. Paul", 3, "-1"), ("Denver", 3, "VARIETY_DENVER"), ("Portland", 3, "VARIETY_CHINOOK"), ("Columbus", 2, "-1"), ("Toledo", 2, "-1"), ("Atlanta", 2, "-1"), 
 								("Oakland", 2, "-1"), ("Worcester", 2, "-1"), ("Syracuse", 2, "-1"), ("New Haven", 2, "-1")],
 'LEADER_WASHINGTON'			: [("Philadelphia", 9, "-1"), ("New York", 8, "VARIETY_NEW_YORK"), ("Boston", 7, "-1"), ("Charleston", 7, "-1"), ("Baltimore", 7, "-1"), ("Northern Liberties", 6, "-1"), ("Salem", 6, "-1"), ("Newport", 6, "-1"), 
 								("Providence", 6, "-1"), ("Marblehead", 6, "-1"), ("Southwark", 6, "-1"), ("Norfolk", 3, "-1"), ("Gloucester", 5, "-1"), ("Newburyport", 5, "-1"), ("Portsmouth", 5, "-1"), ("Sherburne", 5, "-1"), ("Middleborough", 5, "-1"), 
@@ -1180,17 +1180,20 @@ dLeaderCities = {
 'LEADER_ENRICO_DANDOLO'		: [("Venice", 10, "VARIETY_VENICE"), ("Verona", 9, "-1"), ("Vicenza", 9, "-1"), ("Parenzo", 8, "-1"), ("Zara", 8, "VARIETY_ZARA"), ("Spalato", 8, "VARIETY_SPLIT"), ("Durazzo", 8, "VARIETY_DURRES"), ("Candia", 7, "VARIETY_HERAKLION"), 
 								("Negroponte", 7, "VARIETY_NEGROPONTE"), ("Aquilea", 6, "VARIETY_AQUILEIA"), ("Nicosia", 6, "VARIETY_NICOSIA"), ("Brescia", 6, "VARIETY_BRESCIA"), ("Padua", 6, "VARIETY_PADUA"), ("Scutari", 6, "VARIETY_ILLYRIA"), ("Corfu", 6, "VARIETY_CORFU")],													
 # Barbarians
-'LEADER_BARBARIAN'			: [("Ainu", 1, "VARIETY_AINU"), ("Anasazi", 1, "VARIETY_ANASAZI"), ("Alemanni", 1, "VARIETY_ALEMANNI"), ("Angle", 1, "VARIETY_ANGLE"), ("Apache", 1, "VARIETY_APACHE"), ("Aryan", 1, "VARIETY_ARYAN"), 
-								("Assyrian", 1, "VARIETY_ASSYRIAN"), ("Avar", 1, "VARIETY_AVAR"), ("Hurrian", 1, "VARIETY_ALEPPO"), ("Bactrian", 1, "VARIETY_BALKH"), ("Bantu", 1, "VARIETY_BANTU"), ("Bulgar", 1, "VARIETY_BULGAR"), 
-								("Burgundian", 1, "VARIETY_BURGUNDIAN"), ("Chehalis", 1, "VARIETY_CHEHALIS"), ("Cherokee", 1, "VARIETY_CHEROKEE"), ("Chinook", 1, "VARIETY_CHINOOK"), ("Cimmerian", 1, "VARIETY_CIMMERIAN"), 
-								("Circassian", 1, "VARIETY_CIRCASSIAN"), ("Cuman", 1, "VARIETY_CUMAN"), ("Etruscan", 1, "VARIETY_ESTRUSCAN"), ("Gaul", 1, "VARIETY_GAUL"), ("Gepid", 1, "VARIETY_GEPID"), ("Oghuz", 1, "VARIETY_GHUZZ"), 
-								("Goth", 1, "VARIETY_GOTH"), ("Parthian", 1, "VARIETY_HAMADAN"), ("Harappan", 1, "VARIETY_HARAPPAN"), ("Hittite", 1, "VARIETY_HITTITE"), ("Hsung-Nu", 1, "VARIETY_HSUNGNU"), ("Hun", 1, "VARIETY_HUN"), 
-								("Cahokia", 1, "VARIETY_ILLINOIS"), ("Jute", 1, "VARIETY_JUTE"), ("Kassite", 1, "VARIETY_KASSITE'"), ("Khazak", 1, "VARIETY_KHAZAK"), ("Khoisan", 1, "VARIETY_KHOISAN"), ("Kushans", 1, "VARIETY_KUSHANS"), 
-								("Ligurian", 1, "VARIETY_LIGURIAN"), ("Magyar", 1, "VARIETY_BUDA"), ("Minoan", 1, "VARIETY_MINOAN"), ("Mycenian", 1, "VARIETY_MYCENIAN"), ("Navajo", 1, "VARIETY_NAVAJO"), ("Nubian", 1, "VARIETY_NUBIAN"), 
-								("Numidian", 1, "VARIETY_NUMIDIAN"), ("Olmec", 1, "VARIETY_OLMEC"), ("Phoenician", 1, "VARIETY_PHEONICIAN"), ("Phrygian", 1, "VARIETY_PHRYGIAN"), ("Polynesian", 1, "VARIETY_POLYNESIAN"), ("Alan", 1, "VARIETY_POZSONY"), 
-								("Sakae", 1, "VARIETY_SAKAE"), ("Sarmatian", 1, "VARIETY_SARMATIAN"), ("Saxon", 1, "VARIETY_SAXON"), ("Scythian", 1, "VARIETY_SCYTHIAN"), ("Shangian", 1, "VARIETY_SHANGIAN"), ("Tatar", 1, "VARIETY_VOLGOGRAD"), 
-								("Thracian", 1, "VARIETY_THRACIAN"), ("Libyan", 1, "VARIETY_TRIPOLI"), ("Vandal", 1, "VARIETY_VANDAL"), ("Visigoth", 1, "VARIETY_VISIGOTH"), ("Yayoi", 1, "VARIETY_YAYOI"), ("Yue-Chi", 1, "VARIETY_YUECHI"), 
-								("Zapotec", 1, "VARIETY_ZAPOTEC"), ("Zhou", 1, "VARIETY_ZHOU"), ("Khitan", 1, "VARIETY_KHITAN"), ("Buryat", 1, "VARIETY_BURYAT")],
+'LEADER_BARBARIAN'			: [("Ainu", 1, "VARIETY_AINU"), ("Alemanni", 1, "VARIETY_ALEMANNI"), ("Angle", 1, "VARIETY_ANGLE"), ("Aryan", 1, "VARIETY_ARYAN"),
+								("Assyrian", 1, "VARIETY_ASSYRIAN"), ("Avar", 1, "VARIETY_AVAR"), ("Hurrian", 1, "VARIETY_ALEPPO"), ("Bactrian", 1, "VARIETY_BALKH"), ("Bulgar", 1, "VARIETY_BULGAR"), ("Burgundian", 1, "VARIETY_BURGUNDIAN"), ("Cimmerian", 1, "VARIETY_CIMMERIAN"), ("Circassian", 1, "VARIETY_CIRCASSIAN"), ("Cuman", 1, "VARIETY_CUMAN"), ("Etruscan", 1, "VARIETY_ESTRUSCAN"), ("Gaul", 1, "VARIETY_GAUL"), ("Gepid", 1, "VARIETY_GEPID"), ("Oghuz", 1, "VARIETY_GHUZZ"), 
+								("Goth", 1, "VARIETY_GOTH"), ("Parthian", 1, "VARIETY_HAMADAN"), ("Harappan", 1, "VARIETY_HARAPPAN"), ("Hittite", 1, "VARIETY_HITTITE"), ("Hsung-Nu", 1, "VARIETY_HSUNGNU"), ("Hun", 1, "VARIETY_HUN"), ("Jute", 1, "VARIETY_JUTE"), ("Kassite", 1, "VARIETY_KASSITE'"), ("Khazak", 1, "VARIETY_KHAZAK"), ("Kushans", 1, "VARIETY_KUSHANS"), ("Ligurian", 1, "VARIETY_LIGURIAN"), ("Magyar", 1, "VARIETY_BUDA"), ("Minoan", 1, "VARIETY_MINOAN"), ("Mycenian", 1, "VARIETY_MYCENIAN"), ("Numidian", 1, "VARIETY_NUMIDIAN"), ("Phoenician", 1, "VARIETY_PHEONICIAN"), ("Phrygian", 1, "VARIETY_PHRYGIAN"), ("Alan", 1, "VARIETY_POZSONY"), ("Sakae", 1, "VARIETY_SAKAE"), ("Sarmatian", 1, "VARIETY_SARMATIAN"), ("Saxon", 1, "VARIETY_SAXON"), ("Scythian", 1, "VARIETY_SCYTHIAN"), ("Shangian", 1, "VARIETY_SHANGIAN"), ("Tatar", 1, "VARIETY_VOLGOGRAD"), ("Thracian", 1, "VARIETY_THRACIAN"), ("Libyan", 1, "VARIETY_TRIPOLI"), ("Vandal", 1, "VARIETY_VANDAL"), ("Visigoth", 1, "VARIETY_VISIGOTH"), ("Yayoi", 1, "VARIETY_YAYOI"), ("Yue-Chi", 1, "VARIETY_YUECHI"), ("Zhou", 1, "VARIETY_ZHOU"), ("Khitan", 1, "VARIETY_KHITAN"), ("Buryat", 1, "VARIETY_BURYAT"), ("Bashkir", 1, "VARIETY_UFA"), ("Hmong", 1, "VARIETY_KUNMING"), ("Qiang", 1, "VARIETY_XINING"), ("Ba", 1, "VARIETY_CHENGDU"), ("Manchu", 1, "VARIETY_HARBIN")],
+'LEADER_BARBARIAN_AFRICAN'	: [("Bantu", 1, "VARIETY_BANTU"), ("Khoisan", 1, "VARIETY_KHOISAN"), ("Nubian", 1, "VARIETY_NUBIAN"), ("Ife", 1, "-1"), ("Bonoman", 1, "-1"),
+								("Nri", 1, "-1"), ("Ashanti", 1, "-1"), ("Luba", 1, "-1"), ("Kuba", 1, "-1"), ("Mutapa", 1, "-1"), ("Rozvi", 1, "-1"), ("Mossi", 1, "-1"), ("Dahomey", 1, "-1"), ("Kitara", 1, "-1"), ("Maasai", 1, "-1"), ("Shona", 1, "-1"), ("Fulani", 1, "-1"), ("Hehe", 1, "-1"), ("Hehe", 1, "-1"), ("Zande", 1, "-1")],
+'LEADER_BARBARIAN_NEW_WORLD'	: [("Anasazi", 1, "VARIETY_ANASAZI"), ("Apache", 1, "VARIETY_APACHE"), ("Cahokia", 1, "VARIETY_ILLINOIS"), ("Chehalis", 1, "VARIETY_CHEHALIS"), 
+								("Cherokee", 1, "VARIETY_CHEROKEE"), ("Chinook", 1, "VARIETY_CHINOOK"), ("Navajo", 1, "VARIETY_NAVAJO"), ("Olmec", 1, "VARIETY_OLMEC"), ("Polynesian", 1, "VARIETY_POLYNESIAN"), ("Zapotec", 1, "VARIETY_ZAPOTEC"), ("Comanche", 1, "VARIETY_SANANTONIO"), ("Comanche", 1, "VARIETY_SANANTONIO"), ("Wichita", 1, "VARIETY_DALLAS"), ("Mescalero", 1, "VARIETY_ELPASO"), ("Zuni", 1, "VARIETY_PHOENIX"), ("Tlingit", 1, "VARIETY_ANCHORAGE"), ("Blackfoot", 1, "VARIETY_GREAT_FALLS"), ("Beothuk", 1, "VARIETY_NEWFOUNDLAND"), ("Haida", 1, "VARIETY_YAKUTAT"), ("Osage", 1, "VARIETY_OKLAHOMA"), ("Lakota Sioux", 1, "VARIETY_SIOUXFALLS"), ("Crow", 1, "VARIETY_BILLINGS"), ("Assiniboine", 1, "VARIETY_FARGO"), ("Mohawk", 1, "VARIETY_NEW_YORK"), ("Cree", 1, "VARIETY_TORONTO"), ("Cheyenne", 1, "VARIETY_HELENA")],
+}
+
+# RI - Barbarian Regional City Names: barbarian cities in a region of these unit art styles first take names from the
+# given list, then from LEADER_BARBARIAN
+dBarbarianRegionCities = {
+'UNIT_ARTSTYLE_AFRICAN'			: 'LEADER_BARBARIAN_AFRICAN',
+'UNIT_ARTSTYLE_SOUTH_AMERICA'	: 'LEADER_BARBARIAN_NEW_WORLD',
 }
 
 dVarietyNames = {
@@ -1615,6 +1618,7 @@ dVarietyNames = {
 'VARIETY_HASTINGS'			:[("Hastings", 'DEFAULT'), ("Hastingae", 'CIVILIZATION_ROME'), ("Hastingae", 'CIVILIZATION_ROME'), ("Haestingas", 'LEADER_ALFRED_THE_GREAT'), ("Astinga", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Astinga", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_HEBRON'			:[("Hebron", 'DEFAULT'), ("al-Khalil", 'CIVILIZATION_ARABIA')],
 'VARIETY_HECATOMPYLOS'		:[("Qumis", 'DEFAULT'), ("Hecatompylos", 'CIVILIZATION_GREECE'), ("Hecatompylos", 'CIVILIZATION_ROME'), ("Saddarvazeh", 'CIVILIZATION_PERSIA'), ("Hecatompylos", 'LEADER_MITHRIDATES_I_PARTHIA'), ("Hecatompylos", 'LEADER_SELEUCUS_NICATOR'), ("Hecatompylos", 'LEADER_DEMETRIUS_OF_BACTRIA'), ("Qumis", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Qumis", 'LEADER_BENITO_MUSSOLINI')],
+'VARIETY_HELENA'			:[("Helena", 'DEFAULT'), ("Cheyenne", 'CIVILIZATION_BARBARIAN')],
 'VARIETY_HELIOPOLIS'		:[("Heliopolis", 'DEFAULT'), ("Ayn Shams", 'CIVILIZATION_ARABIA'), ("Awanu", 'CIVILIZATION_EGYPT'), ("Beth Shemesh", 'CIVILIZATION_ISRAEL'), ("Heliopolis", 'LEADER_PTOLEMY_SOTER')],
 'VARIETY_HELSINKI'			:[("Helsinki", 'DEFAULT'), ("Helsingia", 'CIVILIZATION_ROME'), ("Helsingfors", 'CIVILIZATION_VIKING'), ("Helsinki", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Helsinki", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_HER'				:[("Khoy", 'DEFAULT'), ("Her", 'CIVILIZATION_ARMENIA')],
@@ -1910,7 +1914,7 @@ dVarietyNames = {
 'VARIETY_NDJAMENA'			:[("N'Djamena", 'DEFAULT'), ("Kanem-Bornu", 'CIVILIZATION_BANTU')],
 'VARIETY_NEVERS'			:[("Nevers", 'DEFAULT'), ("Noviodunum", 'CIVILIZATION_CELT'), ("Nevirnum", 'CIVILIZATION_ROME'), ("Niversa", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Niversa", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_NEGROPONTE'		:[("Negroponte", 'DEFAULT'), ("Chalcis", 'CIVILIZATION_GREECE'), ("Karababa", 'CIVILIZATION_OTTOMAN')],
-'VARIETY_NEW_YORK'			:[("New York", 'DEFAULT'), ("Mohawk", 'CIVILIZATION_IROQUOIS')],
+'VARIETY_NEW_YORK'			:[("New York", 'DEFAULT'), ("Mohawk", 'CIVILIZATION_IROQUOIS'), ("New Amsterdam", 'CIVILIZATION_NETHERLANDS')],
 'VARIETY_NEWCASTLE'			:[("Newcastle", 'DEFAULT'), ("An Caislean Nua", 'CIVILIZATION_CELT'), ("Neufchatel", 'CIVILIZATION_FRANCE'), ("Pons Aelius", 'CIVILIZATION_ROME'), ("Novocastro", 'LEADER_POPE_ALEXANDER_BORGIA'), ("Novocastro", 'LEADER_BENITO_MUSSOLINI')],
 'VARIETY_NEWFOUNDLAND'		:[("Newfoundland", 'DEFAULT'), ("Beothuk", 'CIVILIZATION_HAIDA_INUIT'), ("Talamh an Éisc", 'CIVILIZATION_CELT'), ("Terre-Neuve", 'CIVILIZATION_FRANCE'), ("Terranova", 'CIVILIZATION_SPAIN'), ("Vinland", 'CIVILIZATION_VIKING')],
 'VARIETY_NICAEA'			:[("Nicaea", 'DEFAULT'), ("Iznik", 'CIVILIZATION_OTTOMAN')],
@@ -2408,22 +2412,33 @@ def selectCityName(argsList):
 	# Much easier this way after all
 	LeaderType = gc.getLeaderHeadInfo(pPlayer.getLeaderType()).getType()
 	
-	# checks if the leader has any entries in the pool
-	if (LeaderType in dLeaderCities.keys()):
-		# choose which is the highest available priority among the available cities
-		for tCity in dLeaderCities[LeaderType]:
-			sCityName, iPriority, sVariety = tCity
-			sCityName = unicode(sCityName, 'utf-8')
-			if isCityNameValid(sCityName):
-				if (iPriority > iHighestPriority):
-					iHighestPriority = iPriority
-		# add all available cities from the highest priority to the selection list
-		for tCity in dLeaderCities[LeaderType]:
-			sCityName, iPriority, sVariety = tCity
-			sCityName = unicode(sCityName, 'utf-8')
-			if (iPriority == iHighestPriority):
+	# RI - Barbarian Regional City Names: argsList[1] is the unit art style of a barbarian city's region (-2 otherwise)
+	lLeaderTypes = [LeaderType]
+	if pPlayer.isBarbarian() and len(argsList) > 1 and argsList[1] >= 0:
+		sStyle = gc.getUnitArtStyleTypeInfo(argsList[1]).getType()
+		if sStyle in dBarbarianRegionCities.keys():
+			lLeaderTypes = [dBarbarianRegionCities[sStyle], LeaderType]
+
+	for LeaderType in lLeaderTypes:
+		iHighestPriority = 0
+		# checks if the leader has any entries in the pool
+		if (LeaderType in dLeaderCities.keys()):
+			# choose which is the highest available priority among the available cities
+			for tCity in dLeaderCities[LeaderType]:
+				sCityName, iPriority, sVariety = tCity
+				sCityName = unicode(sCityName, 'utf-8')
 				if isCityNameValid(sCityName):
-					SelectionList.append(sCityName)
+					if (iPriority > iHighestPriority):
+						iHighestPriority = iPriority
+			# add all available cities from the highest priority to the selection list
+			for tCity in dLeaderCities[LeaderType]:
+				sCityName, iPriority, sVariety = tCity
+				sCityName = unicode(sCityName, 'utf-8')
+				if (iPriority == iHighestPriority):
+					if isCityNameValid(sCityName):
+						SelectionList.append(sCityName)
+		if len(SelectionList) > 0:
+			break
 
 	# aborts if no cities are available for the leader, so the vanilla naming method will be used
 	if len(SelectionList) == 0:

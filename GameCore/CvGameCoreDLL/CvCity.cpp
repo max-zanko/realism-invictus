@@ -246,7 +246,10 @@ void CvCity::init(int iID, PlayerTypes eOwner, PlayerTypes eHighestCulturePlayer
 	CvWString szCityName = kOwner.getPlotCityName(pPlot);
 	if (szCityName.empty())
 	{
-		szCityName = kOwner.getNewCityName();
+		// MOD - START - RI - Barbarian Regional City Names
+		//szCityName = kOwner.getNewCityName();
+		szCityName = kOwner.getNewCityName(kOwner.isBarbarian() ? pPlot->getBarbarianUnitArtStyle() : FORCED_UNIT_ARTSTYLE_NONE);
+		// MOD - END - RI - Barbarian Regional City Names
 	}
 	setName(szCityName);
 	// MOD - END - City Name Preservation
@@ -558,6 +561,11 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iBuildingNaturalDefense = 0;	
 	m_iBuildingBombardDefense = 0;
 	m_iFreeExperience = 0;
+	// MOD - START - RI - Slavery in DLL
+	m_iSlaveRebellionChance = 0;
+	m_iSlaveRebellionModifier = 0;
+	m_iPeasantRebellionChance = 0;
+	// MOD - END - RI - Slavery in DLL
 	m_iCurrAirlift = 0;
 	m_iMaxAirlift = 0;
 	m_iAirModifier = 0;
@@ -1244,6 +1252,10 @@ void CvCity::doTurn()
 	{
 		setWeLoveTheKingDay(false);
 	}
+
+	// MOD - START - RI - Slavery in DLL
+	doSlaveRebellion();
+	// MOD - END - RI - Slavery in DLL
 
 	// ONEVENT - Do turn
 	CvEventReporter::getInstance().cityDoTurn(this, getOwnerINLINE());
@@ -4712,6 +4724,12 @@ void CvCity::processBuildingActivation(BuildingTypes eBuilding, int iChange)
 		changeEspionageDefenseModifier(kBuilding.getEspionageDefenseModifier() * iChange);
 		changeGreatPeopleRateModifier(kBuilding.getGreatPeopleRateModifier() * iChange);
 		changeFreeExperience(kBuilding.getFreeExperience() * iChange);
+		// MOD - START - RI - Slavery in DLL
+		changeSlaveRebellionChance(kBuilding.getSlaveRebellionChance() * iChange);
+		changeSlaveRebellionModifier(kBuilding.getSlaveRebellionModifier() * iChange);
+		changePeasantRebellionChance(kBuilding.getPeasantRebellionChance() * iChange);
+		kPlayer.changeSlaveCaptureModifier(kBuilding.getSlaveCaptureModifier() * iChange);
+		// MOD - END - RI - Slavery in DLL
 		changeMaxFoodKeptPercent(kBuilding.getFoodKept() * iChange);
 		changeMaxAirlift(kBuilding.getAirlift() * iChange);
 		changeAirModifier(kBuilding.getAirModifier() * iChange);
@@ -5094,6 +5112,18 @@ LeaderHeadTypes CvCity::getPersonalityType() const
 
 ArtStyleTypes CvCity::getArtStyleType() const
 {
+	// MOD - START - RI - Barbarian Regional Art Styles
+	// Barbarian cities are built in the style of the barbarian region they stand in
+	if (isBarbarian())
+	{
+		ArtStyleTypes eRegionStyle = plot()->getBarbarianCityArtStyle();
+		if (eRegionStyle != NO_ARTSTYLE)
+		{
+			return eRegionStyle;
+		}
+	}
+	// MOD - END - RI - Barbarian Regional Art Styles
+
 	// MOD - START - Captured City Highest Culture Art (DPII 2008-07-28)
 	/*
 	return GET_PLAYER(getOwnerINLINE()).getArtStyleType();
@@ -5127,6 +5157,15 @@ void CvCity::setArtStyleType(ArtStyleTypes eArtStyle)
 // and having flipped, effectively won't flip back.
 void CvCity::updateArtStyleType()
 {
+	// MOD - START - RI - Barbarian Regional Art Styles
+	// A barbarian city's look comes from its region (getArtStyleType); comparing that with the barbarians' own style
+	// here would re-skin the city every turn
+	if (isBarbarian())
+	{
+		return;
+	}
+	// MOD - END - RI - Barbarian Regional Art Styles
+
 	const int iGracePercent = 10; // ART_STYLE_FLIP_GRACE_PERCENT
 
 	ArtStyleTypes eCurrentStyle = getArtStyleType();
@@ -9760,6 +9799,37 @@ void CvCity::changeFreeExperience(int iChange)
 	m_iFreeExperience = (m_iFreeExperience + iChange);
 	FAssert(getFreeExperience() >= 0);
 }
+// MOD - START - RI - Slavery in DLL
+int CvCity::getSlaveRebellionChance() const
+{
+	return m_iSlaveRebellionChance;
+}
+
+void CvCity::changeSlaveRebellionChance(int iChange)
+{
+	m_iSlaveRebellionChance += iChange;
+}
+
+int CvCity::getSlaveRebellionModifier() const
+{
+	return m_iSlaveRebellionModifier;
+}
+
+void CvCity::changeSlaveRebellionModifier(int iChange)
+{
+	m_iSlaveRebellionModifier += iChange;
+}
+
+int CvCity::getPeasantRebellionChance() const
+{
+	return m_iPeasantRebellionChance;
+}
+
+void CvCity::changePeasantRebellionChance(int iChange)
+{
+	m_iPeasantRebellionChance += iChange;
+}
+// MOD - END - RI - Slavery in DLL
 
 
 int CvCity::getCurrAirlift() const
@@ -13159,6 +13229,15 @@ void CvCity::setCultureTimes100(PlayerTypes eIndex, int iNewValue, bool bPlots, 
 			doPlotCulture(true, eIndex, 0);
 			*/
 			//doPlotCulture(true, eIndex, (iNewValue-iOldValue)/100);
+			// MOD - START - RI - Model Plot Culture Loss
+			// A decrease is not spread like growth (that ignores what each plot holds and can drive plots negative); plots
+			// give back what this city's culture is modelled to have put there - see doPlotCultureLossTimes100
+			if (iNewValue < iOldValue)
+			{
+				doPlotCultureLossTimes100(eIndex, iOldValue, iNewValue);
+			}
+			else
+			// MOD - END - RI - Model Plot Culture Loss
 			doPlotCultureTimes100(true, eIndex, (iNewValue-iOldValue), false);
 			// note: this function no longer applies free city culture.
 			// also, note that if a city's culture is decreased to zero, there will probably still be some residual plot culture around the city
@@ -16535,6 +16614,9 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 					GET_PLAYER(getOwnerINLINE()).changeGold(iProductionGold);
 				}
 
+				// MOD - START - RI - Slavery in DLL
+				GET_PLAYER(getOwnerINLINE()).doSlaveBuildingBuilt(this, eConstructBuilding);
+				// MOD - END - RI - Slavery in DLL
 				CvEventReporter::getInstance().buildingBuilt(this, eConstructBuilding);
 
 	/************************************************************************************************/
@@ -17083,6 +17165,107 @@ void CvCity::doPlotCultureTimes100(bool bUpdate, PlayerTypes ePlayer, int iCultu
 ** K-Mod end
 */
 }
+
+// MOD - START - RI - Model Plot Culture Loss
+// Plot culture a city's own culture accumulation (0 up to fCulture, in whole culture) is modelled to have put on a plot at
+// culture distance iDistance, by the same profile doPlotCultureTimes100 grows it with: each unit of city culture gained
+// adds g(d, R) = (9*(d-R)^2 + R^2) / R^2 to plots within range R, and R = culture level + 3 depends only on the city
+// culture reached, so the sum splits exactly over the culture level bands.
+static double riModelPlotCulture(int iDistance, double fCulture)
+{
+	CvGame& kGame = GC.getGameINLINE();
+	int iNumLevels = GC.getNumCultureLevelInfos();
+	double fTotal = 0.0;
+
+	for (int iLevel = 0; iLevel < iNumLevels; iLevel++)
+	{
+		double fBandStart = (iLevel == 0) ? 0.0 : (double)kGame.getCultureThreshold((CultureLevelTypes)iLevel);
+		if (fCulture <= fBandStart)
+		{
+			break;
+		}
+		double fBandEnd = (iLevel + 1 < iNumLevels) ? (double)kGame.getCultureThreshold((CultureLevelTypes)(iLevel + 1)) : fCulture;
+		double fShare = std::min(fCulture, fBandEnd) - fBandStart;
+		int iRange = iLevel + 3;
+		if (fShare > 0.0 && iDistance <= iRange)
+		{
+			int iDelta = iDistance - iRange;
+			fTotal += fShare * (9.0 * iDelta * iDelta + (double)iRange * iRange) / ((double)iRange * iRange);
+		}
+	}
+	return fTotal;
+}
+
+// A city's culture for ePlayer dropped from iOldCultureTimes100 to iNewCultureTimes100 (a transfer or penalty, e.g.
+// BarbCiv / Revolutions / a negative event). Each plot in the old culture footprint gives back what this city is modelled
+// to have contributed for that culture - never more than the plot holds, which also absorbs non-city sources (IDW, trade
+// culture) and other cities of the same player, whose shares are left alone.
+// Free city culture (+4/turn, owner only, not part of city culture) is modelled from the turns the current owner has held
+// the city, spread over the level bands in proportion to the culture in each, and the same fraction of it is removed.
+void CvCity::doPlotCultureLossTimes100(PlayerTypes ePlayer, int iOldCultureTimes100, int iNewCultureTimes100)
+{
+	if (iOldCultureTimes100 <= 0 || iNewCultureTimes100 >= iOldCultureTimes100)
+	{
+		return;
+	}
+
+	CvGame& kGame = GC.getGameINLINE();
+	double fOld = iOldCultureTimes100 / 100.0;
+	double fNew = std::max(0, iNewCultureTimes100) / 100.0;
+	double fLostFraction = (fOld - fNew) / fOld;
+
+	// footprint at the culture level the old value reached (the widest range this culture was spread with)
+	int iOldLevel = 0;
+	for (int iLevel = GC.getNumCultureLevelInfos() - 1; iLevel > 0; iLevel--)
+	{
+		if (iOldCultureTimes100 >= 100 * kGame.getCultureThreshold((CultureLevelTypes)iLevel))
+		{
+			iOldLevel = iLevel;
+			break;
+		}
+	}
+	const int iCultureRange = iOldLevel + 3;
+
+	// free city culture goes to the owner only; count just the current owner's tenure
+	int iFreeTurns = (ePlayer == getOwnerINLINE()) ? std::max(0, kGame.getGameTurn() - getGameTurnAcquired()) : 0;
+
+	for (int iDX = -iCultureRange; iDX <= iCultureRange; iDX++)
+	{
+		for (int iDY = -iCultureRange; iDY <= iCultureRange; iDY++)
+		{
+			int iDistance = cultureDistance(iDX, iDY);
+			if (iDistance > iCultureRange)
+			{
+				continue;
+			}
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isPotentialCityWorkForArea(area()))
+			{
+				continue;
+			}
+			int iPlotCulture = pLoopPlot->getCulture(ePlayer);
+			if (iPlotCulture <= 0)
+			{
+				continue;
+			}
+
+			double fModelOld = riModelPlotCulture(iDistance, fOld);
+			double fLoss = fModelOld - riModelPlotCulture(iDistance, fNew);
+			if (iFreeTurns > 0)
+			{
+				// 4 culture per turn held, weighted over the bands like the culture itself: 4 * N * Model(d, old) / old
+				fLoss += 4.0 * iFreeTurns * (fModelOld / fOld) * fLostFraction;
+			}
+
+			int iLoss = std::min(iPlotCulture, (int)std::min(fLoss, (double)MAX_INT));
+			if (iLoss > 0)
+			{
+				pLoopPlot->changeCulture(ePlayer, -iLoss, true);
+			}
+		}
+	}
+}
+// MOD - END - RI - Model Plot Culture Loss
 
 bool CvCity::doCheckProduction()
 {
@@ -17746,6 +17929,138 @@ void CvCity::doMeltdown()
 	}
 }
 
+// MOD - START - RI - Slavery in DLL
+// Formerly SlaveryRebellion.py (onCityDoTurn). Under a slavery civic the city's slaves may rise up, and under a
+// civic allowing peasant rebellions its peasants may, as barbarian units two to three tiles away. The chances
+// come from the civic (CvCivicInfo::getSlaveRebellionChance) and the city's buildings. Slave rebels are drawn
+// in the style of a random captured slave's culture; peasant rebels in the rebelling civilization's style.
+void CvCity::doSlaveRebellion()
+{
+	CvGame& kGame = GC.getGameINLINE();
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	// Rebels are barbarian units, and barbarians don't rebel against barbarians
+	if (kGame.isOption(GAMEOPTION_NO_REBELLIONS) || kGame.isOption(GAMEOPTION_NO_BARBARIANS) || kOwner.isBarbarian())
+	{
+		return;
+	}
+
+	bool bSlavery = kOwner.isSlavery();
+	int iChance = 0;	// out of 10000
+
+	if (bSlavery)
+	{
+		iChance = (kOwner.getSlaveRebellionChance() + getSlaveRebellionChance()) * std::max(0, 100 + getSlaveRebellionModifier()) / 100;
+	}
+	else if (kOwner.isPeasantRebellion())
+	{
+		iChance = getPeasantRebellionChance();
+	}
+
+	if (iChance <= 0 || kGame.getSorenRandNum(10000, "Rebellion possibility") >= iChance)
+	{
+		return;
+	}
+
+	// Spawn ring: distance 2-3 by the original component's metric, int(sqrt(dx^2 + dy^2) + sqrt(0.5)),
+	// with the 3x3 core counting as 1.
+	static const int aiRingDistance[4][4] = {{1, 1, 2, 3}, {1, 1, 2, 3}, {2, 2, 3, 4}, {3, 3, 4, 4}};
+	std::vector<CvPlot*> apSpawnPlots;
+
+	for (int iDX = -3; iDX <= 3; iDX++)
+	{
+		for (int iDY = -3; iDY <= 3; iDY++)
+		{
+			int iDistance = aiRingDistance[abs(iDX)][abs(iDY)];
+			if (iDistance < 2 || iDistance > 3)
+			{
+				continue;
+			}
+
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot->getOwnerINLINE() != getOwnerINLINE() || pLoopPlot->getArea() != getArea() || pLoopPlot->isCity())
+			{
+				continue;
+			}
+
+			if (!pLoopPlot->isFlatlands() && !pLoopPlot->isHills())
+			{
+				continue;
+			}
+
+			// Not on tiles with non-barbarian units, and not next to another player's territory
+			bool bFree = (pLoopPlot->area()->getNumCities() > 0);
+
+			for (int iI = 0; bFree && iI < pLoopPlot->getNumUnits(); iI++)
+			{
+				if (pLoopPlot->getUnitByIndex(iI)->getOwnerINLINE() != BARBARIAN_PLAYER)
+				{
+					bFree = false;
+				}
+			}
+
+			for (int iI = 0; bFree && iI < MAX_PLAYERS; iI++)
+			{
+				if (iI != getOwnerINLINE() && GET_PLAYER((PlayerTypes) iI).isAlive() && pLoopPlot->isAdjacentPlayer((PlayerTypes) iI, true))
+				{
+					bFree = false;
+				}
+			}
+
+			if (bFree)
+			{
+				apSpawnPlots.push_back(pLoopPlot);
+			}
+		}
+	}
+
+	if (apSpawnPlots.empty())
+	{
+		return;
+	}
+
+	int iMaxRebels = (getPopulation() < 3) ? 1 : getPopulation();
+	int iNumRebels = (iMaxRebels > 1) ? 1 + kGame.getSorenRandNum(iMaxRebels, "Number of extra units spawned by rebellion") : 1;
+	CvPlot* pSpawnPlot = apSpawnPlots[kGame.getSorenRandNum((int) apSpawnPlots.size(), "Rebellion spawning plot")];
+
+	CvPlayer& kBarbarian = GET_PLAYER(BARBARIAN_PLAYER);
+	CvUnit* pLastRebel = NULL;
+	int iSpawned = 0;
+
+	// The unit type depends only on the owner's techs, so every rebel gets the same one; only the look varies
+	UnitTypes eRebel = bSlavery ? kOwner.getSlaveRebelUnit() : kOwner.getPeasantRebelUnit();
+	if (eRebel == NO_UNIT)
+	{
+		return;
+	}
+
+	for (int iI = 0; iI < iNumRebels; iI++)
+	{
+		int iStyle = bSlavery ? kOwner.pickSlaveArtStyle() : GC.getCivilizationInfo(kOwner.getCivilizationType()).getUnitArtStyleType();
+
+		CvUnit* pRebel = kBarbarian.initUnit(eRebel, pSpawnPlot->getX_INLINE(), pSpawnPlot->getY_INLINE(), UNITAI_ATTACK_CITY_LEMMING, NO_DIRECTION, iStyle);
+		if (pRebel == NULL)
+		{
+			continue;
+		}
+
+		// Immobile for a turn; free to pass the Great Wall
+		pRebel->setImmobileTimer(2);
+		pRebel->setIgnoreObstacle(true);
+		pLastRebel = pRebel;
+		iSpawned++;
+	}
+
+	if (pLastRebel == NULL)
+	{
+		return;
+	}
+
+	CvWString szBuffer = gDLL->getText(bSlavery ? "TXT_KEY_SLAVERY_REBELLION_MESSAGE" : "TXT_KEY_PEASANT_REBELLION_MESSAGE", getNameKey());
+	gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_REVOLTSTART", MESSAGE_TYPE_INFO, pLastRebel->getButton(), (ColorTypes) GC.getInfoTypeForString("COLOR_RED"), pSpawnPlot->getX_INLINE(), pSpawnPlot->getY_INLINE(), true, true);
+}
+// MOD - END - RI - Slavery in DLL
+
 // MOD - START - Epidemics
 // Epidemic system by Mexico
 void CvCity::doEpidemic()
@@ -17970,6 +18285,11 @@ void CvCity::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iBuildingNaturalDefense);	
 	pStream->Read(&m_iBuildingBombardDefense);
 	pStream->Read(&m_iFreeExperience);
+	// MOD - START - RI - Slavery in DLL
+	pStream->Read(&m_iSlaveRebellionChance);
+	pStream->Read(&m_iSlaveRebellionModifier);
+	pStream->Read(&m_iPeasantRebellionChance);
+	// MOD - END - RI - Slavery in DLL
 	pStream->Read(&m_iCurrAirlift);
 	pStream->Read(&m_iMaxAirlift);
 	pStream->Read(&m_iAirModifier);
@@ -18308,6 +18628,11 @@ void CvCity::write(FDataStreamBase* pStream)
 	pStream->Write(m_iBuildingNaturalDefense);	
 	pStream->Write(m_iBuildingBombardDefense);
 	pStream->Write(m_iFreeExperience);
+	// MOD - START - RI - Slavery in DLL
+	pStream->Write(m_iSlaveRebellionChance);
+	pStream->Write(m_iSlaveRebellionModifier);
+	pStream->Write(m_iPeasantRebellionChance);
+	// MOD - END - RI - Slavery in DLL
 	pStream->Write(m_iCurrAirlift);
 	pStream->Write(m_iMaxAirlift);
 	pStream->Write(m_iAirModifier);
@@ -19112,6 +19437,16 @@ bool CvCity::canApplyEvent(EventTypes eEvent, const EventTriggeredData& kTrigger
 			{
 				return false;
 			}
+			// MOD - START - RI - Event Building Limits
+			// an event may not push a limited class past its national / team / world limit (e.g. a second Academy)
+			BuildingClassTypes eBuildingClass = (BuildingClassTypes)kEvent.getBuildingClass();
+			if (GET_PLAYER(getOwnerINLINE()).isBuildingClassMaxedOut(eBuildingClass)
+				|| GET_TEAM(getTeam()).isBuildingClassMaxedOut(eBuildingClass)
+				|| GC.getGameINLINE().isBuildingClassMaxedOut(eBuildingClass))
+			{
+				return false;
+			}
+			// MOD - END - RI - Event Building Limits
 		}
 		else if (kEvent.getBuildingChange() < 0)
 		{

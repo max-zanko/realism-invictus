@@ -246,6 +246,10 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_iMinOriginalStartDist = -1;
 	m_iReconCount = 0;
 	m_iRiverCrossingCount = 0;
+	// MOD - START - RI - Barbarian Regional Art Styles
+	m_iForcedUnitArtStyle = FORCED_UNIT_ARTSTYLE_NONE;
+	m_iBarbarianRegionStyle = FORCED_UNIT_ARTSTYLE_NONE;
+	// MOD - END - RI - Barbarian Regional Art Styles
 	// MOD - START - PlotGroup Bonus Efficiency
 	m_iDisabledPlotGroupBonusCount = 1; // Bonuses initially are not applied
 	// MOD - END - PlotGroup Bonus Efficiency
@@ -4913,6 +4917,107 @@ int CvPlot::getArea() const
 {
 	return m_iArea;
 }
+// MOD - START - RI - Barbarian Regional Art Styles
+int CvPlot::getForcedUnitArtStyle() const
+{
+	return m_iForcedUnitArtStyle;
+}
+
+void CvPlot::setForcedUnitArtStyle(int iNewValue)
+{
+	FAssert(iNewValue >= FORCED_UNIT_ARTSTYLE_NONE && iNewValue < GC.getNumUnitArtStyleTypeInfos());
+	m_iForcedUnitArtStyle = (char) iNewValue;
+}
+
+int CvPlot::getBarbarianRegionStyle() const
+{
+	return m_iBarbarianRegionStyle;
+}
+
+void CvPlot::setBarbarianRegionStyle(int iNewValue)
+{
+	m_iBarbarianRegionStyle = (char) iNewValue;
+}
+// The city art style barbarian cities here are built in: the one configured for this tile's barbarian region
+// (African or New World by its barbarian unit style, Eurasian otherwise). NO_ARTSTYLE means the barbarians' own.
+ArtStyleTypes CvPlot::getBarbarianCityArtStyle() const
+{
+	const int iUnitStyle = getBarbarianUnitArtStyle();
+
+	if (GC.getBarbarianRegionAfricanUnitArtStyle() >= 0 && iUnitStyle == GC.getBarbarianRegionAfricanUnitArtStyle())
+	{
+		return GC.getBarbarianRegionAfricanCityArtStyle();
+	}
+
+	if (GC.getBarbarianRegionNewWorldUnitArtStyle() >= 0 && iUnitStyle == GC.getBarbarianRegionNewWorldUnitArtStyle())
+	{
+		return GC.getBarbarianRegionNewWorldCityArtStyle();
+	}
+
+	return GC.getBarbarianRegionEurasianCityArtStyle();
+}
+
+// The look of barbarian units appearing here: this tile's own WorldBuilder style if set; otherwise, for land, the
+// region style generated for this tile; for a water tile, the majority style of the adjacent land (so barbarian
+// ships match the shore they appear off, ties going to the land of the larger area). Open ocean gives
+// FORCED_UNIT_ARTSTYLE_NONE.
+int CvPlot::getBarbarianUnitArtStyle() const
+{
+	if (m_iForcedUnitArtStyle != FORCED_UNIT_ARTSTYLE_NONE)
+	{
+		return m_iForcedUnitArtStyle;
+	}
+
+	if (!isWater())
+	{
+		return m_iBarbarianRegionStyle;
+	}
+
+	int aiStyle[NUM_DIRECTION_TYPES];
+	int aiAreaTiles[NUM_DIRECTION_TYPES];
+	int iNumLand = 0;
+
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes) iI);
+		if (pAdjacentPlot == NULL || pAdjacentPlot->isWater() || pAdjacentPlot->area() == NULL)
+		{
+			continue;
+		}
+
+		aiStyle[iNumLand] = (pAdjacentPlot->getForcedUnitArtStyle() != FORCED_UNIT_ARTSTYLE_NONE) ? pAdjacentPlot->getForcedUnitArtStyle() : pAdjacentPlot->getBarbarianRegionStyle();
+		aiAreaTiles[iNumLand] = pAdjacentPlot->area()->getNumTiles();
+		iNumLand++;
+	}
+
+	int iBestStyle = FORCED_UNIT_ARTSTYLE_NONE;
+	int iBestVotes = 0;
+	int iBestTiles = 0;
+
+	for (int iI = 0; iI < iNumLand; iI++)
+	{
+		int iVotes = 0;
+		int iTiles = 0;
+		for (int iJ = 0; iJ < iNumLand; iJ++)
+		{
+			if (aiStyle[iJ] == aiStyle[iI])
+			{
+				iVotes++;
+				iTiles = std::max(iTiles, aiAreaTiles[iJ]);
+			}
+		}
+
+		if (iVotes > iBestVotes || (iVotes == iBestVotes && iTiles > iBestTiles))
+		{
+			iBestStyle = aiStyle[iI];
+			iBestVotes = iVotes;
+			iBestTiles = iTiles;
+		}
+	}
+
+	return iBestStyle;
+}
+// MOD - END - RI - Barbarian Regional Art Styles
 
 
 void CvPlot::setArea(int iNewValue)
@@ -10656,6 +10761,10 @@ void CvPlot::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iMinOriginalStartDist);
 	pStream->Read(&m_iReconCount);
 	pStream->Read(&m_iRiverCrossingCount);
+	// MOD - START - RI - Barbarian Regional Art Styles
+	pStream->Read(&m_iForcedUnitArtStyle);
+	pStream->Read(&m_iBarbarianRegionStyle);
+	// MOD - END - RI - Barbarian Regional Art Styles
 	// MOD - START - PlotGroup Bonus Efficiency
 	pStream->Read(&m_iDisabledPlotGroupBonusCount);
 	// MOD - END - PlotGroup Bonus Efficiency
@@ -10989,6 +11098,10 @@ void CvPlot::write(FDataStreamBase* pStream)
 	pStream->Write(m_iMinOriginalStartDist);
 	pStream->Write(m_iReconCount);
 	pStream->Write(m_iRiverCrossingCount);
+	// MOD - START - RI - Barbarian Regional Art Styles
+	pStream->Write(m_iForcedUnitArtStyle);
+	pStream->Write(m_iBarbarianRegionStyle);
+	// MOD - END - RI - Barbarian Regional Art Styles
 	// MOD - START - PlotGroup Bonus Efficiency
 	pStream->Write(m_iDisabledPlotGroupBonusCount);
 	// MOD - END - PlotGroup Bonus Efficiency

@@ -444,32 +444,44 @@ def getNumCustomMapOptions():
 	""" Number of different user-defined options for this map """
 	return len( op ) - 1
 
+# RI: the game setup screen can ask about an option index left over from the previously selected map script
+# (e.g. Totestra's option 10); answer harmlessly instead of raising KeyError.
 def getCustomMapOptionName(argsList):
 	""" Returns name of specified option """
 	optionID = argsList[0]
+	if not op.has_key(optionID):
+		return u""
 	translated_text = unicode(CyTranslator().getText(op[optionID][0], ()))
 	return translated_text
 
 def getNumCustomMapOptionValues(argsList):
 	"""	Number of different choices for a particular setting """
 	optionID = argsList[0]
+	if not op.has_key(optionID):
+		return 0
 	return len( op[optionID][1] )
 
 def getCustomMapOptionDescAt(argsList):
 	""" Returns name of value of option at specified row """
 	optionID = argsList[0]
 	valueID = argsList[1]
+	if not op.has_key(optionID) or valueID < 0 or valueID >= len(op[optionID][1]):
+		return u""
 	translated_text = unicode(CyTranslator().getText(op[optionID][1][valueID], ()))
 	return translated_text
 
 def getCustomMapOptionDefault(argsList):
 	"""	Returns default value of specified option """
 	optionID = argsList[0]
+	if not op.has_key(optionID):
+		return 0
 	return op[optionID][2]
 
 def isRandomCustomMapOption(argsList):
 	"""	Returns a flag indicating whether a random option should be provided """
 	optionID = argsList[0]
+	if not op.has_key(optionID):
+		return False
 	return op[optionID][3]
 
 ################################################################

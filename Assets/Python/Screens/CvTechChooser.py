@@ -249,7 +249,7 @@ class CvTechChooser:
 		self.BG_H = self.SCREEN_H - self.TOP_PANEL_H + 5 - self.BOTTOM_PANEL_H + 10
 		
 		self.TITLE_X = self.SCREEN_W / 2 # Note: Text is center-justified
-		self.TITLE_Y = (self.TOP_PANEL_H - self.BAR_SHADOW_DIAMETER - 24) / 2
+		self.TITLE_Y = (self.TOP_PANEL_H - self.BAR_SHADOW_DIAMETER - RIUIScale.scaleUp(24)) / 2
 
 		self.SELECTOR_X = 22
 		self.SELECTOR_Y = (self.TOP_PANEL_H - self.BAR_SHADOW_DIAMETER - 26) / 2

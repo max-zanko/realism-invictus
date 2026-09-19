@@ -171,6 +171,16 @@ m_piPowerPlantBuildingClasses(NULL),
 // MOD - END - RI - Exclusive power plants
 // MOD - START - Advanced Building Prerequisites (Religion)
 m_piBuildingClassesInactiveWithoutPrereqStateReligion(NULL),
+// MOD - START - RI - Barbarian Regional Art Styles
+m_iBarbarianRegionEurasianUnitArtStyle(NO_UNIT_ARTSTYLE),
+m_iBarbarianRegionAfricanUnitArtStyle(NO_UNIT_ARTSTYLE),
+m_iBarbarianRegionNewWorldUnitArtStyle(NO_UNIT_ARTSTYLE),
+m_eBarbarianRegionEurasianCityArtStyle(NO_ARTSTYLE),
+m_eBarbarianRegionAfricanCityArtStyle(NO_ARTSTYLE),
+m_eBarbarianRegionNewWorldCityArtStyle(NO_ARTSTYLE),
+m_eBarbarianRegionAfricanGreatGeneral(NO_UNIT),
+m_eBarbarianRegionNewWorldGreatGeneral(NO_UNIT),
+// MOD - END - RI - Barbarian Regional Art Styles
 // MOD - END - Advanced Building Prerequisites (Religion)
 // MOD - END - Attribute Caching
 //m_aGameOptionsInfo(NULL),
@@ -2127,6 +2137,31 @@ BuildingClassTypes CvGlobals::getBuildingClassesInactiveWithoutStateRelgion(int 
 	FASSERT_BOUNDS(0, getNumBuildingClassesInactiveWithoutPrereqStateReligion(), iMem, "CvGlobals::getBuildingClassesInactiveWithoutStateRelgion");
 	return m_piBuildingClassesInactiveWithoutPrereqStateReligion[iMem];
 }
+// MOD - START - RI - Slavery in DLL
+UnitTypes CvGlobals::getSlaveRebelUnits(int iMem) const
+{
+	FASSERT_BOUNDS(0, getNumSlaveRebelUnits(), iMem, "CvGlobals::getSlaveRebelUnits");
+	return m_aeSlaveRebelUnits[iMem];
+}
+
+UnitTypes CvGlobals::getBarbarianSlaveRebelUnits(int iMem) const
+{
+	FASSERT_BOUNDS(0, getNumBarbarianSlaveRebelUnits(), iMem, "CvGlobals::getBarbarianSlaveRebelUnits");
+	return m_aeBarbarianSlaveRebelUnits[iMem];
+}
+
+UnitClassTypes CvGlobals::getPeasantRebelUnitClasses(int iMem) const
+{
+	FASSERT_BOUNDS(0, getNumPeasantRebelUnitClasses(), iMem, "CvGlobals::getPeasantRebelUnitClasses");
+	return m_aePeasantRebelUnitClasses[iMem];
+}
+
+BuildingTypes CvGlobals::getSlaveCaptureUnitBuildings(int iMem) const
+{
+	FASSERT_BOUNDS(0, getNumSlaveCaptureUnitBuildings(), iMem, "CvGlobals::getSlaveCaptureUnitBuildings");
+	return m_aeSlaveCaptureUnitBuildings[iMem];
+}
+// MOD - END - RI - Slavery in DLL
 // MOD - END - Attribute Caching
 
 int CvGlobals::getNumBuildingInfos()
@@ -2983,7 +3018,15 @@ void CvGlobals::cacheGlobals()
 	m_iCITY_BARBARIAN_DEFENSE_MODIFIER = getDefineINT("CITY_BARBARIAN_DEFENSE_MODIFIER");
 	// Note: m_iCOMBAT_DAMAGE is cached in the UncutDragon section at the end of this function
 	m_iCOLLATERAL_COMBAT_DAMAGE = getDefineINT("COLLATERAL_COMBAT_DAMAGE");
-	m_iDEFAULT_SPECIALIST = getDefineINT("DEFAULT_SPECIALIST");
+	// MOD - START - RI - Default Specialist Cache Timing
+	// DEFAULT_SPECIALIST is a text define until SetPostGlobalsGlobalDefines converts it to an index;
+	// the first cacheGlobals call (end of SetGlobalDefines) runs before that, so skip it while still text
+	const FVariable* pDefaultSpecialist = getDefinesVarSystem()->GetVariable("DEFAULT_SPECIALIST");
+	if (pDefaultSpecialist != NULL && pDefaultSpecialist->m_eType == FVARTYPE_INT)
+	{
+		m_iDEFAULT_SPECIALIST = pDefaultSpecialist->m_iValue;
+	}
+	// MOD - END - RI - Default Specialist Cache Timing
 	// MOD - START - Epidemics
 	m_iEPIDEMIC_RAND_BASE = getDefineINT("EPIDEMIC_RAND_BASE");
 	m_iEPIDEMIC_MIN_TURNS = getDefineINT("EPIDEMIC_MIN_TURNS");
@@ -3153,6 +3196,29 @@ void CvGlobals::cacheGlobals()
 /************************************************************************************************/
 }
 
+// MOD - START - RI - Barbarian Regional Art Styles
+// A GlobalDefine naming a unit art style (bCity false) or a city art style (bCity true); NONE, empty or missing gives -1
+static int getBarbarianRegionStyleDefine(const char* szDefine, bool bCity)
+{
+	const char* szStyle = GC.getDefineSTRING(szDefine);
+	if (szStyle == NULL || szStyle[0] == '\0' || strcmp(szStyle, "NONE") == 0)
+	{
+		return -1;
+	}
+	return bCity ? GC.getTypesEnum(szStyle) : GC.getInfoTypeForString(szStyle);
+}
+
+// A GlobalDefine naming a unit type; NONE, empty or missing gives NO_UNIT
+static UnitTypes getBarbarianRegionUnitDefine(const char* szDefine)
+{
+	const char* szUnit = GC.getDefineSTRING(szDefine);
+	if (szUnit == NULL || szUnit[0] == '\0' || strcmp(szUnit, "NONE") == 0)
+	{
+		return NO_UNIT;
+	}
+	return (UnitTypes) GC.getInfoTypeForString(szUnit);
+}
+// MOD - END - RI - Barbarian Regional Art Styles
 // MOD - START - Attribute Caching
 void CvGlobals::cacheAttributes()
 {
@@ -3249,6 +3315,51 @@ void CvGlobals::cacheAttributes()
 	}
 	aReligiousBuildingClasses.clear();
 	// MOD - END - Advanced Building Prerequisites (Religion)
+	// MOD - START - RI - Slavery in DLL
+	m_aeSlaveRebelUnits.clear();
+	m_aeBarbarianSlaveRebelUnits.clear();
+	for (int iUnit = 0; iUnit < GC.getNumUnitInfos(); iUnit++)
+	{
+		const CvUnitInfo& kUnit = GC.getUnitInfo((UnitTypes)iUnit);
+		if (kUnit.isSlaveRebel())
+		{
+			m_aeSlaveRebelUnits.push_back((UnitTypes)iUnit);
+		}
+		if (kUnit.isBarbarianSlaveRebel())
+		{
+			m_aeBarbarianSlaveRebelUnits.push_back((UnitTypes)iUnit);
+		}
+	}
+
+	m_aePeasantRebelUnitClasses.clear();
+	for (int iUnitClass = 0; iUnitClass < GC.getNumUnitClassInfos(); iUnitClass++)
+	{
+		if (GC.getUnitClassInfo((UnitClassTypes)iUnitClass).isPeasantRebel())
+		{
+			m_aePeasantRebelUnitClasses.push_back((UnitClassTypes)iUnitClass);
+		}
+	}
+
+	m_aeSlaveCaptureUnitBuildings.clear();
+	for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
+	{
+		const CvBuildingInfo& kBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
+		if (kBuilding.getSlaveCaptureUnitClass() != NO_UNITCLASS && kBuilding.getSlaveCaptureUnitInterval() > 0)
+		{
+			m_aeSlaveCaptureUnitBuildings.push_back((BuildingTypes)iBuilding);
+		}
+	}
+	// MOD - END - RI - Slavery in DLL
+	// MOD - START - RI - Barbarian Regional Art Styles
+	m_iBarbarianRegionEurasianUnitArtStyle = getBarbarianRegionStyleDefine("BARBARIAN_REGION_EURASIAN_UNIT_ARTSTYLE", false);
+	m_iBarbarianRegionAfricanUnitArtStyle = getBarbarianRegionStyleDefine("BARBARIAN_REGION_AFRICAN_UNIT_ARTSTYLE", false);
+	m_iBarbarianRegionNewWorldUnitArtStyle = getBarbarianRegionStyleDefine("BARBARIAN_REGION_NEW_WORLD_UNIT_ARTSTYLE", false);
+	m_eBarbarianRegionEurasianCityArtStyle = (ArtStyleTypes) getBarbarianRegionStyleDefine("BARBARIAN_REGION_EURASIAN_CITY_ARTSTYLE", true);
+	m_eBarbarianRegionAfricanCityArtStyle = (ArtStyleTypes) getBarbarianRegionStyleDefine("BARBARIAN_REGION_AFRICAN_CITY_ARTSTYLE", true);
+	m_eBarbarianRegionNewWorldCityArtStyle = (ArtStyleTypes) getBarbarianRegionStyleDefine("BARBARIAN_REGION_NEW_WORLD_CITY_ARTSTYLE", true);
+	m_eBarbarianRegionAfricanGreatGeneral = getBarbarianRegionUnitDefine("BARBARIAN_REGION_AFRICAN_GREAT_GENERAL");
+	m_eBarbarianRegionNewWorldGreatGeneral = getBarbarianRegionUnitDefine("BARBARIAN_REGION_NEW_WORLD_GREAT_GENERAL");
+	// MOD - END - RI - Barbarian Regional Art Styles
 
 }
 // MOD - START - Attribute Caching

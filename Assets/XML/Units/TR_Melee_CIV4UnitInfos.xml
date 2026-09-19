@@ -7025,6 +7025,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bBarbarianSlaveRebel>1</bBarbarianSlaveRebel>
 		</UnitInfo>
 		<!-- OTHER CIV WARRIOR - END -->
 		<UnitInfo>
@@ -22088,6 +22089,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bBarbarianSlaveRebel>1</bBarbarianSlaveRebel>
 		</UnitInfo>
 		<!-- OTHER CIV HYAPIST - END -->
 		<UnitInfo>
@@ -61277,9 +61279,17 @@
 				<iMeleeWaveSize>3</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
-					<iRequired>3</iRequired>
+					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_LATE_SWORDSMAN_TRANSOXIANA</EarlyArtDefineTag>
 				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LATE_SWORDSMAN_TRANSOXIANA1</EarlyArtDefineTag>
+				</UnitMeshGroup>	
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LATE_SWORDSMAN_TRANSOXIANA2</EarlyArtDefineTag>
+				</UnitMeshGroup>				
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
 			<HotKey/>
@@ -69340,6 +69350,7 @@
 			<FreePromotions/>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
+			<bBarbarianSlaveRebel>1</bBarbarianSlaveRebel>
 		</UnitInfo>
 		<!-- OTHER CIV LEVY - END -->
 		<UnitInfo>

@@ -134,6 +134,11 @@ public:
 	CyArea* area();
 	CyArea* waterArea();
 	int getArea();
+	// MOD - START - RI - Barbarian Regional Art Styles
+	int getForcedUnitArtStyle();
+	void setForcedUnitArtStyle(int iNewValue);
+	int getBarbarianUnitArtStyle();
+	// MOD - END - RI - Barbarian Regional Art Styles
 	int getFeatureVariety();
 
 	int getOwnershipDuration();

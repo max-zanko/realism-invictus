@@ -945,6 +945,67 @@ void CvCityAI::AI_chooseProduction()
 
 	if( gCityLogLevel >= 3 ) logBBAI("      City %S pop %d considering new production: iProdRank %d, iBuildUnitProb %d%s, iBestBuildingValue %d", getName().GetCString(), getPopulation(), iProductionRank, iBuildUnitProb, bUnitExempt?"*":"", iBestBuildingValue);
 
+	// MOD - START - RI - Settler Escort
+	// A settler waiting here for its escort comes before everything else. The stock escort check (disabled
+	// further down) came after the culture, strike and building short-circuits, was skipped by unit-exempt
+	// cities, and counted the city's own garrison as escorts - which cannot leave while the city is at
+	// AI_minDefenders, so from the second era on a settler-producing city built no escort at all.
+	// The shortfall is measured on the settlers' own groups (see CvPlayerAI::AI_settlerEscortShortfall),
+	// less units already on their way to join them. If the garrison donates escorts meanwhile
+	// (CvUnitAI::AI_joinWaitingSettler), the unit built here takes their place. The plot cap stops a settler
+	// that can never be escorted from draining production into an ever-growing garrison.
+	if (iNumSettlers > 0 && !bFinancialTrouble)
+	{
+		int iEscortsNeeded = 0;
+		int iWaitingSettlers = 0;
+
+		CLLNode<IDInfo>* pEscortUnitNode = plot()->headUnitNode();
+		while (pEscortUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pEscortUnitNode->m_data);
+			pEscortUnitNode = plot()->nextUnitNode(pEscortUnitNode);
+
+			if (pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->AI_getUnitAIType() != UNITAI_SETTLE
+				|| !pLoopUnit->isGroupHead() || pLoopUnit->isCargo())
+			{
+				continue;
+			}
+
+			iWaitingSettlers++;
+			bool bNeedDefenderType = false;
+			int iShortfall = kPlayer.AI_settlerEscortShortfall(pLoopUnit->getGroup(), this, bNeedDefenderType);
+			iShortfall -= kPlayer.AI_unitTargetMissionAIs(pLoopUnit, MISSIONAI_GROUP);
+			if (bNeedDefenderType)
+			{
+				iShortfall = std::max(1, iShortfall);
+			}
+			iEscortsNeeded += std::max(0, iShortfall);
+		}
+
+		if (iEscortsNeeded > 0)
+		{
+			int iPlotDefenders = plot()->plotCount(PUF_canDefend, -1, -1, getOwnerINLINE(), NO_TEAM, PUF_isDomainType, DOMAIN_LAND);
+			int iPlotCap = AI_minDefenders() + iWaitingSettlers * AI_SETTLER_MIN_ESCORTS;
+
+
+			if (iPlotDefenders < iPlotCap)
+			{
+				if (AI_chooseUnit(UNITAI_CITY_DEFENSE))
+				{
+					if( gCityLogLevel >= 2 ) logBBAI("      City %S uses settler escort defense", getName().GetCString());
+					return;
+				}
+
+				if (AI_chooseUnit(UNITAI_ATTACK))
+				{
+					if( gCityLogLevel >= 2 ) logBBAI("      City %S uses settler escort attack", getName().GetCString());
+					return;
+				}
+			}
+		}
+	}
+	// MOD - END - RI - Settler Escort
+
 	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_REVOLUTIONS))
 	{
 		int iMargin = -10;
@@ -1083,6 +1144,9 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	// MOD - START - RI - Settler Escort
+	// Replaced by the settler escort block near the top of this function.
+	/* original code
 	//minimal defense.
 	//if (iPlotCityDefenderCount <= iPlotSettlerCount)
 	if (!bUnitExempt && iPlotSettlerCount > 0 && iPlotCityDefenderCount <= iPlotSettlerCount * 2)
@@ -1101,6 +1165,8 @@ void CvCityAI::AI_chooseProduction()
 			return;
 		}
 	}
+	*/
+	// MOD - END - RI - Settler Escort
     
 	if (getPopulation() > 5 && getCommerceRate(COMMERCE_CULTURE) == 0)
 	{
@@ -5403,7 +5469,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags, int iTh
 					{
 						if (!(kOwner.canDoCivics((CivicTypes)iI)))
 						{
-							iValue += (kOwner.AI_civicValue((CivicTypes)iI) / 10); // Todo: compare to current civics!
+							iValue += (kOwner.AI_civicValue((CivicTypes)iI, bConstCache) / 10); // Todo: compare to current civics! // MOD - RI - Async Civic Value: keep the caller's flag
 						}
 					}
 				}

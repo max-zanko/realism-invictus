@@ -1048,13 +1048,6 @@ class CvEventManager:
 					loopUnit.changeExperience(2, -1, False, False, False)
 				(loopUnit, iter) = pPlayer.nextUnit(iter, false)
 							
-		if gc.getBuildingInfo(iBuildingType).getPythonServiceFlag() == 4:
-			pPlayer = gc.getPlayer(pCity.getOwner())
-			iSlaveCount = (pPlayer.getSlaveAfrican() + pPlayer.getSlaveAsian() + pPlayer.getSlaveEuropean() + pPlayer.getSlaveIndian() + pPlayer.getSlaveMid()	+ pPlayer.getSlaveNewworld() + pPlayer.getSlaveSlavic()) / 10 + 1
-			for iGladiator in range(iSlaveCount):
-				pPlayer.initUnit(gc.getInfoTypeForString("UNIT_GLADIATOR"), pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
-			szMessage = localText.getText("TXT_KEY_GLADIATOR_MESSAGE", ("", ))
-			CyInterface().addMessage(pCity.getOwner(), true, gc.getEVENT_MESSAGE_TIME(), szMessage, "", InterfaceMessageTypes.MESSAGE_TYPE_INFO, gc.getUnitInfo(gc.getInfoTypeForString("UNIT_GLADIATOR")).getButton(), gc.getInfoTypeForString("COLOR_GREEN"), pCity.getX(), pCity.getY(), true, true)
 		
 		if ((not gc.getGame().isNetworkMultiPlayer()) and (pCity.getOwner() == gc.getGame().getActivePlayer()) and (isWorldWonderClass(gc.getBuildingInfo(iBuildingType).getBuildingClassType()) or isNationalWonderClass(gc.getBuildingInfo(iBuildingType).getBuildingClassType()))):
 							

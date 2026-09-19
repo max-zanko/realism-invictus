@@ -377,6 +377,10 @@ void CyUnitPythonInterface1(python::class_<CyUnit>& x)
 		.def("getUnitClassType", &CyUnit::getUnitClassType, "int ()")
 		.def("getLeaderUnitType", &CyUnit::getLeaderUnitType, "int ()")
 		.def("setLeaderUnitType", &CyUnit::setLeaderUnitType, "void (int iNewValue)")
+		// MOD - START - RI - Unit Art Style Override
+		.def("getForcedUnitArtStyle", &CyUnit::getForcedUnitArtStyle, "int () - -2 = owner's style, -1 = plain unit art, >= 0 = UnitArtStyleTypes")
+		.def("setForcedUnitArtStyle", &CyUnit::setForcedUnitArtStyle, "void (int iNewValue)")
+		// MOD - END - RI - Unit Art Style Override
 
 		.def("getTransportUnit", &CyUnit::getTransportUnit, python::return_value_policy<python::manage_new_object>(), "CyUnit* ()")
 		.def("isCargo", &CyUnit::isCargo, "bool ()")

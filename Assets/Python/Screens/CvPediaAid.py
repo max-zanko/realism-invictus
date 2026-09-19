@@ -18,6 +18,8 @@ class CvPediaAid(CvPediaPage.CvPediaPage):
 		self.eAid = -1
 		
 		self.PROMOTIONS_PANEL_ID = self.szWidget + "PromotionsPanel"
+		self.UNIT_COMBATS_PANEL_ID = self.szWidget + "UnitCombatsPanel"
+		self.UNIT_COMBATS_TABLE_ID = self.szWidget + "UnitCombatsTable"
 		self.SUPPLIED_BY_PANEL_ID = self.szWidget + "SuppliedByPanel"
 		self.SUPPLIED_BY_LIST_ID = self.szWidget + "SuppliedByList"
 	
@@ -52,10 +54,15 @@ class CvPediaAid(CvPediaPage.CvPediaPage):
 		else:
 			self.SUPPLIER_ICON_SIZE = 64
 		
-		self.SUPPLIED_BY_PANEL_X = self.main.PAGE_AREA_X
-		self.SUPPLIED_BY_PANEL_W = self.main.PAGE_AREA_W
-		self.SUPPLIED_BY_PANEL_Y = self.PROMOTIONS_PANEL_Y + self.PROMOTIONS_PANEL_H + self.main.COMMON_MARGIN_H
-		self.SUPPLIED_BY_PANEL_H = self.main.PAGE_AREA_Y + self.main.PAGE_AREA_H - self.SUPPLIED_BY_PANEL_Y
+		self.UNIT_COMBATS_PANEL_X = self.main.PAGE_AREA_X
+		self.UNIT_COMBATS_PANEL_W = (self.main.PAGE_AREA_W - self.main.COMMON_MARGIN_W) / 3
+		self.UNIT_COMBATS_PANEL_Y = self.PROMOTIONS_PANEL_Y + self.PROMOTIONS_PANEL_H + self.main.COMMON_MARGIN_H
+		self.UNIT_COMBATS_PANEL_H = self.main.PAGE_AREA_Y + self.main.PAGE_AREA_H - self.UNIT_COMBATS_PANEL_Y
+		
+		self.SUPPLIED_BY_PANEL_X = self.UNIT_COMBATS_PANEL_X + self.UNIT_COMBATS_PANEL_W + self.main.COMMON_MARGIN_W
+		self.SUPPLIED_BY_PANEL_W = self.main.PAGE_AREA_X + self.main.PAGE_AREA_W - self.SUPPLIED_BY_PANEL_X
+		self.SUPPLIED_BY_PANEL_Y = self.UNIT_COMBATS_PANEL_Y
+		self.SUPPLIED_BY_PANEL_H = self.UNIT_COMBATS_PANEL_H
 	
 	def draw(self):
 		if (not self.isEmpty()):
@@ -68,6 +75,7 @@ class CvPediaAid(CvPediaPage.CvPediaPage):
 		self.drawTitle(screen, info, ePlayer)
 		self.drawSynopsis(screen, info, ePlayer)
 		self.drawPromotions(screen, info)
+		self.drawUnitCombats(screen, info)
 		self.drawSuppliedBy(screen, ePlayer)
 		self.drawSpecial(screen, CyGameTextMgr().getAidHelp(self.eAid, True)[1:])
 	
@@ -77,6 +85,26 @@ class CvPediaAid(CvPediaPage.CvPediaPage):
 		for j in range(info.getNumPromotions()):
 			ePromotion = info.getPromotions(j)
 			screen.attachImageButton(self.PROMOTIONS_PANEL_ID, "", gc.getPromotionInfo(ePromotion).getButton(), self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROMOTION, ePromotion, -1, False)
+	
+	def drawUnitCombats(self, screen, info):
+		screen.addPanel(self.record(self.UNIT_COMBATS_PANEL_ID), localText.getText("TXT_KEY_PEDIA_PROMOTION_UNITS", ()), "", True, True, self.UNIT_COMBATS_PANEL_X, self.UNIT_COMBATS_PANEL_Y, self.UNIT_COMBATS_PANEL_W, self.UNIT_COMBATS_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)
+		screen.addTableControlGFC(self.record(self.UNIT_COMBATS_TABLE_ID), 1, self.UNIT_COMBATS_PANEL_X + 10, self.UNIT_COMBATS_PANEL_Y + 40, self.UNIT_COMBATS_PANEL_W - 20, self.UNIT_COMBATS_PANEL_H - 50, False, False, 24, 24, TableStyles.TABLE_STYLE_EMPTY)
+		
+		# An aid reaches a unit through its promotions, so it applies to every unit combat any of them accepts
+		abUnitCombats = [False] * gc.getNumUnitCombatInfos()
+		for j in range(info.getNumPromotions()):
+			pPromotionInfo = gc.getPromotionInfo(info.getPromotions(j))
+			for eLoopUnitCombat in range(gc.getNumUnitCombatInfos()):
+				if pPromotionInfo.getUnitCombat(eLoopUnitCombat):
+					abUnitCombats[eLoopUnitCombat] = True
+		
+		iRow = 0
+		for eLoopUnitCombat in range(gc.getNumUnitCombatInfos()):
+			if abUnitCombats[eLoopUnitCombat]:
+				pUnitCombatInfo = gc.getUnitCombatInfo(eLoopUnitCombat)
+				screen.appendTableRow(self.UNIT_COMBATS_TABLE_ID)
+				screen.setTableText(self.UNIT_COMBATS_TABLE_ID, 0, iRow, u"<font=2>" + pUnitCombatInfo.getDescription() + u"</font>", pUnitCombatInfo.getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT_COMBAT, eLoopUnitCombat, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				iRow += 1
 	
 	def drawSuppliedBy(self, screen, ePlayer):
 		screen.addPanel(self.record(self.SUPPLIED_BY_PANEL_ID), localText.getText("TXT_KEY_AID_SUPPLIED_BY", ()), "", False, True, self.SUPPLIED_BY_PANEL_X, self.SUPPLIED_BY_PANEL_Y, self.SUPPLIED_BY_PANEL_W, self.SUPPLIED_BY_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)

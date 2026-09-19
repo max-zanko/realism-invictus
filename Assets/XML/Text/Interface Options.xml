@@ -338,17 +338,17 @@
 	<!-- ============ Advanced Scoreboard Options ============ -->
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_SCORES__SHOWMINOR_TEXT</Tag>
-		<English>Show Minor Civilizations</English>
-		<French>Show Minor Civilizations</French>
-		<German>Unbedeutende Zivilisationen</German>
+		<English>Show Minor &amp; Hunter-Gatherer Civilizations</English>
+		<French>Show Minor &amp; Hunter-Gatherer Civilizations</French>
+		<German>Unbedeutende Zivilisationen und J&#228;ger und Sammler</German>
 		<Italian>Mostra Civilt&#224; Minori</Italian>
 		<Spanish>Mostrar Civilizaciones Menores</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_SCORES__SHOWMINOR_HOVER</Tag>
-		<English>When checked, minor civilizations are shown (some scenarios consider certain civs to be minor).</English>
-		<French>When checked, minor civilizations are shown (some scenarios consider certain civs to be minor).</French>
-		<German>Zeigt unbedeutende Zivilisationen in der Punkteanzeige an (diese werden in einigen Szenarios verwendet)</German>
+		<English>When checked, minor civilizations and hunter-gatherer civilizations are shown (both are used in some scenarios). Your own civilization is always shown.</English>
+		<French>When checked, minor civilizations and hunter-gatherer civilizations are shown (both are used in some scenarios). Your own civilization is always shown.</French>
+		<German>Zeigt unbedeutende Zivilisationen sowie J&#228;ger und Sammler in der Punkteanzeige an (beide werden in einigen Szenarios verwendet). Die eigene Zivilisation wird immer angezeigt.</German>
 		<Italian>Quando &#232; selezionato, vengono visualizzate anche le Civilt&#224; Minori (certi Scenari considerano alcune Civilt&#224; come minori).</Italian>
 		<Spanish>Cuando est&#225; activada, las civilizaciones menores son mostradas (algunos escenarios consideran a ciertas civilizaciones como menores).</Spanish>
 	</TEXT>

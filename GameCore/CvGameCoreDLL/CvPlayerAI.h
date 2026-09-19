@@ -216,6 +216,9 @@ public:
 	int AI_getTeamSizeAttitude(PlayerTypes ePlayer) const;
 	// advc.sha: One function for both BetterRank and WorseRank
 	int AI_getRankDifferenceAttitude(PlayerTypes ePlayer) const;
+	// MOD - START - RI - Bottom-Half Attitude
+	int AI_getBottomHalfAttitude(PlayerTypes ePlayer) const;
+	// MOD - END - RI - Bottom-Half Attitude
 	//int AI_getLowRankAttitude(PlayerTypes ePlayer) const; // advc.sha
 	int AI_getLostWarAttitude(PlayerTypes ePlayer) const;
 	//int AI_getKnownPlayerRank(PlayerTypes ePlayer) const; // advc.sha
@@ -312,7 +315,10 @@ public:
 	// MOD - START - Advanced Building Prerequisites (Civic)
 	int AI_civicBuildingValue(CivicTypes eCivic, int iChange, bool bConstCache) const;
 	// MOD - END - Advanced Building Prerequisites (Civic)
-	int AI_civicValue(CivicTypes eCivic) const;
+	// MOD - START - RI - Async Civic Value
+	// bAsync: UI/advisory call (e.g. tech-popup recommendations) - value without updating any cache
+	int AI_civicValue(CivicTypes eCivic, bool bAsync = false) const;
+	// MOD - END - RI - Async Civic Value
 
 	ReligionTypes AI_bestReligion() const;
 	int AI_religionValue(ReligionTypes eReligion) const;
@@ -520,6 +526,10 @@ public:
 	int AI_countPreyUnitsInArea(const CvArea* pArea, bool bHostileOnly = false) const;
 	bool AI_hasCoastalPreyCity(const CvArea* pArea, bool bHostileOnly = false) const;
 	// MOD - END - RI
+
+	// MOD - START - RI - Settler Escort
+	int AI_settlerEscortShortfall(CvSelectionGroup* pSettlerGroup, CvCity* pCity, bool& bNeedDefenderType, bool* pbHasDefenderType = NULL) const;
+	// MOD - END - RI - Settler Escort
 
 	bool AI_deduceCitySite(const CvCity* pCity) const; // K-Mod
 	int AI_countPotentialForeignTradeCities(bool bCheckConnected = true, bool bCheckForeignTradePolicy = true, CvArea* pIgnoreArea = 0) const; // K-Mod

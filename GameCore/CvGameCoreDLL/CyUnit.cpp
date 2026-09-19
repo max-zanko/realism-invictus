@@ -1555,6 +1555,19 @@ void CyUnit::setLeaderUnitType(int leaderUnitType)
 		m_pUnit->setLeaderUnitType((UnitTypes) leaderUnitType);
 }
 
+// MOD - START - RI - Unit Art Style Override
+int CyUnit::getForcedUnitArtStyle()
+{
+	return m_pUnit ? m_pUnit->getForcedUnitArtStyle() : FORCED_UNIT_ARTSTYLE_NONE;
+}
+
+void CyUnit::setForcedUnitArtStyle(int iNewValue)
+{
+	if (m_pUnit && iNewValue >= FORCED_UNIT_ARTSTYLE_NONE && iNewValue < GC.getNumUnitArtStyleTypeInfos())
+		m_pUnit->setForcedUnitArtStyle(iNewValue);
+}
+// MOD - END - RI - Unit Art Style Override
+
 CyUnit* CyUnit::getTransportUnit() const
 {
 	return m_pUnit ? new CyUnit(m_pUnit->getTransportUnit()) : NULL;

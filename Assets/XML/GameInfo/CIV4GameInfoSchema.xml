@@ -883,6 +883,10 @@
 	<!-- MOD - END - Advanced Yield and Commerce Effects -->
 	<ElementType name="WeLoveTheKing" content="textOnly"/>
 	<ElementType name="CivicExclusionType" content="textOnly"/>	
+	<ElementType name="SlaveUnitClass" content="textOnly"/>
+	<ElementType name="iSlaveCaptureChance" content="textOnly" dt:type="int"/>
+	<ElementType name="iSlaveRebellionChance" content="textOnly" dt:type="int"/>
+	<ElementType name="bPeasantRebellion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="CivicInfo" content="eltOnly">
 		<element type="CivicOptionType"/>
 		<element type="Type"/>
@@ -989,6 +993,12 @@
 		<!-- Grave's Civic Flavor Mod -->
 		<element type="Flavors"/>
 		<!-- Grave's Civic Flavor Mod -->
+		<!-- MOD - START - RI - Slavery in DLL -->
+		<element type="SlaveUnitClass" minOccurs="0"/>
+		<element type="iSlaveCaptureChance" minOccurs="0"/>
+		<element type="iSlaveRebellionChance" minOccurs="0"/>
+		<element type="bPeasantRebellion" minOccurs="0"/>
+		<!-- MOD - END - RI - Slavery in DLL -->
 	</ElementType>
 	<ElementType name="CivicInfos" content="eltOnly">
 		<element type="CivicInfo" maxOccurs="*"/>

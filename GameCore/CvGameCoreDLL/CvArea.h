@@ -35,6 +35,10 @@ public:
 	int getNumTiles() const;																									// Exposed to Python
 	bool isLake() const;																											// Exposed to Python
 	void changeNumTiles(int iChange);
+	// MOD - START - RI - Barbarian Regional Art Styles
+	int getBarbarianUnitArtStyle() const;		// set by CvMap::updateBarbarianRegions; FORCED_UNIT_ARTSTYLE_NONE for water
+	void setBarbarianUnitArtStyle(int iNewValue);
+	// MOD - END - RI - Barbarian Regional Art Styles
 
 	int getNumOwnedTiles() const;																							// Exposed to Python
 	int getNumUnownedTiles() const;																						// Exposed to Python
@@ -128,6 +132,9 @@ protected:
 	int m_iNumCities;
 	int m_iTotalPopulation;
 	int m_iNumStartingPlots;
+	// MOD - START - RI - Barbarian Regional Art Styles
+	int m_iBarbarianUnitArtStyle;
+	// MOD - END - RI - Barbarian Regional Art Styles
 
 	bool m_bWater;
 

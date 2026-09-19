@@ -94,6 +94,10 @@
 		<German>%D1: "Ihr seid dabei uns zu &#252;berfl&#252;geln."</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_BOTTOM_HALF</Tag>
+		<English>%D1: "Neither of us is in a position to begrudge the other."</English>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_ATTITUDE_LOST_WAR</Tag>
 		<English>%D1: "The war is going badly for us."</English>
 		<German>%D1: "Dieser Krieg verl&#228;uft ung&#252;nstig f&#252;r uns."</German>

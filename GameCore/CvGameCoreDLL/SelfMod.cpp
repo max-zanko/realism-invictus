@@ -68,9 +68,16 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bTableRowHeightPatched(false)
 	, m_pToolTipWidthOperand(NULL)
 	, m_pPopupXMarginOperand(NULL)
+	, m_pPopupHeaderFontOperand(NULL)
+	, m_pPopupContentReserveOperand(NULL)
+	, m_bPopupMarginCavePatched(false)
+	, m_bPopupMarginCaveFailed(false)
+	, m_bPopupHeaderWrapCavePatched(false)
+	, m_bPopupHeaderWrapCaveFailed(false)
 	, m_pSetupSizeWidthOperand(NULL)
 	, m_bWorldPickerPatched(false)
 	, m_bMessageBulletPatched(false)
+	, m_bCameraMaxDistancePatched(false) // MOD - RI - Map-centering camera distance
 {
 }
 
@@ -1046,6 +1053,130 @@ public:
 	}
 };
 
+// MOD - START - RI - Map-centering camera distance
+/*	FUN_00429e60 (V1) recomputes the camera's maximum distance (DAT_00c8717c): a flat fit
+	(map rectangle into the frustum) or a round fit (globe sphere), chosen by FUN_0046b590 =
+	"is the world drawn round" (CvGame::getGlobeviewConfigurationParameters: map centering or
+	circumnavigation, on a wrapping, non-toroidal map). It runs once at camera init, and the
+	per-frame camera update (FUN_0042a530) reruns it whenever that flag changes, so
+	Stonehenge / Sphinx / Almagest / Calendar or circumnavigation recalculate it mid-game.
+	Both fits read state that differs between camera init and live play (measured with the
+	round fit forced: 27630.7 at load, 16903.6 at a later flip). The camera keeps its zoom
+	while its distance follows the new maximum, so the view jumps and cannot be scrolled
+	back; only a restart undid it. The resting view at load does not depend on the value
+	(identical framing at 7000 and 27630).
+
+	Fix: skip the flip-triggered recalculation, so the max distance keeps its load-time,
+	map-size-dependent value for the whole session. The flag is still updated, so the
+	mismatch check does not refire every frame.
+
+	Site (V1 0x0042A550 / V2 0x0042A910, same bytes; Ghidra-verified. The recalc is
+	FUN_00429e60 in V1, FUN_0042a220 in V2 - both +0x3C0, so the CALL rel32 is identical):
+	  E8 <rel32>           CALL FUN_0046b590
+	  38 85 34 01 00 00    CMP  [EBP+0x134], AL
+	  74 0C                JZ   skip
+	  55                   PUSH EBP               ; <- 90
+	  88 85 34 01 00 00    MOV  [EBP+0x134], AL   ;    kept
+	  E8 <rel32>           CALL FUN_00429e60      ; <- 90 90 90 90 90
+	skip:
+	  8B B5 38 01 00 00    MOV  ESI, [EBP+0x138]
+	No ADD ESP follows the call: the callee pops its argument, so dropping PUSH and CALL
+	together keeps the stack balanced. Both rel32s and both patched spots are wildcarded. */
+class CameraMaxDistanceFlipPatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		static const byte aPattern[] = {
+			0xE8, 0x00, 0x00, 0x00, 0x00,              // CALL FUN_0046b590
+			0x38, 0x85, 0x34, 0x01, 0x00, 0x00,        // CMP [EBP+0x134], AL
+			0x74, 0x0C,                                // JZ skip
+			0x00,                                      // PUSH EBP (or NOP)
+			0x88, 0x85, 0x34, 0x01, 0x00, 0x00,        // MOV [EBP+0x134], AL
+			0x00, 0x00, 0x00, 0x00, 0x00,              // CALL FUN_00429e60 (or NOPs)
+			0x8B, 0xB5, 0x38, 0x01, 0x00, 0x00         // MOV ESI, [EBP+0x138]
+		};
+		static const byte aMask[] = {
+			0xFF, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0xFF, 0xFF,
+			0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+			0x00, 0x00, 0x00, 0x00, 0x00,
+			0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+		};
+		int const iPushOffset = 13;
+		int const iCallOffset = 20;
+		int const n = ARRAYSIZE(aPattern);
+
+		byte* const pV1 = reinterpret_cast<byte*>(0x0042A550);
+		byte* const pV2 = reinterpret_cast<byte*>(0x0042A910);
+		byte* pSite = NULL;
+		const char* szHow = NULL;
+		if (isReadableMem(pV1, n) && matchBytes(pV1, aPattern, aMask, n))
+		{
+			pSite = pV1;
+			szHow = "V1 site validated";
+		}
+		else if (isReadableMem(pV2, n) && matchBytes(pV2, aPattern, aMask, n))
+		{
+			pSite = pV2;
+			szHow = "V2 site validated";
+		}
+		else
+		{
+			/*	Unrecognised variant: code shifts by region-specific amounts between
+				builds, so scan a generous window around the V1 site. */
+			int const iRange = 64 * 1024;
+			byte* const pStart = std::max(reinterpret_cast<byte*>(0x00401000), pV1 - iRange);
+			byte* const pEnd = pV1 + iRange;
+			if (isReadableMem(pStart, static_cast<SIZE_T>(pEnd - pStart)))
+				pSite = findBytes(pStart, pEnd, aPattern, aMask, n);
+			if (pSite == NULL)
+			{
+				gDLL->logMsg("SelfMod.log",
+					"CameraMaxDistanceFlipPatch: could not locate the flip recalc call"
+					" near 0x0042A550");
+				return;
+			}
+			szHow = "pattern search";
+		}
+
+		byte* const pPush = pSite + iPushOffset;
+		byte* const pCall = pSite + iCallOffset;
+		bool bNopped = (pPush[0] == 0x90);
+		for (int i = 0; i < 5; i++)
+		{
+			if (pCall[i] != 0x90)
+				bNopped = false;
+		}
+		if (bNopped)
+		{
+			gDLL->logMsg("SelfMod.log", "CameraMaxDistanceFlipPatch: already applied");
+			return;
+		}
+		if (pPush[0] != 0x55 || pCall[0] != 0xE8) // also rejects a half-patched site
+		{
+			gDLL->logMsg("SelfMod.log",
+				"CameraMaxDistanceFlipPatch: unexpected bytes at PUSH/CALL, aborting");
+			return;
+		}
+		if (!unprotectPage(pPush, iCallOffset + 5 - iPushOffset))
+		{
+			gDLL->logMsg("SelfMod.log", "CameraMaxDistanceFlipPatch: unprotectPage FAILED");
+			return;
+		}
+		pPush[0] = 0x90; // PUSH EBP -> NOP
+		for (int i = 0; i < 5; i++)
+			pCall[i] = 0x90; // CALL FUN_00429e60 -> NOP x5
+
+		char szMsg[128];
+		sprintf(szMsg, "CameraMaxDistanceFlipPatch: %s; PUSH+CALL NOPped at 0x%p", szHow, pPush);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+};
+// MOD - END - RI - Map-centering camera distance
+
 // MOD - START - RI - table row-height rescale install
 /*	Overwrites the dead setTableRowHeight's entry with a 5-byte JMP to
 	smcSetTableRowHeights. One row per known EXE variant; the site's first bytes
@@ -1691,18 +1822,24 @@ void Civ4BeyondSwordMods::setPlotHelpWidth(int iCharUnits)
 
 // MOD - START - RI - UI scaling: per-font popup right-margin (widened button-popups)
 /*	The in-game button-popups are right-justified by the EXE as X = screenWidth - popupWidth
-	- 0x14 (the SUB EAX,0x14 feeding the popup setPosition). When a popup is widened for a
+	- <margin> (the SUB EAX,0x14 feeding the popup setPosition). When a popup is widened for a
 	larger UI font (theme Window_Popup_Style min), the EXE still positions using the pre-min
-	width, so the extra pixels overflow the right edge. Compensate by enlarging the 20px margin
-	by the same per-font delta (+0/+0/+50/+100), shifting X left so the wider popup stays on
-	screen. Normal/Small write 0x14 (identity). Cached-once + live via refreshPlotHelp(), like
-	the plot-help/tooltip width patches; reuses the PlotHelpWidthWrite byte-operand writer. */
+	width, so the extra pixels overflow the right edge. Compensate by enlarging the 20px margin,
+	shifting X left so the wider popup stays on screen. Normal/Small keep 20 (identity).
+
+	The stock instruction is `SUB EAX,0x14` - an imm8, so a byte write caps the margin at 127
+	(and hence caps a right-justified popup at ~natural+127 wide). To lift that cap we install a
+	one-shot CODE CAVE that rewrites the SUB into `SUB EAX,[g_iPopupXMargin]` (imm32), reading a
+	live DLL global; setPopupXMargin then just writes that global (uncapped). If the cave can't be
+	installed (unknown EXE / alloc fail) we fall back to the old in-place imm8 write (cap 127).
+	Located once + cached; re-applied live via refreshPlotHelp(). */
+// Live popup right-margin read by the SUB-EAX cave (below). Init to the stock 20px.
+static volatile LONG g_iPopupXMargin = 20;
 void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
 {
 	// MOD - RI - kill switch: skip all runtime memory patches
 	if (memoryPatchesDisabled())
 		return;
-	byte const iNewVal = static_cast<byte>(std::max(20, std::min(iMarginPx, 127)));
 	if (m_pPopupXMarginOperand == NULL)
 	{
 		// Site: PUSH 0x4B; SUB EAX,0x14; PUSH EAX; MOV ESI,EBP; CALL <setPos>. The 9-byte run
@@ -1729,13 +1866,305 @@ void Civ4BeyondSwordMods::setPopupXMargin(int iMarginPx)
 			return;
 		}
 	}
+	// Install the imm32 cave once. We displace 6 bytes at the SUB site (SUB EAX,0x14; PUSH EAX;
+	// MOV ESI,EBP) with a JMP to a cave that does `SUB EAX,[g_iPopupXMargin]` then the displaced
+	// PUSH EAX / MOV ESI,EBP, then JMP back to the CALL. The return uses JMP rel32 (NOT MOV EAX,..;
+	// JMP EAX) because EAX holds the computed X that the PUSH already captured and the CALL relies on.
+	if (!m_bPopupMarginCavePatched && !m_bPopupMarginCaveFailed)
+	{
+		byte* const pSub = m_pPopupXMarginOperand - 2; // the SUB EAX,0x14 instruction
+		if (pSub[0] == 0x83 && pSub[1] == 0xE8 && pSub[2] == 0x14 &&
+			pSub[3] == 0x50 && pSub[4] == 0x8B && pSub[5] == 0xF5)
+		{
+			byte* pCave = reinterpret_cast<byte*>(
+				VirtualAlloc(NULL, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+			// unprotectPage is a RuntimePatch member; setPopupXMargin isn't one, so VirtualProtect directly.
+			DWORD dwOldProtect = 0;
+			if (pCave != NULL &&
+				VirtualProtect(reinterpret_cast<LPVOID>(pSub), 6, PAGE_EXECUTE_READWRITE, &dwOldProtect) != 0)
+			{
+				int ic = 0;
+				pCave[ic++] = 0x2B; pCave[ic++] = 0x05;                 // SUB EAX, [imm32]
+				*reinterpret_cast<DWORD*>(pCave + ic) =
+					reinterpret_cast<DWORD>(&g_iPopupXMargin); ic += 4;
+				pCave[ic++] = 0x50;                                     // PUSH EAX (displaced)
+				pCave[ic++] = 0x8B; pCave[ic++] = 0xF5;                 // MOV ESI,EBP (displaced)
+				pCave[ic++] = 0xE9;                                     // JMP rel32 (return)
+				*reinterpret_cast<INT32*>(pCave + ic) =
+					static_cast<INT32>((pSub + 6) - (pCave + ic + 4)); ic += 4;
+				// Install JMP rel32 to the cave at the SUB site, pad the 6th byte with a NOP.
+				INT32 const iRel = static_cast<INT32>(pCave - (pSub + 5));
+				pSub[0] = 0xE9;
+				*reinterpret_cast<INT32*>(pSub + 1) = iRel;
+				pSub[5] = 0x90; // NOP
+				DWORD dwTmp = 0;
+				VirtualProtect(reinterpret_cast<LPVOID>(pSub), 6, dwOldProtect, &dwTmp); // restore
+				m_bPopupMarginCavePatched = true;
+				char szMsg[160];
+				sprintf(szMsg, "setPopupXMargin: imm32 cave installed (site 0x%p, cave 0x%p, &margin 0x%p)",
+						pSub, pCave, &g_iPopupXMargin);
+				gDLL->logMsg("SelfMod.log", szMsg);
+			}
+			else
+			{
+				m_bPopupMarginCaveFailed = true;
+				if (pCave != NULL)
+					VirtualFree(pCave, 0, MEM_RELEASE);
+				gDLL->logMsg("SelfMod.log",
+					"setPopupXMargin: cave alloc/VirtualProtect FAILED; using imm8 fallback (cap 127)");
+			}
+		}
+		else
+		{
+			m_bPopupMarginCaveFailed = true;
+			gDLL->logMsg("SelfMod.log",
+				"setPopupXMargin: displaced-bytes validation FAILED; using imm8 fallback (cap 127)");
+		}
+	}
+	if (m_bPopupMarginCavePatched)
+	{
+		// Cave reads g_iPopupXMargin every popup; only a sanity clamp, no 127 cap.
+		LONG const iVal = static_cast<LONG>(std::max(0, std::min(iMarginPx, 4000)));
+		if (g_iPopupXMargin != iVal)
+		{
+			g_iPopupXMargin = iVal;
+			char szMsg[128];
+			sprintf(szMsg, "setPopupXMargin: g_iPopupXMargin -> %dpx (imm32 cave)", static_cast<int>(iVal));
+			gDLL->logMsg("SelfMod.log", szMsg);
+		}
+		return;
+	}
+	// Fallback (no cave): in-place imm8, clamped to 127.
+	byte const iNewVal = static_cast<byte>(std::max(20, std::min(iMarginPx, 127)));
 	if (*m_pPopupXMarginOperand == iNewVal)
 		return;
 	PlotHelpWidthWrite patch(m_pPopupXMarginOperand, iNewVal);
 	patch.apply();
 	char szMsg[128];
-	sprintf(szMsg, "setPopupXMargin: operand -> 0x%02X (%dpx) at 0x%p",
+	sprintf(szMsg, "setPopupXMargin: operand -> 0x%02X (%dpx) [imm8 fallback] at 0x%p",
 			iNewVal, iNewVal, m_pPopupXMarginOperand);
+	gDLL->logMsg("SelfMod.log", szMsg);
+}
+// MOD - END - RI
+
+
+// MOD - START - RI - UI scaling: per-font popup HEADER font size
+/*	Every popup header string is wrapped by the EXE in a HARDCODED wide template
+	"<font=4>%s</font>" (V1 0x00CA3054) before it is rendered - see the engine popup
+	header handler FUN_00577130. So popup headers always draw at <font=4> = the theme's
+	Size4 (36px at XL), regardless of the .Header theme role or the header justify flag
+	(that's why neither of those levers moved them). The tall <font=4> line also drives
+	the header-to-body gap. We rewrite the single '4' digit in that template per UI font:
+	XL -> '3' (Size3, 26px), else '4' (identity). This is isolated to popup headers - other
+	<font=4> markup elsewhere (e.g. Foreign Advisor headings) is untouched. Same-length
+	1-byte write (reuses PlotHelpWidthWrite); located once + cached; re-applied live via
+	refreshPlotHelp() like the plot-help/tooltip/popup-margin patches. */
+void Civ4BeyondSwordMods::setPopupHeaderFont(int iAsciiDigit)
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	byte const iNewVal = static_cast<byte>(
+			(iAsciiDigit < '1' || iAsciiDigit > '4') ? '4' : iAsciiDigit);
+	if (m_pPopupHeaderFontOperand == NULL)
+	{
+		// Wide "<font=4>%s</font>"; the '4' at byte offset 12 is the font-size digit.
+		static byte const aPattern[] = {
+			0x3C,0x00, 0x66,0x00, 0x6F,0x00, 0x6E,0x00, 0x74,0x00, 0x3D,0x00, 0x34,0x00, 0x3E,0x00,
+			0x25,0x00, 0x73,0x00, 0x3C,0x00, 0x2F,0x00, 0x66,0x00, 0x6F,0x00, 0x6E,0x00, 0x74,0x00,
+			0x3E,0x00 };
+		int const n = ARRAYSIZE(aPattern);
+		int const iDigitOffset = 12;
+		byte* const pV1 = reinterpret_cast<byte*>(0x00CA3054);
+		byte* pStr = NULL;
+		if (isReadableMem(pV1, n) && matchBytes(pV1, aPattern, NULL, n))
+			pStr = pV1;
+		else
+		{
+			/*	Unknown/V2 variant: .rdata UI strings shift by build-specific amounts, so
+				scan a window around the V1 address for the exact template. */
+			int const iRange = 256 * 1024;
+			byte* const pStart = std::max(reinterpret_cast<byte*>(0x00800000), pV1 - iRange);
+			byte* const pEnd = pV1 + iRange;
+			if (isReadableMem(pStart, static_cast<SIZE_T>(pEnd - pStart)))
+				pStr = findBytes(pStart, pEnd, aPattern, NULL, n);
+		}
+		if (pStr == NULL)
+		{
+			gDLL->logMsg("SelfMod.log",
+				"setPopupHeaderFont: could not locate the <font=4>%s</font> popup-header template; skipped");
+			return;
+		}
+		m_pPopupHeaderFontOperand = pStr + iDigitOffset;
+	}
+	if (*m_pPopupHeaderFontOperand == iNewVal)
+		return;
+	PlotHelpWidthWrite patch(m_pPopupHeaderFontOperand, iNewVal);
+	patch.apply();
+	char szMsg[128];
+	sprintf(szMsg, "setPopupHeaderFont: template digit -> '%c' at 0x%p",
+			static_cast<char>(iNewVal), m_pPopupHeaderFontOperand);
+	gDLL->logMsg("SelfMod.log", szMsg);
+}
+// MOD - END - RI
+
+
+// MOD - START - RI - UI scaling: per-font popup content-height reserve (kills the header/body gap)
+/*	The engine's popup content-size method FUN_007c4a73 adds a HARDCODED +200px to the content
+	WIDTH and HEIGHT of a popup that has no body set (*(this+0xb0)==0, layout mode 0):
+	  MOV EAX,0xC8 ; ADD [content.w],EAX ; ADD [content.h],EAX   (V1 @ 0x007C4AAE).
+	That +200 height is the large empty band below the header on header-only popups (production,
+	tech, etc.): they set a header via popupSetHeaderString but never a body, so they take this
+	branch. Body popups (unhealthy "eat cake") set a body -> condition false -> no +200 -> no gap.
+	The reserve is a fixed 200 (not font-scaled), which is why shrinking the header font never
+	closed the gap. We rewrite the shared immediate per UI font: Normal/Small keep 200 (stock),
+	XL drops it to a small pad. The width uses the same immediate, but the popup's final width is
+	floored by the Window_Popup_Style DefaultMin, so only the height (gap) changes visibly.
+	1-byte write (pad <=200 fits the low byte; the imm32's high 3 bytes are already 0); located
+	once + cached; re-applied live via refreshPlotHelp() like the sibling patches. */
+void Civ4BeyondSwordMods::setPopupContentReserve(int iPx)
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	byte const iNewVal = static_cast<byte>(std::max(0, std::min(iPx, 200)));
+	if (m_pPopupContentReserveOperand == NULL)
+	{
+		// MOV EAX,0xC8 ; ADD [EBP-8],EAX ; ADD [EBP-4],EAX  -- the +200 content reserve.
+		static byte const aPattern[] = {
+			0xB8, 0xC8, 0x00, 0x00, 0x00, 0x01, 0x45, 0xF8, 0x01, 0x45, 0xFC };
+		int const n = ARRAYSIZE(aPattern);
+		byte* const pV1 = reinterpret_cast<byte*>(0x007C4AAE); // GoG/non-Steam
+		byte* const pV2 = reinterpret_cast<byte*>(0x007C40A9); // Steam
+		byte* pSite = NULL;
+		if (isReadableMem(pV1, n) && matchBytes(pV1, aPattern, NULL, n))
+			pSite = pV1;
+		else if (isReadableMem(pV2, n) && matchBytes(pV2, aPattern, NULL, n))
+			pSite = pV2;
+		else
+		{
+			// Unknown variant: scan a window around the V1 site for the exact run.
+			int const iRange = 64 * 1024;
+			byte* const pStart = std::max(reinterpret_cast<byte*>(0x00401000), pV1 - iRange);
+			byte* const pEnd = pV1 + iRange;
+			if (isReadableMem(pStart, static_cast<SIZE_T>(pEnd - pStart)))
+				pSite = findBytes(pStart, pEnd, aPattern, NULL, n);
+		}
+		if (pSite == NULL)
+		{
+			gDLL->logMsg("SelfMod.log",
+				"setPopupContentReserve: could not locate the +200 popup content-reserve site; skipped");
+			return;
+		}
+		m_pPopupContentReserveOperand = pSite + 1; // the 0xC8 immediate byte of MOV EAX,0xC8
+	}
+	if (*m_pPopupContentReserveOperand == iNewVal)
+		return;
+	PlotHelpWidthWrite patch(m_pPopupContentReserveOperand, iNewVal);
+	patch.apply();
+	char szMsg[128];
+	sprintf(szMsg, "setPopupContentReserve: reserve -> %dpx at 0x%p",
+			iNewVal, m_pPopupContentReserveOperand);
+	gDLL->logMsg("SelfMod.log", szMsg);
+}
+// MOD - END - RI
+
+
+// MOD - START - RI - UI scaling: per-font popup header/body wrap width (header/body gap fix)
+/*	The popup header/body is a wrapping text label whose inner text block (vtable 0x00AF496C) caches its
+	PREFERRED height by wrapping at its fixed-width field [inner+0x168] - seeded to the popup's natural
+	content width (~360) at build time. RI widens the popup window AFTER that measure, so the label
+	reserves a tall cell (192px @ 360) while drawing the text at the wider width (fewer lines) -> the
+	empty header/body gap. FUN_00577090 is that text block's own-content size method (window vtable is
+	the label's +0x1f0); it reads [ESI+0x168] as the wrap width. This installs a one-shot cave at its
+	entry that, for the header/body label class only ([ESI]==0x00AF496C), overwrites [ESI+0x168] with the
+	live global g_iPopupHeaderWrapW before the measure reads it, so the preferred height is computed at
+	the widened width and the cell matches the drawn text. Zero = no override (Small/Normal keep natural).
+	Displaces MOV ECX,[ESP+0x4c]; CMP ECX,1 (7 bytes) and replays them; EAX scratch, ECX/flags restored. */
+static volatile LONG g_iPopupHeaderWrapW = 0;
+void Civ4BeyondSwordMods::setPopupHeaderWrap(int iWidthPx)
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	// Sanity clamp (0 = no override; otherwise a plausible popup content width).
+	g_iPopupHeaderWrapW = (iWidthPx <= 0) ? 0 : ((iWidthPx > 4000) ? 4000 : iWidthPx);
+	if (m_bPopupHeaderWrapCavePatched || m_bPopupHeaderWrapCaveFailed)
+		return; // cave reads the global live; install only once
+	// Per-variant (site inside FUN_00577090/FUN_00578130, header/body label vtable). The 7-byte hook run
+	// MOV ECX,[ESP+0x4c]; CMP ECX,1 is identical in both; the class-gate vtable differs (V2 vtable derived
+	// from FUN_00578130's vtable-slot xref 0x00aaf1a4 - 0x1f0). V1 = GoG/non-Steam, V2 = Steam.
+	static byte const aExpect[] = { 0x8B,0x4C,0x24,0x4C, 0x83,0xF9,0x01 };
+	// Parallel per-variant arrays (site inside FUN_00577090/FUN_00578130, header/body label vtable).
+	static DWORD const aVariantSite[]   = { 0x00577096, 0x00578136 }; // V1, V2
+	static DWORD const aVariantVtable[] = { 0x00AF496C, 0x00AAEFB4 }; // V1, V2
+	byte* pSite = NULL;
+	DWORD dwLabelVtable = 0;
+	for (int i = 0; i < ARRAYSIZE(aVariantSite); i++)
+	{
+		byte* const p = reinterpret_cast<byte*>(aVariantSite[i]);
+		if (isReadableMem(p, ARRAYSIZE(aExpect)) && matchBytes(p, aExpect, NULL, ARRAYSIZE(aExpect)))
+		{
+			pSite = p;
+			dwLabelVtable = aVariantVtable[i];
+			break;
+		}
+	}
+	if (pSite == NULL)
+	{
+		m_bPopupHeaderWrapCaveFailed = true;
+		gDLL->logMsg("SelfMod.log", "setPopupHeaderWrap: site mismatch (unknown EXE?); skipped");
+		return;
+	}
+	byte* pCave = reinterpret_cast<byte*>(
+		VirtualAlloc(NULL, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+	DWORD dwOld = 0;
+	if (pCave == NULL || VirtualProtect(reinterpret_cast<LPVOID>(pSite), 7, PAGE_EXECUTE_READWRITE, &dwOld) == 0)
+	{
+		if (pCave != NULL)
+			VirtualFree(pCave, 0, MEM_RELEASE);
+		m_bPopupHeaderWrapCaveFailed = true;
+		gDLL->logMsg("SelfMod.log", "setPopupHeaderWrap: alloc/protect FAILED");
+		return;
+	}
+	int ic = 0;
+	pCave[ic++] = 0x8B; pCave[ic++] = 0x06;                       // MOV EAX,[ESI]  (label vtable)
+	pCave[ic++] = 0x3D;                                           // CMP EAX, <header/body label vtable>
+	*reinterpret_cast<DWORD*>(pCave + ic) = dwLabelVtable; ic += 4;
+	int const iJnz = ic; pCave[ic++] = 0x75; pCave[ic++] = 0x00;  // JNZ skip (not the header/body label class)
+	pCave[ic++] = 0xA1;                                           // MOV EAX,[g_iPopupHeaderWrapW]
+	*reinterpret_cast<DWORD*>(pCave + ic) = reinterpret_cast<DWORD>(&g_iPopupHeaderWrapW); ic += 4;
+	pCave[ic++] = 0x85; pCave[ic++] = 0xC0;                       // TEST EAX,EAX
+	int const iJz = ic; pCave[ic++] = 0x74; pCave[ic++] = 0x00;   // JZ skip (override disabled = 0)
+	// only WIDEN, and only a label that already has a non-zero fixed width (the popup header/body case):
+	pCave[ic++] = 0x3B; pCave[ic++] = 0x86;                       // CMP EAX, [ESI+0x168]  (g_width vs current)
+	*reinterpret_cast<DWORD*>(pCave + ic) = 0x00000168; ic += 4;
+	int const iJle1 = ic; pCave[ic++] = 0x7E; pCave[ic++] = 0x00; // JLE skip (g_width <= current -> don't narrow)
+	pCave[ic++] = 0x83; pCave[ic++] = 0xBE;                       // CMP dword [ESI+0x168], 0
+	*reinterpret_cast<DWORD*>(pCave + ic) = 0x00000168; ic += 4;
+	pCave[ic++] = 0x00;
+	int const iJle2 = ic; pCave[ic++] = 0x7E; pCave[ic++] = 0x00; // JLE skip (auto-size label, current<=0)
+	pCave[ic++] = 0x89; pCave[ic++] = 0x86;                       // MOV [ESI+0x168], EAX
+	*reinterpret_cast<DWORD*>(pCave + ic) = 0x00000168; ic += 4;
+	// skip:
+	pCave[iJnz + 1]  = static_cast<byte>(ic - (iJnz + 2));
+	pCave[iJz + 1]   = static_cast<byte>(ic - (iJz + 2));
+	pCave[iJle1 + 1] = static_cast<byte>(ic - (iJle1 + 2));
+	pCave[iJle2 + 1] = static_cast<byte>(ic - (iJle2 + 2));
+	pCave[ic++] = 0x8B; pCave[ic++] = 0x4C; pCave[ic++] = 0x24; pCave[ic++] = 0x4C; // MOV ECX,[ESP+0x4c] (replay)
+	pCave[ic++] = 0x83; pCave[ic++] = 0xF9; pCave[ic++] = 0x01;   // CMP ECX,1 (replay)
+	pCave[ic++] = 0xE9;                                           // JMP back -> 0x0057709D
+	*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>((pSite + 7) - (pCave + ic + 4)); ic += 4;
+	pSite[0] = 0xE9;
+	*reinterpret_cast<INT32*>(pSite + 1) = static_cast<INT32>(pCave - (pSite + 5));
+	pSite[5] = 0x90; pSite[6] = 0x90;
+	DWORD dwTmp = 0;
+	VirtualProtect(reinterpret_cast<LPVOID>(pSite), 7, dwOld, &dwTmp);
+	FlushInstructionCache(GetCurrentProcess(), pSite, 7);
+	m_bPopupHeaderWrapCavePatched = true;
+	char szMsg[160];
+	sprintf(szMsg, "setPopupHeaderWrap: cave at 0x%p, site 0x%p, labelVtable 0x%08X, g_iPopupHeaderWrapW=%d",
+			pCave, pSite, dwLabelVtable, (int)g_iPopupHeaderWrapW);
 	gDLL->logMsg("SelfMod.log", szMsg);
 }
 // MOD - END - RI
@@ -2799,14 +3228,49 @@ void Civ4BeyondSwordMods::refreshPlotHelp()
 	g_bWASDScrollEnabled = getBugOptionBOOL("MainInterface__WASDScroll", true);
 
 	// MOD - RI - UI scaling: per-font popup right-margin. Widened button-popups (theme
-	// Window_Popup_Style min: +0/+0/+50/+100 px at Small/Normal/Large/XL) would overflow the
-	// right screen edge because the EXE right-justifies with the pre-min width; enlarge the 20px
-	// margin by the same delta to shift them left. Normal/Small = 20 (identity).
-	static int const aPopupXShift[4] = { 0, 0, 50, 100 }; // Small, Normal, Large, XL
+	// Window_Popup_DefaultMin: 168/168/450/640 px at Small/Normal/Large/XL) would overflow the
+	// right screen edge because the EXE right-justifies with the pre-min (~380) width; enlarge the
+	// 20px margin by (width - 380) to shift them left. Normal/Small = 20 (identity). This margin is
+	// GLOBAL to every right-justified popup, so Window_MainMenu_DefaultMin width must move by the same
+	// delta (main menu XL 530 = its ~273 natural + margin) or the menu drifts off its edge.
+	// The old imm8 127px cap is GONE: setPopupXMargin now installs an imm32 SUB-EAX code cave, so the
+	// margin (and popup width) can go arbitrarily large. Rule: shift = popupWidth - 380 (both ~est.;
+	// tune if a popup clips the right edge or floats too far left).
+	static int const aPopupXShift[4] = { 0, 0, 160, 240 }; // Small, Normal, Large, XL; margin = 20+shift. Large 160 => margin 180 for a ~560px popup; XL 240 => margin 260 for a ~640px popup (natural ~380).
 	int iPopupFont = getBugOptionINT("RIUISCALE__FontSize", 1);
 	if (iPopupFont < 0 || iPopupFont > 3)
 		iPopupFont = 1;
 	setPopupXMargin(20 + aPopupXShift[iPopupFont]);
+
+	// MOD - RI - UI scaling: per-font popup HEADER font. The EXE wraps every popup header in a
+	// hardcoded "<font=4>%s</font>" template, so headers ignore the .Header role and are always
+	// the biggest font (Size4 = 36px at XL) with a tall header band. Rewrite that '4' digit per
+	// font: XL -> '3' (Size3, smaller header + smaller gap), else '4' (identity). See setPopupHeaderFont.
+	// Header stays at the stock <font=4> now that the header/body gap is fixed separately by
+	// setPopupContentReserve; the '<font=N>' lever is kept (identity) in case we want to shrink it later.
+	static int const aPopupHdrDigit[4] = { '4', '4', '4', '4' }; // Small, Normal, Large, XL (all identity)
+	setPopupHeaderFont(aPopupHdrDigit[iPopupFont]);
+
+	// MOD - RI - UI scaling: shrink the engine's hardcoded +200px bodyless-popup content reserve -
+	// the empty band below the header on header-only popups (production, tech, ...). Fixed 200 in the
+	// EXE (font-independent), so keep it at Normal/Small (stock) and drop it at XL. Large left at 200
+	// for now (same gap applies there - lower this entry too if you want it). See setPopupContentReserve.
+	static int const aPopupReserve[4] = { 200, 200, 200, 20 }; // Small, Normal, Large, XL
+	setPopupContentReserve(aPopupReserve[iPopupFont]);
+
+	// MOD - RI - UI scaling: per-font popup HEADER/BODY wrap width. A wrapping popup header/body label
+	// caches its PREFERRED height by wrapping at its inner text-block's fixed-width field [inner+0x168],
+	// which is seeded to the popup's NATURAL content width (~360) at build time. RI widens the popup
+	// window (Window_Popup_DefaultMin) only AFTER that measure, so the label reserves a tall cell (e.g.
+	// 192px @ 360) but draws the text at the wider width (~2-3 lines) - leaving a large empty band (the
+	// header/body gap). setPopupHeaderWrap installs a cave at FUN_00577090's entry (the text-block's
+	// own-content measure) that, for the header/body label class (vtable 0x00AF496C), overrides
+	// [inner+0x168] with a live per-font width so the preferred measure happens at the widened width and
+	// the cell matches the drawn height. Small/Normal keep the natural width (0 = no override). Value =
+	// widened window width minus ~popup margins; tune per font if a residual gap remains (raise) or the
+	// header text clips at the bottom (lower).
+	static int const aPopupHdrWrapW[4] = { 0, 0, 480, 560 }; // Small, Normal, Large, XL (0 = natural/no override)
+	setPopupHeaderWrap(aPopupHdrWrapW[iPopupFont]);
 }
 
 
@@ -2914,6 +3378,20 @@ void Civ4BeyondSwordMods::patchAirMissionFigureOpacity()
 	BystanderReactionPatch bystanderReactionPatch;
 	bystanderReactionPatch.apply();
 }
+
+// MOD - START - RI - Map-centering camera distance
+void Civ4BeyondSwordMods::patchCameraMaxDistance()
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	if (m_bCameraMaxDistancePatched)
+		return;
+	m_bCameraMaxDistancePatched = true;
+	CameraMaxDistanceFlipPatch patch;
+	patch.apply();
+}
+// MOD - END - RI - Map-centering camera distance
 
 
 void Civ4BeyondSwordMods::patchFlagArtKey()

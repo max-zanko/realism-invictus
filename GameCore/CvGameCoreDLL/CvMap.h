@@ -258,6 +258,9 @@ public:
 	CvArea* nextArea(int *pIterIdx, bool bRev=false);									// Exposed to Python
 
 	void recalculateAreas();																		// Exposed to Python
+	// MOD - START - RI - Barbarian Regional Art Styles
+	void updateBarbarianRegions();
+	// MOD - END - RI - Barbarian Regional Art Styles
 
 	void resetPathDistance();																		// Exposed to Python
 	int calculatePathDistance(CvPlot *pSource, CvPlot *pDest);	// Exposed to Python

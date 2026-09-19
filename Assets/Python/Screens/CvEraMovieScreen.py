@@ -6,6 +6,7 @@ import CvUtil
 import ScreenInput
 import CvScreenEnums
 import string
+import RIUIScale
 
 PyPlayer = PyHelpers.PyPlayer
 PyInfo = PyHelpers.PyInfo
@@ -21,9 +22,9 @@ class CvEraMovieScreen:
 		
 		# K-Mod note: I've taken out all reference to X_SCREEN and Y_SCREEN, and instead set it up to be automatically centered. (I haven't left the old code in. I've just deleted it.)
 		self.SCREEN_W = 775
-		self.SCREEN_H = 720  # old 660
+		self.SCREEN_H = 720 + RIUIScale.scaleUp(10) - 10  # old 660
 		
-		self.TITLE_Y = 20
+		self.TITLE_Y = 35 - RIUIScale.scaleUp(15)
 		
 		self.GRAPHIC_X = 27
 		self.GRAPHIC_Y = 50
@@ -33,12 +34,12 @@ class CvEraMovieScreen:
 		self.EXIT_X = self.SCREEN_W / 2 - 50
 		self.EXIT_Y = self.SCREEN_H - 50
 		self.EXIT_W = 120
-		self.EXIT_H = 30
+		self.EXIT_H = RIUIScale.scaleUp(30)
 		
 		self.EFFECTS_X = 27
 		self.EFFECTS_Y = self.GRAPHIC_Y + self.GRAPHIC_H + 7
 		self.EFFECTS_W = 720
-		self.EFFECTS_H = self.EXIT_Y - self.EFFECTS_Y - 7
+		self.EFFECTS_H = self.EXIT_Y - self.EFFECTS_Y - 17 + RIUIScale.scaleUp(10)
 		
 		if (CyInterface().noTechSplash()):
 			return 0

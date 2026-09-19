@@ -63,6 +63,12 @@ protected:
 
 	int m_iAutomatedAbortTurn;
 
+	// MOD - START - RI - Trapped Ship
+	int m_iTrappedSinceTurn;
+	int m_iTrappedLastTurn;
+	bool AI_trappedShip();
+	// MOD - END - RI - Trapped Ship
+
 	bool AI_considerDOW(CvPlot* pPlot); // K-Mod
 	bool AI_considerPathDOW(CvPlot* pPlot, int iFlags); // K-Mod
 
@@ -152,6 +158,7 @@ protected:
 	bool AI_guardCityBestDefender();
 	bool AI_guardCityOnlyDefender(); // K-Mod
 	bool AI_guardCityMinDefender(bool bSearch = true);
+	bool AI_joinWaitingSettler(); // MOD - RI - Settler Escort
 	bool AI_guardCity(bool bLeave = false, bool bSearch = false, int iMaxPath = MAX_INT, int iFlags = 0);
 	bool AI_guardCityAirlift();
 	bool AI_guardCoast(bool bPrimaryOnly = false, int iFlags = 0, int iMaxPath = -1); // K-Mod

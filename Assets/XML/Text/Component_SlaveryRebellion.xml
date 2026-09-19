@@ -31,4 +31,49 @@
 		<English>Slaves in your empire are free!</English>
 		<German>Die Sklaven Ihres Imperiums sind frei!</German>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SLAVE_CAPTURE_CHANCE</Tag>
+		<English>[ICON_BULLET]%d1%% chance of capturing a [COLOR_UNIT_TEXT]%s2[COLOR_REVERT] in combat</English>
+		<German>[ICON_BULLET]%d1%% Chance, im Kampf einen [COLOR_UNIT_TEXT]%s2[COLOR_REVERT] zu fangen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_SLAVE_REBELLION_CHANCE</Tag>
+		<English>[ICON_BULLET]%s1%% chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn per city</English>
+		<German>[ICON_BULLET]%s1%% Chance auf einen [COLOR_NEGATIVE_TEXT]Sklavenaufstand[COLOR_REVERT] pro Runde pro Stadt</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_PEASANT_REBELLION</Tag>
+		<English>[ICON_BULLET]Some buildings cause [COLOR_NEGATIVE_TEXT]peasant rebellions[COLOR_REVERT]</English>
+		<German>[ICON_BULLET]Manche Geb&#228;ude verursachen [COLOR_NEGATIVE_TEXT]Bauernaufst&#228;nde[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SLAVE_REBELLION_CHANCE</Tag>
+		<English>[ICON_BULLET]%s1%% chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT] per turn</English>
+		<German>[ICON_BULLET]%s1%% Wahrscheinlichkeit eines [COLOR_NEGATIVE_TEXT]Sklavenaufstands[COLOR_REVERT] pro Runde</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SLAVE_REBELLION_MODIFIER</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% chance of [COLOR_NEGATIVE_TEXT]slave rebellion[COLOR_REVERT]</English>
+		<German>[ICON_BULLET]%D1_Mod%% Wahrscheinlichkeit eines [COLOR_NEGATIVE_TEXT]Sklavenaufstands[COLOR_REVERT]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PEASANT_REBELLION_CHANCE</Tag>
+		<English>[ICON_BULLET]%s1%% chance of [COLOR_NEGATIVE_TEXT]peasant rebellion[COLOR_REVERT] per turn</English>
+		<German>[ICON_BULLET]%s1%% Wahrscheinlichkeit eines [COLOR_NEGATIVE_TEXT]Bauernaufstands[COLOR_REVERT] pro Runde</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SLAVE_CAPTURE_MODIFIER</Tag>
+		<English>[ICON_BULLET]%D1_Mod%% chance of capturing a [COLOR_UNIT_TEXT]Slave[COLOR_REVERT] in combat</English>
+		<German>[ICON_BULLET]%D1_Mod%% Chance, im Kampf einen [COLOR_UNIT_TEXT]Sklaven[COLOR_REVERT] zu fangen</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SLAVE_CAPTURE_UNIT</Tag>
+		<English>[ICON_BULLET]Every %d1 [COLOR_UNIT_TEXT]Slaves[COLOR_REVERT] captured spawn a [COLOR_UNIT_TEXT]%s2[COLOR_REVERT] here (including retroactively, at least 1)</English>
+		<German>[ICON_BULLET]Alle %d1 gefangenen [COLOR_UNIT_TEXT]Sklaven[COLOR_REVERT] bringen hier einen [COLOR_UNIT_TEXT]%s2[COLOR_REVERT] hervor (auch r&#252;ckwirkend, mindestens 1)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FREED_UNIT_CLASS</Tag>
+		<English>[ICON_BULLET]Becomes a [COLOR_UNIT_TEXT]%s1[COLOR_REVERT] when freed</English>
+		<German>[ICON_BULLET]Wird bei Freilassung zu einem [COLOR_UNIT_TEXT]%s1[COLOR_REVERT]</German>
+	</TEXT>
 </Civ4GameText>

@@ -2611,79 +2611,22 @@ void CyPlayer::calculateRevModifierWarExhaustion()
 }
 // MOD - END - RI Revolution
 
-int CyPlayer::getSlaveAfrican() const
+// MOD - START - RI - Slavery in DLL
+int CyPlayer::getSlaveCount(int iStyle)
 {
-	return m_pPlayer ? (int) m_pPlayer->getSlaveAfrican() : 0;
+	if (m_pPlayer && iStyle >= NO_UNIT_ARTSTYLE && iStyle < GC.getNumUnitArtStyleTypeInfos())
+		return m_pPlayer->getSlaveCount(iStyle);
+	return 0;
 }
 
-void CyPlayer::incrementSlaveAfrican()
+void CyPlayer::changeSlaveCount(int iStyle, int iChange)
 {
-	if (m_pPlayer)
-		m_pPlayer->incrementSlaveAfrican();
+	if (m_pPlayer && iStyle >= NO_UNIT_ARTSTYLE && iStyle < GC.getNumUnitArtStyleTypeInfos())
+		m_pPlayer->changeSlaveCount(iStyle, iChange);
 }
 
-int CyPlayer::getSlaveAsian() const
+int CyPlayer::getTotalSlaveCount()
 {
-	return m_pPlayer ? (int) m_pPlayer->getSlaveAsian() : 0;
+	return m_pPlayer ? m_pPlayer->getTotalSlaveCount() : 0;
 }
-
-void CyPlayer::incrementSlaveAsian()
-{
-	if (m_pPlayer)
-		m_pPlayer->incrementSlaveAsian();
-}
-
-int CyPlayer::getSlaveEuropean() const
-{
-	return m_pPlayer ? (int) m_pPlayer->getSlaveEuropean() : 0;
-}
-
-void CyPlayer::incrementSlaveEuropean()
-{
-	if (m_pPlayer)
-		m_pPlayer->incrementSlaveEuropean();
-}
-
-int CyPlayer::getSlaveIndian() const
-{
-	return m_pPlayer ? (int) m_pPlayer->getSlaveIndian() : 0;
-}
-
-void CyPlayer::incrementSlaveIndian()
-{
-	if (m_pPlayer)
-		m_pPlayer->incrementSlaveIndian();
-}
-
-int CyPlayer::getSlaveMid() const
-{
-	return m_pPlayer ? (int) m_pPlayer->getSlaveMid() : 0;
-}
-
-void CyPlayer::incrementSlaveMid()
-{
-	if (m_pPlayer)
-		m_pPlayer->incrementSlaveMid();
-}
-
-int CyPlayer::getSlaveNewworld() const
-{
-	return m_pPlayer ? (int) m_pPlayer->getSlaveNewworld() : 0;
-}
-
-void CyPlayer::incrementSlaveNewworld()
-{
-	if (m_pPlayer)
-		m_pPlayer->incrementSlaveNewworld();
-}
-
-int CyPlayer::getSlaveSlavic() const
-{
-	return m_pPlayer ? (int) m_pPlayer->getSlaveSlavic() : 0;
-}
-
-void CyPlayer::incrementSlaveSlavic()
-{
-	if (m_pPlayer)
-		m_pPlayer->incrementSlaveSlavic();
-}
+// MOD - END - RI - Slavery in DLL

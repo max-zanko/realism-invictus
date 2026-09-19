@@ -164,4 +164,14 @@
 
 #define SERIALIZE_CVINFOS 0 // advc.003i
 
+// MOD - START - RI - Pedia model selection
+// "No unit art style is being forced". Distinct from NO_UNIT_ARTSTYLE (-1), which the
+// Civilopedia can force deliberately to show a unit's own art rather than a styled variant.
+// MOD - START - RI - Unit Art Style Override
+// Shared with the per-unit override (CvUnit::m_iForcedUnitArtStyle); lives here rather than
+// in CvGame.h so CvPlayer.h / CvUnit.h can use it as a default argument.
+// MOD - END - RI - Unit Art Style Override
+#define FORCED_UNIT_ARTSTYLE_NONE (-2)
+// MOD - END - RI - Pedia model selection
+
 #endif	// CVDEFINES_H

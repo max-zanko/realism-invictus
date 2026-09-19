@@ -4029,7 +4029,7 @@
 			<ArtDefineTag>ART_DEF_CIVILIZATION_MUGHAL</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_INDIA</ArtStyleType>
 			<!-- Note from Josh (2010-03-05): This probably needs to be changed to a new UNIT_ARTSTYLE_INDIA -->
-			<UnitArtStyleType>UNIT_ARTSTYLE_MIDDLE_EAST</UnitArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_INDIAN</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
 			<bAIPlayable>0</bAIPlayable>
 			<bDerivative>1</bDerivative>

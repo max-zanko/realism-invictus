@@ -1270,14 +1270,26 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 	}
 
 	iCurrMoves = ((pUnit->movesLeft() / GC.getMOVE_DENOMINATOR()) + (((pUnit->movesLeft() % GC.getMOVE_DENOMINATOR()) > 0) ? 1 : 0));
+	// MOD - START - RI - Unit panel actions label
+	CvWString szMoves;
 	if ((pUnit->baseMoves() == iCurrMoves) || (pUnit->getTeam() != GC.getGameINLINE().getActiveTeam()))
 	{
-		szTempBuffer.Format(L"%d%c", pUnit->baseMoves(), gDLL->getSymbolID(MOVES_CHAR));
+		szMoves.Format(L"%d", pUnit->baseMoves());
 	}
 	else
 	{
-		szTempBuffer.Format(L"%d/%d%c", iCurrMoves, pUnit->baseMoves(), gDLL->getSymbolID(MOVES_CHAR));
+		szMoves.Format(L"%d/%d", iCurrMoves, pUnit->baseMoves());
 	}
+	// Air and immobile units spend their moves on actions (missions), not on movement
+	if (pUnit->getDomainType() == DOMAIN_AIR || pUnit->getDomainType() == DOMAIN_IMMOBILE)
+	{
+		szTempBuffer = gDLL->getText("TXT_KEY_RI_UNIT_HELP_ACTIONS", szMoves.GetCString(), gDLL->getSymbolID(MOVES_CHAR));
+	}
+	else
+	{
+		szTempBuffer.Format(L"%s%c", szMoves.GetCString(), gDLL->getSymbolID(MOVES_CHAR));
+	}
+	// MOD - END - RI - Unit panel actions label
 	szString.append(szTempBuffer);
 
 	if (pUnit->airRange() > 0)
@@ -5313,7 +5325,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 /* original code
 			for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
 			{
-				szString.append(CvWString::format(L"\n %s = %d", GC.getCivicInfo((CivicTypes)iI).getDescription(), GET_PLAYER(pPlot->getOwner()).AI_civicValue((CivicTypes)iI)));			
+				szString.append(CvWString::format(L"\n %s = %d", GC.getCivicInfo((CivicTypes)iI).getDescription(), GET_PLAYER(pPlot->getOwner()).AI_civicValue((CivicTypes)iI, true))); // MOD - RI - Async Civic Value: hover text must not update caches			
 			}
 */
 			if( bShift && !bAlt)
@@ -5405,7 +5417,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			{
 				for (int iI = 0; iI < GC.getNumCivicInfos(); iI++)
 				{
-					szString.append(CvWString::format(L"\n %s = %d", GC.getCivicInfo((CivicTypes)iI).getDescription(), GET_PLAYER(pPlot->getOwner()).AI_civicValue((CivicTypes)iI)));			
+					szString.append(CvWString::format(L"\n %s = %d", GC.getCivicInfo((CivicTypes)iI).getDescription(), GET_PLAYER(pPlot->getOwner()).AI_civicValue((CivicTypes)iI, true))); // MOD - RI - Async Civic Value: hover text must not update caches			
 				}
 			}
 			else if( pPlot->headUnitNode() == NULL )
@@ -9217,6 +9229,38 @@ void CvGameTextMgr::parseDetrimentHelp(CvWStringBuffer &szBuffer, DetrimentTypes
 //	Parameters:		szHelpText -- the text to put it into
 //								civicInfo - what to parse
 //	Returns:			nothing
+// MOD - START - RI - Slavery in DLL
+// A chance in hundredths of a percent as a percentage string: 50 -> "0.5", 125 -> "1.25", with an optional sign.
+static CvWString formatHundredthsPercent(int iHundredths, bool bSign)
+{
+	int iAbs = abs(iHundredths);
+	CvWString szValue;
+	if ((iAbs % 100) == 0)
+	{
+		szValue = CvWString::format(L"%d", iAbs / 100);
+	}
+	else if ((iAbs % 10) == 0)
+	{
+		szValue = CvWString::format(L"%d.%d", iAbs / 100, (iAbs % 100) / 10);
+	}
+	else
+	{
+		szValue = CvWString::format(L"%d.%02d", iAbs / 100, iAbs % 100);
+	}
+
+	CvWString szResult;
+	if (iHundredths < 0)
+	{
+		szResult = L"-";
+	}
+	else if (bSign)
+	{
+		szResult = L"+";
+	}
+	szResult += szValue;
+	return szResult;
+}
+// MOD - END - RI - Slavery in DLL
 void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivic, bool bCivilopediaText, bool bPlayerContext, bool bSkipName)
 {
 	PROFILE_FUNC();
@@ -9404,6 +9448,28 @@ void CvGameTextMgr::parseCivicInfo(CvWStringBuffer &szHelpText, CivicTypes eCivi
 		szHelpText.append(NEWLINE);
 		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_FREE_XP", kCivic.getFreeExperience()));
 	}
+	// MOD - START - RI - Slavery in DLL
+	if (kCivic.getSlaveUnitClass() != NO_UNITCLASS && kCivic.getSlaveCaptureChance() != 0)
+	{
+		szHelpText.append(NEWLINE);
+		szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_SLAVE_CAPTURE_CHANCE", kCivic.getSlaveCaptureChance(), GC.getUnitClassInfo((UnitClassTypes) kCivic.getSlaveUnitClass()).getTextKeyWide()));
+	}
+
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_REBELLIONS))
+	{
+		if (kCivic.getSlaveUnitClass() != NO_UNITCLASS && kCivic.getSlaveRebellionChance() != 0)
+		{
+			szHelpText.append(NEWLINE);
+			szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_SLAVE_REBELLION_CHANCE", formatHundredthsPercent(kCivic.getSlaveRebellionChance(), false).GetCString()));
+		}
+
+		if (kCivic.isPeasantRebellion())
+		{
+			szHelpText.append(NEWLINE);
+			szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_PEASANT_REBELLION"));
+		}
+	}
+	// MOD - END - RI - Slavery in DLL
 
 	//	Worker speed modifier
 	if (kCivic.getWorkerSpeedModifier() != 0)
@@ -10954,7 +11020,19 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 			}
 		}
 
-		szTempBuffer.Format(L"%d%c", kUnit.getMoves(), gDLL->getSymbolID(MOVES_CHAR));
+		// MOD - START - RI - Unit panel actions label
+		// Air and immobile units spend their moves on actions (missions), not on movement
+		if (kUnit.getDomainType() == DOMAIN_AIR || kUnit.getDomainType() == DOMAIN_IMMOBILE)
+		{
+			CvWString szMoves;
+			szMoves.Format(L"%d", kUnit.getMoves());
+			szTempBuffer = gDLL->getText("TXT_KEY_RI_UNIT_HELP_ACTIONS", szMoves.GetCString(), gDLL->getSymbolID(MOVES_CHAR));
+		}
+		else
+		{
+			szTempBuffer.Format(L"%d%c", kUnit.getMoves(), gDLL->getSymbolID(MOVES_CHAR));
+		}
+		// MOD - END - RI - Unit panel actions label
 		szBuffer.append(szTempBuffer);
 
 		if (kUnit.getAirRange() > 0)
@@ -11374,6 +11452,13 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_WELFARE_DEATH"));
 	}
 	// MOD - END - RI - Slave welfare
+	// MOD - START - RI - Slavery in DLL
+	if (kUnit.getFreedUnitClass() != NO_UNITCLASS)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_FREED_UNIT_CLASS", GC.getUnitClassInfo((UnitClassTypes) kUnit.getFreedUnitClass()).getTextKeyWide()));
+	}
+	// MOD - END - RI - Slavery in DLL
 
 	iCount = 0;
 
@@ -13551,6 +13636,40 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FREE_XP_UNITS", kBuilding.getFreeExperience()));
 	}
+	// MOD - START - RI - Slavery in DLL
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_REBELLIONS))
+	{
+		if (kBuilding.getSlaveRebellionChance() != 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_SLAVE_REBELLION_CHANCE", formatHundredthsPercent(kBuilding.getSlaveRebellionChance(), true).GetCString()));
+		}
+
+		if (kBuilding.getSlaveRebellionModifier() != 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_SLAVE_REBELLION_MODIFIER", kBuilding.getSlaveRebellionModifier()));
+		}
+
+		if (kBuilding.getPeasantRebellionChance() != 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_PEASANT_REBELLION_CHANCE", formatHundredthsPercent(kBuilding.getPeasantRebellionChance(), false).GetCString()));
+		}
+	}
+
+	if (kBuilding.getSlaveCaptureModifier() != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_SLAVE_CAPTURE_MODIFIER", kBuilding.getSlaveCaptureModifier()));
+	}
+
+	if (kBuilding.getSlaveCaptureUnitClass() != NO_UNITCLASS && kBuilding.getSlaveCaptureUnitInterval() > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_SLAVE_CAPTURE_UNIT", kBuilding.getSlaveCaptureUnitInterval(), GC.getUnitClassInfo((UnitClassTypes) kBuilding.getSlaveCaptureUnitClass()).getTextKeyWide()));
+	}
+	// MOD - END - RI - Slavery in DLL
 
 	if (kBuilding.getGlobalFreeExperience() != 0)
 	{
@@ -19485,7 +19604,17 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 	// TODO: Consider re-instating human-to-human attitude display because its used to compute open borders commerce
 	if (kPlayer.isHuman())
 		return;
-	
+
+	// MOD - START - RI - Attitude Cache Consistency
+	// No attitude exists where AI_updateAttitudeCache stores 0 (pre-init, same player, dead, unmet). Debug mode
+	// lists unmet civs on the scoreboard; summing their terms here would disagree with the cache.
+	if (!g.isFinalInitialized() || ePlayer == eTargetPlayer || !kPlayer.isAlive() ||
+		!GET_PLAYER(eTargetPlayer).isAlive() || !kTeam.isHasMet(GET_PLAYER(eTargetPlayer).getTeam()))
+	{
+		return;
+	}
+	// MOD - END - RI - Attitude Cache Consistency
+
 	// advc.sha:
 	bool bSHowHiddenAttitude = (GC.getDefineINT("SHOW_HIDDEN_ATTITUDE") == 1 || g.isDebugMode());
 	bool bObscurePersonality = (g.isOption(GAMEOPTION_RANDOM_PERSONALITIES) && !g.isDebugMode());
@@ -19697,6 +19826,16 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 				szBreakdown.append(szTempBuffer);
 				iTotal += iAttitudeChange;
 			}
+			// MOD - START - RI - Bottom-Half Attitude
+			iAttitudeChange = kPlayer.AI_getBottomHalfAttitude(eTargetPlayer);
+			if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+			{
+				szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_BOTTOM_HALF", iAttitudeChange).GetCString());
+				szBreakdown.append(NEWLINE);
+				szBreakdown.append(szTempBuffer);
+				iTotal += iAttitudeChange;
+			}
+			// MOD - END - RI - Bottom-Half Attitude
 			if (!bObscurePersonality) // advc: Moved this check from CvPlayerAI
 			{
 				iAttitudeChange = kPlayer.AI_getRankDifferenceAttitude(eTargetPlayer);
@@ -19810,13 +19949,22 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 	if (!bConstCache && bSHowHiddenAttitude && !bObscurePersonality &&
 		iTotal != iTotalCached && !g.isNetworkMultiPlayer())
 	{
-		FAssertMsg(iTotal == iTotalCached, "Attitude cache out of date "
-				"(OK after loading a save created prior to v0.95 or Alt+Z)");
 		kPlayer.AI_updateAttitudeCache(eTargetPlayer);
+		// MOD - START - RI - Attitude Cache Consistency
+		// No assert here: this breakdown was summed with cached flags the refresh just recomputed (e.g. the rank-difference
+		// term), so it can legitimately differ from the fresh value. The rebuilt breakdown below is checked instead.
+		// MOD - END - RI - Attitude Cache Consistency
 		// Try again, this time without recursion. szBuffer hasn't been changed yet.
 		getAttitudeString(szBuffer, ePlayer, eTargetPlayer, true);
 		return;
 	}
+	// MOD - START - RI - Attitude Cache Consistency
+	// Second pass, rebuilt right after the refresh (bConstCache is only passed by the call above): a breakdown that still
+	// disagrees with the fresh cache means a term is missing or computed differently on one side
+	FAssertMsg(!bConstCache || !bSHowHiddenAttitude || bObscurePersonality || g.isNetworkMultiPlayer()
+			|| range(iTotal, -100, 100) == iTotalCached,
+			"Attitude breakdown doesn't match AI_updateAttitudeCache");
+	// MOD - END - RI - Attitude Cache Consistency
 	// Attitude string - append this to szBuffer before appending the breakdown
 	szBuffer.append(NEWLINE);
 	szBuffer.append(NEWLINE);
