@@ -748,6 +748,22 @@
 		<iDefineIntVal>3</iDefineIntVal> <!-- an aid promotion's collateral damage protection is divided by this when the AI estimates the promotion's strength value -->
 	</Define>
 	<Define>
+		<DefineName>FORT_ASSAULT_OVERWHELMING_RATIO</DefineName>
+		<iDefineIntVal>300</iDefineIntVal> <!-- AI_compareStacks ratio at which a stack without gunpowder may still storm a fort-defended plot, once the owner could field gunpowder attackers at all; 0 disables the override -->
+	</Define>
+	<Define>
+		<DefineName>AI_BONUS_UNIT_VALUE_PERCENT</DefineName>
+		<iDefineIntVal>150</iDefineIntVal> <!-- percent applied to the per-unit share of AI bonus value; 100 = K-Mod's original weight. Buildings, projects and routes are unaffected -->
+	</Define>
+	<Define>
+		<DefineName>AI_BONUS_UNIT_LEAP_MAX_PERCENT</DefineName>
+		<iDefineIntVal>300</iDefineIntVal> <!-- cap on how far above 100 percent a bonus-gated unit may score in AI bonus value when it beats the best unit the AI could field without that bonus -->
+	</Define>
+	<Define>
+		<DefineName>AI_BONUS_MILITARY_WAR_PERCENT</DefineName>
+		<iDefineIntVal>100</iDefineIntVal> <!-- extra percent on the combat-unit share of AI bonus value (and so on bonus-producing buildings) while the team has any war plan -->
+	</Define>
+	<Define>
 		<DefineName>SCORE_POPULATION_FACTOR</DefineName>
 		<!--Score you get if you have the 'maximum' population possible on the current map-->
 		<iDefineIntVal>5000</iDefineIntVal>
@@ -792,6 +808,16 @@
 		<DefineName>WAR_TENSION_SPOILS_PERCENT</DefineName>
 		<!-- Extra war-spoils valuation (percent) at full tension, tapering to 0 at zero tension. 0 disables this half. -->
 		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_ECONOMY_KNEE</DefineName>
+		<!-- Break-even gold slider (percent) above which the AI's eagerness to declare new wars falls off sharply: spoils are scaled 100 pct up to KNEE-30, down to 80 pct at KNEE, and to 0 at 100 pct break-even. -->
+		<iDefineIntVal>80</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>WAR_ECONOMY_COMMITTED_ALLOWANCE</DefineName>
+		<!-- Break-even points forgiven when re-judging a war we already have a plan for, so the cost of mobilising does not talk us out of it. -->
+		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - War Tension -->
 	<!-- MOD - START - RI - Alliance-bloc attitude penalty -->
@@ -901,4 +927,18 @@
 		<DefineTextVal>UNIT_GREAT_GENERAL_BARBARIAN_NEW_WORLD</DefineTextVal>
 	</Define>
 	<!-- MOD - END - RI - Barbarian Regional Art Styles -->
+	<!-- MOD - START - RI - Civ Progress Log -->
+	<Define>
+		<DefineName>CIV_PROGRESS_LOG_INTERVAL</DefineName>
+		<!-- Every this many turns, write a CSV snapshot of every civilization to CivProgress.log (0 = off). For comparing two runs of the same scenario. -->
+		<iDefineIntVal>100</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Civ Progress Log -->
+	<!-- MOD - START - RI - Barbarian Prey First -->
+	<Define>
+		<DefineName>BARB_PREY_WAR_HOLD_PERCENT</DefineName>
+		<!-- The AI rolls no new war on a civ while a barbarian city near one of its own, with no fort it cannot yet assault, is garrisoned by at most this percent of the AI's unit power on that landmass (0 = off). -->
+		<iDefineIntVal>20</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Barbarian Prey First -->
 </Civ4Defines>

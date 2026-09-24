@@ -13727,7 +13727,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=77, (Barbarian)
-		CityName=Tromso
+		CityName=Tromsø
 		CityPopulation=1
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARBARIAN_BUILDING_3
@@ -25133,7 +25133,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=18, (Boleslaw III)
-		CityName=Krakow
+		CityName=Kraków
 		CityPopulation=5
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
@@ -31201,7 +31201,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=19, (Andrew II)
-		CityName=Pecs
+		CityName=Pécs
 		CityPopulation=3
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_ARCHERY_RANGE

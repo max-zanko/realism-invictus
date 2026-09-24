@@ -15630,7 +15630,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=1, (Karl X Gustav)
-		CityName=Ostersund
+		CityName=Östersund
 		CityPopulation=1
 		BuildingType=BUILDING_SMOKEHOUSE
 		BuildingType=BUILDING_WELL
@@ -16929,7 +16929,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=6, (Ferdinand III)
-		CityName=Brunn
+		CityName=Brünn
 		CityPopulation=5
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_BARRACKS
@@ -18560,7 +18560,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=10, (Mehmed IV)
-		CityName=Pecs
+		CityName=Pécs
 		CityPopulation=4
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_STABLE
@@ -23245,7 +23245,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=1, (Karl X Gustav)
-		CityName=Uleaborg
+		CityName=Uleåborg
 		CityPopulation=1
 		BuildingType=BUILDING_WELL
 		BuildingType=BUILDING_DOCK
@@ -23560,7 +23560,7 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=13, (George II Rakoczy)
-		CityName=Gyulafehervar
+		CityName=Gyulafehérvár
 		CityPopulation=4
 		BuildingType=BUILDING_WALLS
 		BuildingType=BUILDING_HUNGARY_VEGVAR

@@ -2505,6 +2505,23 @@
 		<English>Tribal Games</English>
 		<German>Stammesarena</German>
 	</TEXT>
+	<!-- MOD - START - RI - Barbarian Culture -->
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ANCESTRAL_GROUNDS</Tag>
+		<English>Ancestral Grounds</English>
+		<German>Ahnenst&#228;tte</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ANCESTRAL_GROUNDS_PEDIA</Tag>
+		<English>The burial places, shrines and gathering grounds of a people who have lived on this land for generations. Their hold on it runs deeper than any border, and a newcomer's influence does not easily displace it. The Ancestral Grounds exist only where a scenario places them, and are lost when the city changes hands.</English>
+		<German>Die Grabst&#228;tten, Schreine und Versammlungspl&#228;tze eines Volkes, das seit Generationen auf diesem Land lebt. Seine Bindung daran reicht tiefer als jede Grenze, und der Einfluss von Neuank&#246;mmlingen verdr&#228;ngt sie nicht so leicht. Ahnenst&#228;tten gibt es nur dort, wo ein Szenario sie platziert, und sie gehen verloren, wenn die Stadt den Besitzer wechselt.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ANCESTRAL_GROUNDS_STRATEGY</Tag>
+		<English>Gives a long-settled barbarian city the culture to hold its own tile against the influence of its neighbours. Cannot be built; destroyed when the city is captured.</English>
+		<German>Gibt einer lange besiedelten Barbarenstadt die Kultur, um ihr eigenes Feld gegen den Einfluss ihrer Nachbarn zu halten. Kann nicht gebaut werden; wird bei der Eroberung der Stadt zerst&#246;rt.</German>
+	</TEXT>
+	<!-- MOD - END - RI - Barbarian Culture -->
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LIGHTHOUSE_BARBARIAN</Tag>
 		<English>Pirate Cove</English>

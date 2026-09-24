@@ -2846,6 +2846,19 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 
 	pCityPlot = pOldCity->plot();
 
+	// MOD - START - RI - Barbarian Prey First
+	// TEMP logging: every barbarian city a civ takes
+	if (pOldCity->getOwnerINLINE() == BARBARIAN_PLAYER && !isBarbarian())
+	{
+		char szLog[512];
+		sprintf(szLog, "capture: turn %d, %S%s took %S at (%d,%d)%s; era %d",
+			GC.getGameINLINE().getGameTurn(), getCivilizationDescription(0), isHuman() ? " (human)" : "",
+			pOldCity->getName().GetCString(), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(),
+			bConquest ? "" : " (not by conquest)", getCurrentEra());
+		gDLL->logMsg("BarbPrey.log", szLog);
+	}
+	// MOD - END - RI - Barbarian Prey First
+
 
 	pUnitNode = pCityPlot->headUnitNode();
 

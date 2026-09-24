@@ -1278,6 +1278,9 @@ public:
 	void setCombat(int iNum);				// Exposed to Python
 	int getCombatLimit() const;				// Exposed to Python
 	int getAirCombat() const;				// Exposed to Python
+	// MOD - START - RI - Aid Strength Modifier
+	int getAidStrengthModifier() const; // Exposed to Python
+	// MOD - END - RI - Aid Strength Modifier
 	int getAirCombatLimit() const;				// Exposed to Python
 	int getXPValueAttack() const;				// Exposed to Python
 	int getXPValueDefense() const;				// Exposed to Python
@@ -1580,6 +1583,9 @@ protected:
 	int m_iCombat;
 	int m_iCombatLimit;
 	int m_iAirCombat;
+	// MOD - START - RI - Aid Strength Modifier
+	int m_iAidStrengthModifier;
+	// MOD - END - RI - Aid Strength Modifier
 	int m_iAirCombatLimit;
 	int m_iXPValueAttack;
 	int m_iXPValueDefense;

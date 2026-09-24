@@ -210,6 +210,9 @@ protected:
 	bool AI_bombardCity();
 	bool AI_cityAttack(int iRange, int iOddsThreshold, int iFlags = 0, bool bFollow = false);
 	bool AI_anyAttack(int iRange, int iOddsThreshold, int iFlags = 0, int iMinStack = 0, bool bAllowCities = true, bool bFollow = false);
+	// MOD - START - RI - Fort Assault Restraint
+	bool AI_mayAssaultFortWithGroup(const CvPlot* pPlot) const;
+	// MOD - END - RI - Fort Assault Restraint
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/

@@ -11233,6 +11233,14 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_PROVIDES_AID", szTempBuffer.GetCString()));
+
+		// MOD - START - RI - Aid Strength Modifier
+		if (kUnit.getAidStrengthModifier() != 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_AID_STRENGTH_MODIFIER", kUnit.getAidStrengthModifier()));
+		}
+		// MOD - END - RI - Aid Strength Modifier
 	}
 	// MOD - END - Aid
 
@@ -22134,7 +22142,11 @@ void CvGameTextMgr::setVassalRevoltHelp(CvWStringBuffer& szBuffer, TeamTypes eMa
 
 	if (GC.getDefineINT("VASSAL_REVOLT_MASTER_LOSSES_FACTOR") > 0 && kVassal.getMasterPower() > 0)
 	{
-		szBuffer.append(gDLL->getText("TXT_KEY_MISC_MASTER_AREA_LOSS", (iMasterLand * 100) / kVassal.getMasterPower(), GC.getDefineINT("VASSAL_REVOLT_MASTER_LOSSES_FACTOR")));
+		// MOD - START - RI - Master land loss tooltip
+		// Match CvTeam::canVassalRevolt: MasterPower and the revolt check both use getTotalLand()
+		// (own land + half of each vassal's land); iMasterLand excludes vassals and understates the ratio.
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_MASTER_AREA_LOSS", (kMaster.getTotalLand() * 100) / kVassal.getMasterPower(), GC.getDefineINT("VASSAL_REVOLT_MASTER_LOSSES_FACTOR")));
+		// MOD - END - RI - Master land loss tooltip
 	}
 
 	// MOD - START - RI - Vassal commitment

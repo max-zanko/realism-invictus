@@ -369,6 +369,9 @@ void CyInfoPythonInterface1()
 		.def("setCombat", &CvUnitInfo::setCombat, "void (int)")
 		.def("getCombatLimit", &CvUnitInfo::getCombatLimit, "int ()")
 		.def("getAirCombat", &CvUnitInfo::getAirCombat, "int ()")
+		// MOD - START - RI - Aid Strength Modifier
+		.def("getAidStrengthModifier", &CvUnitInfo::getAidStrengthModifier, "int ()")
+		// MOD - END - RI - Aid Strength Modifier
 		.def("getAirCombatLimit", &CvUnitInfo::getAirCombatLimit, "int ()")
 		.def("getXPValueAttack", &CvUnitInfo::getXPValueAttack, "int ()")
 		.def("getXPValueDefense", &CvUnitInfo::getXPValueDefense, "int ()")

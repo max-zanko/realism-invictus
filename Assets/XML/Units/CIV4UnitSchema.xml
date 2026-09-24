@@ -112,6 +112,9 @@
 		<element type="DetrimentType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<!-- MOD - END - RI - Detriment immunity -->
+	<!-- MOD - START - RI - Aid Strength Modifier -->
+	<ElementType name="iAidStrengthModifier" content="textOnly" dt:type="int"/>
+	<!-- MOD - END - RI - Aid Strength Modifier -->
 	<!-- MOD - START - Unit Roles -->
 	<ElementType name="UnitRoleInfo" content="eltOnly">
 		<element type="Type"/>
@@ -681,6 +684,9 @@
 		<!-- MOD - START - RI - Detriment immunity -->
 		<element type="DetrimentImmunities" minOccurs="0"/>
 		<!-- MOD - END - RI - Detriment immunity -->
+		<!-- MOD - START - RI - Aid Strength Modifier -->
+		<element type="iAidStrengthModifier" minOccurs="0"/>
+		<!-- MOD - END - RI - Aid Strength Modifier -->
 		<element type="Domain"/>
 		<element type="DefaultUnitAI"/>
 		<element type="Invisible"/>

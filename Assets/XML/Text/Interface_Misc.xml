@@ -1467,4 +1467,17 @@
 		<Spanish>Acciones: %d1_Num</Spanish>
 	</TEXT>
 	<!-- MOD - END - RI - Unit panel actions label -->
+	<!-- MOD - START - RI - Message Bullet Spacing -->
+	<!-- The EXE posts this event message itself, bypassing the DLL/Python addMessage wrappers, so the -->
+	<!-- leading space that keeps the message bullet off the text is added here instead. It must be -->
+	<!-- [SPACE]: the text loader trims plain leading whitespace. -->
+	<TEXT>
+		<Tag>TXT_KEY_AUTOSAVING</Tag>
+		<English>[SPACE]Autosaving...</English>
+		<French>[SPACE]Sauvegarde automatique...</French>
+		<German>[SPACE]Automatisches Speichern ...</German>
+		<Italian>[SPACE]Salvataggio automatico...</Italian>
+		<Spanish>[SPACE]Guardado autom&#225;tico...</Spanish>
+	</TEXT>
+	<!-- MOD - END - RI - Message Bullet Spacing -->
 </Civ4GameText>

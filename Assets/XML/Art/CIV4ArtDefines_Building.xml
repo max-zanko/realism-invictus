@@ -4554,7 +4554,7 @@
 			<LSystem>LSYSTEM_2x2</LSystem>
 			<bAnimated>1</bAnimated>
 			<fScale>12.0</fScale>
-			<fInterfaceScale>1.5</fInterfaceScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Minor council/DraugaLibrary.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/storytelling2.dds</Button>

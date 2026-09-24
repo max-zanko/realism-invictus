@@ -78,9 +78,23 @@ public:
 	virtual CLLNode<IDInfo>* nextSelectedCitiesNode(CLLNode<IDInfo>* pNode) = 0;
 	virtual CLLNode<IDInfo>* headSelectedCitiesNode() = 0;
 
-	virtual void addMessage(PlayerTypes ePlayer, bool bForce, int iLength, CvWString szString, LPCTSTR pszSound = NULL,
+	// MOD - START - RI - Message Bullet Spacing
+	// The EXE draws a bullet directly in front of each event message with no gap. Every DLL message
+	// goes through the non-virtual addMessage below, which prepends a space. The EXE calls the vtable
+	// slot, not the name, so renaming the pure virtual leaves the binary interface unchanged.
+	// Python's CyInterface().addMessage is bound in the EXE and is handled by MessageSpacing.py instead.
+	virtual void addMessageExe(PlayerTypes ePlayer, bool bForce, int iLength, CvWString szString, LPCTSTR pszSound = NULL,
 		InterfaceMessageTypes eType = MESSAGE_TYPE_INFO, LPCSTR pszIcon = NULL, ColorTypes eFlashColor = NO_COLOR,
 		int iFlashX = -1, int iFlashY = -1, bool bShowOffScreenArrows = false, bool bShowOnScreenArrows = false) = 0;
+	inline void addMessage(PlayerTypes ePlayer, bool bForce, int iLength, CvWString szString, LPCTSTR pszSound = NULL,
+		InterfaceMessageTypes eType = MESSAGE_TYPE_INFO, LPCSTR pszIcon = NULL, ColorTypes eFlashColor = NO_COLOR,
+		int iFlashX = -1, int iFlashY = -1, bool bShowOffScreenArrows = false, bool bShowOnScreenArrows = false)
+	{
+		if (!szString.empty() && szString[0] != L' ')
+			szString.insert(0, L" ");
+		addMessageExe(ePlayer, bForce, iLength, szString, pszSound, eType, pszIcon, eFlashColor, iFlashX, iFlashY, bShowOffScreenArrows, bShowOnScreenArrows);
+	}
+	// MOD - END - RI - Message Bullet Spacing
 	// K-Mod - block messages from being send to AI players. (because the game doesn't ever clear AI messages)
 	inline void addHumanMessage(PlayerTypes ePlayer, bool bForce, int iLength, CvWString szString, LPCTSTR pszSound = NULL,
 		InterfaceMessageTypes eType = MESSAGE_TYPE_INFO, LPCSTR pszIcon = NULL, ColorTypes eFlashColor = NO_COLOR,

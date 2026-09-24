@@ -1654,6 +1654,27 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, bool bVisible)
 }
 
 
+// MOD - START - RI - Fort Assault Restraint
+// TEMP measurement: every combat a fort defends in
+static void logFortCombat(const CvUnit* pAttacker, const CvUnit* pDefender, bool bAttackerWon)
+{
+	if (!pDefender->isFort())
+	{
+		return;
+	}
+
+	const CvPlayerAI& kAttacker = GET_PLAYER(pAttacker->getOwnerINLINE());
+	const UnitCombatTypes eCombat = pAttacker->getUnitCombatType();
+	char szLog[512];
+	sprintf(szLog, "combat: turn %d, %S%s %s (%s) %s the fort of %S at (%d,%d); attacker era %d, can build gunpowder %d",
+		GC.getGameINLINE().getGameTurn(), kAttacker.getCivilizationDescription(0), kAttacker.isHuman() ? " (human)" : "",
+		pAttacker->getUnitInfo().getType(), (eCombat != NO_UNITCOMBAT) ? GC.getUnitCombatInfo(eCombat).getType() : "NONE",
+		bAttackerWon ? "BEAT" : "lost to", GET_PLAYER(pDefender->getOwnerINLINE()).getCivilizationDescription(0),
+		pDefender->getX_INLINE(), pDefender->getY_INLINE(), kAttacker.getCurrentEra(), kAttacker.AI_canAssaultForts() ? 1 : 0);
+	gDLL->logMsg("FortAssault.log", szLog);
+}
+// MOD - END - RI - Fort Assault Restraint
+
 void CvUnit::updateCombat(bool bQuick)
 {
 	CvWString szBuffer;
@@ -1916,6 +1937,9 @@ void CvUnit::updateCombat(bool bQuick)
 			// MOD - START - RI - Slavery in DLL
 			GET_PLAYER(pDefender->getOwnerINLINE()).doSlaveCapture(pDefender, this);
 			// MOD - END - RI - Slavery in DLL
+			// MOD - START - RI - Fort Assault Restraint
+			logFortCombat(this, pDefender, false);
+			// MOD - END - RI - Fort Assault Restraint
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(pDefender, this);
@@ -1976,6 +2000,9 @@ void CvUnit::updateCombat(bool bQuick)
 			// MOD - START - RI - Slavery in DLL
 			GET_PLAYER(getOwnerINLINE()).doSlaveCapture(this, pDefender);
 			// MOD - END - RI - Slavery in DLL
+			// MOD - START - RI - Fort Assault Restraint
+			logFortCombat(this, pDefender, true);
+			// MOD - END - RI - Fort Assault Restraint
 
 			// report event to Python, along with some other key state
 			CvEventReporter::getInstance().combatResult(this, pDefender);
@@ -3245,8 +3272,54 @@ bool CvUnit::canMoveOrAttackInto(const CvPlot* pPlot, bool bDeclareWar,
 }*/
 
 
+// MOD - START - RI - Fort Assault Restraint
+// TEMP measurement: every attack on a fort plot, with what sent the unit there. The group's head mission and mission
+// AI name the AI routine behind the attack; a mission target other than the fort's plot means the fort was in the way.
+static void logFortAttack(CvUnit* pAttacker, const CvPlot* pPlot)
+{
+	const CvPlayerAI& kAttacker = GET_PLAYER(pAttacker->getOwnerINLINE());
+	if (!kAttacker.AI_isFortDefendedPlot(pPlot))
+	{
+		return;
+	}
+
+	CvSelectionGroup* pGroup = pAttacker->getGroup();
+	CvWString szUnitAI;
+	getUnitAIString(szUnitAI, pAttacker->AI_getUnitAIType());
+	CvWString szMissionAI;
+	getMissionAIString(szMissionAI, pGroup->AI_getMissionAIType());
+	const CvPlot* pMissionAIPlot = pGroup->AI_getMissionAIPlot();
+
+	char szMission[160];
+	CLLNode<MissionData>* pMissionNode = pGroup->headMissionQueueNode();
+	if (pMissionNode != NULL)
+	{
+		sprintf(szMission, "%s to (%d,%d) flags 0x%x", GC.getMissionInfo(pMissionNode->m_data.eMissionType).getType(),
+			pMissionNode->m_data.iData1, pMissionNode->m_data.iData2, pMissionNode->m_data.iFlags);
+	}
+	else
+	{
+		sprintf(szMission, "none");
+	}
+
+	char szLog[768];
+	sprintf(szLog, "attack: turn %d, %S%s %s [%S] in a group of %d attacks the fort at (%d,%d)%s; mission %s; mission AI %S at (%d,%d); group gunpowder %d, can build gunpowder %d",
+		GC.getGameINLINE().getGameTurn(), kAttacker.getCivilizationDescription(0), kAttacker.isHuman() ? " (human)" : "",
+		pAttacker->getUnitInfo().getType(), szUnitAI.GetCString(), pGroup->getNumUnits(),
+		pPlot->getX_INLINE(), pPlot->getY_INLINE(), pPlot->isCity() ? " (city)" : "",
+		szMission, szMissionAI.GetCString(),
+		pMissionAIPlot != NULL ? pMissionAIPlot->getX_INLINE() : -1, pMissionAIPlot != NULL ? pMissionAIPlot->getY_INLINE() : -1,
+		kAttacker.AI_groupHasGunpowderAttacker(pGroup) ? 1 : 0, kAttacker.AI_canAssaultForts() ? 1 : 0);
+	gDLL->logMsg("FortAssault.log", szLog);
+}
+// MOD - END - RI - Fort Assault Restraint
+
 void CvUnit::attack(CvPlot* pPlot, bool bQuick)
 {
+	// MOD - START - RI - Fort Assault Restraint
+	logFortAttack(this, pPlot); // TEMP
+	// MOD - END - RI - Fort Assault Restraint
+
 	/**
 	*** Note: this assertion could fail in certain situations involving sea-patrol - Karadoc
 	**/
@@ -9452,7 +9525,13 @@ void CvUnit::setBaseCombatStr(int iCombat)
 	int iChange = iCombat - m_iBaseCombat;
 	if (iChange != 0)
 	{
+		// MOD - START - RI - Aid Strength Modifier
+		int iAidChange = -getAidContribution(AIDSTYLE_RELATIVE_STRENGTH);
+		// MOD - END - RI - Aid Strength Modifier
 		m_iBaseCombat = iCombat;
+		// MOD - START - RI - Aid Strength Modifier
+		iAidChange += getAidContribution(AIDSTYLE_RELATIVE_STRENGTH);
+		// MOD - END - RI - Aid Strength Modifier
 		CvPlot* pPlot = plot();
 
 		if (pPlot != NULL)
@@ -9469,7 +9548,9 @@ void CvUnit::setBaseCombatStr(int iCombat)
 					const CvAidInfo& kAidInfo = GC.getAidInfo(eLoopAid);
 					if (kAidInfo.getAidStyleType() == AIDSTYLE_RELATIVE_STRENGTH)
 					{
-						pPlot->changeAidSuppliedFromPlot(eTeam, eLoopAid, iChange);
+						// MOD - START - RI - Aid Strength Modifier (was iChange)
+						pPlot->changeAidSuppliedFromPlot(eTeam, eLoopAid, iAidChange);
+						// MOD - END - RI - Aid Strength Modifier
 					}
 				}
 			}
@@ -13912,7 +13993,10 @@ int CvUnit::getAidContribution(AidStyleTypes eAidStyle) const
 		case AIDSTYLE_FIXED:
 			return 1;
 		case AIDSTYLE_RELATIVE_STRENGTH:
-			return baseCombatStr();
+			// MOD - START - RI - Aid Strength Modifier
+			// Strength counted towards the plot's aid pool; scaled by the unit's iAidStrengthModifier
+			return std::max(0, baseCombatStr() * (100 + getUnitInfo().getAidStrengthModifier()) / 100);
+			// MOD - END - RI - Aid Strength Modifier
 		default:
 			FAssert(false);
 			return 0;

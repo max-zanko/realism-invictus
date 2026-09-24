@@ -25234,12 +25234,12 @@
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_EGYPT_V1</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SPEARMAN_EGYPT_MED</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SPEARMAN_EGYPT_MED1</MiddleArtDefineTag>
 				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_EGYPT_V2</EarlyArtDefineTag>
-					<MiddleArtDefineTag>ART_DEF_UNIT_SPEARMAN_EGYPT_MED</MiddleArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SPEARMAN_EGYPT_MED2</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
@@ -86411,9 +86411,17 @@
 				<iMeleeWaveSize>3</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
-					<iRequired>3</iRequired>
+					<iRequired>1</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_MACEMAN_PERSIA</EarlyArtDefineTag>
 				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_MACEMAN_PERSIA1</EarlyArtDefineTag>
+				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_MACEMAN_PERSIA2</EarlyArtDefineTag>
+				</UnitMeshGroup>				
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>
 			<HotKey/>

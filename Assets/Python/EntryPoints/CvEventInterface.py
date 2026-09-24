@@ -14,6 +14,7 @@
 # GJD modifications start here
 # **********************************
 
+import MessageSpacing  # MOD - RI - Message Bullet Spacing: wraps CyInterface.addMessage
 import BugEventManager
 
 eventManager = BugEventManager.BugEventManager()

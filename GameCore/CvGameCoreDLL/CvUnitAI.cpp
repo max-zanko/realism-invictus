@@ -17483,6 +17483,16 @@ CvCity* CvUnitAI::AI_pickTargetCity(int iFlags, int iMaxPathTurns, bool bHuntBar
 			int iLoop;
 			for (CvCity* pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
 			{
+				// MOD - START - RI - Fort Assault Restraint
+				// A fort-defended city is no target until we could field gunpowder attackers at all. The test is on the
+				// PLAYER, not on this group: gating target choice on the group's own composition deadlocked the AI - a
+				// siege/melee stack could not pick the city, so it never marched there and no gun unit ever joined it.
+				// Whether this particular stack may storm it is decided at the attack (AI_mayAssaultFortWithGroup).
+				if (!kOwner.AI_mayAssaultFortPlot(pLoopCity->plot(), true))
+				{
+					continue;
+				}
+				// MOD - END - RI - Fort Assault Restraint
 				if (AI_plotValid(pLoopCity->plot()) && (pLoopCity->area() == area()))
 				{
 					if (AI_potentialEnemy(GET_PLAYER((PlayerTypes)iI).getTeam(), pLoopCity->plot()))
@@ -18369,6 +18379,12 @@ bool CvUnitAI::AI_cityAttack(int iRange, int iOddsThreshold, int iFlags, bool bF
 				{
 					if (pLoopPlot->isCity() && (bDeclareWar ? AI_potentialEnemy(pLoopPlot->getTeam(), pLoopPlot) : isEnemy(pLoopPlot->getTeam(), pLoopPlot)))
 					{
+						// MOD - START - RI - Fort Assault Restraint
+						if (!AI_mayAssaultFortWithGroup(pLoopPlot))
+						{
+							continue;
+						}
+						// MOD - END - RI - Fort Assault Restraint
 						int iPathTurns;
 						if (!atPlot(pLoopPlot) && (bFollow ? canMoveOrAttackInto(pLoopPlot, bDeclareWar) : generatePath(pLoopPlot, iFlags, true, &iPathTurns, iRange)))
 						{
@@ -18421,6 +18437,34 @@ bool CvUnitAI::AI_cityAttack(int iRange, int iOddsThreshold, int iFlags, bool bF
 // Returns true if a mission was pushed...
 // This function has been been writen for K-Mod. (it started getting messy, so I deleted most of the old code)
 // bFollow implies AI_follow conditions - ie. not everyone in the group can move, and this unit might not be the group leader.
+// MOD - START - RI - Fort Assault Restraint
+// May THIS group attack pPlot? Normally a fort-defended plot needs a gunpowder attacker in the group, but a stack that
+// overwhelms the defenders (FORT_ASSAULT_OVERWHELMING_RATIO) may storm it without one, so a gathered force is never
+// stuck waiting for a gun unit that does not come. Both are moot before the owner can field gunpowder attackers at all.
+bool CvUnitAI::AI_mayAssaultFortWithGroup(const CvPlot* pPlot) const
+{
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	if (kOwner.AI_mayAssaultFortPlot(pPlot, kOwner.AI_groupHasGunpowderAttacker(getGroup())))
+	{
+		return true;
+	}
+
+	if (!kOwner.AI_canAssaultForts())
+	{
+		return false;
+	}
+
+	const int iRatio = GC.getDefineINT("FORT_ASSAULT_OVERWHELMING_RATIO");
+	if (iRatio <= 0)
+	{
+		return false;
+	}
+
+	return getGroup()->AI_compareStacks(pPlot, true) >= iRatio;
+}
+// MOD - END - RI - Fort Assault Restraint
+
 bool CvUnitAI::AI_anyAttack(int iRange, int iOddsThreshold, int iFlags, int iMinStack, bool bAllowCities, bool bFollow)
 {
 	PROFILE_FUNC();
@@ -18451,6 +18495,11 @@ bool CvUnitAI::AI_anyAttack(int iRange, int iOddsThreshold, int iFlags, int iMin
 
 			if (!bAllowCities && pLoopPlot->isCity())
 				continue;
+
+			// MOD - START - RI - Fort Assault Restraint
+			if (!AI_mayAssaultFortWithGroup(pLoopPlot))
+				continue;
+			// MOD - END - RI - Fort Assault Restraint
 
 			if (bDeclareWar
 				? !pLoopPlot->isVisiblePotentialEnemyUnit(getOwnerINLINE()) && !(pLoopPlot->isCity() && AI_potentialEnemy(pLoopPlot->getPlotCity()->getTeam(), pLoopPlot))
@@ -20323,6 +20372,11 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 	int iFlags = MOVE_AVOID_ENEMY_WEIGHT_3 | MOVE_DECLARE_WAR; // K-Mod
 	int iCargo = getGroup()->getCargo();
 	FAssert(iCargo > 0);
+
+	// MOD - START - RI - Fort Assault Restraint
+	// Which owners' land is worth landing on at all (per owner+area, since the test walks their whole city list)
+	std::map<std::pair<int, int>, bool> assaultable_owner_area;
+	// MOD - END - RI - Fort Assault Restraint
 	int iBestValue = 0;
 	CvPlot* pBestPlot = NULL;
 	CvPlot* pBestAssaultPlot = NULL;
@@ -20346,6 +20400,29 @@ bool CvUnitAI::AI_assaultSeaTransport(bool bAttackBarbs, bool bLocal)
 			continue;
 		if (!isPotentialEnemy(pLoopPlot->getTeam(), pLoopPlot))
 			continue;
+
+		// MOD - START - RI - Fort Assault Restraint
+		// A fort-defended city is no landing objective until we could field gunpowder attackers at all, and neither is
+		// land whose owner holds nothing else on it that we could take. Tested on the PLAYER rather than on this cargo:
+		// refusing to land a stack that happens to carry no gun unit shut colonial invasions down entirely. The landed
+		// stack still decides at the city whether it may storm it.
+		if (pLoopPlot->isCity())
+		{
+			if (!kOwner.AI_mayAssaultFortPlot(pLoopPlot, true))
+				continue;
+		}
+		else
+		{
+			std::pair<int, int> key(pLoopPlot->getOwnerINLINE(), pLoopPlot->getArea());
+			std::map<std::pair<int, int>, bool>::iterator it = assaultable_owner_area.find(key);
+			if (it == assaultable_owner_area.end())
+			{
+				it = assaultable_owner_area.insert(std::make_pair(key, kOwner.AI_hasAssaultableCityOf(pLoopPlot->getOwnerINLINE(), pLoopPlot->area(), true))).first;
+			}
+			if (!it->second)
+				continue;
+		}
+		// MOD - END - RI - Fort Assault Restraint
 
 		// Let's not start planning a naval invasion against someone stronger than us, the logistics is challenging as it is already and let's call it off if the balance of power shifted radically in the meantime
 		if (!isEnemy(pLoopPlot->getTeam()))
@@ -28869,6 +28946,12 @@ bool CvUnitAI::AI_stackAttackCity(int iPowerThreshold)
 				//if (pLoopPlot->isCity() || (pLoopPlot->isCity(true) && pLoopPlot->isVisibleEnemyUnit(this)))
 				if (pLoopPlot->isCity()) // K-Mod. We want to attack a city. We don't care about guarded forts!
 				{
+					// MOD - START - RI - Fort Assault Restraint
+					if (!AI_mayAssaultFortWithGroup(pLoopPlot))
+					{
+						continue; // fort-defended and this stack may not storm it; another adjacent city still might be
+					}
+					// MOD - END - RI - Fort Assault Restraint
 					if (AI_potentialEnemy(pLoopPlot->getTeam(), pLoopPlot))
 					{
 						//if (!atPlot(pLoopPlot) && ((bFollow) ? canMoveInto(pLoopPlot, /*bAttack*/ true, /*bDeclareWar*/ true) : (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iRange))))
@@ -28916,6 +28999,20 @@ bool CvUnitAI::AI_stackAttackCity(int iPowerThreshold)
 		}
 
 		FAssert(!atPlot(pCityPlot));
+		// MOD - START - RI - Fort Assault Restraint
+		// TEMP measurement: every decision to storm a fort-defended city
+		if (GET_PLAYER(getOwnerINLINE()).AI_isFortDefendedPlot(pCityPlot))
+		{
+			const CvPlayerAI& kLogOwner = GET_PLAYER(getOwnerINLINE());
+			char szLog[512];
+			sprintf(szLog, "assault: turn %d, %S stack of %d (gunpowder %d) storms %S of %S at (%d,%d); ratio %d, era %d, can build gunpowder %d",
+				GC.getGameINLINE().getGameTurn(), kLogOwner.getCivilizationDescription(0), getGroup()->getNumUnits(),
+				kLogOwner.AI_groupHasGunpowderAttacker(getGroup()) ? 1 : 0, pCityPlot->getPlotCity()->getName().GetCString(),
+				GET_PLAYER(pCityPlot->getOwnerINLINE()).getCivilizationDescription(0), pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(),
+				getGroup()->AI_compareStacks(pCityPlot, true), kLogOwner.getCurrentEra(), kLogOwner.AI_canAssaultForts() ? 1 : 0);
+			gDLL->logMsg("FortAssault.log", szLog);
+		}
+		// MOD - END - RI - Fort Assault Restraint
 		AI_considerDOW(pCityPlot);
 		getGroup()->pushMission(MISSION_MOVE_TO, pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), pCityPlot->isVisibleEnemyDefender(this) ? MOVE_DIRECT_ATTACK : 0);
 		return true;
@@ -29405,7 +29502,10 @@ bool CvUnitAI::AI_solveBlockageProblem(CvPlot* pDestPlot, bool bDeclareWar)
 							}
 						}
 					}
-					if (pStepPlot->isVisibleEnemyUnit(this))
+					// MOD - START - RI - Fort Assault Restraint
+					//if (pStepPlot->isVisibleEnemyUnit(this))
+					if (pStepPlot->isVisibleEnemyUnit(this) && AI_mayAssaultFortWithGroup(pStepPlot))
+					// MOD - END - RI - Fort Assault Restraint
 					{
 						FAssert(canAttack());
 						CvPlot* pBestPlot = pStepPlot;
@@ -30002,6 +30102,7 @@ bool CvUnitAI::AI_huntRange(int iRange, int iOddsThreshold, bool bStayInBorders,
 	iBestValue = iMinValue;
 	pBestPlot = NULL;
 
+
 	for (iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
 	{
 		for (iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
@@ -30014,7 +30115,10 @@ bool CvUnitAI::AI_huntRange(int iRange, int iOddsThreshold, bool bStayInBorders,
 				{
 					if (!bStayInBorders || (pLoopPlot->getOwnerINLINE() == getOwnerINLINE()))
 					{
-						if (pLoopPlot->isVisibleEnemyUnit(this))
+						// MOD - START - RI - Fort Assault Restraint
+						//if (pLoopPlot->isVisibleEnemyUnit(this))
+						if (pLoopPlot->isVisibleEnemyUnit(this) && AI_mayAssaultFortWithGroup(pLoopPlot))
+						// MOD - END - RI - Fort Assault Restraint
 						{
 							// TODO: Simply pass iRange in as a max path to generatePath?
 							if (!atPlot(pLoopPlot) && getGroup()->canMoveInto(pLoopPlot, true) && generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iRange))
@@ -30825,7 +30929,10 @@ bool CvUnitAI::AI_protectTarget(CvUnit* pTarget)
 					if (AI_plotValid(pLoopPlot))
 					{
 						{
-							if (pLoopPlot->isVisibleEnemyUnit(this))
+							// MOD - START - RI - Fort Assault Restraint
+							//if (pLoopPlot->isVisibleEnemyUnit(this))
+							if (pLoopPlot->isVisibleEnemyUnit(this) && AI_mayAssaultFortWithGroup(pLoopPlot))
+							// MOD - END - RI - Fort Assault Restraint
 							{
 								if (!atPlot(pLoopPlot) && getGroup()->canMoveInto(pLoopPlot, true) && generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iSearchRange))
 								{

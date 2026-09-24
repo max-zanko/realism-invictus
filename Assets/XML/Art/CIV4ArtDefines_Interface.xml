@@ -1558,7 +1558,7 @@
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
 			<Type>OVERLAY_ACTION_AUTO_FARMS</Type>
-			<Path>Art/PlotListEnhancements/medallion_action_auto_farm.dds.dds</Path>
+			<Path>Art/PlotListEnhancements/medallion_action_auto_farm.dds</Path>
 		</InterfaceArtInfo>		
 		<InterfaceArtInfo>
 			<Type>OVERLAY_ACTION_EXPLORE</Type>

@@ -106,6 +106,9 @@ CvPlayerAI::CvPlayerAI()
 	m_aiAverageCommerceExchange = new int[NUM_COMMERCE_TYPES];
 	
 	m_aiBonusValue = NULL;
+	// MOD - START - RI - Military Bonus Value
+	m_aiBonusMilitaryValue = NULL;
+	// MOD - END - RI - Military Bonus Value
 	m_aiUnitClassWeights = NULL;
 	m_aiUnitCombatWeights = NULL;
 	// MOD - START - Border Statistics Cache
@@ -185,6 +188,9 @@ void CvPlayerAI::AI_init()
 void CvPlayerAI::AI_uninit()
 {
 	SAFE_DELETE_ARRAY(m_aiBonusValue);
+	// MOD - START - RI - Military Bonus Value
+	SAFE_DELETE_ARRAY(m_aiBonusMilitaryValue);
+	// MOD - END - RI - Military Bonus Value
 	SAFE_DELETE_ARRAY(m_aiUnitClassWeights);
 	SAFE_DELETE_ARRAY(m_aiUnitCombatWeights);
 }
@@ -318,6 +324,9 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	// MOD - RI - Island Foothold AI (not serialized; AI_updateStrategyHash sets them every turn)
 	m_bColonialOceanHullAvailable = false;
 	m_bColonialOceanAssaultAvailable = false;
+	// MOD - START - RI - Fort Assault Restraint
+	m_bCanAssaultForts = false;
+	// MOD - END - RI - Fort Assault Restraint
 	// MOD - RI - Island Foothold AI (not serialized; AI_doTurnUnitsPre rebuilds it every turn)
 	m_aiBarbSiegePlots.clear();
 
@@ -341,8 +350,17 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_aiBonusValue = new int[GC.getNumBonusInfos()];
 	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
 	{
-		m_aiBonusValue[iI] = -1;		
+		m_aiBonusValue[iI] = -1;
 	}
+
+	// MOD - START - RI - Military Bonus Value
+	FAssert(m_aiBonusMilitaryValue == NULL);
+	m_aiBonusMilitaryValue = new int[GC.getNumBonusInfos()];
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		m_aiBonusMilitaryValue[iI] = 0;
+	}
+	// MOD - END - RI - Military Bonus Value
 	
 	FAssert(m_aiUnitClassWeights == NULL);
 	m_aiUnitClassWeights = new int[GC.getNumUnitClassInfos()];
@@ -415,6 +433,10 @@ void CvPlayerAI::AI_doTurnPre()
 	//AI_invalidateCloseBordersAttitudeCache();
 
 	AI_doCounter();
+
+	// MOD - START - RI - Fort Assault Restraint
+	AI_updateCanAssaultForts();
+	// MOD - END - RI - Fort Assault Restraint
 
 	// K-Mod note: attitude cache is not refreshed here because there are still some attitude-affecting changes to come, in CvTeamAI::AI_doCounter
 	//   for efficiency, I've put AI_updateCloseBorderAttitudeCache in CvTeam::doTurn rather than here.
@@ -10599,6 +10621,12 @@ bool CvPlayerAI::AI_counterPropose(PlayerTypes ePlayer, const CLinkList<TradeDat
 				if (GET_PLAYER(ePlayer).getTradeDenial(getID(), pNode->m_data) != NO_DENIAL)
 					continue;
 
+				// MOD - START - RI - Industrial Resource Trade
+				// Never counter-propose taking a resource they feed into their own converters (they may still offer it)
+				if (pNode->m_data.m_eItemType == TRADE_RESOURCES && GET_PLAYER(ePlayer).isBonusIndustrial((BonusTypes)pNode->m_data.m_iData))
+					continue;
+				// MOD - END - RI - Industrial Resource Trade
+
 				FAssert(GET_PLAYER(ePlayer).canTradeItem(getID(), pNode->m_data));
 
 				int iItemValue = 0;
@@ -11151,15 +11179,21 @@ int CvPlayerAI::AI_goldPerTurnTradeVal(int iGoldPerTurn) const
 }
 
 // (very roughly 4x gold / turn / city)
-int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled) const
+int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled, bool bForceWarUrgency) const
 {
 	int iValue = 0;
 	int iBonusCount = getNumAvailableBonuses(eBonus);
+	// MOD - START - RI - Military Bonus Value
+	const int iUrgency = bForceWarUrgency ? GC.getDefineINT("AI_BONUS_MILITARY_WAR_PERCENT") : AI_bonusMilitaryUrgencyPercent();
+	// MOD - END - RI - Military Bonus Value
 	if ((iChange == 0) || ((iChange == 1) && (iBonusCount == 0)) || ((iChange == -1) && (iBonusCount == 1)))
 	{
 		//This is assuming the none-to-one or one-to-none case.
 		iValue += AI_baseBonusVal(eBonus);
 		iValue += AI_corporationBonusVal(eBonus);
+		// MOD - START - RI - Military Bonus Value
+		iValue += AI_baseBonusMilitaryVal(eBonus) * iUrgency / 100;
+		// MOD - END - RI - Military Bonus Value
 
 		// K-Mod.
 		if (!bAssumeEnabled)
@@ -11179,7 +11213,10 @@ int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled)
 	{
 		//This is basically the marginal value of an additional instance of a bonus.
 		iValue += AI_baseBonusVal(eBonus) / 5;
-		iValue += AI_corporationBonusVal(eBonus);		
+		// MOD - START - RI - Military Bonus Value
+		iValue += AI_baseBonusMilitaryVal(eBonus) * iUrgency / 500;
+		// MOD - END - RI - Military Bonus Value
+		iValue += AI_corporationBonusVal(eBonus);
 	}
 	return iValue;
 }
@@ -11236,6 +11273,13 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 			{
 				pCoastalCity = pUnconnectedCoastalCity;
 			}
+
+			// MOD - START - RI - Military Bonus Value
+			int iMilitaryValue = 0;
+			std::vector<int> aiBestWithout(NUM_UNITAI_TYPES, -1); // per-UnitAI memo of AI_bestUnitAIValueWithoutBonus
+			const int iMaxLeapPercent = GC.getDefineINT("AI_BONUS_UNIT_LEAP_MAX_PERCENT");
+			const int iUnitValuePercent = GC.getDefineINT("AI_BONUS_UNIT_VALUE_PERCENT");
+			// MOD - END - RI - Military Bonus Value
 
 			// MOD - START - Relation Caching
 			for (int iRel = 0; iRel < kBonus.getNumRelatedUnitClasses(); iRel++)
@@ -11382,11 +11426,39 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 						UnitAITypes eDefaultAI = (UnitAITypes)kLoopUnit.getDefaultUnitAIType();
 						int iNewTypeValue = AI_unitValue(eLoopUnit, eDefaultAI, 0);
 						int iBestTypeValue = AI_bestAreaUnitAIValue(eDefaultAI, 0);
+						// MOD - START - RI - Military Bonus Value
+						/*
 						if (iBestTypeValue > 0)
 						{
 							int iNewValue = AI_unitValue(eLoopUnit, eDefaultAI, 0);
 							iUnitValue = iUnitValue * std::max(0, std::min(100, 120*iNewValue / iBestTypeValue - 20)) / 100;
 						}
+						*/
+						// The best-type scan ignores bonus prereqs, so a unit gated by eBonus compares against
+						// itself. When it would be our best in its role, measure it instead against the best we
+						// can field WITHOUT eBonus, and let a real leap score above 100 (foreign units for a
+						// backward civ; Rifleman once Military Industry is in but Firearms is not).
+						int iRatioBase = iBestTypeValue;
+						int iRatioCap = 100;
+						if (bCanTrain && iNewTypeValue > 0 && iNewTypeValue >= iBestTypeValue)
+						{
+							if (aiBestWithout[eDefaultAI] < 0)
+							{
+								aiBestWithout[eDefaultAI] = AI_bestUnitAIValueWithoutBonus(eDefaultAI, eBonus);
+							}
+							iRatioBase = aiBestWithout[eDefaultAI];
+							iRatioCap = iMaxLeapPercent;
+						}
+						if (iRatioBase > 0)
+						{
+							iUnitValue = iUnitValue * std::max(0, std::min(iRatioCap, 120*iNewTypeValue / iRatioBase - 20)) / 100;
+						}
+						else if (iRatioCap > 100)
+						{
+							// nothing at all fills this role without eBonus
+							iUnitValue = iUnitValue * iRatioCap / 100;
+						}
+						// MOD - END - RI - Military Bonus Value
 
 						// devalue units which are related to our current era. (but not if it is still our best unit!)
 						// MOD - START - Advanced Unit Prerequisites (Tech)
@@ -11400,7 +11472,19 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 								iUnitValue = iUnitValue * 2/(2 + std::abs(iDiff));
 						}
 						// MOD - END - Advanced Unit Prerequisites (Tech)
+						// MOD - START - RI - Military Bonus Value
+						// The unit share of a bonus's value carries more weight than K-Mod gave it: gating units is
+						// worth more than the building/health side of the same bonus. Applied last, so it scales
+						// whatever the replacement-ratio and era discounts left.
+						iUnitValue = iUnitValue * iUnitValuePercent / 100;
+						// MOD - END - RI - Military Bonus Value
 						iValue += iUnitValue;
+						// MOD - START - RI - Military Bonus Value
+						if (kLoopUnit.getCombat() > 0 || kLoopUnit.getAirCombat() > 0)
+						{
+							iMilitaryValue += iUnitValue;
+						}
+						// MOD - END - RI - Military Bonus Value
 					}
 					// K-Mod end
 				}
@@ -11676,7 +11760,18 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 			//	}
 
 			iValue /= 10;
+
+			// MOD - START - RI - Military Bonus Value
+			iMilitaryValue /= 10;
+			m_aiBonusMilitaryValue[eBonus] = std::max(0, iMilitaryValue);
+			// MOD - END - RI - Military Bonus Value
 		}
+		// MOD - START - RI - Military Bonus Value
+		else
+		{
+			m_aiBonusMilitaryValue[eBonus] = 0;
+		}
+		// MOD - END - RI - Military Bonus Value
 
 
 		//clamp value non-negative
@@ -11685,6 +11780,61 @@ int CvPlayerAI::AI_baseBonusVal(BonusTypes eBonus) const
 
 	return m_aiBonusValue[eBonus];
 }
+
+// MOD - START - RI - Military Bonus Value
+// Military (combat-unit) part of AI_baseBonusVal. Same cache lifetime; computed alongside it.
+int CvPlayerAI::AI_baseBonusMilitaryVal(BonusTypes eBonus) const
+{
+	AI_baseBonusVal(eBonus); // ensure both caches are filled
+	return m_aiBonusMilitaryValue[eBonus];
+}
+
+// Extra weight on the military part of bonus values. Read live (not cached), so a DoW takes effect at once.
+int CvPlayerAI::AI_bonusMilitaryUrgencyPercent() const
+{
+	if (GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0)
+	{
+		return GC.getDefineINT("AI_BONUS_MILITARY_WAR_PERCENT");
+	}
+	return 0;
+}
+
+// Best AI_unitValue for eUnitAI among non-limited units we can train that do not list eBonus as a prereq
+// (And or Or). Tech + static XML only (player-level canTrain), so it is safe to cache - no bonus-possession state.
+int CvPlayerAI::AI_bestUnitAIValueWithoutBonus(UnitAITypes eUnitAI, BonusTypes eBonus) const
+{
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+	int iBestValue = 0;
+
+	for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		UnitTypes eLoopUnit = (UnitTypes)kCiv.getCivilizationUnits(iI);
+		if (eLoopUnit == NO_UNIT || isLimitedUnitClass((UnitClassTypes)iI) || !canTrain(eLoopUnit))
+		{
+			continue;
+		}
+
+		const CvUnitInfo& kLoopUnit = GC.getUnitInfo(eLoopUnit);
+		bool bNeedsBonus = false;
+		for (int iPre = 0; !bNeedsBonus && iPre < kLoopUnit.getNumPrereqAndBonuses(); iPre++)
+		{
+			bNeedsBonus = (kLoopUnit.getPrereqAndBonuses(iPre) == eBonus);
+		}
+		for (int iPre = 0; !bNeedsBonus && iPre < kLoopUnit.getNumPrereqOrBonuses(); iPre++)
+		{
+			bNeedsBonus = (kLoopUnit.getPrereqOrBonuses(iPre) == eBonus);
+		}
+		if (bNeedsBonus)
+		{
+			continue;
+		}
+
+		iBestValue = std::max(iBestValue, AI_unitValue(eLoopUnit, eUnitAI, NULL));
+	}
+
+	return iBestValue;
+}
+// MOD - END - RI - Military Bonus Value
 
 int CvPlayerAI::AI_corporationBonusVal(BonusTypes eBonus) const
 {
@@ -11743,7 +11893,13 @@ int CvPlayerAI::AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iCh
 
 	FAssertMsg(ePlayer != getID(), "shouldn't call this function on ourselves");
 
-	iValue = AI_bonusVal(eBonus, iChange);
+	// MOD - START - RI - Military Bonus Value
+	// Trade always prices the military share at war weight: a civ buying a strategic resource is buying it to prepare
+	// for or fight a war. Pricing it that way in peace too means a declaration does not re-price existing treaties,
+	// which would otherwise push exporters over the per-turn cancellation threshold the moment a customer went to war.
+	//iValue = AI_bonusVal(eBonus, iChange);
+	iValue = AI_bonusVal(eBonus, iChange, false, true);
+	// MOD - END - RI - Military Bonus Value
 
 	iValue *= ((std::min(getNumCities(), GET_PLAYER(ePlayer).getNumCities()) + 3) * 25); // was * 30
 	iValue /= 100;
@@ -11794,11 +11950,17 @@ DenialTypes CvPlayerAI::AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) co
 
 	bOurIndustrial = isBonusIndustrial(eBonus);
 	bTheirIndustrial = GET_PLAYER(ePlayer).isBonusIndustrial(eBonus);
-	
-	if (bOurIndustrial)
+
+	// MOD - START - RI - Industrial Resource Trade
+	// Only an AI refuses to part with its own converter inputs; a human may always offer theirs. This check sat above
+	// the isHuman() exemption, so it blocked humans too. The AI's own asks for another player's converter inputs are
+	// suppressed separately, at the request sites in AI_doDiplo and AI_counterPropose.
+	//if (bOurIndustrial)
+	if (bOurIndustrial && !isHuman())
+	// MOD - END - RI - Industrial Resource Trade
 	{
 		return DENIAL_CONVERTER;
-	}		
+	}
 	
 	if (GET_PLAYER(ePlayer).getNumAvailableBonuses(eBonus) > 0 && GET_PLAYER(ePlayer).AI_corporationBonusVal(eBonus) <= 0)
 	{
@@ -15278,7 +15440,11 @@ int CvPlayerAI::AI_localDefenceStrength(const CvPlot* pDefencePlot, TeamTypes eD
 							}
 						}
 						// MOD - END - RI - Fort Aid AI
-						if (pLoopUnit->isFort() && GET_PLAYER((PlayerTypes)getID()).getCurrentEra() < 3)
+						// MOD - START - RI - Fort Assault Restraint
+						// Rated ten times stronger until we can bring gunpowder against it, rather than until era 3
+						//if (pLoopUnit->isFort() && GET_PLAYER((PlayerTypes)getID()).getCurrentEra() < 3)
+						if (pLoopUnit->isFort() && !AI_canAssaultForts())
+						// MOD - END - RI - Fort Assault Restraint
 						{
 							iUnitStr *= 10;
 						}
@@ -20688,7 +20854,12 @@ void CvPlayerAI::AI_doDiplo()
 															{
 																if (GET_PLAYER((PlayerTypes)iI).getNumTradeableBonuses((BonusTypes)iJ) > 1)
 																{
-																	if (AI_bonusTradeVal(((BonusTypes)iJ), ((PlayerTypes)iI), 1) > 0)
+																	// MOD - START - RI - Industrial Resource Trade
+																	// Never demand a resource they feed into their own converters
+																	//if (AI_bonusTradeVal(((BonusTypes)iJ), ((PlayerTypes)iI), 1) > 0)
+																	if (AI_bonusTradeVal(((BonusTypes)iJ), ((PlayerTypes)iI), 1) > 0
+																		&& !GET_PLAYER((PlayerTypes)iI).isBonusIndustrial((BonusTypes)iJ))
+																	// MOD - END - RI - Industrial Resource Trade
 																	{
 																		setTradeItem(&item, TRADE_RESOURCES, iJ);
 
@@ -21068,7 +21239,12 @@ void CvPlayerAI::AI_doDiplo()
 												{
 													if (GET_PLAYER((PlayerTypes)iI).AI_corporationBonusVal((BonusTypes)iJ) == 0)
 													{
-														if (AI_bonusTradeVal(((BonusTypes)iJ), ((PlayerTypes)iI), 1) > 0)
+														// MOD - START - RI - Industrial Resource Trade
+														// Never ask for a resource they feed into their own converters (they may still offer it)
+														//if (AI_bonusTradeVal(((BonusTypes)iJ), ((PlayerTypes)iI), 1) > 0)
+														if (AI_bonusTradeVal(((BonusTypes)iJ), ((PlayerTypes)iI), 1) > 0
+															&& !GET_PLAYER((PlayerTypes)iI).isBonusIndustrial((BonusTypes)iJ))
+														// MOD - END - RI - Industrial Resource Trade
 														{
 															setTradeItem(&item, TRADE_RESOURCES, iJ);
 
@@ -21526,6 +21702,9 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	}
 
 	pStream->Read(GC.getNumBonusInfos(), m_aiBonusValue);
+	// MOD - START - RI - Military Bonus Value
+	pStream->Read(GC.getNumBonusInfos(), m_aiBonusMilitaryValue);
+	// MOD - END - RI - Military Bonus Value
 	pStream->Read(GC.getNumUnitClassInfos(), m_aiUnitClassWeights);
 	pStream->Read(GC.getNumUnitCombatInfos(), m_aiUnitCombatWeights);
 	// K-Mod
@@ -21547,6 +21726,9 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	pStream->Read(MAX_PLAYERS, &m_aiCloseBordersAttitudeCache[0]); // K-Mod
 	pStream->Read(&m_bUnitMedicsAvailable); // MOD - Realism (no version guard: a format change deliberately invalidates old saves)
 	pStream->Read(&m_iBestCityDefenderCombat); // MOD - Realism
+	// MOD - START - RI - Fort Assault Restraint
+	pStream->Read(&m_bCanAssaultForts);
+	// MOD - END - RI - Fort Assault Restraint
 }
 
 
@@ -21638,6 +21820,9 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	}
 
 	pStream->Write(GC.getNumBonusInfos(), m_aiBonusValue);
+	// MOD - START - RI - Military Bonus Value
+	pStream->Write(GC.getNumBonusInfos(), m_aiBonusMilitaryValue);
+	// MOD - END - RI - Military Bonus Value
 	pStream->Write(GC.getNumUnitClassInfos(), m_aiUnitClassWeights);
 	pStream->Write(GC.getNumUnitCombatInfos(), m_aiUnitCombatWeights);
 	// K-Mod. save great person weights.
@@ -21656,6 +21841,9 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	pStream->Write(MAX_PLAYERS, &m_aiCloseBordersAttitudeCache[0]); // K-Mod
 	pStream->Write(m_bUnitMedicsAvailable); // MOD - Realism (appended unconditionally; old saves are deliberately invalidated)
 	pStream->Write(m_iBestCityDefenderCombat); // MOD - Realism
+	// MOD - START - RI - Fort Assault Restraint
+	pStream->Write(m_bCanAssaultForts);
+	// MOD - END - RI - Fort Assault Restraint
 }
 
 // (K-Mod note: this should be roughly in units of commerce.)
@@ -25030,7 +25218,7 @@ void CvPlayerAI::AI_updateAvailableIncome()
 }
 
 // Estimate what percentage of commerce is needed on gold to cover our expenses
-int CvPlayerAI::AI_estimateBreakEvenGoldPercent() const
+int CvPlayerAI::AI_estimateBreakEvenGoldPercent(bool bClamp) const
 {
 	PROFILE_FUNC();
 	//int iGoldCommerceRate = kPlayer.getCommercePercent(COMMERCE_GOLD); // (rough approximation)
@@ -25045,7 +25233,12 @@ int CvPlayerAI::AI_estimateBreakEvenGoldPercent() const
 	// divide what's left to determine what our gold slider would need to be to break even.
 	int iGoldCommerceRate = 10000 * iExpenses / std::max(1, iTotalRaw * AI_averageCommerceMultiplier(COMMERCE_GOLD));
 
-	iGoldCommerceRate = range(iGoldCommerceRate, 0, 100); // (perhaps it would be useful to just return the unbounded value?)
+	// MOD - START - RI - War economy
+	// Unbounded on request: above 100 means we lose gold even at a 100% gold slider, which the war economy
+	// gate needs to tell apart from merely running a full gold slider.
+	if (bClamp)
+		iGoldCommerceRate = range(iGoldCommerceRate, 0, 100); // (perhaps it would be useful to just return the unbounded value?)
+	// MOD - END - RI - War economy
 
 	return iGoldCommerceRate;
 }
@@ -27064,6 +27257,179 @@ bool CvPlayerAI::AI_isFootholdConquestOnly(CvArea* pArea) const
 	return AI_hasCoastalPreyCity(pArea, true);
 }
 
+// MOD - START - RI - Fort Assault Restraint
+// Tribal forts (units with bIsFort) make a city all but unassailable until the attacker brings gunpowder: the fort takes
+// -50% against UNITCOMBAT_GUN and nothing else. So the AI does not target, storm, or ship an invasion at a fort-defended
+// city until it can build an attack-capable gunpowder unit, and then only with one in the attacking force. Human
+// players are never restrained.
+
+bool CvPlayerAI::AI_canAssaultForts() const
+{
+	return m_bCanAssaultForts;
+}
+
+// Can we build an attack-capable gunpowder land unit? Judged by the player-level canTrain (techs, civics), skipping
+// limited-instance classes: the resource-gated foreign export gunmen are capped at a handful per civ and would
+// otherwise read as available from turn 0.
+void CvPlayerAI::AI_updateCanAssaultForts()
+{
+	m_bCanAssaultForts = false;
+
+	const UnitCombatTypes eGun = (UnitCombatTypes) GC.getInfoTypeForString("UNITCOMBAT_GUN");
+	if (eGun == NO_UNITCOMBAT)
+	{
+		m_bCanAssaultForts = true; // a ruleset without gunpowder: nothing to wait for
+		return;
+	}
+
+	if (isBarbarian() || getCivilizationType() == NO_CIVILIZATION)
+	{
+		return;
+	}
+
+	const CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(getCivilizationType());
+	for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		if (isLimitedUnitClass((UnitClassTypes) iI))
+		{
+			continue;
+		}
+
+		UnitTypes eUnit = (UnitTypes) kCivilization.getCivilizationUnits(iI);
+		if (eUnit == NO_UNIT)
+		{
+			continue;
+		}
+
+		const CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+		if (kUnit.getUnitCombatType() != eGun || kUnit.getDomainType() != DOMAIN_LAND || kUnit.isOnlyDefensive() || kUnit.getCombat() <= 0)
+		{
+			continue;
+		}
+
+		if (canTrain(eUnit))
+		{
+			m_bCanAssaultForts = true;
+			return;
+		}
+	}
+}
+
+// A plot - city or open ground - with a fort among its defenders, belonging to a team we could be at war with.
+// A fort outside a city is neither threat nor prize: there is no point touching it before we can take it cheaply.
+bool CvPlayerAI::AI_isFortDefendedPlot(const CvPlot* pPlot) const
+{
+	if (pPlot == NULL)
+	{
+		return false;
+	}
+
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+
+		if (pLoopUnit->isFort() && pLoopUnit->getTeam() != getTeam() && isPotentialEnemy(getTeam(), pLoopUnit->getTeam()))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CvPlayerAI::AI_groupHasGunpowderAttacker(const CvSelectionGroup* pGroup) const
+{
+	const UnitCombatTypes eGun = (UnitCombatTypes) GC.getInfoTypeForString("UNITCOMBAT_GUN");
+	if (eGun == NO_UNITCOMBAT)
+	{
+		return true;
+	}
+	if (pGroup == NULL)
+	{
+		return false;
+	}
+
+	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+
+		if (pLoopUnit->getUnitCombatType() == eGun && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canAttack())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// May we attack, or plan an attack on, pPlot? Always, unless a fort defends it; then only once we can build
+// gunpowder attackers AND the attacking force has one.
+bool CvPlayerAI::AI_mayAssaultFortPlot(const CvPlot* pPlot, bool bGunpowderAttackers) const
+{
+	if (isHuman() || !AI_isFortDefendedPlot(pPlot))
+	{
+		return true;
+	}
+	return AI_canAssaultForts() && bGunpowderAttackers;
+}
+
+// A prey city on pArea that we could plan to take now (coastal only, if asked): the invasion test's view of the
+// colonial frontier. Fort-defended prey cities do not count before we can build gunpowder attackers.
+bool CvPlayerAI::AI_hasAssaultablePreyCity(const CvArea* pArea, bool bCoastalOnly) const
+{
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		const PlayerTypes ePrey = (PlayerTypes) iI;
+		if (!GET_PLAYER(ePrey).isAlive() || !AI_isColonialPrey(ePrey))
+		{
+			continue;
+		}
+
+		int iLoop;
+		for (CvCity* pLoopCity = GET_PLAYER(ePrey).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePrey).nextCity(&iLoop))
+		{
+			if (pLoopCity->area() != pArea)
+			{
+				continue;
+			}
+
+			if (bCoastalOnly && !pLoopCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+			{
+				continue;
+			}
+
+			if (AI_canAssaultForts() || !AI_isFortDefendedPlot(pLoopCity->plot()))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+// Does eOwner hold a city on pArea that a force with (or without) gunpowder attackers may assault? Decides whether land
+// of eOwner's is worth landing an invasion on at all.
+bool CvPlayerAI::AI_hasAssaultableCityOf(PlayerTypes eOwner, const CvArea* pArea, bool bGunpowderAttackers) const
+{
+	if (eOwner == NO_PLAYER || isHuman())
+	{
+		return true;
+	}
+
+	int iLoop;
+	for (CvCity* pLoopCity = GET_PLAYER(eOwner).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(eOwner).nextCity(&iLoop))
+	{
+		if (pLoopCity->area() == pArea && AI_mayAssaultFortPlot(pLoopCity->plot(), bGunpowderAttackers))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+// MOD - END - RI - Fort Assault Restraint
+
 int CvPlayerAI::AI_neededFootholdDefenders(CvArea* pArea) const
 {
 	// HOSTILE prey only, for the same reason as AI_isFootholdConquestOnly: this sizes the escort a settler
@@ -27287,6 +27653,14 @@ bool CvPlayerAI::AI_isBarbLandmassInvasionTarget(CvArea* pArea) const
 		return false; // nothing left to take
 	}
 
+	// MOD - START - RI - Fort Assault Restraint
+	// Before we can bring gunpowder, prey cities held by a fort are not worth an invasion
+	if (!AI_hasAssaultablePreyCity(pArea, false))
+	{
+		return false;
+	}
+	// MOD - END - RI - Fort Assault Restraint
+
 	// Already hold a city on this landmass? Then we have a port to land at and can march inland from it,
 	// so ANY barbarian city here is reachable and worth mounting troops for - it need not be coastal. The
 	// coastal rule below is about storming a beach we own nothing on; applying it once we are established
@@ -27307,7 +27681,10 @@ bool CvPlayerAI::AI_isBarbLandmassInvasionTarget(CvArea* pArea) const
 	// are judged where they belong: AI_targetCityValue when picking the target, and the strength checks
 	// in AI_assaultSeaTransport and AI_attackCityMove before committing to it.
 	
-	return AI_hasCoastalPreyCity(pArea);
+	// MOD - START - RI - Fort Assault Restraint
+	//return AI_hasCoastalPreyCity(pArea);
+	return AI_hasAssaultablePreyCity(pArea, true);
+	// MOD - END - RI - Fort Assault Restraint
 }
 
 // How hard to lean into a colonial push, as a percentage weight (100 = no extra keenness). The open

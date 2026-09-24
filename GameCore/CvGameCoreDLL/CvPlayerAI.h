@@ -237,8 +237,15 @@ public:
 	int AI_goldPerTurnTradeVal(int iGoldPerTurn) const;
 
 	//int AI_bonusVal(BonusTypes eBonus, int iChange = 1) const;
-	int AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled = false) const; // K-Mod added bAssumeEnabled
+	// MOD - RI - Military Bonus Value: bForceWarUrgency prices the military share at war weight regardless of our
+	// current war plans (used by trade, so a declaration does not re-price existing deals)
+	int AI_bonusVal(BonusTypes eBonus, int iChange, bool bAssumeEnabled = false, bool bForceWarUrgency = false) const; // K-Mod added bAssumeEnabled
 	int AI_baseBonusVal(BonusTypes eBonus) const;
+	// MOD - START - RI - Military Bonus Value
+	int AI_baseBonusMilitaryVal(BonusTypes eBonus) const;
+	int AI_bonusMilitaryUrgencyPercent() const;
+	int AI_bestUnitAIValueWithoutBonus(UnitAITypes eUnitAI, BonusTypes eBonus) const;
+	// MOD - END - RI - Military Bonus Value
 	int AI_bonusTradeVal(BonusTypes eBonus, PlayerTypes ePlayer, int iChange) const;
 	DenialTypes AI_bonusTrade(BonusTypes eBonus, PlayerTypes ePlayer) const;
 	int AI_corporationBonusVal(BonusTypes eBonus) const;
@@ -454,7 +461,7 @@ public:
 	void AI_updateGoldToUpgradeAllUnits();
 	inline int AI_getAvailableIncome() const { return m_iAvailableIncome; }
 	void AI_updateAvailableIncome();
-	int AI_estimateBreakEvenGoldPercent() const;
+	int AI_estimateBreakEvenGoldPercent(bool bClamp = true) const; // MOD - RI - War economy: bClamp=false returns the unbounded value
 	// K-Mod end
 
 	int AI_goldTradeValuePercent() const;
@@ -527,6 +534,16 @@ public:
 	bool AI_hasCoastalPreyCity(const CvArea* pArea, bool bHostileOnly = false) const;
 	// MOD - END - RI
 
+	// MOD - START - RI - Fort Assault Restraint
+	bool AI_canAssaultForts() const;
+	void AI_updateCanAssaultForts();
+	bool AI_isFortDefendedPlot(const CvPlot* pPlot) const;
+	bool AI_groupHasGunpowderAttacker(const CvSelectionGroup* pGroup) const;
+	bool AI_mayAssaultFortPlot(const CvPlot* pPlot, bool bGunpowderAttackers) const;
+	bool AI_hasAssaultablePreyCity(const CvArea* pArea, bool bCoastalOnly) const;
+	bool AI_hasAssaultableCityOf(PlayerTypes eOwner, const CvArea* pArea, bool bGunpowderAttackers) const;
+	// MOD - END - RI - Fort Assault Restraint
+
 	// MOD - START - RI - Settler Escort
 	int AI_settlerEscortShortfall(CvSelectionGroup* pSettlerGroup, CvCity* pCity, bool& bNeedDefenderType, bool* pbHasDefenderType = NULL) const;
 	// MOD - END - RI - Settler Escort
@@ -586,6 +603,9 @@ protected:
 	bool m_bUnitMedicsAvailable; // MOD - Realism (not serialized; recomputed once/turn while false)
 	bool m_bColonialOceanHullAvailable;
 	bool m_bColonialOceanAssaultAvailable;
+	// MOD - START - RI - Fort Assault Restraint
+	bool m_bCanAssaultForts;	// can build an attack-capable gunpowder unit; set each turn by AI_updateCanAssaultForts (serialized)
+	// MOD - END - RI - Fort Assault Restraint
 	std::vector<int> m_aiBarbSiegePlots;
 	int m_iBestCityDefenderCombat; // MOD - Realism (serialized; refreshed on tech via setHasTech)
 	// MOD - RI: per-turn memo for AI_isCapableCityAttacker (not serialized; rebuilt lazily)
@@ -643,6 +663,9 @@ protected:
 	int* m_aiGoldTradedTo;
 	int* m_aiAttitudeExtra;
 	int* m_aiBonusValue;
+	// MOD - START - RI - Military Bonus Value
+	int* m_aiBonusMilitaryValue; // combat-unit share of m_aiBonusValue, same cache lifetime
+	// MOD - END - RI - Military Bonus Value
 	int* m_aiUnitClassWeights;
 	int* m_aiUnitCombatWeights;
 	// <advc.130c>

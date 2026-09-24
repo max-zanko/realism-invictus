@@ -8,6 +8,11 @@
     <German>[ICON_BULLET]Leistet %s1_aid_list</German>
   </TEXT>
   <TEXT>
+    <Tag>TXT_KEY_AID_STRENGTH_MODIFIER</Tag>
+    <English>[ICON_BULLET]%D1_Mod%% [ICON_STRENGTH] for aid amount calculation</English>
+    <German>[ICON_BULLET]%D1_Mod%% [ICON_STRENGTH] f&#252;r die Berechnung der Unterst&#252;tzungsmenge</German>
+  </TEXT>
+  <TEXT>
     <Tag>TXT_KEY_AID_SUPPLIED_BY</Tag>
     <English>Supplied By</English>
     <German>Unterst&#252;tzung durch</German>

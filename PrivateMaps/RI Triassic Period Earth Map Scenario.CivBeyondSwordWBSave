@@ -1787,7 +1787,7 @@ BeginMap
 	grid width=171
 	grid height=97
 	top latitude=90
-	bottom latitude=90
+	bottom latitude=-90
 	wrap X=1
 	wrap Y=0
 	world size=WORLDSIZE_HUGE

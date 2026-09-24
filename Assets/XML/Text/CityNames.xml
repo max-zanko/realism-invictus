@@ -822,8 +822,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_JYVASKYLA</Tag>
-		<English>Jyvaskyla</English>
-		<German>Jyvaskyla</German>
+		<English>Jyv&#228;skyl&#228;</English>
+		<German>Jyv&#228;skyl&#228;</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_LAHTI</Tag>
@@ -956,8 +956,8 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Gyor</Tag>
-			<English>Gy&#245;r</English>
-			<German>Gy&#245;r</German>
+			<English>Gy&#246;r</English>
+			<German>Gy&#246;r</German>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Nyiregyhaza</Tag>
@@ -1031,8 +1031,8 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Hodmezovasarhely</Tag>
-			<English>H&#243;dmez&#245;v&#225;s&#225;rhely</English>
-			<German>H&#243;dmez&#245;v&#225;s&#225;rhely</German>
+			<English>H&#243;dmez&#246;v&#225;s&#225;rhely</English>
+			<German>H&#243;dmez&#246;v&#225;s&#225;rhely</German>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Salgotarjan</Tag>
@@ -1096,8 +1096,8 @@
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Godollo</Tag>
-			<English>G&#246;d&#246;ll&#245;</English>
-			<German>G&#246;d&#246;ll&#245;</German>
+			<English>G&#246;d&#246;ll&#246;</English>
+			<German>G&#246;d&#246;ll&#246;</German>
     </TEXT>
     <TEXT>
         <Tag>TXT_KEY_CITY_NAME_Ajka</Tag>
@@ -1555,8 +1555,8 @@
 	<!-- START:POLAND -->
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KRAKOW</Tag>
-		<English>Krakow</English>
-		<German>Krakow</German>
+		<English>Krak&#243;w</English>
+		<German>Krak&#243;w</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_WARSZAWA</Tag>
@@ -1685,8 +1685,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_DABROWA_GORNICZA</Tag>
-		<English>Dabrowa Gornicza</English>
-		<German>Dabrowa Gornicza</German>
+		<English>Dabrowa G&#243;rnicza</English>
+		<German>Dabrowa G&#243;rnicza</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_OPOLE</Tag>
@@ -1725,13 +1725,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_TARNOW</Tag>
-		<English>Tarnow</English>
-		<German>Tarnow</German>
+		<English>Tarn&#243;w</English>
+		<German>Tarn&#243;w</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_CHORZOW</Tag>
-		<English>Chorzow</English>
-		<German>Chorzow</German>
+		<English>Chorz&#243;w</English>
+		<German>Chorz&#243;w</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_KALISZ</Tag>
@@ -1835,8 +1835,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GLOGOW</Tag>
-		<English>Glogow</English>
-		<German>Glogow</German>
+		<English>Glog&#243;w</English>
+		<German>Glog&#243;w</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_STARGARD_SZCZECINSKI</Tag>

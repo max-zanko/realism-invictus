@@ -4469,6 +4469,20 @@
 			<DefaultBuilding>BUILDING_BARBARIAN_CAMP</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>
+		<!-- MOD - START - RI - Barbarian Culture -->
+		<BuildingClassInfo>
+			<Type>BUILDINGCLASS_ANCESTRAL_GROUNDS</Type>
+			<Description>TXT_KEY_BUILDING_ANCESTRAL_GROUNDS</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<DefaultBuilding>BUILDING_ANCESTRAL_GROUNDS</DefaultBuilding>
+			<VictoryThresholds/>
+		</BuildingClassInfo>
+		<!-- MOD - END - RI - Barbarian Culture -->
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_LOCAL_BRONZE</Type>
 			<Description>TXT_KEY_BUILDING_LOCAL_BRONZE</Description>

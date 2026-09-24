@@ -7005,7 +7005,7 @@
 			<Quote>TXT_KEY_TECH_JET_ENGINE_QUOTE</Quote>
 			<Sound>AS2D_TECH_JetEngine</Sound>
 			<SoundMP>AS2D_TECH_JetEngine</SoundMP>
-			<Button>Art/Interface/Buttons/TechTree/jet engine.dds</Button>
+			<Button>Art/Interface/Buttons/TechTree/JetEngine.dds</Button>
 		</TechInfo>
 		<TechInfo>
 			<Type>TECH_JET_PROPULSION</Type>

@@ -19741,6 +19741,7 @@
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
 				<BonusType>BONUS_STEEL</BonusType>
+				<BonusType>BONUS_ARTILLERY</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -22608,6 +22609,7 @@
 			<PrereqAndBonuses>
 				<BonusType>BONUS_FUEL</BonusType>
 				<BonusType>BONUS_STEEL</BonusType>
+				<BonusType>BONUS_ARTILLERY</BonusType>
 			</PrereqAndBonuses>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>
@@ -22647,7 +22649,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>25</iCombat>
+			<iCombat>28</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -22739,10 +22741,6 @@
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
 			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_DRILL2</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -23135,7 +23133,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>25</iCombat>
+			<iCombat>28</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -31530,7 +31528,7 @@
 			<FeatureDamageImmunities/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>27</iCombat>
+			<iCombat>28</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>

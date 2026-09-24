@@ -8687,6 +8687,7 @@
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
 					<EarlyArtDefineTag>ART_DEF_UNIT_SKIRMISHER_EGYPTIAN</EarlyArtDefineTag>
+					<MiddleArtDefineTag>ART_DEF_UNIT_SKIRMISHER_EGYPTIAN_MED</MiddleArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FormationType>FORMATION_TYPE_DEFAULT</FormationType>

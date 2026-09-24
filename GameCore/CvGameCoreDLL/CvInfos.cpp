@@ -4801,6 +4801,9 @@ m_iEspionagePoints(0),
 m_iCombat(0),
 m_iCombatLimit(0),
 m_iAirCombat(0),
+// MOD - START - RI - Aid Strength Modifier
+m_iAidStrengthModifier(0),
+// MOD - END - RI - Aid Strength Modifier
 m_iAirCombatLimit(0),
 m_iXPValueAttack(0),
 m_iXPValueDefense(0),
@@ -5247,6 +5250,13 @@ int CvUnitInfo::getAirCombat() const
 {
 	return m_iAirCombat;
 }
+
+// MOD - START - RI - Aid Strength Modifier
+int CvUnitInfo::getAidStrengthModifier() const
+{
+	return m_iAidStrengthModifier;
+}
+// MOD - END - RI - Aid Strength Modifier
 
 int CvUnitInfo::getAirCombatLimit() const
 {
@@ -6663,6 +6673,9 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iCombat);
 	stream->Read(&m_iCombatLimit);
 	stream->Read(&m_iAirCombat);
+	// MOD - START - RI - Aid Strength Modifier
+	stream->Read(&m_iAidStrengthModifier);
+	// MOD - END - RI - Aid Strength Modifier
 	stream->Read(&m_iAirCombatLimit);
 	stream->Read(&m_iXPValueAttack);
 	stream->Read(&m_iXPValueDefense);
@@ -7175,6 +7188,9 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iCombat);
 	stream->Write(m_iCombatLimit);
 	stream->Write(m_iAirCombat);
+	// MOD - START - RI - Aid Strength Modifier
+	stream->Write(m_iAidStrengthModifier);
+	// MOD - END - RI - Aid Strength Modifier
 	stream->Write(m_iAirCombatLimit);
 	stream->Write(m_iXPValueAttack);
 	stream->Write(m_iXPValueDefense);
@@ -7727,6 +7743,9 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iCombat, "iCombat");
 	pXML->GetChildXmlValByName(&m_iCombatLimit, "iCombatLimit");
 	pXML->GetChildXmlValByName(&m_iAirCombat, "iAirCombat");
+	// MOD - START - RI - Aid Strength Modifier
+	pXML->GetChildXmlValByName(&m_iAidStrengthModifier, "iAidStrengthModifier");
+	// MOD - END - RI - Aid Strength Modifier
 	pXML->GetChildXmlValByName(&m_iAirCombatLimit, "iAirCombatLimit");
 	pXML->GetChildXmlValByName(&m_iXPValueAttack, "iXPValueAttack");
 	pXML->GetChildXmlValByName(&m_iXPValueDefense, "iXPValueDefense");

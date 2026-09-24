@@ -152,9 +152,9 @@ def addMessage(iPlayer, szString, szIcon, iFlashX=-1, iFlashY=-1, bOffArrow=Fals
 	Culture:  Zoom to City, Ignore
 	"""
 	eventMessageTimeLong = gc.getDefineINT("EVENT_MESSAGE_TIME_LONG")
-	# MOD - RI - UI: leading space so the engine's message bullet doesn't sit tight against the text
+	# MOD - RI - Message Bullet Spacing: the leading space is added for all messages in MessageSpacing.py
 	CyInterface().addMessage(iPlayer, True, eventMessageTimeLong,
-							 u" " + szString, None, InterfaceMessageTypes.MESSAGE_TYPE_INFO,
+							 szString, None, InterfaceMessageTypes.MESSAGE_TYPE_INFO,
 							 szIcon, ColorTypes(-1),
 							 iFlashX, iFlashY, bOffArrow, bOnArrow)
 

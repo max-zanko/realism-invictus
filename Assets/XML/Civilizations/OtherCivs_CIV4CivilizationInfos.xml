@@ -486,6 +486,10 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_LOCAL_BRONZE</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -1614,6 +1618,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -2760,6 +2768,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -3920,6 +3932,10 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_LOCAL_BRONZE</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -5039,6 +5055,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -6200,6 +6220,10 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_LOCAL_BRONZE</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -6925,6 +6949,10 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_LOCAL_BRONZE</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -7163,6 +7191,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -7901,6 +7933,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -8673,6 +8709,10 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_LOCAL_BRONZE</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -9442,6 +9482,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -10573,6 +10617,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -11753,6 +11801,10 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_LOCAL_BRONZE</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -12873,6 +12925,10 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
@@ -14033,6 +14089,10 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_LOCAL_BRONZE</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -15189,6 +15249,10 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
 					<BuildingClassType>BUILDINGCLASS_LOCAL_BRONZE</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
@@ -15981,6 +16045,10 @@
 			<Buildings>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARBARIAN_CAMP</BuildingClassType>
+					<BuildingType>NONE</BuildingType>
+				</Building>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_ANCESTRAL_GROUNDS</BuildingClassType>
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>

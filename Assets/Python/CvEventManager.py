@@ -610,6 +610,9 @@ class CvEventManager:
 				iResearchModifier -= 30
 			if gc.getMap().getMapScriptName().endswith("RI Huge World Map Scenario.CivBeyondSwordWBSave"):
 				iResearchModifier += 5
+			sLargeMapName = gc.getMap().getMapScriptName()
+			if sLargeMapName.startswith("RI Large") and sLargeMapName.endswith("World Map Scenario.CivBeyondSwordWBSave"):
+				iResearchModifier -= 15
 			if gc.getMap().getMapScriptName().endswith("RI Huge Europe Map Scenario.CivBeyondSwordWBSave"):
 				iResearchModifier += 5								
 			if gc.getMap().getMapScriptName().endswith("Totestra"):

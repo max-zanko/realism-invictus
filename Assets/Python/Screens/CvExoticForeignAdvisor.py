@@ -599,7 +599,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 			if aHeaderText[i] == "":
 				continue
 			itemName = self.getNextWidgetName()
-			screen.setTextAt(itemName, headerPanelName, aHeaderText[i], CvUtil.FONT_CENTER_JUSTIFY, self.aInfoColX[i], iHdrTextY, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			screen.setTextAt(itemName, headerPanelName, aHeaderText[i], CvUtil.FONT_CENTER_JUSTIFY, self.aInfoColX[aHeaderCol[i]], iHdrTextY, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 			screen.setHitTest(itemName, HitTestTypes.HITTEST_NOHIT)
 
 		# Main

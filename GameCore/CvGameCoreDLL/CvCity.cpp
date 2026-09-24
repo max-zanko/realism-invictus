@@ -2245,6 +2245,26 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 		return false;
 	}
 
+	// MOD - START - RI - No mounted barbs without horses
+	// Same rule as the barbarian spawn loop in CvGame::createBarbarianCombatUnits: no mounted barbarians on a landmass
+	// that has no horse resource. RI mounted units carry no horse prereq of their own, so without this a New World
+	// barbarian city simply trains horse archers. Cheap tests first - this only reaches the lookups for barbarians.
+	if (isBarbarian())
+	{
+		const UnitCombatTypes eUnitCombat = (UnitCombatTypes)GC.getUnitInfo(eUnit).getUnitCombatType();
+		if (eUnitCombat != NO_UNITCOMBAT &&
+			(eUnitCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_MOUNTED") ||
+			 eUnitCombat == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_MOUNTED_LIGHT")))
+		{
+			const BonusTypes eHorse = (BonusTypes)GC.getInfoTypeForString("BONUS_HORSE");
+			if (eHorse != NO_BONUS && area() != NULL && area()->getNumBonuses(eHorse) == 0)
+			{
+				return false;
+			}
+		}
+	}
+	// MOD - END - RI - No mounted barbs without horses
+
 	if (!GC.getUnitInfo(eUnit).isIgnoreUpgrades())
 	{	
 		if (!bIgnoreUpgrades)

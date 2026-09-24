@@ -1095,6 +1095,97 @@ bool CvTeamAI::AI_isBarbNeighbourArea(CvArea* pArea) const
 }
 // MOD - END - RI - Island Foothold AI
 
+// MOD - START - RI - Barbarian Prey First
+// Barbarian cities on our doorstep: within AI_BARB_CITY_BORDER_RANGE of one of our cities on the same
+// landmass - the same test that puts that landmass into barbarian MASSING (AI_isBarbNeighbourArea).
+// Reports how many there are, the smallest garrison among them as a percent of our land power on its
+// landmass (-1 when there are none), whether that city holds a fort, and whether any of them is easy
+// prey: assaultable under the fort rule and garrisoned by at most BARB_PREY_WAR_HOLD_PERCENT of our power
+// there. Garrison and army are both summed from CvUnit::getPower, the figure CvArea keeps its power in, so
+// the two compare directly. Defence modifiers (walls, hills) are not weighed.
+void CvTeamAI::AI_getBarbNeighbourPrey(int& iNearby, int& iBestRatio, bool& bBestFort, bool& bEasy) const
+{
+	iNearby = 0;
+	iBestRatio = -1;
+	bBestFort = false;
+	bEasy = false;
+
+	const int iHoldPercent = GC.getDefineINT("BARB_PREY_WAR_HOLD_PERCENT");
+	const int iRange = AI_BARB_CITY_BORDER_RANGE;
+	const CvPlayerAI& kLeader = GET_PLAYER(getLeaderID());
+
+	int iBarbLoop;
+	for (CvCity* pBarbCity = GET_PLAYER(BARBARIAN_PLAYER).firstCity(&iBarbLoop); pBarbCity != NULL; pBarbCity = GET_PLAYER(BARBARIAN_PLAYER).nextCity(&iBarbLoop))
+	{
+		CvArea* pArea = pBarbCity->area();
+		if (pArea->isWater() || countNumCitiesByArea(pArea) == 0)
+		{
+			continue;
+		}
+
+		bool bNear = false;
+		for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end() && !bNear; ++it)
+		{
+			CvPlayerAI& kMember = GET_PLAYER(*it);
+			int iCityLoop;
+			for (CvCity* pOurCity = kMember.firstCity(&iCityLoop); pOurCity != NULL; pOurCity = kMember.nextCity(&iCityLoop))
+			{
+				if (pOurCity->area() == pArea
+					&& plotDistance(pBarbCity->getX_INLINE(), pBarbCity->getY_INLINE(), pOurCity->getX_INLINE(), pOurCity->getY_INLINE()) <= iRange)
+				{
+					bNear = true;
+					break;
+				}
+			}
+		}
+		if (!bNear)
+		{
+			continue;
+		}
+
+		iNearby++;
+
+		CvPlot* pPlot = pBarbCity->plot();
+		int iGarrison = 0;
+		CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pPlot->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == BARBARIAN_PLAYER)
+			{
+				iGarrison += pLoopUnit->getPower();
+			}
+		}
+
+		const int iOurPower = countPowerByArea(pArea);
+		const int iRatio = (100 * iGarrison) / std::max(1, iOurPower);
+		const bool bFort = kLeader.AI_isFortDefendedPlot(pPlot);
+		if (iBestRatio < 0 || iRatio < iBestRatio)
+		{
+			iBestRatio = iRatio;
+			bBestFort = bFort;
+		}
+
+		if (iHoldPercent > 0 && iGarrison * 100 <= iOurPower * iHoldPercent && kLeader.AI_mayAssaultFortPlot(pPlot, true))
+		{
+			bEasy = true;
+		}
+	}
+}
+
+// TEMP logging: every new war plan from the war rolls, with the barbarian prey we had at the time
+static void logBarbPreyWarPlan(const CvTeamAI& kTeam, TeamTypes eTarget, const char* szPlan, int iNearby, int iBestRatio, bool bBestFort)
+{
+	char szLog[512];
+	sprintf(szLog, "warplan: turn %d, %S -> %S (%s); barbarian cities in range %d, smallest garrison %d pct of our power there, fort %d",
+		GC.getGameINLINE().getGameTurn(), GET_PLAYER(kTeam.getLeaderID()).getCivilizationDescription(0),
+		GET_PLAYER(GET_TEAM(eTarget).getLeaderID()).getCivilizationDescription(0), szPlan,
+		iNearby, iBestRatio, bBestFort ? 1 : 0);
+	gDLL->logMsg("BarbPrey.log", szLog);
+}
+// MOD - END - RI - Barbarian Prey First
+
 // MOD - START - Border Statistics Cache
 void CvTeamAI::AI_updateBorderStatistics()
 {
@@ -1671,7 +1762,47 @@ int CvTeamAI::AI_chooseElection(const VoteSelectionData& kVoteSelectionData) con
 
 // K-Mod. New war evaluation functions. WIP
 // Very rough estimate of what would be gained by conquering the target - in units of Gold/turn (kind of).
+// MOD - START - RI - War economy
+// Our team's break-even gold slider (percent, unbounded - above 100 we lose gold even at a full gold slider).
+// Every captured city adds maintenance, and no war pays for itself in the short run, so this is how much room
+// we have to absorb a conquest. A war we already have a plan against is judged with an allowance, so that the
+// unit upkeep of mobilising for it does not talk us out of it; strength is judged separately (commitment cost),
+// and a target that has outgrown us still drops the plan.
+int CvTeamAI::AI_warEconomyBreakEven(TeamTypes eTarget) const
+{
+	int iBreakEven = 0;
+	for (PlayerIterator it = m_aeLivingTeamMembers.begin(); it != m_aeLivingTeamMembers.end(); ++it)
+		iBreakEven += GET_PLAYER(*it).AI_estimateBreakEvenGoldPercent(false);
+	iBreakEven /= std::max(1, getAliveCount());
+
+	if (eTarget != NO_TEAM && AI_getWarPlan(eTarget) != NO_WARPLAN)
+		iBreakEven -= GC.getDefineINT("WAR_ECONOMY_COMMITTED_ALLOWANCE");
+
+	return iBreakEven;
+}
+
+// Percentage of the spoils of a war we would declare that we can actually use at a given break-even:
+// 100 up to KNEE-30, easing to 80 at KNEE, then falling steeply to 0 at 100 - declaring a war on an
+// economy that cannot break even is suicidal however well the war goes.
+int CvTeamAI::AI_warEconomySpoilsPercent(int iBreakEven)
+{
+	const int iKnee = range(GC.getDefineINT("WAR_ECONOMY_KNEE"), 31, 99);
+	const int iSoft = iKnee - 30;
+
+	if (iBreakEven <= iSoft)
+		return 100;
+	if (iBreakEven <= iKnee)
+		return 100 - 20 * (iBreakEven - iSoft) / 30;
+	return std::max(0, 80 - 80 * (iBreakEven - iKnee) / (100 - iKnee));
+}
+
 int CvTeamAI::AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan) const
+{
+	return AI_warSpoilsValue(eTarget, eWarPlan, AI_warEconomyBreakEven(eTarget));
+}
+// MOD - END - RI - War economy
+
+int CvTeamAI::AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan, int iWarEconomyBreakEven) const // MOD - RI - War economy: iWarEconomyBreakEven
 {
 	PROFILE_FUNC();
 
@@ -1878,9 +2009,20 @@ int CvTeamAI::AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 			{
 				iGainFactor += 45;
 			} else if (bIsNearby)
-			{ 
+			{
 				iGainFactor += 15;
 			}
+
+			// MOD - START - RI - War economy
+			// A remote city is a maintenance burden (distance, and overseas also colony maintenance). How much
+			// of it we can use depends on how much slack our economy has to carry it.
+			if (!bIsClose && !bIsNearby)
+			{
+				const int iRemoteBreakEven = range(iWarEconomyBreakEven, 0, 100);
+				const int iEconPenalty = AI_isPrimaryArea(pLoopCity->area()) ? iRemoteBreakEven / 2 : iRemoteBreakEven * 2 / 3;
+				iGainFactor = iGainFactor * (100 - iEconPenalty) / 100;
+			}
+			// MOD - END - RI - War economy
 
 			iGainedValue += iCityValue * iGainFactor / 100;
 		}
@@ -1917,7 +2059,7 @@ int CvTeamAI::AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 				if (AI_isPrimaryArea(pLoopPlot->area())) 
 					bonuses[eBonus] += (bTotalWar ? 30 : 15) * (close ? 2 : 1);
 				else
-					bonuses[eBonus] += (bTotalWar ? 15 : 0) * (close ? 5/2 : 1);
+					bonuses[eBonus] += (bTotalWar ? 15 : 0) * (close ? 2 : 1); // MOD - RI - War economy: was 5/2 (integer division, i.e. already 2)
 			}
 		}
 	}
@@ -2368,6 +2510,90 @@ bool CvTeamAI::AI_isBlocWarTarget(TeamTypes eTarget) const
 }
 // MOD - END - RI - bloc/runaway total-war target test
 
+// MOD - START - RI - War economy
+const char* CvTeamAI::AI_warPlanName(WarPlanTypes eWarPlan)
+{
+	switch (eWarPlan)
+	{
+	case NO_WARPLAN: return "none";
+	case WARPLAN_ATTACKED_RECENT: return "attacked recent";
+	case WARPLAN_ATTACKED: return "attacked";
+	case WARPLAN_PREPARING_LIMITED: return "preparing limited";
+	case WARPLAN_PREPARING_TOTAL: return "preparing total";
+	case WARPLAN_LIMITED: return "limited";
+	case WARPLAN_TOTAL: return "total";
+	case WARPLAN_DOGPILE: return "dogpile";
+	default: return "?";
+	}
+}
+
+// Logging: one line per war-plan decision (new plan, the maturation re-check that matures or abandons it, the
+// declaration, and the end of the plan whatever ends it), with our economy and the distance to the target - to see
+// how many long-distance wars get started and fought, and how the economy gate treats them. Called only at decision
+// points, never from AI_startWarVal (the hover text calls that).
+void CvTeamAI::AI_logWarEconomy(TeamTypes eTarget, WarPlanTypes eWarPlan, const char* szEvent, int iValue) const
+{
+	const CvTeamAI& kTeam = *this;
+	const CvTeamAI& kTarget = GET_TEAM(eTarget);
+
+	if (!kTeam.isAlive() || !kTarget.isAlive())
+	{
+		char szShort[256];
+		sprintf(szShort, "%s: turn %d, team %d -> team %d (a side is dead; plan %s)", szEvent, GC.getGameINLINE().getGameTurn(), getID(), eTarget, AI_warPlanName(AI_getWarPlan(eTarget)));
+		gDLL->logMsg("RI_WarEconomy.log", szShort);
+		return;
+	}
+
+	// shortest distance between any of our cities and any of theirs
+	int iNearest = -1;
+	int iOurCities = 0;
+	for (int iOurs = 0; iOurs < kTeam.getNumLivingTeamMembers(); iOurs++)
+	{
+		const CvPlayerAI& kOurPlayer = GET_PLAYER(kTeam.getLivingTeamMember(iOurs));
+		int iL1;
+		for (CvCity* pOurCity = kOurPlayer.firstCity(&iL1); pOurCity; pOurCity = kOurPlayer.nextCity(&iL1))
+		{
+			iOurCities++;
+			for (int iTheirs = 0; iTheirs < kTarget.getNumLivingTeamMembers(); iTheirs++)
+			{
+				const CvPlayerAI& kTheirPlayer = GET_PLAYER(kTarget.getLivingTeamMember(iTheirs));
+				int iL2;
+				for (CvCity* pTheirCity = kTheirPlayer.firstCity(&iL2); pTheirCity; pTheirCity = kTheirPlayer.nextCity(&iL2))
+				{
+					int iDist = plotDistance(pOurCity->getX_INLINE(), pOurCity->getY_INLINE(), pTheirCity->getX_INLINE(), pTheirCity->getY_INLINE());
+					if (iNearest < 0 || iDist < iNearest)
+						iNearest = iDist;
+				}
+			}
+		}
+	}
+
+	int iCapitals = -1;
+	CvCity* pOurCapital = GET_PLAYER(kTeam.getLeaderID()).getCapitalCity();
+	CvCity* pTheirCapital = GET_PLAYER(kTarget.getLeaderID()).getCapitalCity();
+	if (pOurCapital != NULL && pTheirCapital != NULL)
+		iCapitals = plotDistance(pOurCapital->getX_INLINE(), pOurCapital->getY_INLINE(), pTheirCapital->getX_INLINE(), pTheirCapital->getY_INLINE());
+
+	const int iBreakEven = kTeam.AI_warEconomyBreakEven(NO_TEAM);
+	const int iEffBreakEven = kTeam.AI_warEconomyBreakEven(eTarget);
+
+	// the actual economy of our leader, to check the break-even estimate against
+	const CvPlayer& kLeader = GET_PLAYER(kTeam.getLeaderID());
+
+	char szLog[1024];
+	sprintf(szLog, "%s: turn %d, %S -> %S, value %d, raw spoils %d; breakeven %d (effective %d), spoils kept %d pct; distance: nearest cities %d, capitals %d (map max %d), shared area %d, closeness %d; cities %d vs %d; plan %s, at war %d; leader gold slider %d, gold rate %d, treasury %d",
+		szEvent, GC.getGameINLINE().getGameTurn(),
+		GET_PLAYER(kTeam.getLeaderID()).getCivilizationDescription(0), GET_PLAYER(kTarget.getLeaderID()).getCivilizationDescription(0),
+		iValue, kTeam.AI_warSpoilsValue(eTarget, eWarPlan, iEffBreakEven),
+		iBreakEven, iEffBreakEven, CvTeamAI::AI_warEconomySpoilsPercent(iEffBreakEven),
+		iNearest, iCapitals, GC.getMapINLINE().maxPlotDistance(), kTeam.AI_hasSharedPrimaryArea(eTarget) ? 1 : 0, kTeam.AI_teamCloseness(eTarget),
+		iOurCities, kTarget.getNumCities(),
+		AI_warPlanName(AI_getWarPlan(eTarget)), isAtWar(eTarget) ? 1 : 0,
+		kLeader.getCommercePercent(COMMERCE_GOLD), kLeader.calculateGoldRate(), kLeader.getGold());
+	gDLL->logMsg("RI_WarEconomy.log", szLog);
+}
+// MOD - END - RI - War economy
+
 int CvTeamAI::AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 {
 	TeamTypes eTargetMaster = GET_TEAM(eTarget).getMasterTeam(); // we need this for checking defensive pacts.
@@ -2386,7 +2612,8 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 	// Applied to the spoils rather than the total deliberately: multiplying a negative total would make an
 	// unattractive war look worse, which is precisely backwards.
 	
-	int iSpoils = AI_warSpoilsValue(eTarget, eWarPlan);
+	const int iWarEconomyBreakEven = AI_warEconomyBreakEven(eTarget); // MOD - RI - War economy (once: it costs a Python call per member)
+	int iSpoils = AI_warSpoilsValue(eTarget, eWarPlan, iWarEconomyBreakEven); // MOD - RI - War economy: iWarEconomyBreakEven
 	if (iSpoils > 0 && AI_isColonialPreyTarget(eTarget))
 	{
 		iSpoils *= std::max(100, AI_COLONIAL_PREY_WAR_VALUE_PERCENT);
@@ -2408,6 +2635,18 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 	}
 	// MOD - END - RI - War Tension
 
+	// MOD - START - RI - War economy
+	// No war, however successful, pays for itself in the short run, so a war we would declare is only worth
+	// what our economy can absorb. Scales the spoils (like the two blocks above): at 0 the total is purely
+	// commitment and diplomacy cost, so the war is never started, while the strength side of the judgement
+	// (commitment cost) is left untouched.
+	if (iSpoils > 0 && bPendingDoW)
+	{
+		iSpoils *= AI_warEconomySpoilsPercent(iWarEconomyBreakEven);
+		iSpoils /= 100;
+	}
+	// MOD - END - RI - War economy
+
 	int iTotalValue = iSpoils - AI_warCommitmentCost(eTarget, eWarPlan) - (bPendingDoW ? AI_warDiplomacyCost(eTarget) : 0);
 	// MOD - END - RI - Colonial Prey
 
@@ -2425,12 +2664,22 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTarget, WarPlanTypes eWarPlan) const
 
 		if (kLoopTeam.isVassal(eTarget) || GET_TEAM(eTarget).isVassal(i))
 		{
-			iTotalValue += AI_warSpoilsValue(i, WARPLAN_DOGPILE) - (bPendingDoW ? AI_warDiplomacyCost(i) : 0);
+			// MOD - START - RI - War economy: same economy gate as the main target's spoils
+			int iExtraSpoils = AI_warSpoilsValue(i, WARPLAN_DOGPILE, iWarEconomyBreakEven);
+			if (iExtraSpoils > 0 && bPendingDoW)
+				iExtraSpoils = iExtraSpoils * AI_warEconomySpoilsPercent(iWarEconomyBreakEven) / 100;
+			iTotalValue += iExtraSpoils - (bPendingDoW ? AI_warDiplomacyCost(i) : 0);
+			// MOD - END - RI - War economy
 		}
 		else if (bPendingDoW && kLoopTeam.isDefensivePact(eTargetMaster))
 		{
 			FAssert(!isAtWar(eTarget));
-			iTotalValue += AI_warSpoilsValue(i, WARPLAN_ATTACKED); // note: no diplo cost for this b/c it isn't us declaring war.
+			// MOD - START - RI - War economy: same economy gate as the main target's spoils
+			int iExtraSpoils = AI_warSpoilsValue(i, WARPLAN_ATTACKED, iWarEconomyBreakEven);
+			if (iExtraSpoils > 0)
+				iExtraSpoils = iExtraSpoils * AI_warEconomySpoilsPercent(iWarEconomyBreakEven) / 100;
+			iTotalValue += iExtraSpoils; // note: no diplo cost for this b/c it isn't us declaring war.
+			// MOD - END - RI - War economy
 		}
 	}
 	return iTotalValue;
@@ -4702,6 +4951,29 @@ DenialTypes CvTeamAI::AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bo
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
 
+	// MOD - START - RI - War economy
+	// Being paid to fight does not make a war affordable: an economy that cannot break even is not taking on
+	// a war at all (the same point at which AI_startWarVal stops us declaring our own). Checked last, as the
+	// break-even estimate costs a Python call.
+	{
+		const int iBreakEven = AI_warEconomyBreakEven(eWarTeam);
+		if (AI_warEconomySpoilsPercent(iBreakEven) == 0)
+		{
+			// logged only for AI hirers - a human's trade screen re-checks denials constantly
+			if (!GET_TEAM(eTeam).isHuman())
+			{
+				char szLog[256];
+				sprintf(szLog, "WAR TRADE REFUSED (economy): turn %d, %S asked by %S to declare on %S; breakeven %d",
+					GC.getGameINLINE().getGameTurn(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0),
+					GET_PLAYER(GET_TEAM(eTeam).getLeaderID()).getCivilizationDescription(0),
+					GET_PLAYER(GET_TEAM(eWarTeam).getLeaderID()).getCivilizationDescription(0), iBreakEven);
+				gDLL->logMsg("RI_WarEconomy.log", szLog);
+			}
+			return DENIAL_NO_GAIN;
+		}
+	}
+	// MOD - END - RI - War economy
+
 	return NO_DENIAL;
 }
 
@@ -5518,6 +5790,20 @@ void CvTeamAI::AI_setWarPlan(TeamTypes eIndex, WarPlanTypes eNewValue, bool bWar
 	{
 		if (bWar || !isAtWar(eIndex))
 		{
+			// MOD - START - RI - War economy
+			// Log the end of every offensive plan, whatever ends it (peace, inactivity, the target's death, a
+			// maturation abandonment - which also logs its own line with the reason just before this one).
+			const WarPlanTypes eOldPlan = AI_getWarPlan(eIndex);
+			if (eNewValue == NO_WARPLAN && !isHuman() && eIndex < MAX_CIV_TEAMS && !isBarbarian() && !isMinorCiv() &&
+				(eOldPlan == WARPLAN_PREPARING_LIMITED || eOldPlan == WARPLAN_PREPARING_TOTAL || eOldPlan == WARPLAN_LIMITED || eOldPlan == WARPLAN_TOTAL || eOldPlan == WARPLAN_DOGPILE))
+			{
+				char szEvent[64];
+				sprintf(szEvent, "PLAN END (was %s%s)", AI_warPlanName(eOldPlan), isAtWar(eIndex) ? ", at war" : "");
+				const bool bAlive = isAlive() && GET_TEAM(eIndex).isAlive();
+				AI_logWarEconomy(eIndex, eOldPlan, szEvent, (bAlive && !isAtWar(eIndex)) ? AI_startWarVal(eIndex, eOldPlan) : 0);
+			}
+			// MOD - END - RI - War economy
+
 			m_aeWarPlan[eIndex] = eNewValue;
 
 			AI_setWarPlanStateCounter(eIndex, 0);
@@ -6242,6 +6528,7 @@ void CvTeamAI::AI_doWar()
 					{
 						logBBAI("      Team %d (%S) switching WARPLANS against team %d (%S) from PREPARING_LIMITED to LIMITED after %d turns with enemy power percent %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eLoopTeam, GET_PLAYER(GET_TEAM(eLoopTeam).getLeaderID()).getCivilizationDescription(0), AI_getWarPlanStateCounter(eLoopTeam), iEnemyPowerPercent );
 					}
+					AI_logWarEconomy(eLoopTeam, WARPLAN_LIMITED, bColonialPrey ? "MATURE LIMITED (colonial prey)" : "MATURE LIMITED", iStartWarVal); // MOD - RI - War economy
 					AI_setWarPlan(eLoopTeam, WARPLAN_LIMITED);
 				}
 				// K-Mod
@@ -6251,6 +6538,7 @@ void CvTeamAI::AI_doWar()
 					{
 						logBBAI("      Team %d (%S) abandoning WARPLAN_LIMITED against team %d (%S) after %d turns with enemy power percent %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eLoopTeam, GET_PLAYER(GET_TEAM(eLoopTeam).getLeaderID()).getCivilizationDescription(0), AI_getWarPlanStateCounter(eLoopTeam), iEnemyPowerPercent );
 					}
+					AI_logWarEconomy(eLoopTeam, WARPLAN_LIMITED, "ABANDON PREPARING LIMITED", iStartWarVal); // MOD - RI - War economy
 					AI_setWarPlan(eLoopTeam, NO_WARPLAN);
 				}
 				// K-Mod end
@@ -6366,13 +6654,17 @@ void CvTeamAI::AI_doWar()
 				// war we deliberately routed to total against a bloc/runaway, AI_startWarVal(TOTAL)>0 - which
 				// already weighs our whole bloc via the symmetric commitment fix - is the real check; the
 				// "surroundings" are just the bloc we chose to fight. Ordinary total wars keep the full gate.
-				if ((AI_isBlocWarTarget(eLoopTeam) || (bAreaValid && iEnemyPowerPercent < 135) || (!bShareValid && iEnemyPowerPercent < 110) || GET_TEAM(eLoopTeam).AI_getLowestVictoryCountdown() >= 0) &&
-					AI_startWarVal(eLoopTeam, WARPLAN_TOTAL) > 0) // K-Mod. Last chance to change our mind if circumstances have changed
+				// MOD - START - RI - War economy: value kept in a variable for logging (still only computed past the gate)
+				bool bMatureGate = (AI_isBlocWarTarget(eLoopTeam) || (bAreaValid && iEnemyPowerPercent < 135) || (!bShareValid && iEnemyPowerPercent < 110) || GET_TEAM(eLoopTeam).AI_getLowestVictoryCountdown() >= 0);
+				int iStartWarVal = bMatureGate ? AI_startWarVal(eLoopTeam, WARPLAN_TOTAL) : 0;
+				if (bMatureGate && iStartWarVal > 0) // K-Mod. Last chance to change our mind if circumstances have changed
+				// MOD - END - RI - War economy
 				{
 					if( gTeamLogLevel >= 1 )
 					{
 						logBBAI("      Team %d (%S) switching WARPLANS against team %d (%S) from PREPARING_TOTAL to TOTAL after %d turns with enemy power percent %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eLoopTeam, GET_PLAYER(GET_TEAM(eLoopTeam).getLeaderID()).getCivilizationDescription(0), AI_getWarPlanStateCounter(eLoopTeam), iEnemyPowerPercent );
 					}
+					AI_logWarEconomy(eLoopTeam, WARPLAN_TOTAL, "MATURE TOTAL", iStartWarVal); // MOD - RI - War economy
 					AI_setWarPlan(eLoopTeam, WARPLAN_TOTAL);
 				}
 				else if (AI_getWarPlanStateCounter(eLoopTeam) > ((20 * iAbandonTimeModifier) / 100))
@@ -6381,6 +6673,12 @@ void CvTeamAI::AI_doWar()
 					{
 						logBBAI("      Team %d (%S) abandoning WARPLAN_TOTAL_PREPARING against team %d (%S) after %d turns with enemy power percent %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eLoopTeam, GET_PLAYER(GET_TEAM(eLoopTeam).getLeaderID()).getCivilizationDescription(0), AI_getWarPlanStateCounter(eLoopTeam), iEnemyPowerPercent );
 					}
+					// MOD - START - RI - War economy
+					if (bMatureGate)
+						AI_logWarEconomy(eLoopTeam, WARPLAN_TOTAL, "ABANDON PREPARING TOTAL (value)", iStartWarVal);
+					else
+						AI_logWarEconomy(eLoopTeam, WARPLAN_TOTAL, "ABANDON PREPARING TOTAL (area/power gate)", AI_startWarVal(eLoopTeam, WARPLAN_TOTAL));
+					// MOD - END - RI - War economy
 					AI_setWarPlan(eLoopTeam, NO_WARPLAN);
 				}
 			}
@@ -6630,6 +6928,26 @@ void CvTeamAI::AI_doWar()
 	}
 	// MOD - END - RI - Island Foothold AI
 
+	// MOD - START - RI - Barbarian Prey First
+	// Barbarian cities on our doorstep that we can simply walk in and take come before any new war on a
+	// civ. They cost no diplomacy and risk no counter-attack, and a civ war on this landmass would bury
+	// them: the war's posture replaces barbarian MASSING, and once it turns OFFENSIVE or DEFENSIVE
+	// AI_attackCityMove stops hunting barbarians altogether. So while there is easy barbarian prey, no new
+	// war plan is rolled. Wars under way, wars on us and the colonial-prey plans below are untouched.
+	int iBarbPreyNearby = 0;
+	int iBarbPreyRatio = -1;
+	bool bBarbPreyFort = false;
+	bool bBarbPreyEasy = false;
+	if (bConsiderWar)
+	{
+		AI_getBarbNeighbourPrey(iBarbPreyNearby, iBarbPreyRatio, bBarbPreyFort, bBarbPreyEasy);
+		if (bBarbPreyEasy)
+		{
+			bConsiderWar = false;
+		}
+	}
+	// MOD - END - RI - Barbarian Prey First
+
 	// MOD - START - RI - Colonial Prey
 	// The one war a colonial power SHOULD be starting, and the reason the suppression above can stay as
 	// blunt as it is. Deliberately NOT routed through the war lottery below: that machinery weighs
@@ -6764,6 +7082,11 @@ void CvTeamAI::AI_doWar()
 		bool bFinancesProTotalWar = false;
 		bool bFinancesProLimitedWar = false;
 		bool bFinancesProDogpileWar = false;
+		// MOD - START - RI - War economy
+		// Removed: no war, however successful, is profitable in the short run, so financial trouble is a reason
+		// to avoid war (bFinancesOpposeWar above, and the economy gate in AI_startWarVal), never to seek one.
+		// The flags stay false, so financial trouble no longer overrides bFinancesOpposeWar or raises the war rolls.
+		/*
 		if (iFinancialTroubleCount > 0)
 		{
 			// do we like all out wars?
@@ -6784,6 +7107,8 @@ void CvTeamAI::AI_doWar()
 				bFinancesProDogpileWar = true;
 			}
 		}
+		*/
+		// MOD - END - RI - War economy
 		bool bFinancialProWar = (bFinancesProTotalWar || bFinancesProLimitedWar || bFinancesProDogpileWar);
 		
 		// overall war check (quite frequently true)
@@ -6892,7 +7217,11 @@ void CvTeamAI::AI_doWar()
 							logBBAI("    Team %d (%S) starting TOTAL warplan preparations against team %d on pass %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eBestTeam, iPass );
 						}
 
+						AI_logWarEconomy(eBestTeam, WARPLAN_TOTAL, "NEW TOTAL", iBestValue); // MOD - RI - War economy
 						AI_setWarPlan(eBestTeam, (iDaggerCount > 0) ? WARPLAN_TOTAL : WARPLAN_PREPARING_TOTAL);
+						// MOD - START - RI - Barbarian Prey First
+						logBarbPreyWarPlan(*this, eBestTeam, "TOTAL", iBarbPreyNearby, iBarbPreyRatio, bBarbPreyFort); // TEMP
+						// MOD - END - RI - Barbarian Prey First
 						break;
 					}
 				}
@@ -6967,10 +7296,14 @@ void CvTeamAI::AI_doWar()
 					// blocs on purpose: the early game has no such web and no peace problem (warlike-leader vs
 					// lone evenly-matched rival is a separate, later lever).
 					bool bBlocTarget = AI_isBlocWarTarget(eBestTeam);
+					AI_logWarEconomy(eBestTeam, WARPLAN_LIMITED, bBlocTarget ? "NEW LIMITED -> TOTAL (bloc)" : "NEW LIMITED", iBestValue); // MOD - RI - War economy
 					WarPlanTypes eBlocPlan = bBlocTarget
 						? ((iDaggerCount > 0) ? WARPLAN_TOTAL : WARPLAN_PREPARING_TOTAL)
 						: ((iDaggerCount > 0) ? WARPLAN_LIMITED : WARPLAN_PREPARING_LIMITED);
 					AI_setWarPlan(eBestTeam, eBlocPlan);
+					// MOD - START - RI - Barbarian Prey First
+					logBarbPreyWarPlan(*this, eBestTeam, bBlocTarget ? "LIMITED -> TOTAL (bloc)" : "LIMITED", iBarbPreyNearby, iBarbPreyRatio, bBarbPreyFort); // TEMP
+					// MOD - END - RI - Barbarian Prey First
 					// MOD - END - RI - Bloc war -> total
 				}
 			}
@@ -7045,7 +7378,11 @@ void CvTeamAI::AI_doWar()
 					{
 						logBBAI("  Team %d (%S) starting DOGPILE warplan preparations with team %d", getID(), GET_PLAYER(getLeaderID()).getCivilizationDescription(0), eBestTeam );
 					}
+					AI_logWarEconomy(eBestTeam, WARPLAN_DOGPILE, "NEW DOGPILE", iBestValue); // MOD - RI - War economy
 					AI_setWarPlan(eBestTeam, WARPLAN_DOGPILE);
+					// MOD - START - RI - Barbarian Prey First
+					logBarbPreyWarPlan(*this, eBestTeam, "DOGPILE", iBarbPreyNearby, iBarbPreyRatio, bBarbPreyFort); // TEMP
+					// MOD - END - RI - Barbarian Prey First
 				}
 			}
 		}

@@ -5906,7 +5906,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Egypt/Egyptian_skirmisher (jav_egypt)/javelineer.nif</NIF>
 			<KFM>Art/Units/Unique/Default/LA_Skirmish/javelineer_1.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Egypt/Egyptian_skirmisher (jav_egypt)/javelineer_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Egypt/Egyptian_skirmisher (jav_egypt)/javelineer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -5921,6 +5921,30 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_SKIRMISHER_EGYPTIAN_MED</Type>
+			<Button>Art/Interface/Buttons/Units/skirmisher_middle_east.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Egypt/Egyptian_skirmisher_med/javelineer.nif</NIF>
+			<KFM>Art/Units/Unique/Default/LA_Skirmish/javelineer_1.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Egypt/Egyptian_skirmisher_med/javelineer.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SKIRMISHER_ENGLAND</Type>
 			<Button>Art/Interface/Buttons/Units/skirmisher_western.dds</Button>
@@ -13458,6 +13482,54 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_SPEARMAN_EGYPT_MED1</Type>
+			<Button>Art/Interface/Buttons/Units/spearman_arab.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Egypt/Egyptian_Spearman_Med/FatimidCaliphGuard1.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Egypt/Egyptian_Spearman_Med/FatimidCaliphGuard1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_SPEARMAN_EGYPT_MED2</Type>
+			<Button>Art/Interface/Buttons/Units/spearman_arab.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Egypt/Egyptian_Spearman_Med/FatimidCaliphGuard2.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Egypt/Egyptian_Spearman_Med/FatimidCaliphGuard2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_SPEARMAN_ENGLAND</Type>
 			<Button>Art/Interface/Buttons/Units/spearman_europe.dds</Button>
 			<fScale>0.44</fScale>
@@ -20808,9 +20880,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Egypt/Egypt Levy/AbbasidAxemanHarafisha.nif</NIF>
-			<KFM>Art/Units/Unique/Inca/Quechua/IncanQuechua.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Egypt/Egypt Levy/AbbasidAxemanHarafisha.nif</SHADERNIF>
+			<NIF>Art/Units/Unique/Egypt/Fatimid Ahdath Militiaman/FatimidAhdathMilitia.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Egypt/Fatimid Ahdath Militiaman/FatimidAhdathMilitia.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -24905,6 +24977,54 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MACEMAN_PERSIA1</Type>
+			<Button>Art/Interface/Buttons/Units/maceman_persia.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Persia/Sassanid_Heavy_Footman/PersianSassanidHeavyFootman1.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Persia/Sassanid_Heavy_Footman/PersianSassanidHeavyFootman1.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_MACEMAN_PERSIA2</Type>
+			<Button>Art/Interface/Buttons/Units/maceman_persia.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Persia/Sassanid_Heavy_Footman/PersianSassanidHeavyFootman2.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Persia/Sassanid_Heavy_Footman/PersianSassanidHeavyFootman2.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MACEMAN_POLAND</Type>
 			<Button>Art/Interface/Buttons/Units/maceman.dds</Button>
@@ -87441,7 +87561,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Egypt/Galatian_Mercenary/CelticHvyFootman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Egypt/Galatian_Mercenary/CelticHvyFootman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Egypt/Galatian_Mercenary/CelticHvyFootman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -87465,7 +87585,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Egypt/Galatian_Mercenary/CelticHvyFootman1.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Egypt/Galatian_Mercenary/CelticHvyFootman_fx1.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Egypt/Galatian_Mercenary/CelticHvyFootman1.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -87489,7 +87609,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Egypt/Galatian_Mercenary/CelticHvyFootman2.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySwordsman/HeavySwordsman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Egypt/Galatian_Mercenary/CelticHvyFootman_fx2.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Egypt/Galatian_Mercenary/CelticHvyFootman2.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

@@ -54,6 +54,9 @@ public:
 	bool AI_hasCitiesInPrimaryArea(TeamTypes eTeam) const;
 	bool AI_hasSharedPrimaryArea(TeamTypes eTeam) const; // K-Mod
 	AreaAITypes AI_calculateAreaAIType(CvArea* pArea, bool bPreparingTotal = false) const;
+	// MOD - START - RI - Barbarian Prey First
+	void AI_getBarbNeighbourPrey(int& iNearby, int& iBestRatio, bool& bBestFort, bool& bEasy) const;
+	// MOD - END - RI - Barbarian Prey First
 	// MOD - START - RI - Island Foothold AI
 	bool AI_isBarbNeighbourArea(CvArea* pArea) const;
 	bool AI_isColonialPreyTeam(TeamTypes eTeam) const;
@@ -100,6 +103,13 @@ public:
 
 	// K-Mod
 	int AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan) const;
+	// MOD - START - RI - War economy
+	int AI_warSpoilsValue(TeamTypes eTarget, WarPlanTypes eWarPlan, int iWarEconomyBreakEven) const;
+	int AI_warEconomyBreakEven(TeamTypes eTarget) const;
+	static int AI_warEconomySpoilsPercent(int iBreakEven);
+	void AI_logWarEconomy(TeamTypes eTarget, WarPlanTypes eWarPlan, const char* szEvent, int iValue) const;
+	static const char* AI_warPlanName(WarPlanTypes eWarPlan);
+	// MOD - END - RI - War economy
 	int AI_warCommitmentCost(TeamTypes eTarget, WarPlanTypes eWarPlan) const;
 	int AI_warDiplomacyCost(TeamTypes eTarget) const;
 	// K-Mod end
