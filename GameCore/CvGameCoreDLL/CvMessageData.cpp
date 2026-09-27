@@ -5,6 +5,7 @@
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvEventReporter.h"
 
+
 CvMessageData* CvMessageData::createMessage(GameMessageTypes eType)
 {
 	switch (eType)

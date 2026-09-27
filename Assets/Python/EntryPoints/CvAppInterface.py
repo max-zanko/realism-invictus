@@ -43,12 +43,11 @@ def init():
 	sys.excepthook = CvUtil.myExceptHook
 	sys.stdout=CvUtil.RedirectDebug()
 
-	# MOD - START - Graphical Paging
 	# MOD - START - No Frozen Animations
-	gc.setGraphicOptionGraphicalPaging(UserProfile.getGraphicOption(GraphicOptionTypes.GRAPHICOPTION_FROZEN_ANIMATIONS))
+	# (Graphical Paging no longer rides in this profile slot; it is the BUG option
+	# RIRENDER__GraphicalPaging, applied by RIGraphicalPaging.py.)
 	UserProfile.setGraphicOption(GraphicOptionTypes.GRAPHICOPTION_FROZEN_ANIMATIONS, False)
 	# MOD - END - No Frozen Animations
-	# MOD - END - Graphical Paging
 
 def onSave():
 	'Here is your chance to save data.  This function should return a string'

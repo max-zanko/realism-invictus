@@ -67,6 +67,10 @@ def handleBugExitButtonInput(argsList):
 	if argsList and str(argsList[0]).startswith("RIUISCALE_ApplyFont"):
 		handleBugApplyFontSize(argsList)
 		return 1
+	# RI: likewise the "Apply icon sizes" button on the same tab.
+	if argsList and str(argsList[0]).startswith("RIUISCALE_ApplyIcons"):
+		handleBugApplyIconSizes(argsList)
+		return 1
 	getOptionsScreen().close()
 	return 1
 		
@@ -237,6 +241,23 @@ def handleBugApplyFontSize(argsList):
 	else:
 		szMsg = BugUtil.getPlainText("TXT_KEY_BUG_RIUISCALE_FONT_FAILED",
 				"Could not update the font files. Your mod folder may be read-only (for example if the game is installed under Program Files).")
+	try:
+		CyInterface().addImmediateMessage(szMsg, "")
+	except Exception, e:
+		pass
+	return 1
+
+## RI: "Apply icon sizes" on the "UI scaling" tab. The icon-size dropdowns already
+## hold the chosen values; the sizes are baked when the interface is built, so they
+## take effect after a reload. Same UX as the font button: close the screen (which
+## writes the INI), then tell the player.
+def handleBugApplyIconSizes(argsList):
+	try:
+		getOptionsScreen().close()
+	except Exception, e:
+		pass
+	szMsg = BugUtil.getPlainText("TXT_KEY_BUG_RIUISCALE_ICONS_APPLIED",
+			"The new icon sizes will take effect the next time you load a game.")
 	try:
 		CyInterface().addImmediateMessage(szMsg, "")
 	except Exception, e:

@@ -2,6 +2,7 @@
 #include "CvGameCoreDLL.h"
 #include "SelfMod.h"
 #include "CvDLLInterfaceIFaceBase.h"
+#include "RIMemDiag.h"	// MOD - RI - Memory diagnostics (D3D resource hooks report through it)
 #include "CvBugOptions.h"	// getBugOptionINT — render tuning read from BUG options
 // This should arguably go in CvGameCoreDLL.h instead ...
 #include <algorithm>
@@ -4561,3 +4562,430 @@ void Civ4BeyondSwordMods::setUIFlagKey(bool bUI)
 		loadRenderTuning();
 	}
 }
+
+// MOD - START - RI - Memory diagnostics
+/*	D3D9 resource accounting for RIMemDiag (RI_MEMORY_DIAG >= 2).
+
+	Hooks CreateTexture (23), CreateVolumeTexture (24), CreateCubeTexture (25),
+	CreateVertexBuffer (26) and CreateIndexBuffer (27) on the device vtable with the
+	same patchSlot() as the render hooks above. Each hook forwards to the original and
+	then, on success, records the resource's estimated size per D3DPOOL; on failure it
+	logs the request and an address-space snapshot to RI_Memory.log.
+
+	LIVE totals: the first time a resource of a given implementation class is created,
+	IUnknown::Release (slot 2) on that class's vtable is hooked too (one vtable per
+	resource class, shared by every instance). A tracked resource leaves the live
+	totals when Release returns 0. CREATED totals are cumulative and never go down.
+	The hot-path cost of the Release hook is a vtable lookup in a tiny array plus the
+	original call; the lock is taken only on creation and on the final release.
+
+	The question this answers: how much of the game's address space is held by
+	resources in D3DPOOL_MANAGED, which on plain D3D9 keeps a system-memory copy of
+	every resource inside the 32-bit process. (File textures load through
+	NiDX9SourceTextureData -> D3DXCreateTextureFromFileInMemory, which is always
+	MANAGED.) Resources that existed before the hooks went in are not tracked.
+
+	Installed independently of setUIFlagKey()'s render hooks (and of
+	DISABLE_D3D9_RENDER_HOOKS) because those install only at the first HUD redraw,
+	after most load-time textures already exist. Honours DISABLE_MEMORY_PATCHES.
+	Sizes are estimates from width/height/levels/format; unknown formats count as
+	32 bpp and are tallied in "unkfmt". */
+namespace
+{
+	typedef HRESULT (__stdcall *FN_CreateTexture)(void* pDev, UINT Width, UINT Height, UINT Levels,
+			DWORD Usage, DWORD Format, DWORD Pool, void** ppTexture, HANDLE* pSharedHandle);
+	typedef HRESULT (__stdcall *FN_CreateVolumeTexture)(void* pDev, UINT Width, UINT Height, UINT Depth,
+			UINT Levels, DWORD Usage, DWORD Format, DWORD Pool, void** ppVolumeTexture, HANDLE* pSharedHandle);
+	typedef HRESULT (__stdcall *FN_CreateCubeTexture)(void* pDev, UINT EdgeLength, UINT Levels,
+			DWORD Usage, DWORD Format, DWORD Pool, void** ppCubeTexture, HANDLE* pSharedHandle);
+	typedef HRESULT (__stdcall *FN_CreateVertexBuffer)(void* pDev, UINT Length, DWORD Usage, DWORD FVF,
+			DWORD Pool, void** ppVertexBuffer, HANDLE* pSharedHandle);
+	typedef HRESULT (__stdcall *FN_CreateIndexBuffer)(void* pDev, UINT Length, DWORD Usage, DWORD Format,
+			DWORD Pool, void** ppIndexBuffer, HANDLE* pSharedHandle);
+	typedef UINT    (__stdcall *FN_GetAvailableTextureMem)(void* pDev);	// device slot 4
+	typedef DWORD   (__stdcall *FN_GetLevelCount)(void* pTexture);		// IDirect3DBaseTexture9 slot 13
+	typedef ULONG   (__stdcall *FN_ResRelease)(void* pThis);			// IUnknown slot 2
+
+	static FN_CreateTexture          g_pfnOrigCreateTexture       = NULL;
+	static FN_CreateVolumeTexture    g_pfnOrigCreateVolumeTexture = NULL;
+	static FN_CreateCubeTexture      g_pfnOrigCreateCubeTexture   = NULL;
+	static FN_CreateVertexBuffer     g_pfnOrigCreateVertexBuffer  = NULL;
+	static FN_CreateIndexBuffer      g_pfnOrigCreateIndexBuffer   = NULL;
+	static FN_GetAvailableTextureMem g_pfnGetAvailableTextureMem  = NULL;
+	static bool                      g_bResHooksInstalled         = false;
+
+	enum { RES_TEX, RES_VB, RES_IB, NUM_RES_KINDS };
+	enum { NUM_POOLS = 4 };	// D3DPOOL_DEFAULT, _MANAGED, _SYSTEMMEM, _SCRATCH
+	enum { POOL_MANAGED = 1 };
+	// Cumulative creations; interlocked since the engine may create off the main thread.
+	static volatile LONG g_aiResCount[NUM_RES_KINDS][NUM_POOLS];
+	static volatile LONG g_aiResKB[NUM_RES_KINDS][NUM_POOLS];
+	static volatile LONG g_iResFailCount    = 0;
+	static volatile LONG g_iResUnknownFmt   = 0;
+
+	/*	Live tracking. Everything below is guarded by g_csLiveRes, except the
+		Release-hook table, which is append-only: an entry is fully written and
+		published (count incremented) before its vtable slot is patched, so the hook
+		can read it lock-free. */
+	struct LiveRes
+	{
+		int  iKind;
+		int  iPool;
+		LONG iKB;
+	};
+	static std::map<void*, LiveRes> g_liveRes;
+	static CRITICAL_SECTION         g_csLiveRes;
+	static LONG                     g_aiLiveCount[NUM_RES_KINDS][NUM_POOLS];
+	static LONG                     g_aiLiveKB[NUM_RES_KINDS][NUM_POOLS];
+	static LONG                     g_iPeakLiveManagedTexKB = 0;
+	static LONG                     g_iTrackFailures        = 0;	// map insert threw (out of memory)
+
+	struct ReleaseHook
+	{
+		DWORD*        pVtbl;
+		FN_ResRelease pfnOrig;
+	};
+	enum { MAX_RELEASE_HOOKS = 16 };
+	static ReleaseHook   g_aReleaseHooks[MAX_RELEASE_HOOKS];
+	static volatile LONG g_iNumReleaseHooks = 0;
+	static bool          g_bReleaseHooksFull = false;
+
+	static unsigned __int64 d3dLevelBytes(UINT w, UINT h, DWORD fmt, bool& bKnown)
+	{
+		if (w == 0) w = 1;
+		if (h == 0) h = 1;
+		unsigned __int64 const uiBlocks = (unsigned __int64)((w + 3) / 4) * ((h + 3) / 4);
+		switch (fmt)
+		{
+		case 0x31545844u:	// DXT1
+			return uiBlocks * 8;
+		case 0x32545844u:	// DXT2
+		case 0x33545844u:	// DXT3
+		case 0x34545844u:	// DXT4
+		case 0x35545844u:	// DXT5
+			return uiBlocks * 16;
+		}
+		UINT uiBpp;
+		switch (fmt)	// D3DFORMAT values
+		{
+		case 27: case 28: case 41: case 50: case 52:
+			uiBpp = 8; break;
+		case 23: case 24: case 25: case 26: case 29: case 30: case 40: case 51:
+		case 60: case 61: case 70: case 73: case 80: case 81: case 111:
+			uiBpp = 16; break;
+		case 20:
+			uiBpp = 24; break;
+		case 21: case 22: case 31: case 32: case 33: case 34: case 35: case 62:
+		case 63: case 64: case 67: case 71: case 75: case 77: case 79: case 82:
+		case 83: case 112: case 114:
+			uiBpp = 32; break;
+		case 36: case 110: case 113: case 115:
+			uiBpp = 64; break;
+		case 116:
+			uiBpp = 128; break;
+		default:
+			bKnown = false;
+			uiBpp = 32;
+		}
+		return (unsigned __int64)w * h * uiBpp / 8;
+	}
+
+	static LONG d3dChainKB(UINT w, UINT h, UINT d, UINT uiLevels, DWORD fmt, UINT uiFaces)
+	{
+		if (uiLevels == 0)
+			uiLevels = 1;
+		if (uiLevels > 16)
+			uiLevels = 16;
+		bool bKnown = true;
+		unsigned __int64 uiTotal = 0;
+		for (UINT i = 0; i < uiLevels; i++)
+		{
+			UINT const lw = std::max(1u, w >> i);
+			UINT const lh = std::max(1u, h >> i);
+			UINT const ld = std::max(1u, d >> i);
+			uiTotal += d3dLevelBytes(lw, lh, fmt, bKnown) * ld;
+		}
+		if (!bKnown)
+			InterlockedIncrement(&g_iResUnknownFmt);
+		uiTotal *= uiFaces;
+		return (LONG)((uiTotal + 1023) >> 10);
+	}
+
+	// Actual mip count of a created texture (Levels = 0 requests a full chain).
+	static UINT d3dLevelCount(void* pTexture, UINT uiRequested)
+	{
+		if (pTexture == NULL)
+			return uiRequested;
+		FN_GetLevelCount const pfn = reinterpret_cast<FN_GetLevelCount>(
+				(*reinterpret_cast<DWORD**>(pTexture))[13]);
+		return pfn(pTexture);
+	}
+
+	// Called by HookedResRelease when a tracked resource's last reference goes.
+	static void d3dForget(void* pRes)
+	{
+		EnterCriticalSection(&g_csLiveRes);
+		std::map<void*, LiveRes>::iterator it = g_liveRes.find(pRes);
+		if (it != g_liveRes.end())
+		{
+			LiveRes const& r = it->second;
+			g_aiLiveCount[r.iKind][r.iPool]--;
+			g_aiLiveKB[r.iKind][r.iPool] -= r.iKB;
+			g_liveRes.erase(it);
+		}
+		LeaveCriticalSection(&g_csLiveRes);
+	}
+
+	ULONG __stdcall HookedResRelease(void* pThis)
+	{
+		/*	Read the vtable BEFORE forwarding: on the final release the original
+			frees the object. Every vtable whose slot 2 points here was entered in
+			g_aReleaseHooks before being patched, so the lookup always succeeds. */
+		DWORD* const pVtbl = *reinterpret_cast<DWORD**>(pThis);
+		FN_ResRelease pfnOrig = NULL;
+		LONG const iNumHooks = g_iNumReleaseHooks;
+		for (LONG i = 0; i < iNumHooks; i++)
+		{
+			if (g_aReleaseHooks[i].pVtbl == pVtbl)
+			{
+				pfnOrig = g_aReleaseHooks[i].pfnOrig;
+				break;
+			}
+		}
+		FAssertMsg(pfnOrig != NULL, "HookedResRelease: vtable not in the hook table");
+		ULONG const uiRefs = pfnOrig(pThis);
+		if (uiRefs == 0)
+			d3dForget(pThis);
+		return uiRefs;
+	}
+
+	// Hooks Release on pRes's class vtable unless already done. Caller holds g_csLiveRes.
+	static void d3dEnsureReleaseHook(void* pRes)
+	{
+		DWORD* const pVtbl = *reinterpret_cast<DWORD**>(pRes);
+		if (pVtbl[2] == reinterpret_cast<DWORD>(&HookedResRelease))
+			return;
+		LONG const iSlot = g_iNumReleaseHooks;
+		if (iSlot >= MAX_RELEASE_HOOKS)
+		{
+			if (!g_bReleaseHooksFull)
+			{
+				g_bReleaseHooksFull = true;
+				gDLL->logMsg("RI_Memory.log", "D3D Release-hook table full; live totals now overcount");
+			}
+			return;
+		}
+		g_aReleaseHooks[iSlot].pVtbl   = pVtbl;
+		g_aReleaseHooks[iSlot].pfnOrig = reinterpret_cast<FN_ResRelease>(pVtbl[2]);
+		InterlockedIncrement(&g_iNumReleaseHooks);	// publish before patching
+		void* pDummyOrig = NULL;
+		bool const bPatched = patchSlot(pVtbl, 2, &HookedResRelease, &pDummyOrig);
+		char szMsg[128];
+		sprintf(szMsg, "D3D Release hook %s on resource vtable 0x%p (#%d)",
+				bPatched ? "installed" : "FAILED", pVtbl, (int)iSlot + 1);
+		gDLL->logMsg("RI_Memory.log", szMsg);
+	}
+
+	// Successful creation: add to the cumulative and the live totals.
+	static void d3dRecord(void* pRes, int iKind, DWORD dwPool, LONG iKB)
+	{
+		if (dwPool >= NUM_POOLS)
+			return;
+		InterlockedIncrement(&g_aiResCount[iKind][dwPool]);
+		InterlockedExchangeAdd(&g_aiResKB[iKind][dwPool], iKB);
+		if (pRes == NULL)
+			return;
+
+		EnterCriticalSection(&g_csLiveRes);
+		d3dEnsureReleaseHook(pRes);
+		try
+		{
+			std::map<void*, LiveRes>::iterator it = g_liveRes.find(pRes);
+			if (it != g_liveRes.end())
+			{
+				/*	Address reuse after a release we did not see (a vtable we could
+					not hook): drop the stale entry first. */
+				g_aiLiveCount[it->second.iKind][it->second.iPool]--;
+				g_aiLiveKB[it->second.iKind][it->second.iPool] -= it->second.iKB;
+			}
+			LiveRes& r = g_liveRes[pRes];
+			r.iKind = iKind;
+			r.iPool = (int)dwPool;
+			r.iKB   = iKB;
+			g_aiLiveCount[iKind][dwPool]++;
+			g_aiLiveKB[iKind][dwPool] += iKB;
+			if (iKind == RES_TEX && dwPool == POOL_MANAGED &&
+				g_aiLiveKB[RES_TEX][POOL_MANAGED] > g_iPeakLiveManagedTexKB)
+			{
+				g_iPeakLiveManagedTexKB = g_aiLiveKB[RES_TEX][POOL_MANAGED];
+			}
+		}
+		catch (...)	// never let the diagnostics turn a near-OOM into a crash
+		{
+			g_iTrackFailures++;
+		}
+		LeaveCriticalSection(&g_csLiveRes);
+	}
+
+	static void d3dNoteFailure(const char* szWhat, HRESULT hr, UINT w, UINT h,
+			UINT uiLevels, DWORD dwFmt, DWORD dwPool, DWORD dwUsage)
+	{
+		LONG const iCount = InterlockedIncrement(&g_iResFailCount);
+		if (iCount > 50)	// the first few say it all; don't flood the log
+			return;
+		char szMsg[256];
+		sprintf(szMsg, "D3D %s FAILED #%d hr=0x%08X size %ux%u levels %u fmt 0x%X pool %u usage 0x%X",
+				szWhat, (int)iCount, (unsigned int)hr, w, h, uiLevels, dwFmt, dwPool, dwUsage);
+		gDLL->logMsg("RI_Memory.log", szMsg);
+		RIMemDiag::sample("d3d:create-failed");
+	}
+
+	HRESULT __stdcall HookedCreateTexture(void* pDev, UINT Width, UINT Height, UINT Levels,
+			DWORD Usage, DWORD Format, DWORD Pool, void** ppTexture, HANDLE* pSharedHandle)
+	{
+		HRESULT const hr = g_pfnOrigCreateTexture(pDev, Width, Height, Levels, Usage, Format, Pool,
+				ppTexture, pSharedHandle);
+		if (hr >= 0 && ppTexture != NULL)
+		{
+			UINT const uiLevels = d3dLevelCount(*ppTexture, Levels);
+			d3dRecord(*ppTexture, RES_TEX, Pool, d3dChainKB(Width, Height, 1, uiLevels, Format, 1));
+		}
+		else if (hr < 0)
+			d3dNoteFailure("CreateTexture", hr, Width, Height, Levels, Format, Pool, Usage);
+		return hr;
+	}
+
+	HRESULT __stdcall HookedCreateVolumeTexture(void* pDev, UINT Width, UINT Height, UINT Depth,
+			UINT Levels, DWORD Usage, DWORD Format, DWORD Pool, void** ppVolumeTexture, HANDLE* pSharedHandle)
+	{
+		HRESULT const hr = g_pfnOrigCreateVolumeTexture(pDev, Width, Height, Depth, Levels, Usage,
+				Format, Pool, ppVolumeTexture, pSharedHandle);
+		if (hr >= 0 && ppVolumeTexture != NULL)
+		{
+			UINT const uiLevels = d3dLevelCount(*ppVolumeTexture, Levels);
+			d3dRecord(*ppVolumeTexture, RES_TEX, Pool, d3dChainKB(Width, Height, Depth, uiLevels, Format, 1));
+		}
+		else if (hr < 0)
+			d3dNoteFailure("CreateVolumeTexture", hr, Width, Height, Levels, Format, Pool, Usage);
+		return hr;
+	}
+
+	HRESULT __stdcall HookedCreateCubeTexture(void* pDev, UINT EdgeLength, UINT Levels,
+			DWORD Usage, DWORD Format, DWORD Pool, void** ppCubeTexture, HANDLE* pSharedHandle)
+	{
+		HRESULT const hr = g_pfnOrigCreateCubeTexture(pDev, EdgeLength, Levels, Usage, Format, Pool,
+				ppCubeTexture, pSharedHandle);
+		if (hr >= 0 && ppCubeTexture != NULL)
+		{
+			UINT const uiLevels = d3dLevelCount(*ppCubeTexture, Levels);
+			d3dRecord(*ppCubeTexture, RES_TEX, Pool, d3dChainKB(EdgeLength, EdgeLength, 1, uiLevels, Format, 6));
+		}
+		else if (hr < 0)
+			d3dNoteFailure("CreateCubeTexture", hr, EdgeLength, EdgeLength, Levels, Format, Pool, Usage);
+		return hr;
+	}
+
+	HRESULT __stdcall HookedCreateVertexBuffer(void* pDev, UINT Length, DWORD Usage, DWORD FVF,
+			DWORD Pool, void** ppVertexBuffer, HANDLE* pSharedHandle)
+	{
+		HRESULT const hr = g_pfnOrigCreateVertexBuffer(pDev, Length, Usage, FVF, Pool,
+				ppVertexBuffer, pSharedHandle);
+		if (hr >= 0)
+			d3dRecord(ppVertexBuffer != NULL ? *ppVertexBuffer : NULL, RES_VB, Pool, (LONG)((Length + 1023) >> 10));
+		else
+			d3dNoteFailure("CreateVertexBuffer", hr, Length, 0, 0, FVF, Pool, Usage);
+		return hr;
+	}
+
+	HRESULT __stdcall HookedCreateIndexBuffer(void* pDev, UINT Length, DWORD Usage, DWORD Format,
+			DWORD Pool, void** ppIndexBuffer, HANDLE* pSharedHandle)
+	{
+		HRESULT const hr = g_pfnOrigCreateIndexBuffer(pDev, Length, Usage, Format, Pool,
+				ppIndexBuffer, pSharedHandle);
+		if (hr >= 0)
+			d3dRecord(ppIndexBuffer != NULL ? *ppIndexBuffer : NULL, RES_IB, Pool, (LONG)((Length + 1023) >> 10));
+		else
+			d3dNoteFailure("CreateIndexBuffer", hr, Length, 0, 0, Format, Pool, Usage);
+		return hr;
+	}
+}
+
+bool smc::installD3DResourceHooks()
+{
+	if (g_bResHooksInstalled)
+		return true;
+	if (memoryPatchesDisabled())
+		return false;
+	void* const pDev = getD3DDevice();
+	if (pDev == NULL)
+		return false;	// not created yet; RIMemDiag retries on later updates
+
+	static bool bCsInitialized = false;
+	if (!bCsInitialized)
+	{
+		InitializeCriticalSection(&g_csLiveRes);
+		bCsInitialized = true;
+	}
+
+	DWORD* const pVtbl = *reinterpret_cast<DWORD**>(pDev);
+	g_pfnGetAvailableTextureMem = reinterpret_cast<FN_GetAvailableTextureMem>(pVtbl[4]);
+	bool const bTex  = patchSlot(pVtbl, 23, &HookedCreateTexture,
+			reinterpret_cast<void**>(&g_pfnOrigCreateTexture));
+	bool const bVol  = patchSlot(pVtbl, 24, &HookedCreateVolumeTexture,
+			reinterpret_cast<void**>(&g_pfnOrigCreateVolumeTexture));
+	bool const bCube = patchSlot(pVtbl, 25, &HookedCreateCubeTexture,
+			reinterpret_cast<void**>(&g_pfnOrigCreateCubeTexture));
+	bool const bVB   = patchSlot(pVtbl, 26, &HookedCreateVertexBuffer,
+			reinterpret_cast<void**>(&g_pfnOrigCreateVertexBuffer));
+	bool const bIB   = patchSlot(pVtbl, 27, &HookedCreateIndexBuffer,
+			reinterpret_cast<void**>(&g_pfnOrigCreateIndexBuffer));
+	g_bResHooksInstalled = (bTex && bVol && bCube && bVB && bIB);
+
+	char szMsg[160];
+	sprintf(szMsg, "D3D resource hooks (slots 23-27) %s, dev=0x%p",
+			g_bResHooksInstalled ? "installed" : "FAILED", pDev);
+	gDLL->logMsg("RI_Memory.log", szMsg);
+	return g_bResHooksInstalled;
+}
+
+void smc::formatD3DResourceStats(char* szBuf, int iBufSize)
+{
+	if (iBufSize <= 0)
+		return;
+	if (!g_bResHooksInstalled)
+	{
+		_snprintf(szBuf, iBufSize, "d3d hooks not installed");
+		szBuf[iBufSize - 1] = '\0';
+		return;
+	}
+	UINT uiAvailTexMB = 0;
+	void* const pDev = getD3DDevice();
+	if (pDev != NULL && g_pfnGetAvailableTextureMem != NULL)
+		uiAvailTexMB = g_pfnGetAvailableTextureMem(pDev) >> 20;
+
+	// Snapshot the live totals under the lock so one line is self-consistent.
+	LONG aiLiveCount[NUM_RES_KINDS][NUM_POOLS];
+	LONG aiLiveKB[NUM_RES_KINDS][NUM_POOLS];
+	EnterCriticalSection(&g_csLiveRes);
+	memcpy(aiLiveCount, g_aiLiveCount, sizeof(aiLiveCount));
+	memcpy(aiLiveKB, g_aiLiveKB, sizeof(aiLiveKB));
+	LONG const iPeakKB   = g_iPeakLiveManagedTexKB;
+	LONG const iTrackErr = g_iTrackFailures;
+	LeaveCriticalSection(&g_csLiveRes);
+
+	#define LIVE_ARGS(k, p) (int)aiLiveCount[k][p], (int)(aiLiveKB[k][p] >> 10)
+	#define MADE_ARGS(k, p) (int)g_aiResCount[k][p], (int)(g_aiResKB[k][p] >> 10)
+	_snprintf(szBuf, iBufSize,
+			"d3d LIVE (n/MB) tex D %d/%d M %d/%d S %d/%d | vb D %d/%d M %d/%d | ib D %d/%d M %d/%d"
+			" | peak M tex %d | CREATED tex D %d/%d M %d/%d S %d/%d | fail %d unkfmt %d trackerr %d | availTexMem %u",
+			LIVE_ARGS(RES_TEX, 0), LIVE_ARGS(RES_TEX, 1), LIVE_ARGS(RES_TEX, 2),
+			LIVE_ARGS(RES_VB, 0), LIVE_ARGS(RES_VB, 1),
+			LIVE_ARGS(RES_IB, 0), LIVE_ARGS(RES_IB, 1),
+			(int)(iPeakKB >> 10),
+			MADE_ARGS(RES_TEX, 0), MADE_ARGS(RES_TEX, 1), MADE_ARGS(RES_TEX, 2),
+			(int)g_iResFailCount, (int)g_iResUnknownFmt, (int)iTrackErr, uiAvailTexMB);
+	#undef MADE_ARGS
+	#undef LIVE_ARGS
+	szBuf[iBufSize - 1] = '\0';
+}
+// MOD - END - RI - Memory diagnostics

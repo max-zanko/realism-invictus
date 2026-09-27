@@ -433,6 +433,18 @@ int /* ArtStyleTypes */ CyCity::getArtStyleType()
 	return m_pCity ? m_pCity->getArtStyleType() : -1;
 }
 
+// MOD - START - RI - WB City Art Style
+// The style is dynamic (CvCity::updateArtStyleType re-skins a city once a rival culture leads by the grace margin)
+// and sticky, so a WorldBuilder scenario has to carry it: it can't be deduced from the culture totals alone.
+void CyCity::setArtStyleType(int /*ArtStyleTypes*/ eArtStyle)
+{
+	if (m_pCity)
+	{
+		m_pCity->setArtStyleType((ArtStyleTypes)eArtStyle);
+	}
+}
+// MOD - END - RI - WB City Art Style
+
 int /* CitySizeTypes */ CyCity::getCitySizeType()
 {
 	return m_pCity ? m_pCity->getCitySizeType() : -1;

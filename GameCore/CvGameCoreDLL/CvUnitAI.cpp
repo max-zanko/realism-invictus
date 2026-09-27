@@ -16826,7 +16826,26 @@ bool CvUnitAI::AI_defend()
 /************************************************************************************************/
 
 		FAssert(!atPlot(pBestPlot));
+		// MOD - START - RI - Truthful AI_defend
+		// The ungrouping above hands the order to a brand-new solo group, and the move can then fail to take:
+		// the unit stays put with its moves, yet AI_defend still reports success, so AI_attackMove returns and
+		// the unit is asked the same question again on the next pass. With omniGroup re-merging the stack for
+		// free each time, the player's turn can never end (measured on turn 1568: one fusilier ejected 434
+		// times, re-merged 873 times, every AI_update returning false). If the order did not take, spend the
+		// turn instead of coming back to the same decision.
+		const int iStartX = getX_INLINE();
+		const int iStartY = getY_INLINE();
 		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_DEFEND);
+		if (at(iStartX, iStartY) && getGroup()->readyToMove())
+		{
+			char szLog[512];	// TEMP logging while the fix is being verified
+			sprintf(szLog, "AI_defend stuck: turn %d, %S unit %d %s at (%d,%d) could not move to (%d,%d); skipping instead",
+				GC.getGameINLINE().getGameTurn(), GET_PLAYER(getOwnerINLINE()).getCivilizationDescription(0),
+				getID(), getUnitInfo().getType(), iStartX, iStartY, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE());
+			gDLL->logMsg("AIHang.log", szLog);
+			getGroup()->pushMission(MISSION_SKIP);
+		}
+		// MOD - END - RI - Truthful AI_defend
 		return true;
 	}
 
@@ -18758,6 +18777,12 @@ bool CvUnitAI::AI_leaveAttack(int iRange, int iOddsThreshold, int iStrengthThres
 				//if (pLoopPlot->getNumVisibleEnemyDefenders(this) > 0) */
 			if (pLoopPlot->isVisibleEnemyDefender(this)) // K-Mod
 			{
+				// MOD - START - RI - Fort Assault Restraint
+				if (!AI_mayAssaultFortWithGroup(pLoopPlot))
+				{
+					continue;
+				}
+				// MOD - END - RI - Fort Assault Restraint
 				if (!atPlot(pLoopPlot) && generatePath(pLoopPlot, 0, true, 0, iRange))
 				{
 					//iValue = getGroup()->AI_attackOdds(pLoopPlot, true);
@@ -18849,6 +18874,12 @@ bool CvUnitAI::AI_defensiveCollateral(int iThreshold, int iSearchRange)
 				int iPathTurns;
 				if (iEnemies > 0 && generatePath(pLoopPlot, 0, true, &iPathTurns, 1))
 				{
+					// MOD - START - RI - Fort Assault Restraint
+					if (!AI_mayAssaultFortWithGroup(pLoopPlot))
+					{
+						continue;
+					}
+					// MOD - END - RI - Fort Assault Restraint
 					bool bValid = false;
 					//int iValue = getGroup()->AI_attackOdds(pLoopPlot, false);
 					int iValue = AI_getWeightedOdds(pLoopPlot);
@@ -18923,6 +18954,12 @@ bool CvUnitAI::AI_defendTeritory(int iThreshold, int iFlags, int iMaxPathTurns, 
 		{
 			if (pLoopPlot->isVisibleEnemyUnit(this))
 			{
+				// MOD - START - RI - Fort Assault Restraint
+				if (!AI_mayAssaultFortWithGroup(pLoopPlot))
+				{
+					continue;
+				}
+				// MOD - END - RI - Fort Assault Restraint
 				int iPathTurns;
 				if (generatePath(pLoopPlot, iFlags, true, &iPathTurns, iMaxPathTurns))
 				{
@@ -19015,6 +19052,12 @@ bool CvUnitAI::AI_stackVsStack(int iSearchRange, int iAttackThreshold, int iRisk
 				int iPathTurns;
 				if (iEnemies > 0 && generatePath(pLoopPlot, iFlags, true, &iPathTurns, 1))
 				{
+					// MOD - START - RI - Fort Assault Restraint
+					if (!AI_mayAssaultFortWithGroup(pLoopPlot))
+					{
+						continue;
+					}
+					// MOD - END - RI - Fort Assault Restraint
 					int iEnemyAttack = kOwner.AI_localAttackStrength(pLoopPlot, NO_TEAM, getDomainType(), 0, false);
 
 					int iRiskRatio = 100 * iEnemyAttack / std::max(1, iOurDefence);

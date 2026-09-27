@@ -2068,9 +2068,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_RUSSIA</Tag>
-		<English>Improved MBT (T-80 A)</English>
+		<English>Improved MBT (T-80A)</English>
 		<German>
-			<Text>T-80 A</Text>
+			<Text>T-80A</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

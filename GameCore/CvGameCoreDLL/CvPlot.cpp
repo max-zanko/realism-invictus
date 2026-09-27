@@ -312,52 +312,55 @@ static int iNumPagedInPlots = 0;
 static int iPageTableSize = 0;
 static int iRenderStartSeq = 0;
 static int iCurrentSeq = 0;
-static int iOldestSearchSeqHint = 0;
 static GraphicsPagingInfo* pagingTable = NULL;
+// MOD - START - RI - Graphical paging address-space trigger
+static int iNumPagingEvictions = 0;	// cumulative, for RI_Memory.log
+// MOD - END - RI - Graphical paging address-space trigger
 
-#define	MAX_VALID_PAGING_INDEX 65534
-
+// MOD - START - RI - Graphical paging fixes
+/*	Paging-table bookkeeping, rewritten: the imported version grew the table
+	without initialising the new slots (garbage pPlot pointers, later called by
+	the eviction scan), wrapped its search hint one past the end, counted a
+	page-in even when no slot was found (then wrote pagingTable[-1]), and scanned
+	for eviction only up to the paged-in COUNT although occupied slots can sit at
+	any index. Invariant now: a slot is free iff pPlot == NULL, every slot in
+	[0, iPageTableSize) is initialised, and iNumPagedInPlots is the number of
+	occupied slots. */
 int findFreePagingTableSlot()
 {
 	static int iSearchStartHintIndex = 0;
 
-	for(int iI = 0; iI < iPageTableSize; iI++)
+	for (int iI = 0; iI < iPageTableSize; iI++)
 	{
-		int iIndex = iSearchStartHintIndex++;
-
-		if ( iSearchStartHintIndex > iPageTableSize )
-		{
+		if (iSearchStartHintIndex >= iPageTableSize)	// wrap before use
 			iSearchStartHintIndex = 0;
-		}
-
-		if ( pagingTable[iIndex].pPlot == NULL )
-		{
+		int const iIndex = iSearchStartHintIndex++;
+		if (pagingTable[iIndex].pPlot == NULL)
 			return iIndex;
-		}
 	}
-
 	return -1;
 }
 
 int allocateNewPagingEntry()
 {
-	if ( iPageTableSize <= iNumPagedInPlots++ )
+	int iSlot = findFreePagingTableSlot();
+	if (iSlot == -1)	// table full: grow it
 	{
-		int iNewSize = std::max(64, iPageTableSize + std::min(iPageTableSize,512));
-
+		int const iOldSize = iPageTableSize;
+		int const iNewSize = std::max(64, iOldSize + std::min(iOldSize, 512));
 		GraphicsPagingInfo* newTable = new GraphicsPagingInfo[iNewSize];
-
-		if ( iPageTableSize > 0 )
+		memset(newTable, 0, iNewSize * sizeof(GraphicsPagingInfo));	// new slots are free
+		if (iOldSize > 0)
 		{
-			memcpy(newTable, pagingTable, iPageTableSize*sizeof(GraphicsPagingInfo));
+			memcpy(newTable, pagingTable, iOldSize * sizeof(GraphicsPagingInfo));
 			SAFE_DELETE_ARRAY(pagingTable);
 		}
-		
 		pagingTable = newTable;
 		iPageTableSize = iNewSize;
+		iSlot = iOldSize;	// first new slot
 	}
-
-	return findFreePagingTableSlot();
+	iNumPagedInPlots++;
+	return iSlot;
 }
 
 int findOldestEvictablePagingEntry()
@@ -365,7 +368,7 @@ int findOldestEvictablePagingEntry()
 	int iOldest = MAX_INT;
 	int iResult = -1;
 
-	for(int iI = 0; iI < iNumPagedInPlots; iI++)
+	for (int iI = 0; iI < iPageTableSize; iI++)	// whole table: occupied slots can sit at any index
 	{
 		if ( pagingTable[iI].pPlot != NULL && pagingTable[iI].iSeq < iRenderStartSeq )
 		{
@@ -379,48 +382,44 @@ int findOldestEvictablePagingEntry()
 
 	return iResult;
 }
+// MOD - END - RI - Graphical paging fixes
 
-#define DEFAULT_MAX_WORKING_SET_THRESHOLD_BEFORE_EVICTION ((size_t)1024*(size_t)1024*(size_t)1024*(size_t)2)
-#define DEFAULT_OS_MEMORY_ALLOWANCE ((size_t)1024*(size_t)1024*(size_t)512)
-
+// MOD - START - RI - Graphical paging address-space trigger
+/*	The crash this guards against is running out of 32-bit ADDRESS SPACE, so the
+	trigger measures address space in use (total user VA minus available VA), not
+	the working set. The old working-set test (2 GB default) fired far too late or
+	never: Windows trims the working set well below committed memory, and without
+	LAA the whole process only has 2 GB. The threshold is a percentage of the total
+	user address space, so it adapts to 2 GB (no LAA), 3 GB and 4 GB (LAA on 64-bit).
+	Evicting destroys graphics lazily, so used VA may not fall at once; the caller's
+	loop then evicts every plot outside the current view window, which is the
+	intended "free everything offscreen" response. */
 bool NeedToFreeMemory()
 {
-	PROCESS_MEMORY_COUNTERS pmc;
-	static unsigned int uiMaxMem = 0xFFFFFFFF;
+	static int iEvictPercent = -1;	// GlobalDefines cannot change within a session
+	if (iEvictPercent < 0)
+		iEvictPercent = GC.getDefineINT("GRAPHICAL_PAGING_EVICT_VA_PERCENT", 70);
 
-	if ( uiMaxMem == 0xFFFFFFFF )
-	{
-		MEMORYSTATUSEX memoryStatus;
-
-		memoryStatus.dwLength = sizeof(memoryStatus);
-		GlobalMemoryStatusEx(&memoryStatus);
-
-		uiMaxMem = 1024*GC.getDefineINT("MAX_DESIRED_MEMORY_USED", DEFAULT_MAX_WORKING_SET_THRESHOLD_BEFORE_EVICTION/1024);
-
-		DWORDLONG usableMemory = memoryStatus.ullTotalPhys - 1024*(DWORDLONG)GC.getDefineINT("OS_MEMORY_ALLOWANCE", DEFAULT_OS_MEMORY_ALLOWANCE/1024);
-		if ( usableMemory < uiMaxMem )
-		{
-			uiMaxMem = (unsigned int)usableMemory;
-		}
-	}
-
-	GetProcessMemoryInfo( GetCurrentProcess(), &pmc, sizeof(pmc));
-	
-	if ( pmc.WorkingSetSize > uiMaxMem )
-	{
-		OutputDebugString(CvString::format("Found need to free memory: %d used vs %d target\n", pmc.WorkingSetSize, uiMaxMem).c_str());
-		return true;
-	}
-	else
-	{
+	MEMORYSTATUSEX memoryStatus;
+	memoryStatus.dwLength = sizeof(memoryStatus);
+	if (!GlobalMemoryStatusEx(&memoryStatus))
 		return false;
-	}
+
+	DWORDLONG const uiUsed = memoryStatus.ullTotalVirtual - memoryStatus.ullAvailVirtual;
+	return uiUsed > memoryStatus.ullTotalVirtual / 100 * iEvictPercent;
 }
+// MOD - END - RI - Graphical paging address-space trigger
 
 static bool bFoundEvictable = true;
 
 void CvPlot::EvictGraphicsIfNecessary()
 {
+	// MOD - START - RI - Graphical paging fixes
+	/*	Turning paging OFF pages every plot back in (CvGame::updateGraphicalPaging);
+		evicting then would strip graphics that nothing re-creates while paging is off. */
+	if (!GC.getGraphicOption(GRAPHICOPTION_GRAPHICAL_PAGING))
+		return;
+	// MOD - END - RI - Graphical paging fixes
 	while(bFoundEvictable && NeedToFreeMemory())
 	{
 		int iEvictionIndex = findOldestEvictablePagingEntry();
@@ -432,6 +431,7 @@ void CvPlot::EvictGraphicsIfNecessary()
 		}
 
 		pagingTable[iEvictionIndex].pPlot->setShouldHaveFullGraphics(false);
+		iNumPagingEvictions++;	// MOD - RI - Graphical paging address-space trigger
 	}
 }
 
@@ -452,6 +452,18 @@ void CvPlot::notePageRenderStart(int iRenderArea)
 	iRenderStartSeq = std::max(0,iCurrentSeq-iRenderArea);
 	bFoundEvictable = true;
 }
+
+// MOD - START - RI - Memory diagnostics
+int CvPlot::getNumPagedInPlots()
+{
+	return iNumPagedInPlots;
+}
+
+int CvPlot::getNumPagingEvictions()
+{
+	return iNumPagingEvictions;
+}
+// MOD - END - RI - Memory diagnostics
 
 void CvPlot::setShouldHaveFullGraphics(bool bShouldHaveFullGraphics)
 {

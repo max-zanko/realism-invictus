@@ -14,6 +14,7 @@
 #include "FVariableSystem.h"
 #include "CvGameCoreUtils.h"
 #include "SelfMod.h" // MOD - RI - UI scaling: setup-screen size patch (smc::BtS_EXE)
+#include "RIMemDiag.h" // MOD - RI - Memory diagnostics
 
 // Macro for Setting Global Art Defines
 #define INIT_XML_GLOBAL_LOAD(xmlInfoPath, infoArray, numInfos)  SetGlobalClassInfo(infoArray, xmlInfoPath, numInfos);
@@ -913,6 +914,10 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	// skips the max-distance recalc on a mid-game round-flag flip (see SelfMod.cpp).
 	smc::BtS_EXE.patchCameraMaxDistance();
 	// MOD - END - RI - Map-centering camera distance
+
+	// MOD - START - RI - Memory diagnostics: header + startup snapshot (RI_Memory.log)
+	RIMemDiag::init();
+	// MOD - END - RI - Memory diagnostics
 
 	// MOD - START - Relation Caching
 	for (int i=0; i < GC.getNumTechInfos(); ++i)

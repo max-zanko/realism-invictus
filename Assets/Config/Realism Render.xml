@@ -116,7 +116,19 @@
 					label="Secondary strength"
 					help="How much primary colour is blended into secondary: 1 = pure secondary colour, 0 = pure primary, 0.5 = 50% blend of both. Applies to all styles."/>
 
+			<!-- Graphical paging. Pushed into the DLL by RIGraphicalPaging.py (init + change
+			     handler below). It used to live in the user profile's FROZEN_ANIMATIONS slot,
+			     which RI must keep off; the EXE's own profile writes stored that off over it. -->
+			<option id="GraphicalPaging" key="Graphical Paging"
+					type="boolean" default="0"
+					label="Graphical paging"
+					help="Reduces memory use on large maps by unloading the graphics of map areas far from the camera once memory runs low. They are rebuilt when you scroll back.">
+				<change module="RIGraphicalPaging" function="onChange"/>
+			</option>
+
 		</section>
 	</options>
+
+	<init module="RIGraphicalPaging" function="init"/>
 
 </mod>

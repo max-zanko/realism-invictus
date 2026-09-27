@@ -143,6 +143,16 @@ namespace smc
 	// save/load cases, cleared by any other control.  Gates WASD scroll so
 	// W/A/S/D type into the filename field instead of acting as arrows.
 	extern bool g_bInSaveLoad;
+	// MOD - START - RI - Memory diagnostics
+	// Hooks the D3D9 device's CreateTexture / CreateVolumeTexture / CreateCubeTexture /
+	// CreateVertexBuffer / CreateIndexBuffer (slots 23-27) to count created resources
+	// and estimated bytes per D3DPOOL, and to log every failed creation. Returns true
+	// once installed; a no-op after that. Returns false while the device does not exist
+	// yet (retry later) or when DISABLE_MEMORY_PATCHES is set. Driven by RIMemDiag.
+	bool installD3DResourceHooks();
+	// One-line summary of the counters above plus GetAvailableTextureMem.
+	void formatD3DResourceStats(char* szBuf, int iBufSize);
+	// MOD - END - RI - Memory diagnostics
 };
 
 #endif

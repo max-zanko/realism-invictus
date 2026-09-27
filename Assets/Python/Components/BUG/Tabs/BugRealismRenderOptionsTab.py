@@ -88,6 +88,9 @@ class BugRealismRenderOptionsTab(BugOptionsTab.BugOptionsTab):
 		a, b = self.addTwoColumnLayout(screen, ind, "RIRENDER_AnisoC")
 		self.addTextDropdown(screen, a, b, "RIRENDER__Anisotropy")
 
+		screen.attachHSeparator(left, "RIRENDER_SepPaging")
+		self.addCheckbox(screen, left, "RIRENDER__GraphicalPaging")
+
 		# ===== RIGHT: culture borders =====
 		# All border fields stack in ONE shared two-column so their labels and
 		# edits line up. (A paired left|right grid in here would make this column

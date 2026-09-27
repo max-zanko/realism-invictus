@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "SelfMod.h"		// smc::g_bInSaveLoad (WASD-scroll gate)
+#include "RIMemDiag.h"		// MOD - RI - Memory diagnostics
 #include "CvGameCoreUtils.h"
 #include "CvGame.h"
 #include "CvGameAI.h"
@@ -99,6 +100,10 @@ void CvGame::init(HandicapTypes eHandicap)
 	int iStartTurn;
 	int iEstimateEndTurn;
 	int iI;
+
+	// MOD - START - RI - Memory diagnostics: install D3D hooks before the new game's art loads
+	RIMemDiag::noteGameInit();
+	// MOD - END - RI - Memory diagnostics
 
 	//--------------------------------
 	// Init saved data
@@ -2266,6 +2271,10 @@ void CvGame::update()
 	}
 	// MOD - END - Graphical Paging (45deg)
 
+	// MOD - START - RI - Memory diagnostics: deferred after-save/after-load snapshots
+	RIMemDiag::onUpdate(getGameTurn());
+	// MOD - END - RI - Memory diagnostics
+
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
 	{
 		sendPlayerOptions();
@@ -2348,9 +2357,9 @@ void CvGame::updateGraphicalPaging()
 	CvPlot* lookatPlot = gDLL->getInterfaceIFace()->getLookAtPlot();
 	if ( lookatPlot != NULL )
 	{
-		// Sample the BUG setting in the main thread on entry to game update here (it requires a Python call
-		// so we don't want it happening in background, or more frequently than once per turn slice)
-		// NOTE: Changed from BUG setting to graphic option by JDS 2015-08-13
+		// MOD - RI - Graphical paging BUG option: cached flag, no Python call here. Set from
+		// the BUG option RIRENDER__GraphicalPaging by RIGraphicalPaging.py (BUG init and on
+		// change). It no longer comes from the user profile's FROZEN_ANIMATIONS slot.
 		bool bPagingEnabled = GC.getGraphicOption(GRAPHICOPTION_GRAPHICAL_PAGING);
 
 		if (m_bWasGraphicsPagingEnabled != bPagingEnabled)
@@ -6631,6 +6640,10 @@ void CvGame::doTurn()
 	PROFILE_BEGIN("CvGame::doTurn()");
 
 	// END OF TURN
+	// MOD - START - RI - Memory diagnostics
+	RIMemDiag::sample("turn:begin", getGameTurn());
+	RIMemDiag::logGameState(getGameTurn());
+	// MOD - END - RI - Memory diagnostics
 	CvEventReporter::getInstance().beginGameTurn( getGameTurn() );
 
 	doUpdateCacheOnTurn();
@@ -6827,7 +6840,11 @@ void CvGame::doTurn()
 
 	stopProfilingDLL(true);
 
+	// MOD - START - RI - Memory diagnostics: bracket the end-of-turn autosave
+	RIMemDiag::autoSaveBegin(getGameTurn());
 	gDLL->getEngineIFace()->AutoSave();
+	RIMemDiag::autoSaveEnd(getGameTurn());
+	// MOD - END - RI - Memory diagnostics
 }
 
 
@@ -9626,6 +9643,10 @@ void CvGame::read(FDataStreamBase* pStream)
 {
 	int iI;
 
+	// MOD - START - RI - Memory diagnostics
+	RIMemDiag::noteLoad();
+	// MOD - END - RI - Memory diagnostics
+
 	reset(NO_HANDICAP);
 
 	uint uiFlag=0;
@@ -9903,6 +9924,10 @@ void CvGame::write(FDataStreamBase* pStream)
 	// WASD-scroll gate: a save just committed, so the save screen is closing ->
 	// clear the flag and let WASD scrolling resume.
 	smc::g_bInSaveLoad = false;
+
+	// MOD - START - RI - Memory diagnostics
+	RIMemDiag::noteSaveWrite(getGameTurn());
+	// MOD - END - RI - Memory diagnostics
 
 	int iI;
 

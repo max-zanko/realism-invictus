@@ -861,6 +861,30 @@
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Runtime-patch kill switches -->
+	<!-- MOD - START - RI - Memory diagnostics -->
+	<Define>
+		<DefineName>RI_MEMORY_DIAG</DefineName>
+		<!-- Memory logging to RI_Memory.log (needs LoggingEnabled = 1). 0 = off;
+		     1 = address-space / heap snapshots at turn start, around autosaves, saves and loads;
+		     2 = also count D3D9 textures/buffers created per memory pool (device-vtable hooks). -->
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>RI_MEMORY_DIAG_INTERVAL_SEC</DefineName>
+		<!-- With RI_MEMORY_DIAG on: also write a snapshot every N seconds of real time while a
+		     game runs (tagged "timer"), for tests without turns or saves. 0 = off. -->
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Memory diagnostics -->
+	<!-- MOD - START - RI - Graphical paging address-space trigger -->
+	<Define>
+		<DefineName>GRAPHICAL_PAGING_EVICT_VA_PERCENT</DefineName>
+		<!-- With the Graphical Paging graphics option on: once this percentage of the game's
+		     total address space is in use (70 = about 2870 MB of 4096 with LAA), graphics of
+		     plots outside the camera window are unloaded. They rebuild when viewed again. -->
+		<iDefineIntVal>70</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Graphical paging address-space trigger -->
 	<!-- MOD - START - RI - Slave welfare -->
 	<Define>
 		<DefineName>SLAVE_WELFARE_START</DefineName>

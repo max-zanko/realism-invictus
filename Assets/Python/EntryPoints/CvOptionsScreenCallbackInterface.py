@@ -14,11 +14,7 @@ UserProfile = CyUserProfile()
 
 def saveProfile():
 	if (UserProfile.getProfileName() != ""):
-		# MOD - START - Graphical Paging
-		UserProfile.setGraphicOption(GraphicOptionTypes.GRAPHICOPTION_FROZEN_ANIMATIONS, gc.getGraphicOption(GraphicOptionTypes.GRAPHICOPTION_GRAPHICAL_PAGING))
 		UserProfile.writeToFile(UserProfile.getProfileName())
-		UserProfile.setGraphicOption(GraphicOptionTypes.GRAPHICOPTION_FROZEN_ANIMATIONS, False)
-		# MOD - END - Graphical Paging
 	
 def getOptionsScreen():
 	return CvScreensInterface.optionsScreen
@@ -93,12 +89,6 @@ def handleGraphicOptionsClicked ( argsList ):
 	bValue, szName = argsList
 	iGraphicOption = int(szName[szName.find("_")+1:])
 
-	# MOD - START - Graphical Paging
-	if (iGraphicOption == GraphicOptionTypes.GRAPHICOPTION_GRAPHICAL_PAGING):
-		gc.setGraphicOptionGraphicalPaging(bValue)
-		return 1
-	# MOD - END - Graphical Paging
-	
 	UserProfile.setGraphicOption(iGraphicOption, bValue)
 	
 	if (iGraphicOption == GraphicOptionTypes.GRAPHICOPTION_SINGLE_UNIT_GRAPHICS or
@@ -456,13 +446,10 @@ def loadProfile(szProfile):
 		# Graphics Options
 		for iOptionLoop in range(GraphicOptionTypes.NUM_GRAPHICOPTION_TYPES):
 			bValue = UserProfile.getGraphicOption(iOptionLoop)
-			# MOD - START - Graphical Paging
 			# MOD - START - No Frozen Animations
 			if (iOptionLoop == GraphicOptionTypes.GRAPHICOPTION_FROZEN_ANIMATIONS):
-				gc.setGraphicOptionGraphicalPaging(bValue)
 				bValue = False
 			# MOD - END - No Frozen Animations
-			# MOD - END - Graphical Paging
 			UserProfile.setGraphicOption(iOptionLoop, bValue)
 			
 		# Beware! These guys aren't safe to change:

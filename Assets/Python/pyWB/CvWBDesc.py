@@ -1135,6 +1135,7 @@ class CvCityDesc:
 		self.freeSpecialists = []
 		self.plotX=-1
 		self.plotY=-1
+		self.artStyle = None	# MOD - RI - WB City Art Style
 	## Platy Builder ##
 		self.szScriptData = ""
 		self.lCulture = []
@@ -1159,6 +1160,11 @@ class CvCityDesc:
 		f.write("\t\tCityOwner=%d, (%s)\n" %(city.getOwner(), gc.getPlayer(city.getOwner()).getName().encode(fileencoding)))
 		f.write("\t\tCityName=%s\n" %(city.getName().encode(fileencoding),))
 		f.write("\t\tCityPopulation=%d\n" %(city.getPopulation(),))
+		# MOD - START - RI - WB City Art Style
+		# The city's look is dynamic and sticky (it re-skins only once a rival culture leads by the grace margin),
+		# so it cannot be deduced from the culture totals and has to be stored
+		f.write("\t\tArtStyle=%s\n" %(gc.getArtStyleTypes(city.getArtStyleType()),))
+		# MOD - END - RI - WB City Art Style
 		if (city.isProductionUnit()):
 			f.write("\t\tProductionUnit=%s\n" %(gc.getUnitInfo(city.getProductionUnit()).getType(),))
 		elif (city.isProductionBuilding()):
@@ -1253,6 +1259,13 @@ class CvCityDesc:
 			if v!=-1:
 				self.population = (int(v))
 				continue
+
+			# MOD - START - RI - WB City Art Style
+			v=parser.findTokenValue(toks, "ArtStyle")
+			if v!=-1:
+				self.artStyle = v
+				continue
+			# MOD - END - RI - WB City Art Style
 
 			# City - Production Unit
 			v=parser.findTokenValue(toks, "ProductionUnit")
@@ -1400,6 +1413,15 @@ class CvCityDesc:
 
 		for item in self.lCulture:
 			self.city.setCulture(item[0], item[1], true)
+
+		# MOD - START - RI - WB City Art Style
+		# after the culture, so the stored style wins over the one initCity derived from it
+		if (self.artStyle != None):
+			for iStyle in range(gc.getNumArtStyleTypes()):
+				if (gc.getArtStyleTypes(iStyle) == self.artStyle):
+					self.city.setArtStyleType(iStyle)
+					break
+		# MOD - END - RI - WB City Art Style
 
 		for bldg in (self.bldgType):
 			bldgTypeNum = CvUtil.findInfoTypeNum(gc.getBuildingInfo, gc.getNumBuildingInfos(), bldg)
@@ -1893,7 +1915,11 @@ class CvSignDesc:
 		f.write("BeginSign\n")
 		f.write("\tplotX=%d\n" %(sign.getPlot().getX(),))
 		f.write("\tplotY=%d\n" %(sign.getPlot().getY(),))
-		if gc.getPlayer(sign.getPlayerType()):
+		# MOD - START - RI - Sign Without Owner
+		# Signs visible to everyone have playerType NO_PLAYER; test that instead of looking the player up
+		# (CyGlobalContext::getCyPlayer asserts on an invalid index, once per such sign)
+		if sign.getPlayerType() != PlayerTypes.NO_PLAYER:
+		# MOD - END - RI - Sign Without Owner
 			f.write("\tplayerType=%d, (%s)\n" %(sign.getPlayerType(), gc.getPlayer(sign.getPlayerType()).getName().encode(fileencoding)))
 		else:
 			f.write("\tplayerType=%d, (%s)\n" %(sign.getPlayerType(), gc.getPlayer(gc.getBARBARIAN_PLAYER()).getName().encode(fileencoding)))

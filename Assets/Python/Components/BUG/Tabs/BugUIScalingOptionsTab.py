@@ -15,6 +15,10 @@
 ## font size appears after the game is restarted (glyphs are rasterized once at
 ## theme load and cannot be resized mid-session).
 ##
+## Icon sizes (RIUISCALE__TechIconSize / PlotIconSize) use the same pattern: an
+## "Apply icon sizes" button, routed the same way to handleBugApplyIconSizes(),
+## closes the screen and tells the player the change applies after a reload.
+##
 ## Text (tab title, option label/help, list labels, button title/hover) lives in
 ## Assets/XML/Text/Interface Options.xml under TXT_KEY_..._RIUISCALE...; the
 ## literals passed here are only fallbacks if a key is missing.
@@ -68,10 +72,21 @@ class BugUIScalingOptionsTab(BugOptionsTab.BugOptionsTab):
 		screen.setLayoutFlag(right, "LAYOUT_SIZE_HPREFERREDEXPANDING")
 
 		# ===== Icon sizes =====
-		# Python-only int lists read in CvMainInterface (pixels 32/48/64). Apply on the next interface
-		# rebuild (reopen a menu / next turn), not live.
+		# Python-only int lists read in CvMainInterface (pixels 32/48/64). Baked when the
+		# interface is built, so they take effect after the game is reloaded, not live.
 		self.addSpacer(screen, column, "RIUISCALE_IconSp")
 		self.addLabel(screen, column, "RIUISCALE_HdrIcon", "Icon sizes:")
 		ia, ib = self.addTwoColumnLayout(screen, column, "RIUISCALE_IconC")
 		self.addTextDropdown(screen, ia, ib, "RIUISCALE__TechIconSize")
 		self.addTextDropdown(screen, ia, ib, "RIUISCALE__PlotIconSize")
+
+		# Apply button, same mechanism as the font one: routed through
+		# handleBugExitButtonInput, which branches on the name ("RIUISCALE_ApplyIcons...")
+		# and calls handleBugApplyIconSizes (close the screen + reload notice).
+		self.addSpacer(screen, column, "RIUISCALE_ApplyIconsSp")
+		iconRow = "RIUISCALE_ApplyIconsRow"
+		screen.attachHBox(column, iconRow)
+		screen.setLayoutFlag(iconRow, "LAYOUT_LEFT")
+		self.addButton(screen, iconRow, "RIUISCALE_ApplyIcons",
+				"handleBugExitButtonInput", "Apply icon sizes",
+				"Saves the selected icon sizes and closes the Options screen. Reload your game to see the change take effect.")

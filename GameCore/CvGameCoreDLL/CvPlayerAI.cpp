@@ -1543,9 +1543,66 @@ int CvPlayerAI::AI_movementPriority(CvSelectionGroup* pGroup) const
 }
 
 
+// MOD - START - RI - AI turn loop guard
+// Entries into AI_unitUpdate for one player in one turn before the guard below decides the turn cannot end
+// on its own. Far above what a large civ needs: each entry returns as soon as one group becomes busy.
+#define AI_UNIT_UPDATE_LOOP_GUARD 500
+// MOD - END - RI - AI turn loop guard
+
 void CvPlayerAI::AI_unitUpdate()
 {
 	PROFILE_FUNC();
+
+	// MOD - START - RI - AI turn loop guard
+	// A move routine that reports success without spending a move relivelocks the whole turn: the engine keeps
+	// calling AI_unitUpdate, no group ever becomes busy, and the turn never ends (measured on turn 1568: 1069
+	// entries, 91 groups each, every AI_update returning false). CvSelectionGroupAI::AI_update guards a single
+	// group against this; nothing guarded the player. Past this many entries in one turn, finish the moves of
+	// whatever is still ready and log it - a stuck AI then costs a few wasted unit-turns instead of the game.
+	// Keyed by turn so it resets itself; the count is deliberately far above what a large civ needs (each entry
+	// normally ends as soon as one group becomes busy, so a few hundred is already pathological).
+	if (!isHuman())
+	{
+		static int s_aiLoopGuardTurn[MAX_PLAYERS];
+		static int s_aiLoopGuardCount[MAX_PLAYERS];
+		const int iThisTurn = GC.getGameINLINE().getGameTurn();
+		if (s_aiLoopGuardTurn[getID()] != iThisTurn)
+		{
+			s_aiLoopGuardTurn[getID()] = iThisTurn;
+			s_aiLoopGuardCount[getID()] = 0;
+		}
+		if (++s_aiLoopGuardCount[getID()] > AI_UNIT_UPDATE_LOOP_GUARD)
+		{
+			int iGuardLoop;
+			for (CvSelectionGroup* pGuardGroup = firstSelectionGroup(&iGuardLoop); pGuardGroup != NULL; pGuardGroup = nextSelectionGroup(&iGuardLoop))
+			{
+				if (!pGuardGroup->readyToMove())
+				{
+					continue;
+				}
+				const CvUnit* pGuardHead = pGuardGroup->getHeadUnit();
+				char szGuardLog[512];
+				sprintf(szGuardLog, "LOOP GUARD: turn %d, %S, group %d of %d units, head %s at (%d,%d) forced to finish moves after %d updates",
+					iThisTurn, getCivilizationDescription(0), pGuardGroup->getID(), pGuardGroup->getNumUnits(),
+					pGuardHead != NULL ? pGuardHead->getUnitInfo().getType() : "none",
+					pGuardGroup->getX(), pGuardGroup->getY(), s_aiLoopGuardCount[getID()]);
+				gDLL->logMsg("AIHang.log", szGuardLog);
+
+				CLLNode<IDInfo>* pGuardNode = pGuardGroup->headUnitNode();
+				while (pGuardNode != NULL)
+				{
+					CvUnit* pGuardUnit = ::getUnit(pGuardNode->m_data);
+					pGuardNode = pGuardGroup->nextUnitNode(pGuardNode);
+					if (pGuardUnit != NULL)
+					{
+						pGuardUnit->finishMoves();
+					}
+				}
+			}
+			return;
+		}
+	}
+	// MOD - END - RI - AI turn loop guard
 
 	CLLNode<int>* pCurrUnitNode;
 

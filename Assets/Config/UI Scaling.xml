@@ -50,8 +50,8 @@
 			<list id="TechIconSize" key="Tech Icon Size"
 					type="int" listType="string"
 					values="32|48|64" default="0"
-					label="Research icon size (requires reload)"
-					help="Size (pixels) of the technology icons on the main screen when choosing what to research. 32 is the standard game size; 64 is the icons' native resolution. Bigger icons wrap into more rows to keep the same width.">
+					label="Research icon size"
+					help="Size (pixels) of the technology icons on the main screen when choosing what to research. 32 is the standard game size; 64 is the icons' native resolution. Bigger icons wrap into more rows to keep the same width. Takes effect after you reload your game (click Apply icon sizes).">
 				<choice id="Size32"/>
 				<choice id="Size48"/>
 				<choice id="Size64"/>
@@ -67,8 +67,8 @@
 			<list id="PlotIconSize" key="Plot Icon Size"
 					type="int" listType="string"
 					values="32|48|64" default="0"
-					label="Plot-list icon size (requires reload)"
-					help="Size (pixels) of the unit icons in the plot list along the bottom of the screen. 32 is the standard game size; 64 is native. The bar moves up to fit taller icons. Fewer icons fit per row at larger sizes.">
+					label="Plot-list icon size"
+					help="Size (pixels) of the unit icons in the plot list along the bottom of the screen. 32 is the standard game size; 64 is native. The bar moves up to fit taller icons. Fewer icons fit per row at larger sizes. Takes effect after you reload your game (click Apply icon sizes).">
 				<choice id="Size32"/>
 				<choice id="Size48"/>
 				<choice id="Size64"/>

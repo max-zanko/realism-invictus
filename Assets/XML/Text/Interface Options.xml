@@ -5396,6 +5396,21 @@
 		<German>Die Schriftdateien konnten nicht aktualisiert werden. Ihr Mod-Ordner ist m&#246;glicherweise schreibgesch&#252;tzt (zum Beispiel, wenn das Spiel unter Programme installiert ist).</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTBUTTON_RIUISCALE_APPLYICONS</Tag>
+		<English>Apply icon sizes</English>
+		<German>Symbolgr&#246;&#223;en anwenden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPTBUTTON_RIUISCALE_APPLYICONS_HOVER</Tag>
+		<English>Saves the selected icon sizes and closes the Options screen. Reload your game to see the change take effect.</English>
+		<German>Speichert die gew&#228;hlten Symbolgr&#246;&#223;en und schlie&#223;t den Optionsbildschirm. Laden Sie Ihr Spiel neu, damit die &#196;nderung wirksam wird.</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_RIUISCALE_ICONS_APPLIED</Tag>
+		<English>The new icon sizes will take effect the next time you load a game.</English>
+		<German>Die neuen Symbolgr&#246;&#223;en werden wirksam, wenn Sie das n&#228;chste Mal ein Spiel laden.</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUG_RIUISCALE_FONT_LOWRES</Tag>
 		<English>Note: at your current screen resolution the Large and Extra Large fonts may not fit every screen well - a higher resolution is recommended for these sizes.</English>
 		<German>Hinweis: Bei Ihrer aktuellen Bildschirmaufl&#246;sung passen die Gr&#246;&#223;en Gro&#223; und Sehr Gro&#223; m&#246;glicherweise nicht auf jeden Bildschirm - f&#252;r diese Gr&#246;&#223;en wird eine h&#246;here Aufl&#246;sung empfohlen.</German>
@@ -5410,6 +5425,16 @@
 		<Tag>TXT_KEY_GRAPHICOPTION_GRAPHICAL_PAGING_HELP</Tag>
 		<English>Decreases memory pressure by paging out offscreen graphics</English>
     <German>Verringert den Arbeitsspeicherdruck, indem Offscreen-Grafiken ausgelagert werden</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__GRAPHICALPAGING_TEXT</Tag>
+		<English>Graphical paging</English>
+		<German>Grafiken auslagern</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__GRAPHICALPAGING_HOVER</Tag>
+		<English>Reduces memory use on large maps by unloading the graphics of map areas far from the camera once memory runs low. They are rebuilt when you scroll back.</English>
+		<German>Verringert den Speicherbedarf auf gro&#223;en Karten, indem die Grafiken weit von der Kamera entfernter Kartenbereiche entladen werden, sobald der Speicher knapp wird. Sie werden beim Zur&#252;ckscrollen neu aufgebaut.</German>
 	</TEXT>
 	<!-- ============ MapFinder Options ============ -->
 	<TEXT>

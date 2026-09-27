@@ -534,21 +534,20 @@ class CvOptionsScreen:
 		tab.setLayoutFlag(vbox, "LAYOUT_SPACING_NONE")			
 		
 		# Checkboxes
-		# MOD - START - Graphical Paging
 		# MOD - START - No Frozen Animations
+		# (Graphical Paging used to take this slot's checkbox; it is now the BUG option
+		# RIRENDER__GraphicalPaging on the RI Graphics tab.)
 		for iOptionLoop in range(GraphicOptionTypes.NUM_GRAPHICOPTION_TYPES):
 			if (iOptionLoop == GraphicOptionTypes.GRAPHICOPTION_FROZEN_ANIMATIONS):
-				iOptionLoop = int(GraphicOptionTypes.GRAPHICOPTION_GRAPHICAL_PAGING)
+				continue
 			szOptionDesc = gc.getGraphicOptionsInfoByIndex(iOptionLoop).getDescription()
 			szHelp = gc.getGraphicOptionsInfoByIndex(iOptionLoop).getHelp()
 			szCallbackFunction = "handleGraphicOptionsClicked"
 			szWidgetName = "GraphicOptionCheckbox_" + str(iOptionLoop)
-			#bOptionOn = UserProfile.getGraphicOption(iOptionLoop)
-			bOptionOn = gc.getGraphicOption(iOptionLoop)
+			bOptionOn = UserProfile.getGraphicOption(iOptionLoop)
 			tab.attachCheckBox(vbox, szWidgetName, szOptionDesc, self.callbackIFace, szCallbackFunction, szWidgetName, bOptionOn)
 			tab.setToolTip(szWidgetName, szHelp)
 		# MOD - END - No Frozen Animations
-		# MOD - END - Graphical Paging
 			
 		########## EXIT
 

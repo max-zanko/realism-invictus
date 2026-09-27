@@ -115,6 +115,9 @@ public:
 	int /* CivilizationTypes */ getCivilizationType();
 	int /*LeaderHeadTypes*/ getPersonalityType();
 	int /*ArtStyleTypes*/ getArtStyleType();
+	// MOD - START - RI - WB City Art Style
+	void setArtStyleType(int /*ArtStyleTypes*/ eArtStyle);
+	// MOD - END - RI - WB City Art Style
 	int /*CitySizeTypes*/ getCitySizeType();
 
 	bool hasTrait(int /*TraitTypes*/ iTrait);

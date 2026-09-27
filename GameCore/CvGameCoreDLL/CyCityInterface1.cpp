@@ -107,6 +107,9 @@ void CyCityPythonInterface1(python::class_<CyCity>& x)
 		.def("getCivilizationType", &CyCity::getCivilizationType, "CivilizationID () - owners CivilizationID")
 		.def("getPersonalityType", &CyCity::getPersonalityType, "int /*LeaderHeadTypes*/ ()")
 		.def("getArtStyleType", &CyCity::getArtStyleType, "int /*ArtStyleTypes*/ ()")
+		// MOD - START - RI - WB City Art Style
+		.def("setArtStyleType", &CyCity::setArtStyleType, "void (int /*ArtStyleTypes*/)")
+		// MOD - END - RI - WB City Art Style
 		.def("getCitySizeType", &CyCity::getCitySizeType, "int /*CitySizeTypes*/ ()")
 
 		.def("hasTrait", &CyCity::hasTrait, "bool (TraitID) - does owner have TraitID?")

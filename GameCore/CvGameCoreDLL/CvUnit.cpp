@@ -33,6 +33,7 @@
 /* AI logging                                                                                   */
 /************************************************************************************************/
 #include "BetterBTSAI.h"
+
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
@@ -3313,6 +3314,7 @@ static void logFortAttack(CvUnit* pAttacker, const CvPlot* pPlot)
 	gDLL->logMsg("FortAssault.log", szLog);
 }
 // MOD - END - RI - Fort Assault Restraint
+
 
 void CvUnit::attack(CvPlot* pPlot, bool bQuick)
 {
@@ -11254,6 +11256,7 @@ void CvUnit::joinGroup(CvSelectionGroup* pSelectionGroup, bool bRemoveSelected, 
 
 	if (pOldSelectionGroup && pSelectionGroup == pOldSelectionGroup)
 		return; // attempting to join the group we are already in
+
 
 	CvPlot* pPlot = plot();
 	CvSelectionGroup* pNewSelectionGroup = pSelectionGroup;

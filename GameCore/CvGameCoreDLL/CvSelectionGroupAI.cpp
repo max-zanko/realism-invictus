@@ -11,6 +11,7 @@
 #include "FProfiler.h"
 #include "CVInfos.h"
 
+
 // Public Functions...
 
 CvSelectionGroupAI::CvSelectionGroupAI()
@@ -58,10 +59,12 @@ void CvSelectionGroupAI::AI_reset()
 }
 
 // these separate function have been tweaked by K-Mod and bbai.
+
 void CvSelectionGroupAI::AI_separate()
 {
 	CLLNode<IDInfo>* pEntityNode;
 	CvUnit* pLoopUnit;
+
 
 	pEntityNode = headUnitNode();
 
