@@ -376,15 +376,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_NATIVE_TEMPLE</Tag>
-		<English>Zemi Temple</English>
-		<German>
-			<Text>Zemi Tempel</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_INCA_PAGAN_TEMPLE</Tag>
 		<English>Inti Temple</English>
 		<German>
@@ -428,6 +419,11 @@
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SHINTO_TEMPLE_HELP</Tag>
+		<English>[ICON_BULLET]Does not require [COLOR_CIVIC_TEXT][LINK=CIVIC_PAGANISM]Syncretism[\LINK][COLOR_REVERT]</English>
+		<German>[ICON_BULLET]Erfordert kein [COLOR_CIVIC_TEXT][LINK=CIVIC_PAGANISM]Syncretismus[\LINK][COLOR_REVERT]</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AFRICAN_TEMPLE</Tag>
@@ -677,15 +673,6 @@
 		<English>Karvansaray</English>
 		<German>
 			<Text>Karvansaray</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_NATIVE_FACTORY</Tag>
-		<English>Native Factory</English>
-		<German>
-			<Text>Einheimische Fabrik</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1334,15 +1321,6 @@
 		<English>Warehouse</English>
 		<German>
 			<Text>Lagerschuppen</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_TIPI</Tag>
-		<English>Tipi</English>
-		<German>
-			<Text>Tipi</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2361,19 +2339,9 @@
 		<German>Boraplatz</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_NORTH_TOTEM</Tag>
-		<English>North Totem</English>
-		<German>Inuksuk</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WAR_EAGLE_POLE</Tag>
 		<English>War Eagle Pole</English>
 		<German>Algonquin-Totempfahl</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_SACRED_POLE</Tag>
-		<English>Sacred Pole</English>
-		<German>Apache-Totempfahl</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TOTEM_POLE</Tag>
@@ -2384,11 +2352,6 @@
 		<Tag>TXT_KEY_BUILDING_SPIRIT_POLE</Tag>
 		<English>Spirit Pole</English>
 		<German>Irokesen-Totempfahl</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_DRYER</Tag>
-		<English>Smoke Signals</English>
-		<German>Rauchzeichen-Lagerplatz</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LONGHOUSE</Tag>
@@ -2439,26 +2402,6 @@
 		<Tag>TXT_KEY_BUILDING_ABORIGINES_TEMPLE</Tag>
 		<English>Aborigine Shrine</English>
 		<German>Aborigine-Schrein</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_TUPI_CAMP</Tag>
-		<English>Hunter's Camp</English>
-		<German>J&#228;gerlager</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_ARAWAK_CONUCOS</Tag>
-		<English>Conucos</English>
-		<German>Conuco</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_ARAWAK_BATEY</Tag>
-		<English>Batey</English>
-		<German>Batey</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_PATAGONIAN_YAGHANSUA</Tag>
-		<English>Yaghansua</English>
-		<German>Y&#225;mana-Angelplatz</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NUBIAN_TEMPLE</Tag>
@@ -4374,15 +4317,6 @@
 		<English>Trading Post</English>
 		<German>
 			<Text>Handelsposten</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_CITYSQUARE_HAIDA_INUIT</Tag>
-		<English>Inuksuk</English>
-		<German>
-			<Text>Inuksuk</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>

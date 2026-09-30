@@ -213,6 +213,11 @@ class CvDiplomacy:
 
 								if (gc.getTeam(gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam()).isVassal(gc.getGame().getActiveTeam()) and self.diploScreen.theirVassalTribute()):
 									self.addUserComment("USER_DIPLOCOMMENT_VASSAL_TRIBUTE", -1, -1)
+								# MOD - START - RI - AI Gold Gifts
+								# No further asks or demands while the last one is still remembered (MEMORY_MADE_DEMAND_RECENT)
+								elif (gc.getPlayer(self.diploScreen.getWhoTradingWith()).AI_getMemoryCount(gc.getGame().getActivePlayer(), MemoryTypes.MEMORY_MADE_DEMAND_RECENT) > 0):
+									pass
+								# MOD - END - RI - AI Gold Gifts
 								elif (gc.getPlayer(self.diploScreen.getWhoTradingWith()).AI_getAttitude(gc.getGame().getActivePlayer()) >= AttitudeTypes.ATTITUDE_PLEASED):
 									self.addUserComment("USER_DIPLOCOMMENT_ASK", -1, -1)
 								elif (gc.getTeam(gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam()).isVassal(gc.getGame().getActiveTeam()) or gc.getTeam(gc.getGame().getActiveTeam()).canDeclareWar(gc.getPlayer(self.diploScreen.getWhoTradingWith()).getTeam())):

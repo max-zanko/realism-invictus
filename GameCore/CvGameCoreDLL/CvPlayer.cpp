@@ -1303,6 +1303,8 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 		}
 	}
 
+	m_bEspionageAutomated = false; // MOD - RI - Espionage minimum spread
+
 	for (iI = 0; iI < MAX_TEAMS; iI++)
 	{
 		m_aiEspionageSpendingWeightAgainstTeam[iI] = 1; // K-Mod (was 0)
@@ -6420,37 +6422,21 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 		}
 		break;
 
+	// MOD - START - RI - Hired War Offers
+	// Humans can't put a war declaration or an embargo on the table themselves. They can only sell one
+	// while an AI's offer to hire them for it is open (accepting or renegotiating that offer).
 	case TRADE_WAR:
-		if (!(GET_TEAM(getTeam()).isHuman()))
-		{
-			if (!(GET_TEAM(getTeam()).isAVassal()))
-			{
-				if (!GET_TEAM((TeamTypes)item.m_iData).isAVassal())
-				{
-					if (GET_TEAM(getTeam()).isHasMet((TeamTypes)(item.m_iData)) && GET_TEAM(GET_PLAYER(eWhoTo).getTeam()).isHasMet((TeamTypes)(item.m_iData)))
-					{
-						if (GET_TEAM(getTeam()).canDeclareWar((TeamTypes)(item.m_iData)))
-						{
-							return true;
-						}
-					}
-				}
-			}
-		}
-		break;
-
 	case TRADE_EMBARGO:
-		if (!(GET_TEAM(getTeam()).isHuman()))
+		if (GET_TEAM(getTeam()).isHuman() && !GET_PLAYER(eWhoTo).AI_isHireOffer(getID(), item.m_eItemType, (TeamTypes)item.m_iData))
 		{
-			if (GET_TEAM(getTeam()).isHasMet((TeamTypes)(item.m_iData)) && GET_TEAM(GET_PLAYER(eWhoTo).getTeam()).isHasMet((TeamTypes)(item.m_iData)))
-			{
-				if (canStopTradingWithTeam((TeamTypes)(item.m_iData)))
-				{
-					return true;
-				}
-			}
+			break;
+		}
+		if (canSellHireItem(eWhoTo, item.m_eItemType, (TeamTypes)item.m_iData))
+		{
+			return true;
 		}
 		break;
+	// MOD - END - RI - Hired War Offers
 
 	case TRADE_CIVIC:
 /************************************************************************************************/
@@ -6570,6 +6556,33 @@ bool CvPlayer::canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial
 
 	return false;
 }
+
+
+// MOD - START - RI - Hired War Offers
+// Whether we could declare war on / embargo eTarget as a trade with eWhoTo, leaving aside who may sell it:
+// canTradeItem adds that humans only sell against an open AI offer, and AI_doDiplo calls this directly
+// when choosing what to offer a human.
+bool CvPlayer::canSellHireItem(PlayerTypes eWhoTo, TradeableItems eItem, TeamTypes eTarget) const
+{
+	if (!GET_TEAM(getTeam()).isHasMet(eTarget) || !GET_TEAM(GET_PLAYER(eWhoTo).getTeam()).isHasMet(eTarget))
+	{
+		return false;
+	}
+
+	switch (eItem)
+	{
+	case TRADE_WAR:
+		return (!GET_TEAM(getTeam()).isAVassal() && !GET_TEAM(eTarget).isAVassal() && GET_TEAM(getTeam()).canDeclareWar(eTarget));
+
+	case TRADE_EMBARGO:
+		return canStopTradingWithTeam(eTarget);
+
+	default:
+		FAssertMsg(false, "canSellHireItem only handles TRADE_WAR and TRADE_EMBARGO");
+		return false;
+	}
+}
+// MOD - END - RI - Hired War Offers
 
 
 DenialTypes CvPlayer::getTradeDenial(PlayerTypes eWhoTo, TradeData item) const
@@ -18878,6 +18891,14 @@ int CvPlayer::getEspionageSpending(TeamTypes eAgainstTeam) const
 
 	bool bFoundTeam = false;
 
+	// MOD - START - RI - Espionage minimum spread
+	// AI and automated-human players give every known team (except their own vassals) at least
+	// 1 point whenever the total output covers all of them; the rest is split by weight as before.
+	int iReserveTeams = 0;
+	bool bAgainstReserved = false;
+	const bool bCanReserve = (!isHuman() || isEspionageAutomated());
+	// MOD - END - RI - Espionage minimum spread
+
 	int iLoop;
 
 	// Get sum of all weights to be used later on
@@ -18893,6 +18914,17 @@ int CvPlayer::getEspionageSpending(TeamTypes eAgainstTeam) const
 					{
 						bFoundTeam = true;
 					}
+
+					// MOD - START - RI - Espionage minimum spread
+					if (bCanReserve && !GET_TEAM((TeamTypes)iLoop).isVassal(getTeam()))
+					{
+						++iReserveTeams;
+						if (iLoop == int(eAgainstTeam))
+						{
+							bAgainstReserved = true;
+						}
+					}
+					// MOD - END - RI - Espionage minimum spread
 
 					int iWeight = getEspionageSpendingWeightAgainstTeam((TeamTypes)iLoop);
 
@@ -18913,6 +18945,19 @@ int CvPlayer::getEspionageSpending(TeamTypes eAgainstTeam) const
 		return -1;
 	}
 
+	// MOD - START - RI - Espionage minimum spread
+	int iSplitPoints = iTotalPoints;
+	if (iReserveTeams > 0 && iTotalPoints >= iReserveTeams)
+	{
+		iSplitPoints -= iReserveTeams;
+		iAvailablePoints = iSplitPoints;
+		if (bAgainstReserved)
+		{
+			iSpendingValue = 1;
+		}
+	}
+	// MOD - END - RI - Espionage minimum spread
+
 	// Split up Espionage Point budget based on weights (if any weights have been assigned)
 	if (iTotalWeight > 0)
 	{
@@ -18924,7 +18969,7 @@ int CvPlayer::getEspionageSpending(TeamTypes eAgainstTeam) const
 				{
 					if (GET_TEAM(getTeam()).isHasMet((TeamTypes)iLoop))
 					{
-						int iChange = (iTotalPoints * getEspionageSpendingWeightAgainstTeam((TeamTypes)iLoop) / iTotalWeight);
+						int iChange = (iSplitPoints * getEspionageSpendingWeightAgainstTeam((TeamTypes)iLoop) / iTotalWeight); // MOD - RI - Espionage minimum spread (was iTotalPoints)
 						iAvailablePoints -= iChange;
 						
 						if (iLoop == int(eAgainstTeam))
@@ -20131,6 +20176,20 @@ void CvPlayer::changeEspionageSpendingWeightAgainstTeam(TeamTypes eIndex, int iC
 
 	setEspionageSpendingWeightAgainstTeam(eIndex, getEspionageSpendingWeightAgainstTeam(eIndex) + iChange);
 }
+
+// MOD - START - RI - Espionage minimum spread
+// Mirrors the per-user BUG "Automate espionage weights" toggle into synced game state (set via a
+// ModNetMessage from SpyUtil), so getEspionageSpending can tell automated humans from manual ones.
+bool CvPlayer::isEspionageAutomated() const
+{
+	return m_bEspionageAutomated;
+}
+
+void CvPlayer::setEspionageAutomated(bool bNewValue)
+{
+	m_bEspionageAutomated = bNewValue;
+}
+// MOD - END - RI - Espionage minimum spread
 
 void CvPlayer::doAdvancedStartAction(AdvancedStartActionTypes eAction, int iX, int iY, int iData, bool bAdd)
 {
@@ -22599,6 +22658,8 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iFlexibleDifficultyDelta);
 	pStream->Read(&m_iFlexibleDifficultyTurnOffset);
 	// MOD - END - Flexible Difficulty
+
+	pStream->Read(&m_bEspionageAutomated); // MOD - RI - Espionage minimum spread (no version guard: old saves are deliberately invalidated)
 }
 
 //
@@ -23198,6 +23259,8 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iFlexibleDifficultyDelta);
 	pStream->Write(m_iFlexibleDifficultyTurnOffset);
 	// MOD - END - Flexible Difficulty
+
+	pStream->Write(m_bEspionageAutomated); // MOD - RI - Espionage minimum spread (appended unconditionally; old saves are deliberately invalidated)
 }
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)
@@ -27593,7 +27656,11 @@ void CvPlayer::buildTradeTable(PlayerTypes eOtherPlayer, CLinkList<TradeData>& o
 			break;
 
 		case TRADE_WAR:
-			if (!isHuman())
+			// MOD - START - RI - Hired War Offers
+			// Humans may list these too: canTradeItem only admits them while an AI's offer to hire them
+			// is open, and the trade screen drops offered items that aren't in this table.
+			//if (!isHuman())
+			// MOD - END - RI - Hired War Offers
 			{
 				for (int j = 0; j < MAX_CIV_TEAMS; j++)
 				{
@@ -27614,7 +27681,7 @@ void CvPlayer::buildTradeTable(PlayerTypes eOtherPlayer, CLinkList<TradeData>& o
 			break;
 
 		case TRADE_EMBARGO:
-			if (!isHuman())
+			//if (!isHuman()) // MOD - RI - Hired War Offers (see TRADE_WAR above)
 			{
 				for (int j = 0; j < MAX_CIV_TEAMS; j++)
 				{

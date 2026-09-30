@@ -40,95 +40,10 @@ The boundaries of Oceania are defined in a number of ways. Most definitions reco
 		<Spanish/>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIV_ALGONQUIN_DESC</Tag>
-		<English>Algonquin Tribes</English>
-		<French/>
-		<German>Algonquin-Stamm</German>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_CIV_SHORT_ALGONQUIN_DESC</Tag>
 		<English>Algonquin</English>
 		<French/>
 		<German>Algonquin</German>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_ALGONQUIN_ADJECTIVE</Tag>
-		<English>Algonquin</English>
-		<French/>
-		<German>Algonquin</German>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_ALGONQUIN_PEDIA</Tag>
-		<English>[TAB]The Algonquins (also spelled Algonkins) are aboriginal/First Nations inhabitants of North America who speak the Algonquin language, a divergent dialect of the Ojibwe language, which is part of the Algonquian language family.
-		The much larger heterogeneous group of Algonquian-speaking peoples, who stretch from Virginia  to the Rocky Mountains and north to Hudson Bay, was named after the tribe.
-Most Algonquins, however, live in Quebec. The nine Algonquin bands in that province and one in Ontario have a combined population of about 11,000. (from Wikipedia)</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_APACHE_DESC</Tag>
-		<English>Apache Tribes</English>
-		<French/>
-		<German>Apache-Stamm</German>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_SHORT_APACHE_DESC</Tag>
-		<English>Apache</English>
-		<French/>
-		<German>Apache</German>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_APACHE_ADJECTIVE</Tag>
-		<English>Apache</English>
-		<French/>
-		<German>Apache</German>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_APACHE_PEDIA</Tag>
-		<English>[TAB]Natives of the inhospitable southwestern United States and northern Mexico, the Apache were nomadic people who built their society on a balance of commerce and raids. Thanks in part to their nomadic lifestyle and harsh homeland, the Apache were considered among the most formidable mounted warriors of the southwest. The name Apache itself came from a Zuni native word meaning "enemy." [PARAGRAPH:2]The Spanish were the first to encounter the Apache when Francisco de Coronado, the Spanish conquistador who combed the American Southwest in the 16th century, met and traded with them. Relations between the Apache and the colonists remained relatively benign until the 19th century, when Mexico declared its independence from Spain. In the 1830s, seeking to gain control of the Southwest, the Mexican government began offering a reward for the scalps of the Apache. [PARAGRAPH:2]The violence that followed led many Apache, normally a series of independent tribes, to unite under the leadership of Mangas Coloradas. Coloradas' war against the Mexicans would continue for almost a decade before the United States, declaring war in 1846, defeated Mexico and laid claim to their territories. Coloradas agreed to sign a treaty with the Americans in return for self-sovereignty, but it did not last. The discovery of a wealth of minerals in Apache territory brought white settlers flocking to their lands. Seeing them as trespassers, the Apache led raids against the American settlers. In response, the US military sent forth troops to make war on the Apache. The ensuing conflict, which became known as the Apache Wars, continued for roughly ten years. [PARAGRAPH:2]During this time, Mangas Coloradas, as well as the Apache leader Cochise and the medicine man Geronimo, led guerilla forces against the Americans. The decade of war took its toll on the Apache - Coloradas was captured and executed during a treaty negotiation in 1863 and Cochise too was captured. To help stem the tide of violence, the American government authorized the creation of a reservation in San Carlos, Arizona, where the Apache could live separated from the white settlers. At first the Apache agreed to live on the territory, but found the restricting life on the reservation little to their liking. Geronimo along with numerous others escaped from the reservation on multiple occasions to wreak havoc on American encampments. During his final escape in 1886, nearly 6000 soldiers and volunteers were mobilized to try and recapture the Apache leader. [PARAGRAPH:2]After the surrender of Geronimo later that year, there was a great demand among the white settlers that the Apache be relocated, as it was clear the reservation could not hold them. Bowing to their constituents' demands, the American government scattered the Apache to the four winds. Some were moved east to Oklahoma. Geromino and his followers were imprisoned in Florida and not allowed to return to their home territory until 1914. Today, most modern Apache still live in the same region as their ancestors - Arizona and New Mexico, with many still living on their original reservation at San Carlos.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_ARAWAK_DESC</Tag>
-		<English>Arawak Tribes</English>
-		<German>Arawak-Stamm</German>
-	</TEXT>	
-	<TEXT>
-		<Tag>TXT_KEY_CIV_SHORT_ARAWAK_DESC</Tag>
-		<English>Arawaks</English>
-		<German>Arawak</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_ARAWAK_ADJECTIVE</Tag>
-		<English>Arawak</English>
-		<German>
-			<Text>Arawak</Text>
-			<Gender>Neuter:Neuter:Neuter</Gender>
-			<Plural>0:0:0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_ARAWAK_PEDIA</Tag>
-		<English>[TAB]The Arawaks were one of the most prominent societies of the Caribbean at the time of the New World's discovery and were the first natives encountered by Columbus. Originating in South America (where there remain a few scattered settlements of Arawak to this day), the Arawaks migrated to the Caribbean islands, where they established settlements from the Lesser Antilles to Cuba. They are thought to have arrived in the Caribbean around 500 BC, but in large part were obliterated from the Lesser Antilles by their sworn foes the Carib, who also hailed from northern South America and for whom the Caribbean Sea was named. [PARAGRAPH:2]The Arawak migration across the vast Caribbean was possible thanks in large part to their expert abilities as navigators. Arawak boat-builders were capable of creating massive canoes, the largest of which could carry roughly 150 souls. These served the Arawaks well in their primary activity - trade. Arawak canoes could often be found cruising between islands, heavy with trade goods, including gold, wood carvings, trained parrots and other luxuries, along with basic food stuffs, pottery, or fishing nets. [PARAGRAPH:2]Our earliest records of Arawak society come from Columbus himself. Upon setting down at Hispanola, Columbus was impressed by the gentle nature of the Arawaks, who seemed more awed than threatened by his sailors. When Columbus' ship, the Santa Maria, ran aground of the coast of the island, a cacique (Arawak leader) named Guacanagari sheltered Columbus and his men, giving them gifts of gold and other fineries. [PARAGRAPH:2]The ease of Arawak life would not long survive the arrival of the Europeans: in fact, a convergence of events nearly wiped them from the Caribbean. After seeing that there was gold to be had in this new land, the Spaniards began employing the docile natives as slave labor. At the same time, the Carib began a renewed effort to remove the Arawaks from their homes in the southern Caribbean. And all the while, European diseases began to creep through the population. Between these three factors, the Arawak population was nearly obliterated within a decade. [PARAGRAPH:2]As the first people to meet westerners, the Arawaks left an indelible mark on the European conquerors. The hammock was among the innovations first presented to western society by the Arawaks and the space-saving resting place would become an important part of naval fleets until the twentieth century. As well, the cooking method known as barbecuing, where pieces of meat are left to simmer over low heat for hours on end, was first performed before western eyes by the Arawaks. </English>
-		<French/>
-		<German/>
 		<Italian/>
 		<Spanish/>
 	</TEXT>
@@ -434,30 +349,6 @@ Finland was a relative latecomer to industrialisation, remaining a largely agrar
 		<German>[TAB]</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIV_HAIDA_INUIT_DESC</Tag>
-		<English>Haida-Inuit Tribes</English>
-		<German>Haida-Inuit-St&#228;mme</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_SHORT_HAIDA_INUIT_DESC</Tag>
-		<English>Haida-Inuit</English>
-		<German>Haida-Inuit</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_HAIDA_INUIT_ADJECTIVE</Tag>
-		<English>Haida-Inuit</English>
-		<German>Haida-Inuit</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_HAIDA_INUIT_PEDIA</Tag>
-		<English>[TAB]The Haida are an Indigenous nation of the Northwest Coast of North America. The Haida territories comprise the archipelago of the Queen Charlotte Islands, known in the Haida language as Haida Gwaii ("land of the Haida") and the southern half of Prince of Wales Island in the southernmost Alaska Panhandle, which is the home of a subgroup called the Kaigani Haida.[PARAGRAPH:2][TAB]Inuit (plural; the singular Inuk means "man" or "person") is a general term for a group of culturally similar indigenous peoples inhabiting the Arctic regions of Canada, Greenland, and Alaska. The Inuit language is grouped under Eskimo-Aleut languages.
-The Inuit people live throughout most of the Canadian Arctic and subarctic: in the territory of Nunavut ("our land"); the northern third of Quebec, in an area called Nunavik ("place to live"); the coastal region of Labrador, in an area called Nunatsiavut ("our beautiful land"); in various parts of the Northwest Territories, mainly on the coast of the Arctic Ocean and formerly in the Yukon. Collectively these areas are known as Inuit Nunaat. In the US, Alaskan Inupiat live on the North Slope of Alaska and the Seward Peninsula. Greenland's Kalaallit are citizens of Denmark.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_CIV_HALYCH_VOLHYNIA_DESC</Tag>
 		<English>Lithuanian Empire</English>
 		<German>Litauisches Reich</German>
@@ -754,34 +645,6 @@ By the 7th century Makuria expanded becoming the dominant power in the region. I
 		<Spanish/>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIV_PATAGONIA_DESC</Tag>
-		<English>Patagonian Tribes</English>
-		<German>Patagonische St&#228;mme</German>
-	</TEXT>	
-	<TEXT>
-		<Tag>TXT_KEY_CIV_SHORT_PATAGONIA_DESC</Tag>
-		<English>Patagonia</English>
-		<German>Patagonien</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_PATAGONIA_ADJECTIVE</Tag>
-		<English>Patagonian</English>
-		<German>
-			<Text>Patagonisch</Text>
-			<Gender>Neuter:Neuter:Neuter</Gender>
-			<Plural>0:0:0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_PATAGONIA_PEDIA</Tag>
-		<English>[TAB]The indigenous peoples of the region included the Tehuelches, whose numbers and society were reduced to near extinction not long after the first contacts with Europeans. Tehuelches included the Gununa'kena to the north, Mecharnuekenk  in south central Patagonia and the Aonikenk or Southern Tehuelche in the far South, north of the Magellan channel. On Isla Grande de Tierra del Fuego, the Selk'nam (Ona) and Haush (Mannekenk) lived in the north and south east respectively. In the archipelagos to the south of Tierra del Fuego were Y&#225;mana, with the Kaw&#233;skar (Alakaluf) in the coastal areas and islands in western Tierra del Fuego and the south west of the mainland. In the Patagonian archipelagoes north of Taitao Peninsula lived the Chonos. These groups were encountered in the first periods of European contact with different lifestyles, body decoration and language, although it is unclear when this configuration emerged.
-[PARAGRAPH:2] Around 1,000 BCE, Mapuche-speaking agriculturalists penetrated the western Andes and from there across into the eastern plains and down to the far south. Through confrontation and technological ability, they came to dominate the other peoples of the region in a short space of time, and are the principal indigenous community today. The Tehuelche model of domination through technological superiority and armed confrontation was later repeated as Europeans implemented a succeeding but conceptually identical cycle, essentially replacing the position of the former dominators with a new, albeit predominately European class. (from Wikipedia) </English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_CIV_POLAND_DESC</Tag>
 		<English>Polish Empire</English>
 		<German>Polnisches Reich</German>
@@ -906,38 +769,6 @@ The Yeniseians were followed by the Uralic Samoyedes, who came from the northern
 		<Spanish/>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIV_SIOUX_DESC</Tag>
-		<English>Sioux Tribes</English>
-		<French/>
-		<German>Sioux-St&#228;mme</German>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_SHORT_SIOUX_DESC</Tag>
-		<English>Sioux</English>
-		<French/>
-		<German>Sioux</German>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_SIOUX_ADJECTIVE</Tag>
-		<English>Sioux</English>
-		<French/>
-		<German>Sioux</German>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_SIOUX_PEDIA</Tag>
-		<English>[TAB][TAB]The Sioux are a grouping of bands and tribes that spoke the common language called Siouan. In their own language they are also called the Dakotas, Lakotas or Nakotas. Among the best known Sioux tribes are the Hunkpapa, Oglala, Brule, Miniconjou, Sans Arcs, Wahpeton, Wahpetkute, Yankton and Assiniboine.[NEWLINE]When Europeans first arrived, the Sioux tribes were mainly woodland dwellers, living along the upper Mississippi River in parts of what is now Minnesota, Wisconsin, Iowa and North and South Dakota. They lived in permanent earth lodges and cultivated crops. When their traditional enemies to the east, the Chippewas, obtained firearms from the Dutch and French traders, the Sioux were at a disadvantage in warfare. Many of the Sioux tribes moved west to the Missouri River and then past it.[NEWLINE]The Sioux that settled around the Black Hills of South Dakota, in Montana, and in Wyoming acquired the use of the horse by the early 1700s. The horse revolutionised their culture. It made them better hunters and fighters, allowed travel over greater distances and with better speed, and allowed greater loads to be carried. The western Sioux, like other Plains tribes, became predominantly nomadic, living in the familiar teepees that could be erected and taken down easily. This allowed the group to follow migrating buffalo herds that provided much of their food and raw materials. At least 86 non-food uses for parts of buffalo have been counted, such as blankets, clothing, threads, tools and fuel.[NEWLINE]In warfare on the plains, bravery was measured by "counting coup," the object of which was to touch a living enemy in battle. Coup could be counted by touching with a special coup stick, or other weapon, or the bare hand. Each successful coup earned the right to wear an eagle feather. After counting coup, more feathers could be earned by killing and scalping the enemy just counted. Great honour was earned by capturing an enemy's possessions, especially his eagle feathers that could now be worn by the victor.[NEWLINE]The emphasis on individual bravery helped make the Sioux and other Plains Indians outstanding warriors. They were said to have the finest light cavalry ever. The cultural importance of individual action made fighting them unique. Their leaders could only decide where the battle would be fought. Once closed with the enemy, the leaders became individual warriors themselves and could not presume to tell others where to go or who to fight. Each individual had the right to select his enemy and engage him.[NEWLINE]The fate of the Sioux on the Plains is the familiar one of coping with ever-shrinking hunting grounds because of the encroachment of European settlers. In addition, the buffalo herds were slaughtered by whites for their tongues and hides to the point of near extinction. Successive treaties with the United States were broken as more and more settlers came west hungry for land. The discovery of gold in the Black Hills meant the Sioux had to concede that area as well. With their hunting grounds and food sources disappearing, they were eventually forced into submission. By the turn of the twentieth century the remaining Sioux were settled on reservations and largely dependant on the government for subsistence.</English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_CIV_SOUTH_CHINA_DESC</Tag>
 		<English>South Chinese Empire</English>
 		<German>S&#252;dchinesisches Reich</German>
@@ -1047,34 +878,6 @@ In Sassanid times, the region became a major cultural and scientific center due 
 Transoxiana's major cities and cultural centers are Samarkand and Bukhara. Both are in the southern portion of Transoxiana, (though still to the north of the Amu Darya itself, on the river Zeravshan), and the majority of the region was dry but fertile plains. Both cities remained centers of Persian culture and civilization after the Islamic conquest of Iran, and played a crucial role in the revival of Persian culture with establishment of the Samanid dynasty.
 Part of this region was conquered by Qutayba ibn Muslim between 706 and 715 and loosely held by the Umayyads from 715 to 738. The conquest was consolidated by Nasr ibn Sayyar between 738 and 740, and continued under the control of the Umayyads until 750, when it was replaced by the Abbasids. The Tang Dynasty also controlled the eastern part of the region until about the same time, when a civil war occurred.
 Genghis Khan invaded Transoxiana in 1219 during his conquest of Khwarezm. Before his death in 1227, he assigned the lands of Western Central Asia to his second son Chagatai, and this region became known as the Chagatai Khanate. In 1369, Timur, of the Barlas tribe, became the effective ruler while continuing the ceremonial authority of Chagatai Khan's dynasty, and made Samarkand the capital of his future empire. Transoxiana was known to be flourishing in the mid-14th century. </English>
-		<French/>
-		<German/>
-		<Italian/>
-		<Spanish/>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_TUPI_DESC</Tag>
-		<English>Tupi Tribes</English>
-		<German>Tupi-St&#228;mme</German>
-	</TEXT>	
-	<TEXT>
-		<Tag>TXT_KEY_CIV_SHORT_TUPI_DESC</Tag>
-		<English>Tupi</English>
-		<German>Tupi</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_TUPI_ADJECTIVE</Tag>
-		<English>Tupi</English>
-		<German>
-			<Text>Tupisch</Text>
-			<Gender>Neuter:Neuter:Neuter</Gender>
-			<Plural>0:0:0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CIV_TUPI_PEDIA</Tag>
-		<English>[TAB]The Tupi people were one of the main ethnic groups of Brazilian indigenous people. Scholars believe they first settled in the Amazon rainforest, but 2,900 years ago they started to spread southward and gradually occupied the Atlantic coast. The Tupi people inhabited almost all of Brazil's coast when the Portuguese first arrived there. In 1500, their population was estimated at 1 million people, nearly the same population of Portugal  at that time. They were divided into dozens of tribes, each tribe numbering from 300 to 2,000 people. Examples of tribes are: Tupiniquim, Tupinamb&#225;, Potiguara, Tabajara, Caet&#233;s, Temimin&#243;, Tamoios. The Tupi knew agriculture  and therefore exceed a Palaeolithic condition. They grew cassava, corn, sweet potatoes, beans, peanuts, tobacco, squash, cotton and many others. The Tupi often fought against the other tribes of the region or even among themselves, because there was not a unified Tupi identity. Despite the fact that they were a single ethnic group that spoke a common tongue, the Tupi were divided into several tribes which were constantly engaged in war with one another. In these wars the Tupi normally tried to capture their enemies to later kill them in cannibalistic rituals, instead of just killing them in battle.
-Cannibalism was part of their ritual after a war. The warriors captured from other Tupi tribes were eaten as they believed they were absorbing their strength. The practice of cannibalism among the Tupi was known in Europe by Hans Staden, a German soldier and mariner who was captured by the Tupi. Staden was taken three times to be eaten in a cannibal ritual, but the Indians refused to eat him, because he cried and asked for leniency. According to Darcy Ribeiro, the Tupinamb&#225; "did not eat cowards". Back in Europe, Staden published a book about his experience among the Brazilian Indians, which was published in 1557. </English>
 		<French/>
 		<German/>
 		<Italian/>

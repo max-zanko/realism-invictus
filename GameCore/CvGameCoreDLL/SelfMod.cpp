@@ -2,7 +2,6 @@
 #include "CvGameCoreDLL.h"
 #include "SelfMod.h"
 #include "CvDLLInterfaceIFaceBase.h"
-#include "RIMemDiag.h"	// MOD - RI - Memory diagnostics (D3D resource hooks report through it)
 #include "CvBugOptions.h"	// getBugOptionINT — render tuning read from BUG options
 // This should arguably go in CvGameCoreDLL.h instead ...
 #include <algorithm>
@@ -79,6 +78,7 @@ Civ4BeyondSwordMods::Civ4BeyondSwordMods()
 	, m_bWorldPickerPatched(false)
 	, m_bMessageBulletPatched(false)
 	, m_bCameraMaxDistancePatched(false) // MOD - RI - Map-centering camera distance
+	, m_bPediaAmphibModelOrderPatched(false) // MOD - RI - Pedia coastal model order
 {
 }
 
@@ -3394,6 +3394,385 @@ void Civ4BeyondSwordMods::patchCameraMaxDistance()
 }
 // MOD - END - RI - Map-centering camera distance
 
+// MOD - START - RI - Pedia coastal model order
+/*	The Civilopedia 3D widget constructor (FUN_0045e940, V1) loads one of five
+	backdrops by environment type. Only the all-water scene (type 2) inserts the
+	unit/building model as the scene root's FIRST child (FUN_00460650, an
+	insert-at-0 via NiNode::SetAt); every other type appends it LAST with
+	AttachChild (vtable +0x78 at LAB_0045eee4). The widget draws in depth-first
+	child order, so on the coastal scene (type 4) the building is drawn after the
+	backdrop water, which has already written depth - the building's underwater
+	parts fail the depth test instead of being blended over by the water.
+
+	Drawn first, the model's alpha-faded parts (building bases, the SHADOW quad) blend
+	into the widget's clear colour rather than into water, and their depth writes keep
+	the backdrop's opaque lower water plane out from under them. The coastal scene's
+	sky dome hides the clear colour everywhere else, so the cave also sets it to a
+	water colour: those parts then fade into water. [ESP+0x10..0x1C] is copied into
+	the widget render object at 0045f5ad (FUN_0045e940 V1) - taken to be the clear
+	colour (it is what shows as light blue behind the all-water scene); unverified.
+
+	Fix: the coastal branch ends with
+	  0045f1c6  E9 <rel32>   JMP LAB_0045eee2      ; -> XOR ESI,ESI + AttachChild
+	Redirect that jump to a cave doing what the water branch's tail (0045f03d) does,
+	with the coastal clear colour instead of the water scene's light blue:
+	  C7 44 24 10 <f32>      MOV [ESP+0x10],R      ; clear colour (water_green.dds average)
+	  C7 44 24 14 <f32>      MOV [ESP+0x14],G
+	  C7 44 24 18 <f32>      MOV [ESP+0x18],B
+	  C7 44 24 1C <1.0f>     MOV [ESP+0x1C],A
+	  8B 3F                  MOV EDI,[EDI]         ; EDI = LEA [EBP+0xC] in both branches
+	  57                     PUSH EDI              ; scene root
+	  FF 75 08               PUSH [EBP+0x8]        ; model
+	  E8 <rel32>             CALL pediaInsertModel ; __stdcall: insert before the PediaModelSlot
+	                                               ; marker, else FUN_00460650 (insert at 0)
+	  8B 45 0C               MOV EAX,[EBP+0xC]     ; scene root
+	  50                     PUSH EAX
+	  E8 <rel32>             CALL pediaCullShadows ; __stdcall, callee pops (see below)
+	  E9 <rel32>             JMP LAB_0045eef1      ; same continuation as after AttachChild
+	The CALL/JMP targets are read from the water tail's own rel32s. Both branches
+	reach this point with ESP at body level and SEH state 4, and the coastal-only
+	rotation / zoom doubling run before and after this block, so they are kept.
+
+	Both sites are located by signature over .text (exactly one hit each), so the
+	V2 build is covered without hardcoded addresses.
+
+	Shadows: drawn first, a model's SHADOW quad lands on the water surface (it sits
+	at water Z) instead of on the shore behind it, so the cave also calls
+	pediaCullShadows on the scene after inserting the model, which sets the
+	app-culled bit on every object whose name contains "shadow". Gamebryo layout used (from FUN_00460510 /
+	FUN_004605c0 / FUN_00460650): name char* at +0x08, flags at +0x18 (bit 0 =
+	app-culled, what the exe's own "CutTree" handling sets), NiNode children array
+	at +0xB0 with count at +0xB6, GetRTTI at vtable slot 1, NiRTTI = {name, base}.
+	The name offset is inferred; a wrong guess just culls nothing (see the log). */
+namespace
+{
+// VC7.1 rejects __thiscall typedefs; __fastcall with a dummy EDX has the same ABI.
+typedef void* (__fastcall *FN_NiGetRTTI)(void* pThis, void* edxDummy);
+
+static int  g_iPediaCullLogs = 0;
+
+static bool niIsKindOf(void* pObj, const char* szClass)
+{
+	if (!isReadableMem(pObj, sizeof(void*)))
+		return false;
+	DWORD const* const pVtbl = *reinterpret_cast<DWORD**>(pObj);
+	if (!isReadableMem(pVtbl, 2 * sizeof(DWORD)))
+		return false;
+	void* pRTTI = reinterpret_cast<FN_NiGetRTTI>(pVtbl[1])(pObj, NULL);
+	size_t const uiLen = strlen(szClass) + 1;
+	for (int i = 0; pRTTI != NULL && i < 16; i++)	// walk the base-class chain
+	{
+		if (!isReadableMem(pRTTI, 2 * sizeof(void*)))
+			return false;
+		char const* const szName = *reinterpret_cast<char**>(pRTTI);
+		if (szName != NULL && isReadableMem(szName, uiLen) && memcmp(szName, szClass, uiLen) == 0)
+			return true;
+		pRTTI = reinterpret_cast<void**>(pRTTI)[1];
+	}
+	return false;
+}
+
+static int pediaCullShadowsIn(byte* pObj, int iDepth)
+{
+	if (pObj == NULL || iDepth > 32 || !isReadableMem(pObj, 0x1C))
+		return 0;
+	char const* const szName = *reinterpret_cast<char**>(pObj + 0x08);
+	if (szName != NULL && isReadableMem(szName, 64))
+	{
+		char szLower[64];
+		int i = 0;
+		for (; i < 63 && szName[i] != '\0'; i++)
+			szLower[i] = static_cast<char>(tolower(static_cast<unsigned char>(szName[i])));
+		szLower[i] = '\0';
+		if (strstr(szLower, "shadow") != NULL)
+		{
+			pObj[0x18] |= 1;	// app-culled
+			return 1;
+		}
+	}
+	int iCulled = 0;
+	if (isReadableMem(pObj, 0xB8) && niIsKindOf(pObj, "NiNode"))
+	{
+		byte** const aChildren = *reinterpret_cast<byte***>(pObj + 0xB0);
+		int const iCount = *reinterpret_cast<unsigned short*>(pObj + 0xB6);
+		if (aChildren != NULL && isReadableMem(aChildren, iCount * sizeof(byte*)))
+		{
+			for (int i = 0; i < iCount; i++)
+				iCulled += pediaCullShadowsIn(aChildren[i], iDepth + 1);
+		}
+	}
+	return iCulled;
+}
+
+// Called from the coastal cave with the scene root (callee pops its argument).
+static void __stdcall pediaCullShadows(void* pScene)
+{
+	int const iCulled = pediaCullShadowsIn(static_cast<byte*>(pScene), 0);
+	if (g_iPediaCullLogs < 5)
+	{
+		g_iPediaCullLogs++;
+		char szMsg[96];
+		sprintf(szMsg, "PediaAmphibModelOrderPatch: culled %d shadow object(s)", iCulled);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+}
+
+/*	Model placement. The widget draws in depth-first child order, so where the model
+	sits among the backdrop's children decides what its alpha-faded parts blend into.
+	If the backdrop root has a child named PEDIA_MODEL_SLOT_NAME (an empty NiNode placed
+	in the backdrop NIF), the model is inserted just before it - e.g. after the water
+	floor and shore, before the top water plane. Otherwise it falls back to the exe's
+	insert-at-0 (FUN_00460650). The insert mirrors FUN_00460650 generalised to a start
+	index: NiNode::SetAt (vtable +0x84, returns the previous child as a smart pointer
+	through a hidden return slot) shifts children up one by one, carrying the displaced
+	child, and AttachChild (vtable +0x78) re-appends the last. Reference counts are
+	handled as FUN_00460650 does: refcount at +4, deleting destructor at vtable slot 0. */
+static char const* const PEDIA_MODEL_SLOT_NAME = "PediaModelSlot";
+// __thiscall emulated with __fastcall + dummy EDX (VC7.1 rejects __thiscall typedefs).
+typedef void (__fastcall *FN_NiInsertFirst)(void* pModel, void* edxDummy, void* pScene);
+typedef void (__fastcall *FN_NiSetAt)(void* pNode, void* edxDummy, void** ppOld, unsigned int uiIndex, void* pChild);
+typedef void (__fastcall *FN_NiAttachChild)(void* pNode, void* edxDummy, void* pChild, int bFirstAvail);
+typedef void (__fastcall *FN_NiDeletingDtor)(void* pObj, void* edxDummy, unsigned int uiFlags);
+static FN_NiInsertFirst g_pfnNiInsertFirst = NULL;	// FUN_00460650, set at patch time
+static int g_iPediaInsertLogs = 0;
+
+static void niIncRef(void* pObj)
+{
+	if (pObj != NULL)
+		InterlockedIncrement(reinterpret_cast<LONG*>(static_cast<byte*>(pObj) + 4));
+}
+
+static void niDecRef(void* pObj)
+{
+	if (pObj != NULL && InterlockedDecrement(reinterpret_cast<LONG*>(static_cast<byte*>(pObj) + 4)) == 0)
+		reinterpret_cast<FN_NiDeletingDtor>((*reinterpret_cast<DWORD**>(pObj))[0])(pObj, NULL, 1);
+}
+
+// Index of the backdrop root's child named PEDIA_MODEL_SLOT_NAME, or -1.
+static int pediaFindModelSlot(byte* pScene)
+{
+	if (pScene == NULL || !isReadableMem(pScene, 0xB8))
+		return -1;
+	byte** const aChildren = *reinterpret_cast<byte***>(pScene + 0xB0);
+	int const iCount = *reinterpret_cast<unsigned short*>(pScene + 0xB6);
+	if (aChildren == NULL || !isReadableMem(aChildren, iCount * sizeof(byte*)))
+		return -1;
+	size_t const uiLen = strlen(PEDIA_MODEL_SLOT_NAME) + 1;
+	for (int i = 0; i < iCount; i++)
+	{
+		byte* const pChild = aChildren[i];
+		if (pChild == NULL || !isReadableMem(pChild, 0x0C))
+			continue;
+		char const* const szName = *reinterpret_cast<char**>(pChild + 0x08);
+		if (szName != NULL && isReadableMem(szName, uiLen) &&
+			_strnicmp(szName, PEDIA_MODEL_SLOT_NAME, uiLen) == 0)
+		{
+			return i;
+		}
+	}
+	return -1;
+}
+
+// Called from the coastal cave in place of FUN_00460650 (callee pops both arguments).
+static void __stdcall pediaInsertModel(void* pModel, void* pScene)
+{
+	int const iSlot = pediaFindModelSlot(static_cast<byte*>(pScene));
+	if (g_iPediaInsertLogs < 5)
+	{
+		g_iPediaInsertLogs++;
+		char szMsg[128];
+		sprintf(szMsg, "PediaAmphibModelOrderPatch: model inserted at child %d (%s)",
+			iSlot < 0 ? 0 : iSlot, iSlot < 0 ? "no PediaModelSlot marker; insert-first" : "before PediaModelSlot");
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+	if (iSlot < 0)
+	{
+		g_pfnNiInsertFirst(pModel, NULL, pScene);
+		return;
+	}
+	DWORD const* const pVtbl = *reinterpret_cast<DWORD**>(pScene);
+	FN_NiSetAt const pfnSetAt = reinterpret_cast<FN_NiSetAt>(pVtbl[0x84 / 4]);
+	FN_NiAttachChild const pfnAttach = reinterpret_cast<FN_NiAttachChild>(pVtbl[0x78 / 4]);
+	void* pCarry = pModel;
+	niIncRef(pCarry);
+	for (unsigned int i = static_cast<unsigned int>(iSlot);
+		i < *reinterpret_cast<unsigned short*>(static_cast<byte*>(pScene) + 0xB6); i++)
+	{
+		void* pOld = NULL;	// smart pointer constructed by SetAt (holds one reference)
+		pfnSetAt(pScene, NULL, &pOld, i, pCarry);
+		if (pCarry != pOld)
+		{
+			niDecRef(pCarry);
+			pCarry = pOld;
+			niIncRef(pCarry);
+		}
+		niDecRef(pOld);
+	}
+	if (pCarry != NULL)
+		pfnAttach(pScene, NULL, pCarry, 0);
+	niDecRef(pCarry);
+}
+
+class PediaAmphibModelOrderPatch : RuntimePatch
+{
+public:
+	void apply() // override
+	{
+		// Coastal branch tail: clear-colour copies, then JMP LAB_0045eee2 (at +32).
+		static const byte aAmphibTail[] = {
+			0x8B, 0x4C, 0x24, 0x28,                          // MOV ECX,[ESP+0x28]
+			0xC7, 0x44, 0x24, 0x2C, 0x00, 0x00, 0x80, 0x3F,  // MOV [ESP+0x2C],1.0f
+			0x89, 0x54, 0x24, 0x10,                          // MOV [ESP+0x10],EDX
+			0x8B, 0x54, 0x24, 0x2C,                          // MOV EDX,[ESP+0x2C]
+			0x89, 0x44, 0x24, 0x14,                          // MOV [ESP+0x14],EAX
+			0x89, 0x4C, 0x24, 0x18,                          // MOV [ESP+0x18],ECX
+			0x89, 0x54, 0x24, 0x1C,                          // MOV [ESP+0x1C],EDX
+			0xE9                                             // JMP rel32
+		};
+		int const iJmpOffset = 32;
+		// Water branch tail entry: MOV EDI,[EDI] + its clear-colour stores.
+		static const byte aWaterEntry[] = {
+			0x8B, 0x3F,                                      // MOV EDI,[EDI]
+			0xC7, 0x44, 0x24, 0x20, 0x9F, 0x9E, 0x1E, 0x3F,  // MOV [ESP+0x20],0.62f
+			0x8B, 0x4C, 0x24, 0x20,                          // MOV ECX,[ESP+0x20]
+			0x89, 0x4C, 0x24, 0x10,                          // MOV [ESP+0x10],ECX
+			0xC7, 0x44, 0x24, 0x2C, 0x00, 0x00, 0x80, 0x3F   // MOV [ESP+0x2C],1.0f
+		};
+		int const iWaterCallOffset = 0x46;	// E8 CALL FUN_00460650
+		int const iWaterJmpOffset = 0x4B;	// E9 JMP LAB_0045eef1
+
+		byte* pTextStart = NULL;
+		byte* pTextEnd = NULL;
+		if (!getTextSection(pTextStart, pTextEnd))
+		{
+			gDLL->logMsg("SelfMod.log", "PediaAmphibModelOrderPatch: no .text section; skipped");
+			return;
+		}
+		byte* pAmphib = NULL;
+		byte* pWater = NULL;
+		int iAmphibHits = 0;
+		int iWaterHits = 0;
+		int const nA = ARRAYSIZE(aAmphibTail);
+		int const nW = ARRAYSIZE(aWaterEntry);
+		for (byte* p = pTextStart; p + std::max(nA, iWaterJmpOffset + 5) <= pTextEnd; p++)
+		{
+			if (*p == 0x8B)
+			{
+				if (matchBytes(p, aAmphibTail, NULL, nA))
+				{
+					pAmphib = p;
+					iAmphibHits++;
+				}
+				else if (matchBytes(p, aWaterEntry, NULL, nW) &&
+					p[iWaterCallOffset] == 0xE8 && p[iWaterJmpOffset] == 0xE9)
+				{
+					pWater = p;
+					iWaterHits++;
+				}
+			}
+		}
+		char szMsg[200];
+		if (iAmphibHits != 1 || iWaterHits != 1)
+		{
+			sprintf(szMsg, "PediaAmphibModelOrderPatch: coastal tail matched %d times, water"
+				" entry %d times (expected 1 each); skipped", iAmphibHits, iWaterHits);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		/*	Same function, water branch just before the coastal one (0x189 bytes apart
+			in V1); a far-off pair means the signatures hit something else. */
+		byte* const pJmp = pAmphib + iJmpOffset;
+		if (pWater >= pJmp || pJmp - pWater > 0x400)
+		{
+			sprintf(szMsg, "PediaAmphibModelOrderPatch: implausible site pair (water 0x%p,"
+				" coastal jmp 0x%p); skipped", pWater, pJmp);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		// Stock target is LAB_0045eee2, which lies before the water branch in .text.
+		byte* const pOldTarget = pJmp + 5 + *reinterpret_cast<INT32*>(pJmp + 1);
+		if (pOldTarget < pTextStart || pOldTarget >= pWater)
+		{
+			sprintf(szMsg, "PediaAmphibModelOrderPatch: unexpected jump target 0x%p"
+				" (already patched?); skipped", pOldTarget);
+			gDLL->logMsg("SelfMod.log", szMsg);
+			return;
+		}
+		// The water tail's own CALL FUN_00460650 and JMP LAB_0045eef1 targets.
+		byte* const pInsertFirst = pWater + iWaterCallOffset + 5 +
+			*reinterpret_cast<INT32*>(pWater + iWaterCallOffset + 1);
+		byte* const pContinue = pWater + iWaterJmpOffset + 5 +
+			*reinterpret_cast<INT32*>(pWater + iWaterJmpOffset + 1);
+
+		/*	Clear colour: the average colour of the coastal backdrop's water floor
+			texture (Art/Interface/Screens/Civilopedia/Amphibious/water_green.dds). */
+		static float const afColor[3] = { 0.125f, 0.206f, 0.213f };
+		float const fAlpha = 1.0f;
+		g_pfnNiInsertFirst = reinterpret_cast<FN_NiInsertFirst>(pInsertFirst);	// fallback without a marker
+
+		byte* const pCave = reinterpret_cast<byte*>(
+			VirtualAlloc(NULL, 64, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+		if (pCave == NULL)
+		{
+			gDLL->logMsg("SelfMod.log", "PediaAmphibModelOrderPatch: VirtualAlloc FAILED");
+			return;
+		}
+		int ic = 0;
+		for (int iSlot = 0; iSlot < 4; iSlot++)
+		{
+			pCave[ic++] = 0xC7; pCave[ic++] = 0x44; pCave[ic++] = 0x24;	// MOV [ESP+disp8],imm32
+			pCave[ic++] = static_cast<byte>(0x10 + 4 * iSlot);
+			memcpy(pCave + ic, iSlot < 3 ? &afColor[iSlot] : &fAlpha, sizeof(float));
+			ic += sizeof(float);
+		}
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x3F;						// MOV EDI,[EDI]
+		pCave[ic++] = 0x57;											// PUSH EDI (scene root)
+		pCave[ic++] = 0xFF; pCave[ic++] = 0x75; pCave[ic++] = 0x08;	// PUSH [EBP+0x8] (model)
+		pCave[ic++] = 0xE8;											// CALL pediaInsertModel (stdcall)
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+			reinterpret_cast<byte*>(&pediaInsertModel) - (pCave + ic + 4));
+		ic += 4;
+		pCave[ic++] = 0x8B; pCave[ic++] = 0x45; pCave[ic++] = 0x0C;	// MOV EAX,[EBP+0xC] (scene root)
+		pCave[ic++] = 0x50;											// PUSH EAX
+		pCave[ic++] = 0xE8;											// CALL pediaCullShadows (stdcall)
+		*reinterpret_cast<INT32*>(pCave + ic) = static_cast<INT32>(
+			reinterpret_cast<byte*>(&pediaCullShadows) - (pCave + ic + 4));
+		ic += 4;
+		pCave[ic++] = 0xE9;											// JMP LAB_0045eef1
+		*reinterpret_cast<INT32*>(pCave + ic) =
+			static_cast<INT32>(pContinue - (pCave + ic + 4));
+		ic += 4;
+		FlushInstructionCache(GetCurrentProcess(), pCave, ic);
+
+		if (!unprotectPage(pJmp + 1, sizeof(INT32)))
+		{
+			gDLL->logMsg("SelfMod.log", "PediaAmphibModelOrderPatch: unprotectPage FAILED");
+			return;
+		}
+		*reinterpret_cast<INT32*>(pJmp + 1) = static_cast<INT32>(pCave - (pJmp + 5));
+		FlushInstructionCache(GetCurrentProcess(), pJmp, 5);
+		sprintf(szMsg, "PediaAmphibModelOrderPatch: coastal JMP at 0x%p -> cave 0x%p"
+			" (was 0x%p); insert-first 0x%p, continue 0x%p, clear colour %.3f %.3f %.3f",
+			pJmp, pCave, pOldTarget, pInsertFirst, pContinue,
+			afColor[0], afColor[1], afColor[2]);
+		gDLL->logMsg("SelfMod.log", szMsg);
+	}
+};
+} // (end of unnamed namespace)
+
+void Civ4BeyondSwordMods::patchPediaAmphibModelOrder()
+{
+	// MOD - RI - kill switch: skip all runtime memory patches
+	if (memoryPatchesDisabled())
+		return;
+	if (m_bPediaAmphibModelOrderPatched)
+		return;
+	m_bPediaAmphibModelOrderPatched = true;
+	PediaAmphibModelOrderPatch patch;
+	patch.apply();
+}
+// MOD - END - RI - Pedia coastal model order
+
 
 void Civ4BeyondSwordMods::patchFlagArtKey()
 {
@@ -4562,430 +4941,3 @@ void Civ4BeyondSwordMods::setUIFlagKey(bool bUI)
 		loadRenderTuning();
 	}
 }
-
-// MOD - START - RI - Memory diagnostics
-/*	D3D9 resource accounting for RIMemDiag (RI_MEMORY_DIAG >= 2).
-
-	Hooks CreateTexture (23), CreateVolumeTexture (24), CreateCubeTexture (25),
-	CreateVertexBuffer (26) and CreateIndexBuffer (27) on the device vtable with the
-	same patchSlot() as the render hooks above. Each hook forwards to the original and
-	then, on success, records the resource's estimated size per D3DPOOL; on failure it
-	logs the request and an address-space snapshot to RI_Memory.log.
-
-	LIVE totals: the first time a resource of a given implementation class is created,
-	IUnknown::Release (slot 2) on that class's vtable is hooked too (one vtable per
-	resource class, shared by every instance). A tracked resource leaves the live
-	totals when Release returns 0. CREATED totals are cumulative and never go down.
-	The hot-path cost of the Release hook is a vtable lookup in a tiny array plus the
-	original call; the lock is taken only on creation and on the final release.
-
-	The question this answers: how much of the game's address space is held by
-	resources in D3DPOOL_MANAGED, which on plain D3D9 keeps a system-memory copy of
-	every resource inside the 32-bit process. (File textures load through
-	NiDX9SourceTextureData -> D3DXCreateTextureFromFileInMemory, which is always
-	MANAGED.) Resources that existed before the hooks went in are not tracked.
-
-	Installed independently of setUIFlagKey()'s render hooks (and of
-	DISABLE_D3D9_RENDER_HOOKS) because those install only at the first HUD redraw,
-	after most load-time textures already exist. Honours DISABLE_MEMORY_PATCHES.
-	Sizes are estimates from width/height/levels/format; unknown formats count as
-	32 bpp and are tallied in "unkfmt". */
-namespace
-{
-	typedef HRESULT (__stdcall *FN_CreateTexture)(void* pDev, UINT Width, UINT Height, UINT Levels,
-			DWORD Usage, DWORD Format, DWORD Pool, void** ppTexture, HANDLE* pSharedHandle);
-	typedef HRESULT (__stdcall *FN_CreateVolumeTexture)(void* pDev, UINT Width, UINT Height, UINT Depth,
-			UINT Levels, DWORD Usage, DWORD Format, DWORD Pool, void** ppVolumeTexture, HANDLE* pSharedHandle);
-	typedef HRESULT (__stdcall *FN_CreateCubeTexture)(void* pDev, UINT EdgeLength, UINT Levels,
-			DWORD Usage, DWORD Format, DWORD Pool, void** ppCubeTexture, HANDLE* pSharedHandle);
-	typedef HRESULT (__stdcall *FN_CreateVertexBuffer)(void* pDev, UINT Length, DWORD Usage, DWORD FVF,
-			DWORD Pool, void** ppVertexBuffer, HANDLE* pSharedHandle);
-	typedef HRESULT (__stdcall *FN_CreateIndexBuffer)(void* pDev, UINT Length, DWORD Usage, DWORD Format,
-			DWORD Pool, void** ppIndexBuffer, HANDLE* pSharedHandle);
-	typedef UINT    (__stdcall *FN_GetAvailableTextureMem)(void* pDev);	// device slot 4
-	typedef DWORD   (__stdcall *FN_GetLevelCount)(void* pTexture);		// IDirect3DBaseTexture9 slot 13
-	typedef ULONG   (__stdcall *FN_ResRelease)(void* pThis);			// IUnknown slot 2
-
-	static FN_CreateTexture          g_pfnOrigCreateTexture       = NULL;
-	static FN_CreateVolumeTexture    g_pfnOrigCreateVolumeTexture = NULL;
-	static FN_CreateCubeTexture      g_pfnOrigCreateCubeTexture   = NULL;
-	static FN_CreateVertexBuffer     g_pfnOrigCreateVertexBuffer  = NULL;
-	static FN_CreateIndexBuffer      g_pfnOrigCreateIndexBuffer   = NULL;
-	static FN_GetAvailableTextureMem g_pfnGetAvailableTextureMem  = NULL;
-	static bool                      g_bResHooksInstalled         = false;
-
-	enum { RES_TEX, RES_VB, RES_IB, NUM_RES_KINDS };
-	enum { NUM_POOLS = 4 };	// D3DPOOL_DEFAULT, _MANAGED, _SYSTEMMEM, _SCRATCH
-	enum { POOL_MANAGED = 1 };
-	// Cumulative creations; interlocked since the engine may create off the main thread.
-	static volatile LONG g_aiResCount[NUM_RES_KINDS][NUM_POOLS];
-	static volatile LONG g_aiResKB[NUM_RES_KINDS][NUM_POOLS];
-	static volatile LONG g_iResFailCount    = 0;
-	static volatile LONG g_iResUnknownFmt   = 0;
-
-	/*	Live tracking. Everything below is guarded by g_csLiveRes, except the
-		Release-hook table, which is append-only: an entry is fully written and
-		published (count incremented) before its vtable slot is patched, so the hook
-		can read it lock-free. */
-	struct LiveRes
-	{
-		int  iKind;
-		int  iPool;
-		LONG iKB;
-	};
-	static std::map<void*, LiveRes> g_liveRes;
-	static CRITICAL_SECTION         g_csLiveRes;
-	static LONG                     g_aiLiveCount[NUM_RES_KINDS][NUM_POOLS];
-	static LONG                     g_aiLiveKB[NUM_RES_KINDS][NUM_POOLS];
-	static LONG                     g_iPeakLiveManagedTexKB = 0;
-	static LONG                     g_iTrackFailures        = 0;	// map insert threw (out of memory)
-
-	struct ReleaseHook
-	{
-		DWORD*        pVtbl;
-		FN_ResRelease pfnOrig;
-	};
-	enum { MAX_RELEASE_HOOKS = 16 };
-	static ReleaseHook   g_aReleaseHooks[MAX_RELEASE_HOOKS];
-	static volatile LONG g_iNumReleaseHooks = 0;
-	static bool          g_bReleaseHooksFull = false;
-
-	static unsigned __int64 d3dLevelBytes(UINT w, UINT h, DWORD fmt, bool& bKnown)
-	{
-		if (w == 0) w = 1;
-		if (h == 0) h = 1;
-		unsigned __int64 const uiBlocks = (unsigned __int64)((w + 3) / 4) * ((h + 3) / 4);
-		switch (fmt)
-		{
-		case 0x31545844u:	// DXT1
-			return uiBlocks * 8;
-		case 0x32545844u:	// DXT2
-		case 0x33545844u:	// DXT3
-		case 0x34545844u:	// DXT4
-		case 0x35545844u:	// DXT5
-			return uiBlocks * 16;
-		}
-		UINT uiBpp;
-		switch (fmt)	// D3DFORMAT values
-		{
-		case 27: case 28: case 41: case 50: case 52:
-			uiBpp = 8; break;
-		case 23: case 24: case 25: case 26: case 29: case 30: case 40: case 51:
-		case 60: case 61: case 70: case 73: case 80: case 81: case 111:
-			uiBpp = 16; break;
-		case 20:
-			uiBpp = 24; break;
-		case 21: case 22: case 31: case 32: case 33: case 34: case 35: case 62:
-		case 63: case 64: case 67: case 71: case 75: case 77: case 79: case 82:
-		case 83: case 112: case 114:
-			uiBpp = 32; break;
-		case 36: case 110: case 113: case 115:
-			uiBpp = 64; break;
-		case 116:
-			uiBpp = 128; break;
-		default:
-			bKnown = false;
-			uiBpp = 32;
-		}
-		return (unsigned __int64)w * h * uiBpp / 8;
-	}
-
-	static LONG d3dChainKB(UINT w, UINT h, UINT d, UINT uiLevels, DWORD fmt, UINT uiFaces)
-	{
-		if (uiLevels == 0)
-			uiLevels = 1;
-		if (uiLevels > 16)
-			uiLevels = 16;
-		bool bKnown = true;
-		unsigned __int64 uiTotal = 0;
-		for (UINT i = 0; i < uiLevels; i++)
-		{
-			UINT const lw = std::max(1u, w >> i);
-			UINT const lh = std::max(1u, h >> i);
-			UINT const ld = std::max(1u, d >> i);
-			uiTotal += d3dLevelBytes(lw, lh, fmt, bKnown) * ld;
-		}
-		if (!bKnown)
-			InterlockedIncrement(&g_iResUnknownFmt);
-		uiTotal *= uiFaces;
-		return (LONG)((uiTotal + 1023) >> 10);
-	}
-
-	// Actual mip count of a created texture (Levels = 0 requests a full chain).
-	static UINT d3dLevelCount(void* pTexture, UINT uiRequested)
-	{
-		if (pTexture == NULL)
-			return uiRequested;
-		FN_GetLevelCount const pfn = reinterpret_cast<FN_GetLevelCount>(
-				(*reinterpret_cast<DWORD**>(pTexture))[13]);
-		return pfn(pTexture);
-	}
-
-	// Called by HookedResRelease when a tracked resource's last reference goes.
-	static void d3dForget(void* pRes)
-	{
-		EnterCriticalSection(&g_csLiveRes);
-		std::map<void*, LiveRes>::iterator it = g_liveRes.find(pRes);
-		if (it != g_liveRes.end())
-		{
-			LiveRes const& r = it->second;
-			g_aiLiveCount[r.iKind][r.iPool]--;
-			g_aiLiveKB[r.iKind][r.iPool] -= r.iKB;
-			g_liveRes.erase(it);
-		}
-		LeaveCriticalSection(&g_csLiveRes);
-	}
-
-	ULONG __stdcall HookedResRelease(void* pThis)
-	{
-		/*	Read the vtable BEFORE forwarding: on the final release the original
-			frees the object. Every vtable whose slot 2 points here was entered in
-			g_aReleaseHooks before being patched, so the lookup always succeeds. */
-		DWORD* const pVtbl = *reinterpret_cast<DWORD**>(pThis);
-		FN_ResRelease pfnOrig = NULL;
-		LONG const iNumHooks = g_iNumReleaseHooks;
-		for (LONG i = 0; i < iNumHooks; i++)
-		{
-			if (g_aReleaseHooks[i].pVtbl == pVtbl)
-			{
-				pfnOrig = g_aReleaseHooks[i].pfnOrig;
-				break;
-			}
-		}
-		FAssertMsg(pfnOrig != NULL, "HookedResRelease: vtable not in the hook table");
-		ULONG const uiRefs = pfnOrig(pThis);
-		if (uiRefs == 0)
-			d3dForget(pThis);
-		return uiRefs;
-	}
-
-	// Hooks Release on pRes's class vtable unless already done. Caller holds g_csLiveRes.
-	static void d3dEnsureReleaseHook(void* pRes)
-	{
-		DWORD* const pVtbl = *reinterpret_cast<DWORD**>(pRes);
-		if (pVtbl[2] == reinterpret_cast<DWORD>(&HookedResRelease))
-			return;
-		LONG const iSlot = g_iNumReleaseHooks;
-		if (iSlot >= MAX_RELEASE_HOOKS)
-		{
-			if (!g_bReleaseHooksFull)
-			{
-				g_bReleaseHooksFull = true;
-				gDLL->logMsg("RI_Memory.log", "D3D Release-hook table full; live totals now overcount");
-			}
-			return;
-		}
-		g_aReleaseHooks[iSlot].pVtbl   = pVtbl;
-		g_aReleaseHooks[iSlot].pfnOrig = reinterpret_cast<FN_ResRelease>(pVtbl[2]);
-		InterlockedIncrement(&g_iNumReleaseHooks);	// publish before patching
-		void* pDummyOrig = NULL;
-		bool const bPatched = patchSlot(pVtbl, 2, &HookedResRelease, &pDummyOrig);
-		char szMsg[128];
-		sprintf(szMsg, "D3D Release hook %s on resource vtable 0x%p (#%d)",
-				bPatched ? "installed" : "FAILED", pVtbl, (int)iSlot + 1);
-		gDLL->logMsg("RI_Memory.log", szMsg);
-	}
-
-	// Successful creation: add to the cumulative and the live totals.
-	static void d3dRecord(void* pRes, int iKind, DWORD dwPool, LONG iKB)
-	{
-		if (dwPool >= NUM_POOLS)
-			return;
-		InterlockedIncrement(&g_aiResCount[iKind][dwPool]);
-		InterlockedExchangeAdd(&g_aiResKB[iKind][dwPool], iKB);
-		if (pRes == NULL)
-			return;
-
-		EnterCriticalSection(&g_csLiveRes);
-		d3dEnsureReleaseHook(pRes);
-		try
-		{
-			std::map<void*, LiveRes>::iterator it = g_liveRes.find(pRes);
-			if (it != g_liveRes.end())
-			{
-				/*	Address reuse after a release we did not see (a vtable we could
-					not hook): drop the stale entry first. */
-				g_aiLiveCount[it->second.iKind][it->second.iPool]--;
-				g_aiLiveKB[it->second.iKind][it->second.iPool] -= it->second.iKB;
-			}
-			LiveRes& r = g_liveRes[pRes];
-			r.iKind = iKind;
-			r.iPool = (int)dwPool;
-			r.iKB   = iKB;
-			g_aiLiveCount[iKind][dwPool]++;
-			g_aiLiveKB[iKind][dwPool] += iKB;
-			if (iKind == RES_TEX && dwPool == POOL_MANAGED &&
-				g_aiLiveKB[RES_TEX][POOL_MANAGED] > g_iPeakLiveManagedTexKB)
-			{
-				g_iPeakLiveManagedTexKB = g_aiLiveKB[RES_TEX][POOL_MANAGED];
-			}
-		}
-		catch (...)	// never let the diagnostics turn a near-OOM into a crash
-		{
-			g_iTrackFailures++;
-		}
-		LeaveCriticalSection(&g_csLiveRes);
-	}
-
-	static void d3dNoteFailure(const char* szWhat, HRESULT hr, UINT w, UINT h,
-			UINT uiLevels, DWORD dwFmt, DWORD dwPool, DWORD dwUsage)
-	{
-		LONG const iCount = InterlockedIncrement(&g_iResFailCount);
-		if (iCount > 50)	// the first few say it all; don't flood the log
-			return;
-		char szMsg[256];
-		sprintf(szMsg, "D3D %s FAILED #%d hr=0x%08X size %ux%u levels %u fmt 0x%X pool %u usage 0x%X",
-				szWhat, (int)iCount, (unsigned int)hr, w, h, uiLevels, dwFmt, dwPool, dwUsage);
-		gDLL->logMsg("RI_Memory.log", szMsg);
-		RIMemDiag::sample("d3d:create-failed");
-	}
-
-	HRESULT __stdcall HookedCreateTexture(void* pDev, UINT Width, UINT Height, UINT Levels,
-			DWORD Usage, DWORD Format, DWORD Pool, void** ppTexture, HANDLE* pSharedHandle)
-	{
-		HRESULT const hr = g_pfnOrigCreateTexture(pDev, Width, Height, Levels, Usage, Format, Pool,
-				ppTexture, pSharedHandle);
-		if (hr >= 0 && ppTexture != NULL)
-		{
-			UINT const uiLevels = d3dLevelCount(*ppTexture, Levels);
-			d3dRecord(*ppTexture, RES_TEX, Pool, d3dChainKB(Width, Height, 1, uiLevels, Format, 1));
-		}
-		else if (hr < 0)
-			d3dNoteFailure("CreateTexture", hr, Width, Height, Levels, Format, Pool, Usage);
-		return hr;
-	}
-
-	HRESULT __stdcall HookedCreateVolumeTexture(void* pDev, UINT Width, UINT Height, UINT Depth,
-			UINT Levels, DWORD Usage, DWORD Format, DWORD Pool, void** ppVolumeTexture, HANDLE* pSharedHandle)
-	{
-		HRESULT const hr = g_pfnOrigCreateVolumeTexture(pDev, Width, Height, Depth, Levels, Usage,
-				Format, Pool, ppVolumeTexture, pSharedHandle);
-		if (hr >= 0 && ppVolumeTexture != NULL)
-		{
-			UINT const uiLevels = d3dLevelCount(*ppVolumeTexture, Levels);
-			d3dRecord(*ppVolumeTexture, RES_TEX, Pool, d3dChainKB(Width, Height, Depth, uiLevels, Format, 1));
-		}
-		else if (hr < 0)
-			d3dNoteFailure("CreateVolumeTexture", hr, Width, Height, Levels, Format, Pool, Usage);
-		return hr;
-	}
-
-	HRESULT __stdcall HookedCreateCubeTexture(void* pDev, UINT EdgeLength, UINT Levels,
-			DWORD Usage, DWORD Format, DWORD Pool, void** ppCubeTexture, HANDLE* pSharedHandle)
-	{
-		HRESULT const hr = g_pfnOrigCreateCubeTexture(pDev, EdgeLength, Levels, Usage, Format, Pool,
-				ppCubeTexture, pSharedHandle);
-		if (hr >= 0 && ppCubeTexture != NULL)
-		{
-			UINT const uiLevels = d3dLevelCount(*ppCubeTexture, Levels);
-			d3dRecord(*ppCubeTexture, RES_TEX, Pool, d3dChainKB(EdgeLength, EdgeLength, 1, uiLevels, Format, 6));
-		}
-		else if (hr < 0)
-			d3dNoteFailure("CreateCubeTexture", hr, EdgeLength, EdgeLength, Levels, Format, Pool, Usage);
-		return hr;
-	}
-
-	HRESULT __stdcall HookedCreateVertexBuffer(void* pDev, UINT Length, DWORD Usage, DWORD FVF,
-			DWORD Pool, void** ppVertexBuffer, HANDLE* pSharedHandle)
-	{
-		HRESULT const hr = g_pfnOrigCreateVertexBuffer(pDev, Length, Usage, FVF, Pool,
-				ppVertexBuffer, pSharedHandle);
-		if (hr >= 0)
-			d3dRecord(ppVertexBuffer != NULL ? *ppVertexBuffer : NULL, RES_VB, Pool, (LONG)((Length + 1023) >> 10));
-		else
-			d3dNoteFailure("CreateVertexBuffer", hr, Length, 0, 0, FVF, Pool, Usage);
-		return hr;
-	}
-
-	HRESULT __stdcall HookedCreateIndexBuffer(void* pDev, UINT Length, DWORD Usage, DWORD Format,
-			DWORD Pool, void** ppIndexBuffer, HANDLE* pSharedHandle)
-	{
-		HRESULT const hr = g_pfnOrigCreateIndexBuffer(pDev, Length, Usage, Format, Pool,
-				ppIndexBuffer, pSharedHandle);
-		if (hr >= 0)
-			d3dRecord(ppIndexBuffer != NULL ? *ppIndexBuffer : NULL, RES_IB, Pool, (LONG)((Length + 1023) >> 10));
-		else
-			d3dNoteFailure("CreateIndexBuffer", hr, Length, 0, 0, Format, Pool, Usage);
-		return hr;
-	}
-}
-
-bool smc::installD3DResourceHooks()
-{
-	if (g_bResHooksInstalled)
-		return true;
-	if (memoryPatchesDisabled())
-		return false;
-	void* const pDev = getD3DDevice();
-	if (pDev == NULL)
-		return false;	// not created yet; RIMemDiag retries on later updates
-
-	static bool bCsInitialized = false;
-	if (!bCsInitialized)
-	{
-		InitializeCriticalSection(&g_csLiveRes);
-		bCsInitialized = true;
-	}
-
-	DWORD* const pVtbl = *reinterpret_cast<DWORD**>(pDev);
-	g_pfnGetAvailableTextureMem = reinterpret_cast<FN_GetAvailableTextureMem>(pVtbl[4]);
-	bool const bTex  = patchSlot(pVtbl, 23, &HookedCreateTexture,
-			reinterpret_cast<void**>(&g_pfnOrigCreateTexture));
-	bool const bVol  = patchSlot(pVtbl, 24, &HookedCreateVolumeTexture,
-			reinterpret_cast<void**>(&g_pfnOrigCreateVolumeTexture));
-	bool const bCube = patchSlot(pVtbl, 25, &HookedCreateCubeTexture,
-			reinterpret_cast<void**>(&g_pfnOrigCreateCubeTexture));
-	bool const bVB   = patchSlot(pVtbl, 26, &HookedCreateVertexBuffer,
-			reinterpret_cast<void**>(&g_pfnOrigCreateVertexBuffer));
-	bool const bIB   = patchSlot(pVtbl, 27, &HookedCreateIndexBuffer,
-			reinterpret_cast<void**>(&g_pfnOrigCreateIndexBuffer));
-	g_bResHooksInstalled = (bTex && bVol && bCube && bVB && bIB);
-
-	char szMsg[160];
-	sprintf(szMsg, "D3D resource hooks (slots 23-27) %s, dev=0x%p",
-			g_bResHooksInstalled ? "installed" : "FAILED", pDev);
-	gDLL->logMsg("RI_Memory.log", szMsg);
-	return g_bResHooksInstalled;
-}
-
-void smc::formatD3DResourceStats(char* szBuf, int iBufSize)
-{
-	if (iBufSize <= 0)
-		return;
-	if (!g_bResHooksInstalled)
-	{
-		_snprintf(szBuf, iBufSize, "d3d hooks not installed");
-		szBuf[iBufSize - 1] = '\0';
-		return;
-	}
-	UINT uiAvailTexMB = 0;
-	void* const pDev = getD3DDevice();
-	if (pDev != NULL && g_pfnGetAvailableTextureMem != NULL)
-		uiAvailTexMB = g_pfnGetAvailableTextureMem(pDev) >> 20;
-
-	// Snapshot the live totals under the lock so one line is self-consistent.
-	LONG aiLiveCount[NUM_RES_KINDS][NUM_POOLS];
-	LONG aiLiveKB[NUM_RES_KINDS][NUM_POOLS];
-	EnterCriticalSection(&g_csLiveRes);
-	memcpy(aiLiveCount, g_aiLiveCount, sizeof(aiLiveCount));
-	memcpy(aiLiveKB, g_aiLiveKB, sizeof(aiLiveKB));
-	LONG const iPeakKB   = g_iPeakLiveManagedTexKB;
-	LONG const iTrackErr = g_iTrackFailures;
-	LeaveCriticalSection(&g_csLiveRes);
-
-	#define LIVE_ARGS(k, p) (int)aiLiveCount[k][p], (int)(aiLiveKB[k][p] >> 10)
-	#define MADE_ARGS(k, p) (int)g_aiResCount[k][p], (int)(g_aiResKB[k][p] >> 10)
-	_snprintf(szBuf, iBufSize,
-			"d3d LIVE (n/MB) tex D %d/%d M %d/%d S %d/%d | vb D %d/%d M %d/%d | ib D %d/%d M %d/%d"
-			" | peak M tex %d | CREATED tex D %d/%d M %d/%d S %d/%d | fail %d unkfmt %d trackerr %d | availTexMem %u",
-			LIVE_ARGS(RES_TEX, 0), LIVE_ARGS(RES_TEX, 1), LIVE_ARGS(RES_TEX, 2),
-			LIVE_ARGS(RES_VB, 0), LIVE_ARGS(RES_VB, 1),
-			LIVE_ARGS(RES_IB, 0), LIVE_ARGS(RES_IB, 1),
-			(int)(iPeakKB >> 10),
-			MADE_ARGS(RES_TEX, 0), MADE_ARGS(RES_TEX, 1), MADE_ARGS(RES_TEX, 2),
-			(int)g_iResFailCount, (int)g_iResUnknownFmt, (int)iTrackErr, uiAvailTexMB);
-	#undef MADE_ARGS
-	#undef LIVE_ARGS
-	szBuf[iBufSize - 1] = '\0';
-}
-// MOD - END - RI - Memory diagnostics

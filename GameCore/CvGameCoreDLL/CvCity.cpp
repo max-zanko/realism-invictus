@@ -17087,6 +17087,73 @@ void CvCity::doCulture()
 }
 
 
+// MOD - START - RI - Culture Gap Bridging
+// Plots a city may put culture on within iRange, indexed (iDX + iRange) * (2 * iRange + 1) + (iDY + iRange).
+// Eligible = a potential work plot for the city's area (the K-Mod rule), or both plots of a cardinal-cardinal or
+// cardinal-diagonal opposite pair around it are - so a one-tile gap between two eligible bands (mid-strait) is bridged.
+// Bridging reads only the base eligibility, so it never chains across wider water. Each plot's base check runs once.
+static void riPlotCultureEligibility(const CvCity& kCity, int iRange, std::vector<bool>& abEligible)
+{
+	// (dx1, dy1, dx2, dy2): cardinal-cardinal, or a cardinal against either diagonal flanking its opposite.
+	// Diagonal-diagonal pairs are excluded so a bay corner is not bridged by its two diagonals alone.
+	static const int aaiPairs[10][4] =
+	{
+		{-1,  0,  1,  0}, { 0, -1,  0,  1},	// W-E, S-N
+		{-1,  0,  1,  1}, {-1,  0,  1, -1},	// W-NE, W-SE
+		{ 1,  0, -1,  1}, { 1,  0, -1, -1},	// E-NW, E-SW
+		{ 0,  1,  1, -1}, { 0,  1, -1, -1},	// N-SE, N-SW
+		{ 0, -1,  1,  1}, { 0, -1, -1,  1}	// S-NE, S-NW
+	};
+	const int iWidth = 2 * iRange + 1;
+	std::vector<bool> abBase(iWidth * iWidth, false);
+	abEligible.assign(iWidth * iWidth, false);
+
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			if (kCity.cultureDistance(iDX, iDY) <= iRange)
+			{
+				CvPlot* pLoopPlot = plotXY(kCity.getX_INLINE(), kCity.getY_INLINE(), iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isPotentialCityWorkForArea(kCity.area()))
+				{
+					abBase[(iDX + iRange) * iWidth + (iDY + iRange)] = true;
+				}
+			}
+		}
+	}
+
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			int iIndex = (iDX + iRange) * iWidth + (iDY + iRange);
+			if (abBase[iIndex])
+			{
+				abEligible[iIndex] = true;
+				continue;
+			}
+			if (kCity.cultureDistance(iDX, iDY) > iRange)
+			{
+				continue;
+			}
+			for (int iPair = 0; iPair < 10; iPair++)
+			{
+				int iX1 = iDX + aaiPairs[iPair][0], iY1 = iDY + aaiPairs[iPair][1];
+				int iX2 = iDX + aaiPairs[iPair][2], iY2 = iDY + aaiPairs[iPair][3];
+				if (abs(iX1) <= iRange && abs(iY1) <= iRange && abs(iX2) <= iRange && abs(iY2) <= iRange
+					&& abBase[(iX1 + iRange) * iWidth + (iY1 + iRange)]
+					&& abBase[(iX2 + iRange) * iWidth + (iY2 + iRange)])
+				{
+					abEligible[iIndex] = true;
+					break;
+				}
+			}
+		}
+	}
+}
+// MOD - END - RI - Culture Gap Bridging
+
 // This function has essentially been rewriten for K-Mod. (and it use to not be 'times 100')
 // A note about scale: the city plot itself gets roughly 10x culture. The outer edges of the cultural influence get 1x culture (ie. the influence that extends beyond the borders).
 //void CvCity::doPlotCulture(bool bUpdate, PlayerTypes ePlayer, int iCultureRate)
@@ -17153,6 +17220,10 @@ void CvCity::doPlotCultureTimes100(bool bUpdate, PlayerTypes ePlayer, int iCultu
 	// note, original code had "if (getCultureTimes100(ePlayer) > 0)". I took that part out.
 	if (eCultureLevel != NO_CULTURELEVEL &&	(std::abs(iCultureRateTimes100*iScale) >= 100 || bCityCulture))
 	{
+		// MOD - START - RI - Culture Gap Bridging
+		std::vector<bool> abEligible;
+		riPlotCultureEligibility(*this, iCultureRange, abEligible);
+		// MOD - END - RI - Culture Gap Bridging
 		for (int iDX = -iCultureRange; iDX <= iCultureRange; iDX++)
 		{
 			for (int iDY = -iCultureRange; iDY <= iCultureRange; iDY++)
@@ -17165,7 +17236,7 @@ void CvCity::doPlotCultureTimes100(bool bUpdate, PlayerTypes ePlayer, int iCultu
 
 					if (pLoopPlot != NULL)
 					{
-						if (pLoopPlot->isPotentialCityWorkForArea(area()))
+						if (abEligible[(iDX + iCultureRange) * (2 * iCultureRange + 1) + (iDY + iCultureRange)]) // MOD - RI - Culture Gap Bridging
 						{
 							//int iCultureToAdd = (int)(iScale*iCultureRateTimes100*exp(-iB*iDistance)/100);
 							// approxately = culture * ( (iScale-1)(iDistance - iRange)^2/(iRange^2) + 1 )
@@ -17249,6 +17320,11 @@ void CvCity::doPlotCultureLossTimes100(PlayerTypes ePlayer, int iOldCultureTimes
 	// free city culture goes to the owner only; count just the current owner's tenure
 	int iFreeTurns = (ePlayer == getOwnerINLINE()) ? std::max(0, kGame.getGameTurn() - getGameTurnAcquired()) : 0;
 
+	// MOD - START - RI - Culture Gap Bridging
+	std::vector<bool> abEligible;
+	riPlotCultureEligibility(*this, iCultureRange, abEligible);
+	// MOD - END - RI - Culture Gap Bridging
+
 	for (int iDX = -iCultureRange; iDX <= iCultureRange; iDX++)
 	{
 		for (int iDY = -iCultureRange; iDY <= iCultureRange; iDY++)
@@ -17259,7 +17335,7 @@ void CvCity::doPlotCultureLossTimes100(PlayerTypes ePlayer, int iOldCultureTimes
 				continue;
 			}
 			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-			if (pLoopPlot == NULL || !pLoopPlot->isPotentialCityWorkForArea(area()))
+			if (pLoopPlot == NULL || !abEligible[(iDX + iCultureRange) * (2 * iCultureRange + 1) + (iDY + iCultureRange)]) // MOD - RI - Culture Gap Bridging
 			{
 				continue;
 			}

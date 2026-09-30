@@ -172,11 +172,6 @@
 	</TEXT>
 	<!-- END AFONSO_HENRIQUES-->
 	<!-- BEGIN AGUEYBANA/Arawak Tribes (Ta&#237;no) first contact from adapted from Wikipedia (http://en.wikipedia.org/wiki/Agueybana) -->
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_AGUEYBANA_1</Tag>
-		<English>I'm Ag&#252;eyban&#225;, which means "The Great Sun". I receive you with an ancient Ta&#237;no ritual. Let's be friends, [CT_NAME]!</English>
-		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
-	</TEXT>
 	<!-- END AGUEYBANA-->
 	<!-- BEGIN AHMAD adapted from http://en.wikipedia.org/wiki/Ahmad_al-Mansur-->
 	<TEXT>
@@ -936,11 +931,6 @@
 	</TEXT>	
 	<!-- END CHURCHILL-->
 	<!-- BEGIN CUNHAMBEBE/Tupi Tribes first contact basead in Tupinamb&#225; culture (http://en.wikipedia.org/wiki/Cunhambebe)  -->
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_CUNHAMBEBE_1</Tag>
-		<English>I'm Quonambec, [CT_NAME], or [OUR_NAME] for you. If you declare war on me, I will EAT you, your warriors and I will absorb ALL your strength!</English>
-		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
-	</TEXT>
 	<!-- END CUNHAMBEBE-->
 	<!-- BEGIN CYRUS/Persian from ActualQuotes-->	
 	<TEXT>
@@ -1574,18 +1564,8 @@
 	</TEXT>
 	<!-- END GUIDO MONTEFELTRO-->
 	<!-- BEGIN GERONIMO/Apache adapted from http://en.wikipedia.org/wiki/Geronimo-->
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_GERONIMO_1</Tag>
-		<English>I took the war path as a warrior, not as a chief, [CT_NAME]. I fight with my tribe; for the soldiers and not the [OUR_CIV_ADJ] were at fault. If war come I will fight until I was the last man alive.</English>
-		<German>Wenn ein hungriger Tiger Z&#228;hne fletschend vor Euch steht, solltet Ihr ihn f&#252;ttern!</German>
-	</TEXT>	
 	<!-- END GERONIMO-->
 	<!-- BEGIN GUARANI CHIEF adapted from http://newscitybuzz.com/native-guarani-chief-murdered-in-brazil/5032-->
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_GUARANI_CHIEF_1</Tag>
-		<English>We'll stay on here. We'll all die here. We will not leave our ancestral land.</English>
-		<German>Wenn ein hungriger Tiger Z&#228;hne fletschend vor Euch steht, solltet Ihr ihn f&#252;ttern!</German>
-	</TEXT>	
 	<!-- END GUARANI CHIEF-->
 	<!-- BEGIN GUIDO DA MONTEFELTRO first contact from (http://danteworlds.laits.utexas.edu/textpopup/inf2701.html) -->
 	<TEXT>
@@ -1616,11 +1596,6 @@
 	</TEXT>
 	<!-- END HABIB-->
 	<!-- BEGIN HAIDA CHIEF - first contact from http://www.queen-charlotte-islands-bc.com/#ahistory-->
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_HAIDA_CHIEF_1</Tag>
-		<English>The trickster Raven is responsible for stealing the sun from his grandfather and separating it so that one piece became the moon and the others became stars. With two stone pebbles he created our land. Raven then put them in the sea and grew the trees upon them, made the water flow through the rivers and stole the fish from Beaver to stock the lakes and streams. One day when Raven was flying over a beach he heard a strange noise coming from below. Perplexed he went to investigate and found creatures devoid of fur and feather hiding in a clam shell, he released them called them human and gave them the gift of fire.</English>
-		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
-	</TEXT>
 	<!-- END HAIDA CHIEF-->		
 	<!-- BEGIN HAILE SELASSIE/Ethiopia first contact from BrainyQuote(http://www.brainyquote.com/quotes/authors/h/haile_selassie.html#ixzz1gob8uoYy) -->
 	<TEXT>
@@ -2724,11 +2699,6 @@
 	</TEXT>
 	<!-- END NICOLAS COTONER-->		
 	<!-- BEGIN NORTH NATIVE -->
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_WAR_CHIEF_1</Tag>
-		<English>I am [OUR_NAME], Chief of the great council of [OUR_CIV_SHORT]. What peace lasts as long as the brightness of stars, [CT_NAME].</English>
-		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
-	</TEXT>
 	<!-- END NORTH NATIVE-->
 	<!-- BEGIN OCEANIAN/aborigines tribes first contact from Wikipedia (http://en.wikipedia.org/wiki/Australian_Aboriginal_mythology) -->
 	<TEXT>
@@ -2827,11 +2797,6 @@
 	</TEXT>
 	<!-- END PARAMESWARA-->		
 	<!-- BEGIN PATAGONIAN LONKO/Patagonian Tribes (Mapuche) first contact from Suleiman/BTS  -->
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_PATAGONIAN_LONKO_1</Tag>
-		<English>Well met, [CT_NAME]! I am [OUR_NAME] the Magnificent. Come - sit and bathe in my glory while we discuss many things.</English>
-		<German>Seid gegr&#252;&#223;t, ehrw&#252;rdiges Staatsoberhaupt [CT_NAME]. Hoffen wir, dass f&#252;r alle Zeit Friede und Freundschaft zwischen dem [OUR_EMPIRE:3] und [CT_CIV_SHORT] herrschen wird - andernfalls steht Eure sofortige Vernichtung bevor!</German>
-	</TEXT>
 	<!-- END PATAGONIAN LONKO-->	
 	<!-- BEGIN PER_ALBIN_HANSSON adapted from http://en.wikipedia.org/wiki/Per_Albin_Hansson-->
 	<TEXT>
@@ -3248,61 +3213,6 @@
 	</TEXT>
 	<!-- END SIGURD THE CRUSADER-->	
 	<!-- BEGIN SITTING_BULL from Actual Quotes-->
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_SITTING_BULL_1</Tag>
-		<English>Behold, my friend, the spring is come; the earth has gladly received the embrace of the sun, and we shall soon see the results of their love! I am [OUR_NAME], Great Chief of the [OUR_EMPIRE]. I greet you in peace.</English>
-		<German>Das gro&#223;artige [OUR_CIV_ADJ:3] Volk hei&#223;t Euch willkommen, [CT_NAME]. W&#228;re es politisch korrekt, Euch die Friedenspfeife anzubieten?</German>
-	</TEXT>
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_SITTING_BULL_2</Tag>
-		<English>Greetings, stranger. I am [OUR_NAME]. I am here by the will of the God, and by His will I am chief. Are our peoples to fight or to trade?</English>
-		<German>Das gro&#223;artige [OUR_CIV_ADJ:3] Volk hei&#223;t Euch willkommen, [CT_NAME]. W&#228;re es politisch korrekt, Euch die Friedenspfeife anzubieten?</German>
-	</TEXT>
-	<TEXT>
-		<Tag>AI_DIPLO_REFUSE_TO_TALK_LEADER_SITTING_BULL_1</Tag>
-		<English>It is not necessary for eagles to be crows.</English>
-		<German>Ich gebe mich nicht mit L&#252;gnern ab! Und jetzt verschwindet!</German>
-	</TEXT>
-	<TEXT>
-		<Tag>AI_DIPLO_NO_PEACE_LEADER_SITTING_BULL_1</Tag>
-		<English>If I agree to dispose of any part of our land to the [CT_CIV_ADJ] people, I would feel guilty of taking food away from our children's mouths. I do not wish to be that mean. The war must continue.</English>
-		<German>Dieser Krieg wird erst enden, wenn ich es sage, und nicht einen Augenblick fr&#252;her!</German>
-	</TEXT>
-	<TEXT>
-		<Tag>AI_DIPLO_GREETINGS_ATT_FR_LEADER_SITTING_BULL_1</Tag>
-		<English>Welcome, my friend! Let us put our minds together and see what life we can make for our children.</English>
-		<German>Willkommen! Ihr seid in der Tat gut beraten, Euch mit jenen, die Euch &#252;berlegen sind, gutzustellen.</German>
-	</TEXT>
-	<TEXT>
-		<Tag>AI_DIPLO_GREETINGS_ATT_FR_LEADER_SITTING_BULL_2</Tag>
-		<English>Well met, friend. It is spring! Every seed is awakened, and all animal life. Tell me -- what can I do for you this day?</English>
-		<German>Willkommen! Ihr seid in der Tat gut beraten, Euch mit jenen, die Euch &#252;berlegen sind, gutzustellen.</German>
-	</TEXT>
-	<TEXT>
-		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_SITTING_BULL_1</Tag>
-		<English>There are things the [CT_CIV_ADJ] tell us that sound good to hear. But when they have accomplished their purpose they go home and do not try to fulfill their agreements with us. I will listen to you, but wearily.</English>
-		<German>Was k&#246;nntet Ihr mir schon zu bieten haben?</German>
-	</TEXT>
-	<TEXT>
-		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_SITTING_BULL_2</Tag>
-		<English>Each man is good in the sight of the God, [CT_NAME]. In my sight, however... I struggle when I see you.</English>
-		<German>Was k&#246;nntet Ihr mir schon zu bieten haben?</German>
-	</TEXT>
-	<TEXT>
-		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_WEAKER_SITTING_BULL_1</Tag>
-		<English>[CT_NAME], you claim this mother of ours, the earth, for your own use. But will you not share a little?</English>
-		<German>W&#228;rt Ihr bereit, Euren Wohlstand mit guten Freunden und verl&#228;sslichen Verb&#252;ndeten zu teilen, [CT_NAME]?</German>
-	</TEXT>
-	<TEXT>
-		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_EQUAL_SITTING_BULL_1</Tag>
-		<English>The [CT_CIV_ADJ] know how to make everything, but not how to distribute it. Or would you prove me wrong?</English>
-		<German>Zum Wohle der fortgesetzten Freundschaft unserer gro&#223;artigen V&#246;lker fordere ich ein Zeichen Eurer Anerkennung!</German>
-	</TEXT>
-	<TEXT>
-		<Tag>AI_DIPLO_DEMAND_TRIBUTE_POWER_STRONGER_SITTING_BULL_1</Tag>
-		<English>God put in your heart certain wishes and plans; in my heart He put different desires. You must give the [OUR_EMPIRE] this.</English>
-		<German>Es w&#228;re nicht besonders klug, einem hungrigen B&#228;r sein Futter zu verweigern, [CT_NAME]. Ihr w&#252;rdet Euch nur selbst schaden.</German>
-	</TEXT>
 	<!-- END SITTING_BULL-->
 	<!-- BEGIN SONG HUIZONG/Song Empire first contact from (http://www.hycadventures.com/page34.php) -->
 	<TEXT>
@@ -3804,11 +3714,6 @@
 	</TEXT>
 	<!-- END VLADIMIR II MONOMAKH-->
 	<!-- BEGIN WAHUNSENACAWH adapted from  http://en.wikipedia.org/wiki/Powhatan and http://en.wikipedia.org/wiki/First_Anglo-Powhatan_War#First_Anglo-Powhatan_War-->
-	<TEXT>
-		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_WAHUNSENACAWH_1</Tag>
-		<English>I'm chief [OUR_NAME], also known as Chief Powhatan, who keeps his head higher than others. What you have to exchange?</English>
-		<German>Willkommen, [CT_NAME]! Ich kann es nicht leugnen: Ich bin mehr als erfreut, Euch kennen zu lernen!</German>
-	</TEXT>
 	<!-- END WAHUNSENACAWH -->
 	<!-- BEGIN WASHINGTON/USA from Actual Quotes-->
 	<TEXT>

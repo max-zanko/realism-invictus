@@ -3620,6 +3620,10 @@ public:
 	// MOD - START - Multiple Derivative Civs
 	bool isDerivative() const;							// Exposed to Python
 	// MOD - END - Multiple Derivative Civs
+	// MOD - START - RI - Civ Seafaring Flags
+	bool isAISeafaring() const;
+	bool isAISeafaringUniques() const;
+	// MOD - END - RI - Civ Seafaring Flags
 
 	std::wstring pyGetShortDescription(uint uiForm) { return getShortDescription(uiForm); }				// Exposed to Python
 	DllExport const wchar* getShortDescription(uint uiForm = 0);
@@ -3699,6 +3703,10 @@ protected:
 	// MOD - START - Multiple Derivative Civs
 	bool m_bDerivative;
 	// MOD - END - Multiple Derivative Civs
+	// MOD - START - RI - Civ Seafaring Flags
+	bool m_bAISeafaring;
+	bool m_bAISeafaringUniques;
+	// MOD - END - RI - Civ Seafaring Flags
 
 	CvString m_szArtDefineTag;
 	CvWString m_szShortDescriptionKey;
@@ -4148,6 +4156,9 @@ public:
 	int getFeatureProduction(int i) const;				// Exposed to Python
 
 	bool isFeatureRemove(int i) const;				// Exposed to Python
+	// MOD - START - RI - Feature Build Prohibition
+	bool isFeatureNoBuild(int i) const;				// Exposed to Python
+	// MOD - END - RI - Feature Build Prohibition
 
 	bool read(CvXMLLoadUtility* pXML);
 
@@ -4172,6 +4183,9 @@ protected:
 	int* m_paiFeatureProduction;
 
 	bool* m_pabFeatureRemove;
+	// MOD - START - RI - Feature Build Prohibition
+	bool* m_pabFeatureNoBuild;
+	// MOD - END - RI - Feature Build Prohibition
 
 };
 

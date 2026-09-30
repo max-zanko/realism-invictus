@@ -627,6 +627,10 @@
 	<!-- MOD - START - Multiple Derivative Civs -->
 	<ElementType name="bDerivative" content="textOnly" dt:type="boolean"/>
 	<!-- MOD - END - Multiple Derivative Civs -->
+	<!-- MOD - START - RI - Civ Seafaring Flags -->
+	<ElementType name="bAISeafaring" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAISeafaringUniques" content="textOnly" dt:type="boolean"/>
+	<!-- MOD - END - RI - Civ Seafaring Flags -->
 	<ElementType name="LeaderName" content="textOnly"/>
 	<ElementType name="bLeaderAvailability" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Leader" content="eltOnly">
@@ -654,6 +658,10 @@
 		<!-- MOD - START - Multiple Derivative Civs -->
 		<element type="bDerivative"/>
 		<!-- MOD - END - Multiple Derivative Civs -->
+		<!-- MOD - START - RI - Civ Seafaring Flags -->
+		<element type="bAISeafaring" minOccurs="0"/>
+		<element type="bAISeafaringUniques" minOccurs="0"/>
+		<!-- MOD - END - RI - Civ Seafaring Flags -->
 		<element type="Cities"/>
 		<element type="Buildings"/>
 		<element type="Units"/>

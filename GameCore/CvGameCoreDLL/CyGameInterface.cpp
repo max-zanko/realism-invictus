@@ -122,6 +122,9 @@ void CyGamePythonInterface()
 		.def("getVoteTimer", &CyGame::getVoteTimer)
 		.def("getNukesExploded", &CyGame::getNukesExploded)
 		.def("changeNukesExploded", &CyGame::changeNukesExploded)
+		// MOD - START - RI - Volcano Count
+		.def("getVolcanoCount", &CyGame::getVolcanoCount, "int () - number of active volcanoes on the map")
+		// MOD - END - RI - Volcano Count
 
 		.def("getMaxPopulation", &CyGame::getMaxPopulation)
 		.def("getMaxLand", &CyGame::getMaxLand)

@@ -257,6 +257,11 @@ public:
 	int getNukesExploded() const;																	// Exposed to Python
 	void changeNukesExploded(int iChange);												// Exposed to Python
 
+	// MOD - START - RI - Volcano Count
+	int getVolcanoCount() const;																	// Exposed to Python
+	void changeVolcanoCount(int iChange);
+	// MOD - END - RI - Volcano Count
+
 	int getMaxPopulation() const;																	// Exposed to Python
 	int getMaxLand() const;																				// Exposed to Python
 	int getMaxTech() const;																				// Exposed to Python
@@ -693,6 +698,9 @@ protected:
 	int m_iFreeTradeCount;
 	int m_iNoNukesCount;
 	int m_iNukesExploded;
+	// MOD - START - RI - Volcano Count
+	int m_iVolcanoCount;
+	// MOD - END - RI - Volcano Count
 	// MOD - START - Better Nukes
 	int m_iNuclearWinterLevel;
 	// MOD - END - Better Nukes	

@@ -14,7 +14,6 @@
 #include "FVariableSystem.h"
 #include "CvGameCoreUtils.h"
 #include "SelfMod.h" // MOD - RI - UI scaling: setup-screen size patch (smc::BtS_EXE)
-#include "RIMemDiag.h" // MOD - RI - Memory diagnostics
 
 // Macro for Setting Global Art Defines
 #define INIT_XML_GLOBAL_LOAD(xmlInfoPath, infoArray, numInfos)  SetGlobalClassInfo(infoArray, xmlInfoPath, numInfos);
@@ -332,6 +331,12 @@ bool CvXMLLoadUtility::SetPostGlobalsGlobalDefines()
 		SetGlobalDefine("RUINS_IMPROVEMENT", szVal);
 		idx = FindInInfoClass(szVal);
 		GC.getDefinesVarSystem()->SetValue("RUINS_IMPROVEMENT", idx);
+
+		// MOD - START - RI - Volcano Count
+		SetGlobalDefine("VOLCANO_IMPROVEMENT", szVal);
+		idx = FindInInfoClass(szVal);
+		GC.getDefinesVarSystem()->SetValue("VOLCANO_IMPROVEMENT", idx);
+		// MOD - END - RI - Volcano Count
 
 		SetGlobalDefine("NUKE_FEATURE", szVal);
 		idx = FindInInfoClass(szVal);
@@ -915,9 +920,10 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	smc::BtS_EXE.patchCameraMaxDistance();
 	// MOD - END - RI - Map-centering camera distance
 
-	// MOD - START - RI - Memory diagnostics: header + startup snapshot (RI_Memory.log)
-	RIMemDiag::init();
-	// MOD - END - RI - Memory diagnostics
+	// MOD - START - RI - Pedia coastal model order: applied at startup so it is live
+	// when the Civilopedia is opened from the main menu (see SelfMod.cpp).
+	smc::BtS_EXE.patchPediaAmphibModelOrder();
+	// MOD - END - RI - Pedia coastal model order
 
 	// MOD - START - Relation Caching
 	for (int i=0; i < GC.getNumTechInfos(); ++i)
@@ -2103,7 +2109,7 @@ int CvXMLLoadUtility::SetYields(int** ppiYield)
 //  PURPOSE :   allocate and set the feature struct variables for the CvBuildInfo class
 //
 //------------------------------------------------------------------------------------------------------
-void CvXMLLoadUtility::SetFeatureStruct(int** ppiFeatureTech, int** ppiFeatureTime, int** ppiFeatureProduction, bool** ppbFeatureRemove)
+void CvXMLLoadUtility::SetFeatureStruct(int** ppiFeatureTech, int** ppiFeatureTime, int** ppiFeatureProduction, bool** ppbFeatureRemove, bool** ppbFeatureNoBuild) // MOD - RI - Feature Build Prohibition (added last arg)
 {
 	int i=0;				//loop counter
 	int iNumSibs;					// the number of siblings the current xml node has
@@ -2113,6 +2119,7 @@ void CvXMLLoadUtility::SetFeatureStruct(int** ppiFeatureTech, int** ppiFeatureTi
 	int* paiFeatureTime = NULL;
 	int* paiFeatureProduction = NULL;
 	bool* pabFeatureRemove = NULL;
+	bool* pabFeatureNoBuild = NULL; // MOD - RI - Feature Build Prohibition
 
 	if(GC.getNumFeatureInfos() < 1)
 	{
@@ -2124,11 +2131,13 @@ void CvXMLLoadUtility::SetFeatureStruct(int** ppiFeatureTech, int** ppiFeatureTi
 	InitList(ppiFeatureTime, GC.getNumFeatureInfos());
 	InitList(ppiFeatureProduction, GC.getNumFeatureInfos());
 	InitList(ppbFeatureRemove, GC.getNumFeatureInfos());
+	InitList(ppbFeatureNoBuild, GC.getNumFeatureInfos()); // MOD - RI - Feature Build Prohibition
 
 	paiFeatureTech = *ppiFeatureTech;
 	paiFeatureTime = *ppiFeatureTime;
 	paiFeatureProduction = *ppiFeatureProduction;
 	pabFeatureRemove = *ppbFeatureRemove;
+	pabFeatureNoBuild = *ppbFeatureNoBuild; // MOD - RI - Feature Build Prohibition
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(m_pFXml,"FeatureStructs"))
 	{
@@ -2159,6 +2168,7 @@ void CvXMLLoadUtility::SetFeatureStruct(int** ppiFeatureTech, int** ppiFeatureTi
 					GetChildXmlValByName(&paiFeatureTime[iFeatureIndex], "iTime");
 					GetChildXmlValByName(&paiFeatureProduction[iFeatureIndex], "iProduction");
 					GetChildXmlValByName(&pabFeatureRemove[iFeatureIndex], "bRemove");
+					GetChildXmlValByName(&pabFeatureNoBuild[iFeatureIndex], "bNoBuild"); // MOD - RI - Feature Build Prohibition (optional, absent -> false)
 
 					if (!gDLL->getXMLIFace()->NextSibling(m_pFXml))
 					{

@@ -485,6 +485,10 @@ void CyPlayerPythonInterface1(python::class_<CyPlayer>& x)
 		// MOD - START - RI - Automate espionage weights
 		.def("getEspionageWeightSuggestions", &CyPlayer::getEspionageWeightSuggestions, "list ( ) - [ [targetTeamID, weight], ... ] the AI-recommended espionage spending weights")
 		// MOD - END - RI - Automate espionage weights
+		// MOD - START - RI - Espionage minimum spread
+		.def("isEspionageAutomated", &CyPlayer::isEspionageAutomated, "bool ( ) - whether this (human) player's espionage weights are automated")
+		.def("setEspionageAutomated", &CyPlayer::setEspionageAutomated, "void (bool bNewValue) - unsynced; call only from a synced net-message handler")
+		// MOD - END - RI - Espionage minimum spread
 
 		.def("getCombatExperience", &CyPlayer::getCombatExperience, "int () - Combat experience used to produce Warlords")
 		.def("changeCombatExperience", &CyPlayer::changeCombatExperience, "void (int) - Combat experience used to produce Warlords")

@@ -12,9 +12,6 @@ import RandomNameUtils
 
 gc = CyGlobalContext()
 
-g_iCount = 0     # autoincrement global used as the primary key for dictionary
-g_dict = dict()  # holds information transferred from here to CvGreatPersonScreen.py
-
 
 ## Great Person Naming
 
@@ -39,15 +36,14 @@ def onGreatPersonBorn(argsList):
 		# now pop-up screen is shown with all others pop-up, so no more cover battles
 		if player.isHuman():
 
-			global g_dict
-			global g_iCount
-			
-			g_dict[g_iCount] = (pUnit, iPlayer, pCity)
-			
+			# MOD - START - RI: pass IDs through the popup data (saved with the popup queue)
+			# instead of an in-memory dict that is lost on save/load or Python reload
 			popupInfo = CyPopupInfo()
 			popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON_SCREEN)
-			popupInfo.setData1(g_iCount)
-			g_iCount += 1
+			popupInfo.setData1(pUnit.getID())
+			popupInfo.setData2(iPlayer)
+			popupInfo.setData3(pCity.getID())
+			# MOD - END - RI
 			popupInfo.setText(u"showGreatPersonScreen")
 			popupInfo.addPopup(iPlayer)
 	# GreatPerson Mod -------- end

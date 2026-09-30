@@ -921,6 +921,11 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 		// MOD - END - RI - War economy
 		GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).declareWar(((TeamTypes)trade.m_iData), true, NO_WARPLAN);
 
+		// MOD - START - RI - Hired War Offers
+		// The buyer remembers that we joined its war (formerly only when a human accepted an AI demand)
+		GET_PLAYER(eToPlayer).AI_changeMemoryCount(eFromPlayer, MEMORY_ACCEPTED_JOIN_WAR, 1);
+		// MOD - END - RI - Hired War Offers
+
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
 			if (GET_PLAYER((PlayerTypes)iI).isAlive())
@@ -935,6 +940,11 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 
 	case TRADE_EMBARGO:
 		GET_PLAYER(eFromPlayer).stopTradingWithTeam((TeamTypes)trade.m_iData);
+
+		// MOD - START - RI - Hired War Offers
+		// The buyer remembers that we embargoed its enemy (formerly only when a human accepted an AI demand)
+		GET_PLAYER(eToPlayer).AI_changeMemoryCount(eFromPlayer, MEMORY_ACCEPTED_STOP_TRADING, 1);
+		// MOD - END - RI - Hired War Offers
 
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{

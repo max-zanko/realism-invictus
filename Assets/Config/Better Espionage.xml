@@ -85,4 +85,5 @@
 	<event type="OnLoad" function="onGameLoad"/>
 	<event type="PythonReloaded" function="onPythonReloaded"/>
 	<event type="BeginPlayerTurn" function="onBeginPlayerTurn"/>
+	<event type="ModNetMessage" function="onModNetMessage"/>
 </mod>

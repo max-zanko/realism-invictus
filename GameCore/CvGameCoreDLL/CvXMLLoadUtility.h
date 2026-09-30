@@ -169,7 +169,7 @@ public:
 #endif
 
 	// allocate and set the feature struct variables for the CvBuildInfo class
-	void SetFeatureStruct(int** ppiFeatureTech, int** ppiFeatureTime, int** ppiFeatureProduction, bool** ppbFeatureRemove);
+	void SetFeatureStruct(int** ppiFeatureTech, int** ppiFeatureTime, int** ppiFeatureProduction, bool** ppbFeatureRemove, bool** ppbFeatureNoBuild); // MOD - RI - Feature Build Prohibition (added last arg)
 	// loads the improvement bonuses from the xml file
 	void SetImprovementBonuses(CvImprovementBonusInfo** ppImprovementBonus);
 

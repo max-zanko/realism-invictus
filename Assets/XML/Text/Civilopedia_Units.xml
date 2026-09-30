@@ -2470,11 +2470,6 @@ The P&#225;sd&#225;r&#225;n have their own ministry, and are thought to number a
 		<German>[NEWLINE][TAB](from Wikipedia)</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_IMPROVED_BOMBER_POLAND_PEDIA</Tag>
-		<English>[NEWLINE][TAB]The Tupolev Tu-4 (NATO reporting name: Bull) was a piston-engined Soviet strategic bomber which served the Soviet Air Force from the late 1940s to mid 1960s. It was a reverse-engineered copy of the U.S. -made Boeing B-29 Superfortress. (from Wikipedia)</English>
-		<German>[NEWLINE][TAB](from Wikipedia)</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_BOMBER_CHINA_PEDIA</Tag>
 		<English>[NEWLINE][TAB]The Xian H-6 is a license-built version of the Soviet Tupolev Tu-16 twin-engine jet bomber, built for the Chinese People's Liberation Army Air Force.[PARAGRAPH:2]Delivery of the Tu-16 to China began in 1958, and the Xi'an Aircraft Industrial Corporation (XAC) signed a license production agreement with the USSR to build the type in the late 1950s. The first Chinese Tu-16, or "H-6" as it was designated in Chinese service, flew in 1959. Production was performed by the plant at Xian, with at least 150 built into the 1990s. China is estimated to currently operate around 120 of the aircraft.[PARAGRAPH:2]The latest version is the cruise missile-carrying H-6K which gives China a strategic bomber able to attack heavily defended targets throughout Asia. (from Wikipedia)</English>
 		<German>[NEWLINE][TAB](from Wikipedia)</German>
@@ -2877,16 +2872,6 @@ Design had started in 1940 but very few had been built by the time Italy signed 
 		<German>[NEWLINE][TAB](from Wikipedia)</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_GALLEY_HAIDA_INUIT_PEDIA</Tag>
-		<English>[NEWLINE][TAB]The first type of ocean-going boat was called a Head Canoe, which was developed by the North Coast nations. It was an early style of the Northern Canoe, which was in common use at the time of European contact during the 18th and early 19th Centuries. It had a large, heavy prow and stern designed to look like a long, broad blade cutting through the water. The prow was also prominently notched at the forward end to hold poles and spears. While this large prow and stern were ideal for portraying paintings of the crests of tribal chiefs and clans, they were a great detriment to maneuverability of the canoe once the use of sails became common.</English>
-		<German>[NEWLINE][TAB](from Wikipedia)</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_KOGGE_HAIDA_INUIT_PEDIA</Tag>
-		<English>[NEWLINE][TAB]By the end of the eighteenth century, the Haida had learned from visiting sailors and sea captains how to rig sails, and thereafter most large canoes were fitted with two or three masts and sails of canvas or cedar bark mats. These faster, more manoeuvrable craft were capable of carrying 20 000 kg (10 tons) of freight.</English>
-		<German>[NEWLINE][TAB](from Wikipedia)</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_PISTOLIER_NATIVE_NORTH_PEDIA</Tag>
 		<English>[NEWLINE][TAB]Many indigenous peoples of the Americas used horses to raid and loot their neighbors, whoever they were: Natives or Europeans.</English>
 		<German>[NEWLINE][TAB](from Wikipedia)</German>
@@ -2969,11 +2954,6 @@ Design had started in 1940 but very few had been built by the time Italy signed 
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_POLAND_LISOWCZYK_PEDIA</Tag>
 		<English>[NEWLINE][TAB]Lisowczycy, also known as Stracency ('lost men' or 'forlorn hope') or choragiew elearska (company of elears), was the name of an early 17th-century irregular unit of the Polish-Lithuanian light cavalry. The Lisowczycy took part in many battles across Europe and the historical accounts of the period characterized them as extremely agile, warlike, and bloodthirsty. Their numbers varied with time, from a few hundreds to several thousands.[PARAGRAPH:2]The origin of the group can be traced to konfederacja (a form of semi-legal mutiny of royal forces, practiced in the Kingdom of Poland and then in the Commonwealth), organized around 1604 by Aleksander J&#243;zef Lisowski. They began to grow in strength and fame a few years later, when Lisowski's irregulars were incorporated into the forces fighting in Muscovy. The Lisowczycy unit of the Polish cavalry received no formal wages; instead, they were allowed to loot and plunder as they pleased. They relied on their speed and fought without tabors, foraging supplies from lands they moved through. The Lisowczycy were feared and despised by civilians wherever they passed and they gained dubious fame for the scores of atrocities they carried out (pillage, rape, murder and other outrages). However, they were also grudgingly respected by their opponents for their military skills. They did not hesitate to plunder even their homeland, where they sacked the Racovian Academy university of the Polish brethren. Such actions were among the reasons the Commonwealth ruler Sigismund III Vasa tried to keep them away from the Commonwealth for as long as possible.[PARAGRAPH:2]The Lisowczycy took part in many conflicts, including the Dymitriads (where their actions help explain the text of the infamous placard in Zagorsk: three plagues: typhus, Tatars, and Poles) and in the Battle of White Mountain (where they were essential in lifting the Transylvanian siege of Vienna and Bohemia's defeat). They were eventually disbanded in 1635. Even after the formation was disbanded, its members were respected (or at least, feared) even beyond the Commonwealth. Soon, their atrocities were forgotten and their exploits as the defenders of the Commonwealth and faith against the Orthodox, Protestants and Muslims turned them into a legend which lives on to this day. (from Wikipedia)</English>
-		<German>[NEWLINE][TAB](from Wikipedia)</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_ABORIGINE_PEDIA</Tag>
-		<English>[NEWLINE][TAB]This unit (the Oceanian replacement for the Forager) goes faster than the traditional forager and ignores the terrain cost. (from Wikipedia)</English>
 		<German>[NEWLINE][TAB](from Wikipedia)</German>
 	</TEXT>
 	<TEXT>
@@ -3318,17 +3298,6 @@ The unit is based in K3 Karlsborg at the Fallsk&#228;rmsj&#228;garskolan (Parach
 		<German>[NEWLINE][TAB](from Wikipedia)</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_CONSCRIPT_APACHE_PEDIA</Tag>
-		<English>[NEWLINE][TAB]Chiricahua refers to a group of bands of Apache that formerly lived in the general areas of southwestern New Mexico and southeastern Arizona in the United States, and in northern Sonora and Chihuahua in Mexico (it is not possible to precisely define the exact boundaries of their territory). (from Wikipedia)</English>
-		<German>[NEWLINE][TAB](from Wikipedia)</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_HUSSAR_APACHE_PEDIA</Tag>
-		<English>[NEWLINE][TAB]In 1837, Mangas Coloradas or Dasoda-hae (Red Sleeves) became principal chief and war leader and began a series of retaliatory raids against the Mexicans. When the United States went to war against Mexico, many Apache bands promised U.S. soldiers safe passage through their lands. When the U.S. claimed former territories of Mexico in 1846, Mangas Coloradas signed a peace treaty, respecting them as conquerors of the Mexican's land. An uneasy peace (a centuries old tradition) between the Apache and the now citizens of the United States held until the 1850s, when an influx of gold miners into the Santa Rita Mountains led to conflict. This period is sometimes called the Apache Wars.</English>
-		<French/>
-		<German/>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUSSAR_BABYLON_PEDIA</Tag>
 		<English>[NEWLINE][TAB]The Hamidiye corps (literally meaning "belonging to Hamid", full official name Hamidiye Hafif Suvari Alaylari, Hamidiye Light Cavalry Regiments) were well-armed, irregular mainly Sunni Kurdish, but also Turkish, Circassian, Turkmen Yoruk and Arab cavalry formations that operated in the eastern provinces of the Ottoman Empire. Established by and named after Sultan Abdul Hamid II in 1891, they were intended to be modeled after the Cossacks and were supposedly tasked to patrol the Russo-Ottoman frontier. (from Wikipedia)</English>
 		<French/>
@@ -3390,11 +3359,6 @@ The unit is based in K3 Karlsborg at the Fallsk&#228;rmsj&#228;garskolan (Parach
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BOMBARD_SPAIN_PEDIA</Tag>
 		<English>[NEWLINE][TAB]A culverin was a relatively simple ancestor of the musket, and later a medieval cannon, adapted for use by the French in the 15th century, and later adapted for naval use by the English in the late 16th century. The culverin was used to bombard targets from a distance. The weapon had a relatively long barrel and a light construction. The culverin fired solid round shot projectiles with a high muzzle velocity, producing a relatively long range and flat trajectory. Round shot refers to the classic solid spherical cannonball.[PARAGRAPH:2]The demi-cannon was a medium sized cannon, similar to but slightly larger than a culverin and smaller than a regular 42lb (19kg) cannon developed in the early 17th century(from Wikipedia)</English>
-		<German>[NEWLINE][TAB](from Wikipedia)</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_PEDIA</Tag>
-		<English>[NEWLINE][TAB]A hunter-gatherer or forager society is one in which most or all food is obtained from wild plants and animals, in contrast to agricultural societies which rely mainly on domesticated species. Hunting and gathering was the ancestral subsistence mode of Homo, and all modern humans were hunter-gatherers until around 10,000 years ago. Following the invention of agriculture hunter-gatherers have been slowly displaced by farming or pastoralist groups in most parts of the world. Only a few contemporary societies are classified as hunter-gatherers, and many supplement, sometimes extensively, their foraging activity with farming and/or keeping animals. (from Wikipedia)</English>
 		<German>[NEWLINE][TAB](from Wikipedia)</German>
 	</TEXT>
 	<TEXT>
@@ -4006,18 +3970,8 @@ The unit is based in K3 Karlsborg at the Fallsk&#228;rmsj&#228;garskolan (Parach
 		<German>[NEWLINE][TAB](from Wikipedia)</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_APACHE_RAIDERS_PEDIA</Tag>
-		<English>[NEWLINE][TAB]With use of raid tactics, the Apache raiders uses the strategy of attacking an opponent's supply line rather than contending for command of the ground with its forces. The raiders destroy supplies of the enemy instead of engaging the combatant themselves. When the raiders are at war, they break into towns and plunder. (from Wikipedia)</English>
-		<German>[NEWLINE][TAB](from Wikipedia)</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHEROKEE_RAIDERS_PEDIA</Tag>
 		<English>[NEWLINE][TAB]With use of raid tactics, the Cherokee raiders uses the strategy of attacking an opponent's supply line rather than contending for command of the ground with its forces. The raiders destroy supplies of the enemy instead of engaging the combatant themselves. When the raiders are at war, they break into towns and plunder. (from Wikipedia)</English>
-		<German>[NEWLINE][TAB](from Wikipedia)</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_SIOUX_RAIDERS_PEDIA</Tag>
-		<English>[NEWLINE][TAB]With use of raid tactics, the Sioux raiders uses the strategy of attacking an opponent's supply line rather than contending for command of the ground with its forces. The raiders destroy supplies of the enemy instead of engaging the combatant themselves. When the raiders are at war, they break into towns and plunder. (from Wikipedia)</English>
 		<German>[NEWLINE][TAB](from Wikipedia)</German>
 	</TEXT>
 	<TEXT>
@@ -4593,11 +4547,6 @@ The term buccaneer is now used generally as a synonym for pirate. Originally, bu
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_GERMAN_PEDIA</Tag>
 		<English>[NEWLINE][TAB]The Leopard (or Leopard 1) is a German designed and produced main battle tank that first entered service in 1965 and was used as the main battle tank for Germany, several other European countries, Australia, Canada, Brazil and Chile.[PARAGRAPH:2]It is a fairly conventional design armed with a German-built version of the British L7 105-mm gun and known for its good cross-country speed.[PARAGRAPH:2]The design started as a collaborative project between Germany and France in the 1950s, but the partnership ended and the final design was ordered by the Bundeswehr, production starting in 1965. In total 6485 vehicles have been built, of which 4744 battle tanks and 1741 utility vehicle and anti-aircraft variants, not including eighty prototypes and preseries vehicles.[PARAGRAPH:2]Since 1990, the Leopard 1 has gradually been relegated to secondary roles in most armies, except for the Canadian Army where it remains the primary offensive fighting vehicle but is due to be replaced by former Dutch Leopard 2's, the Australian Army where it is being replaced by the M1A1 Abrams and the Belgian Army. In the Bundeswehr it has been passed to the Panzergrenadier divisions and its role as MBT was replaced by the Leopard 2 in 1979. (from Wikipedia)</English>
-		<German>[NEWLINE][TAB]</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_INCA_PEDIA</Tag>
-		<English>[NEWLINE][TAB]The Tanque Argentino Mediano (Spanish for Argentine Medium Tank), or TAM, is a main battle tank in service with the Argentine Army. Because of a lack of resources and experience, the Argentine Ministry of Defense established a contract with the German company Thyssen-Henschel to transfer the necessary technology. The vehicle was developed by a German and Argentine team of engineers, based on the chassis of the German Marder infantry fighting vehicle. The TAM fulfilled the Argentine Army's requirement for a modern, well-armed tank, with a high velocity, low profile and low weight. Development began in 1974 and the prototypes were completed by early 1977, with production beginning in 1979. Despite economic problems which forced the closing of the production line in 1983, in 1994 manufacturing began anew until the Army's request of 200 tanks was fulfilled.[PARAGRAPH:2]Based on the same chassis, the TAM series includes seven different variants, such as a 155 millimeter (6.1 in.) self-propelled howitzer and a self-propelled mortar vehicle. Over 70 of these variants have been manufactured, including artillery and mortar pieces. Assembly was completed at the local TAMSE plant, comprising a surface area of 9,600 meters squared (103,333.13 ft&#178;). Apart from production for the Argentine Army, a number of vehicles were manufactured for the Peruvian Army, although these were integrated into the Argentine Army after the original contract was canceled. The TAM also competed for other export orders, but the TAM was ultimately never exported. (from Wikipedia)</English>
 		<German>[NEWLINE][TAB]</German>
 	</TEXT>
 	<TEXT>

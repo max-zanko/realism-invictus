@@ -55,12 +55,18 @@ class CvGreatPersonScreen:
 		self.PICTURE_PATH = self.PICTURE_DIR + self.PICTURE_FILE
 	
 	
-	def interfaceScreen (self,iData):
+	def interfaceScreen (self, iUnitID, iPlayer, iCityID):
 
-		d = GreatPersonNaming.g_dict
-		pUnit, iPlayer, pCity = d.pop(iData)
+		# MOD - START - RI: look up unit/city by ID; skip if either is gone
+		if iPlayer < 0 or iPlayer >= gc.getMAX_PLAYERS():
+			return 0
 		player = gc.getPlayer(iPlayer)
-	
+		pUnit = player.getUnit(iUnitID)
+		pCity = player.getCity(iCityID)
+		if pUnit is None or pUnit.isNone() or pCity is None or pCity.isNone():
+			return 0
+		# MOD - END - RI
+
 		szPersonName = pUnit.getNameNoDesc()
 
 		# if the name is the empty string, then create a new, generic name from the unit type.

@@ -517,6 +517,13 @@ int CyGame::getNukesExploded() const
 	return m_pGame ? m_pGame->getNukesExploded() : -1;
 }
 
+// MOD - START - RI - Volcano Count
+int CyGame::getVolcanoCount() const
+{
+	return m_pGame ? m_pGame->getVolcanoCount() : -1;
+}
+// MOD - END - RI - Volcano Count
+
 void CyGame::changeNukesExploded(int iChange)
 {
 	if (m_pGame)

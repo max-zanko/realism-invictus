@@ -47,11 +47,6 @@
 		<German>Afonso Henriques</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_LEADER_AGUEYBANA</Tag>
-		<English>Agueybana</English>
-		<German>Agueybana</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_LEADER_AHMAD_AL_MANSUR</Tag>
 		<English>Ahmad al-Mansur</English>
 		<German>Ahmad al-Mansur</German>
@@ -337,11 +332,6 @@
 		<German>Continental Congress</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_LEADER_CUNHAMBEBE</Tag>
-		<English>Cunhambebe</English>
-		<German>Cunhambebe</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_LEADER_CYRUS</Tag>
 		<English>Cyrus II</English>
 		<German>Cyrus II</German>
@@ -543,11 +533,6 @@
 		<German>George II Rakoczy</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_LEADER_GERONIMO</Tag>
-		<English>Geronimo</English>
-		<German>Geronimo</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_LEADER_GOJONG</Tag>
 		<English>Gojong</English>
 		<German>Gojong</German>
@@ -556,11 +541,6 @@
 		<Tag>TXT_KEY_LEADER_GONGMIN</Tag>
 		<English>Gongmin</English>
 		<German>Gongmin</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_LEADER_GUARANI_CHIEF</Tag>
-		<English>Sepe Tiaraju</English>
-		<German>Sepe Tiaraju</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_GUIDO</Tag>
@@ -581,11 +561,6 @@
 		<Tag>TXT_KEY_LEADER_HABIB_BOURGUIBA</Tag>
 		<English>Habib Bourguiba</English>
 		<German>Habib Bourguiba</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_LEADER_HAIDA_CHIEF</Tag>
-		<English>Koyah</English>
-		<German>Koyah</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_HAILE_SELASSIE</Tag>
@@ -961,11 +936,6 @@
 		<German>Mehmet Ali Pasha</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_LEADER_MEMBERTOU</Tag>
-		<English>Henri Membertou</English>
-		<German>Henri Membertou</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_LEADER_MENELIK_II</Tag>
 		<English>Menelik II</English>
 		<German>Menelik II</German>
@@ -1106,11 +1076,6 @@
 		<German>Parameswara</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_LEADER_PATAGONIAN_LONKO</Tag>
-		<English>Lautaro</English>
-		<German>Lautaro</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_LEADER_PELJIDIIN_GENDEN</Tag>
 		<English>Peljidiin Genden</English>
 		<German>Peljidiin Genden</German>
@@ -1159,11 +1124,6 @@
 		<Tag>TXT_KEY_LEADER_RANGATIRA</Tag>
 		<English>Kamehameha I</English>
 		<German>Kamehameha I</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_LEADER_RAONI</Tag>
-		<English>Raoni Metuktire</English>
-		<German>Raoni Metuktire</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_REZA_SHAH</Tag>
@@ -1242,11 +1202,6 @@
 		<Tag>TXT_KEY_LEADER_SIGURD_THE_CRUSADER</Tag>
 		<English>Sigurd the Crusader</English>
 		<German>Sigurd the Crusader</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_LEADER_SITTING_BULL</Tag>
-		<English>Sitting Bull</English>
-		<German>Sitting Bull</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_SONG_HUIZONG</Tag>
@@ -1483,11 +1438,6 @@
 		<German>Vladimir II Monomakh</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_LEADER_WAR_CHIEF</Tag>
-		<English>Ekeuhnick</English>
-		<German>Ekeuhnick</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_LEADER_WASHINGTON</Tag>
 		<English>George Washington</English>
 		<German>George Washington</German>
@@ -1496,11 +1446,6 @@
 		<Tag>TXT_KEY_LEADER_WUDI</Tag>
 		<English>Wu of Han</English>
 		<German>Wu of Han</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_LEADER_WAHUNSENACAWH</Tag>
-		<English>Pontiac</English>
-		<German>Pontiac</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_YUSUF_IBN_TASHFIN</Tag>

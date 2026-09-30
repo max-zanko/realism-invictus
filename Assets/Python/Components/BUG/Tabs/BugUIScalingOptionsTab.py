@@ -4,6 +4,9 @@
 ## controls. For now it holds the font-size selector; it is meant to gather other
 ## interface-scaling settings over time.
 ##
+## Layout mirrors the Graphics tab: font size + hover help in the left column,
+## icon sizes in the right, each Apply button directly under its dropdowns.
+##
 ## Font size (RIUISCALE__FontSize) is a Python-only int list (index 0..2 =
 ## Small / Normal / Large). It does nothing on its own: the player picks a size
 ## and clicks "Apply font size", which is routed to handleBugApplyFontSize() in
@@ -36,24 +39,32 @@ class BugUIScalingOptionsTab(BugOptionsTab.BugOptionsTab):
 		panel = self.createMainPanel(screen)
 		column = self.addOneColumnLayout(screen, panel)
 
-		# ===== Font size =====
-		self.addLabel(screen, column, "RIUISCALE_HdrFont", "Interface font:")
-		a, b = self.addTwoColumnLayout(screen, column, "RIUISCALE_FontC")
+		# Layout mirrors the Graphics tab (BugRealismRenderOptionsTab): two main
+		# columns defined once at the top, split by the vertical separator - font
+		# size and hover help on the left (divided by a horizontal separator), icon
+		# sizes on the right. Each section's fields sit in an indentBlock under its
+		# header and share ONE nested two-column layout so labels/controls line up.
+		# Each Apply button sits directly under its dropdowns, in the same indent.
+		left, right = self.addTwoColumnLayout(screen, column, "RIUISCALE_Page", True)
+
+		# ===== LEFT: font size =====
+		self.addLabel(screen, left, "RIUISCALE_HdrFont", "Interface font:")
+		ind = self.indentBlock(screen, left, "RIUISCALE_Font")
+		a, b = self.addTwoColumnLayout(screen, ind, "RIUISCALE_FontC")
 		self.addTextDropdown(screen, a, b, "RIUISCALE__FontSize")
 
 		# Apply button - see the module header. Routed through the registered
 		# handleBugExitButtonInput; it branches on this button's name
 		# ("RIUISCALE_ApplyFont...") and calls handleBugApplyFontSize. A left-
 		# aligned HBox so the button hugs its label instead of stretching.
-		self.addSpacer(screen, column, "RIUISCALE_ApplySp")
 		applyRow = "RIUISCALE_ApplyRow"
-		screen.attachHBox(column, applyRow)
+		screen.attachHBox(ind, applyRow)
 		screen.setLayoutFlag(applyRow, "LAYOUT_LEFT")
 		self.addButton(screen, applyRow, "RIUISCALE_ApplyFont",
 				"handleBugExitButtonInput", "Apply font size",
 				"Saves the selected font size and closes the Options screen. Restart Beyond the Sword to see the change take effect.")
 
-		# ===== Hover help / tooltips =====
+		# ===== LEFT: hover help / tooltips =====
 		# DLL-read width options (MainInterface__*), applied by
 		# SelfMod.cpp::refreshPlotHelp(): the mouseover tooltip max width
 		# (setToolTipWidth, px cap on the widget help box), the tile hover-help
@@ -61,31 +72,29 @@ class BugUIScalingOptionsTab(BugOptionsTab.BugOptionsTab):
 		# Both width knobs are baked operands read when each box is built, so they
 		# take full effect on reload; max-units applies on options-close. Labels/help
 		# come from each option's definition in Assets/Config/BUG Main Interface.xml.
-		self.addSpacer(screen, column, "RIUISCALE_TipSp")
-		self.addLabel(screen, column, "RIUISCALE_HdrTip", "Hover help:")
-		# labels | edits | expanding spacer, so the narrow edits keep their content
-		# width instead of stretching across the tab (same trick as the old panel).
-		left, mid, right = self.addThreeColumnLayout(screen, column, "RIUISCALE_TipCols")
-		self.addNarrowTextEdit(screen, left, mid, "MainInterface__ToolTipWidth")
-		self.addNarrowTextEdit(screen, left, mid, "MainInterface__PlotHelpWidth")
-		self.addNarrowTextEdit(screen, left, mid, "MainInterface__PlotHelpMaxIndividualUnits")
-		screen.setLayoutFlag(right, "LAYOUT_SIZE_HPREFERREDEXPANDING")
+		# addNarrowTextEdit keeps the edits at content width (LAYOUT_SIZE_HMIN).
+		screen.attachHSeparator(left, "RIUISCALE_SepTip")
+		self.addLabel(screen, left, "RIUISCALE_HdrTip", "Hover help:")
+		ind = self.indentBlock(screen, left, "RIUISCALE_Tip")
+		a, b = self.addTwoColumnLayout(screen, ind, "RIUISCALE_TipC")
+		self.addNarrowTextEdit(screen, a, b, "MainInterface__ToolTipWidth")
+		self.addNarrowTextEdit(screen, a, b, "MainInterface__PlotHelpWidth")
+		self.addNarrowTextEdit(screen, a, b, "MainInterface__PlotHelpMaxIndividualUnits")
 
-		# ===== Icon sizes =====
+		# ===== RIGHT: icon sizes =====
 		# Python-only int lists read in CvMainInterface (pixels 32/48/64). Baked when the
 		# interface is built, so they take effect after the game is reloaded, not live.
-		self.addSpacer(screen, column, "RIUISCALE_IconSp")
-		self.addLabel(screen, column, "RIUISCALE_HdrIcon", "Icon sizes:")
-		ia, ib = self.addTwoColumnLayout(screen, column, "RIUISCALE_IconC")
-		self.addTextDropdown(screen, ia, ib, "RIUISCALE__TechIconSize")
-		self.addTextDropdown(screen, ia, ib, "RIUISCALE__PlotIconSize")
+		self.addLabel(screen, right, "RIUISCALE_HdrIcon", "Icon sizes:")
+		ind = self.indentBlock(screen, right, "RIUISCALE_Icon")
+		a, b = self.addTwoColumnLayout(screen, ind, "RIUISCALE_IconC")
+		self.addTextDropdown(screen, a, b, "RIUISCALE__TechIconSize")
+		self.addTextDropdown(screen, a, b, "RIUISCALE__PlotIconSize")
 
 		# Apply button, same mechanism as the font one: routed through
 		# handleBugExitButtonInput, which branches on the name ("RIUISCALE_ApplyIcons...")
 		# and calls handleBugApplyIconSizes (close the screen + reload notice).
-		self.addSpacer(screen, column, "RIUISCALE_ApplyIconsSp")
 		iconRow = "RIUISCALE_ApplyIconsRow"
-		screen.attachHBox(column, iconRow)
+		screen.attachHBox(ind, iconRow)
 		screen.setLayoutFlag(iconRow, "LAYOUT_LEFT")
 		self.addButton(screen, iconRow, "RIUISCALE_ApplyIcons",
 				"handleBugExitButtonInput", "Apply icon sizes",

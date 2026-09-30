@@ -19,6 +19,13 @@ MOVIE_SCREEN_WONDER = 0
 MOVIE_SCREEN_RELIGION = 1
 MOVIE_SCREEN_PROJECT = 2
 
+# MOD - START - RI - Clickable Static Wonder Images
+WONDER_CLICK_AREA_ART = "Art/Interface/Buttons/RI_Transparent.dds"
+# Effects overlay inset from the image edges, per font size: Small / Normal / Large / Extra Large
+WONDER_EFFECTS_MARGIN_X = (80, 80, 48, 15)
+WONDER_EFFECTS_MARGIN_Y = (90, 90, 52, 15)
+# MOD - END - RI - Clickable Static Wonder Images
+
 class CvWonderMovieScreen:
 	"Wonder Movie Screen"
 
@@ -26,6 +33,8 @@ class CvWonderMovieScreen:
 		self.fDelay = -1.0
 		self.fTime = 0.0
 		self.bDone = false
+		self.bEffectsShown = false
+		self.bStaticImage = false
 
 	def interfaceScreen (self, iMovieItem, iCityId, iMovieType):
 		# iMovieItem is either the WonderID, the ReligionID, or the ProjectID, depending on iMovieType
@@ -80,6 +89,10 @@ class CvWonderMovieScreen:
 		  if self.szMovieFile.endswith(".bik"):
 		  	self.szMovieFile = self.szMovieFile.replace(".bik", ".dds")
 		# MOD - END - Static Wonder Images
+		# MOD - START - RI - Clickable Static Wonder Images
+		self.bStaticImage = self.szMovieFile.lower().endswith(".dds")
+		self.bEffectsShown = false
+		# MOD - END - RI - Clickable Static Wonder Images
 
 		player = PyPlayer(CyGame().getActivePlayer())
 		
@@ -125,7 +138,12 @@ class CvWonderMovieScreen:
 		# Play the movie
 		if self.iMovieType == MOVIE_SCREEN_RELIGION:
 			screen.addReligionMovieWidgetGFC( "ReligionMovie", self.szMovieFile, self.X_WINDOW + self.X_MOVIE, self.Y_WINDOW + self.Y_MOVIE, self.W_MOVIE, self.H_MOVIE, WidgetTypes.WIDGET_GENERAL, -1, -1)
-			CyInterface().playGeneralSound(gc.getReligionInfo(self.iWonderId).getMovieSound())		
+			CyInterface().playGeneralSound(gc.getReligionInfo(self.iWonderId).getMovieSound())
+		# MOD - START - RI - Clickable Static Wonder Images
+		elif self.bStaticImage:
+			screen.addDDSGFC("WonderStaticImage", self.szMovieFile, self.X_WINDOW + self.X_MOVIE, self.Y_WINDOW + self.Y_MOVIE, self.W_MOVIE, self.H_MOVIE, WidgetTypes.WIDGET_GENERAL, -1, -1)
+			self.addClickArea(screen)
+		# MOD - END - RI - Clickable Static Wonder Images
 		else:
 			screen.playMovie(self.szMovieFile, self.X_WINDOW + self.X_MOVIE, self.Y_WINDOW + self.Y_MOVIE, self.W_MOVIE, self.H_MOVIE, -2.3 )
 			
@@ -134,21 +152,56 @@ class CvWonderMovieScreen:
 	# Will handle the input for this screen...
 	def handleInput (self, inputClass):
 		if (inputClass.getNotifyCode() == NotifyCode.NOTIFY_MOVIE_DONE):
-			if (not self.bDone):
-				screen = CyGInterfaceScreen( "WonderMovieScreen" + str(self.iWonderId), CvScreenEnums.WONDER_MOVIE_SCREEN )
-				if self.iMovieType == MOVIE_SCREEN_WONDER:
-					szHelp = CyGameTextMgr().getBuildingHelp(self.iWonderId, False, False, False, None)
-				elif self.iMovieType == MOVIE_SCREEN_PROJECT:
-					szHelp = CyGameTextMgr().getProjectHelp(self.iWonderId, False, None)
-				else:
-					szHelp = ""
-				
-				if len(szHelp) > 0:
-					screen.addPanel("MonkeyPanel", "", "", true, true, self.X_WINDOW + self.X_MOVIE + self.W_MOVIE / 8 - 10, self.Y_WINDOW + self.Y_MOVIE + 90, 3 * self.W_MOVIE / 4 + 20, self.H_MOVIE - 180, PanelStyles.PANEL_STYLE_MAIN_BLACK50)	
-					screen.addMultilineText("MonkeyText", szHelp, self.X_WINDOW + self.X_MOVIE + self.W_MOVIE / 8, self.Y_WINDOW + self.Y_MOVIE + 100, 3 * self.W_MOVIE / 4, self.H_MOVIE - 200, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)	
-				self.bDone = true
+			self.showEffects()
+		# MOD - START - RI - Clickable Static Wonder Images
+		elif (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName() == "WonderClickArea"):
+			self.toggleEffects()
+		# MOD - END - RI - Clickable Static Wonder Images
 
 		return 0
+
+	# MOD - START - RI - Clickable Static Wonder Images
+	# Invisible button over the image/movie: its press animation can't be seen, unlike an image button showing the picture itself
+	def addClickArea(self, screen):
+		screen.setImageButton("WonderClickArea", WONDER_CLICK_AREA_ART, self.X_WINDOW + self.X_MOVIE, self.Y_WINDOW + self.Y_MOVIE, self.W_MOVIE, self.H_MOVIE, WidgetTypes.WIDGET_GENERAL, -1, -1)
+
+	def toggleEffects(self):
+		if (not self.bDone):
+			self.showEffects()
+			return
+		screen = CyGInterfaceScreen( "WonderMovieScreen" + str(self.iWonderId), CvScreenEnums.WONDER_MOVIE_SCREEN )
+		self.bEffectsShown = not self.bEffectsShown
+		if self.bEffectsShown:
+			screen.show("MonkeyPanel")
+			screen.show("MonkeyText")
+		else:
+			screen.hide("MonkeyPanel")
+			screen.hide("MonkeyText")
+	# MOD - END - RI - Clickable Static Wonder Images
+
+	def showEffects(self):
+		if (not self.bDone):
+			screen = CyGInterfaceScreen( "WonderMovieScreen" + str(self.iWonderId), CvScreenEnums.WONDER_MOVIE_SCREEN )
+			if self.iMovieType == MOVIE_SCREEN_WONDER:
+				szHelp = CyGameTextMgr().getBuildingHelp(self.iWonderId, False, False, False, None)
+			elif self.iMovieType == MOVIE_SCREEN_PROJECT:
+				szHelp = CyGameTextMgr().getProjectHelp(self.iWonderId, False, None)
+			else:
+				szHelp = ""
+
+			if len(szHelp) > 0:
+				# MOD - START - RI - Clickable Static Wonder Images
+				# Movies get their click area only once finished, so a click while playing still ends the movie
+				if not self.bStaticImage:
+					self.addClickArea(screen)
+				iFont = RIUIScale.getFontIndex()
+				iMarginX = WONDER_EFFECTS_MARGIN_X[iFont]
+				iMarginY = WONDER_EFFECTS_MARGIN_Y[iFont]
+				screen.addPanel("MonkeyPanel", "", "", true, true, self.X_WINDOW + self.X_MOVIE + iMarginX, self.Y_WINDOW + self.Y_MOVIE + iMarginY, self.W_MOVIE - 2 * iMarginX, self.H_MOVIE - 2 * iMarginY, PanelStyles.PANEL_STYLE_MAIN_BLACK50)
+				screen.addMultilineText("MonkeyText", szHelp, self.X_WINDOW + self.X_MOVIE + iMarginX + 10, self.Y_WINDOW + self.Y_MOVIE + iMarginY + 10, self.W_MOVIE - 2 * iMarginX - 20, self.H_MOVIE - 2 * iMarginY - 20, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				self.bEffectsShown = true
+				# MOD - END - RI - Clickable Static Wonder Images
+			self.bDone = true
 
 	def update(self, fDelta):
 	

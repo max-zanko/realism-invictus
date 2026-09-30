@@ -84,6 +84,12 @@ public:
 	// Six bytes NOPped in FUN_0042a530, both EXE variants via signature. Call once at XML
 	// post-load, before any camera exists.
 	void patchCameraMaxDistance();
+	// MOD - RI - Pedia coastal model order: makes the Civilopedia's coastal backdrop insert
+	// the building/unit model as the scene's first child, as the all-water backdrop already
+	// does, so the model draws before the backdrop water and its underwater parts show
+	// through it. One 4-byte jump retarget in FUN_0045e940, both EXE variants via signature.
+	// Call once at XML post-load (the pedia can open from the main menu).
+	void patchPediaAmphibModelOrder();
 private:
 	// Writes iCharUnits (clamped 1..127) into the EXE plot-help width push.
 	// Locates the operand once, caches its address, then re-applies idempotently.
@@ -134,6 +140,7 @@ private:
 	bool m_bWorldPickerPatched; // world-picker (globe) size detour installed (one-shot)
 	bool m_bMessageBulletPatched; // engine getSymbolID vtable hook installed (one-shot)
 	bool m_bCameraMaxDistancePatched; // MOD - RI - map-centering camera distance flip-recalc skip applied (one-shot)
+	bool m_bPediaAmphibModelOrderPatched; // MOD - RI - pedia coastal model-order jump retarget applied (one-shot)
 };
 
 namespace smc
@@ -143,16 +150,6 @@ namespace smc
 	// save/load cases, cleared by any other control.  Gates WASD scroll so
 	// W/A/S/D type into the filename field instead of acting as arrows.
 	extern bool g_bInSaveLoad;
-	// MOD - START - RI - Memory diagnostics
-	// Hooks the D3D9 device's CreateTexture / CreateVolumeTexture / CreateCubeTexture /
-	// CreateVertexBuffer / CreateIndexBuffer (slots 23-27) to count created resources
-	// and estimated bytes per D3DPOOL, and to log every failed creation. Returns true
-	// once installed; a no-op after that. Returns false while the device does not exist
-	// yet (retry later) or when DISABLE_MEMORY_PATCHES is set. Driven by RIMemDiag.
-	bool installD3DResourceHooks();
-	// One-line summary of the counters above plus GetAvailableTextureMem.
-	void formatD3DResourceStats(char* szBuf, int iBufSize);
-	// MOD - END - RI - Memory diagnostics
 };
 
 #endif

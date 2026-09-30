@@ -7,33 +7,15 @@
 <Civ4ArtDefines xmlns="x-schema:CIV4ArtDefinesSchema.xml">
 	<CivilizationArtInfos>
 		<CivilizationArtInfo>
-			<Type>ART_DEF_CIVILIZATION_ALGONQUIN</Type>
-			<Button>Art/Interface/Buttons/Civilizations/Algonquin.dds</Button>
-			<Path>Art/Interface/TeamColor/algonquin_def.dds</Path>
-			<bWhiteFlag>1</bWhiteFlag>
-		</CivilizationArtInfo>
-		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_AMERICA</Type>
 			<Button>Art/Interface/Buttons/Civilizations/America.dds</Button>
 			<Path>Art/Interface/TeamColor/America_def.dds</Path>
 			<bWhiteFlag>1</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
-			<Type>ART_DEF_CIVILIZATION_APACHE</Type>
-			<Button>Art/Interface/Buttons/Civilizations/apache.dds</Button>
-			<Path>Art/Interface/TeamColor/apache_def.dds</Path>
-			<bWhiteFlag>1</bWhiteFlag>
-		</CivilizationArtInfo>
-		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_ARABIA</Type>
 			<Button>Art/Interface/Buttons/Civilizations/Arabia.dds</Button>
 			<Path>Art/Interface/TeamColor/Arabia_def.dds</Path>
-			<bWhiteFlag>1</bWhiteFlag>
-		</CivilizationArtInfo>
-		<CivilizationArtInfo>
-			<Type>ART_DEF_CIVILIZATION_ARAWAK</Type>
-			<Button>Art/Interface/Buttons/Civilizations/Arawak.dds</Button>
-			<Path>Art/Interface/TeamColor/Arawak_def.dds</Path>
 			<bWhiteFlag>1</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
@@ -190,12 +172,6 @@
 			<bWhiteFlag>1</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
-			<Type>ART_DEF_CIVILIZATION_HAIDA_INUIT</Type>
-			<Button>Art/Interface/Buttons/Civilizations/Haida.dds</Button>
-			<Path>Art/Interface/TeamColor/Haida_def.dds</Path>
-			<bWhiteFlag>1</bWhiteFlag>
-		</CivilizationArtInfo>
-		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_HALYCH_VOLHYNIA</Type>
 			<Button>Art/Interface/Buttons/Civilizations/halych.dds</Button>
 			<Path>Art/Interface/TeamColor/halych_def.dds</Path>
@@ -321,12 +297,6 @@
 			<bWhiteFlag>1</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
-			<Type>ART_DEF_CIVILIZATION_PATAGONIA</Type>
-			<Button>Art/Interface/Buttons/Civilizations/patagonia.dds</Button>
-			<Path>Art/Interface/TeamColor/patagonia_def.dds</Path>
-			<bWhiteFlag>1</bWhiteFlag>
-		</CivilizationArtInfo>
-		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_PERSIA</Type>
 			<Button>Art/Interface/Buttons/Civilizations/Persia.dds</Button>
 			<Path>Art/Interface/TeamColor/Persia_def.dds</Path>
@@ -375,12 +345,6 @@
 			<bWhiteFlag>1</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>
-			<Type>ART_DEF_CIVILIZATION_SIOUX</Type>
-			<Button>Art/Interface/Buttons/Civilizations/Sioux.dds</Button>
-			<Path>Art/Interface/TeamColor/Sioux_def.dds</Path>
-			<bWhiteFlag>1</bWhiteFlag>
-		</CivilizationArtInfo>
-		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_SOUTH_CHINA</Type>
 			<Button>Art/Interface/Buttons/Civilizations/south_china.dds</Button>
 			<Path>Art/Interface/TeamColor/South_China_def.dds</Path>
@@ -423,12 +387,6 @@
 			<Type>ART_DEF_CIVILIZATION_TRANSOXIANA</Type>
 			<Button>Art/Interface/Buttons/Civilizations/transoxiana.dds</Button>
 			<Path>Art/Interface/TeamColor/transoxiana_def.dds</Path>
-			<bWhiteFlag>1</bWhiteFlag>
-		</CivilizationArtInfo>
-		<CivilizationArtInfo>
-			<Type>ART_DEF_CIVILIZATION_TUPI</Type>
-			<Button>Art/Interface/Buttons/Civilizations/Tupi.dds</Button>
-			<Path>Art/Interface/TeamColor/Tupi_def.dds</Path>
 			<bWhiteFlag>1</bWhiteFlag>
 		</CivilizationArtInfo>
 		<CivilizationArtInfo>

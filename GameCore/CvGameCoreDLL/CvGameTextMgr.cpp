@@ -19354,6 +19354,29 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_ONLY_BUILD_FLATLANDS"));
 			}
+			// MOD - START - RI - Feature Build Prohibition
+			// List a feature only if every build producing this improvement is prohibited on it
+			if (kImprovement.getNumProducingBuilds() > 0)
+			{
+				for (int iFeature = 0; iFeature < GC.getNumFeatureInfos(); iFeature++)
+				{
+					bool bNoBuild = true;
+					for (int iRel = 0; iRel < kImprovement.getNumProducingBuilds(); iRel++)
+					{
+						if (!GC.getBuildInfo((BuildTypes)kImprovement.getProducingBuilds(iRel)).isFeatureNoBuild(iFeature))
+						{
+							bNoBuild = false;
+							break;
+						}
+					}
+					if (bNoBuild)
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_NO_BUILD_FEATURE", GC.getFeatureInfo((FeatureTypes)iFeature).getTextKeyWide()));
+					}
+				}
+			}
+			// MOD - END - RI - Feature Build Prohibition
 		}
 
 		if (kImprovement.getImprovementUpgrade() != NO_IMPROVEMENT)
@@ -20277,6 +20300,39 @@ void CvGameTextMgr::setTerrainHelp(CvWStringBuffer &szBuffer, TerrainTypes eTerr
 	CvTerrainInfo& terrain = GC.getTerrainInfo(eTerrain);
 
 	int aiYields[NUM_YIELD_TYPES];
+
+	// MOD - START - RI - Hills/Peak pedia entries
+	// TERRAIN_HILL/TERRAIN_PEAK are placeholders for plot types; their real effects are applied
+	// on top of the underlying terrain (CvYieldInfo hills/peak change, HILLS_EXTRA_* defines)
+	const bool bHills = (eTerrain == (TerrainTypes)GC.getInfoTypeForString("TERRAIN_HILL"));
+	const bool bPeak = (eTerrain == (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PEAK"));
+	if (bHills || bPeak)
+	{
+		if (!bCivilopediaText)
+		{
+			szBuffer.append(terrain.getDescription());
+		}
+
+		for (int iI = 0; iI < NUM_YIELD_TYPES; ++iI)
+		{
+			aiYields[iI] = bHills ? GC.getYieldInfo((YieldTypes)iI).getHillsChange() : GC.getYieldInfo((YieldTypes)iI).getPeakChange();
+		}
+		setYieldChangeHelp(szBuffer, L"", L"", gDLL->getText("TXT_KEY_TERRAIN_UNDERLYING_YIELD_CHANGE"), aiYields);
+
+		if (bHills)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_TERRAIN_MOVEMENT_COST", terrain.getMovementCost() + GC.getHILLS_EXTRA_MOVEMENT()));
+			szBuffer.append(gDLL->getText("TXT_KEY_TERRAIN_DEFENSE_MODIFIER", terrain.getDefenseModifier() + GC.getHILLS_EXTRA_DEFENSE()));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_TERRAIN_IMPASSABLE"));
+			szBuffer.append(gDLL->getText("TXT_KEY_TERRAIN_NO_CITIES"));
+		}
+		return;
+	}
+	// MOD - END - RI - Hills/Peak pedia entries
+
 	if (!bCivilopediaText)
 	{
 		szBuffer.append(terrain.getDescription());
@@ -20728,6 +20784,60 @@ void CvGameTextMgr::setEraHelp(CvWStringBuffer &szBuffer, EraTypes eEra, bool bS
 }
 // MOD - END - Era Effects
 
+// MOD - START - RI - Finance Tooltip Detail
+// Gold stored as hundredths (GoldPerUnit etc.), shown as "1.25"
+static CvWString formatFinanceGoldTimes100(int iTimes100)
+{
+	return CvWString::format(L"%d.%02d", iTimes100 / 100, abs(iTimes100) % 100);
+}
+
+static void appendFinanceInflationDetail(CvWString& szDetail, const CvPlayer& kPlayer)
+{
+	if (kPlayer.getInflationRate() != 0)
+	{
+		szDetail += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_INFLATION", kPlayer.getInflationRate());
+	}
+}
+
+// Collects multiplicative percent factors into one bullet line "a% x b% = c%", skipping neutral (100%) ones
+struct FinanceFactorList
+{
+	CvWString szFactors;
+	int iTotalPercent;
+	int iNumFactors;
+
+	FinanceFactorList() : iTotalPercent(100), iNumFactors(0) {}
+
+	void add(int iPercent, const CvWString& szFactor)
+	{
+		if (iPercent == 100)
+		{
+			return;
+		}
+		if (iNumFactors > 0)
+		{
+			szFactors += L" \x00D7 "; // multiplication sign (CP1252 0xD7)
+		}
+		szFactors += szFactor;
+		iTotalPercent = iTotalPercent * iPercent / 100;
+		iNumFactors++;
+	}
+
+	void appendLine(CvWString& szDetail) const
+	{
+		if (iNumFactors == 0)
+		{
+			return;
+		}
+		szDetail += CvWString::format(L"%s%c\240\240%s", NEWLINE, BULLET_POINT, szFactors.GetCString());
+		if (iNumFactors > 1)
+		{
+			szDetail += CvWString::format(L" = %d%%", iTotalPercent);
+		}
+	}
+};
+// MOD - END - RI - Finance Tooltip Detail
+
 void CvGameTextMgr::buildFinanceInflationString(CvWStringBuffer& szBuffer, PlayerTypes ePlayer)
 {
 	if (NO_PLAYER == ePlayer)
@@ -20776,11 +20886,31 @@ void CvGameTextMgr::buildFinanceUnitCostString(CvWStringBuffer& szBuffer, Player
 	//szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_UNIT_COST", iPaidUnits, iFreeUnits, iBaseUnitCost));
 	szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_UNIT_COST", iUnits, iFreeUnits, iUnitCost)); // K-Mod
 
+	// MOD - START - RI - Finance Tooltip Detail
+	CvHandicapInfo& kHandicap = GC.getHandicapInfo(player.getHandicapType());
+	szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_FREE_UNITS", kHandicap.getFreeUnits(), player.getBaseFreeUnits(),
+			player.getTotalPopulation() * player.getFreeUnitsPopulationPercent() / 100));
+	szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_PAID_UNITS", iPaidUnits, formatFinanceGoldTimes100(player.getGoldPerUnit()).GetCString()));
+	if (player.getUnitCostMultiplier() != 100) // includes the AI handicap factors for AI players
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_DIFFICULTY", kHandicap.getDescription(), player.getUnitCostMultiplier()));
+	}
+	// calculateUnitCost truncates; show what was lost (e.g. 1 paid unit at 90% = 0.90 -> 0)
+	int iExactUnitCostTimes100 = iPaidUnits * player.getGoldPerUnit() * player.getUnitCostMultiplier() / 100;
+	if (iExactUnitCostTimes100 % 100 != 0)
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_ROUNDED_DOWN", formatFinanceGoldTimes100(iExactUnitCostTimes100).GetCString(), iExactUnitCostTimes100 / 100));
+	}
+	// MOD - END - RI - Finance Tooltip Detail
+
 	//if (iPaidMilitaryUnits != 0)
 	if (iMilitaryCost != 0) // K-Mod
 	{
 		//szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_UNIT_COST_2", iPaidMilitaryUnits, iFreeMilitaryUnits, iMilitaryCost));
 		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_UNIT_COST_2", iMilitaryUnits, iFreeMilitaryUnits, iMilitaryCost)); // K-Mod
+		// MOD - START - RI - Finance Tooltip Detail
+		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_PAID_UNITS", iPaidMilitaryUnits, formatFinanceGoldTimes100(player.getGoldPerMilitaryUnit()).GetCString()));
+		// MOD - END - RI - Finance Tooltip Detail
 	}
 	if (iExtraCost != 0)
 	{
@@ -20792,6 +20922,11 @@ void CvGameTextMgr::buildFinanceUnitCostString(CvWStringBuffer& szBuffer, Player
 		szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_HANDICAP_COST", iHandicap));
 		szBuffer.append(CvWString::format(L" (%+d%%)", GC.getHandicapInfo(player.getHandicapType()).getUnitCostPercent()-100)); // K-Mod
 	}
+	// MOD - START - RI - Finance Tooltip Detail
+	CvWString szInflation;
+	appendFinanceInflationDetail(szInflation, player);
+	szBuffer.append(szInflation);
+	// MOD - END - RI - Finance Tooltip Detail
 	szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_UNIT_COST_4", iCost));
 }
 
@@ -20821,6 +20956,15 @@ void CvGameTextMgr::buildFinanceAwaySupplyString(CvWStringBuffer& szBuffer, Play
 		szHandicap = gDLL->getText("TXT_KEY_FINANCE_ADVISOR_HANDICAP_COST", iHandicap);
 	}
 
+	// MOD - START - RI - Finance Tooltip Detail
+	if (iPaidUnits > 0)
+	{
+		szHandicap += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_PAID_UNITS", iPaidUnits,
+				formatFinanceGoldTimes100(GC.getDefineINT("INITIAL_OUTSIDE_UNIT_GOLD_PERCENT")).GetCString());
+	}
+	appendFinanceInflationDetail(szHandicap, player);
+	// MOD - END - RI - Finance Tooltip Detail
+
 	szBuffer.append(NEWLINE);
 	//szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_SUPPLY_COST", iPaidUnits, GC.getDefineINT("INITIAL_FREE_OUTSIDE_UNITS"), iBaseCost, szHandicap.GetCString(), iCost));
 	szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_SUPPLY_COST", player.getNumOutsideUnits(), player.getNumOutsideUnits() - iPaidUnits, iBaseCost, szHandicap.GetCString(), iCost)); // K-Mod
@@ -20836,6 +20980,7 @@ void CvGameTextMgr::buildFinanceCityMaintString(CvWStringBuffer& szBuffer, Playe
 	int iDistanceMaint = 0;
 	int iColonyMaint = 0;
 	int iCorporationMaint = 0;
+	bool bCityModifiers = false; // MOD - RI - Finance Tooltip Detail
 
 	CvPlayer& player = GET_PLAYER(ePlayer);
 	for (CvCity* pLoopCity = player.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = player.nextCity(&iLoop))
@@ -20855,6 +21000,12 @@ void CvGameTextMgr::buildFinanceCityMaintString(CvWStringBuffer& szBuffer, Playe
 			iDistanceMaint += (pLoopCity->calculateDistanceMaintenanceTimes100() * std::max(0, (pLoopCity->getMaintenanceModifier() + 100))+50) / 100;
 			iColonyMaint += (pLoopCity->calculateColonyMaintenanceTimes100() * std::max(0, (pLoopCity->getMaintenanceModifier() + 100))+50) / 100;
 			iCorporationMaint += (pLoopCity->calculateCorporationMaintenanceTimes100() * std::max(0, (pLoopCity->getMaintenanceModifier() + 100))+50) / 100;
+			// MOD - START - RI - Finance Tooltip Detail
+			if (pLoopCity->getMaintenanceModifier() != 0)
+			{
+				bCityModifiers = true;
+			}
+			// MOD - END - RI - Finance Tooltip Detail
 		}
 /**
 *** K-Mod end
@@ -20870,8 +21021,77 @@ void CvGameTextMgr::buildFinanceCityMaintString(CvWStringBuffer& szBuffer, Playe
 
 	int iNumCityMaint = ROUND_DIVIDE(player.getTotalMaintenance() * iInflationFactor, 100) - iDistanceMaint - iColonyMaint - iCorporationMaint;
 
+	// MOD - START - RI - Finance Tooltip Detail
+	// Total rounded like the NumCities line, which is derived from it, so the lines sum to the total
+	int iTotalMaint = ROUND_DIVIDE(player.getTotalMaintenance() * iInflationFactor, 100);
+
+	// Factors per component, in the order CvCity::calculate*MaintenanceTimes100 applies them
+	CvHandicapInfo& kHandicap = GC.getHandicapInfo(player.getHandicapType());
+	CvWorldInfo& kWorld = GC.getWorldInfo(GC.getMapINLINE().getWorldSize());
+	const wchar* szHandicapName = kHandicap.getDescription();
+	const wchar* szWorldName = kWorld.getDescription();
+	CvWString szInflationFactor = gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_INFLATION", iInflationFactor);
+
+	FinanceFactorList distanceFactors;
+	distanceFactors.add(kHandicap.getDistanceMaintenancePercent(), gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_DIFFICULTY", szHandicapName, kHandicap.getDistanceMaintenancePercent()));
+	distanceFactors.add(kWorld.getDistanceMaintenancePercent(), gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_MAP", szWorldName, kWorld.getDistanceMaintenancePercent()));
+	int iPercent = std::max(0, player.getDistanceMaintenanceModifier() + 100);
+	distanceFactors.add(iPercent, gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_CIVICS", iPercent));
+	distanceFactors.add(iInflationFactor, szInflationFactor);
+
+	FinanceFactorList numCitiesFactors;
+	numCitiesFactors.add(kHandicap.getNumCitiesMaintenancePercent(), gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_DIFFICULTY", szHandicapName, kHandicap.getNumCitiesMaintenancePercent()));
+	numCitiesFactors.add(kWorld.getNumCitiesMaintenancePercent(), gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_MAP", szWorldName, kWorld.getNumCitiesMaintenancePercent()));
+	iPercent = std::max(0, player.getNumCitiesMaintenanceModifier() + 100);
+	numCitiesFactors.add(iPercent, gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_CIVICS", iPercent));
+	numCitiesFactors.add(iInflationFactor, szInflationFactor);
+
+	FinanceFactorList colonyFactors;
+	colonyFactors.add(kHandicap.getColonyMaintenancePercent(), gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_DIFFICULTY", szHandicapName, kHandicap.getColonyMaintenancePercent()));
+	colonyFactors.add(kWorld.getColonyMaintenancePercent(), gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_MAP", szWorldName, kWorld.getColonyMaintenancePercent()));
+	iPercent = player.getColonialModifier() + 100;
+	colonyFactors.add(iPercent, gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_CIVICS", iPercent));
+	colonyFactors.add(iInflationFactor, szInflationFactor);
+
+	// No inflation factor: calculateCorporationMaintenanceTimes100 divides it back out.
+	// The map percent only scales the per-resource part, not the headquarters commerce part.
+	FinanceFactorList corporationFactors;
+	corporationFactors.add(kHandicap.getCorporationMaintenancePercent(), gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_DIFFICULTY", szHandicapName, kHandicap.getCorporationMaintenancePercent()));
+	corporationFactors.add(kWorld.getCorporationMaintenancePercent(), gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_MAP_RESOURCES", szWorldName, kWorld.getCorporationMaintenancePercent()));
+	iPercent = std::max(0, player.getCorporationMaintenanceModifier() + 100);
+	corporationFactors.add(iPercent, gDLL->getText("TXT_KEY_FINANCE_ADVISOR_FACTOR_CIVICS", iPercent));
+
+	CvWString szDetail;
+	szDetail += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_MAINT_DISTANCE", iDistanceMaint);
+	if (iDistanceMaint != 0)
+	{
+		distanceFactors.appendLine(szDetail);
+	}
+	szDetail += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_MAINT_NUM_CITIES", iNumCityMaint);
+	if (iNumCityMaint != 0)
+	{
+		numCitiesFactors.appendLine(szDetail);
+	}
+	szDetail += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_MAINT_COLONY", iColonyMaint);
+	if (iColonyMaint != 0)
+	{
+		colonyFactors.appendLine(szDetail);
+	}
+	szDetail += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_MAINT_CORPORATION", iCorporationMaint);
+	if (iCorporationMaint != 0)
+	{
+		corporationFactors.appendLine(szDetail);
+	}
+	if (bCityModifiers)
+	{
+		szDetail += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_MAINT_CITY");
+	}
+	szDetail += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_MAINT_TOTAL", iTotalMaint);
+
 	szBuffer.append(NEWLINE);
-	szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_CITY_MAINT_COST", iDistanceMaint, iNumCityMaint, iColonyMaint, iCorporationMaint, player.getTotalMaintenance()*iInflationFactor/100));
+	//szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_CITY_MAINT_COST", iDistanceMaint, iNumCityMaint, iColonyMaint, iCorporationMaint, player.getTotalMaintenance()*iInflationFactor/100));
+	szBuffer.append(szDetail);
+	// MOD - END - RI - Finance Tooltip Detail
 }
 
 void CvGameTextMgr::buildFinanceCivicUpkeepString(CvWStringBuffer& szBuffer, PlayerTypes ePlayer)
@@ -20893,6 +21113,25 @@ void CvGameTextMgr::buildFinanceCivicUpkeepString(CvWStringBuffer& szBuffer, Pla
 			szCivicOptionCosts += NEWLINE + szTemp;
 		}
 	}
+
+	// MOD - START - RI - Finance Tooltip Detail
+	if (player.getUpkeepModifier() != 0)
+	{
+		szCivicOptionCosts += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_MODIFIERS", player.getUpkeepModifier());
+	}
+	int iUpkeepPercent = GC.getHandicapInfo(player.getHandicapType()).getCivicUpkeepPercent();
+	if (!player.isHuman()) // mirrors getSingleCivicUpkeep
+	{
+		CvHandicapInfo& kGameHandicap = GC.getHandicapInfo(GC.getGameINLINE().getHandicapType());
+		iUpkeepPercent = iUpkeepPercent * kGameHandicap.getAICivicUpkeepPercent() / 100;
+		iUpkeepPercent = iUpkeepPercent * std::max(0, kGameHandicap.getAIPerEraModifier() * player.getCurrentEra() + 100) / 100;
+	}
+	if (iUpkeepPercent != 100)
+	{
+		szCivicOptionCosts += gDLL->getText("TXT_KEY_FINANCE_ADVISOR_DETAIL_DIFFICULTY", GC.getHandicapInfo(player.getHandicapType()).getDescription(), iUpkeepPercent);
+	}
+	appendFinanceInflationDetail(szCivicOptionCosts, player);
+	// MOD - END - RI - Finance Tooltip Detail
 
 	szBuffer.append(NEWLINE);
 	//szBuffer.append(gDLL->getText("TXT_KEY_FINANCE_ADVISOR_CIVIC_UPKEEP_COST", szCivicOptionCosts.GetCString(), player.getCivicUpkeep()));

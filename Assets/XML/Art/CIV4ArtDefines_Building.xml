@@ -378,16 +378,6 @@
 			<Button>,Art/Interface/Buttons/Buildings/Granary.dds,Art/Interface/Buttons/Buildings_Atlas.dds,1,3</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_DRYER</Type>
-			<LSystem>LSYSTEM_3x2</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>0.6</fScale>
-			<fInterfaceScale>0.60</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Dryer/Dryer.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Dryer.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_INCAN_TERRACE</Type>
 			<LSystem>LSYSTEM_INCAN_TERRACE</LSystem>
 			<bAnimated>0</bAnimated>
@@ -677,26 +667,6 @@
 			<NIF>Art/Structures/Buildings/Obelisk/Obelisk.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Obelisk.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,6,4</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_NORTH_TOTEM</Type>
-			<LSystem>LSYSTEM_2x1</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>3.5</fScale>
-			<fInterfaceScale>4.6</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/North_totem/svarog_temple.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/North_totem.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_SACRED_POLE</Type>
-			<LSystem>LSYSTEM_1x1</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.6</fScale>
-			<fInterfaceScale>1.2</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Sacred_pole/totem03.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Sacred_pole.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_TOTEM_POLE</Type>
@@ -2689,16 +2659,6 @@
 			<Button>,Art/Interface/Buttons/Buildings/Obelisk.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,6,4</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_NATIVE_AMERICA_TOTEM</Type>
-			<LSystem>LSYSTEM_2x1</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.6</fScale>
-			<fInterfaceScale>0.4</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/NativeAmerican_TotemPole/NativeAmerican_TotemPole.nif</NIF>
-			<KFM/>
-			<Button>,Art/Interface/Buttons/Buildings/Obelisk.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,7,7</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_PUBLIC_TRANSPORTATION</Type>
 			<LSystem>LSYSTEM_4x4</LSystem>
 			<bAnimated>0</bAnimated>
@@ -3180,16 +3140,6 @@
 			<Button>Art/Interface/Buttons/Buildings/caravanhouse.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_NATIVE_FACTORY</Type>
-			<LSystem>LSYSTEM_2x1</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>0.65</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/Native_factory/tradingpost.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/bt_native_factory.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_TRADE_FAIR</Type>
 			<LSystem>LSYSTEM_TRADE_FAIR</LSystem>
 			<bAnimated>0</bAnimated>
@@ -3568,16 +3518,6 @@
 			<NIF>Art/Structures/Buildings/Barter/Vstore.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/storage.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_TIPI</Type>
-			<LSystem>LSYSTEM_2x2</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>0.2</fScale>
-			<fInterfaceScale>1.0</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/tipi/teepee.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Tipi.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HUMPY</Type>
@@ -4468,46 +4408,6 @@
 			<NIF>Art/Structures/Buildings/Marae/tribalvillage.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/marae.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_TUPI_CAMP</Type>
-			<LSystem>LSYSTEM_3x2</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.2</fScale>
-			<fInterfaceScale>1.08</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/tupi_camp/camp.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/tupi_camp.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_ARAWAK_CONUCOS</Type>
-			<LSystem>LSYSTEM_3x2</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.05</fScale>
-			<fInterfaceScale>0.6</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/arawak_Conucos/rice.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/Arawak_Conucos.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_ARAWAK_BATEY</Type>
-			<LSystem>LSYSTEM_1x1</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.15</fScale>
-			<fInterfaceScale>1.8</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/arawak_batey/GruumshTemple.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/arawak_batey.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_PATAGONIAN_YAGHANSUA</Type>
-			<LSystem>LSYSTEM_COAST</LSystem>
-			<bAnimated>0</bAnimated>
-			<fScale>1.2</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/patagonian_Yaghansua/buildsite.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/patagonian_yaghansua.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_NUBIAN_POTTER</Type>
@@ -5580,16 +5480,6 @@
 			<Button>Art/Interface/Buttons/Buildings/trade_post.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_CITYSQUARE_HAIDA_INUIT</Type>
-			<LSystem>LSYSTEM_1x1</LSystem>
-			<bAnimated>1</bAnimated>
-			<fScale>0.5</fScale>
-			<fInterfaceScale>0.8</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/city_square_inuksuk/inuksuk.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/inuksuk.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_HERMITAGE_AUSTRONESIA</Type>
 			<LSystem>LSYSTEM_3x3</LSystem>
 			<bAnimated>0</bAnimated>
@@ -6583,16 +6473,6 @@
 			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/Aborigines/aboriginal_temple.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/africa.dds</Button>
-		</BuildingArtInfo>
-		<BuildingArtInfo>
-			<Type>ART_DEF_BUILDING_NATIVE_TEMPLE</Type>
-			<LSystem>LSYSTEM_3x2</LSystem>
-			<bAnimated>1</bAnimated>
-			<fScale>1.2</fScale>
-			<fInterfaceScale>0.95</fInterfaceScale>
-			<NIF>Art/Structures/Buildings/PAGAN_TEMPLES/South_America_temple/Aztec.nif</NIF>
-			<KFM/>
-			<Button>Art/Interface/Buttons/Buildings/aztec_B.dds</Button>
 		</BuildingArtInfo>
 		<BuildingArtInfo>
 			<Type>ART_DEF_BUILDING_NATIVE_ALTAR</Type>
@@ -8635,5 +8515,127 @@
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/masada.dds</Button>
 		</BuildingArtInfo>		
+		<!-- MOD - START - RI - Unused Native Buildings (civs removed; art kept for reuse) -->
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_NATIVE_FACTORY</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.65</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/Native_factory/tradingpost.nif</NIF>
+			<KFM/>
+			<Button>Art/Structures/Buildings/Unused/Buttons/bt_native_factory.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_SACRED_POLE</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.6</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/Sacred_pole/totem03.nif</NIF>
+			<KFM/>
+			<Button>Art/Structures/Buildings/Unused/Buttons/Sacred_pole.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_DRYER</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.6</fScale>
+			<fInterfaceScale>0.60</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/Dryer/Dryer.nif</NIF>
+			<KFM/>
+			<Button>Art/Structures/Buildings/Unused/Buttons/Dryer.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_NATIVE_TEMPLE</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.95</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/South_America_temple/Aztec.nif</NIF>
+			<KFM/>
+			<Button>Art/Interface/Buttons/Buildings/aztec_B.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_ARAWAK_CONUCOS</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.05</fScale>
+			<fInterfaceScale>0.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/arawak_Conucos/rice.nif</NIF>
+			<KFM/>
+			<Button>Art/Structures/Buildings/Unused/Buttons/Arawak_Conucos.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_ARAWAK_BATEY</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.15</fScale>
+			<fInterfaceScale>1.8</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/arawak_batey/GruumshTemple.nif</NIF>
+			<KFM/>
+			<Button>Art/Structures/Buildings/Unused/Buttons/arawak_batey.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_NORTH_TOTEM</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>3.5</fScale>
+			<fInterfaceScale>4.6</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/North_totem/svarog_temple.nif</NIF>
+			<KFM/>
+			<Button>Art/Structures/Buildings/Unused/Buttons/North_totem.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_CITYSQUARE_HAIDA_INUIT</Type>
+			<LSystem>LSYSTEM_1x1</LSystem>
+			<bAnimated>1</bAnimated>
+			<fScale>0.5</fScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/city_square_inuksuk/inuksuk.nif</NIF>
+			<KFM/>
+			<Button>Art/Structures/Buildings/Unused/Buttons/inuksuk.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_PATAGONIAN_YAGHANSUA</Type>
+			<LSystem>LSYSTEM_COAST</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/patagonian_Yaghansua/buildsite.nif</NIF>
+			<KFM/>
+			<Button>Art/Structures/Buildings/Unused/Buttons/patagonian_yaghansua.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_NATIVE_AMERICA_TOTEM</Type>
+			<LSystem>LSYSTEM_2x1</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.6</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/NativeAmerican_TotemPole/NativeAmerican_TotemPole.nif</NIF>
+			<KFM/>
+			<Button>,Art/Interface/Buttons/Buildings/Obelisk.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,7,7</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_TIPI</Type>
+			<LSystem>LSYSTEM_2x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>0.2</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/tipi/teepee.nif</NIF>
+			<KFM/>
+			<Button>Art/Structures/Buildings/Unused/Buttons/Tipi.dds</Button>
+		</BuildingArtInfo>
+		<BuildingArtInfo>
+			<Type>ART_DEF_BUILDING_TUPI_CAMP</Type>
+			<LSystem>LSYSTEM_3x2</LSystem>
+			<bAnimated>0</bAnimated>
+			<fScale>1.2</fScale>
+			<fInterfaceScale>1.08</fInterfaceScale>
+			<NIF>Art/Structures/Buildings/Unused/tupi_camp/camp.nif</NIF>
+			<KFM/>
+			<Button>Art/Structures/Buildings/Unused/Buttons/tupi_camp.dds</Button>
+		</BuildingArtInfo>
+		<!-- MOD - END - RI - Unused Native Buildings (civs removed; art kept for reuse) -->
 	</BuildingArtInfos>
 </Civ4ArtDefines>

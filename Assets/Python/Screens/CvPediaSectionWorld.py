@@ -29,7 +29,7 @@ class CvPediaSectionWorld(CvPediaSection):
 		super(CvPediaSectionWorld, self).__init__(main, CivilopediaSectionTypes.CIVILOPEDIA_SECTION_WORLD, "TXT_KEY_PEDIA_SECTION_WORLD", "World")
 		
 		self.views = [
-			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_BASE_TERRAIN, "TXT_KEY_PEDIA_VIEW_WORLD_BASE_TERRAIN", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TERRAIN, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TERRAIN, lambda: self.getInfos(gc.getNumTerrainInfos(), gc.getTerrainInfo)),
+			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_BASE_TERRAIN, "TXT_KEY_PEDIA_VIEW_WORLD_BASE_TERRAIN", CivilopediaPageTypes.CIVILOPEDIA_PAGE_TERRAIN, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TERRAIN, lambda: self.getTerrainInfos()),	# MOD - RI - Hills/Peak pedia entries
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_TERRAIN_FEATURES, "TXT_KEY_PEDIA_VIEW_WORLD_TERRAIN_FEATURES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_FEATURE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_FEATURE, lambda: self.getInfos(gc.getNumFeatureInfos(), gc.getFeatureInfo)),
 			CvPediaView(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_RESOURCES, "TXT_KEY_PEDIA_VIEW_WORLD_RESOURCES", CivilopediaPageTypes.CIVILOPEDIA_PAGE_BONUS, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, lambda: self.getInfos(gc.getNumBonusInfos(), gc.getBonusInfo)),
 			CvPediaViewImprovements(self, CivilopediaViewTypes.CIVILOPEDIA_VIEW_WORLD_IMPROVEMENTS, "TXT_KEY_PEDIA_VIEW_WORLD_IMPROVEMENTS"),
@@ -49,4 +49,15 @@ class CvPediaSectionWorld(CvPediaSection):
 		}
 		
 		self.setDefaults()
-	
+
+	# MOD - START - RI - Hills/Peak pedia entries
+	def getTerrainInfos(self):
+		# Hills and Peak are bGraphicalOnly (plot types rather than terrains), so getInfos drops them
+		items = self.getInfos(gc.getNumTerrainInfos(), gc.getTerrainInfo)
+		for szType in ("TERRAIN_HILL", "TERRAIN_PEAK"):
+			eTerrain = gc.getInfoTypeForString(szType)
+			if eTerrain != -1:
+				info = gc.getTerrainInfo(eTerrain)
+				items.append((info.getDescription(), eTerrain, info.getButton()))
+		return items
+	# MOD - END - RI - Hills/Peak pedia entries

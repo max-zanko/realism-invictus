@@ -29,15 +29,6 @@
 		</German>
 	</TEXT>	
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_SCOUT_APACHE</Tag>
-		<English>Scout (Tracker)</English>
-		<German>
-			<Text>F&#228;hrtenleser</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_SCOUT_ARABIAN</Tag>
 		<English>Scout (Semitic)</English>
 		<German>
@@ -235,15 +226,6 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_SCOUT_TUPI</Tag>
-		<English>Scout (Tupi)</English>
-		<German>
-			<Text>Tupi-Sp&#228;her</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
   <!-- END:   UNITCLASS_SCOUT -->
   <!-- BEGIN: UNITCLASS_SKIRMISHER -->
 	<TEXT>
@@ -292,28 +274,10 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_SKIRMISHER_APACHE</Tag>
-		<English>Skirmisher (Ghost Tracker)</English>
-		<German>
-			<Text>Geister-F&#228;hrtenfinder</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_SKIRMISHER_ARABIAN</Tag>
 		<English>Skirmisher (Semitic)</English>
 		<German>
 			<Text>Semitischer Scharm&#252;tzler</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_SKIRMISHER_ARAWAK</Tag>
-		<English>Skirmisher (Taino Hunter)</English>
-		<German>
-			<Text>Taino-J&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -436,15 +400,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_SKIRMISHER_HAIDA_INUIT</Tag>
-		<English>Skirmisher (North Tracker)</English>
-		<German>
-			<Text>Nordischer F&#228;hrtenfinder</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_SKIRMISHER_INCA</Tag>
 		<English>Skirmisher (Quechua Slinger)</English>
 		<German>
@@ -494,15 +449,6 @@
 		<English>Skirmisher (Nordic)</English>
 		<German>
 			<Text>Nordischer Scharm&#252;tzler</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_SKIRMISHER_PATAGONIA</Tag>
-		<English>Skirmisher (Tehuelche)</English>
-		<German>
-			<Text>Patagonischer J&#228;ger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -602,15 +548,6 @@
 		<English>Skirmisher (Bactrian)</English>
 		<German>
 			<Text>Baktrischer Scharm&#252;tzler</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_SKIRMISHER_TUPI</Tag>
-		<English>Skirmisher (Cannibal Hunter)</English>
-		<German>
-			<Text>Kannibale</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

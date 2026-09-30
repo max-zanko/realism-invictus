@@ -16412,6 +16412,10 @@ m_iActionSoundScriptId(0),
 m_iDerivativeCiv(NO_CIVILIZATION),
 m_bPlayable(false),
 m_bAIPlayable(false),
+// MOD - START - RI - Civ Seafaring Flags
+m_bAISeafaring(false),
+m_bAISeafaringUniques(false),
+// MOD - END - RI - Civ Seafaring Flags
 m_piCivilizationBuildings(NULL),
 m_piCivilizationUnits(NULL),
 m_piCivilizationFreeUnitsClass(NULL),
@@ -16503,6 +16507,18 @@ bool CvCivilizationInfo::isDerivative() const
 	return m_bDerivative;
 }
 // MOD - END - Multiple Derivative Civs
+
+// MOD - START - RI - Civ Seafaring Flags
+bool CvCivilizationInfo::isAISeafaring() const
+{
+	return m_bAISeafaring;
+}
+
+bool CvCivilizationInfo::isAISeafaringUniques() const
+{
+	return m_bAISeafaringUniques;
+}
+// MOD - END - RI - Civ Seafaring Flags
 
 const wchar* CvCivilizationInfo::getShortDescription(uint uiForm)
 {
@@ -16939,6 +16955,10 @@ bool CvCivilizationInfo::read(CvXMLLoadUtility* pXML)
 	// MOD - START - Multiple Derivative Civs
 	pXML->GetChildXmlValByName(&m_bDerivative, "bDerivative");
 	// MOD - END - Multiple Derivative Civs
+	// MOD - START - RI - Civ Seafaring Flags
+	pXML->GetChildXmlValByName(&m_bAISeafaring, "bAISeafaring");
+	pXML->GetChildXmlValByName(&m_bAISeafaringUniques, "bAISeafaringUniques");
+	// MOD - END - RI - Civ Seafaring Flags
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(),"Cities"))
 	{
@@ -18442,7 +18462,10 @@ m_bKill(false),
 m_paiFeatureTech(NULL),
 m_paiFeatureTime(NULL),
 m_paiFeatureProduction(NULL),
-m_pabFeatureRemove(NULL)
+m_pabFeatureRemove(NULL),
+// MOD - START - RI - Feature Build Prohibition
+m_pabFeatureNoBuild(NULL)
+// MOD - END - RI - Feature Build Prohibition
 {
 }
 
@@ -18459,6 +18482,7 @@ CvBuildInfo::~CvBuildInfo()
 	SAFE_DELETE_ARRAY(m_paiFeatureTime);
 	SAFE_DELETE_ARRAY(m_paiFeatureProduction);
 	SAFE_DELETE_ARRAY(m_pabFeatureRemove);
+	SAFE_DELETE_ARRAY(m_pabFeatureNoBuild); // MOD - RI - Feature Build Prohibition
 }
 
 int CvBuildInfo::getTime() const
@@ -18536,6 +18560,15 @@ bool CvBuildInfo::isFeatureRemove(int i) const
 	return m_pabFeatureRemove ? m_pabFeatureRemove[i] : false;
 }
 
+// MOD - START - RI - Feature Build Prohibition
+bool CvBuildInfo::isFeatureNoBuild(int i) const
+{
+	FAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_pabFeatureNoBuild ? m_pabFeatureNoBuild[i] : false;
+}
+// MOD - END - RI - Feature Build Prohibition
+
 bool CvBuildInfo::read(CvXMLLoadUtility* pXML)
 {
 	CvString szTextVal;
@@ -18558,7 +18591,7 @@ bool CvBuildInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "EntityEvent");
 	m_iEntityEvent = pXML->FindInInfoClass(szTextVal);
 
-	pXML->SetFeatureStruct(&m_paiFeatureTech, &m_paiFeatureTime, &m_paiFeatureProduction, &m_pabFeatureRemove);
+	pXML->SetFeatureStruct(&m_paiFeatureTech, &m_paiFeatureTime, &m_paiFeatureProduction, &m_pabFeatureRemove, &m_pabFeatureNoBuild); // MOD - RI - Feature Build Prohibition (added last arg)
 
 	return true;
 }

@@ -780,10 +780,6 @@ public:
 	// MOD - START - Graphical Paging (45deg)
 	void pageGraphicsOut(void);
 	static void notePageRenderStart(int iRenderArea);
-	// MOD - START - RI - Memory diagnostics
-	static int getNumPagedInPlots();	// plots currently holding full graphics
-	static int getNumPagingEvictions();	// plots paged out for memory, cumulative
-	// MOD - END - RI - Memory diagnostics
 
 protected:
 	short m_iGraphicsPageIndex;

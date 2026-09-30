@@ -2,7 +2,6 @@
 
 #include "CvGameCoreDLL.h"
 #include "SelfMod.h"		// smc::g_bInSaveLoad (WASD-scroll gate)
-#include "RIMemDiag.h"		// MOD - RI - Memory diagnostics
 #include "CvGameCoreUtils.h"
 #include "CvGame.h"
 #include "CvGameAI.h"
@@ -100,10 +99,6 @@ void CvGame::init(HandicapTypes eHandicap)
 	int iStartTurn;
 	int iEstimateEndTurn;
 	int iI;
-
-	// MOD - START - RI - Memory diagnostics: install D3D hooks before the new game's art loads
-	RIMemDiag::noteGameInit();
-	// MOD - END - RI - Memory diagnostics
 
 	//--------------------------------
 	// Init saved data
@@ -479,7 +474,10 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iFreeTradeCount = 0;
 	m_iNoNukesCount = 0;
 	m_iNukesExploded = 0;
-	// MOD - START - Better Nukes	
+	// MOD - START - RI - Volcano Count
+	m_iVolcanoCount = 0;
+	// MOD - END - RI - Volcano Count
+	// MOD - START - Better Nukes
 	m_iNuclearWinterLevel = 0;
 	// MOD - END - Better Nukes		
 	m_iSeparatismEra = 0;
@@ -2270,10 +2268,6 @@ void CvGame::update()
 		updateGraphicalPaging();
 	}
 	// MOD - END - Graphical Paging (45deg)
-
-	// MOD - START - RI - Memory diagnostics: deferred after-save/after-load snapshots
-	RIMemDiag::onUpdate(getGameTurn());
-	// MOD - END - RI - Memory diagnostics
 
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
 	{
@@ -4324,6 +4318,21 @@ void CvGame::changeNukesExploded(int iChange)
 {
 	m_iNukesExploded = (m_iNukesExploded + iChange);
 }
+
+
+// MOD - START - RI - Volcano Count
+int CvGame::getVolcanoCount() const
+{
+	return m_iVolcanoCount;
+}
+
+
+void CvGame::changeVolcanoCount(int iChange)
+{
+	m_iVolcanoCount += iChange;
+	FAssert(m_iVolcanoCount >= 0);
+}
+// MOD - END - RI - Volcano Count
 
 
 int CvGame::getMaxPopulation() const
@@ -6640,10 +6649,6 @@ void CvGame::doTurn()
 	PROFILE_BEGIN("CvGame::doTurn()");
 
 	// END OF TURN
-	// MOD - START - RI - Memory diagnostics
-	RIMemDiag::sample("turn:begin", getGameTurn());
-	RIMemDiag::logGameState(getGameTurn());
-	// MOD - END - RI - Memory diagnostics
 	CvEventReporter::getInstance().beginGameTurn( getGameTurn() );
 
 	doUpdateCacheOnTurn();
@@ -6840,11 +6845,7 @@ void CvGame::doTurn()
 
 	stopProfilingDLL(true);
 
-	// MOD - START - RI - Memory diagnostics: bracket the end-of-turn autosave
-	RIMemDiag::autoSaveBegin(getGameTurn());
 	gDLL->getEngineIFace()->AutoSave();
-	RIMemDiag::autoSaveEnd(getGameTurn());
-	// MOD - END - RI - Memory diagnostics
 }
 
 
@@ -9643,10 +9644,6 @@ void CvGame::read(FDataStreamBase* pStream)
 {
 	int iI;
 
-	// MOD - START - RI - Memory diagnostics
-	RIMemDiag::noteLoad();
-	// MOD - END - RI - Memory diagnostics
-
 	reset(NO_HANDICAP);
 
 	uint uiFlag=0;
@@ -9916,6 +9913,10 @@ void CvGame::read(FDataStreamBase* pStream)
 		pStream->Read(&m_iSavedRevision);
 	}
 	// m_iCurrentRevision is pushed in from Python (onLoadGame) after this read.
+
+	// MOD - START - RI - Volcano Count
+	pStream->Read(&m_iVolcanoCount);
+	// MOD - END - RI - Volcano Count
 }
 
 
@@ -9924,10 +9925,6 @@ void CvGame::write(FDataStreamBase* pStream)
 	// WASD-scroll gate: a save just committed, so the save screen is closing ->
 	// clear the flag and let WASD scrolling resume.
 	smc::g_bInSaveLoad = false;
-
-	// MOD - START - RI - Memory diagnostics
-	RIMemDiag::noteSaveWrite(getGameTurn());
-	// MOD - END - RI - Memory diagnostics
 
 	int iI;
 
@@ -10126,6 +10123,10 @@ void CvGame::write(FDataStreamBase* pStream)
 	m_iSavedRevision = m_iCurrentRevision;
 	pStream->Write(m_iStartedRevision);
 	pStream->Write(m_iSavedRevision);
+
+	// MOD - START - RI - Volcano Count
+	pStream->Write(m_iVolcanoCount);
+	// MOD - END - RI - Volcano Count
 }
 
 void CvGame::writeReplay(FDataStreamBase& stream, PlayerTypes ePlayer)

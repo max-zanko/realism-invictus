@@ -140,6 +140,91 @@
 		<German>[NEWLINE]%d3[ICON_GOLD]: Milit&#228;rkosten f&#252;r %d1 Einheiten (freier Unterhalt f&#252;r %d2)</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_DETAIL_FREE_UNITS</Tag>
+		<English>[NEWLINE][ICON_BULLET]Free support: %d1 difficulty + %d2 base + %d3 from population</English>
+		<German>[NEWLINE][ICON_BULLET]Freier Unterhalt: %d1 Schwierigkeitsgrad + %d2 Basis + %d3 durch Bev&#246;lkerung</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_DETAIL_PAID_UNITS</Tag>
+		<English>[NEWLINE][ICON_BULLET]%d1 paid [NUM1:unit:units] &#215; %s2[ICON_GOLD]</English>
+		<German>[NEWLINE][ICON_BULLET]%d1 bezahlte [NUM1:Einheit:Einheiten] &#215; %s2[ICON_GOLD]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_DETAIL_DIFFICULTY</Tag>
+		<English>[NEWLINE][ICON_BULLET]%s1 difficulty: %d2%%</English>
+		<German>[NEWLINE][ICON_BULLET]Schwierigkeitsgrad %s1: %d2%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_DETAIL_ROUNDED_DOWN</Tag>
+		<English>[NEWLINE][ICON_BULLET]= %s1[ICON_GOLD], rounded down to %d2[ICON_GOLD]</English>
+		<German>[NEWLINE][ICON_BULLET]= %s1[ICON_GOLD], abgerundet auf %d2[ICON_GOLD]</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_DETAIL_MODIFIERS</Tag>
+		<English>[NEWLINE][ICON_BULLET]Civics, traits and buildings: %D1%%</English>
+		<German>[NEWLINE][ICON_BULLET]Staatsformen, Eigenschaften und Geb&#228;ude: %D1%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_DETAIL_INFLATION</Tag>
+		<English>[NEWLINE][ICON_BULLET]Inflation: %D1%%</English>
+		<German>[NEWLINE][ICON_BULLET]Inflation: %D1%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_FACTOR_DIFFICULTY</Tag>
+		<English>%s1 difficulty %d2%%</English>
+		<German>Schwierigkeitsgrad %s1 %d2%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_FACTOR_MAP</Tag>
+		<English>%s1 map %d2%%</English>
+		<German>Karte %s1 %d2%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_FACTOR_MAP_RESOURCES</Tag>
+		<English>%s1 map %d2%% (resources only)</English>
+		<German>Karte %s1 %d2%% (nur Ressourcen)</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_FACTOR_CIVICS</Tag>
+		<English>civics and traits %d1%%</English>
+		<German>Staatsformen und Eigenschaften %d1%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_FACTOR_INFLATION</Tag>
+		<English>inflation %d1%%</English>
+		<German>Inflation %d1%%</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_MAINT_DISTANCE</Tag>
+		<English>[NEWLINE]%d1[ICON_GOLD]: Distance Maintenance</English>
+		<German>[NEWLINE]%d1[ICON_GOLD]: Unterhalt f&#252;r entfernte St&#228;dte</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_MAINT_NUM_CITIES</Tag>
+		<English>[NEWLINE]%d1[ICON_GOLD]: Number of Cities Maintenance</English>
+		<German>[NEWLINE]%d1[ICON_GOLD]: Anzahl der unterhaltspflichtigen St&#228;dte</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_MAINT_COLONY</Tag>
+		<English>[NEWLINE]%d1[ICON_GOLD]: Colony Expenses</English>
+		<German>[NEWLINE]%d1[ICON_GOLD]: Kolonialausgaben</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_MAINT_CORPORATION</Tag>
+		<English>[NEWLINE]%d1[ICON_GOLD]: Corporation Payments</English>
+		<German>[NEWLINE]%d1[ICON_GOLD]: Zahlungen f&#252;r Kapitalgesellschaften</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_DETAIL_MAINT_CITY</Tag>
+		<English>[NEWLINE][ICON_BULLET]Buildings in individual cities also modify their maintenance</English>
+		<German>[NEWLINE][ICON_BULLET]Geb&#228;ude in einzelnen St&#228;dten ver&#228;ndern deren Unterhalt zus&#228;tzlich</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FINANCE_ADVISOR_MAINT_TOTAL</Tag>
+		<English>[NEWLINE]------------------------[NEWLINE]TOTAL CITY MAINTENANCE COST: %d1[ICON_GOLD]</English>
+		<German>[NEWLINE]------------------------[NEWLINE]STADTUNTERHALTSKOSTEN GESAMT: %d1[ICON_GOLD]</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_FINANCIAL_ADVISOR_TITLE</Tag>
 		<English>Economics Advisor</English>
 		<German>Wirtschaftsberater</German>
@@ -1253,6 +1338,11 @@
 		<Tag>TXT_KEY_TERRAIN_TURN_DAMAGE</Tag>
 		<English>[NEWLINE][ICON_BULLET]%D1%% damage/turn</English>
 		<German>[NEWLINE][ICON_BULLET]%D1%% Schaden/Runde</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TERRAIN_UNDERLYING_YIELD_CHANGE</Tag>
+		<English>[SPACE]to the underlying terrain</English>
+		<German>[SPACE]zum darunterliegenden Gel&#228;nde</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TERRAIN_TURN_HEALING</Tag>

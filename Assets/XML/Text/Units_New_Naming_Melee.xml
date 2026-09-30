@@ -146,24 +146,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_WARRIOR_ALGONQUIN</Tag>
-		<English>Warrior (Mohican)</English>
-		<German>
-			<Text>Mahican-Krieger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_WARRIOR_APACHE</Tag>
-		<English>Warrior (Navajo)</English>
-		<German>
-			<Text>Navajo-Krieger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_WARRIOR_ABORIGINE</Tag>
 		<English>Warrior (Aborigine)</English>
 		<German>
@@ -249,24 +231,6 @@
 		<English>Warrior (Proto-Siberian)</English>
 		<German>
 			<Text>Proto-Siberischer Krieger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_WARRIOR_SIOUX</Tag>
-		<English>Warrior (Crow)</English>
-		<German>
-			<Text>Crow-Krieger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_WARRIOR_TUPI</Tag>
-		<English>Warrior (Tupi)</English>
-		<German>
-			<Text>Tupi-Krieger</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -367,15 +331,6 @@
 		<English>Militia (Semitic)</English>
 		<German>
 			<Text>Semitische Miliz</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_MILITIA_ARAWAK</Tag>
-		<English>Militia (Taino Tribesmen)</English>
-		<German>
-			<Text>Taino-Stammesmiliz</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -642,15 +597,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_MILITIA_TUPI</Tag>
-		<English>Militia (Tupi)</English>
-		<German>
-			<Text>Tupi-Miliz</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_MILITIA_VIKING</Tag>
 		<English>Militia (Nordic)</English>
 		<German>
@@ -688,37 +634,10 @@
 		</German>
 	</TEXT>	
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_SPEARMAN_ALGONQUIN</Tag>
-		<English>Spearman (Huron)</English>
-		<German>
-			<Text>Huron-Speerk&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_SPEARMAN_APACHE</Tag>
-		<English>Spearman (Navajo)</English>
-		<German>
-			<Text>Navajo-Speerk&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPEARMAN_ARABIAN</Tag>
 		<English>Spearman (Bedouin)</English>
 		<German>
 			<Text>Beduinischer Speerk&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_SPEARMAN_ARAWAK</Tag>
-		<English>Spearman (Taino)</English>
-		<German>
-			<Text>Taino-Speerk&#228;mpfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -904,15 +823,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_SPEARMAN_HAIDA_INUIT</Tag>
-		<English>Spearman (Inuit)</English>
-		<German>
-			<Text>Inuit-Speerk&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPEARMAN_HUN</Tag>
 		<English>Spearman (Nomadic)</English>
 		<German>
@@ -1066,15 +976,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_SPEARMAN_PATAGONIA</Tag>
-		<English>Spearman (Tehuelche)</English>
-		<German>
-			<Text>Patagonischer Speerk&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPEARMAN_POLAND</Tag>
 		<English>Spearman (Wlocznik)</English>
 		<German>
@@ -1201,15 +1102,6 @@
 		</German>
 	</TEXT>
 	<!-- BEGIN: UNITCLASS_WARRIOR -->
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_PIKEMAN_ALGONQUIN</Tag>
-		<English>Heavy Spearman (Cree)</English>
-		<German>
-			<Text>Cree-Spie&#223;k&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_UNIT_PIKEMAN_FILIPINO</Tag>
 		<English>Heavy Spearman (Moro)</English>
@@ -1716,15 +1608,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_HYAPIST_APACHE</Tag>
-		<English>Warband (Kiowa Champion)</English>
-		<German>
-			<Text>Kiowa-Champion</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_HYAPIST_ARABIA</Tag>
 		<English>Warband (Semitic)</English>
 		<German>
@@ -2013,15 +1896,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_HYAPIST_TUPI</Tag>
-		<English>Warband (Tupi Clubman)</English>
-		<German>
-			<Text>Tupi-Kurzschwertk&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_HYAPIST_UKRAINE_VOLHYNIA</Tag>
 		<English>Warband (Ruthenian)</English>
 		<German>
@@ -2049,33 +1923,6 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>	
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_NATIVE_AMERICA_DOG_SOLDIER</Tag>
-		<English>Axeman (Dog Soldier)</English>
-		<German>
-			<Text>Hundesoldat</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>	
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_AXEMAN_ALGONQUIN</Tag>
-		<English>Axeman (Huron Brave)</English>
-		<German>
-			<Text>Huron-K&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_AXEMAN_APACHE</Tag>
-		<English>Axeman (Kiowa Brave)</English>
-		<German>
-			<Text>Kiowa-K&#228;mpfer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_AXEMAN_ARABIA</Tag>
 		<English>Axeman (Red Sea)</English>
@@ -2252,15 +2099,6 @@
 		<English>Hoplite (Citizen)</English>
 		<German>
 			<Text>Hoplit</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_AXEMAN_HAIDA_INUIT</Tag>
-		<English>Axeman (Inuit)</English>
-		<German>
-			<Text>Inuit-Axtk&#228;mpfer</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2572,15 +2410,6 @@
 			<Plural>0</Plural>
 		</German>
 	</TEXT>	
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_MACEMAN_ALGONQUIN</Tag>
-		<English>Man-at-Arms (Cree Landkeeper)</English>
-		<German>
-			<Text>Cree-Landw&#228;chter</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MACEMAN_ARABIA</Tag>
 		<English>Man-at-Arms (Haras)</English>

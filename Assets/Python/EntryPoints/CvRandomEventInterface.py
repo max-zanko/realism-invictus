@@ -821,7 +821,23 @@ def applyVolcano1(argsList):
 	iPlotX = kTriggeredData.iPlotX
 	iPlotY = kTriggeredData.iPlotY
 	bNewVolcano = True
-	if gc.getGame().getSorenRandNum(2, "Volcano pick existing") == 0:
+	# RI - Volcano Count: once the map has more active volcanoes than the map size's default
+	# civ count, reuse one in the player's territory instead of spawning a new one
+	pPlayer = gc.getPlayer(kTriggeredData.ePlayer)
+	iDefaultCivs = gc.getWorldInfo(gc.getMap().getWorldSize()).getDefaultPlayers()
+	if gc.getGame().getVolcanoCount() > iDefaultCivs and pPlayer.getImprovementCount(iVolcano) > 0:
+		ownedVolcanoes = []
+		pMap = gc.getMap()
+		for i in range(pMap.numPlots()):
+			loopPlot = pMap.plotByIndex(i)
+			if loopPlot.getOwner() == kTriggeredData.ePlayer and loopPlot.getImprovementType() == iVolcano:
+				ownedVolcanoes.append(loopPlot)
+		if len(ownedVolcanoes) > 0:
+			chosen = ownedVolcanoes[gc.getGame().getSorenRandNum(len(ownedVolcanoes), "Volcano pick owned plot")]
+			iPlotX = chosen.getX()
+			iPlotY = chosen.getY()
+			bNewVolcano = False
+	if bNewVolcano and gc.getGame().getSorenRandNum(2, "Volcano pick existing") == 0:
 		existingVolcanoes = []
 		pPlayer = gc.getPlayer(kTriggeredData.ePlayer)
 		pCity, iter = pPlayer.firstCity(False)

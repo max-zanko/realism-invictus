@@ -2142,7 +2142,7 @@ BeginPlayer
 	PlayableCiv=0
 	MinorNationStatus=0
 	StartingGold=0
-	StartingX=175, StartingY=58
+	StartingX=171, StartingY=63
 	StartingEra=ERA_ANCIENT
 	RandomStartLocation=false
 	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
@@ -95813,10 +95813,43 @@ BeginPlot
 	x=156,y=54
 	RiverNSDirection=0
 	isWOfRiver
-	FeatureType=FEATURE_FOREST, FeatureVariety=0
 	TerrainType=TERRAIN_PLAINS
 	PlotType=1
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
+	BeginUnit
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_LEADERSHIP
+		PromotionType=PROMOTION_IRREGULAR_1
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_LEADERSHIP
+		PromotionType=PROMOTION_IRREGULAR_1
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=77, (Barbarian)
+		CityName=Yaqui
+		CityPopulation=1
+		BuildingType=BUILDING_ANCESTRAL_GROUNDS
+	EndCity
 EndPlot
 BeginPlot
 	x=156,y=55
@@ -103561,18 +103594,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
-	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=29, (Sequoyah)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_MEDIC1
-		PromotionType=PROMOTION_SENTRY
-		PromotionType=PROMOTION_SENTRY2
-		PromotionType=PROMOTION_SENTRY3
-		PromotionType=PROMOTION_LEADERSHIP
-		PromotionType=PROMOTION_IRREGULAR_1
-		FacingDirection=4
-		UnitAIType=UNITAI_FORTIFICATION
-	EndUnit
 	TeamReveal=29,
 	Player29Culture=54
 EndPlot
@@ -104218,10 +104239,42 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=170,y=55
-	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
 	TerrainType=TERRAIN_DESERT
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
+	BeginUnit
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=29, (Sequoyah)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_LEADERSHIP
+		PromotionType=PROMOTION_IRREGULAR_1
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=29, (Sequoyah)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_LEADERSHIP
+		PromotionType=PROMOTION_IRREGULAR_1
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=29, (Sequoyah)
+		CityName=Choctaw
+		CityPopulation=1
+	EndCity
 	TeamReveal=29,
 	Player29Culture=54
 EndPlot
@@ -104974,8 +105027,9 @@ BeginPlot
 	EndUnit
 	BeginCity
 		CityOwner=29, (Sequoyah)
-		CityName=Illinois
+		CityName=Cahokia
 		CityPopulation=1
+		BuildingType=BUILDING_PALACE_MINOR
 		Player29Culture=40
 	EndCity
 	TeamReveal=29,
@@ -106603,6 +106657,40 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
+	BeginUnit
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_LEADERSHIP
+		PromotionType=PROMOTION_IRREGULAR_1
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_LEADERSHIP
+		PromotionType=PROMOTION_IRREGULAR_1
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=77, (Barbarian)
+		CityName=Guanahatabey
+		CityPopulation=1
+		BuildingType=BUILDING_ANCESTRAL_GROUNDS
+	EndCity
 	TeamReveal=29,34,
 EndPlot
 BeginPlot
@@ -107408,7 +107496,6 @@ BeginPlot
 		CityOwner=29, (Sequoyah)
 		CityName=Cherokee
 		CityPopulation=1
-		BuildingType=BUILDING_PALACE_MINOR
 		Player29Culture=40
 	EndCity
 	TeamReveal=29,
@@ -107963,18 +108050,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
-	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=29, (Sequoyah)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_MEDIC1
-		PromotionType=PROMOTION_SENTRY
-		PromotionType=PROMOTION_SENTRY2
-		PromotionType=PROMOTION_SENTRY3
-		PromotionType=PROMOTION_LEADERSHIP
-		PromotionType=PROMOTION_IRREGULAR_1
-		FacingDirection=4
-		UnitAIType=UNITAI_FORTIFICATION
-	EndUnit
 	TeamReveal=29,
 	Player29Culture=40
 EndPlot
@@ -108615,10 +108690,43 @@ BeginPlot
 	x=177,y=53
 	isNOfRiver
 	RiverWEDirection=1
-	FeatureType=FEATURE_SWAMP, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
+	BeginUnit
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_LEADERSHIP
+		PromotionType=PROMOTION_IRREGULAR_1
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_LEADERSHIP
+		PromotionType=PROMOTION_IRREGULAR_1
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=77, (Barbarian)
+		CityName=Seminole
+		CityPopulation=1
+		BuildingType=BUILDING_ANCESTRAL_GROUNDS
+	EndCity
 	TeamReveal=29,
 EndPlot
 BeginPlot
@@ -109199,10 +109307,43 @@ BeginPlot
 EndPlot
 BeginPlot
 	x=178,y=48
-	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
+	BeginUnit
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_LEADERSHIP
+		PromotionType=PROMOTION_IRREGULAR_1
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=77, (Barbarian)
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_SENTRY
+		PromotionType=PROMOTION_SENTRY2
+		PromotionType=PROMOTION_SENTRY3
+		PromotionType=PROMOTION_LEADERSHIP
+		PromotionType=PROMOTION_IRREGULAR_1
+		PromotionType=PROMOTION_AID_ASSAULT1
+		PromotionType=PROMOTION_AID_MORALE
+		FacingDirection=4
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=77, (Barbarian)
+		CityName=Ciboney
+		CityPopulation=1
+		BuildingType=BUILDING_ANCESTRAL_GROUNDS
+	EndCity
 	TeamReveal=29,
 EndPlot
 BeginPlot
@@ -110078,18 +110219,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
-	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=29, (Sequoyah)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_MEDIC1
-		PromotionType=PROMOTION_SENTRY
-		PromotionType=PROMOTION_SENTRY2
-		PromotionType=PROMOTION_SENTRY3
-		PromotionType=PROMOTION_LEADERSHIP
-		PromotionType=PROMOTION_IRREGULAR_1
-		FacingDirection=4
-		UnitAIType=UNITAI_FORTIFICATION
-	EndUnit
 	TeamReveal=29,33,
 	Player29Culture=54
 EndPlot
@@ -110113,18 +110242,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=2
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
-	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=33, (Hiawatha)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_MEDIC1
-		PromotionType=PROMOTION_SENTRY
-		PromotionType=PROMOTION_SENTRY2
-		PromotionType=PROMOTION_SENTRY3
-		PromotionType=PROMOTION_LEADERSHIP
-		PromotionType=PROMOTION_IRREGULAR_1
-		FacingDirection=4
-		UnitAIType=UNITAI_FORTIFICATION
-	EndUnit
 	TeamReveal=33,
 	Player29Culture=80
 	Player33Culture=108
@@ -112276,18 +112393,6 @@ BeginPlot
 	TerrainType=TERRAIN_GRASS
 	PlotType=1
 	ForcedUnitArtStyle=UNIT_ARTSTYLE_SOUTH_AMERICA
-	BeginUnit
-		UnitType=UNIT_BARBARIAN_FORT, UnitOwner=33, (Hiawatha)
-		Level=1, Experience=0
-		PromotionType=PROMOTION_MEDIC1
-		PromotionType=PROMOTION_SENTRY
-		PromotionType=PROMOTION_SENTRY2
-		PromotionType=PROMOTION_SENTRY3
-		PromotionType=PROMOTION_LEADERSHIP
-		PromotionType=PROMOTION_IRREGULAR_1
-		FacingDirection=4
-		UnitAIType=UNITAI_FORTIFICATION
-	EndUnit
 	TeamReveal=33,
 	Player33Culture=211
 EndPlot

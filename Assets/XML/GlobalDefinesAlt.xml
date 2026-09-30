@@ -78,6 +78,11 @@
 		<DefineName>WARM_FEATURE</DefineName>
 		<DefineTextVal>FEATURE_JUNGLE</DefineTextVal>
 	</Define>
+	<!-- RI - Volcano Count: improvement tracked by the global active-volcano counter -->
+	<Define>
+		<DefineName>VOLCANO_IMPROVEMENT</DefineName>
+		<DefineTextVal>IMPROVEMENT_VOLCANO</DefineTextVal>
+	</Define>
 	<!-- The power health entries have not been changed
 	<Define>
 		<DefineName>POWER_HEALTH_CHANGE</DefineName>
@@ -861,21 +866,6 @@
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Runtime-patch kill switches -->
-	<!-- MOD - START - RI - Memory diagnostics -->
-	<Define>
-		<DefineName>RI_MEMORY_DIAG</DefineName>
-		<!-- Memory logging to RI_Memory.log (needs LoggingEnabled = 1). 0 = off;
-		     1 = address-space / heap snapshots at turn start, around autosaves, saves and loads;
-		     2 = also count D3D9 textures/buffers created per memory pool (device-vtable hooks). -->
-		<iDefineIntVal>2</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>RI_MEMORY_DIAG_INTERVAL_SEC</DefineName>
-		<!-- With RI_MEMORY_DIAG on: also write a snapshot every N seconds of real time while a
-		     game runs (tagged "timer"), for tests without turns or saves. 0 = off. -->
-		<iDefineIntVal>30</iDefineIntVal>
-	</Define>
-	<!-- MOD - END - RI - Memory diagnostics -->
 	<!-- MOD - START - RI - Graphical paging address-space trigger -->
 	<Define>
 		<DefineName>GRAPHICAL_PAGING_EVICT_VA_PERCENT</DefineName>
@@ -965,4 +955,48 @@
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Barbarian Prey First -->
+	<!-- MOD - START - RI - AI Gold Gifts -->
+	<Define>
+		<DefineName>AI_GIFT_GOLD_PERCENT</DefineName>
+		<!-- An AI gold gift is this percent of its treasury (capped by what it will trade, and by AI_GIFT_MIN_TARGET_PERCENT). -->
+		<iDefineIntVal>15</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_GIFT_MIN_TARGET_PERCENT</DefineName>
+		<!-- A gift never takes the treasury below this percent of the AI gold reserve target. -->
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_GIFT_GOLD_MIN</DefineName>
+		<!-- No gift is sent if it would be smaller than this much gold. -->
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_GIFT_FEAR_POWER_PERCENT</DefineName>
+		<!-- An AI gives out of fear when the recipient team has at least this percent of its military power. -->
+		<iDefineIntVal>200</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_GIFT_COMMON_ENEMY_RAND_DIVISOR</DefineName>
+		<!-- The give-help contact chance is this many times better when the recipient is at war with the AI worst enemy. -->
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_ASK_HELP_THRESHOLD_PERCENT</DefineName>
+		<!-- Asks and demands for gifts: the value an AI will grant is scaled to this percent (100 = stock). -->
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - AI Gold Gifts -->
+	<!-- MOD - START - RI - AI Gold Reserve -->
+	<Define>
+		<DefineName>AI_GOLD_STOCKPILE_PERCENT</DefineName>
+		<!-- The AI gold reserve stockpile (the non-upgrade part of its gold target) is scaled to this percent (100 = K-Mod). -->
+		<iDefineIntVal>300</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_GOLD_FLAVOR_STOCKPILE_PERCENT</DefineName>
+		<!-- The gold-flavour bonus on that stockpile, (2 + flavour) / 8, is scaled to this percent (100 = K-Mod). -->
+		<iDefineIntVal>150</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - AI Gold Reserve -->
 </Civ4Defines>

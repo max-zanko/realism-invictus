@@ -703,33 +703,6 @@
 		</German>
 	</TEXT>	
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_PISTOLIER_ALGONQUIN</Tag>
-		<English>Pistoleer (Anishinabe Mounted Brave)</English>
-		<German>
-			<Text>Berittener Anishinabe-Krieger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_PISTOLIER_APACHE</Tag>
-		<English>Pistoleer (Comanche Mounted Brave)</English>
-		<German>
-			<Text>Berittener Comanche-Krieger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_PISTOLIER_ARAWAK</Tag>
-		<English>Pistoleer (Taino)</English>
-		<German>
-			<Text>Taino-Pistolier</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_PISTOLIER_ARMENIA</Tag>
 		<English>Pistoleer (Handgunner)</English>
 		<German>
@@ -892,28 +865,10 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_PISTOLIER_SIOUX</Tag>
-		<English>Pistoleer (Dakota Mounted Brave)</English>
-		<German>
-			<Text>Berittener Dakota-Krieger</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_PISTOLIER_SPAIN</Tag>
 		<English>Pistoleer (Caracole)</English>
 		<German>
 			<Text>Spanischer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_PISTOLIER_TUPI</Tag>
-		<English>Pistoleer (Tupi)</English>
-		<German>
-			<Text>Tupi-Pistolier</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -966,28 +921,10 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_HUSSAR_ALGONQUIN</Tag>
-		<English>Native Cavalry (Anishinabe)</English>
-		<German>
-			<Text>Leichter Anishinabe-Kavallerist</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_HUSSAR_AMERICA</Tag>
 		<English>Hussar (Light Dragoon)</English>
 		<German>
 			<Text>Amerikanischer leichter Dragoner</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_HUSSAR_APACHE</Tag>
-		<English>Native Cavalry (Redsleeves)</English>
-		<German>
-			<Text>Leichter Chiricahua-Kavallerist</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1249,15 +1186,6 @@
 		<English>Lancer (Uhlan)</English>
 		<German>
 			<Text>Ulane</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_HUSSAR_SIOUX</Tag>
-		<English>Native Cavalry (Lakota)</English>
-		<German>
-			<Text>Leichter Lakota-Kavallerist</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

@@ -249,6 +249,9 @@ void CyInfoPythonInterface2()
 		.def("getFeatureProduction", &CvBuildInfo::getFeatureProduction, "int (int i)")
 
 		.def("isFeatureRemove", &CvBuildInfo::isFeatureRemove, "bool (int i)")
+		// MOD - START - RI - Feature Build Prohibition
+		.def("isFeatureNoBuild", &CvBuildInfo::isFeatureNoBuild, "bool (int i)")
+		// MOD - END - RI - Feature Build Prohibition
 		;
 
 	python::class_<CvGoodyInfo, python::bases<CvInfoBase> >("CvGoodyInfo")

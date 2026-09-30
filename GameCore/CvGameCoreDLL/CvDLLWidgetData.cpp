@@ -3821,6 +3821,9 @@ void CvDLLWidgetData::parseContactCivHelp(CvWidgetDataStruct &widgetDataStruct, 
 		}
 		if (!((GC.altKey() || GC.ctrlKey()) && gDLL->getChtLvl() > 0))
 		{
+			// MOD - START - RI - Vassal status in scoreboard tooltip
+			GAMETEXT.getVassalInfoString(szBuffer, ePlayer);
+			// MOD - END - RI - Vassal status in scoreboard tooltip
 			GAMETEXT.getAttitudeString(szBuffer, ePlayer, eActivePlayer);
 			GAMETEXT.getWarWearinessString(szBuffer, ePlayer, eActivePlayer); // K-Mod
 

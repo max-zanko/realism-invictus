@@ -2963,15 +2963,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_MOBILE_ARABIAN</Tag>
-		<English>IFV (BMP-1 - Middle East)</English>
-		<German>
-			<Text>Mittel&#246;stlicher IFV BMP</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_MOBILE_ARABIA</Tag>
 		<English>IFV (M2 Bradley - Saudi)</English>
 		<German>
@@ -3988,33 +3979,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_IRREGULARS_ARAWAK</Tag>
-		<English>Irregulars (Taino)</English>
-		<German>
-			<Text>Taino-Partisan</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_IRREGULARS_TUPI</Tag>
-		<English>Irregulars (Tupi)</English>
-		<German>
-			<Text>Tupi-Partisan</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_IRREGULARS_PATAGONIA</Tag>
-		<English>Irregulars (Tehuelche)</English>
-		<German>
-			<Text>Tehuelche-Partisan</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_IRREGULARS_DUTCH</Tag>
 		<English>Irregulars (Schutterij)</English>
 		<German>
@@ -4069,24 +4033,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_IRREGULARS_ALGONQUIN</Tag>
-		<English>Irregulars (Montagnais Brave)</English>
-		<German>
-			<Text>Montagnais-Held</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_IRREGULARS_APACHE</Tag>
-		<English>Irregulars (Thunder Brave)</English>
-		<German>
-			<Text>Donnerheld</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_IRREGULARS_IROQUOIS</Tag>
 		<English>Irregulars (Seneca Brave)</English>
 		<German>
@@ -4100,15 +4046,6 @@
 		<English>Irregulars (Aniwaya Brave)</English>
 		<German>
 			<Text>Aniwaya-Held</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_IRREGULARS_SIOUX</Tag>
-		<English>Irregulars (Dakota Brave)</English>
-		<German>
-			<Text>Dakota-Held</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -4305,37 +4242,10 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_CONSCRIPT_ALGONQUIN</Tag>
-		<English>Conscript (Montagnais Warband)</English>
-		<German>
-			<Text>Montagnais-Kriegsbandit</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_CONSCRIPT_APACHE</Tag>
-		<English>Conscript (Chiricahua)</English>
-		<German>
-			<Text>Chiricahua</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_CONSCRIPT_IROQUOIS</Tag>
 		<English>Conscript (Tuscarora Warband)</English>
 		<German>
 			<Text>Tuscarora-Kriegsbandit</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_CONSCRIPT_SIOUX</Tag>
-		<English>Conscript (Lakota Warband)</English>
-		<German>
-			<Text>Lakota-Kriegsbandit</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

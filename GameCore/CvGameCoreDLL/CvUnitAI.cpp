@@ -2216,13 +2216,16 @@ void CvUnitAI::AI_workerMove()
 		}
 	}
 
-	if (bCanRoute)
+	// MOD - START - RI - Worker Road Restraint
+	// Filler roads moved to the very end (after airlift, boat loading and surplus-worker scrapping)
+	/*if (bCanRoute)
 	{
 		if (AI_routeTerritory())
 		{
 			return;
 		}
-	}
+	}*/
+	// MOD - END - RI - Worker Road Restraint
 
 	if (!isHuman() || (isAutomated() && GET_TEAM(getTeam()).getAtWarCount(true) == 0))
 	{
@@ -2289,6 +2292,16 @@ void CvUnitAI::AI_workerMove()
 			}
 		}
 	}
+
+	// MOD - START - RI - Worker Road Restraint
+	if (bCanRoute)
+	{
+		if (AI_routeTerritory())
+		{
+			return;
+		}
+	}
+	// MOD - END - RI - Worker Road Restraint
 
 	if (AI_retreatToCity(false, true))
 	{
@@ -22780,7 +22793,9 @@ bool CvUnitAI::AI_improveCity(CvCity* pCity)
 		FAssertMsg(pBestPlot != NULL, "BestPlot is not assigned a valid value");
 		FAssertMsg(eBestBuild != NO_BUILD, "BestBuild is not assigned a valid value");
 		FAssertMsg(eBestBuild < GC.getNumBuildInfos(), "BestBuild is assigned a corrupt value");
-		if ((plot()->getWorkingCity() != pCity) || (GC.getBuildInfo(eBestBuild).getRoute() != NO_ROUTE))
+		// MOD - START - RI - Worker Road Restraint
+		// Only lay road on the way when the build is a route itself or the trip also connects an unconnected city
+		/*if ((plot()->getWorkingCity() != pCity) || (GC.getBuildInfo(eBestBuild).getRoute() != NO_ROUTE))
 		{
 			eMission = MISSION_ROUTE_TO;
 		}
@@ -22808,8 +22823,17 @@ bool CvUnitAI::AI_improveCity(CvCity* pCity)
 					eMission = MISSION_ROUTE_TO;
 				}
 			}
+		}*/
+		if ((GC.getBuildInfo(eBestBuild).getRoute() != NO_ROUTE) || ((plot()->getWorkingCity() != pCity) && !pCity->isConnectedToCapital()))
+		{
+			eMission = MISSION_ROUTE_TO;
 		}
-		
+		else
+		{
+			eMission = MISSION_MOVE_TO;
+		}
+		// MOD - END - RI - Worker Road Restraint
+
 		eBestBuild = AI_betterPlotBuild(pBestPlot, eBestBuild);
 
 		getGroup()->pushMission(eMission, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
@@ -23144,7 +23168,16 @@ bool CvUnitAI::AI_nextCityToImprove(CvCity* pCity)
 		
 		eBestBuild = AI_betterPlotBuild(pBestPlot, eBestBuild);
 
-		getGroup()->pushMission(MISSION_ROUTE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		// MOD - START - RI - Worker Road Restraint
+		// Only lay road on the way when the target's city still needs connecting
+		//getGroup()->pushMission(MISSION_ROUTE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		MissionTypes eMission = MISSION_MOVE_TO;
+		if (pBestPlot->getWorkingCity() != NULL && !pBestPlot->getWorkingCity()->isConnectedToCapital())
+		{
+			eMission = MISSION_ROUTE_TO;
+		}
+		getGroup()->pushMission(eMission, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		// MOD - END - RI - Worker Road Restraint
 		//getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pBestPlot);
 		getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, true, false, MISSIONAI_BUILD, pBestPlot); // K-Mod
 		return true;
@@ -23360,7 +23393,10 @@ bool CvUnitAI::AI_irrigateTerritory()
 		FAssertMsg(eBestBuild != NO_BUILD, "BestBuild is not assigned a valid value");
 		FAssertMsg(eBestBuild < GC.getNumBuildInfos(), "BestBuild is assigned a corrupt value");
 
-		getGroup()->pushMission(MISSION_ROUTE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		// MOD - START - RI - Worker Road Restraint
+		//getGroup()->pushMission(MISSION_ROUTE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		// MOD - END - RI - Worker Road Restraint
 		//getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pBestPlot);
 		getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, true, false, MISSIONAI_BUILD, pBestPlot); // K-Mod
 
@@ -23853,7 +23889,10 @@ bool CvUnitAI::AI_fortTerritory(bool bCanal, bool bAirbase)
 		FAssertMsg(eBestBuild != NO_BUILD, "BestBuild is not assigned a valid value");
 		FAssertMsg(eBestBuild < GC.getNumBuildInfos(), "BestBuild is assigned a corrupt value");
 
-		getGroup()->pushMission(MISSION_ROUTE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		// MOD - START - RI - Worker Road Restraint
+		//getGroup()->pushMission(MISSION_ROUTE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+		// MOD - END - RI - Worker Road Restraint
 		//getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pBestPlot);
 		getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, true, false, MISSIONAI_BUILD, pBestPlot); // K-Mod
 
@@ -24559,7 +24598,11 @@ bool CvUnitAI::AI_routeTerritory(bool bImprovementOnly)
 						}
 						else
 						{
-							bValid = true;
+							// MOD - START - RI - Worker Road Restraint
+							// Don't carpet the territory with filler roads: only improved or resource plots qualify
+							//bValid = true;
+							bValid = (pLoopPlot->getImprovementType() != NO_IMPROVEMENT || pLoopPlot->getNonObsoleteBonusType(getTeam()) != NO_BONUS);
+							// MOD - END - RI - Worker Road Restraint
 						}
 
 						if (bValid)

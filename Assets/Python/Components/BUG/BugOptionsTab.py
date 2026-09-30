@@ -294,6 +294,31 @@ class BugOptionsTab:
 			screen.setEnabled(control, False)
 		return control
 
+	# Indent used by indentBlock so field labels line up with checkbox text. PLAIN
+	# ASCII spaces only; whole-space granularity is the ceiling for a BUG
+	# options-tab label. CONFIRMED by testing - both finer tricks fail in the
+	# CyGTabCtrl attachLabel path: a Unicode thin space (U+2009) renders as a
+	# caret/box artifact, and <font=N> markup renders LITERALLY ("<font=1>")
+	# with OR without CF_LABEL_DEFAULTSIZE. (That markup DOES work in other Civ4
+	# text - setTableText, hover text, CyGInterfaceScreen labels - just not this
+	# label widget.) Pixel-exact alignment with the checkbox isn't achievable.
+	INDENT = "     "   # 5 spaces
+
+	def indentBlock (self, screen, parent, name):
+		"""Returns a VBox indented from the parent's left edge by INDENT, so the
+		labels inside line up with checkbox text (the checkbox sits at the column
+		margin and its box supplies the matching offset). Used to indent a
+		section's fields under its header label."""
+		hbox = name + "IndHB"
+		screen.attachHBox(parent, hbox)
+		screen.setLayoutFlag(hbox, "LAYOUT_SIZE_HPREFERREDEXPANDING")
+		sp = name + "IndSp"
+		screen.attachLabel(hbox, sp, self.INDENT)
+		screen.setControlFlag(sp, "CF_LABEL_DEFAULTSIZE")
+		vbox = name + "IndVB"
+		screen.attachVBox(hbox, vbox)
+		return vbox
+
 
 	def addDropdown (self, screen, labelPanel, controlPanel, name, spacer, layout, elements, index, callback):
 		option = self.getOption(name)

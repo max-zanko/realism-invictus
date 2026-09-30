@@ -727,15 +727,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_AXIS_GENERIC</Tag>
-		<English>Improved Light Tank (PzKpfw 38(t) Ausf. G)</English>
-		<German>
-			<Text>Verbesserter LT-38</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_LATE_LIGHT_TANK_FRANCE</Tag>
 		<English>Improved Light Tank (AMX-13)</English>
 		<German>
@@ -1489,15 +1480,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_MBT_ALLIED</Tag>
-		<English>MBT (M47/48 Patton)</English>
-		<German>
-			<Text>M47/48 Patton</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_MBT_AMERICA</Tag>
 		<English>MBT (M48 Patton)</English>
 		<German>
@@ -2044,15 +2026,6 @@
 		<English>Improved MBT (M60A3)</English>
 		<German>
 			<Text>M60A3</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_IMPROVED_MBT_INCA</Tag>
-		<English>Improved MBT (Tanque Argentino Mediano)</English>
-		<German>
-			<Text>Tanque Argentino Mediano</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

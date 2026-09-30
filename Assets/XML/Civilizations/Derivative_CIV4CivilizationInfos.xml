@@ -836,6 +836,10 @@
 					<UnitType>UNIT_CLOSE_AIR_SUPPORT_BRAZIL</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
+					<UnitType>UNIT_GREAT_GENERAL_BRAZIL</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_GUNSHIP</UnitClassType>
 					<UnitType>UNIT_GUNSHIP_BRAZIL</UnitType>
 				</Unit>
@@ -1879,8 +1883,12 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+					<UnitType>UNIT_SETTLER_ISRAEL</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
-					<UnitType>UNIT_GREAT_GENERAL_MINOR</UnitType>
+					<UnitType>UNIT_GREAT_GENERAL_ISRAEL</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_GREAT_SPY</UnitClassType>
@@ -2313,7 +2321,7 @@
 			<Units>
 				<Unit>
 					<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
-					<UnitType>UNIT_GREAT_GENERAL_MINOR</UnitType>
+					<UnitType>UNIT_GREAT_GENERAL_KHMER</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_ARTIST</UnitClassType>
@@ -2490,6 +2498,10 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_GOVERNEMENT_OFFICIAL</UnitClassType>
 					<UnitType>UNIT_GOVERNEMENT_OFFICIAL_ASIAN</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+					<UnitType>UNIT_SETTLER_KHMER</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_BOMBARD</UnitClassType>
@@ -2902,10 +2914,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_PARATROOPER</UnitClassType>
 					<UnitType>UNIT_PARATROOPER_RUSSIA</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_LIGHT_TANK</UnitClassType>
-					<UnitType>UNIT_LIGHT_TANK_RUSSIA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MEDIUM_TANK</UnitClassType>
@@ -5238,7 +5246,7 @@
 			<Units>
 				<Unit>
 					<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
-					<UnitType>UNIT_GREAT_GENERAL_MINOR</UnitType>
+					<UnitType>UNIT_GREAT_GENERAL_NUBIA</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_PROPHET</UnitClassType>
@@ -6456,7 +6464,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_MODERN_ARMOR</UnitClassType>
-					<UnitType>UNIT_MODERN_ARMOR_GERMAN</UnitType>
+					<UnitType>UNIT_MODERN_ARMOR_PORTUGAL</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_ZEPPELIN</UnitClassType>
@@ -7438,6 +7446,10 @@
 			</Buildings>
 			<Units>
 				<Unit>
+					<UnitClassType>UNITCLASS_GOVERNEMENT_OFFICIAL</UnitClassType>
+					<UnitType>UNIT_GOVERNEMENT_OFFICIAL_UKRAINE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
 					<UnitType>UNIT_GREAT_GENERAL_UKRAINE</UnitType>
 				</Unit>
@@ -7711,7 +7723,7 @@
 				</Unit>					
 				<Unit>
 					<UnitClassType>UNITCLASS_ARMORED_CAR_WW1</UnitClassType>
-					<UnitType>UNIT_ARMORED_CAR_WW1_RUSSIA</UnitType>
+					<UnitType>UNIT_ARMORED_CAR_WW1_UKRAINE</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_WW1_TANK</UnitClassType>
@@ -8075,6 +8087,10 @@
 				</Building>					
 			</Buildings>
 			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_GOVERNEMENT_OFFICIAL</UnitClassType>
+					<UnitType>UNIT_GOVERNEMENT_OFFICIAL_VENICE</UnitType>
+				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_ENGINEER</UnitClassType>
 					<UnitType>UNIT_ENGINEER_VENICE</UnitType>

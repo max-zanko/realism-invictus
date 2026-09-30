@@ -2621,15 +2621,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_IMPROVED_BOMBER_POLAND</Tag>
-		<English>Strategic Jet Bomber (Tu-4)</English>
-		<German>
-			<Text>Tu-4</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_IMPROVED_BOMBER_CHINA</Tag>
 		<English>Strategic Jet Bomber (Xian H-6)</English>
 		<German>

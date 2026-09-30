@@ -71,14 +71,6 @@
 			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_AGUEYBANA</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/cacique.dds</Button>
-			<NIF>art/LeaderHeads/cacique.dds</NIF>
-			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_AHMAD_AL_MANSUR</Type>
 			<Button>Art/interface/Buttons/LeaderHeads/al-mansur_bt.dds</Button>
 			<NIF>art/LeaderHeads/al-mansur.dds</NIF>
@@ -568,14 +560,6 @@
 			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_CUNHAMBEBE</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/Cunhambebe.dds</Button>
-			<NIF>art/LeaderHeads/Cunhambebe.dds</NIF>
-			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_CYRUS</Type>
 			<Button>Art/interface/buttons/LeaderHeads/Cyrus.dds</Button>
 			<NIF>art/LeaderHeads/cyrus.dds</NIF>
@@ -880,14 +864,6 @@
 			<BackgroundKFM>art/LeaderHeads/Genghis_Khan/Genghis_Khan_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_GERONIMO</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/geronimo_apache.dds</Button>
-			<NIF>art/LeaderHeads/geronimo.dds</NIF>
-			<KFM>art/LeaderHeads/Genghis_Khan/genghis_khan.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Genghis_Khan/genghis_khan_noshader.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Genghis_Khan/Genghis_Khan_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_GOJONG</Type>
 			<Button>Art/interface/Buttons/LeaderHeads/gojong_button.dds</Button>
 			<NIF>art/LeaderHeads/gojong.dds</NIF>
@@ -902,14 +878,6 @@
 			<KFM>art/LeaderHeads/Genghis_Khan/genghis_khan.kfm</KFM>
 			<NoShaderNIF>art/LeaderHeads/Genghis_Khan/genghis_khan_noshader.nif</NoShaderNIF>
 			<BackgroundKFM>art/LeaderHeads/Genghis_Khan/Genghis_Khan_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_GUARANI_CHIEF</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/guarani_chief_bt.dds</Button>
-			<NIF>art/LeaderHeads/guarani_chief.dds</NIF>
-			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_GUIDO</Type>
@@ -953,14 +921,6 @@
 			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
 			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
 			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_HAIDA_CHIEF</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/haida_chief_bt.dds</Button>
-			<NIF>art/LeaderHeads/haida chief.dds</NIF>
-			<KFM>art/LeaderHeads/Zara Yaqob/Zara Yaqob.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Zara Yaqob/Zara_Yaqob_NONSHADER.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Zara Yaqob/Zara Yaqob_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_HAILE_SELASSIE</Type>
@@ -1587,14 +1547,6 @@
 			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_MEMBERTOU</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/Membertou.dds</Button>
-			<NIF>art/LeaderHeads/Membertou.dds</NIF>
-			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_MENELIK_II</Type>
 			<Button>Art/interface/Buttons/LeaderHeads/menelik.dds</Button>
 			<NIF>art/LeaderHeads/menelik.dds</NIF>
@@ -1827,14 +1779,6 @@
 			<BackgroundKFM>art/LeaderHeads/Tokugawa/tokugawa_BG.kfm</BackgroundKFM>
 		</LeaderheadArtInfo>
 		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_PATAGONIAN_LONKO</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/Lonco.dds</Button>
-			<NIF>art/LeaderHeads/Lonco.dds</NIF>
-			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
 			<Type>ART_DEF_LEADER_PELJIDIIN_GENDEN</Type>
 			<Button>Art/interface/Buttons/LeaderHeads/Peljidiin_bt.dds</Button>
 			<NIF>art/LeaderHeads/Peljidiin.dds</NIF>
@@ -1934,14 +1878,6 @@
 			<Type>ART_DEF_LEADER_RANGATIRA</Type>
 			<Button>Art/interface/Buttons/LeaderHeads/rangatira_maori_bt.dds</Button>
 			<NIF>art/LeaderHeads/rangatira_maori.dds</NIF>
-			<KFM>art/LeaderHeads/Hatshepsut/hatshepsut.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Hatshepsut/hatshepsut_noshader.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Hatshepsut/hatshepsut_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_RAONI</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/raoni_bt.dds</Button>
-			<NIF>art/LeaderHeads/raoni.dds</NIF>
 			<KFM>art/LeaderHeads/Hatshepsut/hatshepsut.kfm</KFM>
 			<NoShaderNIF>art/LeaderHeads/Hatshepsut/hatshepsut_noshader.nif</NoShaderNIF>
 			<BackgroundKFM>art/LeaderHeads/Hatshepsut/hatshepsut_BG.kfm</BackgroundKFM>
@@ -2070,14 +2006,6 @@
 			<Type>ART_DEF_LEADER_SIGURD_THE_CRUSADER</Type>
 			<Button>Art/interface/Buttons/LeaderHeads/msc_button_leader_viking.dds</Button>
 			<NIF>art/LeaderHeads/msc_leader_viking.dds</NIF>
-			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_SITTING_BULL</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/SittingBullBt.dds</Button>
-			<NIF>art/LeaderHeads/SittingBull.dds</NIF>
 			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
 			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
 			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
@@ -2441,22 +2369,6 @@
 			<Type>ART_DEF_LEADER_VLADIMIR_II_MONOMAKH</Type>
 			<Button>Art/interface/Buttons/LeaderHeads/msc_button_leader_kiev.dds</Button>
 			<NIF>art/LeaderHeads/msc_leader_kiev.dds</NIF>
-			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_WAR_CHIEF</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/Ekeuhnick.dds</Button>
-			<NIF>art/LeaderHeads/Ekeuhnick.dds</NIF>
-			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
-			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
-			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>
-		</LeaderheadArtInfo>
-		<LeaderheadArtInfo>
-			<Type>ART_DEF_LEADER_WAHUNSENACAWH</Type>
-			<Button>Art/interface/Buttons/LeaderHeads/wahunsenacawh_algonquin.dds</Button>
-			<NIF>art/LeaderHeads/wahunsenacawh_algonquin.dds</NIF>
 			<KFM>art/LeaderHeads/Mansa_Musa/mansa_musa.kfm</KFM>
 			<NoShaderNIF>art/LeaderHeads/Mansa_Musa/mansa_musa_noshader.nif</NoShaderNIF>
 			<BackgroundKFM>art/LeaderHeads/Mansa_Musa/Mansa_Musa_BG.kfm</BackgroundKFM>

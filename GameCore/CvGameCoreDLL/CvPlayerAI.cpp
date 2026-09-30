@@ -211,6 +211,7 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iCityTargetTimer = 0; // K-Mod
 	m_bUnitMedicsAvailable = false; // MOD - RI
 	m_iBestCityDefenderCombat = 0; // MOD - RI
+	AI_clearHireOffers(); // MOD - RI - Hired War Offers
 	// MOD - RI: city attack capability memo
 	m_iCityAttackCapableCacheTurn = -1;
 	m_aiBestCityAttackValueCache.clear();
@@ -3074,15 +3075,18 @@ CvPlayerAI::CvFoundSettings::CvFoundSettings(const CvPlayerAI& kPlayer, bool bSt
 				// MOD - END - K-Mod Bugfix
 			}
 		}
-		// seafaring test for unique unit and unique building
-		if ((kPlayer.getCivilizationType() == 3) || (kPlayer.getCivilizationType() == 11) || (kPlayer.getCivilizationType() == 19) || (kPlayer.getCivilizationType() == 29))
+		// MOD - START - RI - Civ Seafaring Flags
+		// seafaring test for unique unit and unique building - was hardcoded civ indices, now XML flags
+		const CvCivilizationInfo& kSeaCivInfo = GC.getCivilizationInfo(kPlayer.getCivilizationType());
+		if (kSeaCivInfo.isAISeafaringUniques())
 			bSeafaringImpr = true;
 		if (kPlayer.getCoastalTradeRoutes() > 0)
 			bSeafaring = true;
-		if ((kPlayer.getCivilizationType() == 3) || (kPlayer.getCivilizationType() == 6) || (kPlayer.getCivilizationType() == 9) || (kPlayer.getCivilizationType() == 29) || (kPlayer.getCivilizationType() == 63) || (kPlayer.getCivilizationType() == 64) || (kPlayer.getCivilizationType() == 69))
+		if (kSeaCivInfo.isAISeafaring())
 		{
 			bSeafaring = true;
 		}
+		// MOD - END - RI - Civ Seafaring Flags
 		// culture building process
 		if (!bEasyCulture)
 		{
@@ -5222,7 +5226,7 @@ bool CvPlayerAI::AI_isFinancialTrouble() const
 }
 
 // This function has been heavily edited for K-Mod
-int CvPlayerAI::AI_goldTarget(bool bUpgradeBudgetOnly) const
+int CvPlayerAI::AI_goldTarget(bool bUpgradeBudgetOnly, bool bStockVanilla) const // MOD - RI - AI Gold Reserve (bStockVanilla)
 {
 	int iGold = 0;
 
@@ -5278,11 +5282,27 @@ int CvPlayerAI::AI_goldTarget(bool bUpgradeBudgetOnly) const
 			// At realism speed with 310 ResearchPercent, this is 1 gold every 6.2 turns.
 			// Revenue and cost increase throughout the game, and so should the stockpile, but this game turns code is dubious.
 			iStockPile += 100*GC.getGameINLINE().getElapsedGameTurns() / (2*GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getResearchPercent());
+			// MOD - START - RI - AI Gold Reserve
+			// Keep more cash on hand (so there is something to trade and give), and let gold flavour weigh more.
+			// bStockVanilla gives the K-Mod stockpile, for uses that should not scale with this (tribute demands).
+			/* original K-Mod code
 			if (AI_getFlavorValue(FLAVOR_GOLD) > 0)
 			{
 				iStockPile *= 10 + AI_getFlavorValue(FLAVOR_GOLD);
 				iStockPile /= 8;
+			} */
+			if (!bStockVanilla)
+			{
+				iStockPile *= GC.getDefineINT("AI_GOLD_STOCKPILE_PERCENT");
+				iStockPile /= 100;
 			}
+			if (AI_getFlavorValue(FLAVOR_GOLD) > 0)
+			{
+				// K-Mod's multiplier is (10 + flavour) / 8, i.e. a bonus of (2 + flavour) / 8; scale that bonus
+				const int iFlavorPercent = bStockVanilla ? 100 : GC.getDefineINT("AI_GOLD_FLAVOR_STOCKPILE_PERCENT");
+				iStockPile += (iStockPile * (2 + AI_getFlavorValue(FLAVOR_GOLD)) * iFlavorPercent) / 800;
+			}
+			// MOD - END - RI - AI Gold Reserve
 			// note: currently the highest flavor_gold is 5.
 			iGold += iStockPile;
 		}
@@ -10459,6 +10479,8 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 		}
 		// K-Mod end
 
+		bool bAskHelp = false; // MOD - RI - AI Gold Gifts
+
 		if (kOurTeam.isVassal(GET_PLAYER(ePlayer).getTeam()) && CvDeal::isVassalTributeDeal(pOurList))
 		{
 			if (AI_getAttitude(ePlayer, false) <= GC.getLeaderHeadInfo(getPersonalityType()).getVassalRefuseAttitudeThreshold()
@@ -10487,6 +10509,8 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 			{
 				return false;
 			}
+
+			bAskHelp = (iChange > -1); // MOD - RI - AI Gold Gifts (new requests only, not re-checks of existing gift deals)
 		}
 
 		int iThreshold = (kOurTeam.AI_getHasMetCounter(GET_PLAYER(ePlayer).getTeam()) + 50);
@@ -10500,6 +10524,15 @@ bool CvPlayerAI::AI_considerOffer(PlayerTypes ePlayer, const CLinkList<TradeData
 
 		iThreshold *= (GET_TEAM(GET_PLAYER(ePlayer).getTeam()).getPower(false) + 100);
 		iThreshold /= (kOurTeam.getPower(false) + 100);
+
+		// MOD - START - RI - AI Gold Gifts
+		// Asking for (or demanding) gifts is heavily nerfed now that AIs give gold of their own accord
+		if (bAskHelp)
+		{
+			iThreshold *= GC.getDefineINT("AI_ASK_HELP_THRESHOLD_PERCENT");
+			iThreshold /= 100;
+		}
+		// MOD - END - RI - AI Gold Gifts
 
 		iThreshold -= GET_PLAYER(ePlayer).AI_getPeacetimeGrantValue(getID());
 
@@ -12805,6 +12838,206 @@ DenialTypes CvPlayerAI::AI_stopTradingTrade(TeamTypes eTradeTeam, PlayerTypes eP
 
 	return NO_DENIAL;
 }
+
+
+// MOD - START - RI - Hired War Offers
+bool CvPlayerAI::AI_isHireOffer(PlayerTypes eSeller, TradeableItems eItem, TeamTypes eTarget) const
+{
+	FAssert(eSeller >= 0 && eSeller < MAX_PLAYERS);
+	FAssert(eTarget != NO_TEAM);
+
+	switch (eItem)
+	{
+	case TRADE_WAR:
+		return (m_aeHireWarOffer[eSeller] == eTarget);
+	case TRADE_EMBARGO:
+		return (m_aeHireEmbargoOffer[eSeller] == eTarget);
+	default:
+		return false;
+	}
+}
+
+
+void CvPlayerAI::AI_setHireOffer(PlayerTypes eSeller, TradeableItems eItem, TeamTypes eTarget)
+{
+	FAssert(eSeller >= 0 && eSeller < MAX_PLAYERS);
+
+	switch (eItem)
+	{
+	case TRADE_WAR:
+		m_aeHireWarOffer[eSeller] = eTarget;
+		break;
+	case TRADE_EMBARGO:
+		m_aeHireEmbargoOffer[eSeller] = eTarget;
+		break;
+	default:
+		FAssertMsg(false, "AI_setHireOffer only handles TRADE_WAR and TRADE_EMBARGO");
+		break;
+	}
+}
+
+
+void CvPlayerAI::AI_clearHireOffers()
+{
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		m_aeHireWarOffer[iI] = NO_TEAM;
+		m_aeHireEmbargoOffer[iI] = NO_TEAM;
+	}
+}
+
+
+// Payment for hiring eSeller to declare war on / embargo eTarget: up to two techs that eTarget lacks,
+// balanced with gold either way. Fills ourList (what we give) and theirList (the hire item plus any gold
+// they give back). Returns false if we can't cover more than 3/4 of the price.
+// Moved out of AI_doDiplo's war trade block so AI hires and offers to humans share it.
+bool CvPlayerAI::AI_buildHirePayment(PlayerTypes eSeller, TradeableItems eItem, TeamTypes eTarget, CLinkList<TradeData>& ourList, CLinkList<TradeData>& theirList) const
+{
+	FAssert(eItem == TRADE_WAR || eItem == TRADE_EMBARGO);
+
+	const bool bDoTechTrade = !GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRADING);
+	const int iGoldValuePercent = AI_goldTradeValuePercent();
+	const TeamTypes eSellerTeam = GET_PLAYER(eSeller).getTeam();
+	TradeData item;
+
+	int iOurValue = (eItem == TRADE_WAR) ? GET_TEAM(getTeam()).AI_declareWarTradeVal(eTarget, eSellerTeam) : AI_stopTradingTradeVal(eTarget, eSeller);
+	int iTheirValue = 0;
+	TechTypes eBestGiveTech = NO_TECH;
+	TechTypes eBestGiveTech2 = NO_TECH;
+
+	if (bDoTechTrade)
+	{
+		int iBestValue = 0;
+
+		for (int iJ = 0; iJ < GC.getNumTechInfos(); iJ++)
+		{
+			setTradeItem(&item, TRADE_TECHNOLOGIES, iJ);
+
+			if (canTradeItem(eSeller, item, true))
+			{
+				int iValue = (1 + GC.getGameINLINE().getSorenRandNum(100, "AI Tech Trading #2"));
+
+				iValue *= GET_TEAM(eTarget).getResearchLeft((TechTypes)iJ);
+
+				if (iValue > iBestValue)
+				{
+					iBestValue = iValue;
+					eBestGiveTech = ((TechTypes)iJ);
+				}
+			}
+		}
+
+		if (eBestGiveTech != NO_TECH)
+		{
+			iTheirValue = GET_TEAM(eSellerTeam).AI_techTradeVal(eBestGiveTech, getTeam());
+		}
+
+		if ((iTheirValue < iOurValue) && (eBestGiveTech != NO_TECH))
+		{
+			int iBestValue2 = 0;
+
+			for (int iJ = 0; iJ < GC.getNumTechInfos(); iJ++)
+			{
+				if (iJ != eBestGiveTech)
+				{
+					setTradeItem(&item, TRADE_TECHNOLOGIES, iJ);
+
+					if (canTradeItem(eSeller, item, true))
+					{
+						int iValue = (1 + GC.getGameINLINE().getSorenRandNum(100, "AI Tech Trading #2"));
+
+						iValue *= GET_TEAM(eTarget).getResearchLeft((TechTypes)iJ);
+
+						// bugfix: was compared against iBestValue (the first tech's score), so the second tech was
+						// rarely taken, and then it was the last qualifying tech rather than the best one
+						if (iValue > iBestValue2)
+						{
+							iBestValue2 = iValue;
+							eBestGiveTech2 = ((TechTypes)iJ);
+						}
+					}
+				}
+			}
+
+			if (eBestGiveTech2 != NO_TECH)
+			{
+				iTheirValue += GET_TEAM(eSellerTeam).AI_techTradeVal(eBestGiveTech2, getTeam());
+			}
+		}
+	}
+
+	int iReceiveGold = 0;
+	int iGiveGold = 0;
+
+	if (iTheirValue > iOurValue)
+	{
+		int iGold = std::min(((iTheirValue - iOurValue) * 100) / iGoldValuePercent, GET_PLAYER(eSeller).AI_maxGoldTrade(getID()));
+
+		if (iGold > 0)
+		{
+			setTradeItem(&item, TRADE_GOLD, iGold);
+
+			if (GET_PLAYER(eSeller).canTradeItem(getID(), item, true))
+			{
+				iReceiveGold = iGold;
+				iOurValue += (iGold * iGoldValuePercent) / 100;
+			}
+		}
+	}
+	else if (iOurValue > iTheirValue)
+	{
+		int iGold = std::min(((iOurValue - iTheirValue) * 100) / iGoldValuePercent, AI_maxGoldTrade(eSeller));
+
+		if (iGold > 0)
+		{
+			setTradeItem(&item, TRADE_GOLD, iGold);
+
+			if (canTradeItem(eSeller, item, true))
+			{
+				iGiveGold = iGold;
+				iTheirValue += (iGold * iGoldValuePercent) / 100;
+			}
+		}
+	}
+
+	if (iTheirValue <= (iOurValue * 3 / 4))
+	{
+		return false;
+	}
+
+	ourList.clear();
+	theirList.clear();
+
+	if (eBestGiveTech != NO_TECH)
+	{
+		setTradeItem(&item, TRADE_TECHNOLOGIES, eBestGiveTech);
+		ourList.insertAtEnd(item);
+	}
+
+	if (eBestGiveTech2 != NO_TECH)
+	{
+		setTradeItem(&item, TRADE_TECHNOLOGIES, eBestGiveTech2);
+		ourList.insertAtEnd(item);
+	}
+
+	setTradeItem(&item, eItem, eTarget);
+	theirList.insertAtEnd(item);
+
+	if (iGiveGold != 0)
+	{
+		setTradeItem(&item, TRADE_GOLD, iGiveGold);
+		ourList.insertAtEnd(item);
+	}
+
+	if (iReceiveGold != 0)
+	{
+		setTradeItem(&item, TRADE_GOLD, iReceiveGold);
+		theirList.insertAtEnd(item);
+	}
+
+	return true;
+}
+// MOD - END - RI - Hired War Offers
 
 
 int CvPlayerAI::AI_civicTradeVal(CivicTypes eCivic, PlayerTypes ePlayer) const
@@ -19205,8 +19438,10 @@ for (int iMission = 0; iMission < GC.getNumEspionageMissionInfos(); ++iMission)
 for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
 {
 	CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iTeam);
+	// MOD - RI - Espionage minimum spread: vassals may spend on their master (they lack the master's free
+	// research/demographics visibility); only our own vassals are skipped. Was also !kTeam.isVassal(iTeam).
 	if (kLoopTeam.isAlive() && iTeam != getTeam() && kTeam.isHasMet((TeamTypes)iTeam) &&
-		!kLoopTeam.isVassal(getTeam()) && !kTeam.isVassal((TeamTypes)iTeam))
+		!kLoopTeam.isVassal(getTeam()))
 	{
 		int iTheirEspPoints = kLoopTeam.getEspionagePointsAgainstTeam(getTeam());
 		int iOurEspPoints = kTeam.getEspionagePointsAgainstTeam((TeamTypes)iTeam);
@@ -19455,8 +19690,9 @@ void CvPlayerAI::AI_getEspionageWeights(std::vector<int>& aiWeight)
 	{
 		for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
 		{
+			// MOD - RI - Espionage minimum spread: master no longer exempt (was also !kTeam.isVassal(iTeam))
 			if (iTeam != getTeam() && GET_TEAM((TeamTypes)iTeam).isAlive() && kTeam.isHasMet((TeamTypes)iTeam) &&
-				!GET_TEAM((TeamTypes)iTeam).isVassal(getTeam()) && !kTeam.isVassal((TeamTypes)iTeam))
+				!GET_TEAM((TeamTypes)iTeam).isVassal(getTeam()))
 			{
 				aiWeight[iTeam] = std::max(aiWeight[iTeam], iMinWeight);
 			}
@@ -19950,6 +20186,11 @@ void CvPlayerAI::AI_doDiplo()
 	FAssert(!isHuman());
 	FAssert(!isMinorCiv());
 	FAssert(!isBarbarian());
+
+	// MOD - START - RI - Hired War Offers
+	// Offers made last turn have had a full human turn to be answered; close them.
+	AI_clearHireOffers();
+	// MOD - END - RI - Hired War Offers
 
 	// allow python to handle it
 	if (GC.getUSE_AI_DO_DIPLO_CALLBACK()) // K-Mod. block unused python callbacks
@@ -20561,6 +20802,11 @@ void CvPlayerAI::AI_doDiplo()
 										// MOD - END - Favorite Religion
 									}
 
+									// MOD - START - RI - Hired War Offers
+									// Humans used to get a demand to join our war / stop trading with our worst enemy, with a
+									// relations penalty for refusing. Instead, offer to pay them the way we hire other AIs (the
+									// war trade block further down); rejecting an offer costs nothing. The offer is recorded so
+									// canTradeItem lets the human sell the item for as long as it is open.
 									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()))
 									{
 										if ((AI_getMemoryCount(((PlayerTypes)iI), MEMORY_DECLARED_WAR) == 0) && (AI_getMemoryCount(((PlayerTypes)iI), MEMORY_HIRED_WAR_ALLY) == 0))
@@ -20572,17 +20818,21 @@ void CvPlayerAI::AI_doDiplo()
 													iBestValue = 0;
 													eBestTeam = NO_TEAM;
 
+													// same target choice as when hiring an AI
 													for (iJ = 0; iJ < MAX_CIV_TEAMS; iJ++)
 													{
 														if (GET_TEAM((TeamTypes)iJ).isAlive())
 														{
 															if (atWar(((TeamTypes)iJ), getTeam()) && !atWar(((TeamTypes)iJ), GET_PLAYER((PlayerTypes)iI).getTeam()))
 															{
-																if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasMet((TeamTypes)iJ))
+																if (GET_TEAM((TeamTypes)iJ).getAtWarCount(true) < std::max(2, (GC.getGameINLINE().countCivTeamsAlive() / 2)))
 																{
-																	if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).canDeclareWar((TeamTypes)iJ))
+																	if (GET_PLAYER((PlayerTypes)iI).canSellHireItem(getID(), TRADE_WAR, (TeamTypes)iJ))
 																	{
-																		iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "AI Joining War"));
+																		iValue = (1 + GC.getGameINLINE().getSorenRandNum(1000, "AI Declare War Trading"));
+
+																		iValue *= (101 + GET_TEAM((TeamTypes)iJ).AI_getAttitudeWeight(getTeam()));
+																		iValue /= 100;
 
 																		if (iValue > iBestValue)
 																		{
@@ -20599,14 +20849,19 @@ void CvPlayerAI::AI_doDiplo()
 													{
 														if (!(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
 														{
-															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_JOIN_WAR, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_JOIN_WAR));
-															pDiplo = new CvDiploParameters(getID());
-															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_JOIN_WAR"), GET_PLAYER(GET_TEAM(eBestTeam).getLeaderID()).getCivilizationAdjectiveKey());
-															pDiplo->setAIContact(true);
-															pDiplo->setData(eBestTeam);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
-															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
+															if (AI_buildHirePayment(((PlayerTypes)iI), TRADE_WAR, eBestTeam, ourList, theirList))
+															{
+																AI_changeContactTimer(((PlayerTypes)iI), CONTACT_JOIN_WAR, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_JOIN_WAR));
+																AI_setHireOffer(((PlayerTypes)iI), TRADE_WAR, eBestTeam);
+																pDiplo = new CvDiploParameters(getID());
+																FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
+																pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_DEAL"));
+																pDiplo->setAIContact(true);
+																pDiplo->setOurOfferList(theirList);
+																pDiplo->setTheirOfferList(ourList);
+																gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
+															}
 														}
 													}
 												}
@@ -20622,29 +20877,103 @@ void CvPlayerAI::AI_doDiplo()
 											{
 												eBestTeam = GET_TEAM(getTeam()).AI_getWorstEnemy();
 
-												if ((eBestTeam != NO_TEAM) && GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasMet(eBestTeam) && !GET_TEAM(eBestTeam).isVassal(GET_PLAYER((PlayerTypes)iI).getTeam()))
+												if ((eBestTeam != NO_TEAM) && !GET_TEAM(eBestTeam).isVassal(GET_PLAYER((PlayerTypes)iI).getTeam()))
 												{
-													if (GET_PLAYER((PlayerTypes)iI).canStopTradingWithTeam(eBestTeam))
+													if (GET_PLAYER((PlayerTypes)iI).canSellHireItem(getID(), TRADE_EMBARGO, eBestTeam))
 													{
 														FAssert(!atWar(GET_PLAYER((PlayerTypes)iI).getTeam(), eBestTeam));
 														FAssert(GET_PLAYER((PlayerTypes)iI).getTeam() != eBestTeam);
 
 														if (!(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
 														{
-															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_STOP_TRADING, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_STOP_TRADING));
-															pDiplo = new CvDiploParameters(getID());
-															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_STOP_TRADING"), GET_PLAYER(GET_TEAM(eBestTeam).getLeaderID()).getCivilizationAdjectiveKey());
-															pDiplo->setAIContact(true);
-															pDiplo->setData(eBestTeam);
-															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
-															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
+															if (AI_buildHirePayment(((PlayerTypes)iI), TRADE_EMBARGO, eBestTeam, ourList, theirList))
+															{
+																AI_changeContactTimer(((PlayerTypes)iI), CONTACT_STOP_TRADING, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_STOP_TRADING));
+																AI_setHireOffer(((PlayerTypes)iI), TRADE_EMBARGO, eBestTeam);
+																pDiplo = new CvDiploParameters(getID());
+																FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
+																pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_DEAL"));
+																pDiplo->setAIContact(true);
+																pDiplo->setOurOfferList(theirList);
+																pDiplo->setTheirOfferList(ourList);
+																gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+																abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
+															}
 														}
 													}
 												}
 											}
 										}
 									}
+									// MOD - END - RI - Hired War Offers
+
+									// MOD - START - RI - AI Gold Gifts
+									// Gifts of gold, to humans and AIs alike: a share of our treasury, as long as we keep a floor of our reserve
+									// target. Three reasons, each its own roll against the give-help contact chance: the recipient is at war with
+									// our worst enemy (much better odds); we like them; we fear them (they are much stronger). Same size in every case.
+									if ((GET_TEAM(getTeam()).getLeaderID() == getID()) && (AI_getContactTimer(((PlayerTypes)iI), CONTACT_GIVE_HELP) == 0))
+									{
+										const TeamTypes eGiftTeam = GET_PLAYER((PlayerTypes)iI).getTeam();
+										const int iGiftSpare = getGold() - (AI_goldTarget() * GC.getDefineINT("AI_GIFT_MIN_TARGET_PERCENT")) / 100;
+
+										if ((iGiftSpare > 0) && !AI_isFinancialTrouble() && (GET_TEAM(getTeam()).AI_getWarPlan(eGiftTeam) == NO_WARPLAN)
+											&& (!GET_PLAYER((PlayerTypes)iI).isHuman() || !(abContacted[eGiftTeam])))
+										{
+											const int iGiftRand = GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_GIVE_HELP);
+											const TeamTypes eWorstEnemy = GET_TEAM(getTeam()).AI_getWorstEnemy();
+											bool bGift = false;
+
+											if ((eWorstEnemy != NO_TEAM) && (eWorstEnemy != eGiftTeam) && atWar(eGiftTeam, eWorstEnemy)
+												&& (GC.getGameINLINE().getSorenRandNum(std::max(1, iGiftRand / std::max(1, GC.getDefineINT("AI_GIFT_COMMON_ENEMY_RAND_DIVISOR"))), "AI Gift Common Enemy") == 0))
+											{
+												bGift = true;
+											}
+											else if ((AI_getAttitude((PlayerTypes)iI) > GC.getLeaderHeadInfo(getPersonalityType()).getNoGiveHelpAttitudeThreshold())
+												&& (GC.getGameINLINE().getSorenRandNum(std::max(1, iGiftRand), "AI Gift Friendship") == 0))
+											{
+												bGift = true;
+											}
+											else if ((GET_TEAM(eGiftTeam).getPower(true) * 100 >= GET_TEAM(getTeam()).getPower(true) * GC.getDefineINT("AI_GIFT_FEAR_POWER_PERCENT"))
+												&& (GC.getGameINLINE().getSorenRandNum(std::max(1, iGiftRand), "AI Gift Fear") == 0))
+											{
+												bGift = true;
+											}
+
+											if (bGift)
+											{
+												int iGiftGold = std::min((getGold() * GC.getDefineINT("AI_GIFT_GOLD_PERCENT")) / 100, iGiftSpare);
+												iGiftGold = std::min(iGiftGold, AI_maxGoldTrade((PlayerTypes)iI));
+												iGiftGold -= (iGiftGold % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
+												setTradeItem(&item, TRADE_GOLD, iGiftGold);
+												if ((iGiftGold >= GC.getDefineINT("AI_GIFT_GOLD_MIN")) && canTradeItem(((PlayerTypes)iI), item, true))
+												{
+													ourList.clear();
+													theirList.clear();
+													ourList.insertAtEnd(item);
+
+													AI_changeContactTimer(((PlayerTypes)iI), CONTACT_GIVE_HELP, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_GIVE_HELP));
+
+													if (GET_PLAYER((PlayerTypes)iI).isHuman())
+													{
+														pDiplo = new CvDiploParameters(getID());
+														FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
+														pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
+														pDiplo->setAIContact(true);
+														pDiplo->setTheirOfferList(ourList);
+														gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
+														abContacted[eGiftTeam] = true;
+													}
+													else
+													{
+														GC.getGameINLINE().implementDeal(getID(), ((PlayerTypes)iI), &ourList, &theirList);
+														// the recipient remembers the gift (humans have no attitudes to adjust)
+														GET_PLAYER((PlayerTypes)iI).AI_changeMemoryCount(getID(), MEMORY_GIVE_HELP, 1);
+													}
+												}
+											}
+										}
+									}
+									// MOD - END - RI - AI Gold Gifts
 
 									// MOD - START - Disabled Tech Trading Efficiency (Ungomma)
 									//if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()))
@@ -20806,7 +21135,11 @@ void CvPlayerAI::AI_doDiplo()
 													{
 														if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_DEMAND_TRIBUTE), "AI Diplo Demand Tribute") == 0)
 														{
-															iReceiveGold = std::min(std::max(0, (GET_PLAYER((PlayerTypes)iI).getGold() - 50)), GET_PLAYER((PlayerTypes)iI).AI_goldTarget());
+															// MOD - START - RI - AI Gold Reserve
+															// tribute stays at its old size: cap by the unscaled (K-Mod) reserve
+															//iReceiveGold = std::min(std::max(0, (GET_PLAYER((PlayerTypes)iI).getGold() - 50)), GET_PLAYER((PlayerTypes)iI).AI_goldTarget());
+															iReceiveGold = std::min(std::max(0, (GET_PLAYER((PlayerTypes)iI).getGold() - 50)), GET_PLAYER((PlayerTypes)iI).AI_goldTarget(false, true));
+															// MOD - END - RI - AI Gold Reserve
 
 															iReceiveGold -= (iReceiveGold % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
 
@@ -21431,7 +21764,11 @@ void CvPlayerAI::AI_doDiplo()
 										}
 									}
 
-									if (!(GET_PLAYER((PlayerTypes)iI).isHuman()) || !(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
+									// MOD - START - RI - Hired War Offers
+									// Humans are offered war hires separately (above), with their own contact timer
+									//if (!(GET_PLAYER((PlayerTypes)iI).isHuman()) || !(abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()]))
+									if (!(GET_PLAYER((PlayerTypes)iI).isHuman()))
+									// MOD - END - RI - Hired War Offers
 									{
 										int iDeclareWarTradeRand = GC.getLeaderHeadInfo(getPersonalityType()).getDeclareWarTradeRand();
 										int iMinAtWarCounter = MAX_INT;
@@ -21500,153 +21837,13 @@ void CvPlayerAI::AI_doDiplo()
 
 											if (eBestTeam != NO_TEAM)
 											{
-												iBestValue = 0;
-												eBestGiveTech = NO_TECH;
-
-												// MOD - START - Disabled Tech Trading Efficiency (Ungomma)
-												TechTypes eBestGiveTech2;
-
-												iOurValue = GET_TEAM(getTeam()).AI_declareWarTradeVal(eBestTeam, GET_PLAYER((PlayerTypes)iI).getTeam());
-
-												if (bDoTechTrade)
+												// MOD - START - RI - Hired War Offers
+												// payment (techs / gold) moved to AI_buildHirePayment, shared with the offers to humans above
+												if (AI_buildHirePayment(((PlayerTypes)iI), TRADE_WAR, eBestTeam, ourList, theirList))
 												{
-													// MOD - END - Disabled Tech Trading Efficiency (Ungomma)
-													for (iJ = 0; iJ < GC.getNumTechInfos(); iJ++)
-													{
-														setTradeItem(&item, TRADE_TECHNOLOGIES, iJ);
-
-														if (canTradeItem(((PlayerTypes)iI), item, true))
-														{
-															iValue = (1 + GC.getGameINLINE().getSorenRandNum(100, "AI Tech Trading #2"));
-															
-															iValue *= GET_TEAM(eBestTeam).getResearchLeft((TechTypes)iJ);
-
-															if (iValue > iBestValue)
-															{
-																iBestValue = iValue;
-																eBestGiveTech = ((TechTypes)iJ);
-															}
-														}
-													}
-
-													//iOurValue = GET_TEAM(getTeam()).AI_declareWarTradeVal(eBestTeam, GET_PLAYER((PlayerTypes)iI).getTeam());
-													if (eBestGiveTech != NO_TECH)
-													{
-														iTheirValue = GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).AI_techTradeVal(eBestGiveTech, getTeam());
-													}
-													else
-													{
-														iTheirValue = 0;
-													}
-
-													int iBestValue2 = 0;
-													eBestGiveTech2 = NO_TECH;
-													
-													if ((iTheirValue < iOurValue) && (eBestGiveTech != NO_TECH))
-													{
-														for (iJ = 0; iJ < GC.getNumTechInfos(); iJ++)
-														{
-															if (iJ != eBestGiveTech)
-															{
-																setTradeItem(&item, TRADE_TECHNOLOGIES, iJ);
-
-																if (canTradeItem(((PlayerTypes)iI), item, true))
-																{
-																	iValue = (1 + GC.getGameINLINE().getSorenRandNum(100, "AI Tech Trading #2"));
-																	
-																	iValue *= GET_TEAM(eBestTeam).getResearchLeft((TechTypes)iJ);
-
-																	if (iValue > iBestValue)
-																	{
-																		iBestValue2 = iValue;
-																		eBestGiveTech2 = ((TechTypes)iJ);
-																	}
-																}
-															}
-														}
-														
-														if (eBestGiveTech2 != NO_TECH)
-														{
-															iTheirValue += GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).AI_techTradeVal(eBestGiveTech2, getTeam());
-														}
-													}
-												// MOD - START - Disabled Tech Trading Efficiency (Ungomma)
-												}
-												else
-												{
-													iTheirValue = 0;
-												}
-												// MOD - END - Disabled Tech Trading Efficiency (Ungomma)
-
-												iReceiveGold = 0;
-												iGiveGold = 0;
-
-												if (iTheirValue > iOurValue)
-												{
-													iGold = std::min(((iTheirValue - iOurValue) * 100) / iGoldValuePercent, GET_PLAYER((PlayerTypes)iI).AI_maxGoldTrade(getID()));
-
-													if (iGold > 0)
-													{
-														setTradeItem(&item, TRADE_GOLD, iGold);
-
-														if (GET_PLAYER((PlayerTypes)iI).canTradeItem(getID(), item, true))
-														{
-															iReceiveGold = iGold;
-															iOurValue += (iGold * iGoldValuePercent) / 100;
-														}
-													}
-												}
-												else if (iOurValue > iTheirValue)
-												{
-													iGold = std::min(((iOurValue - iTheirValue) * 100) / iGoldValuePercent, AI_maxGoldTrade((PlayerTypes)iI));
-
-													if (iGold > 0)
-													{
-														setTradeItem(&item, TRADE_GOLD, iGold);
-
-														if (canTradeItem(((PlayerTypes)iI), item, true))
-														{
-															iGiveGold = iGold;
-															iTheirValue += (iGold * iGoldValuePercent) / 100;
-														}
-													}
-												}
-
-												if (iTheirValue > (iOurValue * 3 / 4))
-												{
-													ourList.clear();
-													theirList.clear();
-													if (bDoTechTrade)
-													{
-														if (eBestGiveTech != NO_TECH)
-														{
-															setTradeItem(&item, TRADE_TECHNOLOGIES, eBestGiveTech);
-															ourList.insertAtEnd(item);
-														}
-														
-														if (eBestGiveTech2 != NO_TECH)
-														{
-															setTradeItem(&item, TRADE_TECHNOLOGIES, eBestGiveTech2);
-															ourList.insertAtEnd(item);
-														}
-													}
-													setTradeItem(&item, TRADE_WAR, eBestTeam);
-													theirList.insertAtEnd(item);
-
-													if (iGiveGold != 0)
-													{
-														setTradeItem(&item, TRADE_GOLD, iGiveGold);
-														ourList.insertAtEnd(item);
-													}
-
-													if (iReceiveGold != 0)
-													{
-														setTradeItem(&item, TRADE_GOLD, iReceiveGold);
-														theirList.insertAtEnd(item);
-													}
-
 													GC.getGameINLINE().implementDeal(getID(), ((PlayerTypes)iI), &ourList, &theirList);
 												}
+												// MOD - END - RI - Hired War Offers
 											}
 										}
 									}
@@ -21658,6 +21855,7 @@ void CvPlayerAI::AI_doDiplo()
 			}
 		}
 	}
+
 }
 
 
@@ -21786,6 +21984,10 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 	// MOD - START - RI - Fort Assault Restraint
 	pStream->Read(&m_bCanAssaultForts);
 	// MOD - END - RI - Fort Assault Restraint
+	// MOD - START - RI - Hired War Offers
+	pStream->Read(MAX_PLAYERS, (int*)m_aeHireWarOffer);
+	pStream->Read(MAX_PLAYERS, (int*)m_aeHireEmbargoOffer);
+	// MOD - END - RI - Hired War Offers
 }
 
 
@@ -21901,6 +22103,10 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	// MOD - START - RI - Fort Assault Restraint
 	pStream->Write(m_bCanAssaultForts);
 	// MOD - END - RI - Fort Assault Restraint
+	// MOD - START - RI - Hired War Offers
+	pStream->Write(MAX_PLAYERS, (int*)m_aeHireWarOffer);
+	pStream->Write(MAX_PLAYERS, (int*)m_aeHireEmbargoOffer);
+	// MOD - END - RI - Hired War Offers
 }
 
 // (K-Mod note: this should be roughly in units of commerce.)

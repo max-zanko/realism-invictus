@@ -726,20 +726,6 @@ Recommended Use: On par with both its contemporary infantry and even Pikemen, th
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_HUSSAR_APACHE_STRATEGY</Tag>
-		<English>[NEWLINE]Role: Mounted, Flanking
-Category: Charge Mounted Unit
-Strong Against: Recon, Charge Mounted, Melee
-Weak Against: City defenders
-Recommended Use: On par with both its contemporary infantry and even Pikemen, the Hussar is quite fast and lacks any particular counter, making it a very versatile unit for numerous purposes. 
-
-[COLOR_UNIT_TEXT]Redsleeves[COLOR_REVERT] can be devastating opponents. They receive a strong bonus against both heavy and light cavalries.</English>
-		<French> Not translated. </French>
-		<German> Not translated. </German>
-		<Italian> Not translated. </Italian>
-		<Spanish> Not translated. </Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_LEVY_STRATEGY</Tag>
 		<English>[NEWLINE]Role: Unit Scales Individually (Irregulars)
 Category: Melee Unit
@@ -790,14 +776,6 @@ Weak Against: Late sailing ship units
 Recommended Use: The East Indiaman is a powerful transport which is both cheap and capable of a good degree of its own protection. Because Unique Units have lower production costs, it could be recommended to use the unit for combat purposes as well, as they can be cheaply replaced and incur no scaling unit costs.
 
 This impressive naval unit (the Dutch replacement for the [COLOR_UNIT_TEXT]Merchantman[COLOR_REVERT]) is the most powerful transport ship available until the introduction of the Paddlewheler.</English>
-		<French> Not translated. </French>
-		<German> Not translated. </German>
-		<Italian> Not translated. </Italian>
-		<Spanish> Not translated. </Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_STRATEGY</Tag>
-		<English>The [COLOR_UNIT_TEXT]Forager[COLOR_REVERT] is the most primitive worker. He can only build the Hunter and Gatherer Camps.</English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>
@@ -2469,19 +2447,6 @@ The [COLOR_UNIT_TEXT]Mysorean Rocket[COLOR_REVERT] is a powerful Dravidian Natio
 		<Spanish> Not translated. </Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_APACHE_RAIDERS_STRATEGY</Tag>
-		<English>[NEWLINE]Role: National Unit
-Category: Recon Unit 
-Strong Against: Melee (overwhelmingly), Archery (overwhelmingly), Gunpowder, Siege, units defending in rough terrain
-Weak Against: City defenders
-
-The [COLOR_UNIT_TEXT]Apache Raiders[COLOR_REVERT] is a powerful Apache National Unit. It can quickly be built thanks to food production and receives for free the promos "Camouflage" and "Drill II". </English>
-		<French> Not translated. </French>
-		<German> Not translated. </German>
-		<Italian> Not translated. </Italian>
-		<Spanish> Not translated. </Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHEROKEE_RAIDERS_STRATEGY</Tag>
 		<English>[NEWLINE]Role: National Unit
 Category: Recon 
@@ -2489,19 +2454,6 @@ Strong Against: Melee (overwhelmingly), Archery (overwhelmgingly), Gunpowder, Si
 Weak Against: City defenders
 
 The [COLOR_UNIT_TEXT]Cherokee Raiders[COLOR_REVERT] is a powerful Cherokee National Unit. It can quickly be built thanks to food production and receives for free the promos "Forward Observers" and "River Combat". </English>
-		<French> Not translated. </French>
-		<German> Not translated. </German>
-		<Italian> Not translated. </Italian>
-		<Spanish> Not translated. </Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_SIOUX_RAIDERS_STRATEGY</Tag>
-		<English>[NEWLINE]Role: National Unit
-Category: Recon Unit
-Strong Against: Melee (overwhelmingly), Archery (overwhelmingly), Gunpowder, Siege, units defending in rough terrain
-Weak Against: City defenders
-
-The [COLOR_UNIT_TEXT]Sioux Raiders[COLOR_REVERT] is a powerful Sioux National Unit. It can quickly be built thanks to food production and receives for free the promos "Camouflage" and "Loose Formation". </English>
 		<French> Not translated. </French>
 		<German> Not translated. </German>
 		<Italian> Not translated. </Italian>

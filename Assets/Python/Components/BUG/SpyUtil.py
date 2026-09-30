@@ -131,6 +131,17 @@ def onGameLoad(argsList):
 def onPythonReloaded(argsList):
 	load()
 
+# MOD - START - RI - Espionage minimum spread
+MSG_SET_ESPIONAGE_AUTOMATED = 510	# 500/501 are taken by CvStrategyOverlay
+
+def onModNetMessage(argsList):
+	iData1, iData2, iData3, iData4, iData5 = argsList
+	if iData1 == MSG_SET_ESPIONAGE_AUTOMATED:
+		gc.getPlayer(iData2).setEspionageAutomated(iData3 != 0)
+		return 1
+	return 0
+# MOD - END - RI - Espionage minimum spread
+
 def onBeginPlayerTurn(argsList):
 	iGameTurn, iPlayer = argsList
 	if iPlayer != PlayerUtil.getActivePlayerID():
@@ -168,7 +179,14 @@ def applyAutomatedEspionageWeights():
 		return
 	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_ESPIONAGE):
 		return
-	if not isAutomateWeights():
+	# MOD - START - RI - Espionage minimum spread
+	# Mirror the per-user toggle into synced game state so the DLL reserves 1 EP per known civ
+	# for automated humans only (manual allocation stays untouched).
+	bAuto = isAutomateWeights()
+	if pPlayer.isEspionageAutomated() != bAuto:
+		CyMessageControl().sendModNetMessage(MSG_SET_ESPIONAGE_AUTOMATED, iPlayer, int(bAuto), -1, -1)
+	# MOD - END - RI - Espionage minimum spread
+	if not bAuto:
 		return
 	for entry in pPlayer.getEspionageWeightSuggestions():
 		iTeam = entry[0]

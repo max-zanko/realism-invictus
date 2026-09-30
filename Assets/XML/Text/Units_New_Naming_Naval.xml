@@ -11,15 +11,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_GALLEY_ARAWAK</Tag>
-		<English>Sailboat (Taino Canoe)</English>
-		<German>
-			<Text>Taino-Kanu</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_GALLEY_ASIA</Tag>
 		<English>Sailboat (Asian)</English>
 		<German>
@@ -60,15 +51,6 @@
 		<English>Sailboat (Bireme)</English>
 		<German>
 			<Text>Bireme</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_GALLEY_HAIDA_INUIT</Tag>
-		<English>Sailboat (Head Canoe)</English>
-		<German>
-			<Text>Kajak</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -141,15 +123,6 @@
 		<English>Sailboat (Nordic)</English>
 		<German>
 			<Text>Knarr-Boot</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_GALLEY_PATAGONIA</Tag>
-		<English>Sailboat (Sea Canoe)</English>
-		<German>
-			<Text>Meereskanu</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -242,15 +215,6 @@
 		<English>Trade Ship (Marakkalam)</English>
 		<German>
 			<Text>Cholo-Kogge</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_KOGGE_HAIDA_INUIT</Tag>
-		<English>Trade Ship (Northern Canoe)</English>
-		<German>
-			<Text>Nordischer Kanu</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2384,15 +2348,6 @@
 		<English>Work Boat (Faering)</English>
 		<German>
 			<Text>F&#228;ringer</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_WORKBOAT_HAIDA_INUIT</Tag>
-		<English>Work Boat (Noseepsk)</English>
-		<German>
-			<Text>Noseepsk</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

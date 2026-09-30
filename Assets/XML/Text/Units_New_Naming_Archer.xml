@@ -11,15 +11,6 @@
     </German>
   </TEXT>
   <TEXT>
-    <Tag>TXT_KEY_UNIT_ARCHER_HAIDA_INUIT</Tag>
-    <English>Archer (Inuit Bowman)</English>
-    <German>
-      <Text>Inuit-Bogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_LITHUANIA</Tag>
     <English>Archer (Baltic)</English>
     <German>
@@ -119,55 +110,10 @@
     </German>
   </TEXT>
   <TEXT>
-    <Tag>TXT_KEY_UNIT_ARCHER_TUPI</Tag>
-    <English>Archer (Amazonian)</English>
-    <German>
-      <Text>Amazonas-Bogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
-    <Tag>TXT_KEY_UNIT_ARCHER_ARAWAK</Tag>
-    <English>Archer (Taino)</English>
-    <German>
-      <Text>Ta&#237;no-Bogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
-    <Tag>TXT_KEY_UNIT_ARCHER_PATAGONIA</Tag>
-    <English>Archer (Tehuelche)</English>
-    <German>
-      <Text>Tehuelche-Bogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
     <Tag>TXT_KEY_UNIT_ARCHER_NATIVE_NORTH</Tag>
     <English>Archer (Tribal)</English>
     <German>
       <Text>Stammesbogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
-    <Tag>TXT_KEY_UNIT_ARCHER_ALGONQUIN</Tag>
-    <English>Archer (Micmacs)</English>
-    <German>
-      <Text>Mi'kmaq-Bogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
-    <Tag>TXT_KEY_UNIT_ARCHER_APACHE</Tag>
-    <English>Archer (Jicarilla)</English>
-    <German>
-      <Text>Jicarilla-Bogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>
@@ -978,37 +924,10 @@
     </German>
   </TEXT>
   <TEXT>
-    <Tag>TXT_KEY_UNIT_LONGBOWMAN_ALGONQUIN</Tag>
-    <English>Longbowman (Abenaki)</English>
-    <German>
-      <Text>Abenakischer Langbogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
-    <Tag>TXT_KEY_UNIT_LONGBOWMAN_APACHE</Tag>
-    <English>Longbowman (Jicarilla)</English>
-    <German>
-      <Text>Jicarilla-Langbogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
     <Tag>TXT_KEY_UNIT_LONGBOWMAN_IROQUOIS</Tag>
     <English>Longbowman (Mohawk)</English>
     <German>
       <Text>Mohaw-kLangbogensch&#252;tze</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-  <TEXT>
-    <Tag>TXT_KEY_UNIT_LONGBOWMAN_SIOUX</Tag>
-    <English>Longbowman (Nakota)</English>
-    <German>
-      <Text>Dakota-Langbogensch&#252;tze</Text>
       <Gender>Male</Gender>
       <Plural>0</Plural>
     </German>

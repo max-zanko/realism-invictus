@@ -1001,6 +1001,11 @@
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</Spanish>
-	</TEXT>	
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_NO_BUILD_FEATURE</Tag>
+		<English>[ICON_BULLET]Cannot be built on %s1_Feature</English>
+		<German>[ICON_BULLET]Kann nicht auf %s1_Feature errichtet werden</German>
+	</TEXT>
 
 </Civ4GameText>

@@ -557,6 +557,10 @@ public:
 	// MOD - START - RI - Automate espionage weights
 	boost::python::list getEspionageWeightSuggestions();
 	// MOD - END - RI - Automate espionage weights
+	// MOD - START - RI - Espionage minimum spread
+	bool isEspionageAutomated() { return m_pPlayer ? m_pPlayer->isEspionageAutomated() : false; }
+	void setEspionageAutomated(bool bNewValue) { if (m_pPlayer) m_pPlayer->setEspionageAutomated(bNewValue); }
+	// MOD - END - RI - Espionage minimum spread
 	bool AI_isWillingToTalk(int /*PlayerTypes*/ ePlayer) { return m_pPlayer ? m_pPlayer->AI_isWillingToTalk((PlayerTypes)ePlayer) : false; } // K-Mod
 	bool AI_demandRebukedWar(int /*PlayerTypes*/ ePlayer);
 	AttitudeTypes AI_getAttitude(int /*PlayerTypes*/ ePlayer);

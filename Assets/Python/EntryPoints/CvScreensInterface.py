@@ -320,7 +320,7 @@ def showVictoryScreen():
 
 # MOD - START - Great Person Mod for Warlords
 def showGreatPersonScreen(argsList):
-	CvGreatPersonScreen.CvGreatPersonScreen().interfaceScreen(argsList[0])
+	CvGreatPersonScreen.CvGreatPersonScreen().interfaceScreen(argsList[0], argsList[1], argsList[2])
 # MOD - END - Great Person Mod for Warlords
 
 # MOD - START - Improved Civilopedia

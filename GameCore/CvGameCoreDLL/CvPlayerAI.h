@@ -140,7 +140,7 @@ public:
 	bool AI_avoidScience() const;
 	bool AI_isFinancialTrouble() const;
 	//int AI_goldTarget() const;
-	int AI_goldTarget(bool bUpgradeBudgetOnly = false) const; // K-Mod
+	int AI_goldTarget(bool bUpgradeBudgetOnly = false, bool bStockVanilla = false) const; // K-Mod; MOD - RI - AI Gold Reserve (bStockVanilla)
 
 	TechTypes AI_bestTech(int iMaxPathLength = 1, bool bFreeTech = false, bool bAsync = false, TechTypes eIgnoreTech = NO_TECH, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) const;
 /************************************************************************************************/
@@ -260,6 +260,13 @@ public:
 
 	int AI_stopTradingTradeVal(TeamTypes eTradeTeam, PlayerTypes ePlayer) const;
 	DenialTypes AI_stopTradingTrade(TeamTypes eTradeTeam, PlayerTypes ePlayer) const;
+
+	// MOD - START - RI - Hired War Offers
+	bool AI_isHireOffer(PlayerTypes eSeller, TradeableItems eItem, TeamTypes eTarget) const;
+	void AI_setHireOffer(PlayerTypes eSeller, TradeableItems eItem, TeamTypes eTarget);
+	void AI_clearHireOffers();
+	bool AI_buildHirePayment(PlayerTypes eSeller, TradeableItems eItem, TeamTypes eTarget, CLinkList<TradeData>& ourList, CLinkList<TradeData>& theirList) const;
+	// MOD - END - RI - Hired War Offers
 
 	int AI_civicTradeVal(CivicTypes eCivic, PlayerTypes ePlayer) const;
 	DenialTypes AI_civicTrade(CivicTypes eCivic, PlayerTypes ePlayer) const;
@@ -608,6 +615,12 @@ protected:
 	// MOD - END - RI - Fort Assault Restraint
 	std::vector<int> m_aiBarbSiegePlots;
 	int m_iBestCityDefenderCombat; // MOD - Realism (serialized; refreshed on tech via setHasTech)
+	// MOD - START - RI - Hired War Offers
+	// Per human player: the target of our open offer to hire them for a war / an embargo, or NO_TEAM.
+	// Set when the offer is sent, cleared at the start of our next AI_doDiplo (serialized).
+	TeamTypes m_aeHireWarOffer[MAX_PLAYERS];
+	TeamTypes m_aeHireEmbargoOffer[MAX_PLAYERS];
+	// MOD - END - RI - Hired War Offers
 	// MOD - RI: per-turn memo for AI_isCapableCityAttacker (not serialized; rebuilt lazily)
 	mutable int m_iCityAttackCapableCacheTurn;
 	mutable std::map<int, int> m_aiBestCityAttackValueCache;              // area ID -> best trainable UNITAI_ATTACK_CITY value

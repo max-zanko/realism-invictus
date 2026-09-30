@@ -133,6 +133,9 @@ public:
 	int getVoteTimer(int iVoteSource) const;
 	int getNukesExploded() const;
 	void changeNukesExploded(int iChange);
+	// MOD - START - RI - Volcano Count
+	int getVolcanoCount() const;
+	// MOD - END - RI - Volcano Count
 
 	int getMaxPopulation() const;
 	int getMaxLand() const;

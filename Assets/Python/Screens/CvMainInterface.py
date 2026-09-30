@@ -629,7 +629,7 @@ class CvMainInterface:
 		# city food bar sit uncomfortably high; drop them 6px. The +/- buttons keep their
 		# iTopGrow anchor (unmoved). 0 below XL - Small/Normal/Large stay byte-identical.
 		self.iXLDrop = 0
-		if RIUIScale.isXL():   # ternary avoided - game Python is 2.4 (no A-if-C-else-B)
+		if RIUIScale.isXL():   
 			self.iXLDrop = 6
 		# MOD - RI - UI scaling: at Large/Extra Large the commerce-rate block is cramped. Shift its
 		# +/- buttons right (iCommBtnX: 3 at Large, 11 at XL) and give the whole block more vertical
@@ -641,16 +641,19 @@ class CvMainInterface:
 		self.iCommVSpace = 0
 		self.iMaintUp = 0
 		self.iCommDown = 0
+		self.iIsLargeOrXL = 0
 		self.iXL = 0
 		if RIUIScale.getFontIndex() >= 2:
 			self.iCommBtnX = 3 * (RIUIScale.getFontIndex() - 1) + 7   # MOD - RI - UI scaling: +7px right on Large + XL (commerce % / per-turn rate buttons)
 			self.iCommVSpace = 5 * (RIUIScale.getFontIndex() - 1)
 			self.iMaintUp = 7   # MOD - RI - UI scaling: Large - maintenance line 7px up
+			self.iIsLargeOrXL = 1
 			if RIUIScale.isXL():   # Extra Large: buttons further right, maintenance up, whole block down
 				self.iCommBtnX = self.iCommBtnX + 5 + 2   # +2 more on XL (per-turn +/- line in the main screen)
 				self.iMaintUp = 6
 				self.iCommDown = 5
 				self.iXL = 1
+				self.iIsLargeOrXL = 2
 		# Folding iXLDrop + iCommVSpace here shifts every "iTopGrow + iRateExtra" left-panel content
 		# anchor (building list, trade-route tables + the compensating table height) down: iXLDrop
 		# at XL, iCommVSpace at Large+XL.
@@ -967,28 +970,30 @@ class CvMainInterface:
 		self.CITY_NATIONALITY_BAR_TEXT_ID = "CityNationalityBarText"
 		self.CITY_NATIONALITY_BAR_TEXT_X = self.CITY_NATIONALITY_BAR_X + (self.CITY_NATIONALITY_BAR_W / 2)
 		self.CITY_NATIONALITY_BAR_TEXT_Y = self.CITY_NATIONALITY_BAR_Y + 2   # MOD - RI - UI scaling: the label reads too low if pushed down with the bar; keep it near the top
+
+		self.TRADE_ROUTE_ADJUST = 30 + RIUIScale.scaleUp(68)
 		
 		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_ID = "CityBuildingListHeaderBackground"
 		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_X = 10
-		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_Y = 287 + self.iTopGrow + self.iRateExtra - 3 * self.iXL   # MOD - RI - UI scaling (#2/#3): shift down with its table; 3px up at XL
+		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_Y = 189 + self.TRADE_ROUTE_ADJUST + self.iTopGrow + self.iRateExtra - 3 * self.iXL   # MOD - RI - UI scaling (#2/#3): shift down with its table; 3px up at XL
 		if self.SCREEN_W == 1024:
 			self.CITY_BUILDING_LIST_HEADER_BACKGROUND_W = 288 + self.iWiden + self.iWiden2   # MOD - RI - UI scaling (#3): match the widened table (was a leftover "shadow"); +40 more at XL
 		else:
 			self.CITY_BUILDING_LIST_HEADER_BACKGROUND_W = 388 + self.iWiden + self.iWiden2
-		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_H = 30
+		self.CITY_BUILDING_LIST_HEADER_BACKGROUND_H = 20 + RIUIScale.scaleUp(10)
 
 		self.CITY_BUILDING_LIST_HEADER_LABEL_ID = "CityBuildingListHeader"
 		self.CITY_BUILDING_LIST_HEADER_LABEL_X = 205 + 20 + self.iWiden2 / 2   # re-center on the +40 wider header; +20 more at XL for the extra +40
-		self.CITY_BUILDING_LIST_HEADER_LABEL_Y = 291 + self.iTopGrow + self.iRateExtra - 3 * self.iXL   # MOD - RI - UI scaling: raise the text to sit centred on its header background; 3px up at XL
+		self.CITY_BUILDING_LIST_HEADER_LABEL_Y = 193 + self.TRADE_ROUTE_ADJUST + self.iTopGrow + self.iRateExtra - 3 * self.iXL   # MOD - RI - UI scaling: raise the text to sit centred on its header background; 3px up at XL
 		
 		self.CITY_BUILDING_LIST_TABLE_ID = "CityBuildingListTable"
 		self.CITY_BUILDING_LIST_TABLE_X = 10
-		self.CITY_BUILDING_LIST_TABLE_Y = 317 + self.iTopGrow + self.iRateExtra   # MOD - RI - UI scaling (#2/#3): shift down under the taller adjustment panel
+		self.CITY_BUILDING_LIST_TABLE_Y = 219 + self.iTopGrow + self.iRateExtra + self.TRADE_ROUTE_ADJUST  # MOD - RI - UI scaling (#2/#3): shift down under the taller adjustment panel
 		if self.SCREEN_W == 1024:
 			self.CITY_BUILDING_LIST_TABLE_W = 288 + self.iWiden + self.iWiden2   # MOD - RI - UI scaling (#3): +40 wider; +40 more at XL
 		else:
 			self.CITY_BUILDING_LIST_TABLE_W = 388 + self.iWiden + self.iWiden2
-		self.CITY_BUILDING_LIST_TABLE_H = self.SCREEN_H - 577 - (self.iTopGrow + self.iRateExtra)   # MOD - RI - UI scaling: bring the bottom up (undo the downward shift) to give the taller/raised bars room
+		self.CITY_BUILDING_LIST_TABLE_H = self.SCREEN_H - 479 - self.TRADE_ROUTE_ADJUST - (self.iTopGrow + self.iRateExtra)   # MOD - RI - UI scaling: bring the bottom up (undo the downward shift) to give the taller/raised bars room
 		# JDS 2015-12-24: Disabled for now
 		"""
 		self.CITY_BUILDING_LIST_TABLE_H = self.SCREEN_H - 577 # Was 541
@@ -5552,9 +5557,9 @@ class CvMainInterface:
 ## Platy Icons City Display ##
 					#screen.addTableControlGFC( "TradeRouteTable", 4, 10, 187, 238, 98, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 					if self.SCREEN_W == 1024:
-						screen.addTableControlGFC( "TradeRouteTable", 4, 10, 187 + self.iTopGrow + self.iRateExtra, 238 + self.iWiden + self.iWiden2, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+						screen.addTableControlGFC( "TradeRouteTable", 4, 10, 187 + self.iTopGrow + self.iRateExtra, 238 + self.iWiden + self.iWiden2, self.TRADE_ROUTE_ADJUST, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 					else:
-						screen.addTableControlGFC( "TradeRouteTable", 4, 10, 187 + self.iTopGrow + self.iRateExtra, 386 + self.iWiden + self.iWiden2, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+						screen.addTableControlGFC( "TradeRouteTable", 4, 10, 187 + self.iTopGrow + self.iRateExtra, 386 + self.iWiden + self.iWiden2, self.TRADE_ROUTE_ADJUST, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 ## Platy Icons City Display ##
 					screen.setStyle( "TradeRouteTable", "Table_City_Style" )
 ## Revolutions ##
@@ -5576,9 +5581,9 @@ class CvMainInterface:
 ## Platy Icons City Display ##
 					#screen.addTableControlGFC( "TradeRouteTable", 3, 10, 187, 238, 98, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD )
 					if self.SCREEN_W == 1024:
-						screen.addTableControlGFC( "TradeRouteTable", 3, 10, 187 + self.iTopGrow + self.iRateExtra, 238 + self.iWiden + self.iWiden2, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+						screen.addTableControlGFC( "TradeRouteTable", 3, 10, 187 + self.iTopGrow + self.iRateExtra, 238 + self.iWiden + self.iWiden2, self.TRADE_ROUTE_ADJUST, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 					else:
-						screen.addTableControlGFC( "TradeRouteTable", 3, 10, 187 + self.iTopGrow + self.iRateExtra, 386 + self.iWiden + self.iWiden2, 98, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
+						screen.addTableControlGFC( "TradeRouteTable", 3, 10, 187 + self.iTopGrow + self.iRateExtra, 386 + self.iWiden + self.iWiden2, self.TRADE_ROUTE_ADJUST, False, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD )
 ## Platy Icons City Display ##
 					screen.setStyle( "TradeRouteTable", "Table_City_Style" )
 ## Revolutions ##
@@ -6081,7 +6086,7 @@ class CvMainInterface:
 				screen.show( "MaintenanceText" )
 				
 				szBuffer = u"-%d.%02d %c" %(iMaintenance/100, iMaintenance%100, gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar())
-				screen.setLabel( "MaintenanceAmountText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 245, 125 - getattr(self, "iMaintUp", 0) + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19) + getattr(self, "iCommVSpace", 0), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_MAINTENANCE, -1, -1 )
+				screen.setLabel( "MaintenanceAmountText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 245 + getattr(self, "iWiden2", 0), 125 - getattr(self, "iMaintUp", 0) + getattr(self, "iTopGrow", 0)/2 + getattr(self, "iXLDrop", 0) + 4 * (getattr(self, "iRatePitch", 19) - 19) + getattr(self, "iCommVSpace", 0), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_MAINTENANCE, -1, -1 )
 				screen.show( "MaintenanceAmountText" )
 				
 # BUG - Raw Yields - start
@@ -6703,8 +6708,8 @@ class CvMainInterface:
 		if (pHeadSelectedCity):
 			iOrders = CyInterface().getNumOrdersQueued()
 
-			screen.setTableColumnHeader( "SelectedCityText", 0, u"", 160 + 40 * getattr(self, "iXL", 0) + getattr(self, "iWiden2", 0) )   # MOD - RI - UI scaling: XL - name column takes the +50 panel width (icon cell stays 24x24); +40 more at XL
-			screen.setTableColumnHeader( "SelectedCityText", 1, u"", 45 + 20 * getattr(self, "iXL", 0) )   # MOD - RI - UI scaling: XL - wider turns column so 2-digit turns are not cut off
+			screen.setTableColumnHeader( "SelectedCityText", 0, u"", 160 + 20 * self.iIsLargeOrXL + getattr(self, "iWiden2", 0) )   # MOD - RI - UI scaling: XL - name column takes the +50 panel width (icon cell stays 24x24); +40 more at XL
+			screen.setTableColumnHeader( "SelectedCityText", 1, u"", 45 + 10 * self.iIsLargeOrXL )   # MOD - RI - UI scaling: XL - wider turns column so 2-digit turns are not cut off
 			screen.setTableColumnHeader( "SelectedCityText", 2, u"", 10 )
 			screen.setTableColumnRightJustify( "SelectedCityText", 1 )
 

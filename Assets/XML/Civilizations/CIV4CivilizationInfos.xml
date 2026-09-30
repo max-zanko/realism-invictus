@@ -2022,6 +2022,8 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<bAISeafaring>1</bAISeafaring>
+			<bAISeafaringUniques>1</bAISeafaringUniques>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_JAKARTA</City>
 				<City>TXT_KEY_CITY_NAME_MAJAPAHIT</City>
@@ -3683,6 +3685,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<bAISeafaring>1</bAISeafaring>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_CARTHAGE</City>
 				<City>TXT_KEY_CITY_NAME_UTICA</City>
@@ -5531,6 +5534,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<bAISeafaring>1</bAISeafaring>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_KAVERIPATTINAM</City>
 				<City>TXT_KEY_CITY_NAME_VIJAYANAGARA</City>
@@ -6842,6 +6846,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<bAISeafaringUniques>1</bAISeafaringUniques>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_LONDON</City>
 				<City>TXT_KEY_CITY_NAME_YORK</City>
@@ -12101,6 +12106,7 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<bAISeafaringUniques>1</bAISeafaringUniques>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_KYOTO</City>
 				<City>TXT_KEY_CITY_NAME_OSAKA</City>
@@ -18371,6 +18377,8 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bDerivative>1</bDerivative>
+			<bAISeafaring>1</bAISeafaring>
+			<bAISeafaringUniques>1</bAISeafaringUniques>
 			<Cities>
 				<City>TXT_KEY_CITY_NAME_UPPSALA</City>
 				<City>TXT_KEY_CITY_NAME_NIDAROS</City>

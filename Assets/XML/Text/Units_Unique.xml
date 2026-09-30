@@ -56,17 +56,6 @@
     </German>
   </TEXT>
   <!-- END:   UNITCLASS_AMERICA_ONLY -->
-   <!-- BEGIN: UNITCLASS_APACHE_ONLY -->
-   <TEXT>
-    <Tag>TXT_KEY_UNIT_APACHE_RAIDERS</Tag>
-    <English>Apache Raiders</English>
-    <German>
-      <Text>Apachen-R&#228;uber</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-   <!-- END:   UNITCLASS_APACHE_ONLY -->
   <!-- BEGIN: UNITCLASS_ARABS_ONLY -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_ARABS_MOBILE_GUARD</Tag>
@@ -926,17 +915,6 @@
     </German>
   </TEXT>
   <!-- END:   UNITCLASS_SIBERIA_ONLY -->
-  <!-- BEGIN: UNITCLASS_SIOUX_ONLY -->
-   <TEXT>
-    <Tag>TXT_KEY_UNIT_SIOUX_RAIDERS</Tag>
-    <English>Sioux Raiders</English>
-    <German>
-      <Text>Sioux-R&#228;uber</Text>
-      <Gender>Male</Gender>
-      <Plural>0</Plural>
-    </German>
-  </TEXT>
-   <!-- END:   UNITCLASS_SIOUX_ONLY -->
     <!-- BEGIN: UNITCLASS_SOUTH_CHINA_ONLY -->
   <TEXT>
     <Tag>TXT_KEY_UNIT_SOUTH_CHINA_FIRE_LANCER</Tag>

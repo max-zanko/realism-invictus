@@ -189,20 +189,6 @@
 			<DetrimentTypes/>
 		</UnitClassInfo>
 		<UnitClassInfo>
-			<Type>UNITCLASS_FORAGER</Type>
-			<Description>TXT_KEY_UNIT_LABORER</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>3</iMaxPlayerInstances>
-			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>0</iRoleCostModifier>
-			<bRoleLimited>0</bRoleLimited>
-			<DefaultUnit>NONE</DefaultUnit>
-			<Roles/>
-			<AidTypes/>
-			<DetrimentTypes/>
-		</UnitClassInfo>
-		<UnitClassInfo>
 			<Type>UNITCLASS_SLAVE</Type>
 			<Description>TXT_KEY_UNIT_SLAVE</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -5515,44 +5501,8 @@
 			<DetrimentTypes/>
 		</UnitClassInfo>
 		<UnitClassInfo>
-			<Type>UNITCLASS_APACHE_ONLY</Type>
-			<Description>TXT_KEY_UNIT_APACHE_RAIDERS</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>6</iMaxPlayerInstances>
-			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>1000</iRoleCostModifier>
-			<bRoleLimited>1</bRoleLimited>
-			<DefaultUnit>NONE</DefaultUnit>
-			<Roles>
-				<Role>UNITROLE_NATIONAL_1</Role>
-			</Roles>
-			<AidTypes>
-				<AidType>AID_RECON</AidType>
-			</AidTypes>
-			<DetrimentTypes/>
-		</UnitClassInfo>
-		<UnitClassInfo>
 			<Type>UNITCLASS_CHEROKEE_ONLY</Type>
 			<Description>TXT_KEY_UNIT_CHEROKEE_RAIDERS</Description>
-			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
-			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>6</iMaxPlayerInstances>
-			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<iRoleCostModifier>1000</iRoleCostModifier>
-			<bRoleLimited>1</bRoleLimited>
-			<DefaultUnit>NONE</DefaultUnit>
-			<Roles>
-				<Role>UNITROLE_NATIONAL_1</Role>
-			</Roles>
-			<AidTypes>
-				<AidType>AID_RECON</AidType>
-			</AidTypes>
-			<DetrimentTypes/>
-		</UnitClassInfo>
-		<UnitClassInfo>
-			<Type>UNITCLASS_SIOUX_ONLY</Type>
-			<Description>TXT_KEY_UNIT_SIOUX_RAIDERS</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>6</iMaxPlayerInstances>

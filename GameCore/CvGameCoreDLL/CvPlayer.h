@@ -254,6 +254,7 @@ public:
 	bool canReceiveTradeCity() const;
 	DllExport bool canTradeItem(PlayerTypes eWhoTo, TradeData item, bool bTestDenial = false) const;			// Exposed to Python
 	DllExport DenialTypes getTradeDenial(PlayerTypes eWhoTo, TradeData item) const;												// Exposed to Python
+	bool canSellHireItem(PlayerTypes eWhoTo, TradeableItems eItem, TeamTypes eTarget) const; // MOD - RI - Hired War Offers
 	bool canTradeNetworkWith(PlayerTypes ePlayer) const;																									// Exposed to Python
 	int getNumAvailableBonuses(BonusTypes eBonus) const;																									// Exposed to Python
 	int getNumTradeableBonuses(BonusTypes eBonus) const;																				// Exposed to Python
@@ -449,6 +450,10 @@ public:
 	int getEspionageSpendingWeightAgainstTeam(TeamTypes eIndex) const;																							// Exposed to Python
 	void setEspionageSpendingWeightAgainstTeam(TeamTypes eIndex, int iValue);																		// Exposed to Python
 	void changeEspionageSpendingWeightAgainstTeam(TeamTypes eIndex, int iChange);																// Exposed to Python
+	// MOD - START - RI - Espionage minimum spread
+	bool isEspionageAutomated() const;																											// Exposed to Python
+	void setEspionageAutomated(bool bNewValue);																									// Exposed to Python
+	// MOD - END - RI - Espionage minimum spread
 
 	bool canStealTech(PlayerTypes eTarget, TechTypes eTech) const;
 	bool canForceCivics(PlayerTypes eTarget, CivicTypes eCivic) const;
@@ -1823,6 +1828,7 @@ protected:
 	int* m_aiCommerceFlexibleCount;
 	int* m_aiGoldPerTurnByPlayer;
 	int* m_aiEspionageSpendingWeightAgainstTeam;
+	bool m_bEspionageAutomated; // MOD - RI - Espionage minimum spread: human uses the "Automate espionage weights" toggle
 
 	bool* m_abFeatAccomplished;
 	bool* m_abOptions;

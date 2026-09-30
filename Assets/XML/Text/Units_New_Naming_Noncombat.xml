@@ -434,15 +434,6 @@
 		</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_WORKER_TAIWAN</Tag>
-		<English>Worker (Taiwanese)</English>
-		<German>
-			<Text>Taiwanischer Arbeiter</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_WORKER_TARTAR</Tag>
 		<English>Worker (Tatar)</English>
 		<German>
@@ -698,87 +689,6 @@
 	</TEXT>	
   <!-- END:   UNITCLASS_SETTLER -->
   <!-- BEGIN: UNITCLASS_FORAGER -->
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER</Tag>
-		<English>Forager</English>
-		<German>
-			<Text>Nahrungssucher</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_ABORIGINE</Tag>
-		<English>Forager (Aborigine)</English>
-		<German>
-			<Text>Woomera-Nahrungssucher</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_BANTU</Tag>
-		<English>Forager (Bantu)</English>
-		<German>
-			<Text>Bantu-Nahrungssucher</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_HUN</Tag>
-		<English>Forager (Nomadic)</English>
-		<German>
-			<Text>Nomadischer Nahrungssucher</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_KHMER</Tag>
-		<English>Forager (Khmer)</English>
-		<German>
-			<Text>Khmerischer Nahrungssucher</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_NATIVE_NORTH</Tag>
-		<English>Forager (Tribal)</English>
-		<German>
-			<Text>Stammesnahrungssucher</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_NATIVE_SOUTH</Tag>
-		<English>Forager (Native)</English>
-		<German>
-			<Text>Indigener Nahrungssucher</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_POLYNESIA</Tag>
-		<English>Forager (Melanesian)</English>
-		<German>
-			<Text>Melanesischer Nahrungssucher</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_FORAGER_SIBERIA</Tag>
-		<English>Forager (Uralo-Siberian)</English>
-		<German>
-			<Text>Siberischer Nahrungssucher</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</German>
-	</TEXT>
   <!-- END:   UNITCLASS_FORAGER -->
   <!-- BEGIN: UNITCLASS_GOVERNMENT_OFFICIAL -->
 	<TEXT>
@@ -876,6 +786,24 @@
 		<English>Government Official (Magistrate)</English>
 		<German>
 			<Text>Magistrat</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GOVERNEMENT_OFFICIAL_UKRAINE</Tag>
+		<English>Government Official (Otaman)</English>
+		<German>
+			<Text>Otaman</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GOVERNEMENT_OFFICIAL_VENICE</Tag>
+		<English>Government Official (Podest&#224;)</English>
+		<German>
+			<Text>Podest&#224;</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>

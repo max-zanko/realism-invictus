@@ -313,9 +313,6 @@ static int iPageTableSize = 0;
 static int iRenderStartSeq = 0;
 static int iCurrentSeq = 0;
 static GraphicsPagingInfo* pagingTable = NULL;
-// MOD - START - RI - Graphical paging address-space trigger
-static int iNumPagingEvictions = 0;	// cumulative, for RI_Memory.log
-// MOD - END - RI - Graphical paging address-space trigger
 
 // MOD - START - RI - Graphical paging fixes
 /*	Paging-table bookkeeping, rewritten: the imported version grew the table
@@ -431,7 +428,6 @@ void CvPlot::EvictGraphicsIfNecessary()
 		}
 
 		pagingTable[iEvictionIndex].pPlot->setShouldHaveFullGraphics(false);
-		iNumPagingEvictions++;	// MOD - RI - Graphical paging address-space trigger
 	}
 }
 
@@ -452,18 +448,6 @@ void CvPlot::notePageRenderStart(int iRenderArea)
 	iRenderStartSeq = std::max(0,iCurrentSeq-iRenderArea);
 	bFoundEvictable = true;
 }
-
-// MOD - START - RI - Memory diagnostics
-int CvPlot::getNumPagedInPlots()
-{
-	return iNumPagedInPlots;
-}
-
-int CvPlot::getNumPagingEvictions()
-{
-	return iNumPagingEvictions;
-}
-// MOD - END - RI - Memory diagnostics
 
 void CvPlot::setShouldHaveFullGraphics(bool bShouldHaveFullGraphics)
 {
@@ -2923,6 +2907,14 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 	{
 		return false;
 	}
+
+	// MOD - START - RI - Feature Build Prohibition
+	// Checked regardless of bTestVisible, so the build button is hidden entirely on this feature
+	if (getFeatureType() != NO_FEATURE && GC.getBuildInfo(eBuild).isFeatureNoBuild(getFeatureType()))
+	{
+		return false;
+	}
+	// MOD - END - RI - Feature Build Prohibition
 
 	bValid = false;
 
@@ -6642,6 +6634,12 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 			{
 				GET_PLAYER(getOwnerINLINE()).changeImprovementCount(getImprovementType(), -1);
 			}
+			// MOD - START - RI - Volcano Count
+			if (getImprovementType() == (ImprovementTypes)GC.getDefineINT("VOLCANO_IMPROVEMENT"))
+			{
+				GC.getGameINLINE().changeVolcanoCount(-1);
+			}
+			// MOD - END - RI - Volcano Count
 		}
 
 		updatePlotGroupBonus(false);
@@ -6682,6 +6680,12 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 			{
 				GET_PLAYER(getOwnerINLINE()).changeImprovementCount(getImprovementType(), 1);
 			}
+			// MOD - START - RI - Volcano Count
+			if (getImprovementType() == (ImprovementTypes)GC.getDefineINT("VOLCANO_IMPROVEMENT"))
+			{
+				GC.getGameINLINE().changeVolcanoCount(1);
+			}
+			// MOD - END - RI - Volcano Count
 		}
 
 		updateIrrigated();
