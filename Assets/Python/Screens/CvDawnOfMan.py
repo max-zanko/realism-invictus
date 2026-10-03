@@ -85,7 +85,11 @@ class CvDawnOfMan:
 		'Use a popup to display the opening text'
 		if ( CyGame().isPitbossHost() ):
 			return
-		
+
+		# MOD - RI - Frame Limiter: make sure the D3D9 hooks (and so the frame cap)
+		# are installed before this screen draws. Idempotent, same call as CvPediaMain.
+		gc.getGame().setUIFlagMode(False)
+
 		self.calculateSizesAndPositions()
 		
 		self.player = gc.getPlayer(gc.getGame().getActivePlayer())

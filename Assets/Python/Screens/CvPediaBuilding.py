@@ -3,6 +3,7 @@
 from CvPythonExtensions import *
 import CvUtil
 import CvPediaPage
+import ReligionUtil # MOD - RI - Scenario-Only Religions
 import ScreenInput
 import CvScreenEnums
 ## Revolutions ##
@@ -102,7 +103,12 @@ class CvPediaBuilding(CvPediaPage.CvPediaPage):
 	def drawStats(self, screen, info, ePlayer):
 		screen.addListBoxGFC(self.record(self.STATS_ID), "", self.STATS_X, self.STATS_Y, self.STATS_W, self.STATS_H, TableStyles.TABLE_STYLE_EMPTY)
 		screen.enableSelect(self.STATS_ID, False)
-		
+
+		# MOD - START - RI - Scenario-Only Religions
+		if (ReligionUtil.isScenarioOnlyBuilding(info)):
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + localText.getText("TXT_KEY_PEDIA_MODE_SCENARIO_ONLY", ()).upper() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+		# MOD - END - RI - Scenario-Only Religions
+
 		if (isWorldWonderClass(info.getBuildingClassType())):
 			iMaxInstances = gc.getBuildingClassInfo(info.getBuildingClassType()).getMaxGlobalInstances()
 			szBuildingType = localText.getText("TXT_KEY_PEDIA_WORLD_WONDER", ())

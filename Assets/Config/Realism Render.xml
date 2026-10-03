@@ -76,6 +76,23 @@
 				<choice id="16x"/>
 			</list>
 
+			<!-- Frame limiter. Int list, stored INDEX 0..7; SelfMod.cpp loadRenderTuning maps it to
+			     {0,30,60,90,120,144,165,240} fps (0 = off). Needs TXT_KEY_BUG_OPT_RIRENDER__FRAMECAP_LIST. -->
+			<list id="FrameCap" key="Frame Cap"
+					type="int" listType="string"
+					values="Off|30|60|90|120|144|165|240" default="2" dirtyBit="GameData"
+					label="Frame rate limit"
+					help="Caps how many frames per second the game draws. Without a cap, simple screens such as Dawn of Man run at thousands of frames per second, wasting power and causing some graphics cards to emit a high-pitched electrical noise (coil whine). 60 is plenty for a turn-based game; pick your monitor refresh rate for smoother scrolling, or Off for no limit.">
+				<choice id="Off"/>
+				<choice id="30"/>
+				<choice id="60"/>
+				<choice id="90"/>
+				<choice id="120"/>
+				<choice id="144"/>
+				<choice id="165"/>
+				<choice id="240"/>
+			</list>
+
 			<option id="BorderEnabled" key="Border Enabled"
 					type="boolean" default="1" dirtyBit="GameData"
 					label="Custom culture borders"

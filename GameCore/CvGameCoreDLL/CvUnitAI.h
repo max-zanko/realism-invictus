@@ -335,6 +335,9 @@ protected:
 /* Espionage AI                                                                                 */
 /************************************************************************************************/
 	bool AI_revoltCitySpy();
+	// MOD - START - RI - Epidemic Siege Espionage
+	bool AI_epidemicCitySpy();
+	// MOD - END - RI - Epidemic Siege Espionage
 	bool AI_bonusOffenseSpy(int iMaxPath);
 	bool AI_cityOffenseSpy(int iRange, CvCity* pSkipCity = NULL);
 /************************************************************************************************/

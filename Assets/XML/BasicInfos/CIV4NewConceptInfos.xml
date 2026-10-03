@@ -112,6 +112,11 @@
 			<Description>TXT_KEY_CONCEPT_LIBERATION</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_LIBERATION_PEDIA</Civilopedia>
 		</NewConceptInfo>
+		<NewConceptInfo>
+			<Type>CONCEPT_TECH_TRANSFER</Type>
+			<Description>TXT_KEY_CONCEPT_TECH_TRANSFER</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_TECH_TRANSFER_PEDIA</Civilopedia>
+		</NewConceptInfo>
 		<!-- Shortcut Infos -->
 		<NewConceptInfo>
 			<Type>CONCEPT_SHORTCUTS_ADVISORS</Type>

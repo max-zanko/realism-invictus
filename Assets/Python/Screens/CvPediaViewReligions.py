@@ -3,6 +3,7 @@
 
 from CvPythonExtensions import *
 from CvPediaView import CvPediaView
+import ReligionUtil # MOD - RI - Scenario-Only Religions
 
 # globals
 gc = CyGlobalContext()
@@ -24,13 +25,13 @@ class CvPediaViewReligions(CvPediaView):
 		if (self.eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_PLAYABLE):
 			currentItems = []
 			for item in self.items():
-				if (item[1] != 8):
+				if (not ReligionUtil.isScenarioOnly(item[1])): # MOD - RI - Scenario-Only Religions
 					currentItems.append(item)
 			return currentItems
 		elif (self.eMode == CivilopediaModeTypes.CIVILOPEDIA_MODE_NONPLAYABLE):
 			currentItems = []
 			for item in self.items():
-				if (item[1] == 8):
+				if (ReligionUtil.isScenarioOnly(item[1])): # MOD - RI - Scenario-Only Religions
 					currentItems.append(item)
 			return currentItems
 		else:

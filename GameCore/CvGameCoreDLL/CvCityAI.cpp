@@ -12947,7 +12947,9 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 
 		//I optimized through the use of "isIrrigated" which is just checking a bool...
 		//once everything is nicely irrigated, this code should be really fast...
-		if ((pPlot->isIrrigated()) || (pPlot->isFreshWater() && pPlot->canHavePotentialIrrigation()))
+		// MOD - START - RI - Local Fresh Water
+		if ((pPlot->isIrrigated()) || (pPlot->isFreshWater(true) && pPlot->canHavePotentialIrrigation()))
+		// MOD - END - RI - Local Fresh Water
 		{
 			for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
 			{
@@ -12981,7 +12983,9 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 
 											if ((pAdjacentPlot2->isCity()) || (eTempBonus != NO_BONUS) || (!pAdjacentPlot2->isCityRadius()))
 											{
-												if (pAdjacentPlot2->isFreshWater())
+												// MOD - START - RI - Local Fresh Water
+												if (pAdjacentPlot2->isFreshWater(true))
+												// MOD - END - RI - Local Fresh Water
 												{
 													//these are all ideal for irrigation chains so stop looking.
 													break;
@@ -12994,7 +12998,9 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 									{
 										if (pAdjacentPlot2->getNonObsoleteBonusType(getTeam()) == NO_BONUS)
 										{
-											if (pAdjacentPlot2->canHavePotentialIrrigation() && pAdjacentPlot2->isIrrigationAvailable())
+											// MOD - START - RI - Local Fresh Water
+											if (pAdjacentPlot2->canHavePotentialIrrigation() && pAdjacentPlot2->isIrrigationAvailableEx(false, true))
+											// MOD - END - RI - Local Fresh Water
 											{
 												//could use more sophisticated logic
 												//however this would rely on things like smart irrigation chaining

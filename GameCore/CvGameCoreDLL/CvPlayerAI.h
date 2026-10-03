@@ -67,6 +67,7 @@ public:
 
 	int AI_movementPriority(CvSelectionGroup* pGroup) const;
 	void AI_unitUpdate();
+	void AI_busyWatchdog(); // MOD - RI - AI busy watchdog
 
 	void AI_makeAssignWorkDirty();
 	void AI_assignWorkingPlots();
@@ -108,6 +109,13 @@ public:
 		bool bSeafaringImpr; // special affection for coast cities due to unique improvement.
 		bool bExpansive; // willing to place cities further apart. (not based on the expansive trait)
 		bool bAllSeeing; // doesn't need vision of a plot to know what's there.
+		// MOD - START - RI - Settling Distance Penalty
+		int iKnownTechs; // techs our team knows (drives the fade-out of the penalty)
+		int iGovDistanceRadius; // no penalty within this distance of a government center
+		int iGovDistancePenaltyPerTileTimes100; // per tile beyond the radius, after the fade and civic modifiers; 0 = off
+		int iGovDistanceMaxPenalty; // percent
+		std::vector<CvPlot*> apGovCenters;
+		// MOD - END - RI - Settling Distance Penalty
 	};
 	short AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet) const;
 	// K-Mod end
@@ -607,6 +615,18 @@ protected:
 	int m_iReligionTimer;
 	int m_iExtraGoldTarget;
 	int m_iCityTargetTimer; // K-Mod
+	// MOD - START - RI - AI turn loop guard
+	// Not serialized: reset by AI_reset, which also runs when a save is loaded, so a reload starts from zero.
+	int m_iLoopGuardTurn;			// turn the counters below belong to
+	int m_iLoopGuardCount;			// non-busy AI_unitUpdate passes this turn
+	int m_iLoopGuardLastGroup;		// group whose AI_update ended the latest pass, or FFreeList::INVALID_INDEX
+	int m_iLoopGuardLastGroupRuns;	// consecutive passes ended by that same group
+	// MOD - END - RI - AI turn loop guard
+	// MOD - START - RI - AI busy watchdog
+	// Not serialized: reset by AI_reset.
+	int m_iBusyStreak;				// consecutive updateMoves slices with a busy unit during our turn
+	bool m_bBusyLogged;				// this streak has already been logged
+	// MOD - END - RI - AI busy watchdog
 	bool m_bUnitMedicsAvailable; // MOD - Realism (not serialized; recomputed once/turn while false)
 	bool m_bColonialOceanHullAvailable;
 	bool m_bColonialOceanAssaultAvailable;

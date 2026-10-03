@@ -1019,6 +1019,9 @@ void CvCity::kill(bool bUpdatePlotGroups)
 /************************************************************************************************/
 
 	pPlot->setPlotCity(NULL);
+	// MOD - START - RI - advc.005c - Named city ruins
+	pPlot->setFormerCityOwner(getOwnerINLINE()); // advc.005c
+	// MOD - END - RI - advc.005c - Named city ruins
 
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       03/04/10                                jdog5000      */
@@ -18240,14 +18243,35 @@ void CvCity::doEpidemic()
 		}
 
 		changeEpidemicTurns(1);
-		// health damage for stationed units
-		// ......
-		//szMessage = gDLL->getText("TXT_KEY_EPIDEMIC_CITY_UNIT_DAMAGED", getName().GetCString());
-		//gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"));
-		// health damage for units around city
-		// .......
-		//szMessage = gDLL->getText("TXT_KEY_EPIDEMIC_AROUND_UNIT_DAMAGED", getName().GetCString());
-		//gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"));
+
+		// MOD - START - RI - Epidemic Unit Damage
+		// Non-mechanized combat units in the city are weakened, but never below the damage cap
+		int iUnitDamage = GC.getDefineINT("EPIDEMIC_CITY_DAMAGE_PER_TURN");
+		int iMaxUnitDamage = GC.getDefineINT("EPIDEMIC_MAX_UNIT_DAMAGE");
+		if (iUnitDamage > 0)
+		{
+			bool bUnitDamaged = false;
+			CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = plot()->nextUnitNode(pUnitNode);
+
+				if (pLoopUnit->canFight() && !pLoopUnit->isMechUnit() && pLoopUnit->getDamage() < iMaxUnitDamage)
+				{
+					pLoopUnit->setDamage(std::min(iMaxUnitDamage, pLoopUnit->getDamage() + iUnitDamage));
+					bUnitDamaged = true;
+				}
+			}
+
+			if (bUnitDamaged)
+			{
+				szMessage = gDLL->getText("TXT_KEY_EPIDEMIC_CITY_UNIT_DAMAGED", getNameKey());
+				gDLL->getInterfaceIFace()->addHumanMessage(getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, NULL, MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("EPIDEMIC_KILL")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
+			}
+		}
+		// MOD - END - RI - Epidemic Unit Damage
+
 		// "build" building as visual representation
 		BuildingTypes eReaper = (BuildingTypes)GC.getInfoTypeForString("BUILDING_REAPER");
 		if (eReaper != NO_BUILDING)

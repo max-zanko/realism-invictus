@@ -111,10 +111,16 @@ public:
 	bool isWithinTeamCityRadius(TeamTypes eTeam, PlayerTypes eIgnorePlayer = NO_PLAYER) const;	// Exposed to Python
 
 	DllExport bool isLake() const;																															// Exposed to Python
-	bool isFreshWater() const;																												// Exposed to Python
+	// MOD - START - RI - Local Fresh Water
+	// bIgnoreLocal: skip fresh water that serves only this plot (features with bLocalFreshWater) - such water never feeds irrigation chains
+	bool isFreshWater(bool bIgnoreLocal = false) const;																												// Exposed to Python
+	// MOD - END - RI - Local Fresh Water
 	bool isPotentialIrrigation() const;																													// Exposed to Python
 	bool canHavePotentialIrrigation() const;																										// Exposed to Python
 	DllExport bool isIrrigationAvailable(bool bIgnoreSelf = false) const;												// Exposed to Python
+	// MOD - START - RI - Local Fresh Water
+	bool isIrrigationAvailableEx(bool bIgnoreSelf, bool bIgnoreLocal) const;
+	// MOD - END - RI - Local Fresh Water
 
 	bool isRiverMask() const;
 	DllExport bool isRiverCrossingFlowClockwise(DirectionTypes eDirection) const;
@@ -404,6 +410,13 @@ public:
 
 	DllExport CvCity* getPlotCity() const;																																					// Exposed to Python
 	void setPlotCity(CvCity* pNewValue);
+	// MOD - START - RI - advc.005c - Named city ruins
+	/*	advc.005c: The name of the last city on this plot, for city-ruins help text.
+		Only the former owner is stored here; the name itself already lives in that
+		player's City Name Preservation map. */
+	void setFormerCityOwner(PlayerTypes eOwner);
+	CvWString getRuinsName() const;
+	// MOD - END - RI - advc.005c - Named city ruins
 
 	CvCity* getWorkingCity() const;																																				// Exposed to Python
 	void updateWorkingCity();
@@ -681,6 +694,7 @@ protected:
 	bool m_bLayoutStateWorked:1;
 
 	char /*PlayerTypes*/ m_eOwner;
+	char /*PlayerTypes*/ m_eRuinsOwner; // advc.005c
 	short /*PlotTypes*/ m_ePlotType;
 	short /*TerrainTypes*/ m_eTerrainType;
 	short /*FeatureTypes*/ m_eFeatureType;

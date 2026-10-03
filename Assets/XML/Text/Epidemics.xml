@@ -60,6 +60,11 @@
 		<German>B&#252;rger in %s1 sterben, Stadtgr&#246;&#223;e auf %d2 gefallen.</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EPIDEMIC_CITY_UNIT_DAMAGED</Tag>
+		<English>Units stationed in %s1 have been weakened by the epidemic.</English>
+		<German>In %s1 stationierte Einheiten wurden durch die Epidemie geschw&#228;cht.</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_GLOBAL_EPIDEMIC_MODIFIER</Tag>
 		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change %s2 in All Cities</English>
 		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]%s1_change %s2 in allen St&#228;dten</German>

@@ -4044,6 +4044,15 @@ namespace
 	/*	Set to true for the duration of a UI flag DIP call so HookedSSS can intercept any BeginPass-triggered MIPMAPLODBIAS reset. */
 	static bool                     g_bInFlagDraw            = false;
 
+	// MOD - START - RI - Frame Limiter
+	/*	Present-rate cap in fps (0 = off), from RIRENDER__FrameCap via loadRenderTuning(). Uncapped, cheap screens (Dawn of Man, popups over a static map) render at thousands of fps, which makes some GPUs coil-whine. Paced in HookedPresent against QueryPerformanceCounter. */
+	static int                      g_iFrameCap              = 0;
+	static LONGLONG                 g_llQpcFreq              = 0;	// QueryPerformanceFrequency, cached at install
+	static LONGLONG                 g_llNextPresent          = 0;	// QPC deadline for the next Present
+	static LONGLONG                 g_llFpsWindowStart       = 0;	// TEMP diagnostic: measured-fps window start
+	static int                      g_iFpsWindowFrames       = 0;	// TEMP diagnostic: frames in the window
+	// MOD - END - RI - Frame Limiter
+
 	/*	Cache of shader-object pointer -> isFlagDecal, populated lazily. Fires at most once per unique PS handle per game session. */
 	static std::map<void*, bool> g_psHandleCache;
 
@@ -4618,13 +4627,58 @@ namespace
 		return hr;
 	}
 
-	/*	Present hook (slot 17) — pure pass-through.
-		Kept installed so the vtable slot remains patched (removing it would require un-patching logic we don't have).  Bias injection now happens per-draw in HookedDIP so it targets the flag draw call precisely rather than globally. */
+	/*	Present hook (slot 17).
+		Bias injection happens per-draw in HookedDIP, not here. The only work done here is the frame limiter (RI - Frame Limiter). */
 	static HRESULT __stdcall HookedPresent(
 		void* pDev,
 		const RECT* pSrcRect, const RECT* pDstRect,
 		HWND hWnd, const void* pDirty)
 	{
+		// MOD - START - RI - Frame Limiter
+		if (g_llQpcFreq > 0)
+		{
+			LARGE_INTEGER li;
+			QueryPerformanceCounter(&li);
+			LONGLONG llNow = li.QuadPart;
+			if (g_iFrameCap > 0)
+			{
+				/*	Wait for this frame's slot: Sleep whole milliseconds until
+					about 1 ms before the deadline, then Sleep(0) the remainder.
+					timeBeginPeriod(1) (installHooks) keeps Sleep(1) near 1 ms. */
+				for (;;)
+				{
+					LONGLONG const llLeft = g_llNextPresent - llNow;
+					if (llLeft <= 0)
+						break;
+					DWORD const dwMs = (DWORD)(llLeft * 1000 / g_llQpcFreq);
+					Sleep(dwMs > 1 ? dwMs - 1 : 0);
+					QueryPerformanceCounter(&li);
+					llNow = li.QuadPart;
+				}
+				/*	Keep a steady cadence, but if we fell more than a whole period
+					behind (a slow frame), restart from now instead of rushing
+					frames to catch up. */
+				LONGLONG const llPeriod = g_llQpcFreq / g_iFrameCap;
+				g_llNextPresent += llPeriod;
+				if (g_llNextPresent < llNow)
+					g_llNextPresent = llNow + llPeriod;
+			}
+
+			// TEMP diagnostic (remove after verification): measured fps every 5 s
+			++g_iFpsWindowFrames;
+			if (g_llFpsWindowStart == 0)
+				g_llFpsWindowStart = llNow;
+			else if (llNow - g_llFpsWindowStart >= 5 * g_llQpcFreq)
+			{
+				char sz[96];
+				sprintf(sz, "FrameLimiter: cap %d, measured %.1f fps", g_iFrameCap,
+					g_iFpsWindowFrames * (double)g_llQpcFreq / (double)(llNow - g_llFpsWindowStart));
+				gDLL->logMsg("SelfMod.log", sz);
+				g_llFpsWindowStart = llNow;
+				g_iFpsWindowFrames = 0;
+			}
+		}
+		// MOD - END - RI - Frame Limiter
 		return g_pfnOrigPresent(pDev, pSrcRect, pDstRect, hWnd, pDirty);
 	}
 
@@ -4784,6 +4838,15 @@ namespace
 		DWORD dwReq = kAnisoLevels[idx];
 		g_dwMaxAniso = (dwReq > g_dwAnisoCap) ? g_dwAnisoCap : dwReq;
 
+		// MOD - START - RI - Frame Limiter
+		/*	RIRENDER__FrameCap: list index -> fps cap, 0 = Off. Default index 2 = 60. */
+		static const int kFrameCaps[8] = { 0, 30, 60, 90, 120, 144, 165, 240 };
+		int iCapIdx = getBugOptionINT("RIRENDER__FrameCap", atoi(INI_DEF("Frame Cap", "2")));
+		if (iCapIdx < 0) iCapIdx = 0;
+		if (iCapIdx > 7) iCapIdx = 7;
+		g_iFrameCap = kFrameCaps[iCapIdx];
+		// MOD - END - RI - Frame Limiter
+
 		/*	Border-style options (see Realism Render.xml / the Graphics tab).
 			BorderEnabled is the master switch (vanilla vs our ps_2_0); Style is
 			a list index 0..2; the floats are string text fields atof'd (string
@@ -4855,6 +4918,28 @@ namespace
 			cached), then read the BUG render-tuning options into the globals. */
 		queryAnisoCap(pDev);
 		loadRenderTuning();
+
+		// MOD - START - RI - Frame Limiter
+		if (g_llQpcFreq == 0)	// once, even if installHooks is retried
+		{
+			/*	1 ms scheduler granularity so the limiter's Sleep() is accurate
+				(Windows default is ~15.6 ms). winmm is loaded dynamically, like
+				shell32 in readRenderIni, to avoid a link dependency; it is not
+				freed, since the period request lasts for the process. */
+			HMODULE hWinmm = LoadLibraryA("winmm.dll");
+			if (hWinmm)
+			{
+				typedef UINT (__stdcall *FN_timeBeginPeriod)(UINT);
+				FN_timeBeginPeriod pBegin = reinterpret_cast<FN_timeBeginPeriod>(
+					GetProcAddress(hWinmm, "timeBeginPeriod"));
+				if (pBegin)
+					pBegin(1);
+			}
+			LARGE_INTEGER liFreq;
+			if (QueryPerformanceFrequency(&liFreq))
+				g_llQpcFreq = liFreq.QuadPart;
+		}
+		// MOD - END - RI - Frame Limiter
 
 		bool bReset = patchSlot(pVtbl, 16, &HookedReset,
 			reinterpret_cast<void**>(&g_pfnOrigReset));

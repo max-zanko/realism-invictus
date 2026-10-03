@@ -4923,6 +4923,9 @@ public:
 	bool isRequiresFlatlands() const;	// Exposed to Python
 	bool isRequiresRiver() const;			// Exposed to Python
 	bool isAddsFreshWater() const;		// Exposed to Python
+	// MOD - START - RI - Local Fresh Water
+	bool isLocalFreshWater() const;		// Exposed to Python
+	// MOD - END - RI - Local Fresh Water
 	bool isImpassable() const;				// Exposed to Python
 	bool isNoCity() const;						// Exposed to Python
 	bool isNoImprovement() const;			// Exposed to Python
@@ -4982,7 +4985,10 @@ protected:
 	bool m_bNoAdjacent;			
 	bool m_bRequiresFlatlands;
 	bool m_bRequiresRiver;
-	bool m_bAddsFreshWater;	
+	bool m_bAddsFreshWater;
+	// MOD - START - RI - Local Fresh Water
+	bool m_bLocalFreshWater;
+	// MOD - END - RI - Local Fresh Water
 	bool m_bImpassable;			
 	bool m_bNoCity;					
 	bool m_bNoImprovement;	

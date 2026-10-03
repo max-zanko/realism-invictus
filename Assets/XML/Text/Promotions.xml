@@ -980,8 +980,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RAIDER_HELP</Tag>
-		<English>[ICON_BULLET]Plunders 4% of Enemy [ICON_GOLD] Reserves on Combat Victory</English>
-		<German>[ICON_BULLET]Pl&#252;ndert 4% des Feindes [ICON_GOLD] nach einem Kampfsieg</German>
+		<English>[ICON_BULLET]Plunders 4% of Enemy [ICON_GOLD] Reserves (up to 20) on Combat Victory</English>
+		<German>[ICON_BULLET]Pl&#252;ndert 4% des Feindes [ICON_GOLD] (bis zu 20) nach einem Kampfsieg</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RAIDER_GOLD1</Tag>

@@ -869,6 +869,9 @@ enum GameOptionTypes				// Exposed to Python
 	GAMEOPTION_FLEXIBLE_DIFFICULTY_AI,
 	// MOD - END - Flexible Difficulty
 	GAMEOPTION_NO_VOLUNTARY_VASSAL,
+// MOD - START - RI - Great people in order option
+	GAMEOPTION_GREAT_PEOPLE_IN_ORDER,
+// MOD - END - RI - Great people in order option
 #ifdef _USRDLL
 	NUM_GAMEOPTION_TYPES
 #endif

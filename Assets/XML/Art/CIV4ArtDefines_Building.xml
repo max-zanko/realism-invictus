@@ -413,7 +413,7 @@
 			<LSystem>LSYSTEM_AB_ANBAR</LSystem>
 			<bAnimated>0</bAnimated>
 			<fScale>1.0</fScale>
-			<fInterfaceScale>1.5</fInterfaceScale>
+			<fInterfaceScale>1.4</fInterfaceScale>
 			<NIF>Art/Structures/Buildings/Ab_Anbar/ab_anbar.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Aqueduct.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,2,4</Button>

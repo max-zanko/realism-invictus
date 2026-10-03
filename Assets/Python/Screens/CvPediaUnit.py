@@ -4,6 +4,7 @@ from CvPythonExtensions import *
 import RIUIScale
 import CvUtil
 import CvPediaPage
+import ReligionUtil # MOD - RI - Scenario-Only Religions
 import ScreenInput
 import CvScreenEnums
 
@@ -429,14 +430,23 @@ class CvPediaUnit(CvPediaPage.CvPediaPage):
 		
 		screen.addListBoxGFC(self.record(self.STATS_ID), "", self.STATS_X, self.STATS_Y, self.STATS_W, self.STATS_H, TableStyles.TABLE_STYLE_EMPTY)
 		screen.enableSelect(self.STATS_ID, False)
-		
+
+		# MOD - START - RI - Scenario-Only Religions
+		if (ReligionUtil.isScenarioOnlyUnit(info)):
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + localText.getText("TXT_KEY_PEDIA_MODE_SCENARIO_ONLY", ()).upper() + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+		# MOD - END - RI - Scenario-Only Religions
+
 		if (info.getAirCombat() > 0 and info.getCombat() == 0):
 			iStrength = info.getAirCombat()
 		else:
 			iStrength = info.getCombat()
 			
-		szStrength = localText.getText("TXT_KEY_PEDIA_STRENGTH", ( iStrength, ) )
-		screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szStrength.upper() + u"%c" % CyGame().getSymbolID(FontSymbols.STRENGTH_CHAR) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
+		# MOD - START - RI - Hide zero strength in Pedia
+		# Mirrors the main interface, which omits the strength row for non-combat units
+		if iStrength > 0:
+		# MOD - END - RI - Hide zero strength in Pedia
+			szStrength = localText.getText("TXT_KEY_PEDIA_STRENGTH", ( iStrength, ) )
+			screen.appendListBoxStringNoUpdate(self.STATS_ID, u"<font=3>" + szStrength.upper() + u"%c" % CyGame().getSymbolID(FontSymbols.STRENGTH_CHAR) + u"</font>", WidgetTypes.WIDGET_GENERAL, 0, 0, CvUtil.FONT_LEFT_JUSTIFY)
 		
 		# MOD - START - RI - Unit panel actions label
 		eDomain = info.getDomainType()

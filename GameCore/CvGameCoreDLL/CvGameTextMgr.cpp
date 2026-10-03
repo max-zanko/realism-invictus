@@ -6616,7 +6616,24 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
 
 			szString.append(NEWLINE);
-			szString.append(kImprovement.getDescription());
+			// MOD - START - RI - advc.005c - Named city ruins
+			// advc.005c: City ruins name the city that stood here, when one is known
+			bool bNamedRuin = false;
+			if (eImprovement == (ImprovementTypes)GC.getDefineINT("RUINS_IMPROVEMENT"))
+			{
+				CvWString szRuinsName = pPlot->getRuinsName();
+				if (!szRuinsName.empty())
+				{
+					szString.append(gDLL->getText("TXT_KEY_IMPROVEMENT_CITY_RUINS_NAMED",
+							szRuinsName.GetCString()));
+					bNamedRuin = true;
+				}
+			}
+			if (!bNamedRuin) // e.g. ruins left by the Volcano event
+			{
+				szString.append(kImprovement.getDescription());
+			}
+			// MOD - END - RI - advc.005c - Named city ruins
 
 			bFound = false;
 
@@ -10760,20 +10777,9 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, Civi
 				szTempBuffer.Format(L" (%d/%d %c)", kTeam.getResearchProgress(eTech), kTeam.getResearchCost(eTech), GC.getCommerceInfo(COMMERCE_RESEARCH).getChar());
 				szBuffer.append(szTempBuffer);
 
-				// MOD - START - Tech Transfer Commerce
-				int iTechTransferMod = kPlayer.calculateTotalTechTransferCommerceRateModifier(COMMERCE_RESEARCH, eTech);
-				if (iTechTransferMod != 0)
-				{
-					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER", iTechTransferMod, GC.getCommerceInfo(COMMERCE_RESEARCH).getChar()));
-				}
-				// MOD - END - Tech Transfer Commerce
-				int iTechTransferAdd = kPlayer.getTechTransferModifier();
-				if ((iTechTransferMod != 0) && (iTechTransferAdd != 0))
-				{
-					szBuffer.append(NEWLINE);
-					szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER_ADD", iTechTransferAdd));
-				}				
+				// MOD - START - RI - Tech Transfer Help
+				setTechTransferHelp(szBuffer, ePlayer, eTech);
+				// MOD - END - RI - Tech Transfer Help
 			}
 		
 		int iAheadOfTime = kTech.getAheadOfTime();
@@ -12892,6 +12898,37 @@ void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer, Buildin
  * Adds option to display actual effects.
  */
 //void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBuilding, bool bCivilopediaText, bool bStrategyText, bool bTechChooserText, CvCity* pCity)
+// MOD - START - RI - Tech Transfer Help
+// Tech Transfer effectiveness is a multiplier on the whole Tech Transfer bonus, so it is shown
+// as "\327" (CP1252 multiplication sign) rather than "%" to keep it apart from the additive research bonuses. iPercent is the
+// percentage (100 = x1). Sources use bSigned ("+x0.5", "+x1"), the resulting total does not ("x2").
+// Octal \327 rather than \xD7, which would swallow a following hex digit.
+static CvWString getTechTransferMultiplierString(int iPercent, bool bSigned)
+{
+	CvWString szSign;
+	if (bSigned)
+	{
+		szSign = (iPercent < 0) ? L"-" : L"+";
+	}
+	const int iAbs = abs(iPercent);
+
+	CvWString szResult;
+	if (iAbs % 100 == 0)
+	{
+		szResult.Format(L"%s\327%d", szSign.GetCString(), iAbs / 100);
+	}
+	else if (iAbs % 10 == 0)
+	{
+		szResult.Format(L"%s\327%d.%d", szSign.GetCString(), iAbs / 100, (iAbs % 100) / 10);
+	}
+	else
+	{
+		szResult.Format(L"%s\327%d.%02d", szSign.GetCString(), iAbs / 100, iAbs % 100);
+	}
+	return szResult;
+}
+// MOD - END - RI - Tech Transfer Help
+
 void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTypes eBuilding, bool bCivilopediaText, bool bStrategyText, bool bTechChooserText, CvCity* pCity, bool bActual)
 // BUG - Building Actual Effects - end
 {
@@ -13906,9 +13943,11 @@ void CvGameTextMgr::setBuildingHelpActual(CvWStringBuffer &szBuffer, BuildingTyp
 
 	if (kBuilding.getTechTransferModifier() != 0)
 	{
-		szTempBuffer.Format(L"%d", (1+(kBuilding.getTechTransferModifier()/100)));
+		// MOD - START - RI - Tech Transfer Help
+		// Shared "+x" form; the old "xN" form truncated non-multiples of 100
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_MODIFIER_BLD", szTempBuffer.GetCString()));
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_MODIFIER", getTechTransferMultiplierString(kBuilding.getTechTransferModifier(), true).GetCString()));
+		// MOD - END - RI - Tech Transfer Help
 	}
 
 	if (kBuilding.getMilitaryProductionModifier() != 0)
@@ -18313,11 +18352,139 @@ void CvGameTextMgr::buildTechTransferModifierString(CvWStringBuffer &szBuffer, T
 			szBuffer.append(NEWLINE);
 		}
 		
-		CvWString szTempBuffer;
-		szTempBuffer.Format(L"%+d", (GC.getTechInfo(eTech).getTechTransferModifier()));
-		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_MODIFIER", szTempBuffer.GetCString()));
+		// MOD - START - RI - Tech Transfer Help
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_MODIFIER", getTechTransferMultiplierString(GC.getTechInfo(eTech).getTechTransferModifier(), true).GetCString()));
+		// MOD - END - RI - Tech Transfer Help
 	}
 }
+
+// MOD - START - RI - Tech Transfer Help
+// Itemised Tech Transfer bonus for a tech ePlayer does not have yet, followed by the civs
+// that know the tech but don't contribute and why. Who knows a tech is only revealed when
+// the Foreign Advisor's Techs tab already shows it (either team isTechTrading, i.e. Writing).
+void CvGameTextMgr::setTechTransferHelp(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, TechTypes eTech)
+{
+	if (ePlayer == NO_PLAYER || eTech == NO_TECH)
+	{
+		return;
+	}
+
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	const TeamTypes eTeam = kPlayer.getTeam();
+	const CvTeam& kTeam = GET_TEAM(eTeam);
+	CvWString szTempBuffer;
+	szTempBuffer.Format(L"\n\240\240\240\240%c\240\240", BULLET_POINT);
+	const CvWString szSubBullet = szTempBuffer;
+
+	const int iTotal = kPlayer.calculateTotalTechTransferCommerceRateModifier(COMMERCE_RESEARCH, eTech);
+	const int iOpenBorders = kPlayer.calculateOpenBordersTechTransferCommerceRateModifier(COMMERCE_RESEARCH, eTech);
+	const int iVassal = kPlayer.calculateVassalTechTransferCommerceRateModifier(COMMERCE_RESEARCH, eTech);
+
+	if (iTotal != 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER", iTotal, GC.getCommerceInfo(COMMERCE_RESEARCH).getChar()));
+
+		if (iOpenBorders != 0)
+		{
+			// First source and the rest on separate lines; the rest is the remainder so both always sum to iOpenBorders
+			const int iSources = kTeam.getTechTransferCount(eTech);
+			const int iFirst = kPlayer.getBaseTechTransferCommerceRateModifier(COMMERCE_RESEARCH);
+			szBuffer.append(szSubBullet);
+			szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_HELP_FIRST_SOURCE", iFirst));
+			if (iSources == 2)
+			{
+				// One additional source: its rate equals the line total, so no "(+N% each)"
+				szBuffer.append(szSubBullet);
+				szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_HELP_ADDITIONAL_SOURCE", iOpenBorders - iFirst));
+			}
+			else if (iSources > 2)
+			{
+				szBuffer.append(szSubBullet);
+				szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_HELP_ADDITIONAL_SOURCES", iOpenBorders - iFirst, iSources - 1,
+					kPlayer.getAdditionalTechTransferCommerceRateModifier(COMMERCE_RESEARCH)));
+			}
+		}
+
+		if (iVassal != 0)
+		{
+			szBuffer.append(szSubBullet);
+			szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_HELP_MASTER", iVassal));
+		}
+
+		if (kPlayer.getTechTransferModifier() != 0)
+		{
+			const int iMultiplier = std::max(100 + kPlayer.getTechTransferModifier(), 0);
+			szBuffer.append(szSubBullet);
+			szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_HELP_EFFECTIVENESS", getTechTransferMultiplierString(iMultiplier, false).GetCString()));
+		}
+	}
+
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRANSFER))
+	{
+		return;
+	}
+
+	// Grouped by reason so the list stays short on large maps
+	CvWString szNoOpenBorders;
+	CvWString szNoConnection;
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		const TeamTypes eLoopTeam = (TeamTypes)iI;
+		const CvTeam& kLoopTeam = GET_TEAM(eLoopTeam);
+
+		if (eLoopTeam == eTeam || !kLoopTeam.isAlive() || kLoopTeam.isBarbarian() || kLoopTeam.isMinorCiv())
+		{
+			continue;
+		}
+		if (!kLoopTeam.isHasMet(eTeam) || !kLoopTeam.isHasTech(eTech))
+		{
+			continue;
+		}
+		// Same visibility rule as the Foreign Advisor's Techs tab
+		if (!kTeam.isTechTrading() && !kLoopTeam.isTechTrading())
+		{
+			continue;
+		}
+		// Our master is already credited through the vassal bonus
+		if (iVassal != 0 && kTeam.isVassal(eLoopTeam))
+		{
+			continue;
+		}
+
+		const bool bOpenBorders = kLoopTeam.isOpenBorders(eTeam);
+		if (bOpenBorders && kLoopTeam.isCanTechTransfer(eTeam))
+		{
+			continue; // counted in the source lines above
+		}
+
+		CvWString& szList = bOpenBorders ? szNoConnection : szNoOpenBorders;
+		if (!szList.empty())
+		{
+			szList += L", ";
+		}
+		szList += GET_PLAYER(kLoopTeam.getLeaderID()).getCivilizationShortDescription();
+	}
+
+	// Nested under the Tech Transfer line when there is one, top-level otherwise
+	CvWString szBlockedBullet = szSubBullet;
+	if (iTotal == 0)
+	{
+		szBlockedBullet.Format(L"\n%c\240\240", BULLET_POINT);
+	}
+
+	if (!szNoOpenBorders.empty())
+	{
+		szBuffer.append(szBlockedBullet);
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_HELP_BLOCKED_OPEN_BORDERS", szNoOpenBorders.GetCString()));
+	}
+	if (!szNoConnection.empty())
+	{
+		szBuffer.append(szBlockedBullet);
+		szBuffer.append(gDLL->getText("TXT_KEY_TECH_TRANSFER_HELP_BLOCKED_CONNECTION", szNoConnection.GetCString()));
+	}
+}
+// MOD - END - RI - Tech Transfer Help
 
 void CvGameTextMgr::buildMoreFeudalBuildingsString(CvWStringBuffer &szBuffer, TechTypes eTech, bool bList, bool bPlayerContext)
 {
@@ -20272,6 +20439,13 @@ void CvGameTextMgr::setFeatureHelp(CvWStringBuffer &szBuffer, FeatureTypes eFeat
 	{
 		szBuffer.append(gDLL->getText("TXT_KEY_FEATURE_ADDS_FRESH_WATER"));
 	}
+
+	// MOD - START - RI - Local Fresh Water
+	if (feature.isLocalFreshWater())
+	{
+		szBuffer.append(gDLL->getText("TXT_KEY_FEATURE_LOCAL_FRESH_WATER"));
+	}
+	// MOD - END - RI - Local Fresh Water
 
 	if (feature.isImpassable())
 	{

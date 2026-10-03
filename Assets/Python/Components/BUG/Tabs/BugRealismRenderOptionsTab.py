@@ -63,6 +63,7 @@ class BugRealismRenderOptionsTab(BugOptionsTab.BugOptionsTab):
 		ind = self.indentBlock(screen, left, "RIRENDER_Aniso")
 		a, b = self.addTwoColumnLayout(screen, ind, "RIRENDER_AnisoC")
 		self.addTextDropdown(screen, a, b, "RIRENDER__Anisotropy")
+		self.addTextDropdown(screen, a, b, "RIRENDER__FrameCap")
 
 		screen.attachHSeparator(left, "RIRENDER_SepPaging")
 		self.addCheckbox(screen, left, "RIRENDER__GraphicalPaging")

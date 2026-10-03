@@ -836,7 +836,7 @@ class CvEventManager:
 
 		pPlayer = gc.getPlayer(pWinner.getOwner())
 
-		if pWinner.isHasPromotion(gc.getInfoTypeForString('PROMOTION_RAIDER')):
+		if pWinner.isHasPromotion(gc.getInfoTypeForString('PROMOTION_RAIDER')) or pWinner.isHasPromotion(gc.getInfoTypeForString('PROMOTION_PIRACY0')):
 
 			pPlayer = gc.getPlayer(pWinner.getOwner())
 

@@ -159,7 +159,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_3</Tag>
-		<English>Tech Transfer provides you with additional research for each civ you have Open Borders with that knows the tech you're researching. Use it wisely!</English>
+		<English>Tech Transfer speeds up research of a tech known by civs you have Open Borders and a trade connection with: +20% for the first such civ, +10% for each other. Hover over a tech to see the breakdown, or check "Tech Transfer" in the Civilopedia concepts.</English>
 		<German>Haben Sie eine neue Technologie erforscht, sollten Sie sich umgehend &#252;ber die Handelsm&#246;glichkeiten mit anderen Zivilisationen informieren. Sehen Sie sich um und finden Sie heraus, was Sie f&#252;r sich herausschlagen k&#246;nnen, bevor Ihnen jemand zuvorkommt.</German>
 	</TEXT>
 	<TEXT>
@@ -799,7 +799,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_64</Tag>
-		<English>If you don't immediately need some tech, it is a good idea to wait for many other friendly civs to research it first, since then it will cost much less for you to research it due to Tech Transfer effects.</English>
+		<English>If you don't immediately need some tech, it is a good idea to wait for many other friendly civs to research it first, since then you will research it much faster due to Tech Transfer effects. Vassals also get a bonus for any tech their master knows.</English>
 		<German>Knapp bei Kasse? Dann senden Sie Ihre Spione aus, um die benachbarten Zivilisationen zu bestehlen!</German>
 	</TEXT>
 	<TEXT>

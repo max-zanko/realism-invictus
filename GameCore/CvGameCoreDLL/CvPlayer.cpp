@@ -15914,14 +15914,33 @@ void CvPlayer::setTotalTechTransferCommerceRateModifier(CommerceTypes eIndex, in
 
 int CvPlayer::calculateTotalTechTransferCommerceRateModifier(CommerceTypes eIndex, TechTypes eTech) const
 {
-	int iTechTransferCount;
 	int iValue;
 
 	iValue = 0;
 
 	if (eTech != NO_TECH)
 	{
-		iTechTransferCount = GET_TEAM(getTeam()).getTechTransferCount(eTech);
+		// MOD - START - RI - Tech Transfer Help
+		// Split into parts so the tech help text can itemise them
+		iValue += calculateOpenBordersTechTransferCommerceRateModifier(eIndex, eTech);
+		iValue += calculateVassalTechTransferCommerceRateModifier(eIndex, eTech);
+		// MOD - END - RI - Tech Transfer Help
+		iValue *= std::max((100 + getTechTransferModifier()),0);
+		iValue /= 100;
+	}
+
+	return iValue;
+}
+
+// MOD - START - RI - Tech Transfer Help
+// Open Borders part, before the Tech Transfer effectiveness modifier
+int CvPlayer::calculateOpenBordersTechTransferCommerceRateModifier(CommerceTypes eIndex, TechTypes eTech) const
+{
+	int iValue = 0;
+
+	if (eTech != NO_TECH)
+	{
+		int iTechTransferCount = GET_TEAM(getTeam()).getTechTransferCount(eTech);
 
 		if (iTechTransferCount > 0)
 		{
@@ -15932,16 +15951,28 @@ int CvPlayer::calculateTotalTechTransferCommerceRateModifier(CommerceTypes eInde
 		{
 			iValue += (iTechTransferCount - 1) * getAdditionalTechTransferCommerceRateModifier(eIndex);
 		}
+	}
 
+	return iValue;
+}
+
+// Vassal part, before the Tech Transfer effectiveness modifier
+int CvPlayer::calculateVassalTechTransferCommerceRateModifier(CommerceTypes eIndex, TechTypes eTech) const
+{
+	int iValue = 0;
+
+	// No Technology Transfer applies to vassals too, not only to the Open Borders path
+	if (eTech != NO_TECH && !GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_TRANSFER))
+	{
 		// MOD - START - Vassal Tech Transfer
 		int iVassalModifier = GC.getCommerceInfo(eIndex).getVassalTechTransferCommerceRateModifier();
-		
+
 		if (iVassalModifier > 0) {
 			for (int iLoopTeam = 0; iLoopTeam < MAX_CIV_TEAMS; ++iLoopTeam)
 			{
 				CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iLoopTeam);
 				if (kLoopTeam.isAlive() && GET_TEAM(getTeam()).isVassal((TeamTypes)iLoopTeam)) // we are vassal
-				{ 
+				{
 					if (kLoopTeam.isHasTech(eTech))
 					{
 						iValue += iVassalModifier;
@@ -15951,12 +15982,11 @@ int CvPlayer::calculateTotalTechTransferCommerceRateModifier(CommerceTypes eInde
 			}
 		}
 		// MOD - END - Vassal Tech Transfer
-		iValue *= std::max((100 + getTechTransferModifier()),0);
-		iValue /= 100;
 	}
 
 	return iValue;
 }
+// MOD - END - RI - Tech Transfer Help
 
 /*
 void CvPlayer::updateTotalTechTransferCommerceRateModifier(CommerceTypes eIndex)
@@ -18213,7 +18243,7 @@ void CvPlayer::erasePlotCityName(CvPlot* pPlot)
 	m_plotCityNames.erase(xy);
 }
 
-CvWString CvPlayer::getPlotCityName(CvPlot* pPlot) const
+CvWString CvPlayer::getPlotCityName(const CvPlot* pPlot) const // advc.005c: was CvPlot*
 {
 	XYCoords xy = XYCoords(pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	std::map<XYCoords, CvWString>::const_iterator it = m_plotCityNames.find(xy);

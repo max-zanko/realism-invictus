@@ -21438,6 +21438,9 @@ m_bNoAdjacent(false),
 m_bRequiresFlatlands(false),
 m_bRequiresRiver(false),
 m_bAddsFreshWater(false),
+// MOD - START - RI - Local Fresh Water
+m_bLocalFreshWater(false),
+// MOD - END - RI - Local Fresh Water
 m_bImpassable(false),
 m_bNoCity(false),
 m_bNoImprovement(false),
@@ -21568,6 +21571,13 @@ bool CvFeatureInfo::isAddsFreshWater() const
 {
 	return m_bAddsFreshWater;
 }
+
+// MOD - START - RI - Local Fresh Water
+bool CvFeatureInfo::isLocalFreshWater() const
+{
+	return m_bLocalFreshWater;
+}
+// MOD - END - RI - Local Fresh Water
 
 bool CvFeatureInfo::isImpassable() const
 {
@@ -21750,6 +21760,9 @@ bool CvFeatureInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bRequiresFlatlands, "bRequiresFlatlands");
 	pXML->GetChildXmlValByName(&m_bRequiresRiver, "bRequiresRiver");
 	pXML->GetChildXmlValByName(&m_bAddsFreshWater, "bAddsFreshWater");
+	// MOD - START - RI - Local Fresh Water
+	pXML->GetChildXmlValByName(&m_bLocalFreshWater, "bLocalFreshWater");
+	// MOD - END - RI - Local Fresh Water
 	pXML->GetChildXmlValByName(&m_bImpassable, "bImpassable");
 	pXML->GetChildXmlValByName(&m_bNoCity, "bNoCity");
 	pXML->GetChildXmlValByName(&m_bNoImprovement, "bNoImprovement");

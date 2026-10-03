@@ -146,7 +146,9 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 		// MOD - START - Unique Great People (Mexico)
 		//int iOffset = GC.getGameINLINE().getSorenRandNum(iNumNames, "Unit name selection");
 		int iOffset = 0;
-		if (!GC.getDefineINT("GP_IN_ORDER"))
+// MOD - START - RI - Great people in order option
+		if (!GC.getDefineINT("GP_IN_ORDER") && !GC.getGameINLINE().isOption(GAMEOPTION_GREAT_PEOPLE_IN_ORDER))
+// MOD - END - RI - Great people in order option
 		{
 			iOffset = GC.getGameINLINE().getSorenRandNum(iNumNames, "Unit name selection");
 		}
@@ -2235,7 +2237,9 @@ bool CvUnit::isActionRecommended(int iAction)
 						{
 							if (pPlot->getFeatureType() == NO_FEATURE || !GC.getBuildInfo(eBuild).isFeatureRemove((FeatureTypes)pPlot->getFeatureType()))
 							{
-								if (GC.getImprovementInfo(eImprovement).isCarriesIrrigation() && !pPlot->isIrrigated() && pPlot->isIrrigationAvailable(true))
+								// MOD - START - RI - Local Fresh Water
+								if (GC.getImprovementInfo(eImprovement).isCarriesIrrigation() && !pPlot->isIrrigated() && pPlot->isIrrigationAvailableEx(true, true))
+								// MOD - END - RI - Local Fresh Water
 									return true;
 
 								if (pPlot->getFeatureType() != NO_FEATURE && GC.getImprovementInfo(eImprovement).getFeatureGrowthProbability() > 0)
@@ -4621,7 +4625,12 @@ int CvUnit::healRate(const CvPlot* pPlot, bool bLocation, bool bUnits) const
 
 	iTotalHeal = 0;
 
-	if (bLocation) // K-Mod
+	// MOD - START - RI - Epidemic Unit Damage
+	// Non-mechanized units get no location heal in a city struck by an epidemic; unit heal (medics) still applies
+	bool bEpidemicSick = (pCity != NULL && pCity->isEpidemic() && !isMechUnit());
+
+	if (bLocation && !bEpidemicSick) // K-Mod
+	// MOD - END - RI - Epidemic Unit Damage
 	{
 		if (pPlot->isCity(true, getTeam()))
 		{

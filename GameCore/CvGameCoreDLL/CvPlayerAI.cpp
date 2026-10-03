@@ -209,6 +209,16 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iReligionTimer = 0;
 	m_iExtraGoldTarget = 0;
 	m_iCityTargetTimer = 0; // K-Mod
+	// MOD - START - RI - AI turn loop guard
+	m_iLoopGuardTurn = -1;
+	m_iLoopGuardCount = 0;
+	m_iLoopGuardLastGroup = FFreeList::INVALID_INDEX;
+	m_iLoopGuardLastGroupRuns = 0;
+	// MOD - END - RI - AI turn loop guard
+	// MOD - START - RI - AI busy watchdog
+	m_iBusyStreak = 0;
+	m_bBusyLogged = false;
+	// MOD - END - RI - AI busy watchdog
 	m_bUnitMedicsAvailable = false; // MOD - RI
 	m_iBestCityDefenderCombat = 0; // MOD - RI
 	AI_clearHireOffers(); // MOD - RI - Hired War Offers
@@ -1550,6 +1560,78 @@ int CvPlayerAI::AI_movementPriority(CvSelectionGroup* pGroup) const
 #define AI_UNIT_UPDATE_LOOP_GUARD 500
 // MOD - END - RI - AI turn loop guard
 
+// MOD - START - RI - AI busy watchdog
+// Consecutive busy slices before the busy groups are logged (~100 s at the usual slice length). A combat
+// animation lasts a few dozen slices, so only a unit that never leaves combat gets this far.
+#define AI_BUSY_WATCHDOG 400
+
+// Called from CvGame::updateMoves every slice while our turn is active. Log-only diagnostic: the turn cannot end
+// while any group isBusy(), and the loop guard in AI_unitUpdate deliberately ignores busy slices, so a unit stuck
+// in combat would otherwise stall the turn without leaving a trace. Busy means a mission timer (always counts
+// down) or a unit with a combat partner / attack plot; the per-unit line tells apart an attacker waiting for a
+// plot that stays "fighting" (attack plot, no partner) from a pair that never resolves (partner, no attack plot).
+void CvPlayerAI::AI_busyWatchdog()
+{
+	if (isHuman())
+	{
+		return;
+	}
+	if (!hasBusyUnit())
+	{
+		m_iBusyStreak = 0;
+		m_bBusyLogged = false;
+		return;
+	}
+	if (++m_iBusyStreak <= AI_BUSY_WATCHDOG || m_bBusyLogged)
+	{
+		return;
+	}
+	m_bBusyLogged = true;
+
+	char szLog[512];
+	sprintf(szLog, "BUSY WATCHDOG: turn %d, %S busy for %d consecutive slices (autoMoves %d)",
+		GC.getGameINLINE().getGameTurn(), getCivilizationDescription(0), m_iBusyStreak, isAutoMoves());
+	gDLL->logMsg("AIHang.log", szLog);
+
+	int iLoop;
+	for (CvSelectionGroup* pLoopGroup = firstSelectionGroup(&iLoop); pLoopGroup != NULL; pLoopGroup = nextSelectionGroup(&iLoop))
+	{
+		if (!pLoopGroup->isBusy())
+		{
+			continue;
+		}
+		sprintf(szLog, "  busy group %d of %d units at (%d,%d): missionTimer %d, activity %d, missions %d",
+			pLoopGroup->getID(), pLoopGroup->getNumUnits(), pLoopGroup->getX(), pLoopGroup->getY(),
+			pLoopGroup->getMissionTimer(), pLoopGroup->getActivityType(), pLoopGroup->getLengthMissionQueue());
+		gDLL->logMsg("AIHang.log", szLog);
+
+		CLLNode<IDInfo>* pUnitNode = pLoopGroup->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			const CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pLoopGroup->nextUnitNode(pUnitNode);
+			if (pLoopUnit == NULL || !pLoopUnit->isCombat())
+			{
+				continue;
+			}
+			const CvUnit* pPartner = pLoopUnit->getCombatUnit();
+			const CvPlot* pAttackPlot = pLoopUnit->getAttackPlot();
+			sprintf(szLog, "    unit %d %s at (%d,%d): partner %d %s (player %d, partner attackPlot %d, partner combatTimer %d), attackPlot (%d,%d) fighting %d, own plot fighting %d, combatTimer %d, delayedDeath %d",
+				pLoopUnit->getID(), pLoopUnit->getUnitInfo().getType(), pLoopUnit->getX_INLINE(), pLoopUnit->getY_INLINE(),
+				pPartner != NULL ? pPartner->getID() : -1,
+				pPartner != NULL ? pPartner->getUnitInfo().getType() : "none",
+				pPartner != NULL ? pPartner->getOwnerINLINE() : -1,
+				pPartner != NULL && pPartner->getAttackPlot() != NULL,
+				pPartner != NULL ? pPartner->getCombatTimer() : -1,
+				pAttackPlot != NULL ? pAttackPlot->getX_INLINE() : -1, pAttackPlot != NULL ? pAttackPlot->getY_INLINE() : -1,
+				pAttackPlot != NULL && pAttackPlot->isFighting(), pLoopUnit->plot()->isFighting(),
+				pLoopUnit->getCombatTimer(), pLoopUnit->isDelayedDeath());
+			gDLL->logMsg("AIHang.log", szLog);
+		}
+	}
+}
+// MOD - END - RI - AI busy watchdog
+
 void CvPlayerAI::AI_unitUpdate()
 {
 	PROFILE_FUNC();
@@ -1562,33 +1644,56 @@ void CvPlayerAI::AI_unitUpdate()
 	// whatever is still ready and log it - a stuck AI then costs a few wasted unit-turns instead of the game.
 	// Keyed by turn so it resets itself; the count is deliberately far above what a large civ needs (each entry
 	// normally ends as soon as one group becomes busy, so a few hundred is already pathological).
-	if (!isHuman())
+	// Only passes made while no unit is busy count: the engine calls this every slice while a combat animation
+	// plays, and counting those let a large legitimate attack (100+ barbarians at once) trip the guard.
+	// The counters are members reset by AI_reset (which runs on load), not statics: statics survived reloading
+	// the same turn, so the guard fired on the first pass and a reloaded turn played out differently.
+	if (!isHuman() && !hasBusyUnit())
 	{
-		static int s_aiLoopGuardTurn[MAX_PLAYERS];
-		static int s_aiLoopGuardCount[MAX_PLAYERS];
 		const int iThisTurn = GC.getGameINLINE().getGameTurn();
-		if (s_aiLoopGuardTurn[getID()] != iThisTurn)
+		if (m_iLoopGuardTurn != iThisTurn)
 		{
-			s_aiLoopGuardTurn[getID()] = iThisTurn;
-			s_aiLoopGuardCount[getID()] = 0;
+			m_iLoopGuardTurn = iThisTurn;
+			m_iLoopGuardCount = 0;
+			m_iLoopGuardLastGroup = FFreeList::INVALID_INDEX;
+			m_iLoopGuardLastGroupRuns = 0;
 		}
-		if (++s_aiLoopGuardCount[getID()] > AI_UNIT_UPDATE_LOOP_GUARD)
+		if (++m_iLoopGuardCount > AI_UNIT_UPDATE_LOOP_GUARD)
 		{
+			if (m_iLoopGuardCount == AI_UNIT_UPDATE_LOOP_GUARD + 1)
+			{
+				char szGuardLog[512];
+				sprintf(szGuardLog, "LOOP GUARD: turn %d, %S fired after %d passes; last pass ended by group %d (%d passes in a row)",
+					iThisTurn, getCivilizationDescription(0), AI_UNIT_UPDATE_LOOP_GUARD, m_iLoopGuardLastGroup, m_iLoopGuardLastGroupRuns);
+				gDLL->logMsg("AIHang.log", szGuardLog);
+			}
 			int iGuardLoop;
 			for (CvSelectionGroup* pGuardGroup = firstSelectionGroup(&iGuardLoop); pGuardGroup != NULL; pGuardGroup = nextSelectionGroup(&iGuardLoop))
 			{
-				if (!pGuardGroup->readyToMove())
+				// readyToMove(true), not readyToMove(): CvGame::updateMoves ends the turn only once no group has ANY unit
+				// that can move. A stack where some units have attacked failed the all-units test, was never finished,
+				// and kept the turn open forever.
+				if (!pGuardGroup->readyToMove(true))
 				{
 					continue;
 				}
 				const CvUnit* pGuardHead = pGuardGroup->getHeadUnit();
+				CvWString szUnitAI;
+				if (pGuardHead != NULL)
+				{
+					getUnitAIString(szUnitAI, pGuardHead->AI_getUnitAIType());
+				}
 				char szGuardLog[512];
-				sprintf(szGuardLog, "LOOP GUARD: turn %d, %S, group %d of %d units, head %s at (%d,%d) forced to finish moves after %d updates",
-					iThisTurn, getCivilizationDescription(0), pGuardGroup->getID(), pGuardGroup->getNumUnits(),
-					pGuardHead != NULL ? pGuardHead->getUnitInfo().getType() : "none",
-					pGuardGroup->getX(), pGuardGroup->getY(), s_aiLoopGuardCount[getID()]);
+				sprintf(szGuardLog, "LOOP GUARD: turn %d, %S, group %d%s of %d units, head %s (%S) at (%d,%d): allMove %d, forceUpdate %d, activity %d, missions %d, groupAttack %d, missionAI %d; finished after %d passes",
+					iThisTurn, getCivilizationDescription(0), pGuardGroup->getID(),
+					pGuardGroup->getID() == m_iLoopGuardLastGroup ? " [ended last pass]" : "", pGuardGroup->getNumUnits(),
+					pGuardHead != NULL ? pGuardHead->getUnitInfo().getType() : "none", szUnitAI.GetCString(),
+					pGuardGroup->getX(), pGuardGroup->getY(), pGuardGroup->canAllMove(), pGuardGroup->isForceUpdate(),
+					pGuardGroup->getActivityType(), pGuardGroup->getLengthMissionQueue(), pGuardGroup->AI_isGroupAttack(),
+					pGuardGroup->AI_getMissionAIType(), m_iLoopGuardCount);
 				gDLL->logMsg("AIHang.log", szGuardLog);
 
+				pGuardGroup->AI_cancelGroupAttack();
 				CLLNode<IDInfo>* pGuardNode = pGuardGroup->headUnitNode();
 				while (pGuardNode != NULL)
 				{
@@ -1731,6 +1836,20 @@ void CvPlayerAI::AI_unitUpdate()
 					{
 						if (pLoopSelectionGroup->isBusy() || pLoopSelectionGroup->isCargoBusy() || pLoopSelectionGroup->AI_update())
 						{
+							// MOD - START - RI - AI turn loop guard
+							// Remember who ended the pass, so the guard can name a group that keeps ending passes without
+							// ever becoming busy. (AI_update may have killed the group; only its ID is kept.)
+							const int iEndedBy = groupList[i].second;
+							if (iEndedBy == m_iLoopGuardLastGroup)
+							{
+								m_iLoopGuardLastGroupRuns++;
+							}
+							else
+							{
+								m_iLoopGuardLastGroup = iEndedBy;
+								m_iLoopGuardLastGroupRuns = 1;
+							}
+							// MOD - END - RI - AI turn loop guard
 							bRepeat = false;
 							break;
 						}
@@ -3155,6 +3274,49 @@ CvPlayerAI::CvFoundSettings::CvFoundSettings(const CvPlayerAI& kPlayer, bool bSt
 	}
     iClaimThreshold *= 2 * GC.getGameINLINE().getCultureThreshold((CultureLevelTypes)std::min(2, GC.getNumCultureLevelInfos() - 1));
 	// note, plot culture is roughly 10x city culture. (cf. CvCity::doPlotCultureTimes100)
+
+	// MOD - START - RI - Settling Distance Penalty
+	// A city far from every government center pays distance maintenance that nothing else in the site
+	// valuation accounts for. Penalise such sites while the civ is young; the penalty fades out as the civ
+	// learns techs, so a civ that develops faster may reach for distant land sooner. Civic distance
+	// maintenance modifiers scale it. Humans (whose recommended sites stay as they were) and barbarians are exempt.
+	iKnownTechs = 0;
+	iGovDistanceRadius = GC.getDefineINT("AI_FOUND_GOV_DISTANCE_RADIUS");
+	iGovDistanceMaxPenalty = GC.getDefineINT("AI_FOUND_GOV_DISTANCE_MAX_PENALTY");
+	iGovDistancePenaltyPerTileTimes100 = 0;
+	if (!bStartingLoc && !kPlayer.isHuman() && !kPlayer.isBarbarian())
+	{
+		const CvTeam& kTeam = GET_TEAM(kPlayer.getTeam());
+		for (int iTech = 0; iTech < GC.getNumTechInfos(); iTech++)
+		{
+			if (kTeam.isHasTech((TechTypes)iTech))
+				iKnownTechs++;
+		}
+
+		const int iFadeStart = GC.getDefineINT("AI_FOUND_GOV_DISTANCE_FADE_START_TECHS");
+		const int iFadeEnd = GC.getDefineINT("AI_FOUND_GOV_DISTANCE_FADE_END_TECHS");
+		int iFadePercent;
+		if (iKnownTechs <= iFadeStart)
+			iFadePercent = 100;
+		else if (iKnownTechs >= iFadeEnd)
+			iFadePercent = 0;
+		else
+			iFadePercent = 100 * (iFadeEnd - iKnownTechs) / (iFadeEnd - iFadeStart);
+
+		iGovDistancePenaltyPerTileTimes100 = GC.getDefineINT("AI_FOUND_GOV_DISTANCE_PENALTY_PER_TILE") * iFadePercent
+			* std::max(0, 100 + kPlayer.getDistanceMaintenanceModifier()) / 100;
+
+		if (iGovDistancePenaltyPerTileTimes100 > 0)
+		{
+			int iLoop;
+			for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+			{
+				if (pLoopCity->isGovernmentCenter())
+					apGovCenters.push_back(pLoopCity->plot());
+			}
+		}
+	}
+	// MOD - END - RI - Settling Distance Penalty
 }
 
 // Heavily edited for K-Mod (some changes marked, others not.)
@@ -4149,6 +4311,9 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 	else if (!kSet.bStartingLoc)
 	{
 		int iForeignProximity = 0;
+		// MOD - START - RI - No Settling Race With Humans
+		int iForeignAIProximity = 0; // as iForeignProximity, but AI rivals only
+		// MOD - END - RI - No Settling Race With Humans
 		int iOurProximity = 0;
 		CvCity* pNearestCity = 0;
 		CvCity* pCapital = getCapitalCity();
@@ -4192,7 +4357,13 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 				if (kLoopPlayer.getTeam() == getTeam())
 					iOurProximity = std::max(iOurProximity, iProximity);
 				else
+				// MOD - START - RI - No Settling Race With Humans
+				{
 					iForeignProximity = std::max(iForeignProximity, iProximity);
+					if (!kLoopPlayer.isHuman())
+						iForeignAIProximity = std::max(iForeignAIProximity, iProximity);
+				}
+				// MOD - END - RI - No Settling Race With Humans
 			}
 		}
 		// Reduce the value if we are going to get squeezed out by culture.
@@ -4207,12 +4378,24 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 			if (iDelta > 50)
 				return 0; // we'd be crushed and eventually flipped if we settled here.
 
-			if (iDelta > -20 && iDelta <= (kSet.bAmbitious ? 10 : 0) * (kSet.bEasyCulture ? 2 : 1))
+			// MOD - START - RI - No Settling Race With Humans
+			// Racing a rival for a site counts AI rivals only. A human whose land we would be settling next to
+			// will usually kill the settler on its way in, so the race is not worth running. Human culture still
+			// counts towards being squeezed out (above and below).
+			//if (iDelta > -20 && iDelta <= (kSet.bAmbitious ? 10 : 0) * (kSet.bEasyCulture ? 2 : 1))
+			//{
+			//	// we want to get this spot before our opponents do. The lower our advantage, the more urgent the site is.
+			//	iValue *= 120 + iDelta/2 + (kSet.bAmbitious ? 5 : 0);
+			//	iValue /= 100;
+			//}
+			int iRaceDelta = iForeignAIProximity - iOurProximity;
+			if (iForeignAIProximity > 0 && iRaceDelta > -20 && iRaceDelta <= (kSet.bAmbitious ? 10 : 0) * (kSet.bEasyCulture ? 2 : 1))
 			{
 				// we want to get this spot before our opponents do. The lower our advantage, the more urgent the site is.
-				iValue *= 120 + iDelta/2 + (kSet.bAmbitious ? 5 : 0);
+				iValue *= 120 + iRaceDelta/2 + (kSet.bAmbitious ? 5 : 0);
 				iValue /= 100;
 			}
+			// MOD - END - RI - No Settling Race With Humans
 			iDelta -= kSet.bEasyCulture ? 20 : 10;
 			if (iDelta > 0)
 			{
@@ -4276,6 +4459,26 @@ short CvPlayerAI::AI_foundValue_bulk(int iX, int iY, const CvFoundSettings& kSet
 				iValue /= 100 + iShapeWeight;
 				// K-Mod end
 			}
+
+			// MOD - START - RI - Settling Distance Penalty
+			// (see CvFoundSettings) Only sites on a landmass where we already have a city; overseas sites are
+			// valued by the branch below.
+			if (kSet.iGovDistancePenaltyPerTileTimes100 > 0 && !kSet.apGovCenters.empty())
+			{
+				int iGovDistance = MAX_INT;
+				for (size_t iGov = 0; iGov < kSet.apGovCenters.size(); iGov++)
+					iGovDistance = std::min(iGovDistance, plotDistance(kSet.apGovCenters[iGov], pPlot));
+
+				int iGovPenalty = 0;
+				if (iGovDistance > kSet.iGovDistanceRadius)
+				{
+					iGovPenalty = std::min(kSet.iGovDistanceMaxPenalty,
+						(iGovDistance - kSet.iGovDistanceRadius) * kSet.iGovDistancePenaltyPerTileTimes100 / 100);
+					iValue *= 100 - iGovPenalty;
+					iValue /= 100;
+				}
+			}
+			// MOD - END - RI - Settling Distance Penalty
 		}
 		else
 		{
@@ -18571,6 +18774,40 @@ int CvPlayerAI::AI_espionageVal(PlayerTypes eTargetPlayer, EspionageMissionTypes
 					iValue += 3 * iAvgFoodShortage * iBaseUnhealth;
 				}
 				// K-Mod end
+
+				// MOD - START - RI - Epidemic Siege Espionage
+				// Poisoned water raises the epidemic chance, and an outbreak weakens the non-mechanized garrison
+				// during the turn after it strikes - valuable when we are about to assault the city
+				if (GET_TEAM(getTeam()).isAtWar(eTargetTeam) && !pCity->isImmune() && !pCity->isEpidemic() && AI_adjacentPotentialAttackers(pPlot) > 0)
+				{
+					int iAddedUnhealth = std::max(0, iBaseUnhealth - std::max(0, iCityHealth));
+					int iRawChance = pCity->getEpidemicProbability(0, true);
+					int iCurrentChance = std::max(GC.getEPIDEMIC_MIN_CHANCE(), iRawChance);
+					int iNewChance = std::max(GC.getEPIDEMIC_MIN_CHANCE(), std::min(GC.getEPIDEMIC_MAX_CHANCE(), iRawChance + iAddedUnhealth * GC.getHandicapInfo(pCity->getHandicapType()).getEpidemicUnhealthRate()));
+					int iChanceDelta = iNewChance - iCurrentChance;
+
+					if (iChanceDelta > 0)
+					{
+						const int iUnitDamage = GC.getDefineINT("EPIDEMIC_CITY_DAMAGE_PER_TURN");
+						const int iMaxUnitDamage = GC.getDefineINT("EPIDEMIC_MAX_UNIT_DAMAGE");
+						int iGarrisonValue = 0;
+						CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+						while (pUnitNode != NULL)
+						{
+							CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+							pUnitNode = pPlot->nextUnitNode(pUnitNode);
+
+							if (pLoopUnit->isEnemy(getTeam(), pPlot) && pLoopUnit->canFight() && !pLoopUnit->isMechUnit() && pLoopUnit->getDamage() < iMaxUnitDamage)
+							{
+								iGarrisonValue += pLoopUnit->getUnitInfo().getProductionCost() * std::min(iUnitDamage, iMaxUnitDamage - pLoopUnit->getDamage()) / std::max(1, pLoopUnit->maxHitPoints());
+							}
+						}
+
+						// An outbreak strikes for at least EPIDEMIC_MIN_TURNS turns
+						iValue += 4 * iGarrisonValue * iChanceDelta * std::max(1, GC.getEPIDEMIC_MIN_TURNS()) / std::max(1, GC.getEPIDEMIC_RAND_BASE());
+					}
+				}
+				// MOD - END - RI - Epidemic Siege Espionage
 			}
 		}
 	}
@@ -19517,7 +19754,9 @@ for (int iTeam = 0; iTeam < MAX_CIV_TEAMS; ++iTeam)
 			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
 			{
 				CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
-				if (kLoopPlayer.getTeam() == iTeam && kLoopPlayer.getNumCities() > 0)
+				// MOD - RI - Espionage minimum spread: our spies never act against our master (CvUnitAI::AI_getEspionageTargetValue),
+				// so it must not become the tech-steal target, or bCheapTechSteal drains research into unusable points.
+				if (kLoopPlayer.getTeam() == iTeam && kLoopPlayer.getNumCities() > 0 && !kTeam.isVassal((TeamTypes)iTeam))
 				{
 					std::vector<int> cityModifiers;
 					CvCity* pLoopCity;

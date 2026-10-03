@@ -33097,7 +33097,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Artstyle_Mideast/LC_Cuiras_Early_Mideast/cuirassier.nif</NIF>
 			<KFM>Art/Units/Unique/Animations/Cuirassier/Cuirassier.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LC_Cuiras_Early_Mideast/cuirassier_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Artstyle_Mideast/LC_Cuiras_Early_Mideast/cuirassier.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

@@ -1568,6 +1568,7 @@
 			<bRequiresFlatlands>1</bRequiresFlatlands>
 			<bRequiresRiver>0</bRequiresRiver>
 			<bAddsFreshWater>0</bAddsFreshWater>
+			<bLocalFreshWater>1</bLocalFreshWater>
 			<bImpassable>0</bImpassable>
 			<bNoCity>0</bNoCity>
 			<bNoImprovement>0</bNoImprovement>
@@ -1688,6 +1689,7 @@
 			<bRequiresFlatlands>1</bRequiresFlatlands>
 			<bRequiresRiver>0</bRequiresRiver>
 			<bAddsFreshWater>0</bAddsFreshWater>
+			<bLocalFreshWater>1</bLocalFreshWater>
 			<bImpassable>0</bImpassable>
 			<bNoCity>0</bNoCity>
 			<bNoImprovement>0</bNoImprovement>

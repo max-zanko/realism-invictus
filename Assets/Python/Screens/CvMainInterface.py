@@ -839,7 +839,7 @@ class CvMainInterface:
 			self.PLOT_LIST_Y = self.SCREEN_H - 169 - (self.getPlotIconSize() - 32)
 		
 		bLotsOfSpace = false
-		if self.SCREEN_W > 1900:
+		if self.SCREEN_W > 2200:
 			bLotsOfSpace = true
 		
 		self.MAIN_RESEARCH_BAR_ID = "ResearchBar"

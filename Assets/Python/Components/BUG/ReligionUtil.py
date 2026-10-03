@@ -154,6 +154,52 @@ def getFoundedReligions():
 			religions.append(iReligion)
 	return religions
 
+# MOD - START - RI - Scenario-Only Religions
+# These read the infos directly and do not depend on init(), so the pedia can use them from the main menu.
+def isScenarioOnly(iReligion):
+	"""
+	Returns True if <iReligion> can only exist in a scenario: its founding tech is disabled (e.g. Orthodoxy / Great Schism).
+	"""
+	if iReligion < 0 or iReligion >= gc.getNumReligionInfos():
+		return False
+	eTech = gc.getReligionInfo(iReligion).getTechPrereq()
+	return eTech > -1 and gc.getTechInfo(eTech).isDisable()
+
+def isScenarioOnlyBuilding(info):
+	"""
+	Returns True if the building <info> is tied to a scenario-only religion.
+	"""
+	return isScenarioOnly(info.getPrereqReligion()) or isScenarioOnly(info.getStateReligion()) or isScenarioOnly(info.getReligionType())
+
+def isScenarioOnlyUnit(info):
+	"""
+	Returns True if the unit <info> is tied to a scenario-only religion.
+	"""
+	return isScenarioOnly(info.getPrereqReligion()) or isScenarioOnly(info.getStateReligion()) or isScenarioOnly(info.getReligionType())
+
+def isHiddenInGame(iReligion):
+	"""
+	Returns True if <iReligion> is scenario-only and the ongoing game has not founded it.
+	Always False outside a game (main menu), so the pedia shows everything there.
+	"""
+	game = gc.getGame()
+	if not game.isFinalInitialized():
+		return False
+	return isScenarioOnly(iReligion) and not game.isReligionFounded(iReligion)
+
+def isHiddenBuildingInGame(info):
+	"""
+	Returns True if the building <info> is tied to a scenario-only religion the ongoing game has not founded.
+	"""
+	return isHiddenInGame(info.getPrereqReligion()) or isHiddenInGame(info.getStateReligion()) or isHiddenInGame(info.getReligionType())
+
+def isHiddenUnitInGame(info):
+	"""
+	Returns True if the unit <info> is tied to a scenario-only religion the ongoing game has not founded.
+	"""
+	return isHiddenInGame(info.getPrereqReligion()) or isHiddenInGame(info.getStateReligion()) or isHiddenInGame(info.getReligionType())
+# MOD - END - RI - Scenario-Only Religions
+
 
 ## Buildings
 

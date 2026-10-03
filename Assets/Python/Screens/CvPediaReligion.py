@@ -3,6 +3,7 @@
 from CvPythonExtensions import *
 import CvUtil
 import CvPediaPage
+import ReligionUtil # MOD - RI - Scenario-Only Religions
 import ScreenInput
 import CvScreenEnums
 import string
@@ -90,6 +91,11 @@ class CvPediaReligion(CvPediaPage.CvPediaPage):
 		eTech = info.getTechPrereq()
 		if (eTech > -1):
 			screen.attachImageButton(self.REQUIRES_PANEL_ID, "", gc.getTechInfo(eTech).getButton(), self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_TECH, eTech, 1, False)
+
+		# MOD - START - RI - Scenario-Only Religions
+		if (ReligionUtil.isScenarioOnly(self.eReligion)):
+			screen.attachLabel(self.REQUIRES_PANEL_ID, "", u"  <font=3>" + localText.getText("TXT_KEY_PEDIA_MODE_SCENARIO_ONLY", ()).upper() + u"</font>")
+		# MOD - END - RI - Scenario-Only Religions
 
 	def drawUnits(self, screen, info, ePlayer):
 		screen.addPanel(self.record(self.UNIT_PANEL_ID), localText.getText("TXT_KEY_PEDIA_UNITS_ENABLED", ()), "", false, true, self.UNIT_PANEL_X, self.UNIT_PANEL_Y, self.UNIT_PANEL_W, self.UNIT_PANEL_H, PanelStyles.PANEL_STYLE_BLUE50)

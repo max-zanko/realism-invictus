@@ -7341,6 +7341,13 @@ void CvUnitAI::AI_spyMove()
 					return;
 				}
 
+				// MOD - START - RI - Epidemic Siege Espionage
+				if (AI_epidemicCitySpy())
+				{
+					return;
+				}
+				// MOD - END - RI - Epidemic Siege Espionage
+
 				if (GC.getGame().getSorenRandNum(6, "AI Spy Skip Turn") > 0)
 				{
 					getGroup()->pushMission(MISSION_SKIP, -1, -1, 0, false, false, MISSIONAI_ATTACK_SPY, plot());
@@ -23291,7 +23298,9 @@ bool CvUnitAI::AI_irrigateTerritory()
 							//if ((eImprovement == NO_IMPROVEMENT) || (eNonObsoleteBonus == NO_BONUS) || !(GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eNonObsoleteBonus)))
 							if (eImprovement == NO_IMPROVEMENT || eNonObsoleteBonus == NO_BONUS || !GET_PLAYER(getOwnerINLINE()).doesImprovementConnectBonus(eImprovement, eNonObsoleteBonus))
 							{
-								if (pLoopPlot->isIrrigationAvailable(true))
+								// MOD - START - RI - Local Fresh Water
+								if (pLoopPlot->isIrrigationAvailableEx(true, true))
+								// MOD - END - RI - Local Fresh Water
 								{
 									iBestTempBuildValue = MAX_INT;
 									eBestTempBuild = NO_BUILD;
@@ -27477,6 +27486,42 @@ bool CvUnitAI::AI_revoltCitySpy()
 
 	return false;
 }
+
+// MOD - START - RI - Epidemic Siege Espionage
+/// Have spy poison the water of a city we are about to assault, so an epidemic weakens its garrison.
+/// Valued by CvPlayerAI::AI_espionageVal; only fires when that value exceeds the mission cost.
+bool CvUnitAI::AI_epidemicCitySpy()
+{
+	PROFILE_FUNC();
+
+	CvCity* pCity = plot()->getPlotCity();
+
+	if (pCity == NULL || !GET_TEAM(getTeam()).isAtWar(pCity->getTeam()))
+	{
+		return false;
+	}
+
+	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	for (int iMission = 0; iMission < GC.getNumEspionageMissionInfos(); ++iMission)
+	{
+		if (GC.getEspionageMissionInfo((EspionageMissionTypes)iMission).getCityPoisonWaterCounter() > 0)
+		{
+			if (kOwner.canDoEspionageMission((EspionageMissionTypes)iMission, pCity->getOwnerINLINE(), plot(), -1, this))
+			{
+				int iCost = kOwner.getEspionageMissionCost((EspionageMissionTypes)iMission, pCity->getOwnerINLINE(), plot(), -1, this);
+				if (kOwner.AI_espionageVal(pCity->getOwnerINLINE(), (EspionageMissionTypes)iMission, plot(), -1) > iCost)
+				{
+					getGroup()->pushMission(MISSION_ESPIONAGE, iMission);
+					return true;
+				}
+			}
+		}
+	}
+
+	return false;
+}
+// MOD - END - RI - Epidemic Siege Espionage
 
 // K-Mod, I've moved the pathfinding check out of this function.
 //int CvUnitAI::AI_getEspionageTargetValue(CvPlot* pPlot, int iMaxPath)

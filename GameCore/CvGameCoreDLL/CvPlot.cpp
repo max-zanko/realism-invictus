@@ -267,6 +267,7 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	m_bLayoutStateWorked = false;
 
 	m_eOwner = NO_PLAYER;
+	m_eRuinsOwner = NO_PLAYER; // advc.005c
 	m_ePlotType = PLOT_OCEAN;
 	m_eTerrainType = NO_TERRAIN;
 	m_eFeatureType = NO_FEATURE;
@@ -1907,7 +1908,9 @@ bool CvPlot::isLake() const
 
 // XXX if this changes need to call updateIrrigated() and pCity->updateFreshWaterHealth()
 // XXX precalculate this???
-bool CvPlot::isFreshWater() const
+// MOD - START - RI - Local Fresh Water
+bool CvPlot::isFreshWater(bool bIgnoreLocal) const
+// MOD - END - RI - Local Fresh Water
 {
 	CvPlot* pLoopPlot;
 	int iDX, iDY;
@@ -1926,6 +1929,13 @@ bool CvPlot::isFreshWater() const
 	{
 		return true;
 	}
+
+	// MOD - START - RI - Local Fresh Water
+	if (!bIgnoreLocal && getFeatureType() != NO_FEATURE && GC.getFeatureInfo(getFeatureType()).isLocalFreshWater())
+	{
+		return true;
+	}
+	// MOD - END - RI - Local Fresh Water
 
 	// MOD - START - Fresh Water Aquifers
 	CvCity* pCity = getPlotCity();
@@ -2011,6 +2021,15 @@ bool CvPlot::canHavePotentialIrrigation() const
 
 bool CvPlot::isIrrigationAvailable(bool bIgnoreSelf) const
 {
+	// MOD - START - RI - Local Fresh Water
+	return isIrrigationAvailableEx(bIgnoreSelf, false);
+}
+
+
+// bIgnoreLocal: ignore this plot's own local fresh water, i.e. ask whether irrigation could be carried onward from here
+bool CvPlot::isIrrigationAvailableEx(bool bIgnoreSelf, bool bIgnoreLocal) const
+{
+	// MOD - END - RI - Local Fresh Water
 	CvPlot* pAdjacentPlot;
 	int iI;
 
@@ -2019,7 +2038,9 @@ bool CvPlot::isIrrigationAvailable(bool bIgnoreSelf) const
 		return true;
 	}
 
-	if (isFreshWater())
+	// MOD - START - RI - Local Fresh Water
+	if (isFreshWater(bIgnoreLocal))
+	// MOD - END - RI - Local Fresh Water
 	{
 		return true;
 	}
@@ -5551,7 +5572,10 @@ void CvPlot::updateIrrigated()
 	}
 	else
 	{
-		if (isPotentialIrrigation() && isIrrigationAvailable(true))
+		// MOD - START - RI - Local Fresh Water
+		// Local fresh water irrigates only its own plot and must not start a chain
+		if (isPotentialIrrigation() && isIrrigationAvailableEx(true, true))
+		// MOD - END - RI - Local Fresh Water
 		{
 			bIrrigated = true;
 			gDLL->getFAStarIFace()->Initialize(pIrrigatedFinder, GC.getMapINLINE().getGridWidthINLINE(), GC.getMapINLINE().getGridHeightINLINE(), GC.getMapINLINE().isWrapXINLINE(), GC.getMapINLINE().isWrapYINLINE(), NULL, NULL, NULL, potentialIrrigation, NULL, changeIrrigated, &bIrrigated);
@@ -6952,6 +6976,27 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 		updateMinimapColor();
 	}
 }
+
+
+// MOD - START - RI - advc.005c - Named city ruins
+// advc.005c: Remember who owned the city that stood here, for the ruins help text.
+void CvPlot::setFormerCityOwner(PlayerTypes eOwner)
+{
+	m_eRuinsOwner = eOwner;
+}
+
+/*	advc.005c: Name of the last city on this plot, or an empty string. The name is
+	read back from the former owner's City Name Preservation map rather than copied
+	here, so a renamed city's ruins carry the new name. */
+CvWString CvPlot::getRuinsName() const
+{
+	if (m_eRuinsOwner == NO_PLAYER)
+	{
+		return CvWString(L"");
+	}
+	return GET_PLAYER((PlayerTypes)m_eRuinsOwner).getPlotCityName(this);
+}
+// MOD - END - RI - advc.005c - Named city ruins
 
 
 CvCity* CvPlot::getWorkingCity() const
@@ -10818,6 +10863,7 @@ void CvPlot::read(FDataStreamBase* pStream)
 	// m_bLayoutStateWorked not saved
 
 	pStream->Read(&m_eOwner);
+	pStream->Read(&m_eRuinsOwner); // advc.005c
 	pStream->Read(&m_ePlotType);
 	pStream->Read(&m_eTerrainType);
 	pStream->Read(&m_eFeatureType);
@@ -11148,6 +11194,7 @@ void CvPlot::write(FDataStreamBase* pStream)
 	// m_bLayoutStateWorked not saved
 
 	pStream->Write(m_eOwner);
+	pStream->Write(m_eRuinsOwner); // advc.005c
 	pStream->Write(m_ePlotType);
 	pStream->Write(m_eTerrainType);
 	pStream->Write(m_eFeatureType);

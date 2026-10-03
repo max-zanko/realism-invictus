@@ -810,6 +810,14 @@ void CvGame::initFreeState()
 					}
 				}
 
+				// MOD - START - RI - Scenario-Only Religions
+				// Never hand out disabled techs (e.g. Great Schism, which would found Orthodoxy on a Renaissance+ start)
+				if (GC.getTechInfo((TechTypes)iI).isDisable())
+				{
+					bValid = false;
+				}
+				// MOD - END - RI - Scenario-Only Religions
+
 				GET_TEAM((TeamTypes)iJ).setHasTech(((TechTypes)iI), bValid, NO_PLAYER, false, false);
 				if (bValid && GC.getTechInfo((TechTypes)iI).isMapVisible()) 
 				{ 
@@ -8433,6 +8441,12 @@ void CvGame::updateMoves()
 		{
 			if (player.isTurnActive())
 			{
+				// MOD - START - RI - AI busy watchdog
+				// Here rather than in AI_unitUpdate: a busy unit during the auto-moves phase stalls the turn too,
+				// and AI_unitUpdate is not called then.
+				GET_PLAYER((PlayerTypes)(aiShuffle[iI])).AI_busyWatchdog();
+				// MOD - END - RI - AI busy watchdog
+
 				if (!(player.isAutoMoves()))
 				{
 					player.AI_unitUpdate();

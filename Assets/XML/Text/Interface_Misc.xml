@@ -942,14 +942,9 @@
   </TEXT>
   <TEXT>
     <Tag>TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER</Tag>
-    <English>[ICON_BULLET]%D1%%%F2 from Tech Transfer</English>
-    <German>[ICON_BULLET]%D1%%%F2 durch Technologietransfer</German>
+    <English>[ICON_BULLET]%D1%%%F2 from Tech Transfer ([ICON_TECHTRANSFER])</English>
+    <German>[ICON_BULLET]%D1%%%F2 durch Technologietransfer ([ICON_TECHTRANSFER])</German>
   </TEXT>
- <TEXT>
-    <Tag>TXT_KEY_MISC_HELP_YIELD_TECH_TRANSFER_ADD</Tag>
-    <English>[ICON_BULLET]%D1%% Tech Transfer benefit</English>
-    <German>[ICON_BULLET]%D1%% Vorteile des Technologietransfers</German>
-  </TEXT>  
 	<TEXT>
 		<Tag>TXT_KEY_MISC_OUR_UNITS_CONSCRIPTED_FOR_WAR</Tag>
 		<English>Our people have heard the call of the motherland! %d1_UnitsConscripted [NUM1:unit has:units have] been drafted for our war with %s2_EnemyTeamName!</English>
@@ -1350,6 +1345,11 @@
 		<German>[NEWLINE][ICON_BULLET]%D1%% Heilung/Runde</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_FEATURE_LOCAL_FRESH_WATER</Tag>
+		<English>[NEWLINE][ICON_BULLET]Improvements on the tile always behave as if irrigated (is not a source of fresh water)</English>
+		<German>[NEWLINE][ICON_BULLET]Modernisierungen auf diesem Feld gelten stets als bew&#228;ssert (ist keine S&#252;&#223;wasserquelle)</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_BUILDINGS_LOST_CITY_TAKEOVER</Tag>
 		<English>The following buildings were lost in %s1: %s2</English>
 		<German>Die folgenden Geb&#228;ude gingen in %s1 verloren: %s2</German>
@@ -1570,4 +1570,16 @@
 		<Spanish>[SPACE]Guardado autom&#225;tico...</Spanish>
 	</TEXT>
 	<!-- MOD - END - RI - Message Bullet Spacing -->
+	<!-- MOD - START - RI - advc.005c - Named city ruins -->
+	<!-- Based on TXT_KEY_IMPROVEMENT_CITY_RUINS in the base game's
+	     CIV4GameTextInfos_Objects.xml. -->
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CITY_RUINS_NAMED</Tag>
+		<English>City Ruins (%s1City_Name)</English>
+		<French>Ruines (%s1City_Name)</French>
+		<German>Stadtruinen (%s1City_Name)</German>
+		<Italian>Rovine cittadine (%s1City_Name)</Italian>
+		<Spanish>Ruinas de ciudad (%s1City_Name)</Spanish>
+	</TEXT>
+	<!-- MOD - END - RI - advc.005c - Named city ruins -->
 </Civ4GameText>

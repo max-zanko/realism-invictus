@@ -5,6 +5,7 @@ import CvUtil
 import ScreenInput
 import string
 import RIUIScale
+import ReligionUtil # MOD - RI - Scenario-Only Religions
 
 localText = CyTranslator()
 
@@ -197,7 +198,7 @@ class CvTechSplashScreen:
 		for j in range( CyGlobalContext().getNumUnitClassInfos() ):
 			eLoopUnit = CyGlobalContext().getCivilizationInfo(CyGlobalContext().getGame().getActiveCivilizationType()).getCivilizationUnits(j)
 			if (eLoopUnit != -1):
-				if (isTechRequiredForUnit(self.iTech, eLoopUnit)):
+				if (isTechRequiredForUnit(self.iTech, eLoopUnit) and not ReligionUtil.isHiddenUnitInGame(CyGlobalContext().getUnitInfo(eLoopUnit))): # MOD - RI - Scenario-Only Religions
 	        			screen.attachImageButton( panelName, "", CyGlobalContext().getUnitInfo(eLoopUnit).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM,
 								  WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, eLoopUnit, 1, False )
 
@@ -205,7 +206,7 @@ class CvTechSplashScreen:
 			bTechFound = 0
 			eLoopBuilding = CyGlobalContext().getCivilizationInfo(CyGlobalContext().getGame().getActiveCivilizationType()).getCivilizationBuildings(j)
 			if (eLoopBuilding != -1):
-				if (isTechRequiredForBuilding(self.iTech, eLoopBuilding)):
+				if (isTechRequiredForBuilding(self.iTech, eLoopBuilding) and not ReligionUtil.isHiddenBuildingInGame(CyGlobalContext().getBuildingInfo(eLoopBuilding))): # MOD - RI - Scenario-Only Religions
 	        			screen.attachImageButton( panelName, "", CyGlobalContext().getBuildingInfo(eLoopBuilding).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM,
 								  WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, False )
 

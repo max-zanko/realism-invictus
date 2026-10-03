@@ -27484,6 +27484,7 @@
 		<PromotionInfo>
 			<Type>PROMOTION_PIRACY0</Type>
 			<Description>TXT_KEY_PROMOTION_PIRACY0</Description>
+			<Help>TXT_KEY_PROMOTION_RAIDER_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<LayerAnimationPath>NONE</LayerAnimationPath>
 			<PromotionPrereq>NONE</PromotionPrereq>

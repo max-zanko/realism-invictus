@@ -4,6 +4,7 @@ from CvPythonExtensions import *
 import CvUtil
 import CvPediaPage
 import RIUIScale
+import ReligionUtil # MOD - RI - Scenario-Only Religions
 
 # globals
 gc = CyGlobalContext()
@@ -258,7 +259,7 @@ class CvPediaTech(CvPediaPage.CvPediaPage):
 				eLoopUnit = gc.getUnitClassInfo(eLoopUnitClass).getRepresentativeUnit()
 
 			if (eLoopUnit != -1):
-				if (isTechRequiredForUnit(self.eTech, eLoopUnit)):
+				if (isTechRequiredForUnit(self.eTech, eLoopUnit) and not ReligionUtil.isHiddenUnitInGame(gc.getUnitInfo(eLoopUnit))): # MOD - RI - Scenario-Only Religions
 					if (ePlayer != -1):
 						szButton = gc.getPlayer(ePlayer).getUnitButton(eLoopUnit)
 					else:
@@ -279,7 +280,7 @@ class CvPediaTech(CvPediaPage.CvPediaPage):
 				eLoopBuilding = gc.getBuildingClassInfo(eLoopBuildingClass).getRepresentativeBuilding()
 
 			if (eLoopBuilding != -1):
-				if (isTechRequiredForBuilding(self.eTech, eLoopBuilding)):
+				if (isTechRequiredForBuilding(self.eTech, eLoopBuilding) and not ReligionUtil.isHiddenBuildingInGame(gc.getBuildingInfo(eLoopBuilding))): # MOD - RI - Scenario-Only Religions
 					screen.attachImageButton(self.BUILDING_PANEL_ID, "", gc.getBuildingInfo(eLoopBuilding).getButton(), self.main.COMMON_ICON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eLoopBuilding, 1, False)
 
 		for eLoopProject in range(gc.getNumProjectInfos()):

@@ -3358,9 +3358,7 @@
 			<PrereqCivic>NONE</PrereqCivic>
 			<PrereqAndBuildings/>
 			<PrereqOrBuildings/>
-			<PrereqTechs>
-				<TechType>TECH_ARCHERY_TRAINING</TechType>
-			</PrereqTechs>
+			<PrereqTechs/>
 			<PrereqAndBonuses/>
 			<PrereqOrBonuses/>
 			<ProductionTraits/>

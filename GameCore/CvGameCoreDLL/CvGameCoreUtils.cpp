@@ -2614,7 +2614,10 @@ int checkFreshWater(FAStarNode* parent, FAStarNode* node, int data, const void* 
 {
 	if (data == ASNL_ADDCLOSED)
 	{
-		if (GC.getMapINLINE().plotSorenINLINE(node->m_iX, node->m_iY)->isFreshWater())
+		// MOD - START - RI - Local Fresh Water
+		// Local fresh water does not feed irrigation chains
+		if (GC.getMapINLINE().plotSorenINLINE(node->m_iX, node->m_iY)->isFreshWater(true))
+		// MOD - END - RI - Local Fresh Water
 		{
 			*((bool *)pointer) = true;
 		}

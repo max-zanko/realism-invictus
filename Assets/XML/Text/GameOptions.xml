@@ -183,8 +183,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_TECH_TRANSFER_HELP</Tag>
-		<English>Technologies will not be transferred with open borders</English>
-    <German>Technologien werden nicht &#252;ber Offene Grenzen verbreitet</German>
+		<English>Technologies will not be transferred with open borders, and vassals get no research bonus from their master's techs</English>
+    <German>Technologien werden nicht &#252;ber Offene Grenzen verbreitet, und Vasallen erhalten keinen Forschungsbonus durch die Technologien ihres Oberherrn</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NO_UNIT_COST_SCALING</Tag>
@@ -215,6 +215,16 @@
 		<Tag>TXT_KEY_GAME_OPTION_PROTECT_VALUABLE_UNITS_HELP</Tag>
 		<English>Valuable units will be witheld from combat when they are badly damaged</English>
     <German>Wertvolle Einheiten werden werden vor dem Kampf zur&#252;ckgehalten, wenn sie stark besch&#228;digt sind</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_GREAT_PEOPLE_IN_ORDER</Tag>
+		<English>Great People In Order</English>
+    	<German>Gro&#223;e Pers&#246;nlichkeiten in Reihenfolge</German>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAME_OPTION_GREAT_PEOPLE_IN_ORDER_HELP</Tag>
+		<English>Great people spawn in roughly chronological order instead of at random</English>
+    	<German>Gro&#223;e Pers&#246;nlichkeiten werden in etwa chronologischer Reihenfolge benannt statt zuf&#228;llig</German>
 	</TEXT>
 
 </Civ4GameText>

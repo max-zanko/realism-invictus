@@ -519,6 +519,9 @@ void CyInfoPythonInterface2()
 		.def("isRequiresFlatlands", &CvFeatureInfo::isRequiresFlatlands, "bool ()")
 		.def("isRequiresRiver", &CvFeatureInfo::isRequiresRiver, "bool ()")
 		.def("isAddsFreshWater", &CvFeatureInfo::isAddsFreshWater, "bool ()")
+		// MOD - START - RI - Local Fresh Water
+		.def("isLocalFreshWater", &CvFeatureInfo::isLocalFreshWater, "bool ()")
+		// MOD - END - RI - Local Fresh Water
 		.def("isImpassable", &CvFeatureInfo::isImpassable, "bool ()")
 		.def("isNoCity", &CvFeatureInfo::isNoCity, "bool ()")
 		.def("isNoImprovement", &CvFeatureInfo::isNoImprovement, "bool ()")

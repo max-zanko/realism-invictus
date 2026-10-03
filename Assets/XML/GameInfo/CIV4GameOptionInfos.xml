@@ -325,5 +325,12 @@
 			<bDefault>0</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_GREAT_PEOPLE_IN_ORDER</Type>
+			<Description>TXT_KEY_GAME_OPTION_GREAT_PEOPLE_IN_ORDER</Description>
+			<Help>TXT_KEY_GAME_OPTION_GREAT_PEOPLE_IN_ORDER_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
 	</GameOptionInfos>
 </Civ4GameOptionInfos>

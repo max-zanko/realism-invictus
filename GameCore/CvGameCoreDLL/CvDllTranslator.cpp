@@ -46,6 +46,10 @@ void CvDllTranslator::initializeTags(CvWString& szTagStartIcon, CvWString& szTag
 	aIconMap[L"[ICON_SEPARATISM_GREEN]"] = std::wstring(1, (wchar)gDLL->getSymbolID(SEPARATISM_GREEN_CHAR));
 	aIconMap[L"[ICON_SEPARATISM_YELLOW]"] = std::wstring(1, (wchar)gDLL->getSymbolID(SEPARATISM_YELLOW_CHAR));
 	aIconMap[L"[ICON_SEPARATISM_ORANGE]"] = std::wstring(1, (wchar)gDLL->getSymbolID(SEPARATISM_ORANGE_CHAR));
+	// MOD - START - RI - Tech Transfer Help
+	// Same glyph as the scoreboard's tech transfer column (CvMainInterface.py: HAPPY_CHAR - 3)
+	aIconMap[L"[ICON_TECHTRANSFER]"] = std::wstring(1, (wchar)(gDLL->getSymbolID(HAPPY_CHAR) - 3));
+	// MOD - END - RI - Tech Transfer Help
 
 	aIconMap[L"[ICON_GOLD]"] = std::wstring(1, (wchar)GC.getCommerceInfo(COMMERCE_GOLD).getChar());
 	aIconMap[L"[ICON_RESEARCH]"] = std::wstring(1, (wchar)GC.getCommerceInfo(COMMERCE_RESEARCH).getChar());

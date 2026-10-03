@@ -1108,6 +1108,10 @@ public:
 	//void setTotalTechTransferCommerceRateModifier(CommerceTypes eIndex, int iValue);
 
 	int calculateTotalTechTransferCommerceRateModifier(CommerceTypes eIndex, TechTypes eTech) const;
+	// MOD - START - RI - Tech Transfer Help
+	int calculateOpenBordersTechTransferCommerceRateModifier(CommerceTypes eIndex, TechTypes eTech) const;
+	int calculateVassalTechTransferCommerceRateModifier(CommerceTypes eIndex, TechTypes eTech) const;
+	// MOD - END - RI - Tech Transfer Help
 	//void updateTotalTechTransferCommerceRateModifier(CommerceTypes eIndex);
 	//void updateTotalTechTransferCommerceRateModifiers();
 	// MOD - END - Tech Transfer Commerce
@@ -1322,7 +1326,7 @@ public:
 	// MOD - START - City Name Preservation
 	void setPlotCityName(CvPlot* pPlot, CvWString szCityName);
 	void erasePlotCityName(CvPlot* pPlot);
-	CvWString getPlotCityName(CvPlot* pPlot) const;
+	CvWString getPlotCityName(const CvPlot* pPlot) const; // advc.005c: was CvPlot*
 	// MOD - END - City Name Preservation
 
 	// plot groups iteration

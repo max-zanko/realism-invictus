@@ -5310,6 +5310,11 @@
 		<German>Aus|2x|4x|8x|16x</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUG_OPT_RIRENDER__FRAMECAP_LIST</Tag>
+		<English>Off|30|60|90|120|144|165|240</English>
+		<German>Aus|30|60|90|120|144|165|240</German>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUG_OPT_RIRENDER__BORDERSTYLE_LIST</Tag>
 		<English>Dots on line|Composite line|Diagonal stripes</English>
 		<German>Punkte auf Linie|Durchgezogene Linie|Diagonale Streifen</German>

@@ -417,25 +417,6 @@
 	<!-- MOD - END - Improved Range Attack -->
 	<!-- MOD - START - Epidemics -->
 	<!-- Epidemic system by Mexico -->
-	<!-- 2017-12-29 (JDS): The following settings have been moved to HandicapInfo -->
-	<!--
-	<Define>
-		<DefineName>EPIDEMIC_BASE_RATE</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>EPIDEMIC_POPULATION_RATE</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>EPIDEMIC_UNHEALTH_RATE</DefineName>
-		<iDefineIntVal>15</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>EPIDEMIC_TRADE_RATE</DefineName>
-		<iDefineIntVal>40</iDefineIntVal>
-	</Define>
-	-->
 	<Define>
 		<DefineName>EPIDEMIC_TURN_RATE_SPREAD</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
@@ -452,20 +433,17 @@
 		<DefineName>EPIDEMIC_KILL_PER_TURN</DefineName>
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
-	<!--
+	<!-- MOD - START - RI - Epidemic Unit Damage -->
+	<!-- Damage dealt each epidemic turn to non-mechanized combat units in the city, and the cap it cannot exceed (both in hit points) -->
 	<Define>
 		<DefineName>EPIDEMIC_CITY_DAMAGE_PER_TURN</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
-		<DefineName>EPIDEMIC_AROUND_DAMAGE_PER_TURN</DefineName>
-		<iDefineIntVal>15</iDefineIntVal>
-	</Define>
-	<Define>
-		<DefineName>EPIDEMIC_MIN_DAMAGE</DefineName>
+		<DefineName>EPIDEMIC_MAX_UNIT_DAMAGE</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
 	</Define>
-	-->
+	<!-- MOD - END - RI - Epidemic Unit Damage -->
 	<Define>
 		<DefineName>EPIDEMIC_MAX_CHANCE</DefineName>
 		<iDefineIntVal>900</iDefineIntVal>
@@ -999,4 +977,27 @@
 		<iDefineIntVal>150</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - AI Gold Reserve -->
+	<!-- MOD - START - RI - Settling Distance Penalty -->
+	<!-- AI city sites on a landmass where the civ already has a city lose PENALTY_PER_TILE percent of their found value for every tile beyond RADIUS from the nearest government center, up to MAX_PENALTY percent. The penalty is full while the civ's team knows at most FADE_START_TECHS techs and fades out linearly to nothing at FADE_END_TECHS techs (counts of techs, not percentages). Civic distance maintenance modifiers scale it. Human and barbarian players are unaffected. PENALTY_PER_TILE 0 disables. -->
+	<Define>
+		<DefineName>AI_FOUND_GOV_DISTANCE_RADIUS</DefineName>
+		<iDefineIntVal>12</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_FOUND_GOV_DISTANCE_PENALTY_PER_TILE</DefineName>
+		<iDefineIntVal>8</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_FOUND_GOV_DISTANCE_MAX_PENALTY</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_FOUND_GOV_DISTANCE_FADE_START_TECHS</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>AI_FOUND_GOV_DISTANCE_FADE_END_TECHS</DefineName>
+		<iDefineIntVal>75</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Settling Distance Penalty -->
 </Civ4Defines>
