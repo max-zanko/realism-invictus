@@ -58,6 +58,10 @@ public:
 	// escort doesn't count and siege does. Memoized per turn.
 	bool AI_isCapableCityAttacker(UnitTypes eUnit, CvArea* pArea) const;
 	void AI_doTurnUnitsPre();
+	// MOD - START - RI - Barbarian Stack Dispersal
+	void AI_updateBarbAreaMinLoads();
+	int AI_getBarbAreaMinLoad(int iArea) const;
+	// MOD - END - RI - Barbarian Stack Dispersal
 	void AI_doTurnUnitsPost();
 
 	void AI_doPeace();
@@ -622,6 +626,10 @@ protected:
 	int m_iLoopGuardLastGroup;		// group whose AI_update ended the latest pass, or FFreeList::INVALID_INDEX
 	int m_iLoopGuardLastGroupRuns;	// consecutive passes ended by that same group
 	// MOD - END - RI - AI turn loop guard
+	// MOD - START - RI - Barbarian Stack Dispersal
+	// Not serialized: rebuilt at the start of every barbarian turn (AI_updateBarbAreaMinLoads), cleared by AI_reset.
+	std::map<int, int> m_mapBarbAreaMinLoad;	// barbarian-only area ID -> lowest city load there at turn start
+	// MOD - END - RI - Barbarian Stack Dispersal
 	// MOD - START - RI - AI busy watchdog
 	// Not serialized: reset by AI_reset.
 	int m_iBusyStreak;				// consecutive updateMoves slices with a busy unit during our turn

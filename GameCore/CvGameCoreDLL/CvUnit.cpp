@@ -11715,6 +11715,12 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 		pNewPlot->addUnit(this, bUpdate && !hasCargo());
 
 		pNewPlot->area()->changeUnitsPerPlayer(getOwnerINLINE(), 1);
+		// MOD - START - RI - Barbarian Stack Dispersal
+		if (!isBarbarian() && !pNewPlot->isWater() && !pNewPlot->area()->isCivUnitVisited())
+		{
+			pNewPlot->area()->setCivUnitVisited();
+		}
+		// MOD - END - RI - Barbarian Stack Dispersal
 		// MOD - START - RI - Promotions Affect Power
 		pNewPlot->area()->changePower(getOwnerINLINE(), getPower());
 		// MOD - END - RI - Promotions Affect Power

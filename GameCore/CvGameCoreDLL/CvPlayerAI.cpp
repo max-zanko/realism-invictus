@@ -215,6 +215,9 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iLoopGuardLastGroup = FFreeList::INVALID_INDEX;
 	m_iLoopGuardLastGroupRuns = 0;
 	// MOD - END - RI - AI turn loop guard
+	// MOD - START - RI - Barbarian Stack Dispersal
+	m_mapBarbAreaMinLoad.clear();
+	// MOD - END - RI - Barbarian Stack Dispersal
 	// MOD - START - RI - AI busy watchdog
 	m_iBusyStreak = 0;
 	m_bBusyLogged = false;
@@ -631,6 +634,9 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 
 	if (isBarbarian())
 	{
+		// MOD - START - RI - Barbarian Stack Dispersal
+		AI_updateBarbAreaMinLoads();
+		// MOD - END - RI - Barbarian Stack Dispersal
 		return;
 	}
 
@@ -644,9 +650,72 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 	// Uncommented by K-Mod, and added warplan condition.
 	if (AI_isDoStrategy(AI_STRATEGY_CRUSH) && GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0)
 	{
-		AI_convertUnitAITypesForCrush();		
+		AI_convertUnitAITypesForCrush();
 	}
 }
+
+// MOD - START - RI - Barbarian Stack Dispersal
+// Once per barbarian turn, before any unit moves, record the lowest city load on each landmass where every city is barbarian
+// (at least two of them, so dispersal is possible) and no civ unit has ever landed. AI_barbDisperseStack uses it to skip its
+// search when no city there could take even one unit. A city's load is counted exactly as AI_barbDisperseStack counts it:
+// residents (minus units only passing through on a dispersal march elsewhere) + units marching in.
+void CvPlayerAI::AI_updateBarbAreaMinLoads()
+{
+	m_mapBarbAreaMinLoad.clear();
+
+	int iAreaLoop;
+	for (CvArea* pArea = GC.getMapINLINE().firstArea(&iAreaLoop); pArea != NULL; pArea = GC.getMapINLINE().nextArea(&iAreaLoop))
+	{
+		int iNumCities = pArea->getCitiesPerPlayer(getID());
+		if (iNumCities < 2 || pArea->getNumCities() != iNumCities || pArea->isCivUnitVisited())
+			continue;
+
+		int iMinLoad = MAX_INT;
+		int iCityLoop;
+		for (CvCity* pLoopCity = firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = nextCity(&iCityLoop))
+		{
+			if (pLoopCity->area() != pArea)
+				continue;
+			CvPlot* pCityPlot = pLoopCity->plot();
+
+			int iLoad = pCityPlot->getCombatUnitDomainCount(getTeam(), DOMAIN_LAND);
+			CLLNode<IDInfo>* pUnitNode = pCityPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = pCityPlot->nextUnitNode(pUnitNode);
+				if (pLoopUnit->getOwnerINLINE() != getID() || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->getUnitCombatType() == NO_UNITCOMBAT)
+					continue;
+				// passing through on a dispersal march to another city
+				if (pLoopUnit->getGroup()->AI_getMissionAIType() == MISSIONAI_REINFORCE && pLoopUnit->getGroup()->AI_getMissionAIPlot() != pCityPlot)
+					iLoad--;
+			}
+
+			int iGroupLoop;
+			for (CvSelectionGroup* pLoopGroup = firstSelectionGroup(&iGroupLoop); pLoopGroup != NULL; pLoopGroup = nextSelectionGroup(&iGroupLoop))
+			{
+				if (pLoopGroup->AI_getMissionAIType() == MISSIONAI_REINFORCE && pLoopGroup->AI_getMissionAIPlot() == pCityPlot
+					&& pLoopGroup->plot() != pCityPlot)
+				{
+					iLoad += pLoopGroup->getNumUnits();
+				}
+			}
+
+			iMinLoad = std::min(iMinLoad, iLoad);
+		}
+
+		m_mapBarbAreaMinLoad[pArea->getID()] = iMinLoad;
+	}
+}
+
+// Lowest city load at the start of this barbarian turn on a barbarian-only area, or -1 if not recorded (not such an area,
+// fewer than two cities, or no barbarian turn has started since the game was loaded).
+int CvPlayerAI::AI_getBarbAreaMinLoad(int iArea) const
+{
+	std::map<int, int>::const_iterator it = m_mapBarbAreaMinLoad.find(iArea);
+	return (it == m_mapBarbAreaMinLoad.end()) ? -1 : it->second;
+}
+// MOD - END - RI - Barbarian Stack Dispersal
 
 
 void CvPlayerAI::AI_doTurnUnitsPost()
@@ -20403,8 +20472,8 @@ void CvPlayerAI::AI_doDiplo()
 	TeamTypes eBestTeam;
 	bool bCancelDeal;
 	int iReceiveGold;
-	int iGiveGold;
-	int iGold;
+	//int iGiveGold;
+	//int iGold;
 	//int iGoldData;
 	//int iGoldWeight;
 	int iGoldValuePercent;

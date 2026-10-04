@@ -22754,7 +22754,7 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Barbarian/Pikeman_Barbarian/KipchakPikeman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Barbarian/Pikeman_Barbarian/KipchakPikeman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Barbarian/Pikeman_Barbarian/KipchakPikeman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -57113,6 +57113,30 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_PISTOLIER_HUNGARY</Type>
+			<Button>Art/Interface/Buttons/Units/pistolier.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Unique/Hungary/LC_Pistolier_Hungary/pistolier.nif</NIF>
+			<KFM>Art/Units/Unique/Russia/Cossack/RussianCossack.kfm</KFM>
+			<SHADERNIF>Art/Units/Unique/Hungary/LC_Pistolier_Hungary/pistolier.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>		
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PISTOLIER_NEW_WORLD</Type>
 			<Button>Art/Interface/Buttons/Units/pistolier.dds</Button>
 			<fScale>0.44</fScale>
@@ -57235,7 +57259,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_PISTOLIER_DRAVIDIAN</Type>
 			<Button>Art/Interface/Buttons/Units/pistolier.dds</Button>
-			<fScale>0.44</fScale>
+			<fScale>0.42</fScale>
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -57476,7 +57500,7 @@
 			<Type>ART_DEF_UNIT_PISTOLIER_VIKING</Type>
 			<Button>Art/Interface/Buttons/Units/pistolier.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Viking/Charge Cavalry/MountedConquistador.nif</NIF>
@@ -57548,7 +57572,7 @@
 			<Type>ART_DEF_UNIT_PISTOLIER_FINLAND</Type>
 			<Button>Art/Interface/Buttons/Units/pistolier_finland.dds</Button>
 			<fScale>0.42</fScale>
-			<fInterfaceScale>0.9</fInterfaceScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Unique/Finland/Hakkapeliitta/spanish_companion.nif</NIF>
@@ -111441,9 +111465,9 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Unique/Barbarian/Pikeman_Barbarian/KipchakPikeman.nif</NIF>
+			<NIF>Art/Units/Unique/Barbarian/LA_Pikeman_BarbAfr/KipchakPikeman.nif</NIF>
 			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
-			<SHADERNIF>Art/Units/Unique/Barbarian/Pikeman_Barbarian/KipchakPikeman_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Unique/Barbarian/LA_Pikeman_BarbAfr/KipchakPikeman.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>

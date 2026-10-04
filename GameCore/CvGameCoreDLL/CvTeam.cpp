@@ -3262,10 +3262,16 @@ int CvTeam::getResearchCost(TechTypes eTech, bool bGlobalModifiers, bool bTeamSi
 	iCost *= kHandicap.getResearchPercent();
 	iCost /= 100;
 
+	// MOD - START - RI - Barbarian per-city research weight
+	// Barbarian cities count only partially towards the per-city research cost, so a large
+	// barbarian "New World" is held back, but less severely.
+	const int iCityWeightPercent = isBarbarian() ? GC.getDefineINT("BARBARIAN_PER_CITY_RESEARCH_COST_PERCENT") : 100;
+	// MOD - END - RI - Barbarian per-city research weight
+
 	// MOD - START - Per City Research Cost
 	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_PER_CITY_RESEARCH_COST))
 	{
-		iCost *= 100 + (kHandicap.getPerCityResearchCostModifier() * getNumCities());
+		iCost *= 100 + (kHandicap.getPerCityResearchCostModifier() * getNumCities() * iCityWeightPercent / 100); // RI - Barbarian per-city research weight
 		iCost /= 100;
 	}
 	else
@@ -3282,7 +3288,7 @@ int CvTeam::getResearchCost(TechTypes eTech, bool bGlobalModifiers, bool bTeamSi
 
 		if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_PER_CITY_RESEARCH_COST))
 		{
-			iCost *= 100 + (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getPerCityResearchCostModifier() * getNumCities());
+			iCost *= 100 + (GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getPerCityResearchCostModifier() * getNumCities() * iCityWeightPercent / 100); // RI - Barbarian per-city research weight
 			iCost /= 100;
 		}
 		else

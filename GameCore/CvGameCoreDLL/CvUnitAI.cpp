@@ -2332,6 +2332,13 @@ void CvUnitAI::AI_barbAttackMove()
 {
 	PROFILE_FUNC();
 
+	// MOD - START - RI - Barbarian Stack Dispersal
+	if (AI_barbDisperseStack())
+	{
+		return;
+	}
+	// MOD - END - RI - Barbarian Stack Dispersal
+
 	if (AI_guardCity(false, true, 1))
 	{
 		return;
@@ -3169,6 +3176,11 @@ void CvUnitAI::AI_attackCityMove()
 	if (!isBarbarian() && AI_cityAssaultCoAttack())
 		return;
 
+	// MOD - START - RI - Barbarian Stack Dispersal
+	if (isBarbarian() && AI_barbDisperseStack())
+		return;
+	// MOD - END - RI - Barbarian Stack Dispersal
+
 	AreaAITypes eAreaAIType = area()->getAreaAIType(getTeam());
     //bool bLandWar = !isBarbarian() && ((eAreaAIType == AREAAI_OFFENSIVE) || (eAreaAIType == AREAAI_DEFENSIVE) || (eAreaAIType == AREAAI_MASSING));
 	bool bLandWar = !isBarbarian() && kOwner.AI_isLandWar(area()); // K-Mod
@@ -3383,6 +3395,22 @@ void CvUnitAI::AI_attackCityMove()
 		int iThreshold = GC.getGameINLINE().getSorenRandNum(150, "barb attackCity stackVsStack threshold") + 20;
 		if (AI_stackVsStack(1, iThreshold, 0, iMoveFlags))
 			return;
+
+		// MOD - START - RI - Barbarian Stack Dispersal
+		// On a barbarian-only landmass there is nothing to march on, so a stack in its own city stays there: AI_barbDisperseStack
+		// (above) is what moves units between cities, and letting the generic merge/staging logic move them too undoes its balancing.
+		if (AI_isBarbarianOnlyArea() && plot()->isCity() && plot()->getOwnerINLINE() == getOwnerINLINE())
+		{
+			bool bHurt = false;
+			for (CLLNode<IDInfo>* pHurtNode = getGroup()->headUnitNode(); pHurtNode != NULL && !bHurt; pHurtNode = getGroup()->nextUnitNode(pHurtNode))
+			{
+				CvUnit* pHurtUnit = ::getUnit(pHurtNode->m_data);
+				bHurt = (pHurtUnit->getDamage() > 0 && pHurtUnit->canHeal(plot()));
+			}
+			getGroup()->pushMission(bHurt ? MISSION_HEAL : MISSION_SKIP);
+			return;
+		}
+		// MOD - END - RI - Barbarian Stack Dispersal
 	}
 	// K-Mod end
 
@@ -29040,6 +29068,13 @@ bool CvUnitAI::AI_allowCongestionMerge(const CvPlot* pTargetPlot) const
 	if (iCurrent + iOurs <= iCap)
 		return true; // stays within our acceptable congestion band
 
+	// MOD - START - RI - Barbarian Stack Dispersal
+	// No terminal-band exception for barbarians on a barbarian-only landmass: it would pull every roaming stack into one
+	// 30+ megastack, and AI_barbDisperseStack would keep splitting it back out.
+	if (AI_isBarbarianOnlyArea())
+		return false;
+	// MOD - END - RI - Barbarian Stack Dispersal
+
 	// Above the acceptable band: allow only if the plot is ALREADY at the terminal band, where extra units add no further penalty.
 	bool bIsCity = pTargetPlot->isCity(true, getTeam());
 	const CvDomainInfo& kDomain = GC.getDomainInfo(DOMAIN_LAND);
@@ -29056,6 +29091,178 @@ bool CvUnitAI::AI_allowCongestionMerge(const CvPlot* pTargetPlot) const
 	return false;
 }
 // MOD - END - Congestion
+
+// MOD - START - RI - Barbarian Stack Dispersal
+// A barbarian land unit on a landmass where every city is barbarian and no civ unit has ever set foot -- no civ to march
+// on, so roaming stacks just sit in cities. Once a civ unit has landed, this stays false for the rest of the game.
+bool CvUnitAI::AI_isBarbarianOnlyArea() const
+{
+	if (!isBarbarian() || getDomainType() != DOMAIN_LAND)
+		return false;
+	CvArea* pArea = area();
+	return pArea->getNumCities() > 0 && pArea->getNumCities() == pArea->getCitiesPerPlayer(BARBARIAN_PLAYER)
+		&& !pArea->isCivUnitVisited();
+}
+
+static bool RI_isBarbDisperseCandidate(const CvUnit* pUnit)
+{
+	if (!pUnit->canMove() || pUnit->getDomainType() != DOMAIN_LAND || pUnit->getUnitCombatType() == NO_UNITCOMBAT)
+		return false;
+	switch (pUnit->AI_getUnitAIType())
+	{
+	case UNITAI_ATTACK:
+	case UNITAI_ATTACK_CITY:
+	case UNITAI_COLLATERAL:
+	case UNITAI_PILLAGE:
+		return true;
+	default:
+		return false;
+	}
+}
+
+// Land combat units of ePlayer on pPlot that are only passing through: their group is marching under a dispersal order
+// (MISSIONAI_REINFORCE) to some other plot. They are not part of pPlot's stack and must not count toward its load.
+static int RI_barbTransitCount(const CvPlot* pPlot, PlayerTypes ePlayer)
+{
+	int iCount = 0;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit->getOwnerINLINE() != ePlayer || pLoopUnit->getDomainType() != DOMAIN_LAND || pLoopUnit->getUnitCombatType() == NO_UNITCOMBAT)
+			continue;
+		CvSelectionGroup* pGroup = pLoopUnit->getGroup();
+		if (pGroup->AI_getMissionAIType() == MISSIONAI_REINFORCE && pGroup->AI_getMissionAIPlot() != pPlot)
+			iCount++;
+	}
+	return iCount;
+}
+
+// A possible destination city for AI_barbDisperseStack. File scope: C++03 can't use a local type as a template argument.
+struct RI_BarbDisperseCandidate
+{
+	CvPlot* pPlot;
+	int iLoad;        // residents + units marching in
+	int iDist;
+	bool operator<(const RI_BarbDisperseCandidate& kOther) const
+	{
+		return iLoad != kOther.iLoad ? iLoad < kOther.iLoad : iDist < kOther.iDist;
+	}
+};
+
+// On a barbarian-only landmass, a city whose land stack is past the offensive congestion cap sends part of it to the least
+// loaded barbarian city in reach: half the difference between the two loads, so repeated calls level the cities out.
+// Units already marching to a city (MISSIONAI_REINFORCE, not yet arrived) count toward its load.
+bool CvUnitAI::AI_barbDisperseStack()
+{
+	PROFILE_FUNC();
+
+	if (!AI_isBarbarianOnlyArea())
+		return false;
+
+	CvCity* pCity = plot()->getPlotCity();
+	if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE())
+		return false;
+
+	int iCap = AI_congestionUnitCap(plot(), true);
+	if (iCap == MAX_INT)
+		return false;
+
+	// Residents only: a dispersal group stopping here for the night is someone else's excess.
+	int iCount = plot()->getCombatUnitDomainCount(getTeam(), DOMAIN_LAND) - RI_barbTransitCount(plot(), getOwnerINLINE());
+	if (iCount <= iCap)
+		return false;
+
+	if (!RI_isBarbDisperseCandidate(this))
+		return false;
+
+	// Cheap early-out: if even the least loaded city on this landmass (at the start of the turn, ignoring distance) is within
+	// a unit of ours, no city could take anything and the full search below could only come up empty. Once the landmass is
+	// evenly spread, that is the case every turn.
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	const int iMinLoad = kOwner.AI_getBarbAreaMinLoad(getArea());
+	if (iMinLoad >= 0 && iCount - iMinLoad < 2)
+		return false;
+
+	// Movable roaming units of our group, ourselves first.
+	std::vector<CvUnit*> aMovers;
+	aMovers.push_back(this);
+	CLLNode<IDInfo>* pUnitNode = getGroup()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = getGroup()->nextUnitNode(pUnitNode);
+		if (pLoopUnit != this && RI_isBarbDisperseCandidate(pLoopUnit))
+			aMovers.push_back(pLoopUnit);
+	}
+
+	// The reach scales with the map: BARBARIAN_DISPERSE_MAX_PATH_PERCENT of its larger dimension, in path turns.
+	const CvMap& kMap = GC.getMapINLINE();
+	const int iMaxPath = std::max(1, std::max(kMap.getGridWidthINLINE(), kMap.getGridHeightINLINE())
+		* GC.getDefineINT("BARBARIAN_DISPERSE_MAX_PATH_PERCENT") / 100);
+
+	// Gather the other barbarian cities on this landmass with their loads.
+	std::vector<RI_BarbDisperseCandidate> aCandidates;
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		if (pLoopCity == pCity || pLoopCity->area() != area())
+			continue;
+		CvPlot* pLoopPlot = pLoopCity->plot();
+		if (!AI_plotValid(pLoopPlot))
+			continue;
+
+		RI_BarbDisperseCandidate kCandidate;
+		kCandidate.pPlot = pLoopPlot;
+		kCandidate.iLoad = pLoopPlot->getCombatUnitDomainCount(getTeam(), DOMAIN_LAND) - RI_barbTransitCount(pLoopPlot, getOwnerINLINE());
+		int iGroupLoop;
+		for (CvSelectionGroup* pLoopGroup = kOwner.firstSelectionGroup(&iGroupLoop); pLoopGroup != NULL; pLoopGroup = kOwner.nextSelectionGroup(&iGroupLoop))
+		{
+			if (pLoopGroup->AI_getMissionAIType() == MISSIONAI_REINFORCE && pLoopGroup->AI_getMissionAIPlot() == pLoopPlot
+				&& pLoopGroup->plot() != pLoopPlot)
+			{
+				kCandidate.iLoad += pLoopGroup->getNumUnits();
+			}
+		}
+		kCandidate.iDist = stepDistance(getX_INLINE(), getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+		aCandidates.push_back(kCandidate);
+	}
+
+	// Least loaded first (nearer first on equal load); the first one we can reach in time wins, so we usually path only once or
+	// twice. Once loads come within a unit of ours, sending anything wouldn't even them out, and nothing further down can either.
+	std::sort(aCandidates.begin(), aCandidates.end());
+
+	CvPlot* pBestPlot = NULL;
+	int iBestLoad = MAX_INT;
+	for (int iI = 0; iI < (int)aCandidates.size(); iI++)
+	{
+		if (aCandidates[iI].iLoad > iCount - 2)
+			break;
+		if (generatePath(aCandidates[iI].pPlot, 0, true, NULL, iMaxPath))
+		{
+			pBestPlot = aCandidates[iI].pPlot;
+			iBestLoad = aCandidates[iI].iLoad;
+			break;
+		}
+	}
+
+	if (pBestPlot == NULL)
+		return false;
+
+	int iSend = std::min((int)aMovers.size(), (iCount - iBestLoad) / 2);
+	FAssert(iSend >= 1);
+
+	// Split the movers into a group of their own and march it off.
+	joinGroup(NULL);
+	for (int i = 1; i < iSend; i++)
+	{
+		aMovers[i]->joinGroup(getGroup());
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_REINFORCE, pBestPlot);
+	return true;
+}
+// MOD - END - RI - Barbarian Stack Dispersal
 
 // This function has been significantly modified for K-Mod
 bool CvUnitAI::AI_stackAttackCity(int iPowerThreshold)

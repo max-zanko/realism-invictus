@@ -39,6 +39,10 @@ public:
 	int getBarbarianUnitArtStyle() const;		// set by CvMap::updateBarbarianRegions; FORCED_UNIT_ARTSTYLE_NONE for water
 	void setBarbarianUnitArtStyle(int iNewValue);
 	// MOD - END - RI - Barbarian Regional Art Styles
+	// MOD - START - RI - Barbarian Stack Dispersal
+	bool isCivUnitVisited() const;			// a non-barbarian unit has stood on this landmass at some point; never cleared
+	void setCivUnitVisited();
+	// MOD - END - RI - Barbarian Stack Dispersal
 
 	int getNumOwnedTiles() const;																							// Exposed to Python
 	int getNumUnownedTiles() const;																						// Exposed to Python
@@ -135,6 +139,9 @@ protected:
 	// MOD - START - RI - Barbarian Regional Art Styles
 	int m_iBarbarianUnitArtStyle;
 	// MOD - END - RI - Barbarian Regional Art Styles
+	// MOD - START - RI - Barbarian Stack Dispersal
+	bool m_bCivUnitVisited;
+	// MOD - END - RI - Barbarian Stack Dispersal
 
 	bool m_bWater;
 

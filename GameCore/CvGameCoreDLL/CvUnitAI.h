@@ -376,6 +376,11 @@ protected:
 	bool AI_allowCongestionMerge(const CvPlot* pTargetPlot) const;
 	// MOD - END - Congestion
 
+	// MOD - START - RI - Barbarian Stack Dispersal
+	bool AI_isBarbarianOnlyArea() const;
+	bool AI_barbDisperseStack();
+	// MOD - END - RI - Barbarian Stack Dispersal
+
 	// MOD - Realism: group-centric medic drafting (closest available general per offensive stack)
 	bool AI_medicDraftAndShadow(int iMaxPath);
 

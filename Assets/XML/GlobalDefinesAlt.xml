@@ -42,6 +42,13 @@
 		<DefineName>BARBARIAN_FREE_TECH_PERCENT</DefineName>
 		<iDefineIntVal>8</iDefineIntVal> <!-- increased from 3, to compensate for other changes -->
 	</Define>
+	<!-- MOD - START - RI - Barbarian per-city research weight -->
+	<!-- Percentage weight of each barbarian city in the per-city research cost modifier (100 = same as a civ) -->
+	<Define>
+		<DefineName>BARBARIAN_PER_CITY_RESEARCH_COST_PERCENT</DefineName>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Barbarian per-city research weight -->
 	<Define>
 		<DefineName>MAX_YIELD_STACK</DefineName>
 		<iDefineIntVal>20</iDefineIntVal><!-- original value was 5 -->
@@ -1000,4 +1007,12 @@
 		<iDefineIntVal>75</iDefineIntVal>
 	</Define>
 	<!-- MOD - END - RI - Settling Distance Penalty -->
+	<!-- MOD - START - RI - Barbarian Stack Dispersal -->
+	<!-- Max path turns for an over-congested barbarian city stack to send units to a less loaded barbarian city, -->
+	<!-- as a percentage of the map's larger dimension in plots. At 16: Duel 6, Tiny 8, Small 10, Standard 13, Large 16, Huge 20, Giant 24 turns -->
+	<Define>
+		<DefineName>BARBARIAN_DISPERSE_MAX_PATH_PERCENT</DefineName>
+		<iDefineIntVal>16</iDefineIntVal>
+	</Define>
+	<!-- MOD - END - RI - Barbarian Stack Dispersal -->
 </Civ4Defines>

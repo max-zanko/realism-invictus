@@ -685,6 +685,15 @@
 		</German>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_PISTOLIER_HUNGARY</Tag>
+		<English>Pistoleer (Croat)</English>
+		<German>
+			<Text>Kroaten-Pistolier</Text>
+			<Gender>Male</Gender>
+			<Plural>0</Plural>
+		</German>
+	</TEXT>	
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_PISTOLIER_AFRICA</Tag>
 		<English>Pistoleer (Kongo)</English>
 		<German>

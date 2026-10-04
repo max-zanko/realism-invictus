@@ -11302,6 +11302,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_PISTOLIER</UnitClassType>
+					<UnitType>UNIT_PISTOLIER_HUNGARY</UnitType>
+				</Unit>				
+				<Unit>
 					<UnitClassType>UNITCLASS_HUSSAR</UnitClassType>
 					<UnitType>UNIT_HUSSAR_HUNGARY</UnitType>
 				</Unit>

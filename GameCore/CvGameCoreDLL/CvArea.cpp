@@ -140,6 +140,9 @@ void CvArea::reset(int iID, bool bWater, bool bConstructorCall)
 	// MOD - END - RI - Barbarian Regional Art Styles
 
 	m_bWater = bWater;
+	// MOD - START - RI - Barbarian Stack Dispersal
+	m_bCivUnitVisited = false;
+	// MOD - END - RI - Barbarian Stack Dispersal
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -987,8 +990,42 @@ void CvArea::read(FDataStreamBase* pStream)
 	// MOD - START - RI - Barbarian Regional Art Styles
 	pStream->Read(&m_iBarbarianUnitArtStyle);
 	// MOD - END - RI - Barbarian Regional Art Styles
+	// MOD - START - RI - Barbarian Stack Dispersal
+	pStream->Read(&m_bCivUnitVisited);
+	// MOD - END - RI - Barbarian Stack Dispersal
 }
 
+
+// MOD - START - RI - Barbarian Stack Dispersal
+bool CvArea::isCivUnitVisited() const
+{
+	return m_bCivUnitVisited;
+}
+
+// Called whenever a non-barbarian unit lands on this landmass. The first time, the barbarian stack machinery
+// (CvUnitAI::AI_isBarbarianOnlyArea) switches off here for the rest of the game: even if that unit is driven off, the
+// civ that sent it can send more. Barbarian groups still marching under a dispersal order are stopped, so they hand
+// back to the normal AI on their next move instead of finishing the march.
+void CvArea::setCivUnitVisited()
+{
+	if (m_bCivUnitVisited)
+	{
+		return;
+	}
+	m_bCivUnitVisited = true;
+
+	CvPlayerAI& kBarbarian = GET_PLAYER(BARBARIAN_PLAYER);
+	int iLoop;
+	for (CvSelectionGroup* pLoopGroup = kBarbarian.firstSelectionGroup(&iLoop); pLoopGroup != NULL; pLoopGroup = kBarbarian.nextSelectionGroup(&iLoop))
+	{
+		if (pLoopGroup->AI_getMissionAIType() == MISSIONAI_REINFORCE && pLoopGroup->plot() != NULL && pLoopGroup->plot()->area() == this)
+		{
+			pLoopGroup->clearMissionQueue();
+			pLoopGroup->AI_setMissionAI(NO_MISSIONAI, NULL, NULL);
+		}
+	}
+}
+// MOD - END - RI - Barbarian Stack Dispersal
 
 void CvArea::write(FDataStreamBase* pStream)
 {
@@ -1047,6 +1084,9 @@ void CvArea::write(FDataStreamBase* pStream)
 	// MOD - START - RI - Barbarian Regional Art Styles
 	pStream->Write(m_iBarbarianUnitArtStyle);
 	// MOD - END - RI - Barbarian Regional Art Styles
+	// MOD - START - RI - Barbarian Stack Dispersal
+	pStream->Write(m_bCivUnitVisited);
+	// MOD - END - RI - Barbarian Stack Dispersal
 }
 
 // Protected Functions...
